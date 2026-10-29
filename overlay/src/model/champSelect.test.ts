@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
 import {
+  bestSwapId,
   buildPath,
   panelRows,
   parseChampSelectView,
   parseChampionStrength,
+  teamRows,
   teamStrength,
   type ChampionCatalog,
 } from "./champSelect";
@@ -90,6 +92,33 @@ describe("panelRows", () => {
     const none = panelRows(view, null);
     expect(none.bench.map((row) => row.id)).toEqual([17, 4, 999, 120]);
     expect(none.own).toMatchObject({ strength: null });
+  });
+});
+
+describe("teamRows", () => {
+  it("lists the team in pick order with each champion's numbers, own champion included", () => {
+    const rows = teamRows({ own: 86, team: [4, 86, 999], bench: [] }, catalog);
+    expect(rows.map((row) => [row.id, row.strength?.tier ?? null, row.gap])).toEqual([
+      [4, "S+", null],
+      [86, "B", null],
+      [999, null, null],
+    ]);
+    expect(teamRows({ own: 4, team: [4], bench: [] }, null)[0].strength).toBeNull();
+  });
+});
+
+describe("bestSwapId", () => {
+  const bench = panelRows({ own: 86, team: [], bench: [17, 4, 120] }, catalog).bench;
+
+  it("is the strongest bench champion when it beats the player's own by a notable margin", () => {
+    expect(bestSwapId(bench, 0.5)).toBe(4);
+  });
+
+  it("is null when the best on the bench is not notably stronger, or nothing is known", () => {
+    expect(bestSwapId(bench, 8)).toBeNull();
+    expect(bestSwapId(panelRows({ own: 4, team: [], bench: [86, 17] }, catalog).bench, 0.5)).toBeNull();
+    expect(bestSwapId(panelRows({ own: 55, team: [], bench: [4] }, catalog).bench, 0.5)).toBeNull();
+    expect(bestSwapId([], 0.5)).toBeNull();
   });
 });
 

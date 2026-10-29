@@ -1,33 +1,45 @@
+import { isConfirmedLive } from "@/lib/augments/availability";
+import type { AugmentStats } from "@/lib/augments/broadcast-stats";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
+import type { TierLetter } from "@/lib/stats/tier-letter";
 import type { TierRow } from "@/components/tiers/AugmentTierRows";
-import { posteriorCovariance, type Rarity } from "./engine";
-import type { ScorePack } from "./pack";
-import { rankRanges } from "./rank-range";
+import type { Rarity } from "./engine";
 import type { IconIndex } from "./pick-payload";
 
-/** One rarity's tier list, in grade order, localized. */
-export function tierRows(pack: ScorePack, rarity: Rarity, locale: string, icons: IconIndex, opts: { ranks?: boolean } = {}): TierRow[] {
-  // members' rank ranges ("usually #2–#4"), only computed when asked for
-  const set = pack.tierLists[rarity];
-  const ranks = opts.ranks
-    ? rankRanges(set.map((o) => ({ id: o.id, m: o.m, v: o.v })), { cov: (i, j) => posteriorCovariance(set[i], set[j]) })
-    : null;
-  return [...pack.tierLists[rarity]]
-    .sort((a, b) => a.order - b.order)
-    .map((o) => {
-      const cat = pack.catalog.get(o.id);
-      return {
-        id: o.id,
-        letter: o.letter,
-        outlined: o.outlined,
-        m: o.m,
-        winRate: o.winRate,
-        pickRate: o.pickRate,
-        order: o.order,
-        name: cat ? localizedName(cat as unknown as LocalizedNameRecord, locale) : o.id,
-        slug: (cat?.slug as string | undefined) ?? null,
-        icon: icons.augment(o.id),
-        rank: ranks?.get(o.id) ?? null,
-      };
+/** An augment of the public catalog, as the Augments page reads it. */
+export type TierCatalogAugment = LocalizedNameRecord & {
+  augmentId?: string;
+  slug: string;
+  rarity: string;
+  availability?: { status?: string };
+};
+
+const TIER_ORDER: Record<TierLetter, number> = { "S+": 0, S: 1, A: 2, B: 3, C: 4 };
+
+/**
+ * One rarity's tier list: every live augment the source gives a tier, S+ first,
+ * a tier's augments from the highest win rate down. The letter is the source's
+ * tier on the scale champion pages and /augments use, never a grade of ours.
+ * An augment without a tier or without a win and pick rate is not listed.
+ */
+export function tierRows(stats: AugmentStats, augments: TierCatalogAugment[], rarity: Rarity, locale: string, icons: IconIndex): TierRow[] {
+  const seen = new Set<string>();
+  const rows: TierRow[] = [];
+  for (const a of augments) {
+    if (!a.augmentId || a.rarity !== rarity || !isConfirmedLive(a) || seen.has(a.augmentId)) continue;
+    const s = stats.byId.get(a.augmentId);
+    if (!s?.tier || s.wr == null || s.pr == null) continue;
+    seen.add(a.augmentId);
+    rows.push({
+      id: a.augmentId,
+      letter: s.tier,
+      outlined: s.thin,
+      winRate: s.wr,
+      pickRate: s.pr,
+      name: localizedName(a, locale),
+      slug: a.slug,
+      icon: icons.augment(a.augmentId),
     });
+  }
+  return rows.sort((a, b) => TIER_ORDER[a.letter] - TIER_ORDER[b.letter] || b.winRate - a.winRate || a.id.localeCompare(b.id));
 }

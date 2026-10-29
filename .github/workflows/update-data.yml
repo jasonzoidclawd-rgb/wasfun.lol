@@ -86,7 +86,7 @@ jobs:
         run: npm run build
 
       # A GITHUB_TOKEN push starts no workflows, so ci.yml and
-      # windows-overlay.yml never see the commit below, yet Vercel deploys it
+      # overlay-builds.yml never see the commit below, yet Vercel deploys it
       # to production. Their checks therefore run here, before the push, copied
       # verbatim (update-workflow-ordering.test.ts enforces the parity). They
       # run only when there is something to publish, to save Actions minutes;

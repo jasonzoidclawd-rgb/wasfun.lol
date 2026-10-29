@@ -176,6 +176,15 @@ export function fitsForAugments(
   return out;
 }
 
+/**
+ * The core a champion's Plan tab opens on: the most played family's best core
+ * (`ranked`), only when it has `minGames` games of its own.
+ */
+export function headlineCore(b: ChampionBuilds | null, minGames: number): BuildCore | null {
+  const core = b?.families[0]?.cores[0] ?? null;
+  return core && core.games >= minGames ? core : null;
+}
+
 /** Every item id the builds name, "no boots" left out. */
 export function buildItemIds(b: ChampionBuilds): string[] {
   const out = new Set<string>();

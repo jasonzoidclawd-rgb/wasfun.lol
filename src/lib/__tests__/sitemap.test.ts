@@ -122,4 +122,9 @@ describe("sitemap freshness", () => {
       localizedUrl(`/items/${item.slug ?? item.id}`, "en"),
     );
   });
+
+  test("leaves out the method page, which is not shown anywhere (owner, 2026-10-28)", async () => {
+    const entries = await sitemap();
+    expect(entries.filter((entry) => entry.url.includes("/method"))).toEqual([]);
+  });
 });

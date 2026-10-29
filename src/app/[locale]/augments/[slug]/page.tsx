@@ -11,6 +11,9 @@ import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedName, nativeDescription, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { translatedWikiText } from "@/lib/augments/wiki-text";
+import { linkedHrefs, markWikiEntities, wikiMatcher } from "@/lib/augments/wiki-entities";
+import { entityLinks } from "@/lib/augments/wiki-entity-links";
+import { WikiText } from "@/components/augments/WikiText";
 import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
@@ -24,7 +27,12 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
   unverified_legacy: "patchSummaryUnverified",
   candidate_registry_present: "patchSummaryCandidate",
 };
-import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
+import { loadBuildFeed } from "@/lib/data/build-feed";
+import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import type { ItemsFile } from "@/lib/items/catalog";
+import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
@@ -39,6 +47,8 @@ import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
+import { nameList, percent, sentences } from "@/lib/seo/live-description";
+import { RelatedGuides } from "@/components/guides/RelatedGuides";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -95,6 +105,9 @@ const KIT_TAGS = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "he
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
 // params still 404 through the page's own notFound().
+
+/** Strong champions whose core build the augment page shows. */
+const BUILDS_SHOWN = 3;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -105,6 +118,9 @@ export async function generateStaticParams() {
     augments.map((augment) => ({ locale, slug: augment.slug })),
   );
 }
+
+/** Champions named in the search description: the top of "who should take it". */
+const LIVE_DESCRIPTION_CHAMPIONS = 3;
 
 export async function generateMetadata({
   params,
@@ -128,8 +144,47 @@ export async function generateMetadata({
   const route = `/augments/${augment.slug}`;
   const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name, rarity });
-  const description = withAliases(t("metaDetailDescription", { name, rarity }), aliasesForPage("augments", augment.slug, locale).description, tc);
+  const description = withAliases(
+    (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+    aliasesForPage("augments", augment.slug, locale).description,
+    tc,
+  );
   return pageMetadata({ locale, path: route, title, description });
+}
+
+/**
+ * The search snippet states what the page's header and "who should take it"
+ * say: win and pick rate, and the champions with the highest win rate on it.
+ * Null (the static description) for a retired augment, thin data or the
+ * augment-stats kill switch, the cases where the page shows no rates.
+ */
+async function augmentLiveDescription(
+  t: Awaited<ReturnType<typeof getTranslations<"augments">>>,
+  augment: { augmentId?: string | null; availability?: { status?: string } | null },
+  name: string,
+  rarity: string,
+  locale: string,
+): Promise<string | null> {
+  const stats = loadAugmentStats();
+  const id = augment.augmentId;
+  const stat = augment.availability?.status === "confirmed_live" && id ? stats?.byId.get(id) : undefined;
+  if (!stats?.patch || !id || !stat || stat.thin || stat.wr == null || stat.pr == null) return null;
+  const who = loadAugmentChampions(id, stat.wr, LIVE_DESCRIPTION_CHAMPIONS);
+  let best: string[] = [];
+  if (who.available && who.best.length) {
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string })[] }>();
+    const bySlug = new Map(champions.map((c) => [c.slug, c]));
+    best = who.best.flatMap((row) => {
+      const champion = bySlug.get(row.slug);
+      return champion ? [localizedName(champion, locale)] : [];
+    });
+  }
+  return sentences(
+    locale,
+    t("metaLiveStats", { name, rarity, patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
+    best.length ? t("whoAnswerBest", { name, best: nameList(best, locale) }) : null,
+    t("metaLiveTail"),
+  );
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -165,11 +220,9 @@ export default async function AugmentDetailPage({
         : null;
 
 
-  // v3: the tier list's letter (graded across all champions), when statistics are on
+  // the public catalog carries no augment id: resolve it through the internal catalog (null while statistics are off)
   const pack = loadScorePack();
-  // the public catalog carries no augment id: resolve it through the internal catalog
   const augmentId = pack ? [...pack.catalog.values()].find((a) => a.slug === augment.slug)?.augmentId : undefined;
-  const graded = augmentId ? (pack!.tierLists[augment.rarity].find((o) => o.id === augmentId) ?? null) : null;
   const tt = await getTranslations("tiers");
   const tp = await getTranslations("pick");
   const tb = await getTranslations("bc");
@@ -252,10 +305,36 @@ export default async function AugmentDetailPage({
       if (wanted.has(c.slug)) whoChampions.set(c.slug, { name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null });
     }
   }
+  // The core builds of the champions it is strongest with: each champion's own
+  // headline core (its Plan tab's first), since the provider publishes no items per augment.
+  const whoBuilds: AugmentChampionBuild[] = [];
+  if (who?.available) {
+    const feed = loadBuildFeed<{ champions?: Record<string, { builds?: FeedBuilds }> }>();
+    const cores = who.best.slice(0, BUILDS_SHOWN).flatMap((r) => {
+      const core = headlineCore(computeChampionBuilds(feed?.champions?.[r.slug]?.builds, PICK_MIN_GAMES), PICK_MIN_GAMES);
+      const champion = whoChampions.get(r.slug);
+      return core && champion ? [{ slug: r.slug, champion, core }] : [];
+    });
+    if (cores.length) {
+      const info = resolveBuildItems(cores.flatMap((c) => c.core.items), await readItemsFile<ItemsFile>(), locale);
+      for (const { slug, champion, core } of cores) {
+        const items = core.items.flatMap((id) => (info[id] ? [{ id, ...info[id] }] : []));
+        if (items.length) whoBuilds.push({ slug, champion, items });
+      }
+    }
+  }
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   // The wiki's full text translated into this language, when a current
   // translation exists; otherwise Riot's in-game card text.
   const wikiTranslation = translatedWikiText(augment.slug, locale);
+  // wiki-style entities: a translation links only what the English wiki text of this augment links
+  const enWiki = augment.wikiDescription ? markWikiEntities(augment.wikiDescription, wikiMatcher("en", await entityLinks("en"))) : null;
+  const wikiParts =
+    locale === "en"
+      ? enWiki
+      : wikiTranslation
+        ? markWikiEntities(wikiTranslation, wikiMatcher(locale, await entityLinks(locale)), enWiki ? linkedHrefs(enWiki) : new Set<string>())
+        : null;
   const description = wikiTranslation || nativeDescription(augment, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
@@ -267,7 +346,6 @@ export default async function AugmentDetailPage({
   const kitLine =
     [...(augment.kit_tags ?? []).map(kitTagLabel), onlyFor ? tl("onlyChampions", { count: onlyFor }) : null].filter(Boolean).join(" · ") ||
     tl("anyChampion");
-  const lift = graded ? Math.round(graded.m) : 0;
 
   return (
     <>
@@ -351,22 +429,14 @@ export default async function AugmentDetailPage({
                       </div>
                     )}
                   </div>
-                  {(stat.tier || graded) && (
+                  {stat.tier && (
                     <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
-                      {stat.tier && (
-                        <LetterChip
-                          letter={stat.tier}
-                          thin={stat.thin}
-                          size="lg"
-                          label={tp(stat.thin ? "gradeLabelThin" : "gradeLabel", { letter: stat.tier })}
-                        />
-                      )}
-                      {graded && (
-                        <div className="mt-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] text-[var(--color-text-secondary)] tabular">
-                          {`${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`}{" "}
-                          <span className="text-[var(--color-text-muted)]">{t("detailVsRarity", { rarity: rarityLabel[augment.rarity] })}</span>
-                        </div>
-                      )}
+                      <LetterChip
+                        letter={stat.tier}
+                        thin={stat.thin}
+                        size="lg"
+                        label={tp(stat.thin ? "gradeLabelThin" : "gradeLabel", { letter: stat.tier })}
+                      />
                     </div>
                   )}
                 </div>
@@ -385,11 +455,17 @@ export default async function AugmentDetailPage({
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
-              {wikiTranslation ? (
+              {wikiTranslation && wikiParts ? (
                 <>
-                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">{wikiTranslation}</p>
+                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
+                    <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
+                  </p>
                   <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
                 </>
+              ) : locale === "en" && wikiParts && description === augment.wikiDescription ? (
+                <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
+                  <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
+                </p>
               ) : description ? (
                 <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
                   <GameText text={description} />
@@ -405,7 +481,7 @@ export default async function AugmentDetailPage({
                     {hasUnfilledValues(description, gameTextKeywords) ? t("detailWikiNumbers") : t("detailWikiFull")}
                   </summary>
                   <p data-game-text lang="en" className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
-                    {augment.wikiDescription}
+                    {enWiki ? <WikiText parts={enWiki} selfHref={`/augments/${augment.slug}`} /> : augment.wikiDescription}
                   </p>
                 </details>
               )}
@@ -437,25 +513,24 @@ export default async function AugmentDetailPage({
           </div>
 
           <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
-            {/* ─── v3: the augment's letter across all champions ─── */}
+            {/* ─── the augment's tier across all champions (the source's S+ to C) ─── */}
             <section aria-labelledby="augment-grade">
               <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
-              {graded ? (
+              {stat?.tier ? (
                 <>
-                  <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
-                    {tt("detailLift", { lift: `${lift > 0 ? "+" : lift < 0 ? "−" : ""}${Math.abs(lift)}`, rarity: rarityLabel[augment.rarity] })}
-                  </p>
-                  <p className="mt-1 text-[13px] text-[var(--color-text-secondary)]">
-                    {tt("rowLine", { win: graded.winRate.toFixed(1), pick: graded.pickRate.toFixed(1) })}
-                  </p>
-                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote")}</p>
+                  {stat.wr != null && stat.pr != null && (
+                    <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
+                      {tt("rowLine", { win: stat.wr.toFixed(1), pick: stat.pr.toFixed(1) })}
+                    </p>
+                  )}
+                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>
                   <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
                     {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
                   </Link>
                   <div><OverlayPromo from="augment" /></div>
                 </>
               ) : (
-                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{pack ? tt("detailUngraded") : tt("unavailable")}</p>
+                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{stats ? tt("detailUngraded") : tt("unavailable")}</p>
               )}
             </section>
           </aside>
@@ -474,6 +549,7 @@ export default async function AugmentDetailPage({
               worst={who.worst}
               rounds={who.rounds}
               champions={whoChampions}
+              builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} />}
             />
           ) : (
             <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
@@ -481,6 +557,7 @@ export default async function AugmentDetailPage({
             </p>
           )}
         </div>
+        <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <div className="mt-10">
           <V3AdSlot slot="v3-augment" />
         </div>

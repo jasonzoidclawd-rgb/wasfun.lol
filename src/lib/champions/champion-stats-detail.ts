@@ -199,6 +199,12 @@ export function loadSummonerSpells(): SpellCatalogRow[] {
   return Array.isArray(doc?.spells) ? doc.spells : [];
 }
 
+/** Only the champion's augment table (search descriptions); null with the kill switch. */
+export function loadChampionAugmentTable(slug: string): ChampionAugmentTable | null {
+  const feed = readFeed();
+  return feed?.champions && augmentStatsEnabled() ? computeChampionAugmentTable(feed, slug) : null;
+}
+
 export function loadChampionStatsDetail(slug: string): {
   performance: ChampionPerformance | null;
   augments: ChampionAugmentTable | null;

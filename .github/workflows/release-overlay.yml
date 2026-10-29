@@ -1,9 +1,11 @@
-# Release the Windows overlay with auto-update artifacts.
+# Release the overlay with auto-update artifacts, for Windows (NSIS installer)
+# and macOS (Apple silicon .app archive) in one release and one latest.json,
+# so "Check for updates" finds a build on both.
 #
 # One-time owner setup (nothing here works until all of it exists):
 #
 #   1. Public repo `jasonzoidclawd-rgb/wasfun.lol-releases`. The installer,
-#      its `.sig` and `latest.json` are published there, so the updater
+#      the macOS archive, their `.sig` files and `latest.json` are published there, so the updater
 #      endpoint in overlay/src-tauri/tauri.conf.json
 #      (https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download/latest.json)
 #      resolves without exposing this private repo.
@@ -20,7 +22,9 @@
 #
 # Builds on the self-hosted Mac mini runner: GitHub's Windows runners need
 # paid minutes, so the Windows installer is cross-compiled with cargo-xwin
-# (Tauri's "Windows from macOS" path). One-time runner setup, as the `ci`
+# (Tauri's "Windows from macOS" path); the macOS app is built natively. It is
+# signed ad hoc (tauri.conf.json `signingIdentity: "-"`), so after each update
+# macOS asks again for Screen Recording. One-time runner setup, as the `ci`
 # user: scripts/setup-overlay-cross-build.sh.
 #
 # When it releases (overlay/scripts/release-plan.mjs):
@@ -54,8 +58,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release-windows-overlay:
-    name: Build, sign and publish Windows overlay
+  release-overlay:
+    name: Build, sign and publish overlay (Windows + macOS)
     runs-on: [self-hosted, macOS, wasfun-ci]
     # Data-triggered releases stay off until the owner sets the repo variable
     # OVERLAY_AUTO_RELEASE to "on" (main still holds the pre-#124 overlay).
@@ -229,6 +233,47 @@ jobs:
         working-directory: overlay
         run: npm run audit:windows-artifact
 
+      - name: Build signed macOS update
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The .app plus its updater archive (.app.tar.gz) and signature.
+          config="$(node -e '
+            const override = {
+              version: process.env.RELEASE_VERSION,
+              bundle: { targets: ["app"] },
+              plugins: { updater: { pubkey: process.env.TAURI_UPDATER_PUBKEY } },
+            };
+            process.stdout.write(JSON.stringify(override));
+          ')"
+          if ! npx tauri build --config "$config" 2>&1 | tee tauri-build-macos.log; then
+            echo "::error title=tauri build (macOS) failed::$(grep -v '^\s*$' tauri-build-macos.log | tail -n 1 | tr -d '\r')"
+            grep -v '^\s*$' tauri-build-macos.log | tail -n 40 | tr -d '\r' | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+
+      - name: Check macOS app
+        if: steps.release.outputs.release == 'true'
+        working-directory: overlay/src-tauri/target/release/bundle/macos
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          app="$(ls -d *.app | head -n 1)"
+          [ -n "$app" ] || { echo "::error title=macOS build::no .app bundle"; exit 1; }
+          file "$app/Contents/MacOS/"* | tee /dev/stderr | grep -q "Mach-O 64-bit executable arm64"
+          built="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist")"
+          [ "$built" = "$RELEASE_VERSION" ] || { echo "::error title=macOS build::app says $built, release is $RELEASE_VERSION"; exit 1; }
+          [ -s "$app.tar.gz" ] && [ -s "$app.tar.gz.sig" ] || { echo "::error title=macOS build::missing $app.tar.gz or its .sig"; exit 1; }
+
       - name: Write latest.json
         if: steps.release.outputs.release == 'true'
         id: manifest
@@ -246,6 +291,7 @@ jobs:
           const tag = process.env.RELEASE_TAG;
           const version = process.env.RELEASE_VERSION;
           const nsisDir = path.join("overlay", "src-tauri", "target", process.env.WINDOWS_TARGET, "release", "bundle", "nsis");
+          const macosDir = path.join("overlay", "src-tauri", "target", "release", "bundle", "macos");
           const installers = fs.readdirSync(nsisDir).filter((name) => name.endsWith("-setup.exe"));
           if (installers.length !== 1) {
             throw new Error(`expected exactly one NSIS installer, found: ${installers.join(", ") || "none"}`);
@@ -259,11 +305,28 @@ jobs:
           if (!signature) {
             throw new Error(`empty updater signature ${signaturePath}`);
           }
+          const archives = fs.readdirSync(macosDir).filter((name) => name.endsWith(".app.tar.gz"));
+          if (archives.length !== 1) {
+            throw new Error(`expected exactly one macOS update archive, found: ${archives.join(", ") || "none"}`);
+          }
+          const macSignature = fs.readFileSync(path.join(macosDir, `${archives[0]}.sig`), "utf8").trim();
+          if (!macSignature) {
+            throw new Error(`empty updater signature for ${archives[0]}`);
+          }
+          // Tauri names the archive after the app only; the release names it per version.
+          const macArchive = `wasfun.lol_${version}_aarch64.app.tar.gz`;
 
           const releaseDir = path.join("release-assets");
           fs.mkdirSync(releaseDir, { recursive: true });
           fs.copyFileSync(path.join(nsisDir, installer), path.join(releaseDir, installer));
           fs.copyFileSync(signaturePath, path.join(releaseDir, `${installer}.sig`));
+          // Same installer under a name without the version, so the website's
+          // download link can point at releases/latest/download/<this name> once
+          // and follow every release.
+          fs.copyFileSync(path.join(nsisDir, installer), path.join(releaseDir, "wasfun.lol_x64-setup.exe"));
+          fs.copyFileSync(path.join(macosDir, archives[0]), path.join(releaseDir, macArchive));
+          fs.copyFileSync(path.join(macosDir, `${archives[0]}.sig`), path.join(releaseDir, `${macArchive}.sig`));
+          fs.copyFileSync(path.join(macosDir, archives[0]), path.join(releaseDir, "wasfun.lol_aarch64.app.tar.gz"));
 
           const manifest = {
             version,
@@ -274,11 +337,18 @@ jobs:
                 signature,
                 url: `https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/download/${tag}/${encodeURIComponent(installer)}`,
               },
+              "darwin-aarch64": {
+                signature: macSignature,
+                url: `https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/download/${tag}/${encodeURIComponent(macArchive)}`,
+              },
             },
           };
           fs.writeFileSync(path.join(releaseDir, "latest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `installer=${installer}\n`);
-          console.log(JSON.stringify({ ...manifest, platforms: { "windows-x86_64": { url: manifest.platforms["windows-x86_64"].url, signature: "<redacted>" } } }, null, 2));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `installer=${installer}\nmac_archive=${macArchive}\n`);
+          const redacted = Object.fromEntries(
+            Object.entries(manifest.platforms).map(([platform, { url }]) => [platform, { url, signature: "<redacted>" }]),
+          );
+          console.log(JSON.stringify({ ...manifest, platforms: redacted }, null, 2));
           NODE
 
       - name: Publish to wasfun.lol-releases
@@ -294,4 +364,8 @@ jobs:
           files: |
             release-assets/${{ steps.manifest.outputs.installer }}
             release-assets/${{ steps.manifest.outputs.installer }}.sig
+            release-assets/wasfun.lol_x64-setup.exe
+            release-assets/${{ steps.manifest.outputs.mac_archive }}
+            release-assets/${{ steps.manifest.outputs.mac_archive }}.sig
+            release-assets/wasfun.lol_aarch64.app.tar.gz
             release-assets/latest.json

@@ -29,7 +29,7 @@ import { RatesNote } from "./RatesNote";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
 import { freshSwap, useCardSwaps } from "./swaps";
-import { diagnosticLines, platformOf, statusLine } from "./status";
+import { diagnosticLines, platformOf, statusLine, type UpdateState } from "./status";
 import {
   GAME_DETECTION_EVENT,
   GAME_WINDOW_EVENT,
@@ -164,7 +164,9 @@ export default function Overlay() {
     if (offerScreen) invoke("record_offer_screen", JSON.parse(offerScreen)).catch(() => {});
   }, [offerScreen]);
 
-  const update = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
+  const updateProgress = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
+  const update: UpdateState =
+    updateProgress.step === "downloading" || updateProgress.step === "installing" ? "installing" : "idle";
 
   const status = {
     platform,

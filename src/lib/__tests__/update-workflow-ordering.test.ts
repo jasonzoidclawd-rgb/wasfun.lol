@@ -41,7 +41,7 @@ describe("update-data workflow ordering", () => {
 
 /**
  * A push made with GITHUB_TOKEN starts no workflows, so a data publisher's
- * commit never gets ci.yml or windows-overlay.yml, yet Vercel deploys it to
+ * commit never gets ci.yml or overlay-builds.yml, yet Vercel deploys it to
  * production. Until 2026-09-29 both publishers pushed after only a subset of
  * those checks. Every workflow that can push must run all of them itself, in
  * the pushing job, where a failed or skipped check also stops the push.
@@ -100,21 +100,25 @@ describe("data publishers run normal CI before they push", () => {
       : `${step.workingDirectory}: ${command}`;
   };
 
-  // Windows toolchain and packaging only. None of it reads generated data:
-  // the one Rust test that does (tests/ocr_corpus.rs) is macOS-only.
-  const WINDOWS_ONLY = new Set([
-    "Set up Rust",
-    "Install NSIS",
-    "Run Rust tests",
+  // Toolchain, Rust and packaging only. A data publish is not held on them:
+  // the one Rust test that reads generated data (tests/ocr_corpus.rs, macOS
+  // Vision OCR against overlay/public/data/augments.json) runs on the next
+  // overlay change instead.
+  const PACKAGING_ONLY = new Set([
+    "Check build toolchain",
+    "Run Rust tests (macOS)",
+    "Type-check Rust tests (Windows)",
     "Build Windows installer",
     "Audit packaged artifacts",
+    "Build macOS app",
+    "Check macOS app",
   ]);
   const normalCi = [
     ...parseJobs(read("ci.yml")).flat(),
     // Runs for every push that touches data/internal/**.
-    ...parseJobs(read("windows-overlay.yml"))
+    ...parseJobs(read("overlay-builds.yml"))
       .flat()
-      .filter((step) => !WINDOWS_ONLY.has(step.name)),
+      .filter((step) => !PACKAGING_ONLY.has(step.name)),
   ];
   const required = [...new Set(normalCi.flatMap((step) => commands(step).map((c) => checkKey(step, c))))];
 

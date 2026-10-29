@@ -41,12 +41,14 @@ export function localizedUrl(path: string, locale: Locale = routing.defaultLocal
  * Next.js `alternates.languages` and sitemap entries. x-default (the page for
  * searchers whose language the site lacks) is the unprefixed English URL.
  */
-export function languageAlternates(path: string): Record<string, string> {
+export function languageAlternates(path: string, locales: readonly Locale[] = routing.locales): Record<string, string> {
+  // a page in only some languages (a guide) points x-default at one it has
+  const fallback = locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0];
   return {
     ...Object.fromEntries(
-      routing.locales.map((locale) => [locale, localizedUrl(path, locale)]),
+      locales.map((locale) => [locale, localizedUrl(path, locale)]),
     ),
-    "x-default": localizedUrl(path, routing.defaultLocale),
+    "x-default": localizedUrl(path, fallback),
   };
 }
 
