@@ -487,7 +487,12 @@ export default async function AugmentDetailPage({
                 <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
                   {t("detailNoLocalText")}
                 </p>
-              ) : null}
+              ) : (
+                // no text in any language (orbitallaser in English, 26.21): never a bare heading
+                <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
+                  {t("detailNoText")}
+                </p>
+              )}
               {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
                 <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
                   <summary data-track="augment_wiki_text_open" className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">

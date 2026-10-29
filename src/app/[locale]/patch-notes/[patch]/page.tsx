@@ -40,6 +40,15 @@ export async function generateStaticParams() {
   }
 }
 
+/** A malformed escape (/patch-notes/%25zz) is an unknown patch, not a 500. */
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -50,7 +59,7 @@ export async function generateMetadata({
     getTranslations({ locale, namespace: "patchNotes" }),
     loadPatchNotes(),
   ]);
-  const found = findPatchByVersion(data, decodeURIComponent(patch));
+  const found = findPatchByVersion(data, safeDecode(patch));
   if (!found) notFound();
   const note = withLocaleTitle(found, locale);
 
@@ -75,7 +84,7 @@ export default async function PatchDetailPage({
     loadPatchNotes(),
     loadPatchEntityIndex(),
   ]);
-  const found = findPatchByVersion(data, decodeURIComponent(patch));
+  const found = findPatchByVersion(data, safeDecode(patch));
   if (!found) notFound();
   const note = withLocaleTitle(found, locale);
 

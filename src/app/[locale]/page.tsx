@@ -240,6 +240,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 key={c.slug}
                 c={c}
                 openPlan={tb("openPlan")}
+                wrLabel={tb("wr")}
                 deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined}
                 gradeLabel={tb("tierGrade", { grade: "S+" })}
               />
