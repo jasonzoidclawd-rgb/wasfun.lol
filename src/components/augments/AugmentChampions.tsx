@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AugmentChampionLists } from "@/components/augments/AugmentChampionLists";
 import { Delta } from "@/components/ui/broadcast";
@@ -21,6 +22,7 @@ export async function AugmentChampions({
   rounds,
   champions,
   more,
+  builds,
 }: {
   augmentId: string;
   name: string;
@@ -32,6 +34,8 @@ export async function AugmentChampions({
   worst: ChampionPairRow[];
   rounds: PickRound[];
   champions: Map<string, AugmentChampionMeta>;
+  /** the strong champions' core builds, under the lists */
+  builds?: ReactNode;
 }) {
   const t = await getTranslations("augments");
   const locale = await getLocale();
@@ -67,6 +71,8 @@ export async function AugmentChampions({
       </div>
 
       <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
+
+      {builds}
 
       {rounds.length > 0 && (
         <div className="max-w-[640px]">

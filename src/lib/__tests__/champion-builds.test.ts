@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItemIds, computeChampionBuilds, fitsForAugments, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { buildItemIds, computeChampionBuilds, headlineCore, fitsForAugments, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 
 const r = (games: number, share: number, winRate: number) => ({ games, share, winRate });
@@ -108,5 +108,14 @@ describe("resolveBuildItems", () => {
     expect(resolveBuildItems(["126697", "999"], data, "zh-TW")).toEqual({
       "126697": { name: "傲慢", icon: "b.png", href: "/items/6697" },
     });
+  });
+});
+
+describe("headlineCore", () => {
+  it("is the core the Plan tab opens on, only with enough games", () => {
+    const b = computeChampionBuilds(feed(), 400)!;
+    expect(headlineCore(b, 400)?.items).toEqual(["126697", "6696", "6676"]);
+    expect(headlineCore(b, 7000)).toBeNull();
+    expect(headlineCore(null, 400)).toBeNull();
   });
 });
