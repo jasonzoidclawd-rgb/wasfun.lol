@@ -22,6 +22,7 @@ import {
   loadChampionDetailData,
   type ChampionDetailAugment,
   type ChampionDetailChampion,
+  type ChampionDetailData,
 } from "@/lib/champions/detail-data";
 import { buildChampionDetailJsonLd } from "@/lib/seo/champion-detail";
 import {
@@ -40,7 +41,8 @@ import { keywordLabels, plainGameText } from "@/lib/augments/game-text";
 import { loadPickStages } from "@/lib/augments/pick-stages";
 import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
 import { getStatsProvider } from "@/lib/data/stats-provider";
-import { loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
+import { loadChampionAugmentTable, loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
+import { nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
 import { ChampionPerformance } from "@/components/champions/ChampionPerformance";
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -89,8 +91,38 @@ export async function generateMetadata({
   const aliases = aliasesForPage("champions", champ.slug, locale);
   // no upstream tier in the title: the page's letter is ours
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, patch: data.patch });
-  const description = withAliases(t("metaDetailDescription", { name, patch: data.patch }), aliases.description, tc);
+  const description = withAliases(championDescription(t, champ, name, data, locale), aliases.description, tc);
   return pageMetadata({ locale, path: route, title, description });
+}
+
+/**
+ * The search snippet states what the page says: tier, win and pick rate, and
+ * the augments its table lists first (with the augment-stats kill switch,
+ * no augments). Without a tier or rates it says what the page contains.
+ */
+function championDescription(
+  t: Awaited<ReturnType<typeof getTranslations<"champion">>>,
+  champ: ChampionDetailChampion,
+  name: string,
+  data: ChampionDetailData,
+  locale: string,
+): string {
+  const { tier, win_rate: wr, pick_rate: pr } = champ;
+  if (!tier || typeof wr !== "number" || typeof pr !== "number") {
+    return t("metaDetailDescription", { name, patch: data.patch });
+  }
+  const table = loadChampionAugmentTable(champ.slug);
+  const augmentById = new Map(data.augments.flatMap((a) => (a.augmentId ? [[a.augmentId, a] as const] : [])));
+  const best = topAugmentIds(table?.rows ?? [], PICK_MIN_GAMES).flatMap((id) => {
+    const augment = augmentById.get(id);
+    return augment ? [localizedName(augment, locale)] : [];
+  });
+  return sentences(
+    locale,
+    t("metaLiveStats", { name, patch: data.patch, tier, wr: percent(wr, locale), pr: percent(pr, locale) }),
+    best.length ? t("metaLiveAugments", { augments: nameList(best, locale) }) : null,
+    t("metaLiveTail"),
+  );
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

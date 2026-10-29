@@ -41,6 +41,7 @@ import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
+import { nameList, percent, sentences } from "@/lib/seo/live-description";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -108,6 +109,9 @@ export async function generateStaticParams() {
   );
 }
 
+/** Champions named in the search description: the top of "who should take it". */
+const LIVE_DESCRIPTION_CHAMPIONS = 3;
+
 export async function generateMetadata({
   params,
 }: {
@@ -130,8 +134,47 @@ export async function generateMetadata({
   const route = `/augments/${augment.slug}`;
   const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name, rarity });
-  const description = withAliases(t("metaDetailDescription", { name, rarity }), aliasesForPage("augments", augment.slug, locale).description, tc);
+  const description = withAliases(
+    (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+    aliasesForPage("augments", augment.slug, locale).description,
+    tc,
+  );
   return pageMetadata({ locale, path: route, title, description });
+}
+
+/**
+ * The search snippet states what the page's header and "who should take it"
+ * say: win and pick rate, and the champions with the highest win rate on it.
+ * Null (the static description) for a retired augment, thin data or the
+ * augment-stats kill switch, the cases where the page shows no rates.
+ */
+async function augmentLiveDescription(
+  t: Awaited<ReturnType<typeof getTranslations<"augments">>>,
+  augment: { augmentId?: string | null; availability?: { status?: string } | null },
+  name: string,
+  rarity: string,
+  locale: string,
+): Promise<string | null> {
+  const stats = loadAugmentStats();
+  const id = augment.augmentId;
+  const stat = augment.availability?.status === "confirmed_live" && id ? stats?.byId.get(id) : undefined;
+  if (!stats?.patch || !id || !stat || stat.thin || stat.wr == null || stat.pr == null) return null;
+  const who = loadAugmentChampions(id, stat.wr, LIVE_DESCRIPTION_CHAMPIONS);
+  let best: string[] = [];
+  if (who.available && who.best.length) {
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string })[] }>();
+    const bySlug = new Map(champions.map((c) => [c.slug, c]));
+    best = who.best.flatMap((row) => {
+      const champion = bySlug.get(row.slug);
+      return champion ? [localizedName(champion, locale)] : [];
+    });
+  }
+  return sentences(
+    locale,
+    t("metaLiveStats", { name, rarity, patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
+    best.length ? t("whoAnswerBest", { name, best: nameList(best, locale) }) : null,
+    t("metaLiveTail"),
+  );
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
