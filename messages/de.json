@@ -1654,7 +1654,7 @@
     "openedToday": "Heute geöffnet",
     "filterChamps": "Champions filtern",
     "offered": "{count} angeboten",
-    "unseenOwn": "{count} weitere · keine {source}-Daten für {champion}",
+    "poolNote": "Die Liste ist der Augmentierungs-Pool von {champion}: jede Augmentierung, die {source} bei {champion} erfasst hat. Augmentierungen, die das Spiel {champion} nicht anbietet, fehlen.",
     "unseenGlobal": "{count} weitere · noch keine Statistiken",
     "poolUnavailable": "Daten zur Verfügbarkeit von Augmentierungen sind für diesen Champion derzeit nicht verfügbar."
   },

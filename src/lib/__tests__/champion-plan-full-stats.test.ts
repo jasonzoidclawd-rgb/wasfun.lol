@@ -120,10 +120,35 @@ describe("champion plan full public WR/PR", () => {
     expect(plan.scope).toBe("champion");
     expect(plan.picks).toEqual(["1", "2"]);
     const rows = plan.columns[0].rows;
-    expect(rows.map((r) => r.augmentId)).toEqual(["A1", "A0", "A2"]);
+    // A2 is measured on other champions but never on this one: the game does
+    // not offer it to this champion, so it is not part of the plan (Jason
+    // 2026-10-29: the provider's rows are the champion's augment pool).
+    expect(rows.map((r) => r.augmentId)).toEqual(["A1", "A0"]);
     expect(rows[0]).toMatchObject({ wr: 55, pr: 2, games: 5000, wrDay: null, prDay: null, seen: null });
     expect(rows[0].stages["2"]).toEqual({ wr: 57, pr: 0.5, games: 2000 });
-    expect(rows[2]).toMatchObject({ wr: null, pr: null, games: null, stages: {} });
+  });
+
+  test("champion scope keeps an augment the provider measures nowhere yet, unmeasured", () => {
+    const payload = payloadWith(2);
+    const catalog = payload.rarities.prismatic.map((card) => ({ augmentId: card.id, slug: card.id.toLowerCase(), icon: "", rarity: "prismatic" }));
+    // A1 is new this patch: no global row, so its absence here says nothing about the pool
+    const stats: AugmentStats = {
+      patch: "26.19",
+      dataDate: "2026-09-25",
+      previousDate: null,
+      byId: new Map([["A0", { wr: 50, pr: 1, wrDay: null, prDay: null, thin: false, tier: null }]]),
+    };
+    const plan = buildChampionPlan({
+      payload,
+      championKit: [],
+      catalog,
+      stats,
+      champion: { championWr: 50, rows: [{ augmentId: "A0", wr: 51, pr: 2, games: 5000, lift: null, tier: null, picks: [], highWr: null, highGames: null, stages: {} }] },
+      minGames: 400,
+    });
+    const rows = plan.columns[0].rows;
+    expect(rows.map((r) => r.augmentId)).toEqual(["A0", "A1"]);
+    expect(rows[1]).toMatchObject({ wr: null, pr: null, games: null, stages: {} });
   });
 
   test("the shared plan route renders every row's statistics even when rationale is metered", () => {
@@ -131,12 +156,14 @@ describe("champion plan full public WR/PR", () => {
     const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/plan/page.tsx"), "utf8");
     const build = readFileSync(path.join(ROOT, "src/lib/champion-plans/build.ts"), "utf8");
 
-    // Every offered augment is listed: measured rows ranked, the rest folded
-    // under one line per column (bug report 2026-10-26: ~40% of each
-    // champion's rows were bare dashes), and the column count is the whole pool.
+    // Measured rows are ranked; only an augment with no number at all (new,
+    // not yet measured) folds under one line per column. An augment measured
+    // overall but not at the chosen pick is not offered at that pick, so it
+    // is left out (Jason 2026-10-29: no "no data for this champion" block).
     expect(view).toContain("const rows = col.rows.filter((x) => x.wr != null);");
-    expect(view).toContain("const unseen = col.rows.filter((x) => x.wr == null);");
-    expect(view).toContain('t("offered", { count: col.rows.length })');
+    expect(view).toContain("const unseen = col.rows.filter((x) => x.r.wr == null);");
+    expect(view).toContain('t("offered", { count: rows.length + unseen.length })');
+    expect(view).not.toContain("unseenOwn");
     expect(view).not.toContain("col.rows.slice(0, 1)");
     expect(view).toContain("pr.toFixed(1)");
     expect(view).toContain("wr.toFixed(1)");

@@ -1654,7 +1654,7 @@
     "openedToday": "Opened today",
     "filterChamps": "Filter champions",
     "offered": "{count} offered",
-    "unseenOwn": "{count} more · no {source} data for {champion}",
+    "poolNote": "The list is {champion}'s augment pool: every augment {source} recorded on {champion}. An augment the game does not offer {champion} is not listed.",
     "unseenGlobal": "{count} more · no stats yet",
     "poolUnavailable": "Augment availability data is currently unavailable for this champion."
   },

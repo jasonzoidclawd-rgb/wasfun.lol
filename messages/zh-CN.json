@@ -1654,7 +1654,7 @@
     "openedToday": "今日已打开",
     "filterChamps": "筛选英雄",
     "offered": "{count} 个可选",
-    "unseenOwn": "另外 {count} 个 · {source} 没有 {champion} 的数据",
+    "poolNote": "此列表就是 {champion} 的海克斯强化池：{source} 在 {champion} 身上记录到的所有强化。游戏不会提供给 {champion} 的强化不会列出。",
     "unseenGlobal": "另外 {count} 个 · 暂无数据",
     "poolUnavailable": "目前无法获取此英雄的强化可用性数据。"
   },

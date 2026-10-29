@@ -1654,7 +1654,7 @@
     "openedToday": "Otwarty dziś",
     "filterChamps": "Filtruj bohaterów",
     "offered": "Oferowane: {count}",
-    "unseenOwn": "Jeszcze {count} · brak danych {source} dla {champion}",
+    "poolNote": "Lista to pula ulepszeń bohatera {champion}: każde ulepszenie, które {source} odnotował u {champion}. Ulepszeń, których gra nie oferuje bohaterowi {champion}, tu nie ma.",
     "unseenGlobal": "Jeszcze {count} · brak statystyk",
     "poolUnavailable": "Dane o dostępności ulepszeń dla tego bohatera są obecnie niedostępne."
   },

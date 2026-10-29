@@ -1654,7 +1654,7 @@
     "openedToday": "Abierto hoy",
     "filterChamps": "Filtrar campeones",
     "offered": "{count} ofrecidos",
-    "unseenOwn": "{count} más · sin datos de {source} para {champion}",
+    "poolNote": "La lista es el conjunto de aumentos de {champion}: todos los aumentos que {source} registró en {champion}. Un aumento que el juego no ofrece a {champion} no aparece.",
     "unseenGlobal": "{count} más · aún sin estadísticas",
     "poolUnavailable": "Los datos de disponibilidad de aumentos no están disponibles por ahora para este campeón."
   },

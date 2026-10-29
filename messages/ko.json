@@ -1654,7 +1654,7 @@
     "openedToday": "오늘 연 플랜",
     "filterChamps": "챔피언 필터",
     "offered": "{count}개 제공",
-    "unseenOwn": "그 외 {count}개 · {source}에 {champion} 데이터 없음",
+    "poolNote": "이 목록이 {champion}의 증강 풀입니다: {source}가 {champion}에서 기록한 모든 증강입니다. 게임이 {champion}에게 제시하지 않는 증강은 표시되지 않습니다.",
     "unseenGlobal": "그 외 {count}개 · 데이터 없음",
     "poolUnavailable": "이 챔피언의 증강 제공 데이터를 현재 불러올 수 없습니다."
   },
