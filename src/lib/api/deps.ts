@@ -56,6 +56,16 @@ export function createInviteDeps(): InviteApiDeps {
   };
 }
 
+/**
+ * Each release of the app carries these version-free files (release-overlay.yml),
+ * so the latest release is the download unless an env var pins another file.
+ */
+const LATEST_RELEASE = "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download";
+const LATEST_ARTIFACT: Record<OverlayPlatform, string> = {
+  windows: `${LATEST_RELEASE}/wasfun.lol_x64-setup.exe`,
+  mac: `${LATEST_RELEASE}/wasfun.lol_aarch64.zip`,
+};
+
 export function createOverlayDownloadDeps(): OverlayDownloadApiDeps {
   return {
     getUser: async () => {
@@ -66,8 +76,8 @@ export function createOverlayDownloadDeps(): OverlayDownloadApiDeps {
       return user ? { id: user.id } : null;
     },
     artifactUrl: (platform: OverlayPlatform) => {
-      if (platform === "windows") return process.env.MAYHEM_OVERLAY_WINDOWS_URL || null;
-      return process.env.MAYHEM_OVERLAY_MAC_URL || null;
+      const pinned = platform === "windows" ? process.env.MAYHEM_OVERLAY_WINDOWS_URL : process.env.MAYHEM_OVERLAY_MAC_URL;
+      return pinned || LATEST_ARTIFACT[platform];
     },
   };
 }

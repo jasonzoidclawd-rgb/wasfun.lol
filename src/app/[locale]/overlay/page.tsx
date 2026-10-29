@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { LinkDeviceForm } from "@/components/membership/AccountClient";
+import { OverlayDownloadButtons, visitorPlatform } from "@/components/overlay/OverlayDownloadButtons";
 import { Link } from "@/i18n/navigation";
 import { createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
@@ -32,6 +34,15 @@ async function readSignedIn(): Promise<boolean | null> {
       error,
     } = await supabase.auth.getUser();
     return user ? true : isAuthRetryableFetchError(error) ? null : false;
+  } catch {
+    return null;
+  }
+}
+
+/** The visitor's browser, to put their computer's download first; null outside a request. */
+async function readUserAgent(): Promise<string | null> {
+  try {
+    return (await headers()).get("user-agent");
   } catch {
     return null;
   }
@@ -103,20 +114,14 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                   {platforms.length === 0 ? (
                     <p className="text-[15.5px] text-[var(--color-text-secondary)]">{tm("downloadUnavailable")}</p>
                   ) : (
-                    <div className="flex flex-wrap gap-2.5">
-                      {platforms.includes("windows") && (
-                        // eslint-disable-next-line @next/next/no-html-link-for-pages -- API route returns a file redirect, not an app page.
-                        <a href="/api/downloads/overlay?platform=windows" className="bc-btn bc-btn-primary">
-                          {t("download")}
-                        </a>
-                      )}
-                      {platforms.includes("mac") && (
-                        // eslint-disable-next-line @next/next/no-html-link-for-pages -- API route returns a file redirect, not an app page.
-                        <a href="/api/downloads/overlay?platform=mac" className="bc-btn bc-btn-ghost">
-                          {tm("downloadMac")}
-                        </a>
-                      )}
-                    </div>
+                    <OverlayDownloadButtons
+                      platforms={platforms}
+                      preferred={visitorPlatform(await readUserAgent())}
+                      labels={{
+                        windows: { label: t("download"), note: t("downloadWindowsNote") },
+                        mac: { label: tm("downloadMac"), note: t("downloadMacNote") },
+                      }}
+                    />
                   )}
                 </div>
               )}
@@ -162,6 +167,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
               <li>• {t("setupBorderless")}</li>
               <li>• {t("setupFront")}</li>
               <li>• {t("setupSmartScreen")}</li>
+              {platforms.includes("mac") && <li>• {t("setupMac")}</li>}
             </ul>
           </section>
         </div>

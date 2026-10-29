@@ -85,15 +85,13 @@ describe("overlay page is the one path to the download", () => {
   const account = readFileSync(path.join(process.cwd(), "src/app/[locale]/account/page.tsx"), "utf8");
 
   test("a signed-out visitor is walked to sign-in, then the download buttons", () => {
-    expect(source).toMatch(/signedIn === false \?[\s\S]*<GoogleSignInButton next="\/overlay"[\s\S]*\/api\/downloads\/overlay\?platform=windows/);
-    expect(source).toContain("/api/downloads/overlay?platform=mac");
+    expect(source).toMatch(/signedIn === false \?[\s\S]*<GoogleSignInButton next="\/overlay"[\s\S]*<OverlayDownloadButtons/);
     expect(source).not.toContain("<RedeemForm");
   });
 
   test("offers a platform only when its installer is configured, and says so when none is", () => {
     expect(source).toContain("availableOverlayPlatforms(");
-    expect(source).toContain('platforms.includes("windows")');
-    expect(source).toContain('platforms.includes("mac")');
+    expect(source).toContain("platforms={platforms}");
     expect(source).toContain('tm("downloadUnavailable")');
   });
 
