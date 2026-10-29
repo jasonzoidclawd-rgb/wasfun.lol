@@ -93,13 +93,25 @@ def add_public_localized_augment_descriptions(augment: dict) -> None:
     if not isinstance(by_locale, dict):
         return
 
-    for locale_key, public_field in LOCALIZED_AUGMENT_DESCRIPTION_FIELDS.items():
-        localized = by_locale.get(locale_key)
+    def card_text(localized: object) -> str | None:
+        # Upgrade augments (Upgrade Mikael's Blessing) leave `desc` empty and
+        # carry their text in `tooltip` only.
         if not isinstance(localized, dict):
-            continue
-        description = sanitized_description(localized.get("desc"))
+            return None
+        return sanitized_description(localized.get("desc")) or sanitized_description(localized.get("tooltip"))
+
+    for locale_key, public_field in LOCALIZED_AUGMENT_DESCRIPTION_FIELDS.items():
+        description = card_text(by_locale.get(locale_key))
         if description:
             augment[public_field] = description
+
+    # English pages read the wiki text; 17 live augments (Orbital Laser, 26.21)
+    # had none and rendered an empty Effect section. Riot's English card text
+    # fills the gap until the wiki catches up.
+    if not augment.get("wikiDescription") and not augment.get("description"):
+        english = card_text(by_locale.get("en"))
+        if english:
+            augment["description"] = english
 
 
 def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
@@ -138,7 +150,24 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
             augment["flags"]["lifecycle_event"] = "added"
             augment["flags"]["lifecycle_provenance"] = "snapshot_diff"
 
+    # Rows named "???" (a scrape placeholder, and a CDragon registry entry Riot
+    # has not named yet) are nothing a reader can use: they rendered a "???"
+    # row on the Retired tab and two sitemap URLs.
+    augments["augments"] = [a for a in augments.get("augments", []) if not is_placeholder_augment(a)]
+    if isinstance(augments.get("counts"), dict):
+        counts = augments["counts"]
+        counts["augments"] = len(augments["augments"])
+        if isinstance(counts.get("availability"), dict):
+            for status in counts["availability"]:
+                counts["availability"][status] = sum(
+                    1 for a in augments["augments"] if (a.get("availability") or {}).get("status") == status
+                )
     return strip_keys(augments, forbidden)
+
+
+def is_placeholder_augment(augment: dict) -> bool:
+    name = str(augment.get("name") or "").strip()
+    return not name or set(name) <= {"?"}
 
 
 PUBLIC_COMBO_TIERS = {"S"}
@@ -311,7 +340,9 @@ def export_public_catalog(
         "definitionPlaceholder",
         "legacyCatalogRow",
     }
-    forbidden_augment_telemetry = forbidden_telemetry | {"wikiNotes"}
+    # winRateCoverage counts augments with a win rate: statistics metadata that
+    # must not outlive WASFUN_AUGMENT_STATS=off, and nothing public reads it.
+    forbidden_augment_telemetry = forbidden_telemetry | {"wikiNotes", "winRateCoverage"}
     public_augments = build_public_augments(internal_dir, forbidden_augment_telemetry)
     write_json(public_dir / "augments.json", public_augments)
     # The wiki text in each site language, only while its translation still

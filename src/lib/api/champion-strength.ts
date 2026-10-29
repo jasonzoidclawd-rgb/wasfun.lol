@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { checkRateLimit } from "./rate-limit";
+import { checkRateLimit, clientAddress } from "./rate-limit";
 
 /**
  * GET /api/overlay/champion-strength — every champion's tier, win rate and
@@ -73,11 +73,6 @@ export function computeChampionStrength(file: ChampionsFile): ChampionStrengthAn
 export interface ChampionStrengthDeps {
   file: () => ChampionsFile | null;
   now?: () => number;
-}
-
-function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "unknown";
 }
 
 export function handleChampionStrength(request: Request, deps: ChampionStrengthDeps): Response {

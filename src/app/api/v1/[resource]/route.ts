@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   PUBLIC_RESOURCES,
-  ATTRIBUTION,
+  withAttribution,
   CORS_HEADERS,
   CACHE_HEADERS,
   readPublicResource,
@@ -22,7 +22,7 @@ export async function GET(
   }
 
   return NextResponse.json(
-    { ...ATTRIBUTION, ...body },
+    withAttribution(body),
     { headers: { ...CORS_HEADERS, ...CACHE_HEADERS } },
   );
 }

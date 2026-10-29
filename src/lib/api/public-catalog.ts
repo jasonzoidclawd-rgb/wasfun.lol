@@ -26,6 +26,16 @@ export const ATTRIBUTION = {
     "League of Legends sources; not endorsed by or affiliated with Riot Games.",
 } as const;
 
+/**
+ * Attribution always names wasfun.lol. A data file's own `source` (meta.json's
+ * provider URL, patch-notes' "CommunityDragon snapshot diffs") used to
+ * overwrite it; it now travels as `dataSource`.
+ */
+export function withAttribution(body: Record<string, unknown>): Record<string, unknown> {
+  const { source, ...rest } = body;
+  return { ...rest, ...(source !== undefined ? { dataSource: source } : {}), ...ATTRIBUTION };
+}
+
 export const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",

@@ -1,4 +1,6 @@
+import { useLocale } from "next-intl";
 import { tierBadgeClass } from "@/components/dashboard/tier-style";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 /**
  * A change arrow: green ▲ up, red ▼ down, gray – flat, in points. Renders
@@ -6,6 +8,7 @@ import { tierBadgeClass } from "@/components/dashboard/tier-style";
  * "no change".
  */
 export function Delta({ value, className = "", title }: { value: number | null | undefined; className?: string; title?: string }) {
+  const locale = useLocale();
   if (value == null || !Number.isFinite(value)) return null;
   const r = Math.round(value * 10) / 10;
   const dir = Math.abs(r) < 0.1 ? "flat" : r > 0 ? "up" : "down";
@@ -17,7 +20,7 @@ export function Delta({ value, className = "", title }: { value: number | null |
       </span>
       {/* flat reads as a bare 0.0: the rendered-HTML lint forbids "±" in page text */}
       {dir !== "flat" && <span className="sr-only">{dir === "up" ? "+" : "−"}</span>}
-      {Math.abs(r).toFixed(1)}
+      {formatDecimal(Math.abs(r), 1, locale)}
     </span>
   );
 }

@@ -252,6 +252,15 @@ describe("checkout", () => {
     expect((vi.mocked(stripe.customers.create).mock.calls[0] as unknown[])[1]).toEqual({ idempotencyKey: "customer:u1" });
   });
 
+  it("gives two checkouts from the same account the same session key", async () => {
+    const { d, stripe } = deps();
+    await handleCheckout(post({ interval: "month" }), d);
+    await handleCheckout(post({ interval: "month" }), d);
+    const keys = vi.mocked(stripe.checkout.sessions.create).mock.calls.map((call) => (call as unknown[])[1] as { idempotencyKey: string });
+    expect(keys[0].idempotencyKey).toMatch(/^checkout:u1:month:/);
+    expect(keys[1]).toEqual(keys[0]);
+  });
+
   it("answers 502 instead of crashing when Stripe fails", async () => {
     const { d, stripe } = deps();
     vi.mocked(stripe.checkout.sessions.create).mockRejectedValueOnce(new Error("stripe down"));

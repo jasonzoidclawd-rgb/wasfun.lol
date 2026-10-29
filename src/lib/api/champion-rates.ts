@@ -10,7 +10,7 @@ import ja from "../../../messages/ja.json";
 import ko from "../../../messages/ko.json";
 import { computeOverlayBuilds, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
 import { championChanges, type ChampionChanges, type OverlayChanges } from "./overlay-changes";
-import { checkRateLimit } from "./rate-limit";
+import { checkRateLimit, clientAddress } from "./rate-limit";
 
 /**
  * GET /api/overlay/champion-rates?champion=<slug> — one champion's augment
@@ -279,11 +279,6 @@ export interface ChampionRatesDeps {
 }
 
 /** The caller's address as the platform's proxy reports it. */
-function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "unknown";
-}
-
 export function handleChampionRates(request: Request, deps: ChampionRatesDeps): Response {
   if (!deps.statsEnabled()) return augmentStatsDisabledResponse();
   const headers = { "Cache-Control": "private, max-age=600" };

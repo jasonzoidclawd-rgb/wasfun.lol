@@ -15,6 +15,7 @@ import { tierBadgeClass } from "@/components/dashboard/tier-style";
 import { isConfirmedLive } from "@/lib/augments/availability";
 import { searchMatches, type AliasFile } from "@/lib/aliases/entity-aliases";
 import { fetchAliases } from "@/lib/aliases/use-aliases";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 type Champ = LocalizedNameRecord & { slug: string; icon?: string; tier?: string; win_rate?: number | null; rank?: number };
 type Aug = LocalizedNameRecord & { slug: string; icon?: string; rarity?: string };
@@ -219,7 +220,7 @@ export function CmdKSearch() {
                     <EntityFrame src={c.icon} name={localizedName(c, locale)} grade={frameGrade(c.tier)} size={30} decorative />
                     <span className="bc-name flex-1 text-[17px]">{localizedName(c, locale)}</span>
                     {c.win_rate != null && (
-                      <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{c.win_rate.toFixed(1)}% WR</span>
+                      <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{formatDecimal(c.win_rate, 1, locale)}% WR</span>
                     )}
                     {c.tier && <span className={`tier-mini ${tierBadgeClass(c.tier)}`}>{c.tier}</span>}
                   </div>

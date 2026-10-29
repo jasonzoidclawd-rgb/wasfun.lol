@@ -1,8 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { PICK_MIN_GAMES, type PickStage } from "@/lib/augments/pick-stages";
 import { compactCount } from "@/lib/stats/compact-count";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type PickStageAugment = { slug: string; name: string; icon?: string | null; rarity: string };
 
@@ -27,6 +28,7 @@ export async function ChampionPickStages({
   augments: Map<string, PickStageAugment>;
   source: string;
 }) {
+  const locale = await getLocale();
   const t = await getTranslations("champion");
   const tb = await getTranslations("bc");
   const rarityLabel = (rarity: string) => (["prismatic", "gold", "silver"].includes(rarity) ? tb(`rarity.${rarity}`) : rarity);
@@ -67,11 +69,11 @@ export async function ChampionPickStages({
                           </span>
                           <span className="block text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
                             {t("pickStagesGames", { games: k(r.games) })}
-                            {r.pr != null && ` · ${t("pickStagesPr", { pr: r.pr.toFixed(1) })}`}
+                            {r.pr != null && ` · ${t("pickStagesPr", { pr: formatDecimal(r.pr, 1, locale) })}`}
                           </span>
                         </span>
                         <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">
-                          {r.wr.toFixed(1)}
+                          {formatDecimal(r.wr, 1, locale)}
                           <span className="text-xs text-[var(--color-text-muted)]">%</span>
                         </span>
                       </Link>

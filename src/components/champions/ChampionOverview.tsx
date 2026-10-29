@@ -1,9 +1,11 @@
+import { useLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { Delta, DeltaHead } from "@/components/ui/broadcast";
 import type { TierLetter } from "@/lib/stats/tier-letter";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const KIT_TAGS = new Set([
   "attack",
@@ -51,6 +53,7 @@ function StatCell({
   day: number | null;
   secondary?: boolean;
 }) {
+  const locale = useLocale();
   return (
     <span className="grid grid-cols-[minmax(0,1fr)_38px] items-baseline gap-x-2 md:grid-cols-[minmax(0,1fr)_46px]">
       <span
@@ -60,7 +63,7 @@ function StatCell({
       >
         {value != null ? (
           <>
-            {value.toFixed(1)}
+            {formatDecimal(value, 1, locale)}
             <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
           </>
         ) : (

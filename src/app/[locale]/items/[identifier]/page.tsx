@@ -28,6 +28,7 @@ import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file
 import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedUrl } from "@/lib/site";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -456,7 +457,7 @@ export default async function ItemDetailPage({
                               <Delta value={r.vs} className="text-[12px]" title={t("usageVs")} />
                             </span>
                             <span className="font-display text-[12px] font-semibold leading-none text-[var(--color-text-muted)]">
-                              {tb("pr")} {r.pr.toFixed(1)}%
+                              {tb("pr")} {formatDecimal(r.pr, 1, locale)}%
                             </span>
                           </span>
                         </Link>

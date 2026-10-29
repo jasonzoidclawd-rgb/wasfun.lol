@@ -2,16 +2,22 @@ import { Link } from "@/i18n/navigation";
 import { EntityFrame } from "@/components/entities/EntityFrame";
 import { NO_BOOTS, type BuildItemInfo } from "@/lib/champions/champion-builds";
 import { compactCount } from "@/lib/stats/compact-count";
+import { useLocale } from "next-intl";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 /** Pieces shared by the item build sections (Plan tab, Pick screen). */
 
 export const k = compactCount;
-export const pct = (v: number) => (
-  <>
-    {v.toFixed(1)}
-    <span className="text-[0.6em] text-[var(--color-text-muted)]">%</span>
-  </>
-);
+function Pct({ v }: { v: number }) {
+  const locale = useLocale();
+  return (
+    <>
+      {formatDecimal(v, 1, locale)}
+      <span className="text-[0.6em] text-[var(--color-text-muted)]">%</span>
+    </>
+  );
+}
+export const pct = (v: number) => <Pct v={v} />;
 export const SUB = "font-display text-[11px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]";
 
 /** An item's display name; "No boots" for the provider's id "0"; the bare id when the catalog lacks it. */

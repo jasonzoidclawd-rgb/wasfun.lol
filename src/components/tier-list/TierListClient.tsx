@@ -7,6 +7,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { localizedName } from "@/lib/i18n/localized-name";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -179,7 +180,7 @@ function ChampionCard({ champion }: { champion: ChampionData }) {
         </div>
 
         <span className="text-xs font-bold" style={{ color: wrColor }}>
-          {wr.toFixed(1)}%
+          {formatDecimal(wr, 1, locale)}%
         </span>
 
         <span className="text-[10px] text-[var(--color-text-secondary)] text-center leading-tight w-full truncate group-hover:text-[var(--color-text-primary)] transition-colors">

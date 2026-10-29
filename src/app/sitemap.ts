@@ -97,13 +97,19 @@ async function patchNotesLastModified(): Promise<Date | null> {
   }
 }
 
-async function patchNoteRoutes(): Promise<string[]> {
+/** Each patch page with its own publish date: an older patch never claims the newest one's. */
+async function patchNoteRoutes(): Promise<Map<string, Date | null>> {
   try {
     const file = path.join(process.cwd(), "public", "data", "patch-notes.json");
     const data = JSON.parse(await readFile(file, "utf-8")) as PatchNotesData;
-    return (data.patches ?? []).map((patch) => patchDetailRoute(patch.version));
+    return new Map(
+      (data.patches ?? []).map((patch) => {
+        const date = new Date(patch.publishedAt || patch.released || "");
+        return [patchDetailRoute(patch.version), Number.isNaN(date.getTime()) ? null : date] as const;
+      }),
+    );
   } catch {
-    return [];
+    return new Map();
   }
 }
 
@@ -133,7 +139,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...slugs.map((slug) => `/champions/${slug}/plan`),
     ...augmentIds.map((slug) => `/augments/${slug}`),
     ...itemIds.map((identifier) => `/items/${identifier}`),
-    ...patchRoutes,
+    ...patchRoutes.keys(),
   ];
 
   // a guide exists only in the languages it is written in, dated by its own text
@@ -147,9 +153,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = paths.flatMap((p) =>
     routing.locales.map((locale) => {
       const lastModified =
-        p === "/patch-notes" || p.startsWith("/patch-notes/")
+        patchRoutes.get(p) ??
+        (p === "/patch-notes" || p.startsWith("/patch-notes/")
           ? patchNoteLastModified ?? publicDataLastModified ?? undefined
-          : publicDataLastModified ?? undefined;
+          : publicDataLastModified ?? undefined);
 
       return {
         url: localizedUrl(p, locale),

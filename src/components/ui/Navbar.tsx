@@ -16,9 +16,10 @@ export function Navbar() {
   // Same answer the plan counter already asked for: no extra request.
   const serverSignedIn = useSignedIn();
   // The session cookie answers at once and survives a slow server lookup; the
-  // server's answer still decides membership. No auth cookie at all is signed out at once.
+  // server's answer still decides membership. No auth cookie at all is signed out at once,
+  // and a definite "signed out" from the server beats a stale cookie (a revoked session).
   const hint = useSessionHint();
-  const signedIn = hint?.signedIn || serverSignedIn === true ? true : hint ? false : null;
+  const signedIn = serverSignedIn === false ? false : hint?.signedIn || serverSignedIn === true ? true : hint ? false : null;
   const onAccount = isNavActive(pathname, ["/account"]);
 
   return (

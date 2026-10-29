@@ -13,6 +13,7 @@ import { LetterChip } from "@/components/grades/LetterChip";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
 import { byRate } from "@/lib/augments/list-order";
 import type { TierLetter } from "@/lib/stats/tier-letter";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type AugmentListRow = {
   slug: string;
@@ -49,6 +50,7 @@ const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_sh
 
 /** A rate and its change since the previous update in fixed columns. */
 export function StatCell({ value, day, big = true, title }: { value: number | null; day: number | null; big?: boolean; title?: string | null }) {
+  const locale = useLocale();
   return (
     <span className="grid grid-cols-[minmax(0,1fr)_38px] items-baseline gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
       <span
@@ -56,7 +58,7 @@ export function StatCell({ value, day, big = true, title }: { value: number | nu
       >
         {value != null ? (
           <>
-            {value.toFixed(1)}
+            {formatDecimal(value, 1, locale)}
             <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
           </>
         ) : (

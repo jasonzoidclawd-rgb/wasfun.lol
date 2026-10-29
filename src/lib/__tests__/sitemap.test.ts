@@ -58,9 +58,20 @@ describe("sitemap freshness", () => {
       resolvePatchNotesLastModified(patchNotesData)?.toISOString();
     const now = Date.now();
 
+    // the index carries the newest date; each patch page its own publish date
+    const ownDate = (patch: (typeof patchNotesData.patches)[number]) => {
+      const date = new Date(patch.publishedAt || patch.released || "");
+      return Number.isNaN(date.getTime()) ? expectedLastModified : date.toISOString();
+    };
+    const expectedDates = [
+      ...routeUrls("/patch-notes").map(() => expectedLastModified),
+      ...patchNotesData.patches.flatMap((patch) => routeUrls(patchDetailRoute(patch.version)).map(() => ownDate(patch))),
+    ];
     expect(
-      patchEntries.map((entry) => lastModifiedIso(entry.lastModified)),
-    ).toEqual(Array(expectedPatchUrls.length).fill(expectedLastModified));
+      expectedPatchUrls.map((url) => lastModifiedIso(patchEntries.find((entry) => entry.url === url)?.lastModified)),
+    ).toEqual(expectedDates);
+    const versions = new Set(patchNotesData.patches.map(ownDate));
+    if (patchNotesData.patches.length > 1) expect(versions.size).toBeGreaterThan(1);
 
     for (const entry of patchEntries) {
       const modifiedAt = entry.lastModified?.valueOf();

@@ -52,3 +52,13 @@ export function resetRateLimits(): void {
   buckets.clear();
   lastSweepAt = 0;
 }
+
+/**
+ * The caller's address for a rate-limit key. Vercel sets x-vercel-forwarded-for
+ * and x-real-ip itself; the first x-forwarded-for entry is whatever the client
+ * sent when a proxy passes the header through, so it is the last resort.
+ */
+export function clientAddress(request: Request): string {
+  const header = (name: string) => request.headers.get(name)?.split(",")[0]?.trim();
+  return header("x-vercel-forwarded-for") || header("x-real-ip") || header("x-forwarded-for") || "unknown";
+}

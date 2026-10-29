@@ -1,24 +1,25 @@
 import { getTranslations } from "next-intl/server";
 import { TierMini } from "@/components/ui/broadcast";
 import type { ChampionPerformance as Performance, ProfileStat } from "@/lib/champions/champion-stats-detail";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
-const pct = (v: number) => `${v.toFixed(1)}%`;
+const pct = (v: number, locale: string) => `${formatDecimal(v, 1, locale)}%`;
 
 function formatStat(stat: Pick<ProfileStat, "unit">, v: number, locale: string): string {
   switch (stat.unit) {
     case "percent":
-      return pct(v);
+      return pct(v, locale);
     case "seconds": {
       const s = Math.round(v);
       return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     }
     case "seconds per game":
-      return `${v.toFixed(1)}s`;
+      return `${formatDecimal(v, 1, locale)}s`;
     case "ratio":
     case "damage per gold":
-      return v.toFixed(2);
+      return formatDecimal(v, 2, locale);
     default:
-      return v >= 100 ? Math.round(v).toLocaleString(locale) : v.toFixed(v >= 10 ? 1 : 2);
+      return v >= 100 ? Math.round(v).toLocaleString(locale) : formatDecimal(v, v >= 10 ? 1 : 2, locale);
   }
 }
 
@@ -44,13 +45,13 @@ export async function ChampionPerformance({
   const headline: { label: string; value: string; sub?: string; tier?: string | null }[] = [];
   if (games !== null) headline.push({ label: t("perfGames"), value: games.toLocaleString(locale) });
   if (rank !== null) headline.push({ label: t("perfRank"), value: t("perfRankOf", { rank, count }) });
-  if (sides?.blue != null) headline.push({ label: t("perfBlue"), value: pct(sides.blue) });
-  if (sides?.red != null) headline.push({ label: t("perfRed"), value: pct(sides.red) });
+  if (sides?.blue != null) headline.push({ label: t("perfBlue"), value: pct(sides.blue, locale) });
+  if (sides?.red != null) headline.push({ label: t("perfRed"), value: pct(sides.red, locale) });
   if (high) {
     headline.push({
       label: t("perfHigh"),
-      value: pct(high.wr),
-      sub: t("perfHighSub", { pr: high.pr != null ? pct(high.pr) : "–", games: high.games.toLocaleString(locale) }),
+      value: pct(high.wr, locale),
+      sub: t("perfHighSub", { pr: high.pr != null ? pct(high.pr, locale) : "–", games: high.games.toLocaleString(locale) }),
       tier: high.tier,
     });
   }
@@ -87,7 +88,7 @@ export async function ChampionPerformance({
             const span = max - min || 1;
             const pos = (v: number) => ((v - min) / span) * 100;
             const deltaPct = stat.average ? ((stat.value - stat.average) / stat.average) * 100 : 0;
-            const delta = `${deltaPct >= 0 ? "+" : "−"}${Math.abs(deltaPct).toFixed(0)}%`;
+            const delta = `${deltaPct >= 0 ? "+" : "−"}${formatDecimal(Math.abs(deltaPct), 0, locale)}%`;
             return (
               <li
                 key={stat.key}

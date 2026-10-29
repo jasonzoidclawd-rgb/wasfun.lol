@@ -53,6 +53,7 @@ import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 import { nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -421,7 +422,7 @@ export default async function AugmentDetailPage({
                   <div className="px-4 pb-3.5 pt-3 sm:px-5">
                     <div className="flex items-baseline gap-2">
                       <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">
-                        {stat.wr != null ? stat.wr.toFixed(1) : "—"}
+                        {stat.wr != null ? formatDecimal(stat.wr, 1, locale) : "—"}
                         {stat.wr != null && <span className="text-[22px] text-[var(--color-text-muted)]">%</span>}
                       </span>
                       <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
@@ -436,7 +437,7 @@ export default async function AugmentDetailPage({
                     {stat.pr != null && (
                       <div className="mt-3 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
                         <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
-                        <span className="text-[var(--color-text-secondary)] tabular">{stat.pr.toFixed(1)}%</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{formatDecimal(stat.pr, 1, locale)}%</span>
                         <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
                       </div>
                     )}
@@ -541,7 +542,7 @@ export default async function AugmentDetailPage({
                 <>
                   {stat.wr != null && stat.pr != null && (
                     <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
-                      {tt("rowLine", { win: stat.wr.toFixed(1), pick: stat.pr.toFixed(1) })}
+                      {tt("rowLine", { win: formatDecimal(stat.wr, 1, locale), pick: formatDecimal(stat.pr, 1, locale) })}
                     </p>
                   )}
                   <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>

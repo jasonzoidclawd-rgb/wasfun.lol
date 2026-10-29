@@ -93,6 +93,10 @@ export async function handleCheckout(request: Request, deps: BillingDeps): Promi
     // One free trial per account: anyone who has ever subscribed pays from day one.
     const trial = !(await store.hasSubscriptionHistory(user.id));
 
+    // Two tabs (each with its own busy flag) starting checkout within the same
+    // ten minutes get the same session, so one account can't pay for two
+    // subscriptions before the first webhook lands.
+    const slot = Math.floor(Date.now() / 600_000);
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       customer,
@@ -102,7 +106,7 @@ export async function handleCheckout(request: Request, deps: BillingDeps): Promi
       locale: stripeLocale(locale),
       success_url: `${deps.url("/account", locale)}?checkout=success`,
       cancel_url: `${deps.url("/account", locale)}?checkout=cancel`,
-    });
+    }, { idempotencyKey: `checkout:${user.id}:${interval}:${trial ? "trial" : "paid"}:${locale}:${slot}` });
     if (!session.url) return json({ error: "no-session-url" }, 502);
     return json({ url: session.url, trial });
   } catch (e) {
