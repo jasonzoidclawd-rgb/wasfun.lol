@@ -251,6 +251,27 @@ export interface PatchMayhemNotes {
   };
 }
 
+/**
+ * Riot's "Mid-Patch Updates": changes Riot edits into a live patch's article
+ * after release, some of them server-side and never in the game files. Riot's
+ * own names and "old ⇒ new" lines, labelled as Riot's (owner decision
+ * 2026-10-29); `lines` is keyed by patch-notes locale and always has "en".
+ * `digest` changes with the English section.
+ */
+export interface PatchMidPatchUpdates {
+  source: "riot-notes";
+  /** The section's id in Riot's article, for a link straight to it. */
+  anchor: string;
+  digest: string;
+  entries: {
+    /** The English date in Riot's id ("october-22,-2026"), the same in every language. */
+    id: string;
+    /** ISO date of the entry. */
+    date: string;
+    changes: { name: string; lines: Record<string, string[]> }[];
+  }[];
+}
+
 export interface PatchNote {
   version: string;          // "26.8"
   title: string;            // raw card title from source
@@ -261,6 +282,8 @@ export interface PatchNote {
   intro?: string;
   /** Present when Riot's article has an ARAM: Mayhem section listing augments or Headliners. */
   modeNotes?: { mayhem?: PatchMayhemNotes };
+  /** Present when Riot's article has a Mid-Patch Updates section. */
+  midPatchUpdates?: PatchMidPatchUpdates;
   structuredDiff?: PatchStructuredDiffState;
   /** Present only when `structuredDiff` is "available". */
   summary?: {

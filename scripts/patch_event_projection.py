@@ -601,6 +601,9 @@ def _metadata_patch(metadata: dict[str, Any]) -> dict[str, Any]:
     # What Riot's own article says about the mode, by name (never counted as changes).
     if isinstance(metadata.get("modeNotes"), dict) and metadata["modeNotes"]:
         card["modeNotes"] = copy.deepcopy(metadata["modeNotes"])
+    # Riot's own after-release changes, labelled as Riot's: some never reach the game files.
+    if isinstance(metadata.get("midPatchUpdates"), dict) and metadata["midPatchUpdates"].get("entries"):
+        card["midPatchUpdates"] = copy.deepcopy(metadata["midPatchUpdates"])
     return card
 
 

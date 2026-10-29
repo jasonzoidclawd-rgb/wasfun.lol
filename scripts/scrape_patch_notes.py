@@ -6,17 +6,26 @@ champion, item, augment, addition/removal, and hotfix records.  Riot's article
 remains useful for its title, publication date, canonical URL, attribution, and
 optional top-level introduction.
 
-One addition, kept apart from those records: the ARAM: Mayhem section lists, by
+Two additions, kept apart from those records. First, the ARAM: Mayhem section lists, by
 name, the Headliners, the new augments (with rarity) and the removed augments.
 Those names and counts are stored as `modeNotes.mayhem`, labelled as Riot's own
 statement. They are facts, not entity-change records; the game files stay the
 authority for what changed. The only Riot sentences kept are the first two of
 that section (owner decision 2026-10-22), per language, to be quoted with a link.
+
+Second, Riot's "Mid-Patch Updates" section: the changes Riot makes after a patch
+is live and edits into the same article (no new article, no new date). Some of
+them are server-side and never reach the game files, so CommunityDragon cannot
+see them. Each dated entry keeps its names and Riot's "old ⇒ new" lines, per
+language where the numbers match English, labelled as Riot's statement (owner
+decision 2026-10-29); the designer notes are not kept. `digest` lets the hourly
+watcher see an edit to the section.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html as html_module
 import json
 import re
@@ -91,6 +100,7 @@ class _Node:
     def __init__(self, tag: str, attrs: dict[str, str | None]):
         self.tag = tag
         self.classes = set((attrs.get("class") or "").split())
+        self.id = attrs.get("id") or ""
         self.children: list[_Node | str] = []
 
     def text(self) -> str:
@@ -358,12 +368,129 @@ def extract_mayhem_notes(html: str) -> dict[str, object] | None:
     return notes
 
 
+_MIDPATCH_HEADING_RE = re.compile(r'<h2\b[^>]*\bid="patch-midpatch-updates"', re.IGNORECASE)
+# The dated entry's id spells the English date in every language: "patch-october-22,-2026-updates".
+_MIDPATCH_ENTRY_ID_RE = re.compile(r"^patch-([a-z]+)-(\d{1,2}),?-(\d{4})-updates$")
+_MONTHS = {
+    name: number
+    for number, name in enumerate(
+        ("january", "february", "march", "april", "may", "june", "july",
+         "august", "september", "october", "november", "december"),
+        start=1,
+    )
+}
+MIDPATCH_ANCHOR = "patch-midpatch-updates"
+
+
+def _midpatch_entry_date(entry_id: str) -> str | None:
+    match = _MIDPATCH_ENTRY_ID_RE.match(entry_id)
+    month = _MONTHS.get(match.group(1)) if match else None
+    if not match or not month:
+        return None
+    return f"{match.group(3)}-{month:02d}-{int(match.group(2)):02d}"
+
+
+def extract_midpatch_entries(html: str) -> list[dict[str, object]]:
+    """Riot's Mid-Patch Updates, oldest first as Riot lists them: [{id, date, changes: [{name, lines}]}].
+
+    One entry per dated h3; one change per h4 title with the list items that follow it.
+    The blockquote under a title is the designers' reasoning, which is not kept.
+    """
+    start = _MIDPATCH_HEADING_RE.search(html)
+    if not start:
+        return []
+    after = _NEXT_H2_RE.search(html, start.end())
+    builder = _TreeBuilder()
+    builder.feed(html[start.start() : after.start() if after else len(html)])
+    builder.close()
+    entries: list[dict[str, object]] = []
+
+    def walk(node: _Node) -> None:
+        for child in node.elements():
+            if child.tag == "h3":
+                date = _midpatch_entry_date(child.id)
+                if date:
+                    entries.append({"id": child.id.removeprefix("patch-").removesuffix("-updates"), "date": date, "changes": []})
+            elif child.tag == "h4" and entries and child.text():
+                entries[-1]["changes"].append({"name": child.text(), "lines": []})
+            elif child.tag == "ul" and entries and entries[-1]["changes"]:
+                lines = entries[-1]["changes"][-1]["lines"]
+                lines.extend(item.text() for item in child.elements("li") if item.text())
+            elif child.tag != "blockquote":
+                walk(child)
+
+    walk(builder.root)
+    for entry in entries:
+        entry["changes"] = [change for change in entry["changes"] if change["lines"]]
+    return [entry for entry in entries if entry["changes"]]
+
+
+_NUMBER_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _numbers(text: str) -> list[str]:
+    """The numbers of a line in order, decimal commas read as points ("1,1" and "1.1" agree)."""
+    return [token.replace(",", ".") for token in _NUMBER_TOKEN_RE.findall(text)]
+
+
+def midpatch_digest(entries: list[dict[str, object]]) -> str:
+    """A short hash of the English entries: it changes when Riot adds or edits one."""
+    canonical = json.dumps(
+        [[entry["id"], [[change["name"], change["lines"]] for change in entry["changes"]]] for entry in entries],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
+def extract_midpatch_updates(html: str) -> dict[str, object] | None:
+    """The English section as stored: lines keyed by patch locale, so other languages can join."""
+    entries = extract_midpatch_entries(html)
+    if not entries:
+        return None
+    return {
+        "source": "riot-notes",
+        "anchor": MIDPATCH_ANCHOR,
+        "digest": midpatch_digest(entries),
+        "entries": [
+            {
+                "id": entry["id"],
+                "date": entry["date"],
+                "changes": [{"name": change["name"], "lines": {"en": change["lines"]}} for change in entry["changes"]],
+            }
+            for entry in entries
+        ],
+    }
+
+
+def attach_midpatch_locale(updates: dict[str, object], locale: str, html: str) -> None:
+    """Add one language's lines where they say the same thing as English.
+
+    An entry pairs by its id (the English date in every language) and a change by its
+    place in the entry; a change takes the language only when it has as many lines and
+    every line carries the English line's numbers. Anything else stays English.
+    """
+    by_id = {entry["id"]: entry for entry in extract_midpatch_entries(html)}
+    for entry in updates.get("entries") or []:
+        local = by_id.get(entry["id"])
+        if not local or len(local["changes"]) != len(entry["changes"]):
+            continue
+        for change, local_change in zip(entry["changes"], local["changes"]):
+            english = change["lines"]["en"]
+            lines = local_change["lines"]
+            if len(lines) == len(english) and all(
+                _numbers(line) == _numbers(source) for line, source in zip(lines, english)
+            ):
+                change["lines"][locale] = lines
+
+
 def extract_article_metadata(html: str, en_path: str) -> dict[str, object]:
     title = _TITLE_RE.search(html)
     published = _TIME_RE.search(html) or _META_DATE_RE.search(html)
     authors = _AUTHORS_RE.search(html)
     intro = _INTRO_RE.search(html)
     mayhem = extract_mayhem_notes(html)
+    midpatch = extract_midpatch_updates(html)
     return {
         "version": patch_version(en_path),
         "articleTitle": strip_tags(title.group(1)) if title else "",
@@ -376,6 +503,7 @@ def extract_article_metadata(html: str, en_path: str) -> dict[str, object]:
         ],
         "intro": strip_tags(intro.group(1)) if intro else "",
         **({"modeNotes": {"mayhem": mayhem}} if mayhem else {}),
+        **({"midPatchUpdates": midpatch} if midpatch else {}),
     }
 
 
@@ -395,25 +523,32 @@ def discover_patch_paths(n: int = SCRAPE_N_PATCHES) -> list[str]:
 
 
 def _attach_localized_leads(metadata: dict[str, object], en_path: str, fetcher: Callable[[str], str]) -> None:
-    """Add the same passage from Riot's article in each other site language that has one.
+    """Add the same passage, and the same mid-patch lines, from Riot's article in each other site language.
 
-    Only for a patch whose English article has a lead; a language whose article is missing, slow or has
-    no such section is skipped, never an error.
+    Only for a patch whose English article has a lead or mid-patch updates; a language whose
+    article is missing, slow or has no such section is skipped, never an error.
     """
     mode_notes = metadata.get("modeNotes")
     mayhem = mode_notes.get("mayhem") if isinstance(mode_notes, dict) else None
     leads = mayhem.get("lead") if isinstance(mayhem, dict) else None
-    if not isinstance(leads, dict) or "/en-us/" not in en_path:
+    midpatch = metadata.get("midPatchUpdates")
+    if not isinstance(leads, dict):
+        leads = None
+    if not isinstance(midpatch, dict):
+        midpatch = None
+    if (leads is None and midpatch is None) or "/en-us/" not in en_path:
         return
     for locale in PATCH_LOCALES:
         if locale == "en":
             continue
         try:
-            lead = extract_mayhem_lead(fetcher(en_path.replace("/en-us/", f"/{locale}/", 1)))
+            html = fetcher(en_path.replace("/en-us/", f"/{locale}/", 1))
         except Exception:  # noqa: BLE001 - an article that cannot be read just has no quote
             continue
-        if lead:
+        if leads is not None and (lead := extract_mayhem_lead(html)):
             leads[locale] = lead
+        if midpatch is not None:
+            attach_midpatch_locale(midpatch, locale, html)
 
 
 def build_metadata_document(
@@ -453,6 +588,10 @@ def main() -> None:
         leads = ((patch.get("modeNotes") or {}).get("mayhem") or {}).get("lead")
         if leads:
             print(f"  Mayhem lead {patch['version']}: {', '.join(sorted(leads))}")
+        midpatch = patch.get("midPatchUpdates") or {}
+        for entry in midpatch.get("entries") or []:
+            languages = sorted({locale for change in entry["changes"] for locale in change["lines"]})
+            print(f"  Mid-patch {patch['version']} {entry['date']}: {len(entry['changes'])} changes ({', '.join(languages)})")
 
 
 if __name__ == "__main__":
