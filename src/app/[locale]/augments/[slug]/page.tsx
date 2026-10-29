@@ -10,6 +10,9 @@ import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedName, nativeDescription, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { translatedWikiText } from "@/lib/augments/wiki-text";
+import { linkedHrefs, markWikiEntities, wikiMatcher } from "@/lib/augments/wiki-entities";
+import { entityLinks } from "@/lib/augments/wiki-entity-links";
+import { WikiText } from "@/components/augments/WikiText";
 import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
@@ -253,6 +256,14 @@ export default async function AugmentDetailPage({
   // The wiki's full text translated into this language, when a current
   // translation exists; otherwise Riot's in-game card text.
   const wikiTranslation = translatedWikiText(augment.slug, locale);
+  // wiki-style entities: a translation links only what the English wiki text of this augment links
+  const enWiki = augment.wikiDescription ? markWikiEntities(augment.wikiDescription, wikiMatcher("en", await entityLinks("en"))) : null;
+  const wikiParts =
+    locale === "en"
+      ? enWiki
+      : wikiTranslation
+        ? markWikiEntities(wikiTranslation, wikiMatcher(locale, await entityLinks(locale)), enWiki ? linkedHrefs(enWiki) : new Set<string>())
+        : null;
   const description = wikiTranslation || nativeDescription(augment, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
@@ -373,11 +384,17 @@ export default async function AugmentDetailPage({
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
-              {wikiTranslation ? (
+              {wikiTranslation && wikiParts ? (
                 <>
-                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">{wikiTranslation}</p>
+                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
+                    <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
+                  </p>
                   <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
                 </>
+              ) : locale === "en" && wikiParts && description === augment.wikiDescription ? (
+                <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
+                  <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
+                </p>
               ) : description ? (
                 <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
                   <GameText text={description} />
@@ -393,7 +410,7 @@ export default async function AugmentDetailPage({
                     {hasUnfilledValues(description, gameTextKeywords) ? t("detailWikiNumbers") : t("detailWikiFull")}
                   </summary>
                   <p data-game-text lang="en" className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
-                    {augment.wikiDescription}
+                    {enWiki ? <WikiText parts={enWiki} selfHref={`/augments/${augment.slug}`} /> : augment.wikiDescription}
                   </p>
                 </details>
               )}
