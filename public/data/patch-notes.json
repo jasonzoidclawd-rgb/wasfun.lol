@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
-  "scraped_at": "2026-10-29T08:32:01.902544Z",
+  "scraped_at": "2026-10-29T16:48:30.466388Z",
   "patches": [
     {
       "version": "26.21",
@@ -1208,6 +1208,52 @@
             "pl-pl": "Witajcie w najnowszej odsłonie ARAM-u: Chaos — „Drodze do Sławy”. Gwiazdy z pewnością zeszły na ziemię, by się bawić, bo każda gra Chaosu będzie teraz zawierać występ gwiazdy wieczoru, który w unikalny sposób zmieni zasady każdej gry."
           }
         }
+      },
+      "midPatchUpdates": {
+        "source": "riot-notes",
+        "anchor": "patch-midpatch-updates",
+        "digest": "00d66fd823176a81",
+        "entries": [
+          {
+            "id": "october-22,-2026",
+            "date": "2026-10-22",
+            "changes": [
+              {
+                "name": "Varus",
+                "lines": {
+                  "en": [
+                    "Passive Bonus AD and AP on Kill/Takedown: (1.1 per 10% AS) as bonus AD and AP ⇒ 1.4 per 10% AS",
+                    "Q Minimum Damage: 50 - 230 ⇒ 50 - 250"
+                  ],
+                  "es-mx": [
+                    "DA y PH adicionales de la pasiva por asesinato/derribo: (1.1 por 10% de VA) como DA y PH adicionales ⇒ 1.4 por 10% de VA",
+                    "Daño mínimo de la Q: De 50 a 230 ⇒ De 50 a 250"
+                  ],
+                  "pt-br": [
+                    "DdA e PdH adicionais passivos em caso de abate/eliminação: (1,1 a cada 10% de VdA) como DdA e PdH adicionais ⇒ 1,4 a cada 10% de VdA",
+                    "Q – dano mínimo: 50 a 230 ⇒ 50 a 250"
+                  ],
+                  "de-de": [
+                    "Zusätzlicher Angriffsschaden und Fähigkeitsstärke des Passivs bei Kills/Unterstützungen: (1,1 pro 10 % Angriffstempo) als zusätzlicher Angriffsschaden und Fähigkeitsstärke ⇒ 1,4 pro 10 % Angriffstempo",
+                    "Mindestschaden von Q: 50–230 ⇒ 50–250"
+                  ],
+                  "fr-fr": [
+                    "Bonus passif de dégâts d'attaque et de puissance en cas d'élimination ou de participation à une élimination : (1,1 tous les 10% de vitesse d'attaque) en dégâts d'attaque et puissance bonus ⇒ 1,4 tous les 10% de vitesse d'attaque",
+                    "Dégâts minimum : 50 - 230 ⇒ 50 - 250"
+                  ],
+                  "ru-ru": [
+                    "Дополнительные сила атаки и сила умений от пассивного умения при убийстве / участии в убийстве: 1,1 за каждые 10% скорости атаки ⇒ 1,4 за каждые 10% скорости атаки",
+                    "Минимальный урон [Q]: 50–230 ⇒ 50–250"
+                  ],
+                  "pl-pl": [
+                    "Bierne dodatkowe obrażenia od ataku i mocy umiejętności przy zabójstwie / udziale w zabójstwie: (1,1 pkt. na 10% prędkości ataku) jako dodatkowe obrażenia od ataku i moc umiejętności ⇒ 1,4 pkt. na 10% prędkości ataku",
+                    "Minimalne obrażenia Q: 50-230 pkt. ⇒ 50-250 pkt."
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "summary": {
         "totalChanges": 13,
