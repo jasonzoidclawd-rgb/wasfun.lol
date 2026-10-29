@@ -5,7 +5,8 @@ import { patchStartOf } from "@/lib/data/patch-start";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PlanLine } from "@/components/plans/PlanLine";
-import { memberExtrasEnabled, plansEnabled } from "@/lib/plans/flags";
+import { memberExtrasEnabled, overlayDownloadEnabled, plansEnabled } from "@/lib/plans/flags";
+import { OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { FollowingCard } from "@/components/member/FollowingCard";
 import { loadChampionHistory, loadChampionLetters } from "@/lib/score/pack";
 import { followedChampions } from "@/lib/member/following";
@@ -98,6 +99,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tb = await getTranslations("bc");
   const tf = await getTranslations("tierList.filters");
   const tt = await getTranslations("tierList.tiers");
+  const to = await getTranslations("overlay");
 
   const [championsFile, augmentsFile, clocks] = await Promise.all([
     readChampionsFile<{ patch?: string; champions: ChampionRecord[] }>(),
@@ -184,6 +186,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </section>
+
+      {overlayDownloadEnabled() && (
+        <section aria-labelledby="home-overlay" className="pt-10">
+          <Link
+            href="/overlay"
+            data-track="overlay_promo_click"
+            data-track-from="home"
+            className="bc-card bc-card-hover grid overflow-hidden md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed rendered picture, see lib/overlay/shots */}
+            <img
+              src={overlayShot(locale, "badges")}
+              alt={to("shotAlt")}
+              width={OVERLAY_SHOT_SIZE.width}
+              height={OVERLAY_SHOT_SIZE.height}
+              loading="lazy"
+              className="aspect-[1160/400] h-full w-full object-cover object-top"
+            />
+            <div className="flex flex-col justify-center gap-2.5 p-[clamp(18px,3vw,28px)]">
+              <div className="bc-kicker">{t("overlayKicker")}</div>
+              <h2 id="home-overlay" className="bc-h2">{t("overlayTitle")}</h2>
+              <p className="text-[15px] leading-normal text-[var(--color-text-secondary)]">{t("overlayBody")}</p>
+              <p className="text-[12px] leading-normal text-[var(--color-text-muted)]">{to("shotCaption")}</p>
+              <span className="bc-link text-[13px]">{t("overlayCta")}</span>
+            </div>
+          </Link>
+        </section>
+      )}
 
       {podium.length > 0 && (
         <section className="pt-14">
