@@ -91,6 +91,13 @@ class TrafficReportTests(unittest.TestCase):
         self.assertTrue(all(h["Authorization"] == "Bearer clarity-token" for _, h in fetch.calls))
         self.assertEqual(result["breakdowns"]["URL"]["rows"][0]["key"], "https://www.wasfun.lol/")
 
+    def test_row_label_matches_the_apis_own_column_names(self):
+        self.assertEqual(tr.row_label({"Country": "Taiwan", "totalSessionCount": "3"}, "Country/Region"), "Taiwan")
+        self.assertEqual(tr.row_label({"Url": "https://www.wasfun.lol/", "totalSessionCount": "3"}, "URL"), "https://www.wasfun.lol/")
+        # An unexpected single label column is still taken; ambiguity is shown, not guessed.
+        self.assertEqual(tr.row_label({"Region": "TW", "totalSessionCount": "3"}, "Country/Region"), "TW")
+        self.assertEqual(tr.row_label({"A": "x", "B": "y", "totalSessionCount": "3"}, "URL"), "(欄位 A,B,totalSessionCount)")
+
     def test_missing_token_skips_clarity_without_calls(self):
         fetch = fake_fetch()
         self.assertEqual(tr.collect_clarity(None, fetch), {"status": "missing_secret"})
@@ -131,7 +138,7 @@ class TrafficReportTests(unittest.TestCase):
         state["clarity"] = {"sessions": 30, "bots": 10, "users": 20}
         state["downloads"] = {"installers": 3, "update_checks": 10}
         second = tr.render(tr.build_report(ENV, NOW, fake_fetch()), state)
-        self.assertIn("扣掉機器人 40（前一天 20，+20，+100%）", second)
+        self.assertIn("工作階段 50（前一天 30，+20，+67%），另有被 Clarity 判定為機器人的 10", second)
         self.assertIn("安裝檔 5 次，比上次報告多 2", second)
         self.assertIn("`/de/augments/✨` 9", second)
         self.assertIn("10/30 00:07 台北（16:07Z）", second)
