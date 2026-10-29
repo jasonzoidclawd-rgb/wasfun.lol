@@ -27,6 +27,7 @@
     "sectionsNav": "分區",
     "overlay": "覆蓋層",
     "feedback": "協助我們改善",
+    "guides": "攻略文章",
     "signIn": "登入"
   },
   "home": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "每一則回報我們都會看，並用來讓 wasfun.lol 變得更好。",
     "thanksHome": "回到首頁",
     "thanksAnother": "再送一則回報"
+  },
+  "guides": {
+    "title": "攻略文章",
+    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）攻略文章：增幅裝置、出裝與版本改動",
+    "metaDescription": "隨機單中：大混戰的增幅裝置與出裝攻略，依實際對局數據撰寫：各職業拿哪些增幅裝置贏得最多，以及每個版本改了什麼。",
+    "lead": "大混戰的增幅裝置與出裝攻略，依我們的對局數據撰寫。文章裡的表格會隨資料更新。",
+    "otherLanguage": "這個語言還沒有文章，以下是英文版。",
+    "published": "發布於 {date}",
+    "updated": "更新於 {date}",
+    "more": "更多文章",
+    "related": "相關文章",
+    "tableAugment": "增幅裝置",
+    "tableWinRate": "勝率",
+    "tableVsClass": "比職業平均",
+    "tableChampions": "英雄數",
+    "tableCaption": "職業平均（{role}）：{count} 位英雄合計勝率 {wr}%。表格隨每次資料更新。",
+    "tableUnavailable": "這些數據目前無法顯示。"
   }
 }

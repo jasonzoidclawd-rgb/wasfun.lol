@@ -42,6 +42,7 @@ import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 import { nameList, percent, sentences } from "@/lib/seo/live-description";
+import { RelatedGuides } from "@/components/guides/RelatedGuides";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -527,6 +528,7 @@ export default async function AugmentDetailPage({
             </p>
           )}
         </div>
+        <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <div className="mt-10">
           <V3AdSlot slot="v3-augment" />
         </div>

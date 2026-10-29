@@ -27,6 +27,7 @@
     "sectionsNav": "Secciones",
     "overlay": "Superposición",
     "feedback": "Ayúdanos a mejorar",
+    "guides": "Guías",
     "signIn": "Iniciar sesión"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "Leemos cada reporte y lo usamos para mejorar wasfun.lol.",
     "thanksHome": "Volver al inicio",
     "thanksAnother": "Enviar otro reporte"
+  },
+  "guides": {
+    "title": "Guías",
+    "metaTitle": "Guías de ARAM: Caos: aumentos, builds y cambios de parche",
+    "metaDescription": "Guías de aumentos y builds de ARAM: Caos escritas con datos de partidas reales: qué aumentos ganan para cada clase y qué cambia cada parche.",
+    "lead": "Guías de aumentos y builds de ARAM: Caos escritas con nuestros datos de partidas. Las tablas de cada guía se actualizan con los datos.",
+    "otherLanguage": "Aún no hay guías en este idioma. Estas están en inglés.",
+    "published": "Publicada el {date}",
+    "updated": "Actualizada el {date}",
+    "more": "Más guías",
+    "related": "Guías",
+    "tableAugment": "Aumento",
+    "tableWinRate": "Tasa de victorias",
+    "tableVsClass": "vs. clase",
+    "tableChampions": "Campeones",
+    "tableCaption": "Media de la clase ({role}): {wr} % en {count} campeones. La tabla se actualiza con cada actualización de datos.",
+    "tableUnavailable": "Estas estadísticas no están disponibles ahora."
   }
 }

@@ -43,6 +43,7 @@ import { ChampionPickStages, type PickStageAugment } from "@/components/champion
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { loadChampionAugmentTable, loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
 import { nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
+import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ChampionPerformance } from "@/components/champions/ChampionPerformance";
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -543,6 +544,7 @@ export default async function ChampionPage({
         }) : undefined}
       />
 
+      <RelatedGuides about="champion" slug={slug} locale={locale} className="mt-12 max-w-[720px]" />
       </div>
     </div>
   );

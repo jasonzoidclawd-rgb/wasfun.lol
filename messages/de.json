@@ -27,6 +27,7 @@
     "sectionsNav": "Bereiche",
     "overlay": "Overlay",
     "feedback": "Hilf uns, besser zu werden",
+    "guides": "Guides",
     "signIn": "Anmelden"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "Wir lesen jede Meldung und machen wasfun.lol damit besser.",
     "thanksHome": "Zur Startseite",
     "thanksAnother": "Noch eine Meldung senden"
+  },
+  "guides": {
+    "title": "Guides",
+    "metaTitle": "ARAM: Chaos Guides: Augmentierungen, Builds und Patch-Änderungen",
+    "metaDescription": "Guides zu Augmentierungen und Builds in ARAM: Chaos, geschrieben aus echten Spieldaten: welche Augmentierungen für jede Champion-Klasse gewinnen und was jeder Patch ändert.",
+    "lead": "Guides zu Augmentierungen und Builds in ARAM: Chaos, geschrieben aus unseren Spieldaten. Die Tabellen in jedem Guide aktualisieren sich mit den Daten.",
+    "otherLanguage": "Noch keine Guides in dieser Sprache. Diese sind auf Englisch.",
+    "published": "Veröffentlicht am {date}",
+    "updated": "Aktualisiert am {date}",
+    "more": "Weitere Guides",
+    "related": "Guides",
+    "tableAugment": "Augmentierung",
+    "tableWinRate": "Siegesrate",
+    "tableVsClass": "vs. Klasse",
+    "tableChampions": "Champions",
+    "tableCaption": "Klassenschnitt ({role}): {wr} % über {count} Champions. Die Tabelle aktualisiert sich mit jeder Datenaktualisierung.",
+    "tableUnavailable": "Diese Statistiken sind gerade nicht verfügbar."
   }
 }

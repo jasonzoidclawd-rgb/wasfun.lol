@@ -17,7 +17,10 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
-    { title: t("exploreTitle"), links: NAV_ITEMS.map((n) => ({ href: n.href, label: tn(n.key) })) },
+    {
+      title: t("exploreTitle"),
+      links: [...NAV_ITEMS.map((n) => ({ href: n.href, label: tn(n.key) })), { href: "/guides", label: tn("guides") }],
+    },
     {
       title: t("accountTitle"),
       links: [

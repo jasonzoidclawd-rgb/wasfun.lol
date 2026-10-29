@@ -27,6 +27,7 @@
     "sectionsNav": "Sections",
     "overlay": "Overlay",
     "feedback": "Help us improve",
+    "guides": "Guides",
     "signIn": "Sign in"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "We read every report and use it to make wasfun.lol better.",
     "thanksHome": "Back to home",
     "thanksAnother": "Send another report"
+  },
+  "guides": {
+    "title": "Guides",
+    "metaTitle": "ARAM Mayhem guides: augments, builds and patch changes",
+    "metaDescription": "Guides to ARAM Mayhem augments and builds, written from live match data: which augments win for each champion class, and what each patch changes.",
+    "lead": "Augment and build guides for ARAM Mayhem, written from our match data. The tables in each guide update with the data.",
+    "otherLanguage": "No guides in this language yet. These are in English.",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "more": "More guides",
+    "related": "Guides",
+    "tableAugment": "Augment",
+    "tableWinRate": "Win rate",
+    "tableVsClass": "vs. class",
+    "tableChampions": "Champions",
+    "tableCaption": "Class average ({role}): {wr}% across {count} champions. The table updates with each data refresh.",
+    "tableUnavailable": "These statistics are not available right now."
   }
 }

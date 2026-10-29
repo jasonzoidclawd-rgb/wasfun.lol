@@ -27,6 +27,7 @@
     "sectionsNav": "Mục",
     "overlay": "Overlay",
     "feedback": "Giúp chúng tôi cải thiện",
+    "guides": "Bài hướng dẫn",
     "signIn": "Đăng nhập"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "Chúng tôi đọc mọi góp ý và dùng chúng để làm wasfun.lol tốt hơn.",
     "thanksHome": "Về trang chủ",
     "thanksAnother": "Gửi góp ý khác"
+  },
+  "guides": {
+    "title": "Bài hướng dẫn",
+    "metaTitle": "Hướng dẫn ARAM Mayhem: Lõi Nâng Cấp, lối lên đồ và thay đổi phiên bản",
+    "metaDescription": "Hướng dẫn Lõi Nâng Cấp và lối lên đồ ARAM Mayhem viết từ dữ liệu trận đấu thật: Lõi Nâng Cấp nào thắng nhiều nhất cho từng lớp tướng và mỗi phiên bản thay đổi gì.",
+    "lead": "Hướng dẫn Lõi Nâng Cấp và lối lên đồ ARAM Mayhem viết từ dữ liệu trận đấu của chúng tôi. Bảng trong mỗi bài cập nhật theo dữ liệu.",
+    "otherLanguage": "Chưa có bài hướng dẫn bằng ngôn ngữ này. Các bài dưới đây bằng tiếng Anh.",
+    "published": "Đăng ngày {date}",
+    "updated": "Cập nhật ngày {date}",
+    "more": "Bài khác",
+    "related": "Bài hướng dẫn",
+    "tableAugment": "Lõi Nâng Cấp",
+    "tableWinRate": "Tỉ lệ thắng",
+    "tableVsClass": "so với lớp",
+    "tableChampions": "Số tướng",
+    "tableCaption": "Trung bình lớp ({role}): {wr}% trên {count} tướng. Bảng cập nhật theo mỗi lần làm mới dữ liệu.",
+    "tableUnavailable": "Hiện không thể hiển thị các số liệu này."
   }
 }

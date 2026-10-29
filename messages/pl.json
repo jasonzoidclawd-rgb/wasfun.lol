@@ -27,6 +27,7 @@
     "sectionsNav": "Sekcje",
     "overlay": "Nakładka",
     "feedback": "Pomóż nam się rozwijać",
+    "guides": "Poradniki",
     "signIn": "Zaloguj się"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "Czytamy każde zgłoszenie i dzięki nim ulepszamy wasfun.lol.",
     "thanksHome": "Wróć na stronę główną",
     "thanksAnother": "Wyślij kolejne zgłoszenie"
+  },
+  "guides": {
+    "title": "Poradniki",
+    "metaTitle": "Poradniki ARAM: Chaos: ulepszenia, buildy i zmiany w patchach",
+    "metaDescription": "Poradniki o ulepszeniach i buildach w ARAM: Chaos oparte na danych z prawdziwych gier: które ulepszenia wygrywają w każdej klasie i co zmienia każdy patch.",
+    "lead": "Poradniki o ulepszeniach i buildach w ARAM: Chaos oparte na naszych danych z gier. Tabele w poradnikach aktualizują się razem z danymi.",
+    "otherLanguage": "W tym języku nie ma jeszcze poradników. Te są po angielsku.",
+    "published": "Opublikowano {date}",
+    "updated": "Zaktualizowano {date}",
+    "more": "Więcej poradników",
+    "related": "Poradniki",
+    "tableAugment": "Ulepszenie",
+    "tableWinRate": "Wsp. zwycięstw",
+    "tableVsClass": "vs. klasa",
+    "tableChampions": "Bohaterowie",
+    "tableCaption": "Średnia klasy ({role}): {wr}% w {count} bohaterach. Tabela aktualizuje się z każdym odświeżeniem danych.",
+    "tableUnavailable": "Te statystyki są teraz niedostępne."
   }
 }

@@ -27,6 +27,7 @@
     "sectionsNav": "섹션",
     "overlay": "오버레이",
     "feedback": "개선에 참여하기",
+    "guides": "공략 글",
     "signIn": "로그인"
   },
   "home": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "모든 제보를 읽고 wasfun.lol을 더 좋게 만드는 데 사용합니다.",
     "thanksHome": "홈으로",
     "thanksAnother": "다른 제보 보내기"
+  },
+  "guides": {
+    "title": "공략 글",
+    "metaTitle": "무작위 총력전: 아수라장 공략: 증강, 빌드, 패치 변경",
+    "metaDescription": "무작위 총력전: 아수라장 증강과 빌드 공략. 실제 경기 데이터로 각 직업이 어떤 증강으로 가장 많이 이기는지, 패치마다 무엇이 바뀌는지 정리합니다.",
+    "lead": "경기 데이터로 쓴 아수라장 증강·빌드 공략입니다. 글 속 표는 데이터와 함께 갱신됩니다.",
+    "otherLanguage": "이 언어로 된 글은 아직 없습니다. 아래는 영어판입니다.",
+    "published": "게시 {date}",
+    "updated": "수정 {date}",
+    "more": "다른 글",
+    "related": "관련 글",
+    "tableAugment": "증강",
+    "tableWinRate": "승률",
+    "tableVsClass": "직업 평균 대비",
+    "tableChampions": "챔피언 수",
+    "tableCaption": "직업 평균({role}): 챔피언 {count}명 합산 승률 {wr}%. 표는 데이터가 갱신될 때마다 바뀝니다.",
+    "tableUnavailable": "지금은 이 통계를 표시할 수 없습니다."
   }
 }

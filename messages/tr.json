@@ -27,6 +27,7 @@
     "sectionsNav": "Bölümler",
     "overlay": "Katman",
     "feedback": "Gelişmemize yardım et",
+    "guides": "Rehberler",
     "signIn": "Giriş yap"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "Her bildirimi okuyor ve wasfun.lol'u daha iyi yapmak için kullanıyoruz.",
     "thanksHome": "Ana sayfaya dön",
     "thanksAnother": "Başka bir bildirim gönder"
+  },
+  "guides": {
+    "title": "Rehberler",
+    "metaTitle": "ARAM: Şamata rehberleri: eklentiler, dizilimler ve yama değişiklikleri",
+    "metaDescription": "Gerçek maç verileriyle yazılmış ARAM: Şamata eklenti ve dizilim rehberleri: her şampiyon sınıfında hangi eklentilerin kazandırdığı ve her yamanın neyi değiştirdiği.",
+    "lead": "Maç verilerimizle yazılmış ARAM: Şamata eklenti ve dizilim rehberleri. Her rehberdeki tablolar verilerle birlikte güncellenir.",
+    "otherLanguage": "Bu dilde henüz rehber yok. Bunlar İngilizce.",
+    "published": "Yayımlanma: {date}",
+    "updated": "Güncellenme: {date}",
+    "more": "Diğer rehberler",
+    "related": "Rehberler",
+    "tableAugment": "Eklenti",
+    "tableWinRate": "Kazanma oranı",
+    "tableVsClass": "sınıfa göre",
+    "tableChampions": "Şampiyonlar",
+    "tableCaption": "Sınıf ortalaması ({role}): {count} şampiyonda %{wr}. Tablo her veri güncellemesinde yenilenir.",
+    "tableUnavailable": "Bu istatistikler şu anda gösterilemiyor."
   }
 }

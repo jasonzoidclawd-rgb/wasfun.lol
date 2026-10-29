@@ -27,6 +27,7 @@
     "sectionsNav": "Seções",
     "overlay": "Overlay",
     "feedback": "Ajude-nos a melhorar",
+    "guides": "Guias",
     "signIn": "Entrar"
   },
   "footer": {
@@ -1849,5 +1850,22 @@
     "thanksBody": "Lemos todos os relatos e usamos cada um para melhorar o wasfun.lol.",
     "thanksHome": "Voltar ao início",
     "thanksAnother": "Enviar outro relato"
+  },
+  "guides": {
+    "title": "Guias",
+    "metaTitle": "Guias de ARAM: Desordem: Aprimoramentos, builds e mudanças de atualização",
+    "metaDescription": "Guias de Aprimoramentos e builds do ARAM: Desordem escritos com dados de partidas reais: quais Aprimoramentos vencem para cada classe e o que cada atualização muda.",
+    "lead": "Guias de Aprimoramentos e builds do ARAM: Desordem escritos com nossos dados de partidas. As tabelas de cada guia acompanham os dados.",
+    "otherLanguage": "Ainda não há guias neste idioma. Estes estão em inglês.",
+    "published": "Publicado em {date}",
+    "updated": "Atualizado em {date}",
+    "more": "Mais guias",
+    "related": "Guias",
+    "tableAugment": "Aprimoramento",
+    "tableWinRate": "Taxa de vitória",
+    "tableVsClass": "vs. classe",
+    "tableChampions": "Campeões",
+    "tableCaption": "Média da classe ({role}): {wr}% em {count} campeões. A tabela acompanha cada atualização dos dados.",
+    "tableUnavailable": "Estas estatísticas não estão disponíveis agora."
   }
 }
