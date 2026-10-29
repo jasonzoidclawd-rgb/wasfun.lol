@@ -66,3 +66,11 @@ jobs:
         env:
           BASE_URL: ${{ github.event_name == 'workflow_dispatch' && inputs.base_url || 'https://wasfun.lol' }}
         run: python3 scripts/verify_live_entity_routes.py --base-url "$BASE_URL"
+
+      # Runs only after the checks above pass on the live site, once a day
+      # (the 23:30 run, after the 22:00 data refresh has deployed), so Bing and
+      # the other IndexNow engines re-crawl the pages that refresh changed.
+      # Set the repository variable WASFUN_INDEXNOW=off to stop it.
+      - name: Submit changed pages to IndexNow
+        if: github.event_name == 'schedule' && github.event.schedule == '30 23 * * *' && vars.WASFUN_INDEXNOW != 'off'
+        run: python3 scripts/indexnow_submit.py --base-url https://wasfun.lol

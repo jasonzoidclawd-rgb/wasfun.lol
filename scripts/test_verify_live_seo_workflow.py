@@ -84,6 +84,18 @@ class VerifyLiveSeoWorkflowTests(unittest.TestCase):
             "scheduled verifier command must not hard-code --all",
         )
 
+    def test_indexnow_runs_last_once_a_day_against_production_only(self):
+        text = self.workflow_text()
+
+        step = text[text.index("- name: Submit changed pages to IndexNow"):]
+        self.assertTrue(text.rstrip().endswith(step.rstrip()), "IndexNow must be the last step, after every check")
+        self.assertIn("github.event_name == 'schedule'", step)
+        self.assertIn("github.event.schedule == '30 23 * * *'", step)
+        self.assertIn("vars.WASFUN_INDEXNOW != 'off'", step)
+        self.assertIn("scripts/indexnow_submit.py --base-url https://wasfun.lol", step)
+        self.assertNotIn("inputs.base_url", step)
+        self.assertNotIn("continue-on-error", step)
+
 
 if __name__ == "__main__":
     unittest.main()

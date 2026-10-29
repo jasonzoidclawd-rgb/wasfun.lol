@@ -238,8 +238,13 @@ export default async function AugmentDetailPage({
   )}`;
   const route = `/augments/${augment.slug}`;
   const pageUrl = localizedUrl(route, locale as Locale);
+  // The augment catalog describes CURRENT game rules, so it is stamped with
+  // the structural clock, not with whatever patch the statistics feed has
+  // finished aggregating.
+  const clocks = await readPatchClocks();
   const augmentJsonLd = buildAugmentDetailJsonLd(augment, locale, {
     url: pageUrl,
+    dateModified: clocks.statisticsObservedAt ?? undefined,
     alternateNames: aliasesForPage("augments", augment.slug, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
@@ -256,10 +261,6 @@ export default async function AugmentDetailPage({
     augmentsLabel: t("title"),
     rarityLabel: rarityLabel[augment.rarity],
   });
-  // The augment catalog describes CURRENT game rules, so it is stamped with
-  // the structural clock, not with whatever patch the statistics feed has
-  // finished aggregating.
-  const clocks = await readPatchClocks();
   const patchSummary = buildPatchSummary(
     {
       patch: clocks.structuralPatch,

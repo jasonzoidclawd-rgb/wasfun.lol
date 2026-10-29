@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Tell IndexNow search engines (Bing, Yandex, Naver, Seznam) which pages changed.
+
+Bing's index feeds Bing, Copilot, DuckDuckGo and Yahoo answers, so a page it
+re-crawls the day the data changes is a page those answers can quote with
+today's numbers instead of last week's. IndexNow is the push channel for it:
+one POST with the changed URLs instead of waiting for a crawl.
+
+What counts as changed comes from the live sitemap's <lastmod>: every page the
+data refresh touched carries the refresh time, while patch-note pages keep
+their own date and a guide keeps the date of its text. Only URLs modified in
+the last --window-hours are sent, so an old patch page or an untouched guide
+is never resubmitted.
+
+The key is public by design: it lives in public/<key>.txt and the engines
+fetch it from the site to prove we own the host. The script refuses to submit
+when the live copy of that file is missing, which is also how a broken deploy
+stops it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Callable, Iterable
+
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC_DIR = ROOT / "public"
+DEFAULT_BASE_URL = "https://wasfun.lol"
+ENDPOINT = "https://api.indexnow.org/indexnow"
+# The protocol's per-request ceiling.
+BATCH_SIZE = 10_000
+DEFAULT_WINDOW_HOURS = 26
+USER_AGENT = "wasfunlol-indexnow/1.0"
+KEY_FILE = re.compile(r"^([0-9a-f]{32})\.txt$")
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+Getter = Callable[[str], tuple[int, str]]
+Poster = Callable[[str, bytes], int]
+
+
+def find_key(public_dir: Path = PUBLIC_DIR) -> str:
+    """The one public/<32 hex>.txt file whose content is its own name."""
+    keys = [
+        match.group(1)
+        for path in sorted(public_dir.iterdir())
+        if (match := KEY_FILE.match(path.name)) and path.read_text(encoding="utf-8").strip() == match.group(1)
+    ]
+    if len(keys) != 1:
+        raise SystemExit(f"expected exactly one IndexNow key file in {public_dir}, found {len(keys)}")
+    return keys[0]
+
+
+def parse_time(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def sitemap_entries(xml_text: str) -> list[tuple[str, datetime | None]]:
+    root = ET.fromstring(xml_text)
+    entries = []
+    for url in root.iter(f"{SITEMAP_NS}url"):
+        loc = url.findtext(f"{SITEMAP_NS}loc")
+        if loc:
+            entries.append((loc.strip(), parse_time(url.findtext(f"{SITEMAP_NS}lastmod"))))
+    return entries
+
+
+def changed_urls(
+    entries: Iterable[tuple[str, datetime | None]],
+    host: str,
+    now: datetime,
+    window_hours: float,
+) -> list[str]:
+    """Same-host URLs modified inside the window, each once, in sitemap order."""
+    since = now - timedelta(hours=window_hours)
+    seen: set[str] = set()
+    urls = []
+    for loc, lastmod in entries:
+        if lastmod is None or lastmod < since or loc in seen:
+            continue
+        if urllib.parse.urlsplit(loc).hostname != host:
+            continue
+        seen.add(loc)
+        urls.append(loc)
+    return urls
+
+
+def payloads(host: str, key: str, key_location: str, urls: list[str]) -> list[bytes]:
+    return [
+        json.dumps(
+            {"host": host, "key": key, "keyLocation": key_location, "urlList": urls[i : i + BATCH_SIZE]}
+        ).encode("utf-8")
+        for i in range(0, len(urls), BATCH_SIZE)
+    ]
+
+
+def http_get(url: str) -> tuple[int, str]:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            return response.status, response.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as error:
+        return error.code, ""
+
+
+def http_post(url: str, body: bytes) -> int:
+    request = urllib.request.Request(
+        url,
+        data=body,
+        method="POST",
+        headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": USER_AGENT},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.status
+    except urllib.error.HTTPError as error:
+        return error.code
+
+
+def run(
+    base_url: str,
+    key: str,
+    *,
+    now: datetime,
+    window_hours: float = DEFAULT_WINDOW_HOURS,
+    dry_run: bool = False,
+    get: Getter = http_get,
+    post: Poster = http_post,
+) -> tuple[int, list[str]]:
+    """Returns (exit code, report lines)."""
+    base = base_url.rstrip("/")
+    host = urllib.parse.urlsplit(base).hostname or ""
+    key_location = f"{base}/{key}.txt"
+    report: list[str] = []
+
+    status, body = get(key_location)
+    if status != 200 or body.strip() != key:
+        return 1, [f"key file {key_location} is not live (HTTP {status}); nothing submitted"]
+
+    status, sitemap = get(f"{base}/sitemap.xml")
+    if status != 200:
+        return 1, [f"sitemap {base}/sitemap.xml returned HTTP {status}; nothing submitted"]
+    entries = sitemap_entries(sitemap)
+    urls = changed_urls(entries, host, now, window_hours)
+    report.append(f"{len(urls)} of {len(entries)} sitemap URLs changed in the last {window_hours:g} h")
+    if not urls:
+        return 0, report
+    if dry_run:
+        report.append("dry run: nothing submitted")
+        return 0, report
+
+    failed = False
+    for index, body_bytes in enumerate(payloads(host, key, key_location, urls), start=1):
+        code = post(ENDPOINT, body_bytes)
+        # 200 = accepted, 202 = accepted while the key is still being verified
+        ok = code in (200, 202)
+        failed |= not ok
+        report.append(f"batch {index}: HTTP {code}{'' if ok else ' (rejected)'}")
+    return (1 if failed else 0), report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    parser.add_argument("--window-hours", type=float, default=DEFAULT_WINDOW_HOURS)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    code, report = run(
+        args.base_url,
+        find_key(),
+        now=datetime.now(timezone.utc),
+        window_hours=args.window_hours,
+        dry_run=args.dry_run,
+    )
+    for line in report:
+        print(line)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("### IndexNow\n" + "".join(f"- {line}\n" for line in report))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
