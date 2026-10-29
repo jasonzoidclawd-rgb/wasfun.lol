@@ -368,6 +368,26 @@ export default async function AugmentDetailPage({
           </div>
         </section>
 
+        {/* ─── Who should take it: first under the header, across the page, strong and weak side by side ─── */}
+        <div className="mt-8 border-t border-[var(--color-border-default)] pt-8">
+          {who?.available && statId ? (
+            <AugmentChampions
+              augmentId={statId}
+              name={augmentName}
+              more={who.strongCount > who.best.length || who.weakCount > who.worst.length}
+              baseline={who.baseline}
+              offered={who.offered}
+              best={who.best}
+              worst={who.worst}
+              rounds={who.rounds}
+              champions={whoChampions}
+            />
+          ) : (
+            <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+              {!live ? tl("synRetired") : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
+            </p>
+          )}
+        </div>
         <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
@@ -447,26 +467,6 @@ export default async function AugmentDetailPage({
           </aside>
         </div>
 
-        {/* ─── Who should take it: across the page, strong and weak side by side ─── */}
-        <div className="mt-10 border-t border-[var(--color-border-default)] pt-8">
-          {who?.available && statId ? (
-            <AugmentChampions
-              augmentId={statId}
-              name={augmentName}
-              more={who.strongCount > who.best.length || who.weakCount > who.worst.length}
-              baseline={who.baseline}
-              offered={who.offered}
-              best={who.best}
-              worst={who.worst}
-              rounds={who.rounds}
-              champions={whoChampions}
-            />
-          ) : (
-            <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-              {!live ? tl("synRetired") : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
-            </p>
-          )}
-        </div>
         <div className="mt-10">
           <V3AdSlot slot="v3-augment" />
         </div>
