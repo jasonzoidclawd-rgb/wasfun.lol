@@ -107,6 +107,18 @@ body {
 .bc-btn-ghost { border: 1px solid var(--color-border-hover); background: transparent; color: var(--color-text-primary); font-weight: 700; }
 .bc-btn-ghost:hover { border-color: var(--color-neon-primary); }
 
+/* Overlay download buttons: logo, platform, what it runs on. */
+.bc-dl { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 18px; box-sizing: border-box;
+  transition: background .15s, border-color .15s, color .15s; }
+.bc-dl-primary { background: var(--color-neon-primary); color: #0b0a10; }
+.bc-dl-primary:hover { background: #fff; }
+.bc-dl-ghost { border: 1px solid var(--color-border-hover); background: var(--color-bg-card); color: var(--color-text-primary); }
+.bc-dl-ghost:hover { border-color: var(--color-neon-primary); }
+.bc-dl-icon { width: 26px; height: 26px; flex: none; }
+.bc-dl-label { font: 800 17px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.bc-dl-note { font: 500 13px/1.25 var(--font-body); opacity: .72; }
+.bc-dl-arrow { margin-left: auto; font: 800 18px/1 var(--font-display); }
+
 .bc-input { height: 42px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--color-border-hover); border-radius: 0;
   background: var(--color-bg-card); color: var(--color-text-primary); font: 500 15px/1 var(--font-body); outline: none; }
 .bc-input:focus { border-color: var(--color-neon-primary); }

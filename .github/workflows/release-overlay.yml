@@ -327,6 +327,10 @@ jobs:
           fs.copyFileSync(path.join(macosDir, archives[0]), path.join(releaseDir, macArchive));
           fs.copyFileSync(path.join(macosDir, `${archives[0]}.sig`), path.join(releaseDir, `${macArchive}.sig`));
           fs.copyFileSync(path.join(macosDir, archives[0]), path.join(releaseDir, "wasfun.lol_aarch64.app.tar.gz"));
+          // The website's Mac download: a zip of the app, which Finder opens with a
+          // double-click (ditto keeps the app's signature and attributes).
+          const app = archives[0].replace(/\.tar\.gz$/, "");
+          require("node:child_process").execFileSync("ditto", ["-c", "-k", "--keepParent", path.join(macosDir, app), path.join(releaseDir, "wasfun.lol_aarch64.zip")]);
 
           const manifest = {
             version,
@@ -368,4 +372,5 @@ jobs:
             release-assets/${{ steps.manifest.outputs.mac_archive }}
             release-assets/${{ steps.manifest.outputs.mac_archive }}.sig
             release-assets/wasfun.lol_aarch64.app.tar.gz
+            release-assets/wasfun.lol_aarch64.zip
             release-assets/latest.json
