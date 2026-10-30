@@ -242,7 +242,13 @@
     "lead_aramgg": "Kademeler ve kazanma oranları ARAMGG'den.",
     "lead_aramkit": "Kademeler ve kazanma oranları ARAMKit'ten.",
     "changeNote": "▲▼ {patch} yamasından beri değişimi gösterir.",
-    "pageTitle": "Şampiyon kademeleri"
+    "pageTitle": "Şampiyon kademeleri",
+    "sideBlue": "Mavi taraf",
+    "sideRed": "Kırmızı taraf",
+    "sideDuration": "Ort. maç",
+    "sideAnswer": "Mavi taraf kırmızıdan {gap} puan daha sık kazanıyor.",
+    "sideRoles": "Bu her sınıf için geçerli ({low} ile {high} puan arası).",
+    "sideGap": "mavi +{gap}"
   },
   "champion": {
     "indexTitle": "Şampiyonlar",
@@ -527,7 +533,8 @@
     "whoBuildsLead": "Her şampiyonun dizilim sayfasındaki ilk ana dizilim; tüm maçlarından, yalnızca {name} alınan maçlardan değil.",
     "whoBuildsFull": "Tüm dizilim",
     "whoMoreLead": "{name} ile güçlü ve zayıf olan daha fazla şampiyonu görmek için Google ile ücretsiz giriş yap.",
-    "whoMoreCta": "Daha fazlası için giriş yap"
+    "whoMoreCta": "Daha fazlası için giriş yap",
+    "highRankNote": "ARAMKit'in yüksek dereceler grubundaki kazanma oranı (maçların yaklaşık dörtte biri); ok tüm derecelerle karşılaştırır."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",
@@ -616,7 +623,15 @@
     "usageVs": "Şampiyonun diğer tamamlanmış eşyalarının üstünde veya altında kalan puan",
     "usageAugments": "Alıcılarının taşıdığı eklentiler",
     "usageAugmentsNote": "Tüm şampiyonlar toplandı, yalnızca {min}+ maç. Kazanma oranının yanında ARAMKit artışı var.",
-    "usageLift": "Bu eklentiyle bu eşya için ARAMKit artışı, puan olarak"
+    "usageLift": "Bu eklentiyle bu eşya için ARAMKit artışı, puan olarak",
+    "perfTitle": "Kazanma ve seçilme oranı",
+    "perfAnswer": "{name} tamamlandığı maçların %{wr} kadarını kazanıyor; en iyi {role} sınıfında (%{roleWr}).",
+    "perfAnswerPlain": "{name} tamamlandığı maçların %{wr} kadarını kazanıyor.",
+    "perfByRole": "Sınıfa göre",
+    "perfBySlot": "Eşya sırasına göre",
+    "perfSlot": "{slot}. eşya",
+    "perfVsAll": "Eşyanın genel kazanma oranıyla karşılaştırma",
+    "perfNote": "ARAMKit'in tüm şampiyonlardaki eşya verileri. Seçilme oranı, eşyayı tamamlayan oyuncuların payıdır (genel veya o sınıfta); sıraya göre ise eşyanın o sırada tamamlanan tüm eşyalar içindeki payıdır. 1. eşya, şampiyonun tamamladığı ilk eşyadır. Sonraki eşyalar daha uzun maçlarda gelir; sıraları birbiriyle karşılaştırın, şampiyon kazanma oranlarıyla değil. Yalnızca en az {min} maçlık kutular."
   },
   "patchNotes": {
     "title": "Yama Notları",
@@ -1353,7 +1368,15 @@
     "detailHeading": "Tüm şampiyonlardaki not",
     "detailNote": "Kaynağa göre kademe {letter}, tüm şampiyonların maçlarından.",
     "detailSeeList": "{rarity} kademe listesini gör",
-    "detailUngraded": "Bu eklenti için şu anda not yok: canlıda değil ya da kaynakta güvenilir bir satırı yok."
+    "detailUngraded": "Bu eklenti için şu anda not yok: canlıda değil ya da kaynakta güvenilir bir satırı yok.",
+    "oddsTitle": "Eklenti nadirlik olasılıkları",
+    "oddsAnswer": "İlk eklenti turu %{pct} oranında {rarity}, %{prismatic} oranında prizmatik.",
+    "oddsPick": "{pick}. tur",
+    "oddsNextTitle": "Sonraki turda ne çıkar",
+    "oddsNextLead": "Sonraki turun olasılıkları, önceki turun nadirliğine göre.",
+    "oddsStep": "{from}. tur → {to}. tur",
+    "oddsAfter": "{rarity} sonrası",
+    "oddsNote": "ARAMKit'teki bu yamanın maçlarından. Turlar, gerçekten seçilen eklentilere göre sırayla sayılır."
   },
   "method": {
     "title": "Nasıl sıralıyoruz",

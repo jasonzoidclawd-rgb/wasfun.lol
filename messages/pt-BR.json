@@ -242,7 +242,13 @@
     "lead_aramgg": "Tiers e taxas de vitória do ARAMGG.",
     "lead_aramkit": "Tiers e taxas de vitória do ARAMKit.",
     "changeNote": "▲▼ mostram a mudança desde a atualização {patch}.",
-    "pageTitle": "Tiers de campeões"
+    "pageTitle": "Tiers de campeões",
+    "sideBlue": "Lado azul",
+    "sideRed": "Lado vermelho",
+    "sideDuration": "Partida média",
+    "sideAnswer": "O lado azul vence {gap} pontos mais vezes que o vermelho.",
+    "sideRoles": "Vale para todas as classes (de {low} a {high} pontos).",
+    "sideGap": "azul +{gap}"
   },
   "champion": {
     "indexTitle": "Campeões",
@@ -527,7 +533,8 @@
     "whoBuildsLead": "A build principal que abre a página de builds de cada campeão, de todas as partidas, não só com {name}.",
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Entre grátis com o Google para ver mais campeões com que {name} é forte ou fraco.",
-    "whoMoreCta": "Entre para ver mais"
+    "whoMoreCta": "Entre para ver mais",
+    "highRankNote": "Taxa de vitória no grupo de elos altos do ARAMKit (cerca de um quarto das partidas); a seta compara com todos os elos."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",
@@ -616,7 +623,15 @@
     "usageVs": "Pontos acima ou abaixo dos outros itens completos do campeão",
     "usageAugments": "Aprimoramentos que seus compradores carregam",
     "usageAugmentsNote": "Todos os campeões somados, só {min}+ partidas. Ao lado da taxa de vitória está o ganho do ARAMKit.",
-    "usageLift": "Ganho do ARAMKit para este item com este aprimoramento, em pontos"
+    "usageLift": "Ganho do ARAMKit para este item com este aprimoramento, em pontos",
+    "perfTitle": "Taxa de vitória e de escolha",
+    "perfAnswer": "{name} vence {wr}% das partidas em que é concluído, e rende melhor para {role} ({roleWr}%).",
+    "perfAnswerPlain": "{name} vence {wr}% das partidas em que é concluído.",
+    "perfByRole": "Por classe",
+    "perfBySlot": "Por ordem do item",
+    "perfSlot": "Item {slot}",
+    "perfVsAll": "Comparado com a taxa de vitória geral do item",
+    "perfNote": "Dados de itens do ARAMKit com todos os campeões. A taxa de escolha é a parte dos jogadores que concluíram o item (no geral ou naquela classe); por ordem, é a parte do item entre todos os itens concluídos naquela posição. O item 1 é o primeiro item concluído do campeão. Itens posteriores aparecem em partidas mais longas, então compare as ordens entre si, não com as taxas de vitória dos campeões. Só casas com {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas da Atualização",
@@ -1353,7 +1368,15 @@
     "detailHeading": "Nota em todos os campeões",
     "detailNote": "Tier {letter} segundo a fonte, a partir das partidas de todos os campeões.",
     "detailSeeList": "Ver a tier list da raridade {rarity}",
-    "detailUngraded": "Sem nota para este Aprimoramento no momento: ele não está ativo, ou a fonte não tem uma linha confiável para ele."
+    "detailUngraded": "Sem nota para este Aprimoramento no momento: ele não está ativo, ou a fonte não tem uma linha confiável para ele.",
+    "oddsTitle": "Chances de raridade dos Aprimoramentos",
+    "oddsAnswer": "A primeira rodada de Aprimoramentos é {rarity} {pct}% das vezes, e prismática {prismatic}%.",
+    "oddsPick": "Rodada {pick}",
+    "oddsNextTitle": "O que vem na próxima rodada",
+    "oddsNextLead": "As chances da próxima rodada, separadas pela raridade da rodada anterior.",
+    "oddsStep": "Rodada {from} → rodada {to}",
+    "oddsAfter": "Após {rarity}",
+    "oddsNote": "Partidas deste patch no ARAMKit. As rodadas contam os Aprimoramentos realmente escolhidos, em ordem."
   },
   "method": {
     "title": "Como classificamos",

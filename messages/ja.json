@@ -180,7 +180,13 @@
     "lead_aramgg": "Tierと勝率は ARAMGG より。",
     "lead_aramkit": "Tierと勝率は ARAMKit より。",
     "changeNote": "▲▼ はパッチ{patch}からの変化です。",
-    "pageTitle": "チャンピオンTier"
+    "pageTitle": "チャンピオンTier",
+    "sideBlue": "ブルー側",
+    "sideRed": "レッド側",
+    "sideDuration": "平均試合時間",
+    "sideAnswer": "ブルー側の勝率はレッド側より {gap} ポイント高い。",
+    "sideRoles": "どのクラスでも同じ（{low}〜{high} ポイント）。",
+    "sideGap": "ブルー +{gap}"
   },
   "champion": {
     "indexTitle": "チャンピオン",
@@ -446,7 +452,8 @@
     "whoBuildsLead": "各チャンピオンのビルドページで最初に出るコアビルドです（{name}を取った試合だけでなく全試合）。",
     "whoBuildsFull": "ビルド詳細",
     "whoMoreLead": "Google で無料ログインすると、{name} と相性の良い・悪いチャンピオンをさらに表示できます。",
-    "whoMoreCta": "ログインしてもっと見る"
+    "whoMoreCta": "ログインしてもっと見る",
+    "highRankNote": "ARAMKit の高ランク帯（全試合の約 4 分の 1）での勝率。矢印は全ランクとの差。"
   },
   "items": {
     "title": "ランダムミッド：メイヘム アイテム",
@@ -535,7 +542,15 @@
     "usageVs": "そのチャンピオンの他の完成アイテムとの勝率差（ポイント）",
     "usageAugments": "購入者がよく持つオーグメント",
     "usageAugmentsNote": "全チャンピオンの合計、{min} 試合以上のみ。勝率の横は ARAMKit のリフトです。",
-    "usageLift": "ARAMKit のリフト：このオーグメントを持つときのこのアイテムの上乗せ（ポイント）"
+    "usageLift": "ARAMKit のリフト：このオーグメントを持つときのこのアイテムの上乗せ（ポイント）",
+    "perfTitle": "勝率と採用率",
+    "perfAnswer": "{name}を完成させた試合の勝率は {wr}%。{role}で最も強い（{roleWr}%）。",
+    "perfAnswerPlain": "{name}を完成させた試合の勝率は {wr}%。",
+    "perfByRole": "クラス別",
+    "perfBySlot": "何個目のアイテムか",
+    "perfSlot": "{slot} 個目",
+    "perfVsAll": "このアイテム全体の勝率との差",
+    "perfNote": "ARAMKit の全チャンピオンのアイテムデータ。採用率はこのアイテムを完成させたプレイヤーの割合（全体またはそのクラス内）。順番別では、その順番で完成したアイテム全体に占める割合です。1 個目はチャンピオンが最初に完成させたアイテム。後のアイテムほど長い試合で完成するため、順番同士で比べ、チャンピオンの勝率とは比べないでください。{min} 試合以上のマスのみ表示。"
   },
   "patchNotes": {
     "title": "パッチノート",
@@ -1353,7 +1368,15 @@
     "detailHeading": "全チャンピオン合計の評価",
     "detailNote": "データ元によるティアは {letter}（全チャンピオンの試合に基づく）。",
     "detailSeeList": "{rarity}のティアリストを見る",
-    "detailUngraded": "このオーグメントには現在評価がありません：ライブではないか、データ元に信頼できる行がありません。"
+    "detailUngraded": "このオーグメントには現在評価がありません：ライブではないか、データ元に信頼できる行がありません。",
+    "oddsTitle": "オーグメントのレアリティ確率",
+    "oddsAnswer": "最初のオーグメントは {pct}% が{rarity}、{prismatic}% がプリズム。",
+    "oddsPick": "{pick} 回目",
+    "oddsNextTitle": "次の回は何が出るか",
+    "oddsNextLead": "前の回のレアリティごとに見た、次の回の各レアリティの確率。",
+    "oddsStep": "{from} 回目 → {to} 回目",
+    "oddsAfter": "前が{rarity}",
+    "oddsNote": "ARAMKit の今パッチの試合から。回数は実際に選んだオーグメントの順番で数えています。"
   },
   "method": {
     "title": "評価の方法",

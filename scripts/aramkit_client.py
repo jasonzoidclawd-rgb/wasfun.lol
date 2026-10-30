@@ -14,6 +14,11 @@ Failure policy (the lane promotes nothing when any request ultimately fails):
                    champion file as "no rows", like ARAMGG's.
   other 4xx        HttpStatusError at once.
   non-JSON body    MalformedResponse at once.
+  short body       a body shorter than its Content-Length is retried like a
+                   timeout (a cut-off transfer), then TransportError.
+
+Bodies are asked for gzip-compressed (Accept-Encoding: gzip) and inflated here;
+a server that ignores the header still answers in plain text.
 
 Requests are sequential and paced (one a second by default) with an
 identifying User-Agent. Redirects are refused.
@@ -26,6 +31,7 @@ missing (404) is None, never an error, since the bracket only adds columns.
 
 from __future__ import annotations
 
+import gzip
 import json
 import socket
 import time
@@ -106,6 +112,10 @@ class AramkitHttpClient:
             raise ValueError(f"champion id {source_champion_id!r} is not a Riot numeric key")
         return self._both(f"champion-details/{source_champion_id}.json")
 
+    def fetch_stats_file(self, file: str, bracket: str | None = None) -> object:
+        """Any other file of the release, such as item-rankings.json (aramkit_extras)."""
+        return self._get(self._stats_url(file, bracket))
+
     def _both(self, file: str) -> dict:
         """The file in the main bracket (a 404 there propagates) and in the high bracket (a 404 there is None)."""
         main = self._get(self._stats_url(file))
@@ -133,7 +143,7 @@ class AramkitHttpClient:
 
     def _get(self, url: str, *, parse: bool = True) -> object:
         accept = "application/json" if parse else "text/html"
-        headers = {"Accept": accept, "User-Agent": USER_AGENT}
+        headers = {"Accept": accept, "Accept-Encoding": "gzip", "User-Agent": USER_AGENT}
         last = ""
         for attempt in range(1, self._max_attempts + 1):
             self._pace()
@@ -141,6 +151,15 @@ class AramkitHttpClient:
             try:
                 with self._opener(Request(url, headers=headers, method="GET"), timeout=self._timeout) as resp:
                     body = resp.read()
+                    resp_headers = getattr(resp, "headers", None) or {}
+                    declared = resp_headers.get("Content-Length")
+                    if declared and declared.isdigit() and len(body) < int(declared):
+                        raise ConnectionError(f"short body: {len(body)} of {declared} bytes")
+                    if (resp_headers.get("Content-Encoding") or "").lower() == "gzip":
+                        try:
+                            body = gzip.decompress(body)
+                        except (OSError, EOFError):
+                            raise ConnectionError("gzip body cut off") from None
             except HTTPError as exc:
                 if exc.code in (403, 429):
                     raise AccessDenied(f"{url}: HTTP {exc.code}; ARAMKit refused the request (not retried)") from None

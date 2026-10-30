@@ -242,7 +242,13 @@
     "lead_aramgg": "Tiers y tasas de victorias de ARAMGG.",
     "lead_aramkit": "Tiers y tasas de victorias de ARAMKit.",
     "changeNote": "▲▼ muestran el cambio desde el parche {patch}.",
-    "pageTitle": "Tiers de campeones"
+    "pageTitle": "Tiers de campeones",
+    "sideBlue": "Lado azul",
+    "sideRed": "Lado rojo",
+    "sideDuration": "Partida media",
+    "sideAnswer": "El lado azul gana {gap} puntos más a menudo que el rojo.",
+    "sideRoles": "Pasa en todas las clases (de {low} a {high} puntos).",
+    "sideGap": "azul +{gap}"
   },
   "champion": {
     "indexTitle": "Campeones",
@@ -527,7 +533,8 @@
     "whoBuildsLead": "La build principal que abre la página de builds de cada campeón, de todas sus partidas, no solo con {name}.",
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Inicia sesión gratis con Google para ver más campeones con los que {name} es fuerte o débil.",
-    "whoMoreCta": "Inicia sesión para ver más"
+    "whoMoreCta": "Inicia sesión para ver más",
+    "highRankNote": "Tasa de victoria en el grupo de rangos altos de ARAMKit (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",
@@ -616,7 +623,15 @@
     "usageVs": "Puntos por encima o por debajo de los demás objetos terminados del campeón",
     "usageAugments": "Aumentos que llevan sus compradores",
     "usageAugmentsNote": "Todos los campeones sumados, solo {min}+ partidas. Junto a la tasa de victorias está la mejora de ARAMKit.",
-    "usageLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos"
+    "usageLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos",
+    "perfTitle": "Tasa de victoria y de selección",
+    "perfAnswer": "{name} gana el {wr}% de las partidas en las que se completa, y rinde mejor en {role} ({roleWr}%).",
+    "perfAnswerPlain": "{name} gana el {wr}% de las partidas en las que se completa.",
+    "perfByRole": "Por clase",
+    "perfBySlot": "Por orden de objeto",
+    "perfSlot": "Objeto {slot}",
+    "perfVsAll": "Comparado con la tasa de victoria total del objeto",
+    "perfNote": "Datos de objetos de ARAMKit con todos los campeones. La tasa de selección es la parte de jugadores que completaron el objeto (en total o en esa clase); por orden, es la parte del objeto entre todos los objetos completados en ese puesto. El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas del parche",
@@ -1353,7 +1368,15 @@
     "detailHeading": "Letra entre todos los campeones",
     "detailNote": "Tier {letter} según la fuente, a partir de las partidas de todos los campeones.",
     "detailSeeList": "Ver la lista de tiers de {rarity}",
-    "detailUngraded": "Este aumento no tiene letra por ahora: no está activo o la fuente no tiene una fila confiable para él."
+    "detailUngraded": "Este aumento no tiene letra por ahora: no está activo o la fuente no tiene una fila confiable para él.",
+    "oddsTitle": "Probabilidad de rareza de los aumentos",
+    "oddsAnswer": "La primera ronda de aumentos es {rarity} el {pct}% de las veces, y prismática el {prismatic}%.",
+    "oddsPick": "Ronda {pick}",
+    "oddsNextTitle": "Qué trae la siguiente ronda",
+    "oddsNextLead": "La probabilidad de la siguiente ronda, según la rareza de la ronda anterior.",
+    "oddsStep": "Ronda {from} → ronda {to}",
+    "oddsAfter": "Tras {rarity}",
+    "oddsNote": "Partidas de este parche en ARAMKit. Las rondas cuentan los aumentos elegidos de verdad, en orden."
   },
   "method": {
     "title": "Cómo clasificamos",

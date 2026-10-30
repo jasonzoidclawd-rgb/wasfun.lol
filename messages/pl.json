@@ -242,7 +242,13 @@
     "lead_aramgg": "Poziomy i współczynniki zwycięstw z ARAMGG.",
     "lead_aramkit": "Poziomy i współczynniki zwycięstw z ARAMKit.",
     "changeNote": "▲▼ pokazują zmianę od patcha {patch}.",
-    "pageTitle": "Poziomy bohaterów"
+    "pageTitle": "Poziomy bohaterów",
+    "sideBlue": "Strona niebieska",
+    "sideRed": "Strona czerwona",
+    "sideDuration": "Śr. gra",
+    "sideAnswer": "Strona niebieska wygrywa o {gap} pkt proc. częściej niż czerwona.",
+    "sideRoles": "Dotyczy to każdej klasy (od {low} do {high} pkt proc.).",
+    "sideGap": "niebiescy +{gap}"
   },
   "champion": {
     "indexTitle": "Bohaterowie",
@@ -527,7 +533,8 @@
     "whoBuildsLead": "Pierwszy główny build ze strony buildów każdego bohatera, ze wszystkich jego gier, nie tylko z {name}.",
     "whoBuildsFull": "Pełny build",
     "whoMoreLead": "Zaloguj się za darmo przez Google, aby zobaczyć więcej bohaterów, z którymi {name} jest silne lub słabe.",
-    "whoMoreCta": "Zaloguj się, aby zobaczyć więcej"
+    "whoMoreCta": "Zaloguj się, aby zobaczyć więcej",
+    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang ARAMKit (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",
@@ -616,7 +623,15 @@
     "usageVs": "Punkty powyżej lub poniżej innych ukończonych przedmiotów bohatera",
     "usageAugments": "Ulepszenia jego kupujących",
     "usageAugmentsNote": "Wszyscy bohaterowie razem, tylko {min}+ gier. Obok współczynnika zwycięstw jest wzrost wg ARAMKit.",
-    "usageLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach"
+    "usageLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach",
+    "perfTitle": "Współczynnik zwycięstw i wyborów",
+    "perfAnswer": "{name} wygrywa {wr}% gier, w których zostaje ukończony, najlepiej sprawdza się u klasy {role} ({roleWr}%).",
+    "perfAnswerPlain": "{name} wygrywa {wr}% gier, w których zostaje ukończony.",
+    "perfByRole": "Według klasy",
+    "perfBySlot": "Według kolejności",
+    "perfSlot": "Przedmiot {slot}",
+    "perfVsAll": "W porównaniu z ogólnym współczynnikiem zwycięstw przedmiotu",
+    "perfNote": "Dane przedmiotów z ARAMKit dla wszystkich bohaterów. Współczynnik wyborów to odsetek graczy, którzy ukończyli przedmiot (ogółem lub w tej klasie); według kolejności to udział przedmiotu wśród wszystkich przedmiotów ukończonych na tym miejscu. Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
   },
   "patchNotes": {
     "title": "Opis patcha",
@@ -1353,7 +1368,15 @@
     "detailHeading": "Ocena u wszystkich bohaterów",
     "detailNote": "Poziom {letter} według źródła, na podstawie gier wszystkich bohaterów.",
     "detailSeeList": "Zobacz ranking ulepszeń: {rarity}",
-    "detailUngraded": "To ulepszenie nie ma teraz oceny: nie jest aktywne albo źródło nie ma dla niego wiarygodnego wiersza."
+    "detailUngraded": "To ulepszenie nie ma teraz oceny: nie jest aktywne albo źródło nie ma dla niego wiarygodnego wiersza.",
+    "oddsTitle": "Szanse na rzadkość ulepszeń",
+    "oddsAnswer": "Pierwsza runda ulepszeń jest {rarity} w {pct}% przypadków, a pryzmatyczna w {prismatic}%.",
+    "oddsPick": "Runda {pick}",
+    "oddsNextTitle": "Co da następna runda",
+    "oddsNextLead": "Szanse następnej rundy według rzadkości poprzedniej rundy.",
+    "oddsStep": "Runda {from} → runda {to}",
+    "oddsAfter": "Po: {rarity}",
+    "oddsNote": "Gry z tego patcha w ARAMKit. Rundy liczą faktycznie wybrane ulepszenia, po kolei."
   },
   "method": {
     "title": "Jak oceniamy",

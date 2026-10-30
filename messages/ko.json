@@ -180,7 +180,13 @@
     "lead_aramgg": "티어와 승률 출처: ARAMGG.",
     "lead_aramkit": "티어와 승률 출처: ARAMKit.",
     "changeNote": "▲▼는 {patch} 패치 대비 변화입니다.",
-    "pageTitle": "챔피언 티어"
+    "pageTitle": "챔피언 티어",
+    "sideBlue": "블루 진영",
+    "sideRed": "레드 진영",
+    "sideDuration": "평균 게임 시간",
+    "sideAnswer": "블루 진영 승률이 레드 진영보다 {gap}%p 높습니다.",
+    "sideRoles": "모든 역할군에서 같습니다({low}~{high}%p).",
+    "sideGap": "블루 +{gap}"
   },
   "champion": {
     "indexTitle": "챔피언",
@@ -446,7 +452,8 @@
     "whoBuildsLead": "각 챔피언 빌드 페이지의 첫 번째 핵심 빌드입니다({name} 선택 게임만이 아닌 전체 게임 기준).",
     "whoBuildsFull": "전체 빌드",
     "whoMoreLead": "Google로 무료 로그인하면 {name}에 강한 챔피언과 약한 챔피언을 더 볼 수 있습니다.",
-    "whoMoreCta": "로그인하고 더 보기"
+    "whoMoreCta": "로그인하고 더 보기",
+    "highRankNote": "ARAMKit 상위 랭크 구간(전체 게임의 약 4분의 1)의 승률이며, 화살표는 전체 랭크와의 차이입니다."
   },
   "items": {
     "title": "아수라장 아이템",
@@ -535,7 +542,15 @@
     "usageVs": "그 챔피언의 다른 완성 아이템 대비 승률 차이(포인트)",
     "usageAugments": "구매자가 자주 든 증강",
     "usageAugmentsNote": "모든 챔피언 합산, {min}판 이상만. 승률 옆은 ARAMKit 리프트예요.",
-    "usageLift": "ARAMKit 리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)"
+    "usageLift": "ARAMKit 리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)",
+    "perfTitle": "승률과 선택률",
+    "perfAnswer": "{name}을(를) 완성한 게임의 승률은 {wr}%이며, {role}에게 가장 좋습니다({roleWr}%).",
+    "perfAnswerPlain": "{name}을(를) 완성한 게임의 승률은 {wr}%입니다.",
+    "perfByRole": "역할군별",
+    "perfBySlot": "몇 번째 아이템인지",
+    "perfSlot": "{slot}번째",
+    "perfVsAll": "이 아이템 전체 승률과의 차이",
+    "perfNote": "ARAMKit의 전체 챔피언 아이템 데이터입니다. 선택률은 이 아이템을 완성한 플레이어의 비율(전체 또는 그 역할군 안)이며, 순서별로는 그 순서에 완성된 아이템 전체에서 이 아이템이 차지하는 비율입니다. 1번째는 챔피언이 처음 완성한 아이템입니다. 뒤 순서 아이템일수록 긴 게임에서 완성되므로 순서끼리 비교하고 챔피언 승률과는 비교하지 마세요. {min}게임 이상인 칸만 표시합니다."
   },
   "patchNotes": {
     "title": "패치 노트",
@@ -1353,7 +1368,15 @@
     "detailHeading": "전체 챔피언 합계 등급",
     "detailNote": "출처 기준 티어는 {letter}입니다(전체 챔피언 게임 기준).",
     "detailSeeList": "{rarity} 티어 리스트 보기",
-    "detailUngraded": "이 증강은 현재 등급이 없습니다: 라이브가 아니거나 출처에 신뢰할 만한 데이터가 없습니다."
+    "detailUngraded": "이 증강은 현재 등급이 없습니다: 라이브가 아니거나 출처에 신뢰할 만한 데이터가 없습니다.",
+    "oddsTitle": "증강 희귀도 확률",
+    "oddsAnswer": "첫 번째 증강 라운드는 {pct}%가 {rarity}, {prismatic}%가 프리즘입니다.",
+    "oddsPick": "{pick}라운드",
+    "oddsNextTitle": "다음 라운드에는 무엇이 나올까",
+    "oddsNextLead": "이전 라운드의 희귀도에 따른 다음 라운드의 희귀도별 확률입니다.",
+    "oddsStep": "{from}라운드 → {to}라운드",
+    "oddsAfter": "이전 {rarity}",
+    "oddsNote": "ARAMKit의 이번 패치 게임 기준입니다. 라운드는 실제로 고른 증강의 순서로 셉니다."
   },
   "method": {
     "title": "등급 산정 방법",

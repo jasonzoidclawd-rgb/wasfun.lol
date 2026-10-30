@@ -29,6 +29,7 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
 };
 import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { loadBuildFeed } from "@/lib/data/build-feed";
+import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -300,6 +301,9 @@ export default async function AugmentDetailPage({
   const statId = augment.augmentId ?? augmentId;
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   const changes = (statId && loadChanges(augments).get(statId)) || [];
+  // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
+  const highFeed = stat && statId ? loadBuildFeed<BracketFeed>() : null;
+  const high = highFeed && statId ? (augmentHighRates(highFeed, PICK_MIN_GAMES).get(statId) ?? null) : null;
   // Who should take it: each champion's own win rate with this augment, public (owner decision 2026-10-28).
   const who = stat && statId ? loadAugmentChampions(statId, stat.wr) : null;
   const whoChampions = new Map<string, AugmentChampionMeta>();
@@ -438,6 +442,14 @@ export default async function AugmentDetailPage({
                         <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
                         <span className="text-[var(--color-text-secondary)] tabular">{stat.pr.toFixed(1)}%</span>
                         <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                      </div>
+                    )}
+                    {high && (
+                      <div className="mt-2 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]" title={t("highRankNote")}>
+                        <span className="text-[var(--color-text-muted)]">{tChamp("perfHigh")}</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{high.wr.toFixed(1)}%</span>
+                        <Delta value={high.wr - high.all} className="text-[13px]" title={t("highRankNote")} />
+                        <span className="sr-only">{t("highRankNote")}</span>
                       </div>
                     )}
                   </div>

@@ -242,7 +242,13 @@
     "lead_aramgg": "Paliers et taux de victoire issus d'ARAMGG.",
     "lead_aramkit": "Paliers et taux de victoire issus d'ARAMKit.",
     "changeNote": "▲▼ indiquent l'évolution depuis le patch {patch}.",
-    "pageTitle": "Paliers des champions"
+    "pageTitle": "Paliers des champions",
+    "sideBlue": "Côté bleu",
+    "sideRed": "Côté rouge",
+    "sideDuration": "Partie moy.",
+    "sideAnswer": "Le côté bleu gagne {gap} points plus souvent que le rouge.",
+    "sideRoles": "C'est vrai pour chaque classe ({low} à {high} points).",
+    "sideGap": "bleu +{gap}"
   },
   "champion": {
     "indexTitle": "Champions",
@@ -527,7 +533,8 @@
     "whoBuildsLead": "Le premier build principal de la page de builds de chaque champion, sur toutes ses parties, pas seulement avec {name}.",
     "whoBuildsFull": "Build complet",
     "whoMoreLead": "Connecte-toi gratuitement avec Google pour voir plus de champions avec lesquels {name} est fort ou faible.",
-    "whoMoreCta": "Se connecter pour voir plus"
+    "whoMoreCta": "Se connecter pour voir plus",
+    "highRankNote": "Taux de victoire dans le groupe de hauts rangs d'ARAMKit (environ un quart des parties) ; la flèche le compare à tous les rangs."
   },
   "items": {
     "title": "Objets ARAM : Chaos",
@@ -616,7 +623,15 @@
     "usageVs": "Points au-dessus ou en dessous des autres objets terminés du champion",
     "usageAugments": "Augments de ses acheteurs",
     "usageAugmentsNote": "Tous les champions additionnés, {min}+ parties seulement. À côté du taux de victoire : le gain selon ARAMKit.",
-    "usageLift": "Gain selon ARAMKit pour cet objet avec cet augment, en points"
+    "usageLift": "Gain selon ARAMKit pour cet objet avec cet augment, en points",
+    "perfTitle": "Taux de victoire et de sélection",
+    "perfAnswer": "{name} gagne {wr} % des parties où il est terminé, et fonctionne le mieux pour {role} ({roleWr} %).",
+    "perfAnswerPlain": "{name} gagne {wr} % des parties où il est terminé.",
+    "perfByRole": "Par classe",
+    "perfBySlot": "Par ordre d'objet",
+    "perfSlot": "Objet {slot}",
+    "perfVsAll": "Comparé au taux de victoire global de l'objet",
+    "perfNote": "Données d'objets d'ARAMKit sur tous les champions. Le taux de sélection est la part des joueurs qui ont terminé l'objet (au total ou dans cette classe) ; par ordre, c'est la part de l'objet parmi tous les objets terminés à ce rang. L'objet 1 est le premier objet terminé du champion. Les objets plus tardifs arrivent dans des parties plus longues : comparez les rangs entre eux, pas avec les taux de victoire des champions. Seulement les cases avec {min}+ parties."
   },
   "patchNotes": {
     "title": "Notes de patch",
@@ -1353,7 +1368,15 @@
     "detailHeading": "Note tous champions confondus",
     "detailNote": "Tier {letter} selon la source, à partir des parties de tous les champions.",
     "detailSeeList": "Voir le classement des augments {rarity}",
-    "detailUngraded": "Pas de note pour cet augment pour le moment : il n'est pas en jeu, ou la source n'a pas de ligne fiable pour lui."
+    "detailUngraded": "Pas de note pour cet augment pour le moment : il n'est pas en jeu, ou la source n'a pas de ligne fiable pour lui.",
+    "oddsTitle": "Chances de rareté des augments",
+    "oddsAnswer": "Le premier tour d'augments est {rarity} {pct} % du temps, et prismatique {prismatic} %.",
+    "oddsPick": "Tour {pick}",
+    "oddsNextTitle": "Ce que donne le tour suivant",
+    "oddsNextLead": "Les chances du tour suivant, selon la rareté du tour précédent.",
+    "oddsStep": "Tour {from} → tour {to}",
+    "oddsAfter": "Après {rarity}",
+    "oddsNote": "Parties de ce patch chez ARAMKit. Les tours comptent les augments réellement choisis, dans l'ordre."
   },
   "method": {
     "title": "Notre méthode de classement",
