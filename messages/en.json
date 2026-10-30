@@ -1942,5 +1942,16 @@
     "tableChampions": "Champions",
     "tableCaption": "Class average ({role}): {wr}% across {count} champions. The table updates with each data refresh.",
     "tableUnavailable": "These statistics are not available right now."
+  },
+  "faq": {
+    "title": "FAQ",
+    "championGoodQ": "Is {name} good in ARAM Mayhem?",
+    "championRank": "It ranks #{rank} of {count} champions.",
+    "championAugmentsQ": "What are the best augments for {name}?",
+    "augmentGoodQ": "Is {name} a good augment in ARAM Mayhem?",
+    "augmentWhoQ": "Which champions should take {name}?",
+    "augmentPickQ": "At which pick should you take {name}?",
+    "updatedQ": "How current are these numbers?",
+    "updatedA": "They come from {source} and were last refreshed on {date}. We check for new data twice a day."
   }
 }

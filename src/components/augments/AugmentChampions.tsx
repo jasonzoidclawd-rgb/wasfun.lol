@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AugmentChampionLists } from "@/components/augments/AugmentChampionLists";
 import { Delta } from "@/components/ui/broadcast";
-import type { ChampionPairRow, PickRound } from "@/lib/augments/augment-champions";
+import { bestPickRound, type ChampionPairRow, type PickRound } from "@/lib/augments/augment-champions";
 
 export type AugmentChampionMeta = { name: string; icon: string; tier: string | null };
 
@@ -61,8 +61,7 @@ export async function AugmentChampions({
     : null;
 
   // the pick with the highest win rate, called out only when it clearly beats the augment overall
-  const bestRound = rounds.reduce<PickRound | null>((b, r) => (r.wr != null && (b?.wr == null || r.wr > b.wr) ? r : b), null);
-  const showBest = bestRound && bestRound.wr! - baseline >= 0.5 ? bestRound : null;
+  const showBest = bestPickRound(rounds, baseline);
   const maxShare = Math.max(1, ...rounds.map((r) => r.share));
 
   return (

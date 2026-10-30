@@ -1942,5 +1942,16 @@
     "tableChampions": "英雄数",
     "tableCaption": "职业平均（{role}）：{count} 位英雄合计胜率 {wr}%。表格随每次数据更新。",
     "tableUnavailable": "这些数据目前无法显示。"
+  },
+  "faq": {
+    "title": "常见问题",
+    "championGoodQ": "{name} 在海克斯大乱斗强吗？",
+    "championRank": "在 {count} 位英雄中排名第 {rank}。",
+    "championAugmentsQ": "{name} 最适合哪些强化符文？",
+    "augmentGoodQ": "{name} 在海克斯大乱斗好用吗？",
+    "augmentWhoQ": "哪些英雄适合拿 {name}？",
+    "augmentPickQ": "{name} 第几轮拿最好？",
+    "updatedQ": "这些数据有多新？",
+    "updatedA": "数据来自 {source}，最近一次更新于 {date}。我们每天检查两次新数据。"
   }
 }

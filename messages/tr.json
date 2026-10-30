@@ -1942,5 +1942,16 @@
     "tableChampions": "Şampiyonlar",
     "tableCaption": "Sınıf ortalaması ({role}): {count} şampiyonda %{wr}. Tablo her veri güncellemesinde yenilenir.",
     "tableUnavailable": "Bu istatistikler şu anda gösterilemiyor."
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular",
+    "championGoodQ": "{name}, ARAM: Şamata'da güçlü mü?",
+    "championRank": "{count} şampiyon arasında {rank}. sırada.",
+    "championAugmentsQ": "{name} için en iyi eklentiler hangileri?",
+    "augmentGoodQ": "{name}, ARAM: Şamata'da iyi bir eklenti mi?",
+    "augmentWhoQ": "{name} eklentisini hangi şampiyonlar almalı?",
+    "augmentPickQ": "{name} kaçıncı seçimde alınmalı?",
+    "updatedQ": "Bu rakamlar ne kadar güncel?",
+    "updatedA": "Veriler {source} kaynağından geliyor ve en son {date} tarihinde yenilendi. Yeni verileri günde iki kez kontrol ediyoruz."
   }
 }

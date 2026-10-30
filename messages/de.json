@@ -1942,5 +1942,16 @@
     "tableChampions": "Champions",
     "tableCaption": "Klassenschnitt ({role}): {wr} % über {count} Champions. Die Tabelle aktualisiert sich mit jeder Datenaktualisierung.",
     "tableUnavailable": "Diese Statistiken sind gerade nicht verfügbar."
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "championGoodQ": "Ist {name} in ARAM: Chaos gut?",
+    "championRank": "Platz {rank} von {count} Champions.",
+    "championAugmentsQ": "Welche Augmentierungen sind für {name} die besten?",
+    "augmentGoodQ": "Ist {name} in ARAM: Chaos eine gute Augmentierung?",
+    "augmentWhoQ": "Welche Champions sollten {name} nehmen?",
+    "augmentPickQ": "Bei welcher Wahl sollte man {name} nehmen?",
+    "updatedQ": "Wie aktuell sind diese Zahlen?",
+    "updatedA": "Sie stammen von {source} und wurden zuletzt am {date} aktualisiert. Wir prüfen zweimal täglich auf neue Daten."
   }
 }

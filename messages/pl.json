@@ -1942,5 +1942,16 @@
     "tableChampions": "Bohaterowie",
     "tableCaption": "Średnia klasy ({role}): {wr}% w {count} bohaterach. Tabela aktualizuje się z każdym odświeżeniem danych.",
     "tableUnavailable": "Te statystyki są teraz niedostępne."
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "championGoodQ": "Jak radzi sobie {name} w ARAM: Chaos?",
+    "championRank": "Miejsce {rank} z {count} bohaterów.",
+    "championAugmentsQ": "Jakie ulepszenia są najlepsze dla bohatera {name}?",
+    "augmentGoodQ": "Czy ulepszenie {name} jest dobre w ARAM: Chaos?",
+    "augmentWhoQ": "Którzy bohaterowie powinni brać {name}?",
+    "augmentPickQ": "Przy którym wyborze brać {name}?",
+    "updatedQ": "Jak aktualne są te dane?",
+    "updatedA": "Pochodzą z {source}, ostatnio odświeżone {date}. Nowe dane sprawdzamy dwa razy dziennie."
   }
 }

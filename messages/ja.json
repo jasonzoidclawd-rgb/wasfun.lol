@@ -1942,5 +1942,16 @@
     "tableChampions": "チャンピオン数",
     "tableCaption": "クラス平均（{role}）：{count} 体の合計勝率 {wr}%。表はデータ更新ごとに変わります。",
     "tableUnavailable": "この統計は現在表示できません。"
+  },
+  "faq": {
+    "title": "よくある質問",
+    "championGoodQ": "ランダムミッド：メイヘムで{name}は強い？",
+    "championRank": "{count}体のチャンピオン中{rank}位です。",
+    "championAugmentsQ": "{name}におすすめのオーグメントは？",
+    "augmentGoodQ": "ランダムミッド：メイヘムで{name}は強いオーグメント？",
+    "augmentWhoQ": "{name}はどのチャンピオンが取るべき？",
+    "augmentPickQ": "{name}は何ピック目に取るべき？",
+    "updatedQ": "このデータはどれくらい新しい？",
+    "updatedA": "データは{source}のもので、最終更新は{date}です。新しいデータは1日2回確認しています。"
   }
 }

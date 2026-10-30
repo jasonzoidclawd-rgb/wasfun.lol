@@ -1942,5 +1942,16 @@
     "tableChampions": "Champions",
     "tableCaption": "Moyenne de la classe ({role}) : {wr} % sur {count} champions. Le tableau suit chaque mise à jour des données.",
     "tableUnavailable": "Ces statistiques ne sont pas disponibles pour le moment."
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "championGoodQ": "Que vaut {name} en ARAM : Chaos ?",
+    "championRank": "Classement : {rank} sur {count} champions.",
+    "championAugmentsQ": "Quels sont les meilleurs augments pour {name} ?",
+    "augmentGoodQ": "Que vaut l'augment {name} en ARAM : Chaos ?",
+    "augmentWhoQ": "Quels champions devraient prendre {name} ?",
+    "augmentPickQ": "À quel choix prendre {name} ?",
+    "updatedQ": "Ces chiffres sont-ils à jour ?",
+    "updatedA": "Ils proviennent de {source} et ont été actualisés le {date}. Nous vérifions les nouvelles données deux fois par jour."
   }
 }
