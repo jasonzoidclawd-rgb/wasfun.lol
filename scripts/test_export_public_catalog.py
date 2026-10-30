@@ -7,7 +7,9 @@ import unittest
 from pathlib import Path
 
 from export_public_catalog import (
+    add_public_localized_augment_descriptions,
     build_augment_introductions,
+    build_public_augments,
     build_live_augment_slugs,
     build_shipped_augment_ids,
     sanitized_description,
@@ -82,6 +84,47 @@ class AugmentIntroductionsTests(unittest.TestCase):
     def test_no_manifest_dates_nothing(self):
         with tempfile.TemporaryDirectory() as directory:
             self.assertEqual(build_augment_introductions(Path(directory)), {})
+
+
+
+class PublicAugmentTextTests(unittest.TestCase):
+    def test_english_card_text_fills_a_missing_wiki_text(self):
+        row = {"slug": "orbitallaser", "effectTextByLocale": {
+            "en": {"desc": "Gain <spellName>Orbital Laser</spellName> Summoner Spell."},
+            "zh_tw": {"desc": "獲得衛星雷射炮召喚師技能。"},
+        }}
+        add_public_localized_augment_descriptions(row)
+        self.assertEqual(row["description"], "Gain Orbital Laser Summoner Spell.")
+        self.assertEqual(row["description_zh_TW"], "獲得衛星雷射炮召喚師技能。")
+
+    def test_wiki_text_wins_and_tooltip_backs_an_empty_desc(self):
+        row = {"slug": "x", "wikiDescription": "Wiki text.", "effectTextByLocale": {"en": {"desc": "Card."}}}
+        add_public_localized_augment_descriptions(row)
+        self.assertNotIn("description", row)
+        upgrade = {"slug": "upgrade-mikaels-blessing", "effectTextByLocale": {
+            "en": {"desc": "", "tooltip": "Gain Mikael's Blessing."},
+        }}
+        add_public_localized_augment_descriptions(upgrade)
+        self.assertEqual(upgrade["description"], "Gain Mikael's Blessing.")
+
+
+class PublicAugmentCatalogTests(unittest.TestCase):
+    def test_placeholders_and_win_rate_coverage_stay_out(self):
+        rows = [
+            {"slug": "bees", "augmentId": "BEES", "name": "Bees!", "availability": {"status": "confirmed_live"}},
+            {"slug": "mystery-augment", "name": "???", "availability": {"status": "removed"}},
+            {"slug": "missing-ping-augment", "augmentId": "ARAM_MissingPingAugment", "name": "???", "availability": {"status": "candidate_registry_present"}},
+        ]
+        catalog = {"augments": rows, "counts": {"augments": 3, "winRateCoverage": 1, "availability": {
+            "confirmed_live": 1, "removed": 1, "candidate_registry_present": 1}}}
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "augments.json").write_text(json.dumps(catalog))
+            (Path(directory) / "pool-rules.json").write_text(json.dumps({}))
+            public = build_public_augments(Path(directory), {"winRateCoverage"})
+        self.assertEqual([a["slug"] for a in public["augments"]], ["bees"])
+        self.assertEqual(public["counts"]["augments"], 1)
+        self.assertEqual(public["counts"]["availability"], {"confirmed_live": 1, "removed": 0, "candidate_registry_present": 0})
+        self.assertNotIn("winRateCoverage", public["counts"])
 
 
 if __name__ == "__main__":

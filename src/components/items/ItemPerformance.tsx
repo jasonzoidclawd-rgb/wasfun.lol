@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { Delta } from "@/components/ui/broadcast";
 import type { ItemPerformance as Perf } from "@/lib/stats/aramkit-extras";
 
@@ -12,16 +13,17 @@ export async function ItemPerformance({ name, perf, minGames }: { name: string; 
   const t = await getTranslations("items");
   const tb = await getTranslations("bc");
   const tf = await getTranslations("tierList.filters");
+  const locale = await getLocale();
   const best = perf.roles.length > 1 ? perf.roles.reduce((a, b) => (b.wr > a.wr ? b : a)) : null;
-  const pct = (v: number) => `${v.toFixed(1)}%`;
+  const pct = (v: number) => `${formatDecimal(v, 1, locale)}%`;
   return (
     // The note names the games floor; no game counts are shown (rendered-HTML lint exception).
     <section data-provider-counts="" aria-labelledby="item-perf" className="flex flex-col gap-4">
       <h2 id="item-perf" className="bc-h2">{t("perfTitle")}</h2>
       <p className="max-w-[68ch] text-[15px] font-medium leading-normal text-[var(--color-text-primary)]">
         {best
-          ? t("perfAnswer", { name, wr: perf.all.wr.toFixed(1), role: tf(best.role), roleWr: best.wr.toFixed(1) })
-          : t("perfAnswerPlain", { name, wr: perf.all.wr.toFixed(1) })}
+          ? t("perfAnswer", { name, wr: formatDecimal(perf.all.wr, 1, locale), role: tf(best.role), roleWr: formatDecimal(best.wr, 1, locale) })
+          : t("perfAnswerPlain", { name, wr: formatDecimal(perf.all.wr, 1, locale) })}
       </p>
       <div className="bc-stats max-w-[420px]">
         <div className="flex-[1_1_0] px-4 py-3">

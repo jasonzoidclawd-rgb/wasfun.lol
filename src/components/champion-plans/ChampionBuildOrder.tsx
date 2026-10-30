@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Delta } from "@/components/ui/broadcast";
 import type { BuildItemInfo, BuildRow, ChampionBuilds } from "@/lib/champions/champion-builds";
 import { BuildItemIcon, BuildItemLink, familyChip, itemName, k, MostBuiltTag, pct, SUB } from "./build-parts";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 /**
  * A champion's item builds on the Plan tab (lib/champions/champion-builds):
@@ -26,6 +27,7 @@ export function ChampionBuildOrder({
   source: string;
   minGames: number;
 }) {
+  const locale = useLocale();
   const t = useTranslations("itemBuild");
   const tb = useTranslations("bc");
   const tc = useTranslations("champion");
@@ -100,7 +102,7 @@ export function ChampionBuildOrder({
                   setCi(0);
                 }}
               >
-                {familyName(f.key)} <span className="ml-1 font-semibold text-[var(--color-text-muted)]">{f.share.toFixed(f.share < 1 ? 1 : 0)}%</span>
+                {familyName(f.key)} <span className="ml-1 font-semibold text-[var(--color-text-muted)]">{formatDecimal(f.share, f.share < 1 ? 1 : 0, locale)}%</span>
               </button>
             ))}
           </div>
@@ -163,7 +165,7 @@ export function ChampionBuildOrder({
                     <span className={SUB}>{tb("wr")}</span>
                     <span className="font-display text-[22px] font-extrabold leading-none text-[var(--color-text-primary)]">{pct(route.wr)}</span>
                     <Delta value={route.vs} className="text-[13px]" title={t("vsCore")} />
-                    <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{t("routeShare", { share: route.share.toFixed(0) })}</span>
+                    <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{t("routeShare", { share: formatDecimal(route.share, 0, locale) })}</span>
                   </div>
                   {mini(t("starters"), route.starters.map((s) => ({ ...s, ids: s.items })))}
                   {mini(t("boots"), route.boots.map((b) => ({ ...b, ids: [b.item] })))}
@@ -195,14 +197,14 @@ export function ChampionBuildOrder({
                     <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(top.wr)}</span>
                     <Delta value={top.vs} className="text-[12px]" title={t("vsSlot")} />
                     <span className="text-[12px] font-medium text-[var(--color-text-muted)]">
-                      {tb("pr")} {top.share.toFixed(1)}%
+                      {tb("pr")} {formatDecimal(top.share, 1, locale)}%
                     </span>
                   </div>
                   {rest.slice(0, 2).map((r) => (
                     <div key={r.item} className={`flex items-center justify-between gap-1.5 border-t border-dashed border-[var(--color-border-row)] pt-1.5 text-[12.5px] ${dim(r)}`}>
                       {itemLink(r.item, name(r.item), "min-w-0 truncate text-[var(--color-text-secondary)]")}
                       <span className="flex shrink-0 items-baseline gap-x-1 tabular">
-                        <span className="font-semibold text-[var(--color-text-primary)]">{r.wr.toFixed(1)}%</span>
+                        <span className="font-semibold text-[var(--color-text-primary)]">{formatDecimal(r.wr, 1, locale)}%</span>
                         <Delta value={r.vs} className="text-[11px]" title={t("vsSlot")} />
                       </span>
                     </div>

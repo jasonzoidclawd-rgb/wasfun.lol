@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { Delta } from "@/components/ui/broadcast";
 import type { AugmentChampionMeta } from "@/components/augments/AugmentChampions";
 import { ROLE_EVEN_SPREAD, type RoleRow } from "@/lib/augments/augment-champions";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 /**
  * An augment by role, the way a build guide walks through it ("assassins:
@@ -23,6 +24,7 @@ export async function AugmentRoles({
   rows: RoleRow[];
   champions: Map<string, AugmentChampionMeta>;
 }) {
+  const locale = await getLocale();
   if (rows.length < 2) return null;
   const t = await getTranslations("augments");
   const tf = await getTranslations("tierList.filters");
@@ -30,8 +32,8 @@ export async function AugmentRoles({
   const worst = rows[rows.length - 1];
   const answer =
     best.wr - worst.wr < ROLE_EVEN_SPREAD
-      ? t("whoRolesEven", { name, low: worst.wr.toFixed(1), high: best.wr.toFixed(1) })
-      : t("whoRolesAnswer", { name, best: tf(best.role), bestWr: best.wr.toFixed(1), worst: tf(worst.role), worstWr: worst.wr.toFixed(1) });
+      ? t("whoRolesEven", { name, low: formatDecimal(worst.wr, 1, locale), high: formatDecimal(best.wr, 1, locale) })
+      : t("whoRolesAnswer", { name, best: tf(best.role), bestWr: formatDecimal(best.wr, 1, locale), worst: tf(worst.role), worstWr: formatDecimal(worst.wr, 1, locale) });
 
   return (
     <div className="max-w-[760px]">
@@ -61,7 +63,7 @@ export async function AugmentRoles({
             </ol>
             <span className="flex items-baseline justify-end gap-1.5 tabular max-sm:col-start-2 max-sm:row-start-1">
               <span className="font-display text-[17px] font-extrabold leading-none text-[var(--color-text-primary)]">
-                {r.wr.toFixed(1)}
+                {formatDecimal(r.wr, 1, locale)}
                 <span className="text-xs text-[var(--color-text-muted)]">%</span>
               </span>
               <Delta value={r.wr - baseline} className="w-[3.6em] text-[12.5px]" />

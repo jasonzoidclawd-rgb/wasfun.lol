@@ -256,62 +256,65 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {following && <div className="pt-8"><FollowingCard champions={following} fromPatch={previousPatch} /></div>}
 
       <section className="flex flex-wrap gap-6 pb-[72px] pt-14">
-        <div className="min-w-0 flex-[1_1_520px]">
-          <div className="mb-2 flex items-baseline justify-between gap-3">
-            <h2 className="bc-h2">{t("changedIn", { patch: patch ?? "" })}</h2>
-            <Link href="/patch-notes" className="bc-link">
-              {t("patchNotesLink")}
-            </Link>
-          </div>
-          {augStats && changed.length > 0 && (
-            <div className="grid grid-cols-[36px_minmax(0,1fr)_96px] gap-x-3.5 border-b border-[var(--color-border-hover)] pb-2 pt-1.5 md:grid-cols-[36px_minmax(0,1fr)_120px]">
-              <span />
-              <span />
-              <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
-                <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                <DeltaHead title={deltaTitle} />
-              </span>
+        {/* without a structural patch there is no "Changed in …" to state */}
+        {patch && (
+          <div className="min-w-0 flex-[1_1_520px]">
+            <div className="mb-2 flex items-baseline justify-between gap-3">
+              <h2 className="bc-h2">{t("changedIn", { patch })}</h2>
+              <Link href="/patch-notes" className="bc-link">
+                {t("patchNotesLink")}
+              </Link>
             </div>
-          )}
-          {changed.length === 0 ? (
-            <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch: patch ?? "" })}</p>
-          ) : (
-            changed.map(({ a, kind }) => {
-              const name = localizedName(a, locale);
-              const kindLabel = tb(`kind.${kind}`);
-              return (
-                <Link
-                  key={a.slug}
-                  href={`/augments/${a.slug}`}
-                  className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
-                >
-                  <AugmentIcon
-                    src={a.icon}
-                    name={name}
-                    rarity={a.rarity}
-                    label={RARITIES.has(a.rarity) ? tb(`rarity.${a.rarity}`) : a.rarity}
-                    note={tb("changedNote", { kind: kindLabel, patch: patch ?? "" })}
-                    size={36}
-                  />
-                  <span className="min-w-0">
-                    <span className="bc-name block">{name}</span>
-                    <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
-                    <AugmentMeta meta={tagIndex ? metaFor(tagIndex, a) : undefined} className="mt-1" />
-                  </span>
-                </Link>
-              );
-            })
-          )}
-          {augStats && changed.length > 0 && (
-            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">
-              {tb("acrossAll")}
-              {statsPredatePatch && <> {t("changedPredates", { patch: patch ?? "", date: augStats.dataDate ?? "" })}</>}
-            </p>
-          )}
-          {changeList.status === "provisional" && (
-            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>
-          )}
-        </div>
+            {augStats && changed.length > 0 && (
+              <div className="grid grid-cols-[36px_minmax(0,1fr)_96px] gap-x-3.5 border-b border-[var(--color-border-hover)] pb-2 pt-1.5 md:grid-cols-[36px_minmax(0,1fr)_120px]">
+                <span />
+                <span />
+                <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
+                  <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
+                  <DeltaHead title={deltaTitle} />
+                </span>
+              </div>
+            )}
+            {changed.length === 0 ? (
+              <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch })}</p>
+            ) : (
+              changed.map(({ a, kind }) => {
+                const name = localizedName(a, locale);
+                const kindLabel = tb(`kind.${kind}`);
+                return (
+                  <Link
+                    key={a.slug}
+                    href={`/augments/${a.slug}`}
+                    className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
+                  >
+                    <AugmentIcon
+                      src={a.icon}
+                      name={name}
+                      rarity={a.rarity}
+                      label={RARITIES.has(a.rarity) ? tb(`rarity.${a.rarity}`) : a.rarity}
+                      note={tb("changedNote", { kind: kindLabel, patch: patch ?? "" })}
+                      size={36}
+                    />
+                    <span className="min-w-0">
+                      <span className="bc-name block">{name}</span>
+                      <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
+                      <AugmentMeta meta={tagIndex ? metaFor(tagIndex, a) : undefined} className="mt-1" />
+                    </span>
+                  </Link>
+                );
+              })
+            )}
+            {augStats && changed.length > 0 && (
+              <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">
+                {tb("acrossAll")}
+                {statsPredatePatch && <> {t("changedPredates", { patch: patch ?? "", date: augStats.dataDate ?? "" })}</>}
+              </p>
+            )}
+            {changeList.status === "provisional" && (
+              <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>
+            )}
+          </div>
+        )}
         <div className="flex max-w-[560px] flex-[1_1_340px] flex-col justify-between gap-6 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] p-7">
           <div>
             <div className="bc-kicker">{t("plansKicker")}</div>

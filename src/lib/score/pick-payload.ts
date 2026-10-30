@@ -3,12 +3,12 @@
  * client needs to grade cards, name a pick, flag close calls and hint rerolls
  * with no network (so the screen works offline once loaded).
  *
- * Labels follow the data the provider actually publishes. No card has a
- * champion-specific win row (the provider's champion rows copy the global
- * row), so a card's win rate is the augment's measured rate across all
- * champions, and its letter is graded from all champions too; neither is ever
- * shown as this champion's own. Its pick rate IS this champion's own when the
- * provider lists the pair, else a bound ("under" the least-picked listed one).
+ * Cards are graded on one footing: a card's win rate is the augment's measured
+ * rate across all champions, and its letter is graded from all champions too;
+ * neither is ever shown as this champion's own (the provider's champion-specific
+ * rows appear on the champion page, not here). Its pick rate IS this champion's
+ * own when the provider lists the pair, else a bound ("under" the least-picked
+ * listed one).
  */
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import type { Letter } from "./grade";

@@ -17,6 +17,7 @@
  * inherit it outlined; a tier with no well-measured member takes the band of its
  * member closest to zero, outlined, and never feeds the Plan card.
  */
+import type { TierLetter } from "@/lib/stats/tier-letter";
 import { Phi } from "./normal";
 
 export const LAMBDA = 0.25;
@@ -35,6 +36,13 @@ export function bandOf(x: number): Letter {
   if (x > -3.5) return "C";
   return "D";
 }
+
+/**
+ * The site's one letter scale (S+ to C, src/lib/stats/tier-letter.ts) for a
+ * band: five bands onto five letters, middle onto middle, so the Pick screen
+ * wears the same scale as /augments and the tier lists. Grading is unchanged.
+ */
+export const SITE_LETTER: Record<Letter, TierLetter> = { S: "S+", A: "S", B: "A", C: "B", D: "C" };
 
 export interface GradeInput {
   id: string;

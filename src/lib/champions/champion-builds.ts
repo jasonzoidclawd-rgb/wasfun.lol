@@ -1,6 +1,6 @@
 import type { Item } from "@/lib/types";
 import type { ItemsFile } from "@/lib/items/catalog";
-import { isMayhemItemId, itemIdentifier, mayhemCounterpart } from "@/lib/items/catalog";
+import { itemIdentifier, mayhemCounterpart } from "@/lib/items/catalog";
 import { localizedName } from "@/lib/i18n/localized-name";
 
 /**
@@ -220,7 +220,7 @@ export function resolveBuildItems(itemIds: string[], data: ItemsFile, locale: st
   for (const raw of itemIds) {
     const row = byId.get(Number(raw));
     if (!row) continue;
-    const shown = (!isMayhemItemId(row.id) && mayhemCounterpart(data, row)) || row;
+    const shown = mayhemCounterpart(data, row) ?? row;
     const ident = itemIdentifier(shown);
     out[raw] = { name: localizedName(shown, locale), icon: shown.icon ?? row.icon ?? null, href: ident ? `/items/${ident}` : null };
   }

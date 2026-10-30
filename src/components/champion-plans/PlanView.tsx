@@ -10,6 +10,7 @@ import { useChampionPlanMeter } from "@/lib/champion-plans/useMeter";
 import { SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { comparePlanRows, type ChampionPlan, type PlanRow } from "@/lib/champion-plans/build";
 import { compactCount } from "@/lib/stats/compact-count";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   prismatic: { bg: "rgba(200,150,255,0.15)", fg: "#c896ff", edge: "rgba(200,150,255,0.4)" },
@@ -227,7 +228,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                             {tb("seen")}
                           </span>
                           <span className="font-display text-[12px] font-bold tabular-nums text-[var(--color-text-secondary)]">
-                            {a.seen.toFixed(1)}
+                            {formatDecimal(a.seen, 1, locale)}
                             <span className="text-[10px] text-[var(--color-text-muted)]">%</span>
                           </span>
                         </span>
@@ -238,7 +239,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                       <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
                         {wr != null && (
                           <>
-                            {wr.toFixed(1)}
+                            {formatDecimal(wr, 1, locale)}
                             <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
                           </>
                         )}
@@ -248,7 +249,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                       <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
                         {pr != null ? (
                           <>
-                            {pr.toFixed(1)}
+                            {formatDecimal(pr, 1, locale)}
                             <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
                           </>
                         ) : (

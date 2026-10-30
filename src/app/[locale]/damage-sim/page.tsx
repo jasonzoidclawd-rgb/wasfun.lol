@@ -16,10 +16,10 @@ import { parseItemStats, computeDamageProfile, computeMagicDamageProfile } from 
 import DamageCalculator, { type CalcChampion, type CalcItem } from "@/components/damage-sim/DamageCalculator";
 import { itemGrade } from "@/lib/items/build-rate";
 import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
-import { GameText } from "@/components/augments/GameText";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 // ─── Data loaders ─────────────────────────────────────────────────────────────
 
@@ -96,26 +96,8 @@ interface Augment {
   description_ja?: string | null;
   description_ko?: string | null;
   rarity: "prismatic" | "gold" | "silver";
-  win_rate: number;
   icon?: string;
-  description?: string;
   set?: string;
-}
-
-type AugmentTag =
-  | "CRIT"
-  | "AD"
-  | "AP"
-  | "ATTACK_SPEED"
-  | "ON_HIT"
-  | "LETHALITY"
-  | "MAGIC_PEN"
-  | "OMNIVAMP"
-  | "DMG_AMP"
-  | "TRUE_DMG";
-
-interface TaggedAugment extends Augment {
-  tags: AugmentTag[];
 }
 
 // ─── Stat parsing helpers ─────────────────────────────────────────────────────
@@ -138,63 +120,17 @@ function descriptionStatLines(description: string): string[] {
   return statLines;
 }
 
-// ─── Augment tagging ──────────────────────────────────────────────────────────
-
-function tagAugment(aug: Augment): AugmentTag[] {
-  const desc = (aug.description ?? "").toLowerCase();
-  const tags: AugmentTag[] = [];
-
-  if (/critical strike|crit(?!ical)/.test(desc)) tags.push("CRIT");
-  if (/\battack damage\b|\bbad\b/.test(desc) || /bonus attack damage/.test(desc)) tags.push("AD");
-  if (/ability power|\bap\b/.test(desc)) tags.push("AP");
-  if (/attack speed/.test(desc)) tags.push("ATTACK_SPEED");
-  if (/on.hit/.test(desc)) tags.push("ON_HIT");
-  if (/lethality/.test(desc)) tags.push("LETHALITY");
-  if (/magic pen(?:etration)?|magic resist(?:ance)? reduction/.test(desc)) tags.push("MAGIC_PEN");
-  if (/omnivamp|life steal/.test(desc)) tags.push("OMNIVAMP");
-  if (/\btrue damage\b/.test(desc)) tags.push("TRUE_DMG");
-  // Damage amplification: explicit % damage bonus
-  if (
-    /\d+%\s+(?:bonus\s+)?(?:physical|magic|true|)?\s*damage(?!\s+reduction)/.test(desc) ||
-    /\bdeal\b.*?\d+%.*?(?:more|increased|bonus)\s+damage/.test(desc) ||
-    /\bincrease[sd]?\b.*?\bdamage\b.*?\d+%/.test(desc)
-  ) tags.push("DMG_AMP");
-
-  return tags;
+/**
+ * Stat lines for an item. Mayhem-exclusive rows (Stormrazor, Heartsteel…) carry
+ * no id and keep their stats as one "50 Attack Damage, 20% Attack Speed" string;
+ * their description is prose, so reading it dropped all seven from the tables.
+ */
+function itemStatLines(item: Item): string[] {
+  if (item.slug && typeof item.stats === "string") return item.stats.split(/,\s*/).filter(Boolean);
+  const id = item.id ?? 0;
+  const isModified = id >= 200_000 && id < 900_000;
+  return !isModified && item.wikiStats?.length ? item.wikiStats : descriptionStatLines(item.description ?? "");
 }
-
-const TAG_STYLE: Record<AugmentTag, string> = {
-  CRIT:         "bg-amber-400/15 text-amber-300 border-amber-400/30",
-  AD:           "bg-red-400/15 text-red-300 border-red-400/30",
-  AP:           "bg-blue-400/15 text-blue-300 border-blue-400/30",
-  ATTACK_SPEED: "bg-green-400/15 text-green-300 border-green-400/30",
-  ON_HIT:       "bg-purple-400/15 text-purple-300 border-purple-400/30",
-  LETHALITY:    "bg-orange-400/15 text-orange-300 border-orange-400/30",
-  MAGIC_PEN:    "bg-cyan-400/15 text-cyan-300 border-cyan-400/30",
-  OMNIVAMP:     "bg-rose-400/15 text-rose-300 border-rose-400/30",
-  DMG_AMP:      "bg-yellow-400/15 text-yellow-300 border-yellow-400/30",
-  TRUE_DMG:     "bg-white/10 text-white/80 border-white/20",
-};
-
-
-const TAG_MESSAGE_KEY: Record<AugmentTag, string> = {
-  CRIT:         "tagCrit",
-  AD:           "tagAD",
-  AP:           "tagAP",
-  ATTACK_SPEED: "tagAttackSpeed",
-  ON_HIT:       "tagOnHit",
-  LETHALITY:    "tagLethality",
-  MAGIC_PEN:    "tagMagicPen",
-  OMNIVAMP:     "tagOmnivamp",
-  DMG_AMP:      "tagDmgAmp",
-  TRUE_DMG:     "tagTrueDmg",
-};
-
-const RARITY_STYLE: Record<string, string> = {
-  prismatic: "text-purple-300",
-  gold:      "text-amber-400",
-  silver:    "text-slate-300",
-};
 
 const TARGET_ARMOR = 100;
 const TARGET_MR = 50;
@@ -222,7 +158,6 @@ export default async function DamageSimPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("damageSim");
-  const tRarity = await getTranslations("bc.rarity");
 
   const [allItems, augments, calcChampions] = await Promise.all([
     loadItems(),
@@ -255,11 +190,7 @@ export default async function DamageSimPage({
     const id = item.id ?? 0;
     if (id > 0 && id < 200_000 && !item.slug) continue;
 
-    const isModified = id >= 200_000 && id < 900_000;
-    const statsSource =
-      !isModified && item.wikiStats?.length
-        ? item.wikiStats
-        : descriptionStatLines(item.description ?? "");
+    const statsSource = itemStatLines(item);
 
     const parsed = parseItemStats(statsSource);
     if (!parsed.attackDamage || parsed.attackDamage < 30) continue;
@@ -305,11 +236,7 @@ export default async function DamageSimPage({
     const id = item.id ?? 0;
     if (id > 0 && id < 200_000 && !item.slug) continue;
 
-    const isModified = id >= 200_000 && id < 900_000;
-    const statsSource =
-      !isModified && item.wikiStats?.length
-        ? item.wikiStats
-        : descriptionStatLines(item.description ?? "");
+    const statsSource = itemStatLines(item);
 
     const parsed = parseItemStats(statsSource);
     if (!parsed.abilityPower || parsed.abilityPower < 30) continue;
@@ -335,43 +262,20 @@ export default async function DamageSimPage({
     return true;
   });
 
-  // ── Augment tagging ────────────────────────────────────────────────────────
-
-  const tagged: TaggedAugment[] = augments
-    .map((a) => ({ ...a, tags: tagAugment(a) }))
-    .filter((a) => a.tags.length > 0)
-    .sort((a, b) => {
-      const order = ["prismatic", "gold", "silver"];
-      return order.indexOf(a.rarity) - order.indexOf(b.rarity) || (b.win_rate ?? 0) - (a.win_rate ?? 0);
-    });
-
-  // Group by primary tag
-  const byTag: Partial<Record<AugmentTag, TaggedAugment[]>> = {};
-  for (const aug of tagged) {
-    for (const tag of aug.tags) {
-      if (!byTag[tag]) byTag[tag] = [];
-      byTag[tag]!.push(aug);
-    }
-  }
-
-  const TAG_ORDER: AugmentTag[] = ["CRIT", "DMG_AMP", "TRUE_DMG", "AD", "AP", "ON_HIT", "ATTACK_SPEED", "LETHALITY", "MAGIC_PEN", "OMNIVAMP"];
-
   // ── Pre-parse item stats for calculator ───────────────────────────────────
 
   const calcItems: CalcItem[] = [];
   const calcSeen = new Set<string>();
+  let exclusiveId = 0;
   for (const item of allItems) {
-    const id = item.id ?? 0;
-    if (id <= 0) continue;
+    // exclusives have no Riot id: the calculator keys them by a negative one
+    const id = item.slug && item.id == null ? --exclusiveId : (item.id ?? 0);
+    if (id === 0) continue;
     if (id > 0 && id < 200_000 && !item.slug) continue;
     if (calcSeen.has(item.name)) continue;
     calcSeen.add(item.name);
 
-    const isModified = id >= 200_000 && id < 900_000;
-    const statsSource =
-      !isModified && item.wikiStats?.length
-        ? item.wikiStats
-        : descriptionStatLines(item.description ?? "");
+    const statsSource = itemStatLines(item);
     const parsed = parseItemStats(statsSource);
 
     // Only include items that give meaningful combat stats
@@ -492,55 +396,6 @@ export default async function DamageSimPage({
         </div>
       </section>
 
-      {/* ─── Augment Interaction Labels ─── */}
-      <section>
-        <SectionHeading>{t("augmentInteractionsTitle")}</SectionHeading>
-        <p className="text-xs text-[var(--color-text-muted)] mb-4">
-          {t("augmentInteractionsSubtitle", { count: tagged.length })}
-        </p>
-        <div className="space-y-6">
-          {TAG_ORDER.filter((tag) => byTag[tag]?.length).map((tag) => (
-            <div key={tag}>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)] mb-2.5 flex items-center gap-2">
-                <span className={`px-2 py-0.5 rounded border text-[10px] ${TAG_STYLE[tag]}`}>
-                  {t(TAG_MESSAGE_KEY[tag])}
-                </span>
-                <span>{t("augmentCount", { count: byTag[tag]!.length })}</span>
-              </h3>
-              <div className="space-y-1.5">
-                {byTag[tag]!.map((aug) => (
-                  <div
-                    key={aug.slug}
-                    className="flex items-start gap-3 p-3 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)]/40"
-                  >
-                    <div className="flex items-center gap-2 shrink-0 w-40">
-                      <span className={`text-xs font-semibold ${RARITY_STYLE[aug.rarity]}`}>
-                        {tRarity(aug.rarity).slice(0, 1).toUpperCase()}
-                      </span>
-                      <span className="text-sm font-medium text-[var(--color-text-primary)] truncate">
-                        {localizedName(aug, locale)}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1 shrink-0">
-                      {aug.tags.map((tagKey) => (
-                        <span key={tagKey} className={`text-[10px] px-1.5 py-0.5 rounded border ${TAG_STYLE[tagKey]}`}>
-                          {t(TAG_MESSAGE_KEY[tagKey])}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="text-xs text-[var(--color-text-muted)] leading-relaxed flex-1 min-w-0">
-                      <GameText text={localizedDescription(aug, locale) || aug.description || ""} />
-                    </p>
-                    <span className="text-xs text-[var(--color-text-muted)] shrink-0 tabular-nums">
-                      {aug.win_rate != null ? `${aug.win_rate.toFixed(1)}%` : "—"}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* ─── Item Damage Table ─── */}
       <section>
@@ -568,14 +423,14 @@ export default async function DamageSimPage({
                 >
                   <td className="px-4 py-2.5 font-medium text-[var(--color-text-primary)]">{localizedName(row.item, locale)}</td>
                   <Num>{row.ad}</Num>
-                  <Num>{row.critChancePct > 0 ? `${row.critChancePct.toFixed(0)}%` : "—"}</Num>
-                  <Num>{row.critDamagePct > 0 ? `+${row.critDamagePct.toFixed(0)}%` : "—"}</Num>
+                  <Num>{row.critChancePct > 0 ? `${formatDecimal(row.critChancePct, 0, locale)}%` : "—"}</Num>
+                  <Num>{row.critDamagePct > 0 ? `+${formatDecimal(row.critDamagePct, 0, locale)}%` : "—"}</Num>
                   <Num>{row.lethality > 0 ? row.lethality : "—"}</Num>
-                  <Num>{row.armorPenPct > 0 ? `${row.armorPenPct.toFixed(0)}%` : "—"}</Num>
-                  <Num className="font-semibold text-[var(--color-text-primary)]">{row.effectiveAD.toFixed(1)}</Num>
-                  <Num className="text-amber-400">{row.critAutoHit > 0 ? row.critAutoHit.toFixed(1) : "—"}</Num>
+                  <Num>{row.armorPenPct > 0 ? `${formatDecimal(row.armorPenPct, 0, locale)}%` : "—"}</Num>
+                  <Num className="font-semibold text-[var(--color-text-primary)]">{formatDecimal(row.effectiveAD, 1, locale)}</Num>
+                  <Num className="text-amber-400">{row.critAutoHit > 0 ? formatDecimal(row.critAutoHit, 1, locale) : "—"}</Num>
                   <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-[var(--color-neon-primary)]">
-                    {row.expectedMult.toFixed(2)}×
+                    {formatDecimal(row.expectedMult, 2, locale)}×
                   </td>
                 </tr>
               ))}
@@ -613,12 +468,12 @@ export default async function DamageSimPage({
                 >
                   <td className="px-4 py-2.5 font-medium text-[var(--color-text-primary)]">{localizedName(row.item, locale)}</td>
                   <Num>{row.ap}</Num>
-                  <Num>{row.magicPenPct > 0 ? `${row.magicPenPct.toFixed(0)}%` : "—"}</Num>
+                  <Num>{row.magicPenPct > 0 ? `${formatDecimal(row.magicPenPct, 0, locale)}%` : "—"}</Num>
                   <Num>{row.magicPenFlat > 0 ? row.magicPenFlat : "—"}</Num>
-                  <Num>{row.effectiveMR.toFixed(1)}</Num>
-                  <Num className="font-semibold text-[var(--color-text-primary)]">{(row.magicMultiplier * 100).toFixed(1)}%</Num>
+                  <Num>{formatDecimal(row.effectiveMR, 1, locale)}</Num>
+                  <Num className="font-semibold text-[var(--color-text-primary)]">{formatDecimal(row.magicMultiplier * 100, 1, locale)}%</Num>
                   <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-blue-300">
-                    {(row.ap * row.magicMultiplier).toFixed(1)}
+                    {formatDecimal(row.ap * row.magicMultiplier, 1, locale)}
                   </td>
                 </tr>
               ))}

@@ -2,6 +2,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { tierBadgeClass } from "./tier-style";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type HeroChampion = LocalizedNameRecord & {
   slug: string;
@@ -40,13 +41,13 @@ export async function HeroMover({
         <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-[var(--color-text-secondary)]">
           <span>{t("heroRank", { rank: champion.rank, total })}</span>
           <span>
-            {champion.win_rate.toFixed(1)}% <span className="text-[var(--color-text-muted)]">{t("heroWinRate")}</span>
+            {formatDecimal(champion.win_rate, 1, locale)}% <span className="text-[var(--color-text-muted)]">{t("heroWinRate")}</span>
           </span>
           {/* "— pick" labels a number we do not have. Drop the whole stat
               rather than print a placeholder next to a real one. */}
           {champion.pick_rate != null ? (
             <span>
-              {champion.pick_rate.toFixed(1)}%{" "}
+              {formatDecimal(champion.pick_rate, 1, locale)}%{" "}
               <span className="text-[var(--color-text-muted)]">{t("heroPickRate")}</span>
             </span>
           ) : null}

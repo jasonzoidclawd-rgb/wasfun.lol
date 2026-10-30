@@ -54,4 +54,12 @@ describe("Mayhem item catalog", () => {
     expect(mayhemCounterpart(data, jade)?.id).toBe(223031);
     expect(mayhemCounterpart(data, byName("Infinity Edge")!)).toBeNull();
   });
+
+  it("sends the base and ARAM rows of a Mayhem-exclusive item to the exclusive page", () => {
+    for (const id of [3095, 223095, 4403, 3430]) {
+      const row = data.items.find((i) => i.id === id)!;
+      expect(mayhemCounterpart(data, row)?.slug, String(id)).toBeTruthy();
+    }
+    expect(mayhemCounterpart(data, data.items.find((i) => i.id === 3095)!)?.slug).toBe("stormrazor");
+  });
 });

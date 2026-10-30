@@ -88,17 +88,19 @@ export function mayhemCatalog(data: ItemsFile): { exclusive: Item[]; items: Item
 }
 
 /**
- * The Mayhem row a non-Mayhem item row stands for (same name), so a link to
- * another mode's copy (patch notes link 77xxxx rows) lands on the Mayhem item.
+ * The Mayhem row an item row stands for (same name), so a link to another
+ * mode's copy (patch notes link 77xxxx rows) lands on the Mayhem item. A
+ * Mayhem-exclusive item wins over its base and ARAM-variant rows too: the
+ * build feed records Stormrazor as 3095 (Summoner's Rift, 3 200 gold), while
+ * Mayhem sells its own 3 000-gold Stormrazor.
  */
 export function mayhemCounterpart(data: ItemsFile, item: Item): Item | null {
-  if (isMayhemItemId(item.id) || item.slug) return null;
+  if (item.slug) return null;
   const key = item.name.toLowerCase();
-  return (
-    data.mayhemExclusive.find((i) => i.name.toLowerCase() === key) ??
-    mayhemCatalog(data).items.find((i) => i.name.toLowerCase() === key) ??
-    null
-  );
+  const exclusive = data.mayhemExclusive.find((i) => i.name.toLowerCase() === key);
+  if (exclusive) return exclusive;
+  if (isMayhemItemId(item.id)) return null;
+  return mayhemCatalog(data).items.find((i) => i.name.toLowerCase() === key) ?? null;
 }
 
 /** The URL identifier for an item: slug for Mayhem-exclusive items, numeric id otherwise. */

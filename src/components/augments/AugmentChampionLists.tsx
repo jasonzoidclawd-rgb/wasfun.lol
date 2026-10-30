@@ -8,6 +8,7 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { Delta } from "@/components/ui/broadcast";
 import { useSessionHint } from "@/lib/auth/useSessionHint";
 import type { AugmentChampionRow, AugmentChampionsResponse } from "@/lib/api/augment-champions";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const COLS = "grid grid-cols-[minmax(0,1fr)_64px_72px] gap-x-2.5";
 
@@ -72,7 +73,7 @@ export function AugmentChampionLists({
                 <span className="truncate font-display text-[15px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{c.name}</span>
               </span>
               <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">
-                {c.wr.toFixed(1)}
+                {formatDecimal(c.wr, 1, locale)}
                 <span className="text-xs text-[var(--color-text-muted)]">%</span>
               </span>
               <Delta value={c.lift} />

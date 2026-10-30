@@ -36,6 +36,22 @@ type RawAugment = {
   availability?: { status?: string };
 };
 
+// Every code the decision engine (src/lib/decision/evaluate.ts) and the pool
+// (src/lib/scoring/pool-orchestrator.ts) can attach to a candidate.
+const ADVISOR_CODES = [
+  "reliability:no-data", "reliability:high-confidence", "reliability:bounded-confidence", "reliability:rarity-prior",
+  "synergy:combo", "synergy:mechanical", "synergy:ability-fit", "synergy:current-items", "synergy:planned-items",
+  "novelty:system-breaker", "round:value-positive", "round:value-negative",
+  "hard-incompatible", "mechanical-trap", "kit-mismatch",
+  "excluded:wrong-rarity", "excluded:not-in-residual-pool", "excluded:disabled", "excluded:removed",
+  "excluded:candidate_registry_present", "excluded:unverified_legacy", "excluded:conflict", "excluded:owned",
+  "excluded:mutually-exclusive", "excluded:seen-offer", "excluded:hard-exclusion", "excluded:ability-ineligible",
+  "excluded:resource-mismatch", "excluded:tag-mismatch", "excluded:item-exclusion",
+] as const;
+
+/** "excluded:wrong-rarity" → "excluded_wrong_rarity" (message keys cannot hold ":" or "-" cleanly). */
+const advisorCodeKey = (code: string) => code.replace(/[:-]/g, "_");
+
 export async function generateMetadata({
   params,
 }: {
@@ -123,6 +139,9 @@ export default async function AdvisorPage({
           rarityPrismatic: t("advRarityPrismatic"),
           offered: t("advOffered"),
           offeredHelp: t("advOfferedHelp"),
+          owned: t("advOwned"),
+          ownedHelp: t("advOwnedHelp"),
+          ownedSearch: t("advOwnedSearch"),
           rerolls: t("advRerolls"),
           goldenReroll: t("advGoldenReroll"),
           evaluate: t("advEvaluate"),
@@ -144,6 +163,7 @@ export default async function AdvisorPage({
           needOffers: t("advNeedOffers"),
           signIn: t("advSignIn"),
           gradeLabels,
+          codeLabels: Object.fromEntries(ADVISOR_CODES.map((code) => [code, t(`advCode.${advisorCodeKey(code)}`)])),
           lockedTitle: t("lockedTitle"),
           lockedBody: t("lockedBody"),
           lockedCta: t("lockedCta"),

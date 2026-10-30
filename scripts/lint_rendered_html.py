@@ -39,10 +39,14 @@ COUNT_RULE = "count of games"
 RULES: list[tuple[str, re.Pattern[str]]] = [
     ("plus-minus", re.compile(r"±")),
     ("confidence", re.compile(r"\bconfidence\b|置信|信賴度|信頼度|신뢰도", re.I)),
-    ("significant", re.compile(r"\bsignifican(?:t|ce)\b|显著|顯著|有意差|유의", re.I)),
+    ("significant", re.compile(r"\bsignifican(?:t|tly|ce)\b|显著|顯著|有意差|有意に|유의|significativamente", re.I)),
     ("two-decimal percentage", re.compile(r"(?<![\d.])\d+\.\d{2}\s*%")),
     ("decimal lift", re.compile(r"[+\-−]\s?\d+\.\d+\s*(?:pp\b|points?\b|個百分點|个百分点|ポイント|%p)", re.I)),
-    (COUNT_RULE, re.compile(r"\d[\d,.]*\s*(?:games?\b|場對局|场对局|場比賽|场比赛|試合|게임)", re.I)),
+    (COUNT_RULE, re.compile(
+        r"\d[\d,.]*\s*(?:games?\b|場對局|场对局|場比賽|场比赛|試合|게임"
+        r"|Spiele[n]?\b|parties\b|partidas\b|игр[ыа]?\b|gier\b|gry\b|trận\b|maç\b)",
+        re.I,
+    )),
 ]
 
 

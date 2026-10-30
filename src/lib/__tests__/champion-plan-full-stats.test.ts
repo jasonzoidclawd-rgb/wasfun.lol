@@ -165,8 +165,8 @@ describe("champion plan full public WR/PR", () => {
     expect(view).toContain('t("offered", { count: rows.length + unseen.length })');
     expect(view).not.toContain("unseenOwn");
     expect(view).not.toContain("col.rows.slice(0, 1)");
-    expect(view).toContain("pr.toFixed(1)");
-    expect(view).toContain("wr.toFixed(1)");
+    expect(view).toContain("formatDecimal(pr, 1, locale)");
+    expect(view).toContain("formatDecimal(wr, 1, locale)");
     expect(build).not.toContain("PLAN_SIZE");
     expect(build).not.toContain(".slice(0,");
     expect(page).toContain("champions.map((c) => ({ locale, slug: c.slug }))");

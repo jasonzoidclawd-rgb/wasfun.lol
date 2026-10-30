@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { checkRateLimit } from "../api/rate-limit";
+import { checkRateLimit, clientAddress } from "../api/rate-limit";
 import { FEEDBACK_KINDS, IMAGE_MAX_BYTES, MAX_IMAGES, MESSAGE_MAX, MESSAGE_MIN, type FeedbackKind } from "./limits";
 
 export * from "./limits";
@@ -54,11 +54,6 @@ export interface FeedbackDeps {
 
 function json(body: unknown, status: number): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "unknown";
 }
 
 /** The image's real type from its first bytes, whatever the browser called it. */

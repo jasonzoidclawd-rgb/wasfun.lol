@@ -35,7 +35,6 @@ const requiredKeys = [
   "damageSim.subtitle",
   "damageSim.buildCalculator",
   "damageSim.formulaReference",
-  "damageSim.augmentInteractionsTitle",
   "damageSim.attacker",
   "damageSim.target",
   "damageSim.selectChampionPlaceholder",

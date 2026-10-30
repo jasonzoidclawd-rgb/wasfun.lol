@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { RARITY_ORDER, type Rarity, type RarityOdds as Odds } from "@/lib/stats/aramkit-extras";
 
 const FILL: Record<Rarity, string> = {
@@ -37,8 +38,9 @@ function OddsBar({ odds, label }: { odds: Record<Rarity, number>; label: string 
 export async function RarityOdds({ odds }: { odds: Odds }) {
   const t = await getTranslations("tiers");
   const tp = await getTranslations("pick");
+  const locale = await getLocale();
   const rarity = (r: Rarity) => tp(`rarity_${r}`);
-  const describe = (o: Record<Rarity, number>) => RARITY_ORDER.map((r) => `${rarity(r)} ${o[r].toFixed(1)}%`).join(", ");
+  const describe = (o: Record<Rarity, number>) => RARITY_ORDER.map((r) => `${rarity(r)} ${formatDecimal(o[r], 1, locale)}%`).join(", ");
   const first = odds.picks[0];
   const top = RARITY_ORDER.reduce((a, b) => (first.odds[b] > first.odds[a] ? b : a));
   const steps = [...new Set(odds.next.map((n) => n.step))];
@@ -46,7 +48,7 @@ export async function RarityOdds({ odds }: { odds: Odds }) {
     <section className="glass-card mt-4 p-4" aria-labelledby="rarity-odds">
       <h2 id="rarity-odds" className="text-lg font-bold">{t("oddsTitle")}</h2>
       <p className="mt-1 text-[15px] font-medium text-[var(--color-text-primary)]">
-        {t("oddsAnswer", { rarity: rarity(top), pct: first.odds[top].toFixed(0), prismatic: first.odds.prismatic.toFixed(0) })}
+        {t("oddsAnswer", { rarity: rarity(top), pct: formatDecimal(first.odds[top], 0, locale), prismatic: formatDecimal(first.odds.prismatic, 0, locale) })}
       </p>
       <ul className="mt-3 flex gap-4 text-[12.5px] font-semibold">
         {RARITY_ORDER.map((r) => (

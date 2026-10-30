@@ -5,6 +5,7 @@ import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
 import { notFound } from "next/navigation";
+import { isConfirmedLive } from "@/lib/augments/availability";
 import { computeOracleScore, hasMeasuredWinRate, type ComboTier } from "@/lib/scoring/oracle-score";
 import type { AbilityProfile } from "@/lib/types";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
@@ -357,21 +358,24 @@ export default async function ChampionPage({
     },
   ];
 
+  // Without a member pool, count what the game can offer now: retired and
+  // disabled rows are known entities, never part of any champion's pool.
+  const offerable = augments.filter(isConfirmedLive);
   const poolRaritySummary: PoolRaritySummary[] = [
     {
       key: "silver",
       label: t("silver"),
-      count: pool?.silver.length ?? augments.filter((augment) => augment.rarity === "silver").length,
+      count: pool?.silver.length ?? offerable.filter((augment) => augment.rarity === "silver").length,
     },
     {
       key: "gold",
       label: t("gold"),
-      count: pool?.gold.length ?? augments.filter((augment) => augment.rarity === "gold").length,
+      count: pool?.gold.length ?? offerable.filter((augment) => augment.rarity === "gold").length,
     },
     {
       key: "prismatic",
       label: t("prismatic"),
-      count: pool?.prismatic.length ?? augments.filter((augment) => augment.rarity === "prismatic").length,
+      count: pool?.prismatic.length ?? offerable.filter((augment) => augment.rarity === "prismatic").length,
     },
   ];
 
@@ -564,7 +568,7 @@ export default async function ChampionPage({
         title={t("poolConstruction")}
         subtitle={t("poolConstructionSubtitle", {
           name: champName,
-          kept: pool?.total ?? augments.length,
+          kept: pool?.total ?? offerable.length,
           total: augments.length,
         })}
         rarityTitle={t("poolRarityMix")}
