@@ -46,6 +46,12 @@ export const SIGNED_IN_SHOWN = 10;
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
+/** The pick with the highest win rate, only when it beats the augment overall by half a point or more. */
+export function bestPickRound(rounds: readonly PickRound[], baseline: number): PickRound | null {
+  const best = rounds.reduce<PickRound | null>((b, r) => (r.wr != null && (b?.wr == null || r.wr > b.wr) ? r : b), null);
+  return best && best.wr! - baseline >= 0.5 ? best : null;
+}
+
 /**
  * Only champions the augment was offered to carry a row (a champion-restricted
  * augment has rows for just its champions). Among those with enough games,

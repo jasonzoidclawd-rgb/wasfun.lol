@@ -29,6 +29,7 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
 };
 import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { loadBuildFeed } from "@/lib/data/build-feed";
+import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -42,7 +43,7 @@ import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
-import { computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
+import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { AugmentGuide } from "@/components/augments/AugmentGuide";
 import { augmentGuide } from "@/lib/augments/augment-guides";
@@ -54,6 +55,9 @@ import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 import { nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
+import { EntityFaq } from "@/components/seo/EntityFaq";
+import { longDate, type FaqItem } from "@/lib/seo/faq";
+import { getStatsProvider } from "@/lib/data/stats-provider";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -301,6 +305,9 @@ export default async function AugmentDetailPage({
   const statId = augment.augmentId ?? augmentId;
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   const changes = (statId && loadChanges(augments).get(statId)) || [];
+  // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
+  const highFeed = stat && statId ? loadBuildFeed<BracketFeed>() : null;
+  const high = highFeed && statId ? (augmentHighRates(highFeed, PICK_MIN_GAMES).get(statId) ?? null) : null;
   // Who should take it: each champion's own win rate with this augment, public (owner decision 2026-10-28).
   const who = stat && statId ? loadAugmentChampions(statId, stat.wr) : null;
   const whoChampions = new Map<string, AugmentChampionMeta>();
@@ -334,6 +341,43 @@ export default async function AugmentDetailPage({
       }
     }
   }
+  // Questions and answers from the same numbers the header and "who should take it" show.
+  const tq = await getTranslations("faq");
+  const faq: FaqItem[] = [];
+  if (stats?.patch && stat && !stat.thin && stat.wr != null && stat.pr != null) {
+    faq.push({
+      question: tq("augmentGoodQ", { name: augmentName }),
+      answer: t("metaLiveStats", { name: augmentName, rarity: rarityLabel[augment.rarity], patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
+    });
+  }
+  if (who?.available) {
+    const named = (rows: typeof who.best) =>
+      rows.slice(0, 3).flatMap((r) => {
+        const champion = whoChampions.get(r.slug);
+        return champion ? [t("whoAnswerItem", { champion: champion.name, wr: formatDecimal(r.wr, 1, locale) })] : [];
+      });
+    const top = named(who.best);
+    const bottom = named(who.worst);
+    if (top.length) {
+      faq.push({
+        question: tq("augmentWhoQ", { name: augmentName }),
+        answer: sentences(
+          locale,
+          t("whoAnswerBest", { name: augmentName, best: nameList(top, locale) }),
+          bottom.length ? t("whoAnswerWorst", { worst: nameList(bottom, locale) }) : null,
+        ),
+      });
+    }
+    const round = bestPickRound(who.rounds, who.baseline);
+    if (round) {
+      faq.push({
+        question: tq("augmentPickQ", { name: augmentName }),
+        answer: t("whoRoundsBest", { name: augmentName, pick: round.pick, wr: formatDecimal(round.wr!, 1, locale), delta: formatDecimal(round.wr! - who.baseline, 1, locale) }),
+      });
+    }
+  }
+  const faqDate = faq.length ? longDate(stats?.dataDate, locale) : null;
+  if (faqDate) faq.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date: faqDate }) });
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   // The wiki's full text translated into this language, when a current
   // translation exists; otherwise Riot's in-game card text.
@@ -439,6 +483,14 @@ export default async function AugmentDetailPage({
                         <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
                         <span className="text-[var(--color-text-secondary)] tabular">{formatDecimal(stat.pr, 1, locale)}%</span>
                         <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                      </div>
+                    )}
+                    {high && (
+                      <div className="mt-2 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]" title={t("highRankNote")}>
+                        <span className="text-[var(--color-text-muted)]">{tChamp("perfHigh")}</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{formatDecimal(high.wr, 1, locale)}%</span>
+                        <Delta value={high.wr - high.all} className="text-[13px]" title={t("highRankNote")} />
+                        <span className="sr-only">{t("highRankNote")}</span>
                       </div>
                     )}
                   </div>
@@ -580,6 +632,7 @@ export default async function AugmentDetailPage({
             </p>
           )}
         </div>
+        <EntityFaq items={faq} url={pageUrl} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <div className="mt-10">
           <V3AdSlot slot="v3-augment" />

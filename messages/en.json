@@ -242,7 +242,13 @@
     "lead_aramgg": "Tiers and win rates from ARAMGG.",
     "lead_aramkit": "Tiers and win rates from ARAMKit.",
     "changeNote": "▲▼ show the change since patch {patch}.",
-    "pageTitle": "Champion tiers"
+    "pageTitle": "Champion tiers",
+    "sideBlue": "Blue side",
+    "sideRed": "Red side",
+    "sideDuration": "Avg game",
+    "sideAnswer": "Blue side wins {gap} points more often than red.",
+    "sideRoles": "The gap holds for every class ({low} to {high} points).",
+    "sideGap": "blue +{gap}"
   },
   "champion": {
     "indexTitle": "Champions",
@@ -527,7 +533,8 @@
     "whoBuildsLead": "Each champion's top core build (the first on its build page), from all its games, not only games with {name}.",
     "whoBuildsFull": "Full build",
     "whoMoreLead": "Sign in free with Google to see more champions {name} is strong and weak with.",
-    "whoMoreCta": "Sign in to see more"
+    "whoMoreCta": "Sign in to see more",
+    "highRankNote": "Win rate in ARAMKit's high-rank bracket (about a quarter of games); the arrow compares it with all ranks."
   },
   "items": {
     "title": "ARAM Mayhem Items",
@@ -616,7 +623,15 @@
     "usageVs": "Points above or below the champion's other finished items",
     "usageAugments": "Augments its buyers hold",
     "usageAugmentsNote": "All champions added up, {min}+ games only. Beside the win rate is ARAMKit's lift for the pair.",
-    "usageLift": "ARAMKit's lift for this item with this augment, in points"
+    "usageLift": "ARAMKit's lift for this item with this augment, in points",
+    "perfTitle": "Win and pick rate",
+    "perfAnswer": "{name} wins {wr}% of the games it is finished in, and does best for {role} ({roleWr}%).",
+    "perfAnswerPlain": "{name} wins {wr}% of the games it is finished in.",
+    "perfByRole": "By class",
+    "perfBySlot": "By item order",
+    "perfSlot": "Item {slot}",
+    "perfVsAll": "Compared with the item's overall win rate",
+    "perfNote": "ARAMKit's item rates across all champions. Pick rate is the share of players who finished the item (overall or in that class); by item order it is the item's share of all items finished at that number. Item 1 is the champion's first finished item. Later items come in longer games, so compare item numbers with each other, not with champion win rates. Only cells with {min}+ games."
   },
   "patchNotes": {
     "title": "Patch Notes",
@@ -1375,7 +1390,15 @@
     "detailHeading": "Grade across all champions",
     "detailNote": "Tier {letter} by the source, from all champions' games.",
     "detailSeeList": "See the {rarity} tier list",
-    "detailUngraded": "No grade for this augment right now: it is not live, or the source has no reliable row for it."
+    "detailUngraded": "No grade for this augment right now: it is not live, or the source has no reliable row for it.",
+    "oddsTitle": "Augment rarity odds",
+    "oddsAnswer": "The first augment round is {rarity} {pct}% of the time, and prismatic {prismatic}%.",
+    "oddsPick": "Round {pick}",
+    "oddsNextTitle": "What the next round looks like",
+    "oddsNextLead": "The next round's odds, split by the rarity of the round before.",
+    "oddsStep": "Round {from} → round {to}",
+    "oddsAfter": "After {rarity}",
+    "oddsNote": "From ARAMKit's games this patch. Rounds count the augments actually chosen, in order."
   },
   "method": {
     "title": "How we rank",
@@ -1941,5 +1964,16 @@
     "tableChampions": "Champions",
     "tableCaption": "Class average ({role}): {wr}% across {count} champions. The table updates with each data refresh.",
     "tableUnavailable": "These statistics are not available right now."
+  },
+  "faq": {
+    "title": "FAQ",
+    "championGoodQ": "Is {name} good in ARAM Mayhem?",
+    "championRank": "It ranks #{rank} of {count} champions.",
+    "championAugmentsQ": "What are the best augments for {name}?",
+    "augmentGoodQ": "Is {name} a good augment in ARAM Mayhem?",
+    "augmentWhoQ": "Which champions should take {name}?",
+    "augmentPickQ": "At which pick should you take {name}?",
+    "updatedQ": "How current are these numbers?",
+    "updatedA": "They come from {source} and were last refreshed on {date}. We check for new data twice a day."
   }
 }

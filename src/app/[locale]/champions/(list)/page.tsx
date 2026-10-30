@@ -12,6 +12,9 @@ import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { pickRateCoverageLevel } from "@/lib/champions/pick-rate-coverage";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { loadBuildFeed } from "@/lib/data/build-feed";
+import { loadAramkitExtras, mapSides, roleSides, type BracketFeed } from "@/lib/stats/aramkit-extras";
+import { SideSummary } from "@/components/champions/SideSummary";
 
 export type ChampionEntry = {
   slug: string;
@@ -98,6 +101,11 @@ export default async function ChampionsIndexPage({
   // the legend names a patch only when some arrow is actually drawn
   const fromPatch = [...changes.values()].find((c) => c.sincePatch != null && c.fromPatch)?.fromPatch ?? null;
   const statsPatch = clocks.statisticsPatch;
+  // blue/red side and game length (ARAMKit's map file) with each class's side gap (build feed)
+  const maps = mapSides(loadAramkitExtras());
+  const sideFeed = maps.length ? loadBuildFeed<BracketFeed>() : null;
+  const roleOf = new Map(raw.map((c) => [c.slug, c.tags?.[0]]));
+  const sides = sideFeed ? roleSides(sideFeed, (slug) => roleOf.get(slug)) : [];
   const rows: TierRow[] = raw.map((c) => ({
     slug: c.slug,
     name: localizedName(c, locale),
@@ -127,6 +135,7 @@ export default async function ChampionsIndexPage({
               <StatsFreshLine measuredOn={measuredOn}>{tb("statsUpdated", { date: new Date(`${measuredOn}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" }) })}</StatsFreshLine>
             </div>
           )}
+          <SideSummary maps={maps} roles={sides} />
         </>
       }
       ad={<V3AdSlot slot="v3-champions" />}
