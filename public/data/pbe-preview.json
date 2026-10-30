@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
-  "observed_at": "2026-10-29T22:25:11.553003Z",
+  "observed_at": "2026-10-30T01:44:39.218213Z",
   "events": [
     {
       "entity_type": "augment",
@@ -35,7 +35,7 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -67,7 +67,7 @@
         "rarity": "prismatic",
         "tooltip": ""
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -135,7 +135,7 @@
           80.0
         ]
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -304,7 +304,7 @@
         "base_stats.health": 590.0,
         "base_stats.healthPerLevel": 107.0
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -361,7 +361,7 @@
         ],
         "base_stats.attackDamage": 54.0
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -399,7 +399,7 @@
       "after": {
         "base_stats.healthPerLevel": 105.0
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -451,7 +451,7 @@
           6.0
         ]
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -489,7 +489,7 @@
       "after": {
         "description": "<mainText><stats><attention> 7</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
@@ -527,7 +527,7 @@
       "after": {
         "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 10% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
       },
-      "detected_at": "2026-10-29T22:25:11.553003Z",
+      "detected_at": "2026-10-30T01:44:39.218213Z",
       "source_patch_label": "pbe-cycle-16.22.8334968+branch.releases-16-22.content.release",
       "landed": false,
       "is_hotfix": false,
