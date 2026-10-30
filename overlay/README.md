@@ -27,8 +27,9 @@ On macOS (10.15 or later; a local build, no published installer) the app asks
 once for Screen Recording, which it needs to read window titles and the cards.
 macOS applies the permission after the app is reopened; until then the tray
 says so, and its "Screen Recording settings…" item opens the right pane. The
-bundle is ad-hoc signed (`signingIdentity: "-"`), and macOS ties an ad-hoc
-grant to that exact build, so every rebuild needs the grant again:
+bundle is ad-hoc signed (`signingIdentity: "-"`) unless the release has the
+Developer ID secrets (docs/operations/macos-signing.md), and macOS ties an
+ad-hoc grant to that exact build, so every rebuild needs the grant again:
 `tccutil reset ScreenCapture` with the `identifier` from `tauri.conf.json`,
 reopen the app, allow it. The game window is found in the system window list
 by its title (`game_window/macos.rs`); nothing reads the game process.

@@ -95,6 +95,11 @@ describe("overlay page is the one path to the download", () => {
     expect(source).toContain('tm("downloadUnavailable")');
   });
 
+  test("the Mac button carries the Gatekeeper way past an unnotarized app, right under it", () => {
+    // Until the Mac app is notarized, macOS 15 offers only Done / Move to Trash (2026-10-30 report).
+    expect(source).toMatch(/<OverlayDownloadButtons[\s\S]*?\/>\s*\)\}\s*\{platforms\.includes\("mac"\) && \([\s\S]*?t\("downloadMacGatekeeper"\)/);
+  });
+
   test("the device-link form waits for an overlay build that shows a code", () => {
     expect(source).toContain("deviceLinkEnabled() &&");
   });

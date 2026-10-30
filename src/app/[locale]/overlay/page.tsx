@@ -187,6 +187,9 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                       }}
                     />
                   )}
+                  {platforms.includes("mac") && (
+                    <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">{t("downloadMacGatekeeper")}</p>
+                  )}
                 </div>
               )}
 
