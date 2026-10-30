@@ -100,6 +100,14 @@ describe("overlay page is the one path to the download", () => {
     expect(source).toMatch(/<OverlayDownloadButtons[\s\S]*?\/>\s*\)\}\s*\{platforms\.includes\("mac"\) && \([\s\S]*?t\("downloadMacGatekeeper"\)/);
   });
 
+  test("Mac players get the whole setup as numbered steps, including the reopen and the after-update fix", () => {
+    // Owner report 2026-10-30: the Mac app only worked after Open Anyway, the terms, Screen Recording
+    // and a reopen; an ad-hoc signed update also needs the permission granted again.
+    expect(source).toMatch(/platforms\.includes\("mac"\) && \(\s*<section[\s\S]*?t\("macTitle"\)[\s\S]*?<ol/);
+    expect(source).toContain("macSteps = [\"install\", \"open\", \"terms\", \"record\", \"update\"]");
+    expect(source).not.toContain('t("setupMac")');
+  });
+
   test("the device-link form waits for an overlay build that shows a code", () => {
     expect(source).toContain("deviceLinkEnabled() &&");
   });

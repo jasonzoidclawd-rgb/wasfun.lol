@@ -65,6 +65,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const features = ["letters", "rates", "reroll", "champSelect", "itemSets"] as const;
   const legend = ["letter", "wr", "pr", "change", "reroll", "swap", "collecting"] as const;
   const trust = ["automate", "hidden", "inject", "updates", "riot"] as const;
+  const macSteps = ["install", "open", "terms", "record", "update"] as const;
   const badges = overlayShot(locale, "badges");
   const shot = { width: OVERLAY_SHOT_SIZE.width, height: OVERLAY_SHOT_SIZE.height };
   const open = overlayDownloadEnabled();
@@ -234,9 +235,18 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
               <li>• {t("setupBorderless")}</li>
               <li>• {t("setupFront")}</li>
               <li>• {t("setupSmartScreen")}</li>
-              {platforms.includes("mac") && <li>• {t("setupMac")}</li>}
             </ul>
           </section>
+          {platforms.includes("mac") && (
+            <section className="bc-card p-[clamp(18px,3vw,28px)]" aria-labelledby="overlay-mac">
+              <h2 id="overlay-mac" className="bc-label">{t("macTitle")}</h2>
+              <ol className="mt-3.5 list-decimal space-y-2.5 pl-5 text-[15px] leading-normal text-[var(--color-text-secondary)]">
+                {macSteps.map((step) => (
+                  <li key={step}>{t(`macStep_${step}`)}</li>
+                ))}
+              </ol>
+            </section>
+          )}
         </div>
       </div>
 
