@@ -1,6 +1,7 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { AugmentTagMeta } from "@/lib/augments/tag-meta";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 /**
  * The metadata line of an augment mention: its letter across all champions,
@@ -20,6 +21,7 @@ export function AugmentMeta({
   size?: "sm" | "md";
   className?: string;
 }) {
+  const locale = useLocale();
   const t = useTranslations("augTag");
   const tp = useTranslations("pick");
   if (meta === undefined) return null;
@@ -41,9 +43,9 @@ export function AugmentMeta({
           label={tp(meta.outlined ? "gradeLabelThin" : "gradeLabel", { letter: meta.letter })}
         />
       )}
-      {meta.wr != null && <span className="tabular">{t("wr", { value: meta.wr.toFixed(1) })}</span>}
+      {meta.wr != null && <span className="tabular">{t("wr", { value: formatDecimal(meta.wr, 1, locale) })}</span>}
       {meta.wr != null && meta.pr != null && <span aria-hidden="true" className="text-[var(--color-text-muted)]">·</span>}
-      {meta.pr != null && <span className="tabular text-[var(--color-text-muted)]">{t("pr", { value: meta.pr.toFixed(1) })}</span>}
+      {meta.pr != null && <span className="tabular text-[var(--color-text-muted)]">{t("pr", { value: formatDecimal(meta.pr, 1, locale) })}</span>}
     </span>
   );
 }

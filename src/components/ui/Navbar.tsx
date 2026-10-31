@@ -16,9 +16,10 @@ export function Navbar() {
   // Same answer the plan counter already asked for: no extra request.
   const serverSignedIn = useSignedIn();
   // The session cookie answers at once and survives a slow server lookup; the
-  // server's answer still decides membership. No auth cookie at all is signed out at once.
+  // server's answer still decides membership. No auth cookie at all is signed out at once,
+  // and a definite "signed out" from the server beats a stale cookie (a revoked session).
   const hint = useSessionHint();
-  const signedIn = hint?.signedIn || serverSignedIn === true ? true : hint ? false : null;
+  const signedIn = serverSignedIn === false ? false : hint?.signedIn || serverSignedIn === true ? true : hint ? false : null;
   const onAccount = isNavActive(pathname, ["/account"]);
 
   return (
@@ -153,7 +154,8 @@ function LanguageMenu() {
               lang={loc}
               onClick={() => {
                 setOpen(false);
-                router.replace(pathname, { locale: loc });
+                // keep ?checkout=success, #get and the like across the switch
+                router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: loc });
               }}
               className={`flex h-10 w-full items-center justify-between gap-4 px-3.5 text-left text-[15px] font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-card-hover)] ${
                 loc === locale ? "bg-[var(--color-bg-card-hover)]" : ""

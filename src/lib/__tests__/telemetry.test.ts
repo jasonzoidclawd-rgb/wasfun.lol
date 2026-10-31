@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
+import { resetRateLimits } from "../api/rate-limit";
 import { parseBatch } from "../telemetry/validate";
 import {
   ANONYMOUS_DAILY_GAMES,
@@ -9,6 +10,7 @@ import {
   handleDeviceExchange,
   handleDeviceLink,
   handleDeviceRegister,
+  normalizeDeviceCode,
   handleTelemetryUpload,
   type TelemetryDeps,
 } from "../api/telemetry";
@@ -415,6 +417,8 @@ describe("telemetry upload handler", () => {
 });
 
 describe("device code + link handlers", () => {
+  beforeEach(() => resetRateLimits());
+
   function deps(overrides: Partial<TelemetryDeps> = {}): TelemetryDeps {
     return {
       resolveDeviceToken: async () => null,
@@ -458,6 +462,33 @@ describe("device code + link handlers", () => {
       expect((await register(bad)).status, JSON.stringify(bad)).toBe(400);
     }
     expect(seen).toHaveLength(1);
+  });
+
+  test("a device code typed without its hyphen or in lower case still links", () => {
+    for (const typed of ["WXYZ-1234", "wxyz1234", "WXYZ 1234", " wxyz-1234 "]) expect(normalizeDeviceCode(typed)).toBe("WXYZ-1234");
+    expect(normalizeDeviceCode("short")).toBe("short");
+  });
+
+  test("the open device routes are rate-limited per address", async () => {
+    const register = (ip: string) =>
+      handleDeviceRegister(
+        new Request("http://test.local", {
+          method: "POST",
+          headers: { "x-real-ip": ip },
+          body: JSON.stringify({ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 }),
+        }),
+        deps(),
+      );
+    for (let i = 0; i < 5; i += 1) expect((await register("203.0.113.7")).status).toBe(200);
+    const blocked = await register("203.0.113.7");
+    expect(blocked.status).toBe(429);
+    expect(blocked.headers.get("Retry-After")).toBeTruthy();
+    expect((await register("203.0.113.8")).status).toBe(200);
+
+    const code = (ip: string) =>
+      handleDeviceCode(new Request("http://test.local", { method: "POST", headers: { "x-real-ip": ip }, body: JSON.stringify({ platform: "macos" }) }), deps());
+    for (let i = 0; i < 10; i += 1) expect((await code("198.51.100.1")).status).toBe(200);
+    expect((await code("198.51.100.1")).status).toBe(429);
   });
 
   test("device/code issues a short-lived code without auth", async () => {

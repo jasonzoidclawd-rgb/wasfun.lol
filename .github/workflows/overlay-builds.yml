@@ -4,7 +4,8 @@ name: Overlay Builds
 # self-hosted Mac mini (GitHub's Windows runners need paid Actions minutes):
 #   - macOS: the Rust tests run natively and the .app is bundled;
 #   - Windows: cross-compiled with cargo-xwin, exactly as release-overlay.yml
-#     builds the published installer, then the NSIS installer is audited.
+#     builds the published installer, then the NSIS installer is audited and
+#     the Microsoft Store package is packed (not uploaded).
 # Both builds are unsigned and nothing is uploaded or published; signing and
 # publishing stay in release-overlay.yml. One-time runner setup, as the `ci`
 # user: scripts/setup-overlay-cross-build.sh.
@@ -106,6 +107,18 @@ jobs:
       - name: Audit packaged artifacts
         working-directory: overlay
         run: npm run audit:windows-artifact
+
+      # The Store package release-overlay.yml attaches, packed from this build.
+      - name: Pack Microsoft Store package
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_dir="overlay/src-tauri/target/$WINDOWS_TARGET/release"
+          exe="$release_dir/wasfun.lol.exe"
+          [ -f "$exe" ] || exe="$release_dir/wasfun-overlay.exe"
+          [ -f "$exe" ] || { echo "::error title=Store package::no app exe in $release_dir"; ls "$release_dir"; exit 1; }
+          version="$(node -p 'require("./overlay/src-tauri/tauri.conf.json").version')"
+          node overlay/scripts/pack-msix.mjs --exe "$exe" --version "$version" --out "$RUNNER_TEMP/wasfun.app_x64.msix"
 
       - name: Build macOS app
         working-directory: overlay

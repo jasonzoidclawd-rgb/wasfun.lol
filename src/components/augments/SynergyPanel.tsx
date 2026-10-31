@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import type { SynergyResponse } from "@/lib/api/synergy";
 import { compactCount } from "@/lib/stats/compact-count";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const COLS = "grid grid-cols-[minmax(0,1fr)_60px_58px_52px] gap-x-2.5";
 
@@ -44,7 +45,7 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
   if (data === "off") return null;
   if (data === "error")
     return <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("synError")}</p>;
-  const wrText = wr != null ? wr.toFixed(1) : "—";
+  const wrText = wr != null ? formatDecimal(wr, 1, locale) : "—";
   const locked = !!data && data.available && !data.member;
 
   return (
@@ -82,8 +83,8 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
                   <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={28} decorative />
                   <span className="truncate font-display text-[15px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{c.name}</span>
                 </span>
-                <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">{c.wr.toFixed(1)}<span className="text-xs text-[var(--color-text-muted)]">%</span></span>
-                <span className="bc-delta up"><span className="g" aria-hidden="true">▲</span>{c.lift.toFixed(1)}</span>
+                <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">{formatDecimal(c.wr, 1, locale)}<span className="text-xs text-[var(--color-text-muted)]">%</span></span>
+                <span className="bc-delta up"><span className="g" aria-hidden="true">▲</span>{formatDecimal(c.lift, 1, locale)}</span>
                 <span className="text-right font-display text-[13.5px] font-semibold leading-none text-[var(--color-text-secondary)] tabular">{k(c.games)}</span>
               </Link>
             ))}
@@ -106,8 +107,8 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
                       <span className="h-7 w-7 flex-none bg-[#2a2537]" />
                       <span className="h-3 flex-1 bg-[#3a3448]" style={{ maxWidth: `${60 + ((i * 17) % 35)}%` }} />
                     </span>
-                    <span className="text-right font-display text-[19px] font-extrabold">{c.wr.toFixed(1)}%</span>
-                    <span className="font-display text-sm font-bold text-[var(--color-wr-high)]">▲ {c.lift.toFixed(1)}</span>
+                    <span className="text-right font-display text-[19px] font-extrabold">{formatDecimal(c.wr, 1, locale)}%</span>
+                    <span className="font-display text-sm font-bold text-[var(--color-wr-high)]">▲ {formatDecimal(c.lift, 1, locale)}</span>
                     <span className="text-right font-display text-[13.5px] font-semibold text-[var(--color-text-secondary)]">{k(c.games)}</span>
                   </div>
                 ))}

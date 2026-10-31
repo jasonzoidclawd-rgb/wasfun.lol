@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionHeader, type HeaderChampion } from "@/components/champions/ChampionHeader";
 import { PlanView } from "@/components/champion-plans/PlanView";
+import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import { ChampionBuildOrder } from "@/components/champion-plans/ChampionBuildOrder";
 import { ChampionLoadout, type LoadoutAbility, type LoadoutAugment } from "@/components/champion-plans/ChampionLoadout";
 import { RememberChampion } from "@/components/home/RememberChampion";
@@ -116,7 +117,10 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
       <RememberChampion slug={slug} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="plan" />
       {plan && !poolEmpty ? (
-        <PlanView slug={slug} champion={name} plan={plan} provider={{ id: provider.id, name: provider.name, perChampionAugmentWr: provider.perChampionAugmentWr }} />
+        <>
+          <PlanView slug={slug} champion={name} plan={plan} provider={{ id: provider.id, name: provider.name, perChampionAugmentWr: provider.perChampionAugmentWr }} />
+          <OverlayPromo from="plan" />
+        </>
       ) : (
         // Kill switch off, no data, or an empty pool: no grade and no augment
         // number is rendered, and the two causes say different things.

@@ -133,7 +133,8 @@ export function AnalyticsRuntime() {
       if (marked instanceof HTMLElement && isClickEvent(marked.dataset.track)) {
         // a <summary> counts only when it opens its <details>
         const details = marked.tagName === "SUMMARY" ? marked.parentElement : null;
-        if (!(details instanceof HTMLDetailsElement && details.open)) track(marked.dataset.track);
+        const from = marked.dataset.trackFrom;
+        if (!(details instanceof HTMLDetailsElement && details.open)) track(marked.dataset.track, from ? { from } : undefined);
         return;
       }
       const anchor = target.closest("a");

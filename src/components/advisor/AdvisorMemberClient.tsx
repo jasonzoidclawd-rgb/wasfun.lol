@@ -40,6 +40,9 @@ export interface AdvisorCopy {
   rarityPrismatic: string;
   offered: string;
   offeredHelp: string;
+  owned: string;
+  ownedHelp: string;
+  ownedSearch: string;
   rerolls: string;
   goldenReroll: string;
   evaluate: string;
@@ -61,6 +64,8 @@ export interface AdvisorCopy {
   needOffers: string;
   signIn: string;
   gradeLabels: Record<DecisionGrade, string>;
+  /** engine reason/warning code → translated label; an unknown code is not shown */
+  codeLabels: Record<string, string>;
   lockedTitle: string;
   lockedBody: string;
   lockedCta: string;
@@ -71,6 +76,16 @@ const RARITY_KEYS: Array<{ value: AugmentRarity; key: "raritySilver" | "rarityGo
   { value: "gold", key: "rarityGold" },
   { value: "prismatic", key: "rarityPrismatic" },
 ];
+
+/**
+ * The engine speaks in codes ("reliability:high-confidence", "excluded:wrong-rarity").
+ * "hard-incompatible" only flags that an "excluded:<reason>" follows, so it is
+ * dropped when that reason has its own label.
+ */
+function codeText(codes: string[], labels: Record<string, string>): string {
+  const specific = codes.some((code) => code.startsWith("excluded:") && labels[code]);
+  return [...new Set(codes.filter((code) => !(specific && code === "hard-incompatible")).map((code) => labels[code]).filter(Boolean))].join(" · ");
+}
 
 export function AdvisorMemberClient({
   champions,
@@ -86,6 +101,9 @@ export function AdvisorMemberClient({
   const [round, setRound] = useState<AugmentRound>(1);
   const [rarity, setRarity] = useState<AugmentRarity>("silver");
   const [offered, setOffered] = useState<string[]>([]);
+  // augments taken in earlier rounds leave the pool, which moves every probability
+  const [owned, setOwned] = useState<string[]>([]);
+  const [ownedQuery, setOwnedQuery] = useState("");
   const [rerollsRemaining, setRerolls] = useState(1);
   const [goldenReroll, setGolden] = useState(false);
 
@@ -95,13 +113,26 @@ export function AdvisorMemberClient({
 
   // Only same-rarity augments are valid offers for this screen.
   const offerable = useMemo(
-    () => augments.filter((augment) => augment.rarity === rarity),
-    [augments, rarity],
+    () => augments.filter((augment) => augment.rarity === rarity && !owned.includes(augment.slug)),
+    [augments, rarity, owned],
   );
+  const ownedMatches = useMemo(() => {
+    const query = ownedQuery.trim().toLocaleLowerCase();
+    return augments
+      .filter((augment) => owned.includes(augment.slug) || (query && augment.displayName.toLocaleLowerCase().includes(query)))
+      .slice(0, 40);
+  }, [augments, owned, ownedQuery]);
   const nameBySlug = useMemo(
     () => new Map(augments.map((augment) => [augment.slug, augment.displayName])),
     [augments],
   );
+
+  function toggleOwned(slug: string) {
+    setOwned((current) =>
+      current.includes(slug) ? current.filter((value) => value !== slug) : current.length >= 5 ? current : [...current, slug],
+    );
+    setOffered((current) => current.filter((value) => value !== slug));
+  }
 
   function toggleOffer(slug: string) {
     setOffered((current) =>
@@ -126,7 +157,7 @@ export function AdvisorMemberClient({
       round,
       screenRarity: rarity,
       mode,
-      ownedAugmentSlugs: [],
+      ownedAugmentSlugs: owned,
       currentItemIds: [],
       plannedItemIds: [],
       offeredAugmentSlugs: offered,
@@ -243,6 +274,36 @@ export function AdvisorMemberClient({
       </div>
 
       <div className="flex flex-col gap-2">
+        <span className="text-sm text-white/60">{copy.owned}</span>
+        <p className="text-xs text-white/40">{copy.ownedHelp}</p>
+        <input
+          type="search"
+          value={ownedQuery}
+          onChange={(event) => setOwnedQuery(event.target.value)}
+          placeholder={copy.ownedSearch}
+          aria-label={copy.ownedSearch}
+          className="rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm outline-none focus:border-amber-400/60"
+        />
+        {ownedMatches.length > 0 ? (
+          <div className="max-h-48 overflow-y-auto rounded-lg border border-white/10">
+            {ownedMatches.map((augment) => (
+              <button
+                key={augment.slug}
+                onClick={() => toggleOwned(augment.slug)}
+                aria-pressed={owned.includes(augment.slug)}
+                className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm ${
+                  owned.includes(augment.slug) ? "bg-amber-400/15 text-amber-100" : "hover:bg-white/5"
+                }`}
+              >
+                <span>{augment.displayName}</span>
+                {owned.includes(augment.slug) ? <span className="text-amber-300">✓</span> : null}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="flex flex-col gap-2">
         <span className="text-sm text-white/60">{copy.offered}</span>
         <p className="text-xs text-white/40">{copy.offeredHelp}</p>
         <div className="max-h-48 overflow-y-auto rounded-lg border border-white/10">
@@ -317,14 +378,14 @@ export function AdvisorMemberClient({
                     {copy.confidence}: {confidenceLabel[candidate.confidence]}
                   </span>
                 </div>
-                {candidate.warnings.length > 0 ? (
+                {codeText(candidate.warnings, copy.codeLabels) ? (
                   <p className="mt-2 text-xs text-rose-300">
-                    {copy.warnings}: {candidate.warnings.join(" · ")}
+                    {copy.warnings}: {codeText(candidate.warnings, copy.codeLabels)}
                   </p>
                 ) : null}
-                {candidate.reasons.length > 0 ? (
+                {codeText(candidate.reasons, copy.codeLabels) ? (
                   <p className="mt-1 text-xs text-white/50">
-                    {copy.reasons}: {candidate.reasons.join(" · ")}
+                    {copy.reasons}: {codeText(candidate.reasons, copy.codeLabels)}
                   </p>
                 ) : null}
               </li>

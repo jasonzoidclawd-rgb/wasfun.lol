@@ -20,9 +20,10 @@ import { rememberChampion } from "@/lib/recent-champions";
 import { memberPickEnabled } from "@/lib/plans/flags";
 import { usePlan } from "@/lib/plans/usePlan";
 import { initialPickState, pickReducer, readScreen, SCREEN_SIZE } from "@/lib/score/pick-state";
-import { bandOf } from "@/lib/score/grade";
+import { bandOf, SITE_LETTER } from "@/lib/score/grade";
 import { heldIds, isLive, logScreen, newGame, nextLevel, PANDORAS_BOX, seenIds, undoLast } from "@/lib/score/this-game";
 import { saveGame, setThisGame, useThisGame } from "@/lib/member/local-store";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const RARITIES: Rarity[] = ["prismatic", "gold", "silver"];
 export const LAST_CHAMPION_KEY = "wasfun:pick:champion";
@@ -68,6 +69,7 @@ export function PickScreen({
   /** The champion's ARAMKit item builds, when the provider publishes them. */
   builds?: PickBuilds | null;
 }) {
+  const locale = useLocale();
   // Member extras stay off unless their flag is on; the plan is only asked for then.
   const memberExtras = memberPickEnabled();
   const plan = usePlan(memberExtras);
@@ -156,9 +158,9 @@ export function PickScreen({
 
   const rateLine = (c: Card) =>
     c.pick !== null
-      ? t("cardLine", { win: c.winRate.toFixed(1), pick: c.pick.toFixed(1), champion })
-      : t("cardLineUnlisted", { win: c.winRate.toFixed(1), champion });
-  const chipLabel = (c: Card) => (c.outlined ? t("gradeLabelThin", { letter: c.letter }) : t("gradeLabel", { letter: c.letter }));
+      ? t("cardLine", { win: formatDecimal(c.winRate, 1, locale), pick: formatDecimal(c.pick, 1, locale), champion })
+      : t("cardLineUnlisted", { win: formatDecimal(c.winRate, 1, locale), champion });
+  const chipLabel = (c: Card) => (c.outlined ? t("gradeLabelThin", { letter: SITE_LETTER[c.letter] }) : t("gradeLabel", { letter: SITE_LETTER[c.letter] }));
   const named = reading?.verdict ?? null;
   const ordered = named ? [...state.slots].sort((a, b) => (a.id === named.pick ? -1 : b.id === named.pick ? 1 : 0)) : state.slots;
 
@@ -181,7 +183,7 @@ export function PickScreen({
               <div className="min-w-0 flex-1">
                 <div className={`font-bold leading-tight ${isPick ? "text-2xl" : "text-base"}`}>{c.name}</div>
                 <div className="mt-1 flex items-center gap-2">
-                  <LetterChip letter={c.letter} thin={c.outlined} label={chipLabel(c)} />
+                  <LetterChip letter={SITE_LETTER[c.letter]} thin={c.outlined} label={chipLabel(c)} />
                   <span className="text-xs text-[var(--color-text-secondary)]">{rateLine(c)}</span>
                 </div>
                 {c.gamble && <span className="mt-1 inline-block text-[11px] uppercase text-[var(--color-text-muted)]">{t("gamble")}</span>}
@@ -189,9 +191,9 @@ export function PickScreen({
                   (reading?.pandorasBox ? (
                     <div className="mt-1 flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
                       <LetterChip
-                        letter={bandOf(reading.pandorasBox.m)}
+                        letter={SITE_LETTER[bandOf(reading.pandorasBox.m)]}
                         thin
-                        label={t("pandoraForGameLabel", { letter: bandOf(reading.pandorasBox.m) })}
+                        label={t("pandoraForGameLabel", { letter: SITE_LETTER[bandOf(reading.pandorasBox.m)] })}
                       />
                       <span>{t("pandoraForGame")}</span>
                     </div>
@@ -284,9 +286,9 @@ export function PickScreen({
                 <Icon src={c?.icon ?? null} rarity={screen.rarity} size={28} />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold">{c?.name ?? screen.taken}</div>
-                  {c && <div className="text-xs text-[var(--color-text-secondary)]">{t("thisGameLine", { win: c.winRate.toFixed(1), offered: screen.offered.length })}</div>}
+                  {c && <div className="text-xs text-[var(--color-text-secondary)]">{t("thisGameLine", { win: formatDecimal(c.winRate, 1, locale), offered: screen.offered.length })}</div>}
                 </div>
-                {c && <LetterChip letter={c.letter} thin={c.outlined} label={chipLabel(c)} />}
+                {c && <LetterChip letter={SITE_LETTER[c.letter]} thin={c.outlined} label={chipLabel(c)} />}
               </li>
             );
           })}
@@ -347,7 +349,7 @@ export function PickScreen({
                 <span className="relative">
                   <Icon src={c.icon} rarity={card.rarity} size={48} />
                   <span className="absolute -bottom-2 -right-3 scale-75">
-                    <LetterChip letter={c.letter} thin={c.outlined} label={chipLabel(card)} />
+                    <LetterChip letter={SITE_LETTER[c.letter]} thin={c.outlined} label={chipLabel(card)} />
                   </span>
                 </span>
                 <span className="mt-1 line-clamp-2 text-[11px] leading-tight">{c.name}</span>

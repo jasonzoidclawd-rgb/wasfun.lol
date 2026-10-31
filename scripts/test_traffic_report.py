@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""The daily traffic report over fake Clarity, GitHub and Supabase answers."""
+
+import unittest
+import urllib.error
+from datetime import datetime, timezone
+
+import traffic_report as tr
+
+NOW = datetime(2026, 10, 29, 16, 7, tzinfo=timezone.utc)
+
+
+def clarity_payload(dimension, rows):
+    return [
+        {"metricName": "Traffic", "information": [
+            {"totalSessionCount": str(s), "totalBotSessionCount": str(b), "distantUserCount": str(u), dimension: key}
+            for key, s, b, u in rows
+        ]},
+        {"metricName": "ScrollDepth", "information": [{"averageScrollDepth": 40.0}]},
+    ]
+
+
+CLARITY = {
+    "Country/Region": [("Germany", 30, 4, 20), ("Taiwan", 12, 0, 2), ("United States", 8, 6, 5)],
+    "URL": [("https://www.wasfun.lol/de/augments/%E2%9C%A8", 9, 0, 6), ("https://www.wasfun.lol/", 20, 3, 15)],
+    "Source": [("google", 25, 0, 18), ("direct", 25, 10, 9)],
+}
+
+RELEASES = [
+    {"tag_name": "overlay-v0.3.0", "draft": False, "assets": [
+        {"name": "latest.json", "download_count": 3},
+        {"name": "wasfun.lol_0.3.0_x64-setup.exe", "download_count": 1},
+        {"name": "wasfun.lol_0.3.0_x64-setup.exe.sig", "download_count": 1},
+        {"name": "wasfun.lol_x64-setup.exe", "download_count": 1},
+    ]},
+    {"tag_name": "overlay-v0.2.1", "draft": False, "assets": [
+        {"name": "latest.json", "download_count": 7},
+        {"name": "wasfun.lol_0.2.1_x64-setup.exe", "download_count": 3},
+    ]},
+    {"tag_name": "overlay-v0.4.0", "draft": True, "assets": [{"name": "x-setup.exe", "download_count": 99}]},
+]
+
+USERS = {"users": [
+    {"created_at": "2026-07-03T00:37:04Z", "last_sign_in_at": "2026-10-29T11:57:41Z"},
+    {"created_at": "2026-10-29T04:44:43Z", "last_sign_in_at": "2026-10-29T04:44:43Z"},
+]}
+
+
+def fake_fetch(fail=()):
+    calls = []
+
+    def fetch(url, headers):
+        calls.append((url, headers))
+        for fragment in fail:
+            if fragment in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+        if url.startswith(tr.CLARITY_URL):
+            for dimension, rows in CLARITY.items():
+                requested = tr.CLARITY_REQUEST_NAME.get(dimension, dimension)
+                if f"dimension1={requested}" in url:
+                    return clarity_payload(requested, rows)
+            raise AssertionError(url)
+        if "api.github.com" in url:
+            return RELEASES
+        if "/auth/v1/admin/users" in url:
+            return USERS
+        if "/rest/v1/devices" in url:
+            return [
+                {"kind": "member", "linked_at": "2026-08-28T07:07:23Z", "last_seen_at": "2026-10-29T10:00:00Z"},
+                {"kind": "anonymous", "linked_at": "2026-10-29T08:00:00Z", "last_seen_at": "2026-10-29T11:00:00Z"},
+                {"kind": "anonymous", "linked_at": "2026-10-20T08:00:00Z", "last_seen_at": "2026-10-21T11:00:00Z"},
+            ]
+        if "/rest/v1/ingested_games" in url:
+            return [{"ingested_at": "2026-10-29T12:00:00Z"}, {"ingested_at": "2026-10-25T12:00:00Z"}]
+        raise AssertionError(url)
+
+    fetch.calls = calls
+    return fetch
+
+
+ENV = {
+    "CLARITY_API_TOKEN": "clarity-token",
+    "GH_TOKEN": "gh-token",
+    "SUPABASE_URL": "https://example.supabase.co/",
+    "SUPABASE_SERVICE_ROLE_KEY": "service-key",
+}
+
+
+class TrafficReportTests(unittest.TestCase):
+    def test_clarity_totals_sum_country_rows_and_spend_three_requests(self):
+        fetch = fake_fetch()
+        result = tr.collect_clarity("clarity-token", fetch)
+        self.assertEqual((result["sessions"], result["bots"], result["users"]), (50, 10, 27))
+        self.assertEqual(len(fetch.calls), 3)
+        self.assertTrue(all(h["Authorization"] == "Bearer clarity-token" for _, h in fetch.calls))
+        self.assertEqual(result["breakdowns"]["URL"]["rows"][0]["key"], "https://www.wasfun.lol/")
+
+    def test_row_label_matches_the_apis_own_column_names(self):
+        self.assertEqual(tr.row_label({"Country": "Taiwan", "totalSessionCount": "3"}, "Country/Region"), "Taiwan")
+        self.assertEqual(tr.row_label({"Url": "https://www.wasfun.lol/", "totalSessionCount": "3"}, "URL"), "https://www.wasfun.lol/")
+        # An unexpected single label column is still taken; ambiguity is shown, not guessed.
+        self.assertEqual(tr.row_label({"Region": "TW", "totalSessionCount": "3"}, "Country/Region"), "TW")
+        self.assertEqual(tr.row_label({"A": "x", "B": "y", "totalSessionCount": "3"}, "URL"), "(欄位 A,B,totalSessionCount)")
+        # An aggregate row with no label column (the API ignored the dimension) is not mistaken for a label.
+        self.assertEqual(tr.row_label({"pagesPerSessionPercentage": 6.47, "totalSessionCount": "21"}, "Country/Region"), "(整體，未分類)")
+        # A visit source with no value (direct traffic) is named, not dumped as column names.
+        self.assertEqual(
+            tr.row_label({"Source": "", "distinctUserCount": "4", "pagesPerSessionPercentage": 2.5, "totalSessionCount": "9"}, "Source"),
+            "(直接／未標示)",
+        )
+
+    def test_missing_token_skips_clarity_without_calls(self):
+        fetch = fake_fetch()
+        self.assertEqual(tr.collect_clarity(None, fetch), {"status": "missing_secret"})
+        self.assertEqual(fetch.calls, [])
+
+    def test_one_failing_dimension_keeps_the_rest(self):
+        result = tr.collect_clarity("t", fake_fetch(fail=("dimension1=Source",)))
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["breakdowns"]["Source"], {"error": "HTTP 403"})
+        self.assertEqual(result["sessions"], 50)
+
+    def test_failing_country_dimension_is_an_error(self):
+        result = tr.collect_clarity("t", fake_fetch(fail=("clarity.ms",)))
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["error"], "HTTP 403")
+
+    def test_downloads_count_installers_not_signatures_or_drafts(self):
+        result = tr.summarize_releases(RELEASES)
+        self.assertEqual(result["installers"], 5)
+        self.assertEqual(result["update_checks"], 10)
+        self.assertEqual([r["tag"] for r in result["releases"]], ["overlay-v0.3.0", "overlay-v0.2.1"])
+
+    def test_accounts_count_the_last_24_hours(self):
+        result = tr.collect_accounts("https://example.supabase.co/", "k", NOW, fake_fetch())
+        self.assertEqual(result["users"], 2)
+        self.assertEqual(result["new_users"], 1)
+        self.assertEqual(result["signed_in"], 2)
+        self.assertEqual((result["devices"], result["new_devices"], result["active_devices"]), (1, 0, 1))
+        self.assertEqual(
+            (result["anonymous_devices"], result["new_anonymous_devices"], result["active_anonymous_devices"]), (2, 1, 1)
+        )
+        self.assertEqual((result["games"], result["games_7d"], result["games_7d_capped"]), (1, 2, False))
+
+    def test_games_query_encodes_the_timestamp_offset(self):
+        # A raw "+00:00" reaches PostgREST as a space and is refused with HTTP 400.
+        fetch = fake_fetch()
+        tr.collect_accounts("https://example.supabase.co/", "k", NOW, fetch)
+        games_url = next(url for url, _ in fetch.calls if "/rest/v1/ingested_games" in url)
+        self.assertIn("ingested_at=gte.2026-10-22T16%3A07%3A00%2B00%3A00", games_url)
+        self.assertNotIn("+", games_url)
+
+    def test_report_round_trips_state_and_shows_changes(self):
+        first = tr.render(tr.build_report(ENV, NOW, fake_fetch()), {})
+        state = tr.load_previous_state(first)
+        self.assertEqual(state["clarity"], {"sessions": 50, "bots": 10, "users": 27})
+        self.assertEqual(state["downloads"], {"installers": 5, "update_checks": 10})
+        self.assertNotIn("search_console", state)
+
+        state["clarity"] = {"sessions": 30, "bots": 10, "users": 20}
+        state["downloads"] = {"installers": 3, "update_checks": 10}
+        second = tr.render(tr.build_report(ENV, NOW, fake_fetch()), state)
+        self.assertIn("工作階段 50（前一天 30，+20，+67%），另有被 Clarity 判定為機器人的 10", second)
+        self.assertIn("安裝檔 5 次，比上次報告多 2", second)
+        self.assertIn("匿名安裝（對局分享）共 2 個，新增 1、過去 24 小時有連線 1", second)
+        self.assertIn("過去 24 小時 1 場，過去 7 天 2 場", second)
+        self.assertIn("`/de/augments/✨` 9", second)
+        self.assertIn("10/30 00:07 台北（16:07Z）", second)
+        self.assertIn("尚未設定 `GSC_SERVICE_ACCOUNT_JSON`", second)
+
+    def test_report_without_secrets_still_renders(self):
+        body = tr.render(tr.build_report({}, NOW, fake_fetch()), {})
+        self.assertIn("尚未設定 `CLARITY_API_TOKEN`", body)
+        self.assertIn("尚未設定 `SUPABASE_URL`", body)
+        self.assertIn("安裝檔 5 次", body)
+
+    def test_previous_state_tolerates_garbage(self):
+        self.assertEqual(tr.load_previous_state(None), {})
+        self.assertEqual(tr.load_previous_state("no marker"), {})
+        self.assertEqual(tr.load_previous_state("<!-- traffic-report-state {broken -->"), {})
+
+
+if __name__ == "__main__":
+    unittest.main()

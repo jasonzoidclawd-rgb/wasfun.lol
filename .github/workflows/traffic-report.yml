@@ -1,0 +1,58 @@
+name: Daily traffic report
+
+# 00:07 Taipei (16:07 UTC): the last 24 hours of Clarity visits, overlay
+# downloads, accounts and (optionally) Search Console, posted in zh-TW as a
+# comment on the open `traffic-report` issue. Read-only towards the repo: the
+# day-over-day numbers ride in a hidden marker in the previous comment, so no
+# commit (and no Vercel deploy) is made. Sources without a secret are skipped
+# with a line in the report, never a red run.
+on:
+  schedule:
+    - cron: '7 16 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: traffic-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    if: ${{ github.repository_owner == 'jasonzoidclawd-rgb' }}
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the Search Console client
+        if: ${{ env.GSC_SERVICE_ACCOUNT_JSON != '' }}
+        run: python3 -m pip install --quiet google-auth requests
+
+      - name: Build and post the report
+        run: |
+          gh label create traffic-report --color 0E8A16 --description "Daily traffic report" 2>/dev/null || true
+          issue=$(gh issue list --label traffic-report --state open --limit 1 --json number --jq '.[0].number')
+          if [ -z "$issue" ]; then
+            url=$(gh issue create --title "每日流量報告" --label traffic-report \
+              --body "每天 00:07 台北（16:07Z）自動貼上前 24 小時的流量報告。由 .github/workflows/traffic-report.yml 產生。")
+            issue="${url##*/}"
+          fi
+
+          since=$(python3 -c "from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)-timedelta(days=4)).strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments?since=$since&per_page=100" \
+            --jq '[.[] | select(.body | contains("traffic-report-state"))] | last | .body // ""' > previous.md
+
+          python3 scripts/traffic_report.py --previous previous.md --out report.md
+          gh issue comment "$issue" --body-file report.md

@@ -9,7 +9,7 @@ const locales = routing.locales;
 // (kept in English everywhere), the game's stat acronyms, and code
 // placeholders. Anything else left in English is untranslated.
 const UNTRANSLATED_ALLOWED_TOKENS = new Set([
-  "wasfun", "lol", "Riot", "ARAM", "Mayhem", "KDA", "DPS", "DoT", "HOT", "VIP", "MAYHEM", "XXXX",
+  "wasfun", "lol", "app", "Riot", "ARAM", "Mayhem", "KDA", "DPS", "DoT", "HOT", "VIP", "MAYHEM", "XXXX",
 ]);
 
 // Latin-script languages share many single game words with English (Patch,
@@ -35,7 +35,6 @@ const requiredKeys = [
   "damageSim.subtitle",
   "damageSim.buildCalculator",
   "damageSim.formulaReference",
-  "damageSim.augmentInteractionsTitle",
   "damageSim.attacker",
   "damageSim.target",
   "damageSim.selectChampionPlaceholder",

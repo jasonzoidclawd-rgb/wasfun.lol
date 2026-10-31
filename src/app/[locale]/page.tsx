@@ -5,7 +5,8 @@ import { patchStartOf } from "@/lib/data/patch-start";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PlanLine } from "@/components/plans/PlanLine";
-import { memberExtrasEnabled, plansEnabled } from "@/lib/plans/flags";
+import { memberExtrasEnabled, overlayDownloadEnabled, plansEnabled } from "@/lib/plans/flags";
+import { OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { FollowingCard } from "@/components/member/FollowingCard";
 import { loadChampionHistory, loadChampionLetters } from "@/lib/score/pack";
 import { followedChampions } from "@/lib/member/following";
@@ -98,6 +99,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tb = await getTranslations("bc");
   const tf = await getTranslations("tierList.filters");
   const tt = await getTranslations("tierList.tiers");
+  const to = await getTranslations("overlay");
 
   const [championsFile, augmentsFile, clocks] = await Promise.all([
     readChampionsFile<{ patch?: string; champions: ChampionRecord[] }>(),
@@ -185,6 +187,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {overlayDownloadEnabled() && (
+        <section aria-labelledby="home-overlay" className="pt-10">
+          <Link
+            href="/overlay"
+            data-track="overlay_promo_click"
+            data-track-from="home"
+            className="bc-card bc-card-hover grid overflow-hidden md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed rendered picture, see lib/overlay/shots */}
+            <img
+              src={overlayShot(locale, "badges")}
+              alt={to("shotAlt")}
+              width={OVERLAY_SHOT_SIZE.width}
+              height={OVERLAY_SHOT_SIZE.height}
+              loading="lazy"
+              className="aspect-[1160/400] h-full w-full object-cover object-top"
+            />
+            <div className="flex flex-col justify-center gap-2.5 p-[clamp(18px,3vw,28px)]">
+              <div className="bc-kicker">{t("overlayKicker")}</div>
+              <h2 id="home-overlay" className="bc-h2">{t("overlayTitle")}</h2>
+              <p className="text-[15px] leading-normal text-[var(--color-text-secondary)]">{t("overlayBody")}</p>
+              <p className="text-[12px] leading-normal text-[var(--color-text-muted)]">{to("shotCaption")}</p>
+              <span className="bc-link text-[13px]">{t("overlayCta")}</span>
+            </div>
+          </Link>
+        </section>
+      )}
+
       {podium.length > 0 && (
         <section className="pt-14">
           <div className="mb-[18px] flex flex-wrap items-center justify-between gap-3">
@@ -210,6 +240,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 key={c.slug}
                 c={c}
                 openPlan={tb("openPlan")}
+                wrLabel={tb("wr")}
                 deltaTitle={fromPatch ? tb("sincePatch", { patch: fromPatch }) : undefined}
                 gradeLabel={tb("tierGrade", { grade: "S+" })}
               />
@@ -225,62 +256,65 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {following && <div className="pt-8"><FollowingCard champions={following} fromPatch={previousPatch} /></div>}
 
       <section className="flex flex-wrap gap-6 pb-[72px] pt-14">
-        <div className="min-w-0 flex-[1_1_520px]">
-          <div className="mb-2 flex items-baseline justify-between gap-3">
-            <h2 className="bc-h2">{t("changedIn", { patch: patch ?? "" })}</h2>
-            <Link href="/patch-notes" className="bc-link">
-              {t("patchNotesLink")}
-            </Link>
-          </div>
-          {augStats && changed.length > 0 && (
-            <div className="grid grid-cols-[36px_minmax(0,1fr)_96px] gap-x-3.5 border-b border-[var(--color-border-hover)] pb-2 pt-1.5 md:grid-cols-[36px_minmax(0,1fr)_120px]">
-              <span />
-              <span />
-              <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
-                <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                <DeltaHead title={deltaTitle} />
-              </span>
+        {/* without a structural patch there is no "Changed in …" to state */}
+        {patch && (
+          <div className="min-w-0 flex-[1_1_520px]">
+            <div className="mb-2 flex items-baseline justify-between gap-3">
+              <h2 className="bc-h2">{t("changedIn", { patch })}</h2>
+              <Link href="/patch-notes" className="bc-link">
+                {t("patchNotesLink")}
+              </Link>
             </div>
-          )}
-          {changed.length === 0 ? (
-            <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch: patch ?? "" })}</p>
-          ) : (
-            changed.map(({ a, kind }) => {
-              const name = localizedName(a, locale);
-              const kindLabel = tb(`kind.${kind}`);
-              return (
-                <Link
-                  key={a.slug}
-                  href={`/augments/${a.slug}`}
-                  className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
-                >
-                  <AugmentIcon
-                    src={a.icon}
-                    name={name}
-                    rarity={a.rarity}
-                    label={RARITIES.has(a.rarity) ? tb(`rarity.${a.rarity}`) : a.rarity}
-                    note={tb("changedNote", { kind: kindLabel, patch: patch ?? "" })}
-                    size={36}
-                  />
-                  <span className="min-w-0">
-                    <span className="bc-name block">{name}</span>
-                    <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
-                    <AugmentMeta meta={tagIndex ? metaFor(tagIndex, a) : undefined} className="mt-1" />
-                  </span>
-                </Link>
-              );
-            })
-          )}
-          {augStats && changed.length > 0 && (
-            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">
-              {tb("acrossAll")}
-              {statsPredatePatch && <> {t("changedPredates", { patch: patch ?? "", date: augStats.dataDate ?? "" })}</>}
-            </p>
-          )}
-          {changeList.status === "provisional" && (
-            <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>
-          )}
-        </div>
+            {augStats && changed.length > 0 && (
+              <div className="grid grid-cols-[36px_minmax(0,1fr)_96px] gap-x-3.5 border-b border-[var(--color-border-hover)] pb-2 pt-1.5 md:grid-cols-[36px_minmax(0,1fr)_120px]">
+                <span />
+                <span />
+                <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
+                  <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
+                  <DeltaHead title={deltaTitle} />
+                </span>
+              </div>
+            )}
+            {changed.length === 0 ? (
+              <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch })}</p>
+            ) : (
+              changed.map(({ a, kind }) => {
+                const name = localizedName(a, locale);
+                const kindLabel = tb(`kind.${kind}`);
+                return (
+                  <Link
+                    key={a.slug}
+                    href={`/augments/${a.slug}`}
+                    className="bc-row bc-row-hover grid min-h-[58px] grid-cols-[36px_minmax(0,1fr)] items-center gap-x-3.5 py-2"
+                  >
+                    <AugmentIcon
+                      src={a.icon}
+                      name={name}
+                      rarity={a.rarity}
+                      label={RARITIES.has(a.rarity) ? tb(`rarity.${a.rarity}`) : a.rarity}
+                      note={tb("changedNote", { kind: kindLabel, patch: patch ?? "" })}
+                      size={36}
+                    />
+                    <span className="min-w-0">
+                      <span className="bc-name block">{name}</span>
+                      <span className="mt-[3px] block text-[13px] font-medium leading-[1.2] text-[var(--color-text-muted)]">{kindLabel}</span>
+                      <AugmentMeta meta={tagIndex ? metaFor(tagIndex, a) : undefined} className="mt-1" />
+                    </span>
+                  </Link>
+                );
+              })
+            )}
+            {augStats && changed.length > 0 && (
+              <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">
+                {tb("acrossAll")}
+                {statsPredatePatch && <> {t("changedPredates", { patch: patch ?? "", date: augStats.dataDate ?? "" })}</>}
+              </p>
+            )}
+            {changeList.status === "provisional" && (
+              <p className="mt-3 text-[13px] font-medium leading-normal text-[var(--color-text-muted)]">{t("changedProvisional")}</p>
+            )}
+          </div>
+        )}
         <div className="flex max-w-[560px] flex-[1_1_340px] flex-col justify-between gap-6 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] p-7">
           <div>
             <div className="bc-kicker">{t("plansKicker")}</div>

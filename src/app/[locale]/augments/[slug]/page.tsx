@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -28,6 +29,7 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
 };
 import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { loadBuildFeed } from "@/lib/data/build-feed";
+import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -37,10 +39,14 @@ import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
+import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
-import { loadAugmentChampions, loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
+import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
+import { AugmentRoles } from "@/components/augments/AugmentRoles";
+import { AugmentGuide } from "@/components/augments/AugmentGuide";
+import { augmentGuide } from "@/lib/augments/augment-guides";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -48,6 +54,10 @@ import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 import { nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
+import { EntityFaq } from "@/components/seo/EntityFaq";
+import { longDate, type FaqItem } from "@/lib/seo/faq";
+import { getStatsProvider } from "@/lib/data/stats-provider";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -233,8 +243,13 @@ export default async function AugmentDetailPage({
   )}`;
   const route = `/augments/${augment.slug}`;
   const pageUrl = localizedUrl(route, locale as Locale);
+  // The augment catalog describes CURRENT game rules, so it is stamped with
+  // the structural clock, not with whatever patch the statistics feed has
+  // finished aggregating.
+  const clocks = await readPatchClocks();
   const augmentJsonLd = buildAugmentDetailJsonLd(augment, locale, {
     url: pageUrl,
+    dateModified: clocks.statisticsObservedAt ?? undefined,
     alternateNames: aliasesForPage("augments", augment.slug, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
@@ -251,10 +266,6 @@ export default async function AugmentDetailPage({
     augmentsLabel: t("title"),
     rarityLabel: rarityLabel[augment.rarity],
   });
-  // The augment catalog describes CURRENT game rules, so it is stamped with
-  // the structural clock, not with whatever patch the statistics feed has
-  // finished aggregating.
-  const clocks = await readPatchClocks();
   const patchSummary = buildPatchSummary(
     {
       patch: clocks.structuralPatch,
@@ -294,12 +305,20 @@ export default async function AugmentDetailPage({
   const statId = augment.augmentId ?? augmentId;
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   const changes = (statId && loadChanges(augments).get(statId)) || [];
+  // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
+  const highFeed = stat && statId ? loadBuildFeed<BracketFeed>() : null;
+  const high = highFeed && statId ? (augmentHighRates(highFeed, PICK_MIN_GAMES).get(statId) ?? null) : null;
   // Who should take it: each champion's own win rate with this augment, public (owner decision 2026-10-28).
   const who = stat && statId ? loadAugmentChampions(statId, stat.wr) : null;
   const whoChampions = new Map<string, AugmentChampionMeta>();
-  if (who?.available) {
-    const wanted = new Set([...who.best, ...who.worst].map((r) => r.slug));
-    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
+  let roleRows: RoleRow[] = [];
+  if (who?.available && statId) {
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null; tags?: string[] })[] }>();
+    // by role: champions grouped by their main class, like a guide's "assassins: Ekko, Talon, Zed"
+    const roleOf = new Map(champions.map((c) => [c.slug, c.tags?.[0]]));
+    const feed = loadBuildFeed<AugmentChampionsFeed>();
+    roleRows = feed ? computeAugmentRoles(feed, statId, who.baseline, (slug) => roleOf.get(slug)) : [];
+    const wanted = new Set([...who.best, ...who.worst].map((r) => r.slug).concat(roleRows.flatMap((r) => r.top)));
     for (const c of champions) {
       if (wanted.has(c.slug)) whoChampions.set(c.slug, { name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null });
     }
@@ -322,6 +341,43 @@ export default async function AugmentDetailPage({
       }
     }
   }
+  // Questions and answers from the same numbers the header and "who should take it" show.
+  const tq = await getTranslations("faq");
+  const faq: FaqItem[] = [];
+  if (stats?.patch && stat && !stat.thin && stat.wr != null && stat.pr != null) {
+    faq.push({
+      question: tq("augmentGoodQ", { name: augmentName }),
+      answer: t("metaLiveStats", { name: augmentName, rarity: rarityLabel[augment.rarity], patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
+    });
+  }
+  if (who?.available) {
+    const named = (rows: typeof who.best) =>
+      rows.slice(0, 3).flatMap((r) => {
+        const champion = whoChampions.get(r.slug);
+        return champion ? [t("whoAnswerItem", { champion: champion.name, wr: formatDecimal(r.wr, 1, locale) })] : [];
+      });
+    const top = named(who.best);
+    const bottom = named(who.worst);
+    if (top.length) {
+      faq.push({
+        question: tq("augmentWhoQ", { name: augmentName }),
+        answer: sentences(
+          locale,
+          t("whoAnswerBest", { name: augmentName, best: nameList(top, locale) }),
+          bottom.length ? t("whoAnswerWorst", { worst: nameList(bottom, locale) }) : null,
+        ),
+      });
+    }
+    const round = bestPickRound(who.rounds, who.baseline);
+    if (round) {
+      faq.push({
+        question: tq("augmentPickQ", { name: augmentName }),
+        answer: t("whoRoundsBest", { name: augmentName, pick: round.pick, wr: formatDecimal(round.wr!, 1, locale), delta: formatDecimal(round.wr! - who.baseline, 1, locale) }),
+      });
+    }
+  }
+  const faqDate = faq.length ? longDate(stats?.dataDate, locale) : null;
+  if (faqDate) faq.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date: faqDate }) });
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   // The wiki's full text translated into this language, when a current
   // translation exists; otherwise Riot's in-game card text.
@@ -335,6 +391,8 @@ export default async function AugmentDetailPage({
         ? markWikiEntities(wikiTranslation, wikiMatcher(locale, await entityLinks(locale)), enWiki ? linkedHrefs(enWiki) : new Set<string>())
         : null;
   const description = wikiTranslation || nativeDescription(augment, locale);
+  // hand-written key points, shown only while the wiki text they were written from is current
+  const guide = augmentGuide(augment.slug, augment.wikiDescription, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange
@@ -408,7 +466,7 @@ export default async function AugmentDetailPage({
                   <div className="px-4 pb-3.5 pt-3 sm:px-5">
                     <div className="flex items-baseline gap-2">
                       <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">
-                        {stat.wr != null ? stat.wr.toFixed(1) : "—"}
+                        {stat.wr != null ? formatDecimal(stat.wr, 1, locale) : "—"}
                         {stat.wr != null && <span className="text-[22px] text-[var(--color-text-muted)]">%</span>}
                       </span>
                       <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
@@ -423,8 +481,16 @@ export default async function AugmentDetailPage({
                     {stat.pr != null && (
                       <div className="mt-3 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]">
                         <span className="text-[var(--color-text-muted)]">{tb("pr")}</span>
-                        <span className="text-[var(--color-text-secondary)] tabular">{stat.pr.toFixed(1)}%</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{formatDecimal(stat.pr, 1, locale)}%</span>
                         <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
+                      </div>
+                    )}
+                    {high && (
+                      <div className="mt-2 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]" title={t("highRankNote")}>
+                        <span className="text-[var(--color-text-muted)]">{tChamp("perfHigh")}</span>
+                        <span className="text-[var(--color-text-secondary)] tabular">{formatDecimal(high.wr, 1, locale)}%</span>
+                        <Delta value={high.wr - high.all} className="text-[13px]" title={t("highRankNote")} />
+                        <span className="sr-only">{t("highRankNote")}</span>
                       </div>
                     )}
                   </div>
@@ -451,6 +517,8 @@ export default async function AugmentDetailPage({
 
         <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
+            {guide && <AugmentGuide name={augmentName} points={guide} />}
+
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
@@ -473,7 +541,12 @@ export default async function AugmentDetailPage({
                 <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
                   {t("detailNoLocalText")}
                 </p>
-              ) : null}
+              ) : (
+                // no text in any language (orbitallaser in English, 26.21): never a bare heading
+                <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
+                  {t("detailNoText")}
+                </p>
+              )}
               {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
                 <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
                   <summary data-track="augment_wiki_text_open" className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
@@ -485,6 +558,8 @@ export default async function AugmentDetailPage({
                 </details>
               )}
             </section>
+
+            <EntityHotfixes englishName={augment.name} locale={locale} />
 
             {changes.length > 0 && (
               <section aria-labelledby="augment-changes" className="flex flex-col gap-4">
@@ -519,13 +594,14 @@ export default async function AugmentDetailPage({
                 <>
                   {stat.wr != null && stat.pr != null && (
                     <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
-                      {tt("rowLine", { win: stat.wr.toFixed(1), pick: stat.pr.toFixed(1) })}
+                      {tt("rowLine", { win: formatDecimal(stat.wr, 1, locale), pick: formatDecimal(stat.pr, 1, locale) })}
                     </p>
                   )}
                   <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>
                   <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
                     {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
                   </Link>
+                  <div><OverlayPromo from="augment" /></div>
                 </>
               ) : (
                 <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{stats ? tt("detailUngraded") : tt("unavailable")}</p>
@@ -547,6 +623,7 @@ export default async function AugmentDetailPage({
               worst={who.worst}
               rounds={who.rounds}
               champions={whoChampions}
+              roles={<AugmentRoles name={augmentName} baseline={who.baseline} rows={roleRows} champions={whoChampions} />}
               builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} />}
             />
           ) : (
@@ -555,6 +632,7 @@ export default async function AugmentDetailPage({
             </p>
           )}
         </div>
+        <EntityFaq items={faq} url={pageUrl} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <div className="mt-10">
           <V3AdSlot slot="v3-augment" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { providerMessageKey, type StatsProvider } from "@/lib/data/stats-provider-shared";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
@@ -10,6 +10,7 @@ import { useChampionPlanMeter } from "@/lib/champion-plans/useMeter";
 import { SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { comparePlanRows, type ChampionPlan, type PlanRow } from "@/lib/champion-plans/build";
 import { compactCount } from "@/lib/stats/compact-count";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const RARITY_EDGE: Record<string, { bg: string; fg: string; edge: string }> = {
   prismatic: { bg: "rgba(200,150,255,0.15)", fg: "#c896ff", edge: "rgba(200,150,255,0.4)" },
@@ -30,10 +31,11 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
   const t = useTranslations("planMeter");
   const tb = useTranslations("bc");
   const tc = useTranslations("champion");
+  const locale = useLocale();
   const own = plan.scope === "champion";
   const [pick, setPick] = useState<string | null>(null);
   // One pick re-ranks each column by the champion's numbers at that pick; an
-  // augment never taken at that pick stays listed, unmeasured, at the end.
+  // augment never taken at that pick is not offered there and drops out.
   const columns = useMemo(() => {
     const collator = new Intl.Collator();
     return plan.columns.map((col) => ({
@@ -85,7 +87,10 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
         ? t("wrNote_championSpecific", { source: provider.name })
         : "";
   const footnote = own
-    ? t(plan.reasons === "empirical" ? "footnoteChampionEmpirical" : "footnoteChampion", { champion, source: provider.name, min: plan.minGames })
+    ? [
+        t(plan.reasons === "empirical" ? "footnoteChampionEmpirical" : "footnoteChampion", { champion, source: provider.name, min: plan.minGames }),
+        t("poolNote", { champion, source: provider.name }),
+      ].join(/^(zh|ja)/.test(locale) ? "" : " ")
     : t(providerMessageKey("footnote", provider), { champion, wrNote }).replace(/ {2,}/g, " ");
 
   const why = ({ why: w }: PlanRow) => {
@@ -163,11 +168,12 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
       <div className="grid gap-x-8 gap-y-5 [grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))]">
         {columns.map((col) => {
           const r = RARITY_EDGE[col.rarity];
-          // An augment without a number (never seen on this champion, or at
-          // this pick) stays in the pool but folds below the ranked rows: on
-          // champion scope that is about two in five rows on every champion.
+          // The ranked rows are the pool (champion scope: the augments the
+          // provider measured on this champion). Only an augment with no
+          // number at all (new, not yet measured) folds below them; one
+          // measured overall but not at the chosen pick is left out.
           const rows = col.rows.filter((x) => x.wr != null);
-          const unseen = col.rows.filter((x) => x.wr == null);
+          const unseen = col.rows.filter((x) => x.r.wr == null);
           return (
             <div key={col.rarity} className="min-w-0">
               {/* A column runs to dozens of rows, so its rarity and size stay
@@ -180,7 +186,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                   {tb(`rarity.${col.rarity}`)}
                 </span>
                 <span className="flex flex-wrap items-baseline gap-x-2.5 font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-                  <span>{t("offered", { count: col.rows.length })}</span>
+                  <span>{t("offered", { count: rows.length + unseen.length })}</span>
                   <span className="hidden md:inline">{t(own ? "colHeadOwn" : "colHead")}</span>
                 </span>
               </div>
@@ -222,7 +228,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                             {tb("seen")}
                           </span>
                           <span className="font-display text-[12px] font-bold tabular-nums text-[var(--color-text-secondary)]">
-                            {a.seen.toFixed(1)}
+                            {formatDecimal(a.seen, 1, locale)}
                             <span className="text-[10px] text-[var(--color-text-muted)]">%</span>
                           </span>
                         </span>
@@ -233,7 +239,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                       <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
                         {wr != null && (
                           <>
-                            {wr.toFixed(1)}
+                            {formatDecimal(wr, 1, locale)}
                             <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
                           </>
                         )}
@@ -243,7 +249,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                       <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
                         {pr != null ? (
                           <>
-                            {pr.toFixed(1)}
+                            {formatDecimal(pr, 1, locale)}
                             <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
                           </>
                         ) : (
@@ -259,7 +265,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                 <details className="group border-b border-[var(--color-border-row)] py-3">
                   <summary className="cursor-pointer list-none text-[13.5px] font-medium leading-[1.4] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] [&::-webkit-details-marker]:hidden">
                     <span className="mr-1.5 inline-block transition-transform group-open:rotate-90" aria-hidden>›</span>
-                    {own ? t("unseenOwn", { count: unseen.length, champion, source: provider.name }) : t("unseenGlobal", { count: unseen.length })}
+                    {t("unseenGlobal", { count: unseen.length })}
                   </summary>
                   <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2.5">
                     {unseen.map(({ r: a }) => (

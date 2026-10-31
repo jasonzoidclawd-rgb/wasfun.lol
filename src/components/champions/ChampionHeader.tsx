@@ -12,6 +12,7 @@ import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-na
 import { AlsoCalled } from "@/components/entities/AlsoCalled";
 import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { loadChampionHistory, loadChampionLetters, loadPatchState } from "@/lib/score/pack";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const ROLES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
 const TIER_KEY: Record<string, string> = { "S+": "god", S: "strong", A: "good", B: "average", C: "weak" };
@@ -112,7 +113,7 @@ export async function ChampionHeader({
                 <div className="px-5 pb-3.5 pt-3">
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-[44px] font-extrabold leading-none text-[var(--color-text-primary)]">
-                      {champ.win_rate!.toFixed(1)}
+                      {formatDecimal(champ.win_rate!, 1, locale)}
                       <span className="text-[22px] text-[var(--color-text-muted)]">%</span>
                     </span>
                     <span className="font-display text-sm font-bold leading-none tracking-[.1em] text-[var(--color-text-muted)]">{tb("wr")}</span>
@@ -133,7 +134,7 @@ export async function ChampionHeader({
                     {hasPickRate && (
                       <span className="flex items-center gap-2">
                         <span className="min-w-[84px] text-[var(--color-text-muted)]">{tb("pr")}</span>
-                        <span className="text-[var(--color-text-secondary)]">{champ.pick_rate!.toFixed(1)}%</span>
+                        <span className="text-[var(--color-text-secondary)]">{formatDecimal(champ.pick_rate!, 1, locale)}%</span>
                       </span>
                     )}
                     {!hasPickRate && pickRateTracked && hasAnyStatistic && (

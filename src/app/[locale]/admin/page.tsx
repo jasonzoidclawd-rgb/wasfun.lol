@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import { AdminConsole } from "@/components/membership/AdminClient";
 import { createClient } from "@/lib/supabase/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "membership" });
+  // robots.ts "Disallow: /admin" does not match /<locale>/admin, so the placeholder says noindex itself.
+  return { ...pageMetadata({ locale, path: "/admin", title: t("adminTitle") }), robots: { index: false, follow: false } };
+}
 
 interface EntitlementSummary {
   id: string;

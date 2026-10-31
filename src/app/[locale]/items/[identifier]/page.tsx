@@ -10,6 +10,8 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import { pct } from "@/components/champion-plans/build-parts";
 import { loadItemUsage } from "@/lib/items/item-usage";
+import { itemPerformance, loadAramkitExtras } from "@/lib/stats/aramkit-extras";
+import { ItemPerformance } from "@/components/items/ItemPerformance";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { LocalizedNameRecord } from "@/lib/i18n/localized-name";
@@ -22,11 +24,13 @@ import type { Item } from "@/lib/types";
 import { localizedName } from "@/lib/i18n/localized-name";
 import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
+import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { readItemsFile } from "@/lib/data/read-public-file";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedUrl } from "@/lib/site";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -327,6 +331,8 @@ export default async function ItemDetailPage({
   });
 
   // Who builds it and with which augments: wasfun's sums of the provider's per-champion rows.
+  // ARAMKit's own rates for the item (overall, by class, by item slot); never its tier letter
+  const perf = itemPerformance(loadAramkitExtras(), item.name, PICK_MIN_GAMES);
   const usage = loadItemUsage(item.name, data, PICK_MIN_GAMES);
   const usageChampions = (usage?.champions ?? []).slice(0, USAGE_CHAMPIONS);
   const usageAugments = augmentStatsEnabled() ? (usage?.augments ?? []).slice(0, USAGE_AUGMENTS) : [];
@@ -432,6 +438,8 @@ export default async function ItemDetailPage({
               </section>
             )}
 
+            {perf && <ItemPerformance name={itemName} perf={perf} minGames={PICK_MIN_GAMES} />}
+
             {/* ─── Champions that build it (provider rows summed by wasfun; rates only, no game counts) ─── */}
             {shownChampions.length > 0 && (
               // The note names the games floor; no game counts are shown (rendered-HTML lint exception).
@@ -455,7 +463,7 @@ export default async function ItemDetailPage({
                               <Delta value={r.vs} className="text-[12px]" title={t("usageVs")} />
                             </span>
                             <span className="font-display text-[12px] font-semibold leading-none text-[var(--color-text-muted)]">
-                              {tb("pr")} {r.pr.toFixed(1)}%
+                              {tb("pr")} {formatDecimal(r.pr, 1, locale)}%
                             </span>
                           </span>
                         </Link>
@@ -508,6 +516,8 @@ export default async function ItemDetailPage({
                 </ul>
               </section>
             )}
+
+            <EntityHotfixes englishName={item.name} locale={locale} />
 
             {patchSummary && (
               <section aria-labelledby="patch-summary-heading" className="max-w-[68ch]">

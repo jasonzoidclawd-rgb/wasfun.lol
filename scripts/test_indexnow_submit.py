@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from indexnow_submit import BATCH_SIZE, ENDPOINT, PUBLIC_DIR, changed_urls, find_key, run, sitemap_entries
+
+KEY = "0123456789abcdef0123456789abcdef"
+NOW = datetime(2026, 10, 30, 0, 0, tzinfo=timezone.utc)
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://wasfun.lol</loc><xhtml:link rel="alternate" hreflang="de" href="https://wasfun.lol/de" /><lastmod>2026-10-29T22:10:00.000Z</lastmod></url>
+<url><loc>https://wasfun.lol/de/champions/ahri</loc><lastmod>2026-10-29T22:10:00.000Z</lastmod></url>
+<url><loc>https://wasfun.lol/patch-notes/26-19</loc><lastmod>2026-09-24T00:00:00.000Z</lastmod></url>
+<url><loc>https://wasfun.lol/guides/best-augments-for-marksmen</loc><lastmod>2026-10-29T00:00:00.000Z</lastmod></url>
+<url><loc>https://wasfun.lol/no-date</loc></url>
+<url><loc>https://elsewhere.example/de</loc><lastmod>2026-10-29T22:10:00.000Z</lastmod></url>
+<url><loc>https://wasfun.lol/de/champions/ahri</loc><lastmod>2026-10-29T22:10:00.000Z</lastmod></url>
+</urlset>"""
+
+
+class IndexNowTests(unittest.TestCase):
+    def test_only_same_host_urls_changed_inside_the_window_are_sent_once(self):
+        urls = changed_urls(sitemap_entries(SITEMAP), "wasfun.lol", NOW, 26)
+        self.assertEqual(
+            urls,
+            [
+                "https://wasfun.lol",
+                "https://wasfun.lol/de/champions/ahri",
+                "https://wasfun.lol/guides/best-augments-for-marksmen",
+            ],
+        )
+
+    def test_submits_with_the_live_key_and_batches_at_the_protocol_limit(self):
+        many = "".join(
+            f"<url><loc>https://wasfun.lol/p/{i}</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url>"
+            for i in range(BATCH_SIZE + 5)
+        )
+        sitemap = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{many}</urlset>'
+        posts: list[tuple[str, dict]] = []
+
+        def get(url: str):
+            return (200, KEY) if url.endswith(f"/{KEY}.txt") else (200, sitemap)
+
+        def post(url: str, body: bytes) -> int:
+            posts.append((url, json.loads(body)))
+            return 202
+
+        code, report = run("https://wasfun.lol/", KEY, now=NOW, get=get, post=post)
+        self.assertEqual(code, 0, report)
+        self.assertEqual([len(p["urlList"]) for _, p in posts], [BATCH_SIZE, 5])
+        for url, payload in posts:
+            self.assertEqual(url, ENDPOINT)
+            self.assertEqual(payload["host"], "wasfun.lol")
+            self.assertEqual(payload["key"], KEY)
+            self.assertEqual(payload["keyLocation"], f"https://wasfun.lol/{KEY}.txt")
+
+    def test_nothing_is_sent_when_the_key_file_is_not_live(self):
+        posts: list[bytes] = []
+        code, report = run(
+            "https://wasfun.lol", KEY, now=NOW, get=lambda url: (404, ""), post=lambda url, body: posts.append(body) or 200
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(posts, [])
+        self.assertIn("not live", report[0])
+
+    def test_a_rejected_batch_fails_the_run(self):
+        get = lambda url: (200, KEY) if url.endswith(".txt") else (200, SITEMAP)  # noqa: E731
+        code, report = run("https://wasfun.lol", KEY, now=NOW, get=get, post=lambda url, body: 403)
+        self.assertEqual(code, 1)
+        self.assertIn("rejected", report[-1])
+
+    def test_dry_run_posts_nothing(self):
+        get = lambda url: (200, KEY) if url.endswith(".txt") else (200, SITEMAP)  # noqa: E731
+        code, report = run("https://wasfun.lol", KEY, now=NOW, dry_run=True, get=get, post=lambda url, body: 1 / 0)
+        self.assertEqual(code, 0)
+        self.assertIn("dry run", report[-1])
+
+    def test_the_repository_ships_exactly_one_key_file(self):
+        key = find_key(PUBLIC_DIR)
+        self.assertRegex(key, r"^[0-9a-f]{32}$")
+        self.assertEqual((PUBLIC_DIR / f"{key}.txt").read_text(encoding="utf-8").strip(), key)
+
+    def test_a_missing_or_mismatched_key_file_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / f"{KEY}.txt").write_text("something else", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                find_key(Path(tmp))
+
+
+if __name__ == "__main__":
+    unittest.main()

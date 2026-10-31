@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta } from "@/components/ui/broadcast";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { fitsForAugments, type BuildItemInfo, type BuildRow, type ChampionBuilds } from "@/lib/champions/champion-builds";
 import type { Rarity } from "@/lib/score/engine";
 import { BuildItemIcon, BuildItemLink, familyChip, itemName, MostBuiltTag, pct, SUB } from "@/components/champion-plans/build-parts";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 /** Cores listed per family; the most played core is added after them when it is not among them. */
 const CORES = 3;
@@ -44,6 +45,7 @@ export function PickItemBuild({
   /** Forgets the augments taken; null when another section offers it. */
   onClearHeld?: (() => void) | null;
 }) {
+  const locale = useLocale();
   const t = useTranslations("itemBuild");
   const tp = useTranslations("pick");
   const tb = useTranslations("bc");
@@ -68,7 +70,7 @@ export function PickItemBuild({
         <Delta value={r.vs} className="text-[12px]" title={vsTitle} />
       </span>
       <span className="font-display text-[12px] font-semibold leading-none text-[var(--color-text-muted)]">
-        {tb("pr")} {r.share.toFixed(1)}%
+        {tb("pr")} {formatDecimal(r.share, 1, locale)}%
       </span>
     </span>
   );
@@ -175,7 +177,7 @@ export function PickItemBuild({
                 setCi(0);
               }}
             >
-              {familyName(f.key)} <span className="ml-0.5 font-semibold text-[var(--color-text-muted)]">{f.share.toFixed(f.share < 1 ? 1 : 0)}%</span>
+              {familyName(f.key)} <span className="ml-0.5 font-semibold text-[var(--color-text-muted)]">{formatDecimal(f.share, f.share < 1 ? 1 : 0, locale)}%</span>
             </button>
           ))}
         </div>

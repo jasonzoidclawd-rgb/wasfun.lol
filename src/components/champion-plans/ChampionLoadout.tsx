@@ -1,22 +1,27 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { EntityFrame } from "@/components/entities/EntityFrame";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import type { ChampionLoadout as Loadout, LoadoutRow, SpellInfo } from "@/lib/champions/champion-loadout";
 import { compactCount } from "@/lib/stats/compact-count";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type LoadoutAbility = { name: string; icon: string | null };
 export type LoadoutAugment = { slug: string; name: string; icon: string | null; rarity: string };
 
-const pct = (v: number) => (
-  <>
-    {v.toFixed(1)}
-    <span className="text-[0.6em] text-[var(--color-text-muted)]">%</span>
-  </>
-);
+function Pct({ v }: { v: number }) {
+  const locale = useLocale();
+  return (
+    <>
+      {formatDecimal(v, 1, locale)}
+      <span className="text-[0.6em] text-[var(--color-text-muted)]">%</span>
+    </>
+  );
+}
+const pct = (v: number) => <Pct v={v} />;
 const k = compactCount;
 const SUB = "font-display text-[11px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]";
 
@@ -43,6 +48,7 @@ export function ChampionLoadout({
   source: string;
   minGames: number;
 }) {
+  const locale = useLocale();
   const t = useTranslations("loadout");
   const tb = useTranslations("bc");
   const tc = useTranslations("champion");
@@ -70,7 +76,7 @@ export function ChampionLoadout({
         <span className="font-display text-[17px] font-bold leading-none text-[var(--color-text-primary)]">{pct(r.wr)}</span>
         <Delta value={r.vs} className="text-[12px]" title={t("vsGroup")} />
         <span className="w-[52px] text-right text-[12.5px] font-medium leading-none text-[var(--color-text-secondary)]">
-          {tb("pr")} {r.share.toFixed(r.share < 10 ? 1 : 0)}%
+          {tb("pr")} {formatDecimal(r.share, r.share < 10 ? 1 : 0, locale)}%
         </span>
       </span>
     </li>

@@ -178,8 +178,9 @@ export function buildPatchNotesJsonLd(
     graph.push({
       "@type": "Article",
       "@id": articleId,
-      headline: current.title || options.patchLabel(current.version),
-      description: current.intro || options.description,
+      // Riot's title and intro are English; another language's page says so in its own words
+      headline: (locale === "en" && current.title) || options.patchLabel(current.version),
+      description: (locale === "en" && current.intro) || options.description,
       url: options.url,
       mainEntityOfPage: options.url,
       isPartOf: { "@id": collectionId },

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { ChampionBaseStats, ItemStats } from "@/lib/types";
 import { EntityFrame, frameGrade, type FrameGrade } from "@/components/entities/EntityFrame";
 import {
@@ -12,6 +12,7 @@ import {
   type ChampionStatsAtLevel,
 } from "@/lib/data/championStats";
 import { computeDamageCalculation } from "@/lib/data/damage-calculations";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 // ─── Serializable data from server ───────────────────────────────────────────
 
@@ -68,6 +69,7 @@ export default function DamageCalculator({
   champions: CalcChampion[];
   items: CalcItem[];
 }) {
+  const locale = useLocale();
   const t = useTranslations("damageSim");
 
   // Attacker state
@@ -217,13 +219,13 @@ export default function DamageCalculator({
             <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-[var(--color-text-muted)]">
               {stackedStats.attackDamage ? <span className={STAT_COLORS.ad}>+{stackedStats.attackDamage} {t("itemStatAD")}</span> : null}
               {stackedStats.abilityPower ? <span className={STAT_COLORS.ap}>+{stackedStats.abilityPower} {t("itemStatAP")}</span> : null}
-              {stackedStats.critChance ? <span className={STAT_COLORS.ad}>+{(stackedStats.critChance * 100).toFixed(0)}% {t("itemStatCrit")}</span> : null}
-              {stackedStats.critDamage ? <span className={STAT_COLORS.ad}>+{(stackedStats.critDamage * 100).toFixed(0)}% {t("itemStatCritDmg")}</span> : null}
+              {stackedStats.critChance ? <span className={STAT_COLORS.ad}>+{formatDecimal(stackedStats.critChance * 100, 0, locale)}% {t("itemStatCrit")}</span> : null}
+              {stackedStats.critDamage ? <span className={STAT_COLORS.ad}>+{formatDecimal(stackedStats.critDamage * 100, 0, locale)}% {t("itemStatCritDmg")}</span> : null}
               {stackedStats.lethality ? <span className={STAT_COLORS.physical}>+{stackedStats.lethality} {t("itemStatLethality")}</span> : null}
-              {stackedStats.armorPenPct ? <span className={STAT_COLORS.physical}>{(stackedStats.armorPenPct * 100).toFixed(0)}% {t("itemStatArmorPen")}</span> : null}
-              {stackedStats.attackSpeed ? <span className={STAT_COLORS.as}>+{(stackedStats.attackSpeed * 100).toFixed(0)}% {t("itemStatAS")}</span> : null}
+              {stackedStats.armorPenPct ? <span className={STAT_COLORS.physical}>{formatDecimal(stackedStats.armorPenPct * 100, 0, locale)}% {t("itemStatArmorPen")}</span> : null}
+              {stackedStats.attackSpeed ? <span className={STAT_COLORS.as}>+{formatDecimal(stackedStats.attackSpeed * 100, 0, locale)}% {t("itemStatAS")}</span> : null}
               {stackedStats.magicPenFlat ? <span className={STAT_COLORS.magic}>+{stackedStats.magicPenFlat} {t("itemStatMPen")}</span> : null}
-              {stackedStats.magicPenPct ? <span className={STAT_COLORS.magic}>{(stackedStats.magicPenPct * 100).toFixed(0)}% {t("itemStatMPen")}</span> : null}
+              {stackedStats.magicPenPct ? <span className={STAT_COLORS.magic}>{formatDecimal(stackedStats.magicPenPct * 100, 0, locale)}% {t("itemStatMPen")}</span> : null}
             </div>
           )}
         </div>
@@ -244,76 +246,76 @@ export default function DamageCalculator({
       {combined && damage && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <DamageCard title={t("physicalDamage")} accent={STAT_COLORS.physical}>
-            <StatLine label={t("totalAD")} value={combined.totalAD.toFixed(1)} color={STAT_COLORS.ad} />
+            <StatLine label={t("totalAD")} value={formatDecimal(combined.totalAD, 1, locale)} color={STAT_COLORS.ad} />
             <StatLine
-              label={t("armorChange", { from: damage.targetArmor.toFixed(0), to: damage.effectiveArmor.toFixed(1) })}
-              value={`${(damage.armorMult * 100).toFixed(1)}%`}
+              label={t("armorChange", { from: formatDecimal(damage.targetArmor, 0, locale), to: formatDecimal(damage.effectiveArmor, 1, locale) })}
+              value={`${formatDecimal(damage.armorMult * 100, 1, locale)}%`}
               small
             />
             <div className="border-t border-[var(--color-border-default)] my-1.5" />
-            <StatLine label={t("auto")} value={damage.autoPhys.toFixed(1)} bold color={STAT_COLORS.ad} />
+            <StatLine label={t("auto")} value={formatDecimal(damage.autoPhys, 1, locale)} bold color={STAT_COLORS.ad} />
             {combined.critChance > 0 && (
               <>
                 <StatLine
-                  label={`${t("crit")} (${(damage.critMult * 100).toFixed(0)}%)`}
-                  value={damage.critAutoPhys.toFixed(1)}
+                  label={`${t("crit")} (${formatDecimal(damage.critMult * 100, 0, locale)}%)`}
+                  value={formatDecimal(damage.critAutoPhys, 1, locale)}
                   bold
                   color="text-amber-400"
                 />
                 <StatLine
-                  label={t("avgCrit", { critChance: (combined.critChance * 100).toFixed(0) })}
-                  value={damage.avgAutoPhys.toFixed(1)}
+                  label={t("avgCrit", { critChance: formatDecimal(combined.critChance * 100, 0, locale) })}
+                  value={formatDecimal(damage.avgAutoPhys, 1, locale)}
                   bold
                 />
               </>
             )}
             <StatLine
-              label={t("dps", { attackSpeed: combined.attackSpeed.toFixed(2) })}
-              value={damage.dps.toFixed(0)}
+              label={t("dps", { attackSpeed: formatDecimal(combined.attackSpeed, 2, locale) })}
+              value={formatDecimal(damage.dps, 0, locale)}
               bold
               color="text-[var(--color-neon-primary)]"
             />
           </DamageCard>
 
           <DamageCard title={t("magicDamage")} accent={STAT_COLORS.magic}>
-            <StatLine label={t("totalAP")} value={combined.totalAP.toFixed(1)} color={STAT_COLORS.ap} />
+            <StatLine label={t("totalAP")} value={formatDecimal(combined.totalAP, 1, locale)} color={STAT_COLORS.ap} />
             <StatLine
-              label={`MR ${damage.targetMR.toFixed(0)} → ${damage.effectiveMR.toFixed(1)}`}
-              value={`${(damage.mrMult * 100).toFixed(1)}%`}
+              label={`MR ${formatDecimal(damage.targetMR, 0, locale)} → ${formatDecimal(damage.effectiveMR, 1, locale)}`}
+              value={`${formatDecimal(damage.mrMult * 100, 1, locale)}%`}
               small
             />
             <div className="border-t border-[var(--color-border-default)] my-1.5" />
             <StatLine
               label={t("magicMultiplier")}
-              value={`×${damage.mrMult.toFixed(3)}`}
+              value={`×${formatDecimal(damage.mrMult, 3, locale)}`}
               bold
               color={STAT_COLORS.magic}
             />
             <p className="text-[10px] text-[var(--color-text-muted)] mt-2">
-              {t("spellDamageFormula", { multiplier: (damage.mrMult * 100).toFixed(1) })}
+              {t("spellDamageFormula", { multiplier: formatDecimal(damage.mrMult * 100, 1, locale) })}
             </p>
           </DamageCard>
 
           <DamageCard title={t("sustainUtility")} accent="text-rose-300">
             {combined.lifeSteal > 0 && (
               <StatLine
-                label={`${t("lifeSteal")} (${(combined.lifeSteal * 100).toFixed(0)}%)`}
-                value={`${(damage.avgAutoPhys * combined.lifeSteal).toFixed(1)}${t("perAuto")}`}
+                label={`${t("lifeSteal")} (${formatDecimal(combined.lifeSteal * 100, 0, locale)}%)`}
+                value={`${formatDecimal(damage.avgAutoPhys * combined.lifeSteal, 1, locale)}${t("perAuto")}`}
                 color="text-rose-300"
               />
             )}
             {combined.omnivamp > 0 && (
               <StatLine
-                label={`${t("omnivamp")} (${(combined.omnivamp * 100).toFixed(0)}%)`}
-                value={`${(damage.avgAutoPhys * combined.omnivamp).toFixed(1)}${t("perAuto")}`}
+                label={`${t("omnivamp")} (${formatDecimal(combined.omnivamp * 100, 0, locale)}%)`}
+                value={`${formatDecimal(damage.avgAutoPhys * combined.omnivamp, 1, locale)}${t("perAuto")}`}
                 color="text-rose-300"
               />
             )}
-            <StatLine label={t("attackSpeed")} value={t("perSecond", { value: combined.attackSpeed.toFixed(3) })} color={STAT_COLORS.as} />
+            <StatLine label={t("attackSpeed")} value={t("perSecond", { value: formatDecimal(combined.attackSpeed, 3, locale) })} color={STAT_COLORS.as} />
             {combined.critChance > 0 && (
               <StatLine
                 label={t("critChance")}
-                value={`${(Math.min(1, combined.critChance) * 100).toFixed(0)}%`}
+                value={`${formatDecimal(Math.min(1, combined.critChance) * 100, 0, locale)}%`}
               />
             )}
             {!combined.lifeSteal && !combined.omnivamp && !combined.critChance && (
@@ -353,6 +355,7 @@ function ChampionPanel({
   stats: ChampionStatsAtLevel | null;
   combined?: { totalAD: number; totalAP: number; attackSpeed: number } | null;
 }) {
+  const locale = useLocale();
   const t = useTranslations("damageSim");
   const tb = useTranslations("bc");
   const grade = frameGrade(champion?.tier);
@@ -487,14 +490,14 @@ function ChampionPanel({
         {/* Stat grid (wiki-style) */}
         {stats && (
           <div className="grid grid-cols-4 gap-x-3 gap-y-1 mt-3 text-xs">
-            <StatCell icon="♥" label="HP" value={stats.hp.toFixed(0)} color={STAT_COLORS.hp} />
-            <StatCell icon="⚔" label="AD" value={(combined?.totalAD ?? stats.ad).toFixed(1)} color={STAT_COLORS.ad} highlight={!!combined && (combined.totalAD > stats.ad)} />
-            <StatCell icon="🛡" label={t("armorShort")} value={stats.armor.toFixed(1)} color={STAT_COLORS.armor} />
-            <StatCell icon="✦" label="MR" value={stats.mr.toFixed(1)} color={STAT_COLORS.mr} />
-            <StatCell icon="⚡" label="AS" value={(combined?.attackSpeed ?? stats.attackSpeed).toFixed(3)} color={STAT_COLORS.as} highlight={!!combined && (combined.attackSpeed > stats.attackSpeed)} />
-            <StatCell icon="✧" label="AP" value={(combined?.totalAP ?? 0).toFixed(0)} color={STAT_COLORS.ap} highlight={!!combined && combined.totalAP > 0} />
-            <StatCell icon="→" label="MS" value={stats.moveSpeed.toFixed(0)} color={STAT_COLORS.ms} />
-            <StatCell icon="◈" label="MP" value={stats.mp.toFixed(0)} color={STAT_COLORS.mp} />
+            <StatCell icon="♥" label="HP" value={formatDecimal(stats.hp, 0, locale)} color={STAT_COLORS.hp} />
+            <StatCell icon="⚔" label="AD" value={formatDecimal(combined?.totalAD ?? stats.ad, 1, locale)} color={STAT_COLORS.ad} highlight={!!combined && (combined.totalAD > stats.ad)} />
+            <StatCell icon="🛡" label={t("armorShort")} value={formatDecimal(stats.armor, 1, locale)} color={STAT_COLORS.armor} />
+            <StatCell icon="✦" label="MR" value={formatDecimal(stats.mr, 1, locale)} color={STAT_COLORS.mr} />
+            <StatCell icon="⚡" label="AS" value={formatDecimal(combined?.attackSpeed ?? stats.attackSpeed, 3, locale)} color={STAT_COLORS.as} highlight={!!combined && (combined.attackSpeed > stats.attackSpeed)} />
+            <StatCell icon="✧" label="AP" value={formatDecimal(combined?.totalAP ?? 0, 0, locale)} color={STAT_COLORS.ap} highlight={!!combined && combined.totalAP > 0} />
+            <StatCell icon="→" label="MS" value={formatDecimal(stats.moveSpeed, 0, locale)} color={STAT_COLORS.ms} />
+            <StatCell icon="◈" label="MP" value={formatDecimal(stats.mp, 0, locale)} color={STAT_COLORS.mp} />
           </div>
         )}
       </div>

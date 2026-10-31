@@ -1,8 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { Mover } from "@/lib/score/movers";
 import type { HomeChampion } from "./HomeSearch";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const MAX = 8;
 
@@ -25,6 +26,7 @@ export async function MovedSinceLastPatch({
   /** the current patch's rows predate the patch: nothing to compare yet */
   predates?: boolean;
 }) {
+  const locale = await getLocale();
   const t = await getTranslations("home");
   const tl = await getTranslations("championsIndex");
   const shown = movers.filter((m) => champions.has(m.slug)).slice(0, MAX);
@@ -46,7 +48,7 @@ export async function MovedSinceLastPatch({
                   {c.grade && <LetterChip kind="champion" letter={c.grade} thin={c.outlined} label={tl("letterLabel", { letter: c.grade })} />}
                   <span className="min-w-0 flex-1 font-semibold">{c.name}</span>
                   <span className="text-sm tabular-nums text-[var(--color-text-secondary)]">
-                    {t("movedLine", { from: m.from.toFixed(1), to: m.to.toFixed(1), delta: `${m.delta > 0 ? "+" : "−"}${Math.abs(m.delta).toFixed(1)}` })}
+                    {t("movedLine", { from: formatDecimal(m.from, 1, locale), to: formatDecimal(m.to, 1, locale), delta: `${m.delta > 0 ? "+" : "−"}${formatDecimal(Math.abs(m.delta), 1, locale)}` })}
                   </span>
                 </Link>
               </li>

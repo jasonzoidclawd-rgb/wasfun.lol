@@ -1,8 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { TierLetter } from "@/lib/stats/tier-letter";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export interface TierRow {
   id: string;
@@ -19,6 +20,7 @@ export interface TierRow {
 
 /** Tiered augment rows (across all champions): chrome rarity icon, name, rates, tier letter. */
 export async function AugmentTierRows({ rows, rarity }: { rows: TierRow[]; rarity: "prismatic" | "gold" | "silver" }) {
+  const locale = await getLocale();
   const t = await getTranslations("tiers");
   const tp = await getTranslations("pick");
   const rarityLabel = tp(`rarity_${rarity}`);
@@ -38,7 +40,7 @@ export async function AugmentTierRows({ rows, rarity }: { rows: TierRow[]; rarit
             <div className="min-w-0 flex-1">
               {name}
               <div className="text-xs text-[var(--color-text-secondary)]">
-                {t("rowLine", { win: r.winRate.toFixed(1), pick: r.pickRate.toFixed(1) })}
+                {t("rowLine", { win: formatDecimal(r.winRate, 1, locale), pick: formatDecimal(r.pickRate, 1, locale) })}
               </div>
             </div>
             <LetterChip

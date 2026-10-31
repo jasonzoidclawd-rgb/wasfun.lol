@@ -5,6 +5,7 @@ import { Delta } from "@/components/ui/broadcast";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadRoleAugments } from "@/lib/guides/role-augments";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 const ROLES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
 
@@ -63,7 +64,7 @@ export async function RoleAugmentTable({
                   </Link>
                 </td>
                 <td className="px-3 py-2 text-right font-display text-[17px] font-extrabold tabular text-[var(--color-text-primary)]">
-                  {row.wr.toFixed(1)}
+                  {formatDecimal(row.wr, 1, locale)}
                   <span className="text-xs text-[var(--color-text-muted)]">%</span>
                 </td>
                 <td className="px-3 py-2 text-right">
@@ -76,7 +77,7 @@ export async function RoleAugmentTable({
         </table>
       </div>
       <figcaption className="text-[12.5px] leading-normal text-[var(--color-text-muted)]">
-        {t("tableCaption", { role: tf(role), wr: data.baseline.toFixed(1), count: data.roleChampions })}
+        {t("tableCaption", { role: tf(role), wr: formatDecimal(data.baseline, 1, locale), count: data.roleChampions })}
       </figcaption>
     </figure>
   );

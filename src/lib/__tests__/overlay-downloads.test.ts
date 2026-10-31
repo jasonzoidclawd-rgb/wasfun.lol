@@ -85,16 +85,27 @@ describe("overlay page is the one path to the download", () => {
   const account = readFileSync(path.join(process.cwd(), "src/app/[locale]/account/page.tsx"), "utf8");
 
   test("a signed-out visitor is walked to sign-in, then the download buttons", () => {
-    expect(source).toMatch(/signedIn === false \?[\s\S]*<GoogleSignInButton next="\/overlay"[\s\S]*\/api\/downloads\/overlay\?platform=windows/);
-    expect(source).toContain("/api/downloads/overlay?platform=mac");
+    expect(source).toMatch(/signedIn === false \?[\s\S]*<GoogleSignInButton next="\/overlay"[\s\S]*<OverlayDownloadButtons/);
     expect(source).not.toContain("<RedeemForm");
   });
 
   test("offers a platform only when its installer is configured, and says so when none is", () => {
     expect(source).toContain("availableOverlayPlatforms(");
-    expect(source).toContain('platforms.includes("windows")');
-    expect(source).toContain('platforms.includes("mac")');
+    expect(source).toContain("platforms={platforms}");
     expect(source).toContain('tm("downloadUnavailable")');
+  });
+
+  test("the Mac button carries the Gatekeeper way past an unnotarized app, right under it", () => {
+    // Until the Mac app is notarized, macOS 15 offers only Done / Move to Trash (2026-10-30 report).
+    expect(source).toMatch(/<OverlayDownloadButtons[\s\S]*?\/>\s*\)\}\s*\{platforms\.includes\("mac"\) && \([\s\S]*?t\("downloadMacGatekeeper"\)/);
+  });
+
+  test("Mac players get the whole setup as numbered steps, including the reopen and the after-update fix", () => {
+    // Owner report 2026-10-30: the Mac app only worked after Open Anyway, the terms, Screen Recording
+    // and a reopen; an ad-hoc signed update also needs the permission granted again.
+    expect(source).toMatch(/platforms\.includes\("mac"\) && \(\s*<section[\s\S]*?t\("macTitle"\)[\s\S]*?<ol/);
+    expect(source).toContain("macSteps = [\"install\", \"open\", \"terms\", \"record\", \"update\"]");
+    expect(source).not.toContain('t("setupMac")');
   });
 
   test("the device-link form waits for an overlay build that shows a code", () => {

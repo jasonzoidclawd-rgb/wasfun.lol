@@ -9,6 +9,8 @@ import { RARITIES } from "@/lib/score/engine";
 import { tierRows, type TierCatalogAugment } from "@/lib/score/tier-rows";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { statisticsPatchTitle } from "@/lib/seo/patch-title";
+import { RarityOdds } from "@/components/tiers/RarityOdds";
+import { loadAramkitExtras, rarityOdds } from "@/lib/stats/aramkit-extras";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -26,6 +28,8 @@ export default async function TierListIndex({ params }: { params: Promise<{ loca
   const stats = loadAugmentStats();
   const { augments } = await readAugmentsFile<{ augments: TierCatalogAugment[] }>();
   const icons = loadIconIndex();
+  // augment statistics: gone with the kill switch, like the rows (loadAugmentStats is null then)
+  const odds = stats ? rarityOdds(loadAramkitExtras()) : null;
   return (
     <div className="mx-auto max-w-3xl px-4 py-6">
       <h1 className="text-2xl font-bold">{t("indexTitle")}</h1>
@@ -45,6 +49,7 @@ export default async function TierListIndex({ params }: { params: Promise<{ loca
             </section>
           );
         })}
+      {odds && <RarityOdds odds={odds} />}
     </div>
   );
 }

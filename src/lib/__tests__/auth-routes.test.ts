@@ -42,6 +42,15 @@ describe("auth routes", () => {
     );
   });
 
+  test("legacy sign-in route without next lands on /account, where the error banner renders", async () => {
+    const { GET } = await import("@/app/api/auth/signin/route");
+    const response = await GET(new Request("https://wasfun.lol/api/auth/signin"));
+
+    expect(response.headers.get("location")).toBe(
+      "https://wasfun.lol/account?error=google_identity_required",
+    );
+  });
+
   test("exchanges callback codes and returns to the canonical site URL", async () => {
     exchangeCodeForSession.mockResolvedValue({ error: null });
 

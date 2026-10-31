@@ -105,8 +105,10 @@ describe("patch-notes structured data", () => {
     expect(graph[2]).toMatchObject({
       numberOfItems: 2,
     });
+    // Riot's English title and intro never head a zh-TW page's Article
     expect(graph[3]).toMatchObject({
-      headline: "League of Legends Patch 26.13 Notes",
+      headline: "版本 26.13",
+      description: "Riot 官方更新公告，連結 wasfun.lol 公開資料。",
       datePublished: "2026-06-25T12:00:00.000Z",
       dateModified: "2026-06-25T12:00:00.000Z",
     });

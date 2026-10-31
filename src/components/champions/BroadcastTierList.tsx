@@ -3,11 +3,12 @@
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
 import { searchMatches } from "@/lib/aliases/entity-aliases";
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta, TierLabel, TierMini } from "@/components/ui/broadcast";
 import { PodiumCard } from "@/components/champions/PodiumCard";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type TierRow = {
   slug: string;
@@ -43,6 +44,7 @@ export function BroadcastTierList({
   fromPatch: string | null;
   ad?: React.ReactNode;
 }) {
+  const locale = useLocale();
   const t = useTranslations("tierList");
   const tb = useTranslations("bc");
   const [role, setRole] = useState<(typeof ROLES)[number]>("all");
@@ -97,7 +99,7 @@ export function BroadcastTierList({
           </div>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(164px,1fr))]">
             {top.rows.map((c) => (
-              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} deltaTitle={deltaTitle} gradeLabel={tb("tierGrade", { grade: "S+" })} />
+              <PodiumCard key={c.slug} c={{ ...c, roles: roles(c.tags) }} openPlan={tb("openPlan")} wrLabel={tb("wr")} deltaTitle={deltaTitle} gradeLabel={tb("tierGrade", { grade: "S+" })} />
             ))}
           </div>
         </section>
@@ -125,7 +127,7 @@ export function BroadcastTierList({
                 <span className="flex flex-col items-end gap-1">
                   {c.winRate != null && (
                     <span className="font-display text-[22px] font-bold leading-none text-[var(--color-text-primary)] tabular">
-                      {c.winRate.toFixed(1)}
+                      {formatDecimal(c.winRate, 1, locale)}
                       <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
                     </span>
                   )}

@@ -18,7 +18,8 @@ export async function generateMetadata({
   return pageMetadata({ locale, path: "/terms", title: t("title") });
 }
 
-const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+// s10 (wasfun.app game sharing) sits before the contact section.
+const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 9] as const;
 
 export default async function TermsPage({
   params,

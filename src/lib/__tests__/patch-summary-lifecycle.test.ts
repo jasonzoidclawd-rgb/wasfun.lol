@@ -37,6 +37,20 @@ describe("patch summary lifecycle truth", () => {
     expect(summary!.lines.join(" ")).not.toContain("Removed");
   });
 
+  test("a live augment with a held removed diff is never described as removed", () => {
+    const summary = buildPatchSummary(
+      {
+        patch: "26.21",
+        availabilityStatus: "confirmed_live",
+        lifecyclePatch: "26.21",
+        lifecycleEvent: "removed",
+        lifecycleProvenance: "snapshot_diff",
+      },
+      COPY,
+    );
+    expect(summary!.lines.join(" ")).not.toMatch(/removed/i);
+  });
+
   test("no lifecycle date means no dated claim at all", () => {
     const summary = buildPatchSummary(
       { patch: "26.18", availabilityStatus: "removed" },

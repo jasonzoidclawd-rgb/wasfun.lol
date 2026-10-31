@@ -3,7 +3,7 @@
 //! The menu shows one status line (what the overlay is doing, or what blocks
 //! it) and has these actions: open the setup guide, toggle the on-screen
 //! diagnostics, check for updates and exit, plus the switches for adding builds
-//! to the game's shop and for sharing the player's games. On macOS it also opens the Screen Recording settings,
+//! to the game's shop, and the game-sharing terms. On macOS it also opens the Screen Recording settings,
 //! because a missing grant hides the overlay along with its status. The
 //! frontend writes the status line; the icon tooltip repeats it. Under "Check
 //! for updates" a second line says which version runs and what the last check
@@ -39,9 +39,6 @@ const IDLE_STATUS: &str = "Starting…";
 
 /// The tray's item-set check mark, kept to show the setting after a click.
 struct ItemSetsSwitch(CheckMenuItem<Wry>);
-
-/// The tray's game-sharing check mark: on while the player shares games.
-struct SharingSwitch(CheckMenuItem<Wry>);
 
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
@@ -80,14 +77,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         app.state::<SettingsState>().get().import_item_sets,
         None::<&str>,
     )?;
-    let sharing = CheckMenuItem::with_id(
-        app,
-        TRAY_SHARING,
-        "Share my Mayhem games…",
-        true,
-        app.state::<crate::collector::CollectorState>().sharing(),
-        None::<&str>,
-    )?;
+    let sharing = MenuItem::with_id(app, TRAY_SHARING, "Game sharing…", true, None::<&str>)?;
     let updates = MenuItem::with_id(
         app,
         TRAY_CHECK_UPDATES,
@@ -146,15 +136,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         icon,
     });
     app.manage(ItemSetsSwitch(item_sets));
-    app.manage(SharingSwitch(sharing));
     Ok(())
-}
-
-/// Shows whether games are shared, after the player answered or paused.
-pub fn set_sharing(app: &AppHandle, sharing: bool) {
-    if let Some(switch) = app.try_state::<SharingSwitch>() {
-        let _ = switch.0.set_checked(sharing);
-    }
 }
 
 fn tooltip(status: &str) -> String {
@@ -208,20 +190,12 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             }
         }
         TRAY_SHARING => {
-            // Before the player has said yes, the switch opens the page that
-            // says what is sent; after that it pauses and resumes sharing.
-            let collector = app.state::<crate::collector::CollectorState>();
-            let wanted = app.state::<SharingSwitch>().0.is_checked().unwrap_or(false);
-            if collector.consented() {
-                let _ = collector.set_paused(!wanted);
-                set_sharing(app, collector.sharing());
-            } else {
-                set_sharing(app, false);
-                let app = app.clone();
-                tauri::async_runtime::spawn(async move {
-                    let _ = crate::setup_window::open_sharing(&app);
-                });
-            }
+            // The page that says what is sent; sharing is a condition of use,
+            // so there is nothing to switch.
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                let _ = crate::setup_window::open_sharing(&app);
+            });
         }
         TRAY_QUIT => app.exit(0),
         #[cfg(target_os = "macos")]
@@ -248,9 +222,42 @@ pub fn set_update_status(handles: tauri::State<'_, TrayHandles>, text: String) {
     let _ = handles.update_status.set_text(clip_status(&text));
 }
 
+/// Where this copy's updates come from: "store" when the Microsoft Store
+/// installed it (Store apps must not update themselves), "release" when it
+/// carries the release key and installs updates itself, "local" otherwise.
+fn update_source_for(from_store: bool, has_key: bool) -> &'static str {
+    if from_store {
+        "store"
+    } else if has_key {
+        "release"
+    } else {
+        "local"
+    }
+}
+
+/// Whether Windows runs this copy from an installed package (the Store's
+/// MSIX); a packaged app has a package name, a plain install has none.
+#[cfg(target_os = "windows")]
+fn installed_from_store() -> bool {
+    use windows::Win32::Foundation::APPMODEL_ERROR_NO_PACKAGE;
+    use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
+    let mut length = 0u32;
+    // Asked with no buffer: a packaged app answers "buffer too small".
+    let result = unsafe { GetCurrentPackageFullName(&mut length, None) };
+    result != APPMODEL_ERROR_NO_PACKAGE
+}
+
+#[cfg(not(target_os = "windows"))]
+fn installed_from_store() -> bool {
+    false
+}
+
 #[tauri::command]
-pub fn can_self_update(app: AppHandle) -> bool {
-    has_updater_key(&app.config().plugins)
+pub fn update_source(app: AppHandle) -> &'static str {
+    update_source_for(
+        installed_from_store(),
+        has_updater_key(&app.config().plugins),
+    )
 }
 
 #[cfg(test)]
@@ -302,6 +309,14 @@ mod tests {
             serde_json::json!({ "updater": { "pubkey": "" } })
         )));
         assert!(!has_updater_key(&plugins(serde_json::json!({}))));
+    }
+
+    #[test]
+    fn a_store_install_leaves_updates_to_the_store() {
+        assert_eq!(update_source_for(true, true), "store");
+        assert_eq!(update_source_for(true, false), "store");
+        assert_eq!(update_source_for(false, true), "release");
+        assert_eq!(update_source_for(false, false), "local");
     }
 
     #[test]

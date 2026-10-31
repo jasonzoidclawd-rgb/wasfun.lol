@@ -26,6 +26,16 @@ export const ATTRIBUTION = {
     "League of Legends sources; not endorsed by or affiliated with Riot Games.",
 } as const;
 
+/**
+ * Attribution always names wasfun.lol. A data file's own `source` (meta.json's
+ * provider URL, patch-notes' "CommunityDragon snapshot diffs") used to
+ * overwrite it; it now travels as `dataSource`.
+ */
+export function withAttribution(body: Record<string, unknown>): Record<string, unknown> {
+  const { source, ...rest } = body;
+  return { ...rest, ...(source !== undefined ? { dataSource: source } : {}), ...ATTRIBUTION };
+}
+
 export const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -38,8 +48,9 @@ export const CACHE_HEADERS: Record<string, string> = {
 };
 
 export async function readPublicResource(resource: string): Promise<Record<string, unknown> | null> {
+  // own keys only: /api/v1/constructor must 404, not reach path.join with a function
+  if (!Object.hasOwn(PUBLIC_RESOURCES, resource)) return null;
   const file = PUBLIC_RESOURCES[resource];
-  if (!file) return null;
   const raw = await readFile(path.join(process.cwd(), "public", "data", file), "utf-8");
   return JSON.parse(raw) as Record<string, unknown>;
 }

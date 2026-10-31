@@ -7,6 +7,7 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta, TierMini } from "@/components/ui/broadcast";
 import type { ChampionAugmentRow } from "@/lib/champions/champion-stats-detail";
 import { compactCount } from "@/lib/stats/compact-count";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type AugmentTableMeta = { augmentId: string; slug: string; name: string; icon?: string | null; rarity: string };
 
@@ -98,7 +99,7 @@ export function ChampionAugmentTable({
     <section data-provider-counts aria-labelledby="champion-augment-table" className="border-t border-[var(--color-border-default)] py-10">
       <h2 id="champion-augment-table" className="bc-h2">{t("augTableTitle", { champion: championName })}</h2>
       <p className="mt-2 max-w-[640px] text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-        {t("augTableLead", { champion: championName, wr: championWr !== null ? `${championWr.toFixed(1)}%` : "–", min: minGames })}
+        {t("augTableLead", { champion: championName, wr: championWr !== null ? `${formatDecimal(championWr, 1, locale)}%` : "–", min: minGames })}
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -156,18 +157,18 @@ export function ChampionAugmentTable({
                     </span>
                   </span>
                   <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">
-                    {wr.toFixed(1)}
+                    {formatDecimal(wr, 1, locale)}
                     <span className="text-xs text-[var(--color-text-muted)]">%</span>
                   </span>
                   <span className="text-right tabular">
                     <Delta value={lift} />
                   </span>
-                  <span className="hidden text-right text-[14px] tabular text-[var(--color-text-secondary)] sm:block">{pr !== null ? `${pr.toFixed(1)}%` : "–"}</span>
+                  <span className="hidden text-right text-[14px] tabular text-[var(--color-text-secondary)] sm:block">{pr !== null ? `${formatDecimal(pr, 1, locale)}%` : "–"}</span>
                   <span className="hidden text-right text-[14px] tabular text-[var(--color-text-secondary)] sm:block">{games.toLocaleString(locale)}</span>
                   {hasTier && <span className="hidden justify-center sm:flex">{r.tier ? <TierMini tier={r.tier} /> : "–"}</span>}
                   {highCol && (
                     <span className="hidden text-right text-[14px] tabular text-[var(--color-text-secondary)] sm:block">
-                      {r.highWr !== null ? `${r.highWr.toFixed(1)}%` : "–"}
+                      {r.highWr !== null ? `${formatDecimal(r.highWr, 1, locale)}%` : "–"}
                     </span>
                   )}
                 </Link>

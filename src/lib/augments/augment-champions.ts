@@ -46,6 +46,12 @@ export const SIGNED_IN_SHOWN = 10;
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
+/** The pick with the highest win rate, only when it beats the augment overall by half a point or more. */
+export function bestPickRound(rounds: readonly PickRound[], baseline: number): PickRound | null {
+  const best = rounds.reduce<PickRound | null>((b, r) => (r.wr != null && (b?.wr == null || r.wr > b.wr) ? r : b), null);
+  return best && best.wr! - baseline >= 0.5 ? best : null;
+}
+
 /**
  * Only champions the augment was offered to carry a row (a champion-restricted
  * augment has rows for just its champions). Among those with enough games,
@@ -155,4 +161,46 @@ export function loadOfferedCounts(): OfferedCounts | null {
   if (!feed) return null;
   if (offeredCache?.feed !== feed) offeredCache = { feed, counts: offeredCounts(feed) };
   return offeredCache.counts;
+}
+
+/** Riot's champion classes, as the tier list filters name them. */
+export const ROLES = ["assassin", "fighter", "mage", "marksman", "support", "tank"] as const;
+export type Role = (typeof ROLES)[number];
+/** wr: the role's pooled win rate with the augment; top: its champions with the highest win rate on it */
+export type RoleRow = { role: Role; wr: number; lift: number; champions: number; top: string[] };
+/** Champions named per role ("代表英雄"), like a build guide's "assassins: Ekko, Talon, Zed". */
+export const ROLE_CHAMPIONS_SHOWN = 3;
+/** Roles closer than this (points) read as "about the same on every role". */
+export const ROLE_EVEN_SPREAD = 1;
+
+/**
+ * An augment by role: champions grouped by their primary class (first tag),
+ * each role's win rate pooled by games over its champions above the data
+ * floor, best role first. The same rows "who should take it" uses, so a role
+ * line never says more than the champion lists already do.
+ */
+export function computeAugmentRoles(
+  feed: AugmentChampionsFeed,
+  augmentId: string,
+  baseline: number,
+  roleOf: (slug: string) => string | undefined,
+  { minGames = PICK_MIN_GAMES, shown = ROLE_CHAMPIONS_SHOWN }: { minGames?: number; shown?: number } = {},
+): RoleRow[] {
+  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return [];
+  const byRole = new Map<Role, { slug: string; wr: number; games: number }[]>();
+  for (const [slug, champion] of Object.entries(feed.champions)) {
+    const role = roleOf(slug) as Role | undefined;
+    if (!role || !ROLES.includes(role)) continue;
+    const row = champion.augments?.find((a) => a.augmentId === augmentId);
+    if (!row || typeof row.winRate !== "number" || typeof row.games !== "number" || row.games < minGames) continue;
+    byRole.set(role, [...(byRole.get(role) ?? []), { slug, wr: row.winRate, games: row.games }]);
+  }
+  return [...byRole.entries()]
+    .map(([role, rows]) => {
+      const games = rows.reduce((s, r) => s + r.games, 0);
+      const wr = round1(rows.reduce((s, r) => s + r.wr * r.games, 0) / games);
+      const top = [...rows].sort((a, b) => b.wr - a.wr || b.games - a.games).slice(0, shown).map((r) => r.slug);
+      return { role, wr, lift: round1(wr - baseline), champions: rows.length, top };
+    })
+    .sort((a, b) => b.wr - a.wr || b.champions - a.champions);
 }

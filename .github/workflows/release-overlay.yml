@@ -1,6 +1,7 @@
 # Release the overlay with auto-update artifacts, for Windows (NSIS installer)
 # and macOS (Apple silicon .app archive) in one release and one latest.json,
-# so "Check for updates" finds a build on both.
+# so "Check for updates" finds a build on both. The release also carries the
+# Windows build as a Microsoft Store package (.msix) to upload in Partner Center.
 #
 # One-time owner setup (nothing here works until all of it exists):
 #
@@ -22,10 +23,22 @@
 #
 # Builds on the self-hosted Mac mini runner: GitHub's Windows runners need
 # paid minutes, so the Windows installer is cross-compiled with cargo-xwin
-# (Tauri's "Windows from macOS" path); the macOS app is built natively. It is
-# signed ad hoc (tauri.conf.json `signingIdentity: "-"`), so after each update
-# macOS asks again for Screen Recording. One-time runner setup, as the `ci`
-# user: scripts/setup-overlay-cross-build.sh.
+# (Tauri's "Windows from macOS" path); the macOS app is built natively.
+# One-time runner setup, as the `ci` user: scripts/setup-overlay-cross-build.sh.
+#
+# macOS signing. Without the six APPLE_* secrets below the app is signed ad hoc
+# (tauri.conf.json `signingIdentity: "-"`): Gatekeeper blocks the download
+# until the player picks Open Anyway, and every update asks again for Screen
+# Recording. With all six, the app is signed with the owner's Developer ID,
+# notarized and stapled before it is archived, so it opens like any app.
+# Setting only some of them fails the release instead of shipping half-signed.
+#   secret APPLE_CERTIFICATE           = base64 of the exported "Developer ID Application" .p12
+#   secret APPLE_CERTIFICATE_PASSWORD  = the password set when exporting it
+#   secret APPLE_SIGNING_IDENTITY      = "Developer ID Application: <name> (<TEAMID>)"
+#   secret APPLE_ID                    = the Apple Account email of the developer team
+#   secret APPLE_PASSWORD              = an app-specific password from account.apple.com
+#   secret APPLE_TEAM_ID               = the 10-character Team ID
+# Steps: docs/operations/macos-signing.md.
 #
 # When it releases (overlay/scripts/release-plan.mjs):
 #   - after every successful Update Data run on main (only while the repo
@@ -233,6 +246,24 @@ jobs:
         working-directory: overlay
         run: npm run audit:windows-artifact
 
+      # The same Windows build as an MSIX for the Microsoft Store, attached to
+      # the release for the owner to upload in Partner Center. Installed from
+      # the Store, the app leaves updates to the Store (tray.rs update_source).
+      - name: Pack Microsoft Store package
+        if: steps.release.outputs.release == 'true'
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          release_dir="overlay/src-tauri/target/$WINDOWS_TARGET/release"
+          exe="$release_dir/wasfun.lol.exe"
+          [ -f "$exe" ] || exe="$release_dir/wasfun-overlay.exe"
+          [ -f "$exe" ] || { echo "::error title=Store package::no app exe in $release_dir"; ls "$release_dir"; exit 1; }
+          mkdir -p release-assets
+          node overlay/scripts/pack-msix.mjs --exe "$exe" --version "$RELEASE_VERSION" \
+            --out "release-assets/wasfun.app_${RELEASE_VERSION}_x64.msix"
+
       - name: Build signed macOS update
         if: steps.release.outputs.release == 'true'
         working-directory: overlay
@@ -242,8 +273,33 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
           RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          # Passed under other names: Tauri treats a set-but-empty APPLE_* as
+          # configured, so they are exported only when all six exist.
+          MAC_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          MAC_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          MAC_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          MAC_APPLE_ID: ${{ secrets.APPLE_ID }}
+          MAC_APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          MAC_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -euo pipefail
+          set_count=0
+          for name in MAC_CERTIFICATE MAC_CERTIFICATE_PASSWORD MAC_SIGNING_IDENTITY MAC_APPLE_ID MAC_APPLE_PASSWORD MAC_TEAM_ID; do
+            [ -n "${!name}" ] && set_count=$((set_count + 1))
+          done
+          if [ "$set_count" -eq 6 ]; then
+            echo "Signing with Developer ID, then notarizing."
+            export APPLE_CERTIFICATE="$MAC_CERTIFICATE" APPLE_CERTIFICATE_PASSWORD="$MAC_CERTIFICATE_PASSWORD"
+            export APPLE_SIGNING_IDENTITY="$MAC_SIGNING_IDENTITY"
+            export APPLE_ID="$MAC_APPLE_ID" APPLE_PASSWORD="$MAC_APPLE_PASSWORD" APPLE_TEAM_ID="$MAC_TEAM_ID"
+            echo "MAC_NOTARIZED=1" >> "$GITHUB_ENV"
+          elif [ "$set_count" -eq 0 ]; then
+            echo "::warning title=macOS signing::no Developer ID secrets; the app is signed ad hoc and Gatekeeper blocks it until Open Anyway"
+          else
+            echo "::error title=macOS signing::$set_count of the 6 APPLE_* secrets are set; set all six or none (docs/operations/macos-signing.md)"
+            exit 1
+          fi
+          unset MAC_CERTIFICATE MAC_CERTIFICATE_PASSWORD MAC_APPLE_PASSWORD
           # The .app plus its updater archive (.app.tar.gz) and signature.
           config="$(node -e '
             const override = {
@@ -273,6 +329,13 @@ jobs:
           built="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist")"
           [ "$built" = "$RELEASE_VERSION" ] || { echo "::error title=macOS build::app says $built, release is $RELEASE_VERSION"; exit 1; }
           [ -s "$app.tar.gz" ] && [ -s "$app.tar.gz.sig" ] || { echo "::error title=macOS build::missing $app.tar.gz or its .sig"; exit 1; }
+          if [ "${MAC_NOTARIZED:-}" = "1" ]; then
+            # What a downloaded copy meets: Gatekeeper must accept it, with the ticket stapled.
+            codesign --verify --deep --strict "$app"
+            spctl --assess --type execute -vv "$app" 2>&1 | tee /dev/stderr | grep -q "source=Notarized Developer ID" \
+              || { echo "::error title=macOS build::Gatekeeper does not accept $app as notarized"; exit 1; }
+            xcrun stapler validate "$app"
+          fi
 
       - name: Write latest.json
         if: steps.release.outputs.release == 'true'
@@ -327,6 +390,10 @@ jobs:
           fs.copyFileSync(path.join(macosDir, archives[0]), path.join(releaseDir, macArchive));
           fs.copyFileSync(path.join(macosDir, `${archives[0]}.sig`), path.join(releaseDir, `${macArchive}.sig`));
           fs.copyFileSync(path.join(macosDir, archives[0]), path.join(releaseDir, "wasfun.lol_aarch64.app.tar.gz"));
+          // The website's Mac download: a zip of the app, which Finder opens with a
+          // double-click (ditto keeps the app's signature and attributes).
+          const app = archives[0].replace(/\.tar\.gz$/, "");
+          require("node:child_process").execFileSync("ditto", ["-c", "-k", "--keepParent", path.join(macosDir, app), path.join(releaseDir, "wasfun.lol_aarch64.zip")]);
 
           const manifest = {
             version,
@@ -368,4 +435,6 @@ jobs:
             release-assets/${{ steps.manifest.outputs.mac_archive }}
             release-assets/${{ steps.manifest.outputs.mac_archive }}.sig
             release-assets/wasfun.lol_aarch64.app.tar.gz
+            release-assets/wasfun.lol_aarch64.zip
+            release-assets/wasfun.app_${{ steps.release.outputs.version }}_x64.msix
             release-assets/latest.json

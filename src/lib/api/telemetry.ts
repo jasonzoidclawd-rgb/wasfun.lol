@@ -1,4 +1,5 @@
 import { parseBatch } from "../telemetry/validate";
+import { checkRateLimit, clientAddress } from "./rate-limit";
 
 export interface TelemetryDeps {
   /**
@@ -98,7 +99,34 @@ async function readTextWithLimit(
   }
 }
 
+// Both device routes are open (an install has no account yet) and each call
+// writes a row, so they are bounded per address and, per instance, overall.
+const DEVICE_CODE_LIMIT = { limit: 10, windowMs: 10 * 60_000 };
+const DEVICE_REGISTER_LIMIT = { limit: 5, windowMs: 60 * 60_000 };
+const DEVICE_GLOBAL_LIMIT = { limit: 300, windowMs: 60 * 60_000 };
+
+function deviceRateLimited(request: Request, route: string, perAddress: { limit: number; windowMs: number }, now?: number): Response | null {
+  const own = checkRateLimit(`device-${route}:${clientAddress(request)}`, { ...perAddress, now });
+  const all = own.allowed ? checkRateLimit(`device-${route}:*`, { ...DEVICE_GLOBAL_LIMIT, now }) : own;
+  if (all.allowed) return null;
+  return Response.json(
+    { error: "rate-limited" },
+    { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": String(all.retryAfterSeconds) } },
+  );
+}
+
+/**
+ * Codes are issued as XXXX-XXXX (telemetry-deps.ts shortCode) and stored by
+ * hash, so "k7qm2rtw", "K7QM 2RTW" and "K7QM-2RTW" must all hash the same.
+ */
+export function normalizeDeviceCode(raw: string): string {
+  const bare = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return bare.length === 8 ? `${bare.slice(0, 4)}-${bare.slice(4)}` : raw.trim();
+}
+
 export async function handleDeviceCode(request: Request, deps: TelemetryDeps): Promise<Response> {
+  const limited = deviceRateLimited(request, "code", DEVICE_CODE_LIMIT);
+  if (limited) return limited;
   let body: unknown;
   try {
     body = await request.json();
@@ -118,6 +146,8 @@ export async function handleDeviceCode(request: Request, deps: TelemetryDeps): P
  * upload key. No sign-in: the key identifies the install, never a person.
  */
 export async function handleDeviceRegister(request: Request, deps: TelemetryDeps): Promise<Response> {
+  const limited = deviceRateLimited(request, "register", DEVICE_REGISTER_LIMIT);
+  if (limited) return limited;
   let body: unknown;
   try {
     body = await request.json();
@@ -152,7 +182,7 @@ export async function handleDeviceLink(request: Request, deps: TelemetryDeps): P
   if (typeof code !== "string" || code.length < 4) {
     return json({ error: "code is required" }, 400);
   }
-  const linked = await deps.linkDevice(code, userId, typeof label === "string" ? label : null);
+  const linked = await deps.linkDevice(normalizeDeviceCode(code), userId, typeof label === "string" ? label : null);
   if (!linked) return json({ error: "invalid or expired code" }, 400);
   return json({ approved: true }, 200);
 }
@@ -168,7 +198,7 @@ export async function handleDeviceExchange(request: Request, deps: TelemetryDeps
   if (typeof code !== "string" || code.length < 4) {
     return json({ error: "code is required" }, 400);
   }
-  const result = await deps.exchangeDeviceCode(code);
+  const result = await deps.exchangeDeviceCode(normalizeDeviceCode(code));
   if (!result) return json({ error: "invalid or expired code" }, 400);
   if (result.status === "pending") return json({ status: "pending" }, 202);
   return json({ deviceToken: result.deviceToken }, 200);

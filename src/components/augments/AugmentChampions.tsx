@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AugmentChampionLists } from "@/components/augments/AugmentChampionLists";
 import { Delta } from "@/components/ui/broadcast";
-import type { ChampionPairRow, PickRound } from "@/lib/augments/augment-champions";
+import { bestPickRound, type ChampionPairRow, type PickRound } from "@/lib/augments/augment-champions";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 
 export type AugmentChampionMeta = { name: string; icon: string; tier: string | null };
 
@@ -22,6 +23,7 @@ export async function AugmentChampions({
   rounds,
   champions,
   more,
+  roles,
   builds,
 }: {
   augmentId: string;
@@ -34,13 +36,15 @@ export async function AugmentChampions({
   worst: ChampionPairRow[];
   rounds: PickRound[];
   champions: Map<string, AugmentChampionMeta>;
+  /** the augment by role, under the lists */
+  roles?: ReactNode;
   /** the strong champions' core builds, under the lists */
   builds?: ReactNode;
 }) {
   const t = await getTranslations("augments");
   const locale = await getLocale();
   const tc = await getTranslations("champion");
-  const wr = baseline.toFixed(1);
+  const wr = formatDecimal(baseline, 1, locale);
 
   const withMeta = (list: ChampionPairRow[]) =>
     list.flatMap((r) => {
@@ -50,7 +54,7 @@ export async function AugmentChampions({
 
   // a one-line answer up top, for readers and for search and answer engines quoting the page
   const listOf = (rows: { name: string; wr: number }[]) =>
-    new Intl.ListFormat(locale, { type: "conjunction" }).format(rows.map((r) => t("whoAnswerItem", { champion: r.name, wr: r.wr.toFixed(1) })));
+    new Intl.ListFormat(locale, { type: "conjunction" }).format(rows.map((r) => t("whoAnswerItem", { champion: r.name, wr: formatDecimal(r.wr, 1, locale) })));
   const top = withMeta(best).slice(0, 3);
   const bottom = withMeta(worst).slice(0, 3);
   const answer = top.length
@@ -58,8 +62,7 @@ export async function AugmentChampions({
     : null;
 
   // the pick with the highest win rate, called out only when it clearly beats the augment overall
-  const bestRound = rounds.reduce<PickRound | null>((b, r) => (r.wr != null && (b?.wr == null || r.wr > b.wr) ? r : b), null);
-  const showBest = bestRound && bestRound.wr! - baseline >= 0.5 ? bestRound : null;
+  const showBest = bestPickRound(rounds, baseline);
   const maxShare = Math.max(1, ...rounds.map((r) => r.share));
 
   return (
@@ -72,6 +75,8 @@ export async function AugmentChampions({
 
       <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
 
+      {roles}
+
       {builds}
 
       {rounds.length > 0 && (
@@ -79,7 +84,7 @@ export async function AugmentChampions({
           <h3 className="font-display text-[20px] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">{t("whoRounds")}</h3>
           {showBest && (
             <p className="mt-1.5 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-              {t("whoRoundsBest", { name, pick: showBest.pick, wr: showBest.wr!.toFixed(1), delta: (showBest.wr! - baseline).toFixed(1) })}
+              {t("whoRoundsBest", { name, pick: showBest.pick, wr: formatDecimal(showBest.wr!, 1, locale), delta: formatDecimal(showBest.wr! - baseline, 1, locale) })}
             </p>
           )}
           <div className="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-3 font-display text-[11px] font-bold uppercase tracking-[.1em] text-[var(--color-text-muted)]">
@@ -119,12 +124,12 @@ export async function AugmentChampions({
                       />
                     </span>
                     <span className="w-[3.2em] text-right font-display text-[14px] font-bold tabular text-[var(--color-text-secondary)]">
-                      {r.share.toFixed(0)}%
+                      {formatDecimal(r.share, 0, locale)}%
                     </span>
                   </span>
                   <span className="flex items-baseline justify-end gap-1.5 tabular">
                     <span className="font-display text-[17px] font-extrabold leading-none text-[var(--color-text-primary)]">
-                      {r.wr != null ? r.wr.toFixed(1) : "—"}
+                      {r.wr != null ? formatDecimal(r.wr, 1, locale) : "—"}
                       {r.wr != null && <span className="text-xs text-[var(--color-text-muted)]">%</span>}
                     </span>
                     <Delta value={delta} className="w-[3.6em] text-[12.5px]" />

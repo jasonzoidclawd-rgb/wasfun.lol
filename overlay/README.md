@@ -27,19 +27,21 @@ On macOS (10.15 or later; a local build, no published installer) the app asks
 once for Screen Recording, which it needs to read window titles and the cards.
 macOS applies the permission after the app is reopened; until then the tray
 says so, and its "Screen Recording settings…" item opens the right pane. The
-bundle is ad-hoc signed (`signingIdentity: "-"`), and macOS ties an ad-hoc
-grant to that exact build, so every rebuild needs the grant again:
+bundle is ad-hoc signed (`signingIdentity: "-"`) unless the release has the
+Developer ID secrets (docs/operations/macos-signing.md), and macOS ties an
+ad-hoc grant to that exact build, so every rebuild needs the grant again:
 `tccutil reset ScreenCapture` with the `identifier` from `tauri.conf.json`,
 reopen the app, allow it. The game window is found in the system window list
 by its title (`game_window/macos.rs`); nothing reads the game process.
 
 Member sign-in is parked: its Rust module still compiles, but nothing calls it.
 
-**Game sharing** (`src-tauri/src/collector.rs`, opt-in, off by default). After
-the first finished game the overlay opens the sharing page once
-(`src/sharing/`, five languages); the tray's "Share my Mayhem games…" opens it
-again, or pauses and resumes sharing once the player said yes. While sharing,
-the collector looks at the client every minute, never during champion select
+**Game sharing** (`src-tauri/src/collector.rs`), a condition of using the free
+app (owner decision 2026-10-29). At launch, until the player accepts, the
+sharing terms open (`src/sharing/`, 13 languages) and the overlay and champion
+select panel stay empty (`RequireTerms`); declining quits. There is no pause:
+the tray's "Game sharing…" only shows the page again. Once accepted, the
+collector looks at the client every minute, never during champion select
 or a game, and reads only the player's own match history and those games'
 details (`CLIENT_READS`, GETs, pinned by a test); it never reads other players'
 histories. Each new Mayhem game becomes the de-identified `SafeMatchExport`
@@ -52,6 +54,12 @@ and the card taken when the final augments say so. Uploads go to
 from `/api/device/register` (`MAYHEM_TELEMETRY_ENDPOINT` and
 `MAYHEM_DEVICE_TOKEN` override both for development). Change the sharing
 page's lists and bump `CONSENT_VERSION` whenever the export gains a field.
+
+**Microsoft Store** (`scripts/pack-msix.mjs`): every release also carries the
+Windows build as `wasfun.app_<version>_x64.msix` for Partner Center, packed on
+the Mac mini without the Windows SDK. Installed from the Store, the app leaves
+updates to the Store (`update_source` in `src-tauri/src/tray.rs`). Identity,
+listing text and the owner's steps: `docs/operations/microsoft-store.md`.
 
 ## Runtime configuration
 

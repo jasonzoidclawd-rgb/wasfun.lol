@@ -95,11 +95,13 @@ export function createTelemetryDeps(): TelemetryDeps {
       const service = createServiceClient();
       const code = shortCode();
       const expiresInSeconds = 600;
-      await service.from("device_codes").insert({
+      const { error } = await service.from("device_codes").insert({
         code_hash: sha256(code),
         platform,
         expires_at: new Date(Date.now() + expiresInSeconds * 1000).toISOString(),
       });
+      // a code that was never stored can never link
+      if (error) throw new Error(`device_codes insert failed: ${error.message}`);
       return { code, expiresInSeconds };
     },
 
