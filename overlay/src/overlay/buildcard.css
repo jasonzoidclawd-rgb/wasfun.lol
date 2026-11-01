@@ -1,0 +1,240 @@
+/*
+ * The build card (BuildCard.tsx). Everything is in em from the card's font
+ * size: in game the card sets it from the window (.build-card-ingame), in the
+ * champion select panel it follows the panel's (.cs-stage).
+ */
+.bc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e5e7eb;
+  line-height: 1.3;
+}
+
+.bc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  white-space: nowrap;
+}
+.bc-title {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #c8aa6e;
+}
+.bc-wr {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+.bc-most {
+  padding: 0 0.4em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 0.68em;
+  color: #9ca3af;
+}
+
+/* The core in buy order: three big icons with chevrons between. */
+.bc-core {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.bc-arrow {
+  color: #9ca3af;
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.bc-item {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 0.35em;
+  overflow: hidden;
+  border: 2px solid rgba(200, 170, 110, 0.45);
+  background: #1f2937;
+}
+.bc-item.big {
+  width: 3em;
+}
+.bc-item.small {
+  width: 1.7em;
+  border-width: 1px;
+  border-radius: 0.25em;
+}
+.bc-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bc-initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: #9ca3af;
+}
+.bc-item.small .bc-initials {
+  font-size: 0.6em;
+}
+
+/* Held: dimmed with a tick. Next: lit in gold. */
+.bc-item.held img,
+.bc-item.held .bc-initials {
+  opacity: 0.45;
+}
+.bc-item.held {
+  border-color: #4ade80;
+}
+.bc-tick {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0 0.25em;
+  border-radius: 0.3em 0 0 0;
+  background: rgba(10, 9, 16, 0.86);
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #4ade80;
+}
+.bc-item.next {
+  border-color: #f0d38a;
+  box-shadow:
+    0 0 0 1px #f0d38a,
+    0 0 0.8em rgba(240, 211, 138, 0.7);
+}
+
+/* The next item: its name, price, and whether the player's gold covers it. */
+.bc-next {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  padding: 0.3em 0.55em;
+  border-radius: 0.4em;
+  border: 1px solid rgba(240, 211, 138, 0.45);
+  background: rgba(240, 211, 138, 0.08);
+  font-size: 0.85em;
+}
+.bc-next.can-buy {
+  border-color: rgba(74, 222, 128, 0.6);
+  background: rgba(74, 222, 128, 0.1);
+}
+.bc-next-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: #f0d38a;
+}
+.bc-next.can-buy .bc-next-name {
+  color: #4ade80;
+}
+.bc-next-gold {
+  display: flex;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+.bc-cost {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+.bc-afford {
+  font-weight: 600;
+  color: #4ade80;
+}
+.bc-short {
+  color: #fcd34d;
+}
+
+/* Starters, boots and later items: label, small icons, names. */
+.bc-rows {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.6em;
+  row-gap: 0.3em;
+  align-items: center;
+  font-size: 0.8em;
+}
+.bc-label {
+  font-weight: 700;
+  color: #9ca3af;
+}
+.bc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  min-width: 0;
+}
+.bc-row-names {
+  margin-left: 0.25em;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #d1d5db;
+}
+.bc-row-wr {
+  flex: none;
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* The family's other cores, as a build tab lists them: icons, names, win rate. */
+.bc-alt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding-top: 0.4em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8em;
+}
+
+/*
+ * In game: a card on the right, under the clock and score, where nothing of
+ * the HUD sits and the shop (left) and cards (middle) leave it clear.
+ */
+.build-card-ingame {
+  position: absolute;
+  right: 1.2%;
+  top: 15%;
+  width: 21%;
+  min-width: 15em;
+  max-width: 24em;
+  padding: 0.55em 0.75em 0.6em;
+  border-radius: 0.6em;
+  border: 1px solid rgba(200, 170, 110, 0.5);
+  background: rgba(10, 9, 16, 0.88);
+  box-shadow: 0 0.4em 1.1em rgba(0, 0, 0, 0.5);
+  font-size: min(1.05vw, 1.9vh);
+  z-index: 40;
+  animation: bc-in 240ms ease-out both;
+}
+@keyframes bc-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .build-card-ingame {
+    animation: none;
+  }
+}

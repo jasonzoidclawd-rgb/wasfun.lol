@@ -199,7 +199,7 @@ describe("diagnosticLines", () => {
   const input = {
     ...base,
     viewport: { width: 1280, height: 720, pixelRatio: 1.5 },
-    live: { champion: "Garen", level: 7, is_dead: false, game_time: 600, game_mode: "KIWI" },
+    live: { champion: "Garen", level: 7, is_dead: false, game_time: 600, game_mode: "KIWI", gold: 850, items: [{ id: 3078, count: 1, slot: 0 }] },
     championSlug: "garen",
     pickOpen: true,
     pick: { screen: 2, stats: 2 },
@@ -246,7 +246,7 @@ describe("diagnosticLines", () => {
     const lines = diagnosticLines(input);
     expect(lines[0]).toContain("1920x1080 px");
     expect(lines.join("\n")).toContain("screen mode: borderless");
-    expect(lines.join("\n")).toContain("Garen level 7 (garen)");
+    expect(lines.join("\n")).toContain("Garen level 7, 1 items, 850 gold (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes, augment pick 2");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
     expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names, no moves, reroll off (game 26.21), no builds");

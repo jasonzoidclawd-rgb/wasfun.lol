@@ -1,8 +1,9 @@
-//! Champion portraits for the champion select panel, read from the League
-//! client's own game data (`/lol-game-data/assets/v1/champion-icons/<id>.png`):
-//! the same square icons the client draws, always the client's patch, and no
-//! download from anywhere else. Read-only, one request per champion, kept for
-//! the life of the app.
+//! Champion portraits for the champion select panel and item icons for the
+//! build card, read from the League client's own game data
+//! (`/lol-game-data/assets/v1/champion-icons/<id>.png` and
+//! `/lol-game-data/assets/v1/items/<id>.png`): the same square icons the
+//! client draws, always the client's patch, and no download from anywhere
+//! else. Read-only, one request per icon, kept for the life of the app.
 
 use crate::lcu::{self, LeagueClientCredentials};
 use base64::Engine;
@@ -15,10 +16,18 @@ const MAX_ICON_BYTES: usize = 512 * 1024;
 const PNG_SIGNATURE: [u8; 8] = [0x89, b'P', b'N', b'G', b'\r', b'\n', 0x1a, b'\n'];
 
 static ICONS: LazyLock<Mutex<HashMap<u32, String>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
+static ITEM_ICONS: LazyLock<Mutex<HashMap<u32, String>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
 
 /// `champion_id` is a number, so nothing else can be put in the path.
 pub(crate) fn champion_icon_path(champion_id: u32) -> String {
     format!("/lol-game-data/assets/v1/champion-icons/{champion_id}.png")
+}
+
+/// The shop's icon for an item, by the id the game reports it under (a Mayhem
+/// copy's id included); a number, so nothing else can be put in the path.
+pub(crate) fn item_icon_path(item_id: u32) -> String {
+    format!("/lol-game-data/assets/v1/items/{item_id}.png")
 }
 
 /// The icon as a `data:` URL (the panel's CSP takes no other image source);
@@ -31,20 +40,13 @@ pub(crate) fn icon_data_url(bytes: &[u8]) -> Option<String> {
     Some(format!("data:image/png;base64,{encoded}"))
 }
 
-async fn fetch_icon(
-    credentials: &LeagueClientCredentials,
-    champion_id: u32,
-) -> Result<Vec<u8>, String> {
+async fn fetch_icon(credentials: &LeagueClientCredentials, path: &str) -> Result<Vec<u8>, String> {
     let bytes = reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
         .timeout(Duration::from_secs(5))
         .build()
         .map_err(|error| error.to_string())?
-        .get(format!(
-            "https://127.0.0.1:{}{}",
-            credentials.port,
-            champion_icon_path(champion_id)
-        ))
+        .get(format!("https://127.0.0.1:{}{}", credentials.port, path))
         .basic_auth("riot", Some(&credentials.auth_token))
         .send()
         .await
@@ -74,13 +76,43 @@ pub async fn get_champion_icon(champion_id: u32) -> Result<Option<String>, Strin
     let Some(credentials) = lcu::discover_lcu_credentials() else {
         return Ok(None);
     };
-    let Some(icon) = icon_data_url(&fetch_icon(&credentials, champion_id).await?) else {
+    let Some(icon) =
+        icon_data_url(&fetch_icon(&credentials, &champion_icon_path(champion_id)).await?)
+    else {
         return Ok(None);
     };
     ICONS
         .lock()
         .map_err(|error| error.to_string())?
         .insert(champion_id, icon.clone());
+    Ok(Some(icon))
+}
+
+/// One item's shop icon for the build card; None when the client is not
+/// running or has no icon for it, and the card then draws a plain tile.
+#[tauri::command]
+pub async fn get_item_icon(item_id: u32) -> Result<Option<String>, String> {
+    if item_id == 0 {
+        return Ok(None);
+    }
+    if let Some(icon) = ITEM_ICONS
+        .lock()
+        .map_err(|error| error.to_string())?
+        .get(&item_id)
+    {
+        return Ok(Some(icon.clone()));
+    }
+    let Some(credentials) = lcu::discover_lcu_credentials() else {
+        return Ok(None);
+    };
+    let Some(icon) = icon_data_url(&fetch_icon(&credentials, &item_icon_path(item_id)).await?)
+    else {
+        return Ok(None);
+    };
+    ITEM_ICONS
+        .lock()
+        .map_err(|error| error.to_string())?
+        .insert(item_id, icon.clone());
     Ok(Some(icon))
 }
 
@@ -93,6 +125,10 @@ mod tests {
         assert_eq!(
             champion_icon_path(266),
             "/lol-game-data/assets/v1/champion-icons/266.png"
+        );
+        assert_eq!(
+            item_icon_path(223153),
+            "/lol-game-data/assets/v1/items/223153.png"
         );
     }
 

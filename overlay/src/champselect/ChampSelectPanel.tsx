@@ -1,12 +1,11 @@
-import { Fragment, useMemo } from "react";
+import { useMemo } from "react";
+import { buildCard, cardItemIds, type BuildCard } from "../model/buildCard";
 import {
   bestSwapId,
-  buildPath,
   panelRows,
   parseChampSelectView,
   teamRows,
   teamStrength,
-  type BuildPath,
   type ChampionRow,
   type ChampionCatalog,
   type PanelRows,
@@ -19,14 +18,15 @@ import {
   badgeLocale,
   formatRate,
   localizedChampSelect,
-  localizedItemSetLabels,
   localizedPairLabels,
 } from "../model/presentation";
 import { NOTABLE_WR_MOVE, directionOf } from "../model/swap";
 import { Change } from "../overlay/Badge";
+import { BuildCardView } from "../overlay/BuildCard";
 import { makeChampionIdResolver } from "../overlay/engine";
 import { useOverlayData, usePolledCommand } from "../overlay/hooks";
 import { useChampionRates } from "../overlay/useChampionRates";
+import { useItemIcons } from "../overlay/useItemIcons";
 import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
 import "../overlay/overlay.css";
@@ -35,7 +35,7 @@ import "./champselect.css";
 /**
  * Champion select in ARAM Mayhem, on the right of the League client where the
  * client leaves room, in champion portraits: the player's champion with its
- * build path, the bench set against it (the one worth swapping to lit up), and
+ * build card (overlay/BuildCard.tsx), the bench set against it (the one worth swapping to lit up), and
  * the player's own team with its average strength. A transparent, click-through window the app lays over the client
  * (champ_select_window.rs); it reads the client's champion select and the
  * site's numbers, and never the other team.
@@ -61,7 +61,11 @@ export default function ChampSelectPanel() {
   const resolveId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
   const ownSlug = view?.own != null ? (resolveId?.(view.own) ?? catalog?.byId.get(view.own)?.slug ?? null) : null;
   const rates = useChampionRates(ownSlug);
-  const build = rates.status === "ready" ? buildPath(rates.rates.builds, navigator.language) : null;
+  const build = useMemo(
+    () => (rates.status === "ready" ? buildCard(rates.rates.builds, navigator.language, null, null) : null),
+    [rates],
+  );
+  const itemIcons = useItemIcons(build ? cardItemIds(build) : []);
   const augmentBySlug = useMemo(() => new Map((data?.augments ?? []).map((augment) => [augment.slug, augment])), [data]);
   const pairs: PairLine[] =
     rates.status === "ready"
@@ -85,6 +89,7 @@ export default function ChampSelectPanel() {
       build={build}
       pairs={pairs}
       icons={icons}
+      itemIcons={itemIcons}
       nameOf={nameOf}
       locale={navigator.language}
       failure={strength.status === "failed" ? failureCode(strength.error) : null}
@@ -105,10 +110,12 @@ export interface PanelViewProps {
   team: ChampionRow[];
   teamSum: TeamStrength | null;
   own: number | null;
-  build: BuildPath | null;
+  build: BuildCard | null;
   /** The champion's best augment pairs, best first (none: no section). */
   pairs?: PairLine[];
   icons: ReadonlyMap<number, string | null>;
+  /** The build's item icons by item id (none: plain tiles). */
+  itemIcons?: ReadonlyMap<string, string | null>;
   nameOf: (id: number) => string;
   locale: string;
   /** "HTTP 429" or "offline" when the site's numbers could not be fetched. */
@@ -116,7 +123,19 @@ export interface PanelViewProps {
 }
 
 /** The panel from what it shows, apart from where it comes from. */
-export function PanelView({ rows, team, teamSum, own, build, pairs = [], icons, nameOf, locale, failure }: PanelViewProps) {
+export function PanelView({
+  rows,
+  team,
+  teamSum,
+  own,
+  build,
+  pairs = [],
+  icons,
+  itemIcons = new Map(),
+  nameOf,
+  locale,
+  failure,
+}: PanelViewProps) {
   const labels = localizedChampSelect(locale);
   const best = bestSwapId(rows.bench, NOTABLE_WR_MOVE);
   const portrait = (row: ChampionRow) => ({ row, name: nameOf(row.id), icon: icons.get(row.id) ?? null });
@@ -128,7 +147,7 @@ export function PanelView({ rows, team, teamSum, own, build, pairs = [], icons, 
           <section className="cs-card">
             <h3>{labels.own}</h3>
             <OwnChampion {...portrait(rows.own)} />
-            {build && <BuildLines build={build} locale={locale} title={labels.build} />}
+            {build && <BuildCardView card={build} icons={itemIcons} locale={locale} className="cs-build" />}
             {pairs.length > 0 && <PairLines pairs={pairs} locale={locale} />}
           </section>
         )}
@@ -241,28 +260,6 @@ function TeamCard({
       </div>
       {sum && <p className="cs-note">{note}</p>}
     </section>
-  );
-}
-
-function BuildLines({ build, locale, title }: { build: BuildPath; locale: string; title: string }) {
-  const labels = localizedItemSetLabels(locale);
-  const lines: Array<[string, string]> = [];
-  if (build.start.length) lines.push([labels.start, build.start.join(" · ")]);
-  if (build.boots) lines.push([labels.boots, build.boots]);
-  lines.push([labels.core, build.core.join(" › ")]);
-  if (build.later.length) lines.push([labels.later, build.later.join(" · ")]);
-  return (
-    <div className="cs-build">
-      <h4>
-        {title} · {build.name} <span className="cs-pr">{formatRate(build.wr)} WR</span>
-      </h4>
-      {lines.map(([label, text]) => (
-        <Fragment key={label}>
-          <span className="cs-label">{label}</span>
-          <span className="cs-text">{text}</span>
-        </Fragment>
-      ))}
-    </div>
   );
 }
 

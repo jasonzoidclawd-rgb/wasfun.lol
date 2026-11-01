@@ -37,7 +37,6 @@
 }
 
 .cs-card h3,
-.cs-build h4,
 .cs-pairs h4 {
   margin-bottom: 0.35em;
   font-size: 0.78em;
@@ -284,29 +283,15 @@
   color: #9ca3af;
 }
 
-/* Label and text in two columns, so every row lines up whatever the language's labels are. */
+/* The build card (overlay/buildcard.css) under the player's champion. */
 .cs-build {
   margin-top: 0.5em;
   padding-top: 0.5em;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: 0.7em;
-  row-gap: 0.3em;
-  font-size: 0.82em;
-  line-height: 1.4;
+  font-size: 0.9em;
 }
-.cs-build h4 {
-  grid-column: 1 / -1;
-  font-size: 0.95em;
-}
-.cs-label {
-  font-weight: 700;
-  color: #9ca3af;
-}
-.cs-text {
-  color: #d1d5db;
-  white-space: normal;
+.cs-build .bc-head {
+  margin-bottom: 0.1em;
 }
 
 /* The best augment pairs: the two names, then the win rate and how it compares with the other pairs. */

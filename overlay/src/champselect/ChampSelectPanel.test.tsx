@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { buildCard } from "../model/buildCard";
+import { parseBuilds } from "../model/builds";
 import { panelRows, parseChampionStrength, teamRows, teamStrength, type ChampionCatalog } from "../model/champSelect";
 import { PanelView, type PanelViewProps } from "./ChampSelectPanel";
 
@@ -85,5 +87,49 @@ describe("PanelView", () => {
     // Every row keeps three cells, so a row without a comparison still lines up.
     expect(markup.match(/class="cs-pair"/g)).toHaveLength(3);
     expect(html()).not.toContain("最佳增幅裝置組合");
+  });
+
+  it("draws the champion's build as a card under its portrait, items as tiles, nothing held before the game", () => {
+    const builds = parseBuilds({
+      families: [
+        {
+          key: "crit",
+          wr: 48.6,
+          pr: 77,
+          names: { en: "Crit", "zh-TW": "暴擊" },
+          cores: [
+            {
+              wr: 48.1,
+              pr: 40.2,
+              order: ["3031", "3508", "3036"],
+              mostPlayed: true,
+              boots: [{ item: "3006", wr: 49.1, pr: 55.3 }],
+              starters: [{ items: ["1038"], wr: 48.3, pr: 60 }],
+              later: [{ item: "3072", wr: 49.2, pr: 22 }],
+            },
+          ],
+        },
+      ],
+      items: {
+        "3031": { names: { en: "Infinity Edge", "zh-TW": "無盡之刃" }, cost: 3450, ids: [3031] },
+        "3508": { names: { en: "Essence Reaver", "zh-TW": "精華掠奪者" }, cost: 2900, ids: [3508] },
+        "3036": { names: { en: "Lord Dominik's Regards" }, cost: 3000, ids: [3036] },
+        "3006": { names: { en: "Berserker's Greaves", "zh-TW": "狂戰士脛甲" }, cost: 1100, ids: [3006] },
+        "1038": { names: { en: "B. F. Sword" }, cost: 1300, ids: [1038] },
+        "3072": { names: { en: "Bloodthirster" }, cost: 3400, ids: [3072] },
+      },
+    });
+    const markup = html({
+      build: buildCard(builds, "zh-TW", null, null),
+      itemIcons: new Map([["3031", "data:image/png;base64,BBBB"]]),
+    });
+    expect(markup).toContain("出裝 · 暴擊");
+    expect(markup).toContain("48.1% WR");
+    expect(markup).toContain('<img src="data:image/png;base64,BBBB" alt="無盡之刃"');
+    expect(markup).toContain('<span class="bc-initials">精華</span>');
+    expect(markup).toContain("狂戰士脛甲");
+    expect(markup).not.toContain("bc-next");
+    expect(markup).not.toContain("held");
+    expect(html()).not.toContain("bc-core");
   });
 });
