@@ -7,6 +7,10 @@ import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
 import { Badge, type BadgeCombo, type BadgeSwap } from "./Badge";
+import { BuildCardView } from "./BuildCard";
+import { buildCard, cardItemIds } from "../model/buildCard";
+import { useBuildCardVisible } from "./useBuildCardVisible";
+import { useItemIcons } from "./useItemIcons";
 import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
 import {
   knownAugmentNames,
@@ -55,7 +59,9 @@ import "./overlay.css";
  * The whole in-game overlay: a transparent, click-through layer that sits on
  * the game window, reads the three cards while the game's pick button is up and
  * puts ARAMKit's tier for the champion above each, with its win rate at the
- * pick on screen. In champion select it also adds the champion's builds to the
+ * pick on screen. While everyone is at the shop (the first minute, and while
+ * the player is dead) it shows the champion's build with the items held and
+ * the next to buy (BuildCard). In champion select it also adds the champion's builds to the
  * game's shop (useItemSetImport). When the player shares games, it hands each
  * augment screen to the collector. Everything else (status, updates, exit) is
  * in the tray.
@@ -206,6 +212,15 @@ export default function Overlay() {
     invoke("set_tray_status", { text: trayText }).catch(() => {});
   }, [trayText]);
 
+  // The build card: the champion's build with the player's inventory laid
+  // over it, up while the shop is in use and never over the augment screen.
+  const card = useMemo(
+    () => buildCard(fetched?.builds ?? null, navigator.language, live?.items ?? null, live?.gold ?? null),
+    [fetched, live],
+  );
+  const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
+  const itemIcons = useItemIcons(card ? cardItemIds(card) : []);
+
   const positions = useMemo(() => badgePositions(viewport), [viewport]);
   const rates = fetched?.augments ?? null;
   // Grades exist for this champion at all (not off, not loading), so a card
@@ -288,6 +303,10 @@ export default function Overlay() {
             />
           );
         })}
+
+      {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && (
+        <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
+      )}
 
       {inFront && ratesState.status === "failed" && scan.cards.length > 0 && positions[1] && (
         <RatesNote error={ratesState.error} position={positions[1]} />

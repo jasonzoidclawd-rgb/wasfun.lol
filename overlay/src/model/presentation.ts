@@ -388,26 +388,169 @@ export function localizedChampSelect(locale: string): ChampSelectLabels {
 }
 
 /** The block titles of the item set shown in the game's shop. */
-const ITEM_SET_LABELS: Record<
-  BadgeLocale,
-  { start: string; boots: string; core: string; mostBuilt: string; later: string }
-> = {
-  en: { start: "Start", boots: "Boots", core: "Core build", mostBuilt: "Most built", later: "Later" },
-  "zh-TW": { start: "開局", boots: "鞋子", core: "核心路線", mostBuilt: "最多人出", later: "後期" },
-  "zh-CN": { start: "开局", boots: "鞋子", core: "核心路线", mostBuilt: "最多人出", later: "后期" },
-  ja: { start: "初期", boots: "ブーツ", core: "コアビルド", mostBuilt: "最多ビルド", later: "後半" },
-  ko: { start: "시작", boots: "신발", core: "핵심 빌드", mostBuilt: "최다 빌드", later: "후반" },
-  es: { start: "Inicio", boots: "Botas", core: "Build principal", mostBuilt: "Más usada", later: "Después" },
-  "pt-BR": { start: "Início", boots: "Botas", core: "Build principal", mostBuilt: "Mais usada", later: "Depois" },
-  de: { start: "Start", boots: "Stiefel", core: "Kern-Build", mostBuilt: "Meistgebaut", later: "Später" },
-  fr: { start: "Départ", boots: "Bottes", core: "Build principal", mostBuilt: "Plus jouée", later: "Ensuite" },
-  ru: { start: "Старт", boots: "Сапоги", core: "Основная сборка", mostBuilt: "Чаще всего", later: "Позже" },
-  vi: { start: "Khởi đầu", boots: "Giày", core: "Lối lên đồ chính", mostBuilt: "Phổ biến nhất", later: "Về sau" },
-  tr: { start: "Başlangıç", boots: "Botlar", core: "Ana dizilim", mostBuilt: "En çok yapılan", later: "Sonra" },
-  pl: { start: "Start", boots: "Buty", core: "Główny build", mostBuilt: "Najczęstszy", later: "Później" },
+export interface ItemSetLabels {
+  start: string;
+  boots: string;
+  core: string;
+  mostBuilt: string;
+  later: string;
+  /** The build card's heading, before the family's name. */
+  build: string;
+  /** The first core item the player does not hold yet. */
+  next: string;
+  /** The player has the gold for it. */
+  canBuy: string;
+  /** How much gold is still missing for it. */
+  short: (gold: string) => string;
+}
+
+const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
+  en: {
+    start: "Start",
+    boots: "Boots",
+    core: "Core build",
+    mostBuilt: "Most built",
+    later: "Later",
+    build: "Build",
+    next: "Next",
+    canBuy: "Can buy now",
+    short: (gold) => `${gold} gold short`,
+  },
+  "zh-TW": {
+    start: "開局",
+    boots: "鞋子",
+    core: "核心路線",
+    mostBuilt: "最多人出",
+    later: "後期",
+    build: "出裝",
+    next: "下一件",
+    canBuy: "現在買得起",
+    short: (gold) => `還差 ${gold} 金`,
+  },
+  "zh-CN": {
+    start: "开局",
+    boots: "鞋子",
+    core: "核心路线",
+    mostBuilt: "最多人出",
+    later: "后期",
+    build: "出装",
+    next: "下一件",
+    canBuy: "现在买得起",
+    short: (gold) => `还差 ${gold} 金`,
+  },
+  ja: {
+    start: "初期",
+    boots: "ブーツ",
+    core: "コアビルド",
+    mostBuilt: "最多ビルド",
+    later: "後半",
+    build: "ビルド",
+    next: "次",
+    canBuy: "今すぐ買える",
+    short: (gold) => `あと ${gold} ゴールド`,
+  },
+  ko: {
+    start: "시작",
+    boots: "신발",
+    core: "핵심 빌드",
+    mostBuilt: "최다 빌드",
+    later: "후반",
+    build: "빌드",
+    next: "다음",
+    canBuy: "지금 구매 가능",
+    short: (gold) => `${gold} 골드 부족`,
+  },
+  es: {
+    start: "Inicio",
+    boots: "Botas",
+    core: "Build principal",
+    mostBuilt: "Más usada",
+    later: "Después",
+    build: "Build",
+    next: "Siguiente",
+    canBuy: "Ya puedes comprarlo",
+    short: (gold) => `Faltan ${gold} de oro`,
+  },
+  "pt-BR": {
+    start: "Início",
+    boots: "Botas",
+    core: "Build principal",
+    mostBuilt: "Mais usada",
+    later: "Depois",
+    build: "Build",
+    next: "Próximo",
+    canBuy: "Já dá para comprar",
+    short: (gold) => `Faltam ${gold} de ouro`,
+  },
+  de: {
+    start: "Start",
+    boots: "Stiefel",
+    core: "Kern-Build",
+    mostBuilt: "Meistgebaut",
+    later: "Später",
+    build: "Build",
+    next: "Als Nächstes",
+    canBuy: "Jetzt kaufbar",
+    short: (gold) => `Noch ${gold} Gold`,
+  },
+  fr: {
+    start: "Départ",
+    boots: "Bottes",
+    core: "Build principal",
+    mostBuilt: "Plus jouée",
+    later: "Ensuite",
+    build: "Build",
+    next: "Suivant",
+    canBuy: "Achetable maintenant",
+    short: (gold) => `Il manque ${gold} or`,
+  },
+  ru: {
+    start: "Старт",
+    boots: "Сапоги",
+    core: "Основная сборка",
+    mostBuilt: "Чаще всего",
+    later: "Позже",
+    build: "Сборка",
+    next: "Следующий",
+    canBuy: "Можно купить",
+    short: (gold) => `Не хватает ${gold} золота`,
+  },
+  vi: {
+    start: "Khởi đầu",
+    boots: "Giày",
+    core: "Lối lên đồ chính",
+    mostBuilt: "Phổ biến nhất",
+    later: "Về sau",
+    build: "Lên đồ",
+    next: "Món tiếp theo",
+    canBuy: "Mua được ngay",
+    short: (gold) => `Còn thiếu ${gold} vàng`,
+  },
+  tr: {
+    start: "Başlangıç",
+    boots: "Botlar",
+    core: "Ana dizilim",
+    mostBuilt: "En çok yapılan",
+    later: "Sonra",
+    build: "Dizilim",
+    next: "Sıradaki",
+    canBuy: "Şimdi alınabilir",
+    short: (gold) => `${gold} altın eksik`,
+  },
+  pl: {
+    start: "Start",
+    boots: "Buty",
+    core: "Główny build",
+    mostBuilt: "Najczęstszy",
+    later: "Później",
+    build: "Build",
+    next: "Następny",
+    canBuy: "Stać cię teraz",
+    short: (gold) => `Brakuje ${gold} złota`,
+  },
 };
 
-export function localizedItemSetLabels(locale: string) {
+export function localizedItemSetLabels(locale: string): ItemSetLabels {
   return ITEM_SET_LABELS[badgeLocale(locale)];
 }
 
@@ -438,6 +581,16 @@ export function localizedPairLabels(locale: string): { title: string; mostPlayed
 
 /** 54.25 → "54.3%". */
 export const formatRate = (value: number) => `${value.toFixed(1)}%`;
+
+/** Whole gold in the player's number format (1,234 / 1 234 / 1.234). */
+export function formatGold(value: number, locale: string): string {
+  const whole = Math.max(0, Math.round(value));
+  try {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(whole);
+  } catch {
+    return String(whole);
+  }
+}
 
 /**
  * A chance from 0 to 1 as a percent with one decimal, like the win rate beside it: the reroll chance moves in

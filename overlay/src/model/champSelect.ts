@@ -1,8 +1,6 @@
 // What the champion select panel works out from the client's view of champion
 // select and the site's champion strengths. Pure.
 
-import type { BuildCore, BuildFamily, OverlayBuilds } from "./builds";
-import { nameLocale } from "./itemSet";
 import type { TierLetter } from "./presentation";
 
 /** The player's champion, their team and the bench, as Riot's champion keys (champ_select.rs). */
@@ -142,53 +140,5 @@ export function teamStrength(view: ChampSelectView, catalog: ChampionCatalog | n
     edge: round1(average - EVEN_WIN_RATE),
     known: rates.length,
     total: view.team.length,
-  };
-}
-
-/** The build the panel lists: the champion's most played family and its first core. */
-export interface BuildPath {
-  name: string;
-  /** Win rate of the core, percent. */
-  wr: number;
-  start: string[];
-  boots: string | null;
-  core: string[];
-  later: string[];
-}
-
-const MAX_LATER = 3;
-
-/** First `pick` rows of the first core that has any. */
-function firstOf<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T | undefined {
-  for (const core of cores) {
-    const rows = pick(core);
-    if (rows.length) return rows[0];
-  }
-  return undefined;
-}
-
-/**
- * The build path to show for the champion in the language of `locale`: its
- * most played family, that family's first core in buy order, the starting
- * items and boots most players take with it, and the first items bought after.
- * Item names come in the site's five item languages, English otherwise.
- */
-export function buildPath(builds: OverlayBuilds | null, locale: string): BuildPath | null {
-  if (!builds || builds.families.length === 0) return null;
-  const family: BuildFamily = [...builds.families].sort((a, b) => b.pr - a.pr)[0];
-  const core = family.cores.find((entry) => entry.mostPlayed) ?? family.cores[0];
-  if (!core) return null;
-  const language = nameLocale(locale);
-  const name = (id: string) => builds.items[id]?.names[language] ?? builds.items[id]?.names.en ?? id;
-  const starter = firstOf(family.cores, (entry) => entry.starters);
-  const boots = firstOf(family.cores, (entry) => entry.boots.filter((row) => row.item !== "0"));
-  const later = firstOf(family.cores, (entry) => (entry.later.length ? [entry.later] : []));
-  return {
-    name: family.names[language] ?? family.names.en ?? family.key,
-    wr: core.wr,
-    start: starter ? starter.items.map(name) : [],
-    boots: boots ? name(boots.item) : null,
-    core: core.order.map(name),
-    later: (later ?? []).slice(0, MAX_LATER).map((row) => name(row.item)),
   };
 }

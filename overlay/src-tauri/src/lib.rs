@@ -16,6 +16,7 @@ mod game_window;
 mod item_sets;
 mod item_sets_lcu;
 mod lcu;
+pub mod live_player;
 pub mod member;
 pub mod ocr;
 mod read_cache;
@@ -27,14 +28,7 @@ mod upload_queue;
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct LivePlayerData {
-    pub champion: String,
-    pub level: u32,
-    pub is_dead: bool,
-    pub game_time: f64,
-    pub game_mode: String,
-}
+pub use live_player::{LiveItem, LivePlayerData};
 
 // ─── Tauri Commands ─────────────────────────────────────────────────────────
 
@@ -93,88 +87,24 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
         .danger_accept_invalid_certs(true)
         .build()
         .ok()?;
-
-    // Get active player name
-    let active: serde_json::Value = client
-        .get("https://127.0.0.1:2999/liveclientdata/activeplayer")
-        .send()
-        .await
-        .ok()?
-        .json()
-        .await
-        .ok()?;
-
-    let summoner_name = active
-        .get("riotId")
-        .or_else(|| active.get("summonerName"))
-        .and_then(|v| v.as_str())?
-        .to_string();
-
-    let level = active.get("level").and_then(|v| v.as_u64()).unwrap_or(1) as u32;
-
-    // Get player list to find champion
-    let players: Vec<serde_json::Value> = client
-        .get("https://127.0.0.1:2999/liveclientdata/playerlist")
-        .send()
-        .await
-        .ok()?
-        .json()
-        .await
-        .ok()?;
-
-    let me = players.iter().find(|p| {
-        p.get("riotId")
-            .or_else(|| p.get("summonerName"))
-            .and_then(|v| v.as_str())
-            .map_or(false, |n| n == summoner_name)
-    })?;
-
-    // Prefer rawChampionName (always English internal ID like "Varus")
-    // Fall back to championName (may be localized like "法洛士")
-    let champion = me
-        .get("rawChampionName")
-        .and_then(|v| v.as_str())
-        .map(|s| {
-            // rawChampionName format: "game_character_displayname_Varus"
-            // Strip the prefix to get just the champion name
-            s.rsplit('_').next().unwrap_or(s).to_string()
-        })
-        .unwrap_or_else(|| {
-            me.get("championName")
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string()
-        });
-    let is_dead = me.get("isDead").and_then(|v| v.as_bool()).unwrap_or(false);
-
-    // Get game data for time and mode
-    let game_data: serde_json::Value = client
-        .get("https://127.0.0.1:2999/liveclientdata/gamestats")
-        .send()
-        .await
-        .ok()?
-        .json()
-        .await
-        .ok()?;
-
-    let game_time = game_data
-        .get("gameTime")
-        .and_then(|v| v.as_f64())
-        .unwrap_or(0.0);
-
-    let game_mode = game_data
-        .get("gameMode")
-        .and_then(|v| v.as_str())
-        .unwrap_or("")
-        .to_string();
-
-    Some(LivePlayerData {
-        champion,
-        level,
-        is_dead,
-        game_time,
-        game_mode,
-    })
+    let read = |path: &str| {
+        let url = format!("https://127.0.0.1:2999/liveclientdata/{path}");
+        let client = client.clone();
+        async move {
+            client
+                .get(url)
+                .send()
+                .await
+                .ok()?
+                .json::<serde_json::Value>()
+                .await
+                .ok()
+        }
+    };
+    let active = read("activeplayer").await?;
+    let players = read("playerlist").await?;
+    let game_data = read("gamestats").await?;
+    live_player::live_player_data(&active, &players, &game_data)
 }
 
 // ─── OCR Types ──────────────────────────────────────────────────────────────
@@ -761,6 +691,7 @@ pub fn run() {
             fetch_champion_strength,
             item_sets_lcu::get_champ_select_view,
             champion_icons::get_champion_icon,
+            champion_icons::get_item_icon,
             probe_augment_api,
             is_league_foreground,
             get_capture_access,

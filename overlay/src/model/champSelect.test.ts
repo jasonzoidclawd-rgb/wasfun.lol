@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseBuilds, type OverlayBuilds } from "./builds";
 import {
   bestSwapId,
-  buildPath,
   panelRows,
   parseChampSelectView,
   parseChampionStrength,
@@ -137,80 +135,5 @@ describe("teamStrength", () => {
     expect(teamStrength({ own: 55, team: [55], bench: [] }, catalog)).toBeNull();
     expect(teamStrength({ own: null, team: [], bench: [] }, catalog)).toBeNull();
     expect(teamStrength({ own: 4, team: [4], bench: [] }, null)).toBeNull();
-  });
-});
-
-describe("buildPath", () => {
-  const names = (en: string, zh?: string) => (zh ? { en, "zh-TW": zh } : { en });
-  const row = (item: string, wr: number, pr: number) => ({ item, wr, pr });
-  const builds = parseBuilds({
-    families: [
-      {
-        key: "bruiser",
-        wr: 47.4,
-        pr: 7.8,
-        names: names("Bruiser", "鬥士"),
-        cores: [{ wr: 49.5, pr: 5.8, order: ["3078", "3004", "3031"], mostPlayed: true, boots: [], starters: [], later: [] }],
-      },
-      {
-        key: "crit",
-        wr: 48.6,
-        pr: 77,
-        names: names("Crit", "暴擊"),
-        cores: [
-          {
-            wr: 49.6,
-            pr: 10.8,
-            order: ["3508", "3161", "3031"],
-            mostPlayed: false,
-            boots: [],
-            starters: [],
-            later: [],
-          },
-          {
-            wr: 50.7,
-            pr: 25.6,
-            order: ["3508", "3031", "3036"],
-            mostPlayed: true,
-            boots: [row("0", 51, 30), row("3008", 52.9, 34.8)],
-            starters: [{ items: ["2003", "3057"], wr: 53.4, pr: 20 }],
-            later: [row("3146", 59.2, 5), row("6696", 58.8, 5), row("3036", 55, 5), row("3003", 50, 5)],
-          },
-        ],
-      },
-    ],
-    items: {
-      "3508": { names: names("Essence Reaver", "夜之末日"), ids: [3508] },
-      "3031": { names: names("Infinity Edge", "無盡之刃"), ids: [3031] },
-      "3036": { names: names("Lord Dominik's Regards"), ids: [3036] },
-      "3008": { names: names("Boots of Swiftness"), ids: [3008] },
-      "2003": { names: names("Health Potion"), ids: [2003] },
-      "3057": { names: names("Sheen"), ids: [3057] },
-      "3146": { names: names("Hextech Gunblade"), ids: [3146] },
-      "6696": { names: names("Axiom Arc"), ids: [6696] },
-      "3003": { names: names("Archangel's Staff"), ids: [3003] },
-    },
-  }) as OverlayBuilds;
-
-  it("lists the most played family's most played core in buy order, with start, boots and what follows", () => {
-    expect(buildPath(builds, "en-US")).toEqual({
-      name: "Crit",
-      wr: 50.7,
-      start: ["Health Potion", "Sheen"],
-      boots: "Boots of Swiftness",
-      core: ["Essence Reaver", "Infinity Edge", "Lord Dominik's Regards"],
-      later: ["3146", "6696", "3036"].map((id) => builds.items[id]?.names.en ?? id),
-    });
-  });
-
-  it("names things in the client's language where the site has it, English otherwise", () => {
-    const path = buildPath(builds, "zh-TW")!;
-    expect(path.name).toBe("暴擊");
-    expect(path.core).toEqual(["夜之末日", "無盡之刃", "Lord Dominik's Regards"]);
-    expect(buildPath(builds, "de-DE")!.name).toBe("Crit");
-  });
-
-  it("is null without builds", () => {
-    expect(buildPath(null, "en")).toBeNull();
   });
 });

@@ -291,7 +291,9 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
       detection?.phase ?? "unknown"
     }, queue ${detection?.queue_id ?? "none"}${queueRecord(detection)}`,
     `card reading: ${cardReadingLine(input)}`,
-    `player: ${live ? `${live.champion} level ${live.level}` : "no live data"}${
+    `player: ${
+      live ? `${live.champion} level ${live.level}, ${live.items.length} items, ${live.gold} gold` : "no live data"
+    }${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
     `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}${

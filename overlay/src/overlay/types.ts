@@ -49,6 +49,13 @@ export interface GameWindowState {
 /** How League is set to display, read from its settings files. */
 export type DisplayMode = "fullscreen" | "windowed" | "borderless" | "unknown";
 
+/** One item the player holds, as the Live Client API lists it (`itemID`, `count`, `slot`). */
+export interface LiveItem {
+  id: number;
+  count: number;
+  slot: number;
+}
+
 /** Live Client API snapshot of the local player. */
 export interface LivePlayerData {
   champion: string;
@@ -56,6 +63,9 @@ export interface LivePlayerData {
   is_dead: boolean;
   game_time: number;
   game_mode: string;
+  /** Whole gold the player can spend now. */
+  gold: number;
+  items: LiveItem[];
 }
 
 /** One card-name crop read by OCR; `region_index` is the card slot, 0 to 2. */
