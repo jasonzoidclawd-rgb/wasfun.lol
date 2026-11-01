@@ -792,7 +792,8 @@ pub fn run() {
             app.manage(detection::DetectionState::default());
 
             let collector_state = collector::CollectorState::new(app.path().app_data_dir()?)
-                .map_err(std::io::Error::other)?;
+                .map_err(std::io::Error::other)?
+                .with_app_version(app.package_info().version.to_string());
             app.manage(collector_state);
             let member_state = member::MemberState::new(app.path().app_data_dir()?.join("member-models"))
                 .map_err(std::io::Error::other)?;
