@@ -5,6 +5,7 @@ import {
   CONFIRM_FRAMES,
   EMPTY_TRACKER,
   ERROR_INTERVAL_MS,
+  OTHER_SCREEN_FRAMES,
   type OfferTracker,
   OFFER_INTERVAL_MS,
   SETTLE_INTERVAL_MS,
@@ -21,6 +22,7 @@ import {
   scanDelay,
   ownWorkMs,
   trackOffer,
+  trackOtherScreen,
   trackPickScreen,
 } from "./offer";
 
@@ -55,6 +57,34 @@ describe("trackPickScreen", () => {
     for (let pass = 0; pass < PICK_GONE_FRAMES; pass++) pick = trackPickScreen(pick, false, false);
     expect(pick.open).toBe(false);
     expect(trackPickScreen(pick, true, false).open).toBe(true);
+  });
+});
+
+describe("trackOtherScreen", () => {
+  // A stat anvil's shards under the button the augment screen left up.
+  const anvil = [
+    { text: "攻擊力", region_index: 0 },
+    { text: "技能急速", region_index: 1 },
+    { text: "生命值", region_index: 2 },
+  ];
+
+  it("ends a shown offer once three names that are no augment have been read long enough", () => {
+    let looks = 0;
+    for (let pass = 1; pass < OTHER_SCREEN_FRAMES; pass++) {
+      looks = trackOtherScreen(looks, true, 0, unmatchedRegions(anvil, []).length);
+      expect(looks).toBeLessThan(OTHER_SCREEN_FRAMES);
+    }
+    looks = trackOtherScreen(looks, true, 0, unmatchedRegions(anvil, []).length);
+    expect(looks).toBe(OTHER_SCREEN_FRAMES);
+  });
+
+  it("leaves the offer alone when a card still matches, a name is unread, or nothing is shown", () => {
+    expect(trackOtherScreen(2, true, 1, 2)).toBe(0);
+    expect(trackOtherScreen(2, true, 0, 2)).toBe(0);
+    expect(trackOtherScreen(2, false, 0, 3)).toBe(0);
+    // A tooltip over one card: the other two still match.
+    const tooltip = [{ text: "造成額外傷害", region_index: 1 }];
+    expect(trackOtherScreen(2, true, 2, unmatchedRegions(tooltip, [card("a", 0), card("c", 2)]).length)).toBe(0);
   });
 });
 

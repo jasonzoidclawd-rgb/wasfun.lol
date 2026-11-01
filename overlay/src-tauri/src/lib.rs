@@ -524,7 +524,7 @@ async fn scan_pick_screen(
         handles.push(tokio::task::spawn_blocking(move || {
             let read = ocr::read_card_text(&crop, locale, &known_names)?;
             if let Some(print) = print {
-                ocr::remember_read(print, locale, read.text.clone());
+                ocr::remember_read(print, locale, read.text.clone(), &known_names);
             }
             Ok::<_, String>((
                 read.text.map(|text| DetectedAugment {

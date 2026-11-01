@@ -3,6 +3,13 @@
 //! the most of any step; comparing two small thumbnails costs next to nothing.
 //! While a pick stays up the same three names are on screen pass after pass,
 //! and an augment seen earlier in the game reads instantly when it comes back.
+//!
+//! A read is trusted at once only when it is a name the overlay expects (an
+//! augment). Any other read (no text, a misread, a stat shard or ability
+//! upgrade, tooltip text) is kept only once a second read of the same picture
+//! agrees: a card caught while it fades in is nearly its final picture, and a
+//! misread of it reused for the rest of the pick left the cards without
+//! badges until the player moved the mouse over them.
 
 use image::DynamicImage;
 
@@ -76,6 +83,8 @@ struct Entry<K> {
     key: K,
     print: Fingerprint,
     text: Option<String>,
+    /// Reused for later looks: an expected name, or the same text read twice.
+    settled: bool,
 }
 
 /// Reads by picture. `K` is whatever else the read depended on (the OCR
@@ -89,24 +98,42 @@ impl<K: PartialEq> ReadCache<K> {
         Self { entries: Vec::new() }
     }
 
-    /// The text read from the closest matching picture (None inside: no text
-    /// was found there), or None when no picture matches.
-    pub fn get(&mut self, key: &K, print: &Fingerprint) -> Option<Option<String>> {
-        let (index, _) = self
-            .entries
+    /// The entry whose picture is closest to `print`, under the same settings.
+    fn closest(&self, key: &K, print: &Fingerprint) -> Option<usize> {
+        self.entries
             .iter()
             .enumerate()
             .filter(|(_, entry)| entry.key == *key)
             .filter_map(|(index, entry)| entry.print.distance(print).map(|d| (index, d)))
-            .min_by(|a, b| a.1.total_cmp(&b.1))?;
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|(index, _)| index)
+    }
+
+    /// The text read from the closest matching picture (None inside: no text
+    /// was found there), or None when no settled read matches and the picture
+    /// must be read.
+    pub fn get(&mut self, key: &K, print: &Fingerprint) -> Option<Option<String>> {
+        let index = self.closest(key, print)?;
+        if !self.entries[index].settled {
+            return None;
+        }
         let entry = self.entries.remove(index);
         let text = entry.text.clone();
         self.entries.push(entry);
         Some(text)
     }
 
-    pub fn put(&mut self, key: K, print: Fingerprint, text: Option<String>) {
-        self.entries.push(Entry { key, print, text });
+    /// Keeps a fresh read. `expected`: the text is a name the overlay expects,
+    /// trusted at once. Anything else settles only when the closest earlier
+    /// read of the same picture found the same text; until then the picture
+    /// is read again on every look.
+    pub fn put(&mut self, key: K, print: Fingerprint, text: Option<String>, expected: bool) {
+        let earlier = self.closest(&key, &print);
+        let settled = expected || earlier.is_some_and(|index| self.entries[index].text == text);
+        if let Some(index) = earlier.filter(|&index| !self.entries[index].settled) {
+            self.entries.remove(index);
+        }
+        self.entries.push(Entry { key, print, text, settled });
         if self.entries.len() > CAPACITY {
             self.entries.remove(0);
         }
@@ -187,16 +214,47 @@ mod tests {
     fn the_same_name_reads_from_the_cache() {
         let mut cache = ReadCache::new();
         let first = Fingerprint::of(&crop(&[(20, 60), (80, 140)], 230)).unwrap();
-        cache.put(1, first, Some("沉重王冠".to_string()));
+        cache.put(1, first, Some("沉重王冠".to_string()), true);
         // The same card a moment later, a shade lighter.
         let again = Fingerprint::of(&crop(&[(20, 60), (80, 140)], 236)).unwrap();
         assert_eq!(cache.get(&1, &again), Some(Some("沉重王冠".to_string())));
     }
 
+    /// Round 3 (Nov 1): a card caught mid fade-in read as nothing, and that
+    /// read was reused for the finished card, so no badge came until the mouse
+    /// moved. A read that is not an expected name is reused only once a second
+    /// read of the same picture agrees.
+    #[test]
+    fn an_unexpected_read_is_read_again_until_a_second_read_agrees() {
+        let mut cache = ReadCache::new();
+        let fading = Fingerprint::of(&crop(&[(20, 60), (80, 140)], 222)).unwrap();
+        cache.put(1, fading, None, false);
+        let finished = Fingerprint::of(&crop(&[(20, 60), (80, 140)], 230)).unwrap();
+        assert_eq!(cache.get(&1, &finished), None, "the fading read must not stand for the finished card");
+        // The finished card reads as its name, and that read is reused.
+        cache.put(1, finished.clone(), Some("沉重王冠".to_string()), true);
+        assert_eq!(cache.get(&1, &finished), Some(Some("沉重王冠".to_string())));
+
+        // A stat shard's name (not an augment) is read twice, then reused.
+        let mut cache = ReadCache::new();
+        let shard = Fingerprint::of(&crop(&[(20, 60), (90, 150)], 230)).unwrap();
+        cache.put(1, shard.clone(), Some("物理防禦碎片".to_string()), false);
+        assert_eq!(cache.get(&1, &shard), None);
+        cache.put(1, shard.clone(), Some("物理防禦碎片".to_string()), false);
+        assert_eq!(cache.get(&1, &shard), Some(Some("物理防禦碎片".to_string())));
+        assert_eq!(cache.entries.len(), 1, "the unsettled read is replaced, not kept beside");
+
+        // Two reads that disagree keep it unsettled.
+        let mut cache = ReadCache::new();
+        cache.put(1, shard.clone(), Some("物理防".to_string()), false);
+        cache.put(1, shard.clone(), Some("物理防禦碎片".to_string()), false);
+        assert_eq!(cache.get(&1, &shard), None);
+    }
+
     #[test]
     fn another_name_is_read_again() {
         let mut cache = ReadCache::new();
-        cache.put(1, Fingerprint::of(&crop(&[(20, 60), (80, 140)], 230)).unwrap(), Some("a".into()));
+        cache.put(1, Fingerprint::of(&crop(&[(20, 60), (80, 140)], 230)).unwrap(), Some("a".into()), true);
         let other = Fingerprint::of(&crop(&[(20, 60), (90, 150)], 230)).unwrap();
         assert_eq!(cache.get(&1, &other), None);
         let longer = Fingerprint::of(&crop(&[(20, 60), (80, 140), (160, 200)], 230)).unwrap();
@@ -239,13 +297,13 @@ mod tests {
     fn a_new_name_is_not_taken_for_another_name() {
         for other in 0..60 {
             let mut cache = ReadCache::new();
-            cache.put(1, Fingerprint::of(&name_crop([1, 2, 3, other])).unwrap(), Some("read".into()));
+            cache.put(1, Fingerprint::of(&name_crop([1, 2, 3, other])).unwrap(), Some("read".into()), true);
             let new = Fingerprint::of(&name_crop([1, 2, 3, other + 1000])).unwrap();
             assert_eq!(cache.get(&1, &new), None, "last character {other} matched another one");
         }
         for other in 0..60 {
             let mut cache = ReadCache::new();
-            cache.put(1, Fingerprint::of(&name_crop([other, 2, 3, 4])).unwrap(), Some("read".into()));
+            cache.put(1, Fingerprint::of(&name_crop([other, 2, 3, 4])).unwrap(), Some("read".into()), true);
             let new = Fingerprint::of(&name_crop([other + 1000, 2, 3, 4])).unwrap();
             assert_eq!(cache.get(&1, &new), None, "first character {other} matched another one");
         }
@@ -255,7 +313,7 @@ mod tests {
     fn reads_under_other_settings_or_sizes_are_not_reused() {
         let mut cache = ReadCache::new();
         let print = Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap();
-        cache.put(1, print.clone(), Some("a".into()));
+        cache.put(1, print.clone(), Some("a".into()), true);
         assert_eq!(cache.get(&2, &print), None);
         let smaller = DynamicImage::ImageRgba8(RgbaImage::from_pixel(160, 24, Rgba([20, 20, 30, 255])));
         assert_eq!(cache.get(&1, &Fingerprint::of(&smaller).unwrap()), None);
@@ -265,7 +323,7 @@ mod tests {
     fn the_oldest_read_goes_first() {
         let mut cache = ReadCache::new();
         for i in 0..=CAPACITY as u32 {
-            cache.put(i, Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap(), None);
+            cache.put(i, Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap(), None, true);
         }
         let print = Fingerprint::of(&crop(&[(20, 60)], 230)).unwrap();
         assert_eq!(cache.get(&0, &print), None);
