@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-01T02:10:38.214661+00:00",
+  "scraped_at": "2026-11-01T16:32:17.626445+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -16641,7 +16641,7 @@
       "name_vi": "Siêu Mãng Xà",
       "name_tr": "Ultra Hydra",
       "name_pl": "Ultra Hydra",
-      "wikiDescription": "You can now purchase Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra in spite of the item limit imposed by Hydra. Purchasing a Legendary-tier Hydra item (excluding Stridebreaker) grants you a Tiamat for free. Quest: Obtain Profane Hydra, Ravenous Hydra, and Titanic Hydra. Reward: Upon completing your Quest, convert the items you obtained for the quest into Ultra Hydra. While you have Ultra Hydra, you will be imposed with Hydra's item limit. Hydra items cannot be sold while equipped with this augment.",
+      "wikiDescription": "You can now purchase Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra in spite of the item limit imposed by Hydra. Purchasing a Legendary-tier Hydra item (excluding Stridebreaker) grants you a Tiamat for free. Quest: Obtain Profane Hydra, Ravenous Hydra, and Titanic Hydra. Reward: Upon completing your Quest, convert the items you obtained for the quest into Ultra Hydra. While you have Ultra Hydra, you will be imposed with Hydra's item limit. Hydra items cannot be sold while equipped with this augment. While equipped with this augment, the passive and active effects of all Hydra items are no longer considered unique. The Cleave passive effects of Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra will all trigger at the same time, creating multiple damaging area of effects with each attack if multiple Hydra items are in the inventory. The cooldowns of the active effects are not shared; activating the active effect of one Hydra item does not place the others on cooldown.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "合成一件九頭蛇道具時，獲得一把海神之斧。 任務：持有狂怒九頭蛇、瀆神九頭蛇和泰坦九頭蛇。 獎勵：獲得究極九頭蛇。",
       "description_zh_CN": "在完成一个【九头蛇】装备时，获得一个提亚马特。 任务：拥有【贪欲九头蛇】，【亵渎九头蛇】和【巨型九头蛇】。 奖励：获得【终极九头蛇】。",

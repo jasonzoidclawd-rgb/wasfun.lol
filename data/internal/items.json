@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-01T02:12:24.458849+00:00",
+  "scraped_at": "2026-11-01T16:33:22.566024+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -15696,7 +15696,8 @@
       ],
       "wikiNotes": [
         "Hexdrinker's passive interacts with itself, similar to Thornmail. Given the lowest amount of magic resistance possible with this item (30 + 35 = 65), then the damage taken calculation (100 ÷ 165 = 0.606), then the raw damage conversion ([110~280] ÷ 0.606), the shield will absorb around 182 to 462 raw magic damage.",
-        "Lifeline will still trigger if damage is taken while below 30% of maximum health."
+        "Lifeline will still trigger if damage is taken while below 30% of maximum health.",
+        "An ongoing cooldown of Hexdrinker's Lifeline will not be transferred to Maw of Malmortius' Lifeline when upgrading the item."
       ],
       "recipe": [
         "Long Sword",
