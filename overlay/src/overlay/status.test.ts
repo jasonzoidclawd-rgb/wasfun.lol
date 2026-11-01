@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diagnosticLines, platformOf, statusLine, type StatusInput } from "./status";
+import { diagnosticLines, platformOf, statusLine, type PanelState, type StatusInput } from "./status";
 import type { GameDetection } from "./types";
 import type { ItemSetImportState } from "../model/itemSet";
 import type { RatesState } from "./useChampionRates";
@@ -143,11 +143,30 @@ describe("statusLine", () => {
     );
   });
 
+  it("tells in champion select why the panel is or is not on screen", () => {
+    const select = detection({ phase: "champSelect" });
+    const line = (panel: PanelState | null) =>
+      statusLine({ ...base, detection: select, itemSets: { step: "waiting", for: "champion" }, panel });
+    expect(line(null)).toBe("Champion select · pick your champion");
+    expect(line({ window: "shown", view: "read" })).toBe("Champion select · pick your champion · panel shown");
+    expect(line({ window: "clientBehind", view: "read" })).toBe(
+      "Champion select · pick your champion · panel hidden: another window is over League",
+    );
+    expect(line({ window: "clientNotFound", view: "read" })).toBe(
+      "Champion select · pick your champion · panel hidden: League's window not found",
+    );
+    expect(line({ window: "shown", view: "readFailed" })).toBe(
+      "Champion select · pick your champion · panel: champion select unreadable",
+    );
+  });
+
   it("tells in champion select what became of the builds for the shop", () => {
     const select = detection({ phase: "champSelect" });
     const line = (itemSets: ItemSetImportState) => statusLine({ ...base, detection: select, itemSets });
     expect(line({ step: "idle" })).toBe("Champion select · waiting for your champion's builds");
     expect(line({ step: "waiting" })).toBe("Champion select · waiting for your champion's builds");
+    expect(line({ step: "waiting", for: "champion" })).toBe("Champion select · pick your champion");
+    expect(line({ step: "waiting", for: "builds" })).toBe("Champion select · waiting for your champion's builds");
     expect(line({ step: "working", attempt: 1 })).toBe("Champion select · adding builds to the shop");
     expect(line({ step: "answered", outcome: "written", sets: 2 })).toBe(
       "Champion select · 2 builds added to the shop's Recommended tab",

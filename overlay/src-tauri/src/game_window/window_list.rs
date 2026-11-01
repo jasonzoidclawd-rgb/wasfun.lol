@@ -13,6 +13,12 @@ const GAME_TITLE_PREFIX: &str = "League of Legends (TM)";
 /// exactly this, which no other League window has.
 const CLIENT_TITLE: &str = "League of Legends";
 
+/// The client process's name in the window list (LeagueClientUx on the Mac
+/// mini, Nov 1 2026). Unlike a title it is listed without the Screen Recording
+/// permission, so the client is found even when its window has no title. The
+/// game's process is "League Of Legends", with a capital O.
+const CLIENT_OWNER: &str = "League of Legends";
+
 /// Windows this small (tooltips, invisible helper windows) never count as the
 /// window in front of the game.
 const MIN_BLOCKING_SIDE: u32 = 64;
@@ -21,6 +27,8 @@ const MIN_BLOCKING_SIDE: u32 = 64;
 #[derive(Clone, Debug, PartialEq)]
 pub struct ListedWindow {
     pub owner_pid: i32,
+    /// The owning process's name; listed without any permission.
+    pub owner_name: String,
     /// Empty when the title is unreadable (no Screen Recording permission).
     pub title: String,
     /// 0 for ordinary app windows; the menu bar, Dock and our own overlay sit
@@ -79,7 +87,8 @@ pub fn pick_game_window(windows: &[ListedWindow], own_pid: i32) -> Option<GameWi
 }
 
 fn is_client(window: &ListedWindow) -> bool {
-    window.title == CLIENT_TITLE
+    (window.title == CLIENT_TITLE || window.owner_name == CLIENT_OWNER)
+        && !is_game(window)
         && window.layer == 0
         && window.alpha > 0.0
         && window.rect.width >= MIN_BLOCKING_SIDE
@@ -111,6 +120,7 @@ mod tests {
     fn listed(owner_pid: i32, title: &str, layer: i32, width: u32, height: u32) -> ListedWindow {
         ListedWindow {
             owner_pid,
+            owner_name: String::new(),
             title: title.to_string(),
             layer,
             alpha: 1.0,
@@ -197,6 +207,19 @@ mod tests {
         let mut covering = beside;
         covering.rect = Rect { x: 2, y: 26, width: 1280, height: 695 };
         assert!(!pick_client_window(&[covering, client], OWN).unwrap().foreground);
+    }
+
+    #[test]
+    fn finds_the_client_by_its_process_name_when_the_title_is_empty() {
+        let mut client = listed(LEAGUE + 1, "", 0, 1024, 576);
+        client.owner_name = "League of Legends".to_string();
+        let mut helper = listed(LEAGUE + 1, "", 0, 500, 500);
+        helper.owner_name = client.owner_name.clone();
+        let mut game_process = listed(LEAGUE, "", 0, 1920, 1080);
+        game_process.owner_name = "League Of Legends".to_string();
+        let found = pick_client_window(&[helper, client.clone(), game_process], OWN).unwrap();
+        assert_eq!(found.rect, client.rect, "the biggest window of the client process, never the game's");
+        assert!(found.foreground);
     }
 
     #[test]

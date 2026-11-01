@@ -34,7 +34,7 @@ import { RatesNote } from "./RatesNote";
 import { badgePositions } from "./placement";
 import { useSelfUpdate } from "./selfUpdate";
 import { freshSwap, useCardSwaps } from "./swaps";
-import { diagnosticLines, platformOf, statusLine, type UpdateState } from "./status";
+import { diagnosticLines, platformOf, statusLine, type PanelState, type UpdateState } from "./status";
 import {
   GAME_DETECTION_EVENT,
   GAME_WINDOW_EVENT,
@@ -104,6 +104,7 @@ export default function Overlay() {
   // into the game's shop; the same answer serves the game once it starts.
   const inChampSelect = detection?.is_mayhem === true && detection.phase === "champSelect";
   const pickedChampionId = usePolledCommand<number>("get_champ_select_champion", 2000, inChampSelect);
+  const panel = usePolledCommand<PanelState>("get_champ_select_panel_state", 2000, inChampSelect);
   const resolveChampionId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
   const pickedSlug =
     pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
@@ -195,6 +196,7 @@ export default function Overlay() {
     dataError,
     update,
     itemSets,
+    panel: inChampSelect ? panel : null,
   };
   // Open the setup guide once per set of problems, never during a game.
   const problems = problemKey(

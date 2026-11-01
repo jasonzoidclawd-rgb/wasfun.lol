@@ -690,6 +690,7 @@ pub fn run() {
             fetch_champion_rates,
             fetch_champion_strength,
             item_sets_lcu::get_champ_select_view,
+            champ_select_window::get_champ_select_panel_state,
             champion_icons::get_champion_icon,
             champion_icons::get_item_icon,
             probe_augment_api,
