@@ -165,11 +165,25 @@ pub fn remembered_read(
     (Some(print), text)
 }
 
-pub fn remember_read(print: Fingerprint, locale: Option<GameLocale>, text: Option<String>) {
+/// Keeps a fresh read for later looks. A read that is one of `known` (the
+/// augment names expected in the game's language) is reused at once; any
+/// other read only once a second read of the same picture agrees
+/// (read_cache.rs), so a card caught mid fade-in is read again.
+pub fn remember_read(print: Fingerprint, locale: Option<GameLocale>, text: Option<String>, known: &[String]) {
+    let expected = text.as_deref().is_some_and(|text| is_expected_name(text, known));
     READS
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
-        .put(locale, print, text);
+        .put(locale, print, text, expected);
+}
+
+/// The read is one of the expected names, ignoring spaces and letter case.
+fn is_expected_name(text: &str, known: &[String]) -> bool {
+    let plain = |value: &str| -> String {
+        value.chars().filter(|c| !c.is_whitespace()).flat_map(char::to_lowercase).collect()
+    };
+    let read = plain(text);
+    !read.is_empty() && known.iter().any(|name| plain(name) == read)
 }
 
 fn game_locale_from_tag(locale: &str) -> Option<GameLocale> {
@@ -826,6 +840,16 @@ mod backend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_expected_name_ignores_spaces_and_case() {
+        let known = vec!["沉重王冠".to_string(), "Heavy Crown".to_string()];
+        assert!(is_expected_name("沉 重王冠", &known));
+        assert!(is_expected_name("heavy crown", &known));
+        assert!(!is_expected_name("物理防禦碎片", &known));
+        assert!(!is_expected_name("沉重王", &known));
+        assert!(!is_expected_name(" ", &known));
+    }
 
     #[test]
     fn maps_client_locale_tags_to_ocr_languages() {

@@ -31,6 +31,27 @@ export function trackPickScreen(
 }
 
 /**
+ * A screen that follows the augment screen without the button going away (a
+ * stat anvil's three stat shards): three names read, none of them an augment.
+ * After OTHER_SCREEN_FRAMES such looks in a row while an offer is shown, the
+ * augment screen is over: its badges come down and it counts as picked. A
+ * reroll or a tooltip changes one card at a time, so the other two still match.
+ *
+ * Returns the looks in a row so far; `showing`: an offer is badged.
+ */
+export const OTHER_SCREEN_FRAMES = 3;
+
+export function trackOtherScreen(
+  previous: number,
+  showing: boolean,
+  matchedCount: number,
+  unmatchedRegionCount: number,
+): number {
+  if (!showing || matchedCount > 0 || unmatchedRegionCount < 3) return 0;
+  return previous + 1;
+}
+
+/**
  * Reads needed before an offer is shown. Three different augment names in the
  * three slots of an open pick are not noise, so one read shows them; an offer
  * with a card that matched nothing waits for a second read.

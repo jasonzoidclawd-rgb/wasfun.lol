@@ -9,6 +9,7 @@ import {
   CLOSED_PICK,
   EMPTY_TRACKER,
   ERROR_INTERVAL_MS,
+  OTHER_SCREEN_FRAMES,
   cleanRead,
   nameLengthsBySlug,
   nextShownSlots,
@@ -18,6 +19,7 @@ import {
   partialOfferSlots,
   scanDelay,
   trackOffer,
+  trackOtherScreen,
   trackPickScreen,
   unmatchedRegions,
   type OfferTracker,
@@ -114,6 +116,8 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     let looks = 0;
     let firstTextAt: number | null = null;
     let openedAt = 0;
+    // Looks in a row at another screen (a stat anvil) while an offer is shown.
+    let otherLooks = 0;
     const nextDelay = () => scanDelay(pick, shown.length > 0, performance.now() - openedAt);
 
     const pass = async () => {
@@ -129,6 +133,25 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         const read = scan.cards;
         const matched = matchAugmentFrame(read, nameLookup, matchAugmentName);
         const unmatched = unmatchedRegions(read, matched);
+        otherLooks = trackOtherScreen(otherLooks, shownSlots !== null, matched.length, unmatched.length);
+        if (otherLooks >= OTHER_SCREEN_FRAMES) {
+          // The augment screen gave way to another (a stat anvil) under the
+          // same button: end it, so its badges come down and it counts as
+          // picked. The next look opens a pick for the screen now up.
+          otherLooks = 0;
+          pick = CLOSED_PICK;
+          setPickOpen(false);
+          lastClosedLook = started;
+          pickSince = null;
+          tracker = EMPTY_TRACKER;
+          shownSlots = null;
+          shown = [];
+          setCards([]);
+          setCardsAt(Date.now());
+          setUnknownRegion(null);
+          timer = setTimeout(pass, nextDelay());
+          return;
+        }
         const wasOpen = pick.open;
         pick = trackPickScreen(pick, scan.button, matched.length > 0);
         setPickOpen(pick.open);
