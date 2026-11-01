@@ -47,14 +47,25 @@ fn can_cover_game(window: &ListedWindow, own_pid: i32) -> bool {
         && window.rect.height >= MIN_BLOCKING_SIDE
 }
 
-/// Whether no other app's ordinary window lies above `windows[index]`: it is
-/// in front. `windows` is ordered front to back; system layers (menu bar,
-/// Dock, notifications) and our overlay are ignored.
+/// Whether two rects share any area.
+fn overlaps(a: &Rect, b: &Rect) -> bool {
+    let (a_right, a_bottom) = (i64::from(a.x) + i64::from(a.width), i64::from(a.y) + i64::from(a.height));
+    let (b_right, b_bottom) = (i64::from(b.x) + i64::from(b.width), i64::from(b.y) + i64::from(b.height));
+    i64::from(a.x) < b_right && i64::from(b.x) < a_right && i64::from(a.y) < b_bottom && i64::from(b.y) < a_bottom
+}
+
+/// Whether no other app's ordinary window lies above `windows[index]` and
+/// over part of it: it is in front. A window above it elsewhere on the screen
+/// (a chat beside the client) hides nothing. `windows` is ordered front to
+/// back; system layers (menu bar, Dock, notifications) and our overlay are
+/// ignored.
 fn in_front(windows: &[ListedWindow], index: usize, own_pid: i32) -> bool {
-    let pid = windows[index].owner_pid;
-    !windows[..index]
-        .iter()
-        .any(|window| window.owner_pid != pid && can_cover_game(window, own_pid))
+    let target = &windows[index];
+    !windows[..index].iter().any(|window| {
+        window.owner_pid != target.owner_pid
+            && can_cover_game(window, own_pid)
+            && overlaps(&window.rect, &target.rect)
+    })
 }
 
 /// The game window and whether it is in front. `windows` is ordered front to
@@ -169,6 +180,23 @@ mod tests {
             listed(LEAGUE + 1, "League of Legends", 0, 1280, 720),
         ];
         assert!(!pick_client_window(&windows, OWN).unwrap().foreground);
+    }
+
+    #[test]
+    fn a_window_above_the_client_elsewhere_on_screen_does_not_hide_it() {
+        let mut client = listed(LEAGUE + 1, "League of Legends", 0, 1024, 576);
+        client.rect = Rect { x: 130, y: 90, width: 1024, height: 576 };
+        let mut beside = listed(30, "Claude", 0, 400, 600);
+        beside.rect = Rect { x: 1160, y: 90, width: 400, height: 600 };
+        assert!(pick_client_window(&[beside.clone(), client.clone()], OWN).unwrap().foreground);
+
+        // Over part of it, or all of it (the Mac mini on Nov 1): behind.
+        let mut corner = beside.clone();
+        corner.rect.x = 1100;
+        assert!(!pick_client_window(&[corner, client.clone()], OWN).unwrap().foreground);
+        let mut covering = beside;
+        covering.rect = Rect { x: 2, y: 26, width: 1280, height: 695 };
+        assert!(!pick_client_window(&[covering, client], OWN).unwrap().foreground);
     }
 
     #[test]
