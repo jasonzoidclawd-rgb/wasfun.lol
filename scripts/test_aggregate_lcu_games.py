@@ -193,6 +193,62 @@ class Validate(unittest.TestCase):
         self.assertEqual(agg.validate(small, aramkit_like(small), CATALOG)["verdict"], "insufficient")
 
 
+class SlotOneItems(unittest.TestCase):
+    """Finished items held with each slot-1 augment, augment-wide and per champion."""
+
+    @classmethod
+    def setUpClass(cls):
+        rng = random.Random(11)
+        games = []
+        for index in range(400):
+            champions = ["champ00", *rng.sample(CHAMPS[1:], 9)]
+            augments = [rng.sample(AUGS, 4) for _ in range(10)]
+            augments[0][0] = "aug00" if index % 2 else "aug01"
+            g = game(index, champions, augments, blue_wins=index % 4 < 2)
+            for i, p in enumerate(g["participants"]):
+                p["itemIds"] = ["3006", "2003", "1038"]  # boots, a potion, a component
+                if i == 0:
+                    # champ00 finishes item 9001 only with aug00 in slot 1
+                    p["itemIds"] += ["9001"] if index % 2 else ["9002"]
+            games.append(g)
+        games.append(game(999, rng.sample(CHAMPS, 10), [["augX"] for _ in range(9)] + [[]]))  # slot 1 not full
+        cls.feed = agg.aggregate(games, "26.21", {"3006", "9001", "9002"})
+
+    def test_only_finished_items_count(self):
+        items = self.feed["slot1Items"]["aug00"]["items"]
+        self.assertIn("3006", items)
+        self.assertNotIn("2003", items)
+        self.assertNotIn("1038", items)
+
+    def test_games_without_a_full_slot_one_are_left_out(self):
+        self.assertNotIn("augX", self.feed["slot1Items"])
+
+    def test_champion_rows_show_how_far_the_augment_moves_the_build(self):
+        pair = self.feed["championSlot1Items"]["champ00"]["aug00"]
+        self.assertEqual(pair["games"], 200)
+        row = pair["items"]["9001"]
+        self.assertEqual(row["share"], 100.0)
+        self.assertEqual(row["baseShare"], 50.0)
+        self.assertEqual(row["shareLift"], 50.0)
+        self.assertEqual(next(iter(pair["items"])), "9001")  # biggest shift first
+        self.assertEqual(pair["items"]["3006"]["shareLift"], 0.0)
+
+    def test_thin_pairs_list_no_items(self):
+        for augments in self.feed["championSlot1Items"].values():
+            for pair in augments.values():
+                self.assertGreaterEqual(pair["games"], agg.ITEM_TABLE_MIN_GAMES)
+
+    def test_no_tables_without_a_finished_item_list(self):
+        feed = agg.aggregate(random_games(50), "26.21")
+        self.assertEqual(feed["slot1Items"], {})
+        self.assertEqual(feed["championSlot1Items"], {})
+
+    def test_finished_items_come_from_the_catalog_tiers(self):
+        ids = agg.finished_item_ids({"items": [{"id": 1, "tier": "legendary"}, {"id": 2, "tier": "boots"}, {"id": 3, "tier": "epic"}],
+                                     "mayhemExclusive": [{"id": 4, "tier": "legendary"}]})
+        self.assertEqual(ids, {"1", "2", "4"})
+
+
 class Entry(unittest.TestCase):
     def test_refuses_to_write_under_public(self):
         with self.assertRaises(SystemExit):

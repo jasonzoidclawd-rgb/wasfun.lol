@@ -22,6 +22,15 @@ Design (Fable review, 2026-10-27):
     which all 10 players filled slot N, which keeps each such game 5W / 5L
   - lift = augment row win rate minus the champion's own; shrunkWinRate pulls a
     row toward the champion's rate with k = 200 pseudo-games. No other model.
+  - slot-1 item tables: which finished items (legendary or boots, final
+    inventory) players held with the augment in slot 1, from games where all 10
+    filled slot 1. share = holders who finished the item; per champion,
+    baseShare is the champion's own share of that item in the same games and
+    shareLift the difference: how far the augment moves the build. Item win
+    rates favour longer games (more items finished), so shareLift is the build
+    signal and item lift is context. Champion rows list items only for
+    champion x slot-1 augment pairs with ITEM_TABLE_MIN_GAMES games, which keeps
+    the file small; consumers still apply the 400-game bar.
 
 Usage on the crawling machine:
   python3 scripts/aggregate_lcu_games.py                    # newest-heavy patch, writes ~/.wasfun-crawler/tw-lcu-stats.json
@@ -43,11 +52,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = Path.home() / ".wasfun-crawler" / "crawler.sqlite"
 DEFAULT_OUT = Path.home() / ".wasfun-crawler" / "tw-lcu-stats.json"
 ARAMKIT_FEED = ROOT / "data" / "internal" / "champion-build-feed.json"
+ITEMS_FILE = ROOT / "public" / "data" / "items.json"
+FINISHED_TIERS = ("legendary", "boots")
 AUGMENT_CATALOG = ROOT / "data" / "internal" / "augment-base-catalog.json"
 
 MIN_DURATION = 480  # transform.ts MIN_DURATION
 SHOW_MIN_GAMES = 400  # the product's "not enough data" bar (PICK_MIN_GAMES)
 SHRINK_K = 200
+ITEM_TABLE_MIN_GAMES = 100  # champion x slot-1 augment pairs below this list no items
 Z95 = 1.959964
 SLOTS = range(1, 7)  # the LCU has playerAugment1..6
 RATED_SLOTS = range(1, 5)  # Mayhem fills four; 5-6 only get a fill rate
@@ -158,6 +170,23 @@ def quarantine_reason(match: dict) -> str | None:
     return None
 
 
+def finished_item_ids(items_file: dict) -> set[str]:
+    """Item ids that count as finished: legendary items and boots (Mayhem copies included)."""
+    rows = [*(items_file.get("items") or []), *(items_file.get("mayhemExclusive") or [])]
+    return {str(r["id"]) for r in rows if r.get("id") is not None and r.get("tier") in FINISHED_TIERS}
+
+
+def item_row(t: "Tally", holders: int, base: float) -> dict:
+    return {
+        "games": t.games,
+        "wins": t.wins,
+        "winRate": pct(t.wins, t.games),
+        "wilson": wilson(t.wins, t.games),
+        "share": round(100 * t.games / holders, 2),
+        "lift": round(100 * (t.wins / t.games - base), 2),
+    }
+
+
 def duration_bucket(seconds: int) -> str:
     return next(label for low, high, label in DURATION_BUCKETS if low <= seconds < high)
 
@@ -174,7 +203,8 @@ class Tally:
         self.wins += won
 
 
-def aggregate(matches: list[dict], patch: str) -> dict:
+def aggregate(matches: list[dict], patch: str, finished: set[str] | None = None) -> dict:
+    """`finished`: item ids that count for the slot-1 item tables (no tables when None)."""
     quarantined: Counter = Counter()
     fill: dict[str, dict[str, Counter]] = {str(s): defaultdict(Counter) for s in SLOTS}
     champions: dict[str, Tally] = defaultdict(Tally)
@@ -182,6 +212,13 @@ def aggregate(matches: list[dict], patch: str) -> dict:
     champ_aug_slot: dict[tuple[str, str, int], Tally] = defaultdict(Tally)
     aug_slot: dict[tuple[str, int], Tally] = defaultdict(Tally)
     slot_games: Counter = Counter()
+    # slot-1 item tables, over games where all 10 filled slot 1
+    champ_s1: dict[str, Tally] = defaultdict(Tally)
+    champ_s1_item: dict[tuple[str, str], Tally] = defaultdict(Tally)
+    aug_s1: dict[str, Tally] = defaultdict(Tally)
+    aug_s1_item: dict[tuple[str, str], Tally] = defaultdict(Tally)
+    pair_s1: dict[tuple[str, str], Tally] = defaultdict(Tally)
+    pair_s1_item: dict[tuple[str, str, str], Tally] = defaultdict(Tally)
     blue = Tally()
     valid = short = 0
 
@@ -218,6 +255,16 @@ def aggregate(matches: list[dict], patch: str) -> dict:
                 augment = augments[slot - 1]
                 champ_aug_slot[(champion, augment, slot)].add(won)
                 aug_slot[(augment, slot)].add(won)
+            if finished is not None and 1 in full_slots:
+                first = augments[0]
+                held = {item for item in p.get("itemIds") or [] if item in finished}
+                champ_s1[champion].add(won)
+                aug_s1[first].add(won)
+                pair_s1[(champion, first)].add(won)
+                for item in held:
+                    champ_s1_item[(champion, item)].add(won)
+                    aug_s1_item[(first, item)].add(won)
+                    pair_s1_item[(champion, first, item)].add(won)
 
     by_champion: dict[str, list[tuple[str, Tally]]] = defaultdict(list)
     for (champion, augment), a in sorted(champ_aug.items()):
@@ -264,6 +311,38 @@ def aggregate(matches: list[dict], patch: str) -> dict:
             "share": round(100 * t.games / (10 * slot_games[slot]), 2),
         }
 
+    items_by_augment: dict[str, list[tuple[str, Tally]]] = defaultdict(list)
+    for (augment, item), i in aug_s1_item.items():
+        items_by_augment[augment].append((item, i))
+    items_by_pair: dict[tuple[str, str], list[tuple[str, Tally]]] = defaultdict(list)
+    for (champion, augment, item), i in pair_s1_item.items():
+        items_by_pair[(champion, augment)].append((item, i))
+
+    slot1_items: dict[str, dict] = {}
+    for augment, t in sorted(aug_s1.items()):
+        base = t.wins / t.games
+        rows = {item: item_row(i, t.games, base) for item, i in items_by_augment[augment]}
+        slot1_items[augment] = {
+            "games": t.games, "wins": t.wins, "winRate": pct(t.wins, t.games),
+            "items": dict(sorted(rows.items(), key=lambda kv: -kv[1]["games"])),
+        }
+    champion_slot1_items: dict[str, dict] = defaultdict(dict)
+    for (champion, augment), t in sorted(pair_s1.items()):
+        if t.games < ITEM_TABLE_MIN_GAMES:
+            continue
+        base, everyone = t.wins / t.games, champ_s1[champion].games
+        rows = {}
+        for item, i in items_by_pair[(champion, augment)]:
+            row = item_row(i, t.games, base)
+            row["baseShare"] = round(100 * champ_s1_item[(champion, item)].games / everyone, 2)
+            row["shareLift"] = round(row["share"] - row["baseShare"], 2)
+            rows[item] = row
+        champion_slot1_items[champion][augment] = {
+            "games": t.games, "wins": t.wins, "winRate": pct(t.wins, t.games),
+            "enoughGames": t.games >= SHOW_MIN_GAMES,
+            "items": dict(sorted(rows.items(), key=lambda kv: -kv[1]["shareLift"])),
+        }
+
     participant_games = sum(t.games for t in champions.values())
     return {
         "schemaVersion": 1,
@@ -286,6 +365,11 @@ def aggregate(matches: list[dict], patch: str) -> dict:
             "shrunkWinRate": f"(wins + {SHRINK_K} * championWinRate) / (games + {SHRINK_K}), percent",
             "slot": "playerAugmentN index among filled slots; pick order unverified",
             "slots": "only games in which all 10 players filled that slot (so each is 5W / 5L)",
+            "slot1Items": "finished items (legendary or boots, final inventory) held by players with the augment in slot 1; games where all 10 filled slot 1",
+            "slot1Items.share": "holders of the slot-1 augment who finished the item, percent",
+            "slot1Items.lift": "item holders' win rate minus all slot-1 holders' (favours longer games)",
+            "championSlot1Items.baseShare": "the champion's own share of the item in the same games, percent",
+            "championSlot1Items.shareLift": f"share minus baseShare, points; pairs with >= {ITEM_TABLE_MIN_GAMES} games only",
         },
         "counts": {
             "games": len(matches),
@@ -301,6 +385,8 @@ def aggregate(matches: list[dict], patch: str) -> dict:
         "slotFill": {slot: {bucket: dict(c) for bucket, c in sorted(buckets.items())} for slot, buckets in fill.items()},
         "champions": champion_rows,
         "augmentSlots": dict(augment_slots),
+        "slot1Items": slot1_items,
+        "championSlot1Items": dict(champion_slot1_items),
     }
 
 
@@ -422,7 +508,8 @@ def main(argv: list[str] | None = None) -> int:
         patch = args.patch or busiest_patch(db)
         if patch is None:
             raise SystemExit("the crawl database has no games yet")
-        feed = aggregate(load_matches(db, patch), patch)
+        finished = finished_item_ids(json.loads(ITEMS_FILE.read_text(encoding="utf-8"))) if ITEMS_FILE.exists() else None
+        feed = aggregate(load_matches(db, patch), patch, finished)
         feed["concentration"] = concentration(db, patch)
     finally:
         db.close()
