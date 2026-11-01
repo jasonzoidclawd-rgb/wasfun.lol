@@ -213,6 +213,16 @@ html, body, #root {
 .badge-stats .reroll {
   font-size: 14px;
 }
+/* The partner a card pairs with, from an earlier screen (model/combos.ts). */
+.badge-stats .combo {
+  font-size: 14px;
+  color: #fde68a;
+}
+.badge-stats .combo-partner {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
 
 /*
  * The site's change arrow (components/ui/broadcast.tsx Delta): a triangle,

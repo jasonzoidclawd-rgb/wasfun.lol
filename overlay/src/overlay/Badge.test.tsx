@@ -118,4 +118,22 @@ describe("Badge", () => {
     expect(markup).toContain("收集中");
     expect(markup).not.toContain("swapped");
   });
+
+  it("names the partner a card pairs with, and how the pair compares with the other pairs", () => {
+    const markup = html({ combo: { partner: "轟鳴低音", vs: 1.8 } });
+    expect(markup).toContain("組合");
+    expect(markup).toContain("＋轟鳴低音");
+    expect(markup).toMatch(/chg up stat-change/);
+    expect(markup).toContain(">1.8<");
+    // The pair's own win rate is never put beside the card's.
+    expect(markup).not.toContain("70.9");
+    expect(html()).not.toContain("組合");
+  });
+
+  it("shows the pair line on a card without rates", () => {
+    const markup = html({ rate: null, combo: { partner: "轟鳴低音", vs: null } });
+    expect(markup).toContain("＋轟鳴低音");
+    expect(markup).not.toContain("WR");
+    expect(markup).not.toContain("stat-change");
+  });
 });

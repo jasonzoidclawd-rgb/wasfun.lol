@@ -2,6 +2,7 @@ import {
   TIER_CLASS,
   formatChance,
   formatRate,
+  localizedPairLabels,
   localizedPending,
   localizedPickRateLabel,
   localizedRerollLabel,
@@ -48,6 +49,12 @@ export function Change({
   );
 }
 
+/** A card pairs with one offered on an earlier screen: the partner's name and the pair's `vs`. */
+export interface BadgeCombo {
+  partner: string;
+  vs: number | null;
+}
+
 /**
  * One card's badge: the tier in the site's grade frame and, when the
  * champion's rates are known, its win rate and pick rate at the pick on screen
@@ -56,7 +63,9 @@ export function Change({
  * small), and on the best card of the screen the chance a reroll beats it. A card with no grade yet (`tier` null)
  * gets a grey frame saying data is being collected. A card a reroll has just
  * brought pops in, rolls its letter over and says whether it beats the card it
- * replaced (`swap`).
+ * replaced (`swap`). A card that makes one of the champion's best augment
+ * pairs with a card from an earlier screen names that partner, with how the
+ * pair compares with the champion's other listed pairs (`combo`).
  */
 export function Badge({
   tier,
@@ -64,6 +73,7 @@ export function Badge({
   reroll,
   pick,
   swap,
+  combo = null,
   position,
 }: {
   tier: TierLetter | null;
@@ -72,6 +82,7 @@ export function Badge({
   /** The augment pick on screen, 1 to 4, when known. */
   pick: number | null;
   swap?: BadgeSwap | null;
+  combo?: BadgeCombo | null;
   position: { left: string; top: string };
 }) {
   if (!tier) {
@@ -118,21 +129,23 @@ export function Badge({
           <span className="badge-swap-label">{localizedSwapLabel(navigator.language)}</span>
         </span>
       )}
-      {shown && (
+      {(shown || combo) && (
         <div className="badge-stats">
-          <span className="stat">
-            <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
-            {formatRate(shown.wr)}
-            {wrMove !== null && (
-              <Change
-                direction={directionOf(wrMove)}
-                points={wrMove}
-                quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
-                className="stat-change"
-              />
-            )}
-          </span>
-          {shownPr && (
+          {shown && (
+            <span className="stat">
+              <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
+              {formatRate(shown.wr)}
+              {wrMove !== null && (
+                <Change
+                  direction={directionOf(wrMove)}
+                  points={wrMove}
+                  quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
+                  className="stat-change"
+                />
+              )}
+            </span>
+          )}
+          {shown && shownPr && (
             <span className="stat pr">
               <span className="stat-label">{localizedPickRateLabel(navigator.language, shownPr.pick)}</span>{" "}
               {formatRate(shownPr.pr)}
@@ -146,7 +159,21 @@ export function Badge({
               )}
             </span>
           )}
-          {reroll && (
+          {combo && (
+            <span className="stat combo">
+              <span className="stat-label">{localizedPairLabels(navigator.language).combo}</span>{" "}
+              <span className="combo-partner">＋{combo.partner}</span>
+              {combo.vs !== null && (
+                <Change
+                  direction={directionOf(combo.vs)}
+                  points={combo.vs}
+                  quiet={Math.abs(combo.vs) < NOTABLE_WR_MOVE}
+                  className="stat-change"
+                />
+              )}
+            </span>
+          )}
+          {shown && reroll && (
             <span className="stat reroll">
               <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
               {formatChance(reroll.up)}

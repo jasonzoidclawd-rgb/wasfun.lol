@@ -37,7 +37,8 @@
 }
 
 .cs-card h3,
-.cs-build h4 {
+.cs-build h4,
+.cs-pairs h4 {
   margin-bottom: 0.35em;
   font-size: 0.78em;
   font-weight: 700;
@@ -306,6 +307,42 @@
 .cs-text {
   color: #d1d5db;
   white-space: normal;
+}
+
+/* The best augment pairs: the two names, then the win rate and how it compares with the other pairs. */
+.cs-pairs {
+  margin-top: 0.5em;
+  padding-top: 0.5em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr max-content max-content;
+  column-gap: 0.6em;
+  row-gap: 0.3em;
+  align-items: center;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.cs-pairs h4 {
+  grid-column: 1 / -1;
+  font-size: 0.95em;
+}
+.cs-pair {
+  display: contents;
+}
+.cs-pair-wr {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+.cs-pair-most {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: #9ca3af;
 }
 
 .cs-warn {
