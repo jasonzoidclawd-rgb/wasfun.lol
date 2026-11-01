@@ -31,10 +31,10 @@ export function BuildCardView({
   const tile = (item: CardItem, key: string, size: "big" | "small", lit = false) => (
     <Tile key={key} item={item} icon={icons.get(item.id) ?? null} size={size} lit={lit} />
   );
-  const rows: Array<[string, string, CardItem[]]> = [];
-  if (card.start.length) rows.push(["start", labels.start, card.start]);
-  if (card.boots) rows.push(["boots", labels.boots, [card.boots]]);
-  if (card.later.length) rows.push(["later", labels.later, card.later]);
+  const rows: Array<[string, string, CardItem[], number | null]> = [];
+  if (card.start.length) rows.push(["start", labels.start, card.start, card.startWr]);
+  if (card.boots) rows.push(["boots", labels.boots, [card.boots], null]);
+  if (card.later.length) rows.push(["later", labels.later, card.later, null]);
 
   return (
     <div className={`bc ${className}`}>
@@ -72,14 +72,28 @@ export function BuildCardView({
       )}
       {rows.length > 0 && (
         <div className="bc-rows">
-          {rows.map(([key, label, items]) => (
+          {rows.map(([key, label, items, wr]) => (
             <Fragment key={key}>
               <span className="bc-label">{label}</span>
               <span className="bc-row">
                 {items.map((item, index) => tile(item, `${item.id}-${index}`, "small"))}
                 <span className="bc-row-names">{items.map((item) => item.name).join(" · ")}</span>
+                {wr !== null && <span className="bc-row-wr">{formatRate(wr)}</span>}
               </span>
             </Fragment>
+          ))}
+        </div>
+      )}
+      {card.cores.length > 0 && (
+        <div className="bc-alt">
+          <span className="bc-label">{labels.otherCores}</span>
+          {card.cores.map((core, index) => (
+            <span className="bc-row" key={`alt-${index}`}>
+              {core.items.map((item, i) => tile(item, `alt-${index}-${item.id}-${i}`, "small"))}
+              <span className="bc-row-names">{core.items.map((item) => item.name).join(" › ")}</span>
+              <span className="bc-row-wr">{formatRate(core.wr)}</span>
+              {core.mostPlayed && <span className="bc-most">{labels.mostBuilt}</span>}
+            </span>
           ))}
         </div>
       )}

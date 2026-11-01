@@ -21,6 +21,14 @@ export interface NextItem extends CardItem {
   short: number | null;
 }
 
+/** Another core of the same family, as ARAMGG's build tab lists them: its items, win rate and share. */
+export interface AltCore {
+  items: CardItem[];
+  wr: number;
+  share: number;
+  mostPlayed: boolean;
+}
+
 export interface BuildCard {
   /** The build family's name in the player's language. */
   family: string;
@@ -30,11 +38,15 @@ export interface BuildCard {
   share: number;
   mostPlayed: boolean;
   start: CardItem[];
+  /** The starting items' win rate, percent; null without starters. */
+  startWr: number | null;
   boots: CardItem | null;
   /** The core in the order most players buy it. */
   core: CardItem[];
   /** Items bought after the core, best first. */
   later: CardItem[];
+  /** The family's other cores (best first, the most played marked), after the one shown in buy order. */
+  cores: AltCore[];
   /** The first core item (then later item) the player does not hold; null when they hold the lot or nothing is known. */
   next: NextItem | null;
   /** Core items the player already holds. */
@@ -43,6 +55,7 @@ export interface BuildCard {
 
 const MAX_LATER = 3;
 const MAX_START = 3;
+const MAX_ALT_CORES = 2;
 
 /** First `pick` rows of the first core that has any. */
 function firstOf<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T | undefined {
@@ -121,6 +134,15 @@ export function buildCard(
   const later = laterRows.slice(0, MAX_LATER).map((row) => item(row.item));
   const starter = firstOf(family.cores, (entry) => entry.starters);
   const bootsRow = firstOf(family.cores, (entry) => entry.boots.filter((row) => row.item !== "0"));
+  // The other cores are listed, not matched against the inventory.
+  const plain = (id: string): CardItem => {
+    const row = builds.items[id];
+    return { id, name: row?.names[language] ?? row?.names.en ?? id, cost: row?.cost ?? null, held: false };
+  };
+  const cores: AltCore[] = family.cores
+    .filter((entry) => entry !== core)
+    .slice(0, MAX_ALT_CORES)
+    .map((entry) => ({ items: entry.order.map(plain), wr: entry.wr, share: entry.pr, mostPlayed: entry.mostPlayed }));
 
   const candidate = held === null ? null : ([...coreItems, ...later].find((entry) => !entry.held) ?? null);
   let next: NextItem | null = null;
@@ -136,9 +158,11 @@ export function buildCard(
     share: family.pr,
     mostPlayed: core.mostPlayed,
     start: starter ? starter.items.slice(0, MAX_START).map(item) : [],
+    startWr: starter ? starter.wr : null,
     boots: bootsRow ? item(bootsRow.item) : null,
     core: coreItems,
     later,
+    cores,
     next,
     heldCore: coreItems.filter((entry) => entry.held).length,
   };
@@ -146,7 +170,8 @@ export function buildCard(
 
 /** Every item id on the card, for fetching icons. */
 export function cardItemIds(card: BuildCard): string[] {
-  return [...new Set([...card.start, ...(card.boots ? [card.boots] : []), ...card.core, ...card.later].map((entry) => entry.id))];
+  const items = [...card.start, ...(card.boots ? [card.boots] : []), ...card.core, ...card.later, ...card.cores.flatMap((c) => c.items)];
+  return [...new Set(items.map((entry) => entry.id))];
 }
 
 /**

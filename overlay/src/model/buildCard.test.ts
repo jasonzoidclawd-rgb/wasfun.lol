@@ -70,6 +70,11 @@ describe("buildCard", () => {
     expect(card!.boots?.name).toBe("狂戰士脛甲");
     expect(card!.later.map((item) => item.id)).toEqual(["3036", "3072", "6333"]);
     expect(card!.core[0].cost).toBe(3450);
+    expect(card!.startWr).toBe(48.3);
+    // The family's other core, listed under the one shown in buy order.
+    expect(card!.cores).toHaveLength(1);
+    expect(card!.cores[0]).toMatchObject({ wr: 49.6, share: 10.8, mostPlayed: false });
+    expect(card!.cores[0].items.map((item) => item.name)).toEqual(["精華掠奪者", "Spear of Shojin", "無盡之刃"]);
   });
 
   it("marks nothing held and names no next item before the game", () => {
@@ -109,7 +114,7 @@ describe("buildCard", () => {
 
   it("lists every item once for icon fetching and falls back to the feed id for an unlisted item", () => {
     const card = buildCard(builds, "en", null, null)!;
-    expect(cardItemIds(card)).toEqual(["1038", "2003", "3006", "3031", "3508", "3036", "3072", "6333"]);
+    expect(cardItemIds(card)).toEqual(["1038", "2003", "3006", "3031", "3508", "3036", "3072", "6333", "3161"]);
     expect(gameIds(builds, "3031")).toEqual([3031, 223031]);
     expect(gameIds(builds, "9999")).toEqual([9999]);
   });

@@ -21,6 +21,7 @@ const builds = parseBuilds({
           starters: [{ items: ["1038", "2003"], wr: 48.3, pr: 60 }],
           later: [{ item: "3072", wr: 49.2, pr: 22 }],
         },
+        { wr: 47.0, pr: 12.5, order: ["3508", "3031", "3072"], mostPlayed: false, boots: [], starters: [], later: [] },
       ],
     },
   ],
@@ -59,6 +60,10 @@ describe("BuildCardView", () => {
     expect(markup).toContain("暴風大劍 · 生命藥水");
     expect(markup).toContain("狂戰士脛甲");
     expect(markup).toContain("嗜血者");
+    expect(markup).toContain("48.3%");
+    expect(markup).toContain("其他核心");
+    expect(markup).toContain("精華掠奪者 › 無盡之刃 › 嗜血者");
+    expect(markup).toContain("47.0%");
     expect(markup).not.toContain("bc-next");
   });
 

@@ -179,11 +179,28 @@
 }
 .bc-row-names {
   margin-left: 0.25em;
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: #d1d5db;
+}
+.bc-row-wr {
+  flex: none;
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* The family's other cores, as a build tab lists them: icons, names, win rate. */
+.bc-alt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding-top: 0.4em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8em;
 }
 
 /*

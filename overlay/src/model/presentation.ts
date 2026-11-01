@@ -402,6 +402,8 @@ export interface ItemSetLabels {
   canBuy: string;
   /** How much gold is still missing for it. */
   short: (gold: string) => string;
+  /** The family's other cores, under the one in buy order. */
+  otherCores: string;
 }
 
 const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
@@ -415,6 +417,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Next",
     canBuy: "Can buy now",
     short: (gold) => `${gold} gold short`,
+    otherCores: "Other cores",
   },
   "zh-TW": {
     start: "開局",
@@ -426,6 +429,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "下一件",
     canBuy: "現在買得起",
     short: (gold) => `還差 ${gold} 金`,
+    otherCores: "其他核心",
   },
   "zh-CN": {
     start: "开局",
@@ -437,6 +441,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "下一件",
     canBuy: "现在买得起",
     short: (gold) => `还差 ${gold} 金`,
+    otherCores: "其他核心",
   },
   ja: {
     start: "初期",
@@ -448,6 +453,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "次",
     canBuy: "今すぐ買える",
     short: (gold) => `あと ${gold} ゴールド`,
+    otherCores: "他のコア",
   },
   ko: {
     start: "시작",
@@ -459,6 +465,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "다음",
     canBuy: "지금 구매 가능",
     short: (gold) => `${gold} 골드 부족`,
+    otherCores: "다른 핵심 빌드",
   },
   es: {
     start: "Inicio",
@@ -470,6 +477,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Siguiente",
     canBuy: "Ya puedes comprarlo",
     short: (gold) => `Faltan ${gold} de oro`,
+    otherCores: "Otros núcleos",
   },
   "pt-BR": {
     start: "Início",
@@ -481,6 +489,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Próximo",
     canBuy: "Já dá para comprar",
     short: (gold) => `Faltam ${gold} de ouro`,
+    otherCores: "Outros núcleos",
   },
   de: {
     start: "Start",
@@ -492,6 +501,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Als Nächstes",
     canBuy: "Jetzt kaufbar",
     short: (gold) => `Noch ${gold} Gold`,
+    otherCores: "Weitere Kern-Builds",
   },
   fr: {
     start: "Départ",
@@ -503,6 +513,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Suivant",
     canBuy: "Achetable maintenant",
     short: (gold) => `Il manque ${gold} or`,
+    otherCores: "Autres cœurs",
   },
   ru: {
     start: "Старт",
@@ -514,6 +525,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Следующий",
     canBuy: "Можно купить",
     short: (gold) => `Не хватает ${gold} золота`,
+    otherCores: "Другие сборки",
   },
   vi: {
     start: "Khởi đầu",
@@ -525,6 +537,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Món tiếp theo",
     canBuy: "Mua được ngay",
     short: (gold) => `Còn thiếu ${gold} vàng`,
+    otherCores: "Lõi khác",
   },
   tr: {
     start: "Başlangıç",
@@ -536,6 +549,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Sıradaki",
     canBuy: "Şimdi alınabilir",
     short: (gold) => `${gold} altın eksik`,
+    otherCores: "Diğer ana dizilimler",
   },
   pl: {
     start: "Start",
@@ -547,6 +561,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     next: "Następny",
     canBuy: "Stać cię teraz",
     short: (gold) => `Brakuje ${gold} złota`,
+    otherCores: "Inne rdzenie",
   },
 };
 
