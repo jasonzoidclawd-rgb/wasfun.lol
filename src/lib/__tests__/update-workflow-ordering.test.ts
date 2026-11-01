@@ -113,6 +113,9 @@ describe("data publishers run normal CI before they push", () => {
     "Pack Microsoft Store package",
     "Build macOS app",
     "Check macOS app",
+    // Pull requests only: the builds kept for trying before release.
+    "Keep test builds",
+    "Upload test builds",
   ]);
   const normalCi = [
     ...parseJobs(read("ci.yml")).flat(),

@@ -135,3 +135,39 @@ jobs:
           [ -n "$app" ] || { echo "::error title=macOS build::no .app bundle"; exit 1; }
           file "$app/Contents/MacOS/"* | tee /dev/stderr | grep -q "Mach-O 64-bit executable arm64"
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist"
+
+      # A pull request's builds, kept so they can be tried before release: the
+      # Windows installer and the macOS app (zipped with ditto, which keeps
+      # the bundle intact) go to /Users/Shared/wasfun-test-builds/pr-<n>/ on
+      # the Mac mini and, for three days, to the run's artifacts. Unsigned, as
+      # above; nothing is published and the self-update channel is untouched.
+      - name: Keep test builds
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/test-builds"
+          rm -rf "$out" && mkdir -p "$out"
+          setup="$(ls overlay/src-tauri/target/$WINDOWS_TARGET/release/bundle/nsis/*-setup.exe | head -n 1)"
+          cp "$setup" "$out/"
+          app="$(ls -d overlay/src-tauri/target/release/bundle/macos/*.app | head -n 1)"
+          ditto -c -k --keepParent "$app" "$out/$(basename "$app" .app)_aarch64.zip"
+          shared="/Users/Shared/wasfun-test-builds/pr-$PR_NUMBER"
+          mkdir -p "$shared" && rm -f "$shared"/* && cp "$out"/* "$shared/"
+          echo "${HEAD_SHA:0:7}" > "$shared/commit.txt"
+          chmod -R a+rX /Users/Shared/wasfun-test-builds
+          ls -l "$shared"
+          echo "::notice title=Test builds::$shared ($(cd "$out" && ls | tr '\n' ' '))"
+
+      - name: Upload test builds
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasfun-app-test-pr-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/test-builds/
+          retention-days: 3
+          if-no-files-found: error
