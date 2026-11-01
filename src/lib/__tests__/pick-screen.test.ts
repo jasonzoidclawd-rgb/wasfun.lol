@@ -38,7 +38,8 @@ describe("the Pick screen as rendered", () => {
     // the first rarity tab shown: every card in it renders
     const shown = Object.values(payload.rarities).find((set) => set.length === cards.length);
     expect(shown, "a rarity's full card set is on screen").toBeDefined();
-    for (const [, body] of cards) expect(body).toMatch(/class="grade-chip[^"]*"[^>]*data-grade="[SABCD]"/);
+    // the chip shows the site scale (SITE_LETTER: payload S..D renders as S+..C)
+    for (const [, body] of cards) expect(body).toMatch(/class="grade-chip[^"]*"[^>]*data-grade="(?:S\+|S|A|B|C)"/);
     // and every card in the payload has a letter to show
     for (const set of Object.values(payload.rarities)) for (const c of set) expect(["S", "A", "B", "C", "D"]).toContain(c.letter);
   }, 120_000);
