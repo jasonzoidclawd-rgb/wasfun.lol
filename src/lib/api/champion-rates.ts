@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { FeedBuilds } from "@/lib/champions/champion-builds";
+import { computeChampionLoadout, type FeedLoadout } from "@/lib/champions/champion-loadout";
 import type { ItemsFile } from "@/lib/items/catalog";
 import en from "../../../messages/en.json";
 import zhTW from "../../../messages/zh-TW.json";
@@ -42,6 +43,13 @@ import { checkRateLimit, clientAddress } from "./rate-limit";
  * the previous release of the same provider and patch, how far each moved in
  * points (`wrChange`, `prChange`, overlay-changes.ts, whatever the size) with
  * the release's date on `changeSince`.
+ *
+ * `pairs`: the champion's best augment pairs, the champion page's "best augment
+ * pairs" block (champion-loadout.ts), by slug, best first: rows with enough
+ * games and both augments in the catalog. A pair's win rate only counts games
+ * long enough for both picks, so it runs far above a single card's; `vs` (its
+ * win rate minus the games-weighted win rate of every listed pair) is what a
+ * badge compares, never `wr` against a card's own rate.
  */
 
 type Rarity = "silver" | "gold" | "prismatic";
@@ -74,7 +82,7 @@ export type ChampionRatesFeed = {
   dataDate?: string | null;
   provenance?: { provider?: unknown };
   semantics?: { "augments[].winRate"?: { status?: string } };
-  champions: Record<string, { winRate?: number | null; augments?: FeedRow[]; builds?: FeedBuilds }>;
+  champions: Record<string, { winRate?: number | null; augments?: FeedRow[]; builds?: FeedBuilds } & FeedLoadout>;
 };
 export type CatalogRow = {
   slug: string;
@@ -110,6 +118,8 @@ export type AugmentRate = {
   wrChange?: number;
   prChange?: number;
 };
+/** `mostPlayed`: the pair with the most games among all listed, as the champion page marks it. */
+export type AugmentPair = { augments: [string, string]; wr: number; vs: number | null; conf: Confidence; mostPlayed: boolean };
 /** `newThisPatch`: among the release manifest's additions while the game is on that patch. */
 export type LiveAugment = { slug: string; rarity: Rarity; names: string[]; newThisPatch?: true };
 /**
@@ -132,6 +142,7 @@ export type ChampionRates = {
   augments: Record<string, AugmentRate>;
   pool: Record<string, number>;
   live: LiveAugment[];
+  pairs: AugmentPair[];
   /** The data date of the release `wrChange` is measured against; null when none is. */
   changeSince: string | null;
 };
@@ -196,6 +207,7 @@ export function computeChampionRates(
     augments,
     pool,
     live: liveAugments(catalog),
+    pairs: augmentPairs(entry, byId, minGames),
     changeSince: changes?.since ?? null,
   };
 }
@@ -276,6 +288,18 @@ export interface ChampionRatesDeps {
   /** The build-time file of win-rate changes since the previous release (overlay-changes.ts). */
   changes?: () => OverlayChanges | null;
   now?: () => number;
+}
+
+function augmentPairs(entry: FeedLoadout, byId: Map<string | null | undefined, CatalogRow>, minGames: number): AugmentPair[] {
+  const rows = computeChampionLoadout({ augmentPairs: entry.augmentPairs }, minGames, { augmentStats: true })?.augmentPairs ?? [];
+  const out: AugmentPair[] = [];
+  for (const row of rows) {
+    if (row.games < minGames) continue;
+    const [a, b] = row.augments.map((id) => byId.get(id)?.slug);
+    if (!a || !b) continue;
+    out.push({ augments: [a, b], wr: oneDecimal(row.wr), vs: row.vs, conf: confidence(row.games), mostPlayed: row.mostPlayed });
+  }
+  return out;
 }
 
 /** The caller's address as the platform's proxy reports it. */

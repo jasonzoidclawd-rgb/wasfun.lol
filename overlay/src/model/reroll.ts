@@ -1,4 +1,5 @@
 import { parseBuilds, type OverlayBuilds } from "./builds";
+import { parsePairs, type AugmentPair } from "./combos";
 
 /**
  * What a reroll is worth on a pick screen, in ARAMKit's tiers for the
@@ -111,6 +112,8 @@ export interface ChampionRates {
   changeSince: string | null;
   /** The champion's item builds (model/builds.ts), when the site sends them. */
   builds: OverlayBuilds | null;
+  /** The champion's best augment pairs (model/combos.ts), best first; empty when the site sends none. */
+  pairs: AugmentPair[];
 }
 
 const RARITIES = new Set(["silver", "gold", "prismatic"]);
@@ -158,6 +161,7 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
     gamePatch: text(record.gamePatch),
     changeSince: text(record.changeSince),
     builds: parseBuilds(record.builds),
+    pairs: parsePairs(record.pairs),
   };
 }
 

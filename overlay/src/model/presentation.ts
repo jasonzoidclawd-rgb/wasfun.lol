@@ -411,6 +411,31 @@ export function localizedItemSetLabels(locale: string) {
   return ITEM_SET_LABELS[badgeLocale(locale)];
 }
 
+/**
+ * Augment pairs (model/combos.ts): the champion select panel's heading and
+ * most-played mark (the site's words, messages `pairs` / `mostPlayed`), and the
+ * badge's word before the partner a card pairs with.
+ */
+const PAIR_LABELS: Record<BadgeLocale, { title: string; mostPlayed: string; combo: string }> = {
+  en: { title: "Best augment pairs", mostPlayed: "Most played", combo: "Combo" },
+  "zh-TW": { title: "最佳增幅裝置組合", mostPlayed: "最多人用", combo: "組合" },
+  "zh-CN": { title: "最佳强化符文组合", mostPlayed: "最多人用", combo: "组合" },
+  ja: { title: "ベストなオーグメントの組み合わせ", mostPlayed: "最多", combo: "組み合わせ" },
+  ko: { title: "최고의 증강 조합", mostPlayed: "가장 많이 사용", combo: "조합" },
+  es: { title: "Mejores pares de aumentos", mostPlayed: "Más jugado", combo: "Combo" },
+  "pt-BR": { title: "Melhores pares de Aprimoramentos", mostPlayed: "Mais jogado", combo: "Combo" },
+  de: { title: "Beste Augmentierungspaare", mostPlayed: "Am häufigsten gespielt", combo: "Kombo" },
+  fr: { title: "Meilleures paires d'augments", mostPlayed: "Le plus joué", combo: "Combo" },
+  ru: { title: "Лучшие пары аугментаций", mostPlayed: "Чаще всего", combo: "Комбо" },
+  vi: { title: "Cặp Lõi Nâng Cấp tốt nhất", mostPlayed: "Dùng nhiều nhất", combo: "Combo" },
+  tr: { title: "En iyi eklenti ikilileri", mostPlayed: "En çok oynanan", combo: "Kombo" },
+  pl: { title: "Najlepsze pary ulepszeń", mostPlayed: "Najczęściej grane", combo: "Kombo" },
+};
+
+export function localizedPairLabels(locale: string): { title: string; mostPlayed: string; combo: string } {
+  return PAIR_LABELS[badgeLocale(locale)];
+}
+
 /** 54.25 → "54.3%". */
 export const formatRate = (value: number) => `${value.toFixed(1)}%`;
 

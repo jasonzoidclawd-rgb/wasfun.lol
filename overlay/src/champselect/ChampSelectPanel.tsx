@@ -12,6 +12,7 @@ import {
   type PanelRows,
   type TeamStrength,
 } from "../model/champSelect";
+import { topPairs } from "../model/combos";
 import { displayName } from "../model/names";
 import {
   TIER_CLASS,
@@ -19,6 +20,7 @@ import {
   formatRate,
   localizedChampSelect,
   localizedItemSetLabels,
+  localizedPairLabels,
 } from "../model/presentation";
 import { NOTABLE_WR_MOVE, directionOf } from "../model/swap";
 import { Change } from "../overlay/Badge";
@@ -60,6 +62,18 @@ export default function ChampSelectPanel() {
   const ownSlug = view?.own != null ? (resolveId?.(view.own) ?? catalog?.byId.get(view.own)?.slug ?? null) : null;
   const rates = useChampionRates(ownSlug);
   const build = rates.status === "ready" ? buildPath(rates.rates.builds, navigator.language) : null;
+  const augmentBySlug = useMemo(() => new Map((data?.augments ?? []).map((augment) => [augment.slug, augment])), [data]);
+  const pairs: PairLine[] =
+    rates.status === "ready"
+      ? topPairs(rates.rates.pairs).map((pair) => ({
+          ...pair,
+          names: pair.augments.map((slug) => {
+            const row = augmentBySlug.get(slug);
+            const live = rates.rates.live.find((augment) => augment.slug === slug);
+            return row ? displayName(row, locale) : (live?.names[0] ?? slug);
+          }) as [string, string],
+        }))
+      : [];
 
   if (!view) return <div className="cs-stage" />;
   return (
@@ -69,6 +83,7 @@ export default function ChampSelectPanel() {
       teamSum={teamStrength(view, catalog)}
       own={view.own}
       build={build}
+      pairs={pairs}
       icons={icons}
       nameOf={nameOf}
       locale={navigator.language}
@@ -77,12 +92,22 @@ export default function ChampSelectPanel() {
   );
 }
 
+/** One of the champion's best augment pairs, its two augments named in the player's language. */
+export interface PairLine {
+  names: [string, string];
+  wr: number;
+  vs: number | null;
+  mostPlayed: boolean;
+}
+
 export interface PanelViewProps {
   rows: PanelRows;
   team: ChampionRow[];
   teamSum: TeamStrength | null;
   own: number | null;
   build: BuildPath | null;
+  /** The champion's best augment pairs, best first (none: no section). */
+  pairs?: PairLine[];
   icons: ReadonlyMap<number, string | null>;
   nameOf: (id: number) => string;
   locale: string;
@@ -91,7 +116,7 @@ export interface PanelViewProps {
 }
 
 /** The panel from what it shows, apart from where it comes from. */
-export function PanelView({ rows, team, teamSum, own, build, icons, nameOf, locale, failure }: PanelViewProps) {
+export function PanelView({ rows, team, teamSum, own, build, pairs = [], icons, nameOf, locale, failure }: PanelViewProps) {
   const labels = localizedChampSelect(locale);
   const best = bestSwapId(rows.bench, NOTABLE_WR_MOVE);
   const portrait = (row: ChampionRow) => ({ row, name: nameOf(row.id), icon: icons.get(row.id) ?? null });
@@ -104,6 +129,7 @@ export function PanelView({ rows, team, teamSum, own, build, icons, nameOf, loca
             <h3>{labels.own}</h3>
             <OwnChampion {...portrait(rows.own)} />
             {build && <BuildLines build={build} locale={locale} title={labels.build} />}
+            {pairs.length > 0 && <PairLines pairs={pairs} locale={locale} />}
           </section>
         )}
         {rows.bench.length > 0 && (
@@ -235,6 +261,40 @@ function BuildLines({ build, locale, title }: { build: BuildPath; locale: string
           <span className="cs-label">{label}</span>
           <span className="cs-text">{text}</span>
         </Fragment>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The champion's best augment pairs, as on its page on the site: the two
+ * augments, the pair's win rate and how it compares with the other listed
+ * pairs (a pair's win rate only counts games long enough for both picks, so
+ * it is compared with pairs, never with the champion).
+ */
+function PairLines({ pairs, locale }: { pairs: PairLine[]; locale: string }) {
+  const labels = localizedPairLabels(locale);
+  return (
+    <div className="cs-pairs">
+      <h4>{labels.title}</h4>
+      {pairs.map((pair) => (
+        <div className="cs-pair" key={pair.names.join("+")}>
+          <span className="cs-text">
+            {pair.names[0]} + {pair.names[1]}
+            {pair.mostPlayed && <span className="cs-pair-most">{labels.mostPlayed}</span>}
+          </span>
+          <span className="cs-pair-wr">{formatRate(pair.wr)}</span>
+          {pair.vs !== null ? (
+            <Change
+              direction={directionOf(pair.vs)}
+              points={pair.vs}
+              quiet={Math.abs(pair.vs) < NOTABLE_WR_MOVE}
+              className="cs-gap"
+            />
+          ) : (
+            <span />
+          )}
+        </div>
       ))}
     </div>
   );

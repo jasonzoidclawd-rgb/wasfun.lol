@@ -68,4 +68,22 @@ describe("PanelView", () => {
     expect(markup).toContain("(HTTP 429)");
     expect(markup.match(/class="cs-portrait none/g)?.length).toBe(1 + 3 + 3);
   });
+
+  it("lists the champion's best augment pairs under its build, best first, with the most played marked", () => {
+    const markup = html({
+      pairs: [
+        { names: ["轟鳴低音", "全面擊潰"], wr: 70.9, vs: 1.8, mostPlayed: false },
+        { names: ["幻影武器", "祕術拳擊"], wr: 69.7, vs: 0.6, mostPlayed: true },
+        { names: ["裝甲衝擊", "全面擊潰"], wr: 67.2, vs: null, mostPlayed: false },
+      ],
+    });
+    expect(markup).toContain("最佳增幅裝置組合");
+    expect(markup.indexOf("轟鳴低音 + 全面擊潰")).toBeLessThan(markup.indexOf("幻影武器 + 祕術拳擊"));
+    expect(markup).toContain("70.9%");
+    expect(markup).toMatch(/祕術拳擊<span class="cs-pair-most">最多人用<\/span>/);
+    expect(markup.match(/cs-pair-most/g)).toHaveLength(1);
+    // Every row keeps three cells, so a row without a comparison still lines up.
+    expect(markup.match(/class="cs-pair"/g)).toHaveLength(3);
+    expect(html()).not.toContain("最佳增幅裝置組合");
+  });
 });

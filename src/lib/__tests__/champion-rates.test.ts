@@ -41,6 +41,12 @@ const feed: ChampionRatesFeed = {
         { augmentId: "ARAM_Rare", winRate: 40, appearanceRate: 0.1, games: 120, sourceTier: 5 },
         { augmentId: "ARAM_NotInCatalog", winRate: 52, appearanceRate: 3, games: 5000 },
       ],
+      augmentPairs: [
+        { augments: ["ARAM_TankEngine", "ARAM_Rare"], games: 1000, pickRate: 0.5, winRate: 55 },
+        { augments: ["ARAM_TankEngine", "ARAM_Deft"], games: 3000, pickRate: 1.5, winRate: 60.04 },
+        { augments: ["ARAM_Deft", "ARAM_NotInCatalog"], games: 500, pickRate: 0.3, winRate: 50 },
+        { augments: ["ARAM_TankEngine", "ARAM_Thin"], games: 300, pickRate: 0.2, winRate: 70 },
+      ],
     },
   },
 };
@@ -165,8 +171,20 @@ describe("computeChampionRates", () => {
         { slug: "heavy-crown", rarity: "gold", names: ["Heavy Crown", "沉重王冠"] },
         { slug: "rare", rarity: "silver", names: ["Rare"] },
       ],
+      // Pairs with enough games and both augments in the catalog, best first; `vs` is the
+      // win rate minus the games-weighted win rate of every listed pair (58.6), as the
+      // champion page shows it, never the champion's own win rate.
+      pairs: [
+        { augments: ["tank-engine", "deft"], wr: 60, vs: 1.5, conf: "solid", mostPlayed: true },
+        { augments: ["tank-engine", "rare"], wr: 55, vs: -3.6, conf: "thin", mostPlayed: false },
+      ],
       changeSince: null,
     });
+  });
+
+  test("serves no pairs when the champion has none", () => {
+    const bare = { ...feed, champions: { garen: { ...feed.champions.garen, augmentPairs: undefined } } };
+    expect(computeChampionRates(bare, catalog, "garen")?.pairs).toEqual([]);
   });
 
   test("lists each live augment's names in all 13 languages, once", () => {
@@ -245,6 +263,11 @@ describe("computeChampionRates", () => {
         expect(rate.wr).toBeLessThan(100);
         expect(rate.tier === null || (rate.tier >= 1 && rate.tier <= 5)).toBe(true);
         expect(Object.keys(rate.pickConf)).toEqual(Object.keys(rate.picks));
+      }
+      for (const pair of rates?.pairs ?? []) {
+        expect(pair.wr).toBeGreaterThan(0);
+        expect(pair.wr).toBeLessThan(100);
+        expect(pair.augments[0]).not.toBe(pair.augments[1]);
       }
       // The champion's own average sits near its win rate (rows weight each game's four picks alike).
       expect(Math.abs(rates!.baselines.all - rates!.championWr!), champion).toBeLessThan(3);

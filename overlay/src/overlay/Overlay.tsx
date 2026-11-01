@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { allNames } from "../model/names";
+import { comboFor } from "../model/combos";
+import { allNames, displayName } from "../model/names";
 import { cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
-import { Badge, type BadgeSwap } from "./Badge";
+import { Badge, type BadgeCombo, type BadgeSwap } from "./Badge";
 import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
 import {
   knownAugmentNames,
@@ -45,6 +46,7 @@ import {
 import { useAugmentScan } from "./useAugmentScan";
 import { useChampionEngine } from "./useChampionEngine";
 import { useChampionRates } from "./useChampionRates";
+import { useEarlierCards } from "./useEarlierCards";
 import { useItemSetImport } from "./useItemSetImport";
 import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
@@ -148,6 +150,13 @@ export default function Overlay() {
     live,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
+  // The cards of this game's earlier augment screens: what a card can pair with.
+  const earlier = useEarlierCards(
+    mayhemLive ? championSlug : null,
+    pick?.screen ?? null,
+    scan.pickOpen,
+    scan.cards,
+  );
 
   // Game sharing (collector.rs): the lists that turn the client's numbers into
   // slugs, then every augment screen read, rerolls included. The collector
@@ -220,6 +229,21 @@ export default function Overlay() {
       )
     : null;
 
+  // An augment's name as the game shows it, for the partner a badge names.
+  const augmentName = useMemo(() => {
+    const language = gameLanguage ?? navigator.language;
+    const bundled = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
+    const fromSite = new Map((fetched?.live ?? []).map((augment) => [augment.slug, augment.names[0]]));
+    return (slug: string) => {
+      const row = bundled.get(slug);
+      return row ? displayName(row, language) : (fromSite.get(slug) ?? slug);
+    };
+  }, [data, fetched, gameLanguage]);
+  const comboOf = (slug: string): BadgeCombo | null => {
+    const found = comboFor(slug, earlier, fetched?.pairs ?? []);
+    return found ? { partner: augmentName(found.partner), vs: found.pair.vs } : null;
+  };
+
   // The site's current tiers once fetched; the ones bundled at build time until then.
   const tierOf = (slug: string) =>
     fetched?.tiers
@@ -259,6 +283,7 @@ export default function Overlay() {
               reroll={reroll?.best === index ? reroll : null}
               pick={pick?.stats ?? null}
               swap={swap}
+              combo={comboOf(card.augment.slug)}
               position={position}
             />
           );

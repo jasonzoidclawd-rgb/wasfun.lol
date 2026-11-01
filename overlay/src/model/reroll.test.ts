@@ -69,6 +69,7 @@ describe("poolIsCurrent", () => {
     gamePatch,
     changeSince: null,
     builds: null,
+    pairs: [],
   });
 
   it("holds only when the data is for the patch being played", () => {
@@ -109,6 +110,7 @@ describe("parseChampionRates", () => {
       gamePatch: null,
       changeSince: null,
       builds: null,
+      pairs: [],
     });
   });
 
