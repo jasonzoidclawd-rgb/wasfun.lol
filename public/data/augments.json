@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-10-30T01:29:52.030291+00:00",
+  "scraped_at": "2026-11-01T02:10:38.214661+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -8,16 +8,15 @@
     "preserved": "data/internal/augments.json@pre-step5"
   },
   "counts": {
-    "augments": 318,
+    "augments": 316,
     "availability": {
       "confirmed_live": 254,
-      "candidate_registry_present": 1,
+      "candidate_registry_present": 0,
       "disabled": 8,
-      "removed": 54,
+      "removed": 53,
       "unverified_legacy": 1,
       "conflict": 0
-    },
-    "winRateCoverage": 226
+    }
   },
   "augments": [
     {
@@ -502,7 +501,8 @@
       "description_ru": "Ваши автоатаки и умения казнят вражеских чемпионов с низким здоровьем, а также отбрасывают их, вызывают взрыв и исцеляют вас.",
       "description_vi": "Đòn Đánh và Kỹ Năng của bạn sẽ hành quyết tướng địch thấp Máu, Đẩy Lùi và gây ra một vụ nổ, đồng thời hồi máu cho bạn.",
       "description_tr": "Saldırıların ve yeteneklerin düşük canlı rakip şampiyonları infaz eder. Ayrıca onları geri savurup bir patlama oluşturur ve can yeniler.",
-      "description_pl": "Twoje ataki i umiejętności wykańczają wrogich bohaterów o niskim poziomie zdrowia i odrzucają ich, tworząc eksplozję i cię lecząc."
+      "description_pl": "Twoje ataki i umiejętności wykańczają wrogich bohaterów o niskim poziomie zdrowia i odrzucają ich, tworząc eksplozję i cię lecząc.",
+      "description": "Your Attacks and Abilities execute low Health enemy champions, Knocking Back and causing an explosion while healing you."
     },
     {
       "augmentId": "ARAM_PhenomenalEvil",
@@ -802,7 +802,8 @@
       "description_ru": "Поджигая чемпионов или накладывая на них эффекты с период. уроном, вы получаете золото.",
       "description_vi": "Hiệu ứng thiêu đốt và sát thương theo thời gian lên tướng sẽ tạo ra vàng.",
       "description_tr": "Şampiyonlara uygulanan yakma ve zamanla verilen hasar etkileri altın kazandırır.",
-      "description_pl": "Podpalenia i obrażenia w czasie zadawane bohaterom generują złoto."
+      "description_pl": "Podpalenia i obrażenia w czasie zadawane bohaterom generują złoto.",
+      "description": "Burn and damage-over-time on champions generate gold."
     },
     {
       "augmentId": "ARAM_MagicMissile",
@@ -2851,7 +2852,8 @@
       "description_ru": "Атакуя враж. чемпионов, вы выпускаете снаряды (@AdditionalBolts@). Их урон зависит от преодоленного расстояния. Для каждого направления своя перезарядка.",
       "description_vi": "Đòn Đánh lên tướng địch sẽ bắn ra @AdditionalBolts@ hỏa tiễn, gây thêm sát thương tỉ lệ với khoảng cách. Mỗi hướng có Hồi Chiêu riêng.",
       "description_tr": "Rakip şampiyonlara yönelik saldırılar uzak mesafeden daha fazla hasar veren @AdditionalBolts@ atış gönderir. Her yönün kendine ait bekleme süresi vardır.",
-      "description_pl": "Ataki przeciwko wrogim bohaterom powodują wystrzelenie @AdditionalBolts@ pocisków, które zadają więcej obrażeń z dystansu. Każdy kierunek ma własny czas odnowienia."
+      "description_pl": "Ataki przeciwko wrogim bohaterom powodują wystrzelenie @AdditionalBolts@ pocisków, które zadają więcej obrażeń z dystansu. Każdy kierunek ma własny czas odnowienia.",
+      "description": "Attacks against enemy champions fire @AdditionalBolts@ missiles that deal more damage with distance. Each direction has its own Cooldown."
     },
     {
       "augmentId": "EscapePlan",
@@ -3392,7 +3394,7 @@
       "name_vi": "Nếm Mùi Đau Thương!",
       "name_tr": "Ateeş!",
       "name_pl": "Dajmy Im Popalić!",
-      "wikiDescription": "Basic attacks generate a stack, up to 4. The fourth stack consumes them all to quickly launch 4 missiles at the target that each deal 11 – 80 (based on level) (+ 35% bonus AD) (+ 19% AP) bonus magic damage on-hit, for a total of 44 – 320 (based on level) (+ 140% bonus AD) (+ 76% AP).",
+      "wikiDescription": "Basic attacks on-hit generate a stack, up to 4. The fourth stack consumes them all to quickly launch 4 missiles at the target that each deal 11 – 80 (based on level) (+ 35% bonus AD) (+ 19% AP) bonus magic damage on-hit, for a total of 44 – 320 (based on level) (+ 140% bonus AD) (+ 76% AP).",
       "wikiRarity": "silver",
       "description_zh_TW": "每第4次普攻發射4枚飛彈，造成魔法傷害。{{ Item_Keyword_OnHit }}",
       "description_zh_CN": "每第4次攻击发射4个飞弹以造成魔法伤害{{ Item_Keyword_OnHit }}。",
@@ -4672,7 +4674,8 @@
       "description_ru": "После вашей гибели с неба падает огромный Тибберс со всеми вашими аугментациями, наносящий урон врагам поблизости.",
       "description_vi": "Khi bị hạ gục, một Tibbers khổng lồ mang tất cả các nâng cấp của bạn rơi từ trên trời xuống và gây sát thương lên kẻ địch ở gần.",
       "description_tr": "Katledildiğinde gökten tüm eklentilerine sahip dev bir Tibbers düşer ve yakınındaki rakiplere hasar verir.",
-      "description_pl": "Po śmierci z nieba spada gigantyczny Tibbers ze wszystkimi twoimi ulepszeniami i zadaje obrażenia pobliskim wrogom."
+      "description_pl": "Po śmierci z nieba spada gigantyczny Tibbers ze wszystkimi twoimi ulepszeniami i zadaje obrażenia pobliskim wrogom.",
+      "description": "On death, a giant Tibbers with all your augments falls from the sky and damages nearby enemies."
     },
     {
       "augmentId": "ARAM_Purist_Caster",
@@ -8798,7 +8801,8 @@
       "description_ru": "При участии в убийстве вы создаете взрыв, который замедляет других врагов поблизости на @SlowAmount*100@% и наносит им урон, который зависит от их текущего здоровья.",
       "description_vi": "Khi tham gia hạ gục tướng, tạo ra một vụ nổ làm chậm tất cả kẻ địch gần bên đi @SlowAmount*100@%, và gây sát thương theo Máu hiện tại của chúng.",
       "description_tr": "Alt etme halinde yakındaki rakipleri %@SlowAmount*100@ yavaşlatan ve mevcut canlarına bağlı olarak hasar veren bir patlamaya yol açar.",
-      "description_pl": "Przy udziale w zabójstwie tworzy eksplozję, która spowalnia innych pobliskich wrogów o @SlowAmount*100@% i zadaje im obrażenia w oparciu o ich aktualne zdrowie."
+      "description_pl": "Przy udziale w zabójstwie tworzy eksplozję, która spowalnia innych pobliskich wrogów o @SlowAmount*100@% i zadaje im obrażenia w oparciu o ich aktualne zdrowie.",
+      "description": "On takedown, creates an explosion that slows other nearby enemies by @SlowAmount*100@%, and deals damage based on their current Health."
     },
     {
       "augmentId": "ARAM_Impassable",
@@ -9826,7 +9830,7 @@
       "name_vi": "Kích Hoạt Hỏa Lực",
       "name_tr": "Tetikli Cehennem",
       "name_pl": "Rozpętane Piekło",
-      "wikiDescription": "Your damaging basic attacks and abilities against at least one enemy champion unique from the previous damaging hit made against champions generate a stack of Style for 6 seconds, refreshing on subsequent unique or non-unique hits and stacking up to 7 times. For each stack, gain 4.25% / 4.5% / 4.75% / 5% (based on level) bonus movement speed, up to a maximum of 29.75% / 31.5% / 33.25% / 35% (based on level). Upon reaching maximum Style stacks, if an enemy champion is within range, you unleash a torrent of shots for 2.277 seconds. Over the first 2.013 seconds, you rapidly shoot at enemies within 600 units at sporadic times in 0.2-second intervals each (up to 10 times per enemy), dealing 20 – 40 (based on level) (+ 40% AD) (+ 25% AP) physical damage with each shot, reduced by 75% against minions. Enemies below 30% of their maximum health are critically struck for「 double damage 」「 40 – 80 (based on level) (+ 80% AD) (+ 50% AP) physical damage 」(5 second cooldown). This effect ends prematurely if you become affected by cast-inhibiting crowd control. Style stacks are represented by grades (→→→→→→). The stacks are consumed at the end of the shooting effect. Shot damage applies life steal. The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model. Samira cannot use Inferno Trigger during Triggered Inferno",
+      "wikiDescription": "Your damaging basic attacks and abilities against at least one enemy champion unique from the previous damaging hit made against champions generate a stack of Style for 6 seconds, refreshing on subsequent unique or non-unique hits and stacking up to 7 times. For each stack, gain 4.25% / 4.5% / 4.75% / 5% (based on level) bonus movement speed, up to a maximum of 29.75% / 31.5% / 33.25% / 35% (based on level). Upon reaching maximum Style stacks, if an enemy champion is within range, you unleash a torrent of shots for 2.277 seconds. Over the first 2.013 seconds, you rapidly shoot at enemies within 600 units at sporadic times in 0.2-second intervals each (up to 10 times per enemy), dealing 20 – 40 (based on level) (+ 40% AD) (+ 25% AP) physical damage with each shot, reduced by 75% against minions. Enemies below 30% of their maximum health are critically struck for「 double damage 」「 40 – 80 (based on level) (+ 80% AD) (+ 50% AP) physical damage 」(5 second cooldown). This effect ends prematurely if you become affected by cast-inhibiting crowd control. Style stacks are represented by grades (→→→→→→). The stacks are consumed at the end of the shooting effect. Shot damage applies life steal. The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model. Samira cannot use Inferno Trigger during Triggered Inferno.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得敢死風采。煞氣等級達到S時，自動使用「地獄火狂襲」。",
       "description_zh_CN": "获得悍勇本色。在你达到S评价等级时，自动使用炼狱扳机。",
@@ -9897,7 +9901,8 @@
       "description_ru": "Заходя в куст, вы наносите на @DamageAmplification*100@% больше урона в течение @BuffDuration@ сек. Оставайтесь в кустах, чтобы обновить эффект.",
       "description_vi": "Sau khi vào Bụi Cỏ, gây thêm @DamageAmplification*100@% sát thương trong @BuffDuration@ giây. Ở lại trong Bụi Cỏ để làm mới hiệu ứng.",
       "description_tr": "Çalıya girdikten sonra @BuffDuration@ saniye boyunca %@DamageAmplification*100@ daha fazla hasar verirsin. Etkiyi yenilemek için çalının içinde kal.",
-      "description_pl": "Po wejściu do zarośli zadajesz o @DamageAmplification*100@% więcej obrażeń przez @BuffDuration@ sek. Pozostań w zaroślach, aby odnowić ten efekt."
+      "description_pl": "Po wejściu do zarośli zadajesz o @DamageAmplification*100@% więcej obrażeń przez @BuffDuration@ sek. Pozostań w zaroślach, aby odnowić ten efekt.",
+      "description": "After entering Brush, deal @DamageAmplification*100@% more damage for @BuffDuration@ seconds. Remain in the Brush to refresh the effect."
     },
     {
       "augmentId": "ARAM_CantTouchThis",
@@ -10319,7 +10324,8 @@
       "description_ru": "Когда кто-то поблизости исцеляется, вы восстанавливаете здоровье в размере @AllyHealingRatio*100@% от этого исцеления (вдвое больше, если исцеляется враг).",
       "description_vi": "Mỗi khi có ai đó hồi máu xung quanh bạn, bạn hồi lại @AllyHealingRatio*100@% lượng máu họ được hồi. Nhận gấp đôi từ lượng máu hồi phục của Kẻ Địch.",
       "description_tr": "Etrafındaki birisi iyileştiğinde sen de o iyileşmenin %@AllyHealingRatio*100@ kadarına eşdeğer miktarda iyileşirsin. İyileşen kişi rakipse bu değer ikiye katlanır.",
-      "description_pl": "Ilekroć ktoś w pobliżu jest leczony, ty leczysz się o @AllyHealingRatio*100@% wartości tego leczenia. Podwojone z leczenia wrogów."
+      "description_pl": "Ilekroć ktoś w pobliżu jest leczony, ty leczysz się o @AllyHealingRatio*100@% wartości tego leczenia. Podwojone z leczenia wrogów.",
+      "description": "Whenever someone heals around you, you heal @AllyHealingRatio*100@% of their own healing. Doubled from Enemy healing."
     },
     {
       "augmentId": "MightyShield",
@@ -11178,7 +11184,8 @@
       "description_ru": "Вы получаете заклинание призывателя Отпор тьме. Оно создает зону, все бойцы в которой перемещаются в другое измерение.",
       "description_vi": "Nhận Phép Bổ Trợ Khi Bóng Tối Kéo Đến. Tạo ra một khu vực dịch chuyển mọi đơn vị bên trong nó đến một chiều không gian khác.",
       "description_tr": "Karanlık Çöktüğünde sihirdar büyüsünü kazanırsın. İçindeki herkesi başka bir diyara ışınlayan bir alan oluşturursun.",
-      "description_pl": "Zyskujesz czar przywoływacza Gdy Nadchodzi Mrok. Tworzy strefę, która przenosi wszystkich w jej obrębie do innego wymiaru."
+      "description_pl": "Zyskujesz czar przywoływacza Gdy Nadchodzi Mrok. Tworzy strefę, która przenosi wszystkich w jej obrębie do innego wymiaru.",
+      "description": "Gain the When the Darkness Comes Summoner Spell. Create a zone that transports everyone inside of it to another dimension."
     },
     {
       "augmentId": "PoroCharge_Active",
@@ -11225,33 +11232,7 @@
       "name_ru": "Полчище поро",
       "name_vi": "Poro Càn Quét",
       "name_tr": "Poro Sürüsü",
-      "name_pl": "Pęd Poro",
-      "wikiDescription": "Poro-Snaxes will now randomly appear around you every 25 – 15 (based on level) seconds. You can pick up a Poro-Snax by moving over it, granting you a Poro-Snax charge. Poro-Snaxes will not spawn while you are at the maximum number of Poro-Snax charges (2). Feeding a Poro with a Poro-Snax generates a stack of Poro Love. At 5 stacks, you are granted the Poro Charge summoner spell and are prompted to replace one of your summoner spells with it. You are then assigned with quests that require you to reach a certain amount of Poro Love stacks. There are nine quest tiers, and each completed tier rewards you with an additional Poro wave for Poro Charge. Poro Charge: After a 1-second delay, you unleash a stampede of Poros, summoning a phalanx of 5 massive Poros that charge forward in the target direction. Enemies hit by the charge are dealt 100 – 200 (based on level) (+ 20 per Poro Love stack) physical damage, reduced to 15% against minions, and slowed by 85% for 2 seconds. Each Poro stops upon colliding with an enemy champion. Fire additional waves of Poros based on the number of Poro Love stacks you have. Each subsequent wave is fired 0.75 seconds after the previous one. Enemy champions take 50% damage from subsequent waves that hit them.",
-      "wikiRarity": "prismatic"
-    },
-    {
-      "slug": "mystery-augment",
-      "name": "???",
-      "rarity": "prismatic",
-      "icon": "https://arammayhem.com/augments/placeholder.webp",
-      "name_zh_CN": "???",
-      "name_zh_TW": "？？？",
-      "name_ja": "???",
-      "name_ko": "???",
-      "type": "standalone",
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
-      },
-      "kit_tags": [
-        "ability",
-        "heal_shield",
-        "dot"
-      ],
-      "wikiDescription": "Your Enemy Missing pings will cause you to launch a missile at the pinged location, exploding upon arrival to deal 100 – 400 (based on level) (+ 10% of target's missing health) magic damage to enemies struck, and heal allied champions within for 50 – 200 (based on level) (+ 10% of target's missing health) . While equipped with this augment, the player can only use up to 3 Enemy Missing pings each within 6 seconds at most. This incurs a separate cooldown from the global one, sending an alert to the player that reads: You must wait before issuing more pings of that type. Otherwise, the global ping cooldown is incurred as normal. The heal is not affected by the -50% outgoing healing penalty from the ARAM global champion buff .",
-      "availability": {
-        "status": "removed"
-      }
+      "name_pl": "Pęd Poro"
     },
     {
       "augmentId": "Adamant",
@@ -11372,7 +11353,8 @@
       "description_ru": "Вы получаете Прыжок короля поро! Прыжок короля поро: вы превращаетесь в короля поро и непрерывно прыгаете, нанося физ. урон врагам поблизости и отбрасывая их.",
       "description_vi": "Nhận Vua Poro Vi Hành! Vua Poro Vi Hành: Hóa thành Vua Poro, bật nhảy liên tiếp, gây sát thương vật lý và Đẩy Lùi các kẻ địch ở gần.",
       "description_tr": "Poro Kralı Zıplayışı kazanırsın! Poro Kralı Zıplayışı: Poro Kralı'na dönüşüp sürekli zıplayarak yakınındaki rakiplere fiziksel hasar verirsin ve onları geri savurursun.",
-      "description_pl": "Zyskujesz Podskoki Króla Poro! Podskoki Króla Poro: Zamieniasz się w Króla Poro i wielokrotnie podskakujesz, zadając obrażenia fizyczne i odrzucając pobliskich wrogów."
+      "description_pl": "Zyskujesz Podskoki Króla Poro! Podskoki Króla Poro: Zamieniasz się w Króla Poro i wielokrotnie podskakujesz, zadając obrażenia fizyczne i odrzucając pobliskich wrogów.",
+      "description": "Gain Bounce of the Poro King! Bounce of the Poro King: Transform into the Poro King, bouncing repeatedly, dealing physical damage and Knocking Back nearby enemies."
     },
     {
       "augmentId": "ARAM_BuffBuddies",
@@ -11432,7 +11414,8 @@
       "description_ru": "Вы получаете Знак пепла и Знак озарения. Благодаря им вы получаете бонус к ускорению умений и восстановлению ресурсов. Ваши атаки поджигают и замедляют вражеских чемпионов.",
       "description_vi": "Bạn nhận được Bùa Tro Tàn và Bùa Thấu Thị. Tăng Điểm Hồi Kỹ Năng và khả năng hồi phục tài nguyên cho bản thân, đồng thời khiến các Đòn Đánh của bạn Thiêu Đốt và Làm Chậm tướng địch.",
       "description_tr": "Közden Sorguç ve Sezgi Sorgucu kazanırsın. Yetenek hızı ve kaynak yenilenmesi kazanırsın. Saldırıların rakip şampiyonları yakar ve yavaşlatır.",
-      "description_pl": "Otrzymujesz Herb Żaru i Herb Zrozumienia. Przyznajesz sobie przyspieszenie umiejętności i regenerację zasobów oraz sprawiasz, że twoje ataki podpalają i spowalniają wrogich bohaterów."
+      "description_pl": "Otrzymujesz Herb Żaru i Herb Zrozumienia. Przyznajesz sobie przyspieszenie umiejętności i regenerację zasobów oraz sprawiasz, że twoje ataki podpalają i spowalniają wrogich bohaterów.",
+      "description": "You gain Crest of Cinders and Crest of Insight. Granting yourself Ability Haste and resource regeneration and causing your Attacks to Burn and Slow enemy champions."
     },
     {
       "augmentId": "ARAM_Cerberus",
@@ -11491,7 +11474,8 @@
       "description_ru": "Вы получаете ключевые руны Град клинков и Решительное наступление.",
       "description_vi": "Nhận Ngọc Siêu Cấp Mưa Kiếm và Sẵn Sàng Tấn Công.",
       "description_tr": "Keskin Sağanak ve Saldırıya Devam anahtar rünlerini kazanırsın.",
-      "description_pl": "Zyskujesz runy kluczowe: Nawałnica Mieczy i Do Ataku."
+      "description_pl": "Zyskujesz runy kluczowe: Nawałnica Mieczy i Do Ataku.",
+      "description": "Gain the Hail of Blades and Press the Attack Keystone Runes."
     },
     {
       "augmentId": "ARAM_Recall",
@@ -11547,7 +11531,8 @@
       "description_ru": "Используйте Возвращение, чтобы вернуться на базу, купить предметы и получить аугментации.",
       "description_vi": "Nhấn Biến Về để trở về căn cứ, mua trang bị và nhận nâng cấp.",
       "description_tr": "Işınlanarak üsse dönebilir, eşya alabilir ve eklentini seçebilirsin.",
-      "description_pl": "Wciśnij Powrót, aby wrócić do bazy, kupić przedmioty i zdobyć ulepszenia."
+      "description_pl": "Wciśnij Powrót, aby wrócić do bazy, kupić przedmioty i zdobyć ulepszenia.",
+      "description": "Press Recall to return to base, buy items, and acquire augments."
     },
     {
       "augmentId": "ARAM_ClownCollege",
@@ -11669,7 +11654,8 @@
       "description_ru": "Ваши щиты взрываются после завершения их действия.",
       "description_vi": "Lá chắn của bạn sẽ phát nổ khi hết hiệu lực.",
       "description_tr": "Kalkanların süreleri dolduğunda patlar.",
-      "description_pl": "Twoje tarcze wybuchają, gdy kończy się ich czas działania."
+      "description_pl": "Twoje tarcze wybuchają, gdy kończy się ich czas działania.",
+      "description": "Your shields will detonate on expiration."
     },
     {
       "augmentId": "CritNCast",
@@ -11728,7 +11714,8 @@
       "description_ru": "Вы получаете ускорение умений в размере @CritToHasteConversion*100@% от вашего шанса крит. удара.",
       "description_vi": "Nhận Điểm Hồi Kỹ Năng bằng @CritToHasteConversion*100@% Tỉ Lệ Chí Mạng của bạn.",
       "description_tr": "Yetenek hızın kritik vuruş ihtimalinin %@CritToHasteConversion*100@ kadarına eşdeğer miktarda artar.",
-      "description_pl": "Zyskujesz przyspieszenie umiejętności równe @CritToHasteConversion*100@% twojej szansy na trafienie krytyczne."
+      "description_pl": "Zyskujesz przyspieszenie umiejętności równe @CritToHasteConversion*100@% twojej szansy na trafienie krytyczne.",
+      "description": "Gain Ability Haste equal to @CritToHasteConversion*100@% of your Critical Strike Chance."
     },
     {
       "augmentId": "ARAM_CriticalHealing",
@@ -11849,7 +11836,8 @@
       "description_ru": "При крит. ударах вы выпускаете снаряды, наносящие маг. урон. Вы получаете @CrtiChance*100@% шанса крит. удара.",
       "description_vi": "Khi bạn Chí Mạng, bắn ra hỏa tiễn gây sát thương phép. Nhận @CrtiChance*100@% Tỉ Lệ Chí Mạng.",
       "description_tr": "Kritik vuruş yaptığında atışlar göndererek büyü hasarı verirsin. %@CrtiChance*100@ Kritik Vuruş İhtimali kazanırsın.",
-      "description_pl": "Gdy trafiasz krytycznie, wystrzeliwujesz pociski, które zadają obrażenia magiczne. Zyskujesz @CrtiChance*100@% szansy na trafienie krytyczne."
+      "description_pl": "Gdy trafiasz krytycznie, wystrzeliwujesz pociski, które zadają obrażenia magiczne. Zyskujesz @CrtiChance*100@% szansy na trafienie krytyczne.",
+      "description": "When you Critically Strike, fire missiles dealing magic damage. Gain @CrtiChance*100@% Crit chance."
     },
     {
       "augmentId": "CriticalRhythm",
@@ -11970,7 +11958,8 @@
       "description_ru": "Вы получаете ключевые руны Искусное лавирование и Хватка нежити.",
       "description_vi": "Nhận Ngọc Siêu Cấp Bước Chân Thần Tốc và Quyền Năng Bất Diệt.",
       "description_tr": "Ayağı Çabuk ve Hortlağın Pençesi anahtar rünlerini kazanırsın.",
-      "description_pl": "Zyskujesz runy kluczowe: Zwinne Nogi i Uścisk Nieumarłego."
+      "description_pl": "Zyskujesz runy kluczowe: Zwinne Nogi i Uścisk Nieumarłego.",
+      "description": "Gain the Fleet Footwork and Grasp of the Undying Keystone Runes."
     },
     {
       "augmentId": "ARAM_LittleDevil",
@@ -12154,7 +12143,8 @@
       "description_ru": "Вы получаете заклинание призывателя Падучая капибара. После задержки в указанную точку падает капибара, которая наносит чистый урон в размере @DamagetoChampions*100@% от максимального запаса здоровья.",
       "description_vi": "Nhận Phép Bổ Trợ Capybara Oanh Tạc. Sau một khoảng trễ, gọi một capybara đáp xuống, gây sát thương chuẩn bằng @DamagetoChampions*100@% Máu tối đa.",
       "description_tr": "Düşen Kapibara sihirdar büyüsünü kazanırsın. Bir gecikmenin ardından havadan bir kapibara çağırarak isabet alan rakiplere azami canlarının %@DamagetoChampions*100@ kadarına eşdeğer miktarda gerçek hasar verirsin.",
-      "description_pl": "Zyskujesz czar przywoływacza Przyzwaniobara. Po chwili przywołujesz Kapibarę, która zadaje obrażenia nieuchronne równe @DamagetoChampions*100@% maksymalnego zdrowia."
+      "description_pl": "Zyskujesz czar przywoływacza Przyzwaniobara. Po chwili przywołujesz Kapibarę, która zadaje obrażenia nieuchronne równe @DamagetoChampions*100@% maksymalnego zdrowia.",
+      "description": "Gain Droppybara as a Summoner Spell. After a delay, call down a capybara that deals @DamagetoChampions*100@% max Health true damage."
     },
     {
       "augmentId": "ARAM_Executioner",
@@ -12212,7 +12202,8 @@
       "description_ru": "Вы наносите на @BonusDamage*100@% больше урона врагам, чей уровень здоровья ниже @HealthThreshold*100@%. Участия в убийствах сбрасывают перезарядку базовых умений.",
       "description_vi": "Gây thêm @BonusDamage*100@% sát thương lên kẻ địch còn ít hơn @HealthThreshold*100@% Máu. Đặt lại hồi chiêu các Kỹ Năng cơ bản khi tham gia hạ gục.",
       "description_tr": "Canı %@HealthThreshold*100@ değerinin altındaki rakiplere %@BonusDamage*100@ daha fazla hasar verirsin. Alt etme halinde temel yeteneklerinin bekleme süresi sıfırlanır.",
-      "description_pl": "Zadajesz o @BonusDamage*100@% więcej obrażeń wrogom, którzy mają mniej niż @HealthThreshold*100@% zdrowia. Resetujesz czas odnowienia swoich umiejętności podstawowych przy udziale w zabójstwie."
+      "description_pl": "Zadajesz o @BonusDamage*100@% więcej obrażeń wrogom, którzy mają mniej niż @HealthThreshold*100@% zdrowia. Resetujesz czas odnowienia swoich umiejętności podstawowych przy udziale w zabójstwie.",
+      "description": "Deal @BonusDamage*100@% more damage to enemies below @HealthThreshold*100@% Health. Reset your basic Abilities on takedown."
     },
     {
       "augmentId": "ARAM_FeeltheBurn",
@@ -12272,7 +12263,8 @@
       "description_ru": "Вы получаете заклинание призывателя Жжение. Жжение активирует заклинания призывателя Воспламенение и Изнурение, которые поражают всех вражеских чемпионов поблизости.",
       "description_vi": "Nhận Phép Bổ Trợ Đốt Tí Lửa. Đốt Tí Lửa sẽ Thiêu Đốt và làm Kiệt Sức mọi kẻ địch xung quanh.",
       "description_tr": "Sıcağı Hisset sihirdar büyüsünü kazanırsın. Sıcağı Hisset, yakınındaki tüm rakip şampiyonların üstünde Tutuştur ve Bitkinlik sihirdar büyülerini kullanır.",
-      "description_pl": "Zyskujesz czar przywoływacza Poczuj Pieczenie. Poczuj Pieczenie używa Podpalenia i Wyczerpania na wszystkich pobliskich wrogich bohaterach."
+      "description_pl": "Zyskujesz czar przywoływacza Poczuj Pieczenie. Poczuj Pieczenie używa Podpalenia i Wyczerpania na wszystkich pobliskich wrogich bohaterach.",
+      "description": "Gain the Feel the Burn Summoner Spell. Feel the Burn casts Ignite and Exhaust on all nearby enemy champions."
     },
     {
       "augmentId": "TrainOfTheDead",
@@ -12330,7 +12322,8 @@
       "description_ru": "После вашей гибели в сторону вашего убийцы едет поезд, который наносит @Damage@ ед. физического урона всем пораженным врагам. Поезд не останавливается.",
       "description_vi": "Khi bạn bị hạ gục, một con tàu sẽ lao về phía kẻ hạ gục bạn, gây @Damage@ sát thương vật lý lên kẻ địch bị tông trúng. Tàu chạy không phanh.",
       "description_tr": "Katledildiğinde seni katleden rakibe doğru bir tren gönderirsin. Tren çarptığı rakiplere @Damage@ Fiziksel Hasar verir. Bu tren durmaz.",
-      "description_pl": "Gdy zginiesz, w kierunku twojego zabójcy wyjeżdża pociąg, który zadaje @Damage@ pkt. obrażeń fizycznych trafionym wrogom. Pociąg się nie zatrzymuje."
+      "description_pl": "Gdy zginiesz, w kierunku twojego zabójcy wyjeżdża pociąg, który zadaje @Damage@ pkt. obrażeń fizycznych trafionym wrogom. Pociąg się nie zatrzymuje.",
+      "description": "When you die, launch a train towards your killer, dealing @Damage@ physical damage to enemies it hits. The train does not stop."
     },
     {
       "augmentId": "ARAM_FrostWraith",
@@ -12389,7 +12382,8 @@
       "description_ru": "Автоматически: раз в @Cooldown@ сек. вы обездвиживаете врагов поблизости на @RootDuration@ сек.",
       "description_vi": "Thi Triển Tự Động Trói Chân kẻ địch xung quanh trong @RootDuration@ giây mỗi @Cooldown@ giây.",
       "description_tr": "Yakınındaki rakipleri her @Cooldown@ saniyede bir otomatik olarak @RootDuration@ saniyeliğine sabitlersin.",
-      "description_pl": "Automatyczne użycie unieruchamia pobliskich wrogów na @RootDuration@ sek. co @Cooldown@ sek."
+      "description_pl": "Automatyczne użycie unieruchamia pobliskich wrogów na @RootDuration@ sek. co @Cooldown@ sek.",
+      "description": "Autocast Root nearby enemies for @RootDuration@ seconds every @Cooldown@ seconds."
     },
     {
       "augmentId": "Gash",
@@ -12449,7 +12443,8 @@
       "description_ru": "Вы получаете @AS*100@% скорости атаки. Вы наносите чистый урон при попадании, который зависит от вашей брони.",
       "description_vi": "Nhận thêm @AS*100@% Tốc Độ Đánh. Gây Sát Thương Chuẩn Trên Đòn Đánh, tỉ lệ với Giáp của bạn.",
       "description_tr": "%@AS*100@ Saldırı Hızı kazanırsın. İsabet halinde zırhına bağlı olarak gerçek hasar verir.",
-      "description_pl": "Zyskujesz @AS*100@% prędkości ataku. Zadaje obrażenia nieuchronne przy trafieniu. Obrażenia skalują się z wartością twojego pancerza."
+      "description_pl": "Zyskujesz @AS*100@% prędkości ataku. Zadaje obrażenia nieuchronne przy trafieniu. Obrażenia skalują się z wartością twojego pancerza.",
+      "description": "Gain @AS*100@% Attack Speed. Deal True Damage On-Hit, scaling with your Armor."
     },
     {
       "augmentId": "GrandmasChiliOil",
@@ -12508,7 +12503,8 @@
       "description_ru": "При попадании автоатаками и умениями по врагам вы поджигаете их, и рядом появляется область масла чили. Масло чили восстанавливает вам здоровье и поджигает врагов. Сила эффектов масла чили зависит от числа источников горения.",
       "description_vi": "Kỹ năng và đòn đánh thường trúng kẻ địch sẽ gây hiệu ứng Thiêu Đốt, tạo ra một vũng Dầu Ớt ở gần. Dầu Ớt sẽ giúp hồi Máu và gây Thiêu Đốt lên kẻ địch. Hiệu ứng Dầu Ớt sẽ mạnh hơn với mỗi nguồn Thiêu Đốt bạn gây ra.",
       "description_tr": "Rakiplere isabet eden normal saldırılar ve yetenekler yakında biberli yağ birikintileri bırakan bir yakma etkisi uygular. Biberli yağ can yeniler ve rakipleri yakar. Biberli yağ etkisi uyguladığın yakma etkisi başına güçlenir.",
-      "description_pl": "Trafienia wrogów atakami podstawowymi lub umiejętnościami nakładają na nich podpalenie, które tworzy w pobliżu kałużę Pikantnego Oleju. Pikantny Olej przywraca zdrowie i podpala wrogów. Efekty Pikantnego Oleju zwiększają się wraz z każdym kolejnym źródłem podpalenia, które nakładasz."
+      "description_pl": "Trafienia wrogów atakami podstawowymi lub umiejętnościami nakładają na nich podpalenie, które tworzy w pobliżu kałużę Pikantnego Oleju. Pikantny Olej przywraca zdrowie i podpala wrogów. Efekty Pikantnego Oleju zwiększają się wraz z każdym kolejnym źródłem podpalenia, które nakładasz.",
+      "description": "Basic attacks and ability hits against enemies inflicts them with a Burn that drops a pool of Chili Oil nearby. Chili Oil restores Health and Burns enemies. Chili Oil effects become stronger for each Burn you apply."
     },
     {
       "augmentId": "ARAM_GuiltyPleasure",
@@ -12627,7 +12623,8 @@
       "description_ru": "Головные уборы и шляпы дополнительно дают вам силу умений и сопротивление магии.",
       "description_vi": "Các trang bị đội đầu và mũ sẽ cho thêm Sức Mạnh Phép Thuật và Kháng Phép.",
       "description_tr": "Başlık eşyaları ve şapkalar fazladan yetenek gücü ve büyü direnci kazandırır.",
-      "description_pl": "Nakrycie głowy i kapelusze zapewniają dodatkową moc umiejętności i odporność na magię."
+      "description_pl": "Nakrycie głowy i kapelusze zapewniają dodatkową moc umiejętności i odporność na magię.",
+      "description": "Headwear items and hats give an extra Ability Power and Magic Resist."
     },
     {
       "augmentId": "ARAM_WatchOutGrapefruit",
@@ -12685,7 +12682,8 @@
       "description_ru": "Над мостом летают кексики. Они дают золото чемпионам, которые ловят их, а также восстанавливают здоровье первому чемпиону, в которого попадают, и союзникам этого чемпиона поблизости. Вы получаете золото в зависимости от количества восстановленного здоровья.",
       "description_vi": "Bánh Cupcake sẽ định kỳ bay qua cầu. Bánh Cupcake sẽ trao Vàng cho người bắt được chúng và hồi lại Máu cho tướng đầu tiên bắt được và đồng minh ở gần họ. Nhận Vàng dựa trên lượng hồi máu.",
       "description_tr": "Köprüde belli aralıklarla kapkekler uçar. Kapkekler onları yakalayan şampiyonlara altın kazandırır. Ayrıca isabet ettikleri ilk şampiyonu ve onun yakınındaki takım arkadaşlarını iyileştirir. İyileştirme miktarına bağlı olarak altın kazanırsın.",
-      "description_pl": "Sporadycznie przez most przelatywać będą Babeczki. Babeczki przyznają złoto temu, kto je złapie, i przywracają zdrowie pierwszemu trafionemu bohaterowi i jego pobliskim sojusznikom. Zyskujesz złoto w oparciu o uleczone zdrowie."
+      "description_pl": "Sporadycznie przez most przelatywać będą Babeczki. Babeczki przyznają złoto temu, kto je złapie, i przywracają zdrowie pierwszemu trafionemu bohaterowi i jego pobliskim sojusznikom. Zyskujesz złoto w oparciu o uleczone zdrowie.",
+      "description": "Cupcakes will intermittently fly across the bridge. Cupcakes grant Gold to whoever catches them and restore Health to the first champion hit plus their nearby allies. Gain Gold based on the amount healed."
     },
     {
       "augmentId": "ARAM_HolyFire",
@@ -12744,7 +12742,8 @@
       "description_ru": "Применяя эффекты лечения или щиты, вы поджигаете ближайшего врага, нанося ему магический урон в размере доли от максимального запаса здоровья в течение нескольких секунд. Эффект суммируется бесконечно.",
       "description_vi": "Hồi Máu hoặc Tạo Lá Chắn sẽ gây cộng dồn Thiêu Đốt vô hạn lên một kẻ địch ở gần, gây sát thương phép theo phần trăm máu tối đa trong vài giây.",
       "description_tr": "İyileştirme veya kalkan sağlamak yakındaki bir rakibe sınırsız kez birikebilen bir yakma etkisi uygular. Bu etki birkaç saniye boyunca azami canın belli bir yüzdesine eşdeğer miktarda büyü hasarı verir.",
-      "description_pl": "Leczenie lub osłonięcie tarczą nakłada kumulujące się w nieskończoność podpalenie na pobliskiego wroga, zadając obrażenia magiczne od procenta maksymalnego zdrowia w ciągu kilku sekund."
+      "description_pl": "Leczenie lub osłonięcie tarczą nakłada kumulujące się w nieskończoność podpalenie na pobliskiego wroga, zadając obrażenia magiczne od procenta maksymalnego zdrowia w ciągu kilku sekund.",
+      "description": "Healing or Shielding applies an infinitely stacking Burn to a nearby enemy, dealing percent max Health magic damage over a few seconds."
     },
     {
       "augmentId": "BabyKitty",
@@ -12803,7 +12802,8 @@
       "description_ru": "Союзник, рядом с которым вы стоите, становится вашей мамой. Вы получаете скорость передвижения при перемещении к союзнику-маме. Находясь рядом с ним, вы получаете скорость передвижения, а также эффективность лечения и щитов.",
       "description_vi": "Đứng cạnh một đồng minh sẽ đánh dấu họ làm mẹ mèo. Nhận Tốc Độ Di Chuyển khi di chuyển hướng về phía mẹ mèo. Nhận Tốc Độ Di Chuyển và Sức Mạnh Hồi Máu & Lá Chắn khi ở gần mẹ mèo.",
       "description_tr": "Yanında durduğun takım arkadaşını annişin olarak belirlersin. Annişine doğru hareket ederken hareket hızı kazanırsın. Annişinin yakınındayken hareket hızı ile iyileştirme ve kalkan gücü kazanırsın.",
-      "description_pl": "Stanie obok sojusznika oznacza go jako twoją mamę. Zyskujesz prędkość ruchu podczas ruchu w kierunku mamy. Zyskujesz prędkość ruchu i siłę leczenia oraz tarcz, gdy jesteś blisko mamy."
+      "description_pl": "Stanie obok sojusznika oznacza go jako twoją mamę. Zyskujesz prędkość ruchu podczas ruchu w kierunku mamy. Zyskujesz prędkość ruchu i siłę leczenia oraz tarcz, gdy jesteś blisko mamy.",
+      "description": "Standing next to an ally marks them as your mama. Gain Movement Speed when moving towards Mama. Gain Movement Speed and heal and Shield Power when close to your mama."
     },
     {
       "augmentId": "ARAM_ItsCritical",
@@ -12982,7 +12982,8 @@
       "description_ru": "Вы получаете ключевые руны Призыв Пушинки и Магическая комета.",
       "description_vi": "Nhận Ngọc Siêu Cấp Triệu Hồi Aery và Thiên Thạch Bí Ẩn.",
       "description_tr": "Aery'yi Çağır ve Sihirli Yıldız anahtar rünlerini kazanırsın.",
-      "description_pl": "Zyskujesz runy kluczowe: Przywołanie Aery i Ezoteryczna Kometa."
+      "description_pl": "Zyskujesz runy kluczowe: Przywołanie Aery i Ezoteryczna Kometa.",
+      "description": "Gain the Summon Aery and Arcane Comet Keystone Runes."
     },
     {
       "augmentId": "LaserHeal",
@@ -13041,7 +13042,8 @@
       "description_ru": "В течение 2,5 сек. вы выпускаете лазерный луч, который восстанавливает здоровье союзникам, наносит магический урон врагам и замедляет последних.",
       "description_vi": "Phóng ra một tia laser trong 2,5 giây để hồi máu cho đồng minh, Làm Chậm và gây sát thương phép lên kẻ địch.",
       "description_tr": "2,5 saniye boyunca takım arkadaşlarını iyileştiren ve rakiplere büyü hasarı verip onları yavaşlatan bir lazer ateşlersin.",
-      "description_pl": "Używasz przez 2,5 sek. lasera leczącego, który leczy sojuszników, a wrogów spowalnia i zadaje im obrażenia magiczne."
+      "description_pl": "Używasz przez 2,5 sek. lasera leczącego, który leczy sojuszników, a wrogów spowalnia i zadaje im obrażenia magiczne.",
+      "description": "Cast a laser for 2.5 seconds that heals allies, and Slows and deals magic damage to enemies."
     },
     {
       "augmentId": "ARAM_LightningStrikes",
@@ -13100,7 +13102,8 @@
       "description_ru": "Вы получаете @TotalASValue*100@% общей скорости атаки. Когда количество автоатак в секунду достигает @Breakpoint1@, вы дополнительно наносите магический урон {{ Item_Keyword_OnHit }}.",
       "description_vi": "Nhận @TotalASValue*100@% tổng Tốc Độ Đánh. Tại @Breakpoint1@ Đòn Đánh mỗi giây, gây thêm sát thương phép {{ Item_Keyword_OnHit }}.",
       "description_tr": "%@TotalASValue*100@ Toplam Saldırı Hızı kazanırsın. Saniye başına @Breakpoint1@ saldırıya ulaştığında {{ Item_Keyword_OnHit }} fazladan büyü hasarı verirsin.",
-      "description_pl": "Zyskujesz @TotalASValue*100@% całkowitej prędkości ataku. Przy @Breakpoint1@ atakach na sekundę zadajesz dodatkowe obrażenia magiczne {{ Item_Keyword_OnHit }}."
+      "description_pl": "Zyskujesz @TotalASValue*100@% całkowitej prędkości ataku. Przy @Breakpoint1@ atakach na sekundę zadajesz dodatkowe obrażenia magiczne {{ Item_Keyword_OnHit }}.",
+      "description": "Gain @TotalASValue*100@% total Attack Speed. At @Breakpoint1@ Attacks per second, deal additional magic damage {{ Item_Keyword_OnHit }}."
     },
     {
       "slug": "one-trick-pony",
@@ -13179,7 +13182,8 @@
       "description_ru": "Вы получаете заклинание призывателя Орбитальный лазер. После задержки указанную точку поражает луч орбитального лазера, который наносит чистый урон в размере @DamagetoChampions*100@% от максимального запаса здоровья плюс @TotalDamageOverTimeTooltip@ ед. магического урона в течение @GroundDuration@ сек.",
       "description_vi": "Nhận Phép Bổ Trợ Laser Không Kích. Sau một khoảng trễ, gọi xuống một laser không kích, gây sát thương chuẩn bằng @DamagetoChampions*100@% Máu tối đa + @TotalDamageOverTimeTooltip@ sát thương phép trong @GroundDuration@ giây.",
       "description_tr": "Yörünge Lazeri büyüsünü kazanırsın. Bir gecikmenin ardından yörünge lazeri çağırarak isabet alan rakiplere azami canlarının %@DamagetoChampions*100@ kadarına eşdeğer miktarda gerçek hasar ve @GroundDuration@ saniye boyunca @TotalDamageOverTimeTooltip@ Büyü Hasarı verirsin.",
-      "description_pl": "Otrzymujesz czar przywoływacza Orbitalny Laser. Po chwili przywołujesz Orbitalny Laser, który zadaje obrażenia nieuchronne równe @DamagetoChampions*100@% maksymalnego zdrowia plus @TotalDamageOverTimeTooltip@ pkt. obrażeń magicznych w ciągu @GroundDuration@ sek."
+      "description_pl": "Otrzymujesz czar przywoływacza Orbitalny Laser. Po chwili przywołujesz Orbitalny Laser, który zadaje obrażenia nieuchronne równe @DamagetoChampions*100@% maksymalnego zdrowia plus @TotalDamageOverTimeTooltip@ pkt. obrażeń magicznych w ciągu @GroundDuration@ sek.",
+      "description": "Gain Orbital Laser Summoner Spell. After a delay, call down an orbital laser that deals @DamagetoChampions*100@% max Health true damage plus @TotalDamageOverTimeTooltip@ magic damage over @GroundDuration@ seconds."
     },
     {
       "augmentId": "PatOnTheBack",
@@ -13361,7 +13365,8 @@
       "description_ru": "Со временем вы накапливаете поро. Нанося урон врагу, вы выпускаете в него поро. Каждый наносит цели чистый урон в размере доли макс. запаса здоровья. Если вы накопили 5 поро, когда выпускаете их, они 1 раз отбрасывают цель.",
       "description_vi": "Bạn sẽ thu thập Poro theo thời gian. Gây sát thương lên một kẻ địch sẽ ném toàn bộ Poro về phía chúng, mỗi Poro gây sát thương chuẩn theo Máu tối đa. Nếu bạn có 5 Poro, chúng sẽ Đẩy Lùi một lần.",
       "description_tr": "Zamanla poro kazanırsın. Bir rakibe hasar vermek poroların tamamını ona fırlatır. Her poro azami cana bağlı olarak gerçek hasar verir. 5 poron varsa rakibi bir defa geri savururlar.",
-      "description_pl": "Z czasem gromadzisz Poro. Zadawanie obrażeń wrogom rzuca w nich wszystkie Poro, z których każde zadaje obrażenia nieuchronne zależne od maksymalnego zdrowia. Jeśli masz 5 Poro, odrzucą wroga jeden raz."
+      "description_pl": "Z czasem gromadzisz Poro. Zadawanie obrażeń wrogom rzuca w nich wszystkie Poro, z których każde zadaje obrażenia nieuchronne zależne od maksymalnego zdrowia. Jeśli masz 5 Poro, odrzucą wroga jeden raz.",
+      "description": "You gather Poros over time. Damaging an enemy fires all Poros at them, each dealing max Health true damage. If you have 5 Poros, they will Knock Back once."
     },
     {
       "augmentId": "SpecializedEmpowerment",
@@ -13561,7 +13566,8 @@
       "description_ru": "Рядом с вами случайным образом появляются красные конверты. Подбирайте их, чтобы получить золото и небольшой бонус к случайному показателю.",
       "description_vi": "Bao Lì Xì sẽ ngẫu nhiên xuất hiện xung quanh bạn. Khi nhặt, bạn sẽ nhận được Vàng và một lượng nhỏ Chỉ Số ngẫu nhiên.",
       "description_tr": "Etrafında rasgele kırmızı zarflar ortaya çıkar. Zarfları aldığında altın ve biraz rasgele nitelik kazanırsın.",
-      "description_pl": "Wokół ciebie losowo pojawiają się czerwone koperty. Zebranie ich przyznaje ci złoto i niewielką wartość losowej statystyki."
+      "description_pl": "Wokół ciebie losowo pojawiają się czerwone koperty. Zebranie ich przyznaje ci złoto i niewielką wartość losowej statystyki.",
+      "description": "Red envelopes appear around you randomly. Picking them up gives you Gold and a small amount of a random Stats."
     },
     {
       "augmentId": "ARAM_RabbleRousing",
@@ -13681,7 +13687,8 @@
       "description_ru": "Когда у вас остается менее @HealthThreshold*100@% здоровья, вы отбрасываете врагов поблизости и замедляете их на @SlowAmount*100@%.",
       "description_vi": "Khi còn dưới @HealthThreshold*100@% Máu, Đẩy Lùi những kẻ địch gần bên và Làm Chậm chúng đi @SlowAmount*100@%.",
       "description_tr": "Canın %@HealthThreshold*100@ değerinin altına düştüğünde yakınındaki rakipleri geri savurursun ve %@SlowAmount*100@ yavaşlatırsın.",
-      "description_pl": "Gdy zdrowie spadnie poniżej @HealthThreshold*100@%, odrzuca pobliskich wrogów i spowalnia ich o @SlowAmount*100@%."
+      "description_pl": "Gdy zdrowie spadnie poniżej @HealthThreshold*100@%, odrzuca pobliskich wrogów i spowalnia ich o @SlowAmount*100@%.",
+      "description": "On dropping below @HealthThreshold*100@% Health, Knock Back nearby enemies and Slow them for @SlowAmount*100@%."
     },
     {
       "augmentId": "ARAM_RestlessRestoration",
@@ -13740,7 +13747,8 @@
       "description_ru": "Вы постоянно лечитесь во время перемещения.",
       "description_vi": "Liên tục hồi máu khi di chuyển.",
       "description_tr": "Hareket ettikçe can yenilersin.",
-      "description_pl": "Stale leczysz się, kiedy się poruszasz."
+      "description_pl": "Stale leczysz się, kiedy się poruszasz.",
+      "description": "You constantly heal while moving."
     },
     {
       "augmentId": "ARAM_SelfDestruct",
@@ -13799,7 +13807,8 @@
       "description_ru": "Каждые @BaseCooldown@ сек. к вам прикрепляется бомба. Спустя @BombDelay@ сек. она взрывается, нанося чистый урон и подбрасывая врагов.",
       "description_vi": "Mỗi @BaseCooldown@ giây, gắn một quả bom lên bạn. Sau @BombDelay@ giây, bom sẽ phát nổ, gây sát thương chuẩn và Hất Tung kẻ địch.",
       "description_tr": "Her @BaseCooldown@ saniyede bir bomba elde edersin. @BombDelay@ saniyenin ardından bomba patlayarak gerçek hasar verir ve rakipleri havaya savurur.",
-      "description_pl": "Co @BaseCooldown@ sek. przyczepiasz do siebie bombę. Po @BombDelay@ sek. bomba wybucha, zadając obrażenia nieuchronne i podrzucając wrogów."
+      "description_pl": "Co @BaseCooldown@ sek. przyczepiasz do siebie bombę. Po @BombDelay@ sek. bomba wybucha, zadając obrażenia nieuchronne i podrzucając wrogów.",
+      "description": "Every @BaseCooldown@ seconds, attach a bomb to you. After @BombDelay@ seconds, it explodes for true damage and Knocks Up enemies."
     },
     {
       "augmentId": "ARAM_SlowAndSteady",
@@ -13857,7 +13866,8 @@
       "description_ru": "Ваша скорость атаки фиксируется на значении @StaticRatio@. Все бонусы к скорости атаки превращаются в силу атаки (@BaseAD@ плюс @ADPerAS@ силы атаки за 1% скорости атаки).",
       "description_vi": "Tốc Độ Đánh của bạn cố định là @StaticRatio@. Toàn bộ Tốc Độ Đánh cộng thêm được chuyển hóa thành Sức Mạnh Công Kích. (@BaseAD@ + @ADPerAS@ SMCK mỗi 1% Tốc Đánh).",
       "description_tr": "Saldırı hızın sabitlenerek @StaticRatio@ olur. Tüm ilave saldırı hızı, saldırı gücüne dönüştürülür (@BaseAD@ artı %1 SH başına @ADPerAS@ SG).",
-      "description_pl": "Twoja prędkość ataku wynosi teraz @StaticRatio@ jedn. Całość dodatkowej prędkości ataku zostaje zamieniona na obrażenia od ataku. (@BaseAD@ pkt. plus @ADPerAS@ pkt. obrażeń od ataku za każdy 1% prędkości ataku)."
+      "description_pl": "Twoja prędkość ataku wynosi teraz @StaticRatio@ jedn. Całość dodatkowej prędkości ataku zostaje zamieniona na obrażenia od ataku. (@BaseAD@ pkt. plus @ADPerAS@ pkt. obrażeń od ataku za każdy 1% prędkości ataku).",
+      "description": "Your Attack Speed becomes @StaticRatio@. All Bonus Attack Speed is converted to Attack Damage. (@BaseAD@ Plus @ADPerAS@ AD per 1% AS)."
     },
     {
       "augmentId": "ARAM_SlowCooker",
@@ -13916,7 +13926,8 @@
       "description_ru": "Каждую секунду вы поджигаете вражеских чемпионов поблизости, нанося урон, который зависит от вашего максимального запаса здоровья. Эффект суммируется бесконечно.",
       "description_vi": "Mỗi giây, gây hiệu ứng Thiêu Đốt cộng dồn vô hạn lên các tướng địch ở gần, gia tăng theo Máu tối đa của bạn.",
       "description_tr": "Her saniye yakınındaki rakiplere sınırsız kez birikebilen ve azami canına bağlı olarak hasar veren bir yakma etkisi uygularsın.",
-      "description_pl": "Co sekundę nakładasz na pobliskich wrogich bohaterów kumulujące się w nieskończoność podpalenie, które skaluje się z twoim maksymalnym zdrowiem."
+      "description_pl": "Co sekundę nakładasz na pobliskich wrogich bohaterów kumulujące się w nieskończoność podpalenie, które skaluje się z twoim maksymalnym zdrowiem.",
+      "description": "Every second, apply an infinitely stacking Burn to nearby enemy champions, scaling with your max Health."
     },
     {
       "augmentId": "SnowballRoulette",
@@ -14156,7 +14167,8 @@
       "description_ru": "Когда ваше умение наносит урон вражескому чемпиону, вы получаете @SpeedPerHit@ скорости передвижения. Бонус уменьшается в течение @SpeedDuration@ сек.",
       "description_vi": "Nhận @SpeedPerHit@ Tốc Độ Di Chuyển giảm dần trong @SpeedDuration@ giây khi gây sát thương lên tướng địch bằng Kỹ Năng.",
       "description_tr": "Rakip şampiyonlara yeteneklerle hasar vermek @SpeedDuration@ saniye içinde azalarak kaybolacak şekilde @SpeedPerHit@ Hareket Hızı kazandırır.",
-      "description_pl": "Zyskujesz @SpeedPerHit@ jedn. prędkości ruchu, gdy zadasz obrażenia wrogim bohaterom za pomocą umiejętności. Efekt zanika w ciągu @SpeedDuration@ sek."
+      "description_pl": "Zyskujesz @SpeedPerHit@ jedn. prędkości ruchu, gdy zadasz obrażenia wrogim bohaterom za pomocą umiejętności. Efekt zanika w ciągu @SpeedDuration@ sek.",
+      "description": "Gain @SpeedPerHit@ Movement Speed when damaging an enemy champion with an Ability, decaying over @SpeedDuration@ seconds."
     },
     {
       "augmentId": "SquishySlappyGrab",
@@ -14337,7 +14349,8 @@
       "description_ru": "Вы получаете @AD@ силы атаки, @AbilityHaste@ ускорения умений и @Lethality@ смертоносности.",
       "description_vi": "Nhận @AD@ Sức Mạnh Công Kích, @AbilityHaste@ Điểm Hồi Kỹ Năng và @Lethality@ Sát Lực.",
       "description_tr": "@AD@ Saldırı Gücü, @AbilityHaste@ Yetenek Hızı ve @Lethality@ Zırh Deşme kazanırsın.",
-      "description_pl": "Zyskujesz @AD@ pkt. obrażeń od ataku, @AbilityHaste@ jedn. przyspieszenia umiejętności i @Lethality@ pkt. destrukcji."
+      "description_pl": "Zyskujesz @AD@ pkt. obrażeń od ataku, @AbilityHaste@ jedn. przyspieszenia umiejętności i @Lethality@ pkt. destrukcji.",
+      "description": "Gain @AD@ Attack Damage, @AbilityHaste@ Ability Haste, and @Lethality@ Lethality."
     },
     {
       "augmentId": "ARAM_Tormentor",
@@ -14397,7 +14410,8 @@
       "description_ru": "При обездвиживании или парализации вражеских чемпионов вы поджигаете их, нанося периодический урон. Эффект горения суммируется бесконечно.",
       "description_vi": "Làm Bất Động hoặc Sa Lầy tướng địch sẽ tạo hiệu ứng Thiêu Đốt gây sát thương theo thời gian, cộng dồn vô hạn.",
       "description_tr": "Hareketsiz bıraktığın veya yere sapladığın rakip şampiyonlara sınırsız kez birikebilen ve zamanla hasar veren bir yakma etkisi uygularsın.",
-      "description_pl": "Unieruchamianie lub uziemianie wrogich bohaterów nakłada na nich podpalenie, które zadaje obrażenia w czasie i kumuluje się w nieskończoność."
+      "description_pl": "Unieruchamianie lub uziemianie wrogich bohaterów nakłada na nich podpalenie, które zadaje obrażenia w czasie i kumuluje się w nieskończoność.",
+      "description": "Immobilizing or Grounding enemy champions applies a Burn that deals damage over time, stacking infinitely."
     },
     {
       "slug": "trailblazer",
@@ -14475,7 +14489,8 @@
       "description_ru": "При нанесении урона чемпиону издалека вы выпускаете в него Прицельный залп.",
       "description_vi": "Khi bạn gây sát thương lên tướng từ xa, bắn Cung Ánh Sáng về phía chúng.",
       "description_tr": "Uzaktan hasar verdiğin şampiyonlara İsabet Dalgası gönderirsin.",
-      "description_pl": "Kiedy zadajesz obrażenia bohaterowi z daleka, wystrzeliwujesz w niego Celną Salwę."
+      "description_pl": "Kiedy zadajesz obrażenia bohaterowi z daleka, wystrzeliwujesz w niego Celną Salwę.",
+      "description": "When you damage a champion from far away, fire a Trueshot Barrage at them."
     },
     {
       "augmentId": "ARAM_TwiceThrice",
@@ -14534,7 +14549,8 @@
       "description_ru": "Каждую @ProcCadence@-ю автоатаку эффекты {{ Item_Keyword_OnHit }} срабатывают дважды.",
       "description_vi": "Mỗi @ProcCadence@ đòn đánh, hiệu ứng {{ Item_Keyword_OnHit }} của bạn sẽ được kích hoạt lần hai.",
       "description_tr": "Her @ProcCadence@. saldırı {{ Item_Keyword_OnHit }} etkilerini iki defa uygular.",
-      "description_pl": "Co każdy @ProcCadence@. atak, twoje efekty {{ Item_Keyword_OnHit }} aktywują się drugi raz."
+      "description_pl": "Co każdy @ProcCadence@. atak, twoje efekty {{ Item_Keyword_OnHit }} aktywują się drugi raz.",
+      "description": "Every @ProcCadence@ attacks, your {{ Item_Keyword_OnHit }} effects trigger a second time."
     },
     {
       "augmentId": "ARAM_Upgrade_Cutlass",
@@ -14590,7 +14606,8 @@
       "description_ru": "Сокращает время перезарядки Призрачной сабли и Линии жизни до @UpgradeCD@ сек. Когда их эффекты действуют, вы наносите на @DamageAmp*100@% больше урона. Вы получаете 250 золота",
       "description_vi": "Giảm Thời Gian Hồi Chiêu của Gươm Biến Ảnh và Bảo Hiểm Ma Pháp xuống @UpgradeCD@ giây. Khi kích hoạt, nhận thêm @DamageAmp*100@% khuếch đại sát thương. Nhận 250 Vàng.",
       "description_tr": "Hortlak Palası ve Can Simidi'nin bekleme süreleri azalarak @UpgradeCD@ saniye olur. Bu etkiler tetiklendiğinde %@DamageAmp*100@ Hasar Artışı kazanırsın. 250 Altın kazanırsın.",
-      "description_pl": "Zmniejsza czas odnowienia Widmowego Rapiera i Linii Życia do @UpgradeCD@ sek. Przy aktywacji zyskujesz @DamageAmp*100@% wzmocnienia obrażeń. Zyskujesz 250 szt. złota."
+      "description_pl": "Zmniejsza czas odnowienia Widmowego Rapiera i Linii Życia do @UpgradeCD@ sek. Przy aktywacji zyskujesz @DamageAmp*100@% wzmocnienia obrażeń. Zyskujesz 250 szt. złota.",
+      "description": "Reduce Spectral Cutlass and Lifeline's Cooldown to @UpgradeCD@ seconds. When active, gain @DamageAmp*100@% damage amplification. Gain 250 Gold."
     },
     {
       "augmentId": "ARAM_Upgrade_Hubris",
@@ -14649,7 +14666,8 @@
       "description_ru": "Гордыня лечит вас при участии в убийствах и дает скорость передвижения. Бонусы зависят от числа зарядов Знаменитости. Вы получаете 250 золота.",
       "description_vi": "Khi hạ gục, Nguyệt Quế Cao Ngạo hồi lại máu cho bạn và tăng Tốc Độ Di Chuyển, tỉ lệ theo số cộng dồn Nổi Tiếng của bạn. Nhận + 250 Vàng.",
       "description_tr": "Kibir, alt etme halinde canını yeniler ve hareket hızı sağlar. İlaveler Yücelik yüklerine bağlı olarak artar. 250 Altın kazanırsın.",
-      "description_pl": "Przy udziale w zabójstwie twoja Pycha leczy cię i zapewnia prędkość ruchu skalującą się z ładunkami Eminencji. Zyskujesz + 250 szt. złota."
+      "description_pl": "Przy udziale w zabójstwie twoja Pycha leczy cię i zapewnia prędkość ruchu skalującą się z ładunkami Eminencji. Zyskujesz + 250 szt. złota.",
+      "description": "On Takedown, Hubris heals you and grants Movement Speed, scaling with your Eminence stacks. Gain + 250 Gold."
     },
     {
       "augmentId": "Upgrade_MikaelsBlessing",
@@ -14697,7 +14715,20 @@
       "name_ru": "Улучшенное Благословение Микаэля",
       "name_vi": "Nâng Cấp Chuông Bảo Hộ Mikael",
       "name_tr": "Geliştirme: Mikael'in Lütfu",
-      "name_pl": "Ulepszenie Błogosławieństwa Mikaela"
+      "name_pl": "Ulepszenie Błogosławieństwa Mikaela",
+      "description_zh_TW": "獲得米凱的祝福。米凱的祝福冷卻時間降至@Cooldown@秒。 發動米凱的祝福時，朝附近友方英雄釋放一股波動，移除限制與硬控場效果，恢復@HealCalc@生命並賦予@TenacityAmount*100@%韌性，持續@TenacityDuration@秒。",
+      "description_zh_CN": "获得【米凯尔的祝福】。将【米凯尔的祝福】的冷却时间缩减至@Cooldown@秒。 使用【米凯尔的祝福】的主动效果时，对附近的友军施放一道光波，清除其限制和定身效果，回复@HealCalc@生命值，并且提供持续@TenacityDuration@秒的@TenacityAmount*100@%韧性。",
+      "description_ja": "「ミカエルの祝福」を獲得する。「ミカエルの祝福」のクールダウンが@Cooldown@秒に短縮される。 「ミカエルの祝福」が発動すると、周囲の味方チャンピオンに波動を放ち、行動妨害効果と移動不能効果を除去して、対象の体力を@HealCalc@回復し、@TenacityDuration@秒間@TenacityAmount*100@%の行動妨害耐性を付与する。",
+      "description_ko": "미카엘의 축복을 획득합니다. 미카엘의 축복 재사용 대기시간이 @Cooldown@초로 감소합니다. 미카엘의 축복 사용 시 주변 아군 챔피언에게 파동을 발산하여 방해 및 이동 불가 효과를 정화하고 @HealCalc@의 체력을 회복시키며 @TenacityDuration@초 동안 @TenacityAmount*100@%의 강인함을 부여합니다.",
+      "description_es": "Obtienes una Bendición de Mikael. Reduce el enfriamiento de Bendición de Mikael a @Cooldown@ seg. Al activar Bendición de Mikael, lanza una onda a los campeones aliados cercanos, lo que purifica los efectos incapacitantes e inmovilizadores, restablece @HealCalc@ de Vida y otorga un @TenacityAmount*100@% de Tenacidad durante @TenacityDuration@ seg.",
+      "description_pt_BR": "Recebe Bênção de Mikael. Reduz o Tempo de Recarga da Bênção de Mikael para @Cooldown@s. Quando a Bênção de Mikael se ativa, libera uma onda na direção de Campeões aliados próximos, purificando efeitos Debilitantes e Imobilizadores, restaurando @HealCalc@ de Vida e concedendo @TenacityAmount*100@% de Tenacidade por @TenacityDuration@s.",
+      "description_de": "Du erhältst Mikaels Segen. Verringert die Abklingzeit von Mikaels Segen auf @Cooldown@ Sekunden. Entfesselt bei der Aktivierung von Mikaels Segen eine Welle auf verbündete Champions in der Nähe, die kampfunfähig machende und bewegungsunfähig machende Effekte entfernt, @HealCalc@ Leben wiederherstellt und @TenacityDuration@ Sekunden lang @TenacityAmount*100@ % Zähigkeit gewährt.",
+      "description_fr": "Vous gagnez la Bénédiction de Mikael. Le délai de récupération de Bénédiction de Mikael est réduit, il passe à @Cooldown@ sec. À l'activation de Bénédiction de Mikael, une vague est lancée sur les champions alliés proches, supprimant les entraves et les immobilisations qui les affectent, leur rendant @HealCalc@ PV et leur octroyant @TenacityAmount*100@% de ténacité pendant @TenacityDuration@ sec.",
+      "description_ru": "Вы получаете Благословение Микаэля. Время перезарядки Благословения Микаэля сокращается до @Cooldown@ сек. При активации Благословения Микаэля вы выпускаете волну, которая снимает с ближайших союзных чемпионов нейтрализующие и обездвиживающие эффекты, восстанавливает им @HealCalc@ здоровья и дает @TenacityAmount*100@% стойкости на @TenacityDuration@ сек.",
+      "description_vi": "Nhận Chuông Bảo Hộ Mikael. Giảm Hồi Chiêu của Chuông Bảo Hộ Mikael xuống @Cooldown@ giây. Khi Chuông Bảo Hộ Mikael được kích hoạt, giải phóng một đợt sóng lên các tướng đồng minh ở gần, thanh tẩy các hiệu ứng Vô Hiệu Hóa và Khống Chế, hồi lại @HealCalc@ Máu và cho @TenacityAmount*100@% Kháng Hiệu Ứng trong @TenacityDuration@ giây.",
+      "description_tr": "Mikael'in Lütfu kazanırsın. Mikael'in Lütfu'nun bekleme süresi azalarak @Cooldown@ saniye olur. Mikael'in Lütfu'nu etkinleştirdiğinde yakınındaki takım arkadaşlarına doğru bir dalga göndererek onları engelleyici ve hareketsiz bırakan etkilerden arındırır, @HealCalc@ Can yeniler ve @TenacityDuration@ saniyeliğine %@TenacityAmount*100@ Sıvışma sağlarsın.",
+      "description_pl": "Zyskujesz Błogosławieństwo Mikaela. Zmniejsza czas odnowienia Błogosławieństwa Mikaela do @Cooldown@ sek. Przy aktywacji Błogosławieństwa Mikaela uwalnia do pobliskich sojuszniczych bohaterów falę, która usuwa efekty osłabiające i unieruchamiające, przywraca @HealCalc@ pkt. zdrowia i zapewnia @TenacityAmount*100@% nieustępliwości na @TenacityDuration@ sek.",
+      "description": "Gain Mikael's Blessing. Reduce Mikael's Blessing Cooldown to @Cooldown@ seconds. On Mikael's Blessing activate, unleashes a wave to nearby ally champions, cleansing Disabling and Immobilizing effects, restoring @HealCalc@ Health, and granting @TenacityAmount*100@% Tenacity for @TenacityDuration@ seconds."
     },
     {
       "augmentId": "Upgrade_Thornmail",
@@ -14756,7 +14787,8 @@
       "description_ru": "Когда вы вне боя в течение @ThornshieldCooldown@ сек., ваш Шипованный доспех или Терновый жилет создает доспех, который отражает больше урона от автоатак.",
       "description_vi": "Sau @ThornshieldCooldown@ giây ngoài giao tranh, Giáp Gai hoặc Áo Choàng Gai của bạn sẽ tạo ra một lớp vỏ giúp phản lại sát thương khi bị trúng Đòn Đánh.",
       "description_tr": "Çatışma dışında @ThornshieldCooldown@ saniye geçirdikten sonra Çivili Zırh ve Dikenli Yelek eşyaların saldırılardan daha fazla hasar yansıtan bir kabuk oluşturur.",
-      "description_pl": "Po @ThornshieldCooldown@ sek. poza walką twoja Kolczasta Kolczuga lub Kamizelka Cierniowa generuje skorupę, która odbija więcej obrażeń od ataków."
+      "description_pl": "Po @ThornshieldCooldown@ sek. poza walką twoja Kolczasta Kolczuga lub Kamizelka Cierniowa generuje skorupę, która odbija więcej obrażeń od ataków.",
+      "description": "After @ThornshieldCooldown@ seconds out of combat, your Thornmail or Bramble Vest generates a shell that reflects increased damage from Attacks."
     },
     {
       "augmentId": "Vampirism",
@@ -14939,7 +14971,8 @@
       "description_ru": "Нанося врагам урон умениями, вы создаете брешь Бездны. Если неподалеку уже имеется другая брешь Бездны, они исчезают и между ними появляется пролом, который наносит магический урон врагам в нем и замедляет их.",
       "description_vi": "Gây sát thương lên kẻ địch bằng Kỹ Năng sẽ để lại một vết sẹo Hư Không. Nếu có một vết sẹo Hư Không khác ở gần, tiêu thụ cả hai để tạo ra một vết rách ở giữa, gây sát thương phép và Làm Chậm kẻ địch bên trong.",
       "description_tr": "Rakiplere yeteneklerle hasar vermek bir Hiçlik yarası oluşturur. Yakınlarda başka bir Hiçlik yarası varsa yaralar birbirini tüketerek aralarında bir yarık açar. Yarığın içindeki rakipler büyü hasarı alır ve yavaşlar.",
-      "description_pl": "Zadawanie wrogom obrażeń za pomocą umiejętności tworzy bliznę Pustki. Jeśli w pobliżu znajduje się kolejna blizna Pustki, zostaną one zużyte, a między nimi powstanie wyłom, który zadaje obrażenia magiczne i spowalnia znajdujących się w nim wrogów."
+      "description_pl": "Zadawanie wrogom obrażeń za pomocą umiejętności tworzy bliznę Pustki. Jeśli w pobliżu znajduje się kolejna blizna Pustki, zostaną one zużyte, a między nimi powstanie wyłom, który zadaje obrażenia magiczne i spowalnia znajdujących się w nim wrogów.",
+      "description": "Damaging enemies with Abilities creates a Void scar. If there is another Void scar nearby, both are consumed to create a rift between them, dealing magic damage and Slowing enemies inside."
     },
     {
       "augmentId": "ARAM_Vulnerability",
@@ -15059,7 +15092,8 @@
       "description_ru": "Поражая врагов умениями, вы получаете заряды Переломного момента, сокращающего перезарядку ваших неабс. умений.",
       "description_vi": "Đánh trúng kẻ địch bằng Kỹ Năng sẽ cho bạn cộng dồn Thần Tốc, khiến các Kỹ Năng Cơ Bản hồi chiêu nhanh hơn.",
       "description_tr": "Rakiplere yeteneklerle hasar vermek gösteri yükü kazandırarak temel yeteneklerinin bekleme sürelerini azaltır.",
-      "description_pl": "Trafianie wrogów umiejętnościami zapewnia ci ładunki Szaleńczego Pędu, zmniejszając czasy odnowienia zwykłych umiejętności."
+      "description_pl": "Trafianie wrogów umiejętnościami zapewnia ci ładunki Szaleńczego Pędu, zmniejszając czasy odnowienia zwykłych umiejętności.",
+      "description": "Striking enemies with Abilities grants you stacks of Popoff, reducing your non-Ultimate Ability Cooldowns."
     },
     {
       "augmentId": "WindBeneathBlade",
@@ -15118,7 +15152,8 @@
       "description_ru": "Чем выше ваше пробивание брони и маг. пробивание, тем быстрее вы перемещаетесь.",
       "description_vi": "Xuyên Giáp và Xuyên Kháng Phép của bạn càng cao, tốc độ của bạn sẽ càng nhanh.",
       "description_tr": "Zırh delmen ve büyü nüfuzun arttıkça hareket hızın da artar.",
-      "description_pl": "Im większa jest twoja wartość przebicia pancerza i przebicia odporności na magię, tym większa jest twoja prędkość ruchu."
+      "description_pl": "Im większa jest twoja wartość przebicia pancerza i przebicia odporności na magię, tym większa jest twoja prędkość ruchu.",
+      "description": "The higher your Armor Penetration and Magic Penetration are, the faster you are."
     },
     {
       "augmentId": "ARAM_Zealot",
@@ -15361,62 +15396,6 @@
       "description_pl": "Twój Błysk ma następującą liczbę ładunków amunicji: @MaxAmmo@ i @FlashCooldown@ sek. odnowienia."
     },
     {
-      "augmentId": "ARAM_MissingPingAugment",
-      "slug": "missing-ping-augment",
-      "name": "???",
-      "displayName": "???",
-      "rarity": "prismatic",
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/missingping_small.png",
-      "names": {
-        "en": "???",
-        "zh_tw": "？？？",
-        "zh_cn": "？？？",
-        "ja": "？？？",
-        "ko": "???",
-        "es": "???",
-        "pt_br": "???",
-        "de": "???",
-        "fr": "???",
-        "ru": "???",
-        "vi": "???",
-        "tr": "???",
-        "pl": "???"
-      },
-      "kit_tags": [],
-      "flags": {
-        "system_breaker": false,
-        "lifecycle": "removed"
-      },
-      "type": "standalone",
-      "availability": {
-        "status": "candidate_registry_present"
-      },
-      "name_zh_TW": "？？？",
-      "name_zh_CN": "？？？",
-      "name_ja": "？？？",
-      "name_ko": "???",
-      "name_es": "???",
-      "name_pt_BR": "???",
-      "name_de": "???",
-      "name_fr": "???",
-      "name_ru": "???",
-      "name_vi": "???",
-      "name_tr": "???",
-      "name_pl": "???",
-      "description_zh_TW": "使用敵人失去行蹤信號時，會向該位置發射一枚導彈，對敵軍造成傷害，並回復友軍生命。",
-      "description_zh_CN": "你的敌人消失信号将发射一个飞弹至被信号标记的位置，这个飞弹会伤害敌人并治疗友军。",
-      "description_ja": "「敵を見失った！」ピンの指定地点にミサイルを発射し、敵にダメージを与え、味方を回復する。",
-      "description_ko": "사라짐 신호를 보내면 신호 위치에 미사일을 발사해 적에게는 피해를 입히고 아군에게는 체력을 회복시킵니다.",
-      "description_es": "Al colocar una alerta de ''Enemigo desaparecido'', lanzas un misil en la ubicación seleccionada que inflige daño a los enemigos y cura a los aliados.",
-      "description_pt_BR": "Seus Pings de Inimigo Desaparecido lançam no local um projétil que causa dano aos inimigos e cura os aliados.",
-      "description_de": "Deine „Gegner fehlt“-Signale starten eine Rakete zur signalisierten Position, die Gegnern Schaden zufügt und Verbündete heilt.",
-      "description_fr": "Vos signaux « Ennemi disparu » lanceront un missile vers l'emplacement ciblé, qui infligera des dégâts à vos ennemis et soignera vos alliés.",
-      "description_ru": "При использовании сигнала ''Врага не видно'' вы выпускаете в точку сигнала ракету, которая наносит урон врагам и лечит союзников.",
-      "description_vi": "Ping Địch Mất Dạng của bạn sẽ phóng ra đường đạn vào vị trí ping, gây sát thương lên kẻ địch và hồi máu cho đồng minh.",
-      "description_tr": "Rakip Kayıp sinyallerin kullanıldıkları konumdan rakiplere hasar veren ve takım arkadaşlarını iyileştiren bir atış gönderir.",
-      "description_pl": "Twoje Sygnały „Wróg zniknął” wystrzelą pocisk w miejsce wskazane sygnałem, zadając obrażenia wrogom i lecząc sojuszników."
-    },
-    {
       "augmentId": "ARAM_TransmuteGold",
       "slug": "transmute-gold",
       "name": "Transmute: Gold",
@@ -15528,7 +15507,8 @@
       "description_ru": "На ваши автоматически применяемые эффекты действует ускорение умений, и их перезарядка дополнительно сокращается на @AutocastFlatCDR@ сек.",
       "description_vi": "Các kỹ năng Tự Kích Hoạt được giảm hồi chiêu đi @AutocastFlatCDR@ giây và hưởng lợi từ Điểm Hồi Kỹ Năng.",
       "description_tr": "Otomatik olarak tetiklenen etkilerinin bekleme süreleri @AutocastFlatCDR@ saniye azalır ve yetenek hızından faydalanır.",
-      "description_pl": "Czas odnowienia twoich automatycznie używanych umiejętności zostaje skrócony o @AutocastFlatCDR@ sek. i skaluje się z przyspieszeniem umiejętności."
+      "description_pl": "Czas odnowienia twoich automatycznie używanych umiejętności zostaje skrócony o @AutocastFlatCDR@ sek. i skaluje się z przyspieszeniem umiejętności.",
+      "description": "Your Autocast Cooldowns are reduced by @AutocastFlatCDR@ seconds and benefit from your Ability Haste."
     },
     {
       "augmentId": "Quest_Sneakerhead",
@@ -15642,7 +15622,8 @@
       "description_ru": "Вы получаете заряженные автоатаки, наносящие урон в размере @TargetCurrentHealthRatio*100@% от тек. здоровья цели. Заряды полностью возмещаются, если вы атакуете новую цель.",
       "description_vi": "Nhận một Đòn Đánh Tích Điện gây sát thương bằng @TargetCurrentHealthRatio*100@% Máu hiện tại của mục tiêu. Tích trữ sẽ được hoàn trả hoàn toàn nếu mục tiêu khác với mục tiêu trước đó.",
       "description_tr": "Hedefin mevcut canının %@TargetCurrentHealthRatio*100@ kadarına eşdeğer miktarda hasar veren bir Enerji Dolu saldırı kazanırsın. Hedef bir önceki Enerji Dolu saldırının hedefinden farklıysa tüm yükler iade edilir.",
-      "description_pl": "Zyskujesz naładowany atak, który zadaje obrażenia równe @TargetCurrentHealthRatio*100@% bieżącego zdrowia celu. Ładunki twoich naładowanych ataków zostają w pełni zwrócone, jeśli obecny cel jest inny niż poprzedni."
+      "description_pl": "Zyskujesz naładowany atak, który zadaje obrażenia równe @TargetCurrentHealthRatio*100@% bieżącego zdrowia celu. Ładunki twoich naładowanych ataków zostają w pełni zwrócone, jeśli obecny cel jest inny niż poprzedni.",
+      "description": "Gain an Energized Attack that deals @TargetCurrentHealthRatio*100@% target current Health. Charges are fully refunded if the target is not the same as your previous."
     },
     {
       "augmentId": "SkipTheBasics",
@@ -15686,7 +15667,20 @@
       "name_ru": "Поклонник абсолютных умений",
       "name_vi": "Bot Chiêu Cuối",
       "name_tr": "Ulti Botu",
-      "name_pl": "Bot Superumiejętności"
+      "name_pl": "Bot Superumiejętności",
+      "description_zh_TW": "你的技能加速只能套用於大絕，但效果提升50%。獲得100技能加速。",
+      "description_zh_CN": "你的技能急速仅作用于终极技能，但效果多50%。获得100技能急速。",
+      "description_ja": "スキルヘイストがアルティメットスキルのみに適用されるようになるが、その効果が50%増加する。スキルヘイストが100増加する。",
+      "description_ko": "스킬 가속이 궁극기에만 적용되지만, 효과가 50% 증가합니다. 스킬 가속이 100 증가합니다.",
+      "description_es": "Tu aceleración de habilidad solo se aplica a la definitiva, pero es un 50% más efectiva. Obtienes 100 de Aceleración de Habilidad.",
+      "description_pt_BR": "Sua Aceleração de Habilidade se aplica somente à sua Ultimate, mas tem 50% a mais de eficácia. Recebe 100 de Aceleração de Habilidade.",
+      "description_de": "Dein Fähigkeitstempo wirkt sich nur auf deine ultimative Fähigkeit aus, ist dafür aber um 50 % effektiver. Du erhältst 100 Fähigkeitstempo.",
+      "description_fr": "Votre accélération de compétence ne s'applique qu'à votre ultime, mais elle est 50% plus efficace. Vous gagnez 100 accélération de compétence.",
+      "description_ru": "Ускорение умений действует только на ваше абс. умение, но на 50% эффективнее. Вы получаете 100 ускорения умений.",
+      "description_vi": "Điểm Hồi Kỹ Năng của bạn chỉ áp dụng cho Chiêu Cuối, nhưng hiệu quả tăng thêm 50%. Nhận 100 Điểm Hồi Kỹ Năng.",
+      "description_tr": "Yetenek hızın sadece ultine uygulanır ama %50 daha etkili olur. 100 Yetenek Hızı kazanırsın.",
+      "description_pl": "Twoje przyspieszenie umiejętności działa tylko na twoją superumiejętność, ale jest o 50% skuteczniejsze. Zyskujesz 100 jedn. przyspieszenia umiejętności.",
+      "description": "Your Ability Haste only applies to your Ultimate, but is 50% more effective. Gain 100 Ability Haste."
     },
     {
       "augmentId": "SnapBack",
@@ -15858,7 +15852,8 @@
       "description_ru": "Ваше лечение накладывает щит, а ваши щиты восстанавливают здоровье.",
       "description_vi": "Khi Hồi Máu, bạn tạo thêm Lá Chắn và Lá Chắn đó Hồi Máu thêm cho bạn.",
       "description_tr": "Yaptığın iyileştirmeler fazladan kalkan, sağladığın kalkanlar da fazladan iyileştirme kazandırır.",
-      "description_pl": "Twoje leczenie zapewnia dodatkową tarczę, a twoje tarcze zapewniają dodatkowe leczenie."
+      "description_pl": "Twoje leczenie zapewnia dodatkową tarczę, a twoje tarcze zapewniają dodatkowe leczenie.",
+      "description": "Your Heals grant extra Shield and your Shields grant extra Healing."
     },
     {
       "augmentId": "DustToDiamonds",
@@ -15914,7 +15909,8 @@
       "description_ru": "Убирая или заменяя Алмазы из пыли, вы получаете призм. наковальни показателей (@AnvilsGranted@).",
       "description_vi": "Khi Bụi Hóa Kim Cương bị xóa bỏ hoặc thay thế, nhận @AnvilsGranted@ Gói Trang Bị Chỉ Số Kim Cương.",
       "description_tr": "Külden Elmasa kaldırıldığında veya değiştirildiğinde @AnvilsGranted@ prizmatik nitelik örsü kazanırsın.",
-      "description_pl": "Gdy Z Prochu w Diamenty zostanie usunięte lub zastąpione, otrzymasz następującą liczbę Pryzmatycznych Kowadeł Statystyk: @AnvilsGranted@."
+      "description_pl": "Gdy Z Prochu w Diamenty zostanie usunięte lub zastąpione, otrzymasz następującą liczbę Pryzmatycznych Kowadeł Statystyk: @AnvilsGranted@.",
+      "description": "When Dust To Diamonds is removed or replaced gain a @AnvilsGranted@ Prismatic Stat Anvils."
     },
     {
       "augmentId": "DoOrDie",
@@ -15970,7 +15966,8 @@
       "description_ru": "Вы удваиваете макс. зарядов Пожирателя души Меджай, Левиафана и Оккультного меча.",
       "description_vi": "Tăng gấp đôi số cộng dồn tối đa của Sách Chiêu Hồn Mejai, Giáp Thủy Thần và Kiếm Của Hội Kín.",
       "description_tr": "Mejai'nin Ruhyiyeni, Leviathan ve Gizem Kılıcı'nın azami yükleri iki katına çıkar.",
-      "description_pl": "Podwaja maks. liczbę ładunków Wykradacza Dusz Mejai, Lewiatana i Okultystycznego Miecza."
+      "description_pl": "Podwaja maks. liczbę ładunków Wykradacza Dusz Mejai, Lewiatana i Okultystycznego Miecza.",
+      "description": "Double the max stacks of Mejai's Soulstealer, Leviathan, and Sword of the Occult. 'No no Jarvan I said do OR die'"
     },
     {
       "augmentId": "DontStopCleavin",
@@ -16026,7 +16023,8 @@
       "description_ru": "Вы можете купить неограниченное число Черных секир. При покупке параметры новой Черной секиры растут в зависимости от числа уже имеющихся. У вас сразу есть Изувер.",
       "description_vi": "Bạn có thể mua số lượng Rìu Đen không giới hạn. Khi mua, tăng chỉ số mới của Rìu Đen dựa trên số lượng bạn đã sở hữu. Nhận ngay Gậy Hung Ác.",
       "description_tr": "Sınırsız sayıda Kara Balta alabilirsin. Satın aldığında elinde kaç tane olduğuna bağlı olarak yeni Kara Balta'nın nitelikleri artar. Anında Hırpalayan kazanırsın.",
-      "description_pl": "Możesz kupić nieograniczoną liczbę Czarnych Tasaków. Po zakupie zwiększysz statystyki nowego Czarnego Tasaka w zależności od tego, ile już ich masz. Natychmiast otrzymujesz Tłuczek."
+      "description_pl": "Możesz kupić nieograniczoną liczbę Czarnych Tasaków. Po zakupie zwiększysz statystyki nowego Czarnego Tasaka w zależności od tego, ile już ich masz. Natychmiast otrzymujesz Tłuczek.",
+      "description": "You may purchase unlimited amounts of The Black Cleaver. On purchase, increase the new Black Cleaver's stats by @PercentageAmp*100@% for each copy you already have. Instantly gain The Brutalizer."
     },
     {
       "augmentId": "DoransBiggestFan",
@@ -16082,7 +16080,8 @@
       "description_ru": "При каждой покупке Клинка, Кольца и Щита Дорана помимо первой исходный предмет будет получать по заряду. Каждый заряд повышает его параметры на @EffectivenessMod*100@%.",
       "description_vi": "Mỗi lần mua thêm Kiếm, Nhẫn và Khiên Doran sau món đầu tiên sẽ cộng dồn vào vật phẩm gốc. Mỗi cộng dồn cho @EffectivenessMod*100@% chỉ số của trang bị này.",
       "description_tr": "İlkinden sonraki her Doran'ın Kılıcı, Doran'ın Yüzüğü ve Doran'ın Kayıp Kalkanı alımı, asıl eşyaya bir yük kazandırır. Her yük, eşyanın niteliklerinin %@EffectivenessMod*100@ kadarını sağlar.",
-      "description_pl": "Każdy zakup Ostrza Dorana, Pierścienia i Tarczy oprócz pierwszego zapewnia ładunek pierwotnemu przedmiotowi. Każdy ładunek zapewnia @EffectivenessMod*100@% statystyk tego przedmiotu."
+      "description_pl": "Każdy zakup Ostrza Dorana, Pierścienia i Tarczy oprócz pierwszego zapewnia ładunek pierwotnemu przedmiotowi. Każdy ładunek zapewnia @EffectivenessMod*100@% statystyk tego przedmiotu.",
+      "description": "Each purchase of Doran's Blade, Ring, and Shield beyond the first grants a stack to the original item. Each stack grants @EffectivenessMod*100@% of the item's stats. The passive effects of these items do not increase. Your respective Doran's items are no longer sellable. Like 30 Doran's Items"
     },
     {
       "augmentId": "DrinkUp",
@@ -16138,7 +16137,8 @@
       "description_ru": "Все ваши союзники получают зелья здоровья (@InitalHealthPots@). Вы получаете зелья здоровья (@HealthPotsPerEvent@) за каждые несколько (@TakeDownCount@) участий в убийствах.",
       "description_vi": "Mọi thành viên trong đội của bạn lập tức nhận được @InitalHealthPots@ Bình Máu. Nhận @HealthPotsPerEvent@ Bình Máu mỗi @TakeDownCount@ mạng tham gia hạ gục.",
       "description_tr": "Takımındaki herkes anında @InitalHealthPots@ Can İksiri kazanır. Her @TakeDownCount@ alt etmede bir @HealthPotsPerEvent@ Can İksiri kazanırsın.",
-      "description_pl": "Wszyscy w twojej drużynie natychmiast otrzymują @InitalHealthPots@ x Mikstury Zdrowia. Zyskujesz @HealthPotsPerEvent@ x Mikstury Zdrowia za każde @TakeDownCount@ udziałów w zabójstwie."
+      "description_pl": "Wszyscy w twojej drużynie natychmiast otrzymują @InitalHealthPots@ x Mikstury Zdrowia. Zyskujesz @HealthPotsPerEvent@ x Mikstury Zdrowia za każde @TakeDownCount@ udziałów w zabójstwie.",
+      "description": "Everyone on your team instantly gains @InitalHealthPots@ Health Potions. Gain @HealthPotsPerEvent@ Health Potions every @TakeDownCount@ takedowns."
     },
     {
       "augmentId": "FutureSightHeartsteel",
@@ -16194,7 +16194,8 @@
       "description_ru": "Получив @BonusHealthRequirement@ доп. здоровья, вы получите Сердце стали из будущего.",
       "description_vi": "Sau khi nhận được @BonusHealthRequirement@ Máu cộng thêm, hãy vươn tới tương lai và nhận một Trái Tim Khổng Thần.",
       "description_tr": "@BonusHealthRequirement@ İlave Can kazandıktan sonra geleceğe uzanıp bir Çelikyürek elde edersin.",
-      "description_pl": "Po zdobyciu @BonusHealthRequirement@ pkt. dodatkowego zdrowia sięgnij w przyszłość i zyskaj Stalowe Serce."
+      "description_pl": "Po zdobyciu @BonusHealthRequirement@ pkt. dodatkowego zdrowia sięgnij w przyszłość i zyskaj Stalowe Serce.",
+      "description": "After gaining @BonusHealthRequirement@ Bonus Health, reach into the future and gain a Heartsteel. Heartsteel is not sellable. Tap 10 Energy..."
     },
     {
       "augmentId": "HasteMakesWaste",
@@ -16250,7 +16251,8 @@
       "description_ru": "Вы получаете @AddedCDR*100@% сокращения перезарядки. Лимит сокращения перезарядки растет на @IncCapCDR*100@%.",
       "description_vi": "Nhận @AddedCDR*100@% Giảm Thời Gian Hồi Chiêu. Tăng giới hạn Giảm Thời Gian Hồi Chiêu của bạn lên @IncCapCDR*100@%.",
       "description_tr": "Bekleme süresinde %@AddedCDR*100@ azalma sağlar. Bekleme süresinde azalma sınırını %@IncCapCDR*100@ arttırır.",
-      "description_pl": "Zyskaj @AddedCDR*100@% skrócenia czasu odnowienia. Zwiększa limit twojego skrócenia czasu odnowienia o @IncCapCDR*100@%."
+      "description_pl": "Zyskaj @AddedCDR*100@% skrócenia czasu odnowienia. Zwiększa limit twojego skrócenia czasu odnowienia o @IncCapCDR*100@%.",
+      "description": "Gain @AddedCDR*100@% Cooldown Reduction. Increase your Cooldown Reduction cap by @IncCapCDR*100@%."
     },
     {
       "augmentId": "StabbyStabby",
@@ -16306,7 +16308,8 @@
       "description_ru": "Вы получаете сокращение перезарядки, зависящее от смертоносности. Лимит сокращения перезарядки растет на @CDRCapIncrease*100@%.",
       "description_vi": "Nhận Giảm Thời Gian Hồi Chiêu dựa trên Sát Lực. Tăng Giới Hạn Giảm Thời Gian Hồi Chiêu của bạn thêm @CDRCapIncrease*100@%.",
       "description_tr": "Zırh deşme değerine bağlı olarak bekleme süresinde azalma sağlar. Bekleme süresinde azalma sınırını %@CDRCapIncrease*100@ arttırır.",
-      "description_pl": "Zyskaj skrócenie czasu odnowienia w zależności od destrukcji. Zwiększa twój limit skrócenia czasu odnowienia o @CDRCapIncrease*100@%."
+      "description_pl": "Zyskaj skrócenie czasu odnowienia w zależności od destrukcji. Zwiększa twój limit skrócenia czasu odnowienia o @CDRCapIncrease*100@%.",
+      "description": "Gain @ARPenConversion@ Cooldown Reduction. Increase your Cooldown Reduction Cap by @CDRCapIncrease*100@%."
     },
     {
       "augmentId": "Upgrade_DeathFireGrasp",
@@ -16362,7 +16365,8 @@
       "description_ru": "Повышение урона от Державы смертельного пламени растет до @NewDamageAmpOverwriteItem*100@%, ее перезарядка сокращается на @CooldownMod*100@%. Держава смертельного пламени теперь поражает всех чемпионов в радиусе @TargetAoE@ вокруг цели.",
       "description_vi": "Tăng khuếch đại sát thương của Bùa Đầu Lâu lên thành @NewDamageAmpOverwriteItem*100@% và giảm Hồi Chiêu đi @CooldownMod*100@%. Bùa Đầu Lâu giờ sẽ nhắm vào tất cả tướng địch trong phạm vi @TargetAoE@ quanh mục tiêu của bạn.",
       "description_tr": "Ölümateşi Pençesi'nin hasar artışı artarak %@NewDamageAmpOverwriteItem*100@ olur ve bekleme süresi %@CooldownMod*100@ azalır. Ölümateşi Pençesi artık hedefinin @TargetAoE@ menzil yakınındaki tüm rakip şampiyonları hedef alır.",
-      "description_pl": "Zwiększa wzmocnienie obrażeń Objęcia Ognia do @NewDamageAmpOverwriteItem*100@% i skraca jego czas odnowienia o @CooldownMod*100@%. Objęcie Ognia obiera teraz za cel wszystkich wrogich bohaterów w promieniu @TargetAoE@ jedn. od twojego celu."
+      "description_pl": "Zwiększa wzmocnienie obrażeń Objęcia Ognia do @NewDamageAmpOverwriteItem*100@% i skraca jego czas odnowienia o @CooldownMod*100@%. Objęcie Ognia obiera teraz za cel wszystkich wrogich bohaterów w promieniu @TargetAoE@ jedn. od twojego celu.",
+      "description": "Increase Deathfire Grasp's damage amplification to @NewDamageAmpOverwriteItem*100@% and reduce its Cooldown by @CooldownMod*100@%. Deathfire Grasp now targets all enemy champions within a @TargetAoE@ radius of your target."
     },
     {
       "augmentId": "Upgrade_InnervatingLocket",
@@ -16418,7 +16422,8 @@
       "description_ru": "Повышает восстановление здоровья и маны от Восстанавливающего медальона на @RestoreMultiplier*100@%. Восстанавливающий медальон восстанавливает здоровье и ману всем союзным чемпионам вокруг цели.",
       "description_vi": "Tăng lượng Máu và Năng Lượng hồi phục từ Dây Chuyền Tự Lực thêm @RestoreMultiplier*100@%. Dây Chuyền Tự Lực hồi Máu và Năng Lượng cho tất cả tướng đồng minh quanh mục tiêu của bạn.",
       "description_tr": "Zindelik Broşu'nun can ve mana yenilemesini %@RestoreMultiplier*100@ arttırır. Zindelik Broşu hedefinin etrafındaki tüm takım arkadaşlarının canını ve manasını yeniler.",
-      "description_pl": "Zwiększa przywracane przez Wzmacniający Medalion zdrowie i manę o @RestoreMultiplier*100@%. Wzmacniający Medalion przywraca zdrowie i manę wszystkim sojuszniczym bohaterom wokół twojego celu."
+      "description_pl": "Zwiększa przywracane przez Wzmacniający Medalion zdrowie i manę o @RestoreMultiplier*100@%. Wzmacniający Medalion przywraca zdrowie i manę wszystkim sojuszniczym bohaterom wokół twojego celu.",
+      "description": "Increase Innervating Locket's Health and Mana restored by @RestoreMultiplier*100@%. Innervating Locket restores Health and Mana to all allied champions around your target. If you thought that Udyr was unkillable before..."
     },
     {
       "augmentId": "Upgrade_ZzRotPortal",
@@ -16474,7 +16479,8 @@
       "description_ru": "Портал Зз'Рота призывает @BaseMinionAdd@ доп. миньона и еще по миньону за каждые @LevelsPerMinion@ ур. у вас. Также миньоны продолжают появляться после уничтожения портала.",
       "description_vi": "Thông Đạo Zz'Rot triệu hồi thêm @BaseMinionAdd@ lính, cộng thêm 1 lính với mỗi @LevelsPerMinion@ cấp của bạn. Lính cũng sẽ được sinh ra khi cổng bị phá hủy.",
       "description_tr": "Zz'Rot Kapısı fazladan @BaseMinionAdd@ minyon ve sahip olduğun her @LevelsPerMinion@ seviye için ilave bir minyon daha ortaya çıkarır. Ayrıca kapı yok edildiğinde minyonlar ortaya çıkar.",
-      "description_pl": "Portal Zz'Rot przywołuje @BaseMinionAdd@ dodatkowego stwora oraz kolejnego za każde twoje @LevelsPerMinion@ poziomów. Stwory pojawiają się również w momencie zniszczenia portalu."
+      "description_pl": "Portal Zz'Rot przywołuje @BaseMinionAdd@ dodatkowego stwora oraz kolejnego za każde twoje @LevelsPerMinion@ poziomów. Stwory pojawiają się również w momencie zniszczenia portalu.",
+      "description": "Zz'Rot Portal spawns @BaseMinionAdd@ additional minion, plus an additional minion for every @LevelsPerMinion@ levels you have. Minions are also spawned when the portal is destroyed."
     },
     {
       "augmentId": "DoubleStrike",
@@ -16849,7 +16855,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -16907,7 +16916,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17023,7 +17035,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17081,7 +17096,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17197,7 +17215,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17255,7 +17276,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17313,7 +17337,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17371,7 +17398,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17429,7 +17459,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17487,7 +17520,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17545,7 +17581,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17661,7 +17700,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17719,7 +17761,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17777,7 +17822,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17835,7 +17883,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17893,7 +17944,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -17951,7 +18005,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18009,7 +18066,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18067,7 +18127,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18183,7 +18246,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18241,7 +18307,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18357,7 +18426,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18415,7 +18487,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18473,7 +18548,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18531,7 +18609,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18549,7 +18630,7 @@
       "name_vi": "Quá Tam Ba Họa",
       "name_tr": "Üçüncü Vuruşun Acısı",
       "name_pl": "Do Trzech Razy Sztuka",
-      "wikiDescription": "Your basic attacks on-hit against enemy champions apply a mark to the target for 4 seconds, refreshing on subsequent hits. Every third attack against the marked target grants you a stack and deals bonus true damage equal to ( 6% / 3%) of the target's maximum health (+ ( 10 / 5) per stack you have).",
+      "wikiDescription": "Your basic attacks on-hit against enemy champions apply a mark to the target for 4 seconds, refreshing on subsequent hits. Every third attack on-hit against the marked target grants you a stack and deals bonus true damage equal to ( 6% / 3%) of the target's maximum health (+ ( 10 / 5) per stack you have).",
       "wikiRarity": "prismatic",
       "description_zh_TW": "每連續第三次普攻敵方英雄時，造成真實傷害，並永久提升此效果造成的傷害。",
       "description_zh_CN": "对一个敌方英雄的每第三次连续攻击会造成真实伤害并永久提升由这个技能造成的伤害。",
@@ -18589,7 +18670,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18647,7 +18731,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18705,7 +18792,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -18821,7 +18911,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {

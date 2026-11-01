@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-10-28T16:39:59.555163+00:00",
+  "fetchedAt": "2026-11-01T02:24:12.664050+00:00",
   "patch": "26.21",
-  "dataVersion": "data/16.21-20261028-630a0df07f2a",
+  "dataVersion": "data/16.21-20261030-5f02d4c12c0d",
   "observedAt": null,
-  "dataDate": "2026-10-28",
-  "observationKey": "dataDate:2026-10-28",
+  "dataDate": "2026-10-30",
+  "observationKey": "dataDate:2026-10-30",
   "provenance": {
     "provider": "aramkit",
     "providerSourceClaim": "ARAMKit: 'Data comes from match samples, public game resources, and automated processing' (terms). It names no server or region for its statistics; its zh-CN MMR page covers '国服全大区' (every China server region), so the matches are most likely China-server matches (inferred, not stated)",
@@ -38,7 +38,7 @@
     "observation": {
       "patch": "26.21",
       "sourcePatch": "16.21",
-      "dataVersion": "data/16.21-20261028-630a0df07f2a",
+      "dataVersion": "data/16.21-20261030-5f02d4c12c0d",
       "observedAt": null,
       "publishedAt": null,
       "semantics": "the dataPath names the release date (data/{clientPatch}-{YYYYMMDD}-{hash}); no time of day or zone, so observedAt stays null and dataDate is that date. fetchedAt is when we fetched it",
@@ -88,27 +88,27 @@
           "trueDamageToChampions"
         ],
         [
-          "887",
+          "114",
           "physicalDamageToChampions"
         ],
         [
-          "887",
+          "114",
           "magicDamageToChampions"
         ],
         [
-          "887",
+          "114",
           "trueDamageToChampions"
         ],
         [
-          "114",
+          "887",
           "physicalDamageToChampions"
         ],
         [
-          "114",
+          "887",
           "magicDamageToChampions"
         ],
         [
-          "114",
+          "887",
           "trueDamageToChampions"
         ],
         [
@@ -136,6 +136,18 @@
           "trueDamageToChampions"
         ],
         [
+          "245",
+          "physicalDamageToChampions"
+        ],
+        [
+          "245",
+          "magicDamageToChampions"
+        ],
+        [
+          "245",
+          "trueDamageToChampions"
+        ],
+        [
           "10",
           "physicalDamageToChampions"
         ],
@@ -157,18 +169,6 @@
         ],
         [
           "904",
-          "trueDamageToChampions"
-        ],
-        [
-          "245",
-          "physicalDamageToChampions"
-        ],
-        [
-          "245",
-          "magicDamageToChampions"
-        ],
-        [
-          "245",
           "trueDamageToChampions"
         ],
         [
@@ -340,18 +340,6 @@
           "trueDamageToChampions"
         ],
         [
-          "40",
-          "physicalDamageToChampions"
-        ],
-        [
-          "40",
-          "magicDamageToChampions"
-        ],
-        [
-          "40",
-          "trueDamageToChampions"
-        ],
-        [
           "13",
           "physicalDamageToChampions"
         ],
@@ -364,15 +352,15 @@
           "trueDamageToChampions"
         ],
         [
-          "112",
+          "40",
           "physicalDamageToChampions"
         ],
         [
-          "112",
+          "40",
           "magicDamageToChampions"
         ],
         [
-          "112",
+          "40",
           "trueDamageToChampions"
         ],
         [
@@ -388,27 +376,15 @@
           "trueDamageToChampions"
         ],
         [
-          "78",
+          "112",
           "physicalDamageToChampions"
         ],
         [
-          "78",
+          "112",
           "magicDamageToChampions"
         ],
         [
-          "78",
-          "trueDamageToChampions"
-        ],
-        [
-          "26",
-          "physicalDamageToChampions"
-        ],
-        [
-          "26",
-          "magicDamageToChampions"
-        ],
-        [
-          "26",
+          "112",
           "trueDamageToChampions"
         ],
         [
@@ -424,6 +400,30 @@
           "trueDamageToChampions"
         ],
         [
+          "26",
+          "physicalDamageToChampions"
+        ],
+        [
+          "26",
+          "magicDamageToChampions"
+        ],
+        [
+          "26",
+          "trueDamageToChampions"
+        ],
+        [
+          "78",
+          "physicalDamageToChampions"
+        ],
+        [
+          "78",
+          "magicDamageToChampions"
+        ],
+        [
+          "78",
+          "trueDamageToChampions"
+        ],
+        [
           "62",
           "physicalDamageToChampions"
         ],
@@ -433,6 +433,30 @@
         ],
         [
           "62",
+          "trueDamageToChampions"
+        ],
+        [
+          "48",
+          "physicalDamageToChampions"
+        ],
+        [
+          "48",
+          "magicDamageToChampions"
+        ],
+        [
+          "48",
+          "trueDamageToChampions"
+        ],
+        [
+          "44",
+          "physicalDamageToChampions"
+        ],
+        [
+          "44",
+          "magicDamageToChampions"
+        ],
+        [
+          "44",
           "trueDamageToChampions"
         ],
         [
@@ -448,15 +472,15 @@
           "trueDamageToChampions"
         ],
         [
-          "48",
+          "147",
           "physicalDamageToChampions"
         ],
         [
-          "48",
+          "147",
           "magicDamageToChampions"
         ],
         [
-          "48",
+          "147",
           "trueDamageToChampions"
         ],
         [
@@ -484,27 +508,15 @@
           "trueDamageToChampions"
         ],
         [
-          "147",
+          "106",
           "physicalDamageToChampions"
         ],
         [
-          "147",
+          "106",
           "magicDamageToChampions"
         ],
         [
-          "147",
-          "trueDamageToChampions"
-        ],
-        [
-          "44",
-          "physicalDamageToChampions"
-        ],
-        [
-          "44",
-          "magicDamageToChampions"
-        ],
-        [
-          "44",
+          "106",
           "trueDamageToChampions"
         ],
         [
@@ -517,18 +529,6 @@
         ],
         [
           "38",
-          "trueDamageToChampions"
-        ],
-        [
-          "106",
-          "physicalDamageToChampions"
-        ],
-        [
-          "106",
-          "magicDamageToChampions"
-        ],
-        [
-          "106",
           "trueDamageToChampions"
         ],
         [
@@ -556,15 +556,15 @@
           "trueDamageToChampions"
         ],
         [
-          "875",
+          "39",
           "physicalDamageToChampions"
         ],
         [
-          "875",
+          "39",
           "magicDamageToChampions"
         ],
         [
-          "875",
+          "39",
           "trueDamageToChampions"
         ],
         [
@@ -580,39 +580,15 @@
           "trueDamageToChampions"
         ],
         [
-          "39",
+          "875",
           "physicalDamageToChampions"
         ],
         [
-          "39",
+          "875",
           "magicDamageToChampions"
         ],
         [
-          "39",
-          "trueDamageToChampions"
-        ],
-        [
-          "427",
-          "physicalDamageToChampions"
-        ],
-        [
-          "427",
-          "magicDamageToChampions"
-        ],
-        [
-          "427",
-          "trueDamageToChampions"
-        ],
-        [
-          "3",
-          "physicalDamageToChampions"
-        ],
-        [
-          "3",
-          "magicDamageToChampions"
-        ],
-        [
-          "3",
+          "875",
           "trueDamageToChampions"
         ],
         [
@@ -628,27 +604,51 @@
           "trueDamageToChampions"
         ],
         [
-          "42",
+          "3",
           "physicalDamageToChampions"
         ],
         [
-          "42",
+          "3",
           "magicDamageToChampions"
         ],
         [
-          "42",
+          "3",
           "trueDamageToChampions"
         ],
         [
-          "105",
+          "427",
           "physicalDamageToChampions"
         ],
         [
-          "105",
+          "427",
           "magicDamageToChampions"
         ],
         [
-          "105",
+          "427",
+          "trueDamageToChampions"
+        ],
+        [
+          "412",
+          "physicalDamageToChampions"
+        ],
+        [
+          "412",
+          "magicDamageToChampions"
+        ],
+        [
+          "412",
+          "trueDamageToChampions"
+        ],
+        [
+          "42",
+          "physicalDamageToChampions"
+        ],
+        [
+          "42",
+          "magicDamageToChampions"
+        ],
+        [
+          "42",
           "trueDamageToChampions"
         ],
         [
@@ -664,27 +664,27 @@
           "trueDamageToChampions"
         ],
         [
-          "80",
+          "105",
           "physicalDamageToChampions"
         ],
         [
-          "80",
+          "105",
           "magicDamageToChampions"
         ],
         [
-          "80",
+          "105",
           "trueDamageToChampions"
         ],
         [
-          "412",
+          "80",
           "physicalDamageToChampions"
         ],
         [
-          "412",
+          "80",
           "magicDamageToChampions"
         ],
         [
-          "412",
+          "80",
           "trueDamageToChampions"
         ],
         [
@@ -736,6 +736,18 @@
           "trueDamageToChampions"
         ],
         [
+          "161",
+          "physicalDamageToChampions"
+        ],
+        [
+          "161",
+          "magicDamageToChampions"
+        ],
+        [
+          "161",
+          "trueDamageToChampions"
+        ],
+        [
           "75",
           "physicalDamageToChampions"
         ],
@@ -760,18 +772,6 @@
           "trueDamageToChampions"
         ],
         [
-          "161",
-          "physicalDamageToChampions"
-        ],
-        [
-          "161",
-          "magicDamageToChampions"
-        ],
-        [
-          "161",
-          "trueDamageToChampions"
-        ],
-        [
           "893",
           "physicalDamageToChampions"
         ],
@@ -781,30 +781,6 @@
         ],
         [
           "893",
-          "trueDamageToChampions"
-        ],
-        [
-          "240",
-          "physicalDamageToChampions"
-        ],
-        [
-          "240",
-          "magicDamageToChampions"
-        ],
-        [
-          "240",
-          "trueDamageToChampions"
-        ],
-        [
-          "888",
-          "physicalDamageToChampions"
-        ],
-        [
-          "888",
-          "magicDamageToChampions"
-        ],
-        [
-          "888",
           "trueDamageToChampions"
         ],
         [
@@ -832,6 +808,18 @@
           "trueDamageToChampions"
         ],
         [
+          "888",
+          "physicalDamageToChampions"
+        ],
+        [
+          "888",
+          "magicDamageToChampions"
+        ],
+        [
+          "888",
+          "trueDamageToChampions"
+        ],
+        [
           "136",
           "physicalDamageToChampions"
         ],
@@ -841,6 +829,18 @@
         ],
         [
           "136",
+          "trueDamageToChampions"
+        ],
+        [
+          "240",
+          "physicalDamageToChampions"
+        ],
+        [
+          "240",
+          "magicDamageToChampions"
+        ],
+        [
+          "240",
           "trueDamageToChampions"
         ],
         [
@@ -892,15 +892,15 @@
           "trueDamageToChampions"
         ],
         [
-          "41",
+          "143",
           "physicalDamageToChampions"
         ],
         [
-          "41",
+          "143",
           "magicDamageToChampions"
         ],
         [
-          "41",
+          "143",
           "trueDamageToChampions"
         ],
         [
@@ -916,27 +916,15 @@
           "trueDamageToChampions"
         ],
         [
-          "143",
+          "41",
           "physicalDamageToChampions"
         ],
         [
-          "143",
+          "41",
           "magicDamageToChampions"
         ],
         [
-          "143",
-          "trueDamageToChampions"
-        ],
-        [
-          "91",
-          "physicalDamageToChampions"
-        ],
-        [
-          "91",
-          "magicDamageToChampions"
-        ],
-        [
-          "91",
+          "41",
           "trueDamageToChampions"
         ],
         [
@@ -964,27 +952,27 @@
           "trueDamageToChampions"
         ],
         [
-          "56",
+          "91",
           "physicalDamageToChampions"
         ],
         [
-          "56",
+          "91",
           "magicDamageToChampions"
         ],
         [
-          "56",
+          "91",
           "trueDamageToChampions"
         ],
         [
-          "107",
+          "56",
           "physicalDamageToChampions"
         ],
         [
-          "107",
+          "56",
           "magicDamageToChampions"
         ],
         [
-          "107",
+          "56",
           "trueDamageToChampions"
         ],
         [
@@ -1000,39 +988,27 @@
           "trueDamageToChampions"
         ],
         [
-          "68",
+          "107",
           "physicalDamageToChampions"
         ],
         [
-          "68",
+          "107",
           "magicDamageToChampions"
         ],
         [
-          "68",
+          "107",
           "trueDamageToChampions"
         ],
         [
-          "16",
+          "68",
           "physicalDamageToChampions"
         ],
         [
-          "16",
+          "68",
           "magicDamageToChampions"
         ],
         [
-          "16",
-          "trueDamageToChampions"
-        ],
-        [
-          "55",
-          "physicalDamageToChampions"
-        ],
-        [
-          "55",
-          "magicDamageToChampions"
-        ],
-        [
-          "55",
+          "68",
           "trueDamageToChampions"
         ],
         [
@@ -1048,15 +1024,15 @@
           "trueDamageToChampions"
         ],
         [
-          "238",
+          "16",
           "physicalDamageToChampions"
         ],
         [
-          "238",
+          "16",
           "magicDamageToChampions"
         ],
         [
-          "238",
+          "16",
           "trueDamageToChampions"
         ],
         [
@@ -1072,15 +1048,27 @@
           "trueDamageToChampions"
         ],
         [
-          "902",
+          "164",
           "physicalDamageToChampions"
         ],
         [
-          "902",
+          "164",
           "magicDamageToChampions"
         ],
         [
-          "902",
+          "164",
+          "trueDamageToChampions"
+        ],
+        [
+          "55",
+          "physicalDamageToChampions"
+        ],
+        [
+          "55",
+          "magicDamageToChampions"
+        ],
+        [
+          "55",
           "trueDamageToChampions"
         ],
         [
@@ -1096,15 +1084,39 @@
           "trueDamageToChampions"
         ],
         [
-          "164",
+          "238",
           "physicalDamageToChampions"
         ],
         [
-          "164",
+          "238",
           "magicDamageToChampions"
         ],
         [
-          "164",
+          "238",
+          "trueDamageToChampions"
+        ],
+        [
+          "902",
+          "physicalDamageToChampions"
+        ],
+        [
+          "902",
+          "magicDamageToChampions"
+        ],
+        [
+          "902",
+          "trueDamageToChampions"
+        ],
+        [
+          "267",
+          "physicalDamageToChampions"
+        ],
+        [
+          "267",
+          "magicDamageToChampions"
+        ],
+        [
+          "267",
           "trueDamageToChampions"
         ],
         [
@@ -1132,18 +1144,6 @@
           "trueDamageToChampions"
         ],
         [
-          "267",
-          "physicalDamageToChampions"
-        ],
-        [
-          "267",
-          "magicDamageToChampions"
-        ],
-        [
-          "267",
-          "trueDamageToChampions"
-        ],
-        [
           "1",
           "physicalDamageToChampions"
         ],
@@ -1156,27 +1156,27 @@
           "trueDamageToChampions"
         ],
         [
-          "57",
+          "101",
           "physicalDamageToChampions"
         ],
         [
-          "57",
+          "101",
           "magicDamageToChampions"
         ],
         [
-          "57",
+          "101",
           "trueDamageToChampions"
         ],
         [
-          "101",
+          "57",
           "physicalDamageToChampions"
         ],
         [
-          "101",
+          "57",
           "magicDamageToChampions"
         ],
         [
-          "101",
+          "57",
           "trueDamageToChampions"
         ],
         [
@@ -1216,27 +1216,15 @@
           "trueDamageToChampions"
         ],
         [
-          "28",
+          "54",
           "physicalDamageToChampions"
         ],
         [
-          "28",
+          "54",
           "magicDamageToChampions"
         ],
         [
-          "28",
-          "trueDamageToChampions"
-        ],
-        [
-          "111",
-          "physicalDamageToChampions"
-        ],
-        [
-          "111",
-          "magicDamageToChampions"
-        ],
-        [
-          "111",
+          "54",
           "trueDamageToChampions"
         ],
         [
@@ -1252,15 +1240,15 @@
           "trueDamageToChampions"
         ],
         [
-          "54",
+          "111",
           "physicalDamageToChampions"
         ],
         [
-          "54",
+          "111",
           "magicDamageToChampions"
         ],
         [
-          "54",
+          "111",
           "trueDamageToChampions"
         ],
         [
@@ -1276,15 +1264,15 @@
           "trueDamageToChampions"
         ],
         [
-          "43",
+          "28",
           "physicalDamageToChampions"
         ],
         [
-          "43",
+          "28",
           "magicDamageToChampions"
         ],
         [
-          "43",
+          "28",
           "trueDamageToChampions"
         ],
         [
@@ -1312,15 +1300,15 @@
           "trueDamageToChampions"
         ],
         [
-          "77",
+          "43",
           "physicalDamageToChampions"
         ],
         [
-          "77",
+          "43",
           "magicDamageToChampions"
         ],
         [
-          "77",
+          "43",
           "trueDamageToChampions"
         ],
         [
@@ -1348,6 +1336,18 @@
           "trueDamageToChampions"
         ],
         [
+          "77",
+          "physicalDamageToChampions"
+        ],
+        [
+          "77",
+          "magicDamageToChampions"
+        ],
+        [
+          "77",
+          "trueDamageToChampions"
+        ],
+        [
           "63",
           "physicalDamageToChampions"
         ],
@@ -1357,6 +1357,18 @@
         ],
         [
           "63",
+          "trueDamageToChampions"
+        ],
+        [
+          "115",
+          "physicalDamageToChampions"
+        ],
+        [
+          "115",
+          "magicDamageToChampions"
+        ],
+        [
+          "115",
           "trueDamageToChampions"
         ],
         [
@@ -1384,18 +1396,6 @@
           "trueDamageToChampions"
         ],
         [
-          "115",
-          "physicalDamageToChampions"
-        ],
-        [
-          "115",
-          "magicDamageToChampions"
-        ],
-        [
-          "115",
-          "trueDamageToChampions"
-        ],
-        [
           "222",
           "physicalDamageToChampions"
         ],
@@ -1405,18 +1405,6 @@
         ],
         [
           "222",
-          "trueDamageToChampions"
-        ],
-        [
-          "35",
-          "physicalDamageToChampions"
-        ],
-        [
-          "35",
-          "magicDamageToChampions"
-        ],
-        [
-          "35",
           "trueDamageToChampions"
         ],
         [
@@ -1432,6 +1420,18 @@
           "trueDamageToChampions"
         ],
         [
+          "35",
+          "physicalDamageToChampions"
+        ],
+        [
+          "35",
+          "magicDamageToChampions"
+        ],
+        [
+          "35",
+          "trueDamageToChampions"
+        ],
+        [
           "254",
           "physicalDamageToChampions"
         ],
@@ -1444,27 +1444,27 @@
           "trueDamageToChampions"
         ],
         [
-          "127",
+          "99",
           "physicalDamageToChampions"
         ],
         [
-          "127",
+          "99",
           "magicDamageToChampions"
         ],
         [
-          "127",
+          "99",
           "trueDamageToChampions"
         ],
         [
-          "99",
+          "127",
           "physicalDamageToChampions"
         ],
         [
-          "99",
+          "127",
           "magicDamageToChampions"
         ],
         [
-          "99",
+          "127",
           "trueDamageToChampions"
         ],
         [
@@ -1516,18 +1516,6 @@
           "trueDamageToChampions"
         ],
         [
-          "9",
-          "physicalDamageToChampions"
-        ],
-        [
-          "9",
-          "magicDamageToChampions"
-        ],
-        [
-          "9",
-          "trueDamageToChampions"
-        ],
-        [
           "72",
           "physicalDamageToChampions"
         ],
@@ -1540,15 +1528,15 @@
           "trueDamageToChampions"
         ],
         [
-          "429",
+          "9",
           "physicalDamageToChampions"
         ],
         [
-          "429",
+          "9",
           "magicDamageToChampions"
         ],
         [
-          "429",
+          "9",
           "trueDamageToChampions"
         ],
         [
@@ -1564,15 +1552,15 @@
           "trueDamageToChampions"
         ],
         [
-          "117",
+          "429",
           "physicalDamageToChampions"
         ],
         [
-          "117",
+          "429",
           "magicDamageToChampions"
         ],
         [
-          "117",
+          "429",
           "trueDamageToChampions"
         ],
         [
@@ -1585,6 +1573,18 @@
         ],
         [
           "8",
+          "trueDamageToChampions"
+        ],
+        [
+          "117",
+          "physicalDamageToChampions"
+        ],
+        [
+          "117",
+          "magicDamageToChampions"
+        ],
+        [
+          "117",
           "trueDamageToChampions"
         ],
         [
@@ -1672,27 +1672,27 @@
           "trueDamageToChampions"
         ],
         [
-          "221",
+          "76",
           "physicalDamageToChampions"
         ],
         [
-          "221",
+          "76",
           "magicDamageToChampions"
         ],
         [
-          "221",
+          "76",
           "trueDamageToChampions"
         ],
         [
-          "76",
+          "221",
           "physicalDamageToChampions"
         ],
         [
-          "76",
+          "221",
           "magicDamageToChampions"
         ],
         [
-          "76",
+          "221",
           "trueDamageToChampions"
         ],
         [
@@ -1720,27 +1720,27 @@
           "trueDamageToChampions"
         ],
         [
-          "266",
+          "31",
           "physicalDamageToChampions"
         ],
         [
-          "266",
+          "31",
           "magicDamageToChampions"
         ],
         [
-          "266",
+          "31",
           "trueDamageToChampions"
         ],
         [
-          "81",
+          "266",
           "physicalDamageToChampions"
         ],
         [
-          "81",
+          "266",
           "magicDamageToChampions"
         ],
         [
-          "81",
+          "266",
           "trueDamageToChampions"
         ],
         [
@@ -1756,15 +1756,27 @@
           "trueDamageToChampions"
         ],
         [
-          "31",
+          "81",
           "physicalDamageToChampions"
         ],
         [
-          "31",
+          "81",
           "magicDamageToChampions"
         ],
         [
-          "31",
+          "81",
+          "trueDamageToChampions"
+        ],
+        [
+          "800",
+          "physicalDamageToChampions"
+        ],
+        [
+          "800",
+          "magicDamageToChampions"
+        ],
+        [
+          "800",
           "trueDamageToChampions"
         ],
         [
@@ -1792,18 +1804,6 @@
           "trueDamageToChampions"
         ],
         [
-          "800",
-          "physicalDamageToChampions"
-        ],
-        [
-          "800",
-          "magicDamageToChampions"
-        ],
-        [
-          "800",
-          "trueDamageToChampions"
-        ],
-        [
           "18",
           "physicalDamageToChampions"
         ],
@@ -1813,42 +1813,6 @@
         ],
         [
           "18",
-          "trueDamageToChampions"
-        ],
-        [
-          "15",
-          "physicalDamageToChampions"
-        ],
-        [
-          "15",
-          "magicDamageToChampions"
-        ],
-        [
-          "15",
-          "trueDamageToChampions"
-        ],
-        [
-          "58",
-          "physicalDamageToChampions"
-        ],
-        [
-          "58",
-          "magicDamageToChampions"
-        ],
-        [
-          "58",
-          "trueDamageToChampions"
-        ],
-        [
-          "82",
-          "physicalDamageToChampions"
-        ],
-        [
-          "82",
-          "magicDamageToChampions"
-        ],
-        [
-          "82",
           "trueDamageToChampions"
         ],
         [
@@ -1864,6 +1828,18 @@
           "trueDamageToChampions"
         ],
         [
+          "15",
+          "physicalDamageToChampions"
+        ],
+        [
+          "15",
+          "magicDamageToChampions"
+        ],
+        [
+          "15",
+          "trueDamageToChampions"
+        ],
+        [
           "53",
           "physicalDamageToChampions"
         ],
@@ -1873,6 +1849,18 @@
         ],
         [
           "53",
+          "trueDamageToChampions"
+        ],
+        [
+          "82",
+          "physicalDamageToChampions"
+        ],
+        [
+          "82",
+          "magicDamageToChampions"
+        ],
+        [
+          "82",
           "trueDamageToChampions"
         ],
         [
@@ -1888,39 +1876,15 @@
           "trueDamageToChampions"
         ],
         [
-          "86",
+          "58",
           "physicalDamageToChampions"
         ],
         [
-          "86",
+          "58",
           "magicDamageToChampions"
         ],
         [
-          "86",
-          "trueDamageToChampions"
-        ],
-        [
-          "150",
-          "physicalDamageToChampions"
-        ],
-        [
-          "150",
-          "magicDamageToChampions"
-        ],
-        [
-          "150",
-          "trueDamageToChampions"
-        ],
-        [
-          "246",
-          "physicalDamageToChampions"
-        ],
-        [
-          "246",
-          "magicDamageToChampions"
-        ],
-        [
-          "246",
+          "58",
           "trueDamageToChampions"
         ],
         [
@@ -1936,6 +1900,18 @@
           "trueDamageToChampions"
         ],
         [
+          "86",
+          "physicalDamageToChampions"
+        ],
+        [
+          "86",
+          "magicDamageToChampions"
+        ],
+        [
+          "86",
+          "trueDamageToChampions"
+        ],
+        [
           "203",
           "physicalDamageToChampions"
         ],
@@ -1948,6 +1924,18 @@
           "trueDamageToChampions"
         ],
         [
+          "246",
+          "physicalDamageToChampions"
+        ],
+        [
+          "246",
+          "magicDamageToChampions"
+        ],
+        [
+          "246",
+          "trueDamageToChampions"
+        ],
+        [
           "518",
           "physicalDamageToChampions"
         ],
@@ -1957,6 +1945,18 @@
         ],
         [
           "518",
+          "trueDamageToChampions"
+        ],
+        [
+          "150",
+          "physicalDamageToChampions"
+        ],
+        [
+          "150",
+          "magicDamageToChampions"
+        ],
+        [
+          "150",
           "trueDamageToChampions"
         ],
         [
@@ -1984,18 +1984,6 @@
           "trueDamageToChampions"
         ],
         [
-          "6",
-          "physicalDamageToChampions"
-        ],
-        [
-          "6",
-          "magicDamageToChampions"
-        ],
-        [
-          "6",
-          "trueDamageToChampions"
-        ],
-        [
           "235",
           "physicalDamageToChampions"
         ],
@@ -2020,6 +2008,18 @@
           "trueDamageToChampions"
         ],
         [
+          "6",
+          "physicalDamageToChampions"
+        ],
+        [
+          "6",
+          "magicDamageToChampions"
+        ],
+        [
+          "6",
+          "trueDamageToChampions"
+        ],
+        [
           "166",
           "physicalDamageToChampions"
         ],
@@ -2032,27 +2032,27 @@
           "trueDamageToChampions"
         ],
         [
-          "34",
+          "133",
           "physicalDamageToChampions"
         ],
         [
-          "34",
+          "133",
           "magicDamageToChampions"
         ],
         [
-          "34",
+          "133",
           "trueDamageToChampions"
         ],
         [
-          "133",
+          "34",
           "physicalDamageToChampions"
         ],
         [
-          "133",
+          "34",
           "magicDamageToChampions"
         ],
         [
-          "133",
+          "34",
           "trueDamageToChampions"
         ],
         [
@@ -2149,12 +2149,12 @@
       "augmentPairsNotInCatalog": [],
       "unknownTierLabels": [],
       "sourceDates": {
-        "earliest": "2026-10-28",
-        "latest": "2026-10-28",
+        "earliest": "2026-10-30",
+        "latest": "2026-10-30",
         "spreadDays": 0
       },
       "dataPaths": [
-        "data/16.21-20261028-630a0df07f2a",
+        "data/16.21-20261030-5f02d4c12c0d",
         "data/16.20-20261020-a65e40be3e25",
         "data/16.19-20261008-4001b809d48b"
       ]
@@ -2211,12 +2211,12 @@
       "name": "Draw Your Sword",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 57.51,
+      "winRate": 57.46,
       "pickRate": 1.43,
       "augmentId": "ARAM_DrawYourSword",
       "identity": "key",
       "sourceKey": "ARAM_DrawYourSword",
-      "games": 2296987,
+      "games": 3157260,
       "sourceRank": 1,
       "sourceTier": 1
     },
@@ -2225,12 +2225,12 @@
       "name": "Windspeaker's Blessing",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 56.91,
+      "winRate": 56.89,
       "pickRate": 0.17,
       "augmentId": "ARAM_WindspeakersBlessing",
       "identity": "key",
       "sourceKey": "ARAM_WindspeakersBlessing",
-      "games": 269380,
+      "games": 375036,
       "sourceRank": 2,
       "sourceTier": 1
     },
@@ -2240,11 +2240,11 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 54.18,
-      "pickRate": 4.79,
+      "pickRate": 4.87,
       "augmentId": "TheBoomAndTheBass",
       "identity": "key",
       "sourceKey": "TheBoomAndTheBass",
-      "games": 7706309,
+      "games": 10767800,
       "sourceRank": 3,
       "sourceTier": 1
     },
@@ -2253,12 +2253,12 @@
       "name": "Armored Impact",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 53.78,
-      "pickRate": 4.44,
+      "winRate": 53.81,
+      "pickRate": 4.63,
       "augmentId": "ArmoredImpact",
       "identity": "key",
       "sourceKey": "ArmoredImpact",
-      "games": 7152761,
+      "games": 10247230,
       "sourceRank": 4,
       "sourceTier": 1
     },
@@ -2267,12 +2267,12 @@
       "name": "Weapon of Destiny",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 53.21,
-      "pickRate": 2.93,
+      "winRate": 53.22,
+      "pickRate": 3.73,
       "augmentId": "WeaponOfDestiny",
       "identity": "key",
       "sourceKey": "WeaponOfDestiny",
-      "games": 4718019,
+      "games": 8248715,
       "sourceRank": 5,
       "sourceTier": 1
     },
@@ -2281,12 +2281,12 @@
       "name": "Back To Basics",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 53.12,
-      "pickRate": 3.19,
+      "winRate": 53.14,
+      "pickRate": 3.17,
       "augmentId": "ARAM_BacktoBasics",
       "identity": "key",
       "sourceKey": "ARAM_BacktoBasics",
-      "games": 5140135,
+      "games": 7014709,
       "sourceRank": 6,
       "sourceTier": 1
     },
@@ -2295,12 +2295,12 @@
       "name": "Mad Scientist",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 53.07,
-      "pickRate": 3.83,
+      "winRate": 53.03,
+      "pickRate": 3.8,
       "augmentId": "ARAM_MadScientist",
       "identity": "key",
       "sourceKey": "ARAM_MadScientist",
-      "games": 6162224,
+      "games": 8394850,
       "sourceRank": 7,
       "sourceTier": 1
     },
@@ -2309,12 +2309,12 @@
       "name": "Hand of Baron",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 52.98,
-      "pickRate": 0.49,
+      "winRate": 53.02,
+      "pickRate": 0.47,
       "augmentId": "HandOfBaron",
       "identity": "key",
       "sourceKey": "HandOfBaron",
-      "games": 781442,
+      "games": 1048473,
       "sourceRank": 8,
       "sourceTier": 1
     },
@@ -2328,22 +2328,8 @@
       "augmentId": "Quest_UltraHydra",
       "identity": "key",
       "sourceKey": "Quest_UltraHydra",
-      "games": 3103073,
+      "games": 4259991,
       "sourceRank": 9,
-      "sourceTier": 1
-    },
-    {
-      "sourceSlug": "1005",
-      "name": "Wee Woo Wee Woo",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 52.85,
-      "pickRate": 0.22,
-      "augmentId": "ARAM_WeeWooWeeWoo",
-      "identity": "key",
-      "sourceKey": "ARAM_WeeWooWeeWoo",
-      "games": 348952,
-      "sourceRank": 10,
       "sourceTier": 1
     },
     {
@@ -2351,12 +2337,26 @@
       "name": "Blue Barrier",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 52.78,
+      "winRate": 52.83,
       "pickRate": 0.92,
       "augmentId": "BlueBarrier",
       "identity": "key",
       "sourceKey": "BlueBarrier",
-      "games": 1480938,
+      "games": 2032255,
+      "sourceRank": 10,
+      "sourceTier": 1
+    },
+    {
+      "sourceSlug": "1005",
+      "name": "Wee Woo Wee Woo",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 52.8,
+      "pickRate": 0.22,
+      "augmentId": "ARAM_WeeWooWeeWoo",
+      "identity": "key",
+      "sourceKey": "ARAM_WeeWooWeeWoo",
+      "games": 475621,
       "sourceRank": 11,
       "sourceTier": 1
     },
@@ -2366,11 +2366,11 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 52.76,
-      "pickRate": 0.18,
+      "pickRate": 0.13,
       "augmentId": "ARAM_SpiritBomb",
       "identity": "key",
       "sourceKey": "ARAM_SpiritBomb",
-      "games": 287959,
+      "games": 288233,
       "sourceRank": 12,
       "sourceTier": 1
     },
@@ -2379,12 +2379,12 @@
       "name": "Enchanting Butterflies",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 52.71,
+      "winRate": 52.67,
       "pickRate": 0.52,
       "augmentId": "EnchantingButterflies",
       "identity": "key",
       "sourceKey": "EnchantingButterflies",
-      "games": 834268,
+      "games": 1156261,
       "sourceRank": 13,
       "sourceTier": 1
     },
@@ -2393,12 +2393,12 @@
       "name": "Stackosaurus Rex",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 52.55,
+      "winRate": 52.54,
       "pickRate": 0.55,
       "augmentId": "ARAM_StackosaurusRex",
       "identity": "key",
       "sourceKey": "ARAM_StackosaurusRex",
-      "games": 887131,
+      "games": 1217241,
       "sourceRank": 14,
       "sourceTier": 1
     },
@@ -2407,12 +2407,12 @@
       "name": "Shadow Runner",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 52.49,
-      "pickRate": 1.91,
+      "winRate": 52.5,
+      "pickRate": 1.92,
       "augmentId": "ARAM_ShadowRunner",
       "identity": "key",
       "sourceKey": "ARAM_ShadowRunner",
-      "games": 3079574,
+      "games": 4240940,
       "sourceRank": 15,
       "sourceTier": 1
     },
@@ -2421,26 +2421,26 @@
       "name": "Escape Plan",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 52.48,
-      "pickRate": 2.92,
+      "winRate": 52.47,
+      "pickRate": 2.94,
       "augmentId": "EscapePlan",
       "identity": "key",
       "sourceKey": "EscapePlan",
-      "games": 4705291,
+      "games": 6500768,
       "sourceRank": 16,
       "sourceTier": 1
     },
     {
-      "sourceSlug": "3131",
-      "name": "Still Here",
-      "rarity": "gold",
+      "sourceSlug": "1315",
+      "name": "Swift and Safe",
+      "rarity": "silver",
       "availability": "live",
-      "winRate": 52.41,
-      "pickRate": 4.37,
-      "augmentId": "StillHere",
+      "winRate": 52.4,
+      "pickRate": 0.9,
+      "augmentId": "SwiftAndSafe",
       "identity": "key",
-      "sourceKey": "StillHere",
-      "games": 7034448,
+      "sourceKey": "SwiftAndSafe",
+      "games": 1989202,
       "sourceRank": 17,
       "sourceTier": 1
     },
@@ -2449,26 +2449,26 @@
       "name": "Outlaw's Grit",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 52.42,
-      "pickRate": 0.84,
+      "winRate": 52.37,
+      "pickRate": 0.85,
       "augmentId": "ARAM_OutlawsGrit",
       "identity": "key",
       "sourceKey": "ARAM_OutlawsGrit",
-      "games": 1359660,
+      "games": 1881944,
       "sourceRank": 18,
       "sourceTier": 1
     },
     {
-      "sourceSlug": "1315",
-      "name": "Swift and Safe",
-      "rarity": "silver",
+      "sourceSlug": "3131",
+      "name": "Still Here",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 52.35,
-      "pickRate": 0.9,
-      "augmentId": "SwiftAndSafe",
+      "winRate": 52.34,
+      "pickRate": 4.42,
+      "augmentId": "StillHere",
       "identity": "key",
-      "sourceKey": "SwiftAndSafe",
-      "games": 1440944,
+      "sourceKey": "StillHere",
+      "games": 9772397,
       "sourceRank": 19,
       "sourceTier": 1
     },
@@ -2477,27 +2477,13 @@
       "name": "Clown College",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 52.3,
-      "pickRate": 3.09,
+      "winRate": 52.24,
+      "pickRate": 3.07,
       "augmentId": "ARAM_ClownCollege",
       "identity": "key",
       "sourceKey": "ARAM_ClownCollege",
-      "games": 4967936,
+      "games": 6789744,
       "sourceRank": 20,
-      "sourceTier": 1
-    },
-    {
-      "sourceSlug": "1420",
-      "name": "Sonata",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 52.34,
-      "pickRate": 0.31,
-      "augmentId": "Sonata",
-      "identity": "key",
-      "sourceKey": "Sonata",
-      "games": 494672,
-      "sourceRank": 21,
       "sourceTier": 1
     },
     {
@@ -2505,12 +2491,26 @@
       "name": "Mystic Punch",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 52.18,
-      "pickRate": 3.06,
+      "winRate": 52.24,
+      "pickRate": 3.07,
       "augmentId": "ARAM_MysticPunch",
       "identity": "key",
       "sourceKey": "ARAM_MysticPunch",
-      "games": 4921436,
+      "games": 6800048,
+      "sourceRank": 21,
+      "sourceTier": 1
+    },
+    {
+      "sourceSlug": "1420",
+      "name": "Sonata",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 52.24,
+      "pickRate": 0.31,
+      "augmentId": "Sonata",
+      "identity": "key",
+      "sourceKey": "Sonata",
+      "games": 675826,
       "sourceRank": 22,
       "sourceTier": 1
     },
@@ -2519,12 +2519,12 @@
       "name": "Giant Slayer",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 52.02,
-      "pickRate": 2.97,
+      "winRate": 51.99,
+      "pickRate": 2.96,
       "augmentId": "ARAM_GiantSlayer",
       "identity": "key",
       "sourceKey": "ARAM_GiantSlayer",
-      "games": 4785482,
+      "games": 6542683,
       "sourceRank": 23,
       "sourceTier": 1
     },
@@ -2538,7 +2538,7 @@
       "augmentId": "TitansPulse",
       "identity": "key",
       "sourceKey": "TitansPulse",
-      "games": 1198085,
+      "games": 1641165,
       "sourceRank": 24,
       "sourceTier": 2
     },
@@ -2547,27 +2547,13 @@
       "name": "Goliath",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 51.71,
-      "pickRate": 3.86,
+      "winRate": 51.68,
+      "pickRate": 3.87,
       "augmentId": "ARAM_Goliath",
       "identity": "key",
       "sourceKey": "ARAM_Goliath",
-      "games": 6216676,
+      "games": 8550325,
       "sourceRank": 25,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "1152",
-      "name": "Steel Your Heart",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 51.69,
-      "pickRate": 3.04,
-      "augmentId": "ARAM_Quest_SteelYourHeart",
-      "identity": "key",
-      "sourceKey": "ARAM_Quest_SteelYourHeart",
-      "games": 4890474,
-      "sourceRank": 26,
       "sourceTier": 2
     },
     {
@@ -2580,36 +2566,22 @@
       "augmentId": "FlowOfSpirit",
       "identity": "key",
       "sourceKey": "FlowOfSpirit",
-      "games": 1881585,
+      "games": 2586968,
+      "sourceRank": 26,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "1152",
+      "name": "Steel Your Heart",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 51.62,
+      "pickRate": 3.08,
+      "augmentId": "ARAM_Quest_SteelYourHeart",
+      "identity": "key",
+      "sourceKey": "ARAM_Quest_SteelYourHeart",
+      "games": 6806004,
       "sourceRank": 27,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "3129",
-      "name": "Sap Magic",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 51.65,
-      "pickRate": 1.54,
-      "augmentId": "SapMagic",
-      "identity": "key",
-      "sourceKey": "SapMagic",
-      "games": 2475073,
-      "sourceRank": 28,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "3086",
-      "name": "BEES!!!",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 51.6,
-      "pickRate": 9.11,
-      "augmentId": "BEES",
-      "identity": "key",
-      "sourceKey": "BEES",
-      "games": 14660402,
-      "sourceRank": 29,
       "sourceTier": 2
     },
     {
@@ -2617,26 +2589,54 @@
       "name": "Tank It Or Leave It",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 51.62,
+      "winRate": 51.6,
       "pickRate": 1.43,
       "augmentId": "ARAM_TankItOrLeaveIt",
       "identity": "key",
       "sourceKey": "ARAM_TankItOrLeaveIt",
-      "games": 2304953,
+      "games": 3165139,
+      "sourceRank": 28,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "3129",
+      "name": "Sap Magic",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 51.6,
+      "pickRate": 1.61,
+      "augmentId": "SapMagic",
+      "identity": "key",
+      "sourceKey": "SapMagic",
+      "games": 3566722,
+      "sourceRank": 29,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "3086",
+      "name": "BEES!!!",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 51.53,
+      "pickRate": 9.41,
+      "augmentId": "BEES",
+      "identity": "key",
+      "sourceKey": "BEES",
+      "games": 20822744,
       "sourceRank": 30,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1062",
-      "name": "Omni Soul",
-      "rarity": "prismatic",
+      "sourceSlug": "3116",
+      "name": "Take'em Down Down Down",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 51.54,
-      "pickRate": 0.94,
-      "augmentId": "ARAM_OmniSoul",
+      "winRate": 51.53,
+      "pickRate": 4.91,
+      "augmentId": "TakeemDownDownDown",
       "identity": "key",
-      "sourceKey": "ARAM_OmniSoul",
-      "games": 1519266,
+      "sourceKey": "TakeemDownDownDown",
+      "games": 10861042,
       "sourceRank": 31,
       "sourceTier": 2
     },
@@ -2645,26 +2645,26 @@
       "name": "Dual Wield",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 51.52,
+      "winRate": 51.49,
       "pickRate": 2.64,
       "augmentId": "ARAM_DualWield",
       "identity": "key",
       "sourceKey": "ARAM_DualWield",
-      "games": 4247333,
+      "games": 5832276,
       "sourceRank": 32,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "3116",
-      "name": "Take'em Down Down Down",
-      "rarity": "gold",
+      "sourceSlug": "1062",
+      "name": "Omni Soul",
+      "rarity": "prismatic",
       "availability": "live",
       "winRate": 51.5,
-      "pickRate": 4.95,
-      "augmentId": "TakeemDownDownDown",
+      "pickRate": 0.93,
+      "augmentId": "ARAM_OmniSoul",
       "identity": "key",
-      "sourceKey": "TakeemDownDownDown",
-      "games": 7959794,
+      "sourceKey": "ARAM_OmniSoul",
+      "games": 2067420,
       "sourceRank": 33,
       "sourceTier": 2
     },
@@ -2673,12 +2673,12 @@
       "name": "Wooglet's Witchcap",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 51.47,
+      "winRate": 51.46,
       "pickRate": 1.88,
       "augmentId": "ARAM_Quest_WoogletsWitchcap",
       "identity": "key",
       "sourceKey": "ARAM_Quest_WoogletsWitchcap",
-      "games": 3024910,
+      "games": 4152968,
       "sourceRank": 34,
       "sourceTier": 2
     },
@@ -2687,12 +2687,12 @@
       "name": "Infinite Recursion",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 51.4,
-      "pickRate": 3.91,
+      "winRate": 51.38,
+      "pickRate": 3.92,
       "augmentId": "InfiniteRecursion",
       "identity": "key",
       "sourceKey": "InfiniteRecursion",
-      "games": 6296172,
+      "games": 8661300,
       "sourceRank": 35,
       "sourceTier": 2
     },
@@ -2701,12 +2701,12 @@
       "name": "Homeguard",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 51.31,
-      "pickRate": 2.07,
+      "winRate": 51.34,
+      "pickRate": 2.09,
       "augmentId": "ARAM_Homeguard",
       "identity": "key",
       "sourceKey": "ARAM_Homeguard",
-      "games": 3326325,
+      "games": 4629823,
       "sourceRank": 36,
       "sourceTier": 2
     },
@@ -2715,27 +2715,13 @@
       "name": "Spin To Win",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 51.3,
+      "winRate": 51.31,
       "pickRate": 1.28,
       "augmentId": "ARAM_SpinToWin",
       "identity": "key",
       "sourceKey": "ARAM_SpinToWin",
-      "games": 2061582,
+      "games": 2826009,
       "sourceRank": 37,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "1015",
-      "name": "Circle of Death",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 51.29,
-      "pickRate": 0.85,
-      "augmentId": "ARAM_CircleofDeath",
-      "identity": "key",
-      "sourceKey": "ARAM_CircleofDeath",
-      "games": 1361230,
-      "sourceRank": 38,
       "sourceTier": 2
     },
     {
@@ -2744,26 +2730,26 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 51.28,
-      "pickRate": 0.87,
+      "pickRate": 0.88,
       "augmentId": "Bonk",
       "identity": "key",
       "sourceKey": "Bonk",
-      "games": 1405564,
-      "sourceRank": 39,
+      "games": 1953037,
+      "sourceRank": 38,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1007",
-      "name": "Blunt Force",
-      "rarity": "silver",
+      "sourceSlug": "1015",
+      "name": "Circle of Death",
+      "rarity": "prismatic",
       "availability": "live",
-      "winRate": 51.23,
-      "pickRate": 4.22,
-      "augmentId": "ARAM_BluntForce",
+      "winRate": 51.27,
+      "pickRate": 0.84,
+      "augmentId": "ARAM_CircleofDeath",
       "identity": "key",
-      "sourceKey": "ARAM_BluntForce",
-      "games": 6786174,
-      "sourceRank": 40,
+      "sourceKey": "ARAM_CircleofDeath",
+      "games": 1863619,
+      "sourceRank": 39,
       "sourceTier": 2
     },
     {
@@ -2772,11 +2758,25 @@
       "rarity": "silver",
       "availability": "live",
       "winRate": 51.25,
-      "pickRate": 1.25,
+      "pickRate": 1.24,
       "augmentId": "ARAM_Upgrade_Immolate",
       "identity": "key",
       "sourceKey": "ARAM_Upgrade_Immolate",
-      "games": 2007680,
+      "games": 2746431,
+      "sourceRank": 40,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "1007",
+      "name": "Blunt Force",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 51.19,
+      "pickRate": 4.23,
+      "augmentId": "ARAM_BluntForce",
+      "identity": "key",
+      "sourceKey": "ARAM_BluntForce",
+      "games": 9350756,
       "sourceRank": 41,
       "sourceTier": 2
     },
@@ -2786,11 +2786,11 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 51.2,
-      "pickRate": 2.74,
+      "pickRate": 2.0,
       "augmentId": "BurstingTeeth",
       "identity": "key",
       "sourceKey": "BurstingTeeth",
-      "games": 4411829,
+      "games": 4416396,
       "sourceRank": 42,
       "sourceTier": 2
     },
@@ -2799,12 +2799,12 @@
       "name": "Heavy Hitter",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 51.2,
+      "winRate": 51.19,
       "pickRate": 2.53,
       "augmentId": "ARAM_HeavyHitter",
       "identity": "key",
       "sourceKey": "ARAM_HeavyHitter",
-      "games": 4075695,
+      "games": 5601416,
       "sourceRank": 43,
       "sourceTier": 2
     },
@@ -2813,12 +2813,12 @@
       "name": "Don't Blink",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 51.23,
+      "winRate": 51.22,
       "pickRate": 0.5,
       "augmentId": "ARAM_DontBlink",
       "identity": "key",
       "sourceKey": "ARAM_DontBlink",
-      "games": 808077,
+      "games": 1109893,
       "sourceRank": 44,
       "sourceTier": 2
     },
@@ -2827,12 +2827,12 @@
       "name": "escAPADe",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 51.1,
+      "winRate": 51.08,
       "pickRate": 1.65,
       "augmentId": "ARAM_escAPADe",
       "identity": "key",
       "sourceKey": "ARAM_escAPADe",
-      "games": 2662533,
+      "games": 3659157,
       "sourceRank": 45,
       "sourceTier": 2
     },
@@ -2841,26 +2841,26 @@
       "name": "Final Form",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 50.97,
-      "pickRate": 2.35,
+      "winRate": 50.94,
+      "pickRate": 2.33,
       "augmentId": "FinalForm",
       "identity": "key",
       "sourceKey": "FinalForm",
-      "games": 3778972,
+      "games": 5148882,
       "sourceRank": 46,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1038",
-      "name": "From Beginning To End",
-      "rarity": "gold",
+      "sourceSlug": "1056",
+      "name": "Mind to Matter",
+      "rarity": "silver",
       "availability": "live",
-      "winRate": 50.92,
-      "pickRate": 3.3,
-      "augmentId": "ARAM_FromBeginningToEnd",
+      "winRate": 50.93,
+      "pickRate": 1.41,
+      "augmentId": "ARAM_MindtoMatter",
       "identity": "key",
-      "sourceKey": "ARAM_FromBeginningToEnd",
-      "games": 5316755,
+      "sourceKey": "ARAM_MindtoMatter",
+      "games": 3113827,
       "sourceRank": 47,
       "sourceTier": 2
     },
@@ -2870,25 +2870,25 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 50.94,
-      "pickRate": 0.71,
+      "pickRate": 0.7,
       "augmentId": "Ability_SelfAOE_DoubleCast",
       "identity": "key",
       "sourceKey": "Ability_SelfAOE_DoubleCast",
-      "games": 1136407,
+      "games": 1550153,
       "sourceRank": 48,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1056",
-      "name": "Mind to Matter",
-      "rarity": "silver",
+      "sourceSlug": "1038",
+      "name": "From Beginning To End",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 50.92,
-      "pickRate": 1.41,
-      "augmentId": "ARAM_MindtoMatter",
+      "winRate": 50.87,
+      "pickRate": 3.29,
+      "augmentId": "ARAM_FromBeginningToEnd",
       "identity": "key",
-      "sourceKey": "ARAM_MindtoMatter",
-      "games": 2271823,
+      "sourceKey": "ARAM_FromBeginningToEnd",
+      "games": 7282420,
       "sourceRank": 49,
       "sourceTier": 2
     },
@@ -2897,12 +2897,12 @@
       "name": "Urf's Champion",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 50.88,
-      "pickRate": 1.63,
+      "winRate": 50.87,
+      "pickRate": 1.62,
       "augmentId": "ARAM_Quest_UrfsChampion",
       "identity": "key",
       "sourceKey": "ARAM_Quest_UrfsChampion",
-      "games": 2624381,
+      "games": 3580505,
       "sourceRank": 50,
       "sourceTier": 2
     },
@@ -2911,12 +2911,12 @@
       "name": "Infernal Conduit",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 50.85,
-      "pickRate": 2.25,
+      "winRate": 50.86,
+      "pickRate": 2.24,
       "augmentId": "ARAM_InfernalConduit",
       "identity": "key",
       "sourceKey": "ARAM_InfernalConduit",
-      "games": 3614332,
+      "games": 4952249,
       "sourceRank": 51,
       "sourceTier": 2
     },
@@ -2925,26 +2925,26 @@
       "name": "Ethereal Weapon",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 50.83,
-      "pickRate": 5.01,
+      "winRate": 50.81,
+      "pickRate": 5.06,
       "augmentId": "ARAM_EtherealWeapon",
       "identity": "key",
       "sourceKey": "ARAM_EtherealWeapon",
-      "games": 8055419,
+      "games": 11192697,
       "sourceRank": 52,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1077",
-      "name": "Soul Siphon",
+      "sourceSlug": "2132",
+      "name": "Warlock Juicebox",
       "rarity": "gold",
       "availability": "live",
       "winRate": 50.75,
-      "pickRate": 3.64,
-      "augmentId": "ARAM_SoulSiphon",
+      "pickRate": 4.6,
+      "augmentId": "WarlockJuicebox",
       "identity": "key",
-      "sourceKey": "ARAM_SoulSiphon",
-      "games": 5853566,
+      "sourceKey": "WarlockJuicebox",
+      "games": 10176614,
       "sourceRank": 53,
       "sourceTier": 2
     },
@@ -2954,25 +2954,25 @@
       "rarity": "silver",
       "availability": "live",
       "winRate": 50.77,
-      "pickRate": 0.93,
+      "pickRate": 0.91,
       "augmentId": "Fruitify",
       "identity": "key",
       "sourceKey": "Fruitify",
-      "games": 1498026,
+      "games": 2021892,
       "sourceRank": 54,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "2132",
-      "name": "Warlock Juicebox",
+      "sourceSlug": "1077",
+      "name": "Soul Siphon",
       "rarity": "gold",
       "availability": "live",
       "winRate": 50.73,
-      "pickRate": 4.61,
-      "augmentId": "WarlockJuicebox",
+      "pickRate": 3.64,
+      "augmentId": "ARAM_SoulSiphon",
       "identity": "key",
-      "sourceKey": "WarlockJuicebox",
-      "games": 7420633,
+      "sourceKey": "ARAM_SoulSiphon",
+      "games": 8058526,
       "sourceRank": 55,
       "sourceTier": 2
     },
@@ -2982,12 +2982,26 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 50.71,
-      "pickRate": 4.63,
+      "pickRate": 4.65,
       "augmentId": "ARAM_Eureka",
       "identity": "key",
       "sourceKey": "ARAM_Eureka",
-      "games": 7458246,
+      "games": 10280919,
       "sourceRank": 56,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "1324",
+      "name": "Protein Shake",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 50.77,
+      "pickRate": 0.24,
+      "augmentId": "ARAM_ProteinShake",
+      "identity": "key",
+      "sourceKey": "ARAM_ProteinShake",
+      "games": 530046,
+      "sourceRank": 57,
       "sourceTier": 2
     },
     {
@@ -2996,12 +3010,12 @@
       "rarity": "silver",
       "availability": "live",
       "winRate": 50.69,
-      "pickRate": 2.17,
+      "pickRate": 2.18,
       "augmentId": "Upgrade_DeathDance",
       "identity": "key",
       "sourceKey": "Upgrade_DeathDance",
-      "games": 3499677,
-      "sourceRank": 57,
+      "games": 4819636,
+      "sourceRank": 58,
       "sourceTier": 2
     },
     {
@@ -3009,26 +3023,12 @@
       "name": "Zealot",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.65,
-      "pickRate": 2.44,
+      "winRate": 50.62,
+      "pickRate": 2.45,
       "augmentId": "ARAM_Zealot",
       "identity": "key",
       "sourceKey": "ARAM_Zealot",
-      "games": 3932687,
-      "sourceRank": 58,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "1324",
-      "name": "Protein Shake",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 50.72,
-      "pickRate": 0.24,
-      "augmentId": "ARAM_ProteinShake",
-      "identity": "key",
-      "sourceKey": "ARAM_ProteinShake",
-      "games": 380218,
+      "games": 5428838,
       "sourceRank": 59,
       "sourceTier": 2
     },
@@ -3037,41 +3037,27 @@
       "name": "Erosion",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.62,
-      "pickRate": 1.52,
+      "winRate": 50.61,
+      "pickRate": 1.54,
       "augmentId": "ARAM_Erosion",
       "identity": "key",
       "sourceKey": "ARAM_Erosion",
-      "games": 2442752,
+      "games": 3403737,
       "sourceRank": 60,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "3149",
-      "name": "Group Hug",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 50.68,
-      "pickRate": 0.16,
-      "augmentId": "GroupHug",
-      "identity": "key",
-      "sourceKey": "GroupHug",
-      "games": 252970,
-      "sourceRank": 61,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "3094",
-      "name": "Lich Brain",
+      "sourceSlug": "3025",
+      "name": "Sound Barrier",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.54,
-      "pickRate": 1.22,
-      "augmentId": "LichBrain",
+      "winRate": 50.8,
+      "pickRate": 0.03,
+      "augmentId": "Sound_Barrier",
       "identity": "key",
-      "sourceKey": "LichBrain",
-      "games": 1962134,
-      "sourceRank": 62,
+      "sourceKey": "Sound_Barrier",
+      "games": 55209,
+      "sourceRank": 61,
       "sourceTier": 2
     },
     {
@@ -3079,12 +3065,26 @@
       "name": "Leg Day",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.53,
-      "pickRate": 1.99,
+      "winRate": 50.55,
+      "pickRate": 2.01,
       "augmentId": "ARAM_LegDay",
       "identity": "key",
       "sourceKey": "ARAM_LegDay",
-      "games": 3208157,
+      "games": 4435705,
+      "sourceRank": 62,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "3149",
+      "name": "Group Hug",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 50.62,
+      "pickRate": 0.16,
+      "augmentId": "GroupHug",
+      "identity": "key",
+      "sourceKey": "GroupHug",
+      "games": 347917,
       "sourceRank": 63,
       "sourceTier": 2
     },
@@ -3094,12 +3094,26 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 50.55,
-      "pickRate": 0.8,
+      "pickRate": 0.78,
       "augmentId": "ARAM_EndlessHunt",
       "identity": "key",
       "sourceKey": "ARAM_EndlessHunt",
-      "games": 1279302,
+      "games": 1724365,
       "sourceRank": 64,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "3094",
+      "name": "Lich Brain",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 50.52,
+      "pickRate": 1.28,
+      "augmentId": "LichBrain",
+      "identity": "key",
+      "sourceKey": "LichBrain",
+      "games": 2841586,
+      "sourceRank": 65,
       "sourceTier": 2
     },
     {
@@ -3108,25 +3122,11 @@
       "rarity": "silver",
       "availability": "live",
       "winRate": 50.51,
-      "pickRate": 1.58,
+      "pickRate": 1.15,
       "augmentId": "ForgedByTheMaster",
       "identity": "key",
       "sourceKey": "ForgedByTheMaster",
-      "games": 2545865,
-      "sourceRank": 65,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "3025",
-      "name": "Sound Barrier",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 50.83,
-      "pickRate": 0.01,
-      "augmentId": "Sound_Barrier",
-      "identity": "key",
-      "sourceKey": "Sound_Barrier",
-      "games": 23726,
+      "games": 2548468,
       "sourceRank": 66,
       "sourceTier": 2
     },
@@ -3135,12 +3135,12 @@
       "name": "Phenomenal Evil",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 50.34,
-      "pickRate": 3.43,
+      "winRate": 50.32,
+      "pickRate": 3.42,
       "augmentId": "ARAM_PhenomenalEvil",
       "identity": "key",
       "sourceKey": "ARAM_PhenomenalEvil",
-      "games": 5515903,
+      "games": 7559414,
       "sourceRank": 67,
       "sourceTier": 2
     },
@@ -3149,27 +3149,13 @@
       "name": "Tank Engine",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 50.33,
-      "pickRate": 4.19,
+      "winRate": 50.31,
+      "pickRate": 4.23,
       "augmentId": "ARAM_TankEngine",
       "identity": "key",
       "sourceKey": "ARAM_TankEngine",
-      "games": 6737866,
+      "games": 9356207,
       "sourceRank": 68,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "3134",
-      "name": "Lonely Warrior",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 50.32,
-      "pickRate": 0.75,
-      "augmentId": "LonelyWarrior",
-      "identity": "key",
-      "sourceKey": "LonelyWarrior",
-      "games": 1204808,
-      "sourceRank": 69,
       "sourceTier": 2
     },
     {
@@ -3177,26 +3163,40 @@
       "name": "Goredrink",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.25,
-      "pickRate": 3.04,
+      "winRate": 50.28,
+      "pickRate": 3.05,
       "augmentId": "ARAM_Goredrink",
       "identity": "key",
       "sourceKey": "ARAM_Goredrink",
-      "games": 4885485,
+      "games": 6740153,
+      "sourceRank": 69,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "3134",
+      "name": "Lonely Warrior",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 50.29,
+      "pickRate": 0.91,
+      "augmentId": "LonelyWarrior",
+      "identity": "key",
+      "sourceKey": "LonelyWarrior",
+      "games": 2004744,
       "sourceRank": 70,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1403",
-      "name": "Stats on Stats!",
+      "sourceSlug": "1311",
+      "name": "Overflow",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 50.24,
-      "pickRate": 1.58,
-      "augmentId": "ARAM_StatsOnStats",
+      "winRate": 50.26,
+      "pickRate": 1.07,
+      "augmentId": "ARAM_Overflow",
       "identity": "key",
-      "sourceKey": "ARAM_StatsOnStats",
-      "games": 2545016,
+      "sourceKey": "ARAM_Overflow",
+      "games": 2363329,
       "sourceRank": 71,
       "sourceTier": 2
     },
@@ -3205,12 +3205,12 @@
       "name": "First-Aid Kit",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.28,
+      "winRate": 50.27,
       "pickRate": 0.32,
       "augmentId": "ARAM_FirstAidKit",
       "identity": "key",
       "sourceKey": "ARAM_FirstAidKit",
-      "games": 522793,
+      "games": 717204,
       "sourceRank": 72,
       "sourceTier": 2
     },
@@ -3219,55 +3219,27 @@
       "name": "Deft",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.23,
-      "pickRate": 2.29,
+      "winRate": 50.21,
+      "pickRate": 2.31,
       "augmentId": "ARAM_Deft",
       "identity": "key",
       "sourceKey": "ARAM_Deft",
-      "games": 3690338,
+      "games": 5110472,
       "sourceRank": 73,
       "sourceTier": 2
     },
     {
-      "sourceSlug": "1311",
-      "name": "Overflow",
+      "sourceSlug": "1403",
+      "name": "Stats on Stats!",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 50.24,
-      "pickRate": 1.07,
-      "augmentId": "ARAM_Overflow",
+      "winRate": 50.19,
+      "pickRate": 1.59,
+      "augmentId": "ARAM_StatsOnStats",
       "identity": "key",
-      "sourceKey": "ARAM_Overflow",
-      "games": 1729727,
+      "sourceKey": "ARAM_StatsOnStats",
+      "games": 3510188,
       "sourceRank": 74,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "1180",
-      "name": "Big Brain",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 50.21,
-      "pickRate": 0.88,
-      "augmentId": "ARAM_BigBrain",
-      "identity": "key",
-      "sourceKey": "ARAM_BigBrain",
-      "games": 1416685,
-      "sourceRank": 75,
-      "sourceTier": 2
-    },
-    {
-      "sourceSlug": "2129",
-      "name": "Terrain'd",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 50.23,
-      "pickRate": 0.38,
-      "augmentId": "Terraind",
-      "identity": "key",
-      "sourceKey": "Terraind",
-      "games": 613712,
-      "sourceRank": 76,
       "sourceTier": 2
     },
     {
@@ -3275,12 +3247,40 @@
       "name": "Don't Change the Channel",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.2,
+      "winRate": 50.22,
       "pickRate": 0.49,
       "augmentId": "DontChangeTheChannel",
       "identity": "key",
       "sourceKey": "DontChangeTheChannel",
-      "games": 788558,
+      "games": 1080076,
+      "sourceRank": 75,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "1180",
+      "name": "Big Brain",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 50.18,
+      "pickRate": 0.88,
+      "augmentId": "ARAM_BigBrain",
+      "identity": "key",
+      "sourceKey": "ARAM_BigBrain",
+      "games": 1946151,
+      "sourceRank": 76,
+      "sourceTier": 2
+    },
+    {
+      "sourceSlug": "2129",
+      "name": "Terrain'd",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 50.2,
+      "pickRate": 0.38,
+      "augmentId": "Terraind",
+      "identity": "key",
+      "sourceKey": "Terraind",
+      "games": 851527,
       "sourceRank": 77,
       "sourceTier": 2
     },
@@ -3289,12 +3289,12 @@
       "name": "Empyrean Promise",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 50.22,
+      "winRate": 50.21,
       "pickRate": 0.12,
       "augmentId": "EmpyreanPromise",
       "identity": "key",
       "sourceKey": "EmpyreanPromise",
-      "games": 198875,
+      "games": 275788,
       "sourceRank": 78,
       "sourceTier": 2
     },
@@ -3303,12 +3303,12 @@
       "name": "Donation",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 50.06,
-      "pickRate": 2.64,
+      "winRate": 50.05,
+      "pickRate": 2.66,
       "augmentId": "Donation",
       "identity": "key",
       "sourceKey": "Donation",
-      "games": 4251192,
+      "games": 5891102,
       "sourceRank": 79,
       "sourceTier": 2
     },
@@ -3317,27 +3317,13 @@
       "name": "Ocean Soul",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 50.02,
-      "pickRate": 1.3,
+      "winRate": 50.03,
+      "pickRate": 1.29,
       "augmentId": "ARAM_OceanSoul",
       "identity": "key",
       "sourceKey": "ARAM_OceanSoul",
-      "games": 2085121,
+      "games": 2863147,
       "sourceRank": 80,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2107",
-      "name": "Hellbent",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 50.06,
-      "pickRate": 0.4,
-      "augmentId": "ARAM_Hellbent",
-      "identity": "key",
-      "sourceKey": "ARAM_Hellbent",
-      "games": 646879,
-      "sourceRank": 81,
       "sourceTier": 3
     },
     {
@@ -3346,11 +3332,25 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 50.03,
-      "pickRate": 0.72,
+      "pickRate": 0.71,
       "augmentId": "Goldrend",
       "identity": "key",
       "sourceKey": "Goldrend",
-      "games": 1154292,
+      "games": 1577565,
+      "sourceRank": 81,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2107",
+      "name": "Hellbent",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 50.06,
+      "pickRate": 0.29,
+      "augmentId": "ARAM_Hellbent",
+      "identity": "key",
+      "sourceKey": "ARAM_Hellbent",
+      "games": 647538,
       "sourceRank": 82,
       "sourceTier": 3
     },
@@ -3359,12 +3359,12 @@
       "name": "Blade Waltz",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.94,
+      "winRate": 49.9,
       "pickRate": 1.11,
       "augmentId": "ARAM_BladeWaltz",
       "identity": "key",
       "sourceKey": "ARAM_BladeWaltz",
-      "games": 1787368,
+      "games": 2456017,
       "sourceRank": 83,
       "sourceTier": 3
     },
@@ -3373,27 +3373,13 @@
       "name": "Pressure Cooker",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.91,
+      "winRate": 49.85,
       "pickRate": 1.33,
       "augmentId": "PressureCooker",
       "identity": "key",
       "sourceKey": "PressureCooker",
-      "games": 2140820,
+      "games": 2938379,
       "sourceRank": 84,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1076",
-      "name": "Sonic Boom",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 49.96,
-      "pickRate": 0.28,
-      "augmentId": "ARAM_SonicBoom",
-      "identity": "key",
-      "sourceKey": "ARAM_SonicBoom",
-      "games": 442942,
-      "sourceRank": 85,
       "sourceTier": 3
     },
     {
@@ -3401,41 +3387,41 @@
       "name": "Jeweled Bracelet",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.87,
-      "pickRate": 2.22,
+      "winRate": 49.83,
+      "pickRate": 2.26,
       "augmentId": "JeweledBracelet",
       "identity": "key",
       "sourceKey": "JeweledBracelet",
-      "games": 3578673,
+      "games": 4990490,
+      "sourceRank": 85,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1076",
+      "name": "Sonic Boom",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 49.84,
+      "pickRate": 0.28,
+      "augmentId": "ARAM_SonicBoom",
+      "identity": "key",
+      "sourceKey": "ARAM_SonicBoom",
+      "games": 609302,
       "sourceRank": 86,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "3132",
-      "name": "Heavy Is The Crown",
+      "sourceSlug": "1373",
+      "name": "Shrink Engine",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.82,
-      "pickRate": 2.04,
-      "augmentId": "HeavyIsTheCrown",
+      "winRate": 49.76,
+      "pickRate": 6.37,
+      "augmentId": "ShrinkEngine",
       "identity": "key",
-      "sourceKey": "HeavyIsTheCrown",
-      "games": 3276834,
+      "sourceKey": "ShrinkEngine",
+      "games": 14083730,
       "sourceRank": 87,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1034",
-      "name": "Veil of Warding",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 49.85,
-      "pickRate": 0.58,
-      "augmentId": "VeilOfWarding",
-      "identity": "key",
-      "sourceKey": "VeilOfWarding",
-      "games": 931539,
-      "sourceRank": 88,
       "sourceTier": 3
     },
     {
@@ -3443,12 +3429,26 @@
       "name": "With Haste",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.82,
-      "pickRate": 1.64,
+      "winRate": 49.78,
+      "pickRate": 1.65,
       "augmentId": "ARAM_WithHaste",
       "identity": "key",
       "sourceKey": "ARAM_WithHaste",
-      "games": 2640992,
+      "games": 3646978,
+      "sourceRank": 88,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1034",
+      "name": "Veil of Warding",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 49.8,
+      "pickRate": 0.59,
+      "augmentId": "VeilOfWarding",
+      "identity": "key",
+      "sourceKey": "VeilOfWarding",
+      "games": 1295316,
       "sourceRank": 89,
       "sourceTier": 3
     },
@@ -3457,12 +3457,12 @@
       "name": "Earthwake",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.86,
-      "pickRate": 0.31,
+      "winRate": 49.81,
+      "pickRate": 0.3,
       "augmentId": "ARAM_Earthwake",
       "identity": "key",
       "sourceKey": "ARAM_Earthwake",
-      "games": 495957,
+      "games": 673437,
       "sourceRank": 90,
       "sourceTier": 3
     },
@@ -3471,26 +3471,26 @@
       "name": "Marksmage",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.79,
-      "pickRate": 2.02,
+      "winRate": 49.76,
+      "pickRate": 2.03,
       "augmentId": "ARAM_Marksmage",
       "identity": "key",
       "sourceKey": "ARAM_Marksmage",
-      "games": 3257352,
+      "games": 4485843,
       "sourceRank": 91,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1373",
-      "name": "Shrink Engine",
+      "sourceSlug": "3132",
+      "name": "Heavy Is The Crown",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.77,
-      "pickRate": 6.36,
-      "augmentId": "ShrinkEngine",
+      "winRate": 49.73,
+      "pickRate": 2.0,
+      "augmentId": "HeavyIsTheCrown",
       "identity": "key",
-      "sourceKey": "ShrinkEngine",
-      "games": 10237168,
+      "sourceKey": "HeavyIsTheCrown",
+      "games": 4420169,
       "sourceRank": 92,
       "sourceTier": 3
     },
@@ -3499,12 +3499,12 @@
       "name": "Transmute: Prismatic",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.7,
-      "pickRate": 8.09,
+      "winRate": 49.71,
+      "pickRate": 8.14,
       "augmentId": "ARAM_TransmutePrismatic",
       "identity": "key",
       "sourceKey": "ARAM_TransmutePrismatic",
-      "games": 13016249,
+      "games": 18015278,
       "sourceRank": 93,
       "sourceTier": 3
     },
@@ -3513,12 +3513,12 @@
       "name": "Transmute: Chaos",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.68,
-      "pickRate": 2.87,
+      "winRate": 49.67,
+      "pickRate": 2.86,
       "augmentId": "ARAM_TransmuteChaos",
       "identity": "key",
       "sourceKey": "ARAM_TransmuteChaos",
-      "games": 4616898,
+      "games": 6330414,
       "sourceRank": 94,
       "sourceTier": 3
     },
@@ -3527,41 +3527,13 @@
       "name": "Stats on Stats on Stats!",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.69,
+      "winRate": 49.67,
       "pickRate": 0.83,
       "augmentId": "ARAM_StatsOnStatsOnStats",
       "identity": "key",
       "sourceKey": "ARAM_StatsOnStatsOnStats",
-      "games": 1340901,
+      "games": 1827977,
       "sourceRank": 95,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2140",
-      "name": "Upgrade Ravenous Hydra",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 49.65,
-      "pickRate": 0.87,
-      "augmentId": "Upgrade_Ravenous",
-      "identity": "key",
-      "sourceKey": "Upgrade_Ravenous",
-      "games": 1395367,
-      "sourceRank": 96,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1115",
-      "name": "Scopiest Weapons",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 49.62,
-      "pickRate": 2.06,
-      "augmentId": "ARAM_ScopiestWeapons",
-      "identity": "key",
-      "sourceKey": "ARAM_ScopiestWeapons",
-      "games": 3317996,
-      "sourceRank": 97,
       "sourceTier": 3
     },
     {
@@ -3570,11 +3542,39 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 49.62,
-      "pickRate": 0.76,
+      "pickRate": 0.73,
       "augmentId": "Totentanz",
       "identity": "key",
       "sourceKey": "Totentanz",
-      "games": 1230856,
+      "games": 1608739,
+      "sourceRank": 96,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1115",
+      "name": "Scopiest Weapons",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 49.6,
+      "pickRate": 2.06,
+      "augmentId": "ARAM_ScopiestWeapons",
+      "identity": "key",
+      "sourceKey": "ARAM_ScopiestWeapons",
+      "games": 4546985,
+      "sourceRank": 97,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2140",
+      "name": "Upgrade Ravenous Hydra",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 49.6,
+      "pickRate": 0.87,
+      "augmentId": "Upgrade_Ravenous",
+      "identity": "key",
+      "sourceKey": "Upgrade_Ravenous",
+      "games": 1918946,
       "sourceRank": 98,
       "sourceTier": 3
     },
@@ -3583,12 +3583,12 @@
       "name": "Growth Spurt",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.59,
-      "pickRate": 1.24,
+      "winRate": 49.56,
+      "pickRate": 1.25,
       "augmentId": "GrowthSpurt",
       "identity": "key",
       "sourceKey": "GrowthSpurt",
-      "games": 2000343,
+      "games": 2771538,
       "sourceRank": 99,
       "sourceTier": 3
     },
@@ -3597,12 +3597,12 @@
       "name": "Vulnerability",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.46,
-      "pickRate": 3.3,
+      "winRate": 49.43,
+      "pickRate": 3.29,
       "augmentId": "ARAM_Vulnerability",
       "identity": "key",
       "sourceKey": "ARAM_Vulnerability",
-      "games": 5318579,
+      "games": 7268778,
       "sourceRank": 100,
       "sourceTier": 3
     },
@@ -3611,27 +3611,13 @@
       "name": "Scopier Weapons",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.43,
-      "pickRate": 3.18,
+      "winRate": 49.4,
+      "pickRate": 3.19,
       "augmentId": "ARAM_ScopierWeapons",
       "identity": "key",
       "sourceKey": "ARAM_ScopierWeapons",
-      "games": 5117169,
+      "games": 7062136,
       "sourceRank": 101,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1013",
-      "name": "Celestial Body",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 49.38,
-      "pickRate": 2.15,
-      "augmentId": "ARAM_CelestialBody",
-      "identity": "key",
-      "sourceKey": "ARAM_CelestialBody",
-      "games": 3465623,
-      "sourceRank": 102,
       "sourceTier": 3
     },
     {
@@ -3639,12 +3625,26 @@
       "name": "Courage of the Colossus",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.37,
-      "pickRate": 0.95,
+      "winRate": 49.36,
+      "pickRate": 0.94,
       "augmentId": "ARAM_CourageoftheColossus",
       "identity": "key",
       "sourceKey": "ARAM_CourageoftheColossus",
-      "games": 1523614,
+      "games": 2083165,
+      "sourceRank": 102,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1013",
+      "name": "Celestial Body",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 49.33,
+      "pickRate": 2.16,
+      "augmentId": "ARAM_CelestialBody",
+      "identity": "key",
+      "sourceKey": "ARAM_CelestialBody",
+      "games": 4782668,
       "sourceRank": 103,
       "sourceTier": 3
     },
@@ -3653,41 +3653,13 @@
       "name": "Upgrade Stormsurge",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.34,
-      "pickRate": 2.35,
+      "winRate": 49.32,
+      "pickRate": 2.48,
       "augmentId": "Upgrade_Stormsurge",
       "identity": "key",
       "sourceKey": "Upgrade_Stormsurge",
-      "games": 3776919,
+      "games": 5475570,
       "sourceRank": 104,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1079",
-      "name": "Symphony of War",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 49.34,
-      "pickRate": 1.32,
-      "augmentId": "ARAM_SymphonyofWar",
-      "identity": "key",
-      "sourceKey": "ARAM_SymphonyofWar",
-      "games": 2120119,
-      "sourceRank": 105,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1141",
-      "name": "All For You",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 49.32,
-      "pickRate": 0.27,
-      "augmentId": "ARAM_AllForYou",
-      "identity": "key",
-      "sourceKey": "ARAM_AllForYou",
-      "games": 433059,
-      "sourceRank": 106,
       "sourceTier": 3
     },
     {
@@ -3695,12 +3667,40 @@
       "name": "Kill Secured",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 49.28,
+      "winRate": 49.32,
       "pickRate": 0.7,
       "augmentId": "KillSecured",
       "identity": "key",
       "sourceKey": "KillSecured",
-      "games": 1120998,
+      "games": 1553302,
+      "sourceRank": 105,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1079",
+      "name": "Symphony of War",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 49.29,
+      "pickRate": 1.3,
+      "augmentId": "ARAM_SymphonyofWar",
+      "identity": "key",
+      "sourceKey": "ARAM_SymphonyofWar",
+      "games": 2881714,
+      "sourceRank": 106,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2103",
+      "name": "From Downtown",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 49.21,
+      "pickRate": 1.64,
+      "augmentId": "ARAM_BangBang",
+      "identity": "key",
+      "sourceKey": "ARAM_BangBang",
+      "games": 3621712,
       "sourceRank": 107,
       "sourceTier": 3
     },
@@ -3709,12 +3709,12 @@
       "name": "FireFox",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 49.25,
-      "pickRate": 0.68,
+      "winRate": 49.22,
+      "pickRate": 0.69,
       "augmentId": "ARAM_Firefox",
       "identity": "key",
       "sourceKey": "ARAM_Firefox",
-      "games": 1099931,
+      "games": 1517943,
       "sourceRank": 108,
       "sourceTier": 3
     },
@@ -3723,41 +3723,13 @@
       "name": "Biggest Snowball Ever",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.2,
-      "pickRate": 2.89,
+      "winRate": 49.19,
+      "pickRate": 2.87,
       "augmentId": "BiggestSnowballEver",
       "identity": "key",
       "sourceKey": "BiggestSnowballEver",
-      "games": 4651455,
+      "games": 6348612,
       "sourceRank": 109,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2103",
-      "name": "From Downtown",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 49.2,
-      "pickRate": 1.63,
-      "augmentId": "ARAM_BangBang",
-      "identity": "key",
-      "sourceKey": "ARAM_BangBang",
-      "games": 2628743,
-      "sourceRank": 110,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1375",
-      "name": "Soul Eater",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 49.2,
-      "pickRate": 0.76,
-      "augmentId": "SoulEater",
-      "identity": "key",
-      "sourceKey": "SoulEater",
-      "games": 1225639,
-      "sourceRank": 111,
       "sourceTier": 3
     },
     {
@@ -3766,11 +3738,39 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 49.18,
-      "pickRate": 1.12,
+      "pickRate": 1.13,
       "augmentId": "ARAM_DawnbringersResolve",
       "identity": "key",
       "sourceKey": "ARAM_DawnbringersResolve",
-      "games": 1804064,
+      "games": 2505507,
+      "sourceRank": 110,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1375",
+      "name": "Soul Eater",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 49.17,
+      "pickRate": 0.76,
+      "augmentId": "SoulEater",
+      "identity": "key",
+      "sourceKey": "SoulEater",
+      "games": 1675528,
+      "sourceRank": 111,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1141",
+      "name": "All For You",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 49.2,
+      "pickRate": 0.27,
+      "augmentId": "ARAM_AllForYou",
+      "identity": "key",
+      "sourceKey": "ARAM_AllForYou",
+      "games": 592389,
       "sourceRank": 112,
       "sourceTier": 3
     },
@@ -3779,27 +3779,13 @@
       "name": "Flashy",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.15,
-      "pickRate": 1.44,
+      "winRate": 49.13,
+      "pickRate": 1.45,
       "augmentId": "ARAM_Flashy",
       "identity": "key",
       "sourceKey": "ARAM_Flashy",
-      "games": 2317965,
+      "games": 3197320,
       "sourceRank": 113,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1136",
-      "name": "Slap Around",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 49.13,
-      "pickRate": 1.13,
-      "augmentId": "ARAM_SlapAround",
-      "identity": "key",
-      "sourceKey": "ARAM_SlapAround",
-      "games": 1825660,
-      "sourceRank": 114,
       "sourceTier": 3
     },
     {
@@ -3812,22 +3798,22 @@
       "augmentId": "ARAM_Minionmancer",
       "identity": "key",
       "sourceKey": "ARAM_Minionmancer",
-      "games": 877576,
-      "sourceRank": 115,
+      "games": 1205598,
+      "sourceRank": 114,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "3053",
-      "name": "Mosh Monster",
-      "rarity": "prismatic",
+      "sourceSlug": "1136",
+      "name": "Slap Around",
+      "rarity": "silver",
       "availability": "live",
-      "winRate": 49.17,
-      "pickRate": 0.25,
-      "augmentId": "MoshMonster",
+      "winRate": 49.11,
+      "pickRate": 1.13,
+      "augmentId": "ARAM_SlapAround",
       "identity": "key",
-      "sourceKey": "MoshMonster",
-      "games": 396745,
-      "sourceRank": 116,
+      "sourceKey": "ARAM_SlapAround",
+      "games": 2495559,
+      "sourceRank": 115,
       "sourceTier": 3
     },
     {
@@ -3840,7 +3826,21 @@
       "augmentId": "ARAM_Dashing",
       "identity": "key",
       "sourceKey": "ARAM_Dashing",
-      "games": 2674896,
+      "games": 3681394,
+      "sourceRank": 116,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "3053",
+      "name": "Mosh Monster",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 49.15,
+      "pickRate": 0.24,
+      "augmentId": "MoshMonster",
+      "identity": "key",
+      "sourceKey": "MoshMonster",
+      "games": 539432,
       "sourceRank": 117,
       "sourceTier": 3
     },
@@ -3849,12 +3849,12 @@
       "name": "Tap Dancer",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 49.09,
+      "winRate": 49.06,
       "pickRate": 1.15,
       "augmentId": "ARAM_TapDancer",
       "identity": "key",
       "sourceKey": "ARAM_TapDancer",
-      "games": 1851227,
+      "games": 2533947,
       "sourceRank": 118,
       "sourceTier": 3
     },
@@ -3863,12 +3863,12 @@
       "name": "Upgrade Sheen",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 49.09,
+      "winRate": 49.05,
       "pickRate": 1.46,
       "augmentId": "ARAM_Upgrade_Sheen",
       "identity": "key",
       "sourceKey": "ARAM_Upgrade_Sheen",
-      "games": 2347187,
+      "games": 3220522,
       "sourceRank": 119,
       "sourceTier": 3
     },
@@ -3877,27 +3877,13 @@
       "name": "Mighty Shield",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 49.1,
+      "winRate": 49.09,
       "pickRate": 0.23,
       "augmentId": "MightyShield",
       "identity": "key",
       "sourceKey": "MightyShield",
-      "games": 369354,
+      "games": 509369,
       "sourceRank": 120,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2096",
-      "name": "Lil' Extra Help",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 49.01,
-      "pickRate": 1.37,
-      "augmentId": "LittleExtraHelp",
-      "identity": "key",
-      "sourceKey": "LittleExtraHelp",
-      "games": 2196890,
-      "sourceRank": 121,
       "sourceTier": 3
     },
     {
@@ -3905,13 +3891,13 @@
       "name": "Jeweled Gauntlet",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 48.98,
-      "pickRate": 6.5,
+      "winRate": 48.97,
+      "pickRate": 6.47,
       "augmentId": "ARAM_JeweledGauntlet",
       "identity": "key",
       "sourceKey": "ARAM_JeweledGauntlet",
-      "games": 10458967,
-      "sourceRank": 122,
+      "games": 14322473,
+      "sourceRank": 121,
       "sourceTier": 3
     },
     {
@@ -3920,26 +3906,26 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 48.99,
-      "pickRate": 0.93,
+      "pickRate": 0.91,
       "augmentId": "OminousPact",
       "identity": "key",
       "sourceKey": "OminousPact",
-      "games": 1495080,
-      "sourceRank": 123,
+      "games": 2023484,
+      "sourceRank": 122,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1054",
-      "name": "Master of Duality",
-      "rarity": "prismatic",
+      "sourceSlug": "2096",
+      "name": "Lil' Extra Help",
+      "rarity": "gold",
       "availability": "live",
       "winRate": 48.98,
-      "pickRate": 1.06,
-      "augmentId": "ARAM_MasterofDuality",
+      "pickRate": 1.36,
+      "augmentId": "LittleExtraHelp",
       "identity": "key",
-      "sourceKey": "ARAM_MasterofDuality",
-      "games": 1701019,
-      "sourceRank": 124,
+      "sourceKey": "LittleExtraHelp",
+      "games": 3019248,
+      "sourceRank": 123,
       "sourceTier": 3
     },
     {
@@ -3948,12 +3934,12 @@
       "rarity": "silver",
       "availability": "live",
       "winRate": 48.95,
-      "pickRate": 1.63,
+      "pickRate": 1.64,
       "augmentId": "ARAM_Upgrade_ZH",
       "identity": "key",
       "sourceKey": "ARAM_Upgrade_ZH",
-      "games": 2623564,
-      "sourceRank": 125,
+      "games": 3626419,
+      "sourceRank": 124,
       "sourceTier": 3
     },
     {
@@ -3962,26 +3948,26 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 48.94,
-      "pickRate": 1.84,
+      "pickRate": 1.83,
       "augmentId": "ARAM_GetExcited",
       "identity": "key",
       "sourceKey": "ARAM_GetExcited",
-      "games": 2965997,
-      "sourceRank": 126,
+      "games": 4055129,
+      "sourceRank": 125,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1068",
-      "name": "Recursion",
-      "rarity": "gold",
+      "sourceSlug": "1054",
+      "name": "Master of Duality",
+      "rarity": "prismatic",
       "availability": "live",
-      "winRate": 48.89,
-      "pickRate": 7.08,
-      "augmentId": "ARAM_Recursion",
+      "winRate": 48.94,
+      "pickRate": 1.05,
+      "augmentId": "ARAM_MasterofDuality",
       "identity": "key",
-      "sourceKey": "ARAM_Recursion",
-      "games": 11397854,
-      "sourceRank": 127,
+      "sourceKey": "ARAM_MasterofDuality",
+      "games": 2331310,
+      "sourceRank": 126,
       "sourceTier": 3
     },
     {
@@ -3989,12 +3975,26 @@
       "name": "Transmute: Gold",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.88,
-      "pickRate": 4.01,
+      "winRate": 48.91,
+      "pickRate": 4.03,
       "augmentId": "ARAM_TransmuteGold",
       "identity": "key",
       "sourceKey": "ARAM_TransmuteGold",
-      "games": 6454656,
+      "games": 8912963,
+      "sourceRank": 127,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2125",
+      "name": "It's Go Time",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 48.95,
+      "pickRate": 0.57,
+      "augmentId": "ItsGoTime",
+      "identity": "key",
+      "sourceKey": "ItsGoTime",
+      "games": 1259416,
       "sourceRank": 128,
       "sourceTier": 3
     },
@@ -4003,27 +4003,13 @@
       "name": "Stats!",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.91,
-      "pickRate": 0.63,
+      "winRate": 48.92,
+      "pickRate": 0.64,
       "augmentId": "ARAM_Stats",
       "identity": "key",
       "sourceKey": "ARAM_Stats",
-      "games": 1020058,
+      "games": 1417590,
       "sourceRank": 129,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2125",
-      "name": "It's Go Time",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 48.91,
-      "pickRate": 0.57,
-      "augmentId": "ItsGoTime",
-      "identity": "key",
-      "sourceKey": "ItsGoTime",
-      "games": 915020,
-      "sourceRank": 130,
       "sourceTier": 3
     },
     {
@@ -4031,12 +4017,26 @@
       "name": "ADAPt",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.85,
-      "pickRate": 3.41,
+      "winRate": 48.89,
+      "pickRate": 3.42,
       "augmentId": "ARAM_ADAPt",
       "identity": "key",
       "sourceKey": "ARAM_ADAPt",
-      "games": 5490065,
+      "games": 7555716,
+      "sourceRank": 130,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1068",
+      "name": "Recursion",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 48.86,
+      "pickRate": 7.1,
+      "augmentId": "ARAM_Recursion",
+      "identity": "key",
+      "sourceKey": "ARAM_Recursion",
+      "games": 15699673,
       "sourceRank": 131,
       "sourceTier": 3
     },
@@ -4045,12 +4045,12 @@
       "name": "Get Jinxed",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.85,
-      "pickRate": 2.59,
+      "winRate": 48.86,
+      "pickRate": 2.55,
       "augmentId": "GetJinxed",
       "identity": "key",
       "sourceKey": "GetJinxed",
-      "games": 4164263,
+      "games": 5647053,
       "sourceRank": 132,
       "sourceTier": 3
     },
@@ -4064,7 +4064,7 @@
       "augmentId": "ARAM_SustainingStrike",
       "identity": "key",
       "sourceKey": "ARAM_SustainingStrike",
-      "games": 2014736,
+      "games": 2764402,
       "sourceRank": 133,
       "sourceTier": 3
     },
@@ -4073,26 +4073,26 @@
       "name": "Ok Boomerang",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.9,
+      "winRate": 48.88,
       "pickRate": 0.25,
       "augmentId": "ARAM_OkBoomerang",
       "identity": "key",
       "sourceKey": "ARAM_OkBoomerang",
-      "games": 402155,
+      "games": 550349,
       "sourceRank": 134,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1118",
-      "name": "Critical Healing",
-      "rarity": "gold",
+      "sourceSlug": "1415",
+      "name": "Twin Fire",
+      "rarity": "silver",
       "availability": "live",
-      "winRate": 48.86,
-      "pickRate": 0.27,
-      "augmentId": "ARAM_CriticalHealing",
+      "winRate": 48.76,
+      "pickRate": 2.87,
+      "augmentId": "Twinfire",
       "identity": "key",
-      "sourceKey": "ARAM_CriticalHealing",
-      "games": 440392,
+      "sourceKey": "Twinfire",
+      "games": 6356521,
       "sourceRank": 135,
       "sourceTier": 3
     },
@@ -4101,26 +4101,26 @@
       "name": "Recoil",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.79,
-      "pickRate": 1.04,
+      "winRate": 48.76,
+      "pickRate": 1.02,
       "augmentId": "Recoil",
       "identity": "key",
       "sourceKey": "Recoil",
-      "games": 1667902,
+      "games": 2256846,
       "sourceRank": 136,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1415",
-      "name": "Twin Fire",
-      "rarity": "silver",
+      "sourceSlug": "1118",
+      "name": "Critical Healing",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 48.77,
-      "pickRate": 2.86,
-      "augmentId": "Twinfire",
+      "winRate": 48.79,
+      "pickRate": 0.27,
+      "augmentId": "ARAM_CriticalHealing",
       "identity": "key",
-      "sourceKey": "Twinfire",
-      "games": 4606120,
+      "sourceKey": "ARAM_CriticalHealing",
+      "games": 599326,
       "sourceRank": 137,
       "sourceTier": 3
     },
@@ -4129,12 +4129,12 @@
       "name": "Cruelty",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 48.77,
-      "pickRate": 0.96,
+      "winRate": 48.73,
+      "pickRate": 0.95,
       "augmentId": "ARAM_Cruelty",
       "identity": "key",
       "sourceKey": "ARAM_Cruelty",
-      "games": 1549167,
+      "games": 2111458,
       "sourceRank": 138,
       "sourceTier": 3
     },
@@ -4143,27 +4143,13 @@
       "name": "Upgrade Infinity Edge",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.74,
-      "pickRate": 3.96,
+      "winRate": 48.69,
+      "pickRate": 3.98,
       "augmentId": "ARAM_Upgrade_IE",
       "identity": "key",
       "sourceKey": "ARAM_Upgrade_IE",
-      "games": 6374830,
+      "games": 8812233,
       "sourceRank": 139,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2139",
-      "name": "Porcupine",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 48.75,
-      "pickRate": 0.74,
-      "augmentId": "PinCushion",
-      "identity": "key",
-      "sourceKey": "PinCushion",
-      "games": 1197857,
-      "sourceRank": 140,
       "sourceTier": 3
     },
     {
@@ -4172,11 +4158,25 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 48.77,
-      "pickRate": 0.26,
+      "pickRate": 0.19,
       "augmentId": "FishBait",
       "identity": "key",
       "sourceKey": "FishBait",
-      "games": 421670,
+      "games": 422095,
+      "sourceRank": 140,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2139",
+      "name": "Porcupine",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 48.72,
+      "pickRate": 0.74,
+      "augmentId": "PinCushion",
+      "identity": "key",
+      "sourceKey": "PinCushion",
+      "games": 1637110,
       "sourceRank": 141,
       "sourceTier": 3
     },
@@ -4185,12 +4185,12 @@
       "name": "Ultimate Awakening",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 48.7,
-      "pickRate": 2.42,
+      "winRate": 48.69,
+      "pickRate": 2.4,
       "augmentId": "UltimateAwakening",
       "identity": "key",
       "sourceKey": "UltimateAwakening",
-      "games": 3887794,
+      "games": 5300667,
       "sourceRank": 142,
       "sourceTier": 3
     },
@@ -4200,26 +4200,12 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 48.64,
-      "pickRate": 0.52,
+      "pickRate": 0.51,
       "augmentId": "SpellVolley",
       "identity": "key",
       "sourceKey": "SpellVolley",
-      "games": 831050,
+      "games": 1138995,
       "sourceRank": 143,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1025",
-      "name": "Dive Bomber",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 48.59,
-      "pickRate": 2.04,
-      "augmentId": "ARAM_DiveBomber",
-      "identity": "key",
-      "sourceKey": "ARAM_DiveBomber",
-      "games": 3284849,
-      "sourceRank": 144,
       "sourceTier": 3
     },
     {
@@ -4227,13 +4213,13 @@
       "name": "Double Time",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.55,
-      "pickRate": 1.32,
+      "winRate": 48.57,
+      "pickRate": 1.29,
       "augmentId": "DoubleTime",
       "identity": "key",
       "sourceKey": "DoubleTime",
-      "games": 2126143,
-      "sourceRank": 145,
+      "games": 2846906,
+      "sourceRank": 144,
       "sourceTier": 3
     },
     {
@@ -4241,27 +4227,27 @@
       "name": "Witchful Thinking",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.53,
-      "pickRate": 2.14,
+      "winRate": 48.56,
+      "pickRate": 2.17,
       "augmentId": "ARAM_WitchfulThinking",
       "identity": "key",
       "sourceKey": "ARAM_WitchfulThinking",
-      "games": 3450963,
-      "sourceRank": 146,
+      "games": 4795196,
+      "sourceRank": 145,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1047",
-      "name": "It's Critical",
-      "rarity": "gold",
+      "sourceSlug": "1025",
+      "name": "Dive Bomber",
+      "rarity": "silver",
       "availability": "live",
-      "winRate": 48.53,
-      "pickRate": 1.39,
-      "augmentId": "ARAM_ItsCritical",
+      "winRate": 48.55,
+      "pickRate": 2.03,
+      "augmentId": "ARAM_DiveBomber",
       "identity": "key",
-      "sourceKey": "ARAM_ItsCritical",
-      "games": 2244469,
-      "sourceRank": 147,
+      "sourceKey": "ARAM_DiveBomber",
+      "games": 4499155,
+      "sourceRank": 146,
       "sourceTier": 3
     },
     {
@@ -4269,27 +4255,27 @@
       "name": "Critical Rhythm",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.51,
+      "winRate": 48.47,
       "pickRate": 2.26,
       "augmentId": "CriticalRhythm",
       "identity": "key",
       "sourceKey": "CriticalRhythm",
-      "games": 3631790,
-      "sourceRank": 148,
+      "games": 4991247,
+      "sourceRank": 147,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "1379",
-      "name": "Upgrade Sword of Blossoming Dawn",
-      "rarity": "prismatic",
+      "sourceSlug": "1047",
+      "name": "It's Critical",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 48.56,
-      "pickRate": 0.11,
-      "augmentId": "Upgrade_SwordOfBlossom",
+      "winRate": 48.47,
+      "pickRate": 1.39,
+      "augmentId": "ARAM_ItsCritical",
       "identity": "key",
-      "sourceKey": "Upgrade_SwordOfBlossom",
-      "games": 179246,
-      "sourceRank": 149,
+      "sourceKey": "ARAM_ItsCritical",
+      "games": 3083252,
+      "sourceRank": 148,
       "sourceTier": 3
     },
     {
@@ -4297,69 +4283,27 @@
       "name": "Purist - Caster",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.41,
-      "pickRate": 3.18,
+      "winRate": 48.43,
+      "pickRate": 3.19,
       "augmentId": "ARAM_Purist_Caster",
       "identity": "key",
       "sourceKey": "ARAM_Purist_Caster",
-      "games": 5117262,
+      "games": 7066865,
+      "sourceRank": 149,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1379",
+      "name": "Upgrade Sword of Blossoming Dawn",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 48.45,
+      "pickRate": 0.11,
+      "augmentId": "Upgrade_SwordOfBlossom",
+      "identity": "key",
+      "sourceKey": "Upgrade_SwordOfBlossom",
+      "games": 249437,
       "sourceRank": 150,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1421",
-      "name": "Prom Queen",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 48.36,
-      "pickRate": 0.31,
-      "augmentId": "PromQueen",
-      "identity": "key",
-      "sourceKey": "PromQueen",
-      "games": 494154,
-      "sourceRank": 151,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1413",
-      "name": "Stuck In Here With Me",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 48.33,
-      "pickRate": 0.6,
-      "augmentId": "ARAM_StuckInHereWithMe",
-      "identity": "key",
-      "sourceKey": "ARAM_StuckInHereWithMe",
-      "games": 968427,
-      "sourceRank": 152,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "1170",
-      "name": "Scoped Weapons",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 48.3,
-      "pickRate": 1.6,
-      "augmentId": "ARAM_ScopedWeapons",
-      "identity": "key",
-      "sourceKey": "ARAM_ScopedWeapons",
-      "games": 2567684,
-      "sourceRank": 153,
-      "sourceTier": 3
-    },
-    {
-      "sourceSlug": "2072",
-      "name": "Spell Split",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 48.29,
-      "pickRate": 0.77,
-      "augmentId": "Missile_Split",
-      "identity": "key",
-      "sourceKey": "Missile_Split",
-      "games": 1246369,
-      "sourceRank": 154,
       "sourceTier": 3
     },
     {
@@ -4367,12 +4311,68 @@
       "name": "Mercy's Strike",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.34,
+      "winRate": 48.4,
       "pickRate": 0.19,
       "augmentId": "MercysStrike",
       "identity": "key",
       "sourceKey": "MercysStrike",
-      "games": 299268,
+      "games": 412259,
+      "sourceRank": 151,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1170",
+      "name": "Scoped Weapons",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 48.34,
+      "pickRate": 1.6,
+      "augmentId": "ARAM_ScopedWeapons",
+      "identity": "key",
+      "sourceKey": "ARAM_ScopedWeapons",
+      "games": 3547463,
+      "sourceRank": 152,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2016",
+      "name": "Juiced",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 48.31,
+      "pickRate": 1.07,
+      "augmentId": "ARAM_Juiced",
+      "identity": "key",
+      "sourceKey": "ARAM_Juiced",
+      "games": 2363833,
+      "sourceRank": 153,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1421",
+      "name": "Prom Queen",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 48.33,
+      "pickRate": 0.3,
+      "augmentId": "PromQueen",
+      "identity": "key",
+      "sourceKey": "PromQueen",
+      "games": 662407,
+      "sourceRank": 154,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "2072",
+      "name": "Spell Split",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 48.28,
+      "pickRate": 0.77,
+      "augmentId": "Missile_Split",
+      "identity": "key",
+      "sourceKey": "Missile_Split",
+      "games": 1705280,
       "sourceRank": 155,
       "sourceTier": 3
     },
@@ -4381,27 +4381,41 @@
       "name": "Endless Decimation",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 48.27,
-      "pickRate": 1.05,
+      "winRate": 48.28,
+      "pickRate": 0.77,
       "augmentId": "EndlessDecimation",
       "identity": "key",
       "sourceKey": "EndlessDecimation",
-      "games": 1695777,
+      "games": 1697569,
       "sourceRank": 156,
       "sourceTier": 3
     },
     {
-      "sourceSlug": "2016",
-      "name": "Juiced",
+      "sourceSlug": "1413",
+      "name": "Stuck In Here With Me",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 48.26,
+      "pickRate": 0.59,
+      "augmentId": "ARAM_StuckInHereWithMe",
+      "identity": "key",
+      "sourceKey": "ARAM_StuckInHereWithMe",
+      "games": 1314536,
+      "sourceRank": 157,
+      "sourceTier": 3
+    },
+    {
+      "sourceSlug": "1187",
+      "name": "Flashbang",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.27,
-      "pickRate": 1.05,
-      "augmentId": "ARAM_Juiced",
+      "winRate": 48.43,
+      "pickRate": 0.04,
+      "augmentId": "ARAM_Flashbang",
       "identity": "key",
-      "sourceKey": "ARAM_Juiced",
-      "games": 1692161,
-      "sourceRank": 157,
+      "sourceKey": "ARAM_Flashbang",
+      "games": 84268,
+      "sourceRank": 158,
       "sourceTier": 3
     },
     {
@@ -4410,12 +4424,12 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 48.25,
-      "pickRate": 0.24,
+      "pickRate": 0.17,
       "augmentId": "SquishySlappyGrab",
       "identity": "key",
       "sourceKey": "SquishySlappyGrab",
-      "games": 380095,
-      "sourceRank": 158,
+      "games": 380506,
+      "sourceRank": 159,
       "sourceTier": 4
     },
     {
@@ -4423,13 +4437,13 @@
       "name": "Adaptive Ward",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.21,
+      "winRate": 48.22,
       "pickRate": 0.39,
       "augmentId": "WardingWeapon",
       "identity": "key",
       "sourceKey": "WardingWeapon",
-      "games": 632236,
-      "sourceRank": 159,
+      "games": 864847,
+      "sourceRank": 160,
       "sourceTier": 4
     },
     {
@@ -4437,83 +4451,13 @@
       "name": "Typhoon",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.17,
-      "pickRate": 1.16,
+      "winRate": 48.18,
+      "pickRate": 1.17,
       "augmentId": "ARAM_Typhoon",
       "identity": "key",
       "sourceKey": "ARAM_Typhoon",
-      "games": 1870279,
-      "sourceRank": 160,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "2077",
-      "name": "Ravenous Bind",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 48.16,
-      "pickRate": 1.78,
-      "augmentId": "DarkWind",
-      "identity": "key",
-      "sourceKey": "DarkWind",
-      "games": 2861528,
+      "games": 2589896,
       "sourceRank": 161,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1149",
-      "name": "Impassable",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 48.18,
-      "pickRate": 0.48,
-      "augmentId": "ARAM_Impassable",
-      "identity": "key",
-      "sourceKey": "ARAM_Impassable",
-      "games": 773421,
-      "sourceRank": 162,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1057",
-      "name": "Mountain Soul",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 48.2,
-      "pickRate": 0.28,
-      "augmentId": "ARAM_MountainSoul",
-      "identity": "key",
-      "sourceKey": "ARAM_MountainSoul",
-      "games": 445409,
-      "sourceRank": 163,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1187",
-      "name": "Flashbang",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 48.36,
-      "pickRate": 0.04,
-      "augmentId": "ARAM_Flashbang",
-      "identity": "key",
-      "sourceKey": "ARAM_Flashbang",
-      "games": 60943,
-      "sourceRank": 164,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1051",
-      "name": "Light 'Em Up!",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 48.15,
-      "pickRate": 0.53,
-      "augmentId": "ARAM_LightemUp",
-      "identity": "key",
-      "sourceKey": "ARAM_LightemUp",
-      "games": 857475,
-      "sourceRank": 165,
       "sourceTier": 4
     },
     {
@@ -4521,13 +4465,97 @@
       "name": "Empowered By The Faithful",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 48.18,
+      "winRate": 48.21,
       "pickRate": 0.26,
       "augmentId": "ARAM_EmpoweredByTheFaithful",
       "identity": "key",
       "sourceKey": "ARAM_EmpoweredByTheFaithful",
-      "games": 417231,
+      "games": 579233,
+      "sourceRank": 162,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1051",
+      "name": "Light 'Em Up!",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 48.16,
+      "pickRate": 0.54,
+      "augmentId": "ARAM_LightemUp",
+      "identity": "key",
+      "sourceKey": "ARAM_LightemUp",
+      "games": 1192638,
+      "sourceRank": 163,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "2077",
+      "name": "Ravenous Bind",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 48.14,
+      "pickRate": 1.78,
+      "augmentId": "DarkWind",
+      "identity": "key",
+      "sourceKey": "DarkWind",
+      "games": 3933529,
+      "sourceRank": 164,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "3016",
+      "name": "Third Times the Harm",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 48.16,
+      "pickRate": 0.44,
+      "augmentId": "ThirdTimesTheHarm",
+      "identity": "key",
+      "sourceKey": "ThirdTimesTheHarm",
+      "games": 969874,
+      "sourceRank": 165,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1149",
+      "name": "Impassable",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 48.15,
+      "pickRate": 0.48,
+      "augmentId": "ARAM_Impassable",
+      "identity": "key",
+      "sourceKey": "ARAM_Impassable",
+      "games": 1064490,
       "sourceRank": 166,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1057",
+      "name": "Mountain Soul",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 48.15,
+      "pickRate": 0.28,
+      "augmentId": "ARAM_MountainSoul",
+      "identity": "key",
+      "sourceKey": "ARAM_MountainSoul",
+      "games": 614300,
+      "sourceRank": 167,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1133",
+      "name": "Magic Missile",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 48.06,
+      "pickRate": 2.67,
+      "augmentId": "ARAM_MagicMissile",
+      "identity": "key",
+      "sourceKey": "ARAM_MagicMissile",
+      "games": 5912125,
+      "sourceRank": 168,
       "sourceTier": 4
     },
     {
@@ -4540,8 +4568,22 @@
       "augmentId": "ARAM_Upgrade_Collector",
       "identity": "key",
       "sourceKey": "ARAM_Upgrade_Collector",
-      "games": 4144166,
-      "sourceRank": 167,
+      "games": 5714269,
+      "sourceRank": 169,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "2099",
+      "name": "Rite of Ascension",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 48.04,
+      "pickRate": 1.43,
+      "augmentId": "ARAM_DivineDomain",
+      "identity": "key",
+      "sourceKey": "ARAM_DivineDomain",
+      "games": 3154406,
+      "sourceRank": 170,
       "sourceTier": 4
     },
     {
@@ -4549,69 +4591,13 @@
       "name": "Infernal Soul",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 48.07,
-      "pickRate": 1.11,
+      "winRate": 48.04,
+      "pickRate": 1.12,
       "augmentId": "ARAM_InfernalSoul",
       "identity": "key",
       "sourceKey": "ARAM_InfernalSoul",
-      "games": 1787029,
-      "sourceRank": 168,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1133",
-      "name": "Magic Missile",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 48.05,
-      "pickRate": 2.67,
-      "augmentId": "ARAM_MagicMissile",
-      "identity": "key",
-      "sourceKey": "ARAM_MagicMissile",
-      "games": 4296615,
-      "sourceRank": 169,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "3016",
-      "name": "Third Times the Harm",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 48.09,
-      "pickRate": 0.37,
-      "augmentId": "ThirdTimesTheHarm",
-      "identity": "key",
-      "sourceKey": "ThirdTimesTheHarm",
-      "games": 588044,
-      "sourceRank": 170,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1011",
-      "name": "Can't Touch This",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 48.03,
-      "pickRate": 1.26,
-      "augmentId": "ARAM_CantTouchThis",
-      "identity": "key",
-      "sourceKey": "ARAM_CantTouchThis",
-      "games": 2035048,
+      "games": 2471369,
       "sourceRank": 171,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1001",
-      "name": "Titan's Resolve",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 48.0,
-      "pickRate": 1.54,
-      "augmentId": "ARAM_ImTheJuggernaut",
-      "identity": "key",
-      "sourceKey": "ARAM_ImTheJuggernaut",
-      "games": 2483165,
-      "sourceRank": 172,
       "sourceTier": 4
     },
     {
@@ -4619,13 +4605,13 @@
       "name": "Ice Cold",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 47.99,
+      "winRate": 48.0,
       "pickRate": 1.78,
       "augmentId": "ARAM_IceCold",
       "identity": "key",
       "sourceKey": "ARAM_IceCold",
-      "games": 2868457,
-      "sourceRank": 173,
+      "games": 3938166,
+      "sourceRank": 172,
       "sourceTier": 4
     },
     {
@@ -4634,54 +4620,26 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 48.04,
-      "pickRate": 0.38,
+      "pickRate": 0.28,
       "augmentId": "SharkTempest",
       "identity": "key",
       "sourceKey": "SharkTempest",
-      "games": 616832,
+      "games": 617479,
+      "sourceRank": 173,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1011",
+      "name": "Can't Touch This",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 47.99,
+      "pickRate": 1.26,
+      "augmentId": "ARAM_CantTouchThis",
+      "identity": "key",
+      "sourceKey": "ARAM_CantTouchThis",
+      "games": 2779828,
       "sourceRank": 174,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "2005",
-      "name": "Triggered Inferno",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 47.99,
-      "pickRate": 1.57,
-      "augmentId": "ARAM_InfernoTriggered",
-      "identity": "key",
-      "sourceKey": "ARAM_InfernoTriggered",
-      "games": 2533688,
-      "sourceRank": 175,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "2099",
-      "name": "Rite of Ascension",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 47.99,
-      "pickRate": 1.44,
-      "augmentId": "ARAM_DivineDomain",
-      "identity": "key",
-      "sourceKey": "ARAM_DivineDomain",
-      "games": 2323675,
-      "sourceRank": 176,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "2010",
-      "name": "Double Tap",
-      "rarity": "prismatic",
-      "availability": "live",
-      "winRate": 47.94,
-      "pickRate": 1.53,
-      "augmentId": "ARAM_DoubleTap",
-      "identity": "key",
-      "sourceKey": "ARAM_DoubleTap",
-      "games": 2465388,
-      "sourceRank": 177,
       "sourceTier": 4
     },
     {
@@ -4689,12 +4647,54 @@
       "name": "Rejuvenation",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.98,
+      "winRate": 48.02,
       "pickRate": 0.29,
       "augmentId": "ARAM_RabbleRousing",
       "identity": "key",
       "sourceKey": "ARAM_RabbleRousing",
-      "games": 471071,
+      "games": 645410,
+      "sourceRank": 175,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1001",
+      "name": "Titan's Resolve",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 47.97,
+      "pickRate": 1.54,
+      "augmentId": "ARAM_ImTheJuggernaut",
+      "identity": "key",
+      "sourceKey": "ARAM_ImTheJuggernaut",
+      "games": 3401761,
+      "sourceRank": 176,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "2005",
+      "name": "Triggered Inferno",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 47.92,
+      "pickRate": 1.56,
+      "augmentId": "ARAM_InfernoTriggered",
+      "identity": "key",
+      "sourceKey": "ARAM_InfernoTriggered",
+      "games": 3453852,
+      "sourceRank": 177,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "2010",
+      "name": "Double Tap",
+      "rarity": "prismatic",
+      "availability": "live",
+      "winRate": 47.91,
+      "pickRate": 1.52,
+      "augmentId": "ARAM_DoubleTap",
+      "identity": "key",
+      "sourceKey": "ARAM_DoubleTap",
+      "games": 3362568,
       "sourceRank": 178,
       "sourceTier": 4
     },
@@ -4703,12 +4703,12 @@
       "name": "Hextech Soul",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 47.92,
-      "pickRate": 1.06,
+      "winRate": 47.91,
+      "pickRate": 1.07,
       "augmentId": "HextechSoul",
       "identity": "key",
       "sourceKey": "HextechSoul",
-      "games": 1702314,
+      "games": 2365310,
       "sourceRank": 179,
       "sourceTier": 4
     },
@@ -4717,12 +4717,12 @@
       "name": "Bolstered",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 47.89,
+      "winRate": 47.88,
       "pickRate": 0.55,
       "augmentId": "DoubleDefense",
       "identity": "key",
       "sourceKey": "DoubleDefense",
-      "games": 892799,
+      "games": 1223167,
       "sourceRank": 180,
       "sourceTier": 4
     },
@@ -4731,12 +4731,12 @@
       "name": "Firebrand",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.78,
+      "winRate": 47.73,
       "pickRate": 1.07,
       "augmentId": "ARAM_Firebrand",
       "identity": "key",
       "sourceKey": "ARAM_Firebrand",
-      "games": 1722511,
+      "games": 2372561,
       "sourceRank": 181,
       "sourceTier": 4
     },
@@ -4745,27 +4745,13 @@
       "name": "Trusty Weapon",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 47.69,
+      "winRate": 47.72,
       "pickRate": 0.58,
       "augmentId": "TrustyWeapon",
       "identity": "key",
       "sourceKey": "TrustyWeapon",
-      "games": 941155,
+      "games": 1291610,
       "sourceRank": 182,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "2137",
-      "name": "Pat On The Back",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 47.69,
-      "pickRate": 0.17,
-      "augmentId": "PatOnTheBack",
-      "identity": "key",
-      "sourceKey": "PatOnTheBack",
-      "games": 271825,
-      "sourceRank": 183,
       "sourceTier": 4
     },
     {
@@ -4778,22 +4764,22 @@
       "augmentId": "ARAM_Archmage",
       "identity": "key",
       "sourceKey": "ARAM_Archmage",
-      "games": 6017213,
-      "sourceRank": 184,
+      "games": 8270183,
+      "sourceRank": 183,
       "sourceTier": 4
     },
     {
-      "sourceSlug": "2065",
-      "name": "Terror",
+      "sourceSlug": "2137",
+      "name": "Pat On The Back",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.67,
-      "pickRate": 0.17,
-      "augmentId": "ARAM_Terror",
+      "winRate": 47.7,
+      "pickRate": 0.12,
+      "augmentId": "PatOnTheBack",
       "identity": "key",
-      "sourceKey": "ARAM_Terror",
-      "games": 278196,
-      "sourceRank": 185,
+      "sourceKey": "PatOnTheBack",
+      "games": 272123,
+      "sourceRank": 184,
       "sourceTier": 4
     },
     {
@@ -4802,12 +4788,12 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 47.63,
-      "pickRate": 0.3,
+      "pickRate": 0.22,
       "augmentId": "NatureIsHealing",
       "identity": "key",
       "sourceKey": "NatureIsHealing",
-      "games": 477834,
-      "sourceRank": 186,
+      "games": 478352,
+      "sourceRank": 185,
       "sourceTier": 4
     },
     {
@@ -4815,27 +4801,27 @@
       "name": "Searing Dawn",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.58,
+      "winRate": 47.59,
       "pickRate": 0.31,
       "augmentId": "ARAM_SearingDawn",
       "identity": "key",
       "sourceKey": "ARAM_SearingDawn",
-      "games": 491490,
-      "sourceRank": 187,
+      "games": 675870,
+      "sourceRank": 186,
       "sourceTier": 4
     },
     {
-      "sourceSlug": "1194",
-      "name": "Fey Magic",
-      "rarity": "prismatic",
+      "sourceSlug": "2065",
+      "name": "Terror",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 47.47,
-      "pickRate": 1.24,
-      "augmentId": "ARAM_FeyMagic",
+      "winRate": 47.6,
+      "pickRate": 0.17,
+      "augmentId": "ARAM_Terror",
       "identity": "key",
-      "sourceKey": "ARAM_FeyMagic",
-      "games": 2002773,
-      "sourceRank": 188,
+      "sourceKey": "ARAM_Terror",
+      "games": 382503,
+      "sourceRank": 187,
       "sourceTier": 4
     },
     {
@@ -4843,27 +4829,27 @@
       "name": "CRIMSON COBALT",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.44,
-      "pickRate": 3.03,
+      "winRate": 47.45,
+      "pickRate": 2.97,
       "augmentId": "CrimsonCobalt",
       "identity": "key",
       "sourceKey": "CrimsonCobalt",
-      "games": 4877019,
-      "sourceRank": 189,
+      "games": 6571372,
+      "sourceRank": 188,
       "sourceTier": 4
     },
     {
-      "sourceSlug": "1348",
-      "name": "Flash 2",
-      "rarity": "silver",
+      "sourceSlug": "1194",
+      "name": "Fey Magic",
+      "rarity": "prismatic",
       "availability": "live",
-      "winRate": 47.68,
-      "pickRate": 0.03,
-      "augmentId": "Flash2",
+      "winRate": 47.44,
+      "pickRate": 1.24,
+      "augmentId": "ARAM_FeyMagic",
       "identity": "key",
-      "sourceKey": "Flash2",
-      "games": 54518,
-      "sourceRank": 190,
+      "sourceKey": "ARAM_FeyMagic",
+      "games": 2737986,
+      "sourceRank": 189,
       "sourceTier": 4
     },
     {
@@ -4872,11 +4858,25 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 47.39,
-      "pickRate": 2.12,
+      "pickRate": 2.11,
       "augmentId": "ARAM_BreadAndCheese",
       "identity": "key",
       "sourceKey": "ARAM_BreadAndCheese",
-      "games": 3406608,
+      "games": 4671722,
+      "sourceRank": 190,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1348",
+      "name": "Flash 2",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 47.59,
+      "pickRate": 0.03,
+      "augmentId": "Flash2",
+      "identity": "key",
+      "sourceKey": "Flash2",
+      "games": 75866,
       "sourceRank": 191,
       "sourceTier": 4
     },
@@ -4890,22 +4890,8 @@
       "augmentId": "ARAM_SpecializedRecursion",
       "identity": "key",
       "sourceKey": "ARAM_SpecializedRecursion",
-      "games": 4277385,
+      "games": 5877126,
       "sourceRank": 192,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1326",
-      "name": "Nightstalking",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 47.37,
-      "pickRate": 1.59,
-      "augmentId": "Nightstalking",
-      "identity": "key",
-      "sourceKey": "Nightstalking",
-      "games": 2561859,
-      "sourceRank": 193,
       "sourceTier": 4
     },
     {
@@ -4913,13 +4899,13 @@
       "name": "Snowday",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 47.33,
-      "pickRate": 0.9,
+      "winRate": 47.37,
+      "pickRate": 0.89,
       "augmentId": "ARAM_Snowday",
       "identity": "key",
       "sourceKey": "ARAM_Snowday",
-      "games": 1450446,
-      "sourceRank": 194,
+      "games": 1971191,
+      "sourceRank": 193,
       "sourceTier": 4
     },
     {
@@ -4927,13 +4913,13 @@
       "name": "Bread And Butter",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.31,
+      "winRate": 47.32,
       "pickRate": 2.85,
       "augmentId": "ARAM_BreadAndButter",
       "identity": "key",
       "sourceKey": "ARAM_BreadAndButter",
-      "games": 4586026,
-      "sourceRank": 195,
+      "games": 6309387,
+      "sourceRank": 194,
       "sourceTier": 4
     },
     {
@@ -4941,12 +4927,26 @@
       "name": "Big Shot",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 47.28,
-      "pickRate": 2.88,
+      "winRate": 47.32,
+      "pickRate": 2.89,
       "augmentId": "BigShot",
       "identity": "key",
       "sourceKey": "BigShot",
-      "games": 4639870,
+      "games": 6383437,
+      "sourceRank": 195,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1326",
+      "name": "Nightstalking",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 47.31,
+      "pickRate": 1.59,
+      "augmentId": "Nightstalking",
+      "identity": "key",
+      "sourceKey": "Nightstalking",
+      "games": 3528065,
       "sourceRank": 196,
       "sourceTier": 4
     },
@@ -4955,55 +4955,13 @@
       "name": "Overloaded",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 47.27,
-      "pickRate": 1.6,
+      "winRate": 47.3,
+      "pickRate": 1.59,
       "augmentId": "Overloaded",
       "identity": "key",
       "sourceKey": "Overloaded",
-      "games": 2575178,
+      "games": 3511475,
       "sourceRank": 197,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1002",
-      "name": "Apex Inventor",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 47.23,
-      "pickRate": 1.08,
-      "augmentId": "ARAM_ApexInventor",
-      "identity": "key",
-      "sourceKey": "ARAM_ApexInventor",
-      "games": 1735211,
-      "sourceRank": 198,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "3118",
-      "name": "Arcane Axiom",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 47.28,
-      "pickRate": 0.29,
-      "augmentId": "ArcaneAxiom",
-      "identity": "key",
-      "sourceKey": "ArcaneAxiom",
-      "games": 459466,
-      "sourceRank": 199,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1112",
-      "name": "Ultimate Unstoppable",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 47.23,
-      "pickRate": 1.35,
-      "augmentId": "ARAM_UltimateUnstoppable",
-      "identity": "key",
-      "sourceKey": "ARAM_UltimateUnstoppable",
-      "games": 2169172,
-      "sourceRank": 200,
       "sourceTier": 4
     },
     {
@@ -5011,13 +4969,41 @@
       "name": "Skilled Sniper",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.2,
+      "winRate": 47.19,
       "pickRate": 2.54,
       "augmentId": "ARAM_SkilledSniper",
       "identity": "key",
       "sourceKey": "ARAM_SkilledSniper",
-      "games": 4080058,
-      "sourceRank": 201,
+      "games": 5625156,
+      "sourceRank": 198,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1112",
+      "name": "Ultimate Unstoppable",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 47.19,
+      "pickRate": 1.36,
+      "augmentId": "ARAM_UltimateUnstoppable",
+      "identity": "key",
+      "sourceKey": "ARAM_UltimateUnstoppable",
+      "games": 3000616,
+      "sourceRank": 199,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1002",
+      "name": "Apex Inventor",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 47.18,
+      "pickRate": 1.08,
+      "augmentId": "ARAM_ApexInventor",
+      "identity": "key",
+      "sourceKey": "ARAM_ApexInventor",
+      "games": 2395292,
+      "sourceRank": 200,
       "sourceTier": 4
     },
     {
@@ -5025,26 +5011,40 @@
       "name": "Pursuit of Power",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.15,
-      "pickRate": 2.43,
+      "winRate": 47.11,
+      "pickRate": 2.42,
       "augmentId": "SpecializedEmpowerment",
       "identity": "key",
       "sourceKey": "SpecializedEmpowerment",
-      "games": 3915537,
+      "games": 5358055,
+      "sourceRank": 201,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1347",
+      "name": "Poltergeist",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 47.15,
+      "pickRate": 0.21,
+      "augmentId": "Poltergeist",
+      "identity": "key",
+      "sourceKey": "Poltergeist",
+      "games": 460575,
       "sourceRank": 202,
       "sourceTier": 4
     },
     {
-      "sourceSlug": "1211",
-      "name": "It's Killing Time",
+      "sourceSlug": "3118",
+      "name": "Arcane Axiom",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.11,
-      "pickRate": 1.99,
-      "augmentId": "ARAM_ItsKillingTime",
+      "winRate": 47.1,
+      "pickRate": 0.51,
+      "augmentId": "ArcaneAxiom",
       "identity": "key",
-      "sourceKey": "ARAM_ItsKillingTime",
-      "games": 3210397,
+      "sourceKey": "ArcaneAxiom",
+      "games": 1130695,
       "sourceRank": 203,
       "sourceTier": 4
     },
@@ -5053,26 +5053,26 @@
       "name": "Thread the Needle",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.09,
-      "pickRate": 2.74,
+      "winRate": 47.06,
+      "pickRate": 2.73,
       "augmentId": "ARAM_ThreadtheNeedle",
       "identity": "key",
       "sourceKey": "ARAM_ThreadtheNeedle",
-      "games": 4404355,
+      "games": 6033030,
       "sourceRank": 204,
       "sourceTier": 4
     },
     {
-      "sourceSlug": "1347",
-      "name": "Poltergeist",
-      "rarity": "silver",
+      "sourceSlug": "1211",
+      "name": "It's Killing Time",
+      "rarity": "gold",
       "availability": "live",
-      "winRate": 47.16,
-      "pickRate": 0.21,
-      "augmentId": "Poltergeist",
+      "winRate": 47.05,
+      "pickRate": 1.99,
+      "augmentId": "ARAM_ItsKillingTime",
       "identity": "key",
-      "sourceKey": "Poltergeist",
-      "games": 333225,
+      "sourceKey": "ARAM_ItsKillingTime",
+      "games": 4404540,
       "sourceRank": 205,
       "sourceTier": 4
     },
@@ -5081,27 +5081,13 @@
       "name": "Pinball",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 47.07,
-      "pickRate": 1.05,
+      "winRate": 47.03,
+      "pickRate": 1.04,
       "augmentId": "PinballSnowball",
       "identity": "key",
       "sourceKey": "PinballSnowball",
-      "games": 1692767,
+      "games": 2298820,
       "sourceRank": 206,
-      "sourceTier": 4
-    },
-    {
-      "sourceSlug": "1301",
-      "name": "Divine Intervention",
-      "rarity": "gold",
-      "availability": "live",
-      "winRate": 47.02,
-      "pickRate": 0.81,
-      "augmentId": "ARAM_DivineIntervention",
-      "identity": "key",
-      "sourceKey": "ARAM_DivineIntervention",
-      "games": 1301020,
-      "sourceRank": 207,
       "sourceTier": 4
     },
     {
@@ -5109,12 +5095,26 @@
       "name": "Quickstep",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 46.99,
+      "winRate": 47.02,
       "pickRate": 0.78,
       "augmentId": "ARAM_Quickstep",
       "identity": "key",
       "sourceKey": "ARAM_Quickstep",
-      "games": 1257276,
+      "games": 1729009,
+      "sourceRank": 207,
+      "sourceTier": 4
+    },
+    {
+      "sourceSlug": "1301",
+      "name": "Divine Intervention",
+      "rarity": "gold",
+      "availability": "live",
+      "winRate": 46.99,
+      "pickRate": 0.81,
+      "augmentId": "ARAM_DivineIntervention",
+      "identity": "key",
+      "sourceKey": "ARAM_DivineIntervention",
+      "games": 1796779,
       "sourceRank": 208,
       "sourceTier": 4
     },
@@ -5123,12 +5123,12 @@
       "name": "Surge Field",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 46.9,
-      "pickRate": 0.28,
+      "winRate": 46.91,
+      "pickRate": 0.2,
       "augmentId": "SurgeField",
       "identity": "key",
       "sourceKey": "SurgeField",
-      "games": 447795,
+      "games": 448283,
       "sourceRank": 209,
       "sourceTier": 4
     },
@@ -5137,12 +5137,12 @@
       "name": "Ultimate Recursion",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 46.8,
-      "pickRate": 4.19,
+      "winRate": 46.82,
+      "pickRate": 4.18,
       "augmentId": "UltimateRecursion",
       "identity": "key",
       "sourceKey": "UltimateRecursion",
-      "games": 6740329,
+      "games": 9248684,
       "sourceRank": 210,
       "sourceTier": 4
     },
@@ -5152,11 +5152,11 @@
       "rarity": "prismatic",
       "availability": "live",
       "winRate": 46.81,
-      "pickRate": 0.86,
+      "pickRate": 0.84,
       "augmentId": "GoldenSnowball",
       "identity": "key",
       "sourceKey": "GoldenSnowball",
-      "games": 1379908,
+      "games": 1865209,
       "sourceRank": 211,
       "sourceTier": 4
     },
@@ -5166,11 +5166,11 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 46.77,
-      "pickRate": 1.76,
+      "pickRate": 1.75,
       "augmentId": "ARAM_BreadAndJam",
       "identity": "key",
       "sourceKey": "ARAM_BreadAndJam",
-      "games": 2825307,
+      "games": 3870112,
       "sourceRank": 212,
       "sourceTier": 4
     },
@@ -5179,12 +5179,12 @@
       "name": "Ultimate Revolution",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 46.7,
+      "winRate": 46.68,
       "pickRate": 2.03,
       "augmentId": "ARAM_UltimateRevolution",
       "identity": "key",
       "sourceKey": "ARAM_UltimateRevolution",
-      "games": 3259080,
+      "games": 4483535,
       "sourceRank": 213,
       "sourceTier": 4
     },
@@ -5193,12 +5193,12 @@
       "name": "Gift of the Drowned",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 46.63,
-      "pickRate": 0.11,
+      "winRate": 46.51,
+      "pickRate": 0.18,
       "augmentId": "GiftoftheDrowned",
       "identity": "key",
       "sourceKey": "GiftoftheDrowned",
-      "games": 171802,
+      "games": 398225,
       "sourceRank": 214,
       "sourceTier": 4
     },
@@ -5207,12 +5207,12 @@
       "name": "Pin Cushion",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 46.14,
+      "winRate": 46.17,
       "pickRate": 0.49,
       "augmentId": "Overkill",
       "identity": "key",
       "sourceKey": "Overkill",
-      "games": 787996,
+      "games": 1076413,
       "sourceRank": 215,
       "sourceTier": 5
     },
@@ -5226,7 +5226,7 @@
       "augmentId": "ARAM_PandorasBox",
       "identity": "key",
       "sourceKey": "ARAM_PandorasBox",
-      "games": 2802106,
+      "games": 3840886,
       "sourceRank": 216,
       "sourceTier": 5
     },
@@ -5235,12 +5235,12 @@
       "name": "Chain Reaction",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 46.02,
+      "winRate": 45.96,
       "pickRate": 0.56,
       "augmentId": "ChainReaction",
       "identity": "key",
       "sourceKey": "ChainReaction",
-      "games": 908028,
+      "games": 1248540,
       "sourceRank": 217,
       "sourceTier": 5
     },
@@ -5249,12 +5249,12 @@
       "name": "Multishot",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 45.92,
-      "pickRate": 0.62,
+      "winRate": 45.93,
+      "pickRate": 0.61,
       "augmentId": "ARAM_Multishot",
       "identity": "key",
       "sourceKey": "ARAM_Multishot",
-      "games": 991144,
+      "games": 1355605,
       "sourceRank": 218,
       "sourceTier": 5
     },
@@ -5263,12 +5263,12 @@
       "name": "Shrink Ray",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 45.84,
+      "winRate": 45.78,
       "pickRate": 0.91,
       "augmentId": "ARAM_ShrinkRay",
       "identity": "key",
       "sourceKey": "ARAM_ShrinkRay",
-      "games": 1461629,
+      "games": 2014492,
       "sourceRank": 219,
       "sourceTier": 5
     },
@@ -5277,27 +5277,13 @@
       "name": "Upgrade Sundered Sky",
       "rarity": "gold",
       "availability": "live",
-      "winRate": 45.74,
-      "pickRate": 0.52,
+      "winRate": 45.71,
+      "pickRate": 0.53,
       "augmentId": "Upgrade_SunderedSky",
       "identity": "key",
       "sourceKey": "Upgrade_SunderedSky",
-      "games": 842266,
+      "games": 1163068,
       "sourceRank": 220,
-      "sourceTier": 5
-    },
-    {
-      "sourceSlug": "1386",
-      "name": "Spin Me Right Round",
-      "rarity": "silver",
-      "availability": "live",
-      "winRate": 45.77,
-      "pickRate": 0.19,
-      "augmentId": "YouSpinMeRightRound",
-      "identity": "key",
-      "sourceKey": "YouSpinMeRightRound",
-      "games": 301078,
-      "sourceRank": 221,
       "sourceTier": 5
     },
     {
@@ -5305,12 +5291,26 @@
       "name": "Hands off the Talent",
       "rarity": "silver",
       "availability": "live",
-      "winRate": 45.63,
-      "pickRate": 0.9,
+      "winRate": 45.61,
+      "pickRate": 0.89,
       "augmentId": "HandsOffTheTalent",
       "identity": "key",
       "sourceKey": "HandsOffTheTalent",
-      "games": 1441694,
+      "games": 1974653,
+      "sourceRank": 221,
+      "sourceTier": 5
+    },
+    {
+      "sourceSlug": "1386",
+      "name": "Spin Me Right Round",
+      "rarity": "silver",
+      "availability": "live",
+      "winRate": 45.61,
+      "pickRate": 0.19,
+      "augmentId": "YouSpinMeRightRound",
+      "identity": "key",
+      "sourceKey": "YouSpinMeRightRound",
+      "games": 414636,
       "sourceRank": 222,
       "sourceTier": 5
     },
@@ -5320,11 +5320,11 @@
       "rarity": "gold",
       "availability": "live",
       "winRate": 45.41,
-      "pickRate": 0.44,
+      "pickRate": 0.32,
       "augmentId": "Snowbomb",
       "identity": "key",
       "sourceKey": "Snowbomb",
-      "games": 701104,
+      "games": 701829,
       "sourceRank": 223,
       "sourceTier": 5
     },
@@ -5338,7 +5338,7 @@
       "augmentId": "BrassBlast",
       "identity": "key",
       "sourceKey": "BrassBlast",
-      "games": 1496587,
+      "games": 2060463,
       "sourceRank": 224,
       "sourceTier": 5
     },
@@ -5347,12 +5347,12 @@
       "name": "Glass Cannon",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 44.28,
+      "winRate": 44.25,
       "pickRate": 0.46,
       "augmentId": "GlassCannon",
       "identity": "key",
       "sourceKey": "GlassCannon",
-      "games": 741855,
+      "games": 1007716,
       "sourceRank": 225,
       "sourceTier": 5
     },
@@ -5361,16 +5361,15 @@
       "name": "King Me",
       "rarity": "prismatic",
       "availability": "live",
-      "winRate": 35.17,
+      "winRate": 35.28,
       "pickRate": 0.44,
       "augmentId": "KingMe",
       "identity": "key",
       "sourceKey": "KingMe",
-      "games": 703855,
+      "games": 968040,
       "sourceRank": 226,
       "sourceTier": 5
     }
   ],
-  "observationFirstSeenAt": "2026-10-28T16:39:59.555163+00:00",
-  "checkedAt": "2026-10-30T01:45:54.544940+00:00"
+  "observationFirstSeenAt": "2026-11-01T02:24:12.664050+00:00"
 }

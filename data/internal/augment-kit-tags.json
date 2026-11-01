@@ -928,25 +928,49 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "7b3fd90f61c2",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "ArmoredImpact": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "f9ec30cddb18",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "BEES": {
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "443674789583",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "BigShot": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "8576965b87b6",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "BiggestSnowballEver": {
    "profile": "neutral",
@@ -965,7 +989,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "a836c6a3a944",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "Bonk": {
    "profile": "neutral",
@@ -981,10 +1011,16 @@
    "textHash": "adc83b19e793"
   },
   "BrassBlast": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "685d07168cb0",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "BrushPower": {
    "profile": "neutral",
@@ -1006,10 +1042,16 @@
    "textHash": "d406a9061b5f"
   },
   "CrimsonCobalt": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "b8a416a42a43",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "CritNCast": {
    "profile": "ad",
@@ -1086,10 +1128,16 @@
    "textHash": "adc83b19e793"
   },
   "DoubleTime": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "6afd7e487cf2",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "DrinkUp": {
    "profile": "neutral",
@@ -1116,10 +1164,16 @@
    }
   },
   "EnchantingButterflies": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "11fd2e0a445b",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "EndlessDecimation": {
    "profile": "ad",
@@ -1160,10 +1214,16 @@
    "textHash": "460175f19bec"
   },
   "FlowOfSpirit": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "e06fdb1fe534",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "ForgedByTheMaster": {
    "profile": "neutral",
@@ -1172,10 +1232,16 @@
    "textHash": "adc83b19e793"
   },
   "Fruitify": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "tank",
+   "derived": "tank",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "4f786cdb51e2",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "FullyAutomated": {
    "profile": "neutral",
@@ -1193,13 +1259,25 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "728ff92e7fc8",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "GiftoftheDrowned": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "5894d5646a64",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "GlassCannon": {
    "profile": "neutral",
@@ -1224,7 +1302,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "e39223588deb",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "GrowthSpurt": {
    "profile": "tank",
@@ -1239,10 +1323,16 @@
    "textHash": "78ad474c283b"
   },
   "HandsOffTheTalent": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "bb34d0113855",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "HasteMakesWaste": {
    "profile": "neutral",
@@ -1254,7 +1344,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "0d1c574da4b5",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "HextechSoul": {
    "profile": "neutral",
@@ -1276,10 +1372,16 @@
    "textHash": "adc83b19e793"
   },
   "JeweledBracelet": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "08769ce3a1ae",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "KeepGoing": {
    "profile": "neutral",
@@ -1300,10 +1402,16 @@
    "textHash": "1e9d41b31d8d"
   },
   "LichBrain": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "ee3342cfd29f",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "LittleExtraHelp": {
    "profile": "ad",
@@ -1312,10 +1420,16 @@
    "textHash": "519af9fb6353"
   },
   "LonelyWarrior": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "7810acfe39d0",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "MercysStrike": {
    "profile": "neutral",
@@ -1336,10 +1450,16 @@
    "textHash": "36ddf5f347e9"
   },
   "MoshMonster": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "tank",
+   "derived": "tank",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "d92152af23d3",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "NatureIsHealing": {
    "profile": "neutral",
@@ -1354,10 +1474,16 @@
    "textHash": "ea135b873b0a"
   },
   "NoManaNoProblem": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "ac232e3ac512",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "OminousPact": {
    "profile": "ap",
@@ -1451,16 +1577,28 @@
    "textHash": "adc83b19e793"
   },
   "Salvation": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "9065f51c9f44",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "SapMagic": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "e1682c9508a3",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "SharkTempest": {
    "profile": "neutral",
@@ -1510,7 +1648,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "3bdeecddd3c4",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "SpecializedEmpowerment": {
    "profile": "neutral",
@@ -1537,10 +1681,16 @@
    "textHash": "ebb97a5ef37f"
   },
   "StillHere": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "b3ab5aa1dd0c",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "SurgeField": {
    "profile": "neutral",
@@ -1558,7 +1708,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "7418b838de87",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "Terraind": {
    "profile": "neutral",
@@ -1570,19 +1726,37 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "bf06331a2d12",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "ThirdTimesTheHarm": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ad",
+   "derived": "ad",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "431fddb43974",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "TickleMonster": {
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "8312e4c91c3a",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "TitansPulse": {
    "profile": "neutral",
@@ -1594,7 +1768,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "63844e975a81",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "TrustyWeapon": {
    "profile": "neutral",
@@ -1618,7 +1798,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "e33b1f33be82",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "Upgrade_DeathDance": {
    "profile": "neutral",
@@ -1652,10 +1838,16 @@
    "textHash": "adc83b19e793"
   },
   "Upgrade_Stormsurge": {
-   "profile": "neutral",
-   "derived": "neutral",
+   "profile": "ap",
+   "derived": "ap",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "b5ece7c63b4d",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "Upgrade_SunderedSky": {
    "profile": "neutral",
@@ -1703,7 +1895,13 @@
    "profile": "neutral",
    "derived": "neutral",
    "reviewed": false,
-   "textHash": "adc83b19e793"
+   "textHash": "2007fe7c3156",
+   "staleReview": {
+    "profile": "neutral",
+    "derived": "neutral",
+    "reviewed": false,
+    "textHash": "adc83b19e793"
+   }
   },
   "YouSpinMeRightRound": {
    "profile": "neutral",

@@ -2,9 +2,9 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "identity": 0,
-    "existence": 11,
+    "existence": 9,
     "rarity": 0,
-    "availability": 58
+    "availability": 59
   },
   "identity": [],
   "existence": [
@@ -13,14 +13,6 @@
       "source": "internal_augments",
       "sourceKey": "high-roller",
       "name": "High Roller",
-      "rarity": "prismatic",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "internal_augments",
-      "sourceKey": "poro-stampede",
-      "name": "Poro Stampede",
       "rarity": "prismatic",
       "status": "unmatched"
     },
@@ -61,14 +53,6 @@
       "source": "wiki",
       "sourceKey": "High Roller",
       "name": "High Roller",
-      "rarity": "",
-      "status": "unmatched"
-    },
-    {
-      "kind": "source_only",
-      "source": "wiki",
-      "sourceKey": "Poro Stampede",
-      "name": "Poro Stampede",
       "rarity": "",
       "status": "unmatched"
     },
@@ -152,6 +136,13 @@
       "source": "internal_augments",
       "augmentNameId": "DimensionShift_Active",
       "name": "Dimension Shift",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "PoroCharge_Active",
+      "name": "Poro Stampede",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },

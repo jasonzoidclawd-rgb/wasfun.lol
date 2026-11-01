@@ -2,8 +2,8 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "cdragon": 0,
-    "internal_augments": 6,
-    "wiki": 5,
+    "internal_augments": 5,
+    "wiki": 4,
     "arammayhem_win_rate": 0
   },
   "sources": {
@@ -21,22 +21,6 @@
           }
         ],
         "slug": "high-roller",
-        "rarity": "prismatic",
-        "lifecycle": "removed",
-        "hasWikiDescription": true
-      },
-      {
-        "sourceKey": "poro-stampede",
-        "name": "Poro Stampede",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Poro Stampede",
-            "token": "porostampede"
-          }
-        ],
-        "slug": "poro-stampede",
         "rarity": "prismatic",
         "lifecycle": "removed",
         "hasWikiDescription": true
@@ -116,19 +100,6 @@
             "field": "name",
             "value": "High Roller",
             "token": "highroller"
-          }
-        ],
-        "hasWikiDescription": true
-      },
-      {
-        "sourceKey": "Poro Stampede",
-        "name": "Poro Stampede",
-        "status": "unmatched",
-        "tokens": [
-          {
-            "field": "name",
-            "value": "Poro Stampede",
-            "token": "porostampede"
           }
         ],
         "hasWikiDescription": true

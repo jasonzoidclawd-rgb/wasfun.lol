@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-30T01:46:01.242675Z",
+  "generated_at": "2026-11-01T02:30:36.964721Z",
   "overall": "ok",
   "degraded_lanes": [],
   "structural_lane": {
@@ -15,12 +15,12 @@
   },
   "statistics": {
     "patch": "26.21",
-    "observed_at": "2026-10-28T16:39:59.555163+00:00",
+    "observed_at": "2026-11-01T02:24:12.664050+00:00",
     "source": "https://aramkit.com",
     "augment_stats": {
       "provider": "aramkit",
       "patch": "26.21",
-      "data_date": "2026-10-28"
+      "data_date": "2026-10-30"
     }
   }
 }

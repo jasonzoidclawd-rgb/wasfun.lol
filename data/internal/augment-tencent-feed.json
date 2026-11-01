@@ -2155,6 +2155,22 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "PoroCharge_Active": {
+      "tencent_status": "removed",
+      "matchedNames": [
+        "魄罗蛮冲"
+      ],
+      "matchedSections": {
+        "removed": [
+          "魄罗蛮冲"
+        ],
+        "live": [
+          "魄罗蛮冲"
+        ]
+      },
+      "patch": "26.21",
+      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
     "PressureCooker": {
       "tencent_status": "live",
       "matchedNames": [
@@ -2715,24 +2731,6 @@
         "live": [
           "掷骰狂人",
           "掷骰狂人"
-        ]
-      },
-      "patch": "26.21",
-      "source": "https://lol.qq.com/gicp/news/410/37099805.html"
-    },
-    "PoroCharge_Active": {
-      "tencent_status": "removed",
-      "matchedNames": [
-        "魄罗蛮冲"
-      ],
-      "matchedSections": {
-        "removed": [
-          "魄罗蛮冲",
-          "魄罗蛮冲"
-        ],
-        "live": [
-          "魄罗蛮冲",
-          "魄罗蛮冲"
         ]
       },
       "patch": "26.21",

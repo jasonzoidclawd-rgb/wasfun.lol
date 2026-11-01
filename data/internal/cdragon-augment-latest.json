@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.21.8298620+branch.releases-16-21.content.release",
+  "source_version": "16.21.8342754+branch.releases-16-21.content.release",
   "source_patch_label": "26.21",
-  "observed_at": "2026-10-30T01:44:19.048452Z",
+  "observed_at": "2026-11-01T02:22:53.213903Z",
   "source_url": "",
   "entities": [
     {
@@ -1942,6 +1942,30 @@
     },
     {
       "fields": {
+        "name": "Multishot",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "ARAM_Multishot",
+      "names": {
+        "de": "Mehrfachschuss",
+        "en": "Multishot",
+        "es": "Multidisparo",
+        "fr": "Multiples coups",
+        "ja": "マルチショット",
+        "ko": "다중 공격",
+        "pl": "Wielostrzał",
+        "pt-BR": "Disparos Múltiplos",
+        "ru": "Град снарядов",
+        "tr": "Çoklu Atış",
+        "vi": "Bắn Liên Hoàn",
+        "zh-CN": "多重射击",
+        "zh-TW": "多重射擊"
+      },
+      "slug": "multishot"
+    },
+    {
+      "fields": {
         "name": "Mystic Punch",
         "rarity": "prismatic",
         "tooltip": ""
@@ -3838,6 +3862,78 @@
     },
     {
       "fields": {
+        "name": "Arcane Axiom",
+        "rarity": "gold",
+        "tooltip": "When a champion that you damaged within @ResetWindow@ seconds dies, refund @UltimateRefund@ of your Ultimate Ability's total cooldown."
+      },
+      "id": "ArcaneAxiom",
+      "names": {
+        "de": "Arkanes Axiom",
+        "en": "Arcane Axiom",
+        "es": "Axioma Arcano",
+        "fr": "Axiome arcanique",
+        "ja": "アーケイン アクシオム",
+        "ko": "비전 원칙",
+        "pl": "Aksjomat Arkanów",
+        "pt-BR": "Axioma Arcano",
+        "ru": "Мистическая аксиома",
+        "tr": "Sihirli Aksiyom",
+        "vi": "Chân Lý Huyền Thuật",
+        "zh-CN": "奥术公理",
+        "zh-TW": "奧術公理"
+      },
+      "slug": "arcane-axiom"
+    },
+    {
+      "fields": {
+        "name": "Armored Impact",
+        "rarity": "gold",
+        "tooltip": "After casting an Ability, your next Attack deals @ArmorDamage@ bonus physical damage to nearby enemies."
+      },
+      "id": "ArmoredImpact",
+      "names": {
+        "de": "Gepanzerter Einschlag",
+        "en": "Armored Impact",
+        "es": "Impacto Blindado",
+        "fr": "Impact blindé",
+        "ja": "アーマーインパクト",
+        "ko": "장갑 충격",
+        "pl": "Opancerzone Uderzenie",
+        "pt-BR": "Impacto Blindado",
+        "ru": "Мощь брони",
+        "tr": "Zırhlı Darbe",
+        "vi": "Va Chạm Thiết Giáp",
+        "zh-CN": "装甲冲击",
+        "zh-TW": "裝甲衝擊"
+      },
+      "slug": "armored-impact"
+    },
+    {
+      "fields": {
+        "name": "BEES!!!",
+        "rarity": "gold",
+        "tooltip": "Every @Calc_Cooldown@ seconds, your next Ability hit against an enemy champion throws a beehive at the target. Upon arriving, the hive explodes and <keyword>Bees</keyword> swarm to all nearby enemy champions, <status>Slowing</status> them by @Calc_Slow@ and dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> over @Damage_Duration@ seconds.<br><br><rules><keyword>Bees</keyword> apply <OnHit>%i:OnHit% On-Hit</OnHit> effects at @Calc_OnHit_Efficacy@ effectiveness.<br><br>Enemies Bee'd: @f3@<br><br><flavorText>According to all known laws of aviation, there is no way a bee should be able to fly...</flavorText></rules>"
+      },
+      "id": "BEES",
+      "names": {
+        "de": "BIENEN!!!",
+        "en": "BEES!!!",
+        "es": "¡¡¡ABEJAS!!!",
+        "fr": "ABEILLES !!!",
+        "ja": "ブンブン！",
+        "ko": "벌이다!!!",
+        "pl": "PSZCZOŁY!!!",
+        "pt-BR": "ABELHAS!!!",
+        "ru": "ПЧЕЛЫ!",
+        "tr": "ARILAR!!!",
+        "vi": "ONG KÌA!!!",
+        "zh-CN": "小蜜蜂！！！",
+        "zh-TW": "蜜蜂來襲！！！"
+      },
+      "slug": "b-e-e-s"
+    },
+    {
+      "fields": {
         "name": "I'm a Baby Kitty Where is Mama",
         "rarity": "prismatic",
         "tooltip": "Standing next to an ally marks them as your mama. <br>Gain <speed>@HuntPercentMS*100@% Movement Speed</speed> when moving towards Mama. Gain <speed>@MamaBonusPercentMS*100@% Movement Speed</speed> and <scaleLevel>@BonusHSP@</scaleLevel> <healing>Heal</healing> and <shield>Shield</shield> Power when close to your mama."
@@ -3847,6 +3943,30 @@
         "en": "I'm a Baby Kitty Where is Mama"
       },
       "slug": "baby-kitty"
+    },
+    {
+      "fields": {
+        "name": "Big Shot",
+        "rarity": "prismatic",
+        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
+      },
+      "id": "BigShot",
+      "names": {
+        "de": "Big Shot",
+        "en": "Big Shot",
+        "es": "Pez Gordo",
+        "fr": "Super critique",
+        "ja": "ビッグショット",
+        "ko": "묵직한 한 방",
+        "pl": "Gruba Ryba",
+        "pt-BR": "Estouro",
+        "ru": "Могучий удар",
+        "tr": "İtibarlı",
+        "vi": "Tai To Mặt Lớn",
+        "zh-CN": "大腕",
+        "zh-TW": "狂暴一擊"
+      },
+      "slug": "big-shot"
     },
     {
       "fields": {
@@ -3886,6 +4006,30 @@
     },
     {
       "fields": {
+        "name": "Blue Barrier",
+        "rarity": "silver",
+        "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>Shields up to @ShieldMax@</rules>"
+      },
+      "id": "BlueBarrier",
+      "names": {
+        "de": "Blaue Barriere",
+        "en": "Blue Barrier",
+        "es": "Barrera Azul",
+        "fr": "Barrière bleue",
+        "ja": "ブルーバリア",
+        "ko": "푸른 방어막",
+        "pl": "Niebieska Bariera",
+        "pt-BR": "Barreira Azul",
+        "ru": "Синий щит",
+        "tr": "Mavi Bariyer",
+        "vi": "Kết Giới Lam",
+        "zh-CN": "蓝色屏障",
+        "zh-TW": "藍色屏障"
+      },
+      "slug": "blue-barrier"
+    },
+    {
+      "fields": {
         "name": "BONK!",
         "rarity": "gold",
         "tooltip": "Attacks and Abilities empowered by {{SpellName}} deal an additional @DamageMultiplier*100@% damage to the target and nearby enemies.<br><br>Additional Champions Bonked: @f1@"
@@ -3907,6 +4051,30 @@
         "zh-TW": "當頭棒喝！"
       },
       "slug": "bonk"
+    },
+    {
+      "fields": {
+        "name": "Brass Blast",
+        "rarity": "gold",
+        "tooltip": "Replace a Summoner Spell with <spellName>Brass Blast</spellName>.<br><br><charge>Begin Charging</charge>: Charge up a large trumpet for up to @ChargeTimeTT@ seconds.<br><br><release>Release: Blow the trumpet, </release> <status>Knock Back</status> and deal between <magicDamage>@BrassBlastDamage_Min@ to @BrassBlastDamage_Max@ magic damage</magicDamage> based on charge time. <br><br><rules>Minimum Charge Time: @MinChargeTimeTT@ seconds</rules>"
+      },
+      "id": "BrassBlast",
+      "names": {
+        "de": "Messing-Explosion",
+        "en": "Brass Blast",
+        "es": "Estallido de Latón",
+        "fr": "Atomisation cuivrée",
+        "ja": "ブラス ブラスト",
+        "ko": "트럼펫 폭발",
+        "pl": "Mosiężny Wybuch",
+        "pt-BR": "Explosão Musical",
+        "ru": "Взрыв трубы",
+        "tr": "Zattıri Zort",
+        "vi": "Cú Thổi Chấn Động",
+        "zh-CN": "黄铜爆音",
+        "zh-TW": "銅管爆破"
+      },
+      "slug": "brass-blast"
     },
     {
       "fields": {
@@ -3955,6 +4123,30 @@
         "zh-TW": "連鎖反應"
       },
       "slug": "chain-reaction"
+    },
+    {
+      "fields": {
+        "name": "CRIMSON COBALT",
+        "rarity": "gold",
+        "tooltip": "Enemy champions damaged by {{SpellName}} are marked for @Debuff_Duration@ seconds. Attacking a marked enemy consumes the mark to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage> and reduce the cooldown of {{SpellName}} by @Calc_Cooldown_Refund@.<br><br><rules>Damage Dealt: @f1@<br>Marks Consumed: @f3@</rules>"
+      },
+      "id": "CrimsonCobalt",
+      "names": {
+        "de": "SCHARLACHKOBALT",
+        "en": "CRIMSON COBALT",
+        "es": "COBALTO CARMESÍ",
+        "fr": "ROUGE COBALT",
+        "ja": "クリムゾン・コバルト",
+        "ko": "핏빛 코발트",
+        "pl": "SZKARŁATNY KOBALT",
+        "pt-BR": "COBALTO CARMESIM",
+        "ru": "АЛЫЙ КОБАЛЬТ",
+        "tr": "KIZIL KOBALT",
+        "vi": "HUYẾT LAM",
+        "zh-CN": "深红钴蓝闪光",
+        "zh-TW": "血色鈷石"
+      },
+      "slug": "crimson-cobalt"
     },
     {
       "fields": {
@@ -4174,6 +4366,30 @@
     },
     {
       "fields": {
+        "name": "Double Time",
+        "rarity": "gold",
+        "tooltip": "Damaging an enemy champion with 2 separate Abilities within @DamageWindowSeconds@ seconds deals <magicDamage>@PercentOfManaDamage@ magic damage</magicDamage> and grants <scaleMana>@ManaGain@ %i:scaleMana% max Mana</scaleMana>.<br><br><rules>Mana Gained: @f1@<br><br>@ManaGainCD@ second Cooldown Per Target</rules>"
+      },
+      "id": "DoubleTime",
+      "names": {
+        "de": "Double Time",
+        "en": "Double Time",
+        "es": "Paso Redoblado",
+        "fr": "Explosion de mana",
+        "ja": "ダブルタイム",
+        "ko": "더블 타임",
+        "pl": "Szybkie Ruchy",
+        "pt-BR": "Em Dobro",
+        "ru": "Двойной темп",
+        "tr": "Çifte Tempo",
+        "vi": "Gấp Đôi Sát Thương",
+        "zh-CN": "翻倍时间",
+        "zh-TW": "雙招連擊"
+      },
+      "slug": "double-time"
+    },
+    {
+      "fields": {
         "name": "Drink Up",
         "rarity": "silver",
         "tooltip": "Everyone on your team instantly gains @InitalHealthPots@ <keywordMajor>Health Potions</keywordMajor>.<br><br>Gain @HealthPotsPerEvent@ <keywordMajor>Health Potions</keywordMajor> every @TakeDownCount@ takedowns."
@@ -4255,6 +4471,30 @@
         "zh-TW": "幻焰之誓"
       },
       "slug": "empyrean-promise"
+    },
+    {
+      "fields": {
+        "name": "Enchanting Butterflies",
+        "rarity": "gold",
+        "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting @MaxButterfly@ <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>@SingleFireDamage@ Magic damage</magicDamage> with subsequent hits dealing @RepeatDamageMod@ damage.<br><br><rules>Damage Dealt: @f1@</rules>"
+      },
+      "id": "EnchantingButterflies",
+      "names": {
+        "de": "Bezaubernde Schmetterlinge",
+        "en": "Enchanting Butterflies",
+        "es": "Mariposas Mágicas",
+        "fr": "Papillons enchanteurs",
+        "ja": "魅惑の蝶",
+        "ko": "황홀한 나비",
+        "pl": "Czarujące Motyle",
+        "pt-BR": "Borboletas Encantadoras",
+        "ru": "Чарующие бабочки",
+        "tr": "Büyüleyici Kelebekler",
+        "vi": "Bướm Phù Phép",
+        "zh-CN": "迷人蝴蝶",
+        "zh-TW": "迷人蝶影"
+      },
+      "slug": "enchanting-butterflies"
     },
     {
       "fields": {
@@ -4378,6 +4618,54 @@
     },
     {
       "fields": {
+        "name": "Flow of Spirit",
+        "rarity": "silver",
+        "tooltip": "Casting {{SpellName}} grants you <attackSpeed>@Calc_Attack_Speed@ %i:scaleAS% Attack Speed</attackSpeed> for @Buff_Duration@ seconds.<br><br><rules>Attacks Launched: @f2@</rules>"
+      },
+      "id": "FlowOfSpirit",
+      "names": {
+        "de": "Geisterfluss",
+        "en": "Flow of Spirit",
+        "es": "Flujo Espiritual",
+        "fr": "Flux spirituel",
+        "ja": "スピリットフロー",
+        "ko": "영혼의 흐름",
+        "pl": "Przepływ Duchów",
+        "pt-BR": "Fluxo do Espírito",
+        "ru": "Духовный поток",
+        "tr": "Ruh Enerjisi",
+        "vi": "Dòng Chảy Linh Hồn",
+        "zh-CN": "灵魂乐流",
+        "zh-TW": "活力流轉"
+      },
+      "slug": "flow-of-spirit"
+    },
+    {
+      "fields": {
+        "name": "Fruitify",
+        "rarity": "silver",
+        "tooltip": "Scoring a Takedown causes the slain champion to explode into @FruitsPerTakedown@ <keyword>Fruit</keyword>.<br><keyword>Fruit</keyword> <healing>restores @HealingPerFruit@ of your maximum health</healing> and restores <scaleMana>@ManaPerFruit@ of your maximum Mana</scaleMana>.<br><br><rules><keyword>Fruit</keyword> also grant @WeirdResourcePerFruit@ <energy>Energy</energy>, <energy>Fury</energy>, <energy>Rage</energy>, <energy>Dragonfury</energy>, and <energy>Courage</energy>.<br><br>Fruit Generated: @f1@</rules>"
+      },
+      "id": "Fruitify",
+      "names": {
+        "de": "Verfrüchten",
+        "en": "Fruitify",
+        "es": "Frutificar",
+        "fr": "Fructification",
+        "ja": "フルーツ化",
+        "ko": "과일화",
+        "pl": "Owocowo",
+        "pt-BR": "Frutificar",
+        "ru": "Фрутикус",
+        "tr": "Meyveleştir",
+        "vi": "Hóa Trái Cây",
+        "zh-CN": "水果化",
+        "zh-TW": "果實化"
+      },
+      "slug": "fruitify"
+    },
+    {
+      "fields": {
         "name": "Fully Automated",
         "rarity": "silver",
         "tooltip": "Your <keywordMajor>Autocast</keywordMajor> Cooldowns are reduced by @AutocastFlatCDR@ seconds and benefit from your Ability Haste."
@@ -4435,6 +4723,54 @@
         "zh-TW": "深割"
       },
       "slug": "gash"
+    },
+    {
+      "fields": {
+        "name": "Get Jinxed",
+        "rarity": "gold",
+        "tooltip": "Replace a Summoner Spell with <spellName>Get Jinxed!</spellName><br><br><spellName>Get Jinxed!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"Aww, c'mon. What's the worst that could happen?\" — Jinx, the Loose Cannon</flavorText></rules>"
+      },
+      "id": "GetJinxed",
+      "names": {
+        "de": "Jinx-Alarm",
+        "en": "Get Jinxed",
+        "es": "Jinxéate",
+        "fr": "Super roquette de la mort",
+        "ja": "Get Jinxed",
+        "ko": "떴다, 징크스",
+        "pl": "Jinxuj Się",
+        "pt-BR": "Hora da Jinx",
+        "ru": "Бодрячком",
+        "tr": "Jinx'lendin",
+        "vi": "Get Jinxed",
+        "zh-CN": "罪恶快感！",
+        "zh-TW": "大鬧一場"
+      },
+      "slug": "get-jinxed"
+    },
+    {
+      "fields": {
+        "name": "Gift of the Drowned",
+        "rarity": "silver",
+        "tooltip": "<scaleHealth>%i:scaleHealth% Bonus Health</scaleHealth> is converted into <scaleLethality>%i:scaleAPen% Lethality</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ Health</scaleHealth> to <scaleLethality>@Calc_LethalitytoHP@ Lethality</scaleLethality>)<br><br>Gain <scaleLethality>@Calc_BonusLethality@ Lethality</scaleLethality>.<br><br><rules>Bonus Lethality: @f1.1@</rules>"
+      },
+      "id": "GiftoftheDrowned",
+      "names": {
+        "de": "Gabe der Ertrunkenen",
+        "en": "Gift of the Drowned",
+        "es": "Don de los Ahogados",
+        "fr": "Don des noyés",
+        "ja": "沈みし者たちの力",
+        "ko": "가라앉은 자의 축복",
+        "pl": "Dar Topielców",
+        "pt-BR": "Dádiva dos Afogados",
+        "ru": "Дар утопленника",
+        "tr": "Boğulmuşun Nefesi",
+        "vi": "Quà Của Kẻ Chết Đuối",
+        "zh-CN": "溺水之赠礼",
+        "zh-TW": "溺者贈禮"
+      },
+      "slug": "giftofthe-drowned"
     },
     {
       "fields": {
@@ -4522,6 +4858,30 @@
     },
     {
       "fields": {
+        "name": "Group Hug",
+        "rarity": "prismatic",
+        "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> an allied champion with {{SpellName}} casts that spell again on @TargetToPick@ other nearby allied champions.<br><br><rules>Heals and Shields are @Efficiency_Heal@ effective.<br><flavorText>The power of friendship!</flavorText></rules>"
+      },
+      "id": "GroupHug",
+      "names": {
+        "de": "Gruppenumarmung",
+        "en": "Group Hug",
+        "es": "Abrazo Grupal",
+        "fr": "Câlin collectif",
+        "ja": "みんなでハグ",
+        "ko": "단체 포옹",
+        "pl": "Grupowy Przytulas",
+        "pt-BR": "Abraço em Grupo",
+        "ru": "Групповые обнимашки",
+        "tr": "Grup Kucaklaşması",
+        "vi": "Ôm Tập Thể",
+        "zh-CN": "一起抱抱",
+        "zh-TW": "大家來抱抱"
+      },
+      "slug": "group-hug"
+    },
+    {
+      "fields": {
         "name": "Growth Spurt",
         "rarity": "gold",
         "tooltip": "Gain <active>Growth Spurt</active> as a Summoner Spell.<br><br>Growth Spurt suddenly increases your size, <status>Knocking Up</status> nearby enemies for @KnockbackDuration@ second and granting <scaleHealth>@TotalBonusHealth@ max Health</scaleHealth> for @BuffDuration@ seconds."
@@ -4567,6 +4927,30 @@
         "zh-TW": "巴龍之爪"
       },
       "slug": "hand-of-baron"
+    },
+    {
+      "fields": {
+        "name": "Hands off the Talent",
+        "rarity": "silver",
+        "tooltip": "Attacks fired at more than @MaxDistanceProximityTooltip@ of max Attack Range deal bonus <physicalDamage>@AdditionalDamage@ physical damage</physicalDamage> {{ Item_Keyword_OnHit }}.<br><br><rules>Long Range Attacks Fired: @f1@</rules><br>"
+      },
+      "id": "HandsOffTheTalent",
+      "names": {
+        "de": "Finger weg vom Talent",
+        "en": "Hands off the Talent",
+        "es": "No Toques al Artista",
+        "fr": "Pas touche",
+        "ja": "タレントに触れないで",
+        "ko": "아티스트 보호",
+        "pl": "Łapy Precz od Talentów",
+        "pt-BR": "Não Encosta no Talento",
+        "ru": "Руки прочь от исполнителя",
+        "tr": "Sanatçılara Dokunma!",
+        "vi": "Đừng Đụng Vào Tài Năng",
+        "zh-CN": "远射天资",
+        "zh-TW": "讓專業的來"
+      },
+      "slug": "hands-off-the-talent"
     },
     {
       "fields": {
@@ -4618,6 +5002,30 @@
     },
     {
       "fields": {
+        "name": "Heavy Is The Crown",
+        "rarity": "gold",
+        "tooltip": "Gain %i:scaleAD% <scaleAD>@InitialFlatAD@ Attack Damage</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ Ability Power</scaleAP>, and increase your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @InitialStatIncrease*100@%. <danger>Decrease your total</danger> <speed>Move Speed </speed>by @InitialMSDecrease*-100@% in combat.<br><br>Getting a takedown grants you a stack of Burden, increasing your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @StatIncreasePercentPerTakedown*100@%, while further decreasing your <speed>Move Speed</speed> by @MSDecreasePerTakedown*-100@% per stack to a minimum of 50%.<br><br>Lose @PercentStackLostOnDeath*100@% of your stacks on death.<br><br><rules>Percent Stat Increase: @f1@%<br>Movement Speed Decrease: @f2@% </rules><br><br><flavorText>This is what you asked for...</flavorText>"
+      },
+      "id": "HeavyIsTheCrown",
+      "names": {
+        "de": "Schwer ruht die Krone",
+        "en": "Heavy Is The Crown",
+        "es": "Pesada es la Corona",
+        "fr": "Lourde est la couronne",
+        "ja": "王冠の重み",
+        "ko": "왕관의 무게",
+        "pl": "Korona Zawsze Będzie Ciążyć",
+        "pt-BR": "Pesada é a Coroa",
+        "ru": "Тяжел венец",
+        "tr": "Bu Taç Ağır",
+        "vi": "Heavy Is The Crown",
+        "zh-CN": "王冠之重",
+        "zh-TW": "沉重王冠"
+      },
+      "slug": "heavy-is-the-crown"
+    },
+    {
+      "fields": {
         "name": "Hextech Soul",
         "rarity": "silver",
         "tooltip": ""
@@ -4663,6 +5071,30 @@
         "zh-TW": "無限循環"
       },
       "slug": "infinite-recursion"
+    },
+    {
+      "fields": {
+        "name": "Jeweled Bracelet",
+        "rarity": "gold",
+        "tooltip": "{{SpellName}} can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain %i:scaleCrit% <crit>@CritChance@ Critical Strike Chance</crit>.<br><br><rules>Damage Dealt to Champions: @f1.0@</rules>"
+      },
+      "id": "JeweledBracelet",
+      "names": {
+        "de": "Juwelenbesetztes Armband",
+        "en": "Jeweled Bracelet",
+        "es": "Brazalete Deslumbrante",
+        "fr": "Bracelet précieux",
+        "ja": "ジュエル ブレスレット",
+        "ko": "보석 팔찌",
+        "pl": "Brylantowa Bransoleta",
+        "pt-BR": "Bracelete de Joias",
+        "ru": "Драгоценный браслет",
+        "tr": "Mücevherli Bileklik",
+        "vi": "Vòng Bảo Thạch",
+        "zh-CN": "珠光手镯",
+        "zh-TW": "寶石手鍊"
+      },
+      "slug": "jeweled-bracelet"
     },
     {
       "fields": {
@@ -4738,6 +5170,30 @@
     },
     {
       "fields": {
+        "name": "Lich Brain",
+        "rarity": "silver",
+        "tooltip": "Gain <scaleAP>@Calc_AP@ Ability Power</scaleAP>."
+      },
+      "id": "LichBrain",
+      "names": {
+        "de": "Lich-Gehirn",
+        "en": "Lich Brain",
+        "es": "Cerebro de Liche",
+        "fr": "Puissante puissance",
+        "ja": "リッチブレイン",
+        "ko": "리치 두뇌",
+        "pl": "Mózg Lisza",
+        "pt-BR": "Cérebro de Lich",
+        "ru": "Мозг лича",
+        "tr": "Zombeyin",
+        "vi": "Trí Tuệ Tai Ương",
+        "zh-CN": "巫妖大脑",
+        "zh-TW": "巫妖思維"
+      },
+      "slug": "lich-brain"
+    },
+    {
+      "fields": {
         "name": "Lil' Extra Help",
         "rarity": "gold",
         "tooltip": "Gain @RangeIncrease@ Attack Range and @ExtraAttackSpeed@ <attackSpeed>Attack Speed</attackSpeed> during your {{SpellName}} duration."
@@ -4747,6 +5203,30 @@
         "en": "Lil' Extra Help"
       },
       "slug": "little-extra-help"
+    },
+    {
+      "fields": {
+        "name": "Lonely Warrior",
+        "rarity": "silver",
+        "tooltip": "Gain <attackSpeed>@ASPerEnemyTooltip@ Attack Speed</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ Armor</scaleArmor>, and <scaleMR>@MRPerEnemy@ Magic Resist</scaleMR> for each nearby enemy champion within @ProximityRange@ Range."
+      },
+      "id": "LonelyWarrior",
+      "names": {
+        "de": "Einsamer Krieger",
+        "en": "Lonely Warrior",
+        "es": "Guerrero Solitario",
+        "fr": "Dans la mêlée",
+        "ja": "孤独な武人",
+        "ko": "고독한 전사",
+        "pl": "Samotny Wojownik",
+        "pt-BR": "Combatente Só",
+        "ru": "Одинокий воин",
+        "tr": "Yalnız Savaşçı",
+        "vi": "Chiến Binh Độc Hành",
+        "zh-CN": "孤勇者",
+        "zh-TW": "孤勇者"
+      },
+      "slug": "lonely-warrior"
     },
     {
       "fields": {
@@ -4810,6 +5290,30 @@
     },
     {
       "fields": {
+        "name": "Mosh Monster",
+        "rarity": "prismatic",
+        "tooltip": "Casting {{SpellName}} grants <scaleHealth>@InitialHPGain@ bonus Health</scaleHealth> and <status>Slows</status> nearby enemies by @SlowAmount@ for the duration of {{SpellName}}<br><br>Getting takedowns permanently increases the Health gained by @HPIncreasePerTakedown@ and increases the area of the slow zone.<br><br><rules>Takedowns earned while using {{SpellName}} are worth <attention>triple</attention>.</rules>"
+      },
+      "id": "MoshMonster",
+      "names": {
+        "de": "Mosh-Monster",
+        "en": "Mosh Monster",
+        "es": "Monstruo del Pogo",
+        "fr": "Monstre de foire",
+        "ja": "モッシュモンスター",
+        "ko": "모시핏 괴물",
+        "pl": "Tańczący Potwór",
+        "pt-BR": "Monstro da Roda Punk",
+        "ru": "Мошпит",
+        "tr": "Yık Geç",
+        "vi": "Quái Quẩy",
+        "zh-CN": "热舞怪兽",
+        "zh-TW": "衝撞怪獸"
+      },
+      "slug": "mosh-monster"
+    },
+    {
+      "fields": {
         "name": "Nature is Healing",
         "rarity": "gold",
         "tooltip": "Entering <keyword>Brush</keyword> restores <healing>@FlatHeal@ + @MissingHealthHeal@ Missing Health</healing>, @BrushCooldown@ second cooldown per brush.<br><br>Total Healing: @f1.0@"
@@ -4855,6 +5359,30 @@
         "zh-TW": "暗夜潛行"
       },
       "slug": "nightstalking"
+    },
+    {
+      "fields": {
+        "name": "No Mana, No Problem",
+        "rarity": "silver",
+        "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> from your items is converted into <scaleAP>%i:scaleAP% Ability Power</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ Mana</scaleMana> to <scaleAP>@Calc_APPerMana@ Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by @APAmp*100@%</scaleAP>.<br><br><rules>Bonus Ability Power: @f1.1@</rules>"
+      },
+      "id": "NoManaNoProblem",
+      "names": {
+        "de": "Kein Mana, kein Problem",
+        "en": "No Mana, No Problem",
+        "es": "Sin Maná, Sin Problemas",
+        "fr": "Pas de mana, pas de problème",
+        "ja": "マナなんていらない",
+        "ko": "마나 없음, 상관없음",
+        "pl": "Brak Many To Nie Problem",
+        "pt-BR": "Sem Mana, sem Problema",
+        "ru": "Нет маны – нет проблем",
+        "tr": "Mana Yoksa Problem Yok",
+        "vi": "Hết Năng Lượng, Không Vấn Đề",
+        "zh-CN": "没法力，没问题",
+        "zh-TW": "沒有魔力也沒問題"
+      },
+      "slug": "no-mana-no-problem"
     },
     {
       "fields": {
@@ -4966,6 +5494,18 @@
     },
     {
       "fields": {
+        "name": "Poro Stampede",
+        "rarity": "prismatic",
+        "tooltip": ""
+      },
+      "id": "PoroCharge_Active",
+      "names": {
+        "en": "Poro Stampede"
+      },
+      "slug": "poro-charge_-active"
+    },
+    {
+      "fields": {
         "name": "Pressure Cooker",
         "rarity": "gold",
         "tooltip": ""
@@ -5071,6 +5611,54 @@
         "zh-TW": "紅包"
       },
       "slug": "red-envelopes"
+    },
+    {
+      "fields": {
+        "name": "Salvation",
+        "rarity": "gold",
+        "tooltip": "Taking damage that would reduce your Health below <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> releases a shockwave which deals <magicDamage>@Damage@ magic damage</magicDamage> and <Status>Knocks Back</Status> enemy champions while <healing>restoring @TotalHeal@ health to all allied champions</healing> hit."
+      },
+      "id": "Salvation",
+      "names": {
+        "de": "Erlösung",
+        "en": "Salvation",
+        "es": "Salvación",
+        "fr": "Expiation",
+        "ja": "救済の足音",
+        "ko": "구원",
+        "pl": "Zbawienie",
+        "pt-BR": "Salvação",
+        "ru": "Спасение",
+        "tr": "Kurtuluş",
+        "vi": "Cứu Rỗi",
+        "zh-CN": "拯救",
+        "zh-TW": "救贖"
+      },
+      "slug": "salvation"
+    },
+    {
+      "fields": {
+        "name": "Sap Magic",
+        "rarity": "gold",
+        "tooltip": "Every @TimeLockout@ seconds, your next Attack deals <physicalDamage>@CalcDamage@ bonus physical damage</physicalDamage> and restores <healing>@CalcHeal@ Health </healing>{{ Item_Keyword_OnHit }}.<br><br>Casting an Ability reduces this effect's cooldown by <attention>@TimeRefund@ seconds</attention>.<br><br><rules>Health Restored: @f2@</rules>"
+      },
+      "id": "SapMagic",
+      "names": {
+        "de": "Magie auslaugen",
+        "en": "Sap Magic",
+        "es": "Extracción de Magia",
+        "fr": "Sève magique",
+        "ja": "魔樹液",
+        "ko": "마법 흡수",
+        "pl": "Wyssanie Magii",
+        "pt-BR": "Seiva Mágica",
+        "ru": "Вытягивание магии",
+        "tr": "Öz Büyüsü",
+        "vi": "Ma Pháp Nhựa Cây",
+        "zh-CN": "吸元秘术",
+        "zh-TW": "魔法樹液"
+      },
+      "slug": "sap-magic"
     },
     {
       "fields": {
@@ -5266,6 +5854,30 @@
     },
     {
       "fields": {
+        "name": "Sound Barrier",
+        "rarity": "silver",
+        "tooltip": "<shield>Shielding</shield> an ally grants @SpeedPercent@ <speed>Move Speed</speed> and <status>Ghost</status> decaying over @BurstDecayDuration@ seconds.<br><br><rules>Cooldown per target: @PerTargetCooldown@ seconds.</rules>"
+      },
+      "id": "Sound_Barrier",
+      "names": {
+        "de": "Schallmauer",
+        "en": "Sound Barrier",
+        "es": "Barrera del Sonido",
+        "fr": "Mur du son",
+        "ja": "サウンドバリア",
+        "ko": "음속 장벽",
+        "pl": "Bariera Dźwięku",
+        "pt-BR": "Barreira do Som",
+        "ru": "Звуковой барьер",
+        "tr": "Ses Bariyeri",
+        "vi": "Bức Tường Âm Thanh",
+        "zh-CN": "音之屏障",
+        "zh-TW": "音障"
+      },
+      "slug": "sound_-barrier"
+    },
+    {
+      "fields": {
         "name": "Tripleshot",
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>Additional Targets Hit: @f1@<br><rules>Units take less damage from the same spell.</rules>"
@@ -5299,6 +5911,30 @@
         "zh-TW": "刺刺"
       },
       "slug": "stabby-stabby"
+    },
+    {
+      "fields": {
+        "name": "Still Here",
+        "rarity": "gold",
+        "tooltip": "Gain <attackSpeed>%i:scaleAS% @ASPerMissingPercentHP*100@% Attack Speed</attackSpeed> and <lifeSteal>%i:scaleLS% @OmnivampPerMissingPercentHP*100@% Lifesteal</lifeSteal> for each 1% of missing <scaleHealth>%i:scaleHealth% Health</scaleHealth>."
+      },
+      "id": "StillHere",
+      "names": {
+        "de": "Ungebrochen",
+        "en": "Still Here",
+        "es": "Sigo Aquí",
+        "fr": "Toujours là",
+        "ja": "まだ、ここにいる",
+        "ko": "죽지 않아",
+        "pl": "Wciąż Tutaj",
+        "pt-BR": "Ainda Estou Aqui",
+        "ru": "Все еще здесь",
+        "tr": "Hâlâ Buradayım",
+        "vi": "Vẫn Ở Đây",
+        "zh-CN": "屹立不倒",
+        "zh-TW": "屹立不退"
+      },
+      "slug": "still-here"
     },
     {
       "fields": {
@@ -5350,6 +5986,102 @@
     },
     {
       "fields": {
+        "name": "Take'em Down Down Down",
+        "rarity": "gold",
+        "tooltip": "Attacks and Abilities apply a stack to enemy champions for @Stack_Duration@ seconds and deal <magicDamage>@Calc_Damage_Hit@ magic damage</magicDamage> + <magicDamage>@Calc_Damage_Per_Previous_Stack@ magic damage per stack</magicDamage>.<br><br>Damaging an enemy that has @Stacks_Max@ stacks consumes them to deal <magicDamage>@Calc_Damage_Consume@ missing Health magic damage</magicDamage> and <healing>you restore health equal to @Calc_Healing@ of the damage dealt</healing>.<br><br><rules>Times Triggered: @f1@<br>Damage Dealt: @f2@<br>Healing: @f3@</rules>"
+      },
+      "id": "TakeemDownDownDown",
+      "names": {
+        "de": "Mach sie alle fertig",
+        "en": "Take'em Down Down Down",
+        "es": "Take'em Down Down Down",
+        "fr": "Guerre d'usure",
+        "ja": "敵まっしぐら",
+        "ko": "전부 다 무너뜨려",
+        "pl": "Miażdż, Miażdż, Miażdż Ich",
+        "pt-BR": "Derruba, Derruba, Derruba",
+        "ru": "Одолеть всех",
+        "tr": "İndir İndir İndir Onları",
+        "vi": "Take'em Down Down Down",
+        "zh-CN": "将他们放倒倒倒",
+        "zh-TW": "全面擊潰"
+      },
+      "slug": "takeem-down-down-down"
+    },
+    {
+      "fields": {
+        "name": "The Boom and the Bass",
+        "rarity": "gold",
+        "tooltip": "After casting an Ability, your next Attack within @Charge_Duration@ seconds is faster, deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>, and grants you <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds.<br><br><rules>Attacks Empowered: @f1@<br>Damage Dealt: @f2@</rules>"
+      },
+      "id": "TheBoomAndTheBass",
+      "names": {
+        "de": "Der Wumms und der Bass",
+        "en": "The Boom and the Bass",
+        "es": "Que Truene la Bocina",
+        "fr": "Ça va faire boum",
+        "ja": "ブーム＆ベース",
+        "ko": "붐 앤 베이스",
+        "pl": "Bum i Bas",
+        "pt-BR": "O Boom e o Grave",
+        "ru": "Бум и бас",
+        "tr": "Güm ve Bas",
+        "vi": "Nốt Trầm Bùng Nổ",
+        "zh-CN": "鼓声暴起 低音轰鸣",
+        "zh-TW": "轟鳴低音"
+      },
+      "slug": "the-boom-and-the-bass"
+    },
+    {
+      "fields": {
+        "name": "Third Times the Harm",
+        "rarity": "prismatic",
+        "tooltip": "Every third consecutive Attack against an enemy champion within @Mark_Duration@ seconds grants you a stack and deals <trueDamage>@Calc_Damage@ max Health true damage + @f2@ true damage</trueDamage> (<trueDamage>@Calc_Damage_Per_Stack@</trueDamage> damage per stack).<br><br><rules>Stacks: @f1.0@<br>Damage Dealt: @f3@</rules>"
+      },
+      "id": "ThirdTimesTheHarm",
+      "names": {
+        "de": "Aller bösen Dinge sind drei",
+        "en": "Third Times the Harm",
+        "es": "La Tercera es la Vencida",
+        "fr": "Et de trois",
+        "ja": "二度あることは三度ある",
+        "ko": "해악의 숫자 3",
+        "pl": "Do Trzech Razy Sztuka",
+        "pt-BR": "No Três Vira Freguês",
+        "ru": "В третий раз больнее",
+        "tr": "Üçüncü Vuruşun Acısı",
+        "vi": "Quá Tam Ba Họa",
+        "zh-CN": "伤不过三",
+        "zh-TW": "三度傷害"
+      },
+      "slug": "third-times-the-harm"
+    },
+    {
+      "fields": {
+        "name": "Tickle Monster",
+        "rarity": "gold",
+        "tooltip": "<scaleAD>%i:scaleAD% Attack Damage</scaleAD> is converted into <attackSpeed>%i:scaleAS% Attack Speed</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ Attack Damage</scaleAD> to <attackSpeed>@Calc_ASPerAD@ Attack Speed</attackSpeed>)<br><br>Attacks deal <magicDamage>@Calc_OnHitDamage@ bonus magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>.<br><br><rules>Bonus Attack Speed: @f1.1*100@%</rules>"
+      },
+      "id": "TickleMonster",
+      "names": {
+        "de": "Kitzelmonster",
+        "en": "Tickle Monster",
+        "es": "Monstruo de las Cosquillas",
+        "fr": "Monstre à chatouilles",
+        "ja": "コチョコチョ モンスター",
+        "ko": "간지럼 괴물",
+        "pl": "Łaskotkowy Potwór",
+        "pt-BR": "Monstro das Cócegas",
+        "ru": "Щекотальный монстр",
+        "tr": "Gıdık Gıdık",
+        "vi": "Quái Cù Lét",
+        "zh-CN": "嗡嗡怪兽",
+        "zh-TW": "搔癢怪獸"
+      },
+      "slug": "tickle-monster"
+    },
+    {
+      "fields": {
         "name": "Stay Resolute",
         "rarity": "silver",
         "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>"
@@ -5359,6 +6091,30 @@
         "en": "Stay Resolute"
       },
       "slug": "titans-pulse"
+    },
+    {
+      "fields": {
+        "name": "Totentanz",
+        "rarity": "prismatic",
+        "tooltip": "Replace a Summoner Spell with <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>Deaths Defied: @f1@<br>Lives Forfeited: @f3@<br><br><flavorText>\"You all die, why not choose how?\" — Karthus, the Deathsinger</flavorText></rules>"
+      },
+      "id": "Totentanz",
+      "names": {
+        "de": "Totentanz",
+        "en": "Totentanz",
+        "es": "Danse Macabre",
+        "fr": "Danse avec la mort",
+        "ja": "死の舞踏",
+        "ko": "죽음의 춤",
+        "pl": "Taniec Śmierci",
+        "pt-BR": "Dança da Morte",
+        "ru": "Тотентанц",
+        "tr": "Ölüm Dansı",
+        "vi": "Khúc Vũ Tử Thần",
+        "zh-CN": "死之舞",
+        "zh-TW": "死亡之舞"
+      },
+      "slug": "totentanz"
     },
     {
       "fields": {
@@ -5419,6 +6175,30 @@
         "zh-TW": "大絕覺醒"
       },
       "slug": "ultimate-awakening"
+    },
+    {
+      "fields": {
+        "name": "Ultimate Recursion",
+        "rarity": "silver",
+        "tooltip": "Gain @UltimateHaste@ Ultimate Ability Haste."
+      },
+      "id": "UltimateRecursion",
+      "names": {
+        "de": "Ultimative Rekursion",
+        "en": "Ultimate Recursion",
+        "es": "Recursividad Definitiva",
+        "fr": "Récursivité ultime",
+        "ja": "究極再帰",
+        "ko": "궁극의 반복",
+        "pl": "Superrekurencja",
+        "pt-BR": "Recursão da Ultimate",
+        "ru": "Абсолютная рекурсия",
+        "tr": "Ulti Yinelemesi",
+        "vi": "Hồi Quy Chiêu Cuối",
+        "zh-CN": "终极循环往复",
+        "zh-TW": "大絕循環"
+      },
+      "slug": "ultimate-recursion"
     },
     {
       "fields": {
@@ -5491,6 +6271,30 @@
         "zh-TW": "升級米凱的祝福"
       },
       "slug": "upgrade_-mikaels-blessing"
+    },
+    {
+      "fields": {
+        "name": "Upgrade Stormsurge",
+        "rarity": "gold",
+        "tooltip": "<passive>Stormsurge's Squall</passive> now always detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions caught in the initial blast are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>"
+      },
+      "id": "Upgrade_Stormsurge",
+      "names": {
+        "de": "Sturmblitz aufwerten",
+        "en": "Upgrade Stormsurge",
+        "es": "Descarga Tormentosa Mejorada",
+        "fr": "Onde orageuse améliorée",
+        "ja": "ストームサージ アップグレード",
+        "ko": "폭풍 쇄도 업그레이드",
+        "pl": "Ulepsz Przepływ Burzy",
+        "pt-BR": "Aprimorar Ápice da Tempestade",
+        "ru": "Улучшенный Штормовой прилив",
+        "tr": "Geliştirme: Yıldırım Asası",
+        "vi": "Nâng Cấp Quyền Trượng Bão Tố",
+        "zh-CN": "升级：风暴狂涌",
+        "zh-TW": "升級雷霆風暴"
+      },
+      "slug": "upgrade_-stormsurge"
     },
     {
       "fields": {
@@ -5647,6 +6451,30 @@
         "zh-TW": "虛空衝刺"
       },
       "slug": "void-dash"
+    },
+    {
+      "fields": {
+        "name": "Weapon of Destiny",
+        "rarity": "gold",
+        "tooltip": "Your first Legendary Item becomes the <prismatic>Weapon of Destiny</prismatic>. When a champion you damaged within the last 3 seconds dies, increase the <prismatic>Weapon of Destiny's</prismatic> stats.<br><br><rules>The <prismatic>Weapon of Destiny</prismatic> cannot be sold.<br>Upgrades: @f1@</rules>"
+      },
+      "id": "WeaponOfDestiny",
+      "names": {
+        "de": "Waffe des Schicksals",
+        "en": "Weapon of Destiny",
+        "es": "Arma del Destino",
+        "fr": "Arme de la destinée",
+        "ja": "運命の武器",
+        "ko": "운명의 무기",
+        "pl": "Broń Przeznaczenia",
+        "pt-BR": "Arma do Destino",
+        "ru": "Оружие судьбы",
+        "tr": "Kaderin Silahı",
+        "vi": "Vũ Khí Định Mệnh",
+        "zh-CN": "命运之武器",
+        "zh-TW": "命定武器"
+      },
+      "slug": "weapon-of-destiny"
     },
     {
       "fields": {

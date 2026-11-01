@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
-  "scraped_at": "2026-10-30T01:44:19.048452Z",
+  "scraped_at": "2026-11-01T02:22:53.213903Z",
   "patches": [
     {
       "version": "26.21",
@@ -132,6 +132,115 @@
               "labels": [
                 "tooltip"
               ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Multishot",
+                "zh-tw": "多重射擊",
+                "zh-cn": "多重射击",
+                "ja-jp": "マルチショット",
+                "ko-kr": "다중 공격",
+                "es-mx": "Multidisparo",
+                "pt-br": "Disparos Múltiplos",
+                "de-de": "Mehrfachschuss",
+                "fr-fr": "Multiples coups",
+                "ru-ru": "Град снарядов",
+                "vi-vn": "Bắn Liên Hoàn",
+                "tr-tr": "Çoklu Atış",
+                "pl-pl": "Wielostrzał"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-11-01T02:22:53.213903Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "multishot",
+                  "name": "Multishot",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "多重射擊",
+                    "zh-cn": "多重射击",
+                    "ja-jp": "マルチショット",
+                    "ko-kr": "다중 공격",
+                    "es-mx": "Multidisparo",
+                    "pt-br": "Disparos Múltiplos",
+                    "de-de": "Mehrfachschuss",
+                    "fr-fr": "Multiples coups",
+                    "ru-ru": "Град снарядов",
+                    "vi-vn": "Bắn Liên Hoàn",
+                    "tr-tr": "Çoklu Atış",
+                    "pl-pl": "Wielostrzał"
+                  },
+                  "href": "/augments/multishot"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Poro Stampede",
+                "zh-tw": "普羅衝鋒",
+                "zh-cn": "魄罗蛮冲",
+                "ja-jp": "ポロの大群",
+                "ko-kr": "포로 쇄도",
+                "es-mx": "Poroestampida",
+                "pt-br": "Debandada de Poros",
+                "de-de": "Poro-Stampede",
+                "fr-fr": "Ruée de Poros",
+                "ru-ru": "Полчище поро",
+                "vi-vn": "Poro Càn Quét",
+                "tr-tr": "Poro Sürüsü",
+                "pl-pl": "Pęd Poro"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-11-01T02:22:53.213903Z",
+              "isHotfix": true,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "poro-charge_-active",
+                  "name": "Poro Stampede",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "普羅衝鋒",
+                    "zh-cn": "魄罗蛮冲",
+                    "ja-jp": "ポロの大群",
+                    "ko-kr": "포로 쇄도",
+                    "es-mx": "Poroestampida",
+                    "pt-br": "Debandada de Poros",
+                    "de-de": "Poro-Stampede",
+                    "fr-fr": "Ruée de Poros",
+                    "ru-ru": "Полчище поро",
+                    "vi-vn": "Poro Càn Quét",
+                    "tr-tr": "Poro Sürüsü",
+                    "pl-pl": "Pęd Poro"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
               "impact": {
                 "damageRelevant": false,
                 "modelSignals": [],
@@ -1256,12 +1365,13 @@
         ]
       },
       "summary": {
-        "totalChanges": 13,
+        "totalChanges": 15,
         "byKind": {
-          "changed": 13
+          "changed": 13,
+          "added": 2
         },
         "byEntityType": {
-          "augment": 1,
+          "augment": 3,
           "champion": 7,
           "item": 5
         },

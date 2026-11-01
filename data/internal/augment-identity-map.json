@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 312,
-    "mapped_augmentIds": 312,
+    "cdragon": 313,
+    "mapped_augmentIds": 313,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 312,
-      "wiki": 245,
+      "internal_augments": 313,
+      "wiki": 246,
       "arammayhem_win_rate": 226
     }
   },
@@ -11003,6 +11003,43 @@
             "win_rate": 47.16
           }
         ]
+      }
+    },
+    {
+      "augmentId": "PoroCharge_Active",
+      "cdragon": {
+        "augmentNameId": "PoroCharge_Active",
+        "name": "Poro Stampede",
+        "slug": "poro-charge_-active",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "poro-stampede",
+            "name": "Poro Stampede",
+            "match": {
+              "method": "normalized",
+              "token": "porostampede"
+            },
+            "slug": "poro-stampede",
+            "rarity": "prismatic",
+            "lifecycle": "removed",
+            "hasWikiDescription": true
+          }
+        ],
+        "wiki": [
+          {
+            "sourceKey": "Poro Stampede",
+            "name": "Poro Stampede",
+            "match": {
+              "method": "normalized",
+              "token": "porostampede"
+            },
+            "hasWikiDescription": true
+          }
+        ],
+        "arammayhem_win_rate": []
       }
     },
     {
