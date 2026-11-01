@@ -129,6 +129,9 @@ pub struct CollectorState {
     runtime: tokio::sync::Mutex<CollectorRuntime>,
     queue: UploadQueue,
     last_error: Mutex<Option<String>>,
+    /// The released version (the release build overrides tauri.conf.json's
+    /// version, not Cargo.toml's, so CARGO_PKG_VERSION stays at 0.3.0).
+    app_version: String,
 }
 
 impl CollectorState {
@@ -148,7 +151,14 @@ impl CollectorState {
             runtime: tokio::sync::Mutex::new(CollectorRuntime::default()),
             queue,
             last_error: Mutex::new(None),
+            app_version: env!("CARGO_PKG_VERSION").to_string(),
         })
+    }
+
+    /// Reports `version` (the app's package version) when registering.
+    pub fn with_app_version(mut self, version: String) -> Self {
+        self.app_version = version;
+        self
     }
 
     pub fn status(&self) -> CollectorStatus {
@@ -460,7 +470,7 @@ async fn device_token(state: &CollectorState) -> Result<String, String> {
         .post(REGISTER_ENDPOINT)
         .json(&serde_json::json!({
             "platform": platform,
-            "overlayVersion": env!("CARGO_PKG_VERSION"),
+            "overlayVersion": state.app_version,
             "consentVersion": CONSENT_VERSION,
         }))
         .send()
