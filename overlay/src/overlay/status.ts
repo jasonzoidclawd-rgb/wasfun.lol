@@ -47,6 +47,30 @@ export interface StatusInput {
   update: UpdateState;
   /** Where the builds for the game's shop stand in champion select. */
   itemSets?: ItemSetImportState;
+  /** Where the champion select panel stands (champ_select_window.rs); null outside champion select. */
+  panel?: PanelState | null;
+}
+
+/** The champion select panel's window and its last read of the client. */
+export interface PanelState {
+  window: "idle" | "shown" | "clientBehind" | "clientNotFound";
+  view: "notRead" | "read" | "readFailed";
+}
+
+/** Why the panel is or is not on screen, after the builds' line. */
+function panelNote(panel: PanelState | null | undefined): string {
+  if (!panel) return "";
+  if (panel.view === "readFailed") return " · panel: champion select unreadable";
+  switch (panel.window) {
+    case "shown":
+      return " · panel shown";
+    case "clientBehind":
+      return " · panel hidden: another window is over League";
+    case "clientNotFound":
+      return " · panel hidden: League's window not found";
+    default:
+      return "";
+  }
 }
 
 const builds = (count: number) => `${count} ${count === 1 ? "build" : "builds"}`;
@@ -55,8 +79,11 @@ const builds = (count: number) => `${count} ${count === 1 ? "build" : "builds"}`
 function champSelectLine(state: ItemSetImportState): string {
   const prefix = "Champion select · ";
   switch (state.step) {
-    case "idle":
     case "waiting":
+      return state.for === "champion"
+        ? `${prefix}pick your champion`
+        : `${prefix}waiting for your champion's builds`;
+    case "idle":
       return `${prefix}waiting for your champion's builds`;
     case "working":
       return `${prefix}adding builds to the shop`;
@@ -109,7 +136,7 @@ export function statusLine(input: StatusInput): string {
   if (isPlaying(detection)) return "In a game that is not ARAM: Mayhem · idle";
 
   if (detection.is_mayhem && detection.phase === "champSelect" && input.itemSets) {
-    return champSelectLine(input.itemSets);
+    return champSelectLine(input.itemSets) + panelNote(input.panel);
   }
   return detection.is_mayhem
     ? "Mayhem queue · waiting for the game to load"

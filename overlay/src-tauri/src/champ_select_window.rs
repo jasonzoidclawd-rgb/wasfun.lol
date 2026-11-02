@@ -17,6 +17,47 @@ use std::time::Duration;
 
 pub const PANEL_WINDOW: &str = "champselect";
 
+/// What the panel did on its last tick and what the last read of the client's
+/// champion select came to, for the tray's status line (so one screenshot of
+/// the tray tells why no panel shows).
+static WINDOW_STATE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+static VIEW_STATE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+const WINDOW_STATES: [&str; 4] = ["idle", "shown", "clientBehind", "clientNotFound"];
+const VIEW_STATES: [&str; 3] = ["notRead", "read", "readFailed"];
+
+/// Records the outcome of reading the client's champion select for the panel.
+pub fn note_view_read(ok: bool) {
+    VIEW_STATE.store(if ok { 1 } else { 2 }, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Where the panel stands, for the tray: `window` is one of WINDOW_STATES,
+/// `view` one of VIEW_STATES.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
+pub struct PanelState {
+    pub window: &'static str,
+    pub view: &'static str,
+}
+
+#[tauri::command]
+pub fn get_champ_select_panel_state() -> PanelState {
+    use std::sync::atomic::Ordering::Relaxed;
+    PanelState {
+        window: WINDOW_STATES[usize::from(WINDOW_STATE.load(Relaxed)).min(WINDOW_STATES.len() - 1)],
+        view: VIEW_STATES[usize::from(VIEW_STATE.load(Relaxed)).min(VIEW_STATES.len() - 1)],
+    }
+}
+
+/// The window state to report for a tick: why it is hidden, or that it shows.
+fn window_state(wanted: bool, client: Option<&GameWindow>, plan: &PanelPlan) -> u8 {
+    match (wanted, plan, client) {
+        (false, _, _) => 0,
+        (true, PanelPlan::Show(_), _) => 1,
+        (true, _, Some(_)) => 2,
+        (true, _, None) => 3,
+    }
+}
+
 /// How long the window is kept once champion select is over; the next game
 /// builds it again, so an idle overlay holds no second web view.
 const KEEP_AFTER: Duration = Duration::from_secs(60);
@@ -90,7 +131,12 @@ fn follow_loop(app: tauri::AppHandle) {
         let idle = idle_since.map_or(Duration::ZERO, |since| since.elapsed());
 
         let window = app.get_webview_window(PANEL_WINDOW);
-        match plan_panel(wanted, client.as_ref(), idle) {
+        let plan = plan_panel(wanted, client.as_ref(), idle);
+        WINDOW_STATE.store(window_state(wanted, client.as_ref(), &plan), std::sync::atomic::Ordering::Relaxed);
+        if !wanted {
+            VIEW_STATE.store(0, std::sync::atomic::Ordering::Relaxed);
+        }
+        match plan {
             PanelPlan::Show(rect) => {
                 let window = match window {
                     Some(window) => Some(window),
@@ -151,6 +197,19 @@ mod tests {
         assert_eq!(plan_panel(true, Some(&client(1280, 720, false)), Duration::ZERO), PanelPlan::Hide);
         assert_eq!(plan_panel(true, None, Duration::ZERO), PanelPlan::Hide);
         assert_eq!(plan_panel(true, Some(&client(300, 200, true)), Duration::ZERO), PanelPlan::Hide);
+    }
+
+    #[test]
+    fn reports_why_the_panel_is_hidden() {
+        let front = client(1280, 720, true);
+        let behind = client(1280, 720, false);
+        let state = |wanted, window: Option<&GameWindow>| {
+            WINDOW_STATES[usize::from(window_state(wanted, window, &plan_panel(wanted, window, Duration::ZERO)))]
+        };
+        assert_eq!(state(true, Some(&front)), "shown");
+        assert_eq!(state(true, Some(&behind)), "clientBehind");
+        assert_eq!(state(true, None), "clientNotFound");
+        assert_eq!(state(false, Some(&front)), "idle");
     }
 
     #[test]

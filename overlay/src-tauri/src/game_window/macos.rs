@@ -16,7 +16,7 @@ use objc2_app_kit::{NSScreen, NSWindow, NSWindowCollectionBehavior};
 use objc2_core_foundation::CFString;
 use objc2_core_graphics::{
     kCGNullWindowID, kCGWindowAlpha, kCGWindowBounds, kCGWindowLayer, kCGWindowName,
-    kCGWindowOwnerPID, CGPreflightScreenCaptureAccess, CGRequestScreenCaptureAccess,
+    kCGWindowOwnerName, kCGWindowOwnerPID, CGPreflightScreenCaptureAccess, CGRequestScreenCaptureAccess,
     CGWindowListCopyWindowInfo, CGWindowListOption,
 };
 use objc2_foundation::{NSArray, NSDictionary, NSNumber, NSPoint, NSRect, NSSize, NSString};
@@ -55,6 +55,15 @@ fn bounds(info: &WindowInfo) -> Option<Rect> {
     })
 }
 
+/// A string entry of the window list; empty when absent (a title without the
+/// Screen Recording permission).
+fn text(info: &WindowInfo, name: &NSString) -> String {
+    info.objectForKey(name)
+        .and_then(|value| value.downcast::<NSString>().ok())
+        .map(|value| value.to_string())
+        .unwrap_or_default()
+}
+
 /// Every on-screen window, front to back.
 fn on_screen_windows() -> Vec<ListedWindow> {
     let Some(list) = CGWindowListCopyWindowInfo(
@@ -68,9 +77,10 @@ fn on_screen_windows() -> Vec<ListedWindow> {
     let list: &NSArray<WindowInfo> = unsafe { &*(&*list as *const _ as *const NSArray<WindowInfo>) };
 
     // SAFETY: the keys are constant CFStrings exported by CoreGraphics.
-    let (pid_key, name_key, layer_key, alpha_key) = unsafe {
+    let (pid_key, owner_key, name_key, layer_key, alpha_key) = unsafe {
         (
             key(kCGWindowOwnerPID),
+            key(kCGWindowOwnerName),
             key(kCGWindowName),
             key(kCGWindowLayer),
             key(kCGWindowAlpha),
@@ -81,11 +91,8 @@ fn on_screen_windows() -> Vec<ListedWindow> {
         .filter_map(|info| {
             Some(ListedWindow {
                 owner_pid: number(&info, pid_key)?.intValue(),
-                title: info
-                    .objectForKey(name_key)
-                    .and_then(|name| name.downcast::<NSString>().ok())
-                    .map(|name| name.to_string())
-                    .unwrap_or_default(),
+                owner_name: text(&info, owner_key),
+                title: text(&info, name_key),
                 layer: number(&info, layer_key).map_or(0, |n| n.intValue()),
                 alpha: number(&info, alpha_key).map_or(1.0, |n| n.doubleValue()),
                 rect: bounds(&info)?,

@@ -71,7 +71,8 @@ export function useItemSetImport(
   }, [active, championId, sets]);
 
   if (!active) return { step: "idle" };
-  if (championId === null || sets.length === 0) return { step: "waiting" };
+  if (championId === null) return { step: "waiting", for: "champion" };
+  if (sets.length === 0) return { step: "waiting", for: "builds" };
   const current = progress?.key === importKey(championId, sets) ? progress : null;
   return current
     ? { step: "answered", outcome: current.outcome, sets: sets.length }

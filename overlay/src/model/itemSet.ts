@@ -151,7 +151,8 @@ export function importKey(championId: number, sets: ItemSetSpec[]): string {
 
 export type ItemSetImportState =
   | { step: "idle" }
-  | { step: "waiting" }
+  /** `for`: the player has no champion yet (a pick between two), or its builds have not come. */
+  | { step: "waiting"; for?: "champion" | "builds" }
   | { step: "working"; attempt: number }
   | { step: "answered"; outcome: ImportOutcome; sets: number };
 
@@ -163,7 +164,7 @@ export function describeItemSetImport(state: ItemSetImportState): string {
     case "idle":
       return "not in champion select";
     case "waiting":
-      return "waiting for the champion's builds";
+      return state.for === "champion" ? "waiting for the champion pick" : "waiting for the champion's builds";
     case "working":
       return `writing (try ${state.attempt})`;
     case "answered":

@@ -209,6 +209,7 @@ describe("describeItemSetImport", () => {
   it("says what is happening in a line for the diagnostics", () => {
     expect(describeItemSetImport({ step: "idle" })).toBe("not in champion select");
     expect(describeItemSetImport({ step: "waiting" })).toBe("waiting for the champion's builds");
+    expect(describeItemSetImport({ step: "waiting", for: "champion" })).toBe("waiting for the champion pick");
     expect(describeItemSetImport({ step: "working", attempt: 2 })).toBe("writing (try 2)");
     expect(describeItemSetImport({ step: "answered", outcome: "written", sets: 2 })).toBe("2 sets written");
     expect(describeItemSetImport({ step: "answered", outcome: "unchanged", sets: 1 })).toBe("1 set already there");

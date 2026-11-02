@@ -59,12 +59,14 @@ pub async fn get_champ_select_view(
         return Ok(None);
     }
     let Some(credentials) = lcu::discover_lcu_credentials() else {
+        crate::champ_select_window::note_view_read(false);
         return Ok(None);
     };
     let session = LcuItemSets { credentials: &credentials }
         .champ_select_session()
-        .await?;
-    Ok(Some(crate::champ_select::view_from_session(&session)))
+        .await;
+    crate::champ_select_window::note_view_read(session.is_ok());
+    Ok(Some(crate::champ_select::view_from_session(&session?)))
 }
 
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
