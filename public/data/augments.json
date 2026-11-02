@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-02T01:09:25.803424+00:00",
+  "scraped_at": "2026-11-02T19:55:20.491495+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -18871,7 +18871,7 @@
       "name_vi": "Nâng Cấp Quyền Trượng Bão Tố",
       "name_tr": "Geliştirme: Yıldırım Asası",
       "name_pl": "Ulepsz Przepływ Burzy",
-      "wikiDescription": "Upgrades Stormsurge, empowering Squall to strike the area around the target with lightning (350 radius) after its delay, dealing magic damage equal to 10% (+ 2% per 100 AP) of the target's maximum health to enemies hit. Enemy champions hit by the blast are also inflicted with Squall, causing them to also be struck with the same lightning after the delay and apply Squall to other enemy champions hit by their blast that were not already afflicted. Additionally, gain 500. Squall's electric field from the target dying before the lightning strike also applies this augment's effects.",
+      "wikiDescription": "Upgrades Stormsurge, empowering Squall to strike the area around the primary target with lightning (350 radius) after its delay, dealing magic damage equal to 10% (+ 2% per 100 AP) of the target's maximum health to enemies hit. Enemy champions hit by the blast are also inflicted with Squall, causing lightning to strike the area around them after the same delay. Subsequent blasts from these secondary targets do not inflict Squall to champions hit. Additionally, gain 500. Squall's electric field from the target dying before the lightning strike does not apply this augment's effects.",
       "wikiRarity": "gold",
       "description_zh_TW": "雷霆風暴的暴風現在必定會在範圍內引爆，造成最大生命的魔法傷害。 最初爆炸波及到的敵方英雄會被附加暴風標記。 獲得 @Gold@金錢。",
       "description_zh_CN": "风暴狂涌 - 风啸现在总会在一个区域内引爆，基于最大生命值造成魔法伤害。 被初段引爆命中的敌方英雄会被风啸标记。 获得@Gold@金币。",
