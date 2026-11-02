@@ -1969,7 +1969,12 @@
     "tableVsClass": "vs. clase",
     "tableChampions": "Campeones",
     "tableCaption": "Media de la clase ({role}): {wr} % en {count} campeones. La tabla se actualiza con cada actualización de datos.",
-    "tableUnavailable": "Estas estadísticas no están disponibles ahora."
+    "tableUnavailable": "Estas estadísticas no están disponibles ahora.",
+    "comboWinRate": "Tasa de victorias con él",
+    "comboVsChampion": "vs. media del campeón",
+    "comboRank": "Puesto entre sus aumentos",
+    "comboRankValue": "{rank} de {count}",
+    "comboCaption": "Media de {champion}: {wr} %. Las cifras se actualizan con cada actualización de datos."
   },
   "faq": {
     "title": "Preguntas frecuentes",

@@ -1969,7 +1969,12 @@
     "tableVsClass": "so với lớp",
     "tableChampions": "Số tướng",
     "tableCaption": "Trung bình lớp ({role}): {wr}% trên {count} tướng. Bảng cập nhật theo mỗi lần làm mới dữ liệu.",
-    "tableUnavailable": "Hiện không thể hiển thị các số liệu này."
+    "tableUnavailable": "Hiện không thể hiển thị các số liệu này.",
+    "comboWinRate": "Tỉ lệ thắng khi lấy",
+    "comboVsChampion": "so với trung bình tướng",
+    "comboRank": "Hạng trong các Lõi Nâng Cấp của tướng",
+    "comboRankValue": "{rank} / {count}",
+    "comboCaption": "Trung bình của {champion}: {wr}%. Số liệu cập nhật theo mỗi lần làm mới dữ liệu."
   },
   "faq": {
     "title": "Câu hỏi thường gặp",

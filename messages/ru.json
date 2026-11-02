@@ -1969,7 +1969,12 @@
     "tableVsClass": "к классу",
     "tableChampions": "Чемпионы",
     "tableCaption": "Среднее по классу ({role}): {wr}% по {count} чемпионам. Таблица обновляется с каждым обновлением данных.",
-    "tableUnavailable": "Эта статистика сейчас недоступна."
+    "tableUnavailable": "Эта статистика сейчас недоступна.",
+    "comboWinRate": "Процент побед с ней",
+    "comboVsChampion": "к среднему чемпиона",
+    "comboRank": "Место среди его аугментаций",
+    "comboRankValue": "{rank} из {count}",
+    "comboCaption": "Среднее у {champion}: {wr}%. Числа обновляются с каждым обновлением данных."
   },
   "faq": {
     "title": "Частые вопросы",

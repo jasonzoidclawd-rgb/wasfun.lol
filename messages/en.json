@@ -1969,7 +1969,12 @@
     "tableVsClass": "vs. class",
     "tableChampions": "Champions",
     "tableCaption": "Class average ({role}): {wr}% across {count} champions. The table updates with each data refresh.",
-    "tableUnavailable": "These statistics are not available right now."
+    "tableUnavailable": "These statistics are not available right now.",
+    "comboWinRate": "Win rate with it",
+    "comboVsChampion": "vs. champion average",
+    "comboRank": "Rank among its augments",
+    "comboRankValue": "{rank} of {count}",
+    "comboCaption": "{champion} average: {wr}%. These numbers update with each data refresh."
   },
   "faq": {
     "title": "FAQ",

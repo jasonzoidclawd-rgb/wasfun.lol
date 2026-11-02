@@ -1969,7 +1969,12 @@
     "tableVsClass": "vs. klasa",
     "tableChampions": "Bohaterowie",
     "tableCaption": "Średnia klasy ({role}): {wr}% w {count} bohaterach. Tabela aktualizuje się z każdym odświeżeniem danych.",
-    "tableUnavailable": "Te statystyki są teraz niedostępne."
+    "tableUnavailable": "Te statystyki są teraz niedostępne.",
+    "comboWinRate": "Wsp. zwycięstw z nim",
+    "comboVsChampion": "vs. średnia bohatera",
+    "comboRank": "Miejsce wśród jego ulepszeń",
+    "comboRankValue": "{rank} z {count}",
+    "comboCaption": "Średnia bohatera {champion}: {wr}%. Liczby aktualizują się z każdym odświeżeniem danych."
   },
   "faq": {
     "title": "Najczęstsze pytania",

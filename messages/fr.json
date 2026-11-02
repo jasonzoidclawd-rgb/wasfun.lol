@@ -1969,7 +1969,12 @@
     "tableVsClass": "vs. classe",
     "tableChampions": "Champions",
     "tableCaption": "Moyenne de la classe ({role}) : {wr} % sur {count} champions. Le tableau suit chaque mise à jour des données.",
-    "tableUnavailable": "Ces statistiques ne sont pas disponibles pour le moment."
+    "tableUnavailable": "Ces statistiques ne sont pas disponibles pour le moment.",
+    "comboWinRate": "Taux de victoire avec",
+    "comboVsChampion": "vs. moyenne du champion",
+    "comboRank": "Rang parmi ses augments",
+    "comboRankValue": "{rank} sur {count}",
+    "comboCaption": "Moyenne de {champion} : {wr} %. Les chiffres suivent chaque mise à jour des données."
   },
   "faq": {
     "title": "Questions fréquentes",

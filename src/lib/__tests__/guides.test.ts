@@ -5,6 +5,7 @@ import { GUIDES } from "@/content/guides";
 import { routing } from "@/i18n/routing";
 import { getGuide, guideParams, guidesMentioning, listGuides, type Guide } from "@/lib/guides/catalog";
 import { mentionedEntities, parseGuideBody, parseInline } from "@/lib/guides/markdown";
+import { computeCombo, type ComboFeed } from "@/lib/guides/combo";
 import { computeRoleAugments, type RoleAugmentsFeed } from "@/lib/guides/role-augments";
 import { buildGuideJsonLd } from "@/lib/seo/guide";
 import { languageAlternates } from "@/lib/site";
@@ -82,6 +83,42 @@ describe("class augment tables", () => {
   test("not available without champion-specific rates or champions", () => {
     expect(computeRoleAugments({ ...feed, semantics: {} }, ["a"])).toEqual({ available: false, reason: "no-champion-rates" });
     expect(computeRoleAugments(feed, ["nobody"])).toEqual({ available: false, reason: "no-champions" });
+  });
+});
+
+describe("combo block", () => {
+  const feed: ComboFeed = {
+    semantics: { "augments[].winRate": { status: "champion-specific" } },
+    champions: {
+      rumble: {
+        winRate: 49.6,
+        games: 100000,
+        augments: [
+          { augmentId: "WeaponOfDestiny", winRate: 54.38, games: 5000 },
+          { augmentId: "BEES", winRate: 53.0, games: 20000 },
+          { augmentId: "Thin", winRate: 70, games: 100 },
+          { augmentId: "KingMe", winRate: 40, games: 3000 },
+        ],
+      },
+    },
+  };
+
+  test("the champion's own rate with the augment, its gap to the champion and its rank", () => {
+    expect(computeCombo(feed, "rumble", "BEES", { minGames: 400 })).toEqual({
+      available: true,
+      wr: 53,
+      championWr: 49.6,
+      lift: 3.4,
+      games: 20000,
+      rank: 2,
+      ranked: 3,
+    });
+  });
+
+  test("not available without champion rates, the champion, or enough games", () => {
+    expect(computeCombo({ ...feed, semantics: {} }, "rumble", "BEES")).toEqual({ available: false, reason: "no-champion-rates" });
+    expect(computeCombo(feed, "nobody", "BEES")).toEqual({ available: false, reason: "no-champion" });
+    expect(computeCombo(feed, "rumble", "Thin", { minGames: 400 })).toEqual({ available: false, reason: "no-row" });
   });
 });
 
@@ -163,7 +200,13 @@ describe("published guides", () => {
         for (const slug of named.champions) expect(champions, `${locale}: champion ${slug}`).toContain(slug);
         for (const block of blocks) {
           if (block.kind !== "embed") continue;
-          expect(block.name).toBe("role-augments");
+          expect(["role-augments", "combo"]).toContain(block.name);
+          if (block.name === "combo") {
+            expect(block.args).toHaveLength(2);
+            expect(champions, `${locale}: combo champion ${block.args[0]}`).toContain(block.args[0]);
+            expect(augments, `${locale}: combo augment ${block.args[1]}`).toContain(block.args[1]);
+            continue;
+          }
           expect(ROLES).toContain(block.args[0]);
           expect(["best", "worst"]).toContain(block.args[1]);
         }

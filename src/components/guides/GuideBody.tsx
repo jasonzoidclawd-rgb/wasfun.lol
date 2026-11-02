@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { EntityFrame } from "@/components/entities/EntityFrame";
+import { ComboStats } from "@/components/guides/ComboStats";
 import { RoleAugmentTable } from "@/components/guides/RoleAugmentTable";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
@@ -124,6 +125,10 @@ export async function GuideBody({ blocks, locale }: { blocks: readonly Block[]; 
             if (block.name === "role-augments") {
               const [role, which] = block.args;
               return <RoleAugmentTable key={i} role={role} which={which === "worst" ? "worst" : "best"} locale={locale} augments={entities.augments} />;
+            }
+            if (block.name === "combo") {
+              const [champion, augment] = block.args;
+              return <ComboStats key={i} champion={entities.champions.get(champion)} augment={entities.augments.get(augment)} locale={locale} />;
             }
             return null;
         }
