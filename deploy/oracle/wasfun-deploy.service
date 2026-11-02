@@ -1,0 +1,23 @@
+# Pull main and deploy it if a web path changed (deploy/oracle/deploy.sh).
+# Started every 5 minutes by wasfun-deploy.timer; run by hand with
+#   sudo systemctl start wasfun-deploy.service
+# and read with
+#   journalctl -u wasfun-deploy.service -n 50
+[Unit]
+Description=wasfun.lol deploy from GitHub main
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=wasfun
+Group=wasfun
+EnvironmentFile=/etc/wasfun/web.env
+EnvironmentFile=-/etc/wasfun/deploy.env
+ExecStart=/usr/local/bin/wasfun-deploy
+# Builds yield to the live server: low CPU and IO priority, and a hard stop
+# well before the next patch-day rush could pile builds up.
+Nice=15
+CPUWeight=20
+IOWeight=20
+TimeoutStartSec=90min

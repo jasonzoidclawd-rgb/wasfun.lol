@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -38,12 +39,17 @@ describe("Speed Insights consent gate", () => {
 
   test.each([null, "denied"] as const)("does not load with consent %s", (value) => {
     consent.value = value;
-    expect(renderToStaticMarkup(createElement(AnalyticsRuntime))).not.toContain("data-speed-insights");
+    expect(renderToStaticMarkup(createElement(AnalyticsRuntime, { vercelInsights: true }))).not.toContain("data-speed-insights");
   });
 
   test("loads after granted consent", () => {
     consent.value = "granted";
-    expect(renderToStaticMarkup(createElement(AnalyticsRuntime))).toContain("data-speed-insights");
+    expect(renderToStaticMarkup(createElement(AnalyticsRuntime, { vercelInsights: true }))).toContain("data-speed-insights");
+  });
+
+  test("does not load off Vercel, where its endpoint does not exist", () => {
+    consent.value = "granted";
+    expect(renderToStaticMarkup(createElement(AnalyticsRuntime, { vercelInsights: false }))).not.toContain("data-speed-insights");
   });
 
   test("is mounted nowhere else", () => {
@@ -77,6 +83,13 @@ describe("Vercel Web Analytics", () => {
       .split("\n")
       .filter((f) => !f.includes("__tests__"));
     expect(importers).toEqual(["src/app/[locale]/layout.tsx"]);
+  });
+
+  test("mounts only in a Vercel build (self-hosted servers have no /_vercel endpoint)", () => {
+    const layout = readFileSync("src/app/[locale]/layout.tsx", "utf8");
+    expect(layout).toMatch(/\{onVercel \? <Analytics \/> : null\}/);
+    expect(layout).toContain("<AnalyticsRuntime vercelInsights={onVercel} />");
+    expect(layout).toMatch(/const onVercel = process\.env\.VERCEL === "1"/);
   });
 });
 

@@ -115,6 +115,9 @@ const barlowCondensedVietnamese = localFont({
 // params still 404 through the page's own notFound().
 export const dynamicParams = true;
 
+// Vercel sets VERCEL=1 in its builds; deploy/oracle/ builds without it.
+const onVercel = process.env.VERCEL === "1";
+
 // Generate static params for all locales (enables static rendering)
 export function generateStaticParams() {
   return PRERENDERED_LOCALES.map((locale) => ({ locale }));
@@ -214,12 +217,13 @@ export default async function LocaleLayout({
           <AdRailFrame>{children}</AdRailFrame>
           <Footer />
           <MobileTabBar />
-          <AnalyticsRuntime />
+          <AnalyticsRuntime vercelInsights={onVercel} />
           {/* Visitor counting (owner decision 2026-10-09): Vercel Web Analytics
               sets no cookies and stores no personal data, so it runs without
               asking for consent. It records nothing until Web Analytics is
-              enabled for the project in Vercel. */}
-          <Analytics />
+              enabled for the project in Vercel, and mounts only in a Vercel
+              build: a self-hosted server (deploy/oracle/) has no /_vercel. */}
+          {onVercel ? <Analytics /> : null}
         </NextIntlClientProvider>
       </body>
     </html>

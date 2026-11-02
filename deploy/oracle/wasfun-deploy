@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Installed as /usr/local/bin/wasfun-deploy by setup-vm.sh. Kept tiny on
+# purpose: it fetches main and runs main's own deploy/oracle/deploy.sh, so
+# changes to the deploy logic ship through a normal merge.
+set -euo pipefail
+export GIT_DIR=/srv/wasfun/repo.git
+git fetch --quiet origin +refs/heads/main:refs/heads/main
+script=/srv/wasfun/state/deploy.sh
+git show refs/heads/main:deploy/oracle/deploy.sh > "$script.tmp"
+mv "$script.tmp" "$script"
+exec bash "$script" "$@"

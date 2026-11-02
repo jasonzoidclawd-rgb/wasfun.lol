@@ -1,0 +1,10 @@
+[Unit]
+Description=Check GitHub main for a new wasfun.lol release every 5 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

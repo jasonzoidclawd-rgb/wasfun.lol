@@ -1,0 +1,31 @@
+# wasfun.lol web server (Next.js `next start`) on the Oracle VM.
+# Installed by setup-vm.sh. Serves /srv/wasfun/current on 127.0.0.1:3000 only;
+# Cloudflare Tunnel (cloudflared) is the one way in from the internet.
+[Unit]
+Description=wasfun.lol web (next start)
+After=network-online.target
+Wants=network-online.target
+# Nothing to serve until the first deploy has made /srv/wasfun/current.
+ConditionPathExists=/srv/wasfun/current
+
+[Service]
+Type=simple
+User=wasfun
+Group=wasfun
+WorkingDirectory=/srv/wasfun/current
+EnvironmentFile=/etc/wasfun/web.env
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=WASFUN_CLIENT_IP_HEADER=cf-connecting-ip
+ExecStart=/usr/local/bin/node /srv/wasfun/current/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+# The web server outranks a build running next to it.
+CPUWeight=200
+MemoryMax=6G
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
