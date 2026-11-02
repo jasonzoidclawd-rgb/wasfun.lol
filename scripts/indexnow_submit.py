@@ -12,6 +12,14 @@ their own date and a guide keeps the date of its text. Only URLs modified in
 the last --window-hours are sent, so an old patch page or an untouched guide
 is never resubmitted.
 
+Only languages built at deploy time are pushed (locale_registry
+PRERENDERED_CODES). Every other language renders on its first request after
+each deploy, so pushing ~9,000 of those URLs a day asked Bing to make Vercel
+render and cache-write all of them: that, on the Hobby plan, paused the site on
+2026-11-02 (Fluid Active CPU and ISR writes over their limits). Those pages
+stay in the sitemap and are crawled at the engines' own pace. --all-locales
+restores the old behaviour.
+
 The key is public by design: it lives in public/<key>.txt and the engines
 fetch it from the site to prove we own the host. The script refuses to submit
 when the live copy of that file is missing, which is also how a broken deploy
@@ -32,6 +40,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Iterable
+
+from locale_registry import CODES, PRERENDERED_CODES
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = ROOT / "public"
@@ -100,6 +110,21 @@ def changed_urls(
     return urls
 
 
+DEFAULT_LOCALE = "en"
+
+
+def url_locale(url: str) -> str:
+    """The site language of a URL: its first path segment, else English (as-needed prefix)."""
+    segments = urllib.parse.urlsplit(url).path.strip("/").split("/")
+    return segments[0] if segments[0] in CODES else DEFAULT_LOCALE
+
+
+def prerendered_only(urls: Iterable[str], prerendered: Iterable[str] = PRERENDERED_CODES) -> list[str]:
+    """Drop URLs in languages that render on demand (each push costs a render and an ISR write)."""
+    keep = set(prerendered)
+    return [url for url in urls if url_locale(url) in keep]
+
+
 def payloads(host: str, key: str, key_location: str, urls: list[str]) -> list[bytes]:
     return [
         json.dumps(
@@ -139,6 +164,7 @@ def run(
     now: datetime,
     window_hours: float = DEFAULT_WINDOW_HOURS,
     dry_run: bool = False,
+    all_locales: bool = False,
     get: Getter = http_get,
     post: Poster = http_post,
 ) -> tuple[int, list[str]]:
@@ -158,6 +184,10 @@ def run(
     entries = sitemap_entries(sitemap)
     urls = changed_urls(entries, host, now, window_hours)
     report.append(f"{len(urls)} of {len(entries)} sitemap URLs changed in the last {window_hours:g} h")
+    if not all_locales:
+        changed = len(urls)
+        urls = prerendered_only(urls)
+        report.append(f"{len(urls)} of {changed} are in languages built at deploy time ({', '.join(PRERENDERED_CODES)}); only those are sent")
     if not urls:
         return 0, report
     if dry_run:
@@ -179,6 +209,11 @@ def main() -> int:
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--window-hours", type=float, default=DEFAULT_WINDOW_HOURS)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--all-locales",
+        action="store_true",
+        help="also send languages that render on demand (each costs a Vercel render and ISR write)",
+    )
     args = parser.parse_args()
 
     code, report = run(
@@ -187,6 +222,7 @@ def main() -> int:
         now=datetime.now(timezone.utc),
         window_hours=args.window_hours,
         dry_run=args.dry_run,
+        all_locales=args.all_locales,
     )
     for line in report:
         print(line)

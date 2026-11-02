@@ -36,5 +36,8 @@ NAME_FIELD_BY_CODE: dict[str, str] = {
 SUFFIXES: list[str] = [row["suffix"] for row in LOCALIZED]
 # Site locale codes.
 CODES: list[str] = [row["code"] for row in LOCALES]
+# Locales built at deploy time (src/i18n/locales.ts PRERENDERED_LOCALES). The
+# others render on first request, which costs Vercel CPU and an ISR write.
+PRERENDERED_CODES: list[str] = [row["code"] for row in LOCALES if row["prerender"]]
 # Patch-notes text locales ("en", "zh-tw", "ja-jp", ...).
 PATCH_LOCALES: list[str] = [row["patch"] for row in LOCALES]

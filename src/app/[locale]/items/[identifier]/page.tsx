@@ -179,18 +179,13 @@ export async function generateStaticParams() {
   // No try/catch: a data read failure must fail the
   // build loudly instead of publishing a site with zero item pages.
   const data = await loadItemsData();
-  return PRERENDERED_LOCALES.flatMap((locale) => [
-    ...data.mayhemExclusive.map((item) => ({
-      locale,
-      identifier: item.slug,
-    })),
-    ...data.items
-      .filter((item) => item.id != null)
-      .map((item) => ({
-        locale,
-        identifier: String(item.id),
-      })),
-  ]);
+  // Mayhem items only (~230), the same list the sitemap indexes. The other
+  // ~390 rows (other modes' copies, which redirect here, and items Mayhem does
+  // not sell) were built in every language on every deploy and only added to
+  // Vercel deployment storage; they still resolve on request (dynamicParams).
+  const { exclusive, items } = mayhemCatalog(data);
+  const identifiers = [...exclusive, ...items].flatMap((item) => itemIdentifier(item) ?? []);
+  return PRERENDERED_LOCALES.flatMap((locale) => identifiers.map((identifier) => ({ locale, identifier })));
 }
 
 export async function generateMetadata({
