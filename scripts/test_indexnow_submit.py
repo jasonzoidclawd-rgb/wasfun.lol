@@ -8,7 +8,18 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from indexnow_submit import BATCH_SIZE, ENDPOINT, PUBLIC_DIR, changed_urls, find_key, run, sitemap_entries
+from indexnow_submit import (
+    BATCH_SIZE,
+    ENDPOINT,
+    PUBLIC_DIR,
+    changed_urls,
+    find_key,
+    prerendered_only,
+    run,
+    sitemap_entries,
+    url_locale,
+)
+from locale_registry import PRERENDERED_CODES
 
 KEY = "0123456789abcdef0123456789abcdef"
 NOW = datetime(2026, 10, 30, 0, 0, tzinfo=timezone.utc)
@@ -59,6 +70,43 @@ class IndexNowTests(unittest.TestCase):
             self.assertEqual(payload["host"], "wasfun.lol")
             self.assertEqual(payload["key"], KEY)
             self.assertEqual(payload["keyLocation"], f"https://wasfun.lol/{KEY}.txt")
+
+    def test_url_locale_reads_the_prefix_and_defaults_to_english(self):
+        self.assertEqual(url_locale("https://wasfun.lol"), "en")
+        self.assertEqual(url_locale("https://wasfun.lol/champions/ahri"), "en")
+        self.assertEqual(url_locale("https://wasfun.lol/zh-TW/augments/x"), "zh-TW")
+        self.assertEqual(url_locale("https://wasfun.lol/pt-BR"), "pt-BR")
+
+    def test_only_languages_built_at_deploy_time_are_sent(self):
+        urls = [
+            "https://wasfun.lol/champions/ahri",
+            "https://wasfun.lol/de/champions/ahri",
+            "https://wasfun.lol/pl/champions/ahri",
+            "https://wasfun.lol/fr",
+        ]
+        self.assertEqual(
+            prerendered_only(urls, ["en", "de"]),
+            ["https://wasfun.lol/champions/ahri", "https://wasfun.lol/de/champions/ahri"],
+        )
+        # The shared registry decides; English (unprefixed) is always among them.
+        self.assertIn("en", PRERENDERED_CODES)
+
+    def test_on_demand_languages_are_held_back_unless_all_locales(self):
+        sitemap = (
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            "<url><loc>https://wasfun.lol/items/1</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url>"
+            "<url><loc>https://wasfun.lol/pl/items/1</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url>"
+            "</urlset>"
+        )
+        get = lambda url: (200, KEY) if url.endswith(".txt") else (200, sitemap)  # noqa: E731
+        for all_locales, expected in ((False, ["https://wasfun.lol/items/1"]), (True, ["https://wasfun.lol/items/1", "https://wasfun.lol/pl/items/1"])):
+            posts: list[dict] = []
+            code, report = run(
+                "https://wasfun.lol", KEY, now=NOW, all_locales=all_locales, get=get,
+                post=lambda url, body: posts.append(json.loads(body)) or 200,
+            )
+            self.assertEqual(code, 0, report)
+            self.assertEqual(posts[0]["urlList"], expected)
 
     def test_nothing_is_sent_when_the_key_file_is_not_live(self):
         posts: list[bytes] = []

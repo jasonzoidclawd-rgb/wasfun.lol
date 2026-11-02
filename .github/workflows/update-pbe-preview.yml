@@ -67,6 +67,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "No PBE preview changes"
             echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif python3 scripts/timestamp_only_diff.py; then
+            # Only observed_at / detected_at / last_seen_at moved. Publishing
+            # that is a full Vercel production deploy for nothing; the
+            # twice-daily refresh carries the new timestamps anyway.
+            echo "PBE preview unchanged apart from observation timestamps; not publishing"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
