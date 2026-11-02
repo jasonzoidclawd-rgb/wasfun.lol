@@ -1974,7 +1974,12 @@
     "comboVsChampion": "şampiyon ortalamasına göre",
     "comboRank": "Eklentileri arasındaki sırası",
     "comboRankValue": "{count} içinde {rank}.",
-    "comboCaption": "{champion} ortalaması: %{wr}. Sayılar her veri güncellemesinde yenilenir."
+    "comboCaption": "{champion} ortalaması: %{wr}. Sayılar her veri güncellemesinde yenilenir.",
+    "comboRoundsPick": "Seçim",
+    "comboRoundsRank": "Bu seçimdeki sırası",
+    "comboRoundsBest": "Bu seçimin en iyisi",
+    "comboRoundsIsBest": "En iyisi bu",
+    "comboRoundsCaption": "Yalnızca aynı seçim içinde karşılaştırın: sonraki seçimler yalnızca oraya kadar süren maçları sayar."
   },
   "faq": {
     "title": "Sıkça sorulan sorular",

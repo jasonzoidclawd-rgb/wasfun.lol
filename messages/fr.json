@@ -1974,7 +1974,12 @@
     "comboVsChampion": "vs. moyenne du champion",
     "comboRank": "Rang parmi ses augments",
     "comboRankValue": "{rank} sur {count}",
-    "comboCaption": "Moyenne de {champion} : {wr} %. Les chiffres suivent chaque mise à jour des données."
+    "comboCaption": "Moyenne de {champion} : {wr} %. Les chiffres suivent chaque mise à jour des données.",
+    "comboRoundsPick": "Choix",
+    "comboRoundsRank": "Rang à ce choix",
+    "comboRoundsBest": "Meilleur à ce choix",
+    "comboRoundsIsBest": "C'est le meilleur",
+    "comboRoundsCaption": "Comparez au sein d'un même choix, pas entre choix : les choix tardifs ne comptent que les parties assez longues pour les atteindre."
   },
   "faq": {
     "title": "Questions fréquentes",

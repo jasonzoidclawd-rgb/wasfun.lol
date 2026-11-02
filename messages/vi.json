@@ -1974,7 +1974,12 @@
     "comboVsChampion": "so với trung bình tướng",
     "comboRank": "Hạng trong các Lõi Nâng Cấp của tướng",
     "comboRankValue": "{rank} / {count}",
-    "comboCaption": "Trung bình của {champion}: {wr}%. Số liệu cập nhật theo mỗi lần làm mới dữ liệu."
+    "comboCaption": "Trung bình của {champion}: {wr}%. Số liệu cập nhật theo mỗi lần làm mới dữ liệu.",
+    "comboRoundsPick": "Lượt chọn",
+    "comboRoundsRank": "Hạng ở lượt này",
+    "comboRoundsBest": "Tốt nhất ở lượt này",
+    "comboRoundsIsBest": "Chính là nó",
+    "comboRoundsCaption": "Chỉ so trong cùng một lượt, không so giữa các lượt: lượt sau chỉ tính các trận kéo dài đến đó."
   },
   "faq": {
     "title": "Câu hỏi thường gặp",

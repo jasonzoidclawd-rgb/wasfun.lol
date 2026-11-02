@@ -1,6 +1,6 @@
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
-import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { PICK_MIN_GAMES, computePickStages, type PickStagesFeed } from "@/lib/augments/pick-stages";
 
 /**
  * One champion with one augment, for combo guides (`{{combo:rumble:bees}}`):
@@ -68,4 +68,46 @@ export function loadCombo(champion: string, augmentId: string): Combo {
   const feed = loadBuildFeed<ComboFeed>();
   if (!feed) return { available: false, reason: "no-stats" };
   return computeCombo(feed, champion, augmentId);
+}
+
+/** The augment at each pick: its win rate there, its rank among that pick's augments, and the pick's best augment. */
+export type ComboRound = {
+  pick: number;
+  wr: number;
+  rank: number;
+  ranked: number;
+  best: { augmentId: string; wr: number };
+};
+export type ComboRounds =
+  | { available: false; reason: "kill-switch" | "no-stats" | "no-champion-rates" | "no-stages" | "no-row" }
+  | { available: true; rounds: ComboRound[] };
+
+export function computeComboRounds(
+  feed: PickStagesFeed,
+  champion: string,
+  augmentId: string,
+  { minGames = PICK_MIN_GAMES }: { minGames?: number } = {},
+): ComboRounds {
+  const stages = computePickStages(feed, champion, { minGames, shown: Number.POSITIVE_INFINITY });
+  if (!stages.available) return stages;
+  const rounds: ComboRound[] = [];
+  for (const pick of stages.picks) {
+    const at = pick.rows.findIndex((r) => r.augmentId === augmentId);
+    if (at < 0 || pick.rows.length === 0) continue;
+    rounds.push({
+      pick: pick.pick,
+      wr: round1(pick.rows[at].wr),
+      rank: at + 1,
+      ranked: pick.ranked,
+      best: { augmentId: pick.rows[0].augmentId, wr: round1(pick.rows[0].wr) },
+    });
+  }
+  return rounds.length ? { available: true, rounds } : { available: false, reason: "no-row" };
+}
+
+export function loadComboRounds(champion: string, augmentId: string): ComboRounds {
+  if (!augmentStatsEnabled()) return { available: false, reason: "kill-switch" };
+  const feed = loadBuildFeed<PickStagesFeed>();
+  if (!feed) return { available: false, reason: "no-stats" };
+  return computeComboRounds(feed, champion, augmentId);
 }

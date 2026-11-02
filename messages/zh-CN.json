@@ -1974,7 +1974,12 @@
     "comboVsChampion": "比英雄平均",
     "comboRank": "在该英雄强化符文中排名",
     "comboRankValue": "第 {rank} 名（共 {count} 个）",
-    "comboCaption": "{champion}平均胜率：{wr}%。数字随每次数据更新。"
+    "comboCaption": "{champion}平均胜率：{wr}%。数字随每次数据更新。",
+    "comboRoundsPick": "轮次",
+    "comboRoundsRank": "该轮排名",
+    "comboRoundsBest": "该轮最佳",
+    "comboRoundsIsBest": "就是它",
+    "comboRoundsCaption": "只在同一轮里比较，不要跨轮比：越后面的轮次只算撑到那一轮的对局。"
   },
   "faq": {
     "title": "常见问题",

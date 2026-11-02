@@ -1974,7 +1974,12 @@
     "comboVsChampion": "vs. średnia bohatera",
     "comboRank": "Miejsce wśród jego ulepszeń",
     "comboRankValue": "{rank} z {count}",
-    "comboCaption": "Średnia bohatera {champion}: {wr}%. Liczby aktualizują się z każdym odświeżeniem danych."
+    "comboCaption": "Średnia bohatera {champion}: {wr}%. Liczby aktualizują się z każdym odświeżeniem danych.",
+    "comboRoundsPick": "Wybór",
+    "comboRoundsRank": "Miejsce przy tym wyborze",
+    "comboRoundsBest": "Najlepsze przy tym wyborze",
+    "comboRoundsIsBest": "To jest najlepsze",
+    "comboRoundsCaption": "Porównuj w obrębie jednego wyboru, nie między wyborami: późniejsze liczą tylko gry, które do nich dotrwały."
   },
   "faq": {
     "title": "Najczęstsze pytania",

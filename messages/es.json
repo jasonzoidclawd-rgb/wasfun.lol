@@ -1974,7 +1974,12 @@
     "comboVsChampion": "vs. media del campeón",
     "comboRank": "Puesto entre sus aumentos",
     "comboRankValue": "{rank} de {count}",
-    "comboCaption": "Media de {champion}: {wr} %. Las cifras se actualizan con cada actualización de datos."
+    "comboCaption": "Media de {champion}: {wr} %. Las cifras se actualizan con cada actualización de datos.",
+    "comboRoundsPick": "Elección",
+    "comboRoundsRank": "Puesto en esta elección",
+    "comboRoundsBest": "Mejor en esta elección",
+    "comboRoundsIsBest": "Es la mejor",
+    "comboRoundsCaption": "Compara dentro de una misma elección, no entre elecciones: las posteriores solo cuentan partidas que duraron lo suficiente."
   },
   "faq": {
     "title": "Preguntas frecuentes",

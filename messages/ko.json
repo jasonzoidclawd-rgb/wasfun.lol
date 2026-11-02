@@ -1974,7 +1974,12 @@
     "comboVsChampion": "챔피언 평균 대비",
     "comboRank": "이 챔피언의 증강 중 순위",
     "comboRankValue": "{count}개 중 {rank}위",
-    "comboCaption": "{champion} 평균 승률: {wr}%. 수치는 데이터가 갱신될 때마다 바뀝니다."
+    "comboCaption": "{champion} 평균 승률: {wr}%. 수치는 데이터가 갱신될 때마다 바뀝니다.",
+    "comboRoundsPick": "선택 순서",
+    "comboRoundsRank": "이 순서에서의 순위",
+    "comboRoundsBest": "이 순서 최고",
+    "comboRoundsIsBest": "이것이 최고",
+    "comboRoundsCaption": "같은 순서 안에서만 비교하세요. 뒤 순서는 그 순서까지 이어진 경기만 셉니다."
   },
   "faq": {
     "title": "자주 묻는 질문",

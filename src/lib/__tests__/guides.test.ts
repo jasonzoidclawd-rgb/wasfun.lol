@@ -5,7 +5,7 @@ import { GUIDES } from "@/content/guides";
 import { routing } from "@/i18n/routing";
 import { getGuide, guideParams, guidesMentioning, listGuides, type Guide } from "@/lib/guides/catalog";
 import { mentionedEntities, parseGuideBody, parseInline } from "@/lib/guides/markdown";
-import { computeCombo, type ComboFeed } from "@/lib/guides/combo";
+import { computeCombo, computeComboRounds, type ComboFeed } from "@/lib/guides/combo";
 import { computeRoleAugments, type RoleAugmentsFeed } from "@/lib/guides/role-augments";
 import { buildGuideJsonLd } from "@/lib/seo/guide";
 import { languageAlternates } from "@/lib/site";
@@ -115,6 +115,29 @@ describe("combo block", () => {
     });
   });
 
+  test("by pick: the augment's rate and rank at each pick, and that pick's best augment", () => {
+    const staged: ComboFeed & { champions: Record<string, { augments: { augmentId: string; stages: Record<string, { winRate: number; games: number }> }[] }> } = {
+      semantics: feed.semantics,
+      champions: {
+        rumble: {
+          augments: [
+            { augmentId: "WeaponOfDestiny", stages: { "1": { winRate: 55.5, games: 3000 } } },
+            { augmentId: "BEES", stages: { "1": { winRate: 53.7, games: 8000 }, "3": { winRate: 52.7, games: 5000 } } },
+            { augmentId: "Thin", stages: { "3": { winRate: 70, games: 50 } } },
+          ],
+        },
+      },
+    };
+    expect(computeComboRounds(staged, "rumble", "BEES", { minGames: 400 })).toEqual({
+      available: true,
+      rounds: [
+        { pick: 1, wr: 53.7, rank: 2, ranked: 2, best: { augmentId: "WeaponOfDestiny", wr: 55.5 } },
+        { pick: 3, wr: 52.7, rank: 1, ranked: 1, best: { augmentId: "BEES", wr: 52.7 } },
+      ],
+    });
+    expect(computeComboRounds(staged, "rumble", "Nope")).toEqual({ available: false, reason: "no-row" });
+  });
+
   test("not available without champion rates, the champion, or enough games", () => {
     expect(computeCombo({ ...feed, semantics: {} }, "rumble", "BEES")).toEqual({ available: false, reason: "no-champion-rates" });
     expect(computeCombo(feed, "nobody", "BEES")).toEqual({ available: false, reason: "no-champion" });
@@ -200,8 +223,8 @@ describe("published guides", () => {
         for (const slug of named.champions) expect(champions, `${locale}: champion ${slug}`).toContain(slug);
         for (const block of blocks) {
           if (block.kind !== "embed") continue;
-          expect(["role-augments", "combo"]).toContain(block.name);
-          if (block.name === "combo") {
+          expect(["role-augments", "combo", "combo-rounds"]).toContain(block.name);
+          if (block.name === "combo" || block.name === "combo-rounds") {
             expect(block.args).toHaveLength(2);
             expect(champions, `${locale}: combo champion ${block.args[0]}`).toContain(block.args[0]);
             expect(augments, `${locale}: combo augment ${block.args[1]}`).toContain(block.args[1]);
