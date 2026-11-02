@@ -78,7 +78,7 @@ Among the augment pairs Rumble's data lists, the ones with {{augment:bees}} pair
 Riot's text does not give these numbers. Test them on a target dummy before ranked play.
 
 1. **Heat per spell.** From an empty bar, cast each spell once and read the bar. That tells you which casts leave you one short of Overheat: your pre-fight heat.
-2. **Which cast should throw the hive.** Throw one hive with the cast that Overheats you, one with the cast before it, and one at low heat, and compare the bee damage numbers. If the cast before Overheat does as well, the bees read your Overheat with each sting rather than when thrown, and you get a little more room in the timing.
+2. **How early the hive can go.** Every sting of a hive thrown with the Overheating cast carries Overheat's damage; that much is settled in play. Throw one hive with the cast before Overheat and compare the bee damage numbers. If the stings still carry it once you Overheat, you get a little more room in the timing.
 3. **How fast heat drops.** Stop casting at a known heat and time how long the bar takes to start falling. That is how long you can hold a pre-heated bar while waiting for the fight.
 
 ## Build
@@ -159,7 +159,7 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。藍寶每放一個
 Riot 的說明沒有這些數字。上排位前先在木樁上測。
 
 1. **每個技能加多少熱能。** 從空條開始，每個技能各放一次看條。就知道哪幾招會停在差一招過熱的位置，也就是你開打前要加到的熱能。
-2. **該用哪一招丟蜂巢。** 一個蜂巢用讓你過熱的那一招丟，一個用過熱前一招丟，一個在低熱能時丟，比較蜜蜂的傷害數字。如果過熱前一招丟的也一樣痛，代表蜜蜂是每叮一下才看你有沒有過熱，而不是丟出去那一刻，你的時機就多一點容錯。
+2. **蜂巢最早可以多早丟。** 用讓你過熱的那一招丟出的蜂巢，每叮一下都會帶過熱傷害，這點實戰已經確認。再用過熱前一招丟一個，比較蜜蜂的傷害數字。如果你過熱之後那些蜜蜂也開始帶過熱傷害，時機就多一點容錯。
 3. **熱能多快開始掉。** 在已知熱能停手，計時看條多久開始下降。這決定你能把預熱好的熱能撐多久等開團。
 
 ## 出裝
