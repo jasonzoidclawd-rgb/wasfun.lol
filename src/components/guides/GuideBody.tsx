@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { EntityFrame } from "@/components/entities/EntityFrame";
 import { ComboRounds } from "@/components/guides/ComboRounds";
 import { ComboStats } from "@/components/guides/ComboStats";
+import { GuideVideo } from "@/components/guides/GuideVideo";
 import { RoleAugmentTable } from "@/components/guides/RoleAugmentTable";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
@@ -142,6 +143,10 @@ export async function GuideBody({ blocks, locale }: { blocks: readonly Block[]; 
             if (block.name === "combo") {
               const [champion, augment] = block.args;
               return <ComboStats key={i} champion={entities.champions.get(champion)} augment={entities.augments.get(augment)} locale={locale} />;
+            }
+            if (block.name === "video") {
+              const [id, start, end] = block.args;
+              return <GuideVideo key={i} id={id} start={start} end={end} />;
             }
             return null;
         }

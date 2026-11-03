@@ -9,6 +9,10 @@ import { mentionedEntities, parseGuideBody, type Block } from "@/lib/guides/mark
  * the pages and needs no file reads at request time. A guide exists only in
  * the languages it was written in: no machine fallback, no English on a
  * Korean URL.
+ *
+ * Never assign the reader homework (owner, 2026-11-04). Look the number up in
+ * the wiki, CommunityDragon or our data and state it; if it can't be found,
+ * leave the claim out and say so to the owner. guides.test.ts bans the phrasing.
  */
 
 export type GuideTranslation = { title: string; description: string; body: string };

@@ -51,6 +51,8 @@ second line.
     expect(blocks[1]).toEqual({ kind: "paragraph", content: [{ kind: "text", text: "First line second line." }] });
     expect(blocks[3]).toMatchObject({ ordered: true });
     expect(blocks[6]).toEqual({ kind: "embed", name: "role-augments", args: ["marksman", "best"] });
+    // YouTube ids are case-sensitive and may hold underscores
+    expect(parseGuideBody("{{video:3v7mq5UpW_0:128:157}}")).toEqual([{ kind: "embed", name: "video", args: ["3v7mq5UpW_0", "128", "157"] }]);
     // an entity alone on a line is a paragraph, never a live block
     expect(parseGuideBody("{{augment:bees}}")).toEqual([{ kind: "paragraph", content: [{ kind: "augment", slug: "bees" }] }]);
     const { augments, champions } = mentionedEntities(blocks);
@@ -223,7 +225,16 @@ describe("published guides", () => {
         for (const slug of named.champions) expect(champions, `${locale}: champion ${slug}`).toContain(slug);
         for (const block of blocks) {
           if (block.kind !== "embed") continue;
-          expect(["role-augments", "combo", "combo-rounds"]).toContain(block.name);
+          expect(["role-augments", "combo", "combo-rounds", "video"]).toContain(block.name);
+          if (block.name === "video") {
+            // YouTube id, then the start and end of the clip in seconds
+            expect(block.args).toHaveLength(3);
+            expect(block.args[0]).toMatch(/^[A-Za-z0-9_-]{11}$/);
+            expect(block.args[1]).toMatch(/^\d+$/);
+            expect(block.args[2]).toMatch(/^\d+$/);
+            expect(Number(block.args[2])).toBeGreaterThan(Number(block.args[1]));
+            continue;
+          }
           if (block.name === "combo" || block.name === "combo-rounds") {
             expect(block.args).toHaveLength(2);
             expect(champions, `${locale}: combo champion ${block.args[0]}`).toContain(block.args[0]);
@@ -235,6 +246,16 @@ describe("published guides", () => {
         }
         // no stray shortcode left unparsed (a typo renders as raw braces)
         expect(JSON.stringify(blocks)).not.toMatch(/\{\{/);
+      }
+    });
+
+    // Owner, 2026-11-04: a guide states the number or leaves the claim out. See the Guide type.
+    test(`${guide.slug}: never assigns the reader homework`, () => {
+      const HOMEWORK =
+        /practice tool|target dummy|training dummy|test (it|this|them|these) yourself|riot'?s text does not give|練習模式|练习模式|訓練模式|训练模式|練習工具|练习工具|木樁|木桩|自己測|自己测|プラクティス|練習モード|연습 모드/i;
+      for (const [locale, translation] of Object.entries(guide.translations)) {
+        expect(translation!.body, locale).not.toMatch(HOMEWORK);
+        expect(translation!.description, locale).not.toMatch(HOMEWORK);
       }
     });
 
