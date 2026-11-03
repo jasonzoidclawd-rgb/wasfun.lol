@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""Record combo highlights from League replays for the 騷套路 shorts (project C).
+
+Owner decision 2026-11-03 20:19Z: footage for the combo shorts comes from
+automatically recorded replays, not from Jason's own play. This script runs on
+the Mac mini with the League client open and signed in. It only uses what the
+client offers every player:
+
+  * the client's own replay feature (LCU /lol-replays): the "download" and
+    "watch" buttons of match history, for one game at a time;
+  * Riot's documented Replay API (https://127.0.0.1:2999/replay/*, enabled by
+    `EnableReplayApi=1` in game.cfg), which moves the camera and the playback
+    clock of a replay and can write the screen to a video file.
+
+Compliance (CLAUDE.md asks for explicit review of anything that automates the
+game): nothing here plays a game, reads hidden information or injects into the
+client. A replay is a finished game; the Replay API is Riot's own interface for
+filming replays. The games come from the TW crawler's local database
+(scripts/lcu_crawler.py), whose LCU reading of strangers' histories is the
+owner-accepted risk recorded there. Published clips must not show other
+players' names: the render settings below hide the champion health bars (the
+names sit on them), kill callouts, chat and scoreboard. Review the first clips
+by eye before posting anything.
+
+Replays only play on the client's current patch, so a game must be recorded in
+the same patch it was played in.
+
+Usage on the Mac mini:
+  python3 scripts/replay_clips.py probe                        # read-only checks
+  python3 scripts/replay_clips.py find --champion rumble --augment bees
+  python3 scripts/replay_clips.py enable-replay-api            # once; backs up game.cfg
+  python3 scripts/replay_clips.py record --game 1234567890 --champion rumble --dry-run
+  python3 scripts/replay_clips.py record --game 1234567890 --champion rumble
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sqlite3
+import ssl
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Callable, Protocol
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lcu_crawler import (  # noqa: E402
+    DEFAULT_STATE_DIR,
+    LcuHttp,
+    find_lockfile,
+    game_hash,
+    load_champions,
+    parse_lockfile,
+)
+
+GAME_CFG_PATHS = (
+    Path("/Applications/League of Legends.app/Contents/LoL/Config/game.cfg"),
+    Path(r"C:\Riot Games\League of Legends\Config\game.cfg"),
+)
+REPLAY_API = "https://127.0.0.1:2999"
+DEFAULT_OUT = Path.home() / "Desktop" / "wasfun.lol" / ".shorts-review" / "replays"
+
+# A highlight is a run of takedowns the target took part in, each within
+# CLUSTER_GAP_S of the previous one; the clip starts LEAD_S before the first and
+# ends TAIL_S after the last, so the set-up and the result are both on screen.
+CLUSTER_GAP_S = 12
+LEAD_S = 8
+TAIL_S = 4
+MAX_CLIP_S = 40
+
+# Names sit on the champion health bars; callouts, chat and the scoreboard also
+# print names. Everything that can show another player's name is off.
+RENDER_SETTINGS = {
+    "cameraAttached": True,
+    "cameraMode": "top",
+    "healthBarChampions": False,
+    "interfaceAll": True,
+    "interfaceAnnounce": False,
+    "interfaceChat": False,
+    "interfaceFrames": False,
+    "interfaceKillCallouts": False,
+    "interfaceMinimap": False,
+    "interfaceNeutralTimers": False,
+    "interfaceQuests": False,
+    "interfaceReplay": False,
+    "interfaceScore": False,
+    "interfaceScoreboard": False,
+    "interfaceTarget": True,
+    "interfaceTimeline": False,
+}
+
+READY_STATES = {"watch"}
+WAIT_STATES = {"downloading", "checking", "found", "download"}
+
+
+# ── pure helpers ────────────────────────────────────────────────────────────
+def rank_games(rows: list[tuple[str, dict]], champion: str, augment: str | None) -> list[dict]:
+    """(game_id, sanitized export) rows -> the games where `champion` played
+    (with `augment` when given), most takedowns first."""
+    found = []
+    for game_id, body in rows:
+        for player in body.get("participants") or []:
+            if player.get("championSlug") != champion:
+                continue
+            augments = player.get("augmentSlugs") or []
+            if augment and augment not in augments:
+                continue
+            stats = player.get("stats") or {}
+            takedowns = int(stats.get("kills", 0)) + int(stats.get("assists", 0))
+            found.append({
+                "gameId": game_id,
+                "patch": body.get("patch"),
+                "won": bool(player.get("won")),
+                "takedowns": takedowns,
+                "deaths": int(stats.get("deaths", 0)),
+                "augments": augments,
+            })
+    found.sort(key=lambda row: (-row["takedowns"], row["deaths"], row["gameId"]))
+    return found
+
+
+def participant_for(detail: dict, champion_id: int) -> dict | None:
+    """The participant (participantId, teamId) playing `champion_id`."""
+    for raw in detail.get("participants") or []:
+        if raw.get("championId") == champion_id and isinstance(raw.get("participantId"), int):
+            return {"participantId": raw["participantId"], "teamId": raw.get("teamId")}
+    return None
+
+
+def takedown_times(timeline: dict, participant_id: int) -> list[float]:
+    """Game seconds of every champion kill the participant made or assisted."""
+    times = []
+    for frame in timeline.get("frames") or []:
+        for event in frame.get("events") or []:
+            if event.get("type") != "CHAMPION_KILL":
+                continue
+            helpers = event.get("assistingParticipantIds") or []
+            if event.get("killerId") == participant_id or participant_id in helpers:
+                stamp = event.get("timestamp")
+                if isinstance(stamp, (int, float)) and stamp >= 0:
+                    times.append(stamp / 1000)
+    return sorted(times)
+
+
+def highlight_windows(times: list[float], count: int, duration: float | None = None) -> list[dict]:
+    """Cluster takedowns into fights and return the `count` biggest as
+    {start, end, takedowns}, in game order."""
+    clusters: list[list[float]] = []
+    for moment in times:
+        if clusters and moment - clusters[-1][-1] <= CLUSTER_GAP_S:
+            clusters[-1].append(moment)
+        else:
+            clusters.append([moment])
+    windows = []
+    for cluster in clusters:
+        start = max(0.0, cluster[0] - LEAD_S)
+        end = cluster[-1] + TAIL_S
+        if duration:
+            end = min(end, duration)
+        end = min(end, start + MAX_CLIP_S)
+        windows.append({"start": round(start, 1), "end": round(end, 1), "takedowns": len(cluster)})
+    best = sorted(windows, key=lambda w: (-w["takedowns"], w["start"]))[:count]
+    return sorted(best, key=lambda w: w["start"])
+
+
+def _key(name: object) -> str:
+    return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
+
+
+def selection_name(players: list[dict], champion: str) -> str | None:
+    """Replay API /liveclientdata/playerlist -> the name the camera follows.
+    `champion` is a slug or a display name ("twistedfate" ~ "Twisted Fate")."""
+    for player in players:
+        if _key(player.get("championName")) == _key(champion):
+            return player.get("riotIdGameName") or player.get("summonerName") or player.get("riotId")
+    return None
+
+
+def recording_body(window: dict, path: Path, fps: int = 60) -> dict:
+    return {
+        "recording": True,
+        "path": str(path),
+        "codec": "webm",
+        "startTime": window["start"],
+        "endTime": window["end"],
+        "framesPerSecond": fps,
+        "enforceFrameRate": True,
+        "lossless": False,
+        "replaySpeed": 1.0,
+    }
+
+
+def vertical_command(source: Path, target: Path) -> list[str]:
+    """Centre crop to 9:16 (the camera is locked on the champion) at 1080x1920."""
+    return [
+        "ffmpeg", "-y", "-i", str(source),
+        "-vf", "crop=ih*9/16:ih,scale=1080:1920",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-an", str(target),
+    ]
+
+
+def enable_replay_api(text: str) -> tuple[str, bool]:
+    """game.cfg text with EnableReplayApi=1 under [General]; (text, changed)."""
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line.strip().lower().startswith("enablereplayapi"):
+            if line.strip().replace(" ", "").lower() == "enablereplayapi=1":
+                return text, False
+            lines[index] = "EnableReplayApi=1"
+            return "\n".join(lines) + "\n", True
+    for index, line in enumerate(lines):
+        if line.strip().lower() == "[general]":
+            lines.insert(index + 1, "EnableReplayApi=1")
+            return "\n".join(lines) + "\n", True
+    return "[General]\nEnableReplayApi=1\n" + text, True
+
+
+# ── I/O ─────────────────────────────────────────────────────────────────────
+class Client(Protocol):
+    def get(self, path: str) -> object: ...
+    def post(self, path: str, body: dict) -> object: ...
+
+
+class LocalHttp(LcuHttp):
+    """LCU or Replay API on 127.0.0.1 (self-signed certificate, local only)."""
+
+    def __init__(self, base: str, headers: dict[str, str] | None = None):
+        self.base = base
+        self.headers = {"Accept": "application/json", **(headers or {})}
+        self.context = ssl.create_default_context()
+        self.context.check_hostname = False
+        self.context.verify_mode = ssl.CERT_NONE
+
+    def post(self, path: str, body: dict) -> object:
+        request = urllib.request.Request(
+            self.base + path, data=json.dumps(body).encode(), method="POST",
+            headers={**self.headers, "Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, context=self.context, timeout=20) as response:
+            raw = response.read()
+            return json.loads(raw) if raw.strip() else None
+
+
+def lcu_client(lockfile: str | None) -> LocalHttp:
+    port, password = parse_lockfile(find_lockfile(lockfile).read_text())
+    plain = LcuHttp(port, password)
+    return LocalHttp(plain.base, plain.headers)
+
+
+def crawler_rows(db_path: Path) -> list[tuple[str, dict]]:
+    """Every crawled game id with its sanitized export (joined by game hash)."""
+    db = sqlite3.connect(str(db_path))
+    try:
+        bodies = {row[0]: json.loads(row[1]) for row in db.execute("SELECT game_hash, body FROM matches")}
+        ids = [row[0] for row in db.execute("SELECT game_id FROM games WHERE done = 1")]
+    finally:
+        db.close()
+    return [(game_id, bodies[game_hash(game_id)]) for game_id in ids if game_hash(game_id) in bodies]
+
+
+def find_game_cfg() -> Path | None:
+    return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
+
+
+def wait_for(check: Callable[[], bool], timeout: float, step: float = 2.0, sleep=time.sleep) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            if check():
+                return True
+        except (urllib.error.URLError, OSError, ValueError):
+            pass
+        sleep(step)
+    return False
+
+
+# ── commands ────────────────────────────────────────────────────────────────
+def cmd_probe(args) -> int:
+    cfg = find_game_cfg()
+    enabled = bool(cfg) and not enable_replay_api(cfg.read_text(errors="replace"))[1]
+    print(f"game.cfg: {cfg or 'not found'}; EnableReplayApi=1: {enabled}")
+    try:
+        lcu = lcu_client(args.lockfile)
+        print("client version:", lcu.get("/lol-patch/v1/game-version"))
+        print("replay configuration:", json.dumps(lcu.get("/lol-replays/v1/configuration")))
+    except SystemExit as exc:
+        print(exc)
+    except (urllib.error.URLError, OSError) as exc:
+        print("LCU not reachable:", exc)
+    try:
+        print("replay API playback:", json.dumps(LocalHttp(REPLAY_API).get("/replay/playback")))
+    except (urllib.error.URLError, OSError) as exc:
+        print("replay API not reachable (fine when no replay is open):", exc)
+    return 0
+
+
+def cmd_find(args) -> int:
+    rows = rank_games(crawler_rows(Path(args.db)), args.champion, args.augment)
+    for row in rows[: args.limit]:
+        print(json.dumps(row, ensure_ascii=False))
+    if not rows:
+        print("no crawled game matches", file=sys.stderr)
+    return 0
+
+
+def cmd_enable(args) -> int:
+    cfg = Path(args.game_cfg) if args.game_cfg else find_game_cfg()
+    if not cfg:
+        raise SystemExit("game.cfg not found; pass --game-cfg PATH")
+    text, changed = enable_replay_api(cfg.read_text(errors="replace"))
+    if not changed:
+        print(f"{cfg}: EnableReplayApi=1 already set")
+        return 0
+    backup = cfg.with_suffix(".cfg.wasfun-backup")
+    shutil.copy2(cfg, backup)
+    cfg.write_text(text)
+    print(f"{cfg}: EnableReplayApi=1 set (backup {backup}); restart the client")
+    return 0
+
+
+def cmd_record(args) -> int:
+    lcu = lcu_client(args.lockfile)
+    champions = load_champions()
+    champion_id = next((cid for cid, slug in champions.items() if slug == args.champion), None)
+    if champion_id is None:
+        raise SystemExit(f"unknown champion slug {args.champion}")
+    detail = lcu.get(f"/lol-match-history/v1/games/{args.game}")
+    target = participant_for(detail, champion_id)
+    if not target:
+        raise SystemExit(f"{args.champion} is not in game {args.game}")
+    timeline = lcu.get(f"/lol-match-history/v1/game-timelines/{args.game}")
+    windows = highlight_windows(takedown_times(timeline, target["participantId"]), args.windows,
+                                detail.get("gameDuration"))
+    plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": RENDER_SETTINGS}
+    print(json.dumps(plan, ensure_ascii=False, indent=2))
+    if args.dry_run or not windows:
+        return 0
+
+    metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
+    state = (metadata() or {}).get("state")
+    if state not in READY_STATES:
+        if state not in WAIT_STATES:
+            raise SystemExit(f"replay state is {state!r}; only current-patch games can be replayed")
+        lcu.post(f"/lol-replays/v1/rofls/{args.game}/download", {"componentType": "replay-button_match-history"})
+        if not wait_for(lambda: (metadata() or {}).get("state") in READY_STATES, 300):
+            raise SystemExit("replay download did not finish in 5 minutes")
+    lcu.post(f"/lol-replays/v1/rofls/{args.game}/watch", {"componentType": "replay-button_match-history"})
+
+    replay = LocalHttp(REPLAY_API)
+    if not wait_for(lambda: isinstance(replay.get("/replay/playback"), dict), 180):
+        raise SystemExit("Replay API did not answer; run enable-replay-api and restart the client")
+    players = replay.get("/liveclientdata/playerlist") or []
+    name = selection_name(players, args.champion)
+    replay.post("/replay/render", {**RENDER_SETTINGS, **({"selectionName": name} if name else {})})
+
+    out = Path(args.out) / str(args.game)
+    out.mkdir(parents=True, exist_ok=True)
+    for index, window in enumerate(windows, start=1):
+        replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
+        clip_dir = out / f"clip{index}"
+        clip_dir.mkdir(exist_ok=True)
+        replay.post("/replay/recording", recording_body(window, clip_dir))
+        wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"),
+                 window["end"] - window["start"] + 60, step=1.0)
+        for webm in sorted(clip_dir.glob("*.webm")):
+            vertical = clip_dir / (webm.stem + "-9x16.mp4")
+            if shutil.which("ffmpeg"):
+                subprocess.run(vertical_command(webm, vertical), check=False)
+    (out / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
+    print(f"clips in {out}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--lockfile", help="League client lockfile (default: standard install paths)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("probe", help="read-only checks of the client, game.cfg and Replay API")
+    find = sub.add_parser("find", help="crawled games with a champion (and augment), most takedowns first")
+    find.add_argument("--champion", required=True)
+    find.add_argument("--augment")
+    find.add_argument("--db", default=str(DEFAULT_STATE_DIR / "crawler.sqlite"))
+    find.add_argument("--limit", type=int, default=10)
+    enable = sub.add_parser("enable-replay-api", help="set EnableReplayApi=1 in game.cfg (backs it up)")
+    enable.add_argument("--game-cfg")
+    record = sub.add_parser("record", help="download, open and film one game's highlights")
+    record.add_argument("--game", required=True)
+    record.add_argument("--champion", required=True, help="champion slug, e.g. rumble")
+    record.add_argument("--windows", type=int, default=2)
+    record.add_argument("--out", default=str(DEFAULT_OUT))
+    record.add_argument("--dry-run", action="store_true", help="print the highlight plan only")
+    args = parser.parse_args(argv)
+    return {"probe": cmd_probe, "find": cmd_find, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
