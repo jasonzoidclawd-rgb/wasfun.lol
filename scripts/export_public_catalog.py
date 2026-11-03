@@ -12,7 +12,7 @@ from pathlib import Path
 
 from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
-from release_manifest import as_manifest_list, manifest_introductions
+from release_manifest import as_manifest_list, manifest_introductions, manifest_latest_additions, patch_key
 from augment_wiki_translations import build_public_wiki_text
 from patch_event_projection import (
     build_patch_notes_projection,
@@ -120,6 +120,7 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
     lifecycle = pool_rules.get("lifecycle", {}) if isinstance(pool_rules, dict) else {}
     removed_patches = lifecycle.get("removed", {}) if isinstance(lifecycle, dict) else {}
     added_patches = lifecycle.get("added", {}) if isinstance(lifecycle, dict) else {}
+    riot_added = manifest_latest_additions(read_optional_json(internal_dir / "augment-riot-releases.json") or None)
 
     for augment in augments.get("augments", []):
         slug = augment.get("slug")
@@ -149,6 +150,18 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
             augment.setdefault("flags", {})["lifecycle_patch"] = added_patch
             augment["flags"]["lifecycle_event"] = "added"
             augment["flags"]["lifecycle_provenance"] = "snapshot_diff"
+        # Site changes follow the patch version: when Riot's own notes list the
+        # augment as new in the snapshot's patch or a later one, Riot's patch
+        # dates it (listed in 26.21 but not playable until 26.22). Only Riot's
+        # lists count here, not the reviewed manifest.
+        riot_patch = riot_added.get(str(augment.get("augmentId") or ""))
+        if riot_patch and not removed_patch:
+            current = patch_key(added_patch) if added_patch else None
+            if current is None or patch_key(riot_patch) >= current:
+                flags = augment.setdefault("flags", {})
+                flags["lifecycle_patch"] = riot_patch
+                flags["lifecycle_event"] = "added"
+                flags["lifecycle_provenance"] = "riot_patch_notes"
 
     # Rows named "???" (a scrape placeholder, and a CDragon registry entry Riot
     # has not named yet) are nothing a reader can use: they rendered a "???"

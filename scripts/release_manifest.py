@@ -313,6 +313,26 @@ def manifest_introductions(manifests: dict | list | None) -> dict[str, str]:
     return introduced
 
 
+def manifest_latest_additions(manifests: dict | list | None) -> dict[str, str]:
+    """{augment id: the newest patch a manifest lists it as added}.
+
+    Riot's notes date the site's "added in" label: an augment a later patch's
+    notes list as new again (it shipped but was not playable yet) moves with it.
+    """
+    latest: dict[str, str] = {}
+    for manifest in as_manifest_list(manifests):
+        patch = str(manifest.get("patch") or "")
+        key = patch_key(patch)
+        if key is None:
+            continue
+        for row in manifest_additions(manifest):
+            augment_id = str(row["augmentId"])
+            current = latest.get(augment_id)
+            if current is None or key > (patch_key(current) or key):
+                latest[augment_id] = patch
+    return latest
+
+
 class ReleaseManifests:
     """Several release manifests read together (the reviewed one and Riot's lists).
 

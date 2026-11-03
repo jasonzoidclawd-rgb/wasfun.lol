@@ -127,5 +127,51 @@ class PublicAugmentCatalogTests(unittest.TestCase):
         self.assertNotIn("winRateCoverage", public["counts"])
 
 
+class RiotNotesRelabelTests(unittest.TestCase):
+    """Owner rule: site changes follow the patch version. A patch whose Riot notes
+    list an augment as new dates it, even when a snapshot diff labelled it earlier."""
+
+    def _export(self, snapshot_added, manifests):
+        rows = [
+            {"slug": "salvation", "augmentId": "Salvation", "name": "Salvation", "availability": {"status": "confirmed_live"}},
+            {"slug": "bees", "augmentId": "BEES", "name": "Bouncing Bees", "availability": {"status": "confirmed_live"}},
+        ]
+        riot = {"manifests": [
+            {"patch": patch, "additions": {"rows": [{"augmentId": i} for i in ids]}}
+            for patch, ids in manifests
+        ]}
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            (d / "augments.json").write_text(json.dumps({"augments": rows}))
+            (d / "pool-rules.json").write_text(json.dumps({"lifecycle": {"added": snapshot_added, "removed": {}}}))
+            (d / "augment-riot-releases.json").write_text(json.dumps(riot))
+            public = build_public_augments(d, set())
+        return {a["slug"]: a.get("flags", {}) for a in public["augments"]}
+
+    def test_a_later_riot_list_relabels_a_snapshot_dated_addition(self):
+        flags = self._export({"salvation": "26.21"}, [("26.21", ["Salvation"]), ("26.22", ["Salvation", "BEES"])])
+        self.assertEqual(flags["salvation"]["lifecycle_patch"], "26.22")
+        self.assertEqual(flags["salvation"]["lifecycle_event"], "added")
+        self.assertEqual(flags["salvation"]["lifecycle_provenance"], "riot_patch_notes")
+        # an augment with no snapshot label is dated by Riot's list too
+        self.assertEqual(flags["bees"]["lifecycle_patch"], "26.22")
+
+    def test_an_augment_listed_only_in_the_older_patch_keeps_it(self):
+        flags = self._export({"salvation": "26.21"}, [("26.21", ["Salvation"]), ("26.22", ["BEES"])])
+        self.assertEqual(flags["salvation"]["lifecycle_patch"], "26.21")
+        self.assertEqual(flags["salvation"]["lifecycle_provenance"], "riot_patch_notes")
+
+    def test_no_riot_list_leaves_the_snapshot_label(self):
+        flags = self._export({"salvation": "26.21"}, [])
+        self.assertEqual(flags["salvation"]["lifecycle_patch"], "26.21")
+        self.assertEqual(flags["salvation"]["lifecycle_provenance"], "snapshot_diff")
+        self.assertNotIn("lifecycle_patch", flags["bees"])
+
+    def test_a_snapshot_label_newer_than_the_list_stands(self):
+        flags = self._export({"salvation": "26.23"}, [("26.22", ["Salvation"])])
+        self.assertEqual(flags["salvation"]["lifecycle_patch"], "26.23")
+        self.assertEqual(flags["salvation"]["lifecycle_provenance"], "snapshot_diff")
+
+
 if __name__ == "__main__":
     unittest.main()
