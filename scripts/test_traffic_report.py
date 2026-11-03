@@ -86,6 +86,49 @@ ENV = {
 }
 
 
+# Shapes as Bing Webmaster's JSON API answers them: a "d" list, .NET dates.
+def bing_day(day):
+    ms = int(datetime(2026, 10, day, tzinfo=timezone.utc).timestamp() * 1000)
+    return f"/Date({ms}-0700)/"
+
+
+BING = {
+    "GetUserSites": {"d": [
+        {"Url": "https://example.com/", "IsVerified": True},
+        {"Url": "https://www.wasfun.lol/", "IsVerified": True},
+        {"Url": "https://wasfun.lol/", "IsVerified": True},
+    ]},
+    "GetRankAndTrafficStats": {"d": [
+        {"Date": bing_day(20), "Clicks": 9, "Impressions": 90},
+        {"Date": bing_day(23), "Clicks": 1, "Impressions": 10},
+        {"Date": bing_day(28), "Clicks": 2, "Impressions": 30},
+    ]},
+    "GetQueryStats": {"d": [
+        {"Date": bing_day(1), "Query": "old query", "Clicks": 50, "Impressions": 500},
+        {"Date": bing_day(20), "Query": "bees aram mayhem", "Clicks": 1, "Impressions": 12},
+        {"Date": bing_day(27), "Query": "bees aram mayhem", "Clicks": 0, "Impressions": 8},
+        {"Date": bing_day(27), "Query": "aram chaos augmentierung", "Clicks": 2, "Impressions": 5},
+    ]},
+    "GetPageStats": {"d": [
+        {"Date": bing_day(27), "Query": "https://wasfun.lol/de/augments/bees", "Clicks": 2, "Impressions": 7},
+    ]},
+}
+
+
+def bing_fetch(answers=BING):
+    calls = []
+
+    def fetch(url, headers):
+        calls.append(url)
+        if not url.startswith(tr.BING_API):
+            raise AssertionError(url)
+        method = url[len(tr.BING_API):].split("?")[0]
+        return answers[method]
+
+    fetch.calls = calls
+    return fetch
+
+
 class TrafficReportTests(unittest.TestCase):
     def test_clarity_totals_sum_country_rows_and_spend_three_requests(self):
         fetch = fake_fetch()
@@ -173,6 +216,33 @@ class TrafficReportTests(unittest.TestCase):
         self.assertIn("尚未設定 `CLARITY_API_TOKEN`", body)
         self.assertIn("尚未設定 `SUPABASE_URL`", body)
         self.assertIn("安裝檔 5 次", body)
+
+    def test_bing_reads_the_apex_property_and_recent_rows(self):
+        fetch = bing_fetch()
+        bing = tr.collect_bing("bing-key", NOW.date(), fetch)
+        self.assertEqual(bing["status"], "ok")
+        self.assertEqual(bing["site"], "https://wasfun.lol/")
+        self.assertEqual(len(fetch.calls), 4)
+        self.assertIn("siteUrl=https%3A%2F%2Fwasfun.lol%2F", fetch.calls[1])
+        # Oct 20 is outside the 7 days before Oct 29; Oct 23 and 28 are inside.
+        self.assertEqual((bing["clicks_7d"], bing["impressions_7d"]), (3, 40))
+        self.assertEqual(bing["latest_day"], "2026-10-28")
+        # Weekly buckets sum within 14 days; the Oct 1 row is too old.
+        self.assertEqual(bing["queries"][0], {"key": "bees aram mayhem", "clicks": 1, "impressions": 20})
+        self.assertNotIn("old query", [row["key"] for row in bing["queries"]])
+
+        body = tr.render({**tr.build_report({}, NOW, fake_fetch()), "bing": bing}, {"bing": {"clicks_7d": 1, "impressions_7d": 40}})
+        self.assertIn("點擊 3（前一天 1，+2，+200%），曝光 40（前一天 40，+0，+0%）", body)
+        self.assertIn("「bees aram mayhem」20／1", body)
+        self.assertIn("`/de/augments/bees` 7／2", body)
+        self.assertEqual(tr.load_previous_state(body)["bing"], {"clicks_7d": 3, "impressions_7d": 40})
+
+    def test_bing_without_key_or_site_says_why(self):
+        self.assertEqual(tr.collect_bing(None, NOW.date(), bing_fetch())["status"], "missing_secret")
+        other = {**BING, "GetUserSites": {"d": [{"Url": "https://example.com/", "IsVerified": True}]}}
+        self.assertEqual(tr.collect_bing("k", NOW.date(), bing_fetch(other))["status"], "error")
+        body = tr.render(tr.build_report({}, NOW, fake_fetch()), {})
+        self.assertIn("尚未設定 `BING_WEBMASTER_API_KEY`", body)
 
     def test_previous_state_tolerates_garbage(self):
         self.assertEqual(tr.load_previous_state(None), {})
