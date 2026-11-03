@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "무작위 총력전: 아수라장 증강 티어 리스트와 빌드",
+    "title": "무작위 총력전: 아수라장(칼바람) 증강 티어 리스트와 빌드",
     "description": "리그 오브 레전드 무작위 총력전: 아수라장(칼바람 아수라장, 증바람, ARAM Mayhem)의 증강 티어 리스트, 챔피언별·선택 차례별 증강 승률, 아이템 빌드와 패치 노트."
   },
   "nav": {
@@ -191,11 +191,11 @@
   "champion": {
     "indexTitle": "챔피언",
     "indexSubtitle": "{count}명의 챔피언 — 클릭하여 해당 챔피언에 맞춘 증강 순위 확인",
-    "metaTitle": "무작위 총력전: 아수라장 챔피언",
+    "metaTitle": "무작위 총력전: 아수라장 챔피언 티어 리스트",
     "metaDescription": "모든 아수라장 챔피언의 실시간 티어, 승률, 선택률, 현지화된 챔피언 스탯을 확인하세요.",
     "metaDescriptionNoPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 현지화된 챔피언 스탯을 확인하세요.",
     "metaDescriptionPartialPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 제공되는 범위의 선택률, 현지화된 챔피언 스탯을 확인하세요.",
-    "metaDetailTitle": "{name} 아수라장 공략: 증강, 신발, 빌드",
+    "metaDetailTitle": "{name} 아수라장 빌드: 추천 증강과 아이템",
     "metaDetailDescription": "무작위 총력전: 아수라장 패치 {patch}의 {name}: 증강 등급, 신발, 빌드 순서와 게임 중 쓰는 선택 화면.",
     "metaLiveStats": "무작위 총력전: 아수라장 패치 {patch}의 {name}: {tier} 티어, 승률 {wr}, 픽률 {pr}.",
     "metaLiveAugments": "추천 증강: {augments}.",
@@ -365,9 +365,9 @@
   "augments": {
     "title": "증강",
     "subtitle": "{count}개 사용 가능 증강 · 패치 {patch}",
-    "metaTitle": "무작위 총력전: 아수라장 증강",
+    "metaTitle": "무작위 총력전: 아수라장 증강 목록",
     "metaDescription": "아수라장 모든 증강의 전체 챔피언 승률·선택률, 희귀도, 패치 변경, 삭제된 증강.",
-    "metaDetailTitle": "{name} 아수라장 증강 가이드",
+    "metaDetailTitle": "{name} 아수라장 증강: 효과와 티어",
     "metaDetailDescription": "{name}은 {rarity} 아수라장 증강입니다. 효과 맥락, 패치 상태, 공개 챔피언 강력 조합을 확인하세요.",
     "metaLiveStats": "무작위 총력전: 아수라장 패치 {patch}의 {name}({rarity}): 승률 {wr}, 픽률 {pr}.",
     "metaLiveTail": "효과, 추천 챔피언, 몇 번째 선택에서 고를지 확인하세요.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "이전 라운드의 희귀도에 따른 다음 라운드의 희귀도별 확률입니다.",
     "oddsStep": "{from}라운드 → {to}라운드",
     "oddsAfter": "이전 {rarity}",
-    "oddsNote": "ARAMKit의 이번 패치 게임 기준입니다. 라운드는 실제로 고른 증강의 순서로 셉니다."
+    "oddsNote": "ARAMKit의 이번 패치 게임 기준입니다. 라운드는 실제로 고른 증강의 순서로 셉니다.",
+    "metaIndexTitle": "아수라장 증강 티어 리스트: 최고의 증강",
+    "metaTitle": "아수라장 {rarity} 증강 티어 리스트"
   },
   "method": {
     "title": "등급 산정 방법",

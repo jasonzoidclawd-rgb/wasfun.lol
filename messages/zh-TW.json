@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "隨機單中：大混戰（大亂鬥、海斗）增幅裝置強度榜與出裝",
+    "title": "隨機單中：大混戰（大亂鬥、海斗）強度榜：增幅裝置推薦與英雄出裝",
     "description": "英雄聯盟隨機單中：大混戰（大亂鬥、海斗、ARAM Mayhem）的增幅裝置強度榜、每位英雄各選擇輪的增幅裝置勝率、出裝與版本更新。"
   },
   "nav": {
@@ -191,11 +191,11 @@
   "champion": {
     "indexTitle": "英雄",
     "indexSubtitle": "{count} 名英雄 — 點擊查看為該英雄排序的增幅裝置",
-    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）英雄",
+    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）英雄強度榜",
     "metaDescription": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、選用率與在地化英雄數據。",
     "metaDescriptionNoPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率與在地化英雄數據。",
     "metaDescriptionPartialPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、可取得的選用率與在地化英雄數據。",
-    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）攻略：增幅裝置與出裝",
+    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）出裝與增幅裝置推薦",
     "metaDetailDescription": "{name} 在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：增幅裝置評級、鞋子與出裝順序，以及對局用的選擇畫面。",
     "metaLiveStats": "{name} 在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：{tier} 級，勝率 {wr}，選用率 {pr}。",
     "metaLiveAugments": "最佳增幅裝置：{augments}。",
@@ -365,9 +365,9 @@
   "augments": {
     "title": "增幅裝置",
     "subtitle": "{count} 個可用增幅裝置 · 版本 {patch}",
-    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）增幅裝置",
+    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）增幅裝置大全：效果與強度",
     "metaDescription": "隨機單中：大混戰所有增幅裝置的全英雄勝率與選取率、稀有度、版本變更與已移除的增幅裝置。",
-    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）增幅裝置攻略",
+    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）增幅裝置：效果與強度",
     "metaDetailDescription": "{name} 是隨機單中：大混戰（大亂鬥、海斗）的{rarity}增幅裝置。查看效果脈絡、版本狀態與公開英雄強力組合。",
     "metaLiveStats": "{name}（{rarity}）在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：勝率 {wr}，選用率 {pr}。",
     "metaLiveTail": "查看效果、適合的英雄與第幾輪拿最好。",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "依上一輪的稀有度，下一輪各稀有度的機率。",
     "oddsStep": "第 {from} 輪 → 第 {to} 輪",
     "oddsAfter": "上一輪{rarity}",
-    "oddsNote": "資料來自 ARAMKit 本版本的對戰。輪次依實際選取增幅裝置的順序計算。"
+    "oddsNote": "資料來自 ARAMKit 本版本的對戰。輪次依實際選取增幅裝置的順序計算。",
+    "metaIndexTitle": "大混戰（大亂鬥、海斗）增幅裝置強度榜：最強增幅裝置排名",
+    "metaTitle": "大混戰（大亂鬥、海斗）{rarity}增幅裝置強度榜"
   },
   "method": {
     "title": "我們如何評級",

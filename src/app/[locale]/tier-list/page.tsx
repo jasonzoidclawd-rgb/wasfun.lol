@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "tiers" });
   const route = "/tier-list";
-  return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("indexTitle")), description: t("indexLead") });
+  return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("metaIndexTitle")), description: t("indexLead") });
 }
 
 /** The augment tier lists' index: the top of each rarity (the source's S+ to C tiers), and a link to the full list. */

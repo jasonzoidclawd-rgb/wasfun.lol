@@ -54,6 +54,18 @@ export function titleAlias(list: readonly EntityAlias[] | undefined): string | u
   )[0];
 }
 
+/**
+ * At most one alias for an augment page title. Augment names are translated in
+ * every client and players search either their own or the English name (the
+ * es, tr and ko augment pages are the site's proven search landings), so the
+ * English name goes in the title; on Chinese pages the other region's official
+ * name does instead, because TW and mainland players search each other's.
+ */
+export function augmentTitleAlias(list: readonly EntityAlias[] | undefined, locale: string): string | undefined {
+  const kind: AliasKind = locale.startsWith("zh") ? "cross-region" : "english";
+  return (list ?? []).find((a) => a.show && a.kind === kind)?.alias;
+}
+
 // Hangul syllable → its initial consonant, as NFKC writes a typed ㅌ (U+1110).
 const syllableInitial = (ch: string) => String.fromCharCode(0x1100 + Math.floor((ch.charCodeAt(0) - 0xac00) / 588));
 
