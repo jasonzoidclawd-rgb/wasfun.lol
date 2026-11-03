@@ -1,8 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-02T20:10:35.374757Z",
-  "overall": "ok",
-  "degraded_lanes": [],
+  "generated_at": "2026-11-03T03:43:42.610121Z",
+  "overall": "degraded",
+  "degraded_lanes": [
+    "statistics-v3"
+  ],
   "structural_lane": {
     "status": "ok",
     "carriedForward": 0,
