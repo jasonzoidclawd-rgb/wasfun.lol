@@ -1,3 +1,4 @@
+import { GUIDE_VIDEOS } from "@/content/guides/videos";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
@@ -223,7 +224,11 @@ describe("published guides", () => {
         for (const slug of named.champions) expect(champions, `${locale}: champion ${slug}`).toContain(slug);
         for (const block of blocks) {
           if (block.kind !== "embed") continue;
-          expect(["role-augments", "combo", "combo-rounds"]).toContain(block.name);
+          expect(["role-augments", "combo", "combo-rounds", "video"]).toContain(block.name);
+          if (block.name === "video") {
+            expect(Object.keys(GUIDE_VIDEOS), `${locale}: video ${block.args[0]}`).toContain(block.args[0]);
+            continue;
+          }
           if (block.name === "combo" || block.name === "combo-rounds") {
             expect(block.args).toHaveLength(2);
             expect(champions, `${locale}: combo champion ${block.args[0]}`).toContain(block.args[0]);
@@ -235,6 +240,17 @@ describe("published guides", () => {
         }
         // no stray shortcode left unparsed (a typo renders as raw braces)
         expect(JSON.stringify(blocks)).not.toMatch(/\{\{/);
+      }
+    });
+
+    test(`${guide.slug}: no homework for the reader and no behind-the-scenes talk`, () => {
+      // GUIDE_RULES in catalog.ts: say what we know; do not hand unverified
+      // numbers to the reader as tests, or talk about how the text was made.
+      const BANNED =
+        /practice tool|practice mode|test dummy|target dummy|not in riot|riot'?s text does not|unverified|we could not verify|owner|confirmed in play|練習模式|练习模式|練習工具|木樁|木桩|實戰已確認|实战已确认|Riot 的說明|Riot 的说明|連習|연습 모드|練習ツール|トレーニングモード|훈련 도구/i;
+      for (const [locale, translation] of Object.entries(guide.translations)) {
+        const text = `${translation!.title}\n${translation!.description}\n${translation!.body}`;
+        expect(text, `${locale}`).not.toMatch(BANNED);
       }
     });
 

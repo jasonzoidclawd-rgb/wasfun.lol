@@ -9,6 +9,13 @@ import { mentionedEntities, parseGuideBody, type Block } from "@/lib/guides/mark
  * the pages and needs no file reads at request time. A guide exists only in
  * the languages it was written in: no machine fallback, no English on a
  * Korean URL.
+ *
+ * GUIDE_RULES (owner correction 2026-11-03, enforced by guides.test.ts): a guide
+ * states what we know and stops. It never lists what we could not verify,
+ * never sends the reader to Practice Tool or any test to find a number for
+ * us, and never mentions the owner, our data pipeline or how the text was
+ * checked. A number or mechanic we cannot source from Riot's text, the data
+ * feeds or a clip we watched is left out, not hedged.
  */
 
 export type GuideTranslation = { title: string; description: string; body: string };
