@@ -19,7 +19,8 @@ const COPY = {
       candidate_registry_present: "Candidate entry.",
     })[status],
   dated: ({ patch, event, provenance }: { patch: string; event: string; provenance: string }) => {
-    const causal = provenance === "riot_patch_notes";
+    // mirrors the augment page's `dated` callback
+    const causal = provenance === "riot_patch_notes" || provenance === "owner_review";
     if (event === "added") {
       return causal ? `Added in ${patch}.` : `First observed in ${patch}.`;
     }
@@ -92,6 +93,20 @@ describe("patch summary lifecycle truth", () => {
       COPY,
     );
     expect(summary!.lines).toContain("Added in 26.18.");
+  });
+
+  test("an owner-reviewed date is causal too", () => {
+    const summary = buildPatchSummary(
+      {
+        patch: "26.22",
+        availabilityStatus: "confirmed_live",
+        lifecyclePatch: "26.22",
+        lifecycleEvent: "added",
+        lifecycleProvenance: "owner_review",
+      },
+      COPY,
+    );
+    expect(summary!.lines).toContain("Added in 26.22.");
   });
 
   test("unknown provenance falls back to the WEAKER claim", () => {
