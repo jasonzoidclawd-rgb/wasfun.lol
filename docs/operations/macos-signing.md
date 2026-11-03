@@ -25,14 +25,16 @@ Without the Developer ID secrets, every Mac build (Release Overlay and the PR
 test builds of Overlay Builds) is now signed with wasfun's own self-signed
 certificate. `scripts/mac-signing-identity.sh` creates it on the Mac mini the
 first time, as the `ci` user, in `/Users/ci/.wasfun-signing/` (certificate,
-`.p12`, a keychain of its own and its random password), and reuses it on
-every later run; `scripts/mac-sign-app.sh` re-signs the built app with it
-after `tauri build` (passing the keychain by path, because the runner's
-LaunchDaemon session has no usable keychain search list) and, for releases,
-rebuilds and re-signs the updater archive. The requirement then reads `identifier
-"<bundle id>" and certificate root = H"<SHA-1>"` (bundle id: `identifier` in
-`overlay/src-tauri/tauri.conf.json`), the same for
-every build, so one grant lasts. `scripts/check-mac-signature.sh` fails the
+`.p12` and its random password), and reuses it on every later run.
+`scripts/mac-sign-app.sh` re-signs the built app with it after `tauri build`
+using rcodesign (apple-codesign 0.29.0, installed once into
+`/Users/ci/.local/`): Apple's `codesign` refuses an untrusted self-signed
+identity ("could not be found in the keychain"), and trusting it would need an
+admin prompt on the Mini. For releases it then rebuilds and re-signs the
+updater archive. The requirement reads `identifier "<bundle id>" and
+certificate root = H"<SHA-1>"` (bundle id: `identifier` in
+`overlay/src-tauri/tauri.conf.json`), the same for every build, so one grant
+lasts. `scripts/check-mac-signature.sh` fails the
 build if a requirement is ever a cdhash again. It costs nothing and changes
 nothing for Gatekeeper: a fresh download still needs Open Anyway.
 
