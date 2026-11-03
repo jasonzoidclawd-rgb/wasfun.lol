@@ -12,6 +12,7 @@ import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { pickRateCoverageLevel } from "@/lib/champions/pick-rate-coverage";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { statisticsPatchTitle } from "@/lib/seo/patch-title";
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { loadAramkitExtras, mapSides, roleSides, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { SideSummary } from "@/components/champions/SideSummary";
@@ -68,7 +69,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "champion" });
   const route = "/champions";
-  const title = t("metaTitle");
+  // ranked from statistics, so it carries the statistics patch like the tier lists
+  const title = await statisticsPatchTitle(locale, t("metaTitle"));
   // The description advertises which statistics the page carries, so it is
   // chosen from what the roster actually holds. Promising pick rates to search
   // engines and AI crawlers while publishing none is the same false claim the

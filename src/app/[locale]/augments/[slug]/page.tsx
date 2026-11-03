@@ -152,10 +152,11 @@ export async function generateMetadata({
   }[augment.rarity];
   const route = `/augments/${augment.slug}`;
   const tc = await getTranslations({ locale, namespace: "common" });
-  const title = t("metaDetailTitle", { name, rarity });
+  const aliases = aliasesForPage("augments", augment.slug, locale);
+  const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
   const description = withAliases(
     (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
-    aliasesForPage("augments", augment.slug, locale).description,
+    aliases.description,
     tc,
   );
   return pageMetadata({ locale, path: route, title, description });

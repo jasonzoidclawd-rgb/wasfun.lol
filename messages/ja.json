@@ -191,11 +191,11 @@
   "champion": {
     "indexTitle": "チャンピオン",
     "indexSubtitle": "{count} 体のチャンピオン — クリックしてそのチャンピオン向けのオーグメント順位を確認",
-    "metaTitle": "ランダムミッド：メイヘム チャンピオン",
+    "metaTitle": "ランダムミッド：メイヘム チャンピオン ティアリスト",
     "metaDescription": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、ピック率、ローカライズ済みステータスで確認できます。",
     "metaDescriptionNoPickRate": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、ローカライズ済みステータスで確認できます。",
     "metaDescriptionPartialPickRate": "ランダムミッド：メイヘムの全チャンピオンを、現行ティア、勝率、取得できる範囲のピック率、ローカライズ済みステータスで確認できます。",
-    "metaDetailTitle": "{name} メイヘム ガイド：オーグメント・ブーツ・ビルド",
+    "metaDetailTitle": "{name} メイヘム ビルド：おすすめオーグメントとアイテム",
     "metaDetailDescription": "ランダムミッド：メイヘム パッチ{patch}の{name}：オーグメント評価、ブーツ、ビルド順と、試合中に使える選択画面。",
     "metaLiveStats": "ランダムミッド：メイヘム パッチ{patch}の{name}：{tier}ティア、勝率{wr}、ピック率{pr}。",
     "metaLiveAugments": "おすすめオーグメント：{augments}。",
@@ -365,9 +365,9 @@
   "augments": {
     "title": "オーグメント",
     "subtitle": "{count} 個の使用可能オーグメント · パッチ {patch}",
-    "metaTitle": "ランダムミッド：メイヘム オーグメント",
+    "metaTitle": "ランダムミッド：メイヘム オーグメント一覧",
     "metaDescription": "ランダムミッド：メイヘムの全オーグメントの全チャンピオン合計の勝率・採用率、レアリティ、パッチ変更、削除済みオーグメント。",
-    "metaDetailTitle": "{name} メイヘム オーグメントガイド",
+    "metaDetailTitle": "{name} メイヘム オーグメント：効果とティア",
     "metaDetailDescription": "{name} は {rarity} のランダムミッド：メイヘム オーグメントです。効果の文脈、パッチ状態、公開チャンピオン強力コンボを確認できます。",
     "metaLiveStats": "ランダムミッド：メイヘム パッチ{patch}の{name}（{rarity}）：勝率{wr}、ピック率{pr}。",
     "metaLiveTail": "効果、向いているチャンピオン、何ピック目に取るべきかを確認できます。",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "前の回のレアリティごとに見た、次の回の各レアリティの確率。",
     "oddsStep": "{from} 回目 → {to} 回目",
     "oddsAfter": "前が{rarity}",
-    "oddsNote": "ARAMKit の今パッチの試合から。回数は実際に選んだオーグメントの順番で数えています。"
+    "oddsNote": "ARAMKit の今パッチの試合から。回数は実際に選んだオーグメントの順番で数えています。",
+    "metaIndexTitle": "ランダムミッド：メイヘム オーグメント ティアリスト：最強オーグメント",
+    "metaTitle": "メイヘム {rarity}オーグメント ティアリスト"
   },
   "method": {
     "title": "評価の方法",

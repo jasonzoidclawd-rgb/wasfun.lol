@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM: Chaos – ranking ulepszeń i buildy",
+    "title": "ARAM: Chaos (ARAM Mayhem) – tier lista ulepszeń i buildy",
     "description": "Rankingi ulepszeń w ARAM: Chaos (ARAM Mayhem), współczynniki zwycięstw ulepszeń każdego bohatera przy każdym wyborze, buildy i opisy patchy League of Legends."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Bohaterowie",
     "indexSubtitle": "{count} bohaterów — kliknij dowolnego, aby zobaczyć ulepszenia uszeregowane dla niego",
-    "metaTitle": "Bohaterowie ARAM: Chaos",
+    "metaTitle": "Najlepsi bohaterowie ARAM: Chaos (ARAM Mayhem) – tier lista",
     "metaDescription": "Przeglądaj wszystkich bohaterów ARAM: Chaos z aktualnymi poziomami, współczynnikami zwycięstw i wyborów oraz przetłumaczonymi statystykami bohaterów.",
     "metaDescriptionNoPickRate": "Przeglądaj wszystkich bohaterów ARAM: Chaos z aktualnymi poziomami, współczynnikami zwycięstw i przetłumaczonymi statystykami bohaterów.",
     "metaDescriptionPartialPickRate": "Przeglądaj wszystkich bohaterów ARAM: Chaos z aktualnymi poziomami, współczynnikami zwycięstw, współczynnikami wyborów tam, gdzie są dostępne, i przetłumaczonymi statystykami bohaterów.",
-    "metaDetailTitle": "Poradnik {name} do ARAM: Chaos – ulepszenia, buty i buildy",
+    "metaDetailTitle": "{name} ARAM: Chaos (ARAM Mayhem) build – ulepszenia i przedmioty",
     "metaDetailDescription": "{name} w ARAM: Chaos, patch {patch}: ocenione ulepszenia, buty i kolejność budowania oraz ekran Wybór dla twojej gry.",
     "metaLiveStats": "{name} w ARAM: Chaos, patch {patch}: tier {tier}, {wr} zwycięstw, {pr} wyborów.",
     "metaLiveAugments": "Najlepsze ulepszenia: {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Ulepszenia",
     "subtitle": "Aktywne ulepszenia: {count} · Patch {patch}",
-    "metaTitle": "Ulepszenia ARAM: Chaos",
+    "metaTitle": "Wszystkie ulepszenia ARAM: Chaos (ARAM Mayhem)",
     "metaDescription": "Wszystkie ulepszenia ARAM: Chaos ze współczynnikami zwycięstw i wyborów u wszystkich bohaterów, rzadkością, zmianami w patchach i wycofanymi ulepszeniami.",
-    "metaDetailTitle": "{name} — poradnik do ulepszenia w ARAM: Chaos",
+    "metaDetailTitle": "{name} – ulepszenie w ARAM: Chaos (ARAM Mayhem)",
     "metaDetailDescription": "{name} to ulepszenie ARAM: Chaos o rzadkości: {rarity}. Zobacz kontekst efektu, status w patchu i najmocniejsze publiczne kombinacje z bohaterami.",
     "metaLiveStats": "{name} ({rarity}) w ARAM: Chaos, patch {patch}: {wr} zwycięstw, {pr} wyborów.",
     "metaLiveTail": "Zobacz efekt, kto powinien je brać i przy którym wyborze.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "Szanse następnej rundy według rzadkości poprzedniej rundy.",
     "oddsStep": "Runda {from} → runda {to}",
     "oddsAfter": "Po: {rarity}",
-    "oddsNote": "Gry z tego patcha w ARAMKit. Rundy liczą faktycznie wybrane ulepszenia, po kolei."
+    "oddsNote": "Gry z tego patcha w ARAMKit. Rundy liczą faktycznie wybrane ulepszenia, po kolei.",
+    "metaIndexTitle": "ARAM: Chaos (ARAM Mayhem) tier lista – najlepsze ulepszenia",
+    "metaTitle": "Tier lista ulepszeń: {rarity} – ARAM: Chaos (ARAM Mayhem)"
   },
   "method": {
     "title": "Jak oceniamy",

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const tp = await getTranslations({ locale, namespace: "pick" });
   const name = tp(`rarity_${rarity}`);
   const route = `/tier-list/${rarity}`;
-  return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("title", { rarity: name })), description: t("metaDescription", { rarity: name }) });
+  return pageMetadata({ locale, path: route, title: await statisticsPatchTitle(locale, t("metaTitle", { rarity: name })), description: t("metaDescription", { rarity: name }) });
 }
 
 export default async function RarityTierList({ params }: { params: Promise<{ locale: string; rarity: string }> }) {

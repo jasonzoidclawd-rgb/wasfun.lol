@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM Mayhem Tier List, Augments and Builds",
+    "title": "ARAM Mayhem Tier List: Best Augments & Builds",
     "description": "ARAM: Mayhem augment tier lists, each champion's own augment win rates by pick, item builds and patch notes for League of Legends."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Champions",
     "indexSubtitle": "{count} champions — click any to see its augments ranked for that champion",
-    "metaTitle": "ARAM Mayhem Champions",
+    "metaTitle": "ARAM Mayhem Tier List: Best Champions",
     "metaDescription": "Browse every ARAM Mayhem champion with live tiers, win rates, pick rates, and localized champion stats.",
     "metaDescriptionNoPickRate": "Browse every ARAM Mayhem champion with live tiers, win rates, and localized champion stats.",
     "metaDescriptionPartialPickRate": "Browse every ARAM Mayhem champion with live tiers, win rates, pick rates where available, and localized champion stats.",
-    "metaDetailTitle": "{name} ARAM Mayhem Guide: augments, boots and builds",
+    "metaDetailTitle": "{name} ARAM Mayhem Build: Best Augments & Items",
     "metaDetailDescription": "{name} in ARAM Mayhem patch {patch}: graded augments, boots and build orders, plus the Pick screen for your game.",
     "metaLiveStats": "{name} in ARAM Mayhem patch {patch}: {tier} tier, {wr} win rate, {pr} pick rate.",
     "metaLiveAugments": "Best augments: {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Augments",
     "subtitle": "{count} live augments · Patch {patch}",
-    "metaTitle": "ARAM Mayhem Augments",
+    "metaTitle": "All ARAM Mayhem Augments: Full List & Tiers",
     "metaDescription": "Every ARAM Mayhem augment with win and pick rates across all champions, rarity, patch changes and retired augments.",
-    "metaDetailTitle": "{name} – ARAM Mayhem Augment Guide",
+    "metaDetailTitle": "{name} ARAM Mayhem Augment: What It Does & Tier",
     "metaDetailDescription": "{name} is a {rarity} ARAM Mayhem augment. See effect context, patch status, and strongest public champion combos.",
     "metaLiveStats": "{name} ({rarity}) in ARAM Mayhem patch {patch}: {wr} win rate, {pr} pick rate.",
     "metaLiveTail": "See its effect, who should take it and at which pick.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "The next round's odds, split by the rarity of the round before.",
     "oddsStep": "Round {from} → round {to}",
     "oddsAfter": "After {rarity}",
-    "oddsNote": "From ARAMKit's games this patch. Rounds count the augments actually chosen, in order."
+    "oddsNote": "From ARAMKit's games this patch. Rounds count the augments actually chosen, in order.",
+    "metaIndexTitle": "ARAM Mayhem Augment Tier List: Best Augments",
+    "metaTitle": "Best {rarity} Augments: ARAM Mayhem Tier List"
   },
   "method": {
     "title": "How we rank",

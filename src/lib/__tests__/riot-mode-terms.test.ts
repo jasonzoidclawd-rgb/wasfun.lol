@@ -73,6 +73,31 @@ const SEARCH_ALIASES: Record<string, { form: RegExp; keys: string[] }> = {
   },
 };
 
+// Most players outside Asia search the English name: in es, pt-BR, tr, de, pl
+// and fr every ranking competitor puts "ARAM Mayhem" in its titles (keyword
+// maps, 2026-11-03, /mnt/project-files/seo-keywords-2026-11-03/). Like the
+// Chinese aliases above it may appear only in parentheses right after Riot's
+// name, and every search-facing title carries it.
+const ENGLISH_ALIAS_KEYS = [
+  "metadata.title",
+  "champion.metaTitle",
+  "champion.metaDetailTitle",
+  "tiers.metaIndexTitle",
+  "tiers.metaTitle",
+  "augments.metaTitle",
+  "augments.metaDetailTitle",
+];
+for (const [locale, riotName] of Object.entries({
+  de: "ARAM: Chaos",
+  pl: "ARAM: Chaos",
+  fr: "ARAM : Chaos",
+  es: "ARAM: Caos",
+  "pt-BR": "ARAM: Desordem",
+  tr: "ARAM: Şamata",
+})) {
+  SEARCH_ALIASES[locale] = { form: new RegExp(`${riotName} \\(ARAM Mayhem\\)`, "g"), keys: ENGLISH_ALIAS_KEYS };
+}
+
 // The mode's name as each language's search titles spell it. A champion, augment
 // or item page is found by "<name> + mode", and the augment pages, the most
 // common search landing, once said only "<name> Augment Guide".
