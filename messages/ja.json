@@ -1969,7 +1969,17 @@
     "tableVsClass": "クラス平均比",
     "tableChampions": "チャンピオン数",
     "tableCaption": "クラス平均（{role}）：{count} 体の合計勝率 {wr}%。表はデータ更新ごとに変わります。",
-    "tableUnavailable": "この統計は現在表示できません。"
+    "tableUnavailable": "この統計は現在表示できません。",
+    "comboWinRate": "取得時の勝率",
+    "comboVsChampion": "チャンピオン平均比",
+    "comboRank": "このチャンピオンのオーグメント内順位",
+    "comboRankValue": "{count} 個中 {rank} 位",
+    "comboCaption": "{champion}の平均勝率：{wr}%。数値はデータ更新ごとに変わります。",
+    "comboRoundsPick": "取得順",
+    "comboRoundsRank": "この順目での順位",
+    "comboRoundsBest": "この順目の最強",
+    "comboRoundsIsBest": "これが最強",
+    "comboRoundsCaption": "比較は同じ順目の中だけで：後の順目は、そこまで続いた試合しか数えません。"
   },
   "faq": {
     "title": "よくある質問",

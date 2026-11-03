@@ -1,0 +1,185 @@
+import type { Guide } from "@/lib/guides/catalog";
+
+/**
+ * First combo guide (owner request 2026-11-02, "高玩專區"), at the depth a
+ * high-level player expects. Rewritten twice the same day: after "not
+ * sophisticated enough", then around the owner's point that the combo IS the
+ * hive plus deliberate Overheat ("蜂巢跟被動在放出技能達到過熱狀態是重點").
+ * Augment numbers come from the live {{combo:…}} and {{combo-rounds:…}}
+ * blocks (both go with the augment-stats kill switch); the prose never writes
+ * an augment's win rate. Item gaps in the prose are dated to 26.21. Spell
+ * mechanics are Riot's tooltip text for 16.21 (= 26.21) plus CommunityDragon
+ * spell data (ratios, ranges, "stops at the first hit"); the hive's numbers
+ * are its wiki text. Heat costs, heat decay and whether the bees read
+ * Overheat when thrown or per sting are not in that text, so the guide sends
+ * the player to Practice Tool for them.
+ */
+export const rumbleBeesCombo: Guide = {
+  slug: "rumble-bees-combo",
+  published: "2026-11-02",
+  patch: "26.21",
+  translations: {
+    en: {
+      title: "Rumble with BEES!!!: the Overheat hive, picks and build",
+      description:
+        "Rumble with BEES!!! in ARAM Mayhem at a high level: the heat, hive and Overheat loop that makes the pair work, which pick to take it at, and the build choices that win.",
+      body: `
+{{champion:rumble}} with {{augment:bees}} is one loop, and everything else in this guide serves it: build heat with casts that hit no champion, let the cast that tips you into Overheat be the one that throws the hive, then fight inside the swarm while Overheated. The bees apply your on-hit effects to every enemy around the target, so Overheat's bonus damage on attacks reaches enemies you are not even attacking.
+
+- **Save the hive for the cast that Overheats you.** Build heat on minions and with Scrap Shield first; neither spends the hive.
+- **Only Overheat with the hive ready.** Overheating with the hive on cooldown locks your spells and gives back only your own attacks.
+- **Take the cards that only appear early first.** Pick up {{augment:bees}} at a later pick; the table below shows why.
+
+> The tables update with every data refresh. The text was written for patch 26.21; item comparisons in the text are from 26.21 data.
+
+{{combo:rumble:bees}}
+
+## The loop: heat, hive, Overheat
+
+Two rules from Riot's text make the loop possible. Every spell Rumble casts adds heat, whatever it hits. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
+
+1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Stop one cast short of a full bar; the first Practice Tool test below tells you where that is.
+2. **Fill the bar on a champion.** A harpoon from 850 units, or Flamespitter when you are already close. That cast Overheats you, and its hit throws the hive. The harpoon stops at the first unit it touches, so throw it past the minions, not through them.
+3. **Fight inside the swarm.** For 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is applied on hit, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
+4. **Reset.** When Overheat ends, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
+
+The harpoon is the best cast to Overheat with. It reaches farthest of your basic spells, and the hive lands before Rumble's own attacks can, so the Overheat damage starts before you arrive.
+
+## The Danger Zone on the way up
+
+At half heat Rumble enters the Danger Zone and every basic spell gets stronger. Building heat early is not only for Overheat: it means the opening harpoon and Flamespitter land already empowered.
+
+- **Flamespitter (Q)** burns for 3 seconds for flat damage plus a share of the target's maximum health, reduced against minions. In the Danger Zone both parts increase. The max-health part is why Rumble keeps up against tanks.
+- **Electro Harpoon (E)** slows and lowers magic resistance. A second harpoon on a target already slowed by the first raises both the slow and the magic resistance cut. In the Danger Zone, the slow and the cut are 50% stronger again, and the bees then sting a target with less magic resistance.
+- **Scrap Shield (W)** shields and speeds you up, both larger in the Danger Zone. It needs no target and has a 6-second cooldown, so it adds heat without spending the hive: it is your heat button.
+- **Overheat** gives attack speed and bonus magic damage on attacks, and no spells for a few seconds. The bonus damage grows with ability power.
+
+## What one hive is worth
+
+{{augment:bees}} throws a hive every 15 seconds at level 1, falling to 10 at level 18. The swarm deals 75 to 200 magic damage by level, plus 70% of your ability power and 150% of your bonus attack damage, to each champion it reaches, slows them by 20%, and applies your on-hit effects four times at 40% each.
+
+Rough math for a level 13 Rumble with 200 ability power, assuming the level scaling is linear: the hive's own damage is about 300 to each champion it reaches, about every 11.5 seconds. Flamespitter at rank 5 deals 150 plus 105% ability power, about 360, every 6 seconds. So the hive alone adds roughly 40% to Flamespitter, to every champion nearby instead of only those in the cone.
+
+The loop adds Overheat on top. Four stings at 40% are 1.6 Overheated attacks' worth of bonus damage on every champion in the swarm, plus your own Overheated attacks on the target. A hive thrown at low heat carries none of it. That is the whole difference between playing the pair and owning it.
+
+## When to take it
+
+{{combo-rounds:rumble:bees}}
+
+The table answers the real question at the offer screen: not "is this card good" but "is it the best card at this pick". Two things follow from it.
+
+- **At pick 1, a stronger card usually exists.** {{augment:weapon-of-destiny}} and {{augment:from-beginning-to-end}} are Rumble's best first picks, and on Rumble both appear only at the first two picks. {{augment:bees}} can still be offered at every pick. When both show up early, take the one you cannot get later.
+- **At picks 3 and 4, it is near the top.** By then the early-only cards are gone, and {{augment:bees}} ranks among Rumble's best few. If you skipped it early and see it late, take it.
+
+Among the augment pairs Rumble's data lists, the ones with {{augment:bees}} pair it with {{augment:from-beginning-to-end}} or {{augment:weapon-of-destiny}}: the plan above played out, early-only card first, bees after.
+
+## Three things to test in Practice Tool
+
+Riot's text does not give these numbers. Test them on a target dummy before ranked play.
+
+1. **Heat per spell.** From an empty bar, cast each spell once and read the bar. That tells you which casts leave you one short of Overheat: your pre-fight heat.
+2. **How early the hive can go.** Every sting of a hive thrown with the Overheating cast carries Overheat's damage; that much is settled in play. Throw one hive with the cast before Overheat and compare the bee damage numbers. If the stings still carry it once you Overheat, you get a little more room in the timing.
+3. **How fast heat drops.** Stop casting at a known heat and time how long the bar takes to start falling. That is how long you can hold a pre-heated bar while waiting for the fight.
+
+## Build
+
+The core most Rumble players buy is Liandry's Torment, Shadowflame, then Rabadon's Deathcap. In 26.21 data:
+
+- **Shadowflame first, Liandry's Torment second** won about 2.4 points more than the usual order, though few players buy it that way.
+- **Malignance in the core** won about 4 points less than Rabadon's Deathcap. It strengthens the ultimate, and Rumble's damage in this loop comes from Flamespitter, the hive and Overheat, not from The Equalizer.
+- **Gluttonous Greaves** won about 2 points more than Sorcerer's Shoes. Long Mayhem fights reward the healing more than the flat penetration.
+- **Starting items** compare cleanly, because every game buys one at minute zero. Amplifying Tome with Guardian's Orb, or a Needlessly Large Rod, both won more than Haunting Guise, the most common start. Item rates later in the build favour games that last long enough to buy them, so read them as hints.
+
+Skills: Flamespitter first, then Electro Harpoon, then Scrap Shield. {{champion:rumble}}'s page has the live build table.
+
+## When not to take it
+
+- **A card you can only get now is on the screen.** See the pick table: at the first two picks, Rumble's early-only cards win more.
+- **Your team needs a frontline and the screen offers one.** {{augment:bees}} adds damage and a slow, not survival, and an Overheated Rumble cannot shield.
+
+For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any other champion: on her it is a first pick, not a later one.
+`,
+    },
+    "zh-TW": {
+      title: "藍寶＋蜜蜂來襲：蜂巢過熱連招、選卡時機與出裝",
+      description:
+        "高玩向：大混戰藍寶拿蜜蜂來襲，核心是「熱能、蜂巢、系統過熱」的循環，加上第幾輪拿最好，以及勝率比較高的出裝選擇。",
+      body: `
+{{champion:rumble}} 拿 {{augment:bees}} 的核心只有一個循環，這篇其他內容都是為它服務：先用打不到英雄的技能累積熱能，讓「把你推進系統過熱的那一招」丟出蜂巢，然後在過熱狀態下貼進蜂群裡打。蜜蜂會把你的命中效果打到目標附近每個敵人身上，所以過熱的普攻額外傷害，連你沒在打的人都吃得到。
+
+- **蜂巢留給讓你過熱的那一招。** 先打小兵、按鐵屑電磁盾累積熱能，這兩種都不會用掉蜂巢。
+- **蜂巢好了才過熱。** 蜂巢冷卻中過熱，只是把自己的技能鎖住，換回來的只有自己的普攻。
+- **只在前面出現的卡先拿。** {{augment:bees}} 留到後面幾輪再拿，下面的表格說明原因。
+
+> 下面的表格會隨每次資料更新而變動。文字依 26.21 版本撰寫；文中的裝備比較來自 26.21 的數據。
+
+{{combo:rumble:bees}}
+
+## 循環：熱能、蜂巢、過熱
+
+Riot 的技能說明裡有兩條規則讓這個循環成立。藍寶每放一個技能都加熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
+
+1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。停在差一招就滿的位置；下面練習模式的第一個測試會告訴你那是哪裡。
+2. **在英雄身上把熱能灌滿。** 850 距離的魚叉，或已經貼近時的火焰噴射器。這一招讓你過熱，它的命中丟出蜂巢。魚叉碰到第一個單位就停，所以要從小兵旁邊丟，不要穿過小兵。
+3. **在蜂群裡打。** 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中時觸發，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
+4. **重來。** 過熱結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
+
+最適合拿來過熱的是魚叉。它是你基本技能裡射最遠的，蜂巢會比藍寶的普攻先到，過熱的傷害在你走到之前就開始了。
+
+## 加熱途中的危險禁區（紅溫）
+
+熱能到一半進入危險禁區，所有基本技能都會變強。提早加熱不只是為了過熱，也讓開場的魚叉和火焰噴射器打出去時已經是強化版。
+
+- **火焰噴射器（Q）** 燒 3 秒，傷害是固定值加目標最大生命的一定比例，對小兵打折。危險禁區時兩部分都提高。最大生命傷害就是藍寶打坦克不吃虧的原因。
+- **高壓電魚叉（E）** 緩速並降低魔防。第二根魚叉打中已被第一根緩速的目標，緩速和降魔防都會加大；危險禁區時緩速和降魔防再強 50%，蜜蜂叮的就是魔防更低的目標。
+- **鐵屑電磁盾（W）** 給護盾和加速，危險禁區時都更大。不用目標、冷卻 6 秒，加熱能又不會用掉蜂巢，就是你的「加熱鍵」。
+- **系統過熱** 給攻速和普攻額外魔法傷害，但幾秒內不能放技能。額外傷害隨魔攻成長。
+
+## 一個蜂巢值多少
+
+{{augment:bees}} 在 1 級時每 15 秒、18 級時每 10 秒丟一次蜂巢。蜂群對每個被圍攻的英雄造成隨等級 75 到 200 的魔法傷害，加 70% 魔攻和 150% 額外物攻，緩速 20%，並以每次 40% 的效果觸發你的命中效果四次。
+
+粗估一個 13 級、200 魔攻的藍寶（假設等級成長是線性的）：蜂巢本身對每個被圍攻的英雄約 300 傷害，大約每 11.5 秒一次。火焰噴射器 5 級是 150 加 105% 魔攻，約 360，每 6 秒一次。光蜂巢本身就讓火焰噴射器的傷害多出約四成，而且打的是附近每個人，不只是扇形裡的人。
+
+循環再把過熱疊上去。四次 40% 等於 1.6 下過熱普攻的額外傷害，打在蜂群裡每個英雄身上，再加上你自己對目標的過熱普攻。低熱能時丟的蜂巢一點都沒有。會玩和玩懂的差別就在這裡。
+
+## 第幾輪拿
+
+{{combo-rounds:rumble:bees}}
+
+選卡畫面真正的問題不是「這張好不好」，而是「這張是不是這一輪最好的」。這張表看出兩件事：
+
+- **第 1 輪通常有更強的卡。** {{augment:weapon-of-destiny}} 和 {{augment:from-beginning-to-end}} 是藍寶最強的第一張，而且這兩張對藍寶只會在前兩輪出現。{{augment:bees}} 則四輪都可能出現。兩種同時出現時，先拿之後拿不到的那張。
+- **第 3、4 輪它排在最前面幾名。** 那時只在前期出現的卡已經沒了，{{augment:bees}} 是藍寶最好的幾張之一。前面跳過、後面看到就拿。
+
+藍寶數據列出的增幅裝置組合裡，有 {{augment:bees}} 的都是搭 {{augment:from-beginning-to-end}} 或 {{augment:weapon-of-destiny}}，正好是上面的打法：先拿前期限定卡，後面補蜜蜂。
+
+## 練習模式要測的三件事
+
+Riot 的說明沒有這些數字。上排位前先在木樁上測。
+
+1. **每個技能加多少熱能。** 從空條開始，每個技能各放一次看條。就知道哪幾招會停在差一招過熱的位置，也就是你開打前要加到的熱能。
+2. **蜂巢最早可以多早丟。** 用讓你過熱的那一招丟出的蜂巢，每叮一下都會帶過熱傷害，這點實戰已經確認。再用過熱前一招丟一個，比較蜜蜂的傷害數字。如果你過熱之後那些蜜蜂也開始帶過熱傷害，時機就多一點容錯。
+3. **熱能多快開始掉。** 在已知熱能停手，計時看條多久開始下降。這決定你能把預熱好的熱能撐多久等開團。
+
+## 出裝
+
+大部分藍寶的核心是黎安卓的折磨、黯影之炎、死亡之帽。在 26.21 的數據裡：
+
+- **先黯影之炎、再黎安卓的折磨**，比常見順序多贏約 2.4 個百分點，但很少人這樣出。
+- **核心放惡意**，比死亡之帽少贏約 4 個百分點。惡意強化的是大招，而這個循環裡藍寶的傷害來自火焰噴射器、蜂巢和過熱，不是等離子飛彈。
+- **貪婪護脛**比法師之靴多贏約 2 個百分點。大混戰團戰打得久，回血比固定穿透值錢。
+- **開局裝可以直接比較**，因為每場都在第 0 分鐘買一個。增幅典籍加保衛者冰玉，或一根巨型魔棒，都比最常見的幽魂面具開局贏得多。後面的裝備勝率會偏向打得夠久、買得到那件裝的對局，只能當參考。
+
+技能：火焰噴射器先點滿，再高壓電魚叉，最後鐵屑電磁盾。{{champion:rumble}} 的英雄頁有即時出裝表。
+
+## 什麼時候不要拿
+
+- **畫面上有只在這一輪才拿得到的卡。** 看上面的輪次表：前兩輪，藍寶的前期限定卡贏得更多。
+- **隊伍缺前排，而畫面上剛好有。** {{augment:bees}} 給的是傷害和緩速，不是生存，而且過熱中的藍寶開不了護盾。
+
+對照一下：{{champion:kaisa}} 從 {{augment:bees}} 得到的好處比任何英雄都多，在她身上它是第一輪就該拿的卡。
+`,
+    },
+  },
+};

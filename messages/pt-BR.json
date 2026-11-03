@@ -1969,7 +1969,17 @@
     "tableVsClass": "vs. classe",
     "tableChampions": "Campeões",
     "tableCaption": "Média da classe ({role}): {wr}% em {count} campeões. A tabela acompanha cada atualização dos dados.",
-    "tableUnavailable": "Estas estatísticas não estão disponíveis agora."
+    "tableUnavailable": "Estas estatísticas não estão disponíveis agora.",
+    "comboWinRate": "Taxa de vitória com ele",
+    "comboVsChampion": "vs. média do campeão",
+    "comboRank": "Posição entre seus aprimoramentos",
+    "comboRankValue": "{rank} de {count}",
+    "comboCaption": "Média de {champion}: {wr}%. Os números acompanham cada atualização dos dados.",
+    "comboRoundsPick": "Escolha",
+    "comboRoundsRank": "Posição nesta escolha",
+    "comboRoundsBest": "Melhor nesta escolha",
+    "comboRoundsIsBest": "É o melhor",
+    "comboRoundsCaption": "Compare dentro da mesma escolha, não entre escolhas: as posteriores só contam partidas que duraram até elas."
   },
   "faq": {
     "title": "Perguntas frequentes",

@@ -1969,7 +1969,17 @@
     "tableVsClass": "比職業平均",
     "tableChampions": "英雄數",
     "tableCaption": "職業平均（{role}）：{count} 位英雄合計勝率 {wr}%。表格隨每次資料更新。",
-    "tableUnavailable": "這些數據目前無法顯示。"
+    "tableUnavailable": "這些數據目前無法顯示。",
+    "comboWinRate": "拿它的勝率",
+    "comboVsChampion": "比英雄平均",
+    "comboRank": "在該英雄增幅裝置中排名",
+    "comboRankValue": "第 {rank} 名（共 {count} 個）",
+    "comboCaption": "{champion}平均勝率：{wr}%。數字隨每次資料更新。",
+    "comboRoundsPick": "輪次",
+    "comboRoundsRank": "該輪排名",
+    "comboRoundsBest": "該輪最佳",
+    "comboRoundsIsBest": "就是它",
+    "comboRoundsCaption": "只在同一輪裡比較，不要跨輪比：越後面的輪次只算撐到那一輪的對局。"
   },
   "faq": {
     "title": "常見問題",

@@ -1969,7 +1969,17 @@
     "tableVsClass": "vs. class",
     "tableChampions": "Champions",
     "tableCaption": "Class average ({role}): {wr}% across {count} champions. The table updates with each data refresh.",
-    "tableUnavailable": "These statistics are not available right now."
+    "tableUnavailable": "These statistics are not available right now.",
+    "comboWinRate": "Win rate with it",
+    "comboVsChampion": "vs. champion average",
+    "comboRank": "Rank among its augments",
+    "comboRankValue": "{rank} of {count}",
+    "comboCaption": "{champion} average: {wr}%. These numbers update with each data refresh.",
+    "comboRoundsPick": "Pick",
+    "comboRoundsRank": "Rank at this pick",
+    "comboRoundsBest": "Best at this pick",
+    "comboRoundsIsBest": "This is the best",
+    "comboRoundsCaption": "Compare augments within one pick, not across picks: later picks only count games that lasted long enough to reach them."
   },
   "faq": {
     "title": "FAQ",

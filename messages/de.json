@@ -1969,7 +1969,17 @@
     "tableVsClass": "vs. Klasse",
     "tableChampions": "Champions",
     "tableCaption": "Klassenschnitt ({role}): {wr} % über {count} Champions. Die Tabelle aktualisiert sich mit jeder Datenaktualisierung.",
-    "tableUnavailable": "Diese Statistiken sind gerade nicht verfügbar."
+    "tableUnavailable": "Diese Statistiken sind gerade nicht verfügbar.",
+    "comboWinRate": "Siegesrate damit",
+    "comboVsChampion": "vs. Championschnitt",
+    "comboRank": "Rang unter seinen Augmentierungen",
+    "comboRankValue": "{rank} von {count}",
+    "comboCaption": "Schnitt von {champion}: {wr} %. Die Werte aktualisieren sich mit jeder Datenaktualisierung.",
+    "comboRoundsPick": "Wahl",
+    "comboRoundsRank": "Rang bei dieser Wahl",
+    "comboRoundsBest": "Beste bei dieser Wahl",
+    "comboRoundsIsBest": "Das ist die beste",
+    "comboRoundsCaption": "Nur innerhalb einer Wahl vergleichen, nicht zwischen Wahlen: Spätere Wahlen zählen nur Partien, die lange genug dauerten."
   },
   "faq": {
     "title": "Häufige Fragen",

@@ -1969,7 +1969,17 @@
     "tableVsClass": "к классу",
     "tableChampions": "Чемпионы",
     "tableCaption": "Среднее по классу ({role}): {wr}% по {count} чемпионам. Таблица обновляется с каждым обновлением данных.",
-    "tableUnavailable": "Эта статистика сейчас недоступна."
+    "tableUnavailable": "Эта статистика сейчас недоступна.",
+    "comboWinRate": "Процент побед с ней",
+    "comboVsChampion": "к среднему чемпиона",
+    "comboRank": "Место среди его аугментаций",
+    "comboRankValue": "{rank} из {count}",
+    "comboCaption": "Среднее у {champion}: {wr}%. Числа обновляются с каждым обновлением данных.",
+    "comboRoundsPick": "Выбор",
+    "comboRoundsRank": "Место на этом выборе",
+    "comboRoundsBest": "Лучшая на этом выборе",
+    "comboRoundsIsBest": "Это лучшая",
+    "comboRoundsCaption": "Сравнивайте внутри одного выбора, а не между выборами: поздние выборы учитывают только матчи, дошедшие до них."
   },
   "faq": {
     "title": "Частые вопросы",
