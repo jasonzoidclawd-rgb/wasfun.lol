@@ -1,3 +1,4 @@
+import { GUIDE_VIDEOS } from "@/content/guides/videos";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
@@ -223,7 +224,11 @@ describe("published guides", () => {
         for (const slug of named.champions) expect(champions, `${locale}: champion ${slug}`).toContain(slug);
         for (const block of blocks) {
           if (block.kind !== "embed") continue;
-          expect(["role-augments", "combo", "combo-rounds"]).toContain(block.name);
+          expect(["role-augments", "combo", "combo-rounds", "video"]).toContain(block.name);
+          if (block.name === "video") {
+            expect(Object.keys(GUIDE_VIDEOS), `${locale}: video ${block.args[0]}`).toContain(block.args[0]);
+            continue;
+          }
           if (block.name === "combo" || block.name === "combo-rounds") {
             expect(block.args).toHaveLength(2);
             expect(champions, `${locale}: combo champion ${block.args[0]}`).toContain(block.args[0]);

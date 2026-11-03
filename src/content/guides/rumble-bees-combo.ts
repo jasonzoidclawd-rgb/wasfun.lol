@@ -36,23 +36,29 @@ export const rumbleBeesCombo: Guide = {
 
 ## The loop: heat, hive, Overheat
 
-Two rules from Riot's text make the loop possible. Every spell Rumble casts adds heat, whatever it hits. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
+Two rules make the loop possible. Flamespitter, Scrap Shield and the first Electro Harpoon each add 20 heat, whatever they hit. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
 
-1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Do not fill the bar on these: the cast that fills it is the one that throws the hive.
+The bar holds 150. Heat starts to fall, 10 a second, once 4 seconds pass without a cast, so the casts have to follow each other: you cannot pre-heat and wait.
+
+1. **Build heat on the way in.** Flamespitter on the wave, Scrap Shield as you walk. Do not fill the bar on these: the cast that fills it is the one that throws the hive.
 2. **Fill the bar on a champion.** A harpoon from 850 units, or Flamespitter when you are already close. That cast Overheats you, and its hit throws the hive. The harpoon stops at the first unit it touches, so throw it past the minions, not through them.
-3. **Fight inside the swarm.** For 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is applied on hit, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
-4. **Reset.** When Overheat ends, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
+3. **Fight inside the swarm.** Overheat locks your spells for 4 seconds. The swarm lasts 2, so all four stings land inside the lock. For those 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is an on-hit effect, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
+4. **Reset.** When the 4 seconds end, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
 
 The harpoon is the best cast to Overheat with. It reaches farthest of your basic spells, and the hive lands before Rumble's own attacks can, so the Overheat damage starts before you arrive.
 
+{{video:rumble-bees-tw}}
+
+{{video:rumble-bees-cn}}
+
 ## The Danger Zone on the way up
 
-At half heat Rumble enters the Danger Zone and every basic spell gets stronger. Building heat early is not only for Overheat: it means the opening harpoon and Flamespitter land already empowered.
+From 50 heat Rumble is in the Danger Zone and every basic spell gets stronger. Building heat is not only for Overheat: from the third cast on, the harpoon and Flamespitter land already empowered.
 
 - **Flamespitter (Q)** burns for 3 seconds for flat damage plus a share of the target's maximum health, reduced against minions. In the Danger Zone both parts increase. The max-health part is why Rumble keeps up against tanks.
 - **Electro Harpoon (E)** slows and lowers magic resistance. A second harpoon on a target already slowed by the first raises both the slow and the magic resistance cut. In the Danger Zone, the slow and the cut are 50% stronger again, and the bees then sting a target with less magic resistance.
 - **Scrap Shield (W)** shields and speeds you up, both larger in the Danger Zone. It needs no target and has a 6-second cooldown, so it adds heat without spending the hive: it is your heat button.
-- **Overheat** gives attack speed and bonus magic damage on attacks, and no spells for a few seconds. The bonus damage grows with ability power.
+- **Overheat** gives 30% attack speed at level 1, rising to 100% at level 18, and your attacks deal bonus magic damage: 5 to 40 by level, plus 25% of your ability power and 4% of the target's maximum health. It is an on-hit effect and does nothing against structures. Spells are locked for 4 seconds.
 
 ## What one hive is worth
 
@@ -109,23 +115,29 @@ For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any oth
 
 ## 循環：熱能、蜂巢、過熱
 
-Riot 的技能說明裡有兩條規則讓這個循環成立。藍寶每放一個技能都加熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
+有兩條規則讓這個循環成立。火焰噴射器、鐵屑電磁盾和第一根高壓電魚叉各加 20 熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
 
-1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。這幾下不要把熱能灌滿：灌滿熱能的那一招，要留給丟蜂巢。
+熱能條上限 150。停手 4 秒後熱能開始每秒掉 10，所以技能要一個接一個放，沒辦法先加好熱再等。
+
+1. **走進去的路上加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。這幾下不要把熱能灌滿：灌滿熱能的那一招，要留給丟蜂巢。
 2. **在英雄身上把熱能灌滿。** 850 距離的魚叉，或已經貼近時的火焰噴射器。這一招讓你過熱，它的命中丟出蜂巢。魚叉碰到第一個單位就停，所以要從小兵旁邊丟，不要穿過小兵。
-3. **在蜂群裡打。** 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中時觸發，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
-4. **重來。** 過熱結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
+3. **在蜂群裡打。** 過熱會鎖住你的技能 4 秒，蜂群只持續 2 秒，所以四下叮咬全都落在鎖定期間。這 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中效果，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
+4. **重來。** 4 秒結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
 
 最適合拿來過熱的是魚叉。它是你基本技能裡射最遠的，蜂巢會比藍寶的普攻先到，過熱的傷害在你走到之前就開始了。
 
+{{video:rumble-bees-tw}}
+
+{{video:rumble-bees-cn}}
+
 ## 加熱途中的危險禁區（紅溫）
 
-熱能到一半進入危險禁區，所有基本技能都會變強。提早加熱不只是為了過熱，也讓開場的魚叉和火焰噴射器打出去時已經是強化版。
+熱能到 50 就進入危險禁區，所有基本技能都會變強。加熱不只是為了過熱：從第三次施放開始，魚叉和火焰噴射器打出去就已經是強化版。
 
 - **火焰噴射器（Q）** 燒 3 秒，傷害是固定值加目標最大生命的一定比例，對小兵打折。危險禁區時兩部分都提高。最大生命傷害就是藍寶打坦克不吃虧的原因。
 - **高壓電魚叉（E）** 緩速並降低魔防。第二根魚叉打中已被第一根緩速的目標，緩速和降魔防都會加大；危險禁區時緩速和降魔防再強 50%，蜜蜂叮的就是魔防更低的目標。
 - **鐵屑電磁盾（W）** 給護盾和加速，危險禁區時都更大。不用目標、冷卻 6 秒，加熱能又不會用掉蜂巢，就是你的「加熱鍵」。
-- **系統過熱** 給攻速和普攻額外魔法傷害，但幾秒內不能放技能。額外傷害隨魔攻成長。
+- **系統過熱** 攻速加成 1 級 30%、18 級 100%，普攻額外造成魔法傷害：隨等級 5 到 40，加 25% 魔攻和目標 4% 最大生命。這是命中效果，對建築物沒有效果。技能鎖定 4 秒。
 
 ## 一個蜂巢值多少
 
