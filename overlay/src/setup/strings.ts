@@ -108,6 +108,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Open System Settings, then Privacy & Security, then Screen Recording.",
         "Switch on wasfun.lol, then reopen the app.",
+        "If it is already on, select it, remove it with −, reopen the app and switch it on again.",
       ],
     },
   },
@@ -167,6 +168,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "開啟「系統設定」，進入「隱私權與安全性」，再選「螢幕錄製」。",
         "開啟 wasfun.lol 的開關，然後重新開啟本程式。",
+        "如果開關已經是開的：選取它，按「−」移除，重新開啟本程式後再把它打開。",
       ],
     },
   },
@@ -226,6 +228,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "打开“系统设置”，进入“隐私与安全性”，再选“屏幕录制”。",
         "打开 wasfun.lol 的开关，然后重新打开本程序。",
+        "如果开关已经打开：选中它，按“−”移除，重新打开本程序后再把它打开。",
       ],
     },
   },
@@ -285,6 +288,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "「システム設定」から「プライバシーとセキュリティ」、「画面収録」を開きます。",
         "wasfun.lol をオンにして、アプリを開き直します。",
+        "すでにオンの場合は、選択して「−」で削除し、アプリを開き直してからもう一度オンにします。",
       ],
     },
   },
@@ -344,6 +348,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "'시스템 설정'에서 '개인정보 보호 및 보안', '화면 기록'을 엽니다.",
         "wasfun.lol을 켠 다음 앱을 다시 엽니다.",
+        "이미 켜져 있다면 선택해 '−'로 삭제하고, 앱을 다시 연 뒤 다시 켭니다.",
       ],
     },
   },
@@ -396,6 +401,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Abre Ajustes del Sistema, luego Privacidad y seguridad y Grabación de pantalla.",
         "Activa wasfun.lol y vuelve a abrir la aplicación.",
+        "Si ya está activado, selecciónalo, quítalo con −, vuelve a abrir la aplicación y actívalo de nuevo.",
       ],
     },
   },
@@ -448,6 +454,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Abra Ajustes do Sistema, depois Privacidade e Segurança e Gravação de Tela.",
         "Ative o wasfun.lol e abra o app de novo.",
+        "Se já estiver ativado, selecione-o, remova com −, abra o app de novo e ative outra vez.",
       ],
     },
   },
@@ -500,6 +507,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Öffne die Systemeinstellungen, dann „Datenschutz & Sicherheit“ und „Bildschirmaufnahme“.",
         "Aktiviere wasfun.lol und öffne die App erneut.",
+        "Ist es schon aktiviert? Wähle es aus, entferne es mit −, öffne die App erneut und aktiviere es wieder.",
       ],
     },
   },
@@ -552,6 +560,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Ouvre Réglages Système, puis « Confidentialité et sécurité » et « Enregistrement de l'écran ».",
         "Active wasfun.lol, puis rouvre l'application.",
+        "S'il est déjà activé, sélectionne-le, retire-le avec −, rouvre l'application et réactive-le.",
       ],
     },
   },
@@ -604,6 +613,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Откройте «Системные настройки», затем «Конфиденциальность и безопасность» и «Запись экрана».",
         "Включите wasfun.lol и снова откройте приложение.",
+        "Если он уже включён, выберите его, удалите кнопкой «−», снова откройте приложение и включите его ещё раз.",
       ],
     },
   },
@@ -656,6 +666,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Mở Cài đặt hệ thống, chọn “Quyền riêng tư & Bảo mật”, rồi “Ghi màn hình”.",
         "Bật wasfun.lol rồi mở lại ứng dụng.",
+        "Nếu đã bật sẵn, chọn nó, xóa bằng nút “−”, mở lại ứng dụng rồi bật lại.",
       ],
     },
   },
@@ -708,6 +719,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Sistem Ayarları'nı, sonra Gizlilik ve Güvenlik'i ve Ekran Kaydı'nı aç.",
         "wasfun.lol'u aç, sonra uygulamayı yeniden başlat.",
+        "Zaten açıksa seçip − ile kaldır, uygulamayı yeniden başlat ve tekrar aç.",
       ],
     },
   },
@@ -760,6 +772,7 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       steps: [
         "Otwórz Ustawienia systemowe, potem Prywatność i ochrona oraz Nagrywanie ekranu.",
         "Włącz wasfun.lol i otwórz aplikację ponownie.",
+        "Jeśli jest już włączone, zaznacz je, usuń przyciskiem −, otwórz aplikację ponownie i włącz je jeszcze raz.",
       ],
     },
   },

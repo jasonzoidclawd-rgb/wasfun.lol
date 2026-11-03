@@ -21,6 +21,7 @@ pub mod member;
 pub mod ocr;
 mod read_cache;
 mod sanitize;
+mod screen_recording;
 pub mod settings;
 mod setup_window;
 mod tray;
@@ -740,12 +741,13 @@ pub fn run() {
             champ_select_window::start_follow_loop(app.handle().clone());
             collector::start_collection_loop(app.handle().clone());
 
-            // macOS: no Dock icon or app menu, and ask once for the Screen
-            // Recording permission card reading needs.
+            // macOS: no Dock icon or app menu, and ask for the Screen
+            // Recording permission card reading needs when this build lacks
+            // it, clearing an older build's stale grant first.
             #[cfg(target_os = "macos")]
             {
                 app.set_activation_policy(tauri::ActivationPolicy::Accessory);
-                game_window::request_capture_access();
+                screen_recording::request_access(&app.config().identifier, &app.path().app_data_dir()?);
             }
 
             Ok(())

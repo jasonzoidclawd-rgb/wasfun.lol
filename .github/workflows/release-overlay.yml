@@ -26,10 +26,12 @@
 # (Tauri's "Windows from macOS" path); the macOS app is built natively.
 # One-time runner setup, as the `ci` user: scripts/setup-overlay-cross-build.sh.
 #
-# macOS signing. Without the six APPLE_* secrets below the app is signed ad hoc
-# (tauri.conf.json `signingIdentity: "-"`): Gatekeeper blocks the download
-# until the player picks Open Anyway, and every update asks again for Screen
-# Recording. With all six, the app is signed with the owner's Developer ID,
+# macOS signing. Without the six APPLE_* secrets below the app is signed with
+# wasfun's own self-signed certificate, kept on the runner
+# (scripts/mac-signing-identity.sh, shared with the PR test builds), so the
+# Screen Recording grant carries over from one build to the next. It is not
+# notarized: Gatekeeper still blocks a fresh download until the player picks
+# Open Anyway. With all six, the app is signed with the owner's Developer ID,
 # notarized and stapled before it is archived, so it opens like any app.
 # Setting only some of them fails the release instead of shipping half-signed.
 #   secret APPLE_CERTIFICATE           = base64 of the exported "Developer ID Application" .p12
@@ -294,7 +296,12 @@ jobs:
             export APPLE_ID="$MAC_APPLE_ID" APPLE_PASSWORD="$MAC_APPLE_PASSWORD" APPLE_TEAM_ID="$MAC_TEAM_ID"
             echo "MAC_NOTARIZED=1" >> "$GITHUB_ENV"
           elif [ "$set_count" -eq 0 ]; then
-            echo "::warning title=macOS signing::no Developer ID secrets; the app is signed ad hoc and Gatekeeper blocks it until Open Anyway"
+            # Never ad hoc: that signature changes with every build and macOS
+            # then forgets the Screen Recording grant.
+            APPLE_SIGNING_IDENTITY="$(bash ../scripts/mac-signing-identity.sh)"
+            export APPLE_SIGNING_IDENTITY
+            echo "MAC_SIGNING_SHA1=$APPLE_SIGNING_IDENTITY" >> "$GITHUB_ENV"
+            echo "::warning title=macOS signing::no Developer ID secrets; signed with wasfun's own certificate, not notarized, so Gatekeeper blocks a fresh download until Open Anyway"
           else
             echo "::error title=macOS signing::$set_count of the 6 APPLE_* secrets are set; set all six or none (docs/operations/macos-signing.md)"
             exit 1
@@ -335,6 +342,8 @@ jobs:
             spctl --assess --type execute -vv "$app" 2>&1 | tee /dev/stderr | grep -q "source=Notarized Developer ID" \
               || { echo "::error title=macOS build::Gatekeeper does not accept $app as notarized"; exit 1; }
             xcrun stapler validate "$app"
+          else
+            bash "$GITHUB_WORKSPACE/scripts/check-mac-signature.sh" "$app" "$MAC_SIGNING_SHA1"
           fi
 
       - name: Write latest.json
