@@ -30,7 +30,8 @@ every later run; `scripts/mac-sign-app.sh` re-signs the built app with it
 after `tauri build` (passing the keychain by path, because the runner's
 LaunchDaemon session has no usable keychain search list) and, for releases,
 rebuilds and re-signs the updater archive. The requirement then reads `identifier
-"com.mayhem-oracle.overlay" and certificate root = H"<SHA-1>"`, the same for
+"<bundle id>" and certificate root = H"<SHA-1>"` (bundle id: `identifier` in
+`overlay/src-tauri/tauri.conf.json`), the same for
 every build, so one grant lasts. `scripts/check-mac-signature.sh` fails the
 build if a requirement is ever a cdhash again. It costs nothing and changes
 nothing for Gatekeeper: a fresh download still needs Open Anyway.
@@ -42,7 +43,7 @@ nothing for Gatekeeper: a fresh download still needs Open Anyway.
 - The first self-signed build replaces ad hoc ones, so players allow Screen
   Recording one last time. The app helps: when a build starts without the
   permission, it clears its own stale entry once (`tccutil reset ScreenCapture
-  com.mayhem-oracle.overlay`, `overlay/src-tauri/src/screen_recording.rs`)
+  <bundle id>`, `overlay/src-tauri/src/screen_recording.rs`)
   before macOS asks, so the switch in System Settings starts off instead of
   showing on while not working.
 - Local builds (`npx tauri build` on a laptop) stay ad hoc
