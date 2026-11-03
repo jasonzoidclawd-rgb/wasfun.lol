@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { relaunch } from "@tauri-apps/plugin-process";
 import { usePolledCommand } from "../overlay/hooks";
 import { platformOf } from "../overlay/status";
 import type { CardReading, DisplayMode } from "../overlay/types";
@@ -105,6 +106,13 @@ function CheckCard({
               onClick={() => void invoke("open_language_settings").catch(() => {})}
             >
               {strings.ocr.open}
+            </button>
+          )}
+          {/* macOS reads a new Screen Recording grant only at start, so the
+              switch does nothing until the app is reopened. */}
+          {check.id === "screen-recording" && (
+            <button type="button" className="action" onClick={() => void relaunch().catch(() => {})}>
+              {strings.screenRecording.reopen}
             </button>
           )}
         </>

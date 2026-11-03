@@ -48,7 +48,7 @@ export interface GuideStrings {
   clientLanguage: { name: string; ok: string; title: string; why: string; steps: string[] };
   /** `{language}` stands for one of `languages`. */
   ocr: { name: string; ok: string; title: string; titleAny: string; why: string; steps: string[]; open: string };
-  screenRecording: { name: string; ok: string; title: string; why: string; steps: string[] };
+  screenRecording: { name: string; ok: string; title: string; why: string; steps: string[]; reopen: string };
 }
 
 export const STRINGS: Record<GuideLanguage, GuideStrings> = {
@@ -105,9 +105,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "Screen Recording is on",
       title: "Screen Recording is off",
       why: "Without it the overlay cannot read the augment cards.",
+      reopen: "Reopen wasfun.lol",
       steps: [
         "Open System Settings, then Privacy & Security, then Screen Recording.",
         "Switch on wasfun.lol, then reopen the app.",
+        "If it is already on, select it, remove it with −, reopen the app and switch it on again.",
       ],
     },
   },
@@ -164,9 +166,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "螢幕錄製已開啟",
       title: "螢幕錄製未開啟",
       why: "沒有這個權限，就無法讀取增幅裝置卡片。",
+      reopen: "重新開啟 wasfun.lol",
       steps: [
         "開啟「系統設定」，進入「隱私權與安全性」，再選「螢幕錄製」。",
         "開啟 wasfun.lol 的開關，然後重新開啟本程式。",
+        "如果開關已經是開的：選取它，按「−」移除，重新開啟本程式後再把它打開。",
       ],
     },
   },
@@ -223,9 +227,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "屏幕录制已开启",
       title: "屏幕录制未开启",
       why: "没有这个权限，就无法读取强化卡片。",
+      reopen: "重新打开 wasfun.lol",
       steps: [
         "打开“系统设置”，进入“隐私与安全性”，再选“屏幕录制”。",
         "打开 wasfun.lol 的开关，然后重新打开本程序。",
+        "如果开关已经打开：选中它，按“−”移除，重新打开本程序后再把它打开。",
       ],
     },
   },
@@ -282,9 +288,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "画面収録はオンです",
       title: "画面収録がオフです",
       why: "これがないと、オーグメントのカードを読み取れません。",
+      reopen: "wasfun.lol を開き直す",
       steps: [
         "「システム設定」から「プライバシーとセキュリティ」、「画面収録」を開きます。",
         "wasfun.lol をオンにして、アプリを開き直します。",
+        "すでにオンの場合は、選択して「−」で削除し、アプリを開き直してからもう一度オンにします。",
       ],
     },
   },
@@ -341,9 +349,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "화면 기록이 켜져 있습니다",
       title: "화면 기록이 꺼져 있습니다",
       why: "이 권한이 없으면 증강 카드를 읽을 수 없습니다.",
+      reopen: "wasfun.lol 다시 열기",
       steps: [
         "'시스템 설정'에서 '개인정보 보호 및 보안', '화면 기록'을 엽니다.",
         "wasfun.lol을 켠 다음 앱을 다시 엽니다.",
+        "이미 켜져 있다면 선택해 '−'로 삭제하고, 앱을 다시 연 뒤 다시 켭니다.",
       ],
     },
   },
@@ -393,9 +403,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "La grabación de pantalla está activada",
       title: "La grabación de pantalla está desactivada",
       why: "Sin ella, la superposición no puede leer las cartas de aumento.",
+      reopen: "Volver a abrir wasfun.lol",
       steps: [
         "Abre Ajustes del Sistema, luego Privacidad y seguridad y Grabación de pantalla.",
         "Activa wasfun.lol y vuelve a abrir la aplicación.",
+        "Si ya está activado, selecciónalo, quítalo con −, vuelve a abrir la aplicación y actívalo de nuevo.",
       ],
     },
   },
@@ -445,9 +457,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "A gravação de tela está ativada",
       title: "A gravação de tela está desativada",
       why: "Sem ela, a sobreposição não consegue ler as cartas de aprimoramento.",
+      reopen: "Abrir o wasfun.lol de novo",
       steps: [
         "Abra Ajustes do Sistema, depois Privacidade e Segurança e Gravação de Tela.",
         "Ative o wasfun.lol e abra o app de novo.",
+        "Se já estiver ativado, selecione-o, remova com −, abra o app de novo e ative outra vez.",
       ],
     },
   },
@@ -497,9 +511,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "Die Bildschirmaufnahme ist aktiviert",
       title: "Die Bildschirmaufnahme ist deaktiviert",
       why: "Ohne sie kann das Overlay die Augment-Karten nicht lesen.",
+      reopen: "wasfun.lol neu öffnen",
       steps: [
         "Öffne die Systemeinstellungen, dann „Datenschutz & Sicherheit“ und „Bildschirmaufnahme“.",
         "Aktiviere wasfun.lol und öffne die App erneut.",
+        "Ist es schon aktiviert? Wähle es aus, entferne es mit −, öffne die App erneut und aktiviere es wieder.",
       ],
     },
   },
@@ -549,9 +565,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "L'enregistrement de l'écran est activé",
       title: "L'enregistrement de l'écran est désactivé",
       why: "Sans lui, l'overlay ne peut pas lire les cartes d'augment.",
+      reopen: "Rouvrir wasfun.lol",
       steps: [
         "Ouvre Réglages Système, puis « Confidentialité et sécurité » et « Enregistrement de l'écran ».",
         "Active wasfun.lol, puis rouvre l'application.",
+        "S'il est déjà activé, sélectionne-le, retire-le avec −, rouvre l'application et réactive-le.",
       ],
     },
   },
@@ -601,9 +619,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "Запись экрана включена",
       title: "Запись экрана выключена",
       why: "Без неё оверлей не сможет считывать карточки усилений.",
+      reopen: "Перезапустить wasfun.lol",
       steps: [
         "Откройте «Системные настройки», затем «Конфиденциальность и безопасность» и «Запись экрана».",
         "Включите wasfun.lol и снова откройте приложение.",
+        "Если он уже включён, выберите его, удалите кнопкой «−», снова откройте приложение и включите его ещё раз.",
       ],
     },
   },
@@ -653,9 +673,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "Ghi màn hình đã bật",
       title: "Ghi màn hình đang tắt",
       why: "Không có quyền này, lớp phủ không đọc được các thẻ augment.",
+      reopen: "Mở lại wasfun.lol",
       steps: [
         "Mở Cài đặt hệ thống, chọn “Quyền riêng tư & Bảo mật”, rồi “Ghi màn hình”.",
         "Bật wasfun.lol rồi mở lại ứng dụng.",
+        "Nếu đã bật sẵn, chọn nó, xóa bằng nút “−”, mở lại ứng dụng rồi bật lại.",
       ],
     },
   },
@@ -705,9 +727,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "Ekran kaydı açık",
       title: "Ekran kaydı kapalı",
       why: "Bu izin olmadan bindirme güçlendirme kartlarını okuyamaz.",
+      reopen: "wasfun.lol'u yeniden başlat",
       steps: [
         "Sistem Ayarları'nı, sonra Gizlilik ve Güvenlik'i ve Ekran Kaydı'nı aç.",
         "wasfun.lol'u aç, sonra uygulamayı yeniden başlat.",
+        "Zaten açıksa seçip − ile kaldır, uygulamayı yeniden başlat ve tekrar aç.",
       ],
     },
   },
@@ -757,9 +781,11 @@ export const STRINGS: Record<GuideLanguage, GuideStrings> = {
       ok: "Nagrywanie ekranu jest włączone",
       title: "Nagrywanie ekranu jest wyłączone",
       why: "Bez tego uprawnienia nakładka nie odczyta kart wzmocnień.",
+      reopen: "Otwórz wasfun.lol ponownie",
       steps: [
         "Otwórz Ustawienia systemowe, potem Prywatność i ochrona oraz Nagrywanie ekranu.",
         "Włącz wasfun.lol i otwórz aplikację ponownie.",
+        "Jeśli jest już włączone, zaznacz je, usuń przyciskiem −, otwórz aplikację ponownie i włącz je jeszcze raz.",
       ],
     },
   },

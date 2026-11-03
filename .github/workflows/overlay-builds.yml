@@ -6,9 +6,12 @@ name: Overlay Builds
 #   - Windows: cross-compiled with cargo-xwin, exactly as release-overlay.yml
 #     builds the published installer, then the NSIS installer is audited and
 #     the Microsoft Store package is packed (not uploaded).
-# Both builds are unsigned and nothing is uploaded or published; signing and
-# publishing stay in release-overlay.yml. One-time runner setup, as the `ci`
-# user: scripts/setup-overlay-cross-build.sh.
+# Nothing is uploaded or published; updater signing and publishing stay in
+# release-overlay.yml. The macOS app is code-signed with wasfun's own
+# certificate on the runner (scripts/mac-sign-app.sh), the same one
+# releases use, so a test build keeps the Screen Recording grant of the build
+# before it. One-time runner setup, as the `ci` user:
+# scripts/setup-overlay-cross-build.sh.
 
 on:
   workflow_dispatch:
@@ -120,11 +123,15 @@ jobs:
           version="$(node -p 'require("./overlay/src-tauri/tauri.conf.json").version')"
           node overlay/scripts/pack-msix.mjs --exe "$exe" --version "$version" --out "$RUNNER_TEMP/wasfun.app_x64.msix"
 
+      # Signed with wasfun's own certificate, not ad hoc: an ad hoc signature
+      # changes with every build and macOS then forgets Screen Recording.
       - name: Build macOS app
         working-directory: overlay
-        run: >-
-          npx tauri build
-          --config '{"bundle":{"targets":["app"],"createUpdaterArtifacts":false}}'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx tauri build --config '{"bundle":{"targets":["app"],"createUpdaterArtifacts":false}}'
+          bash ../scripts/mac-sign-app.sh "$(ls -d src-tauri/target/release/bundle/macos/*.app | head -n 1)"
 
       - name: Check macOS app
         working-directory: overlay/src-tauri/target/release/bundle/macos
@@ -135,12 +142,13 @@ jobs:
           [ -n "$app" ] || { echo "::error title=macOS build::no .app bundle"; exit 1; }
           file "$app/Contents/MacOS/"* | tee /dev/stderr | grep -q "Mach-O 64-bit executable arm64"
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist"
+          bash "$GITHUB_WORKSPACE/scripts/check-mac-signature.sh" "$app" "$MAC_SIGNING_SHA1"
 
       # A pull request's builds, kept so they can be tried before release: the
       # Windows installer and the macOS app (zipped with ditto, which keeps
       # the bundle intact) go to /Users/Shared/wasfun-test-builds/pr-<n>/ on
-      # the Mac mini and, for three days, to the run's artifacts. Unsigned, as
-      # above; nothing is published and the self-update channel is untouched.
+      # the Mac mini and, for three days, to the run's artifacts. Nothing is
+      # published and the self-update channel is untouched.
       - name: Keep test builds
         if: github.event_name == 'pull_request'
         shell: bash

@@ -1,6 +1,6 @@
 # macOS signing and notarization (wasfun.app for Mac)
 
-Dated 2026-10-30. Verify against `.github/workflows/release-overlay.yml`
+Dated 2026-10-30, Screen Recording section 2026-11-03. Verify against `.github/workflows/release-overlay.yml`
 ("Build signed macOS update", "Check macOS app") before trusting this page.
 
 ## Why
@@ -14,8 +14,45 @@ first try). The download page says so under the Mac button
 (`overlay.downloadMacGatekeeper`). Copies the in-app updater installs are not
 quarantined, so they open without the dialog.
 
-Ad hoc signing also ties the Screen Recording grant to one exact build, so
-every update asks for it again. A Developer ID signature fixes both.
+## Screen Recording across builds (2026-11-03)
+
+macOS keeps the Screen Recording grant with the app's designated requirement.
+An ad hoc signature's requirement is the build's own cdhash, so every new
+build (each update, each PR test build) lost the grant while System Settings
+kept showing the old switch on, and macOS asked on every launch.
+
+Without the Developer ID secrets, every Mac build (Release Overlay and the PR
+test builds of Overlay Builds) is now signed with wasfun's own self-signed
+certificate. `scripts/mac-signing-identity.sh` creates it on the Mac mini the
+first time, as the `ci` user, in `/Users/ci/.wasfun-signing/` (certificate,
+`.p12` and its random password), and reuses it on every later run.
+`scripts/mac-sign-app.sh` re-signs the built app with it after `tauri build`
+using rcodesign (apple-codesign 0.29.0, installed once into
+`/Users/ci/.local/`): Apple's `codesign` refuses an untrusted self-signed
+identity ("could not be found in the keychain"), and trusting it would need an
+admin prompt on the Mini. For releases it then rebuilds and re-signs the
+updater archive. The requirement reads `identifier "<bundle id>" and
+certificate root = H"<SHA-1>"` (bundle id: `identifier` in
+`overlay/src-tauri/tauri.conf.json`), the same for every build, so one grant
+lasts. `scripts/check-mac-signature.sh` fails the
+build if a requirement is ever a cdhash again. It costs nothing and changes
+nothing for Gatekeeper: a fresh download still needs Open Anyway.
+
+- Back up `/Users/ci/.wasfun-signing/` (for example
+  `sudo ditto /Users/ci/.wasfun-signing ~/Documents/wasfun-signing-backup`).
+  If it is lost, the next build makes a new certificate and Mac players
+  allow Screen Recording once more.
+- The first self-signed build replaces ad hoc ones, so players allow Screen
+  Recording one last time. The app helps: when a build starts without the
+  permission, it clears its own stale entry once (`tccutil reset ScreenCapture
+  <bundle id>`, `overlay/src-tauri/src/screen_recording.rs`)
+  before macOS asks, so the switch in System Settings starts off instead of
+  showing on while not working.
+- Local builds (`npx tauri build` on a laptop) stay ad hoc
+  (`tauri.conf.json` `signingIdentity: "-"`) and do not share the grant.
+
+A Developer ID signature fixes Gatekeeper too; switching to it changes the
+certificate, so players allow Screen Recording once more at that point.
 
 ## What the release does
 
@@ -24,9 +61,10 @@ With all six repository secrets below, Release Overlay exports them to
 app to Apple's notary service, waits, and staples the ticket. The updater
 archive and the download zip are made from the stapled app. "Check macOS app"
 then requires `codesign --verify`, `spctl` reporting "Notarized Developer ID",
-and `stapler validate`. With none of them, the release stays ad hoc and logs a
-warning. With some of them, it fails. Overlay Builds (PR checks) always stays
-ad hoc. Nothing about the certificate is in the repo.
+and `stapler validate`. With none of them, the release is signed with
+wasfun's own certificate (above), not notarized, and logs a warning. With some
+of them, it fails. Overlay Builds (PR checks) always uses wasfun's own
+certificate. Nothing about either certificate is in the repo.
 
 ## Owner steps
 
