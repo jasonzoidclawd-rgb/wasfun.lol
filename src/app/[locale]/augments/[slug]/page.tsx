@@ -282,9 +282,10 @@ export default async function AugmentDetailPage({
           ? t(AVAILABILITY_SUMMARY_KEYS[status], { name: augmentName })
           : undefined,
       // A snapshot diff dates our OBSERVATION. Causal wording is reserved for
-      // an authoritative Riot record, which no current source produces.
+      // an authoritative record: Riot's patch notes, or the owner's review of
+      // the evidence (augment-playable-patch.json).
       dated: ({ patch, event, provenance }) => {
-        const causal = provenance === "riot_patch_notes";
+        const causal = provenance === "riot_patch_notes" || provenance === "owner_review";
         if (event === "added") {
           return causal
             ? t("patchSummaryAddedIn", { name: augmentName, patch })

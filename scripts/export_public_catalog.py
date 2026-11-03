@@ -121,6 +121,7 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
     removed_patches = lifecycle.get("removed", {}) if isinstance(lifecycle, dict) else {}
     added_patches = lifecycle.get("added", {}) if isinstance(lifecycle, dict) else {}
     riot_added = manifest_latest_additions(read_optional_json(internal_dir / "augment-riot-releases.json") or None)
+    playable_patch = build_playable_patch_overrides(internal_dir)
 
     for augment in augments.get("augments", []):
         slug = augment.get("slug")
@@ -162,6 +163,14 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
                 flags["lifecycle_patch"] = riot_patch
                 flags["lifecycle_event"] = "added"
                 flags["lifecycle_provenance"] = "riot_patch_notes"
+        # A reviewed override wins outright (listed in Riot's notes, never
+        # playable that patch), except over a removal.
+        override_patch = playable_patch.get(str(augment.get("augmentId") or ""))
+        if override_patch and not removed_patch:
+            flags = augment.setdefault("flags", {})
+            flags["lifecycle_patch"] = override_patch
+            flags["lifecycle_event"] = "added"
+            flags["lifecycle_provenance"] = "owner_review"
 
     # Rows named "???" (a scrape placeholder, and a CDragon registry entry Riot
     # has not named yet) are nothing a reader can use: they rendered a "???"
@@ -275,14 +284,31 @@ def build_shipped_augment_ids(internal_dir: Path) -> set[str]:
     }
 
 
+def build_playable_patch_overrides(internal_dir: Path) -> dict[str, str]:
+    """{CommunityDragon id: patch} from the owner-reviewed
+    `augment-playable-patch.json`: augments Riot's notes list in a patch where
+    the game never made them playable. Malformed rows are ignored."""
+    document = read_optional_json(internal_dir / "augment-playable-patch.json")
+    rows = document.get("rows") if isinstance(document, dict) else None
+    overrides: dict[str, str] = {}
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        augment_id, patch = str(row.get("augmentId") or ""), str(row.get("patch") or "")
+        if augment_id and patch_key(patch) is not None:
+            overrides[augment_id] = patch
+    return overrides
+
+
 def build_augment_introductions(internal_dir: Path) -> dict[str, str]:
     """{CommunityDragon id: patch} for the augments a release manifest adds:
-    the reviewed manifest and Riot's own lists (`augment-riot-releases.json`)."""
+    the reviewed manifest and Riot's own lists (`augment-riot-releases.json`).
+    The owner-reviewed playable-patch override replaces a manifest date."""
     manifests = [
         *as_manifest_list(read_optional_json(internal_dir / "augment-release-manifest.json") or None),
         *as_manifest_list(read_optional_json(internal_dir / "augment-riot-releases.json") or None),
     ]
-    return manifest_introductions(manifests)
+    return {**manifest_introductions(manifests), **build_playable_patch_overrides(internal_dir)}
 
 
 def build_catalog_names(

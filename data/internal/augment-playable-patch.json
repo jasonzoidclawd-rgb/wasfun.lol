@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "decision": "Owner decision (Jason, 2026-11-03 21:09Z): \"riot誤導玩家我們可不能讓玩家得到錯誤信息,既然沒上線那就把它標記為26.22不然以後版本Preview的宣傳材料也不好做\"",
+  "source": "0 provider games on 26.21 (augment-stats-feed.json, Nov 3); shown as new 26.22 augments in creator video YouTube NkduIZSyy38 (防御塔质检员, 2026-11-02)",
+  "rows": [
+    { "augmentId": "Salvation", "patch": "26.22" },
+    { "augmentId": "TickleMonster", "patch": "26.22" },
+    { "augmentId": "BouncingBees", "patch": "26.22" }
+  ]
+}
