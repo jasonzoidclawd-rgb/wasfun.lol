@@ -28,7 +28,7 @@
 #
 # macOS signing. Without the six APPLE_* secrets below the app is signed with
 # wasfun's own self-signed certificate, kept on the runner
-# (scripts/mac-signing-identity.sh, shared with the PR test builds), so the
+# (scripts/mac-sign-app.sh, shared with the PR test builds), so the
 # Screen Recording grant carries over from one build to the next. It is not
 # notarized: Gatekeeper still blocks a fresh download until the player picks
 # Open Anyway. With all six, the app is signed with the owner's Developer ID,
@@ -285,6 +285,7 @@ jobs:
           MAC_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -euo pipefail
+          own_cert=0
           set_count=0
           for name in MAC_CERTIFICATE MAC_CERTIFICATE_PASSWORD MAC_SIGNING_IDENTITY MAC_APPLE_ID MAC_APPLE_PASSWORD MAC_TEAM_ID; do
             [ -n "${!name}" ] && set_count=$((set_count + 1))
@@ -297,10 +298,9 @@ jobs:
             echo "MAC_NOTARIZED=1" >> "$GITHUB_ENV"
           elif [ "$set_count" -eq 0 ]; then
             # Never ad hoc: that signature changes with every build and macOS
-            # then forgets the Screen Recording grant.
-            APPLE_SIGNING_IDENTITY="$(bash ../scripts/mac-signing-identity.sh)"
-            export APPLE_SIGNING_IDENTITY
-            echo "MAC_SIGNING_SHA1=$APPLE_SIGNING_IDENTITY" >> "$GITHUB_ENV"
+            # then forgets the Screen Recording grant. Re-signed after the
+            # build below, with the updater archive rebuilt from it.
+            own_cert=1
             echo "::warning title=macOS signing::no Developer ID secrets; signed with wasfun's own certificate, not notarized, so Gatekeeper blocks a fresh download until Open Anyway"
           else
             echo "::error title=macOS signing::$set_count of the 6 APPLE_* secrets are set; set all six or none (docs/operations/macos-signing.md)"
@@ -320,6 +320,9 @@ jobs:
             echo "::error title=tauri build (macOS) failed::$(grep -v '^\s*$' tauri-build-macos.log | tail -n 1 | tr -d '\r')"
             grep -v '^\s*$' tauri-build-macos.log | tail -n 40 | tr -d '\r' | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
+          fi
+          if [ "${own_cert:-0}" = "1" ]; then
+            bash ../scripts/mac-sign-app.sh "$(ls -d src-tauri/target/release/bundle/macos/*.app | head -n 1)" --updater
           fi
 
       - name: Check macOS app

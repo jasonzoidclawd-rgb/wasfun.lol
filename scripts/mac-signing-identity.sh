@@ -13,10 +13,9 @@
 # Run by the overlay workflows as the `ci` user. The first run creates the
 # identity in $WASFUN_SIGNING_DIR (default ~/.wasfun-signing): a 20-year
 # self-signed certificate with the code-signing usage, its key in a keychain of
-# its own with a random password. Every run unlocks that keychain, puts it on
-# the user's keychain search list (where `tauri build` -> codesign looks),
-# proves codesign can sign with it, and prints the certificate's SHA-1, which
-# the caller passes to `tauri build` as APPLE_SIGNING_IDENTITY.
+# its own with a random password. Every run unlocks that keychain, proves
+# codesign can sign with it, and prints the certificate's SHA-1 (stdout) for
+# scripts/mac-sign-app.sh, which signs the app.
 #
 # Keep a copy of the folder: a lost identity means a new certificate, and Mac
 # players allow Screen Recording once more. docs/operations/macos-signing.md.
@@ -77,28 +76,19 @@ fi
 
 security unlock-keychain -p "$(cat "$dir/password")" "$keychain"
 
-# Add the keychain to the user's search list once, keeping what is there.
-listed=()
-while IFS= read -r line; do
-  line="${line#"${line%%[![:space:]]*}"}"
-  line="${line#\"}"
-  line="${line%\"}"
-  [ -n "$line" ] && listed+=("$line")
-done < <(security list-keychains -d user)
-if ! printf '%s\n' "${listed[@]+"${listed[@]}"}" | grep -qF "$keychain"; then
-  security list-keychains -d user -s "${listed[@]+"${listed[@]}"}" "$keychain"
-fi
-
 sha1="$("$openssl" x509 -in "$dir/cert.pem" -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':')"
 [[ "$sha1" =~ ^[0-9A-F]{40}$ ]] || { say "could not read the certificate's SHA-1"; exit 1; }
 
-# Sign a throwaway copy of a tiny binary the way tauri build will (identity by
-# hash, found through the search list), so a keychain problem fails here with
-# a clear message instead of halfway through the build.
+# Sign a throwaway copy of a tiny binary exactly as mac-sign-app.sh signs the
+# app (identity by hash, keychain named explicitly, so the user's keychain
+# search list, which a LaunchDaemon session may not have, never matters).
 probe="$(mktemp -d "${TMPDIR:-/tmp}/wasfun-sign-probe.XXXXXX")"
 cp /usr/bin/true "$probe/probe"
-if ! codesign --force --sign "$sha1" "$probe/probe" 2> "$probe/err"; then
+if ! codesign --force --keychain "$keychain" --sign "$sha1" "$probe/probe" 2> "$probe/err"; then
   say "codesign cannot use the identity: $(cat "$probe/err")"
+  say "identities in $keychain:"
+  security find-identity -p codesigning "$keychain" >&2 || true
+  security find-certificate -a -Z "$keychain" 2>&1 | grep -E "SHA-1|labl" >&2 || true
   rm -rf "$probe"
   exit 1
 fi

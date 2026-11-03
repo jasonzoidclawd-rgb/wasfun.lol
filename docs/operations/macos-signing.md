@@ -26,7 +26,10 @@ test builds of Overlay Builds) is now signed with wasfun's own self-signed
 certificate. `scripts/mac-signing-identity.sh` creates it on the Mac mini the
 first time, as the `ci` user, in `/Users/ci/.wasfun-signing/` (certificate,
 `.p12`, a keychain of its own and its random password), and reuses it on
-every later run. The requirement then reads `identifier
+every later run; `scripts/mac-sign-app.sh` re-signs the built app with it
+after `tauri build` (passing the keychain by path, because the runner's
+LaunchDaemon session has no usable keychain search list) and, for releases,
+rebuilds and re-signs the updater archive. The requirement then reads `identifier
 "com.mayhem-oracle.overlay" and certificate root = H"<SHA-1>"`, the same for
 every build, so one grant lasts. `scripts/check-mac-signature.sh` fails the
 build if a requirement is ever a cdhash again. It costs nothing and changes

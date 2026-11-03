@@ -8,7 +8,7 @@ name: Overlay Builds
 #     the Microsoft Store package is packed (not uploaded).
 # Nothing is uploaded or published; updater signing and publishing stay in
 # release-overlay.yml. The macOS app is code-signed with wasfun's own
-# certificate on the runner (scripts/mac-signing-identity.sh), the same one
+# certificate on the runner (scripts/mac-sign-app.sh), the same one
 # releases use, so a test build keeps the Screen Recording grant of the build
 # before it. One-time runner setup, as the `ci` user:
 # scripts/setup-overlay-cross-build.sh.
@@ -130,10 +130,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APPLE_SIGNING_IDENTITY="$(bash ../scripts/mac-signing-identity.sh)"
-          export APPLE_SIGNING_IDENTITY
-          echo "MAC_SIGNING_SHA1=$APPLE_SIGNING_IDENTITY" >> "$GITHUB_ENV"
           npx tauri build --config '{"bundle":{"targets":["app"],"createUpdaterArtifacts":false}}'
+          bash ../scripts/mac-sign-app.sh "$(ls -d src-tauri/target/release/bundle/macos/*.app | head -n 1)"
 
       - name: Check macOS app
         working-directory: overlay/src-tauri/target/release/bundle/macos
