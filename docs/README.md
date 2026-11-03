@@ -38,6 +38,7 @@ or `docs/pipeline` must be added to the table below
 | `docs/handoffs/current-github-context.md` | CURRENT OPERATIONAL HANDOFF | Dated GitHub refs and PR state | Context only; re-derived 2026-10-05; verify against git before merge/release decisions. |
 | `docs/handoffs/overlay-current-state.md` | CURRENT OPERATIONAL HANDOFF | Overlay findings | Context only; re-derived from code 2026-10-05; verify before acting. |
 | `docs/handoffs/2026-09-27-aramgg-ingest.md` | CURRENT OPERATIONAL HANDOFF | ARAMGG ingest blockers | Branch/PR status lines are dated 2026-09-27; draft PR #77 edits this file. |
+| `docs/handoffs/2026-11-03-replay-clips-codex.md` | CURRENT OPERATIONAL HANDOFF | Codex steps for recording combo clips from local replays on the Mac mini | Dated 2026-11-03; scripts/replay_clips.py is unverified on a real client. |
 | `docs/plans/2026-09-27-brand-migration.md` | CURRENT OPERATIONAL HANDOFF | Brand migration ledger | Surviving technical ids are allowlisted in `src/lib/__tests__/brand-identity.test.ts`. |
 | `docs/plans/riot-api-bigquery-discovery.md` | DRAFT / FUTURE PLAN | Future Riot API / BigQuery discovery | Compliance boundaries stand; its ban on public augment WR pages is superseded (owner decision 2026-09-27). |
 | `docs/plans/2026-07-02-full-riot-locale-coverage.md` | DRAFT / FUTURE PLAN | All-Data-Dragon-locales expansion | Gated, not started (demand gate addendum 2026-07-06). |
