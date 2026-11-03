@@ -10,6 +10,9 @@ Export API instead. The other sections are signals we already own:
   accounts    Supabase auth users, overlay devices (member and anonymous install
               keys), games uploaded by the overlay's game sharing
   search      Google Search Console, optional (GSC_SERVICE_ACCOUNT_JSON)
+  bing        Bing Webmaster Tools, optional (BING_WEBMASTER_API_KEY). Bing's
+              index also answers ChatGPT search and Copilot, which already
+              send visitors, so its queries are the closest free view of them.
 
 Every section is independent: a missing secret or a failing source prints a
 line saying so and the rest of the report still goes out.
@@ -49,6 +52,11 @@ GSC_SITE_DEFAULT = "sc-domain:wasfun.lol"
 # Search Console publishes a day's data two to three days late.
 GSC_LAG_DAYS = 3
 TOP_N = 8
+BING_API = "https://ssl.bing.com/webmaster/api.svc/json/"
+BING_DATE_RE = re.compile(r"/Date\((-?\d+)")
+# Bing keeps query and page rows in weekly buckets; the report reads the newest
+# two weeks so a bucket that just closed is never the only one shown.
+BING_RECENT_DAYS = 14
 GAMES_ROW_LIMIT = 1000
 
 Fetch = Callable[[str, dict[str, str]], Any]
@@ -284,6 +292,85 @@ def collect_search_console(credentials_json: str | None, site: str, today: date)
     }
 
 
+# ── Bing Webmaster Tools (optional) ──────────────────────────────────────────
+
+
+def bing_date(value: Any) -> date | None:
+    """Bing answers dates as "/Date(1730592000000-0700)/" (milliseconds, UTC)."""
+    match = BING_DATE_RE.search(str(value or ""))
+    if not match:
+        return None
+    return datetime.fromtimestamp(int(match.group(1)) / 1000, tz=timezone.utc).date()
+
+
+def bing_rows(payload: Any) -> list[dict[str, Any]]:
+    rows = payload.get("d") if isinstance(payload, dict) else payload
+    return [row for row in rows or [] if isinstance(row, dict)]
+
+
+def bing_site(sites: list[dict[str, Any]]) -> str | None:
+    """The verified wasfun.lol property, whichever host it was added under."""
+    candidates = [
+        str(row.get("Url") or "")
+        for row in sites
+        if row.get("IsVerified", True) and urllib.parse.urlparse(str(row.get("Url") or "")).hostname in ("wasfun.lol", "www.wasfun.lol")
+    ]
+    # Prefer the apex, the site's canonical origin (src/lib/site.ts).
+    candidates.sort(key=lambda url: "www." in url)
+    return candidates[0] if candidates else None
+
+
+def top_bing(rows: list[dict[str, Any]], since: date) -> list[dict[str, Any]]:
+    totals: dict[str, dict[str, int]] = {}
+    for row in rows:
+        day = bing_date(row.get("Date"))
+        key = str(row.get("Query") or "").strip()
+        if not key or (day is not None and day < since):
+            continue
+        entry = totals.setdefault(key, {"clicks": 0, "impressions": 0})
+        entry["clicks"] += int(as_number(row.get("Clicks")))
+        entry["impressions"] += int(as_number(row.get("Impressions")))
+    ranked = sorted(totals.items(), key=lambda item: (-item[1]["impressions"], -item[1]["clicks"], item[0]))
+    return [{"key": key, **numbers} for key, numbers in ranked[:TOP_N]]
+
+
+def collect_bing(api_key: str | None, today: date, fetch: Fetch = http_json) -> dict[str, Any]:
+    if not api_key:
+        return {"status": "missing_secret"}
+
+    def call(method: str, site: str | None = None) -> list[dict[str, Any]]:
+        params = {"apikey": api_key}
+        if site:
+            params["siteUrl"] = site
+        return bing_rows(fetch(BING_API + method + "?" + urllib.parse.urlencode(params), {}))
+
+    try:
+        site = bing_site(call("GetUserSites"))
+        if not site:
+            return {"status": "error", "error": "這把金鑰的帳號裡找不到已驗證的 wasfun.lol 網站"}
+        traffic = call("GetRankAndTrafficStats", site)
+        queries = call("GetQueryStats", site)
+        pages = call("GetPageStats", site)
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "error", "error": describe_error(exc)}
+
+    days = sorted(
+        ((day, row) for row in traffic if (day := bing_date(row.get("Date"))) is not None),
+        key=lambda pair: pair[0],
+    )
+    week = [row for day, row in days if day > today - timedelta(days=7)]
+    since = today - timedelta(days=BING_RECENT_DAYS)
+    return {
+        "status": "ok",
+        "site": site,
+        "latest_day": days[-1][0].isoformat() if days else None,
+        "clicks_7d": sum(int(as_number(row.get("Clicks"))) for row in week),
+        "impressions_7d": sum(int(as_number(row.get("Impressions"))) for row in week),
+        "queries": top_bing(queries, since),
+        "pages": top_bing(pages, since),
+    }
+
+
 # ── Rendering ────────────────────────────────────────────────────────────────
 
 
@@ -423,6 +510,28 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
             lines.append("- 搜尋字詞（曝光）：" + "、".join(f"「{r['key']}」{r['impressions']}" for r in search["queries"]))
     lines.append("")
 
+    bing = report.get("bing") or {"status": "missing_secret"}
+    lines.append("### Bing 搜尋（也供應 ChatGPT 搜尋與 Copilot）")
+    if bing["status"] == "missing_secret":
+        lines.append("- 尚未設定 `BING_WEBMASTER_API_KEY`，這段先跳過。")
+    elif bing["status"] != "ok":
+        lines.append(f"- ⚠️ 讀取失敗：{bing.get('error')}")
+    else:
+        prev = previous.get("bing") or {}
+        lines.append(
+            f"- 過去 7 天（Bing 最新資料到 {bing['latest_day'] or '未知'}）：點擊 {bing['clicks_7d']}{change(bing['clicks_7d'], prev.get('clicks_7d'))}，"
+            f"曝光 {bing['impressions_7d']}{change(bing['impressions_7d'], prev.get('impressions_7d'))}"
+        )
+        if bing["queries"]:
+            lines.append(f"- 搜尋字詞（近 {BING_RECENT_DAYS} 天，曝光／點擊）")
+            lines.extend(top_lines(bing["queries"], lambda r: f"「{r['key']}」{r['impressions']}／{r['clicks']}"))
+        if bing["pages"]:
+            lines.append(f"- 頁面（近 {BING_RECENT_DAYS} 天，曝光／點擊）")
+            lines.extend(top_lines(bing["pages"], lambda r: f"`{short_url(r['key'])}` {r['impressions']}／{r['clicks']}"))
+        if not bing["queries"] and not bing["pages"]:
+            lines.append(f"- 近 {BING_RECENT_DAYS} 天沒有任何字詞或頁面有曝光。")
+    lines.append("")
+
     lines.append(f"<!-- {STATE_MARKER} {json.dumps(state_of(report), ensure_ascii=False, separators=(',', ':'))} -->")
     return "\n".join(lines) + "\n"
 
@@ -435,6 +544,8 @@ def state_of(report: dict[str, Any]) -> dict[str, Any]:
         state["downloads"] = {k: report["downloads"][k] for k in ("installers", "update_checks")}
     if report["search_console"].get("status") == "ok":
         state["search_console"] = {k: report["search_console"][k] for k in ("day", "clicks", "impressions")}
+    if (report.get("bing") or {}).get("status") == "ok":
+        state["bing"] = {k: report["bing"][k] for k in ("clicks_7d", "impressions_7d")}
     return state
 
 
@@ -447,6 +558,7 @@ def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json) -
         "search_console": collect_search_console(
             env.get("GSC_SERVICE_ACCOUNT_JSON"), env.get("GSC_SITE") or GSC_SITE_DEFAULT, now.date()
         ),
+        "bing": collect_bing(env.get("BING_WEBMASTER_API_KEY"), now.date(), fetch),
     }
 
 

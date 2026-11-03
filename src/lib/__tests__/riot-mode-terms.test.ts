@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 // Riot's own words for the mode and for "augment" in each language (CDragon
@@ -49,6 +49,7 @@ const SEARCH_ALIASES: Record<string, { form: RegExp; keys: string[] }> = {
       "champion.metaDetailDescription",
       "planMeter.metaTitle",
       "augments.metaTitle",
+      "augments.metaDetailTitle",
       "augments.metaDetailDescription",
       "items.metaDetailDescription",
       "footer.tagline",
@@ -64,12 +65,33 @@ const SEARCH_ALIASES: Record<string, { form: RegExp; keys: string[] }> = {
       "champion.metaDetailDescription",
       "planMeter.metaTitle",
       "augments.metaTitle",
+      "augments.metaDetailTitle",
       "augments.metaDetailDescription",
       "items.metaDetailDescription",
       "footer.tagline",
     ],
   },
 };
+
+// The mode's name as each language's search titles spell it. A champion, augment
+// or item page is found by "<name> + mode", and the augment pages, the most
+// common search landing, once said only "<name> Augment Guide".
+const MODE_IN_TITLE: Record<string, RegExp> = {
+  en: /ARAM Mayhem/,
+  de: /ARAM: Chaos/,
+  pl: /ARAM: Chaos/,
+  fr: /ARAM : Chaos/,
+  tr: /ARAM: Şamata/,
+  es: /ARAM: Caos/,
+  "pt-BR": /ARAM: Desordem/,
+  ru: /ARAM: Хаос/,
+  vi: /ARAM Mayhem/,
+  "zh-TW": /大混戰/,
+  "zh-CN": /海克斯大乱斗/,
+  ja: /メイヘム/,
+  ko: /아수라장/,
+};
+const ENTITY_TITLE_KEYS = ["champion.metaDetailTitle", "augments.metaDetailTitle", "items.metaDetailTitle"];
 
 function strings(value: unknown, prefix = ""): [string, string][] {
   if (typeof value === "string") return [[prefix, value]];
@@ -98,6 +120,20 @@ describe("Riot's mode and augment words", () => {
       const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"));
       const byKey = new Map(strings(messages));
       const missing = keys.filter((key) => !new RegExp(form.source).test(byKey.get(key) ?? ""));
+      expect(missing).toEqual([]);
+    });
+  }
+
+  test("every locale is covered", () => {
+    const locales = readdirSync(path.join(process.cwd(), "messages")).map((file) => file.replace(/\.json$/, ""));
+    expect(Object.keys(MODE_IN_TITLE).sort()).toEqual(locales.sort());
+  });
+
+  for (const [locale, mode] of Object.entries(MODE_IN_TITLE)) {
+    test(`${locale} entity page titles name the mode`, () => {
+      const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"));
+      const byKey = new Map(strings(messages));
+      const missing = ENTITY_TITLE_KEYS.filter((key) => !mode.test(byKey.get(key) ?? ""));
       expect(missing).toEqual([]);
     });
   }
