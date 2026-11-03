@@ -12,9 +12,10 @@ import type { Guide } from "@/lib/guides/catalog";
  * spell data (ratios, ranges, "stops at the first hit"); the hive's numbers
  * are its wiki text. Heat numbers are the wiki's Junkyard Titan text and
  * CommunityDragon's rumble.bin (owner 2026-11-04: state them, no Practice Tool
- * homework). CommunityDragon lists 20 heat for the first harpoon and leaves
- * the follow-up blank, so the text counts only the first. Whether a hive thrown
- * before Overheat gains its damage is unsettled, so the text makes no claim.
+ * homework). A harpoon's 20 is the wiki's number and the one Riot's tooltip
+ * shows; rumble.bin also has a blank SecondCastHeatCost that no text explains.
+ * Whether a hive thrown before Overheat gains its damage is unsettled, so the
+ * text makes no claim.
  */
 export const rumbleBeesCombo: Guide = {
   slug: "rumble-bees-combo",
@@ -39,7 +40,7 @@ export const rumbleBeesCombo: Guide = {
 
 ## The loop: heat, hive, Overheat
 
-Two rules from Riot's text make the loop possible. Flamespitter, Scrap Shield and the first harpoon each add 20 heat, whatever they hit. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
+Two rules from Riot's text make the loop possible. Flamespitter, Scrap Shield and Electro Harpoon each add 20 heat, whatever they hit. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
 
 1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Stop at 140 heat, seven casts in, so the next cast Overheats you.
 2. **Fill the bar on a champion.** A harpoon from 850 units, or Flamespitter when you are already close. That cast Overheats you, and its hit throws the hive. The harpoon stops at the first unit it touches, so throw it past the minions, not through them.
@@ -50,8 +51,8 @@ The harpoon is the best cast to Overheat with. It reaches farthest of your basic
 
 ## The heat numbers
 
-- **+20:** each Flamespitter, Scrap Shield or first harpoon. Attacks and The Equalizer add none.
-- **50:** the Danger Zone, three casts in.
+- **+20:** each Flamespitter, Scrap Shield or harpoon. Attacks and The Equalizer add none.
+- **50:** the Danger Zone, on your third cast.
 - **140:** seven casts in. Stop here.
 - **150:** Overheat, on the eighth cast. It lasts 4 seconds while the bar drains to 0.
 
@@ -61,7 +62,7 @@ If the fight is further off, hold at 120. Scrap Shield's cooldown is a flat 6 se
 
 ## The Danger Zone on the way up
 
-At 50 heat, three casts in, Rumble enters the Danger Zone and every basic spell gets stronger. Building heat early is not only for Overheat: it means the opening harpoon and Flamespitter land already empowered.
+At 50 heat, on your third cast, Rumble enters the Danger Zone and every basic spell gets stronger. Building heat early is not only for Overheat: it means the opening harpoon and Flamespitter land already empowered.
 
 - **Flamespitter (Q)** burns for 3 seconds for flat damage plus a share of the target's maximum health, reduced against minions. In the Danger Zone both parts increase. The max-health part is why Rumble keeps up against tanks.
 - **Electro Harpoon (E)** slows and lowers magic resistance. A second harpoon on a target already slowed by the first raises both the slow and the magic resistance cut. In the Danger Zone, the slow and the cut are 50% stronger again, and the bees then sting a target with less magic resistance.
@@ -127,7 +128,7 @@ For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any oth
 
 ## 循環：熱能、蜂巢、過熱
 
-Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、鐵屑電磁盾和第一根魚叉各加 20 熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
+Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、鐵屑電磁盾和高壓電魚叉各加 20 熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
 
 1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。停在 140 熱能，也就是放完七招，下一招就會過熱。
 2. **在英雄身上把熱能灌滿。** 850 距離的魚叉，或已經貼近時的火焰噴射器。這一招讓你過熱，它的命中丟出蜂巢。魚叉碰到第一個單位就停，所以要從小兵旁邊丟，不要穿過小兵。
@@ -138,8 +139,8 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、
 
 ## 熱能數字
 
-- **+20：** 每次火焰噴射器、鐵屑電磁盾或第一根魚叉。普攻和等離子飛彈不加。
-- **50：** 危險禁區，放完三招。
+- **+20：** 每次火焰噴射器、鐵屑電磁盾或魚叉。普攻和等離子飛彈不加。
+- **50：** 危險禁區，第三招就到。
 - **140：** 放完七招，停在這裡。
 - **150：** 第八招觸發系統過熱，持續 4 秒，期間熱能條降到 0。
 
@@ -149,7 +150,7 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、
 
 ## 加熱途中的危險禁區
 
-熱能到 50（放完三招）進入危險禁區，所有基本技能都會變強。提早加熱不只是為了過熱，也讓開場的魚叉和火焰噴射器打出去時已經是強化版。
+熱能到 50（第三招）進入危險禁區，所有基本技能都會變強。提早加熱不只是為了過熱，也讓開場的魚叉和火焰噴射器打出去時已經是強化版。
 
 - **火焰噴射器（Q）** 燒 3 秒，傷害是固定值加目標最大生命的一定比例，對小兵打折。危險禁區時兩部分都提高。最大生命傷害就是藍寶打坦克不吃虧的原因。
 - **高壓電魚叉（E）** 緩速並降低魔防。第二根魚叉打中已被第一根緩速的目標，緩速和降魔防都會加大；危險禁區時緩速和降魔防再強 50%，蜜蜂叮的就是魔防更低的目標。
