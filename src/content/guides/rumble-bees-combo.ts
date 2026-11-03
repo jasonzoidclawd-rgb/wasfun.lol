@@ -10,9 +10,9 @@ import type { Guide } from "@/lib/guides/catalog";
  * an augment's win rate. Item gaps in the prose are dated to 26.21. Spell
  * mechanics are Riot's tooltip text for 16.21 (= 26.21) plus CommunityDragon
  * spell data (ratios, ranges, "stops at the first hit"); the hive's numbers
- * are its wiki text. Heat costs, heat decay and whether the bees read
- * Overheat when thrown or per sting are not in that text, so the guide sends
- * the player to Practice Tool for them.
+ * are its wiki text. Every statement in the text is either from those sources
+ * or confirmed in play by the owner; a number we do not have is left out, never
+ * handed to the reader as homework (see GUIDE_RULES in catalog.ts).
  */
 export const rumbleBeesCombo: Guide = {
   slug: "rumble-bees-combo",
@@ -38,7 +38,7 @@ export const rumbleBeesCombo: Guide = {
 
 Two rules from Riot's text make the loop possible. Every spell Rumble casts adds heat, whatever it hits. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
 
-1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Stop one cast short of a full bar; the first Practice Tool test below tells you where that is.
+1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Do not fill the bar on these: the cast that fills it is the one that throws the hive.
 2. **Fill the bar on a champion.** A harpoon from 850 units, or Flamespitter when you are already close. That cast Overheats you, and its hit throws the hive. The harpoon stops at the first unit it touches, so throw it past the minions, not through them.
 3. **Fight inside the swarm.** For 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is applied on hit, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
 4. **Reset.** When Overheat ends, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
@@ -72,14 +72,6 @@ The table answers the real question at the offer screen: not "is this card good"
 - **At picks 3 and 4, it is near the top.** By then the early-only cards are gone, and {{augment:bees}} ranks among Rumble's best few. If you skipped it early and see it late, take it.
 
 Among the augment pairs Rumble's data lists, the ones with {{augment:bees}} pair it with {{augment:from-beginning-to-end}} or {{augment:weapon-of-destiny}}: the plan above played out, early-only card first, bees after.
-
-## Three things to test in Practice Tool
-
-Riot's text does not give these numbers. Test them on a target dummy before ranked play.
-
-1. **Heat per spell.** From an empty bar, cast each spell once and read the bar. That tells you which casts leave you one short of Overheat: your pre-fight heat.
-2. **How early the hive can go.** Every sting of a hive thrown with the Overheating cast carries Overheat's damage; that much is settled in play. Throw one hive with the cast before Overheat and compare the bee damage numbers. If the stings still carry it once you Overheat, you get a little more room in the timing.
-3. **How fast heat drops.** Stop casting at a known heat and time how long the bar takes to start falling. That is how long you can hold a pre-heated bar while waiting for the fight.
 
 ## Build
 
@@ -119,7 +111,7 @@ For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any oth
 
 Riot 的技能說明裡有兩條規則讓這個循環成立。藍寶每放一個技能都加熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
 
-1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。停在差一招就滿的位置；下面練習模式的第一個測試會告訴你那是哪裡。
+1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。這幾下不要把熱能灌滿：灌滿熱能的那一招，要留給丟蜂巢。
 2. **在英雄身上把熱能灌滿。** 850 距離的魚叉，或已經貼近時的火焰噴射器。這一招讓你過熱，它的命中丟出蜂巢。魚叉碰到第一個單位就停，所以要從小兵旁邊丟，不要穿過小兵。
 3. **在蜂群裡打。** 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中時觸發，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
 4. **重來。** 過熱結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
@@ -153,14 +145,6 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。藍寶每放一個
 - **第 3、4 輪它排在最前面幾名。** 那時只在前期出現的卡已經沒了，{{augment:bees}} 是藍寶最好的幾張之一。前面跳過、後面看到就拿。
 
 藍寶數據列出的增幅裝置組合裡，有 {{augment:bees}} 的都是搭 {{augment:from-beginning-to-end}} 或 {{augment:weapon-of-destiny}}，正好是上面的打法：先拿前期限定卡，後面補蜜蜂。
-
-## 練習模式要測的三件事
-
-Riot 的說明沒有這些數字。上排位前先在木樁上測。
-
-1. **每個技能加多少熱能。** 從空條開始，每個技能各放一次看條。就知道哪幾招會停在差一招過熱的位置，也就是你開打前要加到的熱能。
-2. **蜂巢最早可以多早丟。** 用讓你過熱的那一招丟出的蜂巢，每叮一下都會帶過熱傷害，這點實戰已經確認。再用過熱前一招丟一個，比較蜜蜂的傷害數字。如果你過熱之後那些蜜蜂也開始帶過熱傷害，時機就多一點容錯。
-3. **熱能多快開始掉。** 在已知熱能停手，計時看條多久開始下降。這決定你能把預熱好的熱能撐多久等開團。
 
 ## 出裝
 

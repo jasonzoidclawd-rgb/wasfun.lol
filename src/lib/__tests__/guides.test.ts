@@ -238,6 +238,17 @@ describe("published guides", () => {
       }
     });
 
+    test(`${guide.slug}: no homework for the reader and no behind-the-scenes talk`, () => {
+      // GUIDE_RULES in catalog.ts: say what we know; do not hand unverified
+      // numbers to the reader as tests, or talk about how the text was made.
+      const BANNED =
+        /practice tool|practice mode|test dummy|target dummy|not in riot|riot'?s text does not|unverified|we could not verify|owner|confirmed in play|練習模式|练习模式|練習工具|木樁|木桩|實戰已確認|实战已确认|Riot 的說明|Riot 的说明|連習|연습 모드|練習ツール|トレーニングモード|훈련 도구/i;
+      for (const [locale, translation] of Object.entries(guide.translations)) {
+        const text = `${translation!.title}\n${translation!.description}\n${translation!.body}`;
+        expect(text, `${locale}`).not.toMatch(BANNED);
+      }
+    });
+
     test(`${guide.slug}: every language has the same live tables and entities`, () => {
       const shape = (locale: string) => {
         const blocks = parseGuideBody(guide.translations[locale as keyof typeof guide.translations]!.body);
