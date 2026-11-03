@@ -60,7 +60,11 @@ function isSameOriginPath(href: string): string | null {
   }
 }
 
-export function AnalyticsRuntime() {
+/**
+ * vercelInsights: Speed Insights posts to /_vercel/speed-insights, which only
+ * a Vercel deployment serves; the layout passes false on a self-hosted server.
+ */
+export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: boolean }) {
   const consent = useAdConsent();
   const locale = useLocale();
   const pathname = usePathname();
@@ -164,5 +168,5 @@ export function AnalyticsRuntime() {
 
   // Real-user Core Web Vitals (Vercel Speed Insights) still wait for a stored
   // "granted" choice, which nothing on the site records yet.
-  return consent === "granted" ? <SpeedInsights /> : null;
+  return vercelInsights && consent === "granted" ? <SpeedInsights /> : null;
 }
