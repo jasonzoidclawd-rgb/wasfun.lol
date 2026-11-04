@@ -60,7 +60,7 @@ export function createInviteDeps(): InviteApiDeps {
  * Each release of the app carries these version-free files (release-overlay.yml),
  * so the latest release is the download unless an env var pins another file.
  */
-const LATEST_RELEASE = "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download";
+export const LATEST_RELEASE = "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download";
 const LATEST_ARTIFACT: Record<OverlayPlatform, string> = {
   windows: `${LATEST_RELEASE}/wasfun.lol_x64-setup.exe`,
   mac: `${LATEST_RELEASE}/wasfun.lol_aarch64.zip`,

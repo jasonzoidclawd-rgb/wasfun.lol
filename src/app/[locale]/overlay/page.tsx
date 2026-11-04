@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { LinkDeviceForm } from "@/components/membership/AccountClient";
 import { OverlayDownloadButtons, visitorPlatform } from "@/components/overlay/OverlayDownloadButtons";
 import { Link } from "@/i18n/navigation";
-import { createOverlayDownloadDeps } from "@/lib/api/deps";
+import { LATEST_RELEASE, createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
+import { fetchLatestOverlayRelease } from "@/lib/overlay/latest-release";
 import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -71,6 +72,8 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const open = overlayDownloadEnabled();
   const signedIn = open ? await readSignedIn() : false;
   const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
+  const release = open && platforms.length > 0 ? await fetchLatestOverlayRelease(`${LATEST_RELEASE}/latest.json`) : null;
+  const format = await getFormatter();
 
   return (
     <div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
@@ -158,6 +161,14 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                 )}
                 {platforms.includes("mac") && (
                   <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">{t("downloadMacGatekeeper")}</p>
+                )}
+                {release && (
+                  <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">
+                    {t("currentVersion", {
+                      version: release.version,
+                      date: format.dateTime(new Date(release.publishedAt), { dateStyle: "medium", timeZone: "UTC" }),
+                    })}
+                  </p>
                 )}
               </div>
 
