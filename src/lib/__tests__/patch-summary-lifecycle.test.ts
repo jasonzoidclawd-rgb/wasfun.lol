@@ -170,11 +170,18 @@ describe("published lifecycle dates are event-derived", () => {
       data.augments.some((a) => "lifecycle_observed_patch" in (a.flags ?? {})),
     ).toBe(false);
 
-    // Every dated event we can currently produce is snapshot-derived, so none
-    // may carry causal provenance.
+    // A date travels with where it came from: a CDragon snapshot diff (first
+    // observed), Riot's own patch-notes list, or the owner's reviewed
+    // playable-patch file (scripts/export_public_catalog.py). Nothing else
+    // may date an augment, and the two causal sources only ever date an
+    // addition.
+    const provenances = new Set(["snapshot_diff", "riot_patch_notes", "owner_review"]);
     for (const augment of data.augments) {
-      if (augment.flags?.lifecycle_patch) {
-        expect(augment.flags.lifecycle_provenance, augment.slug).toBe("snapshot_diff");
+      if (!augment.flags?.lifecycle_patch) continue;
+      const provenance = String(augment.flags.lifecycle_provenance);
+      expect(provenances.has(provenance), `${augment.slug}: ${provenance}`).toBe(true);
+      if (provenance !== "snapshot_diff") {
+        expect(augment.flags.lifecycle_event, augment.slug).toBe("added");
       }
     }
   });

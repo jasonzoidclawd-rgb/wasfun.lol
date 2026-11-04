@@ -206,18 +206,25 @@ describe("pool orchestrator — 26.12 availability wiring", () => {
     // it to `confirmed_live`; a hardcoded map would have asserted a fact about
     // the game that stopped being true, which is the same second-authority
     // problem that let `pool-rules.disabled` drift.
-    const sampleSlugs = ["slow-and-steady", "clown-college", "adamant", "warlock-juicebox"];
-    const nonOfferable = augmentsData.augments.filter(
-      (augment) =>
-        sampleSlugs.includes(augment.slug) &&
-        augment.availability?.status !== undefined &&
-        augment.availability.status !== "confirmed_live",
-    );
+    // The sample too is drawn from the data: up to two augments of every
+    // non-live status the catalog carries today. A fixed slug list asserted
+    // which augments are removed or disabled, a fact about the game that
+    // 26.22 changed, and blocked the data refresh.
+    const perStatus = new Map<string, string[]>();
+    for (const augment of augmentsData.augments) {
+      const status = augment.availability?.status;
+      if (status === undefined || status === "confirmed_live") continue;
+      const bucket = perStatus.get(status) ?? [];
+      if (bucket.length < 2) bucket.push(augment.slug);
+      perStatus.set(status, bucket);
+    }
+    const sampleSlugs = new Set([...perStatus.values()].flat());
+    const nonOfferable = augmentsData.augments.filter((augment) => sampleSlugs.has(augment.slug));
     const expectedReasons = new Map(
       nonOfferable.map((augment) => [augment.slug, augment.availability!.status as string]),
     );
-    // The sample must still exercise more than one non-offerable reason.
-    expect(new Set(expectedReasons.values()).size).toBeGreaterThan(1);
+    // Every non-live status the catalog carries is exercised.
+    expect(new Set(expectedReasons.values())).toEqual(new Set(perStatus.keys()));
     expect(nonOfferable.length).toBeGreaterThan(0);
 
     const result = getChampionAugmentPool({
