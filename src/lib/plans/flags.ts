@@ -24,3 +24,11 @@ export const memberExtrasEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WAS
  * form would ask for a code no app ever displays.
  */
 export const deviceLinkEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_DEVICE_LINK);
+
+/**
+ * The Donate button (header on every page, plus a footer line). Off until the
+ * owner sets this to "on" AND NEXT_PUBLIC_DONATE_URL holds an allowed tip-jar
+ * link (src/lib/donate/config.ts). Kept off while the site is on Vercel Hobby
+ * (non-commercial only) and before Riot has approved the product.
+ */
+export const donateEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_DONATE);

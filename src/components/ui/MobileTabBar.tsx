@@ -6,6 +6,7 @@ import { usePathname, Link } from "@/i18n/navigation";
 import { PLAN_TAB, isNavActive } from "@/components/ui/nav-config";
 import { useSignedIn } from "@/lib/plans/usePlan";
 import { useSessionHint } from "@/lib/auth/useSessionHint";
+import { DonateFloat } from "@/components/ui/DonateButton";
 
 const TABS = [
   { href: "/", key: "home", match: [] as string[] },
@@ -48,6 +49,7 @@ export function MobileTabBar() {
 
   return (
     <>
+      <DonateFloat />
       {moreOpen && (
         <>
           <button

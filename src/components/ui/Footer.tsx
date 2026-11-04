@@ -4,6 +4,7 @@ import { providerMessageKey } from "@/lib/data/stats-provider-shared";
 import { Link } from "@/i18n/navigation";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { Logo, NAV_ITEMS } from "@/components/ui/nav-config";
+import { donateHref } from "@/lib/donate/config";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -15,6 +16,7 @@ export async function Footer() {
   const { structuralPatch: patch } = await readPatchClocks();
   const provider = getCatalogStatsProvider();
   const year = new Date().getFullYear();
+  const donate = donateHref();
 
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
     {
@@ -54,6 +56,14 @@ export async function Footer() {
             </a>
             {patch && <> · {tc("patchLabel", { patch })}</>}
           </p>
+          {donate && (
+            <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
+              {t("donateFree")}{" "}
+              <a href={donate} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-rarity-gold)] hover:text-[var(--color-text-primary)]">
+                {tn("donateHint")} →
+              </a>
+            </p>
+          )}
           <p className="mt-2.5 text-[13px] text-[var(--color-text-muted)]">{t("copyright", { year })}</p>
         </div>
 
