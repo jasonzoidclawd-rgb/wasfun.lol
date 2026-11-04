@@ -24,6 +24,7 @@ mod sanitize;
 mod screen_recording;
 pub mod settings;
 mod setup_window;
+mod share_card;
 mod tray;
 mod upload_queue;
 
@@ -707,6 +708,9 @@ pub fn run() {
             setup_window::close_sharing,
             setup_window::open_language_settings,
             collector::get_collector_status,
+            collector::get_last_game,
+            share_card::open_share_card,
+            share_card::save_share_card,
             collector::set_collector_consent,
             collector::set_collector_catalog,
             collector::record_offer_screen,
