@@ -77,7 +77,9 @@ Rough math for a level 13 Rumble with 200 ability power, assuming the level scal
 
 The loop adds Overheat on top. Its 4 seconds outlast the swarm's 2, so all four stings of a hive thrown with the Overheating cast land inside it. Four stings at 40% are 1.6 Overheated attacks' worth of bonus damage on every champion in the swarm, plus your own Overheated attacks on the target. For that same Rumble against 3,000 maximum health, one Overheated attack's bonus is about 200: about 30 flat, 50 from ability power and 120 from maximum health. So the stings add about 320 per champion on top of the hive's 300. A hive thrown at low heat carries none of it. That is the whole difference between playing the pair and owning it.
 
-{{video:3v7mq5UpWX0:128:157}}
+{{video:rumble-bees-tw}}
+
+{{video:rumble-bees-cn}}
 
 > Rumble's segment of [防御塔质检员's roundup of champions for this augment](https://www.youtube.com/watch?v=3v7mq5UpWX0&t=128s), narrated in Chinese. Overheat's tooltip appears at about 2:12. The captions say the bees deal four hits of percent damage, and only during Overheat; that is the creator's claim.
 
@@ -165,7 +167,9 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、
 
 循環再把過熱疊上去。過熱的 4 秒比蜂群的 2 秒長，所以用讓你過熱的那一招丟出的蜂巢，四次叮咬都在過熱期間。四次 40% 等於 1.6 下過熱普攻的額外傷害，打在蜂群裡每個英雄身上，再加上你自己對目標的過熱普攻。同樣這個藍寶打 3,000 最大生命的目標，一下過熱普攻的額外傷害約 200：固定值約 30、魔攻 50、最大生命 120。所以叮咬在蜂巢本身的 300 之外，每個英雄再多吃約 320。低熱能時丟的蜂巢一點都沒有。會玩和玩懂的差別就在這裡。
 
-{{video:3v7mq5UpWX0:128:157}}
+{{video:rumble-bees-tw}}
+
+{{video:rumble-bees-cn}}
 
 > 這段是[防御塔质检员的小蜜蜂英雄盤點](https://www.youtube.com/watch?v=3v7mq5UpWX0&t=128s)裡的藍寶片段，簡體中文旁白。約 2:12 會出現過熱的技能說明。字幕說蜜蜂會打出四下百分比傷害，而且只有過熱時才有，這是創作者的說法。
 

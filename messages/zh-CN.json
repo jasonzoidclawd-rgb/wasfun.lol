@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "海克斯大乱斗（海斗）强化符文强度榜与出装",
+    "title": "海克斯大乱斗（海斗）强度榜：强化符文推荐与英雄出装",
     "description": "英雄联盟海克斯大乱斗（海斗、ARAM Mayhem）的强化符文强度榜、每位英雄各轮选择的强化符文胜率、出装与版本更新。"
   },
   "nav": {
@@ -191,11 +191,11 @@
   "champion": {
     "indexTitle": "英雄",
     "indexSubtitle": "{count} 名英雄 — 点击查看为该英雄排序的强化符文",
-    "metaTitle": "海克斯大乱斗（海斗）英雄",
+    "metaTitle": "海克斯大乱斗（海斗）英雄强度榜",
     "metaDescription": "浏览所有海克斯大乱斗英雄的实时阶级、胜率、选取率与本地化英雄数据。",
     "metaDescriptionNoPickRate": "浏览所有海克斯大乱斗英雄的实时阶级、胜率与本地化英雄数据。",
     "metaDescriptionPartialPickRate": "浏览所有海克斯大乱斗英雄的实时阶级、胜率、可获取的选取率与本地化英雄数据。",
-    "metaDetailTitle": "{name} 海克斯大乱斗（海斗）攻略：强化符文、鞋子与出装",
+    "metaDetailTitle": "{name} 海克斯大乱斗（海斗）出装与强化符文推荐",
     "metaDetailDescription": "{name} 在海克斯大乱斗（海斗）{patch} 版本：强化符文评级、鞋子与出装顺序，以及对局用的选择界面。",
     "metaLiveStats": "{name} 在海克斯大乱斗（海斗）{patch} 版本：{tier} 级，胜率 {wr}，选用率 {pr}。",
     "metaLiveAugments": "最佳强化符文：{augments}。",
@@ -365,9 +365,9 @@
   "augments": {
     "title": "强化符文",
     "subtitle": "{count} 个可用强化符文 · 版本 {patch}",
-    "metaTitle": "海克斯大乱斗（海斗）强化符文",
+    "metaTitle": "海克斯大乱斗（海斗）强化符文大全：效果与强度",
     "metaDescription": "海克斯大乱斗所有强化符文的全英雄胜率与选取率、稀有度、版本改动与已移除的强化符文。",
-    "metaDetailTitle": "{name} 海克斯大乱斗（海斗）强化符文攻略",
+    "metaDetailTitle": "{name} 海克斯大乱斗（海斗）强化符文：效果与强度",
     "metaDetailDescription": "{name} 是海克斯大乱斗（海斗）的{rarity}强化符文。查看效果脉络、版本状态与公开英雄强力组合。",
     "metaLiveStats": "{name}（{rarity}）在海克斯大乱斗（海斗）{patch} 版本：胜率 {wr}，选用率 {pr}。",
     "metaLiveTail": "查看效果、适合的英雄与第几轮拿最好。",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "按上一轮的稀有度，下一轮各稀有度的概率。",
     "oddsStep": "第 {from} 轮 → 第 {to} 轮",
     "oddsAfter": "上一轮{rarity}",
-    "oddsNote": "数据来自 ARAMKit 本版本的对局。轮次按实际选取强化符文的顺序计算。"
+    "oddsNote": "数据来自 ARAMKit 本版本的对局。轮次按实际选取强化符文的顺序计算。",
+    "metaIndexTitle": "海克斯大乱斗（海斗）强化符文强度榜：最强符文排名",
+    "metaTitle": "海克斯大乱斗（海斗）{rarity}强化符文强度榜"
   },
   "method": {
     "title": "我们如何评级",
@@ -1973,14 +1975,16 @@
     "comboWinRate": "拿它的胜率",
     "comboVsChampion": "比英雄平均",
     "comboRank": "在该英雄强化符文中排名",
-    "videoTitle": "视频片段",
     "comboRankValue": "第 {rank} 名（共 {count} 个）",
     "comboCaption": "{champion}平均胜率：{wr}%。数字随每次数据更新。",
     "comboRoundsPick": "轮次",
     "comboRoundsRank": "该轮排名",
     "comboRoundsBest": "该轮最佳",
     "comboRoundsIsBest": "就是它",
-    "comboRoundsCaption": "只在同一轮里比较，不要跨轮比：越后面的轮次只算撑到那一轮的对局。"
+    "comboRoundsCaption": "只在同一轮里比较，不要跨轮比：越后面的轮次只算撑到那一轮的对局。",
+    "videoPlay": "播放",
+    "videoBy": "视频：{creator}（YouTube）。非 wasfun.lol 制作。",
+    "videoOpen": "在 YouTube 打开"
   },
   "faq": {
     "title": "常见问题",

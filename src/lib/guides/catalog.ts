@@ -10,9 +10,12 @@ import { mentionedEntities, parseGuideBody, type Block } from "@/lib/guides/mark
  * the languages it was written in: no machine fallback, no English on a
  * Korean URL.
  *
- * Never assign the reader homework (owner, 2026-11-04). Look the number up in
- * the wiki, CommunityDragon or our data and state it; if it can't be found,
- * leave the claim out and say so to the owner. guides.test.ts bans the phrasing.
+ * GUIDE_RULES (owner correction 2026-11-03, enforced by guides.test.ts): a guide
+ * states what we know and stops. It never lists what we could not verify,
+ * never sends the reader to Practice Tool or any test to find a number for
+ * us, and never mentions the owner, our data pipeline or how the text was
+ * checked. A number or mechanic we cannot source from Riot's text, the data
+ * feeds or a clip we watched is left out, not hedged.
  */
 
 export type GuideTranslation = { title: string; description: string; body: string };

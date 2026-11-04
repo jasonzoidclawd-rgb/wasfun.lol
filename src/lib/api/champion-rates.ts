@@ -377,7 +377,13 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
       const riot = parseOrNull<{ manifests?: Manifest[] }>(() =>
         readFileSync(path.join(process.cwd(), "data", "internal", "augment-riot-releases.json"), "utf-8"),
       );
-      const manifests = [...(reviewed ? [reviewed] : []), ...(riot?.manifests ?? [])].filter((manifest): manifest is Manifest & { patch: string } => typeof manifest?.patch === "string");
+      // The owner-reviewed playable-patch overrides (augment-playable-patch.json)
+      // count as additions of the patch they were really playable from.
+      const playable = parseOrNull<{ rows?: { augmentId?: unknown; patch?: unknown }[] }>(() =>
+        readFileSync(path.join(process.cwd(), "data", "internal", "augment-playable-patch.json"), "utf-8"),
+      );
+      const overrides: Manifest[] = (playable?.rows ?? []).map((row) => ({ patch: row.patch, additions: { rows: [{ augmentId: row.augmentId }] } }));
+      const manifests = [...(reviewed ? [reviewed] : []), ...(riot?.manifests ?? []), ...overrides].filter((manifest): manifest is Manifest & { patch: string } => typeof manifest?.patch === "string");
       if (!manifests.length) return null;
       const patchKey = (patch: string) => patch.split(".").map((part) => Number(part) || 0);
       const newer = (a: string, b: string) => {

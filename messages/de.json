@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM: Chaos – Tier-Liste der Augmentierungen und Builds",
+    "title": "ARAM: Chaos (ARAM Mayhem) Tierliste – beste Augmentierungen & Builds",
     "description": "Tier-Listen der Augmentierungen in ARAM: Chaos (ARAM Mayhem), die Siegesraten der Augmentierungen jedes Champions je Wahl, Builds und Patchnotes für League of Legends."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Champions",
     "indexSubtitle": "{count} Champions – klicke auf einen, um seine Augmentierungen für ihn gerankt zu sehen",
-    "metaTitle": "Champions in ARAM: Chaos",
+    "metaTitle": "Beste Champions in ARAM: Chaos (ARAM Mayhem) – Tierliste",
     "metaDescription": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten, Pickraten und lokalisierten Champion-Werten.",
     "metaDescriptionNoPickRate": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten und lokalisierten Champion-Werten.",
     "metaDescriptionPartialPickRate": "Alle Champions in ARAM: Chaos mit aktuellen Tiers, Siegesraten, Pickraten (wo verfügbar) und lokalisierten Champion-Werten.",
-    "metaDetailTitle": "{name}-Guide für ARAM: Chaos – Augmentierungen, Stiefel und Builds",
+    "metaDetailTitle": "{name} ARAM: Chaos (ARAM Mayhem) Build – Augmentierungen & Items",
     "metaDetailDescription": "{name} in ARAM: Chaos, Patch {patch}: bewertete Augmentierungen, Stiefel und Kaufreihenfolgen sowie der Wahl-Bildschirm für dein Spiel.",
     "metaLiveStats": "{name} in ARAM: Chaos, Patch {patch}: {tier}-Tier, {wr} Siegesrate, {pr} Pickrate.",
     "metaLiveAugments": "Beste Augmentierungen: {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Augmentierungen",
     "subtitle": "{count} aktive Augmentierungen · Patch {patch}",
-    "metaTitle": "Augmentierungen in ARAM: Chaos",
+    "metaTitle": "Alle Augmentierungen in ARAM: Chaos (ARAM Mayhem)",
     "metaDescription": "Alle Augmentierungen in ARAM: Chaos mit Sieges- und Pickraten über alle Champions, Seltenheit, Patchänderungen und entfernten Augmentierungen.",
-    "metaDetailTitle": "Guide zur Augmentierung {name} in ARAM: Chaos",
+    "metaDetailTitle": "{name} – Augmentierung in ARAM: Chaos (ARAM Mayhem)",
     "metaDetailDescription": "{name} ist eine Augmentierung der Seltenheit {rarity} in ARAM: Chaos. Sieh Effektkontext, Patchstatus und die stärksten öffentlichen Champion-Kombos.",
     "metaLiveStats": "{name} ({rarity}) in ARAM: Chaos, Patch {patch}: {wr} Siegesrate, {pr} Pickrate.",
     "metaLiveTail": "Sieh den Effekt, wer sie nehmen sollte und bei welcher Wahl.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "Die Chancen der nächsten Runde, aufgeteilt nach der Seltenheit der vorherigen Runde.",
     "oddsStep": "Runde {from} → Runde {to}",
     "oddsAfter": "Nach {rarity}",
-    "oddsNote": "Aus den Spielen dieses Patches bei ARAMKit. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach."
+    "oddsNote": "Aus den Spielen dieses Patches bei ARAMKit. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach.",
+    "metaIndexTitle": "ARAM: Chaos (ARAM Mayhem) Tierliste – beste Augmentierungen",
+    "metaTitle": "{rarity}-Augmentierungen Tierliste – ARAM: Chaos (ARAM Mayhem)"
   },
   "method": {
     "title": "So ranken wir",
@@ -1973,14 +1975,16 @@
     "comboWinRate": "Siegesrate damit",
     "comboVsChampion": "vs. Championschnitt",
     "comboRank": "Rang unter seinen Augmentierungen",
-    "videoTitle": "Videoclip",
     "comboRankValue": "{rank} von {count}",
     "comboCaption": "Schnitt von {champion}: {wr} %. Die Werte aktualisieren sich mit jeder Datenaktualisierung.",
     "comboRoundsPick": "Wahl",
     "comboRoundsRank": "Rang bei dieser Wahl",
     "comboRoundsBest": "Beste bei dieser Wahl",
     "comboRoundsIsBest": "Das ist die beste",
-    "comboRoundsCaption": "Nur innerhalb einer Wahl vergleichen, nicht zwischen Wahlen: Spätere Wahlen zählen nur Partien, die lange genug dauerten."
+    "comboRoundsCaption": "Nur innerhalb einer Wahl vergleichen, nicht zwischen Wahlen: Spätere Wahlen zählen nur Partien, die lange genug dauerten.",
+    "videoPlay": "Abspielen",
+    "videoBy": "Video von {creator} auf YouTube. Nicht von wasfun.lol erstellt.",
+    "videoOpen": "Auf YouTube öffnen"
   },
   "faq": {
     "title": "Häufige Fragen",

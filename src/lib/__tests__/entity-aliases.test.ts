@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { aliasMatches, searchKey, searchMatches, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
+import { aliasMatches, augmentTitleAlias, searchKey, searchMatches, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
 import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import { routing } from "@/i18n/routing";
 
@@ -24,6 +24,15 @@ describe("entity alias display rules", () => {
   test("a title carries at most one alias, never an English or epithet stand-in", () => {
     expect(titleAlias(list)).toBe("亞索");
     expect(titleAlias([row("Yasuo", "english"), row("疾風劍豪", "cross-region")])).toBeUndefined();
+  });
+
+  test("an augment title carries the English name, or on Chinese pages the other region's name", () => {
+    const augment = [row("Danza de la muerte", "cross-region"), row("Totentanz", "english")];
+    expect(augmentTitleAlias(augment, "es")).toBe("Totentanz");
+    expect(augmentTitleAlias(augment, "zh-TW")).toBe("Danza de la muerte");
+    expect(augmentTitleAlias([row("Totentanz", "english", false)], "ko")).toBeUndefined();
+    expect(augmentTitleAlias(undefined, "de")).toBeUndefined();
+    expect(aliasesForPage("augments", "jeweled-bracelet", "ko").title).toBe("Jeweled Bracelet");
   });
 
   test("search ignores case, width, spacing and name punctuation", () => {

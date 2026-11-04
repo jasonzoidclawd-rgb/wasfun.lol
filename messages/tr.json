@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM: Şamata eklenti kademe listesi ve dizilimler",
+    "title": "ARAM: Şamata (ARAM Mayhem) eklenti kademe listesi ve buildler",
     "description": "League of Legends ARAM: Şamata (ARAM Mayhem) için eklenti kademe listeleri, her şampiyonun seçim sırasına göre eklenti kazanma oranları, dizilimler ve yama notları."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Şampiyonlar",
     "indexSubtitle": "{count} şampiyon; o şampiyona göre sıralanmış eklentileri görmek için birine tıkla",
-    "metaTitle": "ARAM: Şamata Şampiyonları",
+    "metaTitle": "En iyi ARAM: Şamata (ARAM Mayhem) şampiyonları – kademe listesi",
     "metaDescription": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları, seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
     "metaDescriptionNoPickRate": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
     "metaDescriptionPartialPickRate": "Tüm ARAM: Şamata şampiyonlarına canlı kademeler, kazanma oranları, mevcut olduğunda seçilme oranları ve yerelleştirilmiş şampiyon istatistikleriyle göz at.",
-    "metaDetailTitle": "{name} ARAM: Şamata Rehberi – eklentiler, botlar ve dizilimler",
+    "metaDetailTitle": "{name} ARAM: Şamata (ARAM Mayhem) build – en iyi eklentiler ve eşyalar",
     "metaDetailDescription": "ARAM: Şamata {patch} yamasında {name}: notlanmış eklentiler, botlar ve eşya sıraları, ayrıca oyunun için Seçim ekranı.",
     "metaLiveStats": "ARAM: Şamata {patch} yamasında {name}: {tier} kademe, {wr} kazanma oranı, {pr} seçilme oranı.",
     "metaLiveAugments": "En iyi eklentiler: {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Eklentiler",
     "subtitle": "{count} canlı eklenti · Yama {patch}",
-    "metaTitle": "ARAM: Şamata Eklentileri",
+    "metaTitle": "Tüm ARAM: Şamata (ARAM Mayhem) eklentileri",
     "metaDescription": "Tüm ARAM: Şamata eklentileri: tüm şampiyonlardaki kazanma ve seçilme oranları, nadirlik, yama değişiklikleri ve kaldırılan eklentiler.",
-    "metaDetailTitle": "{name} ARAM: Şamata Eklenti Rehberi",
+    "metaDetailTitle": "{name} – ARAM: Şamata (ARAM Mayhem) eklentisi",
     "metaDetailDescription": "{name}, {rarity} nadirlikte bir ARAM: Şamata eklentisidir. Etki bağlamını, yama durumunu ve herkese açık en güçlü şampiyon kombolarını gör.",
     "metaLiveStats": "ARAM: Şamata {patch} yamasında {name} ({rarity}): {wr} kazanma oranı, {pr} seçilme oranı.",
     "metaLiveTail": "Etkisini, kimin alması gerektiğini ve hangi seçimde alınacağını gör.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "Sonraki turun olasılıkları, önceki turun nadirliğine göre.",
     "oddsStep": "{from}. tur → {to}. tur",
     "oddsAfter": "{rarity} sonrası",
-    "oddsNote": "ARAMKit'teki bu yamanın maçlarından. Turlar, gerçekten seçilen eklentilere göre sırayla sayılır."
+    "oddsNote": "ARAMKit'teki bu yamanın maçlarından. Turlar, gerçekten seçilen eklentilere göre sırayla sayılır.",
+    "metaIndexTitle": "ARAM: Şamata (ARAM Mayhem) eklenti kademe listesi",
+    "metaTitle": "{rarity} eklenti kademe listesi – ARAM: Şamata (ARAM Mayhem)"
   },
   "method": {
     "title": "Nasıl sıralıyoruz",
@@ -1973,14 +1975,16 @@
     "comboWinRate": "Bununla kazanma oranı",
     "comboVsChampion": "şampiyon ortalamasına göre",
     "comboRank": "Eklentileri arasındaki sırası",
-    "videoTitle": "Video klip",
     "comboRankValue": "{count} içinde {rank}.",
     "comboCaption": "{champion} ortalaması: %{wr}. Sayılar her veri güncellemesinde yenilenir.",
     "comboRoundsPick": "Seçim",
     "comboRoundsRank": "Bu seçimdeki sırası",
     "comboRoundsBest": "Bu seçimin en iyisi",
     "comboRoundsIsBest": "En iyisi bu",
-    "comboRoundsCaption": "Yalnızca aynı seçim içinde karşılaştırın: sonraki seçimler yalnızca oraya kadar süren maçları sayar."
+    "comboRoundsCaption": "Yalnızca aynı seçim içinde karşılaştırın: sonraki seçimler yalnızca oraya kadar süren maçları sayar.",
+    "videoPlay": "Oynat",
+    "videoBy": "Video: {creator}, YouTube. wasfun.lol yapımı değildir.",
+    "videoOpen": "YouTube'da aç"
   },
   "faq": {
     "title": "Sıkça sorulan sorular",

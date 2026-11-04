@@ -152,10 +152,11 @@ export async function generateMetadata({
   }[augment.rarity];
   const route = `/augments/${augment.slug}`;
   const tc = await getTranslations({ locale, namespace: "common" });
-  const title = t("metaDetailTitle", { name, rarity });
+  const aliases = aliasesForPage("augments", augment.slug, locale);
+  const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
   const description = withAliases(
     (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
-    aliasesForPage("augments", augment.slug, locale).description,
+    aliases.description,
     tc,
   );
   return pageMetadata({ locale, path: route, title, description });
@@ -282,9 +283,10 @@ export default async function AugmentDetailPage({
           ? t(AVAILABILITY_SUMMARY_KEYS[status], { name: augmentName })
           : undefined,
       // A snapshot diff dates our OBSERVATION. Causal wording is reserved for
-      // an authoritative Riot record, which no current source produces.
+      // an authoritative record: Riot's patch notes, or the owner's review of
+      // the evidence (augment-playable-patch.json).
       dated: ({ patch, event, provenance }) => {
-        const causal = provenance === "riot_patch_notes";
+        const causal = provenance === "riot_patch_notes" || provenance === "owner_review";
         if (event === "added") {
           return causal
             ? t("patchSummaryAddedIn", { name: augmentName, patch })

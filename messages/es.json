@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM: Caos – tier list de aumentos y builds",
+    "title": "ARAM: Caos (ARAM Mayhem) – tier list de aumentos y builds",
     "description": "Tier lists de aumentos de ARAM: Caos (ARAM Mayhem), la tasa de victorias de los aumentos de cada campeón por elección, builds y notas del parche de League of Legends."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Campeones",
     "indexSubtitle": "{count} campeones: haz clic en cualquiera para ver sus aumentos clasificados para ese campeón",
-    "metaTitle": "Campeones de ARAM: Caos",
+    "metaTitle": "Mejores campeones de ARAM: Caos (ARAM Mayhem) – tier list",
     "metaDescription": "Explora todos los campeones de ARAM: Caos con tiers en vivo, tasas de victorias, tasas de selección y estadísticas de campeones localizadas.",
     "metaDescriptionNoPickRate": "Explora todos los campeones de ARAM: Caos con tiers en vivo, tasas de victorias y estadísticas de campeones localizadas.",
     "metaDescriptionPartialPickRate": "Explora todos los campeones de ARAM: Caos con tiers en vivo, tasas de victorias, tasas de selección cuando estén disponibles y estadísticas de campeones localizadas.",
-    "metaDetailTitle": "Guía de {name} en ARAM: Caos – aumentos, botas y builds",
+    "metaDetailTitle": "{name} en ARAM: Caos (ARAM Mayhem): mejores aumentos y build",
     "metaDetailDescription": "{name} en el parche {patch} de ARAM: Caos: aumentos calificados, botas y órdenes de build, además de la pantalla de elección para tu partida.",
     "metaLiveStats": "{name} en el parche {patch} de ARAM: Caos: tier {tier}, {wr} de victorias, {pr} de selección.",
     "metaLiveAugments": "Mejores aumentos: {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Aumentos",
     "subtitle": "{count} aumentos activos · Parche {patch}",
-    "metaTitle": "Aumentos de ARAM: Caos",
+    "metaTitle": "Todos los aumentos de ARAM: Caos (ARAM Mayhem)",
     "metaDescription": "Todos los aumentos de ARAM: Caos con sus tasas de victorias y de selección entre todos los campeones, rareza, cambios de parche y aumentos retirados.",
-    "metaDetailTitle": "Guía del aumento {name} en ARAM: Caos",
+    "metaDetailTitle": "{name}: aumento de ARAM: Caos (ARAM Mayhem)",
     "metaDetailDescription": "{name} es un aumento de {rarity} de ARAM: Caos. Consulta el contexto de su efecto, su estado en el parche y los mejores combos públicos con campeones.",
     "metaLiveStats": "{name} ({rarity}) en el parche {patch} de ARAM: Caos: {wr} de victorias, {pr} de selección.",
     "metaLiveTail": "Consulta su efecto, quién debería elegirlo y en qué elección.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "La probabilidad de la siguiente ronda, según la rareza de la ronda anterior.",
     "oddsStep": "Ronda {from} → ronda {to}",
     "oddsAfter": "Tras {rarity}",
-    "oddsNote": "Partidas de este parche en ARAMKit. Las rondas cuentan los aumentos elegidos de verdad, en orden."
+    "oddsNote": "Partidas de este parche en ARAMKit. Las rondas cuentan los aumentos elegidos de verdad, en orden.",
+    "metaIndexTitle": "Tier list de aumentos de ARAM: Caos (ARAM Mayhem)",
+    "metaTitle": "Aumentos de {rarity}: tier list de ARAM: Caos (ARAM Mayhem)"
   },
   "method": {
     "title": "Cómo clasificamos",
@@ -1973,14 +1975,16 @@
     "comboWinRate": "Tasa de victorias con él",
     "comboVsChampion": "vs. media del campeón",
     "comboRank": "Puesto entre sus aumentos",
-    "videoTitle": "Videoclip",
     "comboRankValue": "{rank} de {count}",
     "comboCaption": "Media de {champion}: {wr} %. Las cifras se actualizan con cada actualización de datos.",
     "comboRoundsPick": "Elección",
     "comboRoundsRank": "Puesto en esta elección",
     "comboRoundsBest": "Mejor en esta elección",
     "comboRoundsIsBest": "Es la mejor",
-    "comboRoundsCaption": "Compara dentro de una misma elección, no entre elecciones: las posteriores solo cuentan partidas que duraron lo suficiente."
+    "comboRoundsCaption": "Compara dentro de una misma elección, no entre elecciones: las posteriores solo cuentan partidas que duraron lo suficiente.",
+    "videoPlay": "Reproducir",
+    "videoBy": "Vídeo de {creator} en YouTube. No lo ha hecho wasfun.lol.",
+    "videoOpen": "Abrir en YouTube"
   },
   "faq": {
     "title": "Preguntas frecuentes",

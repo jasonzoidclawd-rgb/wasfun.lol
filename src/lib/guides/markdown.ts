@@ -84,7 +84,7 @@ export function parseGuideBody(source: string): Block[] {
     const heading = /^(#{2,3})\s+(.+)$/.exec(first);
     if (heading && lines.length === 1) {
       blocks.push({ kind: "heading", level: heading[1].length as 2 | 3, content: parseInline(heading[2]), id: headingId(heading[2]) });
-    } else if (/^\{\{[a-z-]+(:[A-Za-z0-9_-]+)*\}\}$/.test(first) && lines.length === 1 && !/^\{\{(augment|champion):/.test(first)) {
+    } else if (/^\{\{[a-z-]+(:[a-z0-9-]+)*\}\}$/.test(first) && lines.length === 1 && !/^\{\{(augment|champion):/.test(first)) {
       // an entity shortcode alone on a line is still text, not a live block
       const [name, ...args] = first.slice(2, -2).split(":");
       blocks.push({ kind: "embed", name, args });

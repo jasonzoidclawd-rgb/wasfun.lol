@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM : Chaos – tier list des augments et builds",
+    "title": "ARAM : Chaos (ARAM Mayhem) – tier list des augments et builds",
     "description": "Tier lists des augments d'ARAM : Chaos (ARAM Mayhem), le taux de victoire des augments de chaque champion à chaque choix, builds et notes de patch de League of Legends."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Champions",
     "indexSubtitle": "{count} champions — cliquez sur l'un d'eux pour voir ses augments classés pour ce champion",
-    "metaTitle": "Champions ARAM : Chaos",
+    "metaTitle": "Meilleurs champions ARAM : Chaos (ARAM Mayhem) – tier list",
     "metaDescription": "Parcourez tous les champions d'ARAM : Chaos avec paliers, taux de victoire et de sélection en direct, et stats des champions localisées.",
     "metaDescriptionNoPickRate": "Parcourez tous les champions d'ARAM : Chaos avec paliers et taux de victoire en direct, et stats des champions localisées.",
     "metaDescriptionPartialPickRate": "Parcourez tous les champions d'ARAM : Chaos avec paliers et taux de victoire en direct, taux de sélection lorsqu'ils sont disponibles, et stats des champions localisées.",
-    "metaDetailTitle": "Guide {name} ARAM : Chaos – augments, bottes et builds",
+    "metaDetailTitle": "{name} ARAM : Chaos (ARAM Mayhem) – build, augments et objets",
     "metaDetailDescription": "{name} en ARAM : Chaos, patch {patch} : augments notés, bottes et ordres de build, plus l'écran de choix pour votre partie.",
     "metaLiveStats": "{name} en ARAM : Chaos, patch {patch} : tier {tier}, {wr} de victoires, {pr} de sélection.",
     "metaLiveAugments": "Meilleurs augments : {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Augments",
     "subtitle": "{count} augments en jeu · Patch {patch}",
-    "metaTitle": "Augments ARAM : Chaos",
+    "metaTitle": "Tous les augments ARAM : Chaos (ARAM Mayhem)",
     "metaDescription": "Tous les augments d'ARAM : Chaos avec taux de victoire et de sélection tous champions confondus, rareté, modifications de patch et augments retirés.",
-    "metaDetailTitle": "Guide de l'augment {name} – ARAM : Chaos",
+    "metaDetailTitle": "{name} – augment ARAM : Chaos (ARAM Mayhem)",
     "metaDetailDescription": "{name} est un augment {rarity} d'ARAM : Chaos. Consultez le contexte de son effet, son statut dans le patch et ses meilleurs combos publics avec des champions.",
     "metaLiveStats": "{name} ({rarity}) en ARAM : Chaos, patch {patch} : {wr} de victoires, {pr} de sélection.",
     "metaLiveTail": "Consultez son effet, qui devrait le prendre et à quel choix.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "Les chances du tour suivant, selon la rareté du tour précédent.",
     "oddsStep": "Tour {from} → tour {to}",
     "oddsAfter": "Après {rarity}",
-    "oddsNote": "Parties de ce patch chez ARAMKit. Les tours comptent les augments réellement choisis, dans l'ordre."
+    "oddsNote": "Parties de ce patch chez ARAMKit. Les tours comptent les augments réellement choisis, dans l'ordre.",
+    "metaIndexTitle": "Tier list des augments ARAM : Chaos (ARAM Mayhem)",
+    "metaTitle": "Augments {rarity} – tier list ARAM : Chaos (ARAM Mayhem)"
   },
   "method": {
     "title": "Notre méthode de classement",
@@ -1973,14 +1975,16 @@
     "comboWinRate": "Taux de victoire avec",
     "comboVsChampion": "vs. moyenne du champion",
     "comboRank": "Rang parmi ses augments",
-    "videoTitle": "Extrait vidéo",
     "comboRankValue": "{rank} sur {count}",
     "comboCaption": "Moyenne de {champion} : {wr} %. Les chiffres suivent chaque mise à jour des données.",
     "comboRoundsPick": "Choix",
     "comboRoundsRank": "Rang à ce choix",
     "comboRoundsBest": "Meilleur à ce choix",
     "comboRoundsIsBest": "C'est le meilleur",
-    "comboRoundsCaption": "Comparez au sein d'un même choix, pas entre choix : les choix tardifs ne comptent que les parties assez longues pour les atteindre."
+    "comboRoundsCaption": "Comparez au sein d'un même choix, pas entre choix : les choix tardifs ne comptent que les parties assez longues pour les atteindre.",
+    "videoPlay": "Lire",
+    "videoBy": "Vidéo de {creator} sur YouTube. Non réalisée par wasfun.lol.",
+    "videoOpen": "Ouvrir sur YouTube"
   },
   "faq": {
     "title": "Questions fréquentes",

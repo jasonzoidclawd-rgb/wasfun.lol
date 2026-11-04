@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "ARAM: Desordem – tier list de Aprimoramentos e builds",
+    "title": "ARAM: Desordem (ARAM Mayhem) – tier list de Aprimoramentos e builds",
     "description": "Tier lists de Aprimoramentos do ARAM: Desordem (ARAM Mayhem), a taxa de vitória dos Aprimoramentos de cada campeão por escolha, builds e notas de atualização de League of Legends."
   },
   "nav": {
@@ -253,11 +253,11 @@
   "champion": {
     "indexTitle": "Campeões",
     "indexSubtitle": "{count} campeões — clique em qualquer um para ver os Aprimoramentos classificados para ele",
-    "metaTitle": "Campeões do ARAM: Desordem",
+    "metaTitle": "Melhores campeões do ARAM: Desordem (ARAM Mayhem) – tier list",
     "metaDescription": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória, taxas de escolha e atributos de campeão traduzidos.",
     "metaDescriptionNoPickRate": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória e atributos de campeão traduzidos.",
     "metaDescriptionPartialPickRate": "Veja todos os campeões do ARAM: Desordem com tiers ao vivo, taxas de vitória, taxas de escolha quando disponíveis e atributos de campeão traduzidos.",
-    "metaDetailTitle": "Guia de {name} no ARAM: Desordem – Aprimoramentos, botas e builds",
+    "metaDetailTitle": "{name} no ARAM: Desordem (ARAM Mayhem): melhores Aprimoramentos e build",
     "metaDetailDescription": "{name} na atualização {patch} do ARAM: Desordem: Aprimoramentos com nota, botas e ordem de build, além da tela de Escolha para a sua partida.",
     "metaLiveStats": "{name} na atualização {patch} do ARAM: Desordem: tier {tier}, {wr} de vitórias, {pr} de escolha.",
     "metaLiveAugments": "Melhores Aprimoramentos: {augments}.",
@@ -446,9 +446,9 @@
   "augments": {
     "title": "Aprimoramentos",
     "subtitle": "{count} Aprimoramentos ativos · Atualização {patch}",
-    "metaTitle": "Aprimoramentos do ARAM: Desordem",
+    "metaTitle": "Todos os Aprimoramentos do ARAM: Desordem (ARAM Mayhem)",
     "metaDescription": "Todos os Aprimoramentos do ARAM: Desordem com taxas de vitória e de escolha em todos os campeões, raridade, mudanças por atualização e Aprimoramentos aposentados.",
-    "metaDetailTitle": "Guia do Aprimoramento {name} no ARAM: Desordem",
+    "metaDetailTitle": "{name}: Aprimoramento do ARAM: Desordem (ARAM Mayhem)",
     "metaDetailDescription": "{name} é um Aprimoramento de raridade {rarity} do ARAM: Desordem. Veja o contexto do efeito, o status na atualização e os combos públicos mais fortes com campeões.",
     "metaLiveStats": "{name} ({rarity}) na atualização {patch} do ARAM: Desordem: {wr} de vitórias, {pr} de escolha.",
     "metaLiveTail": "Veja o efeito, quem deve pegá-lo e em qual escolha.",
@@ -1398,7 +1398,9 @@
     "oddsNextLead": "As chances da próxima rodada, separadas pela raridade da rodada anterior.",
     "oddsStep": "Rodada {from} → rodada {to}",
     "oddsAfter": "Após {rarity}",
-    "oddsNote": "Partidas deste patch no ARAMKit. As rodadas contam os Aprimoramentos realmente escolhidos, em ordem."
+    "oddsNote": "Partidas deste patch no ARAMKit. As rodadas contam os Aprimoramentos realmente escolhidos, em ordem.",
+    "metaIndexTitle": "Tier list de Aprimoramentos do ARAM: Desordem (ARAM Mayhem)",
+    "metaTitle": "Tier list de Aprimoramentos: {rarity} – ARAM: Desordem (ARAM Mayhem)"
   },
   "method": {
     "title": "Como classificamos",
@@ -1973,14 +1975,16 @@
     "comboWinRate": "Taxa de vitória com ele",
     "comboVsChampion": "vs. média do campeão",
     "comboRank": "Posição entre seus aprimoramentos",
-    "videoTitle": "Clipe de vídeo",
     "comboRankValue": "{rank} de {count}",
     "comboCaption": "Média de {champion}: {wr}%. Os números acompanham cada atualização dos dados.",
     "comboRoundsPick": "Escolha",
     "comboRoundsRank": "Posição nesta escolha",
     "comboRoundsBest": "Melhor nesta escolha",
     "comboRoundsIsBest": "É o melhor",
-    "comboRoundsCaption": "Compare dentro da mesma escolha, não entre escolhas: as posteriores só contam partidas que duraram até elas."
+    "comboRoundsCaption": "Compare dentro da mesma escolha, não entre escolhas: as posteriores só contam partidas que duraram até elas.",
+    "videoPlay": "Reproduzir",
+    "videoBy": "Vídeo de {creator} no YouTube. Não foi feito pelo wasfun.lol.",
+    "videoOpen": "Abrir no YouTube"
   },
   "faq": {
     "title": "Perguntas frequentes",
