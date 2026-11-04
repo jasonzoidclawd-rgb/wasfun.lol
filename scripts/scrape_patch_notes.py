@@ -304,6 +304,26 @@ def extract_mayhem_lead(html: str) -> str | None:
 
 
 
+def _badge_new_augments(blocks: list[_Node]) -> list[dict[str, object]]:
+    """26.22 layout: `<p><strong>Name</strong></p>` then a list whose first item opens with a NEW badge.
+
+    Riot gives no rarity here. A REMOVED (or any other) badge marks a property, never an augment.
+    """
+    found: list[dict[str, object]] = []
+    name: str | None = None
+    for node in blocks:
+        if node.tag == "p":
+            marks = [strong.text() for strong in node.elements("strong") if strong.text()]
+            name = marks[-1] if marks else None
+        elif node.tag == "ul" and name:
+            items = node.elements("li")
+            first = items[0].elements()[:1] if items else []
+            if first and first[0].tag == "span" and first[0].text().upper() == "NEW":
+                found.append({"name": name, "rarity": None})
+            name = None
+    return found
+
+
 def extract_mayhem_notes(html: str) -> dict[str, object] | None:
     """Names and counts from the ARAM: Mayhem section; None when it lists none of them.
 
@@ -317,8 +337,11 @@ def extract_mayhem_notes(html: str) -> dict[str, object] | None:
     headliners_block = blocks.get("headliners")
     new_block = blocks.get("new augments")
     removed_block = blocks.get("removed augments")
+    badge_new: list[dict[str, object]] = []
     if headliners_block is None and new_block is None and removed_block is None:
-        return None
+        badge_new = _badge_new_augments(blocks.get("augments") or [])
+        if not badge_new:
+            return None
 
     headliners: list[str] = []
     for node in headliners_block or []:
@@ -338,6 +361,8 @@ def extract_mayhem_notes(html: str) -> dict[str, object] | None:
         if len(marks) > 1:
             rarity = _RARITIES.get(marks[0].lower())
         new_augments.append({"name": marks[-1], "rarity": rarity})
+
+    new_augments.extend(badge_new)
 
     removed = [
         item.text()

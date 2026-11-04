@@ -243,7 +243,11 @@ def riot_release_manifests(
         for listed in mayhem.get("newAugments") or []:
             name = listed.get("name") if isinstance(listed, dict) else listed
             rarity = listed.get("rarity") if isinstance(listed, dict) else None
-            candidates = [row for row in by_name.get(_name_key(name), []) if row.get("rarity") == rarity]
+            # No rarity in the notes (26.22): the display name alone must pick exactly one row.
+            candidates = [
+                row for row in by_name.get(_name_key(name), [])
+                if rarity is None or row.get("rarity") == rarity
+            ]
             ids = {str(row["augmentNameId"]) for row in candidates}
             if len(candidates) != 1 or len(ids) != 1:
                 unmatched.append({"kind": "added", "name": name, "rarity": rarity, "registryRows": len(candidates)})
@@ -253,7 +257,7 @@ def riot_release_manifests(
                 "augmentId": str(row["augmentNameId"]),
                 "rosterId": row.get("id"),
                 "name": str(row.get("name") or ""),
-                "rarity": rarity,
+                "rarity": rarity or row.get("rarity"),
                 "listedName": name,
             })
         removals: list[dict] = []
