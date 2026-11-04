@@ -67,7 +67,7 @@ import "./overlay.css";
  * in the tray.
  */
 export default function Overlay() {
-  const { data, loaded, error: dataError } = useOverlayData();
+  const { data, loaded, updateWaiting, error: dataError } = useOverlayData();
   const detection = useTauriEvent<GameDetection>(GAME_DETECTION_EVENT, "get_game_detection");
   // Windows and macOS push this from the window-following loop; elsewhere it stays null.
   const windowState = useTauriEvent<GameWindowState>(GAME_WINDOW_EVENT, "get_game_window_state");
@@ -194,6 +194,7 @@ export default function Overlay() {
     ocrReady,
     cardReading,
     dataError,
+    updateWaiting,
     dataVersion: loaded ? { version: loaded.version, source: loaded.source } : null,
     update,
     itemSets,

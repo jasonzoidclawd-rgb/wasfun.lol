@@ -120,8 +120,10 @@ describe("refreshOverlayData (the download)", () => {
     const current = await loadOverlayData(d);
     const fresh = update("26.22", "2026-11-04T10:00:00Z", "fresh-card");
     const next = await refreshOverlayData(current, { ...d, fetchFresh: async () => fresh });
-    expect(next?.source).toBe("fresh");
-    expect(next?.data.augments[0].slug).toBe("fresh-card");
+    expect(next.status).toBe("updated");
+    if (next.status !== "updated") throw new Error("Expected update");
+    expect(next.loaded.source).toBe("fresh");
+    expect(next.loaded.data.augments[0].slug).toBe("fresh-card");
     expect(d.written).toEqual([fresh]);
   });
 
@@ -129,21 +131,21 @@ describe("refreshOverlayData (the download)", () => {
     const d = deps({ readCache: async () => update("26.22", "2026-11-04T10:00:00Z", "cached-card") });
     const current = await loadOverlayData(d);
     const next = await refreshOverlayData(current, { ...d, fetchFresh: async () => update("26.21", "2026-11-03T10:00:00Z") });
-    expect(next).toBeNull();
+    expect(next).toEqual({ status: "unchanged" });
     expect(d.written).toEqual([]);
   });
 
   it("a malformed download changes nothing", async () => {
     const d = deps();
     const current = await loadOverlayData(d);
-    expect(await refreshOverlayData(current, { ...d, fetchFresh: async () => ({ version: { patch: "26.30" }, augments: [] }) })).toBeNull();
+    expect(await refreshOverlayData(current, { ...d, fetchFresh: async () => ({ version: { patch: "26.30" }, augments: [] }) })).toEqual({ status: "failed" });
     expect(d.written).toEqual([]);
   });
 
   it("offline: the download fails and the app keeps what it has", async () => {
     const d = deps({ readCache: async () => update("26.22", "2026-11-04T10:00:00Z", "cached-card") });
     const current = await loadOverlayData(d);
-    expect(await refreshOverlayData(current, d)).toBeNull();
+    expect(await refreshOverlayData(current, d)).toEqual({ status: "failed" });
     expect(current.data.augments[0].slug).toBe("cached-card");
   });
 
@@ -157,6 +159,8 @@ describe("refreshOverlayData (the download)", () => {
         throw new Error("disk full");
       },
     });
-    expect(next?.source).toBe("fresh");
+    expect(next.status).toBe("updated");
+    if (next.status !== "updated") throw new Error("Expected update");
+    expect(next.loaded.source).toBe("fresh");
   });
 });
