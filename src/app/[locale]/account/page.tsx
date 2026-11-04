@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { ManageBillingButton, MembershipPricing, type ViewerState } from "@/components/membership/MembershipPricing";
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
@@ -184,7 +185,7 @@ export default async function AccountPage({
   ];
 
   return (
-    <div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
+    <ClientMessages><div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
       {returned === "success" && signedIn && (
         <div role="status" className="mb-8 border border-[oklch(0.74_0.19_295_/_0.55)] bg-[var(--color-bg-card)] px-6 py-5">
           <div className="bc-kicker">
@@ -333,6 +334,6 @@ export default async function AccountPage({
           </details>
         ))}
       </div>
-    </div>
+    </div></ClientMessages>
   );
 }

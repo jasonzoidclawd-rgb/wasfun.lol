@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FeedbackForm } from "@/components/feedback/FeedbackForm";
@@ -23,7 +24,7 @@ export default async function FeedbackPage({ params }: { params: Promise<{ local
   const t = await getTranslations("feedback");
   const tn = await getTranslations("nav");
   return (
-    <section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
+    <ClientMessages><section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
       <div className="bc-kicker">{tn("tools")}</div>
       <h1 className="mt-2.5 font-display text-[clamp(40px,7vw,84px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">
         {t("title")}
@@ -39,6 +40,6 @@ export default async function FeedbackPage({ params }: { params: Promise<{ local
           </a>
         </p>
       )}
-    </section>
+    </section></ClientMessages>
   );
 }

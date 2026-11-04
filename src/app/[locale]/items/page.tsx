@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { readFile } from "fs/promises";
@@ -43,10 +44,10 @@ export default async function ItemsPage({
   const data = await loadItemsData();
   if (!data) {
     return (
-      <div className="py-20 text-center text-[var(--color-text-muted)]">
+      <ClientMessages><div className="py-20 text-center text-[var(--color-text-muted)]">
         <p className="mb-2 text-lg">Items data not yet generated.</p>
         <p className="text-sm">Run <code className="rounded bg-[var(--color-bg-card)] px-1.5 py-0.5 text-xs">npm run update-data</code> to generate it.</p>
-      </div>
+      </div></ClientMessages>
     );
   }
 
@@ -70,7 +71,7 @@ export default async function ItemsPage({
   });
 
   return (
-    <ItemsClient
+    <ClientMessages><ItemsClient
       rows={rows}
       header={
         <>
@@ -80,6 +81,6 @@ export default async function ItemsPage({
           <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("buildRateNote")}</p>
         </>
       }
-    />
+    /></ClientMessages>
   );
 }

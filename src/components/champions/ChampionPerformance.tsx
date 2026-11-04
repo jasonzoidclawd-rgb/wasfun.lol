@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { PerformanceTicks } from "@/components/champions/PerformanceTicks";
 import { TierMini } from "@/components/ui/broadcast";
 import type { ChampionPerformance as Performance, ProfileStat } from "@/lib/champions/champion-stats-detail";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
@@ -106,11 +107,7 @@ export async function ChampionPerformance({
                 <div className="col-span-2 md:col-span-1">
                   <div className="relative h-7" aria-hidden="true">
                     <span className="absolute inset-x-0 top-1/2 h-px bg-[var(--color-border-hover)]" />
-                    <svg className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 28">
-                      {stat.values.map((v, i) => (
-                        <line key={i} x1={pos(v)} x2={pos(v)} y1={9} y2={19} stroke="#5d566b" strokeOpacity={0.55} strokeWidth={0.35} vectorEffect="non-scaling-stroke" />
-                      ))}
-                    </svg>
+                    <PerformanceTicks positions={stat.values.map(pos)} />
                     <span
                       className="absolute top-1/2 h-[22px] w-[3px] -translate-x-1/2 -translate-y-1/2 bg-[var(--color-neon-primary)] shadow-[0_0_10px_var(--color-neon-primary)]"
                       style={{ left: `${pos(stat.value)}%` }}

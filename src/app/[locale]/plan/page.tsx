@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PlanPicker } from "@/components/champion-plans/PlanPicker";
@@ -17,6 +18,6 @@ export default async function PlanPickerPage({ params }: { params: Promise<{ loc
   setRequestLocale(locale);
   const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
   return (
-    <PlanPicker champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), en: c.name, icon: c.icon, tier: c.tier ?? null }))} />
+    <ClientMessages><PlanPicker champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), en: c.name, icon: c.icon, tier: c.tier ?? null }))} /></ClientMessages>
   );
 }
