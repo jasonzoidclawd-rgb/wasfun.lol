@@ -3,76 +3,9 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
-  "observed_at": "2026-11-03T17:40:19.898916Z",
+  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
+  "observed_at": "2026-11-04T13:35:56.371135Z",
   "events": [
-    {
-      "entity_type": "augment",
-      "canonical_id": "OneHitWonder",
-      "slug": "one-hit-wonder",
-      "names": {
-        "en": "One Hit Wonder",
-        "zh-TW": "一片歌手",
-        "zh-CN": "单曲红人",
-        "ja": "一発屋",
-        "ko": "원 히트 원더",
-        "es": "Artista de un solo éxito",
-        "pt-BR": "Estrela de Um Sucesso Só",
-        "de": "One-Hit-Wonder",
-        "fr": "Tube unique",
-        "ru": "Группа одного хита",
-        "vi": "Một Bài Nổi Luôn",
-        "tr": "Tek Kişilik Dev Kadro",
-        "pl": "Artysta Jednego Hitu"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "One Hit Wonder",
-        "rarity": "gold",
-        "tooltip": ""
-      },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
-    {
-      "entity_type": "augment",
-      "canonical_id": "RISE",
-      "slug": "r-i-s-e",
-      "names": {
-        "en": "RISE",
-        "zh-TW": "崛起",
-        "zh-CN": "登峰造极境",
-        "ja": "昇れ",
-        "es": "ASCIENDE",
-        "pt-BR": "ASCENDA",
-        "fr": "ASCENSION",
-        "ru": "ВОСХОЖДЕНИЕ",
-        "tr": "YÜKSEL",
-        "pl": "POWSTAŃ"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "added",
-      "fields_changed": [],
-      "before": {},
-      "after": {
-        "name": "RISE",
-        "rarity": "prismatic",
-        "tooltip": ""
-      },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
-      "landed": false,
-      "is_hotfix": false,
-      "known": false
-    },
     {
       "entity_type": "champion",
       "canonical_id": "10",
@@ -135,8 +68,8 @@
           80.0
         ]
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -304,8 +237,8 @@
         "base_stats.health": 590.0,
         "base_stats.healthPerLevel": 107.0
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -361,8 +294,8 @@
         ],
         "base_stats.attackDamage": 54.0
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -399,8 +332,8 @@
       "after": {
         "base_stats.healthPerLevel": 105.0
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -451,8 +384,8 @@
           6.0
         ]
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -489,8 +422,8 @@
       "after": {
         "description": "<mainText><stats><attention> 7</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -527,8 +460,8 @@
       "after": {
         "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 10% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
       },
-      "detected_at": "2026-11-03T17:40:19.898916Z",
-      "source_patch_label": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
+      "detected_at": "2026-11-04T13:35:56.371135Z",
+      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
