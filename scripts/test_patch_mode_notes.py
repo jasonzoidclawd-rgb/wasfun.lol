@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import unittest
+from pathlib import Path
 
 import scrape_patch_notes as scraper
 from patch_event_projection import build_patch_notes_projection
@@ -415,6 +416,53 @@ class LocalizedLeadTests(unittest.TestCase):
         _, calls = self.run_build(pages)
 
         self.assertEqual(calls.count(self.PATH), 1)
+
+
+FIXTURE_26_22 = Path(__file__).parent / "fixtures" / "riot_patch_26_22_mayhem.html"
+
+
+class Mayhem2622LayoutTests(unittest.TestCase):
+    """26.22 has no Headliners / New Augments lists: new augments carry a NEW badge under "Augments"."""
+
+    def notes(self, html: str | None = None):
+        return scraper.extract_mayhem_notes(html if html is not None else FIXTURE_26_22.read_text(encoding="utf-8"))
+
+    def test_new_badge_entries_under_augments_are_the_new_augments(self):
+        notes = self.notes()
+
+        self.assertEqual(
+            notes["newAugments"],
+            [{"name": "One Hit Wonder", "rarity": None}, {"name": "RISE!", "rarity": None}],
+        )
+        self.assertEqual(notes["removedAugments"], [])
+        self.assertEqual(notes["headliners"], [])
+
+    def test_removed_property_badge_is_not_a_removed_or_new_augment(self):
+        names = [a["name"] for a in self.notes()["newAugments"]]
+
+        self.assertNotIn("Brass Blast", names)
+        self.assertNotIn("Weapon of Destiny", names)
+        self.assertEqual(self.notes()["removedAugments"], [])
+
+    def test_counts_follow_the_names_and_tolerate_missing_rarity(self):
+        self.assertEqual(
+            self.notes()["counts"],
+            {"headliners": 0, "newAugments": 2, "removedAugments": 0, "newByRarity": {}},
+        )
+
+    def test_lead_is_quoted(self):
+        self.assertTrue(self.notes()["lead"]["en"].startswith("Hello Superstars!"))
+
+    def test_a_section_without_any_new_badge_has_no_notes(self):
+        html = FIXTURE_26_22.read_text(encoding="utf-8").replace("NEW", "BUFF")
+
+        self.assertIsNone(self.notes(html))
+
+    def test_the_26_21_layout_wins_when_it_is_present(self):
+        notes = self.notes(article(mayhem_section()))
+
+        self.assertEqual(len(notes["newAugments"]), 5)
+        self.assertEqual(notes["newAugments"][0], {"name": "Blue Barrier", "rarity": "silver"})
 
 
 if __name__ == "__main__":
