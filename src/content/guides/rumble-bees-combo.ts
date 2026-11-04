@@ -10,13 +10,17 @@ import type { Guide } from "@/lib/guides/catalog";
  * an augment's win rate. Item gaps in the prose are dated to 26.21. Spell
  * mechanics are Riot's tooltip text for 16.21 (= 26.21) plus CommunityDragon
  * spell data (ratios, ranges, "stops at the first hit"); the hive's numbers
- * are its wiki text. Every statement in the text is either from those sources
- * or confirmed in play by the owner; a number we do not have is left out, never
- * handed to the reader as homework (see GUIDE_RULES in catalog.ts).
+ * are its wiki text. Heat numbers are the wiki's Junkyard Titan text and
+ * CommunityDragon's rumble.bin (owner 2026-11-04: state them, no Practice Tool
+ * homework). A harpoon's 20 is the wiki's number and the one Riot's tooltip
+ * shows; rumble.bin also has a blank SecondCastHeatCost that no text explains.
+ * Whether a hive thrown before Overheat gains its damage is unsettled, so the
+ * text makes no claim.
  */
 export const rumbleBeesCombo: Guide = {
   slug: "rumble-bees-combo",
   published: "2026-11-02",
+  updated: "2026-11-04",
   patch: "26.21",
   translations: {
     en: {
@@ -36,29 +40,34 @@ export const rumbleBeesCombo: Guide = {
 
 ## The loop: heat, hive, Overheat
 
-Two rules make the loop possible. Flamespitter, Scrap Shield and the first Electro Harpoon each add 20 heat, whatever they hit. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
+Two rules from Riot's text make the loop possible. Flamespitter, Scrap Shield and Electro Harpoon each add 20 heat, whatever they hit. The hive goes only to the next ability that hits an enemy champion. So a cast into the minion wave, or Scrap Shield, which has no target, builds heat and keeps the hive.
 
-The bar holds 150. Heat starts to fall, 10 a second, once 4 seconds pass without a cast, so the casts have to follow each other: you cannot pre-heat and wait.
-
-1. **Build heat on the way in.** Flamespitter on the wave, Scrap Shield as you walk. Do not fill the bar on these: the cast that fills it is the one that throws the hive.
+1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Stop at 140 heat, seven casts in, so the next cast Overheats you.
 2. **Fill the bar on a champion.** A harpoon from 850 units, or Flamespitter when you are already close. That cast Overheats you, and its hit throws the hive. The harpoon stops at the first unit it touches, so throw it past the minions, not through them.
-3. **Fight inside the swarm.** Overheat locks your spells for 4 seconds. The swarm lasts 2, so all four stings land inside the lock. For those 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is an on-hit effect, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
-4. **Reset.** When the 4 seconds end, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
+3. **Fight inside the swarm.** For 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is applied on hit, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
+4. **Reset.** When Overheat ends, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
 
-The harpoon is the best cast to Overheat with. It reaches farthest of your basic spells, and the hive lands before Rumble's own attacks can, so the Overheat damage starts before you arrive.
+The harpoon is the best cast to Overheat with. It reaches farthest of your basic spells, and the hive lands before Rumble's own attacks can, so the Overheat damage starts before you arrive. If it was the first of two harpoons, you can still fire the second within 3 seconds, even with your other spells locked, and it stacks the slow and the magic resistance cut.
 
-{{video:rumble-bees-tw}}
+## The heat numbers
 
-{{video:rumble-bees-cn}}
+- **+20:** each Flamespitter, Scrap Shield or harpoon. Attacks and The Equalizer add none.
+- **50:** the Danger Zone, on your third cast.
+- **140:** seven casts in. Stop here.
+- **150:** Overheat, on the eighth cast. It lasts 4 seconds while the bar drains to 0.
+
+Heat holds for 4 seconds after your last basic spell, or 2 seconds after The Equalizer, then falls 10 per second. Any reading of 130 or more is one cast from Overheat, so after reaching 140 you have about 5 seconds to start the fight.
+
+If the fight is further off, hold at 120. Scrap Shield's cooldown is a flat 6 seconds, and decay takes back exactly its 20 heat in that time, so casting it whenever it is ready keeps the bar level before ability haste. From 120 you are two casts from Overheat.
 
 ## The Danger Zone on the way up
 
-From 50 heat Rumble is in the Danger Zone and every basic spell gets stronger. Building heat is not only for Overheat: from the third cast on, the harpoon and Flamespitter land already empowered.
+At 50 heat, on your third cast, Rumble enters the Danger Zone and every basic spell gets stronger. Building heat early is not only for Overheat: it means the opening harpoon and Flamespitter land already empowered.
 
 - **Flamespitter (Q)** burns for 3 seconds for flat damage plus a share of the target's maximum health, reduced against minions. In the Danger Zone both parts increase. The max-health part is why Rumble keeps up against tanks.
 - **Electro Harpoon (E)** slows and lowers magic resistance. A second harpoon on a target already slowed by the first raises both the slow and the magic resistance cut. In the Danger Zone, the slow and the cut are 50% stronger again, and the bees then sting a target with less magic resistance.
 - **Scrap Shield (W)** shields and speeds you up, both larger in the Danger Zone. It needs no target and has a 6-second cooldown, so it adds heat without spending the hive: it is your heat button.
-- **Overheat** gives 30% attack speed at level 1, rising to 100% at level 18, and your attacks deal bonus magic damage: 5 to 40 by level, plus 25% of your ability power and 4% of the target's maximum health. It is an on-hit effect and does nothing against structures. Spells are locked for 4 seconds.
+- **Overheat** lasts 4 seconds. Attack speed rises by 30% at level 1 up to 100% at level 18, and attacks deal 5 to 40 bonus magic damage by level, plus 25% of ability power and 4% of the target's maximum health, except against structures. Spells are locked, apart from that follow-up harpoon.
 
 ## What one hive is worth
 
@@ -66,7 +75,13 @@ From 50 heat Rumble is in the Danger Zone and every basic spell gets stronger. B
 
 Rough math for a level 13 Rumble with 200 ability power, assuming the level scaling is linear: the hive's own damage is about 300 to each champion it reaches, about every 11.5 seconds. Flamespitter at rank 5 deals 150 plus 105% ability power, about 360, every 6 seconds. So the hive alone adds roughly 40% to Flamespitter, to every champion nearby instead of only those in the cone.
 
-The loop adds Overheat on top. Four stings at 40% are 1.6 Overheated attacks' worth of bonus damage on every champion in the swarm, plus your own Overheated attacks on the target. A hive thrown at low heat carries none of it. That is the whole difference between playing the pair and owning it.
+The loop adds Overheat on top. Its 4 seconds outlast the swarm's 2, so all four stings of a hive thrown with the Overheating cast land inside it. Four stings at 40% are 1.6 Overheated attacks' worth of bonus damage on every champion in the swarm, plus your own Overheated attacks on the target. For that same Rumble against 3,000 maximum health, one Overheated attack's bonus is about 200: about 30 flat, 50 from ability power and 120 from maximum health. So the stings add about 320 per champion on top of the hive's 300. A hive thrown at low heat carries none of it. That is the whole difference between playing the pair and owning it.
+
+{{video:rumble-bees-tw}}
+
+{{video:rumble-bees-cn}}
+
+> Rumble's segment of [防御塔质检员's roundup of champions for this augment](https://www.youtube.com/watch?v=3v7mq5UpWX0&t=128s), narrated in Chinese. Overheat's tooltip appears at about 2:12. The captions say the bees deal four hits of percent damage, and only during Overheat; that is the creator's claim.
 
 ## When to take it
 
@@ -115,29 +130,34 @@ For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any oth
 
 ## 循環：熱能、蜂巢、過熱
 
-有兩條規則讓這個循環成立。火焰噴射器、鐵屑電磁盾和第一根高壓電魚叉各加 20 熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
+Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、鐵屑電磁盾和高壓電魚叉各加 20 熱能，不管打到什麼。蜂巢只會跟著下一個打中敵方英雄的技能丟出去。所以往兵線放的技能，或是不用目標的鐵屑電磁盾，都能加熱能又留住蜂巢。
 
-熱能條上限 150。停手 4 秒後熱能開始每秒掉 10，所以技能要一個接一個放，沒辦法先加好熱再等。
-
-1. **走進去的路上加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。這幾下不要把熱能灌滿：灌滿熱能的那一招，要留給丟蜂巢。
+1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。停在 140 熱能，也就是放完七招，下一招就會過熱。
 2. **在英雄身上把熱能灌滿。** 850 距離的魚叉，或已經貼近時的火焰噴射器。這一招讓你過熱，它的命中丟出蜂巢。魚叉碰到第一個單位就停，所以要從小兵旁邊丟，不要穿過小兵。
-3. **在蜂群裡打。** 過熱會鎖住你的技能 4 秒，蜂群只持續 2 秒，所以四下叮咬全都落在鎖定期間。這 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中效果，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
-4. **重來。** 4 秒結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
+3. **在蜂群裡打。** 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中時觸發，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
+4. **重來。** 過熱結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
 
-最適合拿來過熱的是魚叉。它是你基本技能裡射最遠的，蜂巢會比藍寶的普攻先到，過熱的傷害在你走到之前就開始了。
+最適合拿來過熱的是魚叉。它是你基本技能裡射最遠的，蜂巢會比藍寶的普攻先到，過熱的傷害在你走到之前就開始了。如果它是兩根魚叉的第一根，第二根在 3 秒內還能放，其他技能都鎖住也一樣，緩速和降魔防會再疊一層。
 
-{{video:rumble-bees-tw}}
+## 熱能數字
 
-{{video:rumble-bees-cn}}
+- **+20：** 每次火焰噴射器、鐵屑電磁盾或魚叉。普攻和等離子飛彈不加。
+- **50：** 危險禁區，第三招就到。
+- **140：** 放完七招，停在這裡。
+- **150：** 第八招觸發系統過熱，持續 4 秒，期間熱能條降到 0。
 
-## 加熱途中的危險禁區（紅溫）
+最後一個基本技能之後，熱能維持 4 秒（等離子飛彈之後是 2 秒），接著每秒掉 10。只要還有 130 以上，再一招就會過熱，所以到 140 之後，你有大約 5 秒可以開打。
 
-熱能到 50 就進入危險禁區，所有基本技能都會變強。加熱不只是為了過熱：從第三次施放開始，魚叉和火焰噴射器打出去就已經是強化版。
+如果離開團還久，就停在 120。鐵屑電磁盾的冷卻固定 6 秒，這段時間熱能剛好掉掉它加的 20，所以一好就按，在沒有技能加速的情況下熱能條會維持不變。從 120 開始，再兩招就會過熱。
+
+## 加熱途中的危險禁區
+
+熱能到 50（第三招）進入危險禁區，所有基本技能都會變強。提早加熱不只是為了過熱，也讓開場的魚叉和火焰噴射器打出去時已經是強化版。
 
 - **火焰噴射器（Q）** 燒 3 秒，傷害是固定值加目標最大生命的一定比例，對小兵打折。危險禁區時兩部分都提高。最大生命傷害就是藍寶打坦克不吃虧的原因。
 - **高壓電魚叉（E）** 緩速並降低魔防。第二根魚叉打中已被第一根緩速的目標，緩速和降魔防都會加大；危險禁區時緩速和降魔防再強 50%，蜜蜂叮的就是魔防更低的目標。
 - **鐵屑電磁盾（W）** 給護盾和加速，危險禁區時都更大。不用目標、冷卻 6 秒，加熱能又不會用掉蜂巢，就是你的「加熱鍵」。
-- **系統過熱** 攻速加成 1 級 30%、18 級 100%，普攻額外造成魔法傷害：隨等級 5 到 40，加 25% 魔攻和目標 4% 最大生命。這是命中效果，對建築物沒有效果。技能鎖定 4 秒。
+- **系統過熱（紅溫）** 持續 4 秒。攻速加成從 1 級 30% 到 18 級 100%，普攻額外造成隨等級 5 到 40 的魔法傷害，加 25% 魔攻和目標 4% 最大生命，但對建築物沒有。除了上面那根魚叉，其他技能都不能放。
 
 ## 一個蜂巢值多少
 
@@ -145,7 +165,13 @@ For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any oth
 
 粗估一個 13 級、200 魔攻的藍寶（假設等級成長是線性的）：蜂巢本身對每個被圍攻的英雄約 300 傷害，大約每 11.5 秒一次。火焰噴射器 5 級是 150 加 105% 魔攻，約 360，每 6 秒一次。光蜂巢本身就讓火焰噴射器的傷害多出約四成，而且打的是附近每個人，不只是扇形裡的人。
 
-循環再把過熱疊上去。四次 40% 等於 1.6 下過熱普攻的額外傷害，打在蜂群裡每個英雄身上，再加上你自己對目標的過熱普攻。低熱能時丟的蜂巢一點都沒有。會玩和玩懂的差別就在這裡。
+循環再把過熱疊上去。過熱的 4 秒比蜂群的 2 秒長，所以用讓你過熱的那一招丟出的蜂巢，四次叮咬都在過熱期間。四次 40% 等於 1.6 下過熱普攻的額外傷害，打在蜂群裡每個英雄身上，再加上你自己對目標的過熱普攻。同樣這個藍寶打 3,000 最大生命的目標，一下過熱普攻的額外傷害約 200：固定值約 30、魔攻 50、最大生命 120。所以叮咬在蜂巢本身的 300 之外，每個英雄再多吃約 320。低熱能時丟的蜂巢一點都沒有。會玩和玩懂的差別就在這裡。
+
+{{video:rumble-bees-tw}}
+
+{{video:rumble-bees-cn}}
+
+> 這段是[防御塔质检员的小蜜蜂英雄盤點](https://www.youtube.com/watch?v=3v7mq5UpWX0&t=128s)裡的藍寶片段，簡體中文旁白。約 2:12 會出現過熱的技能說明。字幕說蜜蜂會打出四下百分比傷害，而且只有過熱時才有，這是創作者的說法。
 
 ## 第幾輪拿
 
