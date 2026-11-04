@@ -25,6 +25,8 @@ or `docs/pipeline` must be added to the table below
 
 | Path | Status | Scope | Notes |
 | --- | --- | --- | --- |
+| `docs/shorts/voice.zh-TW.md` | DRAFT / FUTURE PLAN | zh-TW short-video voice and citation rules | Pending owner adoption. Offline ledger checker reads its banned phrases. |
+| `docs/shorts/skeletons.md` | DRAFT / FUTURE PLAN | Short-video timing and Friday review | Pending owner adoption. Manual CSV exports; no traffic attribution inferred. |
 | `docs/design/2026-09-27-prototype-baseline-red-team.md` | CURRENT STANDING CONTRACT | Canonical website product/UI baseline | Owner-adopted 2026-09-27; production UI is not the spec. |
 | `docs/design/2026-09-27-aramgg-adapter-interface.md` | DRAFT / FUTURE PLAN | Internal ARAMGG adapter seam | Client/lane code now exists (`scripts/aramgg_client.py`) but refuses until a contract is confirmed in code. |
 | `docs/plans/2026-09-27-broadcast-redesign.md` | CURRENT STANDING CONTRACT | Owner product decisions of 2026-09-27 | Includes the decision that augment WR/PR may render on public pages. |
