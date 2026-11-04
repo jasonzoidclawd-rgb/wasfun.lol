@@ -1,8 +1,8 @@
 /**
  * The Donate mascot: an original round, mochi-shaped pixel harp seal pup
- * (cream fur, big shiny eyes, blush, a tail fan) hugging a heart-shaped
- * coffee mug. Plain SVG rects (crisp edges), animated by CSS in globals.css
- * (`.seal-*`): a one-pixel bob, a blink every few seconds and pink sparkles.
+ * (cream fur, big shiny eyes, blush, a tail fan) next to a coffee mug
+ * with a heart on it. Plain SVG rects (crisp edges), animated by CSS in globals.css
+ * (`.seal-*`): a one-pixel bob, a blink every few seconds and rising steam.
  * Motion stops under prefers-reduced-motion. No image request, no script.
  */
 
@@ -15,49 +15,51 @@ const BODY = [
   "........................................",
   "........................................",
   "........................................",
-  "................OOOOOOOOOO..............",
-  ".............OOOWWWWWWWWWWOOO...........",
-  "...........OOWWWWWWWWWWWWWWWWOO.........",
-  ".........OOLLLWWWWWWWWWWWWWWWWWOO..OOO..",
-  "........OWLLLWWWWWWWWWWWWWWWWWWWWO.OSSO.",
-  ".......OWWWWWWWWWWWWWWWWWWWWWWWWWWOSSSO.",
-  ".......OWWWWWWWWWWWWWWWWWWWWWWWWWWSSOO..",
-  "......OWWWWWWWWWWWWWWWWWWWWWWWWWWWSO....",
-  "......OWWWWWWWWWWWWWWWWWWWWWWWWWWWSO.O..",
-  "......OWWWWWWWWWWWWWWWWWWWWWWWWWWWSSOSO.",
-  ".....OWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSSSO.",
-  ".....OWWWWWWWWWKKWWWWWWWWWWWWWWWWWSSOOO.",
-  "......OWWWWWWWWKKWWWWWWWWWWWWWWWWWSO....",
-  "......OPPPWWWWMWWMWWWWWPPPWWWWWWWWSO....",
-  "......OWWWWSWWWMMWWSWWWWWWWWWWWWWWSO....",
-  "..OOO.OOOWWWSWWWWWWWSWWWWWWWWWSSSSO.....",
-  ".OCCCOCCCOWWWWWWWWWWWWWWWWWWWWSSSSO.....",
-  ".ORRRRRRROOOWWWWWWWWWWWWWWWWWWSSSO......",
-  ".ORWWRRROSSSOSSSSSSSSSSSSSSSSSSOO.......",
-  ".ORWRRRROSSOOSSSSSSSSSSSSSSSSOO.........",
-  "..ORRRRROOO..OOOSSSSSSSSSSOOO...........",
-  "...ORRRO........OOOOOOOOOO..............",
-  "....ORO.................................",
-  ".....O..................................",
-  "........................................",
+  ".....................OOO................",
+  ".................OOOOWWWOOOO............",
+  "..............OOOWWWWWWWWWWWOOO.........",
+  ".............OWLLLWWWWWWWWWWWWWO........",
+  "............OWLLLWWWWWWWWWWWWWWWO...OO..",
+  "...........OWWLWWWWWWWWWWWWWWWWWWO..OSO.",
+  "..........OWWWWWWWWWWWWWWWWWWWWWWWOOSSO.",
+  "..........OWWWWWWWWWWWWWWWWWWWWWWWWSSOO.",
+  ".........OWWWWWWWWWWWWWWWWWWWWWWWWWSO...",
+  ".........OWWWWWWWWWWWWWWWWWWWWWWWWWSSO..",
+  ".........OWWWWWWWWWWWWWWWWWWWWWWWWWSSSO.",
+  ".........OWWWWWWWWWWWWWWWWWWWWWWWWWSSSO.",
+  ".........OWWWWWWWWWWWWWWWWWWWWWWWWWSOOO.",
+  ".........OWWWWWWWWWKKWWWWWWWWWWWWWWO....",
+  ".........OPPPWWWWMWWWWMWWWWPPPWWWWWO....",
+  ".........OWPWWWWWWMMMMWWWWWWPWWSSSSO....",
+  "...OOOOOOOOOWWWWWWWWWWWWWWWWWWWSSSO.....",
+  "...OCCCCCCCOWWWWWWWWWWWWWWWWWWWSSSO.....",
+  ".OOOLBBBBBOOOWWWWWWWWWWWWWWWWWWSSO......",
+  ".O.OLRRBRRSSSOSSSSSSSSSSSSSSSSSSO.......",
+  ".O.OLRRRRRSSOOSSSSSSSSSSSSSSSSSO........",
+  ".OOOBBRRRBOO..OOOSSSSSSSSSSSOOO.........",
+  "...OBBBRBBBO.....OOOOSSSOOOO............",
+  "...OBBBBBBBO.........OOO................",
+  "....OOOOOOO.............................",
 ];
 
 // Open eyes (drawn over BODY) and the curved shut eyes shown mid-blink.
 const EYES_OPEN = [
-  [10, 15, "K"], [11, 15, "K"], [9, 16, "K"], [10, 16, "H"],
-  [11, 16, "K"], [12, 16, "K"], [9, 17, "K"], [10, 17, "K"],
-  [11, 17, "K"], [12, 17, "K"], [10, 18, "K"], [11, 18, "K"],
-  [21, 15, "K"], [22, 15, "K"], [20, 16, "K"], [21, 16, "H"],
-  [22, 16, "K"], [23, 16, "K"], [20, 17, "K"], [21, 17, "K"],
-  [22, 17, "K"], [23, 17, "K"], [21, 18, "K"], [22, 18, "K"],
+  [14, 17, "K"], [15, 17, "K"], [13, 18, "K"], [14, 18, "H"],
+  [15, 18, "K"], [16, 18, "K"], [13, 19, "K"], [14, 19, "H"],
+  [15, 19, "K"], [16, 19, "K"], [13, 20, "K"], [14, 20, "K"],
+  [15, 20, "K"], [16, 20, "K"], [14, 21, "K"], [15, 21, "K"],
+  [24, 17, "K"], [25, 17, "K"], [23, 18, "K"], [24, 18, "H"],
+  [25, 18, "K"], [26, 18, "K"], [23, 19, "K"], [24, 19, "H"],
+  [25, 19, "K"], [26, 19, "K"], [23, 20, "K"], [24, 20, "K"],
+  [25, 20, "K"], [26, 20, "K"], [24, 21, "K"], [25, 21, "K"],
 ] as const;
 const EYES_SHUT = [
-  [9, 17, "K"], [10, 18, "K"], [11, 18, "K"], [12, 17, "K"],
-  [20, 17, "K"], [21, 18, "K"], [22, 18, "K"], [23, 17, "K"],
+  [13, 20, "K"], [14, 21, "K"], [15, 21, "K"], [16, 20, "K"],
+  [23, 20, "K"], [24, 21, "K"], [25, 21, "K"], [26, 20, "K"],
 ] as const;
-// Little pink sparkles above the head: two frames that take turns.
-const STEAM_A = [[12, 5], [26, 3], [31, 6]] as const;
-const STEAM_B = [[14, 3], [24, 5], [33, 4]] as const;
+// Steam over the mug: two frames that take turns.
+const STEAM_A = [[5, 21], [6, 19], [5, 17]] as const;
+const STEAM_B = [[6, 20], [5, 18], [6, 16]] as const;
 
 const PALETTE: Record<string, string> = {
   O: "#5a5246", // outline
@@ -68,7 +70,8 @@ const PALETTE: Record<string, string> = {
   H: "#ffffff", // eye shine
   M: "#6e655a", // mouth
   P: "#ffb3c8", // blush
-  R: "#ff5d8f", // heart mug
+  R: "#ff5d8f", // heart on the mug
+  B: "#bfe2ff", // mug
   C: "#7a4a2a", // coffee
 };
 
@@ -119,12 +122,12 @@ export function SealSprite({ width = 30 }: { width?: number }) {
         </g>
         <g className="seal-steam-a">
           {STEAM_A.map(([x, y]) => (
-            <rect key={`a${x}-${y}`} x={x} y={y} width={1} height={1} fill="#ffadc6" />
+            <rect key={`a${x}-${y}`} x={x} y={y} width={1} height={1} fill="#ffffff" />
           ))}
         </g>
         <g className="seal-steam-b">
           {STEAM_B.map(([x, y]) => (
-            <rect key={`b${x}-${y}`} x={x} y={y} width={1} height={1} fill="#ffadc6" />
+            <rect key={`b${x}-${y}`} x={x} y={y} width={1} height={1} fill="#ffffff" />
           ))}
         </g>
       </g>
