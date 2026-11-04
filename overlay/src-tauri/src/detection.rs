@@ -178,6 +178,7 @@ pub fn start_detection_loop(app: AppHandle) {
         loop {
             let next = observe_once().await;
             let payload = next.clone();
+            crate::visibility::sync_shortcut(&app, crate::visibility::key_wanted(&next));
             let events = {
                 let state = app.state::<DetectionState>();
                 apply_observation(&state, next)

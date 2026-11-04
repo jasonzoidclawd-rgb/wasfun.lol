@@ -53,7 +53,7 @@ export interface StatusInput {
 
 /** The champion select panel's window and its last read of the client. */
 export interface PanelState {
-  window: "idle" | "shown" | "clientBehind" | "clientNotFound";
+  window: "idle" | "shown" | "clientBehind" | "clientNotFound" | "hiddenByPlayer";
   view: "notRead" | "read" | "readFailed";
 }
 
@@ -68,6 +68,8 @@ function panelNote(panel: PanelState | null | undefined): string {
       return " · panel hidden: another window is over League";
     case "clientNotFound":
       return " · panel hidden: League's window not found";
+    case "hiddenByPlayer":
+      return " · panel hidden (Home key)";
     default:
       return "";
   }

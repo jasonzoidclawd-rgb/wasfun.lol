@@ -16,6 +16,7 @@ use tauri::{AppHandle, Emitter, Manager, Wry};
 
 pub const TRAY_STATUS: &str = "status";
 pub const TRAY_SETUP: &str = "setup";
+pub const TRAY_VISIBILITY: &str = "visibility";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_SHARING: &str = "sharing";
@@ -63,6 +64,13 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let status = MenuItem::with_id(app, TRAY_STATUS, IDLE_STATUS, false, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
     let setup = MenuItem::with_id(app, TRAY_SETUP, "Setup guide…", true, None::<&str>)?;
+    let visibility = MenuItem::with_id(
+        app,
+        TRAY_VISIBILITY,
+        crate::visibility::menu_label(false),
+        true,
+        None::<&str>,
+    )?;
     let diagnostics = MenuItem::with_id(
         app,
         TRAY_DIAGNOSTICS,
@@ -101,6 +109,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &status,
             &separator,
             &setup,
+            &visibility,
             &diagnostics,
             &item_sets,
             &sharing,
@@ -139,6 +148,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         icon,
     });
     app.manage(ItemSetsSwitch(item_sets));
+    app.manage(crate::visibility::ToggleItem(visibility));
     Ok(())
 }
 
@@ -172,6 +182,7 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
                 let _ = crate::setup_window::open(&app);
             });
         }
+        TRAY_VISIBILITY => crate::visibility::toggle(app),
         TRAY_DIAGNOSTICS => {
             let _ = app.emit(TOGGLE_DIAGNOSTICS_EVENT, ());
         }

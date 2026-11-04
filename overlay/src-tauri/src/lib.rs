@@ -27,6 +27,7 @@ mod setup_window;
 mod share_card;
 mod tray;
 mod upload_queue;
+mod visibility;
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -679,6 +680,15 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, _shortcut, event| {
+                    if event.state() == tauri_plugin_global_shortcut::ShortcutState::Pressed {
+                        visibility::toggle(app);
+                    }
+                })
+                .build(),
+        )
         .invoke_handler(tauri::generate_handler![
             detect_league_client,
             get_game_phase,
@@ -727,6 +737,7 @@ pub fn run() {
 
             app.manage(settings::SettingsState::new(app.path().app_data_dir()?));
             app.manage(detection::DetectionState::default());
+            app.manage(visibility::OverlayVisibility::default());
 
             let collector_state = collector::CollectorState::new(app.path().app_data_dir()?)
                 .map_err(std::io::Error::other)?
