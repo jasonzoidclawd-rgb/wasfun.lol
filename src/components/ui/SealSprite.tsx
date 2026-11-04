@@ -1,56 +1,58 @@
 /**
- * The Donate mascot: a round, fat pixel harp seal pup (big black eyes,
- * whisker dots, a two-lobed tail fan) hugging a heart-shaped coffee mug.
- * Plain SVG rects (crisp edges), animated by CSS in globals.css (`.seal-*`):
- * a two-step bob, a blink every few seconds and rising steam. Motion stops
- * under prefers-reduced-motion. No image request, no script.
+ * The Donate mascot: a cream-white pixel harp seal pup sitting up, pear
+ * shaped, with big black eyes, a dark muzzle and whisker dots, hugging a
+ * heart-shaped coffee mug. Plain SVG rects (crisp edges), animated by CSS in
+ * globals.css (`.seal-*`): a one-pixel bob, a blink every few seconds and two
+ * pink sparkles. Motion stops under prefers-reduced-motion. No image request,
+ * no script.
  */
 
-// 30 x 20 grid. One character per pixel; "." is empty.
+// 24 x 24 grid. One character per pixel; "." is empty.
 const BODY = [
-  "..............................",
-  "..............................",
-  "..........OOOOOOOOOO..........",
-  "........OOWWWWWWWWWWOO........",
-  ".......OWWWWWWWWWWWWWWO.......",
-  "......OWWWWWWWWWWWWWWWWO..OOO.",
-  ".....OWWWWWWWWWWWWWWWWWWO.OSO.",
-  "....OWWWWWWWWWWWWWWWWWWWWOSO..",
-  "....OWWWWWWWWWWWWWWWWWWWWSO...",
-  "....OWWWWWWWWWWWWWWWWWWWWO....",
-  "....OWWWWWWWWWWWWWWWWWWWWO....",
-  "....OWWPWWWWNNWWWWWPWWWWWO....",
-  "..OOOOOWWSWWWWWWSWWWWWWWWOOO..",
-  ".OCCOCCOOWSWWWWSWWWWWWWWO.OSO.",
-  ".ORRRRRSSOWWWWWWWWWWWWWWO.OOO.",
-  ".ORWRRRSOSSSSSSSSSSSSSOO......",
-  "..ORRROOOSSSSSSSSSSSSO........",
-  "...ORO...OOOOSSSSOOOO.........",
-  "....O........OOOO.............",
-  "..............................",
+  "........................",
+  "........................",
+  ".........OOOOOO.........",
+  ".......OOWWWWWWOO.......",
+  "......OWWWWWWWWWWO......",
+  "......OWWWWWWWWWWO......",
+  ".....OWWMWWWWWWMWWO.....",
+  ".....OWWWWWWWWWWWWO.....",
+  ".....OWWWWWWWWWWWWO.....",
+  ".....OWWWWWWWWWWWWO.....",
+  ".....OWWWWWWWWWWWWO.....",
+  ".....OWWWWWKKWWWWWO.....",
+  "....OWWWSWMKKMWSWWWO....",
+  "...OWWWSWWMMMMWWSWWWO...",
+  "...OWWWWSWWMMWWSWWWWO...",
+  "...OWWWWWWWWWWWWWWWWO...",
+  "..OSWWWWSWOOWOOSWWWWSO..",
+  "..OSWWWSSOCCOCCSSWWWSO..",
+  "...OWWWSSORRRRRSSWWWO...",
+  "...OWWWWWORWRRROWWWWO...",
+  "....OWWWWWORRROWWWWO....",
+  ".....OOSSSSOROSSSOO.....",
+  ".......OOOOOOOOOO.......",
+  "........................",
 ];
 
 // Open eyes (drawn over BODY) and the one-row closed eyes shown mid-blink.
 const EYES_OPEN = [
-  [9, 8, "H"], [10, 8, "K"], [15, 8, "H"], [16, 8, "K"],
-  [9, 9, "K"], [10, 9, "K"], [15, 9, "K"], [16, 9, "K"],
-  [9, 10, "K"], [10, 10, "K"], [15, 10, "K"], [16, 10, "K"],
+  [7, 8, "H"], [8, 8, "K"], [9, 8, "K"], [7, 9, "K"], [8, 9, "K"], [9, 9, "K"], [7, 10, "K"], [8, 10, "K"], [9, 10, "K"], [14, 8, "H"], [15, 8, "K"], [16, 8, "K"], [14, 9, "K"], [15, 9, "K"], [16, 9, "K"], [14, 10, "K"], [15, 10, "K"], [16, 10, "K"],
 ] as const;
 const EYES_SHUT = [
-  [9, 10, "K"], [10, 10, "K"], [15, 10, "K"], [16, 10, "K"],
+  [7, 9, "K"], [8, 9, "K"], [9, 9, "K"], [14, 9, "K"], [15, 9, "K"], [16, 9, "K"],
 ] as const;
-// Steam curling up from the mug: two frames that take turns.
-const STEAM_A = [[2, 11], [3, 9], [2, 7]] as const;
-const STEAM_B = [[3, 10], [2, 8], [3, 6]] as const;
+// Little pink sparkles beside the head: two frames that take turns.
+const STEAM_A = [[19, 7], [21, 5], [3, 6]] as const;
+const STEAM_B = [[20, 6], [19, 4], [4, 4]] as const;
 
 const PALETTE: Record<string, string> = {
-  O: "#2b3040", // outline
-  W: "#f5f7fc", // fur
-  S: "#c6d1e4", // fur shade
-  K: "#111318", // eye
+  O: "#4a4338", // outline
+  W: "#fbf6e8", // cream fur
+  S: "#e6dcc4", // fur shade
+  M: "#8f8678", // muzzle and brow spots
+  K: "#14110e", // eyes and nose
   H: "#ffffff", // eye shine
-  N: "#3b2b2b", // nose
-  P: "#ffadc6", // cheeks
   R: "#ff5d8f", // heart mug
   C: "#7a4a2a", // coffee
 };
@@ -76,11 +78,11 @@ function runs(rows: readonly string[]): Run[] {
 const BODY_RUNS = runs(BODY);
 
 export function SealSprite({ width = 30 }: { width?: number }) {
-  const height = (width * 20) / 30;
+  const height = width;
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 30 20"
+      viewBox="0 0 24 24"
       width={width}
       height={height}
       shapeRendering="crispEdges"
@@ -102,12 +104,12 @@ export function SealSprite({ width = 30 }: { width?: number }) {
         </g>
         <g className="seal-steam-a">
           {STEAM_A.map(([x, y]) => (
-            <rect key={`a${x}-${y}`} x={x} y={y} width={1} height={1} fill="#d9dde8" />
+            <rect key={`a${x}-${y}`} x={x} y={y} width={1} height={1} fill="#ffadc6" />
           ))}
         </g>
         <g className="seal-steam-b">
           {STEAM_B.map(([x, y]) => (
-            <rect key={`b${x}-${y}`} x={x} y={y} width={1} height={1} fill="#d9dde8" />
+            <rect key={`b${x}-${y}`} x={x} y={y} width={1} height={1} fill="#ffadc6" />
           ))}
         </g>
       </g>

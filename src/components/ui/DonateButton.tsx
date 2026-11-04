@@ -24,7 +24,7 @@ export function DonateButton() {
       data-donate=""
       className="hidden h-9 items-center gap-2 border border-[var(--color-rarity-gold)] px-2 font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-rarity-gold)] transition-colors hover:bg-[var(--color-rarity-gold)] hover:text-[#0b0a10] xl:flex min-[1440px]:px-3"
     >
-      <SealSprite width={38} />
+      <SealSprite width={30} />
       <span className="hidden min-[1440px]:inline">{t("donate")}</span>
     </a>
   );
@@ -48,9 +48,9 @@ export function DonateFloat() {
       title={t("donateHint")}
       aria-label={`${t("donate")}: ${t("donateHint")}`}
       data-donate-float=""
-      className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-3 z-[49] flex h-12 w-14 items-center justify-center border border-[var(--color-rarity-gold)] bg-[rgba(11,10,16,0.92)] text-[var(--color-rarity-gold)] shadow-[0_6px_18px_rgba(0,0,0,0.5)] hover:bg-[var(--color-rarity-gold)] hover:text-[#0b0a10] active:bg-[var(--color-rarity-gold)] active:text-[#0b0a10] md:bottom-4 md:right-4 xl:hidden"
+      className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-3 z-[49] flex h-12 w-12 items-center justify-center border border-[var(--color-rarity-gold)] bg-[rgba(11,10,16,0.92)] text-[var(--color-rarity-gold)] shadow-[0_6px_18px_rgba(0,0,0,0.5)] hover:bg-[var(--color-rarity-gold)] hover:text-[#0b0a10] active:bg-[var(--color-rarity-gold)] active:text-[#0b0a10] md:bottom-4 md:right-4 xl:hidden"
     >
-      <SealSprite width={46} />
+      <SealSprite width={40} />
     </a>
   );
 }
