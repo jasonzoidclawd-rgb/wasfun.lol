@@ -6,6 +6,7 @@ import { useRouter, usePathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { CmdKSearch } from "@/components/dashboard/CmdKSearch";
 import { PlanCounter } from "@/components/champion-plans/PlanCounter";
+import { DonateButton } from "@/components/ui/DonateButton";
 import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
 import { useSignedIn } from "@/lib/plans/usePlan";
 import { useSessionHint } from "@/lib/auth/useSessionHint";
@@ -52,6 +53,7 @@ export function Navbar() {
       <CmdKSearch />
 
       <div className="ml-auto flex h-[60px] items-center gap-2 md:gap-4">
+        <DonateButton />
         <PlanCounter />
         <LanguageMenu />
         {signedIn ? (
