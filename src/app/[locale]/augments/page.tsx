@@ -6,7 +6,7 @@ import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
-import { isConfirmedLive, isDisabled } from "@/lib/augments/availability";
+import { isConfirmedLive, isDisabled, isNewThisPatch } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
 import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
@@ -25,6 +25,7 @@ type CatalogAugment = LocalizedNameRecord &
     type?: string;
     kit_tags?: string[];
     availability?: { status?: string };
+    flags?: { lifecycle_patch?: string; lifecycle_event?: string };
     recentChanges?: { patch: string; changes: string[] };
   };
 
@@ -95,6 +96,7 @@ export default async function AugmentsPage({
         wrDay: status === "live" ? (s?.wrDay ?? null) : null,
         prDay: status === "live" ? (s?.prDay ?? null) : null,
         thin: status === "live" ? (s?.thin ?? false) : false,
+        fresh: status === "live" && !s && isNewThisPatch(a, patch),
         letter: status === "live" ? (tag?.letter ?? null) : null,
         outlined: status === "live" ? (tag?.outlined ?? false) : false,
         changes: (a.augmentId && changes.get(a.augmentId)) || [],

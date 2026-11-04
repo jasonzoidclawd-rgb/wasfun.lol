@@ -33,6 +33,7 @@ import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
+import { isNewThisPatch } from "@/lib/augments/availability";
 import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
@@ -306,6 +307,9 @@ export default async function AugmentDetailPage({
   const stats = loadAugmentStats();
   const statId = augment.augmentId ?? augmentId;
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
+  // A live augment the statistics feed has no row for: say so (and "new" only when the catalog dates it to this patch).
+  const noData = live && !!stats && !stat;
+  const freshNoData = noData && isNewThisPatch(augment, clocks.structuralPatch);
   const changes = (statId && loadChanges(augments).get(statId)) || [];
   // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
   const highFeed = stat && statId ? loadBuildFeed<BracketFeed>() : null;
@@ -508,6 +512,11 @@ export default async function AugmentDetailPage({
                   )}
                 </div>
               )}
+              {noData && (
+                <p className="font-display inline-flex min-h-[28px] items-center border border-[var(--color-border-hover)] px-3 text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)]">
+                  {freshNoData ? tl("metaNew") : tl("metaNoStats")}
+                </p>
+              )}
               <StatsFreshLine measuredOn={stat ? (stats?.dataDate ?? null) : null}>
                 {clocks.structuralPatch && tChamp("patchLabel", { patch: clocks.structuralPatch })}
                 {stat && statsDate && <>{clocks.structuralPatch && " · "}{tb("statsUpdated", { date: statsDate })}</>}
@@ -606,7 +615,7 @@ export default async function AugmentDetailPage({
                   <div><OverlayPromo from="augment" /></div>
                 </>
               ) : (
-                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{stats ? tt("detailUngraded") : tt("unavailable")}</p>
+                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{noData ? tt("detailNoData") : stats ? tt("detailUngraded") : tt("unavailable")}</p>
               )}
             </section>
           </aside>

@@ -89,6 +89,8 @@ export interface LiveAugment {
   slug: string;
   rarity: AugmentRate["rarity"];
   names: string[];
+  /** The site's catalog dates this augment to the game's patch; absent otherwise. */
+  newThisPatch?: true;
 }
 
 /** One champion's rates as wasfun.lol serves them (/api/overlay/champion-rates). */
@@ -204,11 +206,13 @@ function parseLive(value: unknown): LiveAugment[] {
   const live: LiveAugment[] = [];
   for (const entry of value) {
     if (typeof entry !== "object" || entry === null) continue;
-    const { slug, rarity, names } = entry as Record<string, unknown>;
+    const { slug, rarity, names, newThisPatch } = entry as Record<string, unknown>;
     if (typeof slug !== "string" || typeof rarity !== "string" || !RARITIES.has(rarity)) continue;
     if (!Array.isArray(names)) continue;
     const kept = names.filter((name): name is string => typeof name === "string" && name.length > 0);
-    if (kept.length) live.push({ slug, rarity: rarity as LiveAugment["rarity"], names: kept });
+    if (kept.length) {
+      live.push({ slug, rarity: rarity as LiveAugment["rarity"], names: kept, ...(newThisPatch === true ? { newThisPatch: true as const } : {}) });
+    }
   }
   return live;
 }

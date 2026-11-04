@@ -74,6 +74,7 @@ export function Badge({
   pick,
   swap,
   combo = null,
+  fresh = false,
   position,
 }: {
   tier: TierLetter | null;
@@ -83,10 +84,12 @@ export function Badge({
   pick: number | null;
   swap?: BadgeSwap | null;
   combo?: BadgeCombo | null;
+  /** The site marks this card as new this patch: with no grade, the frame says so instead of "collecting". */
+  fresh?: boolean;
   position: { left: string; top: string };
 }) {
   if (!tier) {
-    const pending = localizedPending(navigator.language);
+    const pending = localizedPending(navigator.language, fresh);
     return (
       <div className="badge pending" style={{ left: position.left, top: position.top }}>
         <div className="badge-frame">

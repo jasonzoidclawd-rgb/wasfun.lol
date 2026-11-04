@@ -230,6 +230,11 @@ export default function Overlay() {
   const graded = Boolean(
     fetched?.tiers ?? (championSlug && data?.tiers?.champions[championSlug]),
   );
+  // Cards the site's catalog dates to this patch (they have no games yet).
+  const freshSlugs = useMemo(
+    () => new Set((fetched?.live ?? []).filter((augment) => augment.newThisPatch).map((augment) => augment.slug)),
+    [fetched],
+  );
   const unknownPosition = scan.unknownRegion === null ? null : positions[scan.unknownRegion];
   // One reroll number per screen, on the best card, and only while ARAMKit's
   // data is for the patch being played.
@@ -301,6 +306,7 @@ export default function Overlay() {
               pick={pick?.stats ?? null}
               swap={swap}
               combo={comboOf(card.augment.slug)}
+              fresh={freshSlugs.has(card.augment.slug)}
               position={position}
             />
           );
