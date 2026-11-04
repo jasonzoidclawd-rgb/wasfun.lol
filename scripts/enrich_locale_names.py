@@ -27,6 +27,8 @@ from __future__ import annotations
 import html as html_module
 import json
 import re
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from data_paths import INTERNAL_DATA_DIR
@@ -34,6 +36,9 @@ from locale_registry import SUFFIX_BY_DDRAGON
 
 DDRAGON = "https://ddragon.leagueoflegends.com"
 HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
+# Data Dragon answers 503 for a while around a new version (16.22.1 cost the
+# 2026-11-04 refresh, a required lane); spaced retries ride that out.
+DDRAGON_RETRY_PAUSES_S = (5, 20, 60)
 
 # Data Dragon locale → our field suffix (name_<suffix> / description_<suffix>),
 # one per site language in src/i18n/locales.json. en is the existing `name`.
@@ -56,9 +61,20 @@ def clean(text: str) -> str:
 
 
 def fetch_json(url: str) -> dict:
+    """Fetch and parse `url`, retrying a server error or a dropped connection
+    after each pause in DDRAGON_RETRY_PAUSES_S; a 4xx fails at once."""
     req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="replace"))
+    for pause in (*DDRAGON_RETRY_PAUSES_S, None):
+        try:
+            with urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace"))
+        except (HTTPError, URLError, TimeoutError) as exc:
+            transient = not isinstance(exc, HTTPError) or exc.code >= 500
+            if not transient or pause is None:
+                raise
+            print(f"  Data Dragon {url}: {exc}; retrying in {pause}s", flush=True)
+            sleep(pause)
+    raise RuntimeError(f"failed to fetch {url}")
 
 
 def latest_version() -> str:
