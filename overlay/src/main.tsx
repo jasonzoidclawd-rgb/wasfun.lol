@@ -17,6 +17,7 @@ const VIEWS: Record<string, () => Promise<{ default: React.ComponentType }>> = {
   setup: () => import("./setup/SetupGuide"),
   champselect: () => import("./champselect/ChampSelectPanel"),
   sharing: () => import("./sharing/Sharing"),
+  gamecard: () => import("./gamecard/GameCard"),
 };
 // The overlay and the champion select panel stay empty until the player
 // accepts the game-sharing terms (sharing/RequireTerms).

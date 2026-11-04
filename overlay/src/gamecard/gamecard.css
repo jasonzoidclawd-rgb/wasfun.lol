@@ -1,0 +1,6 @@
+/* The share card window: the canvas scales to the window, the PNG stays 1200 px wide. */
+.gamecard-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}

@@ -35,6 +35,8 @@ export type AugmentListRow = {
   prDay: number | null;
   /** measured on fewer games than the "not enough data" floor: dimmed and ranked last */
   thin: boolean;
+  /** no statistics row yet, and the catalog dates the augment to the current patch (never guessed from the missing stats) */
+  fresh?: boolean;
   /** the provider's tier across all champions, S+ to C (tag metadata); null when it gave none or the row is not live */
   letter: TierLetter | null;
   outlined: boolean;
@@ -232,7 +234,9 @@ export function BroadcastAugmentList({
         ? t("metaDisabled")
         : t("metaRetired")
       : statsOn && r.wr == null
-        ? t("metaNoStats")
+        ? r.fresh
+          ? t("metaNew")
+          : t("metaNoStats")
         : statsOn && r.thin
           ? t("metaThin")
           : [r.type ? t(`type_${r.type}`) : null, [kitText(r.kit), r.onlyFor ? t("onlyChampions", { count: r.onlyFor }) : ""].filter(Boolean).join(" · ") || t("anyChampion")].filter(Boolean).join(" · ");

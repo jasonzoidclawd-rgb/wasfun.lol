@@ -155,6 +155,9 @@ describe("statusLine", () => {
     expect(line({ window: "clientNotFound", view: "read" })).toBe(
       "Champion select · pick your champion · panel hidden: League's window not found",
     );
+    expect(line({ window: "hiddenByPlayer", view: "read" })).toBe(
+      "Champion select · pick your champion · panel hidden (Home key)",
+    );
     expect(line({ window: "shown", view: "readFailed" })).toBe(
       "Champion select · pick your champion · panel: champion select unreadable",
     );
@@ -213,6 +216,45 @@ const latency = {
   matchMs: 0.6,
   decidedAt: 123456,
 };
+
+describe("data in use", () => {
+  const dataVersion = {
+    source: "cached" as const,
+    version: { patch: "26.22", scrapedAt: "2026-11-04T10:00:00+00:00" },
+  };
+
+  it("the tray line ends with the patch and day of the data, and where it came from", () => {
+    expect(statusLine({ ...base, dataVersion })).toBe(
+      "Mayhem game · reading the augment screen · data 26.22 (2026-11-04), saved copy",
+    );
+    expect(statusLine({ ...base, dataVersion: { ...dataVersion, source: "fresh" } })).toMatch(/data 26\.22 \(2026-11-04\), just downloaded$/);
+    expect(statusLine({ ...base, dataVersion: { ...dataVersion, source: "bundled" } })).toMatch(/data 26\.22 \(2026-11-04\), installed with the app$/);
+  });
+
+  it("is left off before the data has loaded", () => {
+    expect(statusLine(base)).toBe("Mayhem game · reading the augment screen");
+  });
+
+  it("is a diagnostics line too", () => {
+    const lines = diagnosticLines({
+      ...base,
+      dataVersion,
+      viewport: { width: 1280, height: 720, pixelRatio: 1 },
+      live: null,
+      championSlug: null,
+      pickOpen: false,
+      pick: null,
+      grades: null,
+      rates: { status: "idle" },
+      itemSets: { step: "idle" },
+      latency: null,
+      paintMs: null,
+      lastFrame: null,
+      scanning: false,
+    });
+    expect(lines).toContain("overlay data: 26.22 (2026-11-04), saved copy");
+  });
+});
 
 describe("diagnosticLines", () => {
   const input = {

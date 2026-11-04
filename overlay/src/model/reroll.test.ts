@@ -137,6 +137,25 @@ describe("parseChampionRates", () => {
     ]);
   });
 
+  it("keeps the new-this-patch mark of a live augment, and only a true one", () => {
+    const rates = parseChampionRates(
+      {
+        ...body,
+        live: [
+          { slug: "rise", rarity: "gold", names: ["RISE!"], newThisPatch: true },
+          { slug: "old", rarity: "gold", names: ["Old"], newThisPatch: "yes" },
+          { slug: "plain", rarity: "gold", names: ["Plain"] },
+        ],
+      },
+      "garen",
+    );
+    expect(rates?.live).toEqual([
+      { slug: "rise", rarity: "gold", names: ["RISE!"], newThisPatch: true },
+      { slug: "old", rarity: "gold", names: ["Old"] },
+      { slug: "plain", rarity: "gold", names: ["Plain"] },
+    ]);
+  });
+
   it("reads the reroll pool and the game's patch", () => {
     const rates = parseChampionRates(
       { ...body, pool: { "tank-engine": 2, rare: 5, odd: 9, text: "1" }, gamePatch: "26.21" },

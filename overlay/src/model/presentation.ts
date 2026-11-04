@@ -231,8 +231,30 @@ const PENDING_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
   pl: { word: "Wkrótce", note: "Zbieranie danych · ocena pojawi się sama" },
 };
 
-export function localizedPending(locale: string): { word: string; note: string } {
-  return PENDING_LABELS[badgeLocale(locale)];
+/**
+ * A card with no grade that the site's catalog dates to this patch: it has no
+ * games yet, so say that it is new and has no data, not just "collecting".
+ * Only used when the site marks the card `newThisPatch`; never inferred from
+ * the missing grade.
+ */
+const FRESH_LABELS: Record<BadgeLocale, { word: string; note: string }> = {
+  en: { word: "New", note: "New this patch · no data yet" },
+  "zh-TW": { word: "新增", note: "本版本新增，尚無數據" },
+  "zh-CN": { word: "新增", note: "本版本新增，暂无数据" },
+  ja: { word: "新規", note: "今パッチの新規・データはまだありません" },
+  ko: { word: "신규", note: "이번 패치 신규 · 아직 데이터 없음" },
+  es: { word: "Nuevo", note: "Nuevo en este parche · aún sin datos" },
+  "pt-BR": { word: "Novo", note: "Novo neste patch · ainda sem dados" },
+  de: { word: "Neu", note: "Neu in diesem Patch · noch keine Daten" },
+  fr: { word: "Nouveau", note: "Nouveau dans ce patch · pas encore de données" },
+  ru: { word: "Новое", note: "Новинка патча · данных пока нет" },
+  vi: { word: "Mới", note: "Mới ở bản này · chưa có dữ liệu" },
+  tr: { word: "Yeni", note: "Bu yamada yeni · henüz veri yok" },
+  pl: { word: "Nowe", note: "Nowość w tej łatce · brak danych" },
+};
+
+export function localizedPending(locale: string, fresh = false): { word: string; note: string } {
+  return (fresh ? FRESH_LABELS : PENDING_LABELS)[badgeLocale(locale)];
 }
 
 /**

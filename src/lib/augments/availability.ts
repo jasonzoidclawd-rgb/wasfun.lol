@@ -1,3 +1,5 @@
+import { comparePatch, parsePatch, sameRelease } from "@/lib/patch";
+
 /**
  * Which augments are currently offerable is a fact about the live game that
  * changes every patch, so it is read from the catalog and never written down
@@ -50,4 +52,21 @@ export function partitionByAvailability<T extends AvailabilityRecord>(
  */
 export function notOfferedRank(augment: AvailabilityRecord): number {
   return isDisabled(augment) ? 0 : 1;
+}
+
+/**
+ * Added in the current patch, by the catalog's own lifecycle dating
+ * (`flags.lifecycle_patch` + `lifecycle_event: "added"`, which the export
+ * overrides with Riot's notes or the owner-reviewed playable patch). Never
+ * inferred from missing statistics: an augment with no stats and no dating is
+ * just "no data yet".
+ */
+export function isNewThisPatch(
+  augment: { flags?: { lifecycle?: string; lifecycle_patch?: string; lifecycle_event?: string } },
+  patch: string | null | undefined,
+): boolean {
+  const added = augment.flags?.lifecycle_patch;
+  if (!patch || !added || augment.flags?.lifecycle_event !== "added") return false;
+  if (parsePatch(added) === null || parsePatch(patch) === null) return false;
+  return sameRelease(added, patch) || comparePatch(added, patch) >= 0;
 }

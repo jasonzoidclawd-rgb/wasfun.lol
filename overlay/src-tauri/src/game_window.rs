@@ -159,6 +159,9 @@ fn follow_loop(app: tauri::AppHandle) {
 
         if let Some(window) = app.get_webview_window("overlay") {
             match plan_overlay(game.as_ref()) {
+                OverlayPlan::Show(_) if crate::visibility::is_hidden(&app) => {
+                    let _ = window.hide();
+                }
                 OverlayPlan::Show(rect) => {
                     if let Err(error) = place(&window, &rect) {
                         eprintln!("{error}");

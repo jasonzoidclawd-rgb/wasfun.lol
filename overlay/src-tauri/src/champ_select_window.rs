@@ -23,7 +23,7 @@ pub const PANEL_WINDOW: &str = "champselect";
 static WINDOW_STATE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 static VIEW_STATE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 
-const WINDOW_STATES: [&str; 4] = ["idle", "shown", "clientBehind", "clientNotFound"];
+const WINDOW_STATES: [&str; 5] = ["idle", "shown", "clientBehind", "clientNotFound", "hiddenByPlayer"];
 const VIEW_STATES: [&str; 3] = ["notRead", "read", "readFailed"];
 
 /// Records the outcome of reading the client's champion select for the panel.
@@ -49,9 +49,10 @@ pub fn get_champ_select_panel_state() -> PanelState {
 }
 
 /// The window state to report for a tick: why it is hidden, or that it shows.
-fn window_state(wanted: bool, client: Option<&GameWindow>, plan: &PanelPlan) -> u8 {
+fn window_state(wanted: bool, client: Option<&GameWindow>, plan: &PanelPlan, hidden: bool) -> u8 {
     match (wanted, plan, client) {
         (false, _, _) => 0,
+        (true, _, _) if hidden => 4,
         (true, PanelPlan::Show(_), _) => 1,
         (true, _, Some(_)) => 2,
         (true, _, None) => 3,
@@ -132,7 +133,14 @@ fn follow_loop(app: tauri::AppHandle) {
 
         let window = app.get_webview_window(PANEL_WINDOW);
         let plan = plan_panel(wanted, client.as_ref(), idle);
-        WINDOW_STATE.store(window_state(wanted, client.as_ref(), &plan), std::sync::atomic::Ordering::Relaxed);
+        let hidden = crate::visibility::is_hidden(&app);
+        // The player's hide key keeps the panel off until pressed again; the
+        // window stays built so showing it again is instant.
+        let plan = match plan {
+            PanelPlan::Show(_) if hidden => PanelPlan::Hide,
+            other => other,
+        };
+        WINDOW_STATE.store(window_state(wanted, client.as_ref(), &plan, hidden), std::sync::atomic::Ordering::Relaxed);
         if !wanted {
             VIEW_STATE.store(0, std::sync::atomic::Ordering::Relaxed);
         }
@@ -204,7 +212,7 @@ mod tests {
         let front = client(1280, 720, true);
         let behind = client(1280, 720, false);
         let state = |wanted, window: Option<&GameWindow>| {
-            WINDOW_STATES[usize::from(window_state(wanted, window, &plan_panel(wanted, window, Duration::ZERO)))]
+            WINDOW_STATES[usize::from(window_state(wanted, window, &plan_panel(wanted, window, Duration::ZERO), false))]
         };
         assert_eq!(state(true, Some(&front)), "shown");
         assert_eq!(state(true, Some(&behind)), "clientBehind");

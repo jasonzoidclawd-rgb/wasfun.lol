@@ -16,9 +16,11 @@ use tauri::{AppHandle, Emitter, Manager, Wry};
 
 pub const TRAY_STATUS: &str = "status";
 pub const TRAY_SETUP: &str = "setup";
+pub const TRAY_VISIBILITY: &str = "visibility";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_SHARING: &str = "sharing";
+pub const TRAY_SHARE_CARD: &str = "share-card";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
 pub const TRAY_UPDATE_STATUS: &str = "update-status";
 pub const TRAY_QUIT: &str = "quit";
@@ -62,6 +64,13 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let status = MenuItem::with_id(app, TRAY_STATUS, IDLE_STATUS, false, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
     let setup = MenuItem::with_id(app, TRAY_SETUP, "Setup guide…", true, None::<&str>)?;
+    let visibility = MenuItem::with_id(
+        app,
+        TRAY_VISIBILITY,
+        crate::visibility::menu_label(false),
+        true,
+        None::<&str>,
+    )?;
     let diagnostics = MenuItem::with_id(
         app,
         TRAY_DIAGNOSTICS,
@@ -78,6 +87,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let sharing = MenuItem::with_id(app, TRAY_SHARING, "Game sharing…", true, None::<&str>)?;
+    let share_card = MenuItem::with_id(app, TRAY_SHARE_CARD, "Share last game…", true, None::<&str>)?;
     let updates = MenuItem::with_id(
         app,
         TRAY_CHECK_UPDATES,
@@ -99,9 +109,11 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &status,
             &separator,
             &setup,
+            &visibility,
             &diagnostics,
             &item_sets,
             &sharing,
+            &share_card,
             &PredefinedMenuItem::separator(app)?,
             &updates,
             &update_status,
@@ -136,6 +148,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         icon,
     });
     app.manage(ItemSetsSwitch(item_sets));
+    app.manage(crate::visibility::ToggleItem(visibility));
     Ok(())
 }
 
@@ -169,6 +182,7 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
                 let _ = crate::setup_window::open(&app);
             });
         }
+        TRAY_VISIBILITY => crate::visibility::toggle(app),
         TRAY_DIAGNOSTICS => {
             let _ = app.emit(TOGGLE_DIAGNOSTICS_EVENT, ());
         }
@@ -195,6 +209,13 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             let app = app.clone();
             tauri::async_runtime::spawn(async move {
                 let _ = crate::setup_window::open_sharing(&app);
+            });
+        }
+        TRAY_SHARE_CARD => {
+            // The player's last finished game as a picture to save or copy.
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                let _ = crate::share_card::open(&app);
             });
         }
         TRAY_QUIT => app.exit(0),

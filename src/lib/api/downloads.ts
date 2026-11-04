@@ -3,7 +3,6 @@ export type OverlayPlatform = "windows" | "mac";
 export const OVERLAY_PLATFORMS: readonly OverlayPlatform[] = ["windows", "mac"];
 
 export interface OverlayDownloadApiDeps {
-  getUser(): Promise<{ id: string } | null>;
   artifactUrl(platform: OverlayPlatform): string | null;
 }
 
@@ -16,11 +15,10 @@ export function availableOverlayPlatforms(
 
 /**
  * Where a browser lands when the route refuses: the overlay page, whose
- * "Get the overlay" steps say what is missing (signing in) instead of a raw
- * JSON body; programmatic callers still get the JSON.
+ * "Get the overlay" section says the installer is not available instead of a
+ * raw JSON body; programmatic callers still get the JSON.
  */
 const REFUSAL_PAGES: Record<number, string> = {
-  401: "/overlay#get",
   503: "/overlay#get",
 };
 
@@ -49,10 +47,8 @@ export async function handleOverlayDownload(
   const platform = parsePlatform(request);
   if (!platform) return refuse(request, "invalid-platform", 400);
 
-  // Any signed-in account may download (owner decision 2026-10-28, "Sign-in only,
-  // no code"): no entitlement or invite code, but every install has an account.
-  const user = await deps.getUser();
-  if (!user) return refuse(request, "unauthenticated", 401);
+  // Anyone may download, signed in or not (owner decision 2026-11-04, "免登入下載",
+  // superseding 2026-10-28 "Sign-in only"): the app itself needs no account.
 
   const artifactUrl = deps.artifactUrl(platform);
   if (!artifactUrl) return refuse(request, "download-unavailable", 503);

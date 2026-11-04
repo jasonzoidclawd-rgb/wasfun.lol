@@ -87,6 +87,10 @@ pub struct MatchCatalog {
 }
 
 impl MatchCatalog {
+    pub fn champion_slug(&self, id: i64) -> String {
+        self.champion(id)
+    }
+
     fn champion(&self, id: i64) -> String {
         self.champions
             .get(&id)

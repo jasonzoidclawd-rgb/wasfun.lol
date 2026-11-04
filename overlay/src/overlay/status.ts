@@ -4,6 +4,7 @@ import { describeItemSetImport, type ItemSetImportState } from "../model/itemSet
 import type { ChampionTiers } from "../model/presentation";
 import { poolIsCurrent } from "../model/reroll";
 import { OWN_WORK_BUDGET_MS, ownWorkMs, type PickLatency } from "./offer";
+import { describeDataVersion, type DataSource, type DataVersion } from "./dataSource";
 import type { PickOnScreen } from "./pickCount";
 import type { RatesState } from "./useChampionRates";
 import {
@@ -44,6 +45,8 @@ export interface StatusInput {
   /** The card reader against the client's language; null until it answers. */
   cardReading?: CardReading | null;
   dataError: string | null;
+  /** The catalog in use and where it came from; null/absent until it has loaded. */
+  dataVersion?: { version: DataVersion; source: DataSource } | null;
   update: UpdateState;
   /** Where the builds for the game's shop stand in champion select. */
   itemSets?: ItemSetImportState;
@@ -53,7 +56,7 @@ export interface StatusInput {
 
 /** The champion select panel's window and its last read of the client. */
 export interface PanelState {
-  window: "idle" | "shown" | "clientBehind" | "clientNotFound";
+  window: "idle" | "shown" | "clientBehind" | "clientNotFound" | "hiddenByPlayer";
   view: "notRead" | "read" | "readFailed";
 }
 
@@ -68,6 +71,8 @@ function panelNote(panel: PanelState | null | undefined): string {
       return " · panel hidden: another window is over League";
     case "clientNotFound":
       return " · panel hidden: League's window not found";
+    case "hiddenByPlayer":
+      return " · panel hidden (Home key)";
     default:
       return "";
   }
@@ -102,8 +107,28 @@ function champSelectLine(state: ItemSetImportState): string {
   }
 }
 
+const DATA_SOURCE_NAMES: Record<DataSource, string> = {
+  bundled: "installed with the app",
+  cached: "saved copy",
+  fresh: "just downloaded",
+};
+
+/** "26.22 (2026-11-04), saved copy": the patch and day of the data in use, and where it came from. */
+function dataInUse(input: Pick<StatusInput, "dataVersion">): string | null {
+  const { dataVersion } = input;
+  return dataVersion
+    ? `${describeDataVersion(dataVersion.version)}, ${DATA_SOURCE_NAMES[dataVersion.source]}`
+    : null;
+}
+
 /** One line for the tray menu: what the overlay is doing, or what blocks it. */
 export function statusLine(input: StatusInput): string {
+  const line = statusLineWithoutData(input);
+  const data = dataInUse(input);
+  return data ? `${line} · data ${data}` : line;
+}
+
+function statusLineWithoutData(input: StatusInput): string {
   if (input.update === "installing") return "Installing an update…";
   if (input.dataError) return "Overlay data failed to load";
   if (input.captureAllowed === false) {
@@ -328,6 +353,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
         ? ""
         : `, augment pick ${input.pick.screen}${pickNote(input.pick)}`
     }`,
+    ...(dataInUse(input) ? [`overlay data: ${dataInUse(input)}`] : []),
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
     `item sets: ${describeItemSetImport(input.itemSets)}`,

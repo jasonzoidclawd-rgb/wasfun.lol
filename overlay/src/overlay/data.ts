@@ -5,6 +5,14 @@ import type {
 } from "../scoring";
 import type { LocalizedNames } from "../model/names";
 import type { ChampionTiers } from "../model/presentation";
+import { invoke } from "@tauri-apps/api/core";
+import {
+  loadOverlayData as loadFromSources,
+  refreshOverlayData as refreshFromSources,
+  type DataSourceDeps,
+  type DataVersion,
+  type LoadedOverlayData,
+} from "./dataSource";
 
 // The data the installer ships (`overlay/public/data`, copied from the site's
 // generated `public/data` by scripts/sync-data.mjs).
@@ -64,7 +72,8 @@ export async function loadJson<T>(path: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export async function loadOverlayData(): Promise<OverlayData> {
+/** The files the installer ships. */
+export async function loadBundledOverlayData(): Promise<OverlayData> {
   const [augments, champions, combos, poolRules, tiers] = await Promise.all([
     loadJson<{ augments: OverlayAugment[] }>("/data/augments.json"),
     loadJson<{ champions: OverlayChampion[] }>("/data/champions.json"),
@@ -79,4 +88,42 @@ export async function loadOverlayData(): Promise<OverlayData> {
     poolRules,
     tiers,
   };
+}
+
+/** Which data the installer was built from (sync-data.mjs writes it); unknown if missing. */
+async function loadBundledVersion(): Promise<DataVersion> {
+  try {
+    const raw = await loadJson<Partial<DataVersion>>("/data/data-version.json");
+    return {
+      patch: typeof raw.patch === "string" ? raw.patch : null,
+      scrapedAt: typeof raw.scrapedAt === "string" ? raw.scrapedAt : null,
+    };
+  } catch {
+    return { patch: null, scrapedAt: null };
+  }
+}
+
+/**
+ * The app's data sources: the installer's files, the copy saved in the app's
+ * data folder, and the site's `/api/overlay/data` (fetched and saved by the
+ * Rust side, the same on Windows and macOS).
+ */
+const dataSourceDeps: DataSourceDeps = {
+  loadBundled: async () => {
+    const [data, version] = await Promise.all([loadBundledOverlayData(), loadBundledVersion()]);
+    return { data, version };
+  },
+  readCache: () => invoke<unknown>("read_overlay_data_cache"),
+  fetchFresh: () => invoke<unknown>("fetch_overlay_data"),
+  writeCache: (update) => invoke<void>("write_overlay_data_cache", { data: update }),
+};
+
+/** What to start with: the cached update if newer than the installer's data, else the installer's. */
+export function loadOverlayData(): Promise<LoadedOverlayData> {
+  return loadFromSources(dataSourceDeps);
+}
+
+/** The site's latest data if newer than `current`; null when offline, malformed or not newer. */
+export function refreshOverlayData(current: LoadedOverlayData): Promise<LoadedOverlayData | null> {
+  return refreshFromSources(current, dataSourceDeps);
 }

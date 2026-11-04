@@ -122,7 +122,21 @@ struct CollectorRuntime {
     pending: VecDeque<String>,
 }
 
+/// The player's most recent finished Mayhem game, for the "Share this game"
+/// card. Their own champion, result and augments only; it stays on this PC.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LastGame {
+    pub game_id: String,
+    pub champion_slug: String,
+    pub won: bool,
+    /// Augment slugs in the client's slot order.
+    pub augment_slugs: Vec<String>,
+    created_ms: i64,
+}
+
 pub struct CollectorState {
+    last_game: Mutex<Option<LastGame>>,
     settings_path: PathBuf,
     settings: Mutex<CollectorSettings>,
     catalog: Mutex<Option<MatchCatalog>>,
@@ -145,6 +159,7 @@ impl CollectorState {
         let queue = UploadQueue::new(data_directory.join("telemetry-queue"))?;
 
         Ok(Self {
+            last_game: Mutex::new(None),
             settings_path,
             settings: Mutex::new(settings),
             catalog: Mutex::new(None),
@@ -177,6 +192,19 @@ impl CollectorState {
             daily_limit: DAILY_EXPORT_LIMIT,
             queued_batches: self.queue.queued_count(),
             last_error: self.last_error.lock().ok().and_then(|error| error.clone()),
+        }
+    }
+
+    /// Keeps the newest finished game seen; older ones read later never replace it.
+    fn remember_last_game(&self, game: Option<LastGame>) {
+        let Some(game) = game else { return };
+        if let Ok(mut last) = self.last_game.lock() {
+            if last
+                .as_ref()
+                .map_or(true, |kept| game.created_ms > kept.created_ms)
+            {
+                *last = Some(game);
+            }
         }
     }
 
@@ -379,6 +407,31 @@ fn rounds_for_game(
         .collect()
 }
 
+/// The player's own row of a finished game: champion, result and augments.
+fn last_game_of(
+    detail: &serde_json::Value,
+    catalog: &MatchCatalog,
+    puuid: &str,
+    game_id: &str,
+) -> Option<LastGame> {
+    let participant = &detail["participants"][participant_index(detail, puuid)?];
+    let champion_id = participant
+        .get("championId")?
+        .as_i64()
+        .filter(|id| *id > 0)?;
+    let augment_slugs = participant_augments(participant, catalog);
+    if augment_slugs.is_empty() {
+        return None;
+    }
+    Some(LastGame {
+        game_id: game_id.to_string(),
+        champion_slug: catalog.champion_slug(champion_id),
+        won: participant.pointer("/stats/win")?.as_bool()?,
+        augment_slugs,
+        created_ms: detail.get("gameCreation")?.as_i64()?,
+    })
+}
+
 /// The export of one game from the client, with the contributor's rounds.
 fn export_game(
     detail: &serde_json::Value,
@@ -546,6 +599,7 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
             runtime.pending.push_front(game_id);
             break;
         }
+        state.remember_last_game(last_game_of(&detail, &catalog, &puuid, &game_id));
         let hash = game_hash(&game_id);
         match export_game(&detail, &catalog, &puuid, &runtime.picks) {
             Ok(export) => {
@@ -579,6 +633,12 @@ pub fn start_collection_loop(app: AppHandle) {
             tokio::time::sleep(TICK_INTERVAL).await;
         }
     });
+}
+
+/// The latest finished game for the share card, or none yet this session.
+#[tauri::command]
+pub fn get_last_game(state: State<'_, CollectorState>) -> Option<LastGame> {
+    state.last_game.lock().ok().and_then(|last| last.clone())
 }
 
 #[tauri::command]
@@ -685,6 +745,35 @@ mod tests {
                 "/lol-match-history/v1/products/lol/{puuid}/matches?begIndex=0&endIndex=20",
                 "/lol-match-history/v1/games/{gameId}",
             ]
+        );
+    }
+
+    #[test]
+    fn the_last_game_is_the_players_own_row_and_the_newest_one_wins() {
+        let game = last_game_of(&detail(), &catalog(), "forbidden-puuid-1", "991240001")
+            .expect("the fixture holds the player");
+        assert_eq!(game.champion_slug, "twistedfate");
+        assert!(!game.augment_slugs.is_empty());
+        assert_eq!(last_game_of(&detail(), &catalog(), "nobody", "1"), None);
+
+        let directory = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(directory.path().to_path_buf()).unwrap();
+        let older = LastGame {
+            created_ms: 1,
+            game_id: "old".into(),
+            ..game.clone()
+        };
+        let newer = LastGame {
+            created_ms: 2,
+            game_id: "new".into(),
+            ..game
+        };
+        state.remember_last_game(Some(newer));
+        state.remember_last_game(Some(older));
+        state.remember_last_game(None);
+        assert_eq!(
+            state.last_game.lock().unwrap().as_ref().unwrap().game_id,
+            "new"
         );
     }
 

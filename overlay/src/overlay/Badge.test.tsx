@@ -119,6 +119,15 @@ describe("Badge", () => {
     expect(markup).not.toContain("swapped");
   });
 
+  it("says a card with no grade is new this patch, only when told so", () => {
+    const fresh = html({ tier: null, rate: null, fresh: true });
+    expect(fresh).toContain("本版本新增，尚無數據");
+    expect(fresh).not.toContain("收集中");
+    expect(html({ tier: null, rate: null })).not.toContain("本版本新增");
+    // A graded card is never labelled "no data".
+    expect(html({ fresh: true })).not.toContain("本版本新增");
+  });
+
   it("names the partner a card pairs with, and how the pair compares with the other pairs", () => {
     const markup = html({ combo: { partner: "轟鳴低音", vs: 1.8 } });
     expect(markup).toContain("組合");

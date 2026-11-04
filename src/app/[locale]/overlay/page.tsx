@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { LinkDeviceForm } from "@/components/membership/AccountClient";
 import { OverlayDownloadButtons, visitorPlatform } from "@/components/overlay/OverlayDownloadButtons";
 import { Link } from "@/i18n/navigation";
-import { createOverlayDownloadDeps } from "@/lib/api/deps";
+import { LATEST_RELEASE, createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
+import { fetchLatestOverlayRelease } from "@/lib/overlay/latest-release";
 import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -51,10 +51,11 @@ async function readUserAgent(): Promise<string | null> {
 
 /**
  * The overlay (v3): what it looks like, what it does and never does, and the
- * one path to it: sign in → download. The pictures are the overlay's real
- * badges over stand-in cards (lib/overlay/shots), captioned as such. Any
- * signed-in account may download (owner decision 2026-10-28); the download
- * route checks the sign-in again, and its refusals land back here.
+ * one path to it: the download buttons. The pictures are the overlay's real
+ * badges over stand-in cards (lib/overlay/shots), captioned as such. Anyone
+ * may download without signing in (owner decision 2026-11-04, superseding
+ * 2026-10-28 "Sign-in only"); a signed-in visitor also gets the device link
+ * and the account link.
  */
 export default async function OverlayPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -71,8 +72,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const open = overlayDownloadEnabled();
   const signedIn = open ? await readSignedIn() : false;
   const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
-  const steps = [t("stepSignIn"), t("stepDownload")];
-  const current = signedIn === false ? 0 : 1;
+  const release = open && platforms.length > 0 ? await fetchLatestOverlayRelease(`${LATEST_RELEASE}/latest.json`) : null;
 
   return (
     <div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
@@ -144,55 +144,32 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
             <p className="mt-4 text-[15.5px] text-[var(--color-text-secondary)]">{t("notYet")}</p>
           ) : (
             <>
-              <ol className="mt-5 grid grid-cols-2 gap-px border border-[var(--color-border-default)] bg-[var(--color-border-default)]">
-                {steps.map((label, i) => {
-                  const state = i < current ? "done" : i === current ? "now" : "todo";
-                  return (
-                    <li
-                      key={label}
-                      aria-current={state === "now" ? "step" : undefined}
-                      className={`flex min-h-12 items-center gap-2 bg-[var(--color-bg-card)] px-3 font-display text-[13px] font-bold uppercase leading-tight tracking-[.06em] ${
-                        state === "now"
-                          ? "text-[var(--color-text-primary)] shadow-[inset_0_-3px_0_var(--color-neon-primary)]"
-                          : state === "done"
-                            ? "text-[var(--color-text-secondary)]"
-                            : "text-[var(--color-text-muted)]"
-                      }`}
-                    >
-                      <span aria-hidden="true" className={state === "done" ? "text-[var(--color-neon-primary)]" : ""}>
-                        {state === "done" ? "✓" : i + 1}
-                      </span>
-                      {label}
-                    </li>
-                  );
-                })}
-              </ol>
-
-              {signedIn === false ? (
-                <div className="mt-5 flex flex-col items-start gap-3">
-                  <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("signInBody")}</p>
-                  <GoogleSignInButton next="/overlay" label={tm("signInCta")} />
-                </div>
-              ) : (
-                <div className="mt-5 flex flex-col items-start gap-3">
-                  <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("readyBody")}</p>
-                  {platforms.length === 0 ? (
-                    <p className="text-[15.5px] text-[var(--color-text-secondary)]">{tm("downloadUnavailable")}</p>
-                  ) : (
-                    <OverlayDownloadButtons
-                      platforms={platforms}
-                      preferred={visitorPlatform(await readUserAgent())}
-                      labels={{
-                        windows: { label: t("download"), note: t("downloadWindowsNote") },
-                        mac: { label: tm("downloadMac"), note: t("downloadMacNote") },
-                      }}
-                    />
-                  )}
-                  {platforms.includes("mac") && (
-                    <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">{t("downloadMacGatekeeper")}</p>
-                  )}
-                </div>
-              )}
+              <div className="mt-5 flex flex-col items-start gap-3">
+                <p className="text-[15.5px] leading-normal text-[var(--color-text-secondary)]">{t("readyBody")}</p>
+                {platforms.length === 0 ? (
+                  <p className="text-[15.5px] text-[var(--color-text-secondary)]">{tm("downloadUnavailable")}</p>
+                ) : (
+                  <OverlayDownloadButtons
+                    platforms={platforms}
+                    preferred={visitorPlatform(await readUserAgent())}
+                    labels={{
+                      windows: { label: t("download"), note: t("downloadWindowsNote") },
+                      mac: { label: tm("downloadMac"), note: t("downloadMacNote") },
+                    }}
+                  />
+                )}
+                {platforms.includes("mac") && (
+                  <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">{t("downloadMacGatekeeper")}</p>
+                )}
+                {release && (
+                  <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">
+                    {t("currentVersion", {
+                      version: release.version,
+                      date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(release.publishedAt)),
+                    })}
+                  </p>
+                )}
+              </div>
 
               {signedIn !== false && deviceLinkEnabled() && (
                 <div className="mt-6 border-t border-[var(--color-border-default)] pt-5">

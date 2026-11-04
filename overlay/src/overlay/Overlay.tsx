@@ -67,7 +67,7 @@ import "./overlay.css";
  * in the tray.
  */
 export default function Overlay() {
-  const { data, error: dataError } = useOverlayData();
+  const { data, loaded, error: dataError } = useOverlayData();
   const detection = useTauriEvent<GameDetection>(GAME_DETECTION_EVENT, "get_game_detection");
   // Windows and macOS push this from the window-following loop; elsewhere it stays null.
   const windowState = useTauriEvent<GameWindowState>(GAME_WINDOW_EVENT, "get_game_window_state");
@@ -194,6 +194,7 @@ export default function Overlay() {
     ocrReady,
     cardReading,
     dataError,
+    dataVersion: loaded ? { version: loaded.version, source: loaded.source } : null,
     update,
     itemSets,
     panel: inChampSelect ? panel : null,
@@ -229,6 +230,11 @@ export default function Overlay() {
   // without one is a card without data yet, and says so.
   const graded = Boolean(
     fetched?.tiers ?? (championSlug && data?.tiers?.champions[championSlug]),
+  );
+  // Cards the site's catalog dates to this patch (they have no games yet).
+  const freshSlugs = useMemo(
+    () => new Set((fetched?.live ?? []).filter((augment) => augment.newThisPatch).map((augment) => augment.slug)),
+    [fetched],
   );
   const unknownPosition = scan.unknownRegion === null ? null : positions[scan.unknownRegion];
   // One reroll number per screen, on the best card, and only while ARAMKit's
@@ -301,6 +307,7 @@ export default function Overlay() {
               pick={pick?.stats ?? null}
               swap={swap}
               combo={comboOf(card.augment.slug)}
+              fresh={freshSlugs.has(card.augment.slug)}
               position={position}
             />
           );
