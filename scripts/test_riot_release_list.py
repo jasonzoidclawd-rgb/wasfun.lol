@@ -101,5 +101,53 @@ class RiotReleaseListTests(unittest.TestCase):
         self.assertEqual(manifest_introductions([riot, reviewed]), {"BEES": "26.21", "RISE": "26.22"})
 
 
+class RaritylessAdditionTests(unittest.TestCase):
+    """26.22's notes give no rarity: a name alone matches when exactly one registry row has it."""
+
+    def run_notes(self, names, roster=ROSTER):
+        metadata = {"patches": [{
+            "version": "26.22",
+            "publishedAt": "2026-11-03T18:00:00.000Z",
+            "modeNotes": {"mayhem": {
+                "source": "riot-notes",
+                "newAugments": [{"name": name, "rarity": None} for name in names],
+                "removedAugments": [],
+            }},
+        }]}
+        return riot_release_manifests(metadata, registry_rows_for_release_lists(roster))
+
+    def test_rise_bang_matches_registry_rise_and_takes_its_rarity(self):
+        (manifest,), report = self.run_notes(["One Hit Wonder", "RISE!"])
+
+        rows = {row["augmentId"]: row for row in manifest["additions"]["rows"]}
+        self.assertEqual(rows["RISE"]["rarity"], "prismatic")
+        self.assertEqual(rows["RISE"]["listedName"], "RISE!")
+        self.assertEqual(rows["OneHitWonder"]["rarity"], "gold")
+        self.assertEqual(report["26.22"]["unmatched"], [])
+
+    def test_name_drift_in_case_and_punctuation_still_matches(self):
+        (manifest,), _ = self.run_notes(["ONE HIT  WONDER"])
+
+        self.assertEqual([row["augmentId"] for row in manifest["additions"]["rows"]], ["OneHitWonder"])
+
+    def test_an_ambiguous_name_stays_unmatched_and_reported(self):
+        manifests, report = self.run_notes(["Twin"])
+
+        self.assertEqual(manifests, [])
+        self.assertEqual(report["26.22"]["unmatched"], [{"kind": "added", "name": "Twin", "rarity": None, "registryRows": 2}])
+
+    def test_a_rarityless_manifest_row_is_admitted_by_the_base_catalog(self):
+        (manifest,), _ = self.run_notes(["RISE!"])
+        catalog = build_base_catalog(
+            roster=ROSTER,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {}}},
+            fetched_at="2026-11-04T00:00:00+00:00",
+            release_manifest=[manifest],
+        )
+
+        self.assertIn("RISE", [row["augmentId"] for row in catalog["augments"]])
+
+
 if __name__ == "__main__":
     unittest.main()
