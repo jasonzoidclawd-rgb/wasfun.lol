@@ -3,7 +3,77 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-  "observed_at": "2026-11-04T17:54:47.750478Z",
-  "events": []
+  "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+  "observed_at": "2026-11-04T23:04:06.199737Z",
+  "events": [
+    {
+      "entity_type": "augment",
+      "canonical_id": "Fortified",
+      "slug": "fortified",
+      "names": {
+        "en": "Fortified"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Fortified",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "MysticGuard",
+      "slug": "mystic-guard",
+      "names": {
+        "en": "Mystic Guard"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Mystic Guard",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SteadfastPresence",
+      "slug": "steadfast-presence",
+      "names": {
+        "en": "Steadfast Presence"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Steadfast Presence",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": false
+    }
+  ]
 }

@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.23.8350685+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-  "observed_at": "2026-11-04T17:54:47.750478Z",
+  "source_version": "16.23.8355229+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+  "observed_at": "2026-11-04T23:04:06.199737Z",
   "source_url": "",
   "entities": [
     {
@@ -4642,6 +4642,18 @@
     },
     {
       "fields": {
+        "name": "Fortified",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "Fortified",
+      "names": {
+        "en": "Fortified"
+      },
+      "slug": "fortified"
+    },
+    {
+      "fields": {
         "name": "Fruitify",
         "rarity": "silver",
         "tooltip": "Scoring a Takedown causes the slain champion to explode into @FruitsPerTakedown@ <keyword>Fruit</keyword>.<br><keyword>Fruit</keyword> <healing>restores @HealingPerFruit@ of your maximum health</healing> and restores <scaleMana>@ManaPerFruit@ of your maximum Mana</scaleMana>.<br><br><rules><keyword>Fruit</keyword> also grant @WeirdResourcePerFruit@ <energy>Energy</energy>, <energy>Fury</energy>, <energy>Rage</energy>, <energy>Dragonfury</energy>, and <energy>Courage</energy>.<br><br>Fruit Generated: @f1@</rules>"
@@ -5314,6 +5326,18 @@
     },
     {
       "fields": {
+        "name": "Mystic Guard",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "id": "MysticGuard",
+      "names": {
+        "en": "Mystic Guard"
+      },
+      "slug": "mystic-guard"
+    },
+    {
+      "fields": {
         "name": "Nature is Healing",
         "rarity": "gold",
         "tooltip": "Entering <keyword>Brush</keyword> restores <healing>@FlatHeal@ + @MissingHealthHeal@ Missing Health</healing>, @BrushCooldown@ second cooldown per brush.<br><br>Total Healing: @f1.0@"
@@ -5911,6 +5935,18 @@
         "zh-TW": "刺刺"
       },
       "slug": "stabby-stabby"
+    },
+    {
+      "fields": {
+        "name": "Steadfast Presence",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "id": "SteadfastPresence",
+      "names": {
+        "en": "Steadfast Presence"
+      },
+      "slug": "steadfast-presence"
     },
     {
       "fields": {

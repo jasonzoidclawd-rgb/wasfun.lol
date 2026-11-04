@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-  "observed_at": "2026-11-04T17:54:47.750478Z",
+  "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+  "observed_at": "2026-11-04T23:04:06.199737Z",
   "status": "fresh",
   "events": [
     {
@@ -568,6 +568,39 @@
       "observed_cycles": 11,
       "last_seen_cycle": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
       "last_seen_at": "2026-10-30T03:52:16.151766Z"
+    },
+    {
+      "after": {
+        "name": "Fortified",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "Fortified",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8355229+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "entity_type": "augment",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Fortified"
+      },
+      "slug": "fortified",
+      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "last_seen_at": "2026-11-04T23:04:06.199737Z"
     },
     {
       "after": {
@@ -1485,6 +1518,39 @@
     },
     {
       "after": {
+        "name": "Mystic Guard",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "MysticGuard",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8355229+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "entity_type": "augment",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mystic Guard"
+      },
+      "slug": "mystic-guard",
+      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "last_seen_at": "2026-11-04T23:04:06.199737Z"
+    },
+    {
+      "after": {
         "name": "No Mana, No Problem",
         "rarity": "silver",
         "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> from your items is converted into <scaleAP>%i:scaleAP% Ability Power</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ Mana</scaleMana> to <scaleAP>@Calc_APPerMana@ Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by @APAmp*100@%</scaleAP>.<br><br><rules>Bonus Ability Power: @f1.1@</rules>"
@@ -1902,6 +1968,39 @@
       "observed_cycles": 9,
       "last_seen_cycle": "pbe-cycle-16.20.8214880+branch.main.content.beta",
       "last_seen_at": "2026-09-23T15:53:23.923101Z"
+    },
+    {
+      "after": {
+        "name": "Steadfast Presence",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "SteadfastPresence",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8355229+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "entity_type": "augment",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Steadfast Presence"
+      },
+      "slug": "steadfast-presence",
+      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "last_seen_at": "2026-11-04T23:04:06.199737Z"
     },
     {
       "after": {
