@@ -68,13 +68,6 @@ const LATEST_ARTIFACT: Record<OverlayPlatform, string> = {
 
 export function createOverlayDownloadDeps(): OverlayDownloadApiDeps {
   return {
-    getUser: async () => {
-      const client = await createClient();
-      const {
-        data: { user },
-      } = await client.auth.getUser();
-      return user ? { id: user.id } : null;
-    },
     artifactUrl: (platform: OverlayPlatform) => {
       const pinned = platform === "windows" ? process.env.MAYHEM_OVERLAY_WINDOWS_URL : process.env.MAYHEM_OVERLAY_MAC_URL;
       return pinned || LATEST_ARTIFACT[platform];

@@ -9,7 +9,6 @@ import {
 } from "../api/downloads";
 function deps(overrides: Partial<OverlayDownloadApiDeps> = {}): OverlayDownloadApiDeps {
   return {
-    getUser: async () => ({ id: "user-1" }),
     artifactUrl: (platform: OverlayPlatform) =>
       platform === "windows"
         ? "https://downloads.example.test/windows.exe"
@@ -23,38 +22,34 @@ function get(platform: string): Request {
 }
 
 describe("handleOverlayDownload", () => {
-  test("unauthenticated users cannot access the download route", async () => {
-    const response = await handleOverlayDownload(get("windows"), deps({
-      getUser: async () => null,
-    }));
-
-    expect(response.status).toBe(401);
-    expect(await response.json()).toEqual({ error: "unauthenticated" });
-  });
-
-  test("any signed-in account may download, with no entitlement or code (owner decision 2026-10-28)", async () => {
+  test("anyone may download without signing in (owner decision 2026-11-04)", async () => {
     const response = await handleOverlayDownload(get("windows"), deps());
 
     expect(response.status).toBe(302);
   });
 
-  test("a signed-in account is redirected to the configured Windows artifact", async () => {
+  test("the route never asks who is downloading", () => {
+    const source = readFileSync(path.join(process.cwd(), "src/lib/api/downloads.ts"), "utf8");
+    expect(source).not.toContain("getUser");
+    expect(source).not.toContain("unauthenticated");
+  });
+
+  test("a visitor is redirected to the configured Windows artifact", async () => {
     const response = await handleOverlayDownload(get("windows"), deps());
 
     expect(response.status).toBe(302);
     expect(response.headers.get("location")).toBe("https://downloads.example.test/windows.exe");
   });
 
-  test("a signed-in account is redirected to the configured Mac artifact", async () => {
+  test("a visitor is redirected to the configured Mac artifact", async () => {
     const response = await handleOverlayDownload(get("mac"), deps());
 
     expect(response.status).toBe(302);
     expect(response.headers.get("location")).toBe("https://downloads.example.test/mac.dmg");
   });
 
-  test("unauthorized responses do not expose configured artifact URLs", async () => {
-    const response = await handleOverlayDownload(get("windows"), deps({
-      getUser: async () => null,
+  test("refusals do not expose configured artifact URLs", async () => {
+    const response = await handleOverlayDownload(get("linux"), deps({
       artifactUrl: () => "https://downloads.example.test/private-token.exe?token=secret",
     }));
 
@@ -63,7 +58,7 @@ describe("handleOverlayDownload", () => {
     expect(body).not.toContain("secret");
   });
 
-  test("authorized users get a safe error when an artifact URL is not configured", async () => {
+  test("visitors get a safe error when an artifact URL is not configured", async () => {
     const response = await handleOverlayDownload(get("mac"), deps({
       artifactUrl: () => null,
     }));
@@ -84,8 +79,10 @@ describe("overlay page is the one path to the download", () => {
   const source = readFileSync(path.join(process.cwd(), "src/app/[locale]/overlay/page.tsx"), "utf8");
   const account = readFileSync(path.join(process.cwd(), "src/app/[locale]/account/page.tsx"), "utf8");
 
-  test("a signed-out visitor is walked to sign-in, then the download buttons", () => {
-    expect(source).toMatch(/signedIn === false \?[\s\S]*<GoogleSignInButton next="\/overlay"[\s\S]*<OverlayDownloadButtons/);
+  test("every visitor gets the download buttons, with no sign-in step first (owner decision 2026-11-04)", () => {
+    expect(source).toContain("<OverlayDownloadButtons");
+    expect(source).not.toContain("GoogleSignInButton");
+    expect(source).not.toContain('t("stepSignIn")');
     expect(source).not.toContain("<RedeemForm");
   });
 
@@ -143,10 +140,10 @@ describe("browser refusals land on a page", () => {
       headers: { accept: "text/html,application/xhtml+xml" },
     });
 
-  test("a signed-out click goes to the overlay page's sign-in step", async () => {
-    const response = await handleOverlayDownload(html("windows"), deps({ getUser: async () => null }));
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("https://wasfun.lol/overlay#get");
+  test("a signed-out browser click goes straight to the installer", async () => {
+    const response = await handleOverlayDownload(html("windows"), deps());
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("https://downloads.example.test/windows.exe");
   });
 
   test("an unconfigured installer sends the browser back to the overlay page", async () => {
