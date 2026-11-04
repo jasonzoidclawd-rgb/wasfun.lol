@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-03T17:27:43.189296+00:00",
+  "scraped_at": "2026-11-04T15:31:25.991883+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -33,6 +33,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aatrox",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -68,6 +75,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -93,13 +107,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "aatrox",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aatrox",
@@ -140,6 +147,13 @@
       "champion": "aatrox",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aatrox",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -386,7 +400,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aatrox",
@@ -546,13 +560,6 @@
       "champion": "aatrox",
       "augment": "Brass Blast",
       "augmentSlug": "brass-blast",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "aatrox",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -960,7 +967,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "ahri",
@@ -1149,7 +1156,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ahri",
@@ -1184,7 +1191,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ahri",
@@ -1192,13 +1199,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ahri",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ahri",
@@ -1394,7 +1394,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ahri",
@@ -1937,13 +1937,6 @@
     },
     {
       "champion": "akshan",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "akshan",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -1993,17 +1986,17 @@
     },
     {
       "champion": "akshan",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "akshan",
       "augment": "BONK!",
       "augmentSlug": "bonk",
       "tier": "B",
       "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "akshan",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "akshan",
@@ -2025,6 +2018,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "akshan",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "akshan",
@@ -2310,6 +2310,13 @@
       "champion": "akshan",
       "augment": "Spirit Bomb",
       "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "akshan",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -2903,6 +2910,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ambessa",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -2931,6 +2945,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ambessa",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -2949,13 +2970,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ambessa",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ambessa",
@@ -3003,6 +3017,13 @@
       "champion": "ambessa",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ambessa",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -3221,7 +3242,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ambessa",
@@ -3400,13 +3421,6 @@
     },
     {
       "champion": "ambessa",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "ambessa",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "C",
@@ -3571,7 +3585,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "amumu",
@@ -3862,6 +3876,13 @@
     },
     {
       "champion": "anivia",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "anivia",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -3992,13 +4013,6 @@
       "augmentSlug": "tooth-fairy",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "anivia",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "annie",
@@ -4187,7 +4201,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "annie",
@@ -4303,6 +4317,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "annie",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -4380,17 +4401,10 @@
     },
     {
       "champion": "annie",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "annie",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "annie",
@@ -4439,7 +4453,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "annie",
@@ -4447,13 +4461,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "annie",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "annie",
@@ -4649,7 +4656,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "annie",
@@ -4709,6 +4716,13 @@
     },
     {
       "champion": "aphelios",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aphelios",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -4737,6 +4751,13 @@
     },
     {
       "champion": "aphelios",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aphelios",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -4748,13 +4769,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "aphelios",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aphelios",
@@ -4788,6 +4802,13 @@
       "champion": "aphelios",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aphelios",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -4929,7 +4950,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aphelios",
@@ -5734,7 +5755,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aurora",
@@ -5783,7 +5804,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aurora",
@@ -5791,13 +5812,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "aurora",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aurora",
@@ -6014,7 +6028,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aurora",
@@ -7502,6 +7516,13 @@
     },
     {
       "champion": "belveth",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "belveth",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -7530,17 +7551,17 @@
     },
     {
       "champion": "belveth",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "belveth",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "belveth",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "belveth",
@@ -7583,6 +7604,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "belveth",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "belveth",
@@ -8300,6 +8328,13 @@
     },
     {
       "champion": "brand",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "brand",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -8433,17 +8468,10 @@
     },
     {
       "champion": "brand",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "brand",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "brand",
@@ -8491,13 +8519,6 @@
       "champion": "brand",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "brand",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -8695,7 +8716,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "brand",
@@ -9070,6 +9091,13 @@
     },
     {
       "champion": "briar",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "briar",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -9098,6 +9126,13 @@
     },
     {
       "champion": "briar",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "briar",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -9109,13 +9144,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "briar",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "briar",
@@ -9157,7 +9185,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "briar",
@@ -9318,7 +9346,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "briar",
@@ -9340,6 +9368,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "briar",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "briar",
@@ -9480,13 +9515,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "briar",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "briar",
@@ -9525,6 +9553,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -9560,6 +9595,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -9571,13 +9613,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "caitlyn",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "caitlyn",
@@ -9618,6 +9653,13 @@
       "champion": "caitlyn",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "caitlyn",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -9787,7 +9829,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "caitlyn",
@@ -9959,6 +10001,13 @@
     },
     {
       "champion": "camille",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "camille",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -10001,6 +10050,13 @@
     },
     {
       "champion": "camille",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "camille",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -10019,13 +10075,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "camille",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "camille",
@@ -10052,6 +10101,13 @@
       "champion": "camille",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "camille",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -10221,7 +10277,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "camille",
@@ -10519,13 +10575,6 @@
     },
     {
       "champion": "camille",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "camille",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -10729,6 +10778,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "S",
@@ -10918,17 +10974,10 @@
     },
     {
       "champion": "cassiopeia",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
-    },
-    {
-      "champion": "cassiopeia",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "cassiopeia",
@@ -10977,7 +11026,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "cassiopeia",
@@ -10985,13 +11034,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "cassiopeia",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "cassiopeia",
@@ -11194,7 +11236,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "cassiopeia",
@@ -11474,7 +11516,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "chogath",
@@ -11642,7 +11684,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "chogath",
@@ -11690,13 +11732,6 @@
       "champion": "chogath",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "chogath",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -11894,7 +11929,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "chogath",
@@ -12010,6 +12045,13 @@
     },
     {
       "champion": "corki",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "corki",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -12021,6 +12063,13 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
+    },
+    {
+      "champion": "corki",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "corki",
@@ -12052,6 +12101,13 @@
     },
     {
       "champion": "corki",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "corki",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -12063,13 +12119,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "corki",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "corki",
@@ -12286,7 +12335,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "corki",
@@ -12492,13 +12541,6 @@
       "ref": "mechanical:lifesteal"
     },
     {
-      "champion": "corki",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
       "champion": "darius",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -12577,6 +12619,13 @@
     },
     {
       "champion": "darius",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "darius",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -12605,6 +12654,13 @@
     },
     {
       "champion": "darius",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "darius",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -12616,13 +12672,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "darius",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "darius",
@@ -12804,7 +12853,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "darius",
@@ -13350,7 +13399,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "diana",
@@ -13385,7 +13434,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "diana",
@@ -13393,13 +13442,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "diana",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "diana",
@@ -13574,7 +13616,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "diana",
@@ -13655,6 +13697,13 @@
     },
     {
       "champion": "draven",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "draven",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -13690,6 +13739,13 @@
     },
     {
       "champion": "draven",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "draven",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -13708,13 +13764,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "draven",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "draven",
@@ -13776,6 +13825,13 @@
       "champion": "draven",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "draven",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -14015,7 +14071,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "draven",
@@ -15156,7 +15212,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "elise",
@@ -16458,7 +16514,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "ezreal",
@@ -16546,6 +16602,13 @@
     },
     {
       "champion": "ezreal",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ezreal",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -16581,8 +16644,8 @@
     },
     {
       "champion": "ezreal",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -16627,6 +16690,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "ezreal",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ezreal",
@@ -16903,6 +16973,13 @@
     },
     {
       "champion": "fiddlesticks",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "fiddlesticks",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -17133,11 +17210,11 @@
       "ref": "mechanical:immobilize_trigger"
     },
     {
-      "champion": "fiddlesticks",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:W/E/R"
+      "champion": "fiora",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "fiora",
@@ -17169,6 +17246,13 @@
     },
     {
       "champion": "fiora",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "fiora",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -17180,13 +17264,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "fiora",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "fiora",
@@ -17213,6 +17290,13 @@
       "champion": "fiora",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "fiora",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -17375,7 +17459,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "fiora",
@@ -18195,6 +18279,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "galio",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "galio",
@@ -18328,13 +18419,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "galio",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "galio",
@@ -18807,6 +18891,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "garen",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -18835,6 +18926,13 @@
     },
     {
       "champion": "garen",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "garen",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -18846,13 +18944,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "garen",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "garen",
@@ -18894,7 +18985,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "garen",
@@ -19055,7 +19146,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "garen",
@@ -19201,13 +19292,6 @@
       "champion": "garen",
       "augment": "Brass Blast",
       "augmentSlug": "brass-blast",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "garen",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -19552,7 +19636,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "gnar",
@@ -19647,6 +19731,13 @@
     },
     {
       "champion": "gnar",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "gnar",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -19682,8 +19773,8 @@
     },
     {
       "champion": "gnar",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -19721,6 +19812,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "gnar",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "gnar",
@@ -20168,7 +20266,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "gragas",
@@ -20606,6 +20704,13 @@
     },
     {
       "champion": "graves",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "graves",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -20641,6 +20746,13 @@
     },
     {
       "champion": "graves",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "graves",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -20659,13 +20771,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "graves",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "graves",
@@ -20720,6 +20825,13 @@
       "champion": "graves",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "graves",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -20952,7 +21064,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "graves",
@@ -21418,6 +21530,13 @@
     },
     {
       "champion": "hecarim",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "hecarim",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -21453,6 +21572,13 @@
     },
     {
       "champion": "hecarim",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "hecarim",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -21471,13 +21597,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "hecarim",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hecarim",
@@ -21519,7 +21638,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hecarim",
@@ -21680,7 +21799,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hecarim",
@@ -22240,7 +22359,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "heimerdinger",
@@ -22288,13 +22407,6 @@
       "champion": "heimerdinger",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -22506,7 +22618,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "heimerdinger",
@@ -22716,7 +22828,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hwei",
@@ -22764,13 +22876,6 @@
       "champion": "hwei",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "hwei",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -22975,7 +23080,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hwei",
@@ -23091,6 +23196,13 @@
     },
     {
       "champion": "illaoi",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "illaoi",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -23119,6 +23231,13 @@
     },
     {
       "champion": "illaoi",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "illaoi",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -23130,13 +23249,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "illaoi",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "illaoi",
@@ -23170,6 +23282,13 @@
       "champion": "illaoi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "illaoi",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -23297,7 +23416,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "illaoi",
@@ -23455,6 +23574,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "irelia",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -23490,6 +23616,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "irelia",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -23508,13 +23641,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "irelia",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "irelia",
@@ -23541,6 +23667,13 @@
       "champion": "irelia",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "irelia",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -23724,7 +23857,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "irelia",
@@ -24487,7 +24620,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ivern",
@@ -24522,7 +24655,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ivern",
@@ -24530,13 +24663,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ivern",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ivern",
@@ -24725,7 +24851,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ivern",
@@ -25408,6 +25534,13 @@
     },
     {
       "champion": "jarvaniv",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jarvaniv",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -25436,6 +25569,13 @@
     },
     {
       "champion": "jarvaniv",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jarvaniv",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -25447,13 +25587,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "jarvaniv",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jarvaniv",
@@ -25487,6 +25620,13 @@
       "champion": "jarvaniv",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jarvaniv",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -25649,7 +25789,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jarvaniv",
@@ -26510,7 +26650,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "jhin",
@@ -26563,6 +26703,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -26591,6 +26738,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -26602,13 +26756,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jhin",
@@ -26642,6 +26789,13 @@
       "champion": "jhin",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -26776,7 +26930,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jhin",
@@ -27004,6 +27158,13 @@
     },
     {
       "champion": "jinx",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jinx",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -27039,6 +27200,13 @@
     },
     {
       "champion": "jinx",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jinx",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -27050,13 +27218,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "jinx",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jinx",
@@ -27104,6 +27265,13 @@
       "champion": "jinx",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jinx",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -27273,7 +27441,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jinx",
@@ -27445,6 +27613,13 @@
     },
     {
       "champion": "kaisa",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kaisa",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -27473,6 +27648,13 @@
     },
     {
       "champion": "kaisa",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kaisa",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -27491,13 +27673,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kaisa",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kaisa",
@@ -27531,6 +27706,13 @@
       "champion": "kaisa",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kaisa",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -27721,7 +27903,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kaisa",
@@ -28082,6 +28264,13 @@
     },
     {
       "champion": "kalista",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kalista",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -28110,6 +28299,13 @@
     },
     {
       "champion": "kalista",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kalista",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -28128,13 +28324,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kalista",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kalista",
@@ -28182,6 +28371,13 @@
       "champion": "kalista",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kalista",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -28407,7 +28603,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kalista",
@@ -29093,7 +29289,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "karthus",
@@ -29141,13 +29337,6 @@
       "champion": "karthus",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -29338,7 +29527,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "karthus",
@@ -29993,6 +30182,13 @@
     },
     {
       "champion": "katarina",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "katarina",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -30107,13 +30303,6 @@
       "champion": "katarina",
       "augment": "Terror",
       "augmentSlug": "terror",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "katarina",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -30721,13 +30910,6 @@
     },
     {
       "champion": "kayn",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kayn",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -30784,17 +30966,17 @@
     },
     {
       "champion": "kayn",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kayn",
       "augment": "BONK!",
       "augmentSlug": "bonk",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "kayn",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kayn",
@@ -30816,6 +30998,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "kayn",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kayn",
@@ -31050,6 +31239,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kayn",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "C",
@@ -31277,7 +31473,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "kennen",
@@ -31285,6 +31481,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "kennen",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "kennen",
@@ -31421,17 +31624,10 @@
     },
     {
       "champion": "kennen",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "kennen",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kennen",
@@ -31479,13 +31675,6 @@
       "champion": "kennen",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "kennen",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -31683,7 +31872,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kennen",
@@ -31729,6 +31918,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "khazix",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -31764,6 +31960,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "khazix",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -31782,13 +31985,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "khazix",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "khazix",
@@ -31815,6 +32011,13 @@
       "champion": "khazix",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "khazix",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -32040,7 +32243,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "khazix",
@@ -32345,6 +32548,13 @@
     },
     {
       "champion": "kindred",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kindred",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -32380,6 +32590,13 @@
     },
     {
       "champion": "kindred",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kindred",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -32391,13 +32608,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kindred",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kindred",
@@ -32431,6 +32641,13 @@
       "champion": "kindred",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kindred",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -32600,7 +32817,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kindred",
@@ -33052,13 +33269,6 @@
     },
     {
       "champion": "kled",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "kled",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -33122,6 +33332,13 @@
     },
     {
       "champion": "kled",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kled",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
@@ -33133,13 +33350,6 @@
       "augmentSlug": "bonk",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "kled",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kled",
@@ -33168,6 +33378,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "kled",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kled",
@@ -33418,6 +33635,13 @@
       "champion": "kled",
       "augment": "Spirit Bomb",
       "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kled",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -33731,6 +33955,13 @@
     },
     {
       "champion": "ksante",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ksante",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -33780,6 +34011,13 @@
     },
     {
       "champion": "ksante",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ksante",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "S",
@@ -33791,13 +34029,6 @@
       "augmentSlug": "dashing",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "ksante",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ksante",
@@ -34000,7 +34231,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ksante",
@@ -34609,7 +34840,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "leblanc",
@@ -34643,13 +34874,6 @@
       "champion": "leblanc",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "leblanc",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -34840,7 +35064,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "leblanc",
@@ -34928,6 +35152,13 @@
     },
     {
       "champion": "leesin",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "leesin",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -34963,6 +35194,13 @@
     },
     {
       "champion": "leesin",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "leesin",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -34981,13 +35219,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "leesin",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "leesin",
@@ -35035,6 +35266,13 @@
       "champion": "leesin",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "leesin",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -35253,7 +35491,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "leesin",
@@ -35845,6 +36083,13 @@
     },
     {
       "champion": "lillia",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "lillia",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -36013,17 +36258,10 @@
     },
     {
       "champion": "lillia",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "lillia",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lillia",
@@ -36071,13 +36309,6 @@
       "champion": "lillia",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lillia",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -36289,7 +36520,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lillia",
@@ -36639,7 +36870,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lissandra",
@@ -36688,7 +36919,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lissandra",
@@ -36696,13 +36927,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lissandra",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lissandra",
@@ -36912,7 +37136,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lissandra",
@@ -37252,6 +37476,13 @@
     },
     {
       "champion": "lucian",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lucian",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -37280,6 +37511,13 @@
     },
     {
       "champion": "lucian",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lucian",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -37298,13 +37536,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "lucian",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lucian",
@@ -37359,6 +37590,13 @@
       "champion": "lucian",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lucian",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -37577,7 +37815,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lucian",
@@ -37952,6 +38190,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "lulu",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -38050,17 +38295,10 @@
     },
     {
       "champion": "lulu",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "lulu",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lulu",
@@ -38109,7 +38347,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lulu",
@@ -38117,13 +38355,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lulu",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lulu",
@@ -38319,7 +38550,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lulu",
@@ -39138,7 +39369,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "malphite",
@@ -39331,6 +39562,13 @@
     },
     {
       "champion": "malphite",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "malphite",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "C",
@@ -39359,8 +39597,8 @@
     },
     {
       "champion": "malphite",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -39502,7 +39740,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "malphite",
@@ -39585,6 +39823,13 @@
       "champion": "malzahar",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
       "tier": "S",
       "ref": "mechanical:dot_synergy"
     },
@@ -39782,7 +40027,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "malzahar",
@@ -39933,17 +40178,10 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "malzahar",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "malzahar",
@@ -39991,13 +40229,6 @@
       "champion": "malzahar",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "malzahar",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -40188,7 +40419,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "malzahar",
@@ -40668,6 +40899,13 @@
     },
     {
       "champion": "masteryi",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "masteryi",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -40696,6 +40934,13 @@
     },
     {
       "champion": "masteryi",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "masteryi",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -40707,13 +40952,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "masteryi",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "masteryi",
@@ -40740,6 +40978,13 @@
       "champion": "masteryi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "masteryi",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -40902,7 +41147,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "masteryi",
@@ -40966,13 +41211,6 @@
       "augmentSlug": "final-form",
       "tier": "A",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "masteryi",
-      "augment": "Firebrand",
-      "augmentSlug": "firebrand",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "masteryi",
@@ -41214,6 +41452,13 @@
     },
     {
       "champion": "mel",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "mel",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -41253,6 +41498,13 @@
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "mel",
+      "augment": "Draw Your Sword",
+      "augmentSlug": "draw-your-sword",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
     },
     {
       "champion": "mel",
@@ -41340,6 +41592,13 @@
     },
     {
       "champion": "mel",
+      "augment": "Quickstep",
+      "augmentSlug": "quickstep",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "mel",
       "augment": "Siphon",
       "augmentSlug": "siphon",
       "tier": "B",
@@ -41400,13 +41659,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "mel",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "mel",
@@ -41613,6 +41865,13 @@
     },
     {
       "champion": "milio",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "milio",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -41736,13 +41995,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "milio",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "milio",
@@ -41977,6 +42229,13 @@
     },
     {
       "champion": "missfortune",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "missfortune",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -42012,6 +42271,13 @@
     },
     {
       "champion": "missfortune",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "missfortune",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -42023,13 +42289,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "missfortune",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "missfortune",
@@ -42078,7 +42337,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "missfortune",
@@ -42295,7 +42554,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "missfortune",
@@ -42317,6 +42576,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "missfortune",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "missfortune",
@@ -42480,13 +42746,6 @@
       "ref": "mechanical:lifesteal"
     },
     {
-      "champion": "missfortune",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
       "champion": "monkeyking",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
@@ -42499,6 +42758,13 @@
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
+    },
+    {
+      "champion": "monkeyking",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "monkeyking",
@@ -42537,6 +42803,13 @@
     },
     {
       "champion": "monkeyking",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "monkeyking",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -42555,13 +42828,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "monkeyking",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "monkeyking",
@@ -42617,7 +42883,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "monkeyking",
@@ -42897,7 +43163,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "monkeyking",
@@ -42926,6 +43192,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "monkeyking",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "monkeyking",
@@ -43145,13 +43418,6 @@
       "ref": "mechanical:lifesteal"
     },
     {
-      "champion": "monkeyking",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
       "champion": "mordekaiser",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -43227,6 +43493,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "mordekaiser",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "mordekaiser",
@@ -43395,13 +43668,6 @@
       "augmentSlug": "tooth-fairy",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "mordekaiser",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
     },
     {
       "champion": "mordekaiser",
@@ -43622,6 +43888,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "morgana",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -43727,17 +44000,10 @@
     },
     {
       "champion": "morgana",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "morgana",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "morgana",
@@ -43786,7 +44052,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "morgana",
@@ -43794,13 +44060,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "morgana",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "morgana",
@@ -44010,7 +44269,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "morgana",
@@ -44315,13 +44574,6 @@
     },
     {
       "champion": "naafiri",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "naafiri",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -44378,6 +44630,13 @@
     },
     {
       "champion": "naafiri",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "naafiri",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
@@ -44389,13 +44648,6 @@
       "augmentSlug": "bonk",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "naafiri",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "naafiri",
@@ -44681,6 +44933,13 @@
       "champion": "naafiri",
       "augment": "Spirit Bomb",
       "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "naafiri",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -45459,7 +45718,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "nasus",
@@ -45533,6 +45792,13 @@
     },
     {
       "champion": "nasus",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nasus",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -45561,8 +45827,8 @@
     },
     {
       "champion": "nasus",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -45939,6 +46205,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "nautilus",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -46030,13 +46303,6 @@
     },
     {
       "champion": "nautilus",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "nautilus",
       "augment": "ADAPt",
       "augmentSlug": "adapt",
       "tier": "C",
@@ -46047,7 +46313,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nautilus",
@@ -46103,7 +46369,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nautilus",
@@ -46125,13 +46391,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nautilus",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nautilus",
@@ -46390,7 +46649,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nautilus",
@@ -47108,6 +47367,13 @@
     },
     {
       "champion": "nidalee",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "nidalee",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -47308,13 +47574,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "nidalee",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "nidalee",
@@ -47682,6 +47941,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nilah",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
@@ -47700,13 +47966,6 @@
       "augmentSlug": "courage-of-the-colossus",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "nilah",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nilah",
@@ -48067,6 +48326,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nocturne",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -48102,6 +48368,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nocturne",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -48113,13 +48386,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "nocturne",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nocturne",
@@ -48160,6 +48426,13 @@
       "champion": "nocturne",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nocturne",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -48350,7 +48623,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nocturne",
@@ -49330,7 +49603,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "olaf",
@@ -49418,6 +49691,13 @@
     },
     {
       "champion": "olaf",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "olaf",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
@@ -49429,13 +49709,6 @@
       "augmentSlug": "bonk",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "olaf",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "olaf",
@@ -49471,6 +49744,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "olaf",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "olaf",
@@ -50044,7 +50324,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "orianna",
@@ -50205,7 +50485,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "orianna",
@@ -50254,7 +50534,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "orianna",
@@ -50262,13 +50542,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "orianna",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "orianna",
@@ -50471,7 +50744,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "orianna",
@@ -51115,7 +51388,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "pantheon",
@@ -51196,6 +51469,13 @@
     },
     {
       "champion": "pantheon",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "pantheon",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -51217,17 +51497,17 @@
     },
     {
       "champion": "pantheon",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "pantheon",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "pantheon",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "pantheon",
@@ -51263,6 +51543,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "pantheon",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "pantheon",
@@ -51763,13 +52050,6 @@
     },
     {
       "champion": "poppy",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "poppy",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -51840,6 +52120,13 @@
     },
     {
       "champion": "poppy",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "poppy",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -51854,8 +52141,8 @@
     },
     {
       "champion": "poppy",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -51984,6 +52271,13 @@
       "augmentSlug": "stay-resolute",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "poppy",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "poppy",
@@ -52386,13 +52680,6 @@
     },
     {
       "champion": "pyke",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "pyke",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -52425,6 +52712,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "pyke",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "pyke",
@@ -52463,6 +52757,13 @@
     },
     {
       "champion": "pyke",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "pyke",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -52477,8 +52778,8 @@
     },
     {
       "champion": "pyke",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -52631,6 +52932,13 @@
     },
     {
       "champion": "pyke",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "pyke",
       "augment": "Terrain'd",
       "augmentSlug": "terraind",
       "tier": "B",
@@ -52656,13 +52964,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "pyke",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "pyke",
@@ -52694,6 +52995,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "qiyana",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -52736,6 +53044,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "qiyana",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -52761,13 +53076,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "qiyana",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "qiyana",
@@ -52816,7 +53124,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "qiyana",
@@ -53075,7 +53383,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "qiyana",
@@ -53233,13 +53541,6 @@
     },
     {
       "champion": "qiyana",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "qiyana",
       "augment": "Enchanting Butterflies",
       "augmentSlug": "enchanting-butterflies",
       "tier": "C",
@@ -53359,6 +53660,13 @@
     },
     {
       "champion": "quinn",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "quinn",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -53387,6 +53695,13 @@
     },
     {
       "champion": "quinn",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "quinn",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -53405,13 +53720,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "quinn",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "quinn",
@@ -53459,6 +53767,13 @@
       "champion": "quinn",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "quinn",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -53691,7 +54006,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "quinn",
@@ -54272,7 +54587,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rakan",
@@ -54307,7 +54622,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rakan",
@@ -54315,13 +54630,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rakan",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rakan",
@@ -54510,7 +54818,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rakan",
@@ -54839,7 +55147,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rammus",
@@ -54887,13 +55195,6 @@
       "champion": "rammus",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rammus",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -55091,7 +55392,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rammus",
@@ -55158,6 +55459,13 @@
     },
     {
       "champion": "reksai",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "reksai",
       "augment": "Back To Basics",
       "augmentSlug": "back-to-basics",
       "tier": "S",
@@ -55207,6 +55515,13 @@
     },
     {
       "champion": "reksai",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "reksai",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -55225,13 +55540,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "reksai",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "reksai",
@@ -55258,6 +55566,13 @@
       "champion": "reksai",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "reksai",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -55462,7 +55777,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "reksai",
@@ -55568,13 +55883,6 @@
       "augmentSlug": "final-form",
       "tier": "A",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "reksai",
-      "augment": "Firebrand",
-      "augmentSlug": "firebrand",
-      "tier": "A",
-      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "reksai",
@@ -56219,6 +56527,13 @@
       "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "renata",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "renata",
@@ -56326,13 +56641,6 @@
       "ref": "ability-fit:Q/W/E"
     },
     {
-      "champion": "renata",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
       "champion": "renekton",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -56610,7 +56918,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "renekton",
@@ -56705,6 +57013,13 @@
     },
     {
       "champion": "renekton",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "renekton",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -56733,17 +57048,17 @@
     },
     {
       "champion": "renekton",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "renekton",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "renekton",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "renekton",
@@ -56936,6 +57251,13 @@
     },
     {
       "champion": "rengar",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rengar",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -56971,6 +57293,13 @@
     },
     {
       "champion": "rengar",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rengar",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -56989,13 +57318,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "rengar",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rengar",
@@ -57022,6 +57344,13 @@
       "champion": "rengar",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rengar",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -57184,7 +57513,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rengar",
@@ -57496,6 +57825,13 @@
     },
     {
       "champion": "riven",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "riven",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -57531,6 +57867,13 @@
     },
     {
       "champion": "riven",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "riven",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -57549,13 +57892,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "riven",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "riven",
@@ -57582,6 +57918,13 @@
       "champion": "riven",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "riven",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -57751,7 +58094,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "riven",
@@ -57890,13 +58233,6 @@
       "champion": "riven",
       "augment": "Brass Blast",
       "augmentSlug": "brass-blast",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "riven",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -58098,6 +58434,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "rumble",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -58269,7 +58612,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "rumble",
@@ -58424,13 +58767,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "rumble",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "rumble",
@@ -58836,7 +59172,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "ryze",
@@ -59039,7 +59375,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ryze",
@@ -59087,13 +59423,6 @@
       "champion": "ryze",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ryze",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -59312,7 +59641,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ryze",
@@ -59554,13 +59883,6 @@
     },
     {
       "champion": "samira",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "samira",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -59617,6 +59939,13 @@
     },
     {
       "champion": "samira",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "samira",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
@@ -59628,13 +59957,6 @@
       "augmentSlug": "bonk",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "samira",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "samira",
@@ -59670,6 +59992,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "samira",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "samira",
@@ -59894,6 +60223,13 @@
       "augmentSlug": "searing-dawn",
       "tier": "C",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "samira",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "samira",
@@ -60747,7 +61083,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "senna",
@@ -60828,6 +61164,13 @@
     },
     {
       "champion": "senna",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "senna",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -60863,17 +61206,17 @@
     },
     {
       "champion": "senna",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "senna",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "senna",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "senna",
@@ -60895,6 +61238,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "senna",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "senna",
@@ -61395,6 +61745,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sett",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -61430,6 +61787,13 @@
     },
     {
       "champion": "sett",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sett",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -61448,13 +61812,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sett",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sett",
@@ -61488,6 +61845,13 @@
       "champion": "sett",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sett",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -61664,7 +62028,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sett",
@@ -61831,13 +62195,6 @@
       "champion": "sett",
       "augment": "Brass Blast",
       "augmentSlug": "brass-blast",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "sett",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -61990,6 +62347,13 @@
     },
     {
       "champion": "shaco",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "shaco",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -62018,6 +62382,13 @@
     },
     {
       "champion": "shaco",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "shaco",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -62029,13 +62400,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "shaco",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shaco",
@@ -62070,7 +62434,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shaco",
@@ -62245,7 +62609,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shaco",
@@ -62763,7 +63127,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shen",
@@ -62798,7 +63162,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shen",
@@ -62806,13 +63170,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "shen",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shen",
@@ -63050,7 +63407,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shen",
@@ -63967,7 +64324,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "sion",
@@ -64034,6 +64391,13 @@
     },
     {
       "champion": "sion",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sion",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -64048,8 +64412,8 @@
     },
     {
       "champion": "sion",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -64167,6 +64531,13 @@
     },
     {
       "champion": "sivir",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sivir",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -64195,6 +64566,13 @@
     },
     {
       "champion": "sivir",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sivir",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -64206,13 +64584,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sivir",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sivir",
@@ -64253,6 +64624,13 @@
       "champion": "sivir",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sivir",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -64401,7 +64779,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sivir",
@@ -64713,13 +65091,6 @@
     },
     {
       "champion": "skarner",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "skarner",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -64790,6 +65161,13 @@
     },
     {
       "champion": "skarner",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "skarner",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -64832,17 +65210,17 @@
     },
     {
       "champion": "skarner",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "skarner",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "skarner",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "skarner",
@@ -65025,6 +65403,13 @@
       "augmentSlug": "stay-resolute",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "skarner",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "skarner",
@@ -65311,7 +65696,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "smolder",
@@ -65347,6 +65732,13 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "smolder",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "smolder",
@@ -65399,6 +65791,13 @@
     },
     {
       "champion": "smolder",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "smolder",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -65434,8 +65833,8 @@
     },
     {
       "champion": "smolder",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -65641,13 +66040,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "smolder",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "smolder",
@@ -66256,7 +66648,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "soraka",
@@ -66305,7 +66697,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "soraka",
@@ -66313,13 +66705,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "soraka",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "soraka",
@@ -66522,7 +66907,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "soraka",
@@ -66764,6 +67149,13 @@
     },
     {
       "champion": "swain",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "swain",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -66908,13 +67300,6 @@
       "augmentSlug": "tooth-fairy",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "swain",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "sylas",
@@ -67838,7 +68223,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "syndra",
@@ -67886,13 +68271,6 @@
       "champion": "syndra",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "syndra",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -68097,7 +68475,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "syndra",
@@ -68461,7 +68839,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tahmkench",
@@ -68510,7 +68888,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tahmkench",
@@ -68518,13 +68896,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "tahmkench",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tahmkench",
@@ -68734,7 +69105,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tahmkench",
@@ -69140,7 +69511,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "taliyah",
@@ -69174,13 +69545,6 @@
       "champion": "taliyah",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "taliyah",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -69378,7 +69742,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "taliyah",
@@ -69693,7 +70057,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "talon",
@@ -69774,6 +70138,13 @@
     },
     {
       "champion": "talon",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "talon",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -69795,8 +70166,8 @@
     },
     {
       "champion": "talon",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -70208,6 +70579,13 @@
     },
     {
       "champion": "teemo",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "teemo",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "S",
@@ -70464,13 +70842,6 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "teemo",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "teemo",
@@ -70862,7 +71233,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "thresh",
@@ -70897,7 +71268,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "thresh",
@@ -70905,13 +71276,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "thresh",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "thresh",
@@ -71093,7 +71457,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "thresh",
@@ -71296,7 +71660,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "tristana",
@@ -71377,6 +71741,13 @@
     },
     {
       "champion": "tristana",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tristana",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -71419,17 +71790,17 @@
     },
     {
       "champion": "tristana",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tristana",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "tristana",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tristana",
@@ -71451,6 +71822,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "tristana",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tristana",
@@ -71860,6 +72238,13 @@
     },
     {
       "champion": "trundle",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "trundle",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
@@ -71878,13 +72263,6 @@
       "augmentSlug": "courage-of-the-colossus",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "trundle",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "trundle",
@@ -72402,7 +72780,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "tryndamere",
@@ -72483,6 +72861,13 @@
     },
     {
       "champion": "tryndamere",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tryndamere",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -72518,8 +72903,8 @@
     },
     {
       "champion": "tryndamere",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -72543,6 +72928,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "tryndamere",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tryndamere",
@@ -72819,13 +73211,6 @@
     },
     {
       "champion": "twistedfate",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "twistedfate",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -72861,6 +73246,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -72889,6 +73281,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -72900,13 +73299,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "twistedfate",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twistedfate",
@@ -72940,6 +73332,13 @@
       "champion": "twistedfate",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twistedfate",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -73092,6 +73491,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
@@ -73109,7 +73515,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twistedfate",
@@ -73365,6 +73771,13 @@
     },
     {
       "champion": "twitch",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twitch",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -73400,6 +73813,13 @@
     },
     {
       "champion": "twitch",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twitch",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -73411,13 +73831,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "twitch",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twitch",
@@ -73466,7 +73879,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twitch",
@@ -73641,7 +74054,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twitch",
@@ -73764,13 +74177,6 @@
     },
     {
       "champion": "twitch",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "twitch",
       "augment": "Empyrean Promise",
       "augmentSlug": "empyrean-promise",
       "tier": "C",
@@ -73963,7 +74369,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "udyr",
@@ -74030,6 +74436,13 @@
     },
     {
       "champion": "udyr",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "udyr",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -74065,17 +74478,17 @@
     },
     {
       "champion": "udyr",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "udyr",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "udyr",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "B",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "udyr",
@@ -74240,6 +74653,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "urgot",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -74282,6 +74702,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "urgot",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -74293,13 +74720,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "urgot",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "urgot",
@@ -74333,6 +74753,13 @@
       "champion": "urgot",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "urgot",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -74502,7 +74929,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "urgot",
@@ -74765,13 +75192,6 @@
     },
     {
       "champion": "urgot",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "urgot",
       "augment": "Don't Change the Channel",
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
@@ -74905,6 +75325,13 @@
     },
     {
       "champion": "varus",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "varus",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "S",
@@ -74940,6 +75367,13 @@
     },
     {
       "champion": "varus",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "varus",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "S",
@@ -74951,13 +75385,6 @@
       "augmentSlug": "deft",
       "tier": "S",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "varus",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "S",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "varus",
@@ -74991,6 +75418,13 @@
       "champion": "varus",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "varus",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "S",
       "ref": "mechanical:on_hit"
     },
@@ -75195,7 +75629,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "S",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "varus",
@@ -75507,6 +75941,13 @@
     },
     {
       "champion": "vayne",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vayne",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -75535,6 +75976,13 @@
     },
     {
       "champion": "vayne",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vayne",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -75553,13 +76001,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vayne",
@@ -75614,6 +76055,13 @@
       "champion": "vayne",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -75846,7 +76294,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vayne",
@@ -76280,7 +76728,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "veigar",
@@ -76328,13 +76776,6 @@
       "champion": "veigar",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "veigar",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -76539,7 +76980,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "veigar",
@@ -76784,7 +77225,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "velkoz",
@@ -76907,6 +77348,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
@@ -77058,13 +77506,6 @@
       "augmentSlug": "tooth-fairy",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "velkoz",
@@ -77575,7 +78016,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vex",
@@ -77610,7 +78051,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vex",
@@ -77618,13 +78059,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "vex",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vex",
@@ -77834,7 +78268,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vex",
@@ -78009,7 +78443,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "vi",
@@ -78038,6 +78472,13 @@
       "augmentSlug": "with-haste",
       "tier": "S",
       "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "vi",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vi",
@@ -78076,6 +78517,13 @@
     },
     {
       "champion": "vi",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -78094,13 +78542,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "vi",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vi",
@@ -78148,6 +78589,13 @@
       "champion": "vi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -78359,7 +78807,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vi",
@@ -78538,6 +78986,13 @@
     },
     {
       "champion": "viego",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "viego",
       "augment": "Back To Basics",
       "augmentSlug": "back-to-basics",
       "tier": "A",
@@ -78594,6 +79049,13 @@
     },
     {
       "champion": "viego",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "viego",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -78612,13 +79074,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "viego",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "viego",
@@ -78652,6 +79107,13 @@
       "champion": "viego",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "viego",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -78863,7 +79325,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "viego",
@@ -79112,6 +79574,13 @@
     },
     {
       "champion": "viktor",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "viktor",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
@@ -79203,6 +79672,20 @@
     },
     {
       "champion": "viktor",
+      "augment": "Totentanz",
+      "augmentSlug": "totentanz",
+      "tier": "A",
+      "ref": "mechanical:execute"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "viktor",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
       "tier": "A",
@@ -79280,13 +79763,6 @@
     },
     {
       "champion": "viktor",
-      "augment": "Hellbent",
-      "augmentSlug": "hellbent",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "viktor",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -79303,13 +79779,6 @@
       "champion": "viktor",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "viktor",
-      "augment": "Pin Cushion",
-      "augmentSlug": "pin-cushion",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -79392,13 +79861,6 @@
     },
     {
       "champion": "viktor",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "viktor",
       "augment": "Warlock Juicebox",
       "augmentSlug": "warlock-juicebox",
       "tier": "B",
@@ -79406,10 +79868,220 @@
     },
     {
       "champion": "viktor",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "BEES!!!",
+      "augmentSlug": "bees",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Big Shot",
+      "augmentSlug": "big-shot",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Blade Waltz",
+      "augmentSlug": "blade-waltz",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Bouncing Bees",
+      "augmentSlug": "bouncing-bees",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Clown College",
+      "augmentSlug": "clown-college",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Don't Change the Channel",
+      "augmentSlug": "dont-change-the-channel",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "escAPADe",
+      "augmentSlug": "escapade",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Flashbang",
+      "augmentSlug": "flashbang",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "From Beginning To End",
+      "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Goldrend",
+      "augmentSlug": "goldrend",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Hands off the Talent",
+      "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Light 'Em Up!",
+      "augmentSlug": "light-em-up",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Marksmage",
+      "augmentSlug": "marksmage",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Ok Boomerang",
+      "augmentSlug": "ok-boomerang",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Pin Cushion",
+      "augmentSlug": "pin-cushion",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Porcupine",
+      "augmentSlug": "porcupine",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Rite of Ascension",
+      "augmentSlug": "rite-of-ascension",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Salvation",
+      "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Shark Tempest",
+      "augmentSlug": "shark-tempest",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Snap Back",
+      "augmentSlug": "snap-back",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Symphony of War",
+      "augmentSlug": "symphony-of-war",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "The Boom and the Bass",
+      "augmentSlug": "the-boom-and-the-bass",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Tickle Monster",
+      "augmentSlug": "tickle-monster",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Upgrade Death's Dance",
+      "augmentSlug": "upgrade-deaths-dance",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Upgrade Sheen",
+      "augmentSlug": "upgrade-sheen",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
       "augment": "Weapon of Destiny",
       "augmentSlug": "weapon-of-destiny",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "vladimir",
@@ -79952,6 +80624,13 @@
     },
     {
       "champion": "volibear",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "volibear",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -79980,6 +80659,13 @@
     },
     {
       "champion": "volibear",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "volibear",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -79991,13 +80677,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "volibear",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "volibear",
@@ -80031,6 +80710,13 @@
       "champion": "volibear",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "volibear",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -80193,7 +80879,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "volibear",
@@ -80456,6 +81142,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "warwick",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -80498,6 +81191,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "warwick",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -80516,13 +81216,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "warwick",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "warwick",
@@ -80563,6 +81256,13 @@
       "champion": "warwick",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "warwick",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -80760,7 +81460,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "warwick",
@@ -80932,6 +81632,13 @@
     },
     {
       "champion": "xayah",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xayah",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -80967,6 +81674,13 @@
     },
     {
       "champion": "xayah",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xayah",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -80978,13 +81692,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "xayah",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "xayah",
@@ -81018,6 +81725,13 @@
       "champion": "xayah",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xayah",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -81173,7 +81887,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "xayah",
@@ -82167,7 +82881,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "xinzhao",
@@ -82276,6 +82990,13 @@
     },
     {
       "champion": "xinzhao",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xinzhao",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "B",
@@ -82311,8 +83032,8 @@
     },
     {
       "champion": "xinzhao",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -82357,6 +83078,13 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "xinzhao",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "xinzhao",
@@ -82605,6 +83333,13 @@
     },
     {
       "champion": "yasuo",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yasuo",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -82640,6 +83375,13 @@
     },
     {
       "champion": "yasuo",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yasuo",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -82665,13 +83407,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "yasuo",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yasuo",
@@ -82719,6 +83454,13 @@
       "champion": "yasuo",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yasuo",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -82937,7 +83679,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yasuo",
@@ -83158,6 +83900,13 @@
     },
     {
       "champion": "yone",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yone",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -83193,6 +83942,13 @@
     },
     {
       "champion": "yone",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yone",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -83218,13 +83974,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "yone",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yone",
@@ -83272,6 +84021,13 @@
       "champion": "yone",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yone",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -83490,7 +84246,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yone",
@@ -83662,6 +84418,13 @@
     },
     {
       "champion": "yorick",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yorick",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -83690,6 +84453,13 @@
     },
     {
       "champion": "yorick",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yorick",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -83701,13 +84471,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "yorick",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yorick",
@@ -83734,6 +84497,13 @@
       "champion": "yorick",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yorick",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -83882,7 +84652,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yorick",
@@ -84068,6 +84838,13 @@
     },
     {
       "champion": "yunara",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yunara",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -84103,6 +84880,13 @@
     },
     {
       "champion": "yunara",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yunara",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -84121,13 +84905,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "yunara",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yunara",
@@ -84183,7 +84960,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yunara",
@@ -84449,7 +85226,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yunara",
@@ -84782,17 +85559,17 @@
     },
     {
       "champion": "yuumi",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "yuumi",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
+    },
+    {
+      "champion": "yuumi",
+      "augment": "Trusty Weapon",
+      "augmentSlug": "trusty-weapon",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "yuumi",
@@ -84992,6 +85769,13 @@
     },
     {
       "champion": "yuumi",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "yuumi",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -85138,13 +85922,6 @@
       "ref": "ability-fit:Q/E/R"
     },
     {
-      "champion": "yuumi",
-      "augment": "Trusty Weapon",
-      "augmentSlug": "trusty-weapon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
       "champion": "zaahen",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -85188,6 +85965,13 @@
     },
     {
       "champion": "zaahen",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zaahen",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -85216,6 +86000,13 @@
     },
     {
       "champion": "zaahen",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zaahen",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -85234,13 +86025,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zaahen",
@@ -85296,7 +86080,7 @@
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
-      "ref": "mechanical:dot_synergy"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zaahen",
@@ -85541,7 +86325,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zaahen",
@@ -85722,13 +86506,6 @@
       "champion": "zaahen",
       "augment": "Brass Blast",
       "augmentSlug": "brass-blast",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -85982,7 +86759,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zac",
@@ -86045,7 +86822,7 @@
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zac",
@@ -86053,13 +86830,6 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zac",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "C",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zac",
@@ -86290,7 +87060,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zac",
@@ -86385,6 +87155,13 @@
     },
     {
       "champion": "zed",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zed",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -86413,6 +87190,13 @@
     },
     {
       "champion": "zed",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zed",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -86431,13 +87215,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "zed",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zed",
@@ -86478,6 +87255,13 @@
       "champion": "zed",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zed",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -86689,7 +87473,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zed",
@@ -86812,6 +87596,13 @@
     },
     {
       "champion": "zeri",
+      "augment": "Armored Impact",
+      "augmentSlug": "armored-impact",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zeri",
       "augment": "BEES!!!",
       "augmentSlug": "bees",
       "tier": "A",
@@ -86840,6 +87631,13 @@
     },
     {
       "champion": "zeri",
+      "augment": "CRIMSON COBALT",
+      "augmentSlug": "crimson-cobalt",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zeri",
       "augment": "Critical Rhythm",
       "augmentSlug": "critical-rhythm",
       "tier": "A",
@@ -86858,13 +87656,6 @@
       "augmentSlug": "deft",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "zeri",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zeri",
@@ -86912,6 +87703,13 @@
       "champion": "zeri",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zeri",
+      "augment": "Firebrand",
+      "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:on_hit"
     },
@@ -87137,7 +87935,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zeri",
@@ -88061,7 +88859,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zilean",
@@ -88109,13 +88907,6 @@
       "champion": "zilean",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zilean",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -88334,7 +89125,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zilean",
@@ -89209,7 +90000,7 @@
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "zyra",
@@ -89370,7 +90161,7 @@
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
-      "ref": "mechanical:ad_scaling"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zyra",
@@ -89418,13 +90209,6 @@
       "champion": "zyra",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Double Strike",
-      "augmentSlug": "double-strike",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -89615,7 +90399,7 @@
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
-      "ref": "mechanical:attack_speed"
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zyra",

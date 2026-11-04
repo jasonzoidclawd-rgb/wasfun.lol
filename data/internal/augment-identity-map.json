@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 313,
-    "mapped_augmentIds": 313,
+    "cdragon": 312,
+    "mapped_augmentIds": 312,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 313,
-      "wiki": 245,
+      "internal_augments": 312,
+      "wiki": 244,
       "arammayhem_win_rate": 226
     }
   },
@@ -8494,43 +8494,6 @@
             "win_rate": 47.93
           }
         ]
-      }
-    },
-    {
-      "augmentId": "DoubleStrike",
-      "cdragon": {
-        "augmentNameId": "DoubleStrike",
-        "name": "Double Strike",
-        "slug": "double-strike",
-        "rarity": "silver"
-      },
-      "sources": {
-        "internal_augments": [
-          {
-            "sourceKey": "double-strike",
-            "name": "Double Strike",
-            "match": {
-              "method": "normalized",
-              "token": "doublestrike"
-            },
-            "slug": "double-strike",
-            "rarity": "silver",
-            "lifecycle": "active",
-            "hasWikiDescription": true
-          }
-        ],
-        "wiki": [
-          {
-            "sourceKey": "Double Strike",
-            "name": "Double Strike",
-            "match": {
-              "method": "normalized",
-              "token": "doublestrike"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": []
       }
     },
     {

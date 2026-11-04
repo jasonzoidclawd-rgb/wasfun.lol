@@ -1,6 +1,6 @@
 {
-  "patch": "26.21",
-  "scraped_at": "2026-11-03T17:40:12.050045Z",
+  "patch": "26.22",
+  "scraped_at": "2026-11-04T15:45:12.820419Z",
   "availability": {
     "offerable": {
       "adapt": "confirmed_live",
@@ -37,6 +37,7 @@
       "dashing": "confirmed_live",
       "dawnbringers-resolve": "confirmed_live",
       "deft": "confirmed_live",
+      "devil-on-your-shoulder": "confirmed_live",
       "dive-bomber": "confirmed_live",
       "divine-intervention": "confirmed_live",
       "do-or-die": "confirmed_live",
@@ -46,7 +47,6 @@
       "dont-stop-cleavin": "confirmed_live",
       "dorans-biggest-fan": "confirmed_live",
       "double-defense": "confirmed_live",
-      "double-strike": "confirmed_live",
       "double-tap": "confirmed_live",
       "double-time": "confirmed_live",
       "draw-your-sword": "confirmed_live",
@@ -143,6 +143,7 @@
       "overloaded": "confirmed_live",
       "pandorasbox": "confirmed_live",
       "pat-on-the-back": "confirmed_live",
+      "perseverance": "confirmed_live",
       "phenomenal-evil": "confirmed_live",
       "pin-cushion": "confirmed_live",
       "pinball": "confirmed_live",
@@ -154,6 +155,7 @@
       "purist-caster": "confirmed_live",
       "pursuit-of-haste": "confirmed_live",
       "pursuit-of-power": "confirmed_live",
+      "quantum-computing": "confirmed_live",
       "quest-steel-your-heart": "confirmed_live",
       "quest-urfs-champion": "confirmed_live",
       "quest-wooglets-witchcap": "confirmed_live",
@@ -259,7 +261,7 @@
       "zealot": "confirmed_live"
     },
     "non_offerable": {
-      "adamant": "disabled",
+      "adamant": "removed",
       "bounce-of-the-poro-king": "removed",
       "buff-buddies": "removed",
       "cerberus": "removed",
@@ -269,8 +271,8 @@
       "crit-n-cast": "removed",
       "critical-missile": "removed",
       "demons-dance": "removed",
-      "devil-on-your-shoulder": "disabled",
       "dimension-shift": "removed",
+      "double-strike": "unverified_legacy",
       "dropbear": "removed",
       "dropkick": "removed",
       "droppybara": "removed",
@@ -294,10 +296,8 @@
       "mystery-augment": "removed",
       "one-trick-pony": "unverified_legacy",
       "our-healing": "removed",
-      "perseverance": "disabled",
       "poro-blaster": "removed",
       "poro-stampede": "removed",
-      "quantum-computing": "disabled",
       "red-envelopes": "removed",
       "repulsor": "removed",
       "restless-restoration": "removed",
@@ -305,7 +305,7 @@
       "slow-and-steady": "removed",
       "sneakerhead": "disabled",
       "snowball-roulette": "removed",
-      "snowball-upgrade": "disabled",
+      "snowball-upgrade": "removed",
       "speed-demon": "removed",
       "spiritual-purification": "removed",
       "support-main": "removed",
@@ -318,8 +318,8 @@
       "upgrade-cutlass": "removed",
       "upgrade-hubris": "removed",
       "upgrade-thornmail": "removed",
-      "vampirism": "disabled",
-      "void-dash": "disabled",
+      "vampirism": "removed",
+      "void-dash": "removed",
       "void-rift": "removed",
       "weighted-popoffs": "removed",
       "wind-beneath-blade": "removed"
@@ -329,14 +329,7 @@
   "mutually_exclusive": [],
   "ally_exclusions": [],
   "disabled": [
-    "adamant",
-    "devil-on-your-shoulder",
-    "perseverance",
-    "quantum-computing",
-    "sneakerhead",
-    "snowball-upgrade",
-    "vampirism",
-    "void-dash"
+    "sneakerhead"
   ],
   "lifecycle": {
     "added": {

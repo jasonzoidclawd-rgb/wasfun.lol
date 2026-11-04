@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "fetched_at": "2026-11-03T17:27:46Z",
+  "fetched_at": "2026-11-04T15:31:28Z",
   "source": {
     "name": "League of Legends Wiki",
     "license": "CC BY-SA 3.0",
     "aram": {
       "title": "Module:ChampionData/data",
-      "revision": 4088335
+      "revision": 4092073
     },
     "mayhem": {
       "title": "ARAM: Mayhem",
       "section": "List of mode overrides",
-      "revision": 4091807
+      "revision": 4092610
     }
   },
   "champions": {
@@ -504,9 +504,11 @@
         "dmg_dealt": 1.05,
         "dmg_taken": 0.9,
         "healing": 1.2,
-        "ability_haste": 10.0
+        "ability_haste": 0.0
       },
-      "overridden": [],
+      "overridden": [
+        "ability_haste"
+      ],
       "abilities": []
     },
     "heimerdinger": {

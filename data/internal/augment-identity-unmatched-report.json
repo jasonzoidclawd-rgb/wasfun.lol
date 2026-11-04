@@ -2,8 +2,8 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "cdragon": 0,
-    "internal_augments": 5,
-    "wiki": 4,
+    "internal_augments": 6,
+    "wiki": 5,
     "arammayhem_win_rate": 0
   },
   "sources": {
@@ -88,6 +88,22 @@
         "rarity": "gold",
         "lifecycle": "removed",
         "hasWikiDescription": false
+      },
+      {
+        "sourceKey": "double-strike",
+        "name": "Double Strike",
+        "status": "unmatched",
+        "tokens": [
+          {
+            "field": "name",
+            "value": "Double Strike",
+            "token": "doublestrike"
+          }
+        ],
+        "slug": "double-strike",
+        "rarity": "silver",
+        "lifecycle": "active",
+        "hasWikiDescription": true
       }
     ],
     "wiki": [
@@ -133,6 +149,19 @@
             "field": "name",
             "value": "Quest: Support Main",
             "token": "supportmain"
+          }
+        ],
+        "hasWikiDescription": true
+      },
+      {
+        "sourceKey": "Double Strike",
+        "name": "Double Strike",
+        "status": "unmatched",
+        "tokens": [
+          {
+            "field": "name",
+            "value": "Double Strike",
+            "token": "doublestrike"
           }
         ],
         "hasWikiDescription": true

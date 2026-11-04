@@ -1,11 +1,11 @@
 {
-  "patch": "26.21",
-  "source": "https://lol.qq.com/gicp/news/410/37099805.html",
+  "patch": "26.22",
+  "source": "https://lol.qq.com/gicp/news/410/37101296.html",
   "discoveredVia": "https://apps.game.qq.com/cmc/zmMcnTargetContentList?r0=jsonp&page=1&num=40&target=24&source=web_pc",
   "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored. Keys the current page does not name keep their last signal (see each row's patch).",
   "counts": {
     "keys": 318,
-    "matchedOnCurrentPage": 49,
+    "matchedOnCurrentPage": 0,
     "live": 89,
     "no_signal": 180,
     "removed": 49
@@ -1612,11 +1612,6 @@
       "patch": "26.12",
       "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
-    "DoubleStrike": {
-      "tencent_status": null,
-      "matchedNames": [],
-      "matchedSections": {}
-    },
     "DoubleTime": {
       "tencent_status": "live",
       "matchedNames": [
@@ -2752,6 +2747,11 @@
       "matchedSections": {}
     },
     "trailblazer": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "DoubleStrike": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}

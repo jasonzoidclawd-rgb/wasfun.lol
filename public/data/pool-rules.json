@@ -1,18 +1,11 @@
 {
-  "patch": "26.21",
-  "scraped_at": "2026-11-03T17:40:12.050045Z",
+  "patch": "26.22",
+  "scraped_at": "2026-11-04T15:45:12.820419Z",
   "item_exclusions": [],
   "mutually_exclusive": [],
   "ally_exclusions": [],
   "disabled": [
-    "adamant",
-    "devil-on-your-shoulder",
-    "perseverance",
-    "quantum-computing",
-    "sneakerhead",
-    "snowball-upgrade",
-    "vampirism",
-    "void-dash"
+    "sneakerhead"
   ],
   "lifecycle": {
     "added": {},

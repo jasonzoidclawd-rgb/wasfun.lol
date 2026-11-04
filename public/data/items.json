@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-03T17:29:12.238681+00:00",
+  "scraped_at": "2026-11-04T15:33:06.489416+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -864,7 +864,7 @@
         "Health",
         "Damage"
       ],
-      "description": "30 Attack Damage 550 HealthTyrannyGain 2.5% of your bonus Health as Attack Damage. RetributionGain up to 12% increased Attack Damage based on your percent missing Health.",
+      "description": "40 Attack Damage 550 HealthTyrannyGain 2.5% of your bonus Health as Attack Damage. RetributionGain up to 10% increased Attack Damage based on your percent missing Health.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -11769,6 +11769,7 @@
         "Shield Reaver will affect all shields (including physical damage shields) except magic damage shields.",
         "Shield Reaver will reduce all active shields before the triggering damage instance.",
         "Shield Reaver's debuff cannot be refreshed within its duration by subsequent damage dealt to the target.",
+        "Shield Reaver's on-damage shield reduction may apply to the same shield multiple times, provided the shield is still active on the target and Shield Reaver's debuff expires. A subsequent application of Shield Reaver will reduce the shield despite having been reduced from a previous application.",
         "Shield Reaver will not trigger against damage blocked by spell shield.",
         "Since Fiora is immune to debuffs during Riposte, she can have any current shield penetrated multiple times.(bug)"
       ],
@@ -11919,7 +11920,7 @@
       ],
       "wikiNotes": [
         "Tyranny grants 13.75 bonus attack damage by itself.",
-        "With Overlord's Bloodmail's attack damage stat this totals to 43.75."
+        "With Overlord's Bloodmail's attack damage stat this totals to 53.75."
       ],
       "recipe": [
         "Tunneler",
@@ -20386,7 +20387,7 @@
         "SpellVamp",
         "Lane"
       ],
-      "description": "8 Attack Damage 15% Attack Speed 1.5% Omnivamp",
+      "description": "7 Attack Damage 15% Attack Speed 1.5% Omnivamp",
       "tier": "starter",
       "wikiPassives": [],
       "wikiNotes": [],

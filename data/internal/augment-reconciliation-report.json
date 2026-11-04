@@ -44,11 +44,11 @@
       "conflict"
     ],
     "byStatus": {
-      "confirmed_live": 254,
+      "confirmed_live": 256,
       "candidate_registry_present": 1,
-      "disabled": 8,
-      "removed": 54,
-      "unverified_legacy": 1,
+      "disabled": 1,
+      "removed": 58,
+      "unverified_legacy": 2,
       "conflict": 0
     },
     "conflicts": [],
@@ -1799,8 +1799,54 @@
     }
   ],
   "unverifiedLegacy": {
-    "count": 1,
+    "count": 2,
     "augments": [
+      {
+        "slug": "double-strike",
+        "augmentId": "DoubleStrike",
+        "name": "Double Strike",
+        "signals": {
+          "cdragon_registry": {
+            "present": false,
+            "augmentId": null,
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": false,
+            "keys": [],
+            "tokens": []
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "double-strike",
+            "lifecycle": "active"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": []
+          }
+        }
+      },
       {
         "slug": "one-trick-pony",
         "augmentId": null,
@@ -1909,234 +1955,8 @@
     ]
   },
   "disabled": {
-    "count": 8,
+    "count": 1,
     "augments": [
-      {
-        "slug": "adamant",
-        "augmentId": "Adamant",
-        "name": "Adamant",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "Adamant",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_adamant_name",
-              "kiwi_adamant_summary",
-              "kiwi_adamant_tooltip"
-            ],
-            "tokens": [
-              "adamant"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "adamant",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
-        "slug": "devil-on-your-shoulder",
-        "augmentId": "ARAM_LittleDevil",
-        "name": "Devil on Your Shoulder",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_LittleDevil",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_aram_littledevil_name",
-              "kiwi_augment_littledevil_summary",
-              "kiwi_augment_littledevil_tooltip"
-            ],
-            "tokens": [
-              "littledevil"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "devil-on-your-shoulder",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "perseverance",
-        "augmentId": "ARAM_Perseverance",
-        "name": "Perseverance",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_Perseverance",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_aram_perseverance_name",
-              "kiwi_perseverance_tooltip"
-            ],
-            "tokens": [
-              "perseverance"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled.",
-              "This augment prevents the user from being offered the Vampirism augment."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "perseverance",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "quantum-computing",
-        "augmentId": "ARAM_QuantumComputing",
-        "name": "Quantum Computing",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_QuantumComputing",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_aram_quantumcomputing_name",
-              "kiwi_quantumcomputing_summary",
-              "kiwi_quantumcomputing_tooltip"
-            ],
-            "tokens": [
-              "quantumcomputing"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "quantum-computing",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
       {
         "slug": "sneakerhead",
         "augmentId": "Quest_Sneakerhead",
@@ -2192,189 +2012,66 @@
             "removedSources": []
           }
         }
-      },
-      {
-        "slug": "snowball-upgrade",
-        "augmentId": "SnowballUpgrade",
-        "name": "Snowball Upgrade",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "SnowballUpgrade",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_snowballupgrade_name",
-              "kiwi_snowballupgrade_summary",
-              "kiwi_snowballupgrade_tooltip"
-            ],
-            "tokens": [
-              "snowballupgrade"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "snowball-upgrade",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
-        "slug": "vampirism",
-        "augmentId": "Vampirism",
-        "name": "Vampirism",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "Vampirism",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_vampirism_name",
-              "kiwi_vampirism_summary"
-            ],
-            "tokens": [
-              "vampirism"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled.",
-              "This augment prevents the user from being offered the Perseverance augment.",
-              "This augment is not offered if the champion has built Warmog's Armor."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": null
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "vampirism",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
-      },
-      {
-        "slug": "void-dash",
-        "augmentId": "VoidDash",
-        "name": "Void Dash",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "VoidDash",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_voiddash_name",
-              "kiwi_voiddash_summary",
-              "kiwi_voiddash_tooltip"
-            ],
-            "tokens": [
-              "voiddash"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-09-10T09:00:15+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": true
-          },
-          "existing_catalog": {
-            "slug": "void-dash",
-            "lifecycle": "removed"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": [
-              "tombstone"
-            ]
-          }
-        }
       }
     ]
   },
   "removed": {
-    "count": 54,
+    "count": 58,
     "augments": [
+      {
+        "slug": "adamant",
+        "augmentId": "Adamant",
+        "name": "Adamant",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "Adamant",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_adamant_name",
+              "kiwi_adamant_summary",
+              "kiwi_adamant_tooltip"
+            ],
+            "tokens": [
+              "adamant"
+            ]
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "adamant",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": [
+              "tombstone"
+            ]
+          }
+        }
+      },
       {
         "slug": "bounce-of-the-poro-king",
         "augmentId": "ARAM_PoroKing",
@@ -4553,6 +4250,60 @@
         }
       },
       {
+        "slug": "snowball-upgrade",
+        "augmentId": "SnowballUpgrade",
+        "name": "Snowball Upgrade",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "SnowballUpgrade",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_snowballupgrade_name",
+              "kiwi_snowballupgrade_summary",
+              "kiwi_snowballupgrade_tooltip"
+            ],
+            "tokens": [
+              "snowballupgrade"
+            ]
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "snowball-upgrade",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": [
+              "tombstone"
+            ]
+          }
+        }
+      },
+      {
         "slug": "speed-demon",
         "augmentId": "ARAM_SpeedDemon",
         "name": "Speed Demon",
@@ -5200,6 +4951,115 @@
             "disabledSources": [],
             "removedSources": [
               "tencent",
+              "tombstone"
+            ]
+          }
+        }
+      },
+      {
+        "slug": "vampirism",
+        "augmentId": "Vampirism",
+        "name": "Vampirism",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "Vampirism",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_vampirism_name",
+              "kiwi_vampirism_summary"
+            ],
+            "tokens": [
+              "vampirism"
+            ]
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "vampirism",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": [
+              "tombstone"
+            ]
+          }
+        }
+      },
+      {
+        "slug": "void-dash",
+        "augmentId": "VoidDash",
+        "name": "Void Dash",
+        "signals": {
+          "cdragon_registry": {
+            "present": true,
+            "augmentId": "VoidDash",
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": true,
+            "keys": [
+              "kiwi_voiddash_name",
+              "kiwi_voiddash_summary",
+              "kiwi_voiddash_tooltip"
+            ],
+            "tokens": [
+              "voiddash"
+            ]
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": "live"
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": true
+          },
+          "existing_catalog": {
+            "slug": "void-dash",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [
+              "tencent"
+            ],
+            "disabledSources": [],
+            "removedSources": [
               "tombstone"
             ]
           }

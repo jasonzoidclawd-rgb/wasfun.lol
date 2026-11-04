@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T17:41:33.946430Z",
+  "generated_at": "2026-11-04T15:46:38.158239Z",
   "overall": "ok",
   "degraded_lanes": [],
   "structural_lane": {
@@ -10,7 +10,7 @@
     "bootstrappedWithoutBaseStats": []
   },
   "structural": {
-    "patch": "26.21",
+    "patch": "26.22",
     "source": "riot_patch_notes"
   },
   "statistics": {

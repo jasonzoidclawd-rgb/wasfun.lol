@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "latest",
-  "fetchedAt": "2026-11-03T17:40:48Z",
+  "fetchedAt": "2026-11-04T15:45:50Z",
   "source": "cdragon:latest:lol.stringtable",
   "intro": {
     "en": "Sing alongside a unique Headliner every match, unleashing game-wide bonuses and effects.",
@@ -64,7 +64,7 @@
         "fr": "K/DA offre parfois des photos à ses fans ! Collectionnez toutes les photos pour obtenir une optimisation supplémentaire et prouver que c'est vous leur plus grand fan !",
         "ru": "K/DA периодически бросают верным поклонникам фото! Соберите их все, чтобы получить доп. аугментацию и проявить свою преданность!",
         "vi": "K/DA thỉnh thoảng sẽ tung Photocard cho những fan trung thành! Sưu tầm đủ để nhận thêm một Nâng Cấp và chứng minh tình yêu của bạn dành cho K/DA!",
-        "tr": "K/DA ara sıra sadık hayranlarına forokart fırlatır! İlave bir eklenti kazanmak ve bağlılığını kanıtlamak için hepsini topla!",
+        "tr": "K/DA ara sıra sadık hayranlarına fotokart fırlatır! İlave bir eklenti kazanmak ve bağlılığını kanıtlamak için hepsini topla!",
         "pl": "K/DA będą od czasu do czasu rzucać karty swoim wiernym fanom! Zbierz je wszystkie, aby zyskać dodatkowe ulepszenie i udowodnić im swoje oddanie!"
       },
       "trackRewards": [
@@ -452,7 +452,7 @@
         "fr": "Votre première relance à chaque sélection d'optimisation augmente également la rareté de l'optimisation relancée.",
         "ru": "После 1-го перевыбора каждой аугментации ее редкость повышается.",
         "vi": "Lần đổi lại đầu tiên trong mỗi vòng Chọn Nâng Cấp cũng sẽ tăng độ hiếm của Nâng Cấp được đổi lại.",
-        "tr": "Her eklenti Seçimindeki ilk yenilemen, yenilenen eklentinin nadirliğini de arttırır.",
+        "tr": "Her eklenti seçimindeki ilk yenilemen, yenilenen eklentinin nadirliğini de arttırır.",
         "pl": "Pierwsza wymiana podczas każdego wyboru ulepszeń zwiększa ich rzadkość."
       },
       "trackRewards": []
@@ -591,19 +591,69 @@
         "pl": "Łap miodek, ale unikaj pszczół!"
       },
       "details": {
-        "en": "Honey and Bees periodically fly across the map. Collecting Honey grants you and your team 25 gold and heals you for 20% of your maximum health. Being struck by a Bee damages you for 15% of your maximum health.",
-        "zh-TW": "蜜蜂和蜂蜜會定期飛越整張地圖。收集蜂蜜會讓你和你的隊伍獲得25金錢，並為你回復最大生命的20%。被蜜蜂攻擊則會受到等同於你最大生命15%的傷害。",
-        "zh-CN": "蜂蜜和小蜜蜂会周期性地飞越地图。收集蜂蜜可为你和你的队伍提供25金币，并为你治疗20%最大生命值。被小蜜蜂击中会对你造成相当于15%最大生命值的伤害。",
-        "ja": "一定時間ごとに、ハチミツとハチがマップを横切って飛んでくる。ハチミツを回収すると、自チームに25ゴールドが付与され、自身の最大体力の20%にあたる体力が回復する。ハチの攻撃を受けると、自身の最大体力の15%にあたるダメージを受ける。",
-        "ko": "꿀과 벌이 주기적으로 맵을 가로질러 날아다닙니다. 꿀을 수집하면 자신과 아군이 25골드를 획득하고 최대 체력의 20%만큼 자신의 체력을 회복합니다. 벌에게 닿으면 최대 체력의 15%에 해당하는 피해를 입습니다.",
-        "es": "Miel y Abejas vuelan de forma periódica por el mapa. Al recolectar Miel, tú y tu equipo obtienen 25 de oro y te cura un 20% de tu Vida Máxima. Recibir un golpe de una Abeja te inflige daño equivalente a un 15% de tu Vida Máxima.",
-        "pt-BR": "Mel e Abelhas voam periodicamente pelo mapa. Coletar Mel concede a você e à sua equipe 25 de ouro e cura 20% da sua Vida máxima. Uma ferroada de Abelha causa dano equivalente a 15% da sua Vida máxima.",
-        "de": "Honig und Bienen fliegen regelmäßig über die Karte. Das Sammeln von Honig gewährt dir und deinem Team 25 Gold und heilt dich um 20 % deines maximalen Lebens. Wenn du von einer Biene getroffen wirst, erleidest du Schaden in Höhe von 15 % deines maximalen Lebens.",
-        "fr": "Du miel et des abeilles apparaissent de temps en temps sur la carte. Récolter du miel vous accorde, à vous et à votre équipe, 25 PO et vous soigne de 20% de vos PV max. Être touché par une abeille vous inflige des dégâts équivalents à 15% de vos PV max.",
-        "ru": "По карте периодически пролетают мед и пчелы. Собрав мед, вы и ваши союзники получаете 25 золота и восстанавливаете 20% от макс. здоровья. Если вас поразит пчела, вы получаете урон в размере 15% от макс. здоровья.",
-        "vi": "Mật Ong và Ong sẽ định kỳ bay trên bản đồ. Nhặt Mật Ong sẽ cho bạn và cả đội 25 vàng và hồi 20% máu tối đa cho bạn. Bị Ong tấn công sẽ khiến bạn mất 15% máu tối đa.",
-        "tr": "Bal ve arılar belirli aralıklarla harita boyunca uçar. Bal toplamak sana ve takımına 25 Altın kazandırır ve seni azami canının %20'sine eşdeğer miktarda iyileştirir. Bir arıdan isabet almak azami canının %15'ine eşdeğer miktarda hasar verir.",
-        "pl": "Miód i pszczoły co jakiś czas przelatują przez mapę. Zebranie miodu zapewnia tobie i twojej drużynie 25 szt. złota i przywraca ci 20% twojego maksymalnego zdrowia. Uderzenie przez pszczołę zadaje obrażenia równe 15% maksymalnego zdrowia."
+        "en": "Honey and Bees periodically fly across the map. Collecting Small Honey grants you and your team 25 gold and heals you for 15% of your maximum health. Big Honey grants 100 gold and heals you for 30% of your maximum health. Being struck by a Small Bee damages you for 10% of your maximum health. Big Bees damage you for 20% of your maximum health",
+        "zh-TW": "蜜蜂和蜂蜜會定期飛越整張地圖。收集小罐蜂蜜會讓你和你的隊伍獲得25金錢，並為你回復最大生命的15%。大罐蜂蜜則會給予100金錢，並為你回復最大生命的30%。被小型蜜蜂攻擊會受到等同於你最大生命10%的傷害。大型蜜蜂則會對你造成你最大生命20%的傷害",
+        "zh-CN": "蜂蜜和蜜蜂会周期性地飞越地图。收集小块蜂蜜可为你和你的队伍提供25金币，并为你治疗15%最大生命值。收集大块蜂蜜可提供100金币，并为你治疗30%最大生命值。被小蜜蜂蜇到会对你造成10%最大生命值的伤害。大蜜蜂会对你造成20%最大生命值的伤害。",
+        "ja": "一定時間ごとに、ハチミツとハチがマップを横切って飛んでくる。小さなハチミツを回収すると、自チームに25ゴールドが付与され、自身の最大体力の15%にあたる体力が回復する。巨大なハチミツの場合は、自チームに100ゴールドが付与され、自身の最大体力の30%にあたる体力が回復する。小さなハチの攻撃を受けると、自身の最大体力の10%にあたるダメージを受ける。巨大なハチの場合は、自身の最大体力の20%にあたるダメージを受ける。",
+        "ko": "꿀과 벌이 주기적으로 맵을 가로질러 날아다닙니다. 소형 꿀을 수집하면 자신과 아군이 25골드를 획득하고 최대 체력의 15%만큼 자신의 체력을 회복합니다. 대형 꿀은 자신과 아군에 100골드를 제공하고 최대 체력의 30%만큼 자신의 체력을 회복합니다. 소형 벌에게 닿으면 최대 체력의 10%에 해당하는 피해를 입습니다. 대형 벌은 최대 체력의 20%에 해당하는 피해를 입힙니다.",
+        "es": "Miel y Abejas vuelan de forma periódica por el mapa. Al recolectar Mielecita, tú y tu equipo obtienen 25 de oro y te curas un 15% de tu Vida Máxima. Al recolectar Mielesota, tú y tu equipo obtienen 100 de oro y te curas un 30% de tu Vida Máxima. Recibir un golpe de una Abejita te inflige daño equivalente a un 10% de tu Vida Máxima. Las Abejotas te infligen daño equivalente al 20% de tu Vida Máxima.",
+        "pt-BR": "Mel e abelhas voam periodicamente pelo mapa. Coletar Mel Pequeno concede a você e à sua equipe 25 de ouro e cura 15% da sua Vida máxima. Mel Grande concede 100 de ouro e cura 30% da sua Vida máxima. Sofrer uma ferroada de Abelha Pequena causa dano equivalente a 10% da sua Vida máxima. Abelhas Grandes causam dano equivalente a 20% da sua Vida máxima.",
+        "de": "Honig und Bienen fliegen regelmäßig über die Karte. Das Sammeln von kleinem Honig gewährt dir und deinem Team 25 Gold und heilt dich um 15 % deines maximalen Lebens. Großer Honig gewährt dir und deinem Team 100 Gold und heilt dich um 30 % deines maximalen Lebens. Wenn du von einer kleinen Biene getroffen wirst, erleidest du Schaden in Höhe von 10 % deines maximalen Lebens. Große Bienen fügen dir Schaden in Höhe von 20 % deines maximalen Lebens zu.",
+        "fr": "Du miel et des abeilles apparaissent de temps en temps sur la carte. Récolter du petit miel vous octroie, à vous et à votre équipe, 25 PO et vous soigne de 15% de vos PV max. Récolter du gros miel vous octroie, à vous et à votre équipe, 100 PO et vous soigne de 30% de vos PV max. Être touché par une petite abeille vous inflige des dégâts équivalents à 10% de vos PV max. Les grosses abeilles vous infligent des dégâts équivalents à 20% de vos PV max",
+        "ru": "По карте периодически пролетают мед и пчелы. Собрав малую банку меда, вы и ваши союзники получаете 25 золота и восстанавливаете 15% от макс. здоровья. Собрав большую – получаете 100 золота и восстанавливаете 30% от макс. здоровья. Если вас поразит малая пчела, вы получаете урон в размере 10% от макс. здоровья. Если большая – 20% от макс. здоровья.",
+        "vi": "Mật Ong và Ong sẽ định kỳ bay trên bản đồ. Nhặt Mật Ong Nhỏ sẽ cho bạn và cả đội 25 vàng và hồi 15% máu tối đa cho bạn. Mật Ong Lớn sẽ trao 100 vàng và hồi 30% máu tối đa cho bạn. Bị Ong Nhỏ tấn công sẽ khiến bạn mất 10% máu tối đa. Bị Ong Lớn tấn công sẽ khiến bạn mất 20% máu tối đa.",
+        "tr": "Bal ve arılar belirli aralıklarla harita boyunca uçar. Küçük bal toplamak sana ve takımına 25 Altın kazandırır ve seni azami canının %15'ine eşdeğer miktarda iyileştirir. Büyük bal toplamak sana 100 Altın kazandırır ve azami canının %30'una eşdeğer miktarda iyileştirir. Küçük bir arıdan isabet almak azami canının %10'una eşdeğer miktarda hasar verir. Büyük arılar sana azami canının %20'sine eşdeğer miktarda hasar verir.",
+        "pl": "Miód i pszczoły co jakiś czas przelatują przez mapę. Zebranie małej baryłki miodu zapewnia tobie i twojej drużynie 25 szt. złota i przywraca ci 15% twojego maksymalnego zdrowia. Zebranie dużej baryłki miodu zapewnia tobie i twojej drużynie 100 szt. złota i przywraca ci 30% twojego maksymalnego zdrowia. Uderzenie przez małą pszczołę zadaje obrażenia równe 10% maksymalnego zdrowia. Duże pszczoły zadają ci obrażenia równe 20% twojego maksymalnego zdrowia."
+      },
+      "trackRewards": []
+    },
+    {
+      "id": "superfans",
+      "key": "Kiwi_GoH_Worlds",
+      "title": {
+        "en": "Superfans",
+        "zh-TW": "超級粉絲",
+        "zh-CN": "超级粉丝",
+        "ja": "スーパーファン",
+        "ko": "열혈 팬",
+        "es": "Superfans",
+        "pt-BR": "Superfãs",
+        "de": "Superfans",
+        "fr": "Superfans",
+        "ru": "Суперфанаты",
+        "vi": "Fan Cứng",
+        "tr": "Hayranlar",
+        "pl": "Superfani"
+      },
+      "rule": {
+        "en": "Extra Augment at Level 21!",
+        "zh-TW": "等級21時獲得額外增幅裝置！",
+        "zh-CN": "21级给额外强化符文！",
+        "ja": "レベル21で追加のオーグメントを獲得！",
+        "ko": "21레벨에 추가 증강 획득!",
+        "es": "¡Aumento adicional al subir al nivel 21!",
+        "pt-BR": "Aprimoramento adicional no nível 21!",
+        "de": "Zusätzliche Augmentierung auf Stufe 21!",
+        "fr": "Optimisation supplémentaire au niveau 21 !",
+        "ru": "Доп. аугментация на 21-м уровне!",
+        "vi": "Thêm Nâng Cấp Ở Cấp 21!",
+        "tr": "21. Seviyede Fazladan Eklenti!",
+        "pl": "Dodatkowe ulepszenie na 21. poziomie!"
+      },
+      "details": {
+        "en": "All players have their level cap increased to 21 and gain additiona experience. Gain an extra Augment at level 21!",
+        "zh-TW": "所有玩家的等級上限提升至21，並可獲得額外經驗值。等級21時可獲得額外增幅裝置！",
+        "zh-CN": "所有玩家的等级上限提升至21并获得额外经验值。在21级时获得一个额外的强化符文！",
+        "ja": "全プレイヤーのレベル上限が21まで増加し、追加の経験値を獲得する。レベル21に到達すると追加のオーグメントを獲得できる！",
+        "ko": "모든 플레이어의 레벨 제한이 21로 증가하며, 추가 경험치를 획득합니다. 21레벨에 추가 증강을 획득합니다!",
+        "es": "El nivel máximo de todos los jugadores aumenta a 21 y obtienen experiencia adicional. ¡Obtienes un Aumento adicional al subir al nivel 21!",
+        "pt-BR": "O limite de nível de todo mundo aumenta para 21 e todos recebem experiência adicional. Recebe um Aprimoramento adicional no nível 21!",
+        "de": "Alle Spieler erhalten eine Erhöhung ihrer Stufenobergrenze auf 21 und zusätzliche Erfahrung. Du erhältst auf Stufe 21 eine zusätzliche Augmentierung!",
+        "fr": "Tous les joueurs voient leur niveau maximum augmenté à 21 et gagnent de l'expérience supplémentaire. Vous gagnez une optimisation supplémentaire au niveau 21 !",
+        "ru": "Макс. уровень всех чемпионов – 21, и они получают больше опыта. Достигнув 21-го уровня, вы получите доп. аугментацию!",
+        "vi": "Giới hạn cấp của tất cả người chơi tăng lên 21 và nhận thêm kinh nghiệm. Nhận thêm 1 Nâng Cấp ở cấp 21!",
+        "tr": "Tüm oyuncuların seviye sınırı 21'e yükselir ve oyuncular ilave deneyim kazanır. 21. seviyede fazladan bir eklenti kazanırsın!",
+        "pl": "Wszyscy gracze mają zwiększony próg poziomu do 21 i zyskują dodatkowe doświadczenie. Zyskaj dodatkowe ulepszenie na 21. poziomie!"
       },
       "trackRewards": []
     }

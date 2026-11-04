@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-03T17:27:35.230676+00:00",
+  "scraped_at": "2026-11-04T15:31:17.506950+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,11 +10,11 @@
   "counts": {
     "augments": 316,
     "availability": {
-      "confirmed_live": 254,
+      "confirmed_live": 256,
       "candidate_registry_present": 0,
-      "disabled": 8,
-      "removed": 53,
-      "unverified_legacy": 1,
+      "disabled": 1,
+      "removed": 57,
+      "unverified_legacy": 2,
       "conflict": 0
     }
   },
@@ -791,12 +791,12 @@
       "name_vi": "Lãi Suất Bốc Cháy",
       "name_tr": "Yanıcı Faiz",
       "name_pl": "Płonny Interes",
-      "description_zh_TW": "對英雄造成的燃燒和持續傷害效果會產生金錢。",
+      "description_zh_TW": "對英雄造成的燃燒和持續傷害會產生金錢。",
       "description_zh_CN": "英雄身上的灼烧和持续伤害会生成金币。",
       "description_ja": "チャンピオンに「炎上」効果と継続ダメージを与えると ゴールドを獲得する。",
       "description_ko": "챔피언에게 적용한 화상 및 지속 피해 효과가 골드를 생성합니다.",
       "description_es": "Mientras están activos en algún campeón, los efectos de quemadura y daño prolongado generan oro.",
-      "description_pt_BR": "Efeitos de queimadura e de dano ao longo do tempo em Campeões geram ouro.",
+      "description_pt_BR": "Efeitos de queimadura e dano ao longo do tempo em Campeões geram ouro.",
       "description_de": "Verbrennungen und Schaden über Zeit auf Champions generieren Gold.",
       "description_fr": "Les effets de brûlure et de dégâts sur la durée sur les champions génèrent des PO.",
       "description_ru": "Поджигая чемпионов или накладывая на них эффекты с период. уроном, вы получаете золото.",
@@ -3998,7 +3998,7 @@
       "name_vi": "Kẻ Nuốt Chửng Linh Hồn",
       "name_tr": "Ruhyiyen",
       "name_pl": "Duszożerca",
-      "wikiDescription": "Immobilizing or grounding an enemy champion grants you 20 bonus health, stacking infinitely (5 second cooldown per cast instance). If this is not your first augment, gain 300 bonus health.",
+      "wikiDescription": "Immobilizing or grounding an enemy champion grants you 30 bonus health, stacking infinitely (5 second cooldown per cast instance). If this is not your first augment, gain 300 bonus health.",
       "wikiRarity": "gold",
       "description_zh_TW": "對敵方英雄造成硬控場後，獲得@HealthGainPerStack@最大生命。 若這是你拿的第二件增幅裝置，開始時有@StartingHPIfSecondAugmentTT@生命。",
       "description_zh_CN": "定身一个敌方英雄时会提供@HealthGainPerStack@最大生命值。 如果是你的第二个强化符文，会自带@StartingHPIfSecondAugmentTT@生命值。",
@@ -5028,7 +5028,7 @@
       "name_vi": "Giữ Vững Quyết Tâm",
       "name_tr": "Azmini Kaybetme",
       "name_pl": "Zachowaj Ferwor",
-      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to grant you 1 / 2 / 3 (based on level) bonus armor or bonus magic resistance permanently when it damages an enemy champion, stacking infinitely (5 second cooldown per target per cast instance). The resistance type granted is based on the target's adaptive type: bonus armor for physical and bonus magic resistance for magic. If this is not your first augment, gain 20 bonus armor and bonus magic resistance.",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to grant you 2 / 3 (based on level) bonus armor or bonus magic resistance permanently when it damages an enemy champion, stacking infinitely (5 second cooldown per target per cast instance). The resistance type granted is based on the target's adaptive type: bonus armor for physical and bonus magic resistance for magic. If this is not your first augment, gain 20 bonus armor and bonus magic resistance.",
       "wikiRarity": "silver",
       "description_zh_TW": "「{{Spellname}}」對敵方英雄造成傷害時，增加@ARMR_Inc@物防和魔防。",
       "description_zh_CN": "当【{{SpellName}}】技能对敌方英雄造成伤害时，获得@ARMR_Inc@护甲和魔法抗性。",
@@ -6118,7 +6118,7 @@
       "name_vi": "Vũ Khí Tin Cậy",
       "name_tr": "Güvenilir Silah",
       "name_pl": "Zaufana Broń",
-      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to generate a Friendship stack for 6 seconds when it hits an enemy champion. For each Friendship stack you have, the ability deals 5% increased damage. This effect can stack up to a number of times.",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering the ability to generate a Friendship stack for 6 seconds when it hits an enemy champion, stacking infinitely. For each Friendship stack you have, the ability deals 5% increased damage.",
       "wikiRarity": "silver",
       "description_zh_TW": "以{{SpellName}}命中敵方英雄會締結友誼羈絆。 {{SpellName}}會根據你的友誼等級暫時提升傷害。",
       "description_zh_CN": "用【{{SpellName}}】技能打击敌方英雄时会铸造一条友谊纽带。 【{{SpellName}}】技能基于你的友谊等级获得到临时提升伤害",
@@ -6240,7 +6240,7 @@
       "name_vi": "Lòng Tham Trói Buộc",
       "name_tr": "Açgözlü Bağ",
       "name_pl": "Krwiożercze Sidła",
-      "wikiDescription": "Upgrades one of your champion's abilities that has a immobilizing or grounding effect, empowering the ability to deal 15 – 90 (based on level) (+ 10% AP) (+ 0.5% of your maximum health) magic damage to affected targets and heal you for 50 – 200 (based on level) (+ 5% AP) (+ 10% bonus health). The heal is increased by up to 50% based on how long the ability's cooldown is.",
+      "wikiDescription": "Upgrades one of your champion's abilities that has a immobilizing or grounding effect, empowering the ability to deal 15 – 90 (based on level) (+ 10% AP) (+ 0.5% of your maximum health) magic damage to affected targets and heal you for 75 – 300 (based on level) (+ 5% AP) (+ 12% bonus health). The heal is increased by up to 50% based on how long the ability's cooldown is.",
       "wikiRarity": "gold",
       "description_zh_TW": "以{{SpellName}}對敵方英雄施加硬控場或禁錮時造成額外傷害，並使你回復生命。",
       "description_zh_CN": "用你的【{{SpellName}}】技能定身或缚地敌方英雄时造成额外伤害并对你进行治疗。",
@@ -8367,7 +8367,7 @@
       "name_vi": "Hỏa Tinh",
       "name_tr": "Yakıcı Damga",
       "name_pl": "Znamię Ognia",
-      "wikiDescription": "Basic attacks apply a Burn for 5 seconds that deals bonus magic damage equal to「 0.4% of the target's maximum health per second. 」「 2% of the target's maximum health over the duration. 」This Burn stacks infinitely and refreshes with each application.",
+      "wikiDescription": "Basic attacks on-hit apply a Burn for 5 seconds that deals bonus magic damage equal to「 0.4% of the target's maximum health per second. 」「 2% of the target's maximum health over the duration. 」This Burn stacks infinitely and refreshes with each application.",
       "wikiRarity": "gold",
       "description_zh_TW": "普攻{{ Item_Keyword_OnHit }}造成燃燒效果，並持續造成傷害，可無限累加。",
       "description_zh_CN": "你的攻击会施加一个可无限叠加的灼烧{{ Item_Keyword_OnHit }}，持续造成伤害。",
@@ -9347,7 +9347,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "增加 @HSAmp*100@%治療量和護盾量。獲得幻焰之誓召喚師技能。 全神貫注 傳送到友軍身旁，抵達時獲得@ShieldAmount@護盾，持續@ShieldDuration@秒。",
       "description_zh_CN": "获得@HSAmp*100@%治疗和护盾强度。获得至高天诺言作为一个召唤师技能。 警惕 传送至你的友军并在着陆时提供持续@ShieldDuration@秒的@ShieldAmount@护盾值。",
-      "description_ja": "体力回復およびシールド効果が @HSAmp*100@%増加する。サモナースペルとして荘厳の天球の約束を獲得する。 警戒 味方のところまでテレポートし、到着後@ShieldDuration@秒間、耐久値@ShieldAmount@のシールドを付与する。",
+      "description_ja": "体力回復およびシールド効果が @HSAmp*100@%増加する。サモナースペルとして「荘厳の天球の約束」を獲得する。 警戒 味方のところまでテレポートし、到着後@ShieldDuration@秒間、耐久値@ShieldAmount@のシールドを付与する。",
       "description_ko": "체력 회복 및 보호막 효과가 @HSAmp*100@% 증가합니다. 창공의 서약 소환사 주문을 얻습니다. 경계 아군에게 순간이동하고, 착지 후 @ShieldDuration@초 동안 @ShieldAmount@의 피해를 흡수하는 보호막을 부여합니다.",
       "description_es": "Obtienes un @HSAmp*100@% de poder de curaciones y escudos. Obtienes Promesa Empírea como hechizo de invocador. Vigilancia Te teletransportas hacia un aliado y obtienes un escudo que absorbe @ShieldAmount@ de daño y dura @ShieldDuration@ seg al llegar a destino.",
       "description_pt_BR": "Recebe @HSAmp*100@% de Potência de Escudo e Cura. Recebe o Feitiço de Invocador Promessa Empírea. Vigilância Teleporta-se até um aliado e concede @ShieldAmount@ de Escudo por @ShieldDuration@s ao chegar no local.",
@@ -10618,7 +10618,7 @@
       "name_vi": "Quyền Năng Khổng Lồ",
       "name_tr": "Titanın Azmi",
       "name_pl": "Determinacja Kolosa",
-      "wikiDescription": "You generate a stack of Juggernauting for each instance of damage you deal or take (excluding damage over time), lasting for 6 seconds and refreshing on subsequent damage dealt or taken. For every 10 stacks of Juggernauting, you gain 15 – 45 (based on level) bonus Attack Damage or 25 – 75 (based on level) Ability Power (Adaptive), 5 – 10 (based on level) bonus armor and bonus magic resistance, 10% increased size, and 8% tenacity. Stacks expire one by one when the duration ends, with the decay rate being faster the more stacks you have.",
+      "wikiDescription": "You generate a stack of Juggernauting for each instance of damage you deal or take (excluding damage over time), lasting for 6 seconds and refreshing on subsequent damage dealt or taken. For every 7 stacks of Juggernauting, you gain 15 – 45 (based on level) bonus Attack Damage or 25 – 75 (based on level) Ability Power (Adaptive), 5 – 10 (based on level) bonus armor and bonus magic resistance, 10% increased size, and 8% tenacity. Stacks expire one by one when the duration ends, with the decay rate being faster the more stacks you have.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "受到或造成傷害時獲得層數。每累積@Stacks_Max@層，便獲得適性之力、物防、魔防、體型和韌性。",
       "description_zh_CN": "在承受或造成伤害时获得层数。每@Stacks_Max@层，获得适应之力、护甲、魔法抗性、体型和韧性。",
@@ -11266,7 +11266,7 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_TW": "意志堅定",
       "name_zh_CN": "坚若磐石",
@@ -11280,8 +11280,6 @@
       "name_vi": "Kiên Cường",
       "name_tr": "İnatçı",
       "name_pl": "Nieugiętość",
-      "wikiDescription": "Immobilizing or grounding an enemy champion grants 10 bonus armor and bonus magic resistance for 10 seconds, stacking up to 10 times for a total of 100 bonus resistances, and refreshing on subsequent triggers (5 second cooldown per cast instance).",
-      "wikiRarity": "silver",
       "description_zh_TW": "每次硬控場或禁錮敵軍時，增加物防和魔防。",
       "description_zh_CN": "每当你定身或缚地一个敌人时，获得护甲和魔抗。",
       "description_ja": "敵に移動不能効果か釘付け効果を与えるたびに、物理防御と魔法防御が増加する。",
@@ -11293,7 +11291,8 @@
       "description_ru": "Обездвиживая или парализуя врага, вы получаете броню и сопр. магии.",
       "description_vi": "Mỗi khi bạn Làm Bất Động hoặc Sa Lầy một kẻ địch, nhận Giáp và Kháng Phép.",
       "description_tr": "Bir rakibi hareketsiz bıraktığında veya yere sapladığında zırh ve büyü direnci kazanırsın.",
-      "description_pl": "Za każdym razem, gdy unieruchomisz lub uziemisz wroga, zyskujesz pancerz i odporność na magię."
+      "description_pl": "Za każdym razem, gdy unieruchomisz lub uziemisz wroga, zyskujesz pancerz i odporność na magię.",
+      "description": "Each time you Immobilize or Ground an enemy, gain Armor and Magic Resist."
     },
     {
       "augmentId": "ARAM_PoroKing",
@@ -11991,11 +11990,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "小惡魔在低語",
       "name_zh_CN": "你肩上的恶魔",
@@ -12009,8 +12008,6 @@
       "name_vi": "Ác Ma Ngự Trị",
       "name_tr": "Minik Şeytan",
       "name_pl": "Diabeł na Ramieniu",
-      "wikiDescription": "Forge a pact with Little Devil Teemo, who drains 0.5% of your current health every second, increased to 5% if there are enemy champions within 1000 units. In return, you deal 20% bonus true damage and your basic attacks and abilities summon a Life Remnant nearby for 5 seconds (0.75-second spawn cooldown). You can absorb a Life Remnant by moving over it, healing you for 50 – 150 (based on level) (+ 50% bonus AD) (+ 25% AP) and granting you 15% bonus movement speed.",
-      "wikiRarity": "prismatic",
       "description_zh_TW": "與小惡魔本魔締結契約。 他會持續汲取你的生命，但也會獎勵你，使你對英雄造成額外真實傷害，並生成生命殘渣給你。",
       "description_zh_CN": "与【大魔王】本尊签订一个契约。 他持续汲取你的生命力，但回报给你力量，让你对英雄造成额外真实伤害并且创造治疗残片供你获取。",
       "description_ja": "かの恐ろしい「ちび悪魔」と契約を結ぶ。 時間とともに体力を吸い取られる代わりにチャンピオンに追加確定ダメージを与えるようになり、獲得すると体力が回復するかけらが発生する。",
@@ -12022,7 +12019,8 @@
       "description_ru": "Вы заключаете договор с Дьяволенком. Он постепенно вытягивает ваше здоровье, но вознаграждает вас – вы дополнительно наносите чистый урон чемпионам, а Дьяволенок создает для вас целительные останки.",
       "description_vi": "Lập giao kèo với chính Tiểu Quỷ. Tiểu Quỷ rút dần sinh lực của bạn nhưng trao thưởng bằng cách khiến bạn gây thêm sát thương chuẩn lên tướng và tạo ra tàn dư hồi máu để bạn thu thập.",
       "description_tr": "Minik Şeytan'la bir anlaşma imzalarsın. Canını zamanla sömürür ama seni ödüllendirir. Şampiyonlara ilave gerçek hasar vermeni sağlar ve toplayabileceğin iyileştirme kalıntıları oluşturur.",
-      "description_pl": "Zawierasz pakt z samym Diablikiem. Czerpie on z twojego zdrowia w czasie, ale nagradza cię dodatkowymi obrażeniami nieuchronnymi zadawanymi bohaterom oraz tworzy leczące zjawy, które możesz zbierać."
+      "description_pl": "Zawierasz pakt z samym Diablikiem. Czerpie on z twojego zdrowia w czasie, ale nagradza cię dodatkowymi obrażeniami nieuchronnymi zadawanymi bohaterom oraz tworzy leczące zjawy, które możesz zbierać.",
+      "description": "Forge a pact with The Little Devil himself. He drains your life over time but rewards by applying bonus true damage against champions and creating healing remnants for you to acquire."
     },
     {
       "augmentId": "ARAM_DoubleTap",
@@ -12911,7 +12909,7 @@
       "name_vi": "Găng Bảo Thạch",
       "name_tr": "Mücevherli Eldiven",
       "name_pl": "Brylantowa Rękawica",
-      "wikiDescription": "Your abilities can now critically strike for (145% + bonus critical strike damage) damage. Additionally, gain 25% (+ 4.5% per 100 AP) critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
+      "wikiDescription": "Your abilities can now critically strike for (145% + bonus critical strike damage) damage. Additionally, gain 25% (+ 4.5% per 100 AP) critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug) Jeweled Gauntlet has no effect on abilities that can already critically strike.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "技能可以暴擊。 增加 @CritGranted@暴擊率。",
       "description_zh_CN": "你的技能可以造成暴击。 获得@CritGranted@%暴击几率。",
@@ -13274,11 +13272,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "剛毅",
       "name_zh_CN": "坚韧",
@@ -13292,8 +13290,6 @@
       "name_vi": "Bền Bỉ",
       "name_tr": "Metanet",
       "name_pl": "Wytrwałość",
-      "wikiDescription": "Grants 1000% base health regeneration, increased to 2000% while below 25% maximum health.",
-      "wikiRarity": "gold",
       "description_zh_TW": "增加大量生命回復，生命低於一定值時增加更多。",
       "description_zh_CN": "获得巨幅提升的生命回复，这个数额会在低生命值时进一步提升。",
       "description_ja": "体力自動回復が大幅に増加する。体力が低下すると、回復量がさらに増加する。",
@@ -13305,7 +13301,8 @@
       "description_ru": "Восстановления здоровья значительно повышено. Бонус растет, когда у вас мало здоровья.",
       "description_vi": "Nhận lượng lớn Hồi Máu, tăng thêm khi thấp Máu.",
       "description_tr": "Yüksek miktarda can yenilenmesi kazanırsın. Bu miktar, canın azaldıkça artar.",
-      "description_pl": "Zyskujesz potężnie zwiększoną regenerację zdrowia. Efekt jest zwiększony, gdy masz mało zdrowia."
+      "description_pl": "Zyskujesz potężnie zwiększoną regenerację zdrowia. Efekt jest zwiększony, gdy masz mało zdrowia.",
+      "description": "Gain hugely increased Health Regen, further increased at low Health."
     },
     {
       "augmentId": "ARAM_Poro_Blast",
@@ -13456,11 +13453,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "量子計算",
       "name_zh_CN": "量子计算",
@@ -13474,8 +13471,6 @@
       "name_vi": "Điện Toán Lượng Tử",
       "name_tr": "Kuantum Teknolojisi",
       "name_pl": "Kwantowe Obliczenia",
-      "wikiDescription": "Automatically cast an improved version of Camille's Tactical Sweep when an enemy champion is within 650 units of you, winding up over 0.75 seconds to slash in a 650 radius around you. The slash deals 200 – 350 (based on level) (+ 75% bonus AD) (+ 45% AP) physical damage to enemies within the area (30 second cooldown). Enemies hit by the outer edge of the circle take bonus physical damage equal to 10% (+ 2.5% per 100 bonus AD) (+ 1.6% per 100 AP) (+ 0.1% per 100 bonus health) of their maximum health and are slowed by 80% decaying over 2 seconds. Additionally, you are healed for 80% of the bonus post-mitigation damage against enemy champions hit by the outer edge.",
-      "wikiRarity": "prismatic",
       "description_zh_TW": "定期自動施放一次大範圍斬擊。敵軍遭命中時會緩速，額外承受最大生命傷害，並讓你回復生命。",
       "description_zh_CN": "周期性地自动施放一次巨型斩击。被击中的敌人会被减速，受到额外最大生命值伤害，并且治疗你。",
       "description_ja": "一定時間ごとに自動発動で周囲を大きく斬りつける。また、命中した敵にスロウ効果および最大体力割合ダメージを与え、自身を回復させる。",
@@ -13487,7 +13482,8 @@
       "description_ru": "Автоматически: с определенной периодичностью вы совершаете могучий удар. Пораженные им враги замедляются и получают дополнительный урон, который зависит от максимального запаса здоровья. Также вы восстанавливаете здоровье.",
       "description_vi": "Định kỳ Thi Triển Tự Động một nhát chém diện rộng. Các kẻ địch trúng đòn sẽ bị Làm Chậm, nhận thêm sát thương Máu tối đa và hồi lại máu cho bạn.",
       "description_tr": "Belirli aralıklarla otomatik olarak büyük bir normal saldırı gerçekleştirirsin. İsabet alan rakipler yavaşlar, azami canlarının belli bir kısmına eşdeğer miktarda fazladan hasar alır ve seni iyileştirir.",
-      "description_pl": "Co jakiś czas automatycznie wykonujesz ogromne cięcie. Trafieni wrogowie są spowolnieni, otrzymują dodatkowe obrażenia od maksymalnego zdrowia i cię leczą."
+      "description_pl": "Co jakiś czas automatycznie wykonujesz ogromne cięcie. Trafieni wrogowie są spowolnieni, otrzymują dodatkowe obrażenia od maksymalnego zdrowia i cię leczą.",
+      "description": "Periodically Autocast a massive slash. Enemies hit are Slowed, take additional max Health damage, and heal you."
     },
     {
       "slug": "support-main",
@@ -14020,7 +14016,7 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_TW": "雪球升級",
       "name_zh_CN": "升级：雪球",
@@ -14034,8 +14030,6 @@
       "name_vi": "Nâng Cấp Cầu Tuyết",
       "name_tr": "Kartopu Geliştirmesi",
       "name_pl": "Ulepszenie Śnieżki",
-      "wikiDescription": "Your Mark is empowered to hail a snowstorm at the location where the target was hit for 2 seconds, granting sight of the area and dealing「 200 (+ 200% bonus AD) (+ 120% AP) magic damage 」「 25 (+ 25% bonus AD) (+ 15% AP) magic damage every 0.25 seconds 」to enemies within over the duration, as well as slowing them by 50% (+ 6% per 100 AP). Additionally, your Mark's cooldown is reduced equivalent to 50 ability haste. If Mark is not equipped, you will be prompted to replace one of your summoner spells with Mark.",
-      "wikiRarity": "gold",
       "description_zh_TW": "讓你的雪球獲得@AbilityHaste@技能加速。命中敵軍時會降雪，造成範圍傷害並使鄰近敵軍緩速。 若你沒有雪球就會獲得一顆雪球。",
       "description_zh_CN": "雪球获得@AbilityHaste@技能急速。击中一个敌人时，会产生一次降雪，来对附近的敌人造成范围伤害和减速效果。 如果你没有雪球，获得一个雪球。",
       "description_ja": "雪玉のスキルヘイストが@AbilityHaste@増加する。敵に命中すると雪が降り、範囲ダメージを与え、周囲の敵にスロウ効果を付与する。 まだ持っていない場合は雪玉を1個獲得する。",
@@ -14047,7 +14041,8 @@
       "description_ru": "Ускорение умений для Снежного кома увеличено на @AbilityHaste@. При попадании им по врагу вы призываете снегопад, который наносит урон по площади и замедляет врагов поблизости. Если у вас нет Снежного кома, вы получаете его.",
       "description_vi": "Nhận @AbilityHaste@ Điểm Hồi Kỹ Năng cho Cầu Tuyết. Đánh trúng 1 tướng địch sẽ tạo ra 1 quả cầu tuyết gây sát thương diện rộng, đồng thời Làm Chậm các kẻ địch ở gần. Nếu bạn không có Cầu Tuyết, nhận 1 Cầu Tuyết.",
       "description_tr": "Kartopu @AbilityHaste@ Yetenek Hızı kazanır. Kartopu bir rakibe isabet ettiğinde alan etkili hasar veren ve yakındaki rakipleri yavaşlatan bir kar yağışı başlar. Sende yoksa bir Kartopu kazanırsın.",
-      "description_pl": "Zyskujesz @AbilityHaste@ jedn. przyspieszenia umiejętności dla Śnieżki. Trafienie wroga wytwarza śnieg, który zadaje obrażenia obszarowe i spowalnia pobliskich wrogów. Jeśli nie masz Śnieżki, zyskujesz ją."
+      "description_pl": "Zyskujesz @AbilityHaste@ jedn. przyspieszenia umiejętności dla Śnieżki. Trafienie wroga wytwarza śnieg, który zadaje obrażenia obszarowe i spowalnia pobliskich wrogów. Jeśli nie masz Śnieżki, zyskujesz ją.",
+      "description": "Gain @AbilityHaste@ Ability Haste on Snowball. Hitting an enemy creates a snowfall that deals AoE damage and Slows nearby enemies. If you don't have one, gain a Snowball."
     },
     {
       "augmentId": "ARAM_SoulSiphon",
@@ -14215,7 +14210,7 @@
       "name_vi": "Đôi Tay Dẻo Dính",
       "name_tr": "Yapışkan El",
       "name_pl": "Lepkie Łapki Łapią",
-      "wikiDescription": "When an enemy champion is within 450 units of you, after a 1.5-second delay, you send out Squishy Slappy Hands that latch onto all nearby enemy champions within 800 units, forming a tether between yourself and each target for 4 seconds (30 second cooldown). While the tethers persist (950 tether radius), your next basic attack is empowered to pull all tethered enemies toward you, dealing 50 – 150 (based on level) (+ 15% bonus health) magic damage to affected targets and stunning them for 0.25 seconds after the pull ends. Targets are pulled over 450 units, reduced to 350 for those farther away from you. Additionally, you gain a 50 – 200 (based on level) (+ 50% bonus armor) (+ 50% bonus magic resistance) shield for each pulled enemy, lasting for 2.5 seconds.",
+      "wikiDescription": "When an enemy champion is within 450 units of you, after a 1.5-second delay, you send out Squishy Slappy Hands that latch onto all nearby enemy champions within 800 units, forming a tether between yourself and each target for 4 seconds (30 second cooldown). While the tethers persist (950 tether radius), your next basic attack is empowered to pull all tethered enemies toward you, dealing 50 – 150 (based on level) (+ 15% bonus health) magic damage to affected targets and stunning them for 0.25 seconds after the pull ends. Targets are pulled over 450 units, reduced to 350 for those farther away from you. Additionally, you gain a 100 – 300 (based on level) (+ 70% bonus armor) (+ 70% bonus magic resistance) shield for each pulled enemy, lasting for 2.5 seconds.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "偶爾會向所有鄰近敵方英雄甩出黏呼呼的巴掌，束縛他們。下一次普攻會將所有被束縛的敵軍拉向你。",
       "description_zh_CN": "偶尔对所有附近的敌方英雄放出软弹啪叽的手，然后用灵链系住。你的下次攻击将拉拽所有被系住的敌人。",
@@ -14822,7 +14817,7 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_TW": "吸血迷信",
       "name_zh_CN": "吸血习性",
@@ -14836,8 +14831,6 @@
       "name_vi": "Huyết Thực",
       "name_tr": "Vampirlik",
       "name_pl": "Wampiryzm",
-      "wikiDescription": "You can no longer be healed by allies and your health regeneration is set to 0. Gain 25% omnivamp. Diadem of Songs' Consonance and Moonstone Renewer's Starlit Grace will specifically not target champions with this augment.",
-      "wikiRarity": "gold",
       "description_zh_TW": "你無法接受友軍治療，也無法獲得生命回復。獲得@OmniVamp*100@%全能吸血。",
       "description_zh_CN": "你不再能够被友军治疗或获得生命回复。获得@OmniVamp*100@%全能吸血。",
       "description_ja": "味方からの体力回復を受けられず、体力自動回復も獲得できない。@OmniVamp*100@%のオムニヴァンプを獲得する。",
@@ -14849,7 +14842,8 @@
       "description_ru": "Союзники не могут исцелять вас, и вы лишаетесь восстановления здоровья. Вы получаете @OmniVamp*100@% всестороннего вытягивания жизни.",
       "description_vi": "Bạn không thể được hồi máu bởi đồng minh hoặc nhận hiệu ứng Hồi Máu. Nhận @OmniVamp*100@% Hút Máu Toàn Phần.",
       "description_tr": "Takım arkadaşların tarafından iyileştirilemezsin ve can yenilenmesi kazanamazsın. %@OmniVamp*100@ Mutlak Sömürü kazanırsın.",
-      "description_pl": "Sojusznicy nie mogą cię uleczyć. Nie możesz zyskać regeneracji zdrowia. Zyskujesz @OmniVamp*100@% wszechwampiryzmu."
+      "description_pl": "Sojusznicy nie mogą cię uleczyć. Nie możesz zyskać regeneracji zdrowia. Zyskujesz @OmniVamp*100@% wszechwampiryzmu.",
+      "description": "You cannot be healed by allies or gain Health Regen. Gain @OmniVamp*100@% Omnivamp."
     },
     {
       "augmentId": "VoidDash",
@@ -14885,7 +14879,7 @@
       },
       "type": "ability",
       "availability": {
-        "status": "disabled"
+        "status": "removed"
       },
       "name_zh_TW": "虛空衝刺",
       "name_zh_CN": "虚空冲刺",
@@ -14899,8 +14893,6 @@
       "name_vi": "Lướt Hư Không",
       "name_tr": "Hiçlik Atılması",
       "name_pl": "Doskok Pustki",
-      "wikiDescription": "Upgrades one of your champion's abilities that has a dash, empowering the ability to spawn a void zone (250 radius) at the dash's destination after a 0.3-second delay. Enemy champions within the zone are dealt 80 – 400 (based on level) (+ 100% ability haste) magic damage and are slowed by 35% for 1 second.",
-      "wikiRarity": "gold",
       "description_zh_TW": "使用「{{Spellname}}」衝刺時會生成一個虛空區域，緩速敵方英雄並造成魔法傷害。",
       "description_zh_CN": "用【{{SpellName}}】技能冲刺时会产生一片【虚空地带】来对敌方英雄们造成减速和魔法伤害。",
       "description_ja": "{{Spellname}}でダッシュすると「ヴォイドゾーン」を発生させる。このゾーンは敵チャンピオンにスロウ効果と魔法ダメージを与える。",
@@ -14912,7 +14904,8 @@
       "description_ru": "Совершая рывок с помощью умения {{Spellname}}, вы создаете в точке назначения область Бездны, замедляющую вражеских чемпионов и наносящую им маг. урон.",
       "description_vi": "Lướt đi bằng {{Spellname}} sẽ tạo ra một Vùng Hư Không giúp Làm Chậm tướng địch và gây sát thương phép.",
       "description_tr": "{{Spellname}} ile atılmak rakip şampiyonları yavaşlatan ve onlara büyü hasarı veren bir Hiçlik Bölgesi oluşturur.",
-      "description_pl": "Użycie doskoku z {{Spellname}} tworzy strefę Pustki, która spowalnia wrogich bohaterów i zadaje obrażenia magiczne."
+      "description_pl": "Użycie doskoku z {{Spellname}} tworzy strefę Pustki, która spowalnia wrogich bohaterów i zadaje obrażenia magiczne.",
+      "description": "Dashing with {{Spellname}} spawns a Void Zone that Slows enemy champions and deals magic damage."
     },
     {
       "augmentId": "ARAM_VoidRift",
@@ -15020,7 +15013,7 @@
       "name_vi": "Yếu Điểm",
       "name_tr": "Zafiyet",
       "name_pl": "Wrażliwość",
-      "wikiDescription": "Damage dealt by items and damage over time effects can now critically strike for (145% + bonus critical strike damage) damage (5 second cooldown per cast instance). Additionally, gain 25% critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug)",
+      "wikiDescription": "Damage dealt by items and damage over time effects can now critically strike for (145% + bonus critical strike damage) damage (5 second cooldown per cast instance). Additionally, gain 25% critical strike chance. If both Jeweled Gauntlet and Vulnerability are equipped, only rolls the critical strike chance of the augment that has the higher critical damage (or either if equal). The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects.(bug) Vulnerability has no effect if the source of the item damage or damage or time effect can already critically strike.",
       "wikiRarity": "gold",
       "description_zh_TW": "道具與持續傷害效果可以暴擊。 增加 @CritChance*100@%暴擊率。",
       "description_zh_CN": "你的装备效果和持续伤害效果可以暴击。 获得 @CritChance*100@%暴击几率。",
@@ -16507,11 +16500,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "unverified_legacy"
       },
       "name_zh_TW": "雙重打擊",
       "name_zh_CN": "双重打击",
@@ -16645,9 +16638,9 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "合成一件九頭蛇道具時，獲得一把海神之斧。 任務：持有狂怒九頭蛇、瀆神九頭蛇和泰坦九頭蛇。 獎勵：獲得究極九頭蛇。",
       "description_zh_CN": "在完成一个【九头蛇】装备时，获得一个提亚马特。 任务：拥有【贪欲九头蛇】，【亵渎九头蛇】和【巨型九头蛇】。 奖励：获得【终极九头蛇】。",
-      "description_ja": "ハイドラ系アイテムを完成させるとティアマットを獲得する。 クエスト: 「ラヴァナス ハイドラ」、「プロフェイン ハイドラ」、「タイタン ハイドラ」を所持する。 報酬: 「ウルトラ ハイドラ」を獲得する。",
+      "description_ja": "ハイドラ系アイテムを完成させると「ティアマット」を獲得する。 クエスト: 「ラヴァナス ハイドラ」、「プロフェイン ハイドラ」、「タイタン ハイドラ」を所持する。 報酬: 「ウルトラ ハイドラ」を獲得する。",
       "description_ko": "히드라 아이템을 완성하면 티아맷을 획득합니다. 퀘스트: 굶주린 히드라, 불경한 히드라, 거대한 히드라를 획득해야 합니다. 보상: 궁극의 히드라를 획득합니다.",
-      "description_es": "Obtienes un Tiamat al completar un objeto de Hidra. MISIÓN:: Consigue Hidra Voraz, Hidra Profana e Hidra Titánica. RECOMPENSA: Obtienes Ultrahidra",
+      "description_es": "Obtienes un Tiamat al completar un objeto de Hidra. MISIÓN: Consigue Hidra Voraz, Hidra Profana e Hidra Titánica. RECOMPENSA: Obtienes Ultrahidra",
       "description_pt_BR": "Recebe uma Tiamat ao concluir um item de Hidra. MISSÃO: tenha Hidra Raivosa, Hidra Profana e Hidra Titânica RECOMPENSA:: recebe Ultra-Hidra",
       "description_de": "Du erhältst einmal Tiamat, wenn du einen Hydra-Gegenstand vervollständigst. QUEST: Erhalte „Gefräßige Hydra“, „Gottlose Hydra“ und „Titanische Hydra“. BELOHNUNG: Du erhältst „Ultra-Hydra“.",
       "description_fr": "Obtenez un Tiamat en terminant un objet Hydre. QUÊTE: obtenez Hydre vorace, Hydre profane et Hydre titanesque. RÉCOMPENSE: obtenez Hydre ultra",
@@ -16708,7 +16701,7 @@
       "description_es": "Obtienes @Gold@ de. El umbral de daño recibido del efecto Ignorar Dolor de Danza de la Muerte aumenta a @RangeMeleeSplitTT@. Además, recuperas más vida de inmediato al derribar a un campeón.",
       "description_pt_BR": "Recebe @Gold@. A Dor Ignorada de Dança da Morte aumenta para @RangeMeleeSplitTT@ do dano sofrido, e cura mais instantaneamente ao participar de uma eliminação.",
       "description_de": "Du erhältst @Gold@. Schmerzgrenze von Tanz des Todes wird auf @RangeMeleeSplitTT@ des erlittenen Schadens erhöht, und du heilst dich sofort mehr, wenn du an Kills/Unterstützungen beteiligt bist.",
-      "description_fr": "Vous gagnez @Gold@. Danse de la mort Insensible à la douleur est augmenté à @RangeMeleeSplitTT@ des dégâts subis et vous soigne davantage instantanément en cas d'élimination.",
+      "description_fr": "Vous gagnez @Gold@. Insensible à la douleur de Danse de la mort est augmenté à @RangeMeleeSplitTT@ des dégâts subis et vous soigne davantage instantanément en cas d'élimination.",
       "description_ru": "Вы получаете @Gold@. Игнорирование боли от Танца смерти усилено (до @RangeMeleeSplitTT@ от полученного урона). Вы мгновенно восстанавливаете больше здоровья при участии в убийстве.",
       "description_vi": "Nhận @Gold@. Chịu Đòn của Vũ Điệu Tử Thần tăng thành @RangeMeleeSplitTT@ sát thương nhận vào và hồi nhiều Máu hơn ngay lập tức khi tham gia hạ gục.",
       "description_tr": "@Gold@ Altın kazanırsın. Ölümün Dansı'nın Sık Dişini @RangeMeleeSplitTT@ Hasara yükselir ve bir rakibi katlettiğinde anında daha fazla can yeniler.",
@@ -16858,7 +16851,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -16919,7 +16912,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -16937,7 +16930,7 @@
       "name_vi": "Va Chạm Thiết Giáp",
       "name_tr": "Zırhlı Darbe",
       "name_pl": "Opancerzone Uderzenie",
-      "wikiDescription": "After casting an ability, your next basic attack within 10 seconds is empowered to deal 50 – 125 (based on level) (+ 250% bonus armor) bonus physical damage to the target and surrounding enemies.",
+      "wikiDescription": "After casting an ability, your next basic attack on-hit within 10 seconds is empowered to deal 25 – 125 (based on level) (+ 220% bonus armor) bonus physical damage to the target and surrounding enemies.",
       "wikiRarity": "gold",
       "description_zh_TW": "施放技能後，下一次普攻會對鄰近敵軍造成@ArmorDamage@額外物理傷害。",
       "description_zh_CN": "施放技能后，你的下一次普通攻击会对附近敌人造成@ArmorDamage@额外物理伤害。",
@@ -16977,7 +16970,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -16995,7 +16991,7 @@
       "name_vi": "ONG KÌA!!!",
       "name_tr": "ARILAR!!!",
       "name_pl": "PSZCZOŁY!!!",
-      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 200 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 50 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%.",
+      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them over 1.1 seconds, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 140 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 35 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%.",
       "wikiRarity": "gold",
       "description_zh_TW": "每隔一段時間，下一次技能命中敵方英雄時，丟出一個會爆炸的蜂巢，緩速敵軍並在一小段時間內造成一定的魔法傷害。 蜜蜂會附加命中效果。",
       "description_zh_CN": "每过一段时间，你的下一个命中敌方英雄的技能会发射一个会爆炸的小蜜蜂巢穴，在一段短时间里造成魔法伤害和减速。 小蜜蜂附带攻击特效。",
@@ -17038,7 +17034,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17056,7 +17052,7 @@
       "name_vi": "Tai To Mặt Lớn",
       "name_tr": "İtibarlı",
       "name_pl": "Gruba Ryba",
-      "wikiDescription": "Convert 75% of your total attack speed into critical strike damage, at a rate of 0.67% critical strike damage per 1% attack speed. Additionally, you gain 25% bonus attack damage and 35% critical strike damage.",
+      "wikiDescription": "Convert 75% of your total attack speed into critical strike damage, at a rate of 0.67% critical strike damage per 1% attack speed. Additionally, you gain 25% bonus attack damage and 35% critical strike damage. Critical strike damage granted from this effect only applies to basic attacks that critically strike.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得@Calc_Bonus_Crit_Damage@暴擊傷害和@Calc_Bonus_AD@額外物攻。 @Calc_Percent_AS_To_Convert@攻速轉換為暴擊傷害。",
       "description_zh_CN": "获得@Calc_Bonus_Crit_Damage@暴击伤害和@Calc_Bonus_AD@额外攻击力。 你的@Calc_Percent_AS_To_Convert@攻击速度转化为暴击伤害。",
@@ -17065,11 +17061,11 @@
       "description_es": "Obtienes @Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico y @Calc_Bonus_AD@ de Daño de Ataque adicional. Un @Calc_Percent_AS_To_Convert@ de la Velocidad de Ataque se convierte en daño de Golpe Crítico.",
       "description_pt_BR": "Recebe @Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico e @Calc_Bonus_AD@ de Dano de Ataque adicional. @Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque se converte em Dano de Acerto Crítico.",
       "description_de": "Du erhältst @Calc_Bonus_Crit_Damage@ kritischen Trefferschaden und @Calc_Bonus_AD@ zusätzlichen Angriffsschaden. @Calc_Percent_AS_To_Convert@ deines Angriffstempos wird in kritischen Trefferschaden umgewandelt.",
-      "description_fr": "Vous gagnez @Calc_Bonus_Crit_Damage@ pts de dégâts de coup critique et @Calc_Bonus_AD@ dégâts d'attaque bonus. @Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque est convertie en dégâts de coup critique.",
+      "description_fr": "Vous gagnez @Calc_Bonus_Crit_Damage@ de dégâts de coup critique et @Calc_Bonus_AD@ dégâts d'attaque bonus. @Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque est convertie en dégâts de coup critique.",
       "description_ru": "Вы получаете @Calc_Bonus_Crit_Damage@ крит. урона и @Calc_Bonus_AD@ доп. силы атаки. @Calc_Percent_AS_To_Convert@ вашей скорости атаки преобразуется в крит. урон.",
       "description_vi": "Nhận @Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng và @Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm. @Calc_Percent_AS_To_Convert@ Tốc Độ Đánh của bạn được chuyển đổi thành Sát Thương Chí Mạng.",
       "description_tr": "@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı ve @Calc_Bonus_AD@ İlave Saldırı Gücü kazanırsın. Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı kritik vuruş hasarına dönüştürülür.",
-      "description_pl": "Zyskaj @Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego i @Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku. @Calc_Percent_AS_To_Convert@ twojej prędkości ataku jest zamieniane na obrażenia od trafienia krytycznego."
+      "description_pl": "Zyskaj @Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego i @Calc_Bonus_AD@ dodatkowych obrażeń od ataku. @Calc_Percent_AS_To_Convert@ twojej prędkości ataku jest zamieniane na obrażenia od trafienia krytycznego."
     },
     {
       "augmentId": "BlueBarrier",
@@ -17099,7 +17095,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17130,7 +17126,7 @@
       "description_ru": "Вы получаете щит в размере @ManaToShieldPercent@ от затрачиваемой маны на @ShieldDuration@ сек.",
       "description_vi": "Nhận @ManaToShieldPercent@ Năng Lượng đã tiêu hao dưới dạng Lá Chắn trong @ShieldDuration@ giây.",
       "description_tr": "@ShieldDuration@ saniyeliğine harcadığın mananın @ManaToShieldPercent@ kadarına eşdeğer miktarda kalkan kazanırsın.",
-      "description_pl": "Otrzymujesz tarczę o wytrzymałości @ManaToShieldPercent@ pkt. wydanej many na @ShieldDuration@ sek."
+      "description_pl": "Otrzymujesz tarczę o wytrzymałości @ManaToShieldPercent@ wydanej many na @ShieldDuration@ sek."
     },
     {
       "augmentId": "BouncingBees",
@@ -17157,7 +17153,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.22",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "owner_review"
       },
       "type": "standalone",
       "availability": {
@@ -17179,7 +17178,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "施放技能後，下一次普攻會彈跳到最靠近的敵軍 任務：將普攻彈跳到敵方英雄 獎勵：每達成一個任務等級，獲得 @ADPerMilestone@物攻和一次額外彈跳",
       "description_zh_CN": "施放技能后，你的下一次普攻会弹跳至相距最近的那个敌人 任务：将普攻弹跳至敌方英雄 奖励：每任务等级获得+@ADPerMilestone@攻击力和额外一次弹跳",
-      "description_ja": "スキル使用後、次の通常攻撃が最も近くにいる敵にバウンドして、元の攻撃ののダメージを与える クエスト: 通常攻撃を敵チャンピオンにバウンドさせる 報酬:クエストレベルごとに攻撃力が@ADPerMilestone@、バウンド回数が1回増加する",
+      "description_ja": "スキル使用後、次の通常攻撃が最も近くにいる敵にバウンドする。 クエスト: 通常攻撃を敵チャンピオンにバウンドさせる。 報酬: クエストレベルごとに攻撃力が@ADPerMilestone@、バウンド回数が1回増加する。",
       "description_ko": "스킬 사용 후 다음 기본 공격이 가장 가까운 적에게 튕깁니다. 퀘스트: 기본 공격을 적 챔피언에게 튕기세요. 보상: 퀘스트 레벨당 공격력이 +@ADPerMilestone@ 증가하고 추가로 튕깁니다.",
       "description_es": "Después de usar una habilidad, tu siguiente ataque rebota hacia el enemigo más cercano MISIÓN: Haz que los ataques reboten en campeones enemigos RECOMPENSA: Por cada nivel de misión, obtén +@ADPerMilestone@ de Daño de Ataque y rebotes adicionales",
       "description_pt_BR": "Após conjurar uma Habilidade, seu próximo Ataque ricocheteia até o inimigo mais próximo. MISSÃO: faça Ataques ricochetearem em Campeões inimigos. RECOMPENSA: recebe +@ADPerMilestone@ de Dano de Ataque e ricochetes adicionais por Nível de Missão.",
@@ -17218,7 +17217,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17236,7 +17235,7 @@
       "name_vi": "Cú Thổi Chấn Động",
       "name_tr": "Zattıri Zort",
       "name_pl": "Mosiężny Wybuch",
-      "wikiDescription": "Replace a summoner spell with Brass Blast. Brass Blast - Active: You summon a large trumpet in front of you and begin charging for a minimum of 0.25 seconds and up to 2.5 seconds to increase Brass Blast's range, damage, and knock back distance over the first 1.5 seconds of the channel. While charging, you are slowed by 10% and can reactivate the spell. The recast occurs automatically if the charge reaches its maximum duration or is interrupted. Recast: After a 0.5-second delay, blow into the trumpet, unleashing a blast of sound in a cone in the target direction that deals between 120 – 140 (based on level) (+ 70% bonus AD) (+ 50% AP) to 200 – 600 (based on level) (+ 115% bonus AD) (+ 80% AP) magic damage to enemies hit and knocks them back up to 500 units over 0.75 seconds. If the charge is interrupted, 50% of the cooldown is refunded. Brass Blast uses quick casting by default, which requires the active to be held and the recast to occur on release. The cone has an initial radius of 700 units. Knock back speed is 1300.",
+      "wikiDescription": "Replace a summoner spell with Brass Blast. Brass Blast - Active: You summon a large trumpet in front of you and begin charging for a minimum of 0.25 seconds and up to 2.5 seconds to increase Brass Blast's range, damage, and knock back distance over the first 1.5 seconds of the channel. While charging, you are slowed by 10% and can reactivate the spell. The recast occurs automatically if the charge reaches its maximum duration or is interrupted. Recast: After a 0.5-second delay, blow into the trumpet, unleashing a blast of sound in a cone in the target direction that deals between 120 – 140 (based on level) (+ 70% bonus AD) (+ 50% AP) to 200 – 600 (based on level) (+ 115% bonus AD) (+ 80% AP) magic damage to enemy champions hit and knocking back all enemies hit up to 500 units over 0.75 seconds. If the charge is interrupted, 50% of the cooldown is refunded. Brass Blast uses quick casting by default, which requires the active to be held and the recast to occur on release. The cone has an initial radius of 700 units. Knock back speed is 1300.",
       "wikiRarity": "gold",
       "description_zh_TW": "將一個召喚師技能替換為銅管爆破。 銅管爆破：為巨型號角蓄能，擊退敵軍並對其造成魔法傷害。",
       "description_zh_CN": "将一个召唤师技能替换为黄铜爆音。 黄铜爆音：蓄力吹响大喇叭，击退并对敌人造成魔法伤害。",
@@ -17279,7 +17278,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17297,7 +17296,7 @@
       "name_vi": "HUYẾT LAM",
       "name_tr": "KIZIL KOBALT",
       "name_pl": "SZKARŁATNY KOBALT",
-      "wikiDescription": "Upgrades one of your champion's abilities, empowering it to mark enemy champions damaged for 4 seconds. Your next basic attack against a marked target consumes the mark to deal 100 – 250 (based on level) (+ 70% bonus AD) (+ 35% AP) bonus magic damage and reduce the upgraded ability's current cooldown by 65% of its total cooldown.",
+      "wikiDescription": "Upgrades one of your champion's abilities, empowering it to mark enemy champions damaged for 4 seconds. Your next basic attack on-hit against a marked target consumes the mark to deal 100 – 250 (based on level) (+ 70% bonus AD) (+ 35% AP) bonus magic damage and reduce the upgraded ability's current cooldown by 65% of its total cooldown.",
       "wikiRarity": "gold",
       "description_zh_TW": "被「{{SpellName}}」所傷的敵方英雄會被標記。普攻被標記的敵軍會造成額外魔法傷害，並縮短「{{SpellName}}」的冷卻時間。",
       "description_zh_CN": "被【{{SpellName}}】技能伤害过的敌方英雄会被标记。攻击带标记的敌人会造成额外魔法伤害并缩减【{{SpellName}}】技能的冷却时间。",
@@ -17340,7 +17339,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17401,7 +17400,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17462,7 +17461,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17523,7 +17522,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17584,7 +17583,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17602,11 +17601,11 @@
       "name_vi": "Get Jinxed",
       "name_tr": "Jinx'lendin",
       "name_pl": "Jinxuj Się",
-      "wikiDescription": "Replace a summoner spell with Get Jinxed!. Get Jinxed!: Summon a rocket from beneath you that immediately winds up over 1.5 seconds. Afterwards, it propels forward in the direction you targeted at the time of cast, causing you to ride the rocket for up to 15 seconds. The rocket automatically navigates your movement along the way and you are able to steer its trajectory in the direction of your cursor, with a slow turn rate that increases over time. After being in flight for 2 seconds, the rocket decelerates to a very slow speed for 0.6 seconds before receiving a massive boost in speed, maintaining its increased speed for the remainder of the flight. Upon colliding with an enemy champion or terrain, the rocket explodes in a 400 radius, ending the ride and dealing 20 – 80 (based on level) (+ 12% bonus AD) (+ 8% AP) (+ 3% of target's missing health) physical damage to enemies hit (including turrets). This damage is increased by 0% – 700% (based on distance the rocket travelled), up to 160 – 640 (based on level) (+ 96% bonus AD) (+ 64% AP) (+ 24% of target's missing health) physical damage. During the initial windup and while riding the rocket, you become ghosted and are invulnerable, untargetable, and unable to act. The rocket has a collision radius of 50 units on terrain and 150 units against champions. Once propelled, the rocket travels at an initial speed of 250 for the first 0.5 seconds, before accelerating to 750. After another 1.5 seconds, it decelerates to a near halt at a speed of 50 for 0.6 seconds, then instantly accelerates to 1400 for the remainder of its flight.",
+      "wikiDescription": "Replace a summoner spell with Get Jinxed!. Get Jinxed!: Summon a rocket from beneath you that immediately winds up over 1.5 seconds. Afterwards, it propels forward in the direction you targeted at the time of cast, causing you to ride the rocket for up to 15 seconds. The rocket automatically navigates your movement along the way and you are able to steer its trajectory in the direction of your cursor, with a slow turn rate that increases over time. After being in flight for 2 seconds, the rocket decelerates to a very slow speed for 0.6 seconds before receiving a massive boost in speed, maintaining its increased speed for the remainder of the flight. Upon colliding with an enemy champion or terrain, the rocket explodes in a 400 radius, ending the ride and dealing 20 – 80 (based on level) (+ 12% bonus AD) (+ 8% AP) (+ 3% of target's missing health) physical damage to enemies hit (including structures). This damage is increased by 0% – 700% (based on distance the rocket travelled), up to 160 – 640 (based on level) (+ 96% bonus AD) (+ 64% AP) (+ 24% of target's missing health) physical damage. During the initial windup and while riding the rocket, you become ghosted and are invulnerable, untargetable, and unable to act. The rocket has a collision radius of 50 units on terrain and 150 units against champions. Once propelled, the rocket travels at an initial speed of 250 for the first 0.5 seconds, before accelerating to 750. After another 1.5 seconds, it decelerates to a near halt at a speed of 50 for 0.6 seconds, then instantly accelerates to 1400 for the remainder of its flight.",
       "wikiRarity": "gold",
       "description_zh_TW": "將一個召喚師技能替換為大鬧一場！ 大鬧一場！：騎上火箭，撞到敵方英雄、建築物或牆壁後爆炸。爆炸範圍內的敵軍會受到物理傷害。",
       "description_zh_CN": "将一个召唤师技能替换为罪恶快感！ 罪恶快感！驾驭一枚飞弹，它会在命中敌方英雄、建筑物或墙体后爆炸。爆炸半径内的敌人会受到物理伤害。",
-      "description_ja": "サモナースペルを「Get Jinxed」と入れ替える Get Jinxed: 敵チャンピオン、建造物、壁に当たると爆発するロケットに乗る。爆発範囲内の敵は物理ダメージを受ける。",
+      "description_ja": "サモナースペルを「Get Jinxed」と入れ替える。 Get Jinxed: 敵チャンピオン、建造物、壁に当たると爆発するロケットに乗る。爆発範囲内の敵は物理ダメージを受ける。",
       "description_ko": "소환사 주문이 떴다, 징크스!로 변경됩니다. 떴다, 징크스!: 적 챔피언, 구조물 또는 벽에 부딪히면 폭발하는 로켓에 올라탑니다. 폭발 반경 내의 적은 물리 피해를 입습니다.",
       "description_es": "Reemplaza un Hechizo de Invocador por Jinxéate Jinxéate: Sube a un cohete que explota al chocar contra un campeón enemigo, estructura o muro. Los enemigos dentro del radio de la explosión reciben daño físico.",
       "description_pt_BR": "Substitui um Feitiço de Invocador por Hora da Jinx! Hora da Jinx!: monta em um foguete que explode após atingir um Campeão inimigo, uma estrutura ou uma parede. Inimigos no raio da explosão sofrem Dano Físico.",
@@ -17642,7 +17641,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17664,9 +17666,9 @@
       "wikiRarity": "silver",
       "description_zh_TW": "額外生命會轉換 為物理致命。 獲得@Calc_BonusLethality@物理致命。",
       "description_zh_CN": "额外生命值转化为 穿甲。 获得@Calc_BonusLethality@穿甲。",
-      "description_ja": "増加体力が 脅威に変換される。 @Calc_BonusLethality@脅威が増加する。",
+      "description_ja": "増加体力が 脅威に変換される。 脅威が@Calc_BonusLethality@増加する。",
       "description_ko": "추가 체력이 물리 관통력으로 전환됩니다. 물리 관통력을 @Calc_BonusLethality@ 얻습니다.",
-      "description_es": "de Vida Adicional se convierte en de Letalidad. Obtienes @Calc_BonusLethality@ de Letalidad.",
+      "description_es": "Vida Adicional se convierte en Letalidad. Obtienes @Calc_BonusLethality@ de Letalidad.",
       "description_pt_BR": "Vida adicional é convertida em Letalidade. Recebe @Calc_BonusLethality@ de Letalidade.",
       "description_de": "Zusätzliches Leben wird in Tödlichkeitsfaktor umgewandelt. Du erhältst @Calc_BonusLethality@ Tödlichkeitsfaktor.",
       "description_fr": "de vos PV bonus sont convertis en létalité. Vous gagnez @Calc_BonusLethality@ létalité.",
@@ -17703,7 +17705,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17764,7 +17766,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17825,7 +17827,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17852,11 +17854,11 @@
       "description_es": "Obtienes de Daño de Ataque, Poder de Habilidad y Velocidad de Ataque, pero se reduce tu Velocidad de Movimiento. Conseguir un derribo te otorga una acumulación de Congoja, la cual aumenta este efecto. Pierdes la mitad de tus acumulaciones al morir.",
       "description_pt_BR": "Concede Dano de Ataque, Poder de Habilidade e Velocidade de Ataque, mas reduz a Velocidade de Movimento. Participar de uma eliminação concede a você um acúmulo de Fardo que aumenta esse efeito. Perde metade dos seus acúmulos ao morrer.",
       "description_de": "Gewährt Angriffsschaden, Fähigkeitsstärke und Angriffstempo, aber das Lauftempo wird verringert. Wenn du eine Kill-Beteiligung erzielst, erhältst du eine Steigerung von „Bürde“, die diesen Effekt erhöht. Bei deinem Tod verlierst du die Hälfte deiner Steigerungen.",
-      "description_fr": "Vous gagnez dégâts d'attaque, puissance et vitesse d'attaque, mais votre vitesse de déplacement est réduite. Participer à une élimination vous octroie un effet de Fardeau qui améliore cet effet. Vous perdez la moitié de vos effets cumulés en cas de mort.",
+      "description_fr": "Vous gagnez des dégâts d'attaque, de la puissance et de la vitesse d'attaque, mais votre vitesse de déplacement est réduite. Participer à une élimination vous octroie un effet de Fardeau qui améliore cet effet. Vous perdez la moitié de vos effets cumulés en cas de mort.",
       "description_ru": "Вы получаете силу атаки, силу умений и скорость атаки, но ваша скорость передвижения снижена. Участвуя в убийстве, вы получаете заряд Бремени, усиливающий эффект. При гибели вы теряете половину зарядов.",
-      "description_vi": "Nhận Sức Mạnh Công Kích, Sức Mạnh Phép Thuật và Tốc Độ Đánh, nhưng bị giảm Tốc Độ Di Chuyển. Tham gia hạ gục sẽ cho bạn 1 cộng dồn Gánh Nặng, tăng cường hiệu ứng này. Mất một nửa số cộng dồn khi hy sinh",
+      "description_vi": "Nhận Sức Mạnh Công Kích, Sức Mạnh Phép Thuật và Tốc Độ Đánh, nhưng bị giảm Tốc Độ Di Chuyển. Tham gia hạ gục sẽ cho bạn 1 cộng dồn Gánh Nặng, tăng cường hiệu ứng này. Mất một nửa số cộng dồn khi hy sinh.",
       "description_tr": "Saldırı gücü, yetenek gücü ve saldırı hızı kazanırsın ancak hareket hızın azalır. Bir rakibi alt etmek, bu etkiyi güçlendiren bir Külfet yükü kazandırır. Katledildiğinde yüklerinin yarısını kaybedersin.",
-      "description_pl": "Zyskaj obrażeń od ataku, mocy umiejętności i prędkości ataku, ale kosztem zmniejszonej prędkości ruchu. Udział w zabójstwie zapewnia ładunek Brzemienia, który wzmacnia ten efekt. Po śmierci tracisz połowę ładunków"
+      "description_pl": "Zyskaj obrażenia od ataku, moc umiejętności i prędkość ataku, ale kosztem zmniejszonej prędkości ruchu. Udział w zabójstwie zapewnia ładunek Brzemienia, który wzmacnia ten efekt. Po śmierci tracisz połowę ładunków"
     },
     {
       "augmentId": "JeweledBracelet",
@@ -17886,7 +17888,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -17904,7 +17906,7 @@
       "name_vi": "Vòng Bảo Thạch",
       "name_tr": "Mücevherli Bileklik",
       "name_pl": "Brylantowa Bransoleta",
-      "wikiDescription": "Upgrades one of your champion's abilities, empowering its damage to be able to critically strike for (145% + bonus critical strike damage) damage. Additionally, gain 25% critical strike chance.",
+      "wikiDescription": "Your ultimate ability can now critically strike for (145% + bonus critical strike damage) damage. Additionally, gain 25% critical strike chance. Jeweled Bracelet has no effect if the damage of the ultimate ability can already critically strike.",
       "wikiRarity": "gold",
       "description_zh_TW": "「{{SpellName}}」可以暴擊。 提升 @CritChance@暴擊率。",
       "description_zh_CN": "【{{SpellName}}】技能可以暴击。 获得@CritChance@暴击几率。",
@@ -17947,7 +17949,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18008,7 +18010,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18039,7 +18041,7 @@
       "description_ru": "Вы получаете скорость атаки, броню и сопр. магии за каждого враж. чемпиона поблизости.",
       "description_vi": "Nhận Tốc Độ Đánh, Giáp và Kháng Phép với mỗi tướng địch ở gần.",
       "description_tr": "Yakınındaki her rakip şampiyon başına saldırı hızı, zırh ve büyü direnci kazanırsın.",
-      "description_pl": "Zyskujesz prędkości ataku, pancerza i odporności na magię za każdego pobliskiego wrogiego bohatera."
+      "description_pl": "Zyskujesz prędkość ataku, pancerz i odporność na magię za każdego pobliskiego wrogiego bohatera."
     },
     {
       "augmentId": "MoshMonster",
@@ -18069,7 +18071,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18097,7 +18099,7 @@
       "description_pt_BR": "Conjurar {{SpellName}} concede @InitialHPGain@ de Vida adicional e causa Lentidão a inimigos próximos durante {{SpellName}}. Participar de uma eliminação aumenta permanentemente esse efeito.",
       "description_de": "Die Aktivierung von {{SpellName}} gewährt @InitialHPGain@ zusätzliches Leben und verlangsamt Gegner in der Nähe für die Dauer von {{SpellName}}. Kill-Beteiligungen erhöhen diesen Effekt dauerhaft.",
       "description_fr": "Lancer {{SpellName}} octroie @InitialHPGain@ PV bonus et ralentit les ennemis à proximité pendant toute la durée de {{SpellName}}. Participer à des éliminations augmente définitivement cet effet.",
-      "description_ru": "При применении умения {{SpellName}} вы получаете @InitialHPGain@ доп. здоровья и замедляете врагов поблизости на время действия умения {{SpellName}} Участия в убийствах навсегда усиливают этот эффект.",
+      "description_ru": "При применении умения {{SpellName}} вы получаете @InitialHPGain@ доп. здоровья и замедляете врагов поблизости на время действия умения {{SpellName}}. Участия в убийствах навсегда усиливают этот эффект.",
       "description_vi": "Thi triển {{SpellName}} cho @InitialHPGain@ Máu cộng thêm và Làm Chậm kẻ địch ở gần trong suốt thời gian của {{SpellName}} Tham gia hạ gục sẽ vĩnh viễn tăng hiệu ứng này.",
       "description_tr": "{{SpellName}} yeteneğini kullanmak @InitialHPGain@ İlave Can kazandırır ve {{SpellName}} yeteneğinin süresi boyunca yakındaki rakipleri yavaşlatır. Bir rakibi alt etmek bu etkiyi kalıcı olarak arttırır.",
       "description_pl": "Użycie umiejętności {{SpellName}} zapewnia @InitialHPGain@ pkt. dodatkowego zdrowia i spowalnia pobliskich wrogów na czas trwania umiejętności {{SpellName}} Udziały w zabójstwach trwale wzmacniają ten efekt."
@@ -18130,7 +18132,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18188,7 +18190,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18247,9 +18252,9 @@
       "flags": {
         "system_breaker": false,
         "lifecycle": "active",
-        "lifecycle_patch": "26.21",
+        "lifecycle_patch": "26.22",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "owner_review"
       },
       "type": "standalone",
       "availability": {
@@ -18271,7 +18276,7 @@
       "wikiRarity": "gold",
       "description_zh_TW": "受到會使自身生命低於@HealthThresholdTooltipPercent@%的傷害時，會釋放衝擊波，對鄰近敵軍造成傷害，將其擊退，並為你周遭大範圍內的所有友方英雄回復生命。",
       "description_zh_CN": "受到伤害导致你的生命值低于@HealthThresholdTooltipPercent@%时，会释放一道冲击波，对附近敌人造成伤害并将其击退，同时为你周围大范围区域内的所有友方英雄回复生命值。",
-      "description_ja": "体力が@HealthThresholdTooltipPercent@%未満になるダメージを受けると衝撃波を放ち、周囲の敵にダメージを与えてノックバックさせる。さらに、自身の周囲の広い範囲にいる味方チャンピオン全員の体力を回復する。",
+      "description_ja": "体力が@HealthThresholdTooltipPercent@%未満になるダメージを受けると衝撃波を放ち、周囲の敵にダメージを与えてノックバックさせる。さらに、自身の周囲の広い範囲にいるすべての味方チャンピオンの体力を回復させる。",
       "description_ko": "체력이 @HealthThresholdTooltipPercent@% 아래로 떨어질 만큼 피해를 입으면 충격파를 방출해 주변 적에게 피해를 입히고 뒤로 밀어내며, 주변 넓은 범위 내 모든 아군 챔피언의 체력을 회복시킵니다.",
       "description_es": "Al recibir daño que redujera tu Vida por debajo del @HealthThresholdTooltipPercent@% desatas una onda de choque que inflige daño, empuja hacia atrás a los enemigos cercanos, y y restaura Vida a todos los campeones aliados en una amplia zona a tu alrededor.",
       "description_pt_BR": "Sofrer dano que deixaria sua Vida inferior a @HealthThresholdTooltipPercent@% desfere uma onda de choque que causa dano, Empurra inimigos próximos e restaura a Vida de todos os Campeões aliados em uma grande área ao seu redor.",
@@ -18310,7 +18315,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18368,7 +18373,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18429,7 +18437,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18490,7 +18498,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18508,7 +18516,7 @@
       "name_vi": "Take'em Down Down Down",
       "name_tr": "İndir İndir İndir Onları",
       "name_pl": "Miażdż, Miażdż, Miażdż Ich",
-      "wikiDescription": "Basic attacks on-hit and ability hits against enemy champions apply a stack for 5 seconds, refreshing on subsequent applications and stacking up to 5 times, and deal ( 5 – 30 / 2.5 – 15) (based on level) (+ ( 35% / 17.5%) bonus AD) (+ ( 15% / 7.5%) AP) bonus magic damage plus ( 1 – 6 / 0.5 – 3) (based on level) (+ ( 7% / 3.5%) bonus AD) (+ ( 3% / 1.5%) AP) additional magic damage per stack on the target. The fifth stack against a target consumes them all to deal additional magic damage equal to ( 15% / 7.5%) (+ ( 5% / 2.5%) total bonus attack speed) (+ ( 1.5% / 0.75%) per 10 ability haste) of the target's missing health and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt.",
+      "wikiDescription": "Basic attacks on-hit and ability hits against enemy champions apply a stack for 5 seconds, refreshing on subsequent applications and stacking up to 5 times, and deal ( 5 – 30 / 2.5 – 15) (based on level) (+ ( 35% / 17.5%) bonus AD) (+ ( 15% / 7.5%) AP) bonus magic damage plus ( 1 – 6 / 0.5 – 3) (based on level) (+ ( 7% / 3.5%) bonus AD) (+ ( 3% / 1.5%) AP) additional magic damage per stack on the target. The fifth stack against a target consumes them all to deal additional magic damage equal to ( 17% / 8.5%) of the target's missing health and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt.",
       "wikiRarity": "gold",
       "description_zh_TW": "普攻和技能會造成額外魔法傷害，並對敵方英雄附加層數。 滿層時，會消耗層數造成已損失生命的魔法傷害，並根據傷害量為你回復生命。",
       "description_zh_CN": "普攻和技能在命中时造成额外魔法伤害并对敌方英雄施加层数。 在满层时，消耗所有层数，基于已损失生命值造成魔法伤害，并基于造成的伤害回复生命值。",
@@ -18551,7 +18559,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18569,7 +18577,7 @@
       "name_vi": "Nốt Trầm Bùng Nổ",
       "name_tr": "Güm ve Bas",
       "name_pl": "Bum i Bas",
-      "wikiDescription": "After casting an ability, your next basic attack within 6 seconds is empowered to gain 200% bonus attack speed, deal ( 50 – 200 / 25 – 100) (based on level) (+ ( 50% / 25%) bonus AD) (+ ( 30% / 15%) AP) bonus magic damage, and grant you 75% – 150% (based on level) bonus movement speed decaying over 2 seconds.",
+      "wikiDescription": "After casting an ability, your next basic attack on-hit within 6 seconds is empowered to gain 200% bonus attack speed, deal ( 50 – 200 / 25 – 100) (based on level) (+ ( 50% / 25%) bonus AD) (+ ( 30% / 15%) AP) bonus magic damage, and grant you 75% – 150% (based on level) bonus movement speed decaying over 2 seconds.",
       "wikiRarity": "gold",
       "description_zh_TW": "施放技能後，下一次普攻速度更快，造成額外魔法傷害，並獲得逐漸衰減的跑速。",
       "description_zh_CN": "施放技能后，你的下一次攻击变得更快，造成额外魔法伤害并为你提供持续衰减的移动速度。",
@@ -18612,7 +18620,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18671,9 +18679,9 @@
       "flags": {
         "system_breaker": false,
         "lifecycle": "active",
-        "lifecycle_patch": "26.21",
+        "lifecycle_patch": "26.22",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "owner_review"
       },
       "type": "standalone",
       "availability": {
@@ -18697,7 +18705,7 @@
       "description_zh_CN": "攻击力转化 为攻击速度。 普攻附带额外魔法伤害攻击特效。",
       "description_ja": "攻撃力が 攻撃速度に変換される。 通常攻撃時に追加魔法ダメージを与える。",
       "description_ko": "공격력이 공격 속도로 전환됩니다. 기본 공격 적중 시 추가 마법 피해를 입힙니다.",
-      "description_es": "de Daño de Ataque se convierte en de Velocidad de Ataque. Los ataques básicos infligen de daño mágico adicional al impacto.",
+      "description_es": "Daño de Ataque se convierte en Velocidad de Ataque. Los ataques básicos infligen de daño mágico adicional al impacto.",
       "description_pt_BR": "Dano de Ataque é convertido em Velocidade de Ataque. Ataques causam Dano Mágico adicional ao contato.",
       "description_de": "Angriffsschaden wird zu Angriffstempo umgewandelt. Angriffe verursachen bei Treffern zusätzlichen magischen Schaden.",
       "description_fr": "Les dégâts d'attaque sont convertis en vitesse d'attaque. Les attaques infligent des dégâts magiques bonus à l'impact.",
@@ -18734,7 +18742,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18756,7 +18764,7 @@
       "wikiRarity": "prismatic",
       "description_zh_TW": "將一個召喚師技能替換為{{Kiwi_Augment_Totentanz_Summoner_Name}}。 {{Kiwi_Augment_Totentanz_Summoner_Name}}：向前瞬移，並變成不死之身。在@Buff_Duration@秒內參與擊殺，否則 你會死亡。",
       "description_zh_CN": "将一个召唤师技能替换为{{Kiwi_Augment_Totentanz_Summoner_Name}}。 {{Kiwi_Augment_Totentanz_Summoner_Name}}：向前闪烁并进入不可被击杀状态。在@Buff_Duration@秒内参与击杀一个英雄，否则 你会直接阵亡。",
-      "description_ja": "サモナースペルを「{{Kiwi_Augment_Totentanz_Summoner_Name}}」と入れ替える {{Kiwi_Augment_Totentanz_Summoner_Name}}: 前方にブリンクして不死身になる。@Buff_Duration@秒以内にキルまたはアシストを獲得できなかった場合、 自身がデスする。",
+      "description_ja": "サモナースペルを「{{Kiwi_Augment_Totentanz_Summoner_Name}}」と入れ替える。 {{Kiwi_Augment_Totentanz_Summoner_Name}}: 前方にブリンクして不死身になる。@Buff_Duration@秒以内にキルまたはアシストを獲得できなかった場合、 自身がデスする。",
       "description_ko": "소환사 주문이 {{Kiwi_Augment_Totentanz_Summoner_Name}}으로 변경됩니다. {{Kiwi_Augment_Totentanz_Summoner_Name}}: 전방으로 순간적으로 이동하여 불사 상태가 됩니다. @Buff_Duration@초 이내에 처치 관여를 달성하지 않으면 사망합니다.",
       "description_es": "Reemplaza un Hechizo de Invocador por {{Kiwi_Augment_Totentanz_Summoner_Name}}. {{Kiwi_Augment_Totentanz_Summoner_Name}}: Saltas hacia adelante y te vuelves inmortal. Logra un derribo en @Buff_Duration@ seg o de lo contrario MORIRÁS.",
       "description_pt_BR": "Substitui um Feitiço de Invocador por {{Kiwi_Augment_Totentanz_Summoner_Name}}. {{Kiwi_Augment_Totentanz_Summoner_Name}}: teleporta-se para a frente e se torna Imortal. Participe de uma eliminação em até @Buff_Duration@s ou MORRA.",
@@ -18795,7 +18803,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18853,7 +18861,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.21",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18914,7 +18925,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.21",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18932,7 +18943,7 @@
       "name_vi": "Vũ Khí Định Mệnh",
       "name_tr": "Kaderin Silahı",
       "name_pl": "Broń Przeznaczenia",
-      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 50 per 1 point of ability haste. 20 per 1 point of ability power. 33.3 per 1 point of attack damage. 25 per 1% of attack speed. 20 per 1 point of armor. 20 per 1 point of magic resistance. 40 per 1% of critical strike chance. 166.6 per 1% of critical strike damage. 28.571428 per 1 point of lethality. 40 per 1 point of flat magic penetration. 40 per 1% of percentage armor penetration. 66.6 per 1% of percentage magic penetration. 40 per 1% of life steal. 40 per 1% of omnivamp. 66.6 per 1% of percentage movement speed. 50 per 1% of heal and shield power. 2.6 per 1 point of health. 1 per 1 point of mana.",
+      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 50 per 1 point of ability haste. 20 per 1 point of ability power. 33.3 per 1 point of attack damage. 25 per 1% of attack speed. 20 per 1 point of armor. 20 per 1 point of magic resistance. 40 per 1% of critical strike chance. 166.6 per 1% of critical strike damage. 50 per 1 point of lethality. 66.6 per 1 point of flat magic penetration. 66.6 per 1% of percentage armor penetration. 111.1 per 1% of percentage magic penetration. 40 per 1% of life steal. 40 per 1% of omnivamp. 66.6 per 1% of percentage movement speed. 50 per 1% of heal and shield power. 2.6 per 1 point of health. 1 per 1 point of mana.",
       "wikiRarity": "gold",
       "description_zh_TW": "你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。",
       "description_zh_CN": "你的第一件传说级装备成为命运之武器，属性基于参与击杀英雄数提升。",

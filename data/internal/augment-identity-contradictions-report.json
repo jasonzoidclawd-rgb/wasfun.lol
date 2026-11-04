@@ -2,9 +2,9 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "identity": 0,
-    "existence": 9,
+    "existence": 11,
     "rarity": 0,
-    "availability": 59
+    "availability": 60
   },
   "identity": [],
   "existence": [
@@ -50,6 +50,14 @@
     },
     {
       "kind": "source_only",
+      "source": "internal_augments",
+      "sourceKey": "double-strike",
+      "name": "Double Strike",
+      "rarity": "silver",
+      "status": "unmatched"
+    },
+    {
+      "kind": "source_only",
       "source": "wiki",
       "sourceKey": "High Roller",
       "name": "High Roller",
@@ -77,6 +85,14 @@
       "source": "wiki",
       "sourceKey": "Quest: Support Main",
       "name": "Quest: Support Main",
+      "rarity": "",
+      "status": "unmatched"
+    },
+    {
+      "kind": "source_only",
+      "source": "wiki",
+      "sourceKey": "Double Strike",
+      "name": "Double Strike",
       "rarity": "",
       "status": "unmatched"
     }
@@ -495,6 +511,13 @@
       "name": "Ult Bot",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "name": "Double Strike",
+      "slug": "double-strike",
+      "signal": "internal_active_but_cdragon_missing",
+      "note": "Do not infer live availability from this internal lifecycle flag."
     }
   ],
   "wiki_availability": {

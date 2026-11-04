@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-11-03T17:27:35.230676+00:00",
+  "generated_at": "2026-11-04T15:31:17.506950+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -65,22 +65,22 @@
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 313,
+    "augments": 312,
     "richEndpointMatches": 118,
     "definitionPlaceholders": 1,
     "withIconLarge": 118,
-    "withIconSmall": 313,
-    "withRosterSmallIcon": 313,
+    "withIconSmall": 312,
+    "withRosterSmallIcon": 312,
     "withDataValues": 118,
     "withCalculations": 44,
     "withTooltip": 284,
-    "withAllLocaleEffectText": 310,
-    "withAllLocaleNames": 313,
+    "withAllLocaleEffectText": 309,
+    "withAllLocaleNames": 312,
     "kiwiDefinitionTokens": 308,
     "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 23,
+    "wikiCorroboratedRows": 22,
     "manifestListedRows": 0
   },
   "reports": {
@@ -1415,11 +1415,6 @@
           "augmentNameId": "DontChangeTheChannel",
           "rosterId": 2131,
           "wikiName": "Don't Change the Channel"
-        },
-        {
-          "augmentNameId": "DoubleStrike",
-          "rosterId": 2148,
-          "wikiName": "Double Strike"
         },
         {
           "augmentNameId": "ForgedByTheMaster",
@@ -15773,7 +15768,7 @@
         },
         "fr": {
           "desc": "Infliger des dégâts aux champions ennemis avec des attaques ou des compétences octroie des effets cumulés. Au nombre max d'effets cumulés, vous <attention>ressuscitez</attention> en cas de mort.",
-          "tooltip": "Toucher des champions ennemis avec des attaques ou des compétences vous octroie un effet cumulable de <attention>Reviviscence</attention> pendant @Stacks_Duration@ sec (max : @Stacks_Max@). Au max d'effets cumulés, vous bénéficiez de <danger>Reviviscence</danger>.<br><br><danger>Reviviscence</danger> : à votre mort, <attention>vous ressuscitez</attention> en @Revive_Duration@ sec avec <scaleHealth>@Calc_Revive_Max_Health@ de vos PV max</scaleHealth>. Après quoi vous gagnez <attention>@Calc_AdaptiveForce@ force adaptative</attention>, <speed>@Calc_MoveSpeed@ vitesse de déplacement vers les champions ennemis</speed> et <lifeSteal>@Calc_Omnivamp@ d'omnivampirisme</lifeSteal> pendant @Buff_Duration@ sec<br>.<br>Délai de récupération de @Cooldown@ sec."
+          "tooltip": "Toucher des champions ennemis avec des attaques ou des compétences vous octroie un effet cumulable de <attention>Reviviscence</attention> pendant @Stacks_Duration@ sec (max : @Stacks_Max@). Au max d'effets cumulés, vous bénéficiez de <danger>Reviviscence</danger>.<br><br><danger>Reviviscence</danger> : à votre mort, <attention>vous ressuscitez</attention> en @Revive_Duration@ sec avec <scaleHealth>@Calc_Revive_Max_Health@ de vos PV max</scaleHealth>. Après quoi vous gagnez <attention>@Calc_AdaptiveForce@ force adaptative</attention>, <speed>@Calc_MoveSpeed@ vitesse de déplacement vers les champions ennemis</speed> et <lifeSteal>@Calc_Omnivamp@ d'omnivampirisme</lifeSteal> pendant @Buff_Duration@ sec.<br><br>Délai de récupération de @Cooldown@ sec."
         },
         "ru": {
           "desc": "Нанося вражеским чемпионам урон автоатаками и умениями, вы получаете заряды. При макс. зарядов вы <attention>возрождаетесь с усилением</attention> после гибели.",
@@ -18435,7 +18430,7 @@
         },
         "zh_cn": {
           "desc": "你的技能可以造成<crit>暴击</crit>。<br><br>获得<crit>%i:scaleCrit%@CritGranted@%暴击几率</crit>。",
-          "tooltip": "你的技能可可产生<crit>暴击</crit>以造成@CritDamageTooltip@%额外伤害。<br><br>获得<crit>%i:scaleCrit%@CritGranted@%暴击几率</crit>。<br><br>已对英雄造成的伤害：@f2@"
+          "tooltip": "你的技能可产生<crit>暴击</crit>以造成@CritDamageTooltip@%额外伤害。<br><br>获得<crit>%i:scaleCrit%@CritGranted@%暴击几率</crit>。<br><br>已对英雄造成的伤害：@f2@"
         },
         "ja": {
           "desc": "スキルが<crit>クリティカル</crit>判定を持つ。<br><br><crit>%i:scaleCrit%クリティカル率が@CritGranted@</crit>増加する。",
@@ -31600,7 +31595,7 @@
           "tooltip": "{{ Kiwi_SpinToWin_Summary }}<br><br>Verursachter Schaden: @f2@"
         },
         "fr": {
-          "desc": "Vos compétences tourbillonnantes gagnent %i:scaleAH%@SpinHaste@ d'accélération de compétence et infligent @SpinDamageAmp@ pts de dégâts bonus, augmentés à @SpinDamageAmp_Ult@ pour les ultimes<br>.<br>",
+          "desc": "Vos compétences tourbillonnantes gagnent %i:scaleAH%@SpinHaste@ d'accélération de compétence et infligent @SpinDamageAmp@ pts de dégâts bonus, augmentés à @SpinDamageAmp_Ult@ pour les ultimes.<br><br>",
           "tooltip": "{{ Kiwi_SpinToWin_Summary }}<br><br>Dégâts infligés : @f2@."
         },
         "ru": {
@@ -41720,7 +41715,7 @@
         },
         "es": {
           "desc": "Cada cierto tiempo, tu siguiente habilidad contra un campeón enemigo lanza un enjambre de <keyword>abejas</keyword> que explota, <status>ralentiza</status> e inflige <magicDamage>daño mágico</magicDamage> durante un breve tiempo.<br><br>Las <keyword>abejas</keyword> aplican <OnHit>%i:OnHit% efectos al impacto</OnHit>.",
-          "tooltip": "Cada @Calc_Cooldown@ seg, tu siguiente impacto de habilidad contra un campeón enemigo lanza un enjambre de abejas al objetivo. Al llegar, el enjambre explota y las <keyword>abejas</keyword> atacan a todos los campeones enemigos cercanos, lo que los <status>ralentiza</status> en @Calc_Slow@ y les inflige <magicDamage>@Calc_Damage@ de daño mágico</magicDamage> a lo largo de @Damage_Duration@ seg.<br><br><rules>Las<keyword>abejas</keyword> aplican <OnHit>%i:OnHit% efectos al impacto</OnHit> con un @Calc_OnHit_Efficacy@ de efectividad.<br><br>Enemigos contra los que rebotaste: @f3@<br><br><flavorText>Según las leyes de la aviación, las abejas no deberían ser capaces de volar.</flavorText></rules>"
+          "tooltip": "Cada @Calc_Cooldown@ seg, tu siguiente impacto de habilidad contra un campeón enemigo lanza un enjambre de abejas al objetivo. Al llegar, el enjambre explota y las <keyword>abejas</keyword> atacan a todos los campeones enemigos cercanos, lo que los <status>ralentiza</status> en @Calc_Slow@ y les inflige <magicDamage>@Calc_Damage@ de daño mágico</magicDamage> a lo largo de @Damage_Duration@ seg.<br><br><rules>Las<keyword> abejas</keyword> aplican <OnHit>%i:OnHit% efectos al impacto</OnHit> con un @Calc_OnHit_Efficacy@ de efectividad.<br><br>Enemigos contra los que rebotaste: @f3@<br><br><flavorText>Según las leyes de la aviación, las abejas no deberían ser capaces de volar.</flavorText></rules>"
         },
         "pt_br": {
           "desc": "Periodicamente, sua próxima Habilidade que acertar um Campeão inimigo lançará uma colmeia de <keyword>Abelhas</keyword> que explode, causando <status>Lentidão</status> e <magicDamage>Dano Mágico</magicDamage> por um breve período.<br><br>As <keyword>Abelhas</keyword> aplicam efeitos <OnHit>%i:OnHit% de contato</OnHit>.",
@@ -42124,8 +42119,8 @@
           "tooltip": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit> und <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Angriffstempo</attackSpeed> zu <crit>@Calc_Crit_Damage_Per_AS@ kritischem Trefferschaden</crit>)<br><br><rules>Aktueller zusätzlicher kritischer Trefferschaden: @f1.1@ %</rules>"
         },
         "fr": {
-          "desc": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ pts de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.",
-          "tooltip": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ pts de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ vitesse d'attaque</attackSpeed> en <crit>@Calc_Crit_Damage_Per_AS@ pts de dégâts de coup critique</crit>)<br><br><rules>Bonus de dégâts de coup critique actuel : @f1.1@%.</rules>"
+          "desc": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.",
+          "tooltip": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ vitesse d'attaque</attackSpeed> en <crit>@Calc_Crit_Damage_Per_AS@ pts de dégâts de coup critique</crit>)<br><br><rules>Bonus de dégâts de coup critique actuel : @f1.1@%.</rules>"
         },
         "ru": {
           "desc": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit> и <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.",
@@ -42140,8 +42135,8 @@
           "tooltip": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit> ve <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Saldırı Hızı</attackSpeed> <crit>@Calc_Crit_Damage_Per_AS@ Kritik Vuruş Hasarına</crit>)<br><br><rules>Mevcut İlave Kritik Vuruş Hasarı: %@f1.1@</rules>"
         },
         "pl": {
-          "desc": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.",
-          "tooltip": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ prędkości ataku </attackSpeed> na <crit>@Calc_Crit_Damage_Per_AS@ obrażeń trafienia krytycznego</crit>.<br><br><rules>Aktualne dodatkowe obrażenia trafienia krytycznego: @f1.1@%</rules>"
+          "desc": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.",
+          "tooltip": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ prędkości ataku</attackSpeed> na <crit>@Calc_Crit_Damage_Per_AS@ obrażeń trafienia krytycznego</crit>.<br><br><rules>Aktualne dodatkowe obrażenia trafienia krytycznego: @f1.1@%</rules>"
         }
       },
       "dataValues": {},
@@ -42488,7 +42483,7 @@
           "tooltip": "Burn and damage-over-time on champions generate <gold>@GoldPerProc@ + @PercentGoldFromDamage*100@% of damage dealt as Gold</gold>.<br><br>Gold Generated: <b>@f1@</b>"
         },
         "zh_tw": {
-          "desc": "對英雄造成的燃燒和持續傷害效果會產生<gold>金錢</gold>。",
+          "desc": "對英雄造成的燃燒和持續傷害會產生<gold>金錢</gold>。",
           "tooltip": "對英雄造成的燃燒和持續傷害效果，會將<gold>@GoldPerProc@ + @PercentGoldFromDamage*100@%造成傷害轉化為金錢</gold>。<br><br>產生金錢：<b>@f1@</b>"
         },
         "zh_cn": {
@@ -42508,7 +42503,7 @@
           "tooltip": "Mientras están activos en algún campeón, los efectos de quemadura y daño prolongado generan <gold>@GoldPerProc@ + @PercentGoldFromDamage*100@% del daño infligido como oro</gold>.<br><br>Oro obtenido: <b>@f1@</b>"
         },
         "pt_br": {
-          "desc": "Efeitos de queimadura e de dano ao longo do tempo em Campeões geram <gold>ouro</gold>.",
+          "desc": "Efeitos de queimadura e dano ao longo do tempo em Campeões geram <gold>ouro</gold>.",
           "tooltip": "Efeitos de queimadura e de dano ao longo do tempo em Campeões geram <gold>@GoldPerProc@ + @PercentGoldFromDamage*100@% do dano causado como ouro</gold>.<br><br>Ouro gerado: <b>@f1@</b>"
         },
         "de": {
@@ -42692,7 +42687,7 @@
         },
         "ja": {
           "desc": "消費<scaleMana>%i:scaleMana%マナ</scaleMana>の@ManaToShieldPercent@にあたる<shield>シールド</shield>を@ShieldDuration@秒間獲得する。",
-          "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>最大耐久値@ShieldMax@のシールドを獲得する。</rules>"
+          "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>シールドの耐久値は最大@ShieldMax@まで。</rules>"
         },
         "ko": {
           "desc": "사용한 <scaleMana>마나%i:scaleMana%</scaleMana>의 @ManaToShieldPercent@만큼 @ShieldDuration@초 동안 <shield>보호막</shield>을 얻습니다.",
@@ -42727,7 +42722,7 @@
           "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>En fazla @ShieldMax@ Kalkan sağlar.</rules>"
         },
         "pl": {
-          "desc": "Otrzymujesz <shield>tarczę</shield> o wytrzymałości @ManaToShieldPercent@ pkt. wydanej <scaleMana>%i:scaleMana% many</scaleMana> na @ShieldDuration@ sek.",
+          "desc": "Otrzymujesz <shield>tarczę</shield> o wytrzymałości @ManaToShieldPercent@ wydanej <scaleMana>%i:scaleMana% many</scaleMana> na @ShieldDuration@ sek.",
           "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>Tarcza o wytrzymałości do @ShieldMax@ pkt.</rules>"
         }
       },
@@ -43079,8 +43074,8 @@
           "tooltip": "使用技能后，你的下一次普攻会弹跳至相距最近的那个敌人。<br><br><font color='#F0C200'>任务：</font>将普攻弹跳至敌方英雄<br><br><font color='#F0C200'>奖励：</font>每任务等级获得<physicalDamage>+@ADPerMilestone@攻击力</physicalDamage>和额外一次弹跳<br><br>已获取攻击力的总和：@f1@"
         },
         "ja": {
-          "desc": "スキル使用後、次の通常攻撃が最も近くにいる敵にバウンドして、元の攻撃ののダメージを与える<br><br><font color='#F0C200'>クエスト:</font> 通常攻撃を敵チャンピオンにバウンドさせる<br><br><font color='#F0C200'>報酬:</font>クエストレベルごとに<physicalDamage>攻撃力が%i:scaleAD%@ADPerMilestone@</physicalDamage>、バウンド回数が1回増加する",
-          "tooltip": "スキル使用後、次の通常攻撃が最も近くにいる敵にバウンドする<br><br><font color='#F0C200'>クエスト:</font> 通常攻撃を敵チャンピオンにバウンドさせる<br><br><font color='#F0C200'>報酬:</font> クエストレベルごとに<physicalDamage>攻撃力が@ADPerMilestone@</physicalDamage>増加し、バウンド回数も1回多くなる<br><br>獲得した攻撃力の合計: @f1@"
+          "desc": "スキル使用後、次の通常攻撃が最も近くにいる敵にバウンドする。<br><br><font color='#F0C200'>クエスト:</font> 通常攻撃を敵チャンピオンにバウンドさせる。<br><br><font color='#F0C200'>報酬:</font> クエストレベルごとに<physicalDamage>攻撃力が%i:scaleAD%@ADPerMilestone@</physicalDamage>、バウンド回数が1回増加する。",
+          "tooltip": "スキル使用後、次の通常攻撃が最も近くにいる敵にバウンドする。<br><br><font color='#F0C200'>クエスト:</font> 通常攻撃を敵チャンピオンにバウンドさせる。<br><br><font color='#F0C200'>報酬:</font> クエストレベルごとに<physicalDamage>攻撃力が@ADPerMilestone@</physicalDamage>、バウンド回数が1回増加する。<br><br>獲得した攻撃力の合計: @f1@"
         },
         "ko": {
           "desc": "스킬 사용 후 다음 기본 공격이 가장 가까운 적에게 튕깁니다.<br><br><font color='#F0C200'>퀘스트:</font> 기본 공격을 적 챔피언에게 튕기세요.<br><br><font color='#F0C200'>보상:</font> 퀘스트 레벨당 <physicalDamage>공격력%i:scaleAD%이 +@ADPerMilestone@</physicalDamage> 증가하고 추가로 튕깁니다.",
@@ -46353,198 +46348,6 @@
       }
     },
     {
-      "augmentId": "DoubleStrike",
-      "slug": "double-strike",
-      "cdragon": {
-        "rosterId": 2148,
-        "augmentNameId": "DoubleStrike",
-        "arenaApiName": null,
-        "stringtableTokens": [
-          "doublestrike"
-        ],
-        "kiwi": {
-          "present": false,
-          "tokens": [],
-          "keys": [],
-          "kinds": []
-        },
-        "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Double Strike"
-        }
-      },
-      "name": "Double Strike",
-      "names": {
-        "en": "Double Strike",
-        "zh_tw": "雙重打擊",
-        "zh_cn": "双重打击",
-        "ja": "ダブルストライク",
-        "ko": "2연속 공격",
-        "es": "Golpe Doble",
-        "pt_br": "Ataque Duplo",
-        "de": "Doppelschlag",
-        "fr": "Coup double",
-        "ru": "Двойной удар",
-        "vi": "Chém Đôi",
-        "tr": "Çift Saldırı",
-        "pl": "Podwójne Uderzenie"
-      },
-      "rarity": "silver",
-      "icon": {
-        "large": "",
-        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Adamant_small.png",
-        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Adamant_small.png"
-      },
-      "effectText": {
-        "desc": "",
-        "tooltip": ""
-      },
-      "effectTextByLocale": {
-        "en": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "zh_tw": {
-          "desc": "{{SpellName}}會額外觸發一次{{ Item_Keyword_OnHit }}。",
-          "tooltip": "{{SpellName}}會額外觸發一次{{ Item_Keyword_OnHit }}。"
-        },
-        "zh_cn": {
-          "desc": "【{{SpellName}}】技能施加一次额外的{{ Item_Keyword_OnHit }}。",
-          "tooltip": "【{{SpellName}}】技能施加一次额外的{{ Item_Keyword_OnHit }}。"
-        },
-        "ja": {
-          "desc": "{{SpellName}}が{{ Item_Keyword_OnHit }}を1回追加で適用する。",
-          "tooltip": "{{SpellName}}が{{ Item_Keyword_OnHit }}を1回追加で適用する。"
-        },
-        "ko": {
-          "desc": "{{SpellName}} {{ Item_Keyword_OnHit }} 효과가 한 번 더 적용됩니다.",
-          "tooltip": "{{SpellName}} {{ Item_Keyword_OnHit }} 효과가 한 번 더 적용됩니다."
-        },
-        "es": {
-          "desc": "{{SpellName}} aplica efectos {{ Item_Keyword_OnHit }} una vez más.",
-          "tooltip": "{{SpellName}} aplica efectos {{ Item_Keyword_OnHit }} una vez más."
-        },
-        "pt_br": {
-          "desc": "{{SpellName}} aplica os efeitos de {{ Item_Keyword_OnHit }} mais uma vez.",
-          "tooltip": "{{SpellName}} aplica os efeitos de {{ Item_Keyword_OnHit }} mais uma vez."
-        },
-        "de": {
-          "desc": "{{SpellName}} löst {{ Item_Keyword_OnHit }} Treffereffekte ein weiteres Mal aus.",
-          "tooltip": "{{SpellName}} löst {{ Item_Keyword_OnHit }} Treffereffekte ein weiteres Mal aus."
-        },
-        "fr": {
-          "desc": "{{SpellName}} applique les effets de {{ Item_Keyword_OnHit }} une fois supplémentaire.",
-          "tooltip": "{{SpellName}} applique les effets de {{ Item_Keyword_OnHit }} une fois supplémentaire."
-        },
-        "ru": {
-          "desc": "{{SpellName}} накладывает {{ Item_Keyword_OnHit }} эффекты повторно.",
-          "tooltip": "{{SpellName}} накладывает {{ Item_Keyword_OnHit }} эффекты повторно."
-        },
-        "vi": {
-          "desc": "{{SpellName}} áp dụng hiệu ứng {{ Item_Keyword_OnHit }} thêm một lần nữa.",
-          "tooltip": "{{SpellName}} áp dụng hiệu ứng {{ Item_Keyword_OnHit }} thêm một lần nữa."
-        },
-        "tr": {
-          "desc": "{{SpellName}} {{ Item_Keyword_OnHit }} etkilerini bir kez daha uygular.",
-          "tooltip": "{{SpellName}} {{ Item_Keyword_OnHit }} etkilerini bir kez daha uygular."
-        },
-        "pl": {
-          "desc": "{{SpellName}} nakłada efekty {{ Item_Keyword_OnHit }} jeden dodatkowy raz.",
-          "tooltip": "{{SpellName}} nakłada efekty {{ Item_Keyword_OnHit }} jeden dodatkowy raz."
-        }
-      },
-      "dataValues": {},
-      "calculations": {},
-      "definitionPlaceholder": false,
-      "provenance": {
-        "definition": "cdragon",
-        "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:cherry-augments.nameTRA",
-        "names": {
-          "en": "cdragon:cherry-augments.nameTRA",
-          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
-          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
-          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
-          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
-          "es": "cdragon:cherry-augments:es_mx.nameTRA",
-          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
-          "de": "cdragon:cherry-augments:de_de.nameTRA",
-          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
-          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
-          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
-          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
-          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
-        },
-        "rarity": "cdragon:cherry-augments.rarity",
-        "icon": {
-          "large": "",
-          "small": "cdragon:cherry-augments.augmentSmallIconPath",
-          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
-        },
-        "effectText": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "effectTextByLocale": {
-          "en": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "zh_tw": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "zh_cn": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "ja": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "ko": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "es": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "pt_br": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "de": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "fr": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "ru": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "vi": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "tr": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          },
-          "pl": {
-            "desc": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)",
-            "tooltip": "cdragon:stringtable:ARAM_Augment_Doublestrike_Description(augment-bin)"
-          }
-        },
-        "dataValues": "",
-        "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
-      }
-    },
-    {
       "augmentId": "DoubleTime",
       "slug": "double-time",
       "cdragon": {
@@ -47388,8 +47191,8 @@
           "tooltip": "获得%i:scaleHealShield%@HSAmp*100@%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续@ShieldDuration@秒的<shield>@ShieldAmount@护盾值</shield>。</rules>"
         },
         "ja": {
-          "desc": "体力回復およびシールド効果が%i:scaleHealShield% @HSAmp*100@%増加する。サモナースペルとして<spellName>荘厳の天球の約束</spellName>を獲得する。<br><br><rules><active>警戒</active><br>味方のところまでテレポートし、到着後@ShieldDuration@秒間、<shield>耐久値@ShieldAmount@のシールド</shield>を付与する。</rules>",
-          "tooltip": "体力回復およびシールド効果が%i:scaleHealShield% @HSAmp*100@%増加する。サモナースペルとして<spellName>荘厳の天球の約束</spellName>を獲得する。<br><br><rules><active>警戒</active><br>味方のところまでテレポートし、到着後@ShieldDuration@秒間、<shield>耐久値@ShieldAmount@のシールド</shield>を付与する。</rules>"
+          "desc": "体力回復およびシールド効果が%i:scaleHealShield% @HSAmp*100@%増加する。サモナースペルとして<spellName>「荘厳の天球の約束」</spellName>を獲得する。<br><br><rules><active>警戒</active><br>味方のところまでテレポートし、到着後@ShieldDuration@秒間、<shield>耐久値@ShieldAmount@のシールド</shield>を付与する。</rules>",
+          "tooltip": "体力回復およびシールド効果が%i:scaleHealShield% @HSAmp*100@%増加する。サモナースペルとして<spellName>「荘厳の天球の約束」</spellName>を獲得する。<br><br><rules><active>警戒</active><br>味方のところまでテレポートし、到着後@ShieldDuration@秒間、<shield>耐久値@ShieldAmount@のシールド</shield>を付与する。</rules>"
         },
         "ko": {
           "desc": "체력 회복 및 보호막 효과%i:scaleHealShield%가 @HSAmp*100@% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 @ShieldDuration@초 동안 <shield>@ShieldAmount@의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules>",
@@ -50129,8 +49932,8 @@
           "tooltip": "将一个召唤师技能替换为<spellName>罪恶快感！</spellName><br><br><spellName>罪恶快感！</spellName>：{{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>“别慌，还能发生什么更糟糕的事情呢？”— 暴走萝莉 金克丝</flavorText></rules>"
         },
         "ja": {
-          "desc": "サモナースペルを<spellName>「Get Jinxed」</spellName>と入れ替える<br><br><spellName>Get Jinxed</spellName>: 敵チャンピオン、建造物、壁に当たると爆発するロケットに乗る。爆発範囲内の敵は<physicalDamage>物理ダメージ</physicalDamage>を受ける。",
-          "tooltip": "サモナースペルを<spellName>「Get Jinxed」</spellName>と入れ替える<br><br><spellName>Get Jinxed</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>「えーーーっ？ぶっ壊すだけなのに」──暴走パンクガール、ジンクス</flavorText></rules>"
+          "desc": "サモナースペルを<spellName>「Get Jinxed」</spellName>と入れ替える。<br><br><spellName>Get Jinxed</spellName>: 敵チャンピオン、建造物、壁に当たると爆発するロケットに乗る。爆発範囲内の敵は<physicalDamage>物理ダメージ</physicalDamage>を受ける。",
+          "tooltip": "サモナースペルを<spellName>「Get Jinxed」</spellName>と入れ替える。<br><br><spellName>Get Jinxed</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>「えーーーっ？ぶっ壊すだけなのに」──暴走パンクガール、ジンクス</flavorText></rules>"
         },
         "ko": {
           "desc": "소환사 주문이 <spellName>떴다, 징크스!</spellName>로 변경됩니다.<br><br><spellName>떴다, 징크스!</spellName>: 적 챔피언, 구조물 또는 벽에 부딪히면 폭발하는 로켓에 올라탑니다. 폭발 반경 내의 적은 <physicalDamage>물리 피해</physicalDamage>를 입습니다.",
@@ -50149,16 +49952,16 @@
           "tooltip": "Ersetzt einen Beschwörerzauber durch <spellName>Jinx-Alarm!</spellName><br><br><spellName>Jinx-Alarm!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>„Och, komm schon. Was soll schon passieren?“ – Jinx, die Schießwütige</flavorText></rules>"
         },
         "fr": {
-          "desc": "Un des sorts d'invocateur est remplacé par <spellName>Super roquette de la mort</spellName><br>.<br><spellName>Super roquette de la mort</spellName> : vous montez sur une fusée qui explose après avoir percuté un champion ennemi, un bâtiment ou un mur. Les ennemis situés dans le rayon de l'explosion subissent des <physicalDamage>dégâts physiques</physicalDamage>.",
-          "tooltip": "Un des sorts d'invocateur est remplacé par <spellName>Super roquette de la mort</spellName><br>.<br><spellName>Super roquette de la mort</spellName> : {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>« Roh, allez. Qu'est-ce qui pourrait mal se passer ? » — Jinx, Gâchette folle</flavorText></rules>"
+          "desc": "Un des sorts d'invocateur est remplacé par <spellName>Super roquette de la mort</spellName>.<br><br><spellName>Super roquette de la mort</spellName> : vous montez sur une fusée qui explose après avoir percuté un champion ennemi, un bâtiment ou un mur. Les ennemis situés dans le rayon de l'explosion subissent des <physicalDamage>dégâts physiques</physicalDamage>.",
+          "tooltip": "Un des sorts d'invocateur est remplacé par <spellName>Super roquette de la mort</spellName>.<br><br><spellName>Super roquette de la mort</spellName> : {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>« Roh, allez. Qu'est-ce qui pourrait mal se passer ? » — Jinx, Gâchette folle</flavorText></rules>"
         },
         "ru": {
           "desc": "Ваше заклинание призывателя заменяется заклинанием <spellName>Встречайте Джинкс!</spellName><br><br><spellName>Встречайте Джинкс!</spellName>: вы летите на ракете; та взрывается после поражения враж. чемпиона, строения или стены. Враги в области поражения получают <physicalDamage>физ. урон</physicalDamage>.",
           "tooltip": "Ваше заклинание призывателя заменяется заклинанием <spellName>Встречайте Джинкс!</spellName><br><br><spellName>Встречайте Джинкс!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>''Ой, да ладно! Что такого может случиться?'' (Джинкс, Безбашенная хулиганка)</flavorText></rules>"
         },
         "vi": {
-          "desc": "Thay thế một Phép Bổ Trợ bằng <spellName>Tên Lửa Đạn Đạo</spellName><br>.<br><spellName>Tên Lửa Đạn Đạo</spellName>: Cưỡi một quả tên lửa phát nổ sau khi va chạm với tướng địch, công trình hoặc tường. Kẻ địch trong phạm vi vụ nổ sẽ chịu <physicalDamage>sát thương vật lý</physicalDamage>.",
-          "tooltip": "Thay thế một Phép Bổ Trợ bằng <spellName>Tên Lửa Đạn Đạo</spellName><br><br><spellName>Tên Lửa Đạn Đạo</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"Aww, thôi nào. Chuyện tệ nhất có thể xảy ra là gì chứ?\" - Jinx, Khẩu Pháo Nổi Loạn</flavorText></rules>"
+          "desc": "Thay thế một Phép Bổ Trợ bằng <spellName>Tên Lửa Đạn Đạo</spellName>.<br><br><spellName>Tên Lửa Đạn Đạo</spellName>: Cưỡi một quả tên lửa phát nổ sau khi va chạm với tướng địch, công trình hoặc tường. Kẻ địch trong phạm vi vụ nổ sẽ chịu <physicalDamage>sát thương vật lý</physicalDamage>.",
+          "tooltip": "Thay thế một Phép Bổ Trợ bằng <spellName>Tên Lửa Đạn Đạo</spellName>.<br><br><spellName>Tên Lửa Đạn Đạo</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"Aww, thôi nào. Chuyện tệ nhất có thể xảy ra là gì chứ?\" - Jinx, Khẩu Pháo Nổi Loạn</flavorText></rules>"
         },
         "tr": {
           "desc": "Bir sihirdar büyünü <spellName>Jinx'lendin!</spellName> ile değiştirirsin.<br><br><spellName>Jinx'lendin!</spellName>: Bir rakip şampiyona, yapıya veya duvara temas ettiğinde patlayan bir roket sürersin. Patlama alanındaki rakipler <physicalDamage>fiziksel hasar</physicalDamage> alır.",
@@ -50324,16 +50127,16 @@
           "tooltip": "<scaleHealth>%i:scaleHealth%额外生命值</scaleHealth>转化为<scaleLethality>%i:scaleAPen%穿甲</scaleLethality>。<br>(每<scaleHealth>@Calc_HPtoLethality@生命值</scaleHealth>转为<scaleLethality>@Calc_LethalitytoHP@穿甲</scaleLethality>)<br><br>获得<scaleLethality>@Calc_BonusLethality@穿甲</scaleLethality>。<br><br><rules>额外穿甲：@f1.1@</rules>"
         },
         "ja": {
-          "desc": "<scaleHealth>%i:scaleHealth%増加体力</scaleHealth>が<br><scaleLethality>%i:scaleAPen%脅威</scaleLethality>に変換される。<br><br><scaleLethality>@Calc_BonusLethality@脅威が</scaleLethality>増加する。",
-          "tooltip": "<scaleHealth>%i:scaleHealth%増加体力</scaleHealth>が<scaleLethality>%i:scaleAPen%脅威</scaleLethality>に変換される。<br>(<scaleHealth>体力@Calc_HPtoLethality@</scaleHealth>を<scaleLethality>脅威@Calc_LethalitytoHP@</scaleLethality>に変換)<br><br><scaleLethality>@Calc_BonusLethality@脅威が</scaleLethality>増加する。<br><br><rules>増加脅威: @f1.1@</rules>"
+          "desc": "<scaleHealth>%i:scaleHealth%増加体力</scaleHealth>が<br><scaleLethality>%i:scaleAPen%脅威</scaleLethality>に変換される。<br><br><scaleLethality>脅威が@Calc_BonusLethality@</scaleLethality>増加する。",
+          "tooltip": "<scaleHealth>%i:scaleHealth%増加体力</scaleHealth>が<scaleLethality>%i:scaleAPen%脅威</scaleLethality>に変換される。<br>(<scaleHealth>体力@Calc_HPtoLethality@</scaleHealth>を<scaleLethality>脅威@Calc_LethalitytoHP@</scaleLethality>に変換)<br><br><scaleLethality>脅威が@Calc_BonusLethality@</scaleLethality>増加する。<br><br><rules>増加脅威: @f1.1@</rules>"
         },
         "ko": {
           "desc": "<scaleHealth>추가 체력%i:scaleHealth%</scaleHealth>이<br><scaleLethality>물리 관통력%i:scaleAPen%</scaleLethality>으로 전환됩니다.<br><br><scaleLethality>물리 관통력을 @Calc_BonusLethality@</scaleLethality> 얻습니다.",
           "tooltip": "<scaleHealth>추가 체력%i:scaleHealth%</scaleHealth>이 <scaleLethality>물리 관통력%i:scaleAPen%</scaleLethality>으로 전환됩니다.<br>(<scaleHealth>@Calc_HPtoLethality@의 체력</scaleHealth>이 <scaleLethality>@Calc_LethalitytoHP@의 물리 관통력</scaleLethality>으로 전환)<br><br><scaleLethality>물리 관통력을 @Calc_BonusLethality@</scaleLethality> 얻습니다.<br><br><rules>추가 물리 관통력: @f1.1@</rules>"
         },
         "es": {
-          "desc": "<scaleHealth>%i:scaleHealth% de Vida Adicional</scaleHealth> se convierte <br>en <scaleLethality>%i:scaleAPen% de Letalidad</scaleLethality>.<br><br>Obtienes <scaleLethality>@Calc_BonusLethality@ de Letalidad</scaleLethality>.",
-          "tooltip": "<scaleHealth>%i:scaleHealth% de Vida Adicional</scaleHealth> se convierte en <scaleLethality>%i:scaleAPen% de Letalidad</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ de Vida</scaleHealth> a <scaleLethality>@Calc_LethalitytoHP@ de Letalidad</scaleLethality>)<br><br>Obtienes <scaleLethality>@Calc_BonusLethality@ de Letalidad</scaleLethality>.<br><br><rules>Letalidad adicional: @f1.1@</rules>"
+          "desc": "<scaleHealth>%i:scaleHealth% Vida Adicional</scaleHealth> se convierte <br>en <scaleLethality>%i:scaleAPen% Letalidad</scaleLethality>.<br><br>Obtienes <scaleLethality>@Calc_BonusLethality@ de Letalidad</scaleLethality>.",
+          "tooltip": "<scaleHealth>%i:scaleHealth% Vida Adicional</scaleHealth> se convierte en <scaleLethality>%i:scaleAPen% Letalidad</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ de Vida</scaleHealth> a <scaleLethality>@Calc_LethalitytoHP@ de Letalidad</scaleLethality>)<br><br>Obtienes <scaleLethality>@Calc_BonusLethality@ de Letalidad</scaleLethality>.<br><br><rules>Letalidad adicional: @f1.1@</rules>"
         },
         "pt_br": {
           "desc": "<scaleHealth>%i:scaleHealth% Vida adicional</scaleHealth> é convertida<br>em <scaleLethality>%i:scaleAPen% Letalidade</scaleLethality>.<br><br>Recebe <scaleLethality>@Calc_BonusLethality@ de Letalidade</scaleLethality>.",
@@ -50361,7 +50164,7 @@
         },
         "pl": {
           "desc": "<scaleHealth>%i:scaleHealth% Dodatkowe zdrowie</scaleHealth> jest zamieniane<br>w <scaleLethality>%i:scaleAPen% destrukcję</scaleLethality>.<br><br>Zyskaj <scaleLethality>@Calc_BonusLethality@ pkt. destrukcji</scaleLethality>.",
-          "tooltip": "<scaleHealth>%i:scaleHealth% Dodatkowe zdrowie</scaleHealth> jest zamieniane w <scaleLethality>%i:scaleAPen% destrukcję</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ zdrowia </scaleHealth> w <scaleLethality>@Calc_LethalitytoHP@ destrukcję</scaleLethality>)<br><br>Zyskaj <scaleLethality>@Calc_BonusLethality@ pkt. destrukcji</scaleLethality>.<br><br><rules>Dodatkowa destrukcja: @f1.1@ pkt.</rules>"
+          "tooltip": "<scaleHealth>%i:scaleHealth% Dodatkowe zdrowie</scaleHealth> jest zamieniane w <scaleLethality>%i:scaleAPen% destrukcję</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ pkt. zdrowia </scaleHealth> w <scaleLethality>@Calc_LethalitytoHP@ pkt. destrukcji</scaleLethality>)<br><br>Zyskaj <scaleLethality>@Calc_BonusLethality@ pkt. destrukcji</scaleLethality>.<br><br><rules>Dodatkowa destrukcja: @f1.1@ pkt.</rules>"
         }
       },
       "dataValues": {},
@@ -52502,7 +52305,7 @@
           "tooltip": "Gewährt %i:scaleAD% <scaleAD>@InitialFlatAD@ Angriffsschaden</scaleAD> und %i:scaleAP% <scaleAP>@InitialFlatAP@ Fähigkeitsstärke</scaleAP> und erhöht deinen <scaleAD>zusätzlichen Angriffsschaden</scaleAD>, deine <scaleAP>zusätzliche Fähigkeitsstärke</scaleAP> und dein <attackSpeed>gesamtes Angriffstempo</attackSpeed> um @InitialStatIncrease*100@ %. <danger>Verringert dein gesamtes</danger> <speed>Lauftempo</speed> im Kampf um @InitialMSDecrease*-100@ %.<br><br>Wenn du eine Kill-Beteiligung erzielst, erhältst du eine Steigerung von „Bürde“, die deinen <scaleAD>zusätzlichen Angriffsschaden</scaleAD>, deine <scaleAP>zusätzliche Fähigkeitsstärke</scaleAP> und dein <attackSpeed>gesamtes Angriffstempo</attackSpeed> um @StatIncreasePercentPerTakedown*100@ % erhöht, während dein <speed>Lauftempo</speed> pro Steigerung um @MSDecreasePerTakedown*-100@ % (bis zu einem Minimum von 50 %) verringert wird.<br><br>Bei deinem Tod verlierst du @PercentStackLostOnDeath*100@ % dieser Steigerungen.<br><br><rules>Prozentuale Werterhöhung: @f1@ %<br>Lauftempoverringerung: @f2@ % </rules><br><br><flavorText>Du wolltest es so …</flavorText>"
         },
         "fr": {
-          "desc": "Vous gagnez <scaleAD>%i:scaleAD% dégâts d'attaque</scaleAD>, <scaleAP>%i:scaleAP% puissance</scaleAP> et <attackSpeed>%i:scaleAS% vitesse d'attaque</attackSpeed>, mais votre <speed>vitesse de déplacement</speed> est <danger>réduite</danger>.<br><br>Participer à une élimination vous octroie un effet de Fardeau qui améliore cet effet. Vous perdez la moitié de vos effets cumulés en cas de mort.",
+          "desc": "Vous gagnez des <scaleAD>%i:scaleAD% dégâts d'attaque</scaleAD>, de la <scaleAP>%i:scaleAP% puissance</scaleAP> et de la <attackSpeed>%i:scaleAS% vitesse d'attaque</attackSpeed>, mais votre <speed>vitesse de déplacement</speed> est <danger>réduite</danger>.<br><br>Participer à une élimination vous octroie un effet de Fardeau qui améliore cet effet. Vous perdez la moitié de vos effets cumulés en cas de mort.",
           "tooltip": "Vous gagnez %i:scaleAD% <scaleAD>@InitialFlatAD@ dégâts d'attaque</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ puissance</scaleAP>, et vos <scaleAD>dégâts d'attaque bonus</scaleAD>, votre <scaleAP>puissance bonus</scaleAP> et votre <attackSpeed>vitesse d'attaque totale</attackSpeed> sont augmentés de @InitialStatIncrease*100@%. <danger>Votre </danger> <speed>vitesse de déplacement totale</speed> est réduite de @InitialMSDecrease*-100@% en combat.<br><br>Participer à une élimination vous octroie un effet de Fardeau, qui augmente vos <scaleAD>dégâts d'attaque bonus</scaleAD>, votre <scaleAP>puissance bonus</scaleAP> et votre <attackSpeed>vitesse d'attaque totale</attackSpeed> de @StatIncreasePercentPerTakedown*100@%, mais réduit votre <speed>vitesse de déplacement</speed> de @MSDecreasePerTakedown*-100@% par effet cumulé, jusqu'à un minimum de 50%.<br><br>Vous perdez @PercentStackLostOnDeath*100@% de vos effets cumulés en cas de mort.<br><br><rules>Pourcentage d'augmentation de stats : @f1@%.<br>Réduction de vitesse de déplacement : @f2@%.</rules><br><br><flavorText>Eh oui, c'est ça le poids des responsabilités.</flavorText>"
         },
         "ru": {
@@ -52510,7 +52313,7 @@
           "tooltip": "Вы получаете %i:scaleAD% <scaleAD>@InitialFlatAD@ силы атаки</scaleAD> и %i:scaleAP% <scaleAP>@InitialFlatAP@ силы умений</scaleAP>, а также на @InitialStatIncrease*100@% больше <scaleAD>доп. силы атаки</scaleAD>, <scaleAP>доп. силы умений</scaleAP> и <attackSpeed>общ. скорости атаки</attackSpeed>. Ваша общ. <speed>скорость передвижения</speed> <danger>снижается</danger> на @InitialMSDecrease*-100@% в бою.<br><br>Участвуя в убийстве, вы получаете заряд Бремени – эффект повышает <scaleAD>доп. силу атаки</scaleAD>, <scaleAP>доп. силу умений</scaleAP> и <attackSpeed>общ. скорость атаки</attackSpeed> на @StatIncreasePercentPerTakedown*100@%, снижая <speed>скорость передвижения</speed> на @MSDecreasePerTakedown*-100@% за заряд (до 50%).<br><br>При гибели вы теряете @PercentStackLostOnDeath*100@% зарядов.<br><br><rules>Повышение показателей: @f1@%<br>Снижение скорости передвижения: @f2@% </rules><br><br><flavorText>Вы сами это выбрали...</flavorText>"
         },
         "vi": {
-          "desc": "Nhận <scaleAD>%i:scaleAD% Sức Mạnh Công Kích</scaleAD>, <scaleAP>%i:scaleAP% Sức Mạnh Phép Thuật</scaleAP> và <attackSpeed>%i:scaleAS% Tốc Độ Đánh</attackSpeed>, nhưng bị <danger>giảm</danger> <speed>Tốc Độ Di Chuyển</speed>.<br><br>Tham gia hạ gục sẽ cho bạn 1 cộng dồn Gánh Nặng, tăng cường hiệu ứng này. Mất một nửa số cộng dồn khi hy sinh",
+          "desc": "Nhận <scaleAD>%i:scaleAD% Sức Mạnh Công Kích</scaleAD>, <scaleAP>%i:scaleAP% Sức Mạnh Phép Thuật</scaleAP> và <attackSpeed>%i:scaleAS% Tốc Độ Đánh</attackSpeed>, nhưng bị <danger>giảm</danger> <speed>Tốc Độ Di Chuyển</speed>.<br><br>Tham gia hạ gục sẽ cho bạn 1 cộng dồn Gánh Nặng, tăng cường hiệu ứng này. Mất một nửa số cộng dồn khi hy sinh.",
           "tooltip": "Nhận %i:scaleAD% <scaleAD>@InitialFlatAD@ Sức Mạnh Công Kích</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ Sức Mạnh Phép Thuật</scaleAP>, đồng thời tăng <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD>, <scaleAP>Sức Mạnh Phép Thuật Cộng Thêm</scaleAP> và <attackSpeed>Tổng Tốc Độ Đánh</attackSpeed> thêm @InitialStatIncrease*100@%. <danger>Giảm tổng</danger> <speed>Tốc Độ Di Chuyển</speed> của bạn đi @InitialMSDecrease*-100@% khi trong giao tranh.<br><br>Tham gia hạ gục sẽ cho bạn 1 cộng dồn Gánh Nặng, tăng <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD>, <scaleAP>Sức Mạnh Phép Thuật Cộng Thêm</scaleAP> và <attackSpeed>Tổng Tốc Độ Đánh</attackSpeed> thêm @StatIncreasePercentPerTakedown*100@%, đồng thời giảm thêm @MSDecreasePerTakedown*-100@% <speed>Tốc Độ Di Chuyển</speed> với mỗi cộng dồn, tối thiểu còn 50%.<br><br>Mất @PercentStackLostOnDeath*100@% số cộng dồn khi hy sinh.<br><br><rules>Phần Trăm Tăng Chỉ Số: @f1@%<br>Mức Giảm Tốc Độ Di Chuyển: @f2@%</rules><br><br><flavorText>Đây là thứ mà bạn hằng mong đợi...</flavorText>"
         },
         "tr": {
@@ -52518,7 +52321,7 @@
           "tooltip": "%i:scaleAD% <scaleAD>@InitialFlatAD@ Saldırı Gücü</scaleAD> ve %i:scaleAP% <scaleAP>@InitialFlatAP@ Yetenek Gücü</scaleAP> kazanırsın. Ayrıca <scaleAD>ilave saldırı gücü</scaleAD>, <scaleAP>ilave yetenek gücü</scaleAP> ve <attackSpeed>toplam saldırı hızı</attackSpeed> değerlerin %@InitialStatIncrease*100@ artar. Çatışmadayken toplam <speed>hareket hızın</speed> %@InitialMSDecrease*-100@ <danger>azalır</danger>.<br><br>Bir rakibi alt etmek sana bir Külfet yükü kazandırarak <scaleAD>ilave saldırı gücü</scaleAD>, <scaleAP>ilave yetenek gücü</scaleAP> ve <attackSpeed>toplam saldırı hızı</attackSpeed> değerlerini %@StatIncreasePercentPerTakedown*100@ arttırır. Ayrıca <speed>hareket hızı</speed> değerini en az %50'ye düşürecek şekilde yük başına %@MSDecreasePerTakedown*-100@ azaltır.<br><br>Katledildiğinde yüklerinin %@PercentStackLostOnDeath*100@ kadarını kaybedersin.<br><br><rules>Yüzdelik Nitelik Artışı: %@f1@<br>Hareket Hızı Düşüşü: %@f2@</rules><br><br><flavorText>Sen istedin bunu...</flavorText>"
         },
         "pl": {
-          "desc": "Zyskaj <scaleAD>%i:scaleAD% obrażeń od ataku</scaleAD>, <scaleAP>%i:scaleAP% mocy umiejętności</scaleAP> i <attackSpeed>%i:scaleAS% prędkości ataku</attackSpeed>, ale<danger> kosztem zmniejszonej</danger> <speed>prędkości ruchu</speed>.<br><br>Udział w zabójstwie zapewnia ładunek Brzemienia, który wzmacnia ten efekt. Po śmierci tracisz połowę ładunków",
+          "desc": "Zyskaj <scaleAD>%i:scaleAD% obrażenia od ataku</scaleAD>, <scaleAP>%i:scaleAP% moc umiejętności</scaleAP> i <attackSpeed>%i:scaleAS% prędkość ataku</attackSpeed>, ale<danger> kosztem zmniejszonej</danger> <speed>prędkości ruchu</speed>.<br><br>Udział w zabójstwie zapewnia ładunek Brzemienia, który wzmacnia ten efekt. Po śmierci tracisz połowę ładunków",
           "tooltip": "Zyskaj %i:scaleAD% <scaleAD>@InitialFlatAD@ pkt. obrażeń od ataku</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ pkt. mocy umiejętności</scaleAP> i zwiększ swoje <scaleAD>dodatkowe obrażenia od ataku</scaleAD>, <scaleAP>dodatkową moc umiejętności</scaleAP> i <attackSpeed>całkowitą prędkość ataku</attackSpeed> o @InitialStatIncrease*100@%. <danger>Zmniejsza twoją całkowitą</danger> <speed>prędkość ruchu </speed>o @InitialMSDecrease*-100@% w walce.<br><br>Udział w zabójstwie zapewnia ładunek Brzemienia, który zwiększa twoje <scaleAD>dodatkowe obrażenia od ataku</scaleAD>, <scaleAP>dodatkową moc umiejętności</scaleAP> i <attackSpeed>całkowitą prędkość ataku</attackSpeed> o @StatIncreasePercentPerTakedown*100@%, jednocześnie dodatkowo zmniejszając twoją <speed>prędkość ruchu</speed> o @MSDecreasePerTakedown*-100@% za każdy ładunek, do minimum 50%.<br><br>Śmierć powoduje utratę @PercentStackLostOnDeath*100@% ładunków.<br><br><rules>Procentowe wzmocnienie statystyk: @f1@%<br>Zmniejszenie prędkości ruchu: @f2@%</rules><br><br><flavorText>Jest tak, bo tego chcesz.</flavorText>"
         }
       },
@@ -54632,7 +54435,7 @@
         },
         "ja": {
           "desc": "近くにいる敵チャンピオン1体ごとに<attackSpeed>%i:scaleAS%攻撃速度</attackSpeed>、<scaleArmor>%i:scaleAR%物理防御</scaleArmor>、<scaleMR>%i:scaleMR%魔法防御</scaleMR>が増加する。",
-          "tooltip": "射程内@ProximityRange@にいる敵チャンピオン1体ごとに<attackSpeed>攻撃速度が@ASPerEnemyTooltip@</attackSpeed>、<scaleArmor>物理防御が@ArmorPerEnemy@</scaleArmor>、<scaleMR>魔法防御が@MRPerEnemy@</scaleMR>増加する。"
+          "tooltip": "射程@ProximityRange@内にいる敵チャンピオン1体ごとに<attackSpeed>攻撃速度が@ASPerEnemyTooltip@</attackSpeed>、<scaleArmor>物理防御が@ArmorPerEnemy@</scaleArmor>、<scaleMR>魔法防御が@MRPerEnemy@</scaleMR>増加する。"
         },
         "ko": {
           "desc": "주변에 있는 적 챔피언 한 명당 <attackSpeed>공격 속도%i:scaleAS%</attackSpeed>, <scaleArmor>방어력%i:scaleAR%</scaleArmor>, <scaleMR>마법 저항력%i:scaleMR%</scaleMR>을 얻습니다.",
@@ -54640,7 +54443,7 @@
         },
         "es": {
           "desc": "Obtienes <attackSpeed>%i:scaleAS% de Velocidad de Ataque</attackSpeed>, <scaleArmor>%i:scaleAR% de Armadura</scaleArmor> y <scaleMR>%i:scaleMR% de Resistencia Mágica</scaleMR> por cada campeón enemigo cercano.",
-          "tooltip": "Obtienes <attackSpeed>@ASPerEnemyTooltip@ de Velocidad de Ataque</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ de Armadura</scaleArmor> y <scaleMR>@MRPerEnemy@ de Resistencia Mágica</scaleMR> por cada campeón enemigo cercano dentro del@ProximityRange@ alcance."
+          "tooltip": "Obtienes <attackSpeed>@ASPerEnemyTooltip@ de Velocidad de Ataque</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ de Armadura</scaleArmor> y <scaleMR>@MRPerEnemy@ de Resistencia Mágica</scaleMR> por cada campeón enemigo cercano dentro del @ProximityRange@ alcance."
         },
         "pt_br": {
           "desc": "Recebe <attackSpeed>%i:scaleAS% Velocidade de Ataque</attackSpeed>, <scaleArmor>%i:scaleAR% Armadura</scaleArmor> e <scaleMR>%i:scaleMR% Resistência Mágica</scaleMR> para cada Campeão inimigo próximo.",
@@ -54667,8 +54470,8 @@
           "tooltip": "@ProximityRange@ Birim yakınındaki her rakip şampiyon başına <attackSpeed>@ASPerEnemyTooltip@ Saldırı Hızı </attackSpeed>, <scaleArmor>@ArmorPerEnemy@ Zırh</scaleArmor> ve <scaleMR>@MRPerEnemy@ Büyü Direnci</scaleMR> kazanırsın."
         },
         "pl": {
-          "desc": "Zyskujesz <attackSpeed>%i:scaleAS% prędkości ataku</attackSpeed>, <scaleArmor>%i:scaleAR% pancerza</scaleArmor> i <scaleMR>%i:scaleMR% odporności na magię</scaleMR> za każdego pobliskiego wrogiego bohatera.",
-          "tooltip": "Zyskujesz <attackSpeed>@ASPerEnemyTooltip@ jedn. prędkości ataku</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ pkt. pancerza</scaleArmor> i <scaleMR>@MRPerEnemy@ pkt. odporności na magię</scaleMR> za każdego pobliskiego wrogiego bohatera w zasięgu @ProximityRange@ jedn."
+          "desc": "Zyskujesz <attackSpeed>%i:scaleAS% prędkość ataku</attackSpeed>, <scaleArmor>%i:scaleAR% pancerz</scaleArmor> i <scaleMR>%i:scaleMR% odporność na magię</scaleMR> za każdego pobliskiego wrogiego bohatera.",
+          "tooltip": "Zyskujesz <attackSpeed>@ASPerEnemyTooltip@ prędkości ataku</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ pkt. pancerza</scaleArmor> i <scaleMR>@MRPerEnemy@ pkt. odporności na magię</scaleMR> za każdego pobliskiego wrogiego bohatera w zasięgu @ProximityRange@ jedn."
         }
       },
       "dataValues": {},
@@ -55440,8 +55243,8 @@
           "tooltip": "Lancer {{SpellName}} octroie <scaleHealth>@InitialHPGain@ PV bonus</scaleHealth> et <status>ralentit</status> les ennemis à proximité de @SlowAmount@ pendant toute la durée de {{SpellName}}<br>.<br>Participer à une élimination augmente définitivement les PV gagnés de @HPIncreasePerTakedown@ et augmente le rayon de la zone de ralentissement.<br><br><rules>Les éliminations obtenues avec {{SpellName}} comptent <attention>triple</attention>.</rules>"
         },
         "ru": {
-          "desc": "При применении умения {{SpellName}} вы получаете @InitialHPGain@ доп. здоровья и замедляете врагов поблизости на время действия умения {{SpellName}}<br><br>Участия в убийствах навсегда усиливают этот эффект.",
-          "tooltip": "Применяя умение {{SpellName}}, вы получаете <scaleHealth>@InitialHPGain@ доп. здоровья</scaleHealth> и <status>замедляете</status> врагов поблизости на @SlowAmount@ на время действия умения {{SpellName}}<br><br>При участии в убийстве бонус к здоровью навсегда растет на @HPIncreasePerTakedown@, радиус области замедления выше.<br><br><rules>Участия в убийстве с применением умения {{SpellName}} считаются за <attention>3</attention>.</rules>"
+          "desc": "При применении умения {{SpellName}} вы получаете @InitialHPGain@ доп. здоровья и замедляете врагов поблизости на время действия умения {{SpellName}}.<br><br>Участия в убийствах навсегда усиливают этот эффект.",
+          "tooltip": "Применяя умение {{SpellName}}, вы получаете <scaleHealth>@InitialHPGain@ доп. здоровья</scaleHealth> и <status>замедляете</status> врагов поблизости на @SlowAmount@ на время действия умения {{SpellName}}.<br><br>При участии в убийстве бонус к здоровью навсегда растет на @HPIncreasePerTakedown@, радиус области замедления выше.<br><br><rules>Участия в убийстве с применением умения {{SpellName}} считаются за <attention>3</attention>.</rules>"
         },
         "vi": {
           "desc": "Thi triển {{SpellName}} cho @InitialHPGain@ Máu cộng thêm và Làm Chậm kẻ địch ở gần trong suốt thời gian của {{SpellName}}<br><br>Tham gia hạ gục sẽ vĩnh viễn tăng hiệu ứng này.",
@@ -56042,7 +55845,7 @@
         },
         "pl": {
           "desc": "<scaleMana>%i:scaleMana% Mana</scaleMana> z przedmiotów jest zamieniana<br>w <scaleAP>%i:scaleAP% moc umiejętności</scaleAP>.<br><br>Zwiększa twoją całkowitą <scaleAP>moc umiejętności o @APAmp*100@%</scaleAP>.",
-          "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> z przedmiotów jest zamieniana w <scaleAP>%i:scaleAP% moc umiejętności</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ many</scaleMana> w <scaleAP>@Calc_APPerMana@ mocy umiejętności</scaleAP>)<br><br>Zwiększa twoją całkowitą <scaleAP>moc umiejętności o @APAmp*100@%</scaleAP>.<br><br><rules>Dodatkowa moc umiejętności: @f1.1@</rules>"
+          "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> z przedmiotów jest zamieniana w <scaleAP>%i:scaleAP% moc umiejętności</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ pkt. many</scaleMana> w <scaleAP>@Calc_APPerMana@ pkt. mocy umiejętności</scaleAP>)<br><br>Zwiększa twoją całkowitą <scaleAP>moc umiejętności o @APAmp*100@%</scaleAP>.<br><br><rules>Dodatkowa moc umiejętności: @f1.1@</rules>"
         }
       },
       "dataValues": {},
@@ -58538,7 +58341,7 @@
           "tooltip": "{{Quest_UltraHydra_Description}}"
         },
         "ja": {
-          "desc": "ハイドラ系アイテムを完成させると<attention>ティアマット</attention>を獲得する。<br><br><font color='#F0C200'>クエスト:</font> 「ラヴァナス ハイドラ」、「プロフェイン ハイドラ」、「タイタン ハイドラ」を所持する。<br><br><font color='#F0C200'>報酬:</font> 「ウルトラ ハイドラ」を獲得する。",
+          "desc": "ハイドラ系アイテムを完成させると<attention>「ティアマット」</attention>を獲得する。<br><br><font color='#F0C200'>クエスト:</font> 「ラヴァナス ハイドラ」、「プロフェイン ハイドラ」、「タイタン ハイドラ」を所持する。<br><br><font color='#F0C200'>報酬:</font> 「ウルトラ ハイドラ」を獲得する。",
           "tooltip": "{{Quest_UltraHydra_Description}}"
         },
         "ko": {
@@ -58546,7 +58349,7 @@
           "tooltip": "{{Quest_UltraHydra_Description}}"
         },
         "es": {
-          "desc": "Obtienes un <attention>Tiamat</attention> al completar un objeto de Hidra.<br><br><font color='#F0C200'>MISIÓN:</font>: Consigue Hidra Voraz, Hidra Profana e Hidra Titánica.<br><br><font color='#F0C200'>RECOMPENSA:</font> Obtienes Ultrahidra",
+          "desc": "Obtienes un <attention>Tiamat</attention> al completar un objeto de Hidra.<br><br><font color='#F0C200'>MISIÓN:</font> Consigue Hidra Voraz, Hidra Profana e Hidra Titánica.<br><br><font color='#F0C200'>RECOMPENSA:</font> Obtienes Ultrahidra",
           "tooltip": "{{Quest_UltraHydra_Description}}"
         },
         "pt_br": {
@@ -59320,8 +59123,8 @@
           "tooltip": "受到伤害导致你的生命值低于<scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth>时，会释放一道冲击波，对敌方英雄造成<magicDamage>@Damage@魔法伤害</magicDamage>并将其<Status>击退</Status>，同时<healing>为所有被命中的友方英雄回复@TotalHeal@生命值</healing>。"
         },
         "ja": {
-          "desc": "体力が<scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth>未満になるダメージを受けると衝撃波を放ち、周囲の敵にダメージを与えて<Status>ノックバック</Status>させる。さらに、自身の周囲の広い範囲にいる味方チャンピオン全員の<healing>体力を回復する</healing>。",
-          "tooltip": "体力が<scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth>未満になるダメージを受けると衝撃波を放ち、敵チャンピオンに<magicDamage>@Damage@の魔法ダメージ</magicDamage>を与えて<Status>ノックバック</Status>させる。さらに、衝撃波が当たったすべての味方チャンピオンの<healing>体力を@TotalHeal@回復させる</healing>。"
+          "desc": "体力が<scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth>未満になるダメージを受けると衝撃波を放ち、周囲の敵にダメージを与えて<Status>ノックバック</Status>させる。さらに、自身の周囲の広い範囲にいる<healing>すべての味方チャンピオンの体力を回復させる</healing>。",
+          "tooltip": "体力が<scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth>未満になるダメージを受けると衝撃波を放ち、敵チャンピオンに<magicDamage>@Damage@の魔法ダメージ</magicDamage>を与えて<Status>ノックバック</Status>させる。さらに、衝撃波が当たった<healing>すべての味方チャンピオンの体力を@TotalHeal@回復させる</healing>。"
         },
         "ko": {
           "desc": "체력이 <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> 아래로 떨어질 만큼 피해를 입으면 충격파를 방출해 주변 적에게 피해를 입히고 <Status>뒤로 밀어내며</Status>, 주변 넓은 범위 내 <healing>모든 아군 챔피언의 체력을 회복</healing>시킵니다.",
@@ -59516,7 +59319,7 @@
         },
         "ja": {
           "desc": "@TimeLockout@秒ごとに、次の通常攻撃が<physicalDamage>追加物理ダメージ</physicalDamage>を与え、自身の体力を<healing>回復</healing>する{{ Item_Keyword_OnHit }}。<br><br>スキルを使用すると、この効果のクールダウンが短縮される。",
-          "tooltip": "@TimeLockout@秒ごとに、次の通常攻撃が<physicalDamage>@CalcDamage@の追加物理ダメージ</physicalDamage>を与え、自身の体力を<healing>@CalcHeal@回復する</healing>{{ Item_Keyword_OnHit }}。<br><br>スキルを使用すると、この効果のクールダウンが<attention>@TimeRefund@秒</attention>短縮される。<br><br><rules>体力回復量: @f2@</rules>"
+          "tooltip": "@TimeLockout@秒ごとに、次の通常攻撃が<physicalDamage>@CalcDamage@の追加物理ダメージ</physicalDamage>を与え、{{ Item_Keyword_OnHit }}で自身の<healing>体力を@CalcHeal@回復</healing>する。<br><br>スキルを使用すると、この効果のクールダウンが<attention>@TimeRefund@秒</attention>短縮される。<br><br><rules>体力回復量: @f2@</rules>"
         },
         "ko": {
           "desc": "@TimeLockout@초마다 다음 기본 공격 {{ Item_Keyword_OnHit }} <physicalDamage>추가 물리 피해</physicalDamage>를 입히고 <healing>체력을 회복</healing>합니다.<br><br>스킬을 사용하면 이 효과의 재사용 대기시간이 감소합니다.",
@@ -61479,7 +61282,7 @@
         },
         "ja": {
           "desc": "味方に<shield>シールド</shield>を付与すると、@BurstDecayDuration@秒かけて減衰する<speed>移動速度</speed>と<status>ゴースト効果</status>を獲得する。",
-          "tooltip": "味方に<shield>シールド</shield>を付与すると、@BurstDecayDuration@秒かけて減衰する@SpeedPercent@の<speed>移動速度</speed>と<status>ゴースト効果</status>を獲得する。<br><br><rules>同一対象へのクールダウン: @PerTargetCooldown@秒</rules>"
+          "tooltip": "味方に<shield>シールド</shield>を付与すると、@BurstDecayDuration@秒かけて減衰する@SpeedPercent@の<speed>移動速度</speed>と<status>ゴースト効果</status>を獲得する。<br><br><rules>対象ごとのクールダウン: @PerTargetCooldown@秒</rules>"
         },
         "ko": {
           "desc": "아군에게 <shield>보호막</shield>을 씌우면 @BurstDecayDuration@초에 걸쳐 점차 원래대로 돌아오는 <speed>이동 속도</speed> 및 <status>유체화</status> 효과를 얻습니다.",
@@ -61515,7 +61318,7 @@
         },
         "pl": {
           "desc": "<shield>Osłonięcie tarczą</shield> sojusznika zapewnia <speed>prędkość ruchu</speed> i <status>Ducha</status> zanikające w ciągu @BurstDecayDuration@ sek.",
-          "tooltip": "<shield>Osłonięcie tarczą</shield> sojusznika zapewnia @SpeedPercent@ jedn. <speed>prędkości ruchu</speed> i <status>Ducha</status> zanikające w ciągu @BurstDecayDuration@ sek.<br><br><rules>Czas odnowienia na cel: @PerTargetCooldown@ sek.</rules>"
+          "tooltip": "<shield>Osłonięcie tarczą</shield> sojusznika zapewnia @SpeedPercent@ <speed>prędkości ruchu</speed> i <status>Ducha</status> zanikające w ciągu @BurstDecayDuration@ sek.<br><br><rules>Czas odnowienia na cel: @PerTargetCooldown@ sek.</rules>"
         }
       },
       "dataValues": {},
@@ -62452,7 +62255,7 @@
         },
         "ja": {
           "desc": "減少<scaleHealth>%i:scaleHealth%体力</scaleHealth>に応じて<attackSpeed>%i:scaleAS%攻撃速度</attackSpeed>と<lifeSteal>%i:scaleLS%ライフスティール</lifeSteal>を獲得する。",
-          "tooltip": "減少<scaleHealth>%i:scaleHealth%体力</scaleHealth>1%ごとに<attackSpeed>%i:scaleAS%@ASPerMissingPercentHP*100@%の攻撃速度</attackSpeed>と<lifeSteal>%i:scaleLS%@OmnivampPerMissingPercentHP*100@%のライフスティール</lifeSteal>を獲得する。"
+          "tooltip": "減少<scaleHealth>%i:scaleHealth%体力</scaleHealth>1%ごとに<attackSpeed>%i:scaleAS%攻撃速度を@ASPerMissingPercentHP*100@%</attackSpeed>と<lifeSteal>%i:scaleLS%ライフスティールを@OmnivampPerMissingPercentHP*100@%</lifeSteal>獲得する。"
         },
         "ko": {
           "desc": "잃은 <scaleHealth>체력%i:scaleHealth%</scaleHealth>에 비례해 <attackSpeed>공격 속도%i:scaleAS%</attackSpeed> 및 <lifeSteal>생명력 흡수%i:scaleLS%</lifeSteal>를 얻습니다.",
@@ -63071,7 +62874,7 @@
         },
         "pl": {
           "desc": "Ataki i umiejętności zadają <magicDamage>dodatkowe obrażenia magiczne</magicDamage> i nakładają ładunki na wrogich bohaterów.<br><br>Przy maks. liczbie ładunków zużywasz je wszystkie, aby zadać <magicDamage>obrażenia magiczne zależne od brakującego zdrowia</magicDamage> oraz <healing>odzyskać zdrowie</healing> zależne od zadanych obrażeń.",
-          "tooltip": "Ataki i umiejętności nakładają na wrogich bohaterów ładunek na @Stack_Duration@ sek. i zadają <magicDamage>@Calc_Damage_Hit@ pkt. obrażeń magicznych</magicDamage> + <magicDamage>@Calc_Damage_Per_Previous_Stack@ pkt. obrażeń magicznych za każdy ładunek</magicDamage>.<br><br>Zadanie obrażeń wrogowi z @Stacks_Max@ ładunkami zużywa je, by zadać <magicDamage>@Calc_Damage_Consume@ pkt. obrażeń magicznych zależnych od brakującego zdrowia</magicDamage> i <healing>przywrócić ci zdrowie równe @Calc_Healing@ zadanych obrażeń</healing>.<br><br><rules>Liczba aktywacji: @f1@<br>Zadane obrażenia: @f2@ pkt. obrażeń<br>Leczenie: @f3@ pkt.</rules>"
+          "tooltip": "Ataki i umiejętności nakładają na wrogich bohaterów ładunek na @Stack_Duration@ sek. i zadają <magicDamage>@Calc_Damage_Hit@ pkt. obrażeń magicznych</magicDamage> + <magicDamage>@Calc_Damage_Per_Previous_Stack@ pkt. obrażeń magicznych za każdy ładunek</magicDamage>.<br><br>Zadanie obrażeń wrogowi z @Stacks_Max@ ładunkami zużywa je, by zadać <magicDamage>@Calc_Damage_Consume@ obrażeń magicznych zależnych od brakującego zdrowia</magicDamage> i <healing>przywrócić ci zdrowie równe @Calc_Healing@ zadanych obrażeń</healing>.<br><br><rules>Liczba aktywacji: @f1@<br>Zadane obrażenia: @f2@ pkt. obrażeń<br>Leczenie: @f3@ pkt.</rules>"
         }
       },
       "dataValues": {},
@@ -63458,7 +63261,7 @@
         },
         "pl": {
           "desc": "Po użyciu umiejętności twój następny atak jest szybszy, zadaje <magicDamage>dodatkowe obrażenia magiczne</magicDamage> i zapewnia ci <speed>zanikającą prędkość ruchu</speed>.",
-          "tooltip": "Po użyciu umiejętności twój następny atak w ciągu @Charge_Duration@ sek. jest szybszy, zadaje <magicDamage>@Calc_Damage@ pkt. obrażeń magicznych</magicDamage> <OnHit>%i:OnHit% przy trafieniu</OnHit> i zapewnia <speed>@Calc_Move_Speed@ jedn. prędkości ruchu</speed>, która zanika w ciągu @Move_Speed_Duration@ sek.<br><br><rules>Wzmocnione ataki: @f1@<br>Zadane obrażenia: @f2@ pkt.</rules>"
+          "tooltip": "Po użyciu umiejętności twój następny atak w ciągu @Charge_Duration@ sek. jest szybszy, zadaje <magicDamage>@Calc_Damage@ pkt. obrażeń magicznych</magicDamage> <OnHit>%i:OnHit% przy trafieniu</OnHit> i zapewnia <speed>@Calc_Move_Speed@ prędkości ruchu</speed>, która zanika w ciągu @Move_Speed_Duration@ sek.<br><br><rules>Wzmocnione ataki: @f1@<br>Zadane obrażenia: @f2@ pkt.</rules>"
         }
       },
       "dataValues": {},
@@ -63812,15 +63615,15 @@
         },
         "ja": {
           "desc": "<scaleAD>%i:scaleAD%攻撃力</scaleAD>が<br><attackSpeed>%i:scaleAS%攻撃速度</attackSpeed>に変換される。<br><br><OnHit>%i:OnHit%通常攻撃時</OnHit>に<magicDamage>追加魔法ダメージ</magicDamage>を与える。",
-          "tooltip": "<scaleAD>%i:scaleAD%攻撃力</scaleAD>が<attackSpeed>%i:scaleAS%攻撃速度</attackSpeed>に変換される。<br>(<scaleAD>攻撃力@Calc_ADtoAS@</scaleAD>を<attackSpeed>攻撃速度@Calc_ASPerAD@</attackSpeed>に変換)<br><br><OnHit>%i:OnHit%通常攻撃時</OnHit>に<magicDamage>@Calc_OnHitDamage@の追加魔法ダメージ</magicDamage>を与える。<br><br><rules>増加攻撃速度：@f1.1*100@%</rules>"
+          "tooltip": "<scaleAD>%i:scaleAD%攻撃力</scaleAD>が<attackSpeed>%i:scaleAS%攻撃速度</attackSpeed>に変換される。<br>(<scaleAD>攻撃力@Calc_ADtoAS@</scaleAD>を<attackSpeed>攻撃速度@Calc_ASPerAD@</attackSpeed>に変換)<br><br><OnHit>%i:OnHit%通常攻撃時</OnHit>に<magicDamage>@Calc_OnHitDamage@の追加魔法ダメージ</magicDamage>を与える。<br><br><rules>増加攻撃速度: @f1.1*100@%</rules>"
         },
         "ko": {
           "desc": "<scaleAD>공격력%i:scaleAD%</scaleAD>이<br><attackSpeed>공격 속도%i:scaleAS%</attackSpeed>로 전환됩니다.<br><br>기본 공격 <OnHit>적중 시%i:OnHit%</OnHit> <magicDamage>추가 마법 피해</magicDamage>를 입힙니다.",
           "tooltip": "<scaleAD>공격력%i:scaleAD%</scaleAD>이 <attackSpeed>공격 속도%i:scaleAS%</attackSpeed>로 전환됩니다.<br>(<scaleAD>@Calc_ADtoAS@의 공격력</scaleAD>이 <attackSpeed>@Calc_ASPerAD@의 공격 속도</attackSpeed>로 전환)<br><br>기본 공격 <OnHit>적중 시%i:OnHit%</OnHit> <magicDamage>@Calc_OnHitDamage@의 추가 마법 피해</magicDamage>를 입힙니다.<br><br><rules>추가 공격 속도: @f1.1*100@%</rules>"
         },
         "es": {
-          "desc": "<scaleAD>%i:scaleAD% de Daño de Ataque</scaleAD> se convierte<br>en <attackSpeed>%i:scaleAS% de Velocidad de Ataque</attackSpeed>.<br><br>Los ataques básicos infligen <magicDamage> de daño mágico adicional</magicDamage> <OnHit>%i:OnHit% al impacto</OnHit>.",
-          "tooltip": "<scaleAD>%i:scaleAD% de Daño de Ataque</scaleAD> se convierte en <attackSpeed>%i:scaleAS% de Velocidad de Ataque</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ de Daño de Ataque</scaleAD> a <attackSpeed>@Calc_ASPerAD@ de Velocidad de Ataque</attackSpeed>)<br><br>Los ataques básicos infligen <magicDamage>@Calc_OnHitDamage@ de daño mágico adicional</magicDamage> <OnHit>%i:OnHit% al impacto</OnHit>.<br><br><rules>Velocidad de Ataque adicional: @f1.1*100@%</rules>"
+          "desc": "<scaleAD>%i:scaleAD% Daño de Ataque</scaleAD> se convierte<br>en <attackSpeed>%i:scaleAS% Velocidad de Ataque</attackSpeed>.<br><br>Los ataques básicos infligen <magicDamage> de daño mágico adicional</magicDamage> <OnHit>%i:OnHit% al impacto</OnHit>.",
+          "tooltip": "<scaleAD>%i:scaleAD% Daño de Ataque</scaleAD> se convierte en <attackSpeed>%i:scaleAS% Velocidad de Ataque</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ de Daño de Ataque</scaleAD> a <attackSpeed>@Calc_ASPerAD@ de Velocidad de Ataque</attackSpeed>)<br><br>Los ataques básicos infligen <magicDamage>@Calc_OnHitDamage@ de daño mágico adicional</magicDamage> <OnHit>%i:OnHit% al impacto</OnHit>.<br><br><rules>Velocidad de Ataque adicional: @f1.1*100@%</rules>"
         },
         "pt_br": {
           "desc": "<scaleAD>%i:scaleAD% Dano de Ataque</scaleAD> é convertido<br>em <attackSpeed>%i:scaleAS% Velocidade de Ataque</attackSpeed>.<br><br>Ataques causam <magicDamage>  Dano Mágico adicional</magicDamage> <OnHit>%i:OnHit% ao contato</OnHit>.",
@@ -63848,7 +63651,7 @@
         },
         "pl": {
           "desc": "<scaleAD>%i:scaleAD% Obrażenia od ataku</scaleAD> są zamieniane<br>w <attackSpeed>%i:scaleAS% prędkość ataku</attackSpeed>.<br><br>Ataki zadają <magicDamage>dodatkowe obrażenia magiczne</magicDamage> <OnHit>%i:OnHit% przy trafieniu</OnHit>.",
-          "tooltip": "<scaleAD>%i:scaleAD% Obrażenia od ataku</scaleAD> są zamieniane w <attackSpeed>%i:scaleAS% prędkość ataku</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ obrażeń od ataku</scaleAD> w <attackSpeed>@Calc_ASPerAD@ prędkości ataku</attackSpeed>)<br><br>Ataki zadają <magicDamage>@Calc_OnHitDamage@ pkt. dodatkowych obrażeń magicznych</magicDamage> <OnHit>%i:OnHit% przy trafieniu</OnHit>.<br><br><rules>Dodatkowa prędkość ataku: @f1.1*100@%</rules>"
+          "tooltip": "<scaleAD>%i:scaleAD% Obrażenia od ataku</scaleAD> są zamieniane w <attackSpeed>%i:scaleAS% prędkość ataku</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ pkt. obrażeń od ataku</scaleAD> w <attackSpeed>@Calc_ASPerAD@ pkt. prędkości ataku</attackSpeed>)<br><br>Ataki zadają <magicDamage>@Calc_OnHitDamage@ pkt. dodatkowych obrażeń magicznych</magicDamage> <OnHit>%i:OnHit% przy trafieniu</OnHit>.<br><br><rules>Dodatkowa prędkość ataku: @f1.1*100@%</rules>"
         }
       },
       "dataValues": {},
@@ -64204,8 +64007,8 @@
           "tooltip": "将一个召唤师技能替换为<spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>。<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>：{{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>违抗死亡的次数：@f1@<br>被剥夺生命的次数：@f3@<br><br><flavorText>“你们终归是要死的，为什么不选择死亡的方式呢？” — 死亡颂唱者 卡尔萨斯</flavorText></rules>"
         },
         "ja": {
-          "desc": "サモナースペルを<spellName>「{{Kiwi_Augment_Totentanz_Summoner_Name}}」</spellName>と入れ替える<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: 前方にブリンクして<attention>不死身</attention>になる。@Buff_Duration@秒以内にキルまたはアシストを獲得できなかった場合、<br><danger>自身がデス</danger>する。",
-          "tooltip": "サモナースペルを<spellName>「{{Kiwi_Augment_Totentanz_Summoner_Name}}」</spellName>と入れ替える<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>デスを免れた回数: @f1@<br>失った命: @f3@<br><br><flavorText>「いずれ死ぬのだ、死に方は選ばせてやる」──死を歌う者、カーサス</flavorText></rules>"
+          "desc": "サモナースペルを<spellName>「{{Kiwi_Augment_Totentanz_Summoner_Name}}」</spellName>と入れ替える。<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: 前方にブリンクして<attention>不死身</attention>になる。@Buff_Duration@秒以内にキルまたはアシストを獲得できなかった場合、<br><danger>自身がデス</danger>する。",
+          "tooltip": "サモナースペルを<spellName>「{{Kiwi_Augment_Totentanz_Summoner_Name}}」</spellName>と入れ替える。<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>デスを免れた回数: @f1@<br>失った命: @f3@<br><br><flavorText>「いずれ死ぬのだ、死に方は選ばせてやる」──死を歌う者、カーサス</flavorText></rules>"
         },
         "ko": {
           "desc": "소환사 주문이 <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>으로 변경됩니다.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: 전방으로 순간적으로 이동하여 <attention>불사</attention> 상태가 됩니다. @Buff_Duration@초 이내에 처치 관여를 달성하지 않으면<br><danger>사망합니다</danger>.",
@@ -65393,8 +65196,8 @@
           "tooltip": "Du erhältst <gold>%i:goldCoins% @Gold@</gold>.<br><br><passive>Schmerzgrenze</passive> von <keywordMajor>Tanz des Todes</keywordMajor> wird auf @RangeMeleeSplitTT@ des erlittenen Schadens erhöht, und du heilst <keywordMajor>sofort</keywordMajor> <healing>@HealTotal_UpgradeDD_TT@</healing>, wenn du an Kills/Unterstützungen beteiligt bist."
         },
         "fr": {
-          "desc": "Vous gagnez <gold>%i:goldCoins% @Gold@</gold>.<br><br><keywordMajor>Danse de la mort</keywordMajor> <passive>Insensible à la douleur</passive> est augmenté à @RangeMeleeSplitTT@ des dégâts subis et <healing>vous soigne davantage</healing> <keywordMajor>instantanément</keywordMajor> en cas d'élimination.",
-          "tooltip": "Vous gagnez <gold>%i:goldCoins% @Gold@</gold>.<br><br><keywordMajor>Danse de la mort</keywordMajor> <passive>Insensible à la douleur</passive> est augmenté à @RangeMeleeSplitTT@ des dégâts subis et vous permet de récupérer <healing>@HealTotal_UpgradeDD_TT@ PV</healing> <keywordMajor>instantanément</keywordMajor> en cas d'élimination."
+          "desc": "Vous gagnez <gold>%i:goldCoins% @Gold@</gold>.<br><br><passive>Insensible à la douleur</passive> de <keywordMajor>Danse de la mort</keywordMajor>  est augmenté à @RangeMeleeSplitTT@ des dégâts subis et <healing>vous soigne davantage</healing> <keywordMajor>instantanément</keywordMajor> en cas d'élimination.",
+          "tooltip": "Vous gagnez <gold>%i:goldCoins% @Gold@</gold>.<br><br><passive>Insensible à la douleur</passive> de <keywordMajor>Danse de la mort</keywordMajor> <passive>Insensible à la douleur</passive> est augmenté à @RangeMeleeSplitTT@ des dégâts subis et vous permet de récupérer <healing>@HealTotal_UpgradeDD_TT@ PV</healing> <keywordMajor>instantanément</keywordMajor> en cas d'élimination."
         },
         "ru": {
           "desc": "Вы получаете <gold>%i:goldCoins% @Gold@</gold>.<br><br><passive>Игнорирование боли</passive> от <keywordMajor>Танца смерти</keywordMajor> усилено (до @RangeMeleeSplitTT@ от полученного урона). Вы <keywordMajor>мгновенно</keywordMajor> восстанавливаете <healing>больше здоровья</healing> при участии в убийстве.",
@@ -68709,7 +68512,7 @@
         },
         "fr": {
           "desc": "Plus vous avez de <armorPen>pénétration d'armure</armorPen> et de <magicPen>pénétration magique</magicPen>, plus vous êtes rapide.",
-          "tooltip": "Vous gagnez <speed>@MSFromBasePen@ vitesse de déplacement</speed> grâce à la <armorPen>%i:scaleAPen% pénétration d'armure fixe</armorPen> et la <magicPen>%i:scaleMPen% pénétration magique fixe</magicPen>. Vous gagnez <speed>@PercentPenConversion@ vitesse de déplacement</speed> tous les @PercentPenConversion@% de <armorPen>%i:scaleAPen%pénétration d'armure</armorPen> et de <magicPen>%i:scaleMPen%pénétration magique</magicPen><br>.<br>Vous gagnez <speed>@f2@ vitesse de déplacement</speed>."
+          "tooltip": "Vous gagnez <speed>@MSFromBasePen@ vitesse de déplacement</speed> grâce à la <armorPen>%i:scaleAPen% pénétration d'armure fixe</armorPen> et la <magicPen>%i:scaleMPen% pénétration magique fixe</magicPen>. Vous gagnez <speed>@PercentPenConversion@ vitesse de déplacement</speed> tous les @PercentPenConversion@% de <armorPen>%i:scaleAPen%pénétration d'armure</armorPen> et de <magicPen>%i:scaleMPen%pénétration magique</magicPen>.<br><br>Vous gagnez <speed>@f2@ vitesse de déplacement</speed>."
         },
         "ru": {
           "desc": "Чем выше ваше <armorPen>пробивание брони</armorPen> и <magicPen>маг. пробивание</magicPen>, тем быстрее вы перемещаетесь.",

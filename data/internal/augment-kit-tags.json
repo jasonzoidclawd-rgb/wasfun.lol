@@ -447,6 +447,12 @@
    "reviewed": true,
    "textHash": "cfbad91f9cdf"
   },
+  "ARAM_LittleDevil": {
+   "profile": "ad",
+   "derived": "ad",
+   "reviewed": false,
+   "textHash": "dd798b004b46"
+  },
   "ARAM_MadScientist": {
    "profile": "neutral",
    "derived": "neutral",
@@ -553,6 +559,12 @@
    "reviewed": true,
    "textHash": "37eede1150d8"
   },
+  "ARAM_Perseverance": {
+   "profile": "tank",
+   "derived": "tank",
+   "reviewed": false,
+   "textHash": "f11fe5f12c3b"
+  },
   "ARAM_PhenomenalEvil": {
    "profile": "ap",
    "derived": "ap",
@@ -571,6 +583,12 @@
    "reviewed": true,
    "override": "converts attack speed into ability haste",
    "textHash": "239053162591"
+  },
+  "ARAM_QuantumComputing": {
+   "profile": "ad",
+   "derived": "ad",
+   "reviewed": false,
+   "textHash": "a7c784ee6787"
   },
   "ARAM_Quest_SteelYourHeart": {
    "profile": "neutral",

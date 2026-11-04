@@ -1,9 +1,58 @@
 {
   "schema_version": 1,
   "source": "Riot Games prose metadata only",
-  "patch": "26.21",
-  "scraped_at": "2026-10-20T18:00:00.000Z",
+  "patch": "26.22",
+  "scraped_at": "2026-11-03T19:00:00.000Z",
   "patches": [
+    {
+      "version": "26.22",
+      "articleTitle": "League of Legends Patch 26.22 Notes",
+      "publishedAt": "2026-11-03T19:00:00.000Z",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "I’m a game designer, and I like to give you content // got some balance changes here, to help you with Mayhem’s event. / got some buffs and some nerfs for our stuff to meet intent // I'mma develop this game, I'm a game designer Hope you’ve all been enjoying the latest ARAM Mayhem release - “Journey to Stardom”! We’ve got quite a few changes to augments and fixes to bugs there, and on Summoner’s Rift we have another round of buffs to some pro suppressed champions like Corki & Rumble, some nerfs to some of our most-banned champions like Locke & Yasuo, and adjustments to make Doran’s Bow & Gluttonous Greaves less of the build for ADCs. For full details, check out below! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [],
+          "newAugments": [
+            {
+              "name": "One Hit Wonder",
+              "rarity": null
+            },
+            {
+              "name": "RISE!",
+              "rarity": null
+            }
+          ],
+          "removedAugments": [],
+          "counts": {
+            "headliners": 0,
+            "newAugments": 2,
+            "removedAugments": 0,
+            "newByRarity": {}
+          },
+          "lead": {
+            "en": "Hello Superstars! This patch, we’re lowering the power of some new augments on the scene, buffing some survivability augments, and fixing a bunch of bugs.",
+            "zh-tw": "哈囉，超級巨星們！這次版本更新我們會削弱一些新增幅裝置，增強一些生存型增幅裝置，並修正多項錯誤。",
+            "ja-jp": "スーパースターの皆さん、こんにちは！今回のパッチでは、新たに追加された一部のオーグメントを弱体化し、耐久力を向上させる一部のオーグメントを強化するとともに、いろいろな不具合を修正します。",
+            "ko-kr": "슈퍼스타 여러분, 안녕하세요! 이번 패치에서는 새롭게 등장한 일부 증강의 위력이 낮아지고, 생존 증강이 상향되며, 다양한 버그가 수정됩니다.",
+            "es-mx": "¡Hola, superestrellas! En esta versión, reduciremos el poder de algunos aumentos nuevos, mejoraremos ciertos aumentos de supervivencia y corregiremos un montón de errores.",
+            "pt-br": "Olá, superestrelas! Nesta atualização, vamos enfraquecer alguns Aprimoramentos novos, fortalecer algumas opções de sobrevivência e corrigir um montão de bugs.",
+            "de-de": "Hallo, Superstar! In diesem Patch schwächen wir einige neue Augmentierungen ab, verstärken einige Augmentierungen für die Überlebensfähigkeit und beheben eine Reihe von Fehlern.",
+            "fr-fr": "Salut, les superstars ! Dans ce patch, nous réduisons la puissance de certaines nouvelles optimisations, renforçons quelques optimisations de survie et corrigeons de nombreux bugs.",
+            "ru-ru": "Привет, суперзвезды! В этом обновлении мы ослабим ряд новых аугментаций, усилим те из них, что способствуют живучести, и исправим множество ошибок.",
+            "vi-vn": "Xin chào các Siêu Sao! Trong bản cập nhật này, chúng tôi sẽ giảm sức mạnh một số Nâng Cấp mới đang nổi lên, tăng sức mạnh cho các Nâng Cấp giúp cải thiện khả năng sống sót và sửa hàng loạt lỗi.",
+            "tr-tr": "Selam Süper Yıldızlar! Bu yamada oyuna yeni katılan bazı eklentilerin gücünü azaltıyor, bazı hayatta kalma eklentilerini güçlendiriyor ve bir sürü hatayı gideriyoruz.",
+            "pl-pl": "Witajcie, supergwiazdy! W tym patchu osłabiamy moc kilku nowych ulepszeń, wzmacniamy niektóre ulepszenia zwiększające przeżywalność i naprawiamy masę błędów."
+          }
+        }
+      }
+    },
     {
       "version": "26.21",
       "articleTitle": "League of Legends Patch 26.21 Notes",
@@ -287,7 +336,44 @@
         "Riot Cashmiir",
         "sternest"
       ],
-      "intro": "The Beacon of Hope has officially been inducted into the Hall of Legends. Congratulations, Caps! This week's patch kicks off our event that honors the most decorated player in European League of Legends history. The Hall of Legends battle pass will take you on a journey through his storied career, and features new cosmetics plus brand new skins co-developed by Caps himself. We can't wait to celebrate such a humble, confident, and resilient competitor with you all. This patch also features changes to Summoner's Rift balance, with some targeted nerfs on overperforming pro supports like Nautilus and Bard, as well as some taps to Seraphine bot and Zeri. A round of buffs is in order for Viego, Zaahen, Master Yi, Ekko, and Kassadin. Finally, Cassiopeia has slithered her way into an adjustment to help reduce her pro skew. Classic will be having a big old Demacian reunion this week as Fiora, Galio, Poppy, Shyvana, and Xin Zhao join the fray in addition to a host of balance changes and the results of our first Council vote! For all you Mayhem heads out there, we're making sure that the Augment choices you receive make more sense for the champion you're playing, as we continue to improve the Augment pools. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !"
+      "intro": "The Beacon of Hope has officially been inducted into the Hall of Legends. Congratulations, Caps! This week's patch kicks off our event that honors the most decorated player in European League of Legends history. The Hall of Legends battle pass will take you on a journey through his storied career, and features new cosmetics plus brand new skins co-developed by Caps himself. We can't wait to celebrate such a humble, confident, and resilient competitor with you all. This patch also features changes to Summoner's Rift balance, with some targeted nerfs on overperforming pro supports like Nautilus and Bard, as well as some taps to Seraphine bot and Zeri. A round of buffs is in order for Viego, Zaahen, Master Yi, Ekko, and Kassadin. Finally, Cassiopeia has slithered her way into an adjustment to help reduce her pro skew. Classic will be having a big old Demacian reunion this week as Fiora, Galio, Poppy, Shyvana, and Xin Zhao join the fray in addition to a host of balance changes and the results of our first Council vote! For all you Mayhem heads out there, we're making sure that the Augment choices you receive make more sense for the champion you're playing, as we continue to improve the Augment pools. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [],
+          "newAugments": [
+            {
+              "name": "Clown College",
+              "rarity": null
+            },
+            {
+              "name": "Ultra Hydra",
+              "rarity": null
+            }
+          ],
+          "removedAugments": [],
+          "counts": {
+            "headliners": 0,
+            "newAugments": 2,
+            "removedAugments": 0,
+            "newByRarity": {}
+          },
+          "lead": {
+            "en": "Hello Mayhemers! In this patch, we're making more behind-the-scenes adjustments to Augment offerings.",
+            "zh-tw": "哈囉，隨機單中的狂熱玩家！在這個版本中，我們將進一步調整增幅裝置。",
+            "ja-jp": "メイヘムプレイヤーの皆さん、こんにちは！今回のパッチでは、オーグメントの提示内容について、さらなる内部調整を行います。",
+            "ko-kr": "안녕하세요, 아수라장 플레이어 여러분! 이번 패치에서는 증강 선택지 등장 방식이 내부적으로 추가 조정됩니다.",
+            "es-mx": "¡Hola, amantes del caos! En esta versión, haremos más ajustes internos a las ofertas de Aumentos.",
+            "pt-br": "Fala, galerinha da Desordem! Nesta atualização, estamos fazendo mais ajustes nos bastidores das opções de Aprimoramentos.",
+            "de-de": "Hallo, Chaosstifter! In diesem Patch nehmen wir hinter den Kulissen weitere Anpassungen an den Augmentierungsangeboten vor.",
+            "fr-fr": "Bonjour, fanatiques du chaos ! Dans ce patch, nous apportons davantage de modifications en coulisses aux propositions d'optimisations.",
+            "ru-ru": "Привет, любители \"ARAM: Хаос\"! В этом обновлении мы внесем ряд закулисных изменений, которые коснутся аугментаций.",
+            "vi-vn": "Xin chào các chiến binh Hỗn Loạn! Trong bản cập nhật này, chúng tôi sẽ tiếp tục thực hiện một số điều chỉnh hậu trường đối với cách các Nâng Cấp được đề xuất.",
+            "tr-tr": "Selamlar şamatacılar! Bu yamada eklenti seçenekleri için arka planda daha fazla düzenleme yapıyoruz.",
+            "pl-pl": "Witajcie, miłośnicy Chaosu! W tym patchu wprowadzamy kolejne zakulisowe poprawki do oferty ulepszeń."
+          }
+        }
+      }
     },
     {
       "version": "26.17",
@@ -300,19 +386,6 @@
         "sternest"
       ],
       "intro": "In 26.17 we’ve got a small amount of relief for top lane with Nasus and Vayne nerfs, and some followup on last patch to a handful of champions and items. We’re buffing a variety of melee AD carries, like Irelia, Qiyana, Yasuo, and Yone, who’ve been forced to snowball-or-lose for a while instead of having a reliable endgame to scale towards. Xerath continues to overperform in the mid lane in particular, as do Nocturne and Graves in the jungle. Finally, Sundered Sky wasn’t hit quite as hard as we were looking for, and we’re also looking to give Stormrazor a place in some builds again. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !"
-    },
-    {
-      "version": "26.16",
-      "articleTitle": "League of Legends Patch 26.16 Notes",
-      "publishedAt": "2026-08-11T18:00:00.000Z",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-16-notes",
-      "authors": [
-        "Riot wroadie",
-        "Riot Cashmiir",
-        "sternest",
-        "Riot Yina"
-      ],
-      "intro": "With this patch, we have a bunch of systems adjustments aimed at some of the strategies that have been emerging in bot lane, as well as opening up some space for itemization diversity in jungle. Recently we've been seeing increased support roaming really early into the game, to the point where they seem to be operating as a second jungler. While this may be interesting as a strategic option, we feel it is damaging to game integrity when it's the default approach and supports are no longer meaningfully participating in a lane, so we're making higher tradeoffs for this playstyle by tweaking role quest progress for supports and directly addressing specific champions like Camille who have moved into the support role leading this meta. Related, mages are picking up as a prominent class selection in bot lane in both pro and regular play. While they've been niche but powerful picks for a long time, both from your feedback and the stats, it's clear that it's time for some adjustments to equalize the power here a bit between mages and ADCs. Similar to the approach with supports above, they'll still be viable, just not clearly dominant. Additionally, we are tweaking the AD fighter itemization space and the jungle pets to encourage a more diverse meta beyond Sundered Sky users to include more AP and Tank junglers. We're excited to see what shakes out next! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !"
     }
   ]
 }
