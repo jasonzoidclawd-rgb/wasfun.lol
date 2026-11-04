@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { loadOverlayData, type OverlayData } from "../overlay/data";
-import { usePolledCommand } from "../overlay/hooks";
+import { useOverlayData, usePolledCommand } from "../overlay/hooks";
 import type { CardReading } from "../overlay/types";
 import { parseChampionRates, type ChampionRates } from "../model/reroll";
 import { pickLanguage } from "../setup/strings";
@@ -21,14 +20,10 @@ export default function GameCard() {
   const language = pickLanguage(cardReading?.game_language ?? null, navigator.language);
   const strings = GAME_CARD_STRINGS[language];
   const game = usePolledCommand<LastGame>("get_last_game", 5000);
-  const [data, setData] = useState<OverlayData | null>(null);
+  const { data } = useOverlayData();
   const [rates, setRates] = useState<{ champion: string; rates: ChampionRates | null } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    loadOverlayData().then(setData).catch(() => {});
-  }, []);
 
   const champion = game?.championSlug ?? null;
   useEffect(() => {
