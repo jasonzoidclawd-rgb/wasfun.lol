@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LinkDeviceForm } from "@/components/membership/AccountClient";
 import { OverlayDownloadButtons, visitorPlatform } from "@/components/overlay/OverlayDownloadButtons";
 import { Link } from "@/i18n/navigation";
@@ -73,7 +73,6 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const signedIn = open ? await readSignedIn() : false;
   const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
   const release = open && platforms.length > 0 ? await fetchLatestOverlayRelease(`${LATEST_RELEASE}/latest.json`) : null;
-  const format = await getFormatter();
 
   return (
     <div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
@@ -166,7 +165,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                   <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">
                     {t("currentVersion", {
                       version: release.version,
-                      date: format.dateTime(new Date(release.publishedAt), { dateStyle: "medium", timeZone: "UTC" }),
+                      date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(release.publishedAt)),
                     })}
                   </p>
                 )}
