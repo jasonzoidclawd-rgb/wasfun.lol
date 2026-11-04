@@ -4,10 +4,10 @@
   "discoveredVia": "https://apps.game.qq.com/cmc/zmMcnTargetContentList?r0=jsonp&page=1&num=40&target=24&source=web_pc",
   "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored. Keys the current page does not name keep their last signal (see each row's patch).",
   "counts": {
-    "keys": 318,
+    "keys": 320,
     "matchedOnCurrentPage": 0,
     "live": 89,
-    "no_signal": 180,
+    "no_signal": 182,
     "removed": 49
   },
   "augments": {
@@ -2075,6 +2075,11 @@
       "matchedNames": [],
       "matchedSections": {}
     },
+    "OneHitWonder": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
     "Overextender": {
       "tencent_status": "live",
       "matchedNames": [
@@ -2190,6 +2195,11 @@
       "matchedSections": {}
     },
     "Quest_UltraHydra": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "RISE": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}

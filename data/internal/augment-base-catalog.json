@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-11-04T15:31:17.506950+00:00",
+  "generated_at": "2026-11-04T17:40:36.718260+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -65,23 +65,23 @@
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 312,
+    "augments": 314,
     "richEndpointMatches": 118,
     "definitionPlaceholders": 1,
     "withIconLarge": 118,
-    "withIconSmall": 312,
-    "withRosterSmallIcon": 312,
+    "withIconSmall": 314,
+    "withRosterSmallIcon": 314,
     "withDataValues": 118,
     "withCalculations": 44,
     "withTooltip": 284,
-    "withAllLocaleEffectText": 309,
-    "withAllLocaleNames": 312,
+    "withAllLocaleEffectText": 311,
+    "withAllLocaleNames": 314,
     "kiwiDefinitionTokens": 308,
     "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
     "wikiCorroboratedRows": 22,
-    "manifestListedRows": 0
+    "manifestListedRows": 2
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1530,7 +1530,18 @@
       ]
     },
     "releaseManifest": {
-      "admitted": [],
+      "admitted": [
+        {
+          "augmentNameId": "OneHitWonder",
+          "rosterId": 3060,
+          "listedName": "One Hit Wonder"
+        },
+        {
+          "augmentNameId": "RISE",
+          "rosterId": 3159,
+          "listedName": "RISE"
+        }
+      ],
       "alreadyAdmitted": [
         "GetJinxed",
         "ThirdTimesTheHarm",
@@ -1567,6 +1578,7 @@
         "GroupHug",
         "Upgrade_Stormsurge",
         "EnchantingButterflies",
+        "Quest_UltraHydra",
         "BlueBarrier",
         "FlowOfSpirit",
         "Fruitify",
@@ -56134,6 +56146,200 @@
       }
     },
     {
+      "augmentId": "OneHitWonder",
+      "slug": "one-hit-wonder",
+      "cdragon": {
+        "rosterId": 3060,
+        "augmentNameId": "OneHitWonder",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "onehitwonder"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "release_manifest",
+          "patch": "26.22",
+          "listedName": "One Hit Wonder",
+          "list": "riot-notes"
+        }
+      },
+      "name": "One Hit Wonder",
+      "names": {
+        "en": "One Hit Wonder",
+        "zh_tw": "一片歌手",
+        "zh_cn": "单曲红人",
+        "ja": "一発屋",
+        "ko": "원 히트 원더",
+        "es": "Artista de un solo éxito",
+        "pt_br": "Estrela de Um Sucesso Só",
+        "de": "One-Hit-Wonder",
+        "fr": "Tube unique",
+        "ru": "Группа одного хита",
+        "vi": "Một Bài Nổi Luôn",
+        "tr": "Tek Kişilik Dev Kadro",
+        "pl": "Artysta Jednego Hitu"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Gold.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "每有<scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@技能加速</scaleAbilityHaste>，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於<scaleAbilityHaste>%i:scaleCooldown%技能加速</scaleAbilityHaste>。",
+          "tooltip": "每有<scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@技能加速</scaleAbilityHaste>，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於<scaleAbilityHaste>%i:scaleCooldown%技能加速</scaleAbilityHaste>。<br><br><rules>額外傷害：@f1.1*100@%</rules>。"
+        },
+        "zh_cn": {
+          "desc": "每拥有<scaleAbilityHaste>%i:scaleCooldown%@AHMultiplier@技能急速</scaleAbilityHaste>，【{{SpellName}}】技能的伤害就会提升@Calc_AbilityDamagetoAH@%，但它不再受益于<scaleAbilityHaste>%i:scaleCooldown%技能急速</scaleAbilityHaste>。",
+          "tooltip": "每拥有<scaleAbilityHaste>%i:scaleCooldown%@AHMultiplier@技能急速</scaleAbilityHaste>，【{{SpellName}}】技能的伤害就会提升@Calc_AbilityDamagetoAH@%，但它不再受益于<scaleAbilityHaste>%i:scaleCooldown%技能急速</scaleAbilityHaste>。<br><br><rules>额外伤害：@f1.1*100@%</rules>。"
+        },
+        "ja": {
+          "desc": "{{SpellName}}のダメージが<scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@スキルヘイスト</scaleAbilityHaste>ごとに@Calc_AbilityDamagetoAH@%増加するが、 <scaleAbilityHaste>%i:scaleCooldown%スキルヘイスト</scaleAbilityHaste>の効果は受けない。",
+          "tooltip": "{{SpellName}}のダメージが<scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@スキルヘイスト</scaleAbilityHaste>ごとに@Calc_AbilityDamagetoAH@%増加するが、 <scaleAbilityHaste>%i:scaleCooldown%スキルヘイスト</scaleAbilityHaste>の効果は受けない。<br><br><rules>追加ダメージ‎: @f1.1*100@%</rules>。"
+        },
+        "ko": {
+          "desc": "{{SpellName}} 피해량이 <scaleAbilityHaste>스킬 가속%i:scaleCooldown% @AHMultiplier@</scaleAbilityHaste>당 @Calc_AbilityDamagetoAH@% 증가하지만, 더 이상 <scaleAbilityHaste>스킬 가속%i:scaleCooldown%</scaleAbilityHaste> 효과를 받지 않습니다.",
+          "tooltip": "{{SpellName}} 피해량이 <scaleAbilityHaste>스킬 가속%i:scaleCooldown% @AHMultiplier@</scaleAbilityHaste>당 @Calc_AbilityDamagetoAH@% 증가하지만, 더 이상 <scaleAbilityHaste>스킬 가속%i:scaleCooldown%</scaleAbilityHaste> 효과를 받지 않습니다.<br><br><rules>추가 피해량: @f1.1*100@%</rules>"
+        },
+        "es": {
+          "desc": "El daño de {{SpellName}} aumenta un @Calc_AbilityDamagetoAH@% por cada <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ de Aceleración de Habilidad</scaleAbilityHaste>, pero ya no se beneficia de la <scaleAbilityHaste>%i:scaleCooldown% Aceleración de Habilidad</scaleAbilityHaste>.",
+          "tooltip": "El daño de {{SpellName}} aumenta un @Calc_AbilityDamagetoAH@% por cada <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ de Aceleración de Habilidad</scaleAbilityHaste>, pero ya no se beneficia de la <scaleAbilityHaste>%i:scaleCooldown% Aceleración de Habilidad</scaleAbilityHaste>.<br><br><rules>Daño adicional: @f1.1*100@%</rules>."
+        },
+        "pt_br": {
+          "desc": "O dano de {{SpellName}} aumenta em @Calc_AbilityDamagetoAH@% a cada <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ de Aceleração de Habilidade</scaleAbilityHaste>, mas não se beneficia mais de <scaleAbilityHaste>%i:scaleCooldown% de Aceleração de Habilidade</scaleAbilityHaste>.",
+          "tooltip": "O dano de {{SpellName}} aumenta em @Calc_AbilityDamagetoAH@% a cada <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ de Aceleração de Habilidade</scaleAbilityHaste>, mas não se beneficia mais de <scaleAbilityHaste>%i:scaleCooldown% de Aceleração de Habilidade</scaleAbilityHaste>.<br><br><rules>Dano adicional: @f1.1*100@%</rules>."
+        },
+        "de": {
+          "desc": "Der Schaden von {{SpellName}} wird pro <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ Fähigkeitstempo</scaleAbilityHaste> um @Calc_AbilityDamagetoAH@ % erhöht, profitiert aber nicht länger von <scaleAbilityHaste>%i:scaleCooldown% Fähigkeitstempo</scaleAbilityHaste>.",
+          "tooltip": "Der Schaden von {{SpellName}} wird pro <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ Fähigkeitstempo</scaleAbilityHaste> um @Calc_AbilityDamagetoAH@ % erhöht, profitiert aber nicht länger von <scaleAbilityHaste>%i:scaleCooldown% Fähigkeitstempo</scaleAbilityHaste>.<br><br><rules>Zusätzlicher Schaden: @f1.1*100@ %</rules>."
+        },
+        "fr": {
+          "desc": "{{SpellName}} inflige @Calc_AbilityDamagetoAH@% de dégâts supplémentaires par <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ accélération de compétence</scaleAbilityHaste>, mais ne bénéficie plus de <scaleAbilityHaste>%i:scaleCooldown% l'accélération de compétence</scaleAbilityHaste>.",
+          "tooltip": "{{SpellName}} inflige @Calc_AbilityDamagetoAH@% de dégâts supplémentaires par <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ accélération de compétence</scaleAbilityHaste>, mais ne bénéficie plus de <scaleAbilityHaste>%i:scaleCooldown% l'accélération de compétence</scaleAbilityHaste>.<br><br><rules>Dégâts bonus : @f1.1*100@%</rules>."
+        },
+        "ru": {
+          "desc": "Урон от умения {{SpellName}} растет на @Calc_AbilityDamagetoAH@% за каждые <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ ускорения умений</scaleAbilityHaste>, но <scaleAbilityHaste>%i:scaleCooldown% ускорение умений</scaleAbilityHaste> больше не влияет на его перезарядку.",
+          "tooltip": "Урон от умения {{SpellName}} растет на @Calc_AbilityDamagetoAH@% за каждые <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ ускорения умений</scaleAbilityHaste>, но <scaleAbilityHaste>%i:scaleCooldown% ускорение умений</scaleAbilityHaste> больше не влияет на его перезарядку.<br><br><rules>Доп. урон: @f1.1*100@%</rules>."
+        },
+        "vi": {
+          "desc": "Sát thương của {{SpellName}} được tăng thêm @Calc_AbilityDamagetoAH@% với mỗi <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ Điểm Hồi Kỹ Năng</scaleAbilityHaste>, nhưng không còn được hưởng lợi từ <scaleAbilityHaste>%i:scaleCooldown% Điểm Hồi Kỹ Năng</scaleAbilityHaste>.",
+          "tooltip": "Sát thương của {{SpellName}} được tăng thêm @Calc_AbilityDamagetoAH@% với mỗi <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ Điểm Hồi Kỹ Năng</scaleAbilityHaste>, nhưng không còn được hưởng lợi từ <scaleAbilityHaste>%i:scaleCooldown% Điểm Hồi Kỹ Năng</scaleAbilityHaste>.<br><br><rules>Sát Thương Cộng Thêm: @f1.1*100@%</rules>."
+        },
+        "tr": {
+          "desc": "{{SpellName}} yeteneğinin hasarı her <scaleAbilityHaste>@AHMultiplier@ Yetenek Hızı %i:scaleCooldown%</scaleAbilityHaste> başına %@Calc_AbilityDamagetoAH@ artar ama artık <scaleAbilityHaste>yetenek hızından %i:scaleCooldown%</scaleAbilityHaste> faydalanmaz.",
+          "tooltip": "{{SpellName}} yeteneğinin hasarı her <scaleAbilityHaste>@AHMultiplier@ Yetenek Hızı %i:scaleCooldown%</scaleAbilityHaste> başına %@Calc_AbilityDamagetoAH@ artar ama artık <scaleAbilityHaste>yetenek hızından %i:scaleCooldown%</scaleAbilityHaste> faydalanmaz.<br><br><rules>İlave Hasar: %@f1.1*100@</rules>"
+        },
+        "pl": {
+          "desc": "Obrażenia {{SpellName}} są zwiększone o @Calc_AbilityDamagetoAH@% za każde <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ przyspieszenia umiejętności</scaleAbilityHaste>, ale nie czerpie już korzyści z <scaleAbilityHaste>%i:scaleCooldown% przyspieszenia umiejętności</scaleAbilityHaste>.",
+          "tooltip": "Obrażenia {{SpellName}} są zwiększone o @Calc_AbilityDamagetoAH@% za każde <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ przyspieszenia umiejętności</scaleAbilityHaste>, ale nie czerpie już korzyści z <scaleAbilityHaste>%i:scaleCooldown% przyspieszenia umiejętności</scaleAbilityHaste>.<br><br><rules>Obrażenia dodatkowe: @f1.1*100@%</rules>."
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "zh_cn": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "ja": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "ko": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "es": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "pt_br": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "de": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "fr": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "ru": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "vi": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "tr": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          },
+          "pl": {
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "release_manifest:augment-release-manifest.json"
+      }
+    },
+    {
       "augmentId": "Overextender",
       "slug": "overextender",
       "cdragon": {
@@ -58470,6 +58676,200 @@
         "dataValues": "",
         "calculations": "",
         "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+      }
+    },
+    {
+      "augmentId": "RISE",
+      "slug": "r-i-s-e",
+      "cdragon": {
+        "rosterId": 3159,
+        "augmentNameId": "RISE",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "rise"
+        ],
+        "kiwi": {
+          "present": false,
+          "tokens": [],
+          "keys": [],
+          "kinds": []
+        },
+        "membership": {
+          "source": "release_manifest",
+          "patch": "26.22",
+          "listedName": "RISE",
+          "list": "riot-notes"
+        }
+      },
+      "name": "RISE",
+      "names": {
+        "en": "RISE",
+        "zh_tw": "崛起",
+        "zh_cn": "登峰造极境",
+        "ja": "昇れ",
+        "ko": "RISE",
+        "es": "ASCIENDE",
+        "pt_br": "ASCENDA",
+        "de": "RISE",
+        "fr": "ASCENSION",
+        "ru": "ВОСХОЖДЕНИЕ",
+        "vi": "RISE",
+        "tr": "YÜKSEL",
+        "pl": "POWSTAŃ"
+      },
+      "rarity": "prismatic",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ZeroHour_large.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/ZeroHour_large.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "施放「{{SpellName}}」擊殺敵方英雄時，可以<recast>重施技能</recast>。<br>後續每次<recast>重施技能</recast><br>都會造成額外傷害。",
+          "tooltip": "施放「{{SpellName}}」擊殺敵方英雄時，可在@Calc_RecastWindow@秒內<recast>重施技能</recast>一次。後續每次<recast>重施技能</recast>都會造成額外傷害。<br><br><rules>你最多可以額外<recast>重施技能</recast>兩次，每次施放都比前次增加@Calc_RecastDamageMod@傷害。<br><br><flavorText>讓他們記住你。</flavorText></rules>"
+        },
+        "zh_cn": {
+          "desc": "如果你使用【{{SpellName}}】技能击杀了一个敌方英雄，则可以<recast>再次施放</recast>一次该技能。<br>后续每次<recast>再次施放</recast><br>都会造成额外伤害。",
+          "tooltip": "如果你使用【{{SpellName}}】技能击杀了一个敌方英雄，你可以在@Calc_RecastWindow@秒内<recast>再次施放</recast>该技能一次。后续每次<recast>再次施放</recast>都会造成额外伤害。<br><br><rules>你可以<recast>再次施放</recast>至多额外两次，每次造成的额外伤害会比上一次提高@Calc_RecastDamageMod@。<br><br><flavorText>让他们记住你。</flavorText></rules>"
+        },
+        "ja": {
+          "desc": "{{SpellName}}で敵チャンピオンをキルすると、<recast>再発動</recast>できる。<br><recast>再発動</recast>するたびに追加ダメージを与える。",
+          "tooltip": "{{SpellName}}で敵チャンピオンをキルすると、@Calc_RecastWindow@秒以内に1回<recast>再発動</recast>できる。<recast>再発動</recast>するたびに追加ダメージを与える。<br><br><rules>さらに最大で2回まで<recast>再発動</recast>でき、それぞれ直近の与ダメージ量に@Calc_RecastDamageMod@を追加したダメージを与える。<br><br><flavorText>記憶に残る戦いを。</flavorText></rules>"
+        },
+        "ko": {
+          "desc": "{{SpellName}} 스킬로 적 챔피언을 처치하면 해당 스킬을 <recast>재사용</recast>할 수 있습니다.<br>이후 <recast>재사용</recast>할 때마다<br>추가 피해를 입힙니다.",
+          "tooltip": "{{SpellName}} 스킬로 적 챔피언을 처치하면 @Calc_RecastWindow@초 안에 해당 스킬을 한 번 <recast>재사용</recast>할 수 있습니다. 이후 <recast>재사용</recast>할 때마다 추가 피해를 입힙니다.<br><br><rules>최대 2회 추가로 <recast>재사용</recast>할 수 있으며, 각각 이전보다 @Calc_RecastDamageMod@ 증가한 피해를 입힙니다. <br><br><flavorText>모두가 기억하게 만드세요.</flavorText></rules>"
+        },
+        "es": {
+          "desc": "Al usar {{SpellName}} para asesinar a un campeón enemigo, se puede <recast>relanzar</recast>.<br>Cada <recast>relanzamiento</recast> posterior<br>inflige daño adicional.",
+          "tooltip": "Al usar {{SpellName}} para asesinar a un campeón enemigo, se puede <recast>relanzar</recast> una vez en los próximos @Calc_RecastWindow@ seg. Cada <recast>relanzamiento</recast> posterior inflige daño adicional.<br><br><rules>Puedes <recast>relanzar</recast> hasta dos veces más, y cada lanzamiento inflige @Calc_RecastDamageMod@ más de daño en comparación con el anterior. <br><br><flavorText>Haz que te recuerden.</flavorText></rules>"
+        },
+        "pt_br": {
+          "desc": "Se você usar {{SpellName}} para abater um Campeão inimigo, poderá <recast>Reconjurar</recast> a Habilidade.<br>Cada <recast>Reconjuração</recast> subsequente<br>causa dano adicional.",
+          "tooltip": "Se você usar {{SpellName}} para abater um Campeão inimigo, poderá <recast>Reconjurar</recast> a Habilidade uma vez dentro de @Calc_RecastWindow@s. Cada <recast>Reconjuração</recast> subsequente causa dano adicional.<br><br><rules>Você pode <recast>Reconjurar</recast> até mais duas vezes, cada uma causando @Calc_RecastDamageMod@ a mais de dano do que da última vez. <br><br><flavorText>Faça se lembrarem de você.</flavorText></rules>"
+        },
+        "de": {
+          "desc": "Wenn du einen gegnerischen Champion mit {{SpellName}} tötest, kannst du die Fähigkeit <recast>reaktivieren</recast>.<br>Jede <recast>Reaktivierung</recast><br>verursacht zusätzlichen Schaden.",
+          "tooltip": "Wenn du einen gegnerischen Champion mit {{SpellName}} tötest, kannst du die Fähigkeit innerhalb von @Calc_RecastWindow@ Sekunden einmal <recast>reaktivieren</recast>. Jede nachfolgende <recast>Reaktivierung</recast> verursacht zusätzlichen Schaden.<br><br><rules>Du kannst die Fähigkeit bis zu zwei weitere Male <recast>reaktivieren</recast>, wobei du jedes Mal @Calc_RecastDamageMod@ mehr Schaden verursachst als beim vorherigen Mal. <br><br><flavorText>Sie werden sich an dich erinnern.</flavorText></rules>"
+        },
+        "fr": {
+          "desc": "Si vous utilisez {{SpellName}} pour éliminer un champion ennemi, vous pouvez <recast>réactiver</recast> la compétence.<br>Chaque <recast>réactivation</recast><br> suivante inflige des dégâts bonus.",
+          "tooltip": "Si vous utilisez {{SpellName}} pour éliminer un champion ennemi, vous pouvez <recast>réactiver</recast> la compétence une fois dans les @Calc_RecastWindow@ sec. Chaque <recast>réactivation</recast> suivante inflige des dégâts bonus.<br><br><rules>Vous pouvez <recast>réactiver</recast> la compétence jusqu'à deux fois de plus. Chaque réactivation inflige @Calc_RecastDamageMod@ dégâts de plus que la précédente. <br><br><flavorText>Faites en sorte qu'ils ne vous oublient pas.</flavorText></rules>"
+        },
+        "ru": {
+          "desc": "Убивая враж. чемпиона с помощью умения {{SpellName}}, вы можете применить его <recast>повторно</recast>.<br>Каждое последующее <recast>повт. применение</recast><br>наносит больше урона.",
+          "tooltip": "Убивая враж. чемпиона с помощью умения {{SpellName}}, вы можете применить его <recast>повторно</recast> в пределах @Calc_RecastWindow@ сек. Каждое последующее <recast>повт. применение</recast> наносит больше урона.<br><br><rules>Вы можете применить умение <recast>повторно</recast> до 2 р., каждый раз нанося на @Calc_RecastDamageMod@ урона больше.<br><br><flavorText>Пусть вас запомнят.</flavorText></rules>"
+        },
+        "vi": {
+          "desc": "Nếu dùng {{SpellName}} để hạ gục tướng địch, bạn có thể <recast>Tái Kích Hoạt</recast> kỹ năng đó.<br>Mỗi lần <recast>Tái Kích Hoạt</recast><br>tiếp nối sẽ gây thêm sát thương.",
+          "tooltip": "Nếu dùng {{SpellName}} để hạ gục tướng địch, bạn có thể <recast>Tái Kích Hoạt</recast> kỹ năng đó một lần trong vòng @Calc_RecastWindow@ giây. Mỗi lần <recast>Tái Kích Hoạt</recast> tiếp nối sẽ gây thêm sát thương.<br><br><rules>Bạn có thể <recast>Tái Kích Hoạt</recast> thêm tối đa 2 lần, mỗi lần gây thêm @Calc_RecastDamageMod@ sát thương so với lần trước đó. <br><br><flavorText>Hãy để họ nhớ tới bạn.</flavorText></rules>"
+        },
+        "tr": {
+          "desc": "{{SpellName}} ile bir rakip şampiyonu katledersen onu <recast>yeniden kullanabilirsin</recast>.<br>Her sonraki <recast>yeniden kullanım</recast><br>fazladan hasar verir.",
+          "tooltip": "{{SpellName}} ile bir rakip şampiyonu katledersen @Calc_RecastWindow@ saniye içinde onu bir kez <recast>yeniden kullanabilirsin</recast>. Sonraki her <recast>yeniden kullanım</recast> fazladan hasar verir.<br><br><rules>En fazla iki kez daha <recast>yeniden kullanabilirsin</recast>. Her kullanım öncekinden @Calc_RecastDamageMod@ daha fazla hasar verir.<br><br><flavorText>Seni unutmasınlar.</flavorText></rules>"
+        },
+        "pl": {
+          "desc": "Jeśli użyjesz {{SpellName}}, aby zabić wrogiego bohatera, możesz <recast>użyć tej umiejętności ponownie</recast>.<br>Każde kolejne <recast>ponowne użycie</recast><br>zadaje dodatkowe obrażenia.",
+          "tooltip": "Jeśli użyjesz {{SpellName}}, aby zabić wrogiego bohatera, możesz <recast>użyć tej umiejętności ponownie</recast> w ciągu @Calc_RecastWindow@ sek. Każde kolejne <recast>ponowne użycie</recast> zadaje dodatkowe obrażenia.<br><br><rules>Możesz <recast>użyć umiejętności ponownie</recast> do dwóch razy, za każdym razem zadając o @Calc_RecastDamageMod@ pkt. więcej obrażeń niż ostatnim razem. <br><br><flavorText>Niech cię zapamiętają.</flavorText></rules>"
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "zh_cn": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "ja": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "ko": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "es": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "pt_br": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "de": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "fr": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "ru": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "vi": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "tr": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          },
+          "pl": {
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "release_manifest:augment-release-manifest.json"
       }
     },
     {

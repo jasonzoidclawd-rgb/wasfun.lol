@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 312,
+    "cdragon": 314,
     "mapped_augmentIds": 312,
     "aliases": 1,
     "source_matches": {
       "internal_augments": 312,
-      "wiki": 244,
+      "wiki": 237,
       "arammayhem_win_rate": 226
     }
   },
@@ -3366,21 +3366,11 @@
             },
             "slug": "devil-on-your-shoulder",
             "rarity": "prismatic",
-            "lifecycle": "removed",
-            "hasWikiDescription": true
+            "lifecycle": "active",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Devil on Your Shoulder",
-            "name": "Devil on Your Shoulder",
-            "match": {
-              "method": "normalized",
-              "token": "devilonyourshoulder"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -4177,21 +4167,11 @@
             },
             "slug": "perseverance",
             "rarity": "gold",
-            "lifecycle": "removed",
-            "hasWikiDescription": true
+            "lifecycle": "active",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Perseverance",
-            "name": "Perseverance",
-            "match": {
-              "method": "normalized",
-              "token": "perseverance"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -4412,21 +4392,11 @@
             },
             "slug": "quantum-computing",
             "rarity": "prismatic",
-            "lifecycle": "removed",
-            "hasWikiDescription": true
+            "lifecycle": "active",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Quantum Computing",
-            "name": "Quantum Computing",
-            "match": {
-              "method": "normalized",
-              "token": "quantumcomputing"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -7431,20 +7401,10 @@
             "slug": "adamant",
             "rarity": "silver",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Adamant",
-            "name": "Adamant",
-            "match": {
-              "method": "normalized",
-              "token": "adamant"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -11570,20 +11530,10 @@
             "slug": "snowball-upgrade",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Snowball Upgrade",
-            "name": "Snowball Upgrade",
-            "match": {
-              "method": "normalized",
-              "token": "snowballupgrade"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -13033,20 +12983,10 @@
             "slug": "vampirism",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Vampirism",
-            "name": "Vampirism",
-            "match": {
-              "method": "normalized",
-              "token": "vampirism"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -13145,20 +13085,10 @@
             "slug": "void-dash",
             "rarity": "gold",
             "lifecycle": "removed",
-            "hasWikiDescription": true
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Void Dash",
-            "name": "Void Dash",
-            "match": {
-              "method": "normalized",
-              "token": "voiddash"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },

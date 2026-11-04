@@ -1,13 +1,26 @@
 {
   "identity_key": "CDragon augmentNameId",
   "counts": {
-    "cdragon": 0,
+    "cdragon": 2,
     "internal_augments": 6,
     "wiki": 5,
     "arammayhem_win_rate": 0
   },
   "sources": {
-    "cdragon": [],
+    "cdragon": [
+      {
+        "augmentNameId": "OneHitWonder",
+        "name": "One Hit Wonder",
+        "slug": "one-hit-wonder",
+        "rarity": "gold"
+      },
+      {
+        "augmentNameId": "RISE",
+        "name": "RISE",
+        "slug": "r-i-s-e",
+        "rarity": "prismatic"
+      }
+    ],
     "internal_augments": [
       {
         "sourceKey": "high-roller",
@@ -102,7 +115,7 @@
         ],
         "slug": "double-strike",
         "rarity": "silver",
-        "lifecycle": "active",
+        "lifecycle": "removed",
         "hasWikiDescription": true
       }
     ],

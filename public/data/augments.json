@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-04T15:31:17.506950+00:00",
+  "scraped_at": "2026-11-04T17:40:36.718260+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -8,9 +8,9 @@
     "preserved": "data/internal/augments.json@pre-step5"
   },
   "counts": {
-    "augments": 316,
+    "augments": 318,
     "availability": {
-      "confirmed_live": 256,
+      "confirmed_live": 258,
       "candidate_registry_present": 0,
       "disabled": 1,
       "removed": 57,
@@ -16616,7 +16616,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.18",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -18943,7 +18946,7 @@
       "name_vi": "Vũ Khí Định Mệnh",
       "name_tr": "Kaderin Silahı",
       "name_pl": "Broń Przeznaczenia",
-      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 50 per 1 point of ability haste. 20 per 1 point of ability power. 33.3 per 1 point of attack damage. 25 per 1% of attack speed. 20 per 1 point of armor. 20 per 1 point of magic resistance. 40 per 1% of critical strike chance. 166.6 per 1% of critical strike damage. 50 per 1 point of lethality. 66.6 per 1 point of flat magic penetration. 66.6 per 1% of percentage armor penetration. 111.1 per 1% of percentage magic penetration. 40 per 1% of life steal. 40 per 1% of omnivamp. 66.6 per 1% of percentage movement speed. 50 per 1% of heal and shield power. 2.6 per 1 point of health. 1 per 1 point of mana.",
+      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 50 per 1 point of ability haste. 20 per 1 point of ability power. 33.3 per 1 point of attack damage. 25 per 1% of attack speed. 20 per 1 point of armor. 20 per 1 point of magic resistance. 40 per 1% of critical strike chance. 166.6 per 1% of critical strike damage. 50 per 1 point of lethality. 66.6 per 1 point of flat magic penetration. 66.6 per 1% of percentage armor penetration. 111.1 per 1% of percentage magic penetration. 40 per 1% of life steal. 40 per 1% of omnivamp. 66.6 per 1% of percentage movement speed. 50 per 1% of heal and shield power. 2.6 per 1 point of health. 1 per 1 point of mana. Wooglet's Witchcap is not recognized as a Legendary item. Instead, once completed, the upgrades get stored and immediately applied to the next eligible item you purchase",
       "wikiRarity": "gold",
       "description_zh_TW": "你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。",
       "description_zh_CN": "你的第一件传说级装备成为命运之武器，属性基于参与击杀英雄数提升。",
@@ -18957,6 +18960,124 @@
       "description_vi": "Trang Bị Huyền Thoại đầu tiên của bạn trở thành Vũ Khí Định Mệnh, nhận thêm chỉ số với mỗi lần tham gia hạ gục tướng.",
       "description_tr": "İlk efsanevi eşyan Kaderin Silahı olur ve alt ettiğin her şampiyon başına fazladan nitelikler kazanır.",
       "description_pl": "Twój pierwszy legendarny przedmiot staje się Bronią Przeznaczenia, zyskując zwiększone statystyki za każdy zdobyty udział w zabójstwie bohatera."
+    },
+    {
+      "augmentId": "OneHitWonder",
+      "slug": "one-hit-wonder",
+      "name": "One Hit Wonder",
+      "displayName": "One Hit Wonder",
+      "rarity": "gold",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+      "names": {
+        "en": "One Hit Wonder",
+        "zh_tw": "一片歌手",
+        "zh_cn": "单曲红人",
+        "ja": "一発屋",
+        "ko": "원 히트 원더",
+        "es": "Artista de un solo éxito",
+        "pt_br": "Estrela de Um Sucesso Só",
+        "de": "One-Hit-Wonder",
+        "fr": "Tube unique",
+        "ru": "Группа одного хита",
+        "vi": "Một Bài Nổi Luôn",
+        "tr": "Tek Kişilik Dev Kadro",
+        "pl": "Artysta Jednego Hitu"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active",
+        "lifecycle_patch": "26.22",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_TW": "一片歌手",
+      "name_zh_CN": "单曲红人",
+      "name_ja": "一発屋",
+      "name_ko": "원 히트 원더",
+      "name_es": "Artista de un solo éxito",
+      "name_pt_BR": "Estrela de Um Sucesso Só",
+      "name_de": "One-Hit-Wonder",
+      "name_fr": "Tube unique",
+      "name_ru": "Группа одного хита",
+      "name_vi": "Một Bài Nổi Luôn",
+      "name_tr": "Tek Kişilik Dev Kadro",
+      "name_pl": "Artysta Jednego Hitu",
+      "description_zh_TW": "每有 @AHMultiplier@技能加速，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於技能加速。",
+      "description_zh_CN": "每拥有@AHMultiplier@技能急速，【{{SpellName}}】技能的伤害就会提升@Calc_AbilityDamagetoAH@%，但它不再受益于技能急速。",
+      "description_ja": "{{SpellName}}のダメージが @AHMultiplier@スキルヘイストごとに@Calc_AbilityDamagetoAH@%増加するが、 スキルヘイストの効果は受けない。",
+      "description_ko": "{{SpellName}} 피해량이 스킬 가속 @AHMultiplier@당 @Calc_AbilityDamagetoAH@% 증가하지만, 더 이상 스킬 가속 효과를 받지 않습니다.",
+      "description_es": "El daño de {{SpellName}} aumenta un @Calc_AbilityDamagetoAH@% por cada @AHMultiplier@ de Aceleración de Habilidad, pero ya no se beneficia de la Aceleración de Habilidad.",
+      "description_pt_BR": "O dano de {{SpellName}} aumenta em @Calc_AbilityDamagetoAH@% a cada @AHMultiplier@ de Aceleração de Habilidade, mas não se beneficia mais de de Aceleração de Habilidade.",
+      "description_de": "Der Schaden von {{SpellName}} wird pro @AHMultiplier@ Fähigkeitstempo um @Calc_AbilityDamagetoAH@ % erhöht, profitiert aber nicht länger von Fähigkeitstempo.",
+      "description_fr": "{{SpellName}} inflige @Calc_AbilityDamagetoAH@% de dégâts supplémentaires par @AHMultiplier@ accélération de compétence, mais ne bénéficie plus de l'accélération de compétence.",
+      "description_ru": "Урон от умения {{SpellName}} растет на @Calc_AbilityDamagetoAH@% за каждые @AHMultiplier@ ускорения умений, но ускорение умений больше не влияет на его перезарядку.",
+      "description_vi": "Sát thương của {{SpellName}} được tăng thêm @Calc_AbilityDamagetoAH@% với mỗi @AHMultiplier@ Điểm Hồi Kỹ Năng, nhưng không còn được hưởng lợi từ Điểm Hồi Kỹ Năng.",
+      "description_tr": "{{SpellName}} yeteneğinin hasarı her @AHMultiplier@ Yetenek Hızı başına %@Calc_AbilityDamagetoAH@ artar ama artık yetenek hızından faydalanmaz.",
+      "description_pl": "Obrażenia {{SpellName}} są zwiększone o @Calc_AbilityDamagetoAH@% za każde @AHMultiplier@ przyspieszenia umiejętności, ale nie czerpie już korzyści z przyspieszenia umiejętności."
+    },
+    {
+      "augmentId": "RISE",
+      "slug": "rise",
+      "name": "RISE",
+      "displayName": "RISE",
+      "rarity": "prismatic",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/zerohour_large.png",
+      "names": {
+        "en": "RISE",
+        "zh_tw": "崛起",
+        "zh_cn": "登峰造极境",
+        "ja": "昇れ",
+        "ko": "RISE",
+        "es": "ASCIENDE",
+        "pt_br": "ASCENDA",
+        "de": "RISE",
+        "fr": "ASCENSION",
+        "ru": "ВОСХОЖДЕНИЕ",
+        "vi": "RISE",
+        "tr": "YÜKSEL",
+        "pl": "POWSTAŃ"
+      },
+      "kit_tags": [],
+      "flags": {
+        "system_breaker": false,
+        "lifecycle": "active",
+        "lifecycle_patch": "26.22",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "riot_patch_notes"
+      },
+      "type": "standalone",
+      "availability": {
+        "status": "confirmed_live"
+      },
+      "name_zh_TW": "崛起",
+      "name_zh_CN": "登峰造极境",
+      "name_ja": "昇れ",
+      "name_ko": "RISE",
+      "name_es": "ASCIENDE",
+      "name_pt_BR": "ASCENDA",
+      "name_de": "RISE",
+      "name_fr": "ASCENSION",
+      "name_ru": "ВОСХОЖДЕНИЕ",
+      "name_vi": "RISE",
+      "name_tr": "YÜKSEL",
+      "name_pl": "POWSTAŃ",
+      "description_zh_TW": "施放「{{SpellName}}」擊殺敵方英雄時，可以重施技能。 後續每次重施技能 都會造成額外傷害。",
+      "description_zh_CN": "如果你使用【{{SpellName}}】技能击杀了一个敌方英雄，则可以再次施放一次该技能。 后续每次再次施放 都会造成额外伤害。",
+      "description_ja": "{{SpellName}}で敵チャンピオンをキルすると、再発動できる。 再発動するたびに追加ダメージを与える。",
+      "description_ko": "{{SpellName}} 스킬로 적 챔피언을 처치하면 해당 스킬을 재사용할 수 있습니다. 이후 재사용할 때마다 추가 피해를 입힙니다.",
+      "description_es": "Al usar {{SpellName}} para asesinar a un campeón enemigo, se puede relanzar. Cada relanzamiento posterior inflige daño adicional.",
+      "description_pt_BR": "Se você usar {{SpellName}} para abater um Campeão inimigo, poderá Reconjurar a Habilidade. Cada Reconjuração subsequente causa dano adicional.",
+      "description_de": "Wenn du einen gegnerischen Champion mit {{SpellName}} tötest, kannst du die Fähigkeit reaktivieren. Jede Reaktivierung verursacht zusätzlichen Schaden.",
+      "description_fr": "Si vous utilisez {{SpellName}} pour éliminer un champion ennemi, vous pouvez réactiver la compétence. Chaque réactivation suivante inflige des dégâts bonus.",
+      "description_ru": "Убивая враж. чемпиона с помощью умения {{SpellName}}, вы можете применить его повторно. Каждое последующее повт. применение наносит больше урона.",
+      "description_vi": "Nếu dùng {{SpellName}} để hạ gục tướng địch, bạn có thể Tái Kích Hoạt kỹ năng đó. Mỗi lần Tái Kích Hoạt tiếp nối sẽ gây thêm sát thương.",
+      "description_tr": "{{SpellName}} ile bir rakip şampiyonu katledersen onu yeniden kullanabilirsin. Her sonraki yeniden kullanım fazladan hasar verir.",
+      "description_pl": "Jeśli użyjesz {{SpellName}}, aby zabić wrogiego bohatera, możesz użyć tej umiejętności ponownie. Każde kolejne ponowne użycie zadaje dodatkowe obrażenia."
     }
   ]
 }

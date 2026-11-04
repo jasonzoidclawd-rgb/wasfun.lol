@@ -213,7 +213,7 @@
   },
   "26.22": {
    "patch": "26.22",
-   "parsedAt": "2026-11-04T15:46:33.171714+00:00",
+   "parsedAt": "2026-11-04T17:55:53.602772+00:00",
    "status": "provisional",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
@@ -273,6 +273,12 @@
      ]
     },
     {
+     "augmentId": "OneHitWonder",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
      "augmentId": "SoulEater",
      "evidence": [
       "patch-notes:balance"
@@ -308,11 +314,6 @@
     {
      "augmentId": null,
      "name": "BEES!!!",
-     "evidence": "patch-notes:balance"
-    },
-    {
-     "augmentId": null,
-     "name": "One Hit Wonder",
      "evidence": "patch-notes:balance"
     },
     {
