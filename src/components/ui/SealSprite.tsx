@@ -1,43 +1,47 @@
 /**
- * The Donate mascot: a pixel harp seal pup, lying on its belly with its tail
- * flippers up, hugging a heart-shaped coffee mug.
+ * The Donate mascot: a round, fat pixel harp seal pup (big black eyes,
+ * whisker dots, a two-lobed tail fan) hugging a heart-shaped coffee mug.
  * Plain SVG rects (crisp edges), animated by CSS in globals.css (`.seal-*`):
  * a two-step bob, a blink every few seconds and rising steam. Motion stops
  * under prefers-reduced-motion. No image request, no script.
  */
 
-// 24 x 17 grid. One character per pixel; "." is empty.
+// 30 x 20 grid. One character per pixel; "." is empty.
 const BODY = [
-  "........................",
-  "........................",
-  "......OOOOO.............",
-  ".....OWWWWWO............",
-  "....OWWWWWWWO...........",
-  "...OWWWWWWWWWOOOO....OO.",
-  "...OWWWWWWWWWWWWWO..OSO.",
-  "...OWWWWWWWWWWWWWWOOSO..",
-  "...OPWWNNWWPWWWWWWWSSO..",
-  "...OWWSWWSWWWWWWWWWSO...",
-  ".OOOOOWWWWWWWWWWWWSO....",
-  "OWCOCCOOWWWWWWWWWSSO....",
-  "ORRRRRSSOWWWWWSSSO......",
-  "ORRRRRSSOSSSSSOOO.......",
-  ".ORRROOOOOOOOO..........",
-  "..ORO...................",
-  "...O....................",
+  "..............................",
+  "..............................",
+  "..........OOOOOOOOOO..........",
+  "........OOWWWWWWWWWWOO........",
+  ".......OWWWWWWWWWWWWWWO.......",
+  "......OWWWWWWWWWWWWWWWWO..OOO.",
+  ".....OWWWWWWWWWWWWWWWWWWO.OSO.",
+  "....OWWWWWWWWWWWWWWWWWWWWOSO..",
+  "....OWWWWWWWWWWWWWWWWWWWWSO...",
+  "....OWWWWWWWWWWWWWWWWWWWWO....",
+  "....OWWWWWWWWWWWWWWWWWWWWO....",
+  "....OWWPWWWWNNWWWWWPWWWWWO....",
+  "..OOOOOWWSWWWWWWSWWWWWWWWOOO..",
+  ".OCCOCCOOWSWWWWSWWWWWWWWO.OSO.",
+  ".ORRRRRSSOWWWWWWWWWWWWWWO.OOO.",
+  ".ORWRRRSOSSSSSSSSSSSSSOO......",
+  "..ORRROOOSSSSSSSSSSSSO........",
+  "...ORO...OOOOSSSSOOOO.........",
+  "....O........OOOO.............",
+  "..............................",
 ];
 
 // Open eyes (drawn over BODY) and the one-row closed eyes shown mid-blink.
 const EYES_OPEN = [
-  [5, 6, "H"], [6, 6, "K"], [9, 6, "H"], [10, 6, "K"],
-  [5, 7, "K"], [6, 7, "K"], [9, 7, "K"], [10, 7, "K"],
+  [9, 8, "H"], [10, 8, "K"], [15, 8, "H"], [16, 8, "K"],
+  [9, 9, "K"], [10, 9, "K"], [15, 9, "K"], [16, 9, "K"],
+  [9, 10, "K"], [10, 10, "K"], [15, 10, "K"], [16, 10, "K"],
 ] as const;
 const EYES_SHUT = [
-  [5, 7, "K"], [6, 7, "K"], [9, 7, "K"], [10, 7, "K"],
+  [9, 10, "K"], [10, 10, "K"], [15, 10, "K"], [16, 10, "K"],
 ] as const;
 // Steam curling up from the mug: two frames that take turns.
-const STEAM_A = [[1, 9], [2, 7], [1, 5]] as const;
-const STEAM_B = [[2, 8], [1, 6], [2, 4]] as const;
+const STEAM_A = [[2, 11], [3, 9], [2, 7]] as const;
+const STEAM_B = [[3, 10], [2, 8], [3, 6]] as const;
 
 const PALETTE: Record<string, string> = {
   O: "#2b3040", // outline
@@ -72,11 +76,11 @@ function runs(rows: readonly string[]): Run[] {
 const BODY_RUNS = runs(BODY);
 
 export function SealSprite({ width = 30 }: { width?: number }) {
-  const height = (width * 17) / 24;
+  const height = (width * 20) / 30;
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 24 17"
+      viewBox="0 0 30 20"
       width={width}
       height={height}
       shapeRendering="crispEdges"
