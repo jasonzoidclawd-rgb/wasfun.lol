@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { loadOverlayData, type OverlayData } from "./data";
+import { loadOverlayData, refreshOverlayData, type OverlayData } from "./data";
+import type { LoadedOverlayData } from "./dataSource";
 import type { Viewport } from "./placement";
 
 /** Latest payload of a Tauri event, seeded once from `seedCommand` if given. */
@@ -138,32 +139,62 @@ export function useCommandOnce<T>(command: string): T | null {
   return value;
 }
 
-export function useOverlayData(): { data: OverlayData | null; error: string | null } {
-  const [state, setState] = useState<{ data: OverlayData | null; error: string | null }>({
-    data: null,
+/** How often the app asks wasfun.lol for newer data, besides once at start. */
+export const DATA_REFRESH_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * The overlay's data: the cached or installed copy at once, then wasfun.lol's
+ * latest at start and every 6 hours, switched to only when newer. `loaded`
+ * says which copy is in use (its patch and day, and where it came from).
+ */
+export function useOverlayData(): {
+  data: OverlayData | null;
+  loaded: LoadedOverlayData | null;
+  error: string | null;
+} {
+  const [state, setState] = useState<{ loaded: LoadedOverlayData | null; error: string | null }>({
+    loaded: null,
     error: null,
   });
 
   useEffect(() => {
     let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let current: LoadedOverlayData | null = null;
+
+    const refresh = async () => {
+      if (!current) return;
+      const next = await refreshOverlayData(current);
+      if (cancelled) return;
+      if (next) {
+        current = next;
+        setState({ loaded: next, error: null });
+      }
+      timer = setTimeout(() => void refresh(), DATA_REFRESH_MS);
+    };
+
     loadOverlayData()
-      .then((data) => {
-        if (!cancelled) setState({ data, error: null });
+      .then((loaded) => {
+        if (cancelled) return;
+        current = loaded;
+        setState({ loaded, error: null });
+        void refresh();
       })
       .catch((error: unknown) => {
         if (!cancelled) {
           setState({
-            data: null,
+            loaded: null,
             error: error instanceof Error ? error.message : "Failed to load overlay data",
           });
         }
       });
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
   }, []);
 
-  return state;
+  return { data: state.loaded?.data ?? null, loaded: state.loaded, error: state.error };
 }
 
 function readViewport(): Viewport {

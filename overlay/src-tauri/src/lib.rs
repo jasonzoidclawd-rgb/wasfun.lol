@@ -19,6 +19,7 @@ mod lcu;
 pub mod live_player;
 pub mod member;
 pub mod ocr;
+mod overlay_data;
 mod read_cache;
 mod sanitize;
 mod screen_recording;
@@ -516,6 +517,18 @@ async fn get_overlay_json(
     query: &[(&str, &str)],
     what: &str,
 ) -> Result<serde_json::Value, String> {
+    get_overlay_json_limited(path, query, what, std::time::Duration::from_secs(8), usize::MAX).await
+}
+
+/// `get_overlay_json` with its own timeout and a cap on the body: a larger
+/// answer (by its declared length, or as it arrives) is an error, unread.
+pub(crate) async fn get_overlay_json_limited(
+    path: &str,
+    query: &[(&str, &str)],
+    what: &str,
+    timeout: std::time::Duration,
+    max_bytes: usize,
+) -> Result<serde_json::Value, String> {
     let base = member::resolve_api_base(std::env::var("MAYHEM_API_BASE").ok().as_deref())?;
     let mut url = base
         .join(path)
@@ -525,7 +538,7 @@ async fn get_overlay_json(
     }
     let response = reqwest::Client::builder()
         .user_agent(USER_AGENT)
-        .timeout(std::time::Duration::from_secs(8))
+        .timeout(timeout)
         .build()
         .map_err(|e| format!("HTTP client failed: {}", e))?
         .get(url)
@@ -536,10 +549,28 @@ async fn get_overlay_json(
     if !status.is_success() {
         return Err(format!("{} request failed: HTTP {}", what, status.as_u16()));
     }
-    response
-        .json()
+    if max_bytes == usize::MAX {
+        return response
+            .json()
+            .await
+            .map_err(|e| format!("{} response unreadable: {}", what, e));
+    }
+    if response.content_length().is_some_and(|len| len > max_bytes as u64) {
+        return Err(format!("{} response too large", what));
+    }
+    let mut body: Vec<u8> = Vec::new();
+    let mut response = response;
+    while let Some(chunk) = response
+        .chunk()
         .await
-        .map_err(|e| format!("{} response unreadable: {}", what, e))
+        .map_err(|e| format!("{} response unreadable: {}", what, e))?
+    {
+        if body.len() + chunk.len() > max_bytes {
+            return Err(format!("{} response too large", what));
+        }
+        body.extend_from_slice(&chunk);
+    }
+    serde_json::from_slice(&body).map_err(|e| format!("{} response unreadable: {}", what, e))
 }
 
 /// The champion's augment win and pick rates from wasfun.lol, fetched once a
@@ -701,6 +732,9 @@ pub fn run() {
             set_ocr_words,
             fetch_champion_rates,
             fetch_champion_strength,
+            overlay_data::fetch_overlay_data,
+            overlay_data::read_overlay_data_cache,
+            overlay_data::write_overlay_data_cache,
             item_sets_lcu::get_champ_select_view,
             champ_select_window::get_champ_select_panel_state,
             champion_icons::get_champion_icon,
