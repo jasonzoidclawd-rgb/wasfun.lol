@@ -402,16 +402,18 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .syn-sheen::after { animation: none; display: none; } }
 
 /* Donate mascot (src/components/ui/SealSprite.tsx): pixel-step motion only. */
-.seal-bob { animation: seal-bob 1.2s steps(1, end) infinite; }
+.seal-breathe { animation: seal-breathe 1.8s steps(1, end) infinite; }
 .seal-eyes-shut { opacity: 0; animation: seal-blink 4.2s steps(1, end) infinite; }
 .seal-eyes-open { animation: seal-blink-open 4.2s steps(1, end) infinite; }
 .seal-steam-a { animation: seal-steam 0.9s steps(1, end) infinite; }
 .seal-steam-b { animation: seal-steam 0.9s steps(1, end) infinite reverse; }
-@keyframes seal-bob { 0% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes seal-breathe { 0% { transform: translateY(0); } 55% { transform: translateY(1px); } }
 @keyframes seal-blink { 0%, 93% { opacity: 0; } 94%, 97% { opacity: 1; } 98% { opacity: 0; } }
 @keyframes seal-blink-open { 0%, 93% { opacity: 1; } 94%, 97% { opacity: 0; } 98% { opacity: 1; } }
+.seal-heart { opacity: 0; animation: seal-heart 3.6s steps(1, end) infinite; }
+@keyframes seal-heart { 0%, 59% { opacity: 0; transform: translateY(0); } 60% { opacity: 1; transform: translateY(0); } 75% { opacity: 1; transform: translateY(-2px); } 90% { opacity: 1; transform: translateY(-4px); } 100% { opacity: 0; } }
 @keyframes seal-steam { 0% { opacity: 1; } 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .seal-bob, .seal-eyes-open, .seal-steam-a, .seal-steam-b { animation: none; }
-  .seal-eyes-shut { animation: none; opacity: 0; }
+  .seal-breathe, .seal-eyes-open, .seal-steam-a, .seal-steam-b { animation: none; }
+  .seal-eyes-shut, .seal-heart { animation: none; opacity: 0; }
 }
