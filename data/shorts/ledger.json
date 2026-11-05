@@ -110,5 +110,21 @@
     "source_ref": "https://www.youtube.com/watch?v=NkduIZSyy38 (防御塔质检员, 2026-11-02); repo evidence: data/internal/augment-playable-patch.json source and src/content/guides/patch-26-22-new-augments.ts opening. This is the documented creator attribution, not a new viewing.",
     "checked_at": "2026-11-05",
     "patch": "26.22"
+  },
+  {
+    "id": "rise-ult-reset",
+    "text": "崛起：用大招擊殺英雄，大招冷卻重置，官方寫最多三次。",
+    "source_kind": "riot_notes",
+    "source_ref": "src/content/guides/patch-26-22-new-augments.ts, zh-TW section 崛起（RISE!）: Riot English 26.22 patch notes plus card text. Repo-backed; no live availability observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
+  },
+  {
+    "id": "one-hit-wonder-haste",
+    "text": "一片歌手：卡面指定一個技能，技能加速越多那一招傷害越高，但不再吃技能加速的冷卻縮減。",
+    "source_kind": "riot_notes",
+    "source_ref": "src/content/guides/patch-26-22-new-augments.ts, zh-TW section 一片歌手（One Hit Wonder）: Riot English 26.22 patch notes plus card text. Repo-backed; no live availability observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
   }
 ]
