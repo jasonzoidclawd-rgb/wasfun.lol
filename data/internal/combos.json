@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-04T17:40:44.986956+00:00",
+  "scraped_at": "2026-11-05T01:55:53.373549+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -838,6 +838,13 @@
     },
     {
       "champion": "ahri",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "ahri",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -3561,6 +3568,13 @@
     },
     {
       "champion": "amumu",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
       "augment": "Pinball",
       "augmentSlug": "pinball",
       "tier": "S",
@@ -4111,6 +4125,13 @@
       "augmentSlug": "mercys-strike",
       "tier": "S",
       "ref": "ability-fit:E"
+    },
+    {
+      "champion": "annie",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "annie",
@@ -11436,6 +11457,13 @@
     },
     {
       "champion": "chogath",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "chogath",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "A",
@@ -15139,6 +15167,13 @@
     },
     {
       "champion": "elise",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "elise",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "A",
@@ -15841,6 +15876,13 @@
       "champion": "evelynn",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "evelynn",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -20165,6 +20207,13 @@
     },
     {
       "champion": "gragas",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "gragas",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "A",
@@ -22146,6 +22195,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "A",
@@ -26567,6 +26623,13 @@
       "augmentSlug": "multishot",
       "tier": "S",
       "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "jhin",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "jhin",
@@ -31374,6 +31437,13 @@
       "champion": "kennen",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "kennen",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -39296,6 +39366,13 @@
     },
     {
       "champion": "malphite",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "malphite",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "A",
@@ -39942,6 +40019,13 @@
       "champion": "malzahar",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -50244,6 +50328,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "orianna",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "A",
@@ -55676,6 +55767,13 @@
     },
     {
       "champion": "reksai",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "reksai",
       "augment": "Pinball",
       "augmentSlug": "pinball",
       "tier": "S",
@@ -58539,6 +58637,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "rumble",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "A",
@@ -59089,6 +59194,13 @@
       "augmentSlug": "multishot",
       "tier": "S",
       "ref": "ability-fit:Q"
+    },
+    {
+      "champion": "ryze",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "ryze",
@@ -60459,6 +60571,13 @@
       "champion": "sejuani",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "sejuani",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -73148,6 +73267,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Pinball",
       "augmentSlug": "pinball",
       "tier": "S",
@@ -77145,6 +77271,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -78405,6 +78538,13 @@
     },
     {
       "champion": "vi",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "vi",
       "augment": "Pinball",
       "augmentSlug": "pinball",
       "tier": "S",
@@ -79214,6 +79354,13 @@
       "augmentSlug": "mystic-punch",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "viego",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "viego",
@@ -82787,6 +82934,13 @@
     },
     {
       "champion": "xinzhao",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "xinzhao",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "A",
@@ -85076,6 +85230,13 @@
     },
     {
       "champion": "yunara",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "yunara",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -85479,6 +85640,13 @@
       "augmentSlug": "multishot",
       "tier": "S",
       "ref": "ability-fit:Q"
+    },
+    {
+      "champion": "yuumi",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "yuumi",
@@ -89894,6 +90062,13 @@
       "champion": "zyra",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "zyra",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },

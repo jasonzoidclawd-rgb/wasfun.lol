@@ -4,14 +4,26 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-  "observed_at": "2026-11-04T23:04:06.199737Z",
+  "observed_at": "2026-11-05T02:10:53.492107Z",
   "events": [
     {
       "entity_type": "augment",
       "canonical_id": "Fortified",
       "slug": "fortified",
       "names": {
-        "en": "Fortified"
+        "en": "Fortified",
+        "zh-TW": "Fortified_Name",
+        "zh-CN": "Fortified_Name",
+        "ja": "要塞化",
+        "ko": "요새화",
+        "es": "Fortified_Name",
+        "pt-BR": "Fortified_Name",
+        "de": "Fortified_Name",
+        "fr": "Fortified_Name",
+        "ru": "Fortified_Name",
+        "vi": "Fortified_Name",
+        "tr": "Fortified_Name",
+        "pl": "Fortified_Name"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -23,7 +35,7 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "detected_at": "2026-11-05T02:10:53.492107Z",
       "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -34,7 +46,19 @@
       "canonical_id": "MysticGuard",
       "slug": "mystic-guard",
       "names": {
-        "en": "Mystic Guard"
+        "en": "Mystic Guard",
+        "zh-TW": "MysticGuard_Name",
+        "zh-CN": "MysticGuard_Name",
+        "ja": "ミスティックガード",
+        "ko": "신비한 방호",
+        "es": "MysticGuard_Name",
+        "pt-BR": "MysticGuard_Name",
+        "de": "MysticGuard_Name",
+        "fr": "MysticGuard_Name",
+        "ru": "MysticGuard_Name",
+        "vi": "MysticGuard_Name",
+        "tr": "MysticGuard_Name",
+        "pl": "MysticGuard_Name"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -46,7 +70,7 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "detected_at": "2026-11-05T02:10:53.492107Z",
       "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -57,7 +81,19 @@
       "canonical_id": "SteadfastPresence",
       "slug": "steadfast-presence",
       "names": {
-        "en": "Steadfast Presence"
+        "en": "Steadfast Presence",
+        "zh-TW": "SteadfastPresence_Name",
+        "zh-CN": "SteadfastPresence_Name",
+        "ja": "ステッドファスト",
+        "ko": "굳건한 태세",
+        "es": "SteadfastPresence_Name",
+        "pt-BR": "SteadfastPresence_Name",
+        "de": "SteadfastPresence_Name",
+        "fr": "SteadfastPresence_Name",
+        "ru": "SteadfastPresence_Name",
+        "vi": "SteadfastPresence_Name",
+        "tr": "SteadfastPresence_Name",
+        "pl": "SteadfastPresence_Name"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -69,7 +105,7 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-11-04T23:04:06.199737Z",
+      "detected_at": "2026-11-05T02:10:53.492107Z",
       "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

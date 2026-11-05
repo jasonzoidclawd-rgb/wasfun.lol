@@ -3,10 +3,10 @@
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
     "cdragon": 314,
-    "mapped_augmentIds": 312,
+    "mapped_augmentIds": 314,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 312,
+      "internal_augments": 314,
       "wiki": 237,
       "arammayhem_win_rate": 226
     }
@@ -10604,6 +10604,33 @@
       }
     },
     {
+      "augmentId": "OneHitWonder",
+      "cdragon": {
+        "augmentNameId": "OneHitWonder",
+        "name": "One Hit Wonder",
+        "slug": "one-hit-wonder",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "one-hit-wonder",
+            "name": "One Hit Wonder",
+            "match": {
+              "method": "normalized",
+              "token": "onehitwonder"
+            },
+            "slug": "one-hit-wonder",
+            "rarity": "gold",
+            "lifecycle": "active",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "Overextender",
       "cdragon": {
         "augmentNameId": "Overextender",
@@ -11134,6 +11161,33 @@
             "win_rate": 52.95
           }
         ]
+      }
+    },
+    {
+      "augmentId": "RISE",
+      "cdragon": {
+        "augmentNameId": "RISE",
+        "name": "RISE",
+        "slug": "r-i-s-e",
+        "rarity": "prismatic"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "rise",
+            "name": "RISE",
+            "match": {
+              "method": "normalized",
+              "token": "rise"
+            },
+            "slug": "rise",
+            "rarity": "prismatic",
+            "lifecycle": "active",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
       }
     },
     {

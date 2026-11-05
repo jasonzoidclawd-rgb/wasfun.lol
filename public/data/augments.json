@@ -1,6 +1,6 @@
 {
   "patch": "26.21",
-  "scraped_at": "2026-11-04T17:40:36.718260+00:00",
+  "scraped_at": "2026-11-05T01:55:43.743936+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -19007,6 +19007,8 @@
       "name_vi": "Một Bài Nổi Luôn",
       "name_tr": "Tek Kişilik Dev Kadro",
       "name_pl": "Artysta Jednego Hitu",
+      "wikiDescription": "Modifies one of your champion's abilities to have its cooldown no longer be affected by ability haste. In return, the ability now deals 7.5% increased damage per 10 ability haste you have.",
+      "wikiRarity": "gold",
       "description_zh_TW": "每有 @AHMultiplier@技能加速，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於技能加速。",
       "description_zh_CN": "每拥有@AHMultiplier@技能急速，【{{SpellName}}】技能的伤害就会提升@Calc_AbilityDamagetoAH@%，但它不再受益于技能急速。",
       "description_ja": "{{SpellName}}のダメージが @AHMultiplier@スキルヘイストごとに@Calc_AbilityDamagetoAH@%増加するが、 スキルヘイストの効果は受けない。",
@@ -19066,6 +19068,8 @@
       "name_vi": "RISE",
       "name_tr": "YÜKSEL",
       "name_pl": "POWSTAŃ",
+      "wikiDescription": "Your ultimate ability now gains a recast for 5 seconds if it scores the killing blow on an enemy champion. This may occur up to 2 times from the ultimate's initial cast, for a total of two recasts. The recast mimics the active effects of the ultimate ability as it was initially cast, but causes it to also deal 25% more damage than the previous cast.",
+      "wikiRarity": "prismatic",
       "description_zh_TW": "施放「{{SpellName}}」擊殺敵方英雄時，可以重施技能。 後續每次重施技能 都會造成額外傷害。",
       "description_zh_CN": "如果你使用【{{SpellName}}】技能击杀了一个敌方英雄，则可以再次施放一次该技能。 后续每次再次施放 都会造成额外伤害。",
       "description_ja": "{{SpellName}}で敵チャンピオンをキルすると、再発動できる。 再発動するたびに追加ダメージを与える。",

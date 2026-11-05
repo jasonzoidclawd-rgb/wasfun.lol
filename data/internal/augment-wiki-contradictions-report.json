@@ -4,7 +4,7 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 79,
+    "existence": 77,
     "rarity": 3,
     "availability": 6
   },
@@ -436,22 +436,8 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
-      "augmentId": "OneHitWonder",
-      "name": "One Hit Wonder",
-      "rarity": "gold"
-    },
-    {
-      "kind": "cdragon_only",
-      "source": "cdragon",
       "augmentId": "PoroCharge_Active",
       "name": "Poro Stampede",
-      "rarity": "prismatic"
-    },
-    {
-      "kind": "cdragon_only",
-      "source": "cdragon",
-      "augmentId": "RISE",
-      "name": "RISE",
       "rarity": "prismatic"
     },
     {

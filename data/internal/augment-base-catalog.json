@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-11-04T17:40:36.718260+00:00",
+  "generated_at": "2026-11-05T01:55:43.743936+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -80,8 +80,8 @@
     "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 22,
-    "manifestListedRows": 2
+    "wikiCorroboratedRows": 24,
+    "manifestListedRows": 0
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1432,6 +1432,11 @@
           "wikiName": "It's Go Time"
         },
         {
+          "augmentNameId": "OneHitWonder",
+          "rosterId": 3060,
+          "wikiName": "One Hit Wonder"
+        },
+        {
           "augmentNameId": "PatOnTheBack",
           "rosterId": 2137,
           "wikiName": "Pat On The Back"
@@ -1455,6 +1460,11 @@
           "augmentNameId": "SpecializedEmpowerment",
           "rosterId": 2116,
           "wikiName": "Pursuit of Power"
+        },
+        {
+          "augmentNameId": "RISE",
+          "rosterId": 3159,
+          "wikiName": "RISE"
         },
         {
           "augmentNameId": "Recoil",
@@ -1530,18 +1540,7 @@
       ]
     },
     "releaseManifest": {
-      "admitted": [
-        {
-          "augmentNameId": "OneHitWonder",
-          "rosterId": 3060,
-          "listedName": "One Hit Wonder"
-        },
-        {
-          "augmentNameId": "RISE",
-          "rosterId": 3159,
-          "listedName": "RISE"
-        }
-      ],
+      "admitted": [],
       "alreadyAdmitted": [
         "GetJinxed",
         "ThirdTimesTheHarm",
@@ -1613,7 +1612,9 @@
         "GroupHug",
         "MoshMonster",
         "ThirdTimesTheHarm",
-        "Totentanz"
+        "Totentanz",
+        "OneHitWonder",
+        "RISE"
       ],
       "noRegistryRow": [],
       "ambiguous": [],
@@ -56162,10 +56163,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.22",
-          "listedName": "One Hit Wonder",
-          "list": "riot-notes"
+          "source": "lol_wiki",
+          "wikiName": "One Hit Wonder"
         }
       },
       "name": "One Hit Wonder",
@@ -56336,7 +56335,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -58695,10 +58694,8 @@
           "kinds": []
         },
         "membership": {
-          "source": "release_manifest",
-          "patch": "26.22",
-          "listedName": "RISE",
-          "list": "riot-notes"
+          "source": "lol_wiki",
+          "wikiName": "RISE"
         }
       },
       "name": "RISE",
@@ -58869,7 +58866,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "release_manifest:augment-release-manifest.json"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
