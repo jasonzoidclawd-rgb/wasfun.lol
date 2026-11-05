@@ -1,3 +1,4 @@
+import { clientMessages } from "@/lib/i18n/client-messages";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
@@ -192,7 +193,7 @@ export default async function LocaleLayout({
   // Enable static rendering for this layout
   setRequestLocale(locale);
 
-  // Load all messages for client components
+  // The shared shell only needs its own client translations.
   const messages = await getMessages();
   const tmeta = await getTranslations({ locale, namespace: "metadata" });
 
@@ -210,7 +211,7 @@ export default async function LocaleLayout({
             crossOrigin: the icons are plain no-CORS <img>/preload requests, and a CORS-mode
             preconnect opens a separate anonymous connection they never reuse. */}
         <link rel="preconnect" href="https://raw.communitydragon.org" />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages(messages, "shell")}>
           <NavigationProgress />
           <RegisterServiceWorker />
           <Navbar />

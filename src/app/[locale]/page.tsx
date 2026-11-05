@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import { readFileSync } from "node:fs";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import path from "node:path";
@@ -162,7 +163,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     : null;
 
   return (
-    <>
+    <ClientMessages><>
       <section className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 pt-[clamp(36px,6vw,76px)]">
         <div className="min-w-0 flex-[1_1_560px]">
           {patch && <div className="bc-kicker">{t("kicker", { patch })}</div>}
@@ -334,6 +335,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {plansEnabled() && <PlanLine />}
         </div>
       </section>
-    </>
+    </></ClientMessages>
   );
 }

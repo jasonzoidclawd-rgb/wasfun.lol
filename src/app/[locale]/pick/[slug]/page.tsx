@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -55,10 +56,10 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
   if (!payload) {
     // Kill switch off (or no data): no grade and no augment number is rendered.
     return (
-      <div className="mx-auto max-w-3xl px-4 py-8">
+      <ClientMessages><div className="mx-auto max-w-3xl px-4 py-8">
         <h1 className="text-2xl font-bold">{localizedName(c, locale)}</h1>
         <p className="mt-4 text-[var(--color-text-secondary)]">{t("unavailable")}</p>
-      </div>
+      </div></ClientMessages>
     );
   }
   // The same ARAMKit builds the Plan tab shows, ranked the same way.
@@ -74,5 +75,5 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
   // Bands only exist in live games once the client ships them; a PBE preview stays on /headliners.
   const headlinerFile = await loadHeadliners();
   const headliners = headlinerFile?.channel === "latest" ? localizeHeadliners(headlinerFile, locale) : null;
-  return <PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} builds={pickBuilds} />;
+  return <ClientMessages><PickScreen payload={payload} championTier={c.tier ?? null} headliners={headliners} builds={pickBuilds} /></ClientMessages>;
 }

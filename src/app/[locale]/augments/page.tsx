@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -112,7 +113,7 @@ export default async function AugmentsPage({
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
 
   return (
-    <BroadcastAugmentList
+    <ClientMessages><BroadcastAugmentList
       rows={rows}
       patch={patch}
       statsOn={!!stats}
@@ -137,6 +138,6 @@ export default async function AugmentsPage({
       }
       fresh={statsDate ? <StatsFreshLine measuredOn={stats?.dataDate ?? null}>{t("statsDate", { date: statsDate })}</StatsFreshLine> : null}
       ad={<V3AdSlot slot="v3-augments" />}
-    />
+    /></ClientMessages>
   );
 }

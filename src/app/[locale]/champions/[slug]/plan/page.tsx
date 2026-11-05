@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { notFound } from "next/navigation";
@@ -113,7 +114,7 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
   const poolEmpty = !!plan && plan.columns.every((c) => c.rows.length === 0);
 
   return (
-    <div>
+    <ClientMessages><div>
       <RememberChampion slug={slug} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="plan" />
       {plan && !poolEmpty ? (
@@ -143,6 +144,6 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
           minGames={PICK_MIN_GAMES}
         />
       )}
-    </div>
+    </div></ClientMessages>
   );
 }

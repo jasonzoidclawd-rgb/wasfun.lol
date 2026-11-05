@@ -48,6 +48,7 @@ export interface StatusInput {
   /** The catalog in use and where it came from; null/absent until it has loaded. */
   dataVersion?: { version: DataVersion; source: DataSource } | null;
   update: UpdateState;
+  updateWaiting?: boolean;
   /** Where the builds for the game's shop stand in champion select. */
   itemSets?: ItemSetImportState;
   /** Where the champion select panel stands (champ_select_window.rs); null outside champion select. */
@@ -114,10 +115,10 @@ const DATA_SOURCE_NAMES: Record<DataSource, string> = {
 };
 
 /** "26.22 (2026-11-04), saved copy": the patch and day of the data in use, and where it came from. */
-function dataInUse(input: Pick<StatusInput, "dataVersion">): string | null {
+function dataInUse(input: Pick<StatusInput, "dataVersion" | "updateWaiting">): string | null {
   const { dataVersion } = input;
   return dataVersion
-    ? `${describeDataVersion(dataVersion.version)}, ${DATA_SOURCE_NAMES[dataVersion.source]}`
+    ? `${describeDataVersion(dataVersion.version)}, ${DATA_SOURCE_NAMES[dataVersion.source]}${input.updateWaiting ? " · update waiting" : ""}`
     : null;
 }
 

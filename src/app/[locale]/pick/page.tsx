@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PickChooser } from "@/components/pick/PickChooser";
@@ -21,5 +22,5 @@ export default async function PickIndex({ params }: { params: Promise<{ locale: 
   const list = champions
     .map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: icons.champion(c.slug), tier: c.tier ?? null }))
     .sort((a, b) => collator.compare(a.name, b.name));
-  return <PickChooser champions={list} />;
+  return <ClientMessages><PickChooser champions={list} /></ClientMessages>;
 }

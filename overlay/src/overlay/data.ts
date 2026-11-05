@@ -10,6 +10,7 @@ import {
   loadOverlayData as loadFromSources,
   refreshOverlayData as refreshFromSources,
   type DataSourceDeps,
+  type RefreshResult,
   type DataVersion,
   type LoadedOverlayData,
 } from "./dataSource";
@@ -123,7 +124,7 @@ export function loadOverlayData(): Promise<LoadedOverlayData> {
   return loadFromSources(dataSourceDeps);
 }
 
-/** The site's latest data if newer than `current`; null when offline, malformed or not newer. */
-export function refreshOverlayData(current: LoadedOverlayData): Promise<LoadedOverlayData | null> {
+/** Fetch a newer copy, distinguishing failure from a successful unchanged answer. */
+export function refreshOverlayData(current: LoadedOverlayData): Promise<RefreshResult> {
   return refreshFromSources(current, dataSourceDeps);
 }

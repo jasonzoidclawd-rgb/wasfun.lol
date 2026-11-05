@@ -169,29 +169,31 @@ export async function loadOverlayData(deps: DataSourceDeps): Promise<LoadedOverl
   return { data: bundled.data, version: bundled.version, source: "bundled" };
 }
 
-/**
- * Ask the site for its latest update. Returns the data to switch to when it is
- * newer than `current` (and saves it for the next offline start), else null:
- * offline, malformed, or not newer all leave the app on what it has.
- */
+export type RefreshResult =
+  | { status: "failed" }
+  | { status: "unchanged" }
+  | { status: "updated"; loaded: LoadedOverlayData };
+
+/** Fetch and cache a newer copy; distinguish failure from a valid unchanged answer. */
 export async function refreshOverlayData(
   current: LoadedOverlayData,
   deps: DataSourceDeps,
-): Promise<LoadedOverlayData | null> {
+): Promise<RefreshResult> {
   let fresh: OverlayUpdate | null;
   try {
     fresh = parseOverlayUpdate(await deps.fetchFresh());
   } catch {
-    return null;
+    return { status: "failed" };
   }
-  if (!fresh || !isNewerVersion(fresh.version, current.version)) return null;
+  if (!fresh) return { status: "failed" };
+  if (!isNewerVersion(fresh.version, current.version)) return { status: "unchanged" };
   try {
     await deps.writeCache(fresh);
   } catch {
     // Not saved: this run still uses it; the next offline start uses the older copy.
   }
   // The combos and pool rules are the installer's, which `current` still carries.
-  return { data: withUpdate(current.data, fresh), version: fresh.version, source: "fresh" };
+  return { status: "updated", loaded: { data: withUpdate(current.data, fresh), version: fresh.version, source: "fresh" } };
 }
 
 /** "26.21 (2026-11-03)": the patch and day of the data in use. */

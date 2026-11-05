@@ -231,6 +231,12 @@ describe("data in use", () => {
     expect(statusLine({ ...base, dataVersion: { ...dataVersion, source: "bundled" } })).toMatch(/data 26\.22 \(2026-11-04\), installed with the app$/);
   });
 
+  it("keeps the active version visible while an update waits", () => {
+    expect(statusLine({ ...base, dataVersion, updateWaiting: true })).toBe(
+      "Mayhem game · reading the augment screen · data 26.22 (2026-11-04), saved copy · update waiting",
+    );
+  });
+
   it("is left off before the data has loaded", () => {
     expect(statusLine(base)).toBe("Mayhem game · reading the augment screen");
   });

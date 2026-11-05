@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
@@ -39,7 +40,7 @@ import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
-import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
+import { ChangeCard } from "@/components/augments/ChangeCard";
 import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels } from "@/lib/augments/game-text";
@@ -411,7 +412,7 @@ export default async function AugmentDetailPage({
     tl("anyChampion");
 
   return (
-    <>
+    <ClientMessages scope="augment"><>
       <JsonLd data={augmentJsonLd} />
       <div className="pb-[72px]">
         {/* ─── Header (Broadcast): chrome rarity icon, name, kit, the stat box ─── */}
@@ -649,6 +650,6 @@ export default async function AugmentDetailPage({
           <V3AdSlot slot="v3-augment" />
         </div>
       </div>
-    </>
+    </></ClientMessages>
   );
 }

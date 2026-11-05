@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { readStatsMeasuredOn } from "@/lib/data/stats-measured";
@@ -121,7 +122,7 @@ export default async function ChampionsIndexPage({
   }));
 
   return (
-    <BroadcastTierList
+    <ClientMessages><BroadcastTierList
       rows={rows}
       fromPatch={fromPatch}
       header={
@@ -141,6 +142,6 @@ export default async function ChampionsIndexPage({
         </>
       }
       ad={<V3AdSlot slot="v3-champions" />}
-    />
+    /></ClientMessages>
   );
 }

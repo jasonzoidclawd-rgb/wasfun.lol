@@ -3,6 +3,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { loadOverlayData, refreshOverlayData, type OverlayData } from "./data";
 import type { LoadedOverlayData } from "./dataSource";
+import { startDataRefresh } from "./dataRefresh";
+import { GAME_DETECTION_EVENT, type GameDetection } from "./types";
 import type { Viewport } from "./placement";
 
 /** Latest payload of a Tauri event, seeded once from `seedCommand` if given. */
@@ -139,62 +141,51 @@ export function useCommandOnce<T>(command: string): T | null {
   return value;
 }
 
-/** How often the app asks wasfun.lol for newer data, besides once at start. */
-export const DATA_REFRESH_MS = 6 * 60 * 60 * 1000;
-
-/**
- * The overlay's data: the cached or installed copy at once, then wasfun.lol's
- * latest at start and every 6 hours, switched to only when newer. `loaded`
- * says which copy is in use (its patch and day, and where it came from).
- */
+/** Cached/installed data first; newer downloads wait until the game ends. */
 export function useOverlayData(): {
   data: OverlayData | null;
   loaded: LoadedOverlayData | null;
   error: string | null;
+  updateWaiting: boolean;
 } {
-  const [state, setState] = useState<{ loaded: LoadedOverlayData | null; error: string | null }>({
-    loaded: null,
-    error: null,
-  });
+  const detection = useTauriEvent<GameDetection>(GAME_DETECTION_EVENT, "get_game_detection");
+  const phase = detection?.phase ?? null;
+  const latestPhase = useLatest(phase);
+  const loop = useRef<ReturnType<typeof startDataRefresh> | null>(null);
+  const [state, setState] = useState<{
+    loaded: LoadedOverlayData | null; error: string | null; updateWaiting: boolean;
+  }>({ loaded: null, error: null, updateWaiting: false });
+
+  useEffect(() => {
+    loop.current?.setPhase(phase);
+  }, [phase]);
 
   useEffect(() => {
     let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let current: LoadedOverlayData | null = null;
-
-    const refresh = async () => {
-      if (!current) return;
-      const next = await refreshOverlayData(current);
-      if (cancelled) return;
-      if (next) {
-        current = next;
-        setState({ loaded: next, error: null });
-      }
-      timer = setTimeout(() => void refresh(), DATA_REFRESH_MS);
-    };
-
     loadOverlayData()
       .then((loaded) => {
         if (cancelled) return;
-        current = loaded;
-        setState({ loaded, error: null });
-        void refresh();
+        setState({ loaded, error: null, updateWaiting: false });
+        loop.current = startDataRefresh(loaded, latestPhase.current, refreshOverlayData,
+          (next, updateWaiting) => setState({ loaded: next, error: null, updateWaiting }));
       })
       .catch((error: unknown) => {
         if (!cancelled) {
           setState({
             loaded: null,
             error: error instanceof Error ? error.message : "Failed to load overlay data",
+            updateWaiting: false,
           });
         }
       });
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      loop.current?.dispose();
+      loop.current = null;
     };
-  }, []);
+  }, [latestPhase]);
 
-  return { data: state.loaded?.data ?? null, loaded: state.loaded, error: state.error };
+  return { ...state, data: state.loaded?.data ?? null };
 }
 
 function readViewport(): Viewport {
