@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-  "observed_at": "2026-11-05T18:00:28.848239Z",
+  "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+  "observed_at": "2026-11-05T23:06:42.459325Z",
   "events": [
     {
       "entity_type": "augment",
@@ -35,8 +35,8 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-05T18:00:28.848239Z",
-      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "detected_at": "2026-11-05T23:06:42.459325Z",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -70,8 +70,8 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-05T18:00:28.848239Z",
-      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "detected_at": "2026-11-05T23:06:42.459325Z",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -105,11 +105,65 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-11-05T18:00:28.848239Z",
-      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "detected_at": "2026-11-05T23:06:42.459325Z",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "161",
+      "slug": "velkoz",
+      "names": {
+        "en": "Vel'Koz",
+        "zh-TW": "威寇茲",
+        "zh-CN": "虚空之眼",
+        "ja": "ヴェル＝コズ",
+        "ko": "벨코즈",
+        "es": "Vel'Koz",
+        "pt-BR": "Vel'Koz",
+        "de": "Vel'Koz",
+        "fr": "Vel'Koz",
+        "ru": "Вел'Коз",
+        "vi": "Vel'Koz",
+        "tr": "Vel'Koz",
+        "pl": "Vel'Koz"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.effect_amounts.Effect1Amount"
+      ],
+      "before": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          925.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "after": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          950.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-11-05T23:06:42.459325Z",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/velkoz"
     }
   ]
 }

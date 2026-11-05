@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-  "observed_at": "2026-11-05T18:00:28.848239Z",
+  "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+  "observed_at": "2026-11-05T23:06:42.459325Z",
   "status": "fresh",
   "events": [
     {
@@ -583,9 +583,9 @@
         "base_branch": "latest",
         "base_version": "16.22.8348910+branch.releases-16-22.content.release",
         "target_branch": "pbe",
-        "target_version": "16.23.8355229+branch.main.content.beta"
+        "target_version": "16.23.8359444+branch.main.content.beta"
       },
-      "detected_at": "2026-11-05T18:00:28.848239Z",
+      "detected_at": "2026-11-05T23:06:42.459325Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -595,12 +595,12 @@
         "en": "Fortified"
       },
       "slug": "fortified",
-      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-      "last_seen_at": "2026-11-05T18:00:28.848239Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "last_seen_at": "2026-11-05T23:06:42.459325Z"
     },
     {
       "after": {
@@ -1530,9 +1530,9 @@
         "base_branch": "latest",
         "base_version": "16.22.8348910+branch.releases-16-22.content.release",
         "target_branch": "pbe",
-        "target_version": "16.23.8355229+branch.main.content.beta"
+        "target_version": "16.23.8359444+branch.main.content.beta"
       },
-      "detected_at": "2026-11-05T18:00:28.848239Z",
+      "detected_at": "2026-11-05T23:06:42.459325Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1542,12 +1542,12 @@
         "en": "Mystic Guard"
       },
       "slug": "mystic-guard",
-      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-      "last_seen_at": "2026-11-05T18:00:28.848239Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "last_seen_at": "2026-11-05T23:06:42.459325Z"
     },
     {
       "after": {
@@ -1983,9 +1983,9 @@
         "base_branch": "latest",
         "base_version": "16.22.8348910+branch.releases-16-22.content.release",
         "target_branch": "pbe",
-        "target_version": "16.23.8355229+branch.main.content.beta"
+        "target_version": "16.23.8359444+branch.main.content.beta"
       },
-      "detected_at": "2026-11-05T18:00:28.848239Z",
+      "detected_at": "2026-11-05T23:06:42.459325Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1995,12 +1995,12 @@
         "en": "Steadfast Presence"
       },
       "slug": "steadfast-presence",
-      "source_patch_label": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
-      "last_seen_at": "2026-11-05T18:00:28.848239Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "last_seen_at": "2026-11-05T23:06:42.459325Z"
     },
     {
       "after": {
@@ -4325,6 +4325,57 @@
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-16.21.8284168+branch.releases-16-21.content.release",
       "last_seen_at": "2026-10-14T16:17:26.858563Z"
+    },
+    {
+      "after": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          950.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "before": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          925.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "161",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8359444+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-05T23:06:42.459325Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.R.effect_amounts.Effect1Amount"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Vel'Koz"
+      },
+      "slug": "velkoz",
+      "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "last_seen_at": "2026-11-05T23:06:42.459325Z"
     },
     {
       "after": {
