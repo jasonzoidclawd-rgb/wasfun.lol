@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-05T01:57:35.276381+00:00",
+  "scraped_at": "2026-11-05T17:48:05.186417+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -2513,7 +2513,8 @@
         "Focused Will grants stacks from damage dealt by pets, unless the pets were summoned by an innate ability.",
         "Focused Will stacks do not amplify the triggering ability's damage. The first ability hit will not benefit from any stack, the second will benefit from one stack, and so on.",
         "Damage tagged as basic in addition to other damage tags will still be amplified by Focused Will.",
-        "If Mordekaiser's Darkness Rise is activated through either Obliterate or Death's Grasp, it is considered sourced from the ability and will grant Focused Will stacks.(bug)"
+        "If Mordekaiser's Darkness Rise is activated through either Obliterate or Death's Grasp, it is considered sourced from the ability and will grant Focused Will stacks.(bug)",
+        "Udyr's Wilding Claw's Stance applies 1 stack while the temporary buff is ticking, but it applies 2 stacks while the permanent buff remains after the temporary one has run out. (bug)"
       ],
       "recipe": [
         "Pickaxe",

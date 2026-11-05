@@ -7,7 +7,7 @@
     "aliases": 1,
     "source_matches": {
       "internal_augments": 314,
-      "wiki": 237,
+      "wiki": 239,
       "arammayhem_win_rate": 226
     }
   },
@@ -10623,10 +10623,20 @@
             "slug": "one-hit-wonder",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "One Hit Wonder",
+            "name": "One Hit Wonder",
+            "match": {
+              "method": "normalized",
+              "token": "onehitwonder"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -11183,10 +11193,20 @@
             "slug": "rise",
             "rarity": "prismatic",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "RISE",
+            "name": "RISE",
+            "match": {
+              "method": "normalized",
+              "token": "rise"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
