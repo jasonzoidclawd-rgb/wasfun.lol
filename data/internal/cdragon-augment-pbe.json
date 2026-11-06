@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.23.8359444+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.23.8359444+branch.main.content.beta",
-  "observed_at": "2026-11-06T17:17:25.475050Z",
+  "source_version": "16.23.8364504+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
+  "observed_at": "2026-11-06T22:37:15.012294Z",
   "source_url": "",
   "entities": [
     {
@@ -4646,6 +4646,7 @@
         "rarity": "silver",
         "tooltip": ""
       },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_small.png",
       "id": "Fortified",
       "names": {
         "en": "Fortified"
@@ -5330,6 +5331,7 @@
         "rarity": "silver",
         "tooltip": ""
       },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_small.png",
       "id": "MysticGuard",
       "names": {
         "en": "Mystic Guard"
@@ -5942,6 +5944,7 @@
         "rarity": "gold",
         "tooltip": ""
       },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png",
       "id": "SteadfastPresence",
       "names": {
         "en": "Steadfast Presence"
