@@ -539,7 +539,7 @@
     "whoBuildsFull": "Pełny build",
     "whoMoreLead": "Zaloguj się za darmo przez Google, aby zobaczyć więcej bohaterów, z którymi {name} jest silne lub słabe.",
     "whoMoreCta": "Zaloguj się, aby zobaczyć więcej",
-    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang ARAMKit (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami."
+    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",
@@ -624,11 +624,11 @@
     "standardCost": "Standardowa cena {cost}",
     "rateWithin": "Uszeregowane wśród: {cls}",
     "usageChampions": "Bohaterowie, którzy go budują",
-    "usageChampionsNote": "Najpierw najwyższy współczynnik zwycięstw, tylko bohaterowie z {min}+ grami. Zielona lub czerwona liczba porównuje przedmiot z innymi ukończonymi przedmiotami bohatera. Sumy wasfun z danych ARAMKit.",
+    "usageChampionsNote": "Najpierw najwyższy współczynnik zwycięstw, tylko bohaterowie z {min}+ grami. Zielona lub czerwona liczba porównuje przedmiot z innymi ukończonymi przedmiotami bohatera. Sumy wasfun.",
     "usageVs": "Punkty powyżej lub poniżej innych ukończonych przedmiotów bohatera",
     "usageAugments": "Ulepszenia jego kupujących",
-    "usageAugmentsNote": "Wszyscy bohaterowie razem, tylko {min}+ gier. Obok współczynnika zwycięstw jest wzrost wg ARAMKit.",
-    "usageLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach",
+    "usageAugmentsNote": "Wszyscy bohaterowie razem, tylko {min}+ gier. Obok współczynnika zwycięstw jest wzrost dla tej pary.",
+    "usageLift": "Wzrost dla tego przedmiotu z tym ulepszeniem, w punktach",
     "perfTitle": "Współczynnik zwycięstw i wyborów",
     "perfAnswer": "{name} wygrywa {wr}% gier, w których zostaje ukończony, najlepiej sprawdza się u klasy {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} wygrywa {wr}% gier, w których zostaje ukończony.",
@@ -636,7 +636,7 @@
     "perfBySlot": "Według kolejności",
     "perfSlot": "Przedmiot {slot}",
     "perfVsAll": "W porównaniu z ogólnym współczynnikiem zwycięstw przedmiotu",
-    "perfNote": "Dane przedmiotów z ARAMKit dla wszystkich bohaterów. Współczynnik wyborów to odsetek graczy, którzy ukończyli przedmiot (ogółem lub w tej klasie); według kolejności to udział przedmiotu wśród wszystkich przedmiotów ukończonych na tym miejscu. Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
+    "perfNote": "Dane przedmiotów dla wszystkich bohaterów. Współczynnik wyborów to odsetek graczy, którzy ukończyli przedmiot (ogółem lub w tej klasie); według kolejności to udział przedmiotu wśród wszystkich przedmiotów ukończonych na tym miejscu. Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
   },
   "patchNotes": {
     "title": "Opis patcha",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "Szanse następnej rundy według rzadkości poprzedniej rundy.",
     "oddsStep": "Runda {from} → runda {to}",
     "oddsAfter": "Po: {rarity}",
-    "oddsNote": "Gry z tego patcha w ARAMKit. Rundy liczą faktycznie wybrane ulepszenia, po kolei.",
+    "oddsNote": "Gry z tego patcha. Rundy liczą faktycznie wybrane ulepszenia, po kolei.",
     "metaIndexTitle": "ARAM: Chaos (ARAM Mayhem) tier lista – najlepsze ulepszenia",
     "metaTitle": "Tier lista ulepszeń: {rarity} – ARAM: Chaos (ARAM Mayhem)"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "Przedmioty do twoich ulepszeń",
     "fitsHint": "Stuknij „Wziąłem to” przy wybranym ulepszeniu, a tu pojawią się przedmioty, z którymi ten bohater z nim najczęściej wygrywał.",
     "fitsNone": "Żaden przedmiot nie ma jeszcze {min}+ gier z twoimi ulepszeniami.",
-    "fitsLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach"
+    "fitsLift": "Wzrost dla tego przedmiotu z tym ulepszeniem, w punktach"
   },
   "loadout": {
     "title": "Ustawienia: {champion}",

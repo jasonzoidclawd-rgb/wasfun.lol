@@ -457,7 +457,7 @@
     "whoBuildsFull": "完整出裝",
     "whoMoreLead": "免費用 Google 登入，就能看到更多 {name} 的強勢與弱勢英雄。",
     "whoMoreCta": "登入查看更多英雄",
-    "highRankNote": "ARAMKit 高分段（約佔全部對戰的四分之一）的勝率；箭頭是與全部分段的差距。"
+    "highRankNote": "高分段（約佔全部對戰的四分之一）的勝率；箭頭是與全部分段的差距。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",
@@ -542,11 +542,11 @@
     "standardCost": "一般模式價格 {cost}",
     "rateWithin": "在{cls}中排名",
     "usageChampions": "最常出這件的英雄",
-    "usageChampionsNote": "依勝率排序，只算 {min} 場以上的英雄；綠色或紅色數字是和這隻英雄其他裝備的勝率相比。由 wasfun 加總 ARAMKit 資料。",
+    "usageChampionsNote": "依勝率排序，只算 {min} 場以上的英雄；綠色或紅色數字是和這隻英雄其他裝備的勝率相比。由 wasfun 加總。",
     "usageVs": "高於或低於這隻英雄其他裝備勝率的百分點",
     "usageAugments": "出這件的人常帶的增幅裝置",
-    "usageAugmentsNote": "所有英雄加總，只算 {min} 場以上；勝率旁是 ARAMKit 算的加成。",
-    "usageLift": "ARAMKit 算的加成：帶這張增幅裝置時這件裝多出的百分點",
+    "usageAugmentsNote": "所有英雄加總，只算 {min} 場以上；勝率旁是這個組合的加成。",
+    "usageLift": "加成：帶這張增幅裝置時這件裝多出的百分點",
     "perfTitle": "勝率與選用率",
     "perfAnswer": "做出{name}的對戰勝率 {wr}%，{role}用最好（{roleWr}%）。",
     "perfAnswerPlain": "做出{name}的對戰勝率 {wr}%。",
@@ -554,7 +554,7 @@
     "perfBySlot": "依第幾件裝備",
     "perfSlot": "第 {slot} 件",
     "perfVsAll": "與這件裝備整體勝率的差距",
-    "perfNote": "ARAMKit 全部英雄的裝備數據。選用率是做出這件裝備的玩家比例（整體或該定位內）；依第幾件時，是這件裝備在所有第 N 件完成裝備中的比例。第 1 件是英雄做出的第一件完成裝備。越後面的裝備出現在越長的對戰，所以請在順序之間互相比較，不要拿來跟英雄勝率比。只顯示至少 {min} 場的格子。"
+    "perfNote": "全部英雄的裝備數據。選用率是做出這件裝備的玩家比例（整體或該定位內）；依第幾件時，是這件裝備在所有第 N 件完成裝備中的比例。第 1 件是英雄做出的第一件完成裝備。越後面的裝備出現在越長的對戰，所以請在順序之間互相比較，不要拿來跟英雄勝率比。只顯示至少 {min} 場的格子。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "依上一輪的稀有度，下一輪各稀有度的機率。",
     "oddsStep": "第 {from} 輪 → 第 {to} 輪",
     "oddsAfter": "上一輪{rarity}",
-    "oddsNote": "資料來自 ARAMKit 本版本的對戰。輪次依實際選取增幅裝置的順序計算。",
+    "oddsNote": "資料來自本版本的對戰。輪次依實際選取增幅裝置的順序計算。",
     "metaIndexTitle": "大混戰（大亂鬥、海斗）增幅裝置強度榜：最強增幅裝置排名",
     "metaTitle": "大混戰（大亂鬥、海斗）{rarity}增幅裝置強度榜"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "配合你拿的增幅裝置",
     "fitsHint": "在你拿的增幅裝置上按「選了這張」，這裡就會列出這隻英雄帶著它時勝率最高的裝備。",
     "fitsNone": "你拿的增幅裝置還沒有 {min} 場以上的搭配裝備。",
-    "fitsLift": "ARAMKit 算的加成：帶這張增幅裝置時這件裝多出的百分點"
+    "fitsLift": "加成：帶這張增幅裝置時這件裝多出的百分點"
   },
   "loadout": {
     "title": "{champion} 的出場配置",

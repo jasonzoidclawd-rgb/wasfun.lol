@@ -539,7 +539,7 @@
     "whoBuildsFull": "Full build",
     "whoMoreLead": "Sign in free with Google to see more champions {name} is strong and weak with.",
     "whoMoreCta": "Sign in to see more",
-    "highRankNote": "Win rate in ARAMKit's high-rank bracket (about a quarter of games); the arrow compares it with all ranks."
+    "highRankNote": "Win rate in the high-rank bracket (about a quarter of games); the arrow compares it with all ranks."
   },
   "items": {
     "title": "ARAM Mayhem Items",
@@ -624,11 +624,11 @@
     "standardCost": "Standard price {cost}",
     "rateWithin": "Ranked among {cls}",
     "usageChampions": "Champions who build it",
-    "usageChampionsNote": "Best win rate first, champions with {min}+ games only. The green or red number compares the item with the champion's other finished items. wasfun's sums of ARAMKit data.",
+    "usageChampionsNote": "Best win rate first, champions with {min}+ games only. The green or red number compares the item with the champion's other finished items. Summed by wasfun.",
     "usageVs": "Points above or below the champion's other finished items",
     "usageAugments": "Augments its buyers hold",
-    "usageAugmentsNote": "All champions added up, {min}+ games only. Beside the win rate is ARAMKit's lift for the pair.",
-    "usageLift": "ARAMKit's lift for this item with this augment, in points",
+    "usageAugmentsNote": "All champions added up, {min}+ games only. Beside the win rate is the lift for the pair.",
+    "usageLift": "Lift for this item with this augment, in points",
     "perfTitle": "Win and pick rate",
     "perfAnswer": "{name} wins {wr}% of the games it is finished in, and does best for {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} wins {wr}% of the games it is finished in.",
@@ -636,7 +636,7 @@
     "perfBySlot": "By item order",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Compared with the item's overall win rate",
-    "perfNote": "ARAMKit's item rates across all champions. Pick rate is the share of players who finished the item (overall or in that class); by item order it is the item's share of all items finished at that number. Item 1 is the champion's first finished item. Later items come in longer games, so compare item numbers with each other, not with champion win rates. Only cells with {min}+ games."
+    "perfNote": "Item rates across all champions. Pick rate is the share of players who finished the item (overall or in that class); by item order it is the item's share of all items finished at that number. Item 1 is the champion's first finished item. Later items come in longer games, so compare item numbers with each other, not with champion win rates. Only cells with {min}+ games."
   },
   "patchNotes": {
     "title": "Patch Notes",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "The next round's odds, split by the rarity of the round before.",
     "oddsStep": "Round {from} → round {to}",
     "oddsAfter": "After {rarity}",
-    "oddsNote": "From ARAMKit's games this patch. Rounds count the augments actually chosen, in order.",
+    "oddsNote": "From this patch's games. Rounds count the augments actually chosen, in order.",
     "metaIndexTitle": "ARAM Mayhem Augment Tier List: Best Augments",
     "metaTitle": "Best {rarity} Augments: ARAM Mayhem Tier List"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "Items for your augments",
     "fitsHint": "Tap “Took this” on the augment you take, and the items this champion did best with while holding it show here.",
     "fitsNone": "No item has {min}+ games with the augments you took yet.",
-    "fitsLift": "ARAMKit's lift for this item with this augment, in points"
+    "fitsLift": "Lift for this item with this augment, in points"
   },
   "loadout": {
     "title": "{champion} setup",
