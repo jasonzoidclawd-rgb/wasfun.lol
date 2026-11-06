@@ -230,12 +230,17 @@ class AramhexNormalizer:
             smoothed = (wins + champion_wr * SMOOTHING_GAMES) / (games + SMOOTHING_GAMES)
             scored.append((smoothed, games, aid, card, wins))
         scored.sort(key=lambda r: (-r[0], -r[1], _id_order(r[2])))
+        # AramHex publishes no pair tier. Cut one from this champion's own order at TIER_SHARES, as the
+        # champion and global tiers are: ARAMKit's 26.21 pair tiers fall in that order with the same shares,
+        # and the champion pages' tier letters and the overlay's tiers read it.
+        tiers = tiers_by_rank([r[2] for r in scored])
         return tuple(NormalizedChampionAugment(
             source_augment_id=aid, rarity=card["rarity"],
             win_rate_pct=to_pct(wins / games, SCALE, f"{cid} {aid} win rate"),
             pick_rate_pct=to_pct(games / champion_games, SCALE, f"{cid} {aid} pick rate"),
             games=games, wins=wins, win_rate_semantics="champion-specific", population="tencent/CN",
-        ) for _, games, aid, card, wins in scored)
+            source_rank=rank, source_tier=tiers[aid],
+        ) for rank, (_, games, aid, card, wins) in enumerate(scored, start=1))
 
     @staticmethod
     def _summoner_rows(cid: str, spells: object, champion_games: int, found: dict) -> list[dict] | None:

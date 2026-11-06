@@ -64,7 +64,10 @@ describe("computeItemUsage", () => {
     const real = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8")) as UsageFeed;
     const catalog = JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "items.json"), "utf-8")) as ItemsFile;
     const all = computeItemUsage(real, catalog, 400);
-    expect(all.size).toBeGreaterThan(50);
+    // a provider without item builds (the AramHex gap lane) leaves the feed without items: nothing to find
+    const feedHasItems = Object.values(real.champions ?? {}).some((c) => (c.builds?.items ?? []).length > 0);
+    if (feedHasItems) expect(all.size).toBeGreaterThan(50);
+    else expect(all.size).toBe(0);
     for (const u of all.values()) {
       for (const c of u.champions) expect(c.wr).toBeGreaterThan(0);
       expect(u.champions.map((c) => c.wr)).toEqual([...u.champions.map((c) => c.wr)].sort((a, b) => b - a));

@@ -41,9 +41,13 @@ const { augments } = JSON.parse(read("public/data/augments.json")) as {
 
 const buildFeed = JSON.parse(read("data/internal/champion-build-feed.json")) as {
   semantics: Record<string, { status: string; rowsEqualToGlobal?: number; rowsCompared?: number }>;
-  champions: Record<string, { augments?: { augmentId?: string; winRate?: number; appearanceRate?: number; games?: number }[]; builds?: FeedBuilds }>;
+  champions: Record<string, { augments?: { augmentId?: string; winRate?: number; appearanceRate?: number; games?: number; stages?: Record<string, unknown> }[]; builds?: FeedBuilds }>;
 };
 const championSpecific = buildFeed.semantics["augments[].winRate"].status === "champion-specific";
+// Per-pick rows exist only when the provider splits a pair by pick (ARAMKit does; the AramHex gap lane does not).
+const feedHasStages = Object.values(buildFeed.champions).some((c) =>
+  (c.augments ?? []).some((r) => r.stages && Object.keys(r.stages).length > 0),
+);
 
 function planFor(slug: string, locale = "en") {
   const pack = loadScorePack();
@@ -176,7 +180,9 @@ describe("free champion data contract", () => {
       const rows = plan.columns.flatMap((c) => c.rows);
       const measured = rows.filter((r) => r.wr !== null);
       if (measured.length === 0) failures.push(`${champ.slug}: no measured row`);
-      if (!rows.some((r) => Object.keys(r.stages).length > 0)) failures.push(`${champ.slug}: no per-pick numbers`);
+      const perPick = rows.some((r) => Object.keys(r.stages).length > 0);
+      if (feedHasStages && !perPick) failures.push(`${champ.slug}: no per-pick numbers`);
+      if (!feedHasStages && perPick) failures.push(`${champ.slug}: per-pick numbers the feed does not carry`);
       const key = JSON.stringify(rows.map((r) => [r.augmentId, r.wr, r.pr, r.games, r.stages]));
       const twin = seen.get(key);
       if (twin) failures.push(`${champ.slug}: same plan numbers as ${twin}`);
@@ -276,7 +282,8 @@ describe("free champion data contract", () => {
     // and empirically: the public order differs from the graded order
     const plan = planFor("ahri")!;
     const col = plan.columns.find((c) => c.rarity === "gold")!;
-    const byWr = [...col.rows].filter((r) => r.wr !== null);
+    // thin rows sort after ranked ones whatever their WR, so compare the ranked rows
+    const byWr = [...col.rows].filter((r) => r.wr !== null && !(r.games !== null && r.games < PICK_MIN_GAMES));
     expect(byWr.length).toBeGreaterThan(5);
     expect(byWr[0].wr!).toBeGreaterThanOrEqual(byWr[byWr.length - 1].wr!);
   });

@@ -11,7 +11,12 @@ describe("loadBuildFeed", () => {
       expect(first?.champions && Object.keys(first.champions).length).toBeGreaterThan(0);
       expect(loadBuildFeed()).toBe(first);
       expect(readStatsMeasuredOn()).toBe(first?.dataDate);
-      expect(loadChampionStatsDetail("yasuo").performance).not.toBeNull();
+      // per-game averages come only from a provider that publishes them (ARAMKit; not the AramHex gap lane)
+      const yasuo = (first?.champions?.yasuo ?? {}) as { profile?: Record<string, unknown> };
+      const detail = loadChampionStatsDetail("yasuo");
+      if (yasuo.profile && Object.keys(yasuo.profile).length > 0) expect(detail.performance).not.toBeNull();
+      else expect(detail.performance).toBeNull();
+      expect(detail.augments).not.toBeNull();
     } finally {
       vi.unstubAllEnvs();
     }

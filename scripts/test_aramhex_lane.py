@@ -166,6 +166,16 @@ class Normalize(unittest.TestCase):
         self.assertEqual({c.source_tier for c in batch.champions}, {1, 2, 3, 4, 5})
         self.assertEqual([s["spells"] for s in champion.loadout["summoners"]], [["4", "32"], ["4", "6"]])
 
+    def test_each_champions_pairs_carry_a_tier_cut_from_their_own_order(self):
+        # AramHex has no pair tier; the champion pages' tier letters and the overlay's tiers need one
+        _, batch, _ = self.batch()
+        for champion in batch.champions:
+            rows = champion.augments
+            self.assertEqual([r.source_rank for r in rows], list(range(1, len(rows) + 1)))
+            want = tiers_by_rank([r.source_augment_id for r in rows])
+            self.assertEqual([r.source_tier for r in rows], [want[r.source_augment_id] for r in rows])
+            self.assertEqual([r.source_tier for r in rows], sorted(r.source_tier for r in rows))
+
     def test_pentakill_upgrade_screens_never_become_augment_rows(self):
         normalizer, batch, _ = self.batch()
         self.assertNotIn(UPGRADE, {r.source_id for r in batch.global_augments})
