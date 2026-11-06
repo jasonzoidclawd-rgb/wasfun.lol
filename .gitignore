@@ -62,6 +62,7 @@ riot-discovery/
 # --resume/--replay; never promoted, never validated, local only)
 .aramgg-raw-archive/
 .aramkit-raw-archive/
+.aramhex-raw-archive/
 
 # build-time icon downloads (scripts/fetch-icons.mjs)
 public/assets/icons/

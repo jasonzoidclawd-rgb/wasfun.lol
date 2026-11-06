@@ -136,6 +136,7 @@
     "lead_arammayhem": "Paliers, taux de victoire et un plan pour chaque champion. Stats issues d'arammayhem.com.",
     "lead_aramgg": "Paliers, taux de victoire et un plan pour chaque champion. Stats issues d'ARAMGG.",
     "lead_aramkit": "Paliers, taux de victoire et un plan pour chaque champion. Stats issues d'ARAMKit.",
+    "lead_aramhex": "Tiers, taux de victoire et un plan pour chaque champion. Statistiques d'AramHex.",
     "searchChamps": "Rechercher parmi {count} champions",
     "browseTiers": "Parcourir les paliers",
     "statChampions": "Champions",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Paliers et taux de victoire issus d'arammayhem.com.",
     "lead_aramgg": "Paliers et taux de victoire issus d'ARAMGG.",
     "lead_aramkit": "Paliers et taux de victoire issus d'ARAMKit.",
+    "lead_aramhex": "Tiers et taux de victoire d'AramHex.",
     "changeNote": "▲▼ indiquent l'évolution depuis le patch {patch}.",
     "pageTitle": "Paliers des champions",
     "sideBlue": "Côté bleu",
@@ -810,6 +812,7 @@
     "dataSource_arammayhem": "Stats issues d'arammayhem.com, qui ne nomme pas sa source de données et ne publie pas le nombre de parties ; elles semblent couvrir les serveurs chinois (non vérifié). Données de jeu issues de CommunityDragon et Data Dragon de Riot.",
     "dataSource_aramgg": "Stats d'augments issues d'ARAMGG, qui indique que ses classements reposent sur des instantanés des statistiques publiques de Tencent Chine (nous ne l'avons pas vérifié). Données de jeu issues de CommunityDragon et Data Dragon de Riot.",
     "dataSource_aramkit": "Stats d'augments issues d'ARAMKit, qui décrit ses données comme des échantillons de parties sans nommer le serveur d'origine (nous ne l'avons pas vérifié). Données de jeu issues de CommunityDragon et Data Dragon de Riot.",
+    "dataSource_aramhex": "Statistiques d'augments d'AramHex (github.com/czgreat/aramhex-data), qui compte des parties ARAM : Chaos du serveur chinois qu'il collecte lui-même ; nous l'utilisons en début de patch, tant que notre source principale n'a pas de données (non vérifié par nous). Données du jeu issues de CommunityDragon et Data Dragon de Riot.",
     "notAffiliated": "Non affilié à Riot Games",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Mis à jour le {date}",
@@ -1247,7 +1250,8 @@
     "dataTitle": "Données et corrections",
     "dataBody_arammayhem": "Les données de jeu proviennent d'arammayhem.com et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons.",
     "dataBody_aramgg": "Les données de jeu proviennent d'ARAMGG et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons.",
-    "dataBody_aramkit": "Les données de jeu proviennent d'ARAMKit et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons."
+    "dataBody_aramkit": "Les données de jeu proviennent d'ARAMKit et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons.",
+    "dataBody_aramhex": "Les données du jeu proviennent d'AramHex et de Data Dragon de Riot. Une erreur ? Dites-le-nous, nous la corrigerons."
   },
   "privacy": {
     "title": "Confidentialité et utilisation des données",
@@ -1279,6 +1283,7 @@
     "dataBody_arammayhem": "Notre pipeline de données publiques combine arammayhem, les flux CommunityDragon et Data Dragon de Riot, et le wiki League of Legends. Il s'exécute chaque jour et actualise le catalogue public à mesure que le patch actuel et les données sources évoluent.",
     "dataBody_aramgg": "Notre pipeline de données publiques combine ARAMGG, les flux CommunityDragon et Data Dragon de Riot, et le wiki League of Legends. Il s'exécute chaque jour et actualise le catalogue public à mesure que le patch actuel et les données sources évoluent.",
     "dataBody_aramkit": "Notre pipeline de données publiques combine ARAMKit, les flux CommunityDragon et Data Dragon de Riot, et le wiki League of Legends. Il s'exécute chaque jour et actualise le catalogue public à mesure que le patch actuel et les données sources évoluent.",
+    "dataBody_aramhex": "Notre chaîne de données publiques combine AramHex (github.com/czgreat/aramhex-data, en début de patch), les données CommunityDragon et Data Dragon de Riot et le wiki League of Legends. Elle tourne chaque jour et met à jour le catalogue public quand le patch actuel ou les données sources changent.",
     "disclaimerTitle": "Avertissement Riot Games",
     "contactTitle": "Contact",
     "contactBody": "Une question, un problème de données ou un avis à partager ? N'hésitez pas à nous contacter.",
@@ -1415,6 +1420,7 @@
     "sources_p_arammayhem": "Les taux de victoire et de sélection proviennent d'arammayhem.com, récupérés chaque jour. Ce site n'indique pas d'où viennent ses chiffres ; ils semblent couvrir les parties des serveurs chinois, ce que nous n'avons pas pu vérifier. Il publie des taux, pas des nombres de parties, et il publie les résultats des augments pour l'ensemble des champions : ses taux de victoire d'augments par champion sont des copies du taux global de chaque augment, nous ne les présentons donc jamais comme ceux d'un champion.",
     "sources_p_aramgg": "Les taux de victoire et de sélection proviennent d'ARAMGG (aramgg.com), récupérés chaque jour. ARAMGG indique que ses classements de champions et d'augments reposent sur des instantanés des statistiques publiques de Tencent Chine et que ses builds utilisent des API tierces publiques ; nous n'avons vérifié aucune de ces affirmations. ARAMGG publie le nombre de parties pour certaines lignes, et ses taux de victoire d'augments par champion sont propres à chaque champion lorsqu'il les fournit. Les pages publiques affichent le taux de chaque augment tous champions confondus.",
     "sources_p_aramkit": "Les taux de victoire et de sélection proviennent d'ARAMKit (aramkit.com), lus une fois par publication de données ARAMKit. ARAMKit indique que ses données proviennent d'échantillons de parties, de ressources publiques du jeu et d'un traitement automatisé ; il ne nomme pas le serveur d'où viennent ses parties, et nous n'avons pas vérifié ses données. ARAMKit publie le nombre de parties pour ses lignes, et ses taux de victoire d'augments par champion sont propres à chaque champion. Les pages publiques affichent le taux de chaque augment tous champions confondus.",
+    "sources_p_aramhex": "Les taux de victoire et de sélection viennent d'AramHex (github.com/czgreat/aramhex-data), que nous utilisons en début de patch tant que notre source principale n'a pas de données. AramHex compte des parties ARAM : Chaos du serveur chinois qu'il collecte lui-même ; nous n'avons pas vérifié ses données. Il publie parties et victoires pour chaque ligne, et ses taux de victoire d'augments par champion sont propres à ce champion. Les tiers et les taux de sélection sont calculés par nous à partir de ses chiffres. Les pages publiques montrent le taux de chaque augment sur tous les champions.",
     "estimand_h": "Ce qui est mesuré",
     "estimand_p": "Le chiffre est le taux de victoire des parties où l'option a été prise. C'est une association, pas une cause : les joueurs plus forts et les parties plus longues peuvent favoriser certaines options. Chaque option est comparée aux autres options de sa rareté (écart), et son bruit utilise le taux de victoire moyen de l'ensemble, jamais le sien.",
     "letters_h": "Ce que signifie une lettre",
@@ -1427,7 +1433,8 @@
     "cannot_p": "Pas de marges d'erreur fournies par la source, et aucune lettre notée sur les parties d'un seul champion. Les taux de victoire des ordres de build ne comptent que les parties ayant terminé le chemin : les chemins sont classés entre eux et jamais notés.",
     "provenance_arammayhem": "Données : arammayhem.com (source non indiquée ; région non vérifiée). Données des champions et des objets : Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Données : ARAMGG (indique que ses classements utilisent des instantanés des statistiques publiques de Tencent Chine ; non vérifié par nous). Données des champions et des objets : Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Données : ARAMKit (ne nomme pas le serveur d'où viennent ses parties ; non vérifié par nous). Données des champions et des objets : Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Données : ARAMKit (ne nomme pas le serveur d'où viennent ses parties ; non vérifié par nous). Données des champions et des objets : Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Données : AramHex, github.com/czgreat/aramhex-data (parties du serveur chinois ; non vérifié par nous). Données des champions et objets : Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Vérif. d'échange",
@@ -1625,6 +1632,7 @@
     "lead_arammayhem": "Taux de victoire et de sélection tous champions confondus, d'après arammayhem.com. Sélectionnez un augment pour voir son effet, ses modifications de patch et les champions qui lui conviennent.",
     "lead_aramgg": "Taux de victoire et de sélection tous champions confondus, d'après ARAMGG. Sélectionnez un augment pour voir son effet, ses modifications de patch et les champions qui lui conviennent.",
     "lead_aramkit": "Taux de victoire et de sélection tous champions confondus, d'après ARAMKit. Sélectionnez un augment pour voir son effet, ses modifications de patch et les champions qui lui conviennent.",
+    "lead_aramhex": "Taux de victoire et de sélection sur tous les champions, d'AramHex. Choisissez un augment pour voir son effet, ses changements de patch et les champions qui lui conviennent.",
     "leadNoStats": "Tous les augments d'ARAM Mayhem. Sélectionnez-en un pour voir son effet et ses modifications de patch.",
     "statsDate": "Stats mesurées le {date}",
     "tabAll": "Tous",
@@ -1705,6 +1713,7 @@
     "footnote_arammayhem": "Classés par notre moteur de notation pour {champion}. Le WR et le PR sont les taux de chaque augment tous champions confondus, pas ceux de {champion}. {wrNote} « Vu » est le taux d'apparition de cet augment sur {champion} selon la source ; elle ne définit pas son dénominateur et ne publie pas le nombre de parties, nous ne le renommons donc pas en PR. Stats issues d'arammayhem.com, qui ne nomme pas sa source de données.",
     "footnote_aramgg": "Classés par notre moteur de notation pour {champion}. Le WR et le PR sont les taux de chaque augment tous champions confondus, pas ceux de {champion}. {wrNote} « Vu » est le taux d'apparition de cet augment sur {champion} selon ARAMGG ; son dénominateur n'est pas défini, nous ne le renommons donc pas en PR. Stats issues d'ARAMGG, qui indique qu'elles reposent sur des instantanés des statistiques publiques de Tencent Chine.",
     "footnote_aramkit": "Classés par notre moteur de notation pour {champion}. Le WR et le PR sont les taux de chaque augment tous champions confondus, pas ceux de {champion}. {wrNote} « Vu » est le taux de cet augment sur {champion} selon ARAMKit ; son dénominateur n'est pas défini, nous ne le renommons donc pas en PR. Stats issues d'ARAMKit.",
+    "footnote_aramhex": "Classé par notre moteur de notation pour {champion}. WR et PR sont les taux de chaque augment sur tous les champions, pas ceux de {champion}. {wrNote} « Vu » est la part des parties de {champion} où l'augment était détenu, d'après les chiffres d'AramHex. Statistiques d'AramHex.",
     "footnoteChampion": "Le taux de victoire et le taux de sélection sont ceux de {champion} avec chaque augment, d'après {source} ; un choix les affiche pour ce choix uniquement. Les lignes sous {min} parties sont grisées et classées en dernier. Les raisons d'adéquation viennent de notre moteur de notation.",
     "footnoteChampionEmpirical": "Le taux de victoire et le taux de sélection sont ceux de {champion} avec chaque augment, d'après {source} ; un choix les affiche pour ce choix uniquement. Les lignes sous {min} parties sont grisées et classées en dernier. Chaque raison compare les résultats d'un augment sur {champion} et sur l'ensemble des champions.",
     "wrNote_globalCopy": "Le WR d'augment par champion de la source est une copie de la valeur globale.",
@@ -1778,6 +1787,7 @@
     "faqDataA_arammayhem": "Les stats des champions et des augments proviennent d'arammayhem.com. Ce site ne nomme pas sa source de données et ne publie ni sa population ni le nombre de parties : considérez donc les taux comme des estimations. Les taux de victoire et de sélection des augments sont mesurés tous champions confondus. Les effets et icônes proviennent des données de jeu de Riot.",
     "faqDataA_aramgg": "Les stats des champions et des augments proviennent d'ARAMGG. ARAMGG indique que ses classements reposent sur des instantanés des statistiques publiques de Tencent Chine ; nous ne l'avons pas vérifié, et il ne documente pas entièrement sa population : considérez donc les taux comme des estimations. Les taux de victoire et de sélection des augments sont mesurés tous champions confondus. Les effets et icônes proviennent des données de jeu de Riot.",
     "faqDataA_aramkit": "Les stats des champions et des augments proviennent d'ARAMKit. ARAMKit indique que ses données proviennent d'échantillons de parties, de ressources publiques du jeu et d'un traitement automatisé ; il ne nomme pas le serveur d'où viennent ses parties et ne documente pas entièrement sa population, et nous ne l'avons pas vérifié : considérez donc les taux comme des estimations. Les taux de victoire et de sélection des augments sont mesurés tous champions confondus. Les effets et icônes proviennent des données de jeu de Riot.",
+    "faqDataA_aramhex": "En début de patch, tant que notre source principale n'a pas de données, les statistiques de champions et d'augments viennent d'AramHex (github.com/czgreat/aramhex-data). AramHex compte des parties ARAM : Chaos du serveur chinois qu'il collecte lui-même ; nous ne l'avons pas vérifié, considérez donc les taux comme des estimations. Les taux de victoire et de sélection des augments portent sur tous les champions. Les effets et icônes viennent des données du jeu de Riot.",
     "faqRiotQ": "Est-ce autorisé par Riot ?",
     "faqRiotA": "wasfun.lol utilise des données publiques et vos propres saisies manuelles. Il n'automatise pas le jeu, n'accède à aucune information cachée et n'est pas affilié à Riot Games.",
     "billingTitle": "Facturation",

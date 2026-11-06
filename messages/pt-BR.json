@@ -136,6 +136,7 @@
     "lead_arammayhem": "Tiers, taxas de vitória e um plano para cada campeão. Estatísticas do arammayhem.com.",
     "lead_aramgg": "Tiers, taxas de vitória e um plano para cada campeão. Estatísticas do ARAMGG.",
     "lead_aramkit": "Tiers, taxas de vitória e um plano para cada campeão. Estatísticas do ARAMKit.",
+    "lead_aramhex": "Tiers, taxas de vitória e um plano para cada campeão. Estatísticas do AramHex.",
     "searchChamps": "Buscar entre {count} campeões",
     "browseTiers": "Ver tiers",
     "statChampions": "Campeões",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Tiers e taxas de vitória do arammayhem.com.",
     "lead_aramgg": "Tiers e taxas de vitória do ARAMGG.",
     "lead_aramkit": "Tiers e taxas de vitória do ARAMKit.",
+    "lead_aramhex": "Tiers e taxas de vitória do AramHex.",
     "changeNote": "▲▼ mostram a mudança desde a atualização {patch}.",
     "pageTitle": "Tiers de campeões",
     "sideBlue": "Lado azul",
@@ -810,6 +812,7 @@
     "dataSource_arammayhem": "Estatísticas do arammayhem.com, que não informa a fonte dos dados nem publica o número de partidas; parecem cobrir os servidores chineses (não verificado). Dados do jogo do CommunityDragon e do Data Dragon da Riot.",
     "dataSource_aramgg": "Estatísticas de Aprimoramentos do ARAMGG, que diz que seus rankings se baseiam em instantâneos de estatísticas públicas da Tencent China (não verificamos isso). Dados do jogo do CommunityDragon e do Data Dragon da Riot.",
     "dataSource_aramkit": "Estatísticas de Aprimoramentos do ARAMKit, que descreve seus dados como amostras de partidas e não informa de qual servidor elas vêm (não verificamos isso). Dados do jogo do CommunityDragon e do Data Dragon da Riot.",
+    "dataSource_aramhex": "Estatísticas de Aprimoramentos do AramHex (github.com/czgreat/aramhex-data), que conta partidas de ARAM: Desordem do servidor chinês coletadas por ele mesmo; usamos no início de um patch, até nossa fonte principal ter dados (não verificado por nós). Dados do jogo do CommunityDragon e do Data Dragon da Riot.",
     "notAffiliated": "Não afiliado à Riot Games",
     "patchLabel": "Atualização {patch}",
     "lastUpdated": "Atualizado em {date}",
@@ -1247,7 +1250,8 @@
     "dataTitle": "Dados e correções",
     "dataBody_arammayhem": "Os dados do jogo vêm do arammayhem.com e do Data Dragon da Riot. Viu algo errado? Avise a gente e vamos corrigir.",
     "dataBody_aramgg": "Os dados do jogo vêm do ARAMGG e do Data Dragon da Riot. Viu algo errado? Avise a gente e vamos corrigir.",
-    "dataBody_aramkit": "Os dados do jogo vêm do ARAMKit e do Data Dragon da Riot. Viu algo errado? Avise a gente e vamos corrigir."
+    "dataBody_aramkit": "Os dados do jogo vêm do ARAMKit e do Data Dragon da Riot. Viu algo errado? Avise a gente e vamos corrigir.",
+    "dataBody_aramhex": "Os dados do jogo vêm do AramHex e do Data Dragon da Riot. Viu algo errado? Avise e nós corrigimos."
   },
   "privacy": {
     "title": "Privacidade e uso de dados",
@@ -1279,6 +1283,7 @@
     "dataBody_arammayhem": "Nosso pipeline público de dados combina o arammayhem, os feeds do CommunityDragon e do Data Dragon da Riot e a wiki de League of Legends. Ele roda diariamente e atualiza o catálogo público conforme a atualização atual e os dados das fontes mudam.",
     "dataBody_aramgg": "Nosso pipeline público de dados combina o ARAMGG, os feeds do CommunityDragon e do Data Dragon da Riot e a wiki de League of Legends. Ele roda diariamente e atualiza o catálogo público conforme a atualização atual e os dados das fontes mudam.",
     "dataBody_aramkit": "Nosso pipeline público de dados combina o ARAMKit, os feeds do CommunityDragon e do Data Dragon da Riot e a wiki de League of Legends. Ele roda diariamente e atualiza o catálogo público conforme a atualização atual e os dados das fontes mudam.",
+    "dataBody_aramhex": "Nosso pipeline de dados públicos combina o AramHex (github.com/czgreat/aramhex-data, no início de um patch), os dados do CommunityDragon e do Data Dragon da Riot e a wiki de League of Legends. Ele roda todo dia e atualiza o catálogo público quando o patch atual ou os dados de origem mudam.",
     "disclaimerTitle": "Aviso da Riot Games",
     "contactTitle": "Contato",
     "contactBody": "Tem uma dúvida, encontrou um problema nos dados ou quer dar um feedback? Entre em contato.",
@@ -1415,6 +1420,7 @@
     "sources_p_arammayhem": "As taxas de vitória e de escolha vêm do arammayhem.com, coletadas diariamente. Esse site não diz de onde vêm seus números; eles parecem cobrir partidas dos servidores chineses, o que não conseguimos verificar. Ele publica taxas, não número de partidas, e publica os resultados dos Aprimoramentos de todos os campeões juntos: as taxas de vitória de Aprimoramentos por campeão são cópias da taxa geral de cada Aprimoramento, então nunca as mostramos como se fossem do campeão.",
     "sources_p_aramgg": "As taxas de vitória e de escolha vêm do ARAMGG (aramgg.com), coletadas diariamente. O ARAMGG diz que seus rankings de campeões e Aprimoramentos se baseiam em instantâneos de estatísticas públicas da Tencent China e que suas builds usam APIs públicas de terceiros; não verificamos nenhuma das duas afirmações. O ARAMGG publica o número de partidas de algumas linhas, e suas taxas de vitória de Aprimoramentos por campeão são específicas do campeão quando ele as fornece. As páginas públicas mostram a taxa de cada Aprimoramento em todos os campeões.",
     "sources_p_aramkit": "As taxas de vitória e de escolha vêm do ARAMKit (aramkit.com), lidas uma vez a cada lançamento de dados do ARAMKit. O ARAMKit diz que seus dados vêm de amostras de partidas, recursos públicos do jogo e processamento automatizado; ele não informa de qual servidor vêm as partidas, e não verificamos seus dados. O ARAMKit publica o número de partidas das suas linhas, e suas taxas de vitória de Aprimoramentos por campeão são específicas do campeão. As páginas públicas mostram a taxa de cada Aprimoramento em todos os campeões.",
+    "sources_p_aramhex": "As taxas de vitória e de escolha vêm do AramHex (github.com/czgreat/aramhex-data), que usamos no início de um patch até nossa fonte principal ter dados. O AramHex conta partidas de ARAM: Desordem do servidor chinês coletadas por ele mesmo; não verificamos seus dados. Ele publica partidas e vitórias em cada linha, e suas taxas de vitória de Aprimoramentos por campeão são do próprio campeão. Tiers e taxas de escolha são calculados por nós a partir dos números dele. As páginas públicas mostram a taxa de cada Aprimoramento em todos os campeões.",
     "estimand_h": "O que é medido",
     "estimand_p": "O número é a taxa de vitória nas partidas em que a opção foi escolhida. Isso é uma associação, não uma causa: jogadores mais fortes e partidas mais longas podem escolher algumas opções com mais frequência. Cada opção é comparada com as outras opções da mesma raridade (ganho), e o ruído dela usa a taxa de vitória média do conjunto, nunca a própria.",
     "letters_h": "O que uma letra significa",
@@ -1427,7 +1433,8 @@
     "cannot_p": "A fonte não dá margens de erro, e nenhuma letra é dada com as partidas de um único campeão. As taxas de vitória da ordem de build contam só partidas que completaram o caminho, então os caminhos são ordenados entre si e nunca avaliados.",
     "provenance_arammayhem": "Dados: arammayhem.com (fonte não informada; região não verificada). Dados de campeões e itens: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Dados: ARAMGG (diz que seus rankings usam instantâneos de estatísticas públicas da Tencent China; não verificado por nós). Dados de campeões e itens: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Dados: ARAMKit (não informa de qual servidor vêm suas partidas; não verificado por nós). Dados de campeões e itens: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Dados: ARAMKit (não informa de qual servidor vêm suas partidas; não verificado por nós). Dados de campeões e itens: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Dados: AramHex, github.com/czgreat/aramhex-data (partidas do servidor chinês; não verificado por nós). Dados de campeões e itens: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Verificar troca",
@@ -1625,6 +1632,7 @@
     "lead_arammayhem": "Taxas de vitória e de escolha em todos os campeões, do arammayhem.com. Selecione um Aprimoramento para ver o efeito, as mudanças por atualização e os campeões que combinam com ele.",
     "lead_aramgg": "Taxas de vitória e de escolha em todos os campeões, do ARAMGG. Selecione um Aprimoramento para ver o efeito, as mudanças por atualização e os campeões que combinam com ele.",
     "lead_aramkit": "Taxas de vitória e de escolha em todos os campeões, do ARAMKit. Selecione um Aprimoramento para ver o efeito, as mudanças por atualização e os campeões que combinam com ele.",
+    "lead_aramhex": "Taxas de vitória e de escolha em todos os campeões, do AramHex. Escolha um Aprimoramento para ver o efeito, as mudanças de patch e os campeões que combinam com ele.",
     "leadNoStats": "Todos os Aprimoramentos do ARAM: Desordem. Selecione um para ver o efeito e as mudanças por atualização.",
     "statsDate": "Estatísticas medidas em {date}",
     "tabAll": "Todos",
@@ -1705,6 +1713,7 @@
     "footnote_arammayhem": "Classificado pelo nosso motor de notas para {champion}. TV e TE são as taxas de cada Aprimoramento em todos os campeões, não as de {champion}. {wrNote} “Vista” é a taxa de aparição daquele Aprimoramento em {champion} segundo a fonte; a fonte não define o denominador nem publica o número de partidas, então não a chamamos de TE. Estatísticas do arammayhem.com, que não informa a fonte dos dados.",
     "footnote_aramgg": "Classificado pelo nosso motor de notas para {champion}. TV e TE são as taxas de cada Aprimoramento em todos os campeões, não as de {champion}. {wrNote} “Vista” é a taxa de aparição daquele Aprimoramento em {champion} segundo o ARAMGG; o denominador não é definido, então não a chamamos de TE. Estatísticas do ARAMGG, que diz se basear em instantâneos de estatísticas públicas da Tencent China.",
     "footnote_aramkit": "Classificado pelo nosso motor de notas para {champion}. TV e TE são as taxas de cada Aprimoramento em todos os campeões, não as de {champion}. {wrNote} “Vista” é a taxa daquele Aprimoramento em {champion} segundo o ARAMKit; o denominador não é definido, então não a chamamos de TE. Estatísticas do ARAMKit.",
+    "footnote_aramhex": "Ordenado pelo nosso motor de avaliação para {champion}. WR e PR são as taxas de cada Aprimoramento em todos os campeões, não as de {champion}. {wrNote} “Visto” é a parcela das partidas de {champion} em que o Aprimoramento estava em posse, pelos números do AramHex. Estatísticas do AramHex.",
     "footnoteChampion": "A taxa de vitória e a taxa de escolha são as de {champion} com cada Aprimoramento, segundo {source}; uma escolha específica as mostra só naquela escolha. Linhas com menos de {min} partidas ficam esmaecidas e no fim. Os motivos de afinidade vêm do nosso motor de notas.",
     "footnoteChampionEmpirical": "A taxa de vitória e a taxa de escolha são as de {champion} com cada Aprimoramento, segundo {source}; uma escolha específica as mostra só naquela escolha. Linhas com menos de {min} partidas ficam esmaecidas e no fim. Cada motivo compara o desempenho de um Aprimoramento com {champion} e com todos os campeões.",
     "wrNote_globalCopy": "A TV de Aprimoramento por campeão da fonte é uma cópia do valor global.",
@@ -1778,6 +1787,7 @@
     "faqDataA_arammayhem": "As estatísticas de campeões e Aprimoramentos vêm do arammayhem.com. Ele não informa a fonte dos dados nem publica a população ou o número de partidas, então trate as taxas como estimativas. As taxas de vitória e de escolha dos Aprimoramentos são medidas em todos os campeões. Efeitos e ícones vêm dos dados do jogo da Riot.",
     "faqDataA_aramgg": "As estatísticas de campeões e Aprimoramentos vêm do ARAMGG. O ARAMGG diz que seus rankings se baseiam em instantâneos de estatísticas públicas da Tencent China; não verificamos isso, e ele não documenta totalmente sua população, então trate as taxas como estimativas. As taxas de vitória e de escolha dos Aprimoramentos são medidas em todos os campeões. Efeitos e ícones vêm dos dados do jogo da Riot.",
     "faqDataA_aramkit": "As estatísticas de campeões e Aprimoramentos vêm do ARAMKit. O ARAMKit diz que seus dados vêm de amostras de partidas, recursos públicos do jogo e processamento automatizado; ele não informa de qual servidor vêm as partidas nem documenta totalmente sua população, e não verificamos isso, então trate as taxas como estimativas. As taxas de vitória e de escolha dos Aprimoramentos são medidas em todos os campeões. Efeitos e ícones vêm dos dados do jogo da Riot.",
+    "faqDataA_aramhex": "No início de um patch, até nossa fonte principal ter dados, as estatísticas de campeões e Aprimoramentos vêm do AramHex (github.com/czgreat/aramhex-data). O AramHex conta partidas de ARAM: Desordem do servidor chinês coletadas por ele mesmo; não verificamos isso, então trate as taxas como estimativas. As taxas de vitória e de escolha dos Aprimoramentos são medidas em todos os campeões. Efeitos e ícones vêm dos dados do jogo da Riot.",
     "faqRiotQ": "A Riot permite isso?",
     "faqRiotA": "O wasfun.lol usa dados públicos e as informações que você insere manualmente. Ele não automatiza a jogabilidade nem acessa informações ocultas, e não é afiliado à Riot Games.",
     "billingTitle": "Cobrança",
