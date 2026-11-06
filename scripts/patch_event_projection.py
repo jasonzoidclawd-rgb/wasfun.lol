@@ -71,6 +71,7 @@ PUBLIC_EVENT_FIELDS = (
     "is_hotfix",
     "known",
     "href",
+    "icon",
 )
 
 

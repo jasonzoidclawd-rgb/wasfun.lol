@@ -397,6 +397,17 @@ class AugmentNameTests(unittest.TestCase):
 
         self.assertEqual(names, {"RISE": {"zh-tw": "崛起"}, "OneHitWonder": {"zh-tw": "一片歌手"}})
 
+    def test_an_untranslated_string_key_is_never_a_name(self):
+        # 26.23 PBE: zh-CN returned the raw key for three new augments.
+        sources = FakeSources(rosters={
+            self.url("pbe", "zh_tw"): [{"augmentNameId": "Fortified", "nameTRA": "全面強化"}],
+            self.url("pbe", "zh_cn"): [{"augmentNameId": "Fortified", "nameTRA": "Fortified_Name"}],
+        })
+
+        names = build_augment_names({"pbe": {"Fortified": "Fortified"}, "latest": {}}, sources)
+
+        self.assertEqual(names, {"Fortified": {"zh-tw": "全面強化"}})
+
 
 class DocumentTests(unittest.TestCase):
     def setUp(self):
