@@ -22,7 +22,13 @@ schedule. `patch-watch.yml` runs this hourly on the Mac runner and starts
               `dataVersion`). One page read, only every third hour: ARAMKit's
               terms ban high-frequency automation, and it publishes about once
               a day, so a new release still lands within about three hours
-              instead of waiting for the next scheduled refresh.
+              instead of waiting for the next scheduled refresh. While the
+              promoted feeds are the AramHex gap filler's, an ARAMKit release
+              older than their patch is not news (it would not replace them).
+  aramhex   — only with WASFUN_ARAMHEX_LANE=on: AramHex's latest.json has a
+              release for the published structural patch that the feeds do not
+              carry yet (an older-patch feed, or an older AramHex seq). One
+              GitHub raw read an hour.
 
 A source that cannot be read is reported and never triggers a refresh on its
 own: an outage is not an update. Always exits 0; the JSON verdict on stdout is
@@ -32,6 +38,7 @@ the result.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -84,6 +91,38 @@ def published_aramkit(internal_dir: Path = INTERNAL_DIR) -> str | None:
     return version if isinstance(version, str) and version else None
 
 
+def published_stats(internal_dir: Path = INTERNAL_DIR) -> dict[str, str | None]:
+    """The promoted augment feed's provider, patch and dataVersion."""
+    data = _read_json(internal_dir / "augment-stats-feed.json")
+    data = data if isinstance(data, dict) else {}
+    provider = (data.get("provenance") or {}).get("provider")
+    return {"provider": provider if isinstance(provider, str) else None,
+            "patch": data.get("patch") if isinstance(data.get("patch"), str) else None,
+            "dataVersion": data.get("dataVersion") if isinstance(data.get("dataVersion"), str) else None}
+
+
+def aramhex_watched() -> bool:
+    return os.environ.get("WASFUN_ARAMHEX_LANE", "").strip().lower() == "on"
+
+
+def _patch_older(patch: str | None, than: str | None) -> bool:
+    from patch_version import parse_patch
+
+    try:
+        return bool(patch and than) and parse_patch(patch)[:2] < parse_patch(than)[:2]
+    except ValueError:
+        return False
+
+
+def aramhex_is_news(stats: dict[str, str | None], structural: str | None, upstream: dict | None) -> bool:
+    """AramHex has a release for the published structural patch the feeds don't carry yet."""
+    if not upstream or not structural or upstream.get("patch") != structural:
+        return False
+    if stats.get("provider") == "aramhex":
+        return stats.get("dataVersion") != upstream.get("dataVersion")
+    return _patch_older(stats.get("patch"), structural)
+
+
 def aramkit_due(now: datetime) -> bool:
     return now.hour % ARAMKIT_EVERY_HOURS == 0
 
@@ -124,6 +163,8 @@ def decide(
     aramkit_release: str | None = None,
     riot_updates: str | None = None,
     published_updates: str | None = None,
+    stats: dict[str, str | None] | None = None,
+    aramhex_release: dict | None = None,
 ) -> dict[str, Any]:
     reasons: list[str] = []
     signals: list[str] = []
@@ -137,7 +178,21 @@ def decide(
         shown = ", ".join(sorted(builds)) or "none"
         reasons.append(f"cdragon: latest build {cdragon_build} differs from snapshots ({shown})")
         signals.append(f"cdragon {cdragon_build.split('+', 1)[0]}")
-    if aramkit_is_newer(aramkit_published, aramkit_release):
+    stats = stats or {}
+    aramkit_behind = False
+    if aramkit_release and stats.get("provider") == "aramhex":
+        from aramgg_normalize import patch_from_client_version
+        from aramkit_normalize import DATA_PATH_RE
+
+        match = DATA_PATH_RE.fullmatch(aramkit_release)
+        aramkit_patch = patch_from_client_version(match.group(1), "ARAMKit dataPath") if match else None
+        # an ARAMKit release older than the gap filler's patch would not replace it
+        aramkit_behind = _patch_older(aramkit_patch, stats.get("patch"))
+    if aramhex_is_news(stats, published, aramhex_release):
+        reasons.append(f"aramhex: release {aramhex_release['dataVersion']} for patch {published} "
+                       f"not in the feeds ({stats.get('dataVersion')})")
+        signals.append(f"aramhex {aramhex_release['dataVersion'].removeprefix('aramhex/')}")
+    if not aramkit_behind and aramkit_is_newer(aramkit_published, aramkit_release):
         reasons.append(f"aramkit: release {aramkit_release} newer than published {aramkit_published}")
         signals.append("aramkit " + "-".join(aramkit_release.removeprefix("data/").split("-")[:2]))
     return {
@@ -155,6 +210,7 @@ def decide(
         "cdragon_build": cdragon_build,
         "aramkit_published": aramkit_published,
         "aramkit_release": aramkit_release,
+        "aramhex_release": aramhex_release,
     }
 
 
@@ -185,6 +241,15 @@ def fetch_aramkit_release() -> str | None:
     return AramkitHttpClient().fetch_version_payload()["dataPath"]
 
 
+def fetch_aramhex_release() -> dict | None:
+    """{"patch": year-based patch, "dataVersion": ...} of AramHex's latest.json."""
+    from aramhex_client import AramhexHttpClient
+    from aramhex_normalize import release
+
+    rel = release(AramhexHttpClient().fetch_version_payload())
+    return {"patch": rel["patch"], "dataVersion": rel["dataVersion"]}
+
+
 def _attempt(read: Callable[[], Any], label: str, errors: list[str]) -> Any:
     try:
         return read()
@@ -198,6 +263,8 @@ def main(
     fetch_riot: Callable[[], tuple[str | None, str | None] | str | None] = fetch_riot_patch,
     fetch_cdragon: Callable[[], str | None] = fetch_cdragon_build,
     fetch_aramkit: Callable[[], str | None] = fetch_aramkit_release,
+    fetch_aramhex: Callable[[], dict | None] = fetch_aramhex_release,
+    watch_aramhex: bool | None = None,
     now: datetime | None = None,
     public_dir: Path = PUBLIC_DIR,
     internal_dir: Path = INTERNAL_DIR,
@@ -207,6 +274,9 @@ def main(
     if aramkit_due(now or datetime.now(timezone.utc)):
         aramkit_release = _attempt(fetch_aramkit, "aramkit", errors)
     published = published_patch(public_dir)
+    aramhex_release = None
+    if aramhex_watched() if watch_aramhex is None else watch_aramhex:
+        aramhex_release = _attempt(fetch_aramhex, "aramhex", errors)
     riot = _attempt(fetch_riot, "riot", errors)
     # A reader may give the patch alone: then the section is unknown, never "changed".
     riot_patch, riot_updates = riot if isinstance(riot, tuple) else (riot, None)
@@ -219,6 +289,8 @@ def main(
         cdragon_build=_attempt(fetch_cdragon, "cdragon", errors),
         aramkit_published=published_aramkit(internal_dir),
         aramkit_release=aramkit_release,
+        stats=published_stats(internal_dir),
+        aramhex_release=aramhex_release,
     )
     verdict["errors"] = errors
     return verdict

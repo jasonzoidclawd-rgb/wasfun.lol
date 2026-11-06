@@ -70,6 +70,13 @@ jobs:
           # promoted, ARAMGG is not called. Set to anything but "on" to hand the
           # feeds back to ARAMGG.
           WASFUN_ARAMKIT_LANE: "on"
+          # AramHex public files (github.com/czgreat/aramhex-data) as a gap
+          # filler only: used while ARAMKit has no release for Riot's patch,
+          # whole feeds, until ARAMKit publishes it (owner decision "Gap filler,
+          # ship now", 2026-11-06; an owner-accepted CC BY-NC licence risk
+          # recorded in scripts/aramhex_contract.py). Anything but "on" turns
+          # the gap filler off and leaves ARAMKit as it was.
+          WASFUN_ARAMHEX_LANE: "on"
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 

@@ -410,10 +410,32 @@ run_stats_v3() {
   # refresh keeps them (degraded) rather than switching provider for a day;
   # only switching the ARAMKit lane off (exit 2) hands the feeds back to
   # ARAMGG, as a whole.
+  #
+  # AramHex gap lane (owner decision "Gap filler, ship now", 2026-11-06; an
+  # owner-accepted licence risk: scripts/aramhex_contract.py). With
+  # WASFUN_ARAMHEX_LANE=on the ARAMKit lane exits 4, touching nothing, while
+  # ARAMKit has no release for Riot's patch (or only one older than the promoted
+  # feeds). AramHex then promotes its release for Riot's patch, whole feeds; if it
+  # has none (2) or fails (3), the ARAMKit lane reruns without the Riot-patch
+  # check, and a 4 then means the promoted feeds are newer than ARAMKit's and stay.
+  # Once ARAMKit publishes Riot's patch it takes the feeds back on the next run.
   local aramkit=0
   python3 scripts/fetch_aramkit_stats.py || aramkit=$?
+  if [ "$aramkit" -eq 4 ]; then
+    local aramhex=0
+    python3 scripts/fetch_aramhex_stats.py || aramhex=$?
+    if [ "$aramhex" -eq 0 ]; then
+      aramkit=0
+    else
+      [ "$aramhex" -ne 2 ] && DEGRADED_LANES+=("aramhex")
+      aramkit=0
+      WASFUN_ARAMHEX_GAP=off python3 scripts/fetch_aramkit_stats.py || aramkit=$?
+      [ "$aramkit" -eq 4 ] && aramkit=0
+    fi
+  fi
+  # the feeds count as a production provider's when ARAMKit's or the AramHex gap lane's
   local promoted_aramkit=0
-  grep -Eq '"provider": *"aramkit"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
+  grep -Eq '"provider": *"(aramkit|aramhex)"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
     && promoted_aramkit=1
   local aramgg=2
   if [ "$aramkit" -eq 0 ]; then

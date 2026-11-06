@@ -73,6 +73,7 @@
     "lead_arammayhem": "全チャンピオンのTier、勝率、プラン。統計は arammayhem.com より。",
     "lead_aramgg": "全チャンピオンのTier、勝率、プラン。統計は ARAMGG より。",
     "lead_aramkit": "全チャンピオンのTier、勝率、プラン。統計は ARAMKit より。",
+    "lead_aramhex": "全チャンピオンのティア、勝率、プラン。統計は AramHex より。",
     "searchChamps": "{count}体のチャンピオンを検索",
     "browseTiers": "Tier一覧",
     "statChampions": "チャンピオン",
@@ -181,6 +182,7 @@
     "lead_arammayhem": "Tierと勝率は arammayhem.com より。",
     "lead_aramgg": "Tierと勝率は ARAMGG より。",
     "lead_aramkit": "Tierと勝率は ARAMKit より。",
+    "lead_aramhex": "ティアと勝率は AramHex より。",
     "changeNote": "▲▼ はパッチ{patch}からの変化です。",
     "pageTitle": "チャンピオンTier",
     "sideBlue": "ブルー側",
@@ -728,6 +730,7 @@
     "dataSource_arammayhem": "統計は arammayhem.com より。同サイトはデータの出所も試合数も公開していません。中国サーバーのデータとみられます（未確認）。ゲームデータは Riot の CommunityDragon と Data Dragon より。",
     "dataSource_aramgg": "オーグメント統計は ARAMGG より。同サイトはランキングがテンセント中国の公開統計スナップショットに基づくと説明しています（当サイトでは未確認）。ゲームデータは Riot の CommunityDragon と Data Dragon より。",
     "dataSource_aramkit": "オーグメント統計は ARAMKit より。同サイトはデータを試合サンプルと説明していますが、どのサーバーの試合かは示していません（当サイトでは未確認）。ゲームデータは Riot の CommunityDragon と Data Dragon より。",
+    "dataSource_aramhex": "オーグメントの統計は AramHex（github.com/czgreat/aramhex-data）より。AramHex が自ら集めた中国サーバーの ランダムミッド：メイヘム の試合を集計したもので、パッチ直後、メインのデータ元に新パッチのデータがまだない間だけ使います（当サイトでは未検証）。ゲームデータは Riot の CommunityDragon と Data Dragon より。",
     "notAffiliated": "Riot Gamesとは無関係です",
     "patchLabel": "パッチ {patch}",
     "lastUpdated": "更新日 {date}",
@@ -1179,7 +1182,8 @@
     "dataTitle": "データと修正",
     "dataBody_arammayhem": "ゲームデータは arammayhem.com と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。",
     "dataBody_aramgg": "ゲームデータは ARAMGG と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。",
-    "dataBody_aramkit": "ゲームデータは ARAMKit と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。"
+    "dataBody_aramkit": "ゲームデータは ARAMKit と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。",
+    "dataBody_aramhex": "ゲームデータは AramHex と Riot の Data Dragon から取得しています。誤りを見つけたらお知らせください。修正します。"
   },
   "privacy": {
     "title": "プライバシーとデータの取り扱い",
@@ -1279,6 +1283,7 @@
     "dataBody_arammayhem": "公開データパイプラインは、arammayhem、Riot の CommunityDragon と Data Dragon、League of Legends Wiki を組み合わせています。パイプラインは毎日実行され、現行パッチと各ソースの変化に合わせて公開カタログを更新します。",
     "dataBody_aramgg": "公開データパイプラインは、ARAMGG、Riot の CommunityDragon と Data Dragon、League of Legends Wiki を組み合わせています。パイプラインは毎日実行され、現行パッチと各ソースの変化に合わせて公開カタログを更新します。",
     "dataBody_aramkit": "公開データパイプラインは、ARAMKit、Riot の CommunityDragon と Data Dragon、League of Legends Wiki を組み合わせています。パイプラインは毎日実行され、現行パッチと各ソースの変化に合わせて公開カタログを更新します。",
+    "dataBody_aramhex": "公開データパイプラインは AramHex（github.com/czgreat/aramhex-data、パッチ直後に使用）、Riot の CommunityDragon と Data Dragon のデータ、League of Legends Wiki を組み合わせています。毎日実行され、現在のパッチと元データの変化に合わせて公開カタログを更新します。",
     "disclaimerTitle": "Riot Games に関する免責事項",
     "contactTitle": "お問い合わせ",
     "contactBody": "質問、データの誤り、フィードバックがあれば、お気軽にご連絡ください。",
@@ -1415,6 +1420,7 @@
     "sources_p_arammayhem": "勝率とピック率は arammayhem.com から毎日取得しています。このサイトは数値の出典を示していません。中国サーバーの試合を集計しているようですが、確認できていません。公開されているのは比率だけで試合数はなく、オーグメントの結果は全チャンピオン合計です。チャンピオン別のオーグメント勝率は各オーグメント全体の勝率の複製なので、チャンピオン自身の勝率としては表示しません。",
     "sources_p_aramgg": "勝率とピック率は ARAMGG（aramgg.com）から毎日取得しています。ARAMGG は、チャンピオンとオーグメントのランキングがテンセント中国の公開統計スナップショットに基づき、ビルドは公開されたサードパーティ API を使っていると説明していますが、どちらも当サイトでは確認できていません。ARAMGG は一部の行で試合数を公開しており、チャンピオン別のオーグメント勝率は、提供されている場合そのチャンピオン自身の値です。公開ページには各オーグメントの全チャンピオン合計の値を表示します。",
     "sources_p_aramkit": "勝率とピック率は ARAMKit（aramkit.com）から、ARAMKit の新しいデータ公開ごとに一度取得しています。ARAMKit はデータが試合サンプル、公開ゲームリソース、自動処理に由来すると説明していますが、どのサーバーの試合かは示しておらず、当サイトでもデータを確認できていません。ARAMKit は各行の試合数を公開しており、チャンピオン別のオーグメント勝率はそのチャンピオン自身の値です。公開ページには各オーグメントの全チャンピオン合計の値を表示します。",
+    "sources_p_aramhex": "勝率とピック率は AramHex（github.com/czgreat/aramhex-data）より。パッチ直後、メインのデータ元に新パッチのデータがまだない間だけ使います。AramHex は自ら集めた中国サーバーの ランダムミッド：メイヘム の試合を集計しています。当サイトではそのデータを検証していません。全行に試合数と勝利数が公開されており、チャンピオンごとのオーグメント勝率はそのチャンピオン自身のものです。ティアとピック率は当サイトがその試合数から算出しています。公開ページには各オーグメントの全チャンピオン合計の率を表示します。",
     "estimand_h": "何を測っているか",
     "estimand_p": "数値は「その選択肢を取った試合の勝率」です。これは相関であり因果ではありません。強いプレイヤーや長い試合ほど特定の選択肢を取りやすいことがあります。各選択肢は同じレアリティの他の選択肢と比べ（差）、ノイズはその選択肢自身の勝率ではなくセット全体の平均勝率から計算します。",
     "letters_h": "評価の意味",
@@ -1427,7 +1433,8 @@
     "cannot_p": "データ元に誤差の幅はなく、1 体のチャンピオンの試合だけで評価を付けることもありません。ビルド順の勝率はそのルートを完成させた試合だけを数えるため、ルート同士の順位付けのみで評価は付けません。",
     "provenance_arammayhem": "データ：arammayhem.com（出典未記載、地域は未確認）。チャンピオン・アイテムデータ：Riot Games（Data Dragon、CommunityDragon）。",
     "provenance_aramgg": "データ：ARAMGG（ランキングにテンセント中国の公開統計スナップショットを使用と説明。当サイトでは未確認）。チャンピオン・アイテムデータ：Riot Games（Data Dragon、CommunityDragon）。",
-    "provenance_aramkit": "データ：ARAMKit（どのサーバーの試合かは示されていません。当サイトでは未確認）。チャンピオン・アイテムデータ：Riot Games（Data Dragon、CommunityDragon）。"
+    "provenance_aramkit": "データ：ARAMKit（どのサーバーの試合かは示されていません。当サイトでは未確認）。チャンピオン・アイテムデータ：Riot Games（Data Dragon、CommunityDragon）。",
+    "provenance_aramhex": "データ：AramHex、github.com/czgreat/aramhex-data（中国サーバーの試合。当サイトでは未検証）。チャンピオンとアイテムのデータ：Riot Games（Data Dragon、CommunityDragon）。"
   },
   "swap": {
     "title": "スワップチェック",
@@ -1625,6 +1632,7 @@
     "lead_arammayhem": "全チャンピオン合計の勝率と採用率（arammayhem.com）。オーグメントを選ぶと効果、パッチ変更、相性の良いチャンピオンを表示します。",
     "lead_aramgg": "全チャンピオン合計の勝率と採用率（ARAMGG）。オーグメントを選ぶと効果、パッチ変更、相性の良いチャンピオンを表示します。",
     "lead_aramkit": "全チャンピオン合計の勝率と採用率（ARAMKit）。オーグメントを選ぶと効果、パッチ変更、相性の良いチャンピオンを表示します。",
+    "lead_aramhex": "全チャンピオン合計の勝率とピック率（AramHex より）。オーグメントを選ぶと効果、パッチでの変更、相性のいいチャンピオンを確認できます。",
     "leadNoStats": "ランダムミッド：メイヘムの全オーグメント。選ぶと効果とパッチ変更を表示します。",
     "statsDate": "統計計測日 {date}",
     "tabAll": "すべて",
@@ -1705,6 +1713,7 @@
     "footnote_arammayhem": "{champion} 向けに採点エンジンで順位付け。WR と PR はどちらも全チャンピオン合計の値で、{champion} 自身の値ではありません。{wrNote}「出現」はソースが示す {champion} での出現率で、分母も試合数も公開されていないため PR とは表記しません。統計は arammayhem.com（データの出所は非公開）より。",
     "footnote_aramgg": "{champion} 向けに採点エンジンで順位付け。WR と PR はどちらも全チャンピオン合計の値で、{champion} 自身の値ではありません。{wrNote}「出現」は ARAMGG が示す {champion} での出現率で、分母が定義されていないため PR とは表記しません。統計は ARAMGG より（同サイトはテンセント中国の公開統計スナップショットに基づくと説明しています）。",
     "footnote_aramkit": "{champion} 向けに採点エンジンで順位付け。WR と PR はどちらも全チャンピオン合計の値で、{champion} 自身の値ではありません。{wrNote}「出現」は ARAMKit が示す {champion} でのそのオーグメントの比率で、分母が定義されていないため PR とは表記しません。統計は ARAMKit より。",
+    "footnote_aramhex": "{champion} 向けに評価エンジンで並べています。WR と PR は各オーグメントの全チャンピオン合計の率で、{champion} 自身の率ではありません。{wrNote}「出現」は {champion} の試合のうちそのオーグメントを持っていた割合で、AramHex の試合数から算出しています。統計は AramHex より。",
     "footnoteChampion": "勝率とピック率は {champion} 自身の各オーグメントでの数値で、出典は {source} です。ピックを選ぶとそのピックでの数値だけを表示します。{min} 試合未満の行は薄く表示され、最後に並びます。相性の理由は当サイトの採点エンジンによるものです。",
     "footnoteChampionEmpirical": "勝率とピック率は {champion} 自身の各オーグメントでの数値で、出典は {source} です。ピックを選ぶとそのピックでの数値だけを表示します。{min} 試合未満の行は薄く表示され、最後に並びます。理由は、各オーグメントの {champion} での成績を全チャンピオンでの成績と比べたものです。",
     "wrNote_globalCopy": "ソースのチャンピオン別オーグメント WR は全体 WR の複製です。",
@@ -1778,6 +1787,7 @@
     "faqDataA_arammayhem": "チャンピオンとオーグメントの統計は arammayhem.com より。同サイトはデータの出所、母集団、試合数を公開していないため、数値は推定値として扱ってください。オーグメントの勝率と採用率は全チャンピオン合計。効果とアイコンは Riot のゲームデータです。",
     "faqDataA_aramgg": "チャンピオンとオーグメントの統計は ARAMGG より。ARAMGG はランキングがテンセント中国の公開統計スナップショットに基づくと説明していますが、当サイトでは未確認で、母集団も完全には公開されていないため、数値は推定値として扱ってください。オーグメントの勝率と採用率は全チャンピオン合計。効果とアイコンは Riot のゲームデータです。",
     "faqDataA_aramkit": "チャンピオンとオーグメントの統計は ARAMKit より。ARAMKit はデータが試合サンプル、公開ゲームリソース、自動処理に由来すると説明していますが、どのサーバーの試合かは示しておらず、母集団も完全には公開されていません。当サイトでは未確認のため、数値は推定値として扱ってください。オーグメントの勝率と採用率は全チャンピオン合計。効果とアイコンは Riot のゲームデータです。",
+    "faqDataA_aramhex": "パッチ直後、メインのデータ元に新パッチのデータがまだない間は、チャンピオンとオーグメントの統計は AramHex（github.com/czgreat/aramhex-data）より。AramHex は自ら集めた中国サーバーの ランダムミッド：メイヘム の試合を集計しています。当サイトでは検証していないため、率は推定値としてご覧ください。オーグメントの勝率とピック率は全チャンピオン合計です。効果とアイコンは Riot のゲームデータより。",
     "faqRiotQ": "Riot は許可していますか？",
     "faqRiotA": "wasfun.lol は公開データとユーザー自身の入力のみを使用し、ゲームの自動操作や非公開情報へのアクセスは行いません。Riot Games とは提携していません。",
     "billingTitle": "請求",

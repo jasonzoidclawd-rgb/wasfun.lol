@@ -63,6 +63,13 @@ so a checked-in snapshot only drifts.
   ARAMKit has promoted, ARAMGG is not called and step 18b follows ARAMKit;
   providers are never mixed. Its build feed carries per-pick rows
   (`augments[].stages`). Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
+- AramHex gap lane (owner decision "Gap filler, ship now", 2026-11-06; an
+  owner-accepted CC BY-NC licence risk, not a licence: `scripts/aramhex_contract.py`
+  `rights.basis`): `scripts/fetch_aramhex_stats.py` (`WASFUN_ARAMHEX_LANE`) promotes
+  AramHex's whole feeds only while ARAMKit has no release for Riot's structural
+  patch (the ARAMKit lane exits 4); ARAMKit takes them back once it publishes that
+  patch. AramHex has no item builds, stages or tiers: tiers are cut from its rank
+  (`aramhex_normalize.TIER_SHARES`), and champion pages show no builds meanwhile.
 - Membership is live via invite code (`/membership`). Stripe checkout is built
   but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.

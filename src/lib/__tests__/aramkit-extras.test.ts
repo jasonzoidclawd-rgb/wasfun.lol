@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   augmentHighRates,
+  extrasForFeed,
   itemPerformance,
   mapSides,
   rarityOdds,
@@ -91,5 +92,14 @@ describe("aramkit extras", () => {
     };
     const roles = { a: "mage", b: "mage", c: "unknown" } as Record<string, string>;
     expect(roleSides(feed, (s) => roles[s])).toEqual([{ role: "mage", blue: 53, red: 49 }]);
+  });
+
+  it("the extras show only beside the ARAMKit release the feeds came from", () => {
+    expect(extrasForFeed(doc, "data/16.21-20261028-630a0df07f2a")).toBe(doc);
+    // the AramHex gap lane holds the feeds: ARAMKit's older item and map rates must not sit beside them
+    expect(extrasForFeed(doc, "aramhex/16.22-normal-seq13")).toBeNull();
+    expect(extrasForFeed(doc, undefined)).toBeNull();
+    expect(extrasForFeed({ ...doc, dataVersion: undefined }, undefined)).toBeNull();
+    expect(extrasForFeed(null, "data/16.21-20261028-630a0df07f2a")).toBeNull();
   });
 });
