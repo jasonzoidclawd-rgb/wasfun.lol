@@ -539,7 +539,7 @@
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Inicia sesión gratis con Google para ver más campeones con los que {name} es fuerte o débil.",
     "whoMoreCta": "Inicia sesión para ver más",
-    "highRankNote": "Tasa de victoria en el grupo de rangos altos de ARAMKit (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos."
+    "highRankNote": "Tasa de victoria en el grupo de rangos altos (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",
@@ -624,11 +624,11 @@
     "standardCost": "Precio estándar {cost}",
     "rateWithin": "Clasificado entre {cls}",
     "usageChampions": "Campeones que lo construyen",
-    "usageChampionsNote": "Mejor tasa de victorias primero, solo campeones con {min}+ partidas. El número verde o rojo compara el objeto con los demás objetos terminados del campeón. Sumas de wasfun con datos de ARAMKit.",
+    "usageChampionsNote": "Mejor tasa de victorias primero, solo campeones con {min}+ partidas. El número verde o rojo compara el objeto con los demás objetos terminados del campeón. Sumas de wasfun.",
     "usageVs": "Puntos por encima o por debajo de los demás objetos terminados del campeón",
     "usageAugments": "Aumentos que llevan sus compradores",
-    "usageAugmentsNote": "Todos los campeones sumados, solo {min}+ partidas. Junto a la tasa de victorias está la mejora de ARAMKit.",
-    "usageLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos",
+    "usageAugmentsNote": "Todos los campeones sumados, solo {min}+ partidas. Junto a la tasa de victorias está la mejora de la pareja.",
+    "usageLift": "Mejora para este objeto con este aumento, en puntos",
     "perfTitle": "Tasa de victoria y de selección",
     "perfAnswer": "{name} gana el {wr}% de las partidas en las que se completa, y rinde mejor en {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} gana el {wr}% de las partidas en las que se completa.",
@@ -636,7 +636,7 @@
     "perfBySlot": "Por orden de objeto",
     "perfSlot": "Objeto {slot}",
     "perfVsAll": "Comparado con la tasa de victoria total del objeto",
-    "perfNote": "Datos de objetos de ARAMKit con todos los campeones. La tasa de selección es la parte de jugadores que completaron el objeto (en total o en esa clase); por orden, es la parte del objeto entre todos los objetos completados en ese puesto. El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
+    "perfNote": "Datos de objetos con todos los campeones. La tasa de selección es la parte de jugadores que completaron el objeto (en total o en esa clase); por orden, es la parte del objeto entre todos los objetos completados en ese puesto. El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas del parche",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "La probabilidad de la siguiente ronda, según la rareza de la ronda anterior.",
     "oddsStep": "Ronda {from} → ronda {to}",
     "oddsAfter": "Tras {rarity}",
-    "oddsNote": "Partidas de este parche en ARAMKit. Las rondas cuentan los aumentos elegidos de verdad, en orden.",
+    "oddsNote": "Partidas de este parche. Las rondas cuentan los aumentos elegidos de verdad, en orden.",
     "metaIndexTitle": "Tier list de aumentos de ARAM: Caos (ARAM Mayhem)",
     "metaTitle": "Aumentos de {rarity}: tier list de ARAM: Caos (ARAM Mayhem)"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "Objetos para tus aumentos",
     "fitsHint": "Toca «Tomé esta» en el aumento que elijas y aquí verás los objetos con los que este campeón ganó más llevándolo.",
     "fitsNone": "Aún ningún objeto tiene {min}+ partidas con los aumentos que tomaste.",
-    "fitsLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos"
+    "fitsLift": "Mejora para este objeto con este aumento, en puntos"
   },
   "loadout": {
     "title": "Configuración de {champion}",

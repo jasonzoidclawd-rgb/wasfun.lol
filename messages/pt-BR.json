@@ -539,7 +539,7 @@
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Entre grátis com o Google para ver mais campeões com que {name} é forte ou fraco.",
     "whoMoreCta": "Entre para ver mais",
-    "highRankNote": "Taxa de vitória no grupo de elos altos do ARAMKit (cerca de um quarto das partidas); a seta compara com todos os elos."
+    "highRankNote": "Taxa de vitória no grupo de elos altos (cerca de um quarto das partidas); a seta compara com todos os elos."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",
@@ -624,11 +624,11 @@
     "standardCost": "Preço padrão {cost}",
     "rateWithin": "Classificado entre {cls}",
     "usageChampions": "Campeões que constroem este item",
-    "usageChampionsNote": "Maior taxa de vitória primeiro, só campeões com {min}+ partidas. O número verde ou vermelho compara o item com os outros itens completos do campeão. Somas da wasfun com dados do ARAMKit.",
+    "usageChampionsNote": "Maior taxa de vitória primeiro, só campeões com {min}+ partidas. O número verde ou vermelho compara o item com os outros itens completos do campeão. Somas da wasfun.",
     "usageVs": "Pontos acima ou abaixo dos outros itens completos do campeão",
     "usageAugments": "Aprimoramentos que seus compradores carregam",
-    "usageAugmentsNote": "Todos os campeões somados, só {min}+ partidas. Ao lado da taxa de vitória está o ganho do ARAMKit.",
-    "usageLift": "Ganho do ARAMKit para este item com este aprimoramento, em pontos",
+    "usageAugmentsNote": "Todos os campeões somados, só {min}+ partidas. Ao lado da taxa de vitória está o ganho da dupla.",
+    "usageLift": "Ganho deste item com este aprimoramento, em pontos",
     "perfTitle": "Taxa de vitória e de escolha",
     "perfAnswer": "{name} vence {wr}% das partidas em que é concluído, e rende melhor para {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} vence {wr}% das partidas em que é concluído.",
@@ -636,7 +636,7 @@
     "perfBySlot": "Por ordem do item",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Comparado com a taxa de vitória geral do item",
-    "perfNote": "Dados de itens do ARAMKit com todos os campeões. A taxa de escolha é a parte dos jogadores que concluíram o item (no geral ou naquela classe); por ordem, é a parte do item entre todos os itens concluídos naquela posição. O item 1 é o primeiro item concluído do campeão. Itens posteriores aparecem em partidas mais longas, então compare as ordens entre si, não com as taxas de vitória dos campeões. Só casas com {min}+ partidas."
+    "perfNote": "Dados de itens com todos os campeões. A taxa de escolha é a parte dos jogadores que concluíram o item (no geral ou naquela classe); por ordem, é a parte do item entre todos os itens concluídos naquela posição. O item 1 é o primeiro item concluído do campeão. Itens posteriores aparecem em partidas mais longas, então compare as ordens entre si, não com as taxas de vitória dos campeões. Só casas com {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas da Atualização",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "As chances da próxima rodada, separadas pela raridade da rodada anterior.",
     "oddsStep": "Rodada {from} → rodada {to}",
     "oddsAfter": "Após {rarity}",
-    "oddsNote": "Partidas deste patch no ARAMKit. As rodadas contam os Aprimoramentos realmente escolhidos, em ordem.",
+    "oddsNote": "Partidas deste patch. As rodadas contam os Aprimoramentos realmente escolhidos, em ordem.",
     "metaIndexTitle": "Tier list de Aprimoramentos do ARAM: Desordem (ARAM Mayhem)",
     "metaTitle": "Tier list de Aprimoramentos: {rarity} – ARAM: Desordem (ARAM Mayhem)"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "Itens para seus aprimoramentos",
     "fitsHint": "Toque em “Peguei esta” no aprimoramento que você pegar, e os itens com que este campeão mais venceu usando-o aparecem aqui.",
     "fitsNone": "Nenhum item tem {min}+ partidas com os aprimoramentos que você pegou ainda.",
-    "fitsLift": "Ganho do ARAMKit para este item com este aprimoramento, em pontos"
+    "fitsLift": "Ganho deste item com este aprimoramento, em pontos"
   },
   "loadout": {
     "title": "Configuração de {champion}",

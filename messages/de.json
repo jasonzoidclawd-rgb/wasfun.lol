@@ -539,7 +539,7 @@
     "whoBuildsFull": "Ganzer Build",
     "whoMoreLead": "Melde dich kostenlos mit Google an, um mehr Champions zu sehen, mit denen {name} stark oder schwach ist.",
     "whoMoreCta": "Anmelden und mehr sehen",
-    "highRankNote": "Siegrate in der Gruppe hoher Ränge bei ARAMKit (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen."
+    "highRankNote": "Siegrate in der Gruppe hoher Ränge (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",
@@ -624,11 +624,11 @@
     "standardCost": "Standardpreis {cost}",
     "rateWithin": "Gerankt unter {cls}",
     "usageChampions": "Champions, die es bauen",
-    "usageChampionsNote": "Beste Siegesrate zuerst, nur Champions mit {min}+ Spielen. Die grüne oder rote Zahl vergleicht das Item mit den anderen fertigen Items des Champions. Summen von wasfun aus ARAMKit-Daten.",
+    "usageChampionsNote": "Beste Siegesrate zuerst, nur Champions mit {min}+ Spielen. Die grüne oder rote Zahl vergleicht das Item mit den anderen fertigen Items des Champions. Summen von wasfun.",
     "usageVs": "Punkte über oder unter den anderen fertigen Items des Champions",
     "usageAugments": "Augmentierungen seiner Käufer",
-    "usageAugmentsNote": "Alle Champions zusammen, nur {min}+ Spiele. Neben der Siegesrate steht ARAMKits Zugewinn.",
-    "usageLift": "ARAMKits Zugewinn für dieses Item mit dieser Augmentierung, in Punkten",
+    "usageAugmentsNote": "Alle Champions zusammen, nur {min}+ Spiele. Neben der Siegesrate steht der Zugewinn für dieses Paar.",
+    "usageLift": "Zugewinn für dieses Item mit dieser Augmentierung, in Punkten",
     "perfTitle": "Sieg- und Pickrate",
     "perfAnswer": "{name} gewinnt {wr} % der Spiele, in denen es fertig gebaut wird, am besten für {role} ({roleWr} %).",
     "perfAnswerPlain": "{name} gewinnt {wr} % der Spiele, in denen es fertig gebaut wird.",
@@ -636,7 +636,7 @@
     "perfBySlot": "Nach Reihenfolge",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Verglichen mit der Gesamtsiegrate des Items",
-    "perfNote": "Item-Werte von ARAMKit über alle Champions. Die Pickrate ist der Anteil der Spieler, die das Item fertig gebaut haben (insgesamt oder in dieser Klasse); nach Reihenfolge ist es der Anteil des Items an allen Items, die an dieser Stelle fertig wurden. Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
+    "perfNote": "Item-Werte über alle Champions. Die Pickrate ist der Anteil der Spieler, die das Item fertig gebaut haben (insgesamt oder in dieser Klasse); nach Reihenfolge ist es der Anteil des Items an allen Items, die an dieser Stelle fertig wurden. Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
   },
   "patchNotes": {
     "title": "Patchnotes",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "Die Chancen der nächsten Runde, aufgeteilt nach der Seltenheit der vorherigen Runde.",
     "oddsStep": "Runde {from} → Runde {to}",
     "oddsAfter": "Nach {rarity}",
-    "oddsNote": "Aus den Spielen dieses Patches bei ARAMKit. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach.",
+    "oddsNote": "Aus den Spielen dieses Patches. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach.",
     "metaIndexTitle": "ARAM: Chaos (ARAM Mayhem) Tierliste – beste Augmentierungen",
     "metaTitle": "{rarity}-Augmentierungen Tierliste – ARAM: Chaos (ARAM Mayhem)"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "Items für deine Augmentierungen",
     "fitsHint": "Tippe bei der Augmentierung, die du nimmst, auf „Genommen“, dann stehen hier die Items, mit denen dieser Champion damit am häufigsten gewann.",
     "fitsNone": "Für deine Augmentierungen hat noch kein Item {min}+ Spiele.",
-    "fitsLift": "ARAMKits Zugewinn für dieses Item mit dieser Augmentierung, in Punkten"
+    "fitsLift": "Zugewinn für dieses Item mit dieser Augmentierung, in Punkten"
   },
   "loadout": {
     "title": "Setup für {champion}",

@@ -539,7 +539,7 @@
     "whoBuildsFull": "Xem đầy đủ",
     "whoMoreLead": "Đăng nhập miễn phí bằng Google để xem thêm các tướng mạnh và yếu với {name}.",
     "whoMoreCta": "Đăng nhập để xem thêm",
-    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao của ARAMKit (khoảng một phần tư số trận); mũi tên so với mọi rank."
+    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao (khoảng một phần tư số trận); mũi tên so với mọi rank."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",
@@ -624,11 +624,11 @@
     "standardCost": "Giá chuẩn {cost}",
     "rateWithin": "Xếp hạng trong nhóm {cls}",
     "usageChampions": "Tướng hay lên món này",
-    "usageChampionsNote": "Tỉ lệ thắng cao nhất trước, chỉ tướng có {min}+ trận. Số xanh hoặc đỏ so món này với các món hoàn chỉnh khác của tướng. wasfun cộng gộp dữ liệu ARAMKit.",
+    "usageChampionsNote": "Tỉ lệ thắng cao nhất trước, chỉ tướng có {min}+ trận. Số xanh hoặc đỏ so món này với các món hoàn chỉnh khác của tướng. wasfun cộng gộp.",
     "usageVs": "Điểm cao hơn hoặc thấp hơn các món hoàn chỉnh khác của tướng",
     "usageAugments": "Lõi Nâng Cấp người mua hay có",
-    "usageAugmentsNote": "Cộng gộp mọi tướng, chỉ {min}+ trận. Cạnh tỉ lệ thắng là mức tăng theo ARAMKit.",
-    "usageLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm",
+    "usageAugmentsNote": "Cộng gộp mọi tướng, chỉ {min}+ trận. Cạnh tỉ lệ thắng là mức tăng của cặp này.",
+    "usageLift": "Mức tăng của trang bị này với Lõi Nâng Cấp này, tính bằng điểm",
     "perfTitle": "Tỉ lệ thắng và tỉ lệ chọn",
     "perfAnswer": "{name} thắng {wr}% số trận được hoàn thành, hợp nhất với {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} thắng {wr}% số trận được hoàn thành.",
@@ -636,7 +636,7 @@
     "perfBySlot": "Theo thứ tự món",
     "perfSlot": "Món {slot}",
     "perfVsAll": "So với tỉ lệ thắng chung của món",
-    "perfNote": "Dữ liệu trang bị của ARAMKit trên mọi tướng. Tỉ lệ chọn là phần người chơi đã hoàn thành món này (tổng thể hoặc trong lớp đó); theo thứ tự, đó là phần của món trong mọi món hoàn thành ở thứ tự đó. Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
+    "perfNote": "Dữ liệu trang bị trên mọi tướng. Tỉ lệ chọn là phần người chơi đã hoàn thành món này (tổng thể hoặc trong lớp đó); theo thứ tự, đó là phần của món trong mọi món hoàn thành ở thứ tự đó. Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
   },
   "patchNotes": {
     "title": "Ghi chú cập nhật",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "Tỉ lệ của vòng tiếp theo, chia theo độ hiếm của vòng trước.",
     "oddsStep": "Vòng {from} → vòng {to}",
     "oddsAfter": "Sau {rarity}",
-    "oddsNote": "Từ các trận của bản này trên ARAMKit. Vòng được đếm theo Lõi Nâng Cấp thật sự được chọn, theo thứ tự.",
+    "oddsNote": "Từ các trận của bản này. Vòng được đếm theo Lõi Nâng Cấp thật sự được chọn, theo thứ tự.",
     "metaIndexTitle": "Bảng xếp hạng Lõi Nâng Cấp ARAM Mayhem mạnh nhất",
     "metaTitle": "Bảng xếp hạng Lõi Nâng Cấp {rarity} ARAM Mayhem"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "Trang bị hợp Lõi Nâng Cấp của bạn",
     "fitsHint": "Bấm “Đã lấy” ở Lõi Nâng Cấp bạn chọn, các trang bị mà tướng này thắng nhiều nhất khi có lõi đó sẽ hiện ở đây.",
     "fitsNone": "Lõi Nâng Cấp bạn chọn chưa có trang bị nào đủ {min}+ trận.",
-    "fitsLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
+    "fitsLift": "Mức tăng của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
   },
   "loadout": {
     "title": "Thiết lập của {champion}",

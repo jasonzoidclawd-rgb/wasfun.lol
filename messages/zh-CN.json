@@ -457,7 +457,7 @@
     "whoBuildsFull": "完整出装",
     "whoMoreLead": "免费用 Google 登录，就能看到更多 {name} 的强势与弱势英雄。",
     "whoMoreCta": "登录查看更多英雄",
-    "highRankNote": "ARAMKit 高分段（约占全部对局的四分之一）的胜率；箭头是与全部分段的差距。"
+    "highRankNote": "高分段（约占全部对局的四分之一）的胜率；箭头是与全部分段的差距。"
   },
   "items": {
     "title": "海克斯大乱斗装备",
@@ -542,11 +542,11 @@
     "standardCost": "普通模式价格 {cost}",
     "rateWithin": "在{cls}中排名",
     "usageChampions": "最常出这件的英雄",
-    "usageChampionsNote": "按胜率排序，只算 {min} 场以上的英雄；绿色或红色数字是和这个英雄其他装备的胜率相比。由 wasfun 汇总 ARAMKit 数据。",
+    "usageChampionsNote": "按胜率排序，只算 {min} 场以上的英雄；绿色或红色数字是和这个英雄其他装备的胜率相比。由 wasfun 汇总。",
     "usageVs": "高于或低于这个英雄其他装备胜率的百分点",
     "usageAugments": "出这件的人常带的强化符文",
-    "usageAugmentsNote": "所有英雄汇总，只算 {min} 场以上；胜率旁是 ARAMKit 算的加成。",
-    "usageLift": "ARAMKit 算的加成：带这张强化符文时这件装备多出的百分点",
+    "usageAugmentsNote": "所有英雄汇总，只算 {min} 场以上；胜率旁是这个组合的加成。",
+    "usageLift": "加成：带这张强化符文时这件装备多出的百分点",
     "perfTitle": "胜率与选用率",
     "perfAnswer": "做出{name}的对局胜率 {wr}%，{role}用最好（{roleWr}%）。",
     "perfAnswerPlain": "做出{name}的对局胜率 {wr}%。",
@@ -554,7 +554,7 @@
     "perfBySlot": "按第几件装备",
     "perfSlot": "第 {slot} 件",
     "perfVsAll": "与这件装备整体胜率的差距",
-    "perfNote": "ARAMKit 全部英雄的装备数据。选用率是做出这件装备的玩家比例（整体或该定位内）；按第几件时，是这件装备在所有第 N 件完成装备中的比例。第 1 件是英雄做出的第一件完成装备。越靠后的装备出现在越长的对局，所以请在顺序之间互相比较，不要拿来跟英雄胜率比。只显示至少 {min} 场的格子。"
+    "perfNote": "全部英雄的装备数据。选用率是做出这件装备的玩家比例（整体或该定位内）；按第几件时，是这件装备在所有第 N 件完成装备中的比例。第 1 件是英雄做出的第一件完成装备。越靠后的装备出现在越长的对局，所以请在顺序之间互相比较，不要拿来跟英雄胜率比。只显示至少 {min} 场的格子。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -1409,7 +1409,7 @@
     "oddsNextLead": "按上一轮的稀有度，下一轮各稀有度的概率。",
     "oddsStep": "第 {from} 轮 → 第 {to} 轮",
     "oddsAfter": "上一轮{rarity}",
-    "oddsNote": "数据来自 ARAMKit 本版本的对局。轮次按实际选取强化符文的顺序计算。",
+    "oddsNote": "数据来自本版本的对局。轮次按实际选取强化符文的顺序计算。",
     "metaIndexTitle": "海克斯大乱斗（海斗）强化符文强度榜：最强符文排名",
     "metaTitle": "海克斯大乱斗（海斗）{rarity}强化符文强度榜"
   },
@@ -1909,7 +1909,7 @@
     "fitsTitle": "配合你拿的强化符文",
     "fitsHint": "在你拿的强化符文上点「选了这张」，这里就会列出这个英雄带着它时胜率最高的装备。",
     "fitsNone": "你拿的强化符文还没有 {min} 场以上的搭配装备。",
-    "fitsLift": "ARAMKit 算的加成：带这张强化符文时这件装备多出的百分点"
+    "fitsLift": "加成：带这张强化符文时这件装备多出的百分点"
   },
   "loadout": {
     "title": "{champion} 的出场配置",
