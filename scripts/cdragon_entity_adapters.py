@@ -43,7 +43,7 @@ def normalize_augment_entities(rows: list[dict[str, Any]]) -> list[dict[str, Any
         slug = str(row.get("slug") or _slug(name))
         if not canonical_id or not name or not slug:
             raise AdapterError("augment missing stable id, name, or slug")
-        normalized.append({
+        entity = {
             "id": str(canonical_id),
             "slug": slug,
             "names": _names(row, name),
@@ -52,8 +52,31 @@ def normalize_augment_entities(rows: list[dict[str, Any]]) -> list[dict[str, Any
                 "rarity": row.get("rarity", ""),
                 "tooltip": row.get("tooltip", ""),
             },
-        })
+        }
+        # Art is carried beside `fields`, never in them: a moved icon file is
+        # not a gameplay change and must not surface as a patch event.
+        icon = _icon_path(row.get("icon"))
+        if icon:
+            entity["icon"] = icon
+        normalized.append(entity)
     return _sorted(normalized)
+
+
+def _icon_path(icon: Any) -> str:
+    """The CommunityDragon asset path of an augment's art ('' when it has none).
+
+    Prefers the `_small` files: CommunityDragon no longer serves most `_large`
+    ones (same order as assemble_augments.preferred_icon_url).
+    """
+    if isinstance(icon, str):
+        return icon.strip()
+    if not isinstance(icon, dict):
+        return ""
+    for key in ("small", "rosterSmall", "large"):
+        value = icon.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return ""
 
 
 def _named_array(spell: dict[str, Any], field: str, data_values: list[dict[str, Any]]) -> dict[str, Any] | None:

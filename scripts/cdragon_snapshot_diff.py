@@ -43,6 +43,7 @@ PUBLIC_EVENT_FIELDS = (
     "source_patch_label",
     "landed",
     "is_hotfix",
+    "icon",
 )
 
 
@@ -56,6 +57,22 @@ def snapshot_filename(entity_type: str, branch: str) -> str:
     if branch not in BRANCHES:
         raise SnapshotValidationError(f"unsupported CDragon branch: {branch}")
     return f"cdragon-{entity_type}-{branch}.json"
+
+
+CDRAGON_RAW = "https://raw.communitydragon.org"
+
+
+def cdragon_icon_url(path: Any, branch: str) -> str:
+    """A CommunityDragon asset path as a URL on that branch's CDN ('' for none)."""
+    if not isinstance(path, str) or not path.strip():
+        return ""
+    path = path.strip()
+    if path.startswith(("http://", "https://")):
+        return path
+    normalized = path.lstrip("/")
+    if normalized.lower().startswith("lol-game-data/assets/"):
+        normalized = normalized[len("lol-game-data/assets/"):]
+    return f"{CDRAGON_RAW}/{branch}/plugins/rcp-be-lol-game-data/global/default/{normalized.lower()}"
 
 
 def _stable(value: Any) -> Any:
@@ -274,7 +291,9 @@ def compare_snapshots(
 
     for entity_id in sorted(new_by_id.keys() - old_by_id.keys()):
         row = new_by_id[entity_id]
+        icon = cdragon_icon_url(row.get("icon"), current["branch"])
         events.append({
+            **({"icon": icon} if icon else {}),
             "entity_type": current["entity_type"],
             "canonical_id": entity_id,
             "slug": row["slug"],

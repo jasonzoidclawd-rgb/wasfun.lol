@@ -483,12 +483,27 @@ def augment_name_requests(
     return wanted
 
 
+_UNTRANSLATED_NAME = re.compile(r"^[A-Za-z0-9_]+_Name$", re.IGNORECASE)
+
+
+def is_untranslated_name(value: str) -> bool:
+    """A string key standing in for a name not yet translated, e.g. `Fortified_Name`.
+
+    A language whose translation has not shipped returns the raw key
+    (zh-CN on the 26.23 PBE); showing it would put an internal id on the page.
+    """
+    return bool(_UNTRANSLATED_NAME.match(value.strip()))
+
+
 def roster_names(payload: Any) -> dict[str, str]:
     """augmentNameId -> localized name from one language's `cherry-augments.json`."""
     names: dict[str, str] = {}
     for row in payload if isinstance(payload, list) else []:
-        if isinstance(row, dict) and row.get("augmentNameId") and str(row.get("nameTRA") or "").strip():
-            names[str(row["augmentNameId"])] = str(row["nameTRA"]).strip()
+        if not isinstance(row, dict) or not row.get("augmentNameId"):
+            continue
+        name = str(row.get("nameTRA") or "").strip()
+        if name and not is_untranslated_name(name):
+            names[str(row["augmentNameId"])] = name
     return names
 
 
@@ -560,9 +575,14 @@ def build_document(
     # A name read before stays until the catalog names the augment itself.
     still_needed = {canonical_id for ids in wanted.values() for canonical_id in ids}
     names = {
-        canonical_id: value
+        canonical_id: clean
         for canonical_id, value in {**previous_names, **fresh}.items()
         if canonical_id in still_needed
+        and (clean := {
+            language: name
+            for language, name in (value or {}).items()
+            if isinstance(name, str) and not is_untranslated_name(name)
+        })
     }
     return {
         "schema_version": SCHEMA_VERSION,

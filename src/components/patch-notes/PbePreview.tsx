@@ -26,6 +26,8 @@ type PreviewEvent = {
   detected_at: string;
   known?: boolean;
   href?: string;
+  /** CommunityDragon art for an augment the live catalog does not have yet. */
+  icon?: string;
 };
 
 export type PbePreviewData = {
@@ -161,6 +163,8 @@ function PreviewRow({
   const kind = previewKind(event.change_kind);
   const rawRarity = info?.rarity ?? event.after.rarity ?? event.before.rarity;
   const rarity = typeof rawRarity === "string" && RARITIES.has(rawRarity) ? rawRarity : undefined;
+  // An augment only on the PBE has no catalog row yet: its own CommunityDragon art stands in.
+  const art = info?.icon || !(info || rarity || event.icon) ? info : { ...info, name, rarity, icon: event.icon };
   const fields = kind === "changed" ? event.fields_changed : [];
   const showValues = fields.length <= MAX_FIELD_ROWS;
   // Preview text exists in English only: another language's page folds it away.
@@ -189,7 +193,7 @@ function PreviewRow({
       <div className="pt-0.5">
         <PatchEntityIcon
           type={event.entity_type}
-          info={info ?? (rarity ? { name, rarity } : null)}
+          info={art}
           name={name}
           rarityLabel={rarity ? t(`hotfix.rarities.${rarity as "silver" | "gold" | "prismatic"}`) : undefined}
           retired={kind === "removed"}
@@ -228,6 +232,8 @@ function PreviewRow({
               </EnglishOnly>
             )}
           </p>
+        ) : kind === "added" && event.entity_type === "augment" ? (
+          <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-muted)]">{t("effectTextPending")}</p>
         ) : null}
       </div>
     </li>

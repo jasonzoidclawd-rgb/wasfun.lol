@@ -15,7 +15,8 @@ LIVE_ROSTER = {
 PBE_ROSTER = {
     "augments": [
         *LIVE_ROSTER["augments"],
-        {"id": 3004, "augmentNameId": "GetJinxed", "nameTRA": "Get Jinxed", "rarity": "kGold"},
+        {"id": 3004, "augmentNameId": "GetJinxed", "nameTRA": "Get Jinxed", "rarity": "kGold",
+         "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GetJinxed_small.png"},
         {"id": 3079, "augmentNameId": "Totentanz", "nameTRA": "Totentanz", "rarity": "kPrismatic"},
         {"id": 3150, "augmentNameId": "Upgrade_Stormsurge", "nameTRA": "Upgrade Stormsurge", "rarity": "kGold"},
         # No display name yet: nothing to show, so it waits.
@@ -49,6 +50,11 @@ class PendingPbeAugmentTests(unittest.TestCase):
         for row in pending:
             self.assertEqual(row["names"], {"en": row["name"]})
             self.assertEqual(row["tooltip"], "")
+        # The roster's card art arrives before any text does.
+        self.assertEqual(
+            pending[0]["icon"],
+            {"rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GetJinxed_small.png"},
+        )
 
     def test_pentakill_headliner_upgrades_are_never_pending(self):
         names = [row["nameId"] for row in pending_pbe_augments(PBE_ROSTER, LIVE_ROSTER, ARENA, EXTRACTED)]
