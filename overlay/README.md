@@ -45,8 +45,10 @@ select panel stay empty (`RequireTerms`); declining quits. There is no pause:
 the tray's "Game sharing…" only shows the page again. Once accepted, the
 collector looks at the client every minute, never during champion select
 or a game, and reads only the player's own match history and those games'
-details (`CLIENT_READS`, GETs, pinned by a test); it never reads other players'
-histories. Each new Mayhem game becomes the de-identified `SafeMatchExport`
+details (`CLIENT_READS`, GETs, pinned by a test); it never uploads other
+players' histories. (In Mayhem champion select the panel reads the recent games
+of the players on the player's own side for their scores, on this computer
+only: `src-tauri/src/teammates.rs`, tray switch "Show teammates' recent games".) Each new Mayhem game becomes the de-identified `SafeMatchExport`
 (`sanitize.rs`: champion id and `stats.playerAugmentN` to slugs through the
 bundled lists, client patch 16.x as 26.x, 5v5 games only), at most 40 a day,
 each sent once. The augment screens the overlay read in that game ride along

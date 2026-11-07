@@ -19,6 +19,7 @@ pub const TRAY_SETUP: &str = "setup";
 pub const TRAY_VISIBILITY: &str = "visibility";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
+pub const TRAY_TEAMMATES: &str = "teammates";
 pub const TRAY_SHARING: &str = "sharing";
 pub const TRAY_SHARE_CARD: &str = "share-card";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
@@ -41,6 +42,9 @@ const IDLE_STATUS: &str = "Starting…";
 
 /// The tray's item-set check mark, kept to show the setting after a click.
 struct ItemSetsSwitch(CheckMenuItem<Wry>);
+
+/// The tray's teammates check mark (`teammates.rs`).
+struct TeammatesSwitch(CheckMenuItem<Wry>);
 
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
@@ -86,6 +90,14 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         app.state::<SettingsState>().get().import_item_sets,
         None::<&str>,
     )?;
+    let teammates = CheckMenuItem::with_id(
+        app,
+        TRAY_TEAMMATES,
+        "Show teammates' recent games",
+        true,
+        app.state::<SettingsState>().get().teammate_scores,
+        None::<&str>,
+    )?;
     let sharing = MenuItem::with_id(app, TRAY_SHARING, "Game sharing…", true, None::<&str>)?;
     let share_card = MenuItem::with_id(app, TRAY_SHARE_CARD, "Share last game…", true, None::<&str>)?;
     let updates = MenuItem::with_id(
@@ -112,6 +124,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &visibility,
             &diagnostics,
             &item_sets,
+            &teammates,
             &sharing,
             &share_card,
             &PredefinedMenuItem::separator(app)?,
@@ -148,6 +161,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         icon,
     });
     app.manage(ItemSetsSwitch(item_sets));
+    app.manage(TeammatesSwitch(teammates));
     app.manage(crate::visibility::ToggleItem(visibility));
     Ok(())
 }
@@ -197,6 +211,18 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             let wanted = switch.0.is_checked().unwrap_or(true);
             let saved = state.set(crate::settings::Settings {
                 import_item_sets: wanted,
+                ..state.get()
+            });
+            if saved.is_err() {
+                let _ = switch.0.set_checked(!wanted);
+            }
+        }
+        TRAY_TEAMMATES => {
+            let switch = app.state::<TeammatesSwitch>();
+            let state = app.state::<SettingsState>();
+            let wanted = switch.0.is_checked().unwrap_or(true);
+            let saved = state.set(crate::settings::Settings {
+                teammate_scores: wanted,
                 ..state.get()
             });
             if saved.is_err() {

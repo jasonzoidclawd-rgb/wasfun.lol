@@ -29,6 +29,10 @@ import { useChampionRates } from "../overlay/useChampionRates";
 import { useItemIcons } from "../overlay/useItemIcons";
 import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
+import { teamComposition, type TeamComposition } from "../model/teamRoles";
+import { TeamRoles } from "./TeamRoles";
+import { parseTeammateRecords, teammateRows, type TeammateRow } from "../model/teammates";
+import { TeammateTable } from "./TeammateTable";
 import "../overlay/overlay.css";
 import "./champselect.css";
 
@@ -36,7 +40,8 @@ import "./champselect.css";
  * Champion select in ARAM Mayhem, on the right of the League client where the
  * client leaves room, in champion portraits: the player's champion with its
  * build card (overlay/BuildCard.tsx), the bench set against it (the one worth swapping to lit up), and
- * the player's own team with its average strength. A transparent, click-through window the app lays over the client
+ * the player's own team with its average strength and what its champions
+ * bring (TeamRoles.tsx). A transparent, click-through window the app lays over the client
  * (champ_select_window.rs); it reads the client's champion select and the
  * site's numbers, and never the other team.
  */
@@ -44,8 +49,12 @@ export default function ChampSelectPanel() {
   const { data } = useOverlayData();
   const rawView = usePolledCommand<unknown>("get_champ_select_view", 1000);
   const view = useMemo(() => parseChampSelectView(rawView), [rawView]);
+  // The players on the player's side with their recent games (teammates.rs);
+  // empty with the tray switch off. Read once per player, then from memory.
+  const rawMates = usePolledCommand<unknown>("get_teammate_records", 3000, view !== null);
   const strength = useChampionStrength();
   const catalog = strength.status === "ready" ? strength.catalog : null;
+  const roles = strength.status === "ready" ? strength.roles : null;
   const icons = useChampionIcons(view ? [...view.team, ...view.bench] : []);
 
   const locale = badgeLocale(navigator.language);
@@ -85,6 +94,8 @@ export default function ChampSelectPanel() {
       rows={panelRows(view, catalog)}
       team={teamRows(view, catalog)}
       teamSum={teamStrength(view, catalog)}
+      composition={teamComposition(view.team, roles)}
+      mates={teammateRows(parseTeammateRecords(rawMates), roles)}
       own={view.own}
       build={build}
       shopSets={view.shopSets}
@@ -110,6 +121,10 @@ export interface PanelViewProps {
   rows: PanelRows;
   team: ChampionRow[];
   teamSum: TeamStrength | null;
+  /** What the team's champions bring, against an average team (none: no lines). */
+  composition?: TeamComposition | null;
+  /** The players on the player's side with their scores (none: the portraits alone). */
+  mates?: TeammateRow[];
   own: number | null;
   build: BuildCard | null;
   /** The build sets the overlay put into the game's shop for this champion (none: not written). */
@@ -130,6 +145,8 @@ export function PanelView({
   rows,
   team,
   teamSum,
+  composition = null,
+  mates = [],
   own,
   build,
   shopSets = [],
@@ -174,7 +191,17 @@ export function PanelView({
           </section>
         )}
         {team.length > 0 && (
-          <TeamCard team={team} sum={teamSum} own={own} portrait={portrait} title={labels.team} note={labels.teamNote} />
+          <TeamCard
+            team={team}
+            sum={teamSum}
+            composition={composition}
+            mates={mates}
+            own={own}
+            portrait={portrait}
+            title={labels.team}
+            note={labels.teamNote}
+            locale={locale}
+          />
         )}
         {failure && (
           <p className="cs-warn">
@@ -242,18 +269,50 @@ function BenchTile({ best, ...props }: PortraitProps & { best: boolean }) {
 function TeamCard({
   team,
   sum,
+  composition,
+  mates,
   own,
   portrait,
   title,
   note,
+  locale,
 }: {
   team: ChampionRow[];
   sum: TeamStrength | null;
+  composition: TeamComposition | null;
+  mates: TeammateRow[];
   own: number | null;
   portrait: (row: ChampionRow) => PortraitProps;
   title: string;
   note: string;
+  locale: string;
 }) {
+  const change = (edge: number) => (
+    <Change direction={directionOf(edge)} points={edge} quiet={Math.abs(edge) < NOTABLE_WR_MOVE} className="cs-gap" />
+  );
+  if (mates.length > 0) {
+    const rowOf = (championId: number) => team.find((row) => row.id === championId) ?? { id: championId, strength: null, gap: null };
+    return (
+      <section className="cs-card">
+        <h3>{title}</h3>
+        <TeammateTable
+          rows={mates}
+          portrait={(championId, mine) => (
+            <Portrait {...portrait(rowOf(championId))} className={`small${mine ? " mine" : ""}`} />
+          )}
+          locale={locale}
+        />
+        {sum && (
+          <div className="cs-team-line">
+            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            {change(sum.edge)}
+            <span className="cs-note">{note}</span>
+          </div>
+        )}
+        {composition && <TeamRoles composition={composition} locale={locale} />}
+      </section>
+    );
+  }
   return (
     <section className="cs-card">
       <h3>{title}</h3>
@@ -271,6 +330,7 @@ function TeamCard({
         )}
       </div>
       {sum && <p className="cs-note">{note}</p>}
+      {composition && <TeamRoles composition={composition} locale={locale} />}
     </section>
   );
 }

@@ -1,0 +1,147 @@
+/*
+ * The "本隊五人" table (TeammateTable.tsx): one row per player on the
+ * player's side, the champion's portrait, the Riot ID over the score and the
+ * last results, and the in-team label on the right.
+ */
+.cs-mates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.cs-mate {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 0.5em;
+  min-height: 2.4em;
+}
+
+.cs-mate-text {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+}
+
+.cs-mate-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.cs-mate-me {
+  margin-right: 0.35em;
+  padding: 0 0.3em;
+  border-radius: 0.25em;
+  background: #c8aa6e;
+  color: #111827;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.cs-mate-hidden,
+.cs-mate-none {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.cs-mate-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.74em;
+  white-space: nowrap;
+}
+
+.cs-mate > .cs-portrait {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.cs-mate-rank {
+  grid-column: 3;
+  grid-row: 1;
+}
+/* Under the name and the label both, so it has the row's width. */
+.cs-mate-detail {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin-top: -0.15em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68em;
+  color: #9ca3af;
+}
+
+.cs-mate-score {
+  font-variant-numeric: tabular-nums;
+  color: #e5e7eb;
+}
+
+.cs-mate-dots {
+  display: inline-flex;
+  gap: 0.18em;
+}
+.cs-mate-dots span {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+}
+.cs-mate-dots .w {
+  background: #4ade80;
+}
+.cs-mate-dots .l {
+  background: #f87171;
+}
+
+.cs-mate-rank {
+  padding: 0.15em 0.45em;
+  border-radius: 0.3em;
+  font-size: 0.78em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cs-mate-rank.r0 {
+  background: rgba(250, 204, 21, 0.2);
+  color: #facc15;
+}
+.cs-mate-rank.r1 {
+  background: rgba(74, 222, 128, 0.18);
+  color: #4ade80;
+}
+.cs-mate-rank.r2 {
+  background: rgba(156, 163, 175, 0.18);
+  color: #d1d5db;
+}
+.cs-mate-rank.r3 {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fb923c;
+}
+.cs-mate-rank.r4 {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+
+.cs-team-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-top: 0.3em;
+}
+.cs-team-line .cs-team-wr {
+  font-size: 1.1em;
+}
+
+/* The champion's portrait at the head of each row (champselect.css draws it). */
+.cs-mate .cs-portrait.small {
+  width: 2.4em;
+  font-size: 0.9em;
+}
+.cs-mate .cs-initials {
+  font-size: 0.8em;
+}
