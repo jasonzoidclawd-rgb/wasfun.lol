@@ -177,7 +177,7 @@ describe("public data boundary", () => {
     const stat = new Set(["win_rate", "winRate", "pick_rate", "pickRate", "appearanceRate", "lift"]);
     expect(collectForbiddenKeys(catalog, stat)).toEqual([]);
 
-    const page = readFileSync(path.join(ROOT, "src/app/[locale]/augments/page.tsx"), "utf-8");
+    const page = readFileSync(path.join(ROOT, "src/app/[locale]/augments/(list)/page.tsx"), "utf-8");
     expect(page).toContain("loadAugmentStats()");
     const stats = readFileSync(path.join(ROOT, "src/lib/augments/broadcast-stats.ts"), "utf-8");
     expect(stats).toContain("if (!augmentStatsEnabled()) return null;");
