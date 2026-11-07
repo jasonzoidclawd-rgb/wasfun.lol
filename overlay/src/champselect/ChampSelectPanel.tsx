@@ -98,6 +98,7 @@ export default function ChampSelectPanel() {
       mates={teammateRows(parseTeammateRecords(rawMates), roles)}
       own={view.own}
       build={build}
+      shopSets={view.shopSets}
       pairs={pairs}
       icons={icons}
       itemIcons={itemIcons}
@@ -126,6 +127,8 @@ export interface PanelViewProps {
   mates?: TeammateRow[];
   own: number | null;
   build: BuildCard | null;
+  /** The build sets the overlay put into the game's shop for this champion (none: not written). */
+  shopSets?: string[];
   /** The champion's best augment pairs, best first (none: no section). */
   pairs?: PairLine[];
   icons: ReadonlyMap<number, string | null>;
@@ -146,6 +149,7 @@ export function PanelView({
   mates = [],
   own,
   build,
+  shopSets = [],
   pairs = [],
   icons,
   itemIcons = new Map(),
@@ -165,6 +169,14 @@ export function PanelView({
             <h3>{labels.own}</h3>
             <OwnChampion {...portrait(rows.own)} />
             {build && <BuildCardView card={build} icons={itemIcons} locale={locale} className="cs-build" />}
+            {shopSets.length > 0 && (
+              <p className="cs-shop">
+                <span className="cs-shop-mark" aria-hidden="true">
+                  ✓
+                </span>
+                {labels.inShop}: {shopSets.join(" · ")}
+              </p>
+            )}
             {pairs.length > 0 && <PairLines pairs={pairs} locale={locale} />}
           </section>
         )}

@@ -43,7 +43,7 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { ChangeCard } from "@/components/augments/ChangeCard";
 import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
-import { keywordLabels } from "@/lib/augments/game-text";
+import { keywordLabels, resolveKeywordSlots, stripIconSlots, type GameTextKeywords } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
 import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
@@ -54,7 +54,7 @@ import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
-import { nameList, percent, sentences } from "@/lib/seo/live-description";
+import { leadSentence, nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
@@ -156,12 +156,30 @@ export async function generateMetadata({
   const tc = await getTranslations({ locale, namespace: "common" });
   const aliases = aliasesForPage("augments", augment.slug, locale);
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
+  const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
   const description = withAliases(
-    (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+    sentences(
+      locale,
+      augmentEffectLead(augment, locale, keywords),
+      (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+    ),
     aliases.description,
     tc,
   );
   return pageMetadata({ locale, path: route, title, description });
+}
+
+/**
+ * The search snippet leads with what the augment does, the question most of
+ * its searches ask: the first sentence of the wiki text in the page's language
+ * (the page's own source order), else of Riot's card text when that sentence
+ * has no slot the client would fill. Never English prose on another locale.
+ */
+function augmentEffectLead(augment: AugmentRecord, locale: string, keywords: GameTextKeywords): string | null {
+  const wiki = locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale);
+  if (wiki) return leadSentence(wiki, locale) || null;
+  const card = leadSentence(resolveKeywordSlots(stripIconSlots(nativeDescription(augment, locale)), keywords), locale);
+  return card && !hasUnfilledValues(card, keywords) ? card : null;
 }
 
 /**

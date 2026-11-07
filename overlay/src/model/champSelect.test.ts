@@ -26,9 +26,18 @@ describe("parseChampSelectView", () => {
       own: 86,
       team: [4, 86],
       bench: [120],
+      shopSets: [],
     });
-    expect(parseChampSelectView({ own: null, team: [], bench: [] })).toEqual({ own: null, team: [], bench: [] });
-    expect(parseChampSelectView({})).toEqual({ own: null, team: [], bench: [] });
+    expect(parseChampSelectView({ own: null, team: [], bench: [] })).toEqual({ own: null, team: [], bench: [], shopSets: [] });
+    expect(parseChampSelectView({})).toEqual({ own: null, team: [], bench: [], shopSets: [] });
+  });
+
+  it("keeps the names of the build sets put into the shop", () => {
+    expect(parseChampSelectView({ own: 902, team: [902], bench: [], shopSets: ["輔助", "", 3, "法術"] })?.shopSets).toEqual([
+      "輔助",
+      "法術",
+    ]);
+    expect(parseChampSelectView({ own: 902, team: [902], bench: [], shopSets: "輔助" })?.shopSets).toEqual([]);
   });
 
   it("is null when the app has no view", () => {

@@ -7,6 +7,7 @@ import {
   importFollowUp,
   importKey,
   mayhemItemId,
+  shopChampionAfter,
   type ImportOutcome,
 } from "./itemSet";
 
@@ -102,7 +103,8 @@ describe("buildItemSets", () => {
     expect(start.items).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
     expect(core1.items.map((item) => item.id)).toEqual(["223508", "223031", "223036"]);
     expect(core2.items.map((item) => item.id)).toEqual(["223508", "3161", "223031"]);
-    expect(later.items.map((item) => item.id)).toEqual(["3146", "6696", "223036"]);
+    // 3036 is already in the first core, so it is not offered again as a later buy.
+    expect(later.items.map((item) => item.id)).toEqual(["3146", "6696"]);
     expect(boots.items.map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
   });
 
@@ -216,5 +218,27 @@ describe("describeItemSetImport", () => {
     expect(describeItemSetImport({ step: "answered", outcome: "restored", sets: 2 })).toContain("put back");
     expect(describeItemSetImport({ step: "answered", outcome: "disabled", sets: 2 })).toBe("off in the tray");
     expect(describeItemSetImport({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe("listUnreadable");
+  });
+});
+
+describe("shopChampionAfter", () => {
+  const answered = (outcome: ImportOutcome) => ({ step: "answered" as const, outcome, sets: 2 });
+
+  it("is the champion whose sets just went in, or were already there", () => {
+    expect(shopChampionAfter(answered("written"), "milio", null)).toBe("milio");
+    expect(shopChampionAfter(answered("unchanged"), "milio", "garen")).toBe("milio");
+    expect(shopChampionAfter(answered("unverified"), "milio", null)).toBe("milio");
+  });
+
+  it("is none once the sets were taken back or the player switched them off", () => {
+    expect(shopChampionAfter(answered("restored"), "milio", "milio")).toBeNull();
+    expect(shopChampionAfter(answered("disabled"), "milio", "garen")).toBeNull();
+  });
+
+  it("stays as it was while nothing is known, or a write failed", () => {
+    expect(shopChampionAfter({ step: "idle" }, null, "milio")).toBe("milio");
+    expect(shopChampionAfter({ step: "working", attempt: 1 }, "garen", "milio")).toBe("milio");
+    expect(shopChampionAfter(answered("writeFailed"), "garen", "milio")).toBe("milio");
+    expect(shopChampionAfter(answered("written"), null, "milio")).toBe("milio");
   });
 });

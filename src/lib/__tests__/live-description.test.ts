@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
+import { leadSentence, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
 
 const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "tr", "pl", "vi"];
 const messages = (locale: string) =>
@@ -39,6 +39,17 @@ describe("live search descriptions", () => {
     expect(sentences("zh-TW", "一。", "二。")).toBe("一。二。");
     expect(sentences("ja", "一。", null, "二。")).toBe("一。二。");
     expect(sentences("ko", "하나.", "둘.")).toBe("하나. 둘.");
+  });
+
+  test("lead sentence: the first one, footnotes dropped, long ones cut at a word", () => {
+    expect(leadSentence("Gain 25% (+ 4.5% per 100 AP) crit chance. Then more.", "en")).toBe("Gain 25% (+ 4.5% per 100 AP) crit chance.");
+    expect(leadSentence("Abilities gain 175 ability haste. On Kalista, more.[1]", "en")).toBe("Abilities gain 175 ability haste.");
+    expect(leadSentence("技能可以暴擊。 增加暴擊率。", "zh-TW")).toBe("技能可以暴擊。");
+    expect(leadSentence("스킬에 치명타가 적용될 수 있습니다. 치명타 확률을 얻습니다.", "ko")).toBe("스킬에 치명타가 적용될 수 있습니다.");
+    const long = leadSentence(`Upgrades Stormsurge, ${"empowering Squall to strike ".repeat(6)}the area.`, "en");
+    expect(long.length).toBeLessThanOrEqual(111);
+    expect(long).toMatch(/\w…$/);
+    expect(leadSentence("", "en")).toBe("");
   });
 
   test.each(LOCALES)("%s has every live description string, with its placeholders", (locale) => {

@@ -296,6 +296,8 @@ interface ChampSelectLabels {
   build: string;
   /** When the site's champion numbers could not be fetched. */
   unavailable: string;
+  /** Above the names of the build sets the overlay put into the game's shop. */
+  inShop: string;
 }
 
 const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
@@ -306,6 +308,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "average champion WR · your side only",
     build: "Build path",
     unavailable: "Champion strength unavailable",
+    inShop: "Added to the shop's item sets",
   },
   "zh-TW": {
     own: "你的英雄",
@@ -314,6 +317,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "英雄平均勝率・僅我方",
     build: "出裝路線",
     unavailable: "英雄強度暫時無法取得",
+    inShop: "已加入商店裝備方案",
   },
   "zh-CN": {
     own: "你的英雄",
@@ -322,6 +326,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "英雄平均胜率・仅我方",
     build: "出装路线",
     unavailable: "英雄强度暂时无法获取",
+    inShop: "已加入商店装备方案",
   },
   ja: {
     own: "あなたのチャンピオン",
@@ -330,6 +335,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "チャンピオン平均勝率・味方のみ",
     build: "ビルドの順番",
     unavailable: "チャンピオンの強さを取得できません",
+    inShop: "ショップのアイテムセットに追加済み",
   },
   ko: {
     own: "내 챔피언",
@@ -338,6 +344,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "챔피언 평균 승률 · 아군만",
     build: "빌드 순서",
     unavailable: "챔피언 강도를 불러오지 못했어요",
+    inShop: "상점 아이템 세트에 추가됨",
   },
   es: {
     own: "Tu campeón",
@@ -346,6 +353,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR medio de campeones · solo tu bando",
     build: "Orden de build",
     unavailable: "Fuerza de campeones no disponible",
+    inShop: "Añadido a los conjuntos de objetos de la tienda",
   },
   "pt-BR": {
     own: "Seu campeão",
@@ -354,6 +362,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR médio dos campeões · só seu lado",
     build: "Ordem da build",
     unavailable: "Força dos campeões indisponível",
+    inShop: "Adicionado aos conjuntos de itens da loja",
   },
   de: {
     own: "Dein Champion",
@@ -362,6 +371,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "Ø Champion-WR · nur dein Team",
     build: "Build-Reihenfolge",
     unavailable: "Champion-Stärke nicht verfügbar",
+    inShop: "Zu den Item-Sets im Shop hinzugefügt",
   },
   fr: {
     own: "Ton champion",
@@ -370,6 +380,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR moyen des champions · ton camp seul",
     build: "Ordre de build",
     unavailable: "Force des champions indisponible",
+    inShop: "Ajouté aux ensembles d'objets de la boutique",
   },
   ru: {
     own: "Твой чемпион",
@@ -378,6 +389,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "средний WR чемпионов · только союзники",
     build: "Порядок сборки",
     unavailable: "Сила чемпионов недоступна",
+    inShop: "Добавлено в наборы предметов магазина",
   },
   vi: {
     own: "Tướng của bạn",
@@ -386,6 +398,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR trung bình của tướng · chỉ đội bạn",
     build: "Lối lên đồ",
     unavailable: "Chưa có sức mạnh tướng",
+    inShop: "Đã thêm vào bộ trang bị trong cửa hàng",
   },
   tr: {
     own: "Şampiyonun",
@@ -394,6 +407,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "şampiyon ort. WR · yalnızca takımın",
     build: "Eşya sırası",
     unavailable: "Şampiyon gücü alınamadı",
+    inShop: "Mağazanın eşya setlerine eklendi",
   },
   pl: {
     own: "Twój bohater",
@@ -402,6 +416,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "średni WR bohaterów · tylko twoja strona",
     build: "Kolejność przedmiotów",
     unavailable: "Siła bohaterów niedostępna",
+    inShop: "Dodano do zestawów przedmiotów w sklepie",
   },
 };
 

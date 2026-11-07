@@ -8,7 +8,12 @@ export interface ChampSelectView {
   own: number | null;
   team: number[];
   bench: number[];
+  /** The build sets the overlay put into the game's shop for `own`, by name (item_sets_lcu.rs). */
+  shopSets: string[];
 }
+
+/** The champions alone, what the panel's rows are worked out from. */
+export type ChampSelectChampions = Pick<ChampSelectView, "own" | "team" | "bench">;
 
 const isChampionId = (value: unknown): value is number =>
   typeof value === "number" && Number.isInteger(value) && value > 0;
@@ -22,6 +27,9 @@ export function parseChampSelectView(value: unknown): ChampSelectView | null {
     own: isChampionId(view.own) ? view.own : null,
     team: ids(view.team),
     bench: ids(view.bench),
+    shopSets: Array.isArray(view.shopSets)
+      ? view.shopSets.filter((name): name is string => typeof name === "string" && name.length > 0)
+      : [],
   };
 }
 
@@ -85,7 +93,7 @@ export interface PanelRows {
 }
 
 /** The own champion and the bench as rows, the bench set against the own champion. */
-export function panelRows(view: ChampSelectView, catalog: ChampionCatalog | null): PanelRows {
+export function panelRows(view: ChampSelectChampions, catalog: ChampionCatalog | null): PanelRows {
   const strengthOf = (id: number) => catalog?.byId.get(id) ?? null;
   const ownWr = view.own === null ? null : (strengthOf(view.own)?.wr ?? null);
   const row = (id: number, withGap: boolean): ChampionRow => {
@@ -105,7 +113,7 @@ export function panelRows(view: ChampSelectView, catalog: ChampionCatalog | null
 }
 
 /** The player's team in pick order, own champion included, for the panel's row of portraits. */
-export function teamRows(view: ChampSelectView, catalog: ChampionCatalog | null): ChampionRow[] {
+export function teamRows(view: ChampSelectChampions, catalog: ChampionCatalog | null): ChampionRow[] {
   return view.team.map((id) => ({ id, strength: catalog?.byId.get(id) ?? null, gap: null }));
 }
 
@@ -129,7 +137,7 @@ export interface TeamStrength {
 }
 
 /** The player's own team's champions' average win rate; null when none has a number. Allies only: the other team is not visible. */
-export function teamStrength(view: ChampSelectView, catalog: ChampionCatalog | null): TeamStrength | null {
+export function teamStrength(view: ChampSelectChampions, catalog: ChampionCatalog | null): TeamStrength | null {
   const rates = view.team
     .map((id) => catalog?.byId.get(id)?.wr ?? null)
     .filter((wr): wr is number => wr !== null);
