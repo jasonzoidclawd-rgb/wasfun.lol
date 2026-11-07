@@ -25,7 +25,7 @@ describe("catalog-live augment with no games in this patch's statistics", () => 
   });
 
   test("the augment list and detail page derive it, and keep it out of the live count", () => {
-    const list = read("src/app/[locale]/augments/page.tsx");
+    const list = read("src/app/[locale]/augments/(list)/page.tsx");
     const detail = read("src/app/[locale]/augments/[slug]/page.tsx");
     expect(list).toContain("unseenThisPatch(a, !!s, stats?.patch, patch)");
     expect(detail).toContain("unseenThisPatch(augment, !!stat, stats?.patch, clocks.structuralPatch)");

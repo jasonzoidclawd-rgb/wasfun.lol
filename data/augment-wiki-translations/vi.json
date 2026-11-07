@@ -146,8 +146,8 @@
       "text": "Gây sát thương lên kẻ địch bằng Chiêu Cuối sẽ Biến Hóa chúng thành sinh vật vô hại trong 2 giây, trong thời gian đó Tốc Độ Di Chuyển cơ bản của chúng bị giảm 60, đồng thời Tước Vũ Khí chúng trong cùng khoảng thời gian (15 giây hồi chiêu trên mỗi mục tiêu)."
     },
     "ARAM_Firebrand": {
-      "source": "b666f9f3427f3799",
-      "text": "Đòn Đánh gây Thiêu Đốt trong 5 giây, gây thêm sát thương phép bằng「 0,4% Máu tối đa của mục tiêu mỗi giây. 」「 2% Máu tối đa của mục tiêu trong suốt thời gian hiệu lực. 」Hiệu ứng Thiêu Đốt này cộng dồn không giới hạn và được làm mới sau mỗi lần áp dụng."
+      "source": "d1aa93d6a6b219ed",
+      "text": "Đòn Đánh khi trúng đích gây Thiêu Đốt trong 5 giây, gây thêm sát thương phép bằng「 0,4% Máu tối đa của mục tiêu mỗi giây. 」「 2% Máu tối đa của mục tiêu trong suốt thời gian hiệu lực. 」Hiệu ứng Thiêu Đốt này cộng dồn không giới hạn và được làm mới sau mỗi lần áp dụng."
     },
     "ARAM_Firefox": {
       "source": "0b1270ef77c5e5fd",
@@ -210,8 +210,8 @@
       "text": "Hiệu ứng Làm Chậm của bạn giảm Tốc Độ Di Chuyển của mục tiêu thêm 75."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "343733c13710dfc7",
-      "text": "Bạn tạo một cộng dồn Cự Thần với mỗi lần gây hoặc chịu sát thương (không tính sát thương theo thời gian), kéo dài 6 giây và được làm mới ở những lần gây hoặc chịu sát thương tiếp theo. Với mỗi 10 cộng dồn Cự Thần, bạn nhận 15 – 45 (theo cấp) Sức Mạnh Công Kích cộng thêm hoặc 25 – 75 (theo cấp) Sức Mạnh Phép Thuật (Thích Ứng), 5 – 10 (theo cấp) Giáp cộng thêm và Kháng Phép cộng thêm, tăng 10% kích thước và 8% Kháng Hiệu Ứng. Cộng dồn hết hạn lần lượt từng cái khi thời gian hiệu lực kết thúc, với tốc độ giảm càng nhanh khi bạn có càng nhiều cộng dồn."
+      "source": "6b839c3b7550b81f",
+      "text": "Bạn tạo một cộng dồn Cự Thần với mỗi lần gây hoặc chịu sát thương (không tính sát thương theo thời gian), kéo dài 6 giây và được làm mới ở những lần gây hoặc chịu sát thương tiếp theo. Với mỗi 7 cộng dồn Cự Thần, bạn nhận 15 – 45 (theo cấp) Sức Mạnh Công Kích cộng thêm hoặc 25 – 75 (theo cấp) Sức Mạnh Phép Thuật (Thích Ứng), 5 – 10 (theo cấp) Giáp cộng thêm và Kháng Phép cộng thêm, tăng 10% kích thước và 8% Kháng Hiệu Ứng. Cộng dồn hết hạn lần lượt từng cái khi thời gian hiệu lực kết thúc, với tốc độ giảm càng nhanh khi bạn có càng nhiều cộng dồn."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -226,8 +226,8 @@
       "text": "Nhận Linh Hồn Rồng Lửa, hoặc một Linh Hồn Rồng khác nếu bạn đã có nó."
     },
     "ARAM_InfernoTriggered": {
-      "source": "eaf15492736d1992",
-      "text": "Đòn Đánh và Kỹ Năng gây sát thương của bạn trúng ít nhất một tướng địch khác với tướng bị trúng đòn gây sát thương trước đó sẽ tạo một cộng dồn Phong Cách trong 6 giây, được làm mới ở những lần trúng tiếp theo (khác tướng hoặc cùng tướng) và cộng dồn tối đa 7 lần. Với mỗi cộng dồn, nhận 4,25% / 4,5% / 4,75% / 5% (theo cấp) Tốc Độ Di Chuyển cộng thêm, tối đa 29,75% / 31,5% / 33,25% / 35% (theo cấp). Khi đạt cộng dồn Phong Cách tối đa, nếu có tướng địch trong tầm, bạn xả một loạt đạn trong 2,277 giây. Trong 2,013 giây đầu, bạn bắn liên tục vào kẻ địch trong phạm vi 600 đơn vị vào các thời điểm ngẫu nhiên, mỗi lần cách nhau 0,2 giây (tối đa 10 lần mỗi kẻ địch), mỗi phát gây 20 – 40 (theo cấp) (+ 40% SMCK) (+ 25% SMPT) sát thương vật lý, giảm 75% đối với lính. Kẻ địch dưới 30% Máu tối đa sẽ chịu Đòn Chí Mạng, nhận「 gấp đôi sát thương 」「 40 – 80 (theo cấp) (+ 80% SMCK) (+ 50% SMPT) sát thương vật lý 」(5 giây hồi chiêu). Hiệu ứng này kết thúc sớm nếu bạn chịu hiệu ứng khống chế ngăn thi triển. Cộng dồn Phong Cách được thể hiện bằng các hạng (→→→→→→). Các cộng dồn bị tiêu hao khi hiệu ứng bắn kết thúc. Sát thương của mỗi phát bắn áp dụng Hút Máu. Số cộng dồn Phong Cách và chữ cái biểu tượng tương ứng (xem ở trên) được hiển thị bên dưới mô hình tướng của bạn. Samira không thể dùng Hỏa Ngục Liên Xạ trong thời gian Kích Hoạt Hỏa Lực"
+      "source": "9d64a5cbe033506e",
+      "text": "Đòn Đánh và Kỹ Năng gây sát thương của bạn trúng ít nhất một tướng địch khác với tướng bị trúng đòn gây sát thương trước đó sẽ tạo một cộng dồn Phong Cách trong 6 giây, được làm mới ở những lần trúng tiếp theo (khác tướng hoặc cùng tướng) và cộng dồn tối đa 7 lần. Với mỗi cộng dồn, nhận 4,25% / 4,5% / 4,75% / 5% (theo cấp) Tốc Độ Di Chuyển cộng thêm, tối đa 29,75% / 31,5% / 33,25% / 35% (theo cấp). Khi đạt cộng dồn Phong Cách tối đa, nếu có tướng địch trong tầm, bạn xả một loạt đạn trong 2,277 giây. Trong 2,013 giây đầu, bạn bắn liên tục vào kẻ địch trong phạm vi 600 đơn vị vào các thời điểm ngẫu nhiên, mỗi lần cách nhau 0,2 giây (tối đa 10 lần mỗi kẻ địch), mỗi phát gây 20 – 40 (theo cấp) (+ 40% SMCK) (+ 25% SMPT) sát thương vật lý, giảm 75% đối với lính. Kẻ địch dưới 30% Máu tối đa sẽ chịu Đòn Chí Mạng, nhận「 gấp đôi sát thương 」「 40 – 80 (theo cấp) (+ 80% SMCK) (+ 50% SMPT) sát thương vật lý 」(5 giây hồi chiêu). Hiệu ứng này kết thúc sớm nếu bạn chịu hiệu ứng khống chế ngăn thi triển. Cộng dồn Phong Cách được thể hiện bằng các hạng (→→→→→→). Các cộng dồn bị tiêu hao khi hiệu ứng bắn kết thúc. Sát thương của mỗi phát bắn áp dụng Hút Máu. Số cộng dồn Phong Cách và chữ cái biểu tượng tương ứng (xem ở trên) được hiển thị bên dưới mô hình tướng của bạn. Samira không thể dùng Hỏa Ngục Liên Xạ trong thời gian Kích Hoạt Hỏa Lực."
     },
     "ARAM_ItsCritical": {
       "source": "224a2d50737d4b16",
@@ -238,8 +238,8 @@
       "text": "Khi thi triển Chiêu Cuối, bạn áp dụng Dấu Ấn Tử Thần của Zed lên tất cả tướng địch (8 giây hồi chiêu). Dấu ấn lưu trữ 40% toàn bộ sát thương sau giảm trừ mà bạn gây lên mục tiêu bị ảnh hưởng, phát nổ sau 5 giây để gây sát thương chuẩn bằng lượng sát thương đã lưu trữ lên chúng."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "b0fcd829a8871946",
-      "text": "Kỹ Năng của bạn giờ có thể Chí Mạng, gây (145% + Sát Thương Chí Mạng cộng thêm) sát thương. Ngoài ra, nhận 25% (+ 4,5% mỗi 100 SMPT) Tỉ Lệ Chí Mạng. Nếu bạn có cả Găng Bảo Thạch và Yếu Điểm, chỉ Tỉ Lệ Chí Mạng của Lõi Nâng Cấp có Sát Thương Chí Mạng cao hơn được tính (hoặc bất kỳ cái nào nếu bằng nhau). Tương tác giữa Găng Bảo Thạch và Yếu Điểm có thể hoạt động không chính xác với các hiệu ứng sát thương diện rộng kéo dài. (lỗi)"
+      "source": "3aa87c2ce9e43086",
+      "text": "Kỹ Năng của bạn giờ có thể Chí Mạng, gây (145% + Sát Thương Chí Mạng cộng thêm) sát thương. Ngoài ra, nhận 25% (+ 4,5% mỗi 100 SMPT) Tỉ Lệ Chí Mạng. Nếu bạn có cả Găng Bảo Thạch và Yếu Điểm, chỉ Tỉ Lệ Chí Mạng của Lõi Nâng Cấp có Sát Thương Chí Mạng cao hơn được tính (hoặc bất kỳ cái nào nếu bằng nhau). Tương tác giữa Găng Bảo Thạch và Yếu Điểm có thể hoạt động không chính xác với các hiệu ứng sát thương diện rộng kéo dài. (lỗi) Găng Bảo Thạch không có tác dụng với các kỹ năng vốn đã có thể Chí Mạng."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -250,8 +250,8 @@
       "text": "Nhận 50 Tốc Độ Di Chuyển cộng thêm và 50% Kháng Làm Chậm."
     },
     "ARAM_LightemUp": {
-      "source": "6e2183adf939f70a",
-      "text": "Đòn Đánh tạo một cộng dồn, tối đa 4. Cộng dồn thứ tư tiêu hao toàn bộ cộng dồn để nhanh chóng bắn 4 tên lửa vào mục tiêu, mỗi tên lửa gây 11 – 80 (theo cấp) (+ 35% SMCK cộng thêm) (+ 19% SMPT) sát thương phép cộng thêm Trên Đòn Đánh, tổng cộng 44 – 320 (theo cấp) (+ 140% SMCK cộng thêm) (+ 76% SMPT)."
+      "source": "0a3b9d268114bb82",
+      "text": "Đòn Đánh khi trúng đích tạo một cộng dồn, tối đa 4. Cộng dồn thứ tư tiêu hao toàn bộ cộng dồn để nhanh chóng bắn 4 tên lửa vào mục tiêu, mỗi tên lửa gây 11 – 80 (theo cấp) (+ 35% SMCK cộng thêm) (+ 19% SMPT) sát thương phép cộng thêm Trên Đòn Đánh, tổng cộng 44 – 320 (theo cấp) (+ 140% SMCK cộng thêm) (+ 76% SMPT)."
     },
     "ARAM_LittleDevil": {
       "source": "514ccf59f302ffe2",
@@ -514,8 +514,8 @@
       "text": "Nâng cấp Giáp Tay Seeker, Mũ Phù Thủy Wooglet và Đồng Hồ Cát Zhonya, cường hóa Ngưng Đọng để loại bỏ mọi hiệu ứng khống chế trên bạn và cho phép bạn di chuyển trong thời gian hiệu ứng kích hoạt, trong thời gian đó bạn cũng nhận 50% Tốc Độ Di Chuyển cộng thêm. Ngoài ra, thời gian hồi chiêu của Ngưng Đọng trên Đồng Hồ Cát Zhonya giảm xuống còn 45 giây. Không thể dùng kỹ năng kích hoạt này khi đang chịu hiệu ứng khống chế ngăn thi triển, mặc dù nó loại bỏ khống chế cho người dùng."
     },
     "ARAM_Vulnerability": {
-      "source": "4f7c5e6130a2a77a",
-      "text": "Sát thương gây ra bởi trang bị và hiệu ứng sát thương theo thời gian giờ có thể Chí Mạng, gây (145% + Sát Thương Chí Mạng cộng thêm) sát thương (5 giây hồi chiêu mỗi lần thi triển). Ngoài ra, nhận 25% Tỉ Lệ Chí Mạng. Nếu bạn có cả Găng Bảo Thạch và Yếu Điểm, chỉ Tỉ Lệ Chí Mạng của Lõi Nâng Cấp có Sát Thương Chí Mạng cao hơn được tính (hoặc bất kỳ cái nào nếu bằng nhau). Tương tác giữa Găng Bảo Thạch và Yếu Điểm có thể hoạt động không chính xác với các hiệu ứng sát thương diện rộng kéo dài. (lỗi)"
+      "source": "27cf1260c8b7c262",
+      "text": "Sát thương gây ra bởi trang bị và hiệu ứng sát thương theo thời gian giờ có thể Chí Mạng, gây (145% + Sát Thương Chí Mạng cộng thêm) sát thương (5 giây hồi chiêu mỗi lần thi triển). Ngoài ra, nhận 25% Tỉ Lệ Chí Mạng. Nếu bạn có cả Găng Bảo Thạch và Yếu Điểm, chỉ Tỉ Lệ Chí Mạng của Lõi Nâng Cấp có Sát Thương Chí Mạng cao hơn được tính (hoặc bất kỳ cái nào nếu bằng nhau). Tương tác giữa Găng Bảo Thạch và Yếu Điểm có thể hoạt động không chính xác với các hiệu ứng sát thương diện rộng kéo dài. (lỗi) Yếu Điểm không có tác dụng nếu nguồn sát thương từ trang bị hoặc hiệu ứng sát thương theo thời gian vốn đã có thể Chí Mạng."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -558,16 +558,16 @@
       "text": "Tham gia hạ gục một tướng địch trong vòng 3 giây sau khi gây sát thương lên họ hoàn lại 15% – 30% (theo cấp) tổng thời gian hồi chiêu của Chiêu Cuối."
     },
     "ArmoredImpact": {
-      "source": "c9a59d1d36cc7995",
-      "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn trong vòng 10 giây được cường hóa để gây thêm 50 – 125 (theo cấp) (+ 250% Giáp cộng thêm) sát thương vật lý cộng thêm lên mục tiêu và các kẻ địch xung quanh."
+      "source": "d222b0b74ad1bb55",
+      "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn khi trúng đích trong vòng 10 giây được cường hóa để gây thêm 25 – 125 (theo cấp) (+ 220% Giáp cộng thêm) sát thương vật lý cộng thêm lên mục tiêu và các kẻ địch xung quanh."
     },
     "BEES": {
-      "source": "5b39f00b2e83920c",
-      "text": "Đánh trúng một tướng địch bằng Kỹ Năng khiến bạn ném một tổ ong vào họ, khi tới nơi phát nổ trong bán kính 425, khiến bầy ong bu lấy các tướng địch trúng chiêu trong 2 giây (15 – 10 (theo cấp) giây hồi chiêu). Khi bị ong bu, mục tiêu chịu「 75 – 200 (theo cấp) (+ 150% SMCK cộng thêm) (+ 70% SMPT) sát thương phép 」「 18,75 – 50 (theo cấp) (+ 37,5% SMCK cộng thêm) (+ 17,5% SMPT) sát thương phép mỗi 0,5 giây 」trong suốt thời gian hiệu lực, bị áp dụng hiệu ứng Trên Đòn Đánh với 40% hiệu quả mỗi 0,5 giây (tổng cộng 4 lần), và bị Làm Chậm 20%."
+      "source": "af0129b4dc61d346",
+      "text": "Đánh trúng một tướng địch bằng Kỹ Năng khiến bạn ném một tổ ong bay trong 1,1 giây vào họ, khi tới nơi phát nổ trong bán kính 425, khiến bầy ong bu lấy các tướng địch trúng chiêu trong 2 giây (15 – 10 (theo cấp) giây hồi chiêu). Khi bị ong bu, mục tiêu chịu「 75 – 140 (theo cấp) (+ 150% SMCK cộng thêm) (+ 70% SMPT) sát thương phép 」「 18,75 – 35 (theo cấp) (+ 37,5% SMCK cộng thêm) (+ 17,5% SMPT) sát thương phép mỗi 0,5 giây 」trong suốt thời gian hiệu lực, bị áp dụng hiệu ứng Trên Đòn Đánh với 40% hiệu quả mỗi 0,5 giây (tổng cộng 4 lần), và bị Làm Chậm 20%."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Chuyển đổi 75% tổng Tốc Độ Đánh của bạn thành Sát Thương Chí Mạng, theo tỉ lệ 0,67% Sát Thương Chí Mạng mỗi 1% Tốc Độ Đánh. Ngoài ra, bạn nhận 25% Sức Mạnh Công Kích cộng thêm và 35% Sát Thương Chí Mạng."
+      "source": "119d8eaeb6f81fae",
+      "text": "Chuyển đổi 75% tổng Tốc Độ Đánh của bạn thành Sát Thương Chí Mạng, theo tỉ lệ 0,67% Sát Thương Chí Mạng mỗi 1% Tốc Độ Đánh. Ngoài ra, bạn nhận 25% Sức Mạnh Công Kích cộng thêm và 35% Sát Thương Chí Mạng. Sát Thương Chí Mạng nhận từ hiệu ứng này chỉ áp dụng cho các Đòn Đánh chí mạng."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -586,8 +586,8 @@
       "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn được cường hóa để nảy một con ong từ mục tiêu chính sang tướng địch gần nhất trong phạm vi 700 đơn vị quanh mục tiêu đó, gây 50% – 100% (theo cấp) sát thương của đòn đánh kích hoạt khi tới nơi. Ngoài ra, bạn được giao các nhiệm vụ yêu cầu nảy ong lên tướng địch một số lần nhất định. Có ba Cấp Nhiệm Vụ, và mỗi cấp hoàn thành thưởng cho bạn Sức Mạnh Công Kích cộng thêm và thêm một lần nảy ong cho đòn đánh được cường hóa, lặp lại từ mục tiêu mới sau mỗi lần nảy, tạo thành một chuỗi đòn tấn công của ong."
     },
     "BrassBlast": {
-      "source": "d66d20e9af8e5b52",
-      "text": "Thay thế một Phép Bổ Trợ bằng Cú Thổi Chấn Động. Cú Thổi Chấn Động - Kích Hoạt: Bạn triệu hồi một chiếc kèn lớn trước mặt và bắt đầu vận sức tối thiểu 0,25 giây và tối đa 2,5 giây để tăng tầm, sát thương và khoảng cách Đẩy Lùi của Cú Thổi Chấn Động trong 1,5 giây đầu tiên của quá trình Vận Sức. Khi đang vận sức, bạn bị Làm Chậm 10% và có thể kích hoạt lại phép. Lần Tái Kích Hoạt tự động diễn ra nếu thời gian vận sức đạt tối đa hoặc bị gián đoạn. Tái Kích Hoạt: Sau 0,5 giây trễ, thổi vào kèn, giải phóng một luồng âm thanh hình nón theo hướng chỉ định, gây từ 120 – 140 (theo cấp) (+ 70% SMCK cộng thêm) (+ 50% SMPT) đến 200 – 600 (theo cấp) (+ 115% SMCK cộng thêm) (+ 80% SMPT) sát thương phép lên kẻ địch trúng chiêu và Đẩy Lùi chúng tối đa 500 đơn vị trong 0,75 giây. Nếu quá trình vận sức bị gián đoạn, hoàn lại 50% thời gian hồi chiêu. Cú Thổi Chấn Động mặc định dùng thi triển nhanh, yêu cầu giữ phím kích hoạt và lần Tái Kích Hoạt diễn ra khi thả phím. Hình nón có bán kính ban đầu 700 đơn vị. Tốc độ Đẩy Lùi là 1300."
+      "source": "14a2950f3a6870a6",
+      "text": "Thay thế một Phép Bổ Trợ bằng Cú Thổi Chấn Động. Cú Thổi Chấn Động - Kích Hoạt: Bạn triệu hồi một chiếc kèn lớn trước mặt và bắt đầu vận sức tối thiểu 0,25 giây và tối đa 2,5 giây để tăng tầm, sát thương và khoảng cách Đẩy Lùi của Cú Thổi Chấn Động trong 1,5 giây đầu tiên của quá trình Vận Sức. Khi đang vận sức, bạn bị Làm Chậm 10% và có thể kích hoạt lại phép. Lần Tái Kích Hoạt tự động diễn ra nếu thời gian vận sức đạt tối đa hoặc bị gián đoạn. Tái Kích Hoạt: Sau 0,5 giây trễ, thổi vào kèn, giải phóng một luồng âm thanh hình nón theo hướng chỉ định, gây từ 120 – 140 (theo cấp) (+ 70% SMCK cộng thêm) (+ 50% SMPT) đến 200 – 600 (theo cấp) (+ 115% SMCK cộng thêm) (+ 80% SMPT) sát thương phép lên các tướng địch trúng chiêu và Đẩy Lùi mọi kẻ địch trúng chiêu tối đa 500 đơn vị trong 0,75 giây. Nếu quá trình vận sức bị gián đoạn, hoàn lại 50% thời gian hồi chiêu. Cú Thổi Chấn Động mặc định dùng thi triển nhanh, yêu cầu giữ phím kích hoạt và lần Tái Kích Hoạt diễn ra khi thả phím. Hình nón có bán kính ban đầu 700 đơn vị. Tốc độ Đẩy Lùi là 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -598,16 +598,16 @@
       "text": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng Đẩy Lùi, cường hóa kỹ năng đó để kích hoạt hiệu ứng phản ứng dây chuyền khi các tướng bị dịch chuyển cưỡng ép va vào tướng khác hoặc địa hình trong phạm vi 200 đơn vị. Nếu một tướng bị Đẩy Lùi va vào một tướng địch khác trong lúc bị dịch chuyển, các tướng bị va phải chịu 100 – 400 (theo cấp) sát thương phép và bị Hất Tung trong 0,5 giây. Nếu chúng va vào địa hình trong lúc bị dịch chuyển, chúng sẽ bật ngược lại, chịu 150 – 800 (theo cấp) sát thương phép, bị Hất Tung trong 0,75 giây và bị Làm Choáng trong 0,5 giây. Thời gian Hất Tung được tăng lên tối đa 1,1 giây dựa trên độ dài thời gian hồi chiêu của kỹ năng. Nếu kỹ năng được nâng cấp là Chiêu Cuối, hiệu ứng này gây 250% sát thương, tăng sát thương va chạm với tướng lên 250 – 1000 (theo cấp) và sát thương va chạm với địa hình lên 375 – 2000 (theo cấp)."
     },
     "CrimsonCobalt": {
-      "source": "e2279ac5e0545152",
-      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa nó để đánh dấu các tướng địch bị trúng sát thương trong 4 giây. Đòn Đánh kế tiếp của bạn lên mục tiêu bị đánh dấu tiêu hao dấu ấn để gây thêm 100 – 250 (theo cấp) (+ 70% SMCK cộng thêm) (+ 35% SMPT) sát thương phép cộng thêm và giảm thời gian hồi chiêu hiện tại của kỹ năng được nâng cấp đi 65% tổng thời gian hồi chiêu của nó."
+      "source": "3ac37829c9323324",
+      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa nó để đánh dấu các tướng địch bị trúng sát thương trong 4 giây. Đòn Đánh kế tiếp của bạn trúng mục tiêu bị đánh dấu tiêu hao dấu ấn để gây thêm 100 – 250 (theo cấp) (+ 70% SMCK cộng thêm) (+ 35% SMPT) sát thương phép cộng thêm và giảm thời gian hồi chiêu hiện tại của kỹ năng được nâng cấp đi 65% tổng thời gian hồi chiêu của nó."
     },
     "CriticalRhythm": {
       "source": "50bc76d069dd2bc2",
       "text": "Đòn Chí Mạng của bạn cho bạn 6% Tốc Độ Đánh cộng thêm trong 6 giây, cộng dồn tối đa 10 lần với tổng cộng 60%. Ngoài ra, nhận 25% Tỉ Lệ Chí Mạng."
     },
     "DarkWind": {
-      "source": "c0fed476f54527bc",
-      "text": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng Làm Bất Động hoặc Sa Lầy, cường hóa kỹ năng đó để gây 15 – 90 (theo cấp) (+ 10% SMPT) (+ 0,5% Máu tối đa của bạn) sát thương phép lên các mục tiêu bị ảnh hưởng và hồi cho bạn 50 – 200 (theo cấp) (+ 5% SMPT) (+ 10% Máu cộng thêm) Máu. Lượng hồi máu được tăng tối đa 50% dựa trên độ dài thời gian hồi chiêu của kỹ năng."
+      "source": "99691b7823d30ab8",
+      "text": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng Làm Bất Động hoặc Sa Lầy, cường hóa kỹ năng đó để gây 15 – 90 (theo cấp) (+ 10% SMPT) (+ 0,5% Máu tối đa của bạn) sát thương phép lên các mục tiêu bị ảnh hưởng và hồi cho bạn 75 – 300 (theo cấp) (+ 5% SMPT) (+ 12% Máu cộng thêm) Máu. Lượng hồi máu được tăng tối đa 50% dựa trên độ dài thời gian hồi chiêu của kỹ năng."
     },
     "Donation": {
       "source": "6b43be1abe391823",
@@ -670,8 +670,8 @@
       "text": "Các tướng địch mà bạn tham gia hạ gục sẽ làm rơi 3 / 4 / 5 / 6 (theo cấp) Quả Mật tại vị trí chúng chết trong 10 giây. Bạn và các tướng đồng minh có thể bước qua Quả Mật để ăn nó, hồi 6% Máu tối đa và hồi lại 6% Năng Lượng tối đa cũng như 10 Nội Năng và Nộ (nếu có)."
     },
     "GetJinxed": {
-      "source": "59cddcd1ac9ab623",
-      "text": "Thay thế một Phép Bổ Trợ bằng Get Jinxed!. Get Jinxed!: Triệu hồi một quả tên lửa từ bên dưới bạn, lập tức khởi động trong 1,5 giây. Sau đó, nó phóng về phía trước theo hướng bạn chỉ định lúc thi triển, khiến bạn cưỡi tên lửa trong tối đa 15 giây. Tên lửa tự động điều hướng di chuyển của bạn trên đường đi và bạn có thể lái quỹ đạo của nó theo hướng con trỏ chuột, với tốc độ xoay chậm tăng dần theo thời gian. Sau khi bay được 2 giây, tên lửa giảm xuống tốc độ rất chậm trong 0,6 giây trước khi được tăng tốc cực mạnh, duy trì tốc độ cao trong phần còn lại của chuyến bay. Khi va phải tướng địch hoặc địa hình, tên lửa phát nổ trong bán kính 400, kết thúc chuyến bay và gây 20 – 80 (theo cấp) (+ 12% SMCK cộng thêm) (+ 8% SMPT) (+ 3% Máu đã mất của mục tiêu) sát thương vật lý lên kẻ địch trúng chiêu (kể cả trụ). Sát thương này được tăng thêm 0% – 700% (theo quãng đường tên lửa đã bay), tối đa 160 – 640 (theo cấp) (+ 96% SMCK cộng thêm) (+ 64% SMPT) (+ 24% Máu đã mất của mục tiêu) sát thương vật lý. Trong thời gian khởi động ban đầu và khi đang cưỡi tên lửa, bạn được Đi Xuyên Vật Thể, Bất Tử, Không Thể Chọn Làm Mục Tiêu và không thể hành động. Tên lửa có bán kính va chạm 50 đơn vị với địa hình và 150 đơn vị với tướng. Khi được phóng đi, tên lửa bay với tốc độ ban đầu 250 trong 0,5 giây đầu tiên, trước khi tăng tốc lên 750. Sau 1,5 giây nữa, nó giảm tốc gần như dừng hẳn ở tốc độ 50 trong 0,6 giây, rồi lập tức tăng tốc lên 1400 trong phần còn lại của chuyến bay."
+      "source": "b61322b84ff1ed1c",
+      "text": "Thay thế một Phép Bổ Trợ bằng Get Jinxed!. Get Jinxed!: Triệu hồi một quả tên lửa từ bên dưới bạn, lập tức khởi động trong 1,5 giây. Sau đó, nó phóng về phía trước theo hướng bạn chỉ định lúc thi triển, khiến bạn cưỡi tên lửa trong tối đa 15 giây. Tên lửa tự động điều hướng di chuyển của bạn trên đường đi và bạn có thể lái quỹ đạo của nó theo hướng con trỏ chuột, với tốc độ xoay chậm tăng dần theo thời gian. Sau khi bay được 2 giây, tên lửa giảm xuống tốc độ rất chậm trong 0,6 giây trước khi được tăng tốc cực mạnh, duy trì tốc độ cao trong phần còn lại của chuyến bay. Khi va phải tướng địch hoặc địa hình, tên lửa phát nổ trong bán kính 400, kết thúc chuyến bay và gây 20 – 80 (theo cấp) (+ 12% SMCK cộng thêm) (+ 8% SMPT) (+ 3% Máu đã mất của mục tiêu) sát thương vật lý lên kẻ địch trúng chiêu (kể cả công trình). Sát thương này được tăng thêm 0% – 700% (theo quãng đường tên lửa đã bay), tối đa 160 – 640 (theo cấp) (+ 96% SMCK cộng thêm) (+ 64% SMPT) (+ 24% Máu đã mất của mục tiêu) sát thương vật lý. Trong thời gian khởi động ban đầu và khi đang cưỡi tên lửa, bạn được Đi Xuyên Vật Thể, Bất Tử, Không Thể Chọn Làm Mục Tiêu và không thể hành động. Tên lửa có bán kính va chạm 50 đơn vị với địa hình và 150 đơn vị với tướng. Khi được phóng đi, tên lửa bay với tốc độ ban đầu 250 trong 0,5 giây đầu tiên, trước khi tăng tốc lên 750. Sau 1,5 giây nữa, nó giảm tốc gần như dừng hẳn ở tốc độ 50 trong 0,6 giây, rồi lập tức tăng tốc lên 1400 trong phần còn lại của chuyến bay."
     },
     "GiftoftheDrowned": {
       "source": "5337b6210c965b57",
@@ -722,8 +722,8 @@
       "text": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng kéo dài theo thời gian, cường hóa kỹ năng đó để cho 25% – 45% (theo cấp) Tốc Độ Di Chuyển cộng thêm trong suốt thời gian hiệu ứng."
     },
     "JeweledBracelet": {
-      "source": "56a7df4a0cb58993",
-      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa sát thương của kỹ năng đó để có thể Chí Mạng, gây (145% + Sát Thương Chí Mạng cộng thêm) sát thương. Ngoài ra, nhận 25% Tỉ Lệ Chí Mạng."
+      "source": "db328efb468adc44",
+      "text": "Chiêu cuối của bạn giờ có thể Chí Mạng, gây (145% + Sát Thương Chí Mạng cộng thêm) sát thương. Ngoài ra, nhận 25% Tỉ Lệ Chí Mạng. Vòng Bảo Thạch không có tác dụng nếu sát thương của chiêu cuối vốn đã có thể Chí Mạng."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -781,6 +781,10 @@
       "source": "3300d355f39ad3de",
       "text": "Kỹ Năng của bạn giờ tiêu hao Máu bằng 5% Máu hiện tại để thi triển. Đổi lại, bạn nhận Sức Mạnh Phép Thuật dựa trên Máu đã mất, tối đa 75 – 150 (theo cấp) khi đã mất 70% Máu, 0% – 50% (theo Máu đã mất) Tốc Độ Di Chuyển cộng thêm, và 0% – 20% (theo Máu đã mất) Hút Máu Toàn Phần."
     },
+    "OneHitWonder": {
+      "source": "533f506d49444a84",
+      "text": "Thay đổi một kỹ năng của tướng để thời gian hồi chiêu của nó không còn chịu ảnh hưởng bởi Điểm Hồi Kỹ Năng. Đổi lại, kỹ năng đó gây thêm 7,5% sát thương mỗi 10 Điểm Hồi Kỹ Năng bạn có."
+    },
     "Overextender": {
       "source": "4b83dca9b81928e3",
       "text": "Cú phóng bằng Súng Đại Bác của bạn giờ được cường hóa, tăng tầm phóng thêm 12.000 đơn vị và sát thương va chạm thêm 50%, đồng thời tăng tốc độ bay lên đáng kể. Ngoài ra, Biến Về của bạn giờ có thể sử dụng và được nâng cấp thành Biến Về Cường Hóa. Tổng tầm phóng là 18.500 đơn vị, giảm còn 16.500 sau khi trụ ngoài của đội bạn bị phá hủy. Sát thương va chạm được tăng là 180 – 690 (theo cấp) sát thương phép."
@@ -826,8 +830,12 @@
       "text": "Giao cho bạn các nhiệm vụ yêu cầu thực hiện những việc cụ thể khi đang mang một đôi Giày nhất định, được trao miễn phí cho bạn trong nhiệm vụ tương ứng. Hoàn thành các nhiệm vụ sau, được giao cho bạn theo thứ tự ngẫu nhiên: Nhiệm Vụ - Giày Cuồng Nộ: Thực hiện Đòn Đánh 25 lần. Nhiệm Vụ - Giày Bạc: Chạy 300 bước. Nhiệm Vụ - Giày Khai Sáng Ionia: Thi triển 20 Kỹ Năng. Nhiệm Vụ - Giày Thủy Ngân: Chịu hiệu ứng khống chế 5 lần. Nhiệm Vụ - Giày Thép Gai: Giảm tổng cộng 200 sát thương bằng Lớp Giáp. Nhiệm Vụ - Giày Pháp Sư: Gây tổng cộng 1500 sát thương bằng Kỹ Năng. Phần Thưởng: Khi hoàn thành tất cả các nhiệm vụ trên, bạn nhận Giày Của Jarvan I. Bạn không thể mua bất kỳ trang bị Giày nào khi đang có Lõi Nâng Cấp này. Nếu bạn đã có một trang bị Giày, nó sẽ được thay thế bằng đôi Giày do hiệu ứng này trao. Các trang bị Giày nhận được từ hiệu ứng này không thể bán."
     },
     "Quest_UltraHydra": {
-      "source": "e2b08aaf1511f6bf",
-      "text": "Giờ bạn có thể mua Rìu Tiamat, Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà bất chấp giới hạn trang bị do Mãng Xà áp đặt. Mua một trang bị Mãng Xà bậc Huyền Thoại (ngoại trừ Chùy Phản Kích) cho bạn một Rìu Tiamat miễn phí. Nhiệm Vụ: Sở hữu Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà. Phần Thưởng: Khi hoàn thành Nhiệm Vụ, chuyển đổi các trang bị bạn đã sở hữu cho nhiệm vụ thành Siêu Mãng Xà. Khi sở hữu Siêu Mãng Xà, bạn sẽ chịu giới hạn trang bị của Mãng Xà. Không thể bán các trang bị Mãng Xà khi đang có Lõi Nâng Cấp này."
+      "source": "fefded515f56d0da",
+      "text": "Giờ bạn có thể mua Rìu Tiamat, Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà bất chấp giới hạn trang bị do Mãng Xà áp đặt. Mua một trang bị Mãng Xà bậc Huyền Thoại (ngoại trừ Chùy Phản Kích) cho bạn một Rìu Tiamat miễn phí. Nhiệm Vụ: Sở hữu Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà. Phần Thưởng: Khi hoàn thành Nhiệm Vụ, chuyển đổi các trang bị bạn đã sở hữu cho nhiệm vụ thành Siêu Mãng Xà. Khi sở hữu Siêu Mãng Xà, bạn sẽ chịu giới hạn trang bị của Mãng Xà. Không thể bán các trang bị Mãng Xà khi đang có Lõi Nâng Cấp này. Khi có Lõi Nâng Cấp này, nội tại và kích hoạt của mọi trang bị Mãng Xà không còn được tính là duy nhất. Nội tại Chẻ của Rìu Tiamat, Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà sẽ cùng kích hoạt, tạo ra nhiều vùng sát thương với mỗi đòn đánh nếu túi đồ có nhiều trang bị Mãng Xà. Thời gian hồi của các hiệu ứng kích hoạt không dùng chung; kích hoạt một trang bị Mãng Xà không khiến các trang bị khác bị hồi chiêu."
+    },
+    "RISE": {
+      "source": "5b91f61274e7314d",
+      "text": "Chiêu cuối của bạn được tái kích hoạt trong 5 giây nếu nó kết liễu một tướng địch. Điều này có thể xảy ra tối đa 2 lần tính từ lần dùng chiêu cuối đầu tiên, tổng cộng hai lần tái kích hoạt. Lần tái kích hoạt mô phỏng hiệu ứng kích hoạt của chiêu cuối như lúc dùng ban đầu, nhưng gây thêm 25% sát thương so với lần dùng trước."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
@@ -866,8 +874,8 @@
       "text": "Luân phiên tự động thi triển phiên bản điều chỉnh của Giai Điệu Khích Lệ và Bản Nhạc Tốc Độ của Sona, bắt đầu với Giai Điệu Khích Lệ (10 giây hồi chiêu). Giai Điệu Khích Lệ: Hồi cho bản thân 60 (+ 60% SMPT) Máu và gửi một giai điệu tới tướng đồng minh bị thương nặng nhất trong phạm vi 1000 đơn vị, hồi máu cho họ một lượng tương tự. Ngoài ra, tạo một hào quang cho bạn và các tướng đồng minh được đánh dấu một Lá Chắn 80 (+ 40% SMPT) trong 1,5 giây. Bản Nhạc Tốc Độ: Nhận 30% Tốc Độ Di Chuyển cộng thêm trong 7 giây. Nếu bạn chịu sát thương trong thời gian này, thời gian hiệu lực sẽ kết thúc sớm khi (hoặc nếu) đã trôi qua 3 giây. Ngoài ra, tạo một hào quang cho các tướng đồng minh được đánh dấu 20% Tốc Độ Di Chuyển cộng thêm trong 3 giây."
     },
     "SoulEater": {
-      "source": "105ce69d842e2dfc",
-      "text": "Làm Bất Động hoặc Sa Lầy một tướng địch cho bạn 20 Máu cộng thêm, cộng dồn không giới hạn (5 giây hồi chiêu mỗi lần thi triển). Nếu đây không phải Lõi Nâng Cấp đầu tiên của bạn, nhận 300 Máu cộng thêm."
+      "source": "93c51a7dd7232bdb",
+      "text": "Làm Bất Động hoặc Sa Lầy một tướng địch cho bạn 30 Máu cộng thêm, cộng dồn không giới hạn (5 giây hồi chiêu mỗi lần thi triển). Nếu đây không phải Lõi Nâng Cấp đầu tiên của bạn, nhận 300 Máu cộng thêm."
     },
     "Sound_Barrier": {
       "source": "7ba845dd720b038c",
@@ -882,8 +890,8 @@
       "text": "Nâng cấp một Kỹ Năng của tướng chỉ định mục tiêu đơn và bắn ra một đường đạn, cường hóa kỹ năng đó để bắn đường đạn vào thêm hai kẻ địch ở gần mục tiêu chính. Các lần trúng tiếp theo từ cùng một lần thi triển lên cùng một kẻ địch gây 30% sát thương."
     },
     "SquishySlappyGrab": {
-      "source": "ed8418fb4501f8fc",
-      "text": "Khi có tướng địch trong phạm vi 450 đơn vị quanh bạn, sau 1,5 giây trễ, bạn phóng ra Đôi Tay Dẻo Dính bám vào tất cả tướng địch ở gần trong phạm vi 800 đơn vị, tạo một sợi dây liên kết giữa bạn và từng mục tiêu trong 4 giây (30 giây hồi chiêu). Khi các dây liên kết còn tồn tại (bán kính liên kết 950), Đòn Đánh kế tiếp của bạn được cường hóa để kéo tất cả kẻ địch bị liên kết về phía bạn, gây 50 – 150 (theo cấp) (+ 15% Máu cộng thêm) sát thương phép lên các mục tiêu bị ảnh hưởng và Làm Choáng chúng trong 0,25 giây sau khi cú kéo kết thúc. Mục tiêu bị kéo đi 450 đơn vị, giảm còn 350 với những mục tiêu ở xa bạn hơn. Ngoài ra, bạn nhận một Lá Chắn 50 – 200 (theo cấp) (+ 50% Giáp cộng thêm) (+ 50% Kháng Phép cộng thêm) với mỗi kẻ địch bị kéo, kéo dài 2,5 giây."
+      "source": "e13ca33be90f64e1",
+      "text": "Khi có tướng địch trong phạm vi 450 đơn vị quanh bạn, sau 1,5 giây trễ, bạn phóng ra Đôi Tay Dẻo Dính bám vào tất cả tướng địch ở gần trong phạm vi 800 đơn vị, tạo một sợi dây liên kết giữa bạn và từng mục tiêu trong 4 giây (30 giây hồi chiêu). Khi các dây liên kết còn tồn tại (bán kính liên kết 950), Đòn Đánh kế tiếp của bạn được cường hóa để kéo tất cả kẻ địch bị liên kết về phía bạn, gây 50 – 150 (theo cấp) (+ 15% Máu cộng thêm) sát thương phép lên các mục tiêu bị ảnh hưởng và Làm Choáng chúng trong 0,25 giây sau khi cú kéo kết thúc. Mục tiêu bị kéo đi 450 đơn vị, giảm còn 350 với những mục tiêu ở xa bạn hơn. Ngoài ra, bạn nhận một Lá Chắn 100 – 300 (theo cấp) (+ 70% Giáp cộng thêm) (+ 70% Kháng Phép cộng thêm) với mỗi kẻ địch bị kéo, kéo dài 2,5 giây."
     },
     "StillHere": {
       "source": "35e629553933f7d5",
@@ -898,36 +906,36 @@
       "text": "Sau khi lướt hoặc dịch chuyển, nhận một Lá Chắn tồn tại trong 2 giây, hấp thụ 65 – 290 (theo cấp) (+ 65% SMCK) (+ 26% SMPT) sát thương (5 giây hồi chiêu)."
     },
     "TakeemDownDownDown": {
-      "source": "edab851a81450bea",
-      "text": "Hiệu ứng Trên Đòn Đánh của Đòn Đánh và Kỹ Năng trúng tướng địch áp dụng một cộng dồn trong 5 giây, được làm mới ở những lần áp dụng tiếp theo và cộng dồn tối đa 5 lần, đồng thời gây ( 5 – 30 / 2,5 – 15) (theo cấp) (+ ( 35% / 17,5%) SMCK cộng thêm) (+ ( 15% / 7,5%) SMPT) sát thương phép cộng thêm cộng với ( 1 – 6 / 0,5 – 3) (theo cấp) (+ ( 7% / 3,5%) SMCK cộng thêm) (+ ( 3% / 1,5%) SMPT) sát thương phép bổ sung với mỗi cộng dồn trên mục tiêu. Cộng dồn thứ năm lên một mục tiêu tiêu hao toàn bộ cộng dồn để gây thêm sát thương phép bằng ( 15% / 7,5%) (+ ( 5% / 2,5%) tổng Tốc Độ Đánh cộng thêm) (+ ( 1,5% / 0,75%) mỗi 10 Điểm Hồi Kỹ Năng) Máu đã mất của mục tiêu và hồi cho bạn ( 67% / 33,5%) lượng sát thương sau giảm trừ đã gây ra."
+      "source": "3abd18a0e0e7cc25",
+      "text": "Hiệu ứng Trên Đòn Đánh của Đòn Đánh và Kỹ Năng trúng tướng địch áp dụng một cộng dồn trong 5 giây, được làm mới ở những lần áp dụng tiếp theo và cộng dồn tối đa 5 lần, đồng thời gây ( 5 – 30 / 2,5 – 15) (theo cấp) (+ ( 35% / 17,5%) SMCK cộng thêm) (+ ( 15% / 7,5%) SMPT) sát thương phép cộng thêm cộng với ( 1 – 6 / 0,5 – 3) (theo cấp) (+ ( 7% / 3,5%) SMCK cộng thêm) (+ ( 3% / 1,5%) SMPT) sát thương phép bổ sung với mỗi cộng dồn trên mục tiêu. Cộng dồn thứ năm lên một mục tiêu tiêu hao toàn bộ cộng dồn để gây thêm sát thương phép bằng ( 17% / 8,5%) Máu đã mất của mục tiêu và hồi cho bạn ( 67% / 33,5%) lượng sát thương sau giảm trừ đã gây ra."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
       "text": "Nâng cấp một Kỹ Năng của tướng có tạo ra địa hình, cường hóa kỹ năng đó để gây 20 – 180 (theo cấp) (+ 20% SMPT) sát thương phép lên kẻ địch ở gần địa hình. Sát thương này được tăng「 thêm 200% 」「 lên 60 – 540 (theo cấp) (+ 60% SMPT) 」nếu kỹ năng đó là Chiêu Cuối. Sát thương do Lõi Nâng Cấp này gây ra được tính là sát thương diện rộng, do đó có thể kích hoạt các hiệu ứng phép."
     },
     "TheBoomAndTheBass": {
-      "source": "3a4153f85b81d07e",
-      "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn trong vòng 6 giây được cường hóa để nhận 200% Tốc Độ Đánh cộng thêm, gây ( 50 – 200 / 25 – 100) (theo cấp) (+ ( 50% / 25%) SMCK cộng thêm) (+ ( 30% / 15%) SMPT) sát thương phép cộng thêm, và cho bạn 75% – 150% (theo cấp) Tốc Độ Di Chuyển cộng thêm giảm dần trong 2 giây."
+      "source": "c24a36ffd110e213",
+      "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn khi trúng đích trong vòng 6 giây được cường hóa để nhận 200% Tốc Độ Đánh cộng thêm, gây ( 50 – 200 / 25 – 100) (theo cấp) (+ ( 50% / 25%) SMCK cộng thêm) (+ ( 30% / 15%) SMPT) sát thương phép cộng thêm, và cho bạn 75% – 150% (theo cấp) Tốc Độ Di Chuyển cộng thêm giảm dần trong 2 giây."
     },
     "ThirdTimesTheHarm": {
-      "source": "fbb31cbaa53fe24d",
-      "text": "Hiệu ứng Trên Đòn Đánh của Đòn Đánh lên tướng địch áp dụng một dấu ấn lên mục tiêu trong 4 giây, được làm mới ở những lần trúng tiếp theo. Mỗi đòn đánh thứ ba lên mục tiêu bị đánh dấu cho bạn một cộng dồn và gây thêm sát thương chuẩn bằng ( 6% / 3%) Máu tối đa của mục tiêu (+ ( 10 / 5) mỗi cộng dồn bạn có)."
+      "source": "967ae8d9668ed346",
+      "text": "Hiệu ứng Trên Đòn Đánh của Đòn Đánh lên tướng địch áp dụng một dấu ấn lên mục tiêu trong 4 giây, được làm mới ở những lần trúng tiếp theo. Mỗi đòn đánh thứ ba trúng mục tiêu bị đánh dấu cho bạn một cộng dồn và gây thêm sát thương chuẩn bằng ( 6% / 3%) Máu tối đa của mục tiêu (+ ( 10 / 5) mỗi cộng dồn bạn có)."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
       "text": "Chuyển đổi toàn bộ Sức Mạnh Công Kích cộng thêm của bạn thành Tốc Độ Đánh cộng thêm theo tỉ lệ 1,75% Tốc Độ Đánh cộng thêm mỗi 1 Sức Mạnh Công Kích cộng thêm. Ngoài ra, Đòn Đánh của bạn gây thêm 5 – 50 (theo cấp) sát thương phép cộng thêm Trên Đòn Đánh."
     },
     "TitansPulse": {
-      "source": "0907fac48b5439db",
-      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa kỹ năng đó để cho bạn vĩnh viễn 1 / 2 / 3 (theo cấp) Giáp cộng thêm hoặc Kháng Phép cộng thêm khi nó gây sát thương lên tướng địch, cộng dồn không giới hạn (5 giây hồi chiêu trên mỗi mục tiêu mỗi lần thi triển). Loại kháng nhận được dựa trên kiểu thích ứng của mục tiêu: Giáp cộng thêm với kiểu vật lý và Kháng Phép cộng thêm với kiểu phép. Nếu đây không phải Lõi Nâng Cấp đầu tiên của bạn, nhận 20 Giáp cộng thêm và Kháng Phép cộng thêm."
+      "source": "45117361d3e29ea6",
+      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa kỹ năng đó để cho bạn vĩnh viễn 2 / 3 (theo cấp) Giáp cộng thêm hoặc Kháng Phép cộng thêm khi nó gây sát thương lên tướng địch, cộng dồn không giới hạn (5 giây hồi chiêu trên mỗi mục tiêu mỗi lần thi triển). Loại kháng nhận được dựa trên kiểu thích ứng của mục tiêu: Giáp cộng thêm với kiểu vật lý và Kháng Phép cộng thêm với kiểu phép. Nếu đây không phải Lõi Nâng Cấp đầu tiên của bạn, nhận 20 Giáp cộng thêm và Kháng Phép cộng thêm."
     },
     "Totentanz": {
       "source": "53f077e56992f597",
       "text": "Thay thế một Phép Bổ Trợ bằng Khiêu Vũ Cùng Tử Thần. Khiêu Vũ Cùng Tử Thần: Lập giao kèo với tử thần trong 6 giây, mở một khe nứt dẫn xuống âm giới bên dưới bạn và xích bạn vào nó trong suốt thời gian hiệu lực, trong thời gian đó bạn cũng Bất Tử và có ngưỡng Máu tối thiểu bằng 25 Máu. Trong giây đầu tiên, bạn miễn nhiễm hiệu ứng dịch chuyển cưỡng ép và không thể hành động, sau đó dịch chuyển theo hướng chỉ định. Trong thời gian còn lại, bạn bị áp đặt ngưỡng Máu bằng 100% – 1% (theo số giây đã trôi qua) Máu tối đa. Nếu Máu hiện tại của bạn cao hơn ngưỡng ở mỗi lần kiểm tra, nó bị giảm xuống bằng tỉ lệ Máu tối đa của ngưỡng. Nếu bạn tham gia hạ gục một tướng trong vòng 3 giây sau khi gây sát thương lên họ trước khi hết thời gian hiệu lực, giao kèo của bạn được hoàn thành và hiệu ứng này kết thúc. Ngưỡng Máu được loại bỏ, bạn được hồi 250 – 1000 (theo cấp) (+ 10 mỗi 1 Sát Lực) (+ 10 mỗi 1 Xuyên Kháng Phép cố định) Máu, bạn dịch chuyển trở lại vị trí khe nứt, khe nứt đóng lại, và thời gian hồi chiêu hiện tại của Khiêu Vũ Cùng Tử Thần được giảm 20 giây. Ngược lại, nếu hết thời gian hiệu lực, bạn thất bại trong giao kèo và bị kéo vào khe nứt, nơi bạn bị hành quyết khi tới nơi. Ngưỡng Máu không thể bị thay đổi hay vượt quá bằng bất kỳ cách nào. Lực kéo về phía khe nứt là một hiệu ứng dịch chuyển cưỡng ép. Khi đang bị kéo vào khe nứt, tướng Không Thể Chọn Làm Mục Tiêu và không thể hành động."
     },
     "TrustyWeapon": {
-      "source": "9e1ac9ff9f6f6292",
-      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa kỹ năng đó để tạo một cộng dồn Tình Bạn trong 6 giây khi nó trúng tướng địch. Với mỗi cộng dồn Tình Bạn bạn có, kỹ năng đó gây thêm 5% sát thương. Hiệu ứng này có thể cộng dồn đến một số lần nhất định."
+      "source": "11faa4966c9b5dfc",
+      "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa kỹ năng đó để tạo một cộng dồn Tình Bạn trong 6 giây khi nó trúng tướng địch, cộng dồn không giới hạn. Với mỗi cộng dồn Tình Bạn bạn có, kỹ năng đó gây thêm 5% sát thương."
     },
     "Twinfire": {
       "source": "e58779eb94872adf",
@@ -950,8 +958,8 @@
       "text": "Nâng cấp Rìu Mãng Xà, tăng chỉ số Hút Máu của nó lên 20% và cường hóa Chém Lan để kích hoạt hiệu ứng khi Kỹ Năng trúng kẻ địch (1 giây hồi chiêu mỗi Kỹ Năng). Ngoài ra, nhận 500 Vàng."
     },
     "Upgrade_Stormsurge": {
-      "source": "671adcc807bf9791",
-      "text": "Nâng cấp Quyền Trượng Bão Tố, cường hóa Gió Giật để giáng sét xuống khu vực quanh mục tiêu (bán kính 350) sau thời gian trễ của nó, gây sát thương phép bằng 10% (+ 2% mỗi 100 SMPT) Máu tối đa của mục tiêu lên kẻ địch trúng chiêu. Các tướng địch trúng vụ nổ cũng bị áp dụng Gió Giật, khiến họ cũng bị cùng một tia sét đánh trúng sau thời gian trễ và áp dụng Gió Giật lên các tướng địch khác trúng vụ nổ của họ mà chưa bị ảnh hưởng. Ngoài ra, nhận 500 Vàng. Trường điện của Gió Giật sinh ra khi mục tiêu chết trước khi sét đánh cũng áp dụng hiệu ứng của Lõi Nâng Cấp này."
+      "source": "086a2d02859448b1",
+      "text": "Nâng cấp Quyền Trượng Bão Tố, cường hóa Gió Giật để giáng sét xuống khu vực quanh mục tiêu chính (bán kính 350) sau thời gian trễ của nó, gây sát thương phép bằng 10% (+ 2% mỗi 100 SMPT) Máu tối đa của mục tiêu lên kẻ địch trúng chiêu. Các tướng địch trúng vụ nổ cũng bị áp dụng Gió Giật, khiến sét giáng xuống khu vực quanh họ sau cùng thời gian trễ. Các vụ nổ tiếp theo từ những mục tiêu phụ này không áp dụng Gió Giật lên các tướng trúng chiêu. Ngoài ra, nhận 500 Vàng. Trường điện của Gió Giật sinh ra khi mục tiêu chết trước khi sét đánh không áp dụng hiệu ứng của Lõi Nâng Cấp này."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -982,8 +990,8 @@
       "text": "Nhận 10% (+ 3% mỗi 100 SMPT) Hút Máu Toàn Phần."
     },
     "WeaponOfDestiny": {
-      "source": "05e0b8882ea9f16a",
-      "text": "Khi nhận Lõi Nâng Cấp này, Trang Bị Huyền Thoại hợp lệ đầu tiên trong túi đồ của bạn nhận được hiệu ứng nội tại Vũ Khí Định Mệnh. Vũ Khí Định Mệnh: Tham gia hạ gục một tướng địch trong vòng 3 giây sau khi gây sát thương lên họ tăng vĩnh viễn giá trị vàng của tất cả chỉ số có thể nâng cấp trên trang bị này thêm đúng 200, chia đều cho các chỉ số đó. Trang bị này không thể bán được nữa. Vũ Khí Định Mệnh quét lần lượt từng ô trang bị trong túi đồ của bạn (từ ô 1-6) để tìm Trang Bị Huyền Thoại hợp lệ, và trao hiệu ứng nội tại cho trang bị hợp lệ đầu tiên tìm được. Giá trị vàng của chỉ số và các chỉ số hợp lệ có thể được tăng trên trang bị: 50 mỗi 1 điểm Điểm Hồi Kỹ Năng. 20 mỗi 1 điểm Sức Mạnh Phép Thuật. 33,3 mỗi 1 điểm Sức Mạnh Công Kích. 25 mỗi 1% Tốc Độ Đánh. 20 mỗi 1 điểm Giáp. 20 mỗi 1 điểm Kháng Phép. 40 mỗi 1% Tỉ Lệ Chí Mạng. 166,6 mỗi 1% Sát Thương Chí Mạng. 28,571428 mỗi 1 điểm Sát Lực. 40 mỗi 1 điểm Xuyên Kháng Phép cố định. 40 mỗi 1% Xuyên Giáp theo phần trăm. 66,6 mỗi 1% Xuyên Kháng Phép theo phần trăm. 40 mỗi 1% Hút Máu. 40 mỗi 1% Hút Máu Toàn Phần. 66,6 mỗi 1% Tốc Độ Di Chuyển theo phần trăm. 50 mỗi 1% Sức Mạnh Hồi Máu & Lá Chắn. 2,6 mỗi 1 điểm Máu. 1 mỗi 1 điểm Năng Lượng."
+      "source": "9f03fdaf2fe6923c",
+      "text": "Khi nhận Lõi Nâng Cấp này, Trang Bị Huyền Thoại hợp lệ đầu tiên trong túi đồ của bạn nhận được hiệu ứng nội tại Vũ Khí Định Mệnh. Vũ Khí Định Mệnh: Tham gia hạ gục một tướng địch trong vòng 3 giây sau khi gây sát thương lên họ tăng vĩnh viễn giá trị vàng của tất cả chỉ số có thể nâng cấp trên trang bị này thêm đúng 200, chia đều cho các chỉ số đó. Trang bị này không thể bán được nữa. Vũ Khí Định Mệnh quét lần lượt từng ô trang bị trong túi đồ của bạn (từ ô 1-6) để tìm Trang Bị Huyền Thoại hợp lệ, và trao hiệu ứng nội tại cho trang bị hợp lệ đầu tiên tìm được. Giá trị vàng của chỉ số và các chỉ số hợp lệ có thể được tăng trên trang bị: 50 mỗi 1 điểm Điểm Hồi Kỹ Năng. 20 mỗi 1 điểm Sức Mạnh Phép Thuật. 33,3 mỗi 1 điểm Sức Mạnh Công Kích. 25 mỗi 1% Tốc Độ Đánh. 20 mỗi 1 điểm Giáp. 20 mỗi 1 điểm Kháng Phép. 40 mỗi 1% Tỉ Lệ Chí Mạng. 166,6 mỗi 1% Sát Thương Chí Mạng. 50 mỗi 1 điểm Sát Lực. 66,6 mỗi 1 điểm Xuyên Kháng Phép cố định. 66,6 mỗi 1% Xuyên Giáp theo phần trăm. 111,1 mỗi 1% Xuyên Kháng Phép theo phần trăm. 40 mỗi 1% Hút Máu. 40 mỗi 1% Hút Máu Toàn Phần. 66,6 mỗi 1% Tốc Độ Di Chuyển theo phần trăm. 50 mỗi 1% Sức Mạnh Hồi Máu & Lá Chắn. 2,6 mỗi 1 điểm Máu. 1 mỗi 1 điểm Năng Lượng. Mũ Phù Thủy Wooglet không được tính là Trang Bị Huyền Thoại. Thay vào đó, khi hoàn thành, các nâng cấp được lưu lại và áp dụng ngay cho trang bị hợp lệ tiếp theo bạn mua."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",

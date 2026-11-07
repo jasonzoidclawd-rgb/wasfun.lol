@@ -10,7 +10,10 @@ import type { Guide } from "@/lib/guides/catalog";
  * an augment's win rate. Item gaps in the prose are dated to 26.21. Spell
  * mechanics are Riot's tooltip text for 16.21 (= 26.21) plus CommunityDragon
  * spell data (ratios, ranges, "stops at the first hit"); the hive's numbers
- * are its wiki text. Heat numbers are the wiki's Junkyard Titan text and
+ * are its wiki text, current as of 26.22 (75 to 140 damage, 1.1 second toss:
+ * public/data/augments.json wikiDescription; Riot's 26.22 notes, as listed in
+ * patch-26-22-new-augments.ts: 75-200 becomes 75-140, travel 0.75 s becomes
+ * 1.1 s). Heat numbers are the wiki's Junkyard Titan text and
  * CommunityDragon's rumble.bin (owner 2026-11-04: state them, no Practice Tool
  * homework). A harpoon's 20 is the wiki's number and the one Riot's tooltip
  * shows; rumble.bin also has a blank SecondCastHeatCost that no text explains.
@@ -20,8 +23,8 @@ import type { Guide } from "@/lib/guides/catalog";
 export const rumbleBeesCombo: Guide = {
   slug: "rumble-bees-combo",
   published: "2026-11-02",
-  updated: "2026-11-04",
-  patch: "26.21",
+  updated: "2026-11-07",
+  patch: "26.22",
   translations: {
     en: {
       title: "Rumble with BEES!!!: the Overheat hive, picks and build",
@@ -34,7 +37,7 @@ export const rumbleBeesCombo: Guide = {
 - **Only Overheat with the hive ready.** Overheating with the hive on cooldown locks your spells and gives back only your own attacks.
 - **Take the cards that only appear early first.** Pick up {{augment:bees}} at a later pick; the table below shows why.
 
-> The tables update with every data refresh. The text was written for patch 26.21; item comparisons in the text are from 26.21 data.
+> The tables update with every data refresh. The text was updated for patch 26.22; item comparisons in the text are from 26.21 data.
 
 {{combo:rumble:bees}}
 
@@ -44,7 +47,7 @@ Two rules from Riot's text make the loop possible. Flamespitter, Scrap Shield an
 
 1. **Build heat before the fight.** Flamespitter on the wave, Scrap Shield on the way in. Stop at 140 heat, seven casts in, so the next cast Overheats you.
 2. **Fill the bar on a champion.** A harpoon from 850 units, or Flamespitter when you are already close. That cast Overheats you, and its hit throws the hive. The harpoon stops at the first unit it touches, so throw it past the minions, not through them.
-3. **Fight inside the swarm.** For 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is applied on hit, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target.
+3. **Fight inside the swarm.** The hive takes 1.1 seconds to land, then for 2 seconds the bees sting every enemy champion within 425 units of the target and apply your on-hit effects four times at 40% each. Overheat's bonus damage is applied on hit, so the bees carry it to everyone in the swarm while you walk in with Overheat's attack speed. Their 20% slow helps a melee champion reach the target. The last sting comes about 3.1 seconds after the cast, inside Overheat's 4 seconds.
 4. **Reset.** When Overheat ends, your spells come back. The hive needs 10 to 15 seconds, by level; build heat again while it recharges, so the next Overheat lands with the next hive.
 
 The harpoon is the best cast to Overheat with. It reaches farthest of your basic spells, and the hive lands before Rumble's own attacks can, so the Overheat damage starts before you arrive. If it was the first of two harpoons, you can still fire the second within 3 seconds, even with your other spells locked, and it stacks the slow and the magic resistance cut.
@@ -71,11 +74,11 @@ At 50 heat, on your third cast, Rumble enters the Danger Zone and every basic sp
 
 ## What one hive is worth
 
-{{augment:bees}} throws a hive every 15 seconds at level 1, falling to 10 at level 18. The swarm deals 75 to 200 magic damage by level, plus 70% of your ability power and 150% of your bonus attack damage, to each champion it reaches, slows them by 20%, and applies your on-hit effects four times at 40% each.
+{{augment:bees}} throws a hive every 15 seconds at level 1, falling to 10 at level 18. The hive takes 1.1 seconds to land. The swarm then deals 75 to 140 magic damage by level, plus 70% of your ability power and 150% of your bonus attack damage, to each champion it reaches, slows them by 20%, and applies your on-hit effects four times at 40% each.
 
-Rough math for a level 13 Rumble with 200 ability power, assuming the level scaling is linear: the hive's own damage is about 300 to each champion it reaches, about every 11.5 seconds. Flamespitter at rank 5 deals 150 plus 105% ability power, about 360, every 6 seconds. So the hive alone adds roughly 40% to Flamespitter, to every champion nearby instead of only those in the cone.
+Rough math for a level 13 Rumble with 200 ability power, assuming the level scaling is linear: the hive's own damage is about 260 to each champion it reaches, about every 11.5 seconds. Flamespitter at rank 5 deals 150 plus 105% ability power, about 360, every 6 seconds. So the hive alone adds about 38% to Flamespitter, to every champion nearby instead of only those in the cone.
 
-The loop adds Overheat on top. Its 4 seconds outlast the swarm's 2, so all four stings of a hive thrown with the Overheating cast land inside it. Four stings at 40% are 1.6 Overheated attacks' worth of bonus damage on every champion in the swarm, plus your own Overheated attacks on the target. For that same Rumble against 3,000 maximum health, one Overheated attack's bonus is about 200: about 30 flat, 50 from ability power and 120 from maximum health. So the stings add about 320 per champion on top of the hive's 300. A hive thrown at low heat carries none of it. That is the whole difference between playing the pair and owning it.
+The loop adds Overheat on top. Its 4 seconds outlast the swarm's 2, so all four stings of a hive thrown with the Overheating cast land inside it. Four stings at 40% are 1.6 Overheated attacks' worth of bonus damage on every champion in the swarm, plus your own Overheated attacks on the target. For that same Rumble against 3,000 maximum health, one Overheated attack's bonus is about 200: about 30 flat, 50 from ability power and 120 from maximum health. So the stings add about 320 per champion on top of the hive's 260. A hive thrown at low heat carries none of it. That is the whole difference between playing the pair and owning it.
 
 {{video:rumble-bees-tw}}
 
@@ -124,7 +127,7 @@ For comparison, {{champion:kaisa}} gains more from {{augment:bees}} than any oth
 - **蜂巢好了才過熱。** 蜂巢冷卻中過熱，只是把自己的技能鎖住，換回來的只有自己的普攻。
 - **只在前面出現的卡先拿。** {{augment:bees}} 留到後面幾輪再拿，下面的表格說明原因。
 
-> 下面的表格會隨每次資料更新而變動。文字依 26.21 版本撰寫；文中的裝備比較來自 26.21 的數據。
+> 下面的表格會隨每次資料更新而變動。文字已依 26.22 版本更新；文中的裝備比較來自 26.21 的數據。
 
 {{combo:rumble:bees}}
 
@@ -134,7 +137,7 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、
 
 1. **開打前先加熱。** 火焰噴射器燒兵線，走進去時按鐵屑電磁盾。停在 140 熱能，也就是放完七招，下一招就會過熱。
 2. **在英雄身上把熱能灌滿。** 850 距離的魚叉，或已經貼近時的火焰噴射器。這一招讓你過熱，它的命中丟出蜂巢。魚叉碰到第一個單位就停，所以要從小兵旁邊丟，不要穿過小兵。
-3. **在蜂群裡打。** 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中時觸發，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。
+3. **在蜂群裡打。** 蜂巢要 1.1 秒才落地，之後 2 秒內蜜蜂會叮目標周圍 425 單位內所有敵方英雄，並以每次 40% 的效果觸發你的命中效果四次。過熱的額外傷害是命中時觸發，所以蜜蜂把它帶到蜂群裡每個人身上，你則帶著過熱的攻速走進去。蜜蜂 20% 的緩速也讓近戰的藍寶追得到人。最後一下叮咬大約在施放後 3.1 秒，落在過熱的 4 秒內。
 4. **重來。** 過熱結束就能放技能。蜂巢要 10 到 15 秒（看等級）才好；趁它冷卻時重新加熱，讓下一次過熱剛好配上下一個蜂巢。
 
 最適合拿來過熱的是魚叉。它是你基本技能裡射最遠的，蜂巢會比藍寶的普攻先到，過熱的傷害在你走到之前就開始了。如果它是兩根魚叉的第一根，第二根在 3 秒內還能放，其他技能都鎖住也一樣，緩速和降魔防會再疊一層。
@@ -161,11 +164,11 @@ Riot 的技能說明裡有兩條規則讓這個循環成立。火焰噴射器、
 
 ## 一個蜂巢值多少
 
-{{augment:bees}} 在 1 級時每 15 秒、18 級時每 10 秒丟一次蜂巢。蜂群對每個被圍攻的英雄造成隨等級 75 到 200 的魔法傷害，加 70% 魔攻和 150% 額外物攻，緩速 20%，並以每次 40% 的效果觸發你的命中效果四次。
+{{augment:bees}} 在 1 級時每 15 秒、18 級時每 10 秒丟一次蜂巢。蜂巢要 1.1 秒才落地，之後蜂群對每個被圍攻的英雄造成隨等級 75 到 140 的魔法傷害，加 70% 魔攻和 150% 額外物攻，緩速 20%，並以每次 40% 的效果觸發你的命中效果四次。
 
-粗估一個 13 級、200 魔攻的藍寶（假設等級成長是線性的）：蜂巢本身對每個被圍攻的英雄約 300 傷害，大約每 11.5 秒一次。火焰噴射器 5 級是 150 加 105% 魔攻，約 360，每 6 秒一次。光蜂巢本身就讓火焰噴射器的傷害多出約四成，而且打的是附近每個人，不只是扇形裡的人。
+粗估一個 13 級、200 魔攻的藍寶（假設等級成長是線性的）：蜂巢本身對每個被圍攻的英雄約 260 傷害，大約每 11.5 秒一次。火焰噴射器 5 級是 150 加 105% 魔攻，約 360，每 6 秒一次。光蜂巢本身就讓火焰噴射器的傷害多出約 38%，而且打的是附近每個人，不只是扇形裡的人。
 
-循環再把過熱疊上去。過熱的 4 秒比蜂群的 2 秒長，所以用讓你過熱的那一招丟出的蜂巢，四次叮咬都在過熱期間。四次 40% 等於 1.6 下過熱普攻的額外傷害，打在蜂群裡每個英雄身上，再加上你自己對目標的過熱普攻。同樣這個藍寶打 3,000 最大生命的目標，一下過熱普攻的額外傷害約 200：固定值約 30、魔攻 50、最大生命 120。所以叮咬在蜂巢本身的 300 之外，每個英雄再多吃約 320。低熱能時丟的蜂巢一點都沒有。會玩和玩懂的差別就在這裡。
+循環再把過熱疊上去。過熱的 4 秒比蜂群的 2 秒長，所以用讓你過熱的那一招丟出的蜂巢，四次叮咬都在過熱期間。四次 40% 等於 1.6 下過熱普攻的額外傷害，打在蜂群裡每個英雄身上，再加上你自己對目標的過熱普攻。同樣這個藍寶打 3,000 最大生命的目標，一下過熱普攻的額外傷害約 200：固定值約 30、魔攻 50、最大生命 120。所以叮咬在蜂巢本身的 260 之外，每個英雄再多吃約 320。低熱能時丟的蜂巢一點都沒有。會玩和玩懂的差別就在這裡。
 
 {{video:rumble-bees-tw}}
 

@@ -146,8 +146,8 @@
       "text": "Causar dano a inimigos com sua ultimate os Polimorfa em criaturinhas inofensivas por 2 segundos, durante os quais a Velocidade de Movimento base deles é reduzida em 60, e os Desarma pela mesma duração (15 segundos de Tempo de Recarga por alvo)."
     },
     "ARAM_Firebrand": {
-      "source": "b666f9f3427f3799",
-      "text": "Ataques básicos aplicam uma Queimadura por 5 segundos que causa Dano Mágico adicional equivalente a「 0,4% da Vida máxima do alvo por segundo. 」「 2% da Vida máxima do alvo ao longo da duração. 」Esta Queimadura acumula infinitamente e é renovada a cada aplicação."
+      "source": "d1aa93d6a6b219ed",
+      "text": "Ataques básicos, ao contato, aplicam uma Queimadura por 5 segundos que causa Dano Mágico adicional equivalente a「 0,4% da Vida máxima do alvo por segundo. 」「 2% da Vida máxima do alvo ao longo da duração. 」Esta Queimadura acumula infinitamente e é renovada a cada aplicação."
     },
     "ARAM_Firefox": {
       "source": "0b1270ef77c5e5fd",
@@ -210,8 +210,8 @@
       "text": "Seus efeitos de Lentidão reduzem a Velocidade de Movimento dos alvos em mais 75."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "343733c13710dfc7",
-      "text": "Você gera um acúmulo de Colosso para cada instância de dano que causa ou sofre (exceto dano ao longo do tempo), durando 6 segundos e sendo renovado a cada novo dano causado ou sofrido. A cada 10 acúmulos de Colosso, você recebe 15 – 45 (com base no nível) de Dano de Ataque adicional ou 25 – 75 (com base no nível) de Poder de Habilidade (Adaptativo), 5 – 10 (com base no nível) de Armadura adicional e de Resistência Mágica adicional, 10% de aumento de tamanho e 8% de Tenacidade. Os acúmulos expiram um a um quando a duração termina, e a taxa de decaimento é mais rápida quanto mais acúmulos você tiver."
+      "source": "6b839c3b7550b81f",
+      "text": "Você gera um acúmulo de Colosso para cada instância de dano que causa ou sofre (exceto dano ao longo do tempo), durando 6 segundos e sendo renovado a cada novo dano causado ou sofrido. A cada 7 acúmulos de Colosso, você recebe 15 – 45 (com base no nível) de Dano de Ataque adicional ou 25 – 75 (com base no nível) de Poder de Habilidade (Adaptativo), 5 – 10 (com base no nível) de Armadura adicional e de Resistência Mágica adicional, 10% de aumento de tamanho e 8% de Tenacidade. Os acúmulos expiram um a um quando a duração termina, e a taxa de decaimento é mais rápida quanto mais acúmulos você tiver."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -226,8 +226,8 @@
       "text": "Concede a Alma do Dragão Infernal, ou uma Alma de Dragão diferente se você já a tiver."
     },
     "ARAM_InfernoTriggered": {
-      "source": "eaf15492736d1992",
-      "text": "Seus ataques básicos e habilidades que causam dano a pelo menos um Campeão inimigo diferente do atingido pelo acerto de dano anterior contra Campeões geram um acúmulo de Estilo por 6 segundos, que é renovado a cada novo acerto, em alvo diferente ou não, e acumula até 7 vezes. Para cada acúmulo, recebe 4,25% / 4,5% / 4,75% / 5% (com base no nível) de Velocidade de Movimento adicional, até um máximo de 29,75% / 31,5% / 33,25% / 35% (com base no nível). Ao atingir o máximo de acúmulos de Estilo, se houver um Campeão inimigo no alcance, você libera uma torrente de disparos por 2,277 segundos. Ao longo dos primeiros 2,013 segundos, você atira rapidamente em inimigos a até 600 unidades em momentos esporádicos, em intervalos de 0,2 segundo cada (até 10 vezes por inimigo), causando 20 – 40 (com base no nível) (+ 40% do DdA) (+ 25% do PdH) de Dano Físico a cada disparo, reduzido em 75% contra tropas. Inimigos abaixo de 30% da Vida máxima sofrem Acerto Crítico, recebendo「 o dobro do dano 」「 40 – 80 (com base no nível) (+ 80% do DdA) (+ 50% do PdH) de Dano Físico 」(5 segundos de Tempo de Recarga). Este efeito termina antecipadamente se você for afetado por um Controle de Grupo que impede conjurações. Os acúmulos de Estilo são representados por notas (→→→→→→). Os acúmulos são consumidos ao fim do efeito de disparos. O dano dos disparos aplica Roubo de Vida. O número de acúmulos de Estilo e a letra correspondente (veja acima) são indicados abaixo do modelo do seu Campeão. Samira não pode usar Gatilho Infernal durante Inferno Engatilhado"
+      "source": "9d64a5cbe033506e",
+      "text": "Seus ataques básicos e habilidades que causam dano a pelo menos um Campeão inimigo diferente do atingido pelo acerto de dano anterior contra Campeões geram um acúmulo de Estilo por 6 segundos, que é renovado a cada novo acerto, em alvo diferente ou não, e acumula até 7 vezes. Para cada acúmulo, recebe 4,25% / 4,5% / 4,75% / 5% (com base no nível) de Velocidade de Movimento adicional, até um máximo de 29,75% / 31,5% / 33,25% / 35% (com base no nível). Ao atingir o máximo de acúmulos de Estilo, se houver um Campeão inimigo no alcance, você libera uma torrente de disparos por 2,277 segundos. Ao longo dos primeiros 2,013 segundos, você atira rapidamente em inimigos a até 600 unidades em momentos esporádicos, em intervalos de 0,2 segundo cada (até 10 vezes por inimigo), causando 20 – 40 (com base no nível) (+ 40% do DdA) (+ 25% do PdH) de Dano Físico a cada disparo, reduzido em 75% contra tropas. Inimigos abaixo de 30% da Vida máxima sofrem Acerto Crítico, recebendo「 o dobro do dano 」「 40 – 80 (com base no nível) (+ 80% do DdA) (+ 50% do PdH) de Dano Físico 」(5 segundos de Tempo de Recarga). Este efeito termina antecipadamente se você for afetado por um Controle de Grupo que impede conjurações. Os acúmulos de Estilo são representados por notas (→→→→→→). Os acúmulos são consumidos ao fim do efeito de disparos. O dano dos disparos aplica Roubo de Vida. O número de acúmulos de Estilo e a letra correspondente (veja acima) são indicados abaixo do modelo do seu Campeão. Samira não pode usar Gatilho Infernal durante Inferno Engatilhado."
     },
     "ARAM_ItsCritical": {
       "source": "224a2d50737d4b16",
@@ -238,8 +238,8 @@
       "text": "Ao conjurar sua ultimate, você aplica Marca Fatal, de Zed, a todos os Campeões inimigos (8 segundos de Tempo de Recarga). A marca armazena 40% de todo o dano pós-mitigação que você causa ao alvo afetado e detona após 5 segundos, causando Dano Verdadeiro equivalente ao dano armazenado contra ele."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "b0fcd829a8871946",
-      "text": "Suas habilidades agora podem causar Acerto Crítico, causando (145% + Dano de Acerto Crítico adicional) de dano. Além disso, recebe 25% (+ 4,5% a cada 100 de PdH) de Chance de Acerto Crítico. Se Manopla Adornada e Vulnerabilidade estiverem ambos equipados, só é sorteada a Chance de Acerto Crítico do Aprimoramento com o maior dano crítico (ou de qualquer um deles, se forem iguais). A interação entre Manopla Adornada e Vulnerabilidade pode se comportar incorretamente com efeitos de dano em área persistentes.(bug)"
+      "source": "3aa87c2ce9e43086",
+      "text": "Suas habilidades agora podem causar Acerto Crítico, causando (145% + Dano de Acerto Crítico adicional) de dano. Além disso, recebe 25% (+ 4,5% a cada 100 de PdH) de Chance de Acerto Crítico. Se Manopla Adornada e Vulnerabilidade estiverem ambos equipados, só é sorteada a Chance de Acerto Crítico do Aprimoramento com o maior dano crítico (ou de qualquer um deles, se forem iguais). A interação entre Manopla Adornada e Vulnerabilidade pode se comportar incorretamente com efeitos de dano em área persistentes.(bug) Manopla Adornada não tem efeito em habilidades que já podem causar Acerto Crítico."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -250,8 +250,8 @@
       "text": "Recebe 50 de Velocidade de Movimento adicional e 50% de Resistência a Lentidão."
     },
     "ARAM_LightemUp": {
-      "source": "6e2183adf939f70a",
-      "text": "Ataques básicos geram um acúmulo, até 4. O quarto acúmulo consome todos eles para lançar rapidamente 4 projéteis no alvo, e cada um causa 11 – 80 (com base no nível) (+ 35% do DdA adicional) (+ 19% do PdH) de Dano Mágico adicional ao contato, totalizando 44 – 320 (com base no nível) (+ 140% do DdA adicional) (+ 76% do PdH)."
+      "source": "0a3b9d268114bb82",
+      "text": "Ataques básicos, ao contato, geram um acúmulo, até 4. O quarto acúmulo consome todos eles para lançar rapidamente 4 projéteis no alvo, e cada um causa 11 – 80 (com base no nível) (+ 35% do DdA adicional) (+ 19% do PdH) de Dano Mágico adicional ao contato, totalizando 44 – 320 (com base no nível) (+ 140% do DdA adicional) (+ 76% do PdH)."
     },
     "ARAM_LittleDevil": {
       "source": "514ccf59f302ffe2",
@@ -514,8 +514,8 @@
       "text": "Aprimora Armaguarda da Caçadora, Chapéu Mágico de Wooglet e Ampulheta de Zhonya, fortalecendo Estase para remover de você todos os efeitos de Controle de Grupo e permitir que você se mova durante seu efeito ativo, período em que você também recebe 50% de Velocidade de Movimento adicional. Além disso, o Tempo de Recarga de Estase da Ampulheta de Zhonya é reduzido para 45 segundos. O ativo não pode ser usado enquanto você estiver sob um Controle de Grupo que impede conjurações, apesar de ele remover os efeitos do usuário."
     },
     "ARAM_Vulnerability": {
-      "source": "4f7c5e6130a2a77a",
-      "text": "O dano causado por itens e por efeitos de dano ao longo do tempo agora pode ser Acerto Crítico, causando (145% + Dano de Acerto Crítico adicional) de dano (5 segundos de Tempo de Recarga por conjuração). Além disso, recebe 25% de Chance de Acerto Crítico. Se Manopla Adornada e Vulnerabilidade estiverem ambos equipados, só é sorteada a Chance de Acerto Crítico do Aprimoramento com o maior dano crítico (ou de qualquer um deles, se forem iguais). A interação entre Manopla Adornada e Vulnerabilidade pode se comportar incorretamente com efeitos de dano em área persistentes.(bug)"
+      "source": "27cf1260c8b7c262",
+      "text": "O dano causado por itens e por efeitos de dano ao longo do tempo agora pode ser Acerto Crítico, causando (145% + Dano de Acerto Crítico adicional) de dano (5 segundos de Tempo de Recarga por conjuração). Além disso, recebe 25% de Chance de Acerto Crítico. Se Manopla Adornada e Vulnerabilidade estiverem ambos equipados, só é sorteada a Chance de Acerto Crítico do Aprimoramento com o maior dano crítico (ou de qualquer um deles, se forem iguais). A interação entre Manopla Adornada e Vulnerabilidade pode se comportar incorretamente com efeitos de dano em área persistentes.(bug) Vulnerabilidade não tem efeito se a fonte do dano do item ou do efeito de dano ao longo do tempo já puder causar Acerto Crítico."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -558,16 +558,16 @@
       "text": "Participar de uma eliminação de um Campeão inimigo em até 3 segundos após causar dano a ele restitui 15% – 30% (com base no nível) do Tempo de Recarga total da sua ultimate."
     },
     "ArmoredImpact": {
-      "source": "c9a59d1d36cc7995",
-      "text": "Após conjurar uma habilidade, seu próximo ataque básico em até 10 segundos é fortalecido para causar 50 – 125 (com base no nível) (+ 250% da Armadura adicional) de Dano Físico adicional ao alvo e aos inimigos ao redor."
+      "source": "d222b0b74ad1bb55",
+      "text": "Após conjurar uma habilidade, seu próximo ataque básico, ao contato, em até 10 segundos é fortalecido para causar 25 – 125 (com base no nível) (+ 220% da Armadura adicional) de Dano Físico adicional ao alvo e aos inimigos ao redor."
     },
     "BEES": {
-      "source": "5b39f00b2e83920c",
-      "text": "Atingir um Campeão inimigo com uma habilidade faz você arremessar uma colmeia nele, que, ao chegar, explode em um raio de 425, envolvendo os Campeões inimigos atingidos num enxame de abelhas por 2 segundos (15 – 10 (com base no nível) segundos de Tempo de Recarga). Enquanto estão no enxame, os alvos sofrem「 75 – 200 (com base no nível) (+ 150% do DdA adicional) (+ 70% do PdH) de Dano Mágico 」「 18,75 – 50 (com base no nível) (+ 37,5% do DdA adicional) (+ 17,5% do PdH) de Dano Mágico a cada 0,5 segundo 」ao longo da duração, recebem efeitos ao contato com 40% de eficácia a cada 0,5 segundo (4 vezes no total) e sofrem 20% de Lentidão."
+      "source": "af0129b4dc61d346",
+      "text": "Atingir um Campeão inimigo com uma habilidade faz você arremessar nele uma colmeia que leva 1,1 segundo para chegar e que, ao chegar, explode em um raio de 425, envolvendo os Campeões inimigos atingidos num enxame de abelhas por 2 segundos (15 – 10 (com base no nível) segundos de Tempo de Recarga). Enquanto estão no enxame, os alvos sofrem「 75 – 140 (com base no nível) (+ 150% do DdA adicional) (+ 70% do PdH) de Dano Mágico 」「 18,75 – 35 (com base no nível) (+ 37,5% do DdA adicional) (+ 17,5% do PdH) de Dano Mágico a cada 0,5 segundo 」ao longo da duração, recebem efeitos ao contato com 40% de eficácia a cada 0,5 segundo (4 vezes no total) e sofrem 20% de Lentidão."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Converte 75% da sua Velocidade de Ataque total em Dano de Acerto Crítico, na proporção de 0,67% de Dano de Acerto Crítico a cada 1% de Velocidade de Ataque. Além disso, você recebe 25% de Dano de Ataque adicional e 35% de Dano de Acerto Crítico."
+      "source": "119d8eaeb6f81fae",
+      "text": "Converte 75% da sua Velocidade de Ataque total em Dano de Acerto Crítico, na proporção de 0,67% de Dano de Acerto Crítico a cada 1% de Velocidade de Ataque. Além disso, você recebe 25% de Dano de Ataque adicional e 35% de Dano de Acerto Crítico. O Dano de Acerto Crítico concedido por este efeito só se aplica a ataques básicos que causam Acerto Crítico."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -586,8 +586,8 @@
       "text": "Após conjurar uma habilidade, seu próximo ataque básico é fortalecido para fazer uma abelha ricochetear do alvo principal até o Campeão inimigo mais próximo dele a até 700 unidades, causando 50% – 100% (com base no nível) do dano do ataque que a ativou ao chegar. Além disso, você recebe missões que exigem que você faça abelhas ricochetearem em Campeões inimigos um certo número de vezes. Há três níveis de missão, e cada nível concluído recompensa você com Dano de Ataque adicional e um ricochete de abelha adicional no ataque fortalecido, que se repete a partir do novo alvo a cada ricochete, formando uma corrente de ataques de abelhas."
     },
     "BrassBlast": {
-      "source": "d66d20e9af8e5b52",
-      "text": "Substitui um Feitiço de Invocador por Explosão Musical. Explosão Musical - Ativo: você invoca um trompete enorme à sua frente e começa a carregar por no mínimo 0,25 segundo e até 2,5 segundos, aumentando o alcance, o dano e a distância de repulsão de Explosão Musical ao longo dos primeiros 1,5 segundo da canalização. Enquanto carrega, você sofre 10% de Lentidão e pode reativar o feitiço. A reconjuração ocorre automaticamente se a carga atingir a duração máxima ou for interrompida. Reconjuração: após um atraso de 0,5 segundo, sopra o trompete, liberando uma explosão sonora em cone na direção-alvo que causa entre 120 – 140 (com base no nível) (+ 70% do DdA adicional) (+ 50% do PdH) e 200 – 600 (com base no nível) (+ 115% do DdA adicional) (+ 80% do PdH) de Dano Mágico aos inimigos atingidos e os Empurra para trás até 500 unidades ao longo de 0,75 segundo. Se a carga for interrompida, 50% do Tempo de Recarga é restituído. Explosão Musical usa conjuração rápida por padrão, o que exige manter o ativo pressionado e realiza a reconjuração ao soltar. O cone tem um raio inicial de 700 unidades. A velocidade da repulsão é 1300."
+      "source": "14a2950f3a6870a6",
+      "text": "Substitui um Feitiço de Invocador por Explosão Musical. Explosão Musical - Ativo: você invoca um trompete enorme à sua frente e começa a carregar por no mínimo 0,25 segundo e até 2,5 segundos, aumentando o alcance, o dano e a distância de repulsão de Explosão Musical ao longo dos primeiros 1,5 segundo da canalização. Enquanto carrega, você sofre 10% de Lentidão e pode reativar o feitiço. A reconjuração ocorre automaticamente se a carga atingir a duração máxima ou for interrompida. Reconjuração: após um atraso de 0,5 segundo, sopra o trompete, liberando uma explosão sonora em cone na direção-alvo que causa entre 120 – 140 (com base no nível) (+ 70% do DdA adicional) (+ 50% do PdH) e 200 – 600 (com base no nível) (+ 115% do DdA adicional) (+ 80% do PdH) de Dano Mágico aos Campeões inimigos atingidos e Empurra para trás todos os inimigos atingidos até 500 unidades ao longo de 0,75 segundo. Se a carga for interrompida, 50% do Tempo de Recarga é restituído. Explosão Musical usa conjuração rápida por padrão, o que exige manter o ativo pressionado e realiza a reconjuração ao soltar. O cone tem um raio inicial de 700 unidades. A velocidade da repulsão é 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -598,16 +598,16 @@
       "text": "Aprimora uma das habilidades do seu Campeão que tenha um efeito de Empurrar para trás, fortalecendo-a para ativar um efeito de reação em cadeia quando Campeões deslocados atingem outros Campeões ou terreno a até 200 unidades. Se um Campeão empurrado colidir com outro Campeão inimigo durante o deslocamento, os Campeões com quem ele colidiu sofrem 100 – 400 (com base no nível) de Dano Mágico e são Arremessados ao ar por 0,5 segundo. Se ele colidir com terreno durante o deslocamento, ele ricocheteia, sofrendo 150 – 800 (com base no nível) de Dano Mágico, sendo Arremessado ao ar por 0,75 segundo e Atordoado por 0,5 segundo. A duração do Arremesso ao ar aumenta para até 1,1 segundo com base em quão longo é o Tempo de Recarga da habilidade. Se a habilidade aprimorada for uma ultimate, este efeito causa 250% do dano, aumentando o dano de colisão com Campeões para 250 – 1000 (com base no nível) e o dano de colisão com terreno para 375 – 2000 (com base no nível)."
     },
     "CrimsonCobalt": {
-      "source": "e2279ac5e0545152",
-      "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para marcar por 4 segundos os Campeões inimigos que ela atinge com dano. Seu próximo ataque básico contra um alvo marcado consome a marca para causar 100 – 250 (com base no nível) (+ 70% do DdA adicional) (+ 35% do PdH) de Dano Mágico adicional e reduzir o Tempo de Recarga atual da habilidade aprimorada em 65% do Tempo de Recarga total dela."
+      "source": "3ac37829c9323324",
+      "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para marcar por 4 segundos os Campeões inimigos que ela atinge com dano. Seu próximo ataque básico que acertar um alvo marcado consome a marca para causar 100 – 250 (com base no nível) (+ 70% do DdA adicional) (+ 35% do PdH) de Dano Mágico adicional e reduzir o Tempo de Recarga atual da habilidade aprimorada em 65% do Tempo de Recarga total dela."
     },
     "CriticalRhythm": {
       "source": "50bc76d069dd2bc2",
       "text": "Seus Acertos Críticos concedem 6% de Velocidade de Ataque adicional por 6 segundos, acumulando até 10 vezes, para um total de 60%. Além disso, recebe 25% de Chance de Acerto Crítico."
     },
     "DarkWind": {
-      "source": "c0fed476f54527bc",
-      "text": "Aprimora uma das habilidades do seu Campeão que tenha um efeito de Imobilização ou de Prender ao chão, fortalecendo-a para causar 15 – 90 (com base no nível) (+ 10% do PdH) (+ 0,5% da sua Vida máxima) de Dano Mágico aos alvos afetados e curar você em 50 – 200 (com base no nível) (+ 5% do PdH) (+ 10% da Vida adicional). A cura aumenta em até 50% com base em quão longo é o Tempo de Recarga da habilidade."
+      "source": "99691b7823d30ab8",
+      "text": "Aprimora uma das habilidades do seu Campeão que tenha um efeito de Imobilização ou de Prender ao chão, fortalecendo-a para causar 15 – 90 (com base no nível) (+ 10% do PdH) (+ 0,5% da sua Vida máxima) de Dano Mágico aos alvos afetados e curar você em 75 – 300 (com base no nível) (+ 5% do PdH) (+ 12% da Vida adicional). A cura aumenta em até 50% com base em quão longo é o Tempo de Recarga da habilidade."
     },
     "Donation": {
       "source": "6b43be1abe391823",
@@ -670,8 +670,8 @@
       "text": "Campeões inimigos contra os quais você participa de uma eliminação deixam cair 3 / 4 / 5 / 6 (com base no nível) Frutas-mel no local da morte por 10 segundos. Você e Campeões aliados podem passar por cima de uma Fruta-mel para consumi-la, curando 6% da Vida máxima e restaurando 6% do Mana máximo, além de 10 de Energia e de Fúria (se aplicável)."
     },
     "GetJinxed": {
-      "source": "59cddcd1ac9ab623",
-      "text": "Substitui um Feitiço de Invocador por Hora da Jinx!. Hora da Jinx!: invoca um foguete debaixo de você que imediatamente se prepara ao longo de 1,5 segundo. Depois, ele é propelido para a frente na direção que você mirou no momento da conjuração, fazendo você montar no foguete por até 15 segundos. O foguete conduz seu movimento automaticamente ao longo do caminho, e você pode direcionar a trajetória dele na direção do seu cursor, com uma taxa de curva lenta que aumenta com o tempo. Após 2 segundos de voo, o foguete desacelera até uma velocidade muito baixa por 0,6 segundo antes de receber um enorme impulso de velocidade, mantendo a velocidade aumentada pelo restante do voo. Ao colidir com um Campeão inimigo ou com terreno, o foguete explode em um raio de 400, encerrando o passeio e causando 20 – 80 (com base no nível) (+ 12% do DdA adicional) (+ 8% do PdH) (+ 3% da Vida perdida do alvo) de Dano Físico aos inimigos atingidos (incluindo torres). Esse dano é aumentado em 0% – 700% (com base na distância percorrida pelo foguete), até 160 – 640 (com base no nível) (+ 96% do DdA adicional) (+ 64% do PdH) (+ 24% da Vida perdida do alvo) de Dano Físico. Durante a preparação inicial e enquanto monta no foguete, você recebe o efeito Fantasma e fica Invulnerável, Inalvejável e impossibilitado de agir. O foguete tem um raio de colisão de 50 unidades contra terreno e de 150 unidades contra Campeões. Depois de propelido, o foguete viaja a uma velocidade inicial de 250 durante os primeiros 0,5 segundo, antes de acelerar para 750. Após mais 1,5 segundo, ele desacelera quase até parar, a uma velocidade de 50, por 0,6 segundo, e então acelera instantaneamente para 1400 pelo restante do voo."
+      "source": "b61322b84ff1ed1c",
+      "text": "Substitui um Feitiço de Invocador por Hora da Jinx!. Hora da Jinx!: invoca um foguete debaixo de você que imediatamente se prepara ao longo de 1,5 segundo. Depois, ele é propelido para a frente na direção que você mirou no momento da conjuração, fazendo você montar no foguete por até 15 segundos. O foguete conduz seu movimento automaticamente ao longo do caminho, e você pode direcionar a trajetória dele na direção do seu cursor, com uma taxa de curva lenta que aumenta com o tempo. Após 2 segundos de voo, o foguete desacelera até uma velocidade muito baixa por 0,6 segundo antes de receber um enorme impulso de velocidade, mantendo a velocidade aumentada pelo restante do voo. Ao colidir com um Campeão inimigo ou com terreno, o foguete explode em um raio de 400, encerrando o passeio e causando 20 – 80 (com base no nível) (+ 12% do DdA adicional) (+ 8% do PdH) (+ 3% da Vida perdida do alvo) de Dano Físico aos inimigos atingidos (incluindo estruturas). Esse dano é aumentado em 0% – 700% (com base na distância percorrida pelo foguete), até 160 – 640 (com base no nível) (+ 96% do DdA adicional) (+ 64% do PdH) (+ 24% da Vida perdida do alvo) de Dano Físico. Durante a preparação inicial e enquanto monta no foguete, você recebe o efeito Fantasma e fica Invulnerável, Inalvejável e impossibilitado de agir. O foguete tem um raio de colisão de 50 unidades contra terreno e de 150 unidades contra Campeões. Depois de propelido, o foguete viaja a uma velocidade inicial de 250 durante os primeiros 0,5 segundo, antes de acelerar para 750. Após mais 1,5 segundo, ele desacelera quase até parar, a uma velocidade de 50, por 0,6 segundo, e então acelera instantaneamente para 1400 pelo restante do voo."
     },
     "GiftoftheDrowned": {
       "source": "5337b6210c965b57",
@@ -722,8 +722,8 @@
       "text": "Aprimora uma das habilidades do seu Campeão que tenha um efeito com duração, fortalecendo-a para conceder 25% – 45% (com base no nível) de Velocidade de Movimento adicional pela duração do efeito."
     },
     "JeweledBracelet": {
-      "source": "56a7df4a0cb58993",
-      "text": "Aprimora uma das habilidades do seu Campeão, permitindo que o dano dela cause Acerto Crítico, causando (145% + Dano de Acerto Crítico adicional) de dano. Além disso, recebe 25% de Chance de Acerto Crítico."
+      "source": "db328efb468adc44",
+      "text": "Sua habilidade suprema agora pode causar Acerto Crítico, causando (145% + Dano de Acerto Crítico adicional) de dano. Além disso, recebe 25% de Chance de Acerto Crítico. Bracelete de Joias não tem efeito se o dano da habilidade suprema já puder causar Acerto Crítico."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -781,6 +781,10 @@
       "source": "3300d355f39ad3de",
       "text": "Suas habilidades agora têm um custo de Vida de 5% da Vida atual para serem conjuradas. Em troca, você recebe Poder de Habilidade com base na sua Vida perdida, até 75 – 150 (com base no nível) com 70% de Vida perdida, 0% – 50% (com base na Vida perdida) de Velocidade de Movimento adicional e 0% – 20% (com base na Vida perdida) de Vampirismo Universal."
     },
+    "OneHitWonder": {
+      "source": "533f506d49444a84",
+      "text": "Modifica uma das habilidades do seu Campeão para que seu tempo de recarga não seja mais afetado pela Aceleração de Habilidade. Em troca, a habilidade passa a causar 7,5% a mais de dano para cada 10 de Aceleração de Habilidade que você tiver."
+    },
     "Overextender": {
       "source": "4b83dca9b81928e3",
       "text": "Seu lançamento com o Lançador de Canhão agora é fortalecido, aumentando o alcance do lançamento em 12.000 unidades e o dano de impacto em 50%, além de aumentar significativamente a velocidade de deslocamento. Além disso, seu Retornar agora funciona e é aprimorado para Retornar Fortalecido. O alcance total do lançamento é de 18.500 unidades, reduzido para 16.500 depois que a torre Externa da sua equipe é destruída. O dano de impacto aumentado é de 180 – 690 (com base no nível) de Dano Mágico."
@@ -826,8 +830,12 @@
       "text": "Atribui missões que exigem que você realize tarefas específicas enquanto estiver equipado com um item de Botas específico, que é concedido gratuitamente durante a respectiva missão. Conclua as seguintes missões, atribuídas em ordem aleatória: Missão - Grevas do Berserker: realize 25 ataques básicos. Missão - Botas da Rapidez: corra 300 passos. Missão - Botas Ionianas da Lucidez: conjure 20 habilidades. Missão - Passos de Mercúrio: seja afetado por Controle de Grupo 5 vezes. Missão - Botas Galvanizadas de Aço: reduza um total de 200 de dano com Blindagem. Missão - Sapatos do Feiticeiro: cause um total de 1500 de dano com habilidades. Recompensa: ao concluir todas as missões acima, você recebe Bota de Jarvan I. Você não pode comprar nenhum item de Botas enquanto estiver com este Aprimoramento. Se você já tiver um item de Botas, ele será substituído pelas Botas concedidas por este efeito. Itens de Botas recebidos por este efeito não podem ser vendidos."
     },
     "Quest_UltraHydra": {
-      "source": "e2b08aaf1511f6bf",
-      "text": "Agora você pode comprar Tiamat, Hidra Profana, Hidra Raivosa e Hidra Titânica apesar do limite de itens imposto por Hidra. Comprar um item de Hidra de nível Lendário (exceto Quebrapassos) concede a você uma Tiamat gratuitamente. Missão: obtenha Hidra Profana, Hidra Raivosa e Hidra Titânica. Recompensa: ao concluir sua Missão, converte os itens obtidos para a missão em Ultra-Hidra. Enquanto tiver Ultra-Hidra, o limite de itens de Hidra será aplicado a você. Itens de Hidra não podem ser vendidos enquanto você estiver com este Aprimoramento."
+      "source": "fefded515f56d0da",
+      "text": "Agora você pode comprar Tiamat, Hidra Profana, Hidra Raivosa e Hidra Titânica apesar do limite de itens imposto por Hidra. Comprar um item de Hidra de nível Lendário (exceto Quebrapassos) concede a você uma Tiamat gratuitamente. Missão: obtenha Hidra Profana, Hidra Raivosa e Hidra Titânica. Recompensa: ao concluir sua Missão, converte os itens obtidos para a missão em Ultra-Hidra. Enquanto tiver Ultra-Hidra, o limite de itens de Hidra será aplicado a você. Itens de Hidra não podem ser vendidos enquanto você estiver com este Aprimoramento. Enquanto você estiver com este Aprimoramento, os efeitos passivos e ativos de todos os itens de Hidra deixam de ser considerados únicos. Os efeitos passivos de Clivar de Tiamat, Hidra Profana, Hidra Raivosa e Hidra Titânica são ativados todos ao mesmo tempo, criando várias áreas de dano a cada ataque se houver vários itens de Hidra no inventário. Os tempos de recarga dos efeitos ativos não são compartilhados; ativar o efeito ativo de um item de Hidra não coloca os outros em recarga."
+    },
+    "RISE": {
+      "source": "5b91f61274e7314d",
+      "text": "Sua habilidade suprema ganha uma reativação por 5 segundos se der o golpe final em um Campeão inimigo. Isso pode ocorrer até 2 vezes a partir da conjuração inicial da suprema, totalizando duas reativações. A reativação imita os efeitos ativos da suprema como ela foi conjurada inicialmente, mas também causa 25% a mais de dano que a conjuração anterior."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
@@ -866,8 +874,8 @@
       "text": "Alterna entre conjurar automaticamente uma versão modificada de Ária da Perseverança, de Sona, e uma versão modificada de Canção da Celeridade, começando pela primeira (10 segundos de Tempo de Recarga). Ária da Perseverança: cura você em 60 (+ 60% do PdH) e envia um tom ao Campeão aliado mais ferido a até 1000 unidades, curando-o na mesma quantidade. Além disso, gera uma aura que concede a você e aos Campeões aliados marcados um Escudo de 80 (+ 40% do PdH) por 1,5 segundo. Canção da Celeridade: recebe 30% de Velocidade de Movimento adicional por 7 segundos. Se você sofrer dano durante esse período, a duração termina antecipadamente assim que, ou se, 3 segundos tiverem se passado. Além disso, gera uma aura que concede aos Campeões aliados marcados 20% de Velocidade de Movimento adicional por 3 segundos."
     },
     "SoulEater": {
-      "source": "105ce69d842e2dfc",
-      "text": "Imobilizar ou Prender ao chão um Campeão inimigo concede a você 20 de Vida adicional, acumulando infinitamente (5 segundos de Tempo de Recarga por conjuração). Se este não for seu primeiro Aprimoramento, recebe 300 de Vida adicional."
+      "source": "93c51a7dd7232bdb",
+      "text": "Imobilizar ou Prender ao chão um Campeão inimigo concede a você 30 de Vida adicional, acumulando infinitamente (5 segundos de Tempo de Recarga por conjuração). Se este não for seu primeiro Aprimoramento, recebe 300 de Vida adicional."
     },
     "Sound_Barrier": {
       "source": "7ba845dd720b038c",
@@ -882,8 +890,8 @@
       "text": "Aprimora uma das habilidades do seu Campeão que tem alvo único e dispara um projétil, fortalecendo-a para disparar seus projéteis também em dois inimigos adicionais próximos ao alvo principal. Acertos subsequentes da mesma conjuração contra o mesmo inimigo causam 30% do dano."
     },
     "SquishySlappyGrab": {
-      "source": "ed8418fb4501f8fc",
-      "text": "Quando um Campeão inimigo está a até 450 unidades de você, após um atraso de 1,5 segundo, você lança Mãos Pegajosas que se prendem a todos os Campeões inimigos próximos a até 800 unidades, formando um vínculo entre você e cada alvo por 4 segundos (30 segundos de Tempo de Recarga). Enquanto os vínculos persistirem (raio de vínculo de 950), seu próximo ataque básico é fortalecido para puxar todos os inimigos vinculados em sua direção, causando 50 – 150 (com base no nível) (+ 15% da Vida adicional) de Dano Mágico aos alvos afetados e Atordoando-os por 0,25 segundo após o fim do puxão. Os alvos são puxados por 450 unidades, reduzidas para 350 para os que estiverem mais longe de você. Além disso, você recebe um Escudo de 50 – 200 (com base no nível) (+ 50% da Armadura adicional) (+ 50% da Resistência Mágica adicional) para cada inimigo puxado, que dura 2,5 segundos."
+      "source": "e13ca33be90f64e1",
+      "text": "Quando um Campeão inimigo está a até 450 unidades de você, após um atraso de 1,5 segundo, você lança Mãos Pegajosas que se prendem a todos os Campeões inimigos próximos a até 800 unidades, formando um vínculo entre você e cada alvo por 4 segundos (30 segundos de Tempo de Recarga). Enquanto os vínculos persistirem (raio de vínculo de 950), seu próximo ataque básico é fortalecido para puxar todos os inimigos vinculados em sua direção, causando 50 – 150 (com base no nível) (+ 15% da Vida adicional) de Dano Mágico aos alvos afetados e Atordoando-os por 0,25 segundo após o fim do puxão. Os alvos são puxados por 450 unidades, reduzidas para 350 para os que estiverem mais longe de você. Além disso, você recebe um Escudo de 100 – 300 (com base no nível) (+ 70% da Armadura adicional) (+ 70% da Resistência Mágica adicional) para cada inimigo puxado, que dura 2,5 segundos."
     },
     "StillHere": {
       "source": "35e629553933f7d5",
@@ -898,36 +906,36 @@
       "text": "Após avançar ou se teleportar, recebe um Escudo que dura 2 segundos e absorve 65 – 290 (com base no nível) (+ 65% do DdA) (+ 26% do PdH) de dano (5 segundos de Tempo de Recarga)."
     },
     "TakeemDownDownDown": {
-      "source": "edab851a81450bea",
-      "text": "Ataques básicos, ao contato, e acertos de habilidades contra Campeões inimigos aplicam um acúmulo por 5 segundos, renovado a cada nova aplicação e acumulando até 5 vezes, e causam ( 5 – 30 / 2,5 – 15) (com base no nível) (+ ( 35% / 17,5%) do DdA adicional) (+ ( 15% / 7,5%) do PdH) de Dano Mágico adicional, mais ( 1 – 6 / 0,5 – 3) (com base no nível) (+ ( 7% / 3,5%) do DdA adicional) (+ ( 3% / 1,5%) do PdH) de Dano Mágico extra por acúmulo no alvo. O quinto acúmulo contra um alvo consome todos eles para causar Dano Mágico extra equivalente a ( 15% / 7,5%) (+ ( 5% / 2,5%) da Velocidade de Ataque adicional total) (+ ( 1,5% / 0,75%) a cada 10 de Aceleração de Habilidade) da Vida perdida do alvo e curar você em ( 67% / 33,5%) do dano pós-mitigação causado."
+      "source": "3abd18a0e0e7cc25",
+      "text": "Ataques básicos, ao contato, e acertos de habilidades contra Campeões inimigos aplicam um acúmulo por 5 segundos, renovado a cada nova aplicação e acumulando até 5 vezes, e causam ( 5 – 30 / 2,5 – 15) (com base no nível) (+ ( 35% / 17,5%) do DdA adicional) (+ ( 15% / 7,5%) do PdH) de Dano Mágico adicional, mais ( 1 – 6 / 0,5 – 3) (com base no nível) (+ ( 7% / 3,5%) do DdA adicional) (+ ( 3% / 1,5%) do PdH) de Dano Mágico extra por acúmulo no alvo. O quinto acúmulo contra um alvo consome todos eles para causar Dano Mágico extra equivalente a ( 17% / 8,5%) da Vida perdida do alvo e curar você em ( 67% / 33,5%) do dano pós-mitigação causado."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
       "text": "Aprimora uma das habilidades do seu Campeão que cria terreno, fortalecendo-a para causar 20 – 180 (com base no nível) (+ 20% do PdH) de Dano Mágico a inimigos próximos ao terreno. Este dano é aumentado「 em 200% 」「 para 60 – 540 (com base no nível) (+ 60% do PdH) 」se a habilidade for uma ultimate. O dano causado por este Aprimoramento conta como dano em área, portanto pode ativar efeitos de feitiço."
     },
     "TheBoomAndTheBass": {
-      "source": "3a4153f85b81d07e",
-      "text": "Após conjurar uma habilidade, seu próximo ataque básico em até 6 segundos é fortalecido para receber 200% de Velocidade de Ataque adicional, causar ( 50 – 200 / 25 – 100) (com base no nível) (+ ( 50% / 25%) do DdA adicional) (+ ( 30% / 15%) do PdH) de Dano Mágico adicional e conceder a você 75% – 150% (com base no nível) de Velocidade de Movimento adicional que decai ao longo de 2 segundos."
+      "source": "c24a36ffd110e213",
+      "text": "Após conjurar uma habilidade, seu próximo ataque básico, ao contato, em até 6 segundos é fortalecido para receber 200% de Velocidade de Ataque adicional, causar ( 50 – 200 / 25 – 100) (com base no nível) (+ ( 50% / 25%) do DdA adicional) (+ ( 30% / 15%) do PdH) de Dano Mágico adicional e conceder a você 75% – 150% (com base no nível) de Velocidade de Movimento adicional que decai ao longo de 2 segundos."
     },
     "ThirdTimesTheHarm": {
-      "source": "fbb31cbaa53fe24d",
-      "text": "Seus ataques básicos, ao contato, contra Campeões inimigos aplicam uma marca ao alvo por 4 segundos, renovada a cada novo acerto. A cada terceiro ataque contra o alvo marcado, você recebe um acúmulo e causa Dano Verdadeiro adicional equivalente a ( 6% / 3%) da Vida máxima do alvo (+ ( 10 / 5) por acúmulo que você tiver)."
+      "source": "967ae8d9668ed346",
+      "text": "Seus ataques básicos, ao contato, contra Campeões inimigos aplicam uma marca ao alvo por 4 segundos, renovada a cada novo acerto. A cada terceiro ataque que acertar o alvo marcado, você recebe um acúmulo e causa Dano Verdadeiro adicional equivalente a ( 6% / 3%) da Vida máxima do alvo (+ ( 10 / 5) por acúmulo que você tiver)."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
       "text": "Converte todo o seu Dano de Ataque adicional em Velocidade de Ataque adicional na proporção de 1,75% de Velocidade de Ataque adicional a cada 1 de Dano de Ataque adicional. Além disso, seus ataques básicos causam 5 – 50 (com base no nível) de Dano Mágico adicional ao contato."
     },
     "TitansPulse": {
-      "source": "0907fac48b5439db",
-      "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para conceder a você 1 / 2 / 3 (com base no nível) de Armadura adicional ou de Resistência Mágica adicional permanentemente quando ela causa dano a um Campeão inimigo, acumulando infinitamente (5 segundos de Tempo de Recarga por alvo por conjuração). O tipo de resistência concedido depende do tipo adaptativo do alvo: Armadura adicional para físico e Resistência Mágica adicional para mágico. Se este não for seu primeiro Aprimoramento, recebe 20 de Armadura adicional e de Resistência Mágica adicional."
+      "source": "45117361d3e29ea6",
+      "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para conceder a você 2 / 3 (com base no nível) de Armadura adicional ou de Resistência Mágica adicional permanentemente quando ela causa dano a um Campeão inimigo, acumulando infinitamente (5 segundos de Tempo de Recarga por alvo por conjuração). O tipo de resistência concedido depende do tipo adaptativo do alvo: Armadura adicional para físico e Resistência Mágica adicional para mágico. Se este não for seu primeiro Aprimoramento, recebe 20 de Armadura adicional e de Resistência Mágica adicional."
     },
     "Totentanz": {
       "source": "53f077e56992f597",
       "text": "Substitui um Feitiço de Invocador por Uma Dança com a Morte. Uma Dança com a Morte: firma um contrato com a morte por 6 segundos, abrindo uma fenda para o submundo debaixo de você e acorrentando você a ela pela duração, período em que você também fica Invulnerável e recebe um limite mínimo de Vida equivalente a 25 de Vida. Durante o primeiro segundo, você fica imune a deslocamentos e impossibilitado de agir e, depois, se teleporta na direção-alvo. Pelo restante da duração, você sofre um limite de Vida equivalente a 100% – 1% (com base nos segundos decorridos) da sua Vida máxima. Se sua Vida atual estiver acima do limite em cada intervalo, ela é reduzida à proporção da Vida máxima definida pelo limite. Se você participar de uma eliminação de um Campeão em até 3 segundos após causar dano a ele antes do fim da duração, seu contrato é cumprido e este efeito termina. O limite de Vida é removido, você é curado em 250 – 1000 (com base no nível) (+ 10 a cada 1 de Letalidade) (+ 10 a cada 1 de Penetração Mágica fixa), você se teleporta de volta ao local da fenda, a fenda se fecha e o Tempo de Recarga atual de Uma Dança com a Morte é reduzido em 20 segundos. Caso contrário, se a duração expirar, você falha no contrato e é arrastado para a fenda, onde é executado ao chegar. O limite de Vida não pode ser modificado nem excedido de forma alguma. O puxão em direção à fenda é um deslocamento forçado. Enquanto é puxado para a fenda, o Campeão fica Inalvejável e impossibilitado de agir."
     },
     "TrustyWeapon": {
-      "source": "9e1ac9ff9f6f6292",
-      "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para gerar um acúmulo de Amizade por 6 segundos quando ela atinge um Campeão inimigo. Para cada acúmulo de Amizade que você tiver, a habilidade causa 5% a mais de dano. Este efeito pode acumular até um certo número de vezes."
+      "source": "11faa4966c9b5dfc",
+      "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para gerar um acúmulo de Amizade por 6 segundos quando ela atinge um Campeão inimigo, acumulando infinitamente. Para cada acúmulo de Amizade que você tiver, a habilidade causa 5% a mais de dano."
     },
     "Twinfire": {
       "source": "e58779eb94872adf",
@@ -950,8 +958,8 @@
       "text": "Aprimora a Hidra Raivosa, aumentando seu atributo de Roubo de Vida para 20% e fortalecendo Fenda para ativar seu efeito em acertos de habilidades contra inimigos (1 segundo de Tempo de Recarga por habilidade). Além disso, recebe 500 de ouro."
     },
     "Upgrade_Stormsurge": {
-      "source": "671adcc807bf9791",
-      "text": "Aprimora o Ápice da Tempestade, fortalecendo Dilúvio para atingir a área ao redor do alvo com um relâmpago (raio de 350) após o atraso, causando Dano Mágico equivalente a 10% (+ 2% a cada 100 de PdH) da Vida máxima do alvo aos inimigos atingidos. Campeões inimigos atingidos pela explosão também recebem Dilúvio, fazendo com que também sejam atingidos pelo mesmo relâmpago após o atraso e apliquem Dilúvio a outros Campeões inimigos atingidos pela explosão deles que ainda não estavam afetados. Além disso, recebe 500 de ouro. O campo elétrico de Dilúvio gerado quando o alvo morre antes da queda do relâmpago também aplica os efeitos deste Aprimoramento."
+      "source": "086a2d02859448b1",
+      "text": "Aprimora o Ápice da Tempestade, fortalecendo Dilúvio para atingir a área ao redor do alvo principal com um relâmpago (raio de 350) após o atraso, causando Dano Mágico equivalente a 10% (+ 2% a cada 100 de PdH) da Vida máxima do alvo aos inimigos atingidos. Campeões inimigos atingidos pela explosão também recebem Dilúvio, fazendo com que um relâmpago atinja a área ao redor deles após o mesmo atraso. As explosões seguintes desses alvos secundários não aplicam Dilúvio aos Campeões atingidos. Além disso, recebe 500 de ouro. O campo elétrico de Dilúvio gerado quando o alvo morre antes da queda do relâmpago não aplica os efeitos deste Aprimoramento."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -982,8 +990,8 @@
       "text": "Recebe 10% (+ 3% a cada 100 de PdH) de Vampirismo Universal."
     },
     "WeaponOfDestiny": {
-      "source": "05e0b8882ea9f16a",
-      "text": "Ao adquirir este Aprimoramento, o primeiro item Lendário elegível do seu inventário recebe o efeito passivo Arma do Destino. Arma do Destino: participar de uma eliminação de um Campeão inimigo em até 3 segundos após causar dano a ele aumenta permanentemente em exatamente 200 o valor em ouro de todos os atributos aprimoráveis deste item, divididos igualmente entre eles. Este item não pode mais ser vendido. Arma do Destino verifica cada espaço do seu inventário (dos espaços 1-6) em busca de um item Lendário elegível, concedendo o efeito passivo ao primeiro item elegível encontrado. Valor em ouro dos atributos e atributos elegíveis a serem aumentados no item: 50 por 1 ponto de Aceleração de Habilidade. 20 por 1 ponto de Poder de Habilidade. 33,3 por 1 ponto de Dano de Ataque. 25 por 1% de Velocidade de Ataque. 20 por 1 ponto de Armadura. 20 por 1 ponto de Resistência Mágica. 40 por 1% de Chance de Acerto Crítico. 166,6 por 1% de Dano de Acerto Crítico. 28,571428 por 1 ponto de Letalidade. 40 por 1 ponto de Penetração Mágica fixa. 40 por 1% de Penetração de Armadura percentual. 66,6 por 1% de Penetração Mágica percentual. 40 por 1% de Roubo de Vida. 40 por 1% de Vampirismo Universal. 66,6 por 1% de Velocidade de Movimento percentual. 50 por 1% de Poder de Cura e Escudo. 2,6 por 1 ponto de Vida. 1 por 1 ponto de Mana."
+      "source": "9f03fdaf2fe6923c",
+      "text": "Ao adquirir este Aprimoramento, o primeiro item Lendário elegível do seu inventário recebe o efeito passivo Arma do Destino. Arma do Destino: participar de uma eliminação de um Campeão inimigo em até 3 segundos após causar dano a ele aumenta permanentemente em exatamente 200 o valor em ouro de todos os atributos aprimoráveis deste item, divididos igualmente entre eles. Este item não pode mais ser vendido. Arma do Destino verifica cada espaço do seu inventário (dos espaços 1-6) em busca de um item Lendário elegível, concedendo o efeito passivo ao primeiro item elegível encontrado. Valor em ouro dos atributos e atributos elegíveis a serem aumentados no item: 50 por 1 ponto de Aceleração de Habilidade. 20 por 1 ponto de Poder de Habilidade. 33,3 por 1 ponto de Dano de Ataque. 25 por 1% de Velocidade de Ataque. 20 por 1 ponto de Armadura. 20 por 1 ponto de Resistência Mágica. 40 por 1% de Chance de Acerto Crítico. 166,6 por 1% de Dano de Acerto Crítico. 50 por 1 ponto de Letalidade. 66,6 por 1 ponto de Penetração Mágica fixa. 66,6 por 1% de Penetração de Armadura percentual. 111,1 por 1% de Penetração Mágica percentual. 40 por 1% de Roubo de Vida. 40 por 1% de Vampirismo Universal. 66,6 por 1% de Velocidade de Movimento percentual. 50 por 1% de Poder de Cura e Escudo. 2,6 por 1 ponto de Vida. 1 por 1 ponto de Mana. O Chapéu Mágico de Wooglet não é reconhecido como item Lendário. Em vez disso, ao concluí-lo, os aprimoramentos são armazenados e aplicados imediatamente ao próximo item elegível que você comprar."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",

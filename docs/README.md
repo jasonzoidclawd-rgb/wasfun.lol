@@ -25,6 +25,7 @@ or `docs/pipeline` must be added to the table below
 
 | Path | Status | Scope | Notes |
 | --- | --- | --- | --- |
+| `docs/research/mayhem-knowledge-base.zh-TW.md` | RESEARCH / EVIDENCE ONLY | ARAM: Mayhem knowledge base (zh-TW): sourced facts, data-source limits, Riot rule boundaries, owner game observations, open verification list | Created 2026-11-07; each row carries its own date and source. |
 | `docs/shorts/voice.zh-TW.md` | DRAFT / FUTURE PLAN | zh-TW short-video voice and citation rules | Pending owner adoption. Offline ledger checker reads its banned phrases. |
 | `docs/shorts/skeletons.md` | DRAFT / FUTURE PLAN | Short-video timing and Friday review | Pending owner adoption. Manual CSV exports; no traffic attribution inferred. |
 | `docs/design/2026-09-27-prototype-baseline-red-team.md` | CURRENT STANDING CONTRACT | Canonical website product/UI baseline | Owner-adopted 2026-09-27; production UI is not the spec. |

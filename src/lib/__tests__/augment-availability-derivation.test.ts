@@ -25,7 +25,7 @@ function readCatalog(): CatalogAugment[] {
 
 // The Augments page (server) derives each row's status; the list renders it.
 function readAugmentsClient(): string {
-  return ["src/app/[locale]/augments/page.tsx", "src/components/augments/BroadcastAugmentList.tsx"]
+  return ["src/app/[locale]/augments/(list)/page.tsx", "src/components/augments/BroadcastAugmentList.tsx"]
     .map((f) => readFileSync(path.join(process.cwd(), f), "utf-8"))
     .join("\n");
 }

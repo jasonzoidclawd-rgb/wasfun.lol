@@ -15702,7 +15702,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
@@ -16502,7 +16502,7 @@
         "system_breaker": false,
         "lifecycle": "removed"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "unverified_legacy"
       },
@@ -16560,7 +16560,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
@@ -17283,7 +17283,7 @@
         "lifecycle_event": "added",
         "lifecycle_provenance": "riot_patch_notes"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
@@ -17466,7 +17466,7 @@
         "lifecycle_event": "added",
         "lifecycle_provenance": "riot_patch_notes"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
@@ -17710,7 +17710,7 @@
         "lifecycle_event": "added",
         "lifecycle_provenance": "riot_patch_notes"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
@@ -18198,7 +18198,7 @@
         "lifecycle_event": "added",
         "lifecycle_provenance": "riot_patch_notes"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
@@ -18991,7 +18991,7 @@
         "lifecycle_event": "added",
         "lifecycle_provenance": "riot_patch_notes"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live"
       },
