@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildCard } from "../model/buildCard";
 import { parseBuilds } from "../model/builds";
 import { panelRows, parseChampionStrength, teamRows, teamStrength, type ChampionCatalog } from "../model/champSelect";
+import type { TeamComposition } from "../model/teamRoles";
 import { PanelView, type PanelViewProps } from "./ChampSelectPanel";
 
 const catalog = parseChampionStrength({
@@ -34,6 +35,31 @@ const html = (over: Partial<PanelViewProps> = {}) =>
   );
 
 describe("PanelView", () => {
+  it("shows what the team's champions bring under its portraits, the measure it lacks called out", () => {
+    const composition: TeamComposition = {
+      lines: [
+        { key: "front", vs: 25, lacking: false },
+        { key: "damage", vs: 0, lacking: false },
+        { key: "support", vs: -100, lacking: true },
+        { key: "cc", vs: -6, lacking: false },
+      ],
+      mix: { physical: 64, magic: 21, true: 15 },
+      known: 4,
+      total: 5,
+    };
+    const markup = html({ composition });
+    expect(markup.indexOf("cs-faces")).toBeLessThan(markup.indexOf("cs-roles"));
+    expect(markup).toContain("承傷");
+    expect(markup).toContain("+25%");
+    expect(markup).toContain("\u2212100%");
+    expect(markup.match(/cs-role lacking/g)).toHaveLength(1);
+    expect(markup).toContain("偏少");
+    expect(markup).toContain("物理 64% · 魔法 21% · 真實 15%");
+    expect(markup).toContain("與一般隊伍相比・依英雄平均數據 (4/5)");
+    // Champions only: no player's name, score or label anywhere.
+    expect(html()).not.toContain("cs-roles");
+  });
+
   it("draws every champion as a portrait framed in its tier, with the letter in the corner", () => {
     const markup = html();
     expect(markup).toContain('<img src="data:image/png;base64,AAAA" alt="Twisted Fate"');

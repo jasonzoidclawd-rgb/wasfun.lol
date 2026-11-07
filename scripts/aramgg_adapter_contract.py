@@ -218,6 +218,8 @@ PROFILE_UNITS: dict[str, str] = {
     "damageShieldedOnTeammates": "per game", "timeCcingOthers": "seconds per game", "goldEarned": "per game",
     "cs": "per game", "killParticipation": "percent", "damageShare": "percent", "gameDuration": "seconds",
     "multikills": "per game", "damageGoldEfficiency": "damage per gold",
+    # damageToChampions split by damage type (ARAMKit, seen 2026-11-06); the overlay's team card reads it
+    "physicalDamageToChampions": "per game", "magicDamageToChampions": "per game", "trueDamageToChampions": "per game",
 }
 
 

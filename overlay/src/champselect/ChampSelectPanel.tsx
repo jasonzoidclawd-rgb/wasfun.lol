@@ -29,6 +29,8 @@ import { useChampionRates } from "../overlay/useChampionRates";
 import { useItemIcons } from "../overlay/useItemIcons";
 import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
+import { teamComposition, type TeamComposition } from "../model/teamRoles";
+import { TeamRoles } from "./TeamRoles";
 import "../overlay/overlay.css";
 import "./champselect.css";
 
@@ -36,7 +38,8 @@ import "./champselect.css";
  * Champion select in ARAM Mayhem, on the right of the League client where the
  * client leaves room, in champion portraits: the player's champion with its
  * build card (overlay/BuildCard.tsx), the bench set against it (the one worth swapping to lit up), and
- * the player's own team with its average strength. A transparent, click-through window the app lays over the client
+ * the player's own team with its average strength and what its champions
+ * bring (TeamRoles.tsx). A transparent, click-through window the app lays over the client
  * (champ_select_window.rs); it reads the client's champion select and the
  * site's numbers, and never the other team.
  */
@@ -46,6 +49,7 @@ export default function ChampSelectPanel() {
   const view = useMemo(() => parseChampSelectView(rawView), [rawView]);
   const strength = useChampionStrength();
   const catalog = strength.status === "ready" ? strength.catalog : null;
+  const roles = strength.status === "ready" ? strength.roles : null;
   const icons = useChampionIcons(view ? [...view.team, ...view.bench] : []);
 
   const locale = badgeLocale(navigator.language);
@@ -85,6 +89,7 @@ export default function ChampSelectPanel() {
       rows={panelRows(view, catalog)}
       team={teamRows(view, catalog)}
       teamSum={teamStrength(view, catalog)}
+      composition={teamComposition(view.team, roles)}
       own={view.own}
       build={build}
       pairs={pairs}
@@ -109,6 +114,8 @@ export interface PanelViewProps {
   rows: PanelRows;
   team: ChampionRow[];
   teamSum: TeamStrength | null;
+  /** What the team's champions bring, against an average team (none: no lines). */
+  composition?: TeamComposition | null;
   own: number | null;
   build: BuildCard | null;
   /** The champion's best augment pairs, best first (none: no section). */
@@ -127,6 +134,7 @@ export function PanelView({
   rows,
   team,
   teamSum,
+  composition = null,
   own,
   build,
   pairs = [],
@@ -162,7 +170,16 @@ export function PanelView({
           </section>
         )}
         {team.length > 0 && (
-          <TeamCard team={team} sum={teamSum} own={own} portrait={portrait} title={labels.team} note={labels.teamNote} />
+          <TeamCard
+            team={team}
+            sum={teamSum}
+            composition={composition}
+            own={own}
+            portrait={portrait}
+            title={labels.team}
+            note={labels.teamNote}
+            locale={locale}
+          />
         )}
         {failure && (
           <p className="cs-warn">
@@ -230,17 +247,21 @@ function BenchTile({ best, ...props }: PortraitProps & { best: boolean }) {
 function TeamCard({
   team,
   sum,
+  composition,
   own,
   portrait,
   title,
   note,
+  locale,
 }: {
   team: ChampionRow[];
   sum: TeamStrength | null;
+  composition: TeamComposition | null;
   own: number | null;
   portrait: (row: ChampionRow) => PortraitProps;
   title: string;
   note: string;
+  locale: string;
 }) {
   return (
     <section className="cs-card">
@@ -259,6 +280,7 @@ function TeamCard({
         )}
       </div>
       {sum && <p className="cs-note">{note}</p>}
+      {composition && <TeamRoles composition={composition} locale={locale} />}
     </section>
   );
 }

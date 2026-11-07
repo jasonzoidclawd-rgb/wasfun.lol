@@ -73,7 +73,8 @@ def champion_detail(cid: str, i: int) -> dict:
             stages[str(s)].append({"id": int(rid), "sampleCount": games // 4, "pickRate": 0.08,
                                    "winRate": round(0.42 + (s + j) % 8 / 100, 4)})
     stats = {"sampleCount": 40_000 + i, "winRate": 0.5, "pickRate": 0.05, "kda": 2.8, "damageToChampions": 42934,
-             "damageShare": 0.2096, "gameDuration": 1044, "aFieldWeDoNotKnow": 7}
+             "damageShare": 0.2096, "gameDuration": 1044, "aFieldWeDoNotKnow": 7,
+             "physicalDamageToChampions": 30100, "magicDamageToChampions": 11834, "trueDamageToChampions": 1000}
     # the real layout (Nocturne 16.20, read 2026-10-17): spell pairs by Riot key, "Q>W>E" max orders,
     # augment pairs by roster id; numbers differ per champion
     summoners = [{"rank": 1, "spells": [{"id": 4}, {"id": 32}], **_r(23_000 + i, 0.96, 0.4814)},
@@ -269,6 +270,12 @@ class Normalize(unittest.TestCase):
         self.assertEqual(profile["kda"], 2.8)
         self.assertNotIn("winRate", profile)
         self.assertIn([champ.source_champion_id, "aFieldWeDoNotKnow"], report["profileFieldsNotRecognised"])
+        # the damage-type split the overlay's team card reads (ARAMKit publishes it per champion)
+        self.assertEqual(
+            (profile["physicalDamageToChampions"], profile["magicDamageToChampions"], profile["trueDamageToChampions"]),
+            (30100.0, 11834.0, 1000.0),
+        )
+        self.assertNotIn([champ.source_champion_id, "magicDamageToChampions"], report["profileFieldsNotRecognised"])
         self.assertEqual((champ.blue_win_rate_pct, champ.red_win_rate_pct, champ.source_rank), (50.0, 50.0, 1))
         self.assertEqual(champ.high.games, champ.games // 4)
         row = champ.augments[0]
