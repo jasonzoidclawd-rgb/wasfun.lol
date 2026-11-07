@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
 import {
+  HEADING_INDENT,
   ITEM_SET_PREFIX,
   buildItemSets,
   describeItemSetImport,
@@ -88,9 +89,11 @@ describe("buildItemSets", () => {
     expect(sets.map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Crit`, `${ITEM_SET_PREFIX}: Bruiser`]);
   });
 
+  const headings = (set: { blocks: { type: string }[] }) => set.blocks.map((block) => block.type.replace(HEADING_INDENT, ""));
+
   it("lays the first family out as start, boots, each core, then later items", () => {
-    expect(sets[0].blocks.map((block) => block.type)).toEqual([
-      "Start",
+    expect(headings(sets[0])).toEqual([
+      "Start · 53.4% WR",
       "Boots",
       "Core build 1 · 50.7% WR · Most built",
       "Core build 2 · 49.6% WR",
@@ -100,24 +103,33 @@ describe("buildItemSets", () => {
 
   it("writes each item under its base id and its 22xxxx copy, and folds repeats into a count", () => {
     const [start, boots, core1, core2, later] = sets[0].blocks;
-    expect(start.items).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
-    expect(core1.items.map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
-    expect(core2.items.map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
+    const rest = (block: { items: { id: string; count: number }[] }, spare: number) => block.items.slice(spare);
+    expect(rest(start, 1)).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
+    expect(rest(core1, 2).map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
+    expect(rest(core2, 2).map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
     // 3036 is already in the first core, so it is not offered again as a later buy.
-    expect(later.items.map((item) => item.id)).toEqual(["3146", "6696"]);
-    expect(boots.items.map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
+    expect(rest(later, 1).map((item) => item.id)).toEqual(["3146", "6696"]);
+    expect(rest(boots, 1).map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
+  });
+
+  it("starts every block with a spare of its first item and indents its heading, for the shop cuts both off", () => {
+    const [start, boots, core1] = sets[0].blocks;
+    expect(start.items.slice(0, 2)).toEqual([{ id: "2003", count: 1 }, { id: "2003", count: 2 }]);
+    expect(boots.items.slice(0, 2).map((item) => item.id)).toEqual(["3008", "3008"]);
+    expect(core1.items.slice(0, 3).map((item) => item.id)).toEqual(["3508", "223508", "3508"]);
+    sets.flatMap((set) => set.blocks).forEach((block) => expect(block.type.startsWith("\u3000\u3000")).toBe(true));
   });
 
   it("leaves out boots the player skips and blocks with no items", () => {
-    expect(sets[1].blocks.map((block) => block.type)).toEqual(["Core build 1 · 49.5% WR · Most built"]);
+    expect(headings(sets[1])).toEqual(["Core build 1 · 49.5% WR · Most built"]);
     expect(sets[0].blocks.flatMap((block) => block.items).some((item) => item.id === "0")).toBe(false);
   });
 
   it("speaks the client's language", () => {
     const zh = buildItemSets(builds, "zh-TW");
     expect(zh[0].title).toBe(`${ITEM_SET_PREFIX}: 暴擊`);
-    expect(zh[0].blocks.map((block) => block.type)).toEqual([
-      "開局",
+    expect(headings(zh[0])).toEqual([
+      "開局 · 53.4% WR",
       "鞋子",
       "核心路線 1 · 50.7% WR · 最多人出",
       "核心路線 2 · 49.6% WR",
@@ -128,6 +140,17 @@ describe("buildItemSets", () => {
   it("falls back to the most played family when none reaches 5%", () => {
     const rare = parseBuilds({ ...body, families: [body.families[2]] }) as OverlayBuilds;
     expect(buildItemSets(rare, "en-US").map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Hybrid`]);
+  });
+
+  it("keeps every block within the 12 items the app accepts, however many later items have copies", () => {
+    const ids = ["3001", "3002", "3003", "3004", "3005", "3006", "3007", "3009"];
+    const many = parseBuilds({
+      families: [{ ...body.families[1], cores: [{ ...body.families[1].cores[0], later: ids.map((id) => row(id, 55, 5)) }] }],
+      items: Object.fromEntries(ids.map((id) => [id, { names: names(id), cost: 3000, ids: [Number(id), 220000 + Number(id)] }])),
+    }) as OverlayBuilds;
+    const blocks = buildItemSets(many, "en-US")[0].blocks;
+    expect(Math.max(...blocks.map((block) => block.items.length))).toBeLessThanOrEqual(12);
+    expect(blocks.at(-1)!.items).toHaveLength(12);
   });
 
   it("is empty without builds", () => {
