@@ -11,17 +11,23 @@ import "./buildcard.css";
  * same card sits in the champion select panel without the game's part. Icons
  * come from the League client (useItemIcons); an item without one is a plain
  * tile with the name's first letters.
+ *
+ * `compact` is for the game once the whole build is in the game's own shop
+ * (item_sets.rs): only the next item to buy and where the rest is, so the card
+ * covers as little of the game as it can.
  */
 export function BuildCardView({
   card,
   icons,
   locale,
   className = "",
+  compact = false,
 }: {
   card: BuildCard;
   icons: ReadonlyMap<string, string | null>;
   locale: string;
   className?: string;
+  compact?: boolean;
 }) {
   const labels = localizedItemSetLabels(locale);
   const nextId = card.next?.id ?? null;
@@ -36,6 +42,44 @@ export function BuildCardView({
   if (card.boots) rows.push(["boots", labels.boots, [card.boots], null]);
   if (card.later.length) rows.push(["later", labels.later, card.later, null]);
 
+  const nextLine = card.next && (
+    <div className={`bc-next${card.next.affordable ? " can-buy" : ""}`}>
+      <span className="bc-label">{labels.next}</span>
+      <span className="bc-next-name">{card.next.name}</span>
+      <span className="bc-next-gold">
+        {card.next.cost !== null && <span className="bc-cost">{formatGold(card.next.cost, locale)}</span>}
+        {card.next.affordable === true && <span className="bc-afford">{labels.canBuy}</span>}
+        {card.next.affordable === false && card.next.short !== null && (
+          <span className="bc-short">{labels.short(formatGold(card.next.short, locale))}</span>
+        )}
+      </span>
+    </div>
+  );
+  const coreRow = (
+    <div className="bc-core">
+      {card.core.map((item, index) => (
+        <Fragment key={`${item.id}-${index}`}>
+          {index > 0 && (
+            <span aria-hidden="true" className="bc-arrow">
+              ›
+            </span>
+          )}
+          {tile(item, `${item.id}-${index}`, "big", index === litIndex)}
+        </Fragment>
+      ))}
+    </div>
+  );
+
+  if (compact) {
+    // The next item when there is one, else the core, and where the rest is.
+    return (
+      <div className={`bc compact ${className}`}>
+        {nextLine || coreRow}
+        <span className="bc-shop">{labels.inShop}</span>
+      </div>
+    );
+  }
+
   return (
     <div className={`bc ${className}`}>
       <div className="bc-head">
@@ -45,31 +89,8 @@ export function BuildCardView({
         <span className="bc-wr">{formatRate(card.wr)} WR</span>
         {card.mostPlayed && <span className="bc-most">{labels.mostBuilt}</span>}
       </div>
-      <div className="bc-core">
-        {card.core.map((item, index) => (
-          <Fragment key={`${item.id}-${index}`}>
-            {index > 0 && (
-              <span aria-hidden="true" className="bc-arrow">
-                ›
-              </span>
-            )}
-            {tile(item, `${item.id}-${index}`, "big", index === litIndex)}
-          </Fragment>
-        ))}
-      </div>
-      {card.next && (
-        <div className={`bc-next${card.next.affordable ? " can-buy" : ""}`}>
-          <span className="bc-label">{labels.next}</span>
-          <span className="bc-next-name">{card.next.name}</span>
-          <span className="bc-next-gold">
-            {card.next.cost !== null && <span className="bc-cost">{formatGold(card.next.cost, locale)}</span>}
-            {card.next.affordable === true && <span className="bc-afford">{labels.canBuy}</span>}
-            {card.next.affordable === false && card.next.short !== null && (
-              <span className="bc-short">{labels.short(formatGold(card.next.short, locale))}</span>
-            )}
-          </span>
-        </div>
-      )}
+      {coreRow}
+      {nextLine}
       {rows.length > 0 && (
         <div className="bc-rows">
           {rows.map(([key, label, items, wr]) => (

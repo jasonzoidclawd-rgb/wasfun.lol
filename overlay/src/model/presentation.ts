@@ -296,6 +296,8 @@ interface ChampSelectLabels {
   build: string;
   /** When the site's champion numbers could not be fetched. */
   unavailable: string;
+  /** Above the names of the build sets the overlay put into the game's shop. */
+  inShop: string;
 }
 
 const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
@@ -306,6 +308,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "average champion WR · your side only",
     build: "Build path",
     unavailable: "Champion strength unavailable",
+    inShop: "Added to the shop's item sets",
   },
   "zh-TW": {
     own: "你的英雄",
@@ -314,6 +317,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "英雄平均勝率・僅我方",
     build: "出裝路線",
     unavailable: "英雄強度暫時無法取得",
+    inShop: "已加入商店裝備方案",
   },
   "zh-CN": {
     own: "你的英雄",
@@ -322,6 +326,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "英雄平均胜率・仅我方",
     build: "出装路线",
     unavailable: "英雄强度暂时无法获取",
+    inShop: "已加入商店装备方案",
   },
   ja: {
     own: "あなたのチャンピオン",
@@ -330,6 +335,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "チャンピオン平均勝率・味方のみ",
     build: "ビルドの順番",
     unavailable: "チャンピオンの強さを取得できません",
+    inShop: "ショップのアイテムセットに追加済み",
   },
   ko: {
     own: "내 챔피언",
@@ -338,6 +344,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "챔피언 평균 승률 · 아군만",
     build: "빌드 순서",
     unavailable: "챔피언 강도를 불러오지 못했어요",
+    inShop: "상점 아이템 세트에 추가됨",
   },
   es: {
     own: "Tu campeón",
@@ -346,6 +353,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR medio de campeones · solo tu bando",
     build: "Orden de build",
     unavailable: "Fuerza de campeones no disponible",
+    inShop: "Añadido a los conjuntos de objetos de la tienda",
   },
   "pt-BR": {
     own: "Seu campeão",
@@ -354,6 +362,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR médio dos campeões · só seu lado",
     build: "Ordem da build",
     unavailable: "Força dos campeões indisponível",
+    inShop: "Adicionado aos conjuntos de itens da loja",
   },
   de: {
     own: "Dein Champion",
@@ -362,6 +371,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "Ø Champion-WR · nur dein Team",
     build: "Build-Reihenfolge",
     unavailable: "Champion-Stärke nicht verfügbar",
+    inShop: "Zu den Item-Sets im Shop hinzugefügt",
   },
   fr: {
     own: "Ton champion",
@@ -370,6 +380,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR moyen des champions · ton camp seul",
     build: "Ordre de build",
     unavailable: "Force des champions indisponible",
+    inShop: "Ajouté aux ensembles d'objets de la boutique",
   },
   ru: {
     own: "Твой чемпион",
@@ -378,6 +389,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "средний WR чемпионов · только союзники",
     build: "Порядок сборки",
     unavailable: "Сила чемпионов недоступна",
+    inShop: "Добавлено в наборы предметов магазина",
   },
   vi: {
     own: "Tướng của bạn",
@@ -386,6 +398,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "WR trung bình của tướng · chỉ đội bạn",
     build: "Lối lên đồ",
     unavailable: "Chưa có sức mạnh tướng",
+    inShop: "Đã thêm vào bộ trang bị trong cửa hàng",
   },
   tr: {
     own: "Şampiyonun",
@@ -394,6 +407,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "şampiyon ort. WR · yalnızca takımın",
     build: "Eşya sırası",
     unavailable: "Şampiyon gücü alınamadı",
+    inShop: "Mağazanın eşya setlerine eklendi",
   },
   pl: {
     own: "Twój bohater",
@@ -402,6 +416,7 @@ const CHAMP_SELECT_LABELS: Record<BadgeLocale, ChampSelectLabels> = {
     teamNote: "średni WR bohaterów · tylko twoja strona",
     build: "Kolejność przedmiotów",
     unavailable: "Siła bohaterów niedostępna",
+    inShop: "Dodano do zestawów przedmiotów w sklepie",
   },
 };
 
@@ -426,6 +441,8 @@ export interface ItemSetLabels {
   short: (gold: string) => string;
   /** The family's other cores, under the one in buy order. */
   otherCores: string;
+  /** The in-game card cut to the next item: where the rest of the build is. */
+  inShop: string;
 }
 
 const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
@@ -440,6 +457,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Can buy now",
     short: (gold) => `${gold} gold short`,
     otherCores: "Other cores",
+    inShop: "Full build in the shop's item sets",
   },
   "zh-TW": {
     start: "開局",
@@ -452,6 +470,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "現在買得起",
     short: (gold) => `還差 ${gold} 金`,
     otherCores: "其他核心",
+    inShop: "完整出裝在商店裝備方案",
   },
   "zh-CN": {
     start: "开局",
@@ -464,6 +483,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "现在买得起",
     short: (gold) => `还差 ${gold} 金`,
     otherCores: "其他核心",
+    inShop: "完整出装在商店装备方案",
   },
   ja: {
     start: "初期",
@@ -476,6 +496,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "今すぐ買える",
     short: (gold) => `あと ${gold} ゴールド`,
     otherCores: "他のコア",
+    inShop: "全ビルドはショップのアイテムセットに",
   },
   ko: {
     start: "시작",
@@ -488,6 +509,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "지금 구매 가능",
     short: (gold) => `${gold} 골드 부족`,
     otherCores: "다른 핵심 빌드",
+    inShop: "전체 빌드는 상점 아이템 세트에",
   },
   es: {
     start: "Inicio",
@@ -500,6 +522,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Ya puedes comprarlo",
     short: (gold) => `Faltan ${gold} de oro`,
     otherCores: "Otros núcleos",
+    inShop: "Build completa en los conjuntos de la tienda",
   },
   "pt-BR": {
     start: "Início",
@@ -512,6 +535,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Já dá para comprar",
     short: (gold) => `Faltam ${gold} de ouro`,
     otherCores: "Outros núcleos",
+    inShop: "Build completa nos conjuntos da loja",
   },
   de: {
     start: "Start",
@@ -524,6 +548,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Jetzt kaufbar",
     short: (gold) => `Noch ${gold} Gold`,
     otherCores: "Weitere Kern-Builds",
+    inShop: "Ganzer Build in den Item-Sets im Shop",
   },
   fr: {
     start: "Départ",
@@ -536,6 +561,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Achetable maintenant",
     short: (gold) => `Il manque ${gold} or`,
     otherCores: "Autres cœurs",
+    inShop: "Build complet dans les ensembles de la boutique",
   },
   ru: {
     start: "Старт",
@@ -548,6 +574,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Можно купить",
     short: (gold) => `Не хватает ${gold} золота`,
     otherCores: "Другие сборки",
+    inShop: "Полная сборка в наборах магазина",
   },
   vi: {
     start: "Khởi đầu",
@@ -560,6 +587,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Mua được ngay",
     short: (gold) => `Còn thiếu ${gold} vàng`,
     otherCores: "Lõi khác",
+    inShop: "Lối lên đồ đầy đủ trong bộ trang bị cửa hàng",
   },
   tr: {
     start: "Başlangıç",
@@ -572,6 +600,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Şimdi alınabilir",
     short: (gold) => `${gold} altın eksik`,
     otherCores: "Diğer ana dizilimler",
+    inShop: "Tam dizilim mağazanın eşya setlerinde",
   },
   pl: {
     start: "Start",
@@ -584,6 +613,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Stać cię teraz",
     short: (gold) => `Brakuje ${gold} złota`,
     otherCores: "Inne rdzenie",
+    inShop: "Pełny build w zestawach w sklepie",
   },
 };
 

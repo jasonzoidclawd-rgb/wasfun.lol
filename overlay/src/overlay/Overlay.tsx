@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { comboFor } from "../model/combos";
 import { allNames, displayName } from "../model/names";
@@ -52,6 +52,7 @@ import { useChampionEngine } from "./useChampionEngine";
 import { useChampionRates } from "./useChampionRates";
 import { useEarlierCards } from "./useEarlierCards";
 import { useItemSetImport } from "./useItemSetImport";
+import { shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
 
@@ -121,6 +122,11 @@ export default function Overlay() {
     pickedSlug ? pickedChampionId : null,
     fetched?.builds ?? null,
   );
+  // The champion whose whole build the shop has (its item sets went in), so in
+  // game the card can shrink to the next item for that champion.
+  const [shopSlug, setShopSlug] = useState<string | null>(null);
+  const nextShopSlug = shopChampionAfter(itemSets, pickedSlug, shopSlug);
+  if (nextShopSlug !== shopSlug) setShopSlug(nextShopSlug);
   const nameLookup = useMemo(() => {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
@@ -315,7 +321,13 @@ export default function Overlay() {
         })}
 
       {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && (
-        <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
+        <BuildCardView
+          card={card}
+          icons={itemIcons}
+          locale={navigator.language}
+          className="build-card-ingame"
+          compact={shopSlug !== null && shopSlug === championSlug}
+        />
       )}
 
       {inFront && ratesState.status === "failed" && scan.cards.length > 0 && positions[1] && (

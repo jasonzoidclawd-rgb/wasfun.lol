@@ -34,6 +34,11 @@ const html = (over: Partial<PanelViewProps> = {}) =>
   );
 
 describe("PanelView", () => {
+  it("says which build sets went into the game's shop, and nothing before they did", () => {
+    expect(html({ shopSets: ["輔助", "法術"] })).toContain("已加入商店裝備方案: 輔助 · 法術");
+    expect(html()).not.toContain("cs-shop");
+  });
+
   it("draws every champion as a portrait framed in its tier, with the letter in the corner", () => {
     const markup = html();
     expect(markup).toContain('<img src="data:image/png;base64,AAAA" alt="Twisted Fate"');

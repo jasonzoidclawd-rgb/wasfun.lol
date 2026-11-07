@@ -41,9 +41,15 @@ const icons = new Map([
   ["3508", null],
 ]);
 const held = (ids: number[]) => ids.map((id, slot) => ({ id, count: 1, slot }));
-const html = (items: ReturnType<typeof held> | null, gold: number | null, locale = "zh-TW") =>
+const html = (items: ReturnType<typeof held> | null, gold: number | null, locale = "zh-TW", compact = false) =>
   renderToStaticMarkup(
-    <BuildCardView card={buildCard(builds, locale, items, gold)!} icons={icons} locale={locale} className="build-card-ingame" />,
+    <BuildCardView
+      card={buildCard(builds, locale, items, gold)!}
+      icons={icons}
+      locale={locale}
+      className="build-card-ingame"
+      compact={compact}
+    />,
   );
 
 describe("BuildCardView", () => {
@@ -88,5 +94,22 @@ describe("BuildCardView", () => {
   it("speaks the player's language", () => {
     expect(html(held([3031]), 1250, "de")).toContain("Noch 1.650 Gold");
     expect(html(held([3031]), 1250, "en")).toContain("1,650 gold short");
+  });
+
+  it("once the build is in the shop, shows only the next item and where the rest is", () => {
+    const markup = html(held([3031]), 1250, "zh-TW", true);
+    expect(markup).toContain('class="bc compact build-card-ingame"');
+    expect(markup).toContain("下一件");
+    expect(markup).toContain("精華掠奪者");
+    expect(markup).toContain("還差 1,650 金");
+    expect(markup).toContain("完整出裝在商店裝備方案");
+    expect(markup).not.toContain("其他核心");
+    expect(markup).not.toContain("暴風大劍");
+    expect(markup).not.toContain("bc-core");
+    // Nothing known of the player's items yet: the core instead of the next item.
+    const early = html(null, null, "zh-TW", true);
+    expect(early).toContain("bc-core");
+    expect(early).not.toContain("bc-next");
+    expect(html(null, null, "en", true)).toContain("Full build in the shop");
   });
 });
