@@ -6,7 +6,7 @@ import {
   describeItemSetImport,
   importFollowUp,
   importKey,
-  mayhemItemId,
+  shopItemIds,
   shopChampionAfter,
   type ImportOutcome,
 } from "./itemSet";
@@ -69,15 +69,15 @@ const body = {
 };
 const builds = parseBuilds(body) as OverlayBuilds;
 
-describe("mayhemItemId", () => {
-  it("is the Mayhem copy (22xxxx) when the item has one, else the base id", () => {
-    expect(mayhemItemId(builds, "3031")).toBe("223031");
-    expect(mayhemItemId(builds, "3161")).toBe("3161");
-    expect(mayhemItemId(builds, "2003")).toBe("2003");
+describe("shopItemIds", () => {
+  it("is the base id and the 22xxxx copy when the item has one, base first", () => {
+    expect(shopItemIds(builds, "3031")).toEqual(["3031", "223031"]);
+    expect(shopItemIds(builds, "3161")).toEqual(["3161"]);
+    expect(shopItemIds(builds, "2003")).toEqual(["2003"]);
   });
 
   it("keeps an id the item list does not know", () => {
-    expect(mayhemItemId(builds, "9999")).toBe("9999");
+    expect(shopItemIds(builds, "9999")).toEqual(["9999"]);
   });
 });
 
@@ -98,11 +98,11 @@ describe("buildItemSets", () => {
     ]);
   });
 
-  it("uses the Mayhem item ids and folds repeats into a count", () => {
+  it("writes each item under its base id and its 22xxxx copy, and folds repeats into a count", () => {
     const [start, boots, core1, core2, later] = sets[0].blocks;
     expect(start.items).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
-    expect(core1.items.map((item) => item.id)).toEqual(["223508", "223031", "223036"]);
-    expect(core2.items.map((item) => item.id)).toEqual(["223508", "3161", "223031"]);
+    expect(core1.items.map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
+    expect(core2.items.map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
     // 3036 is already in the first core, so it is not offered again as a later buy.
     expect(later.items.map((item) => item.id)).toEqual(["3146", "6696"]);
     expect(boots.items.map((item) => item.id)).toEqual(["3008", "3111", "3158"]);

@@ -5,7 +5,10 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * The champion's ARAMKit builds as item sets for the game's own shop (the
  * 建議 tab): one set per build family, laid out as the starting items, the
  * boots, each core route in buy order and the items bought after the core.
- * Every id is the one the Mayhem shop sells.
+ * Each item is written under both ids it can be sold under (the base item and
+ * its 22xxxx copy): the shop hides an id it does not sell, so the player sees
+ * the one their game has. A custom ARAM room sold only the base ids
+ * (2026-11-07, 0.3.5), and a set of copies alone came out nearly empty.
  */
 
 /** Names every set this overlay writes, so it only ever touches its own. */
@@ -32,13 +35,13 @@ export interface ItemSetSpec {
 }
 
 /**
- * The id the Mayhem shop sells: the item's Mayhem copy (220000 to 229999)
- * where it has one, else its base id. Items the list does not know keep their id.
+ * The ids the item can be sold under, base first: its base id and, where it
+ * has one, its 22xxxx copy. Items the list does not know keep their id.
  */
-export function mayhemItemId(builds: OverlayBuilds, id: string): string {
+export function shopItemIds(builds: OverlayBuilds, id: string): string[] {
   const ids = builds.items[id]?.ids ?? [];
   const copy = ids.find((alias) => alias >= 220_000 && alias <= 229_999);
-  return copy === undefined ? id : String(copy);
+  return copy === undefined ? [id] : [id, String(copy)];
 }
 
 export function nameLocale(locale: string): ItemLocale {
@@ -68,22 +71,22 @@ function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T
 
 function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): ItemSetSpec {
   const labels = localizedItemSetLabels(locale);
-  const id = (item: string) => mayhemItemId(builds, item);
+  const id = (item: string) => shopItemIds(builds, item);
   const blocks: ItemSetBlock[] = [];
 
   const starter = fromFirstCore(family.cores, (core) => core.starters)[0];
-  if (starter) blocks.push({ type: labels.start, items: fold(starter.items.map(id)) });
+  if (starter) blocks.push({ type: labels.start, items: fold(starter.items.flatMap(id)) });
 
   const boots = fromFirstCore(family.cores, (core) => core.boots.filter((row) => row.item !== "0"));
   if (boots.length) {
-    blocks.push({ type: labels.boots, items: fold(boots.slice(0, MAX_BOOTS).map((row) => id(row.item))) });
+    blocks.push({ type: labels.boots, items: fold(boots.slice(0, MAX_BOOTS).flatMap((row) => id(row.item))) });
   }
 
   family.cores.slice(0, MAX_CORES).forEach((core, index) => {
     const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
     blocks.push({
       type: `${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`,
-      items: fold(core.order.map(id)),
+      items: fold(core.order.flatMap(id)),
     });
   });
 
@@ -91,7 +94,7 @@ function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): 
   const inCores = new Set(family.cores.slice(0, MAX_CORES).flatMap((core) => core.order));
   const later = fromFirstCore(family.cores, (core) => core.later).filter((row) => !inCores.has(row.item));
   if (later.length) {
-    blocks.push({ type: labels.later, items: fold(later.slice(0, MAX_LATER).map((row) => id(row.item))) });
+    blocks.push({ type: labels.later, items: fold(later.slice(0, MAX_LATER).flatMap((row) => id(row.item))) });
   }
 
   const name = family.names[nameLocale(locale)] ?? family.names.en ?? family.key;
