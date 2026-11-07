@@ -36,12 +36,14 @@ Mac mini (macOS, Apple silicon)
 | Power | `pmset -a sleep 0 disksleep 0 autorestart 1 womp 1` | Never sleep; start again after a power cut. The display may still sleep. |
 
 Production secrets: 16 of Vercel's production variables are type
-"Sensitive" (checked 2026-11-07), which `vercel env pull` returns empty and
-the dashboard cannot reveal. Only six are read by the app; `setup-mac.sh`
+"Sensitive" (checked 2026-11-07). `vercel env pull` writes `"[SENSITIVE]"` for them
+(not empty; seen on the first Mini run) and the dashboard cannot reveal them. Only six are read by the app; `setup-mac.sh`
 prompts for those (`NEEDED`, with where each comes from), copies the public
 Supabase twins from the integration's unmarked `SUPABASE_URL` /
-`SUPABASE_ANON_KEY`, and drops every empty value, because
-`process.env.X ?? default` treats `""` as set (`src/lib/site.ts`).
+`SUPABASE_ANON_KEY`, and drops every placeholder or empty value: `[SENSITIVE]`
+would be baked into `NEXT_PUBLIC_*` at build time, and `process.env.X ?? default`
+treats `""` as set (`src/lib/site.ts`; a dropped `NEXT_PUBLIC_SITE_URL` falls back
+to `https://wasfun.lol`).
 
 The deploy contract is `deploy/oracle/deploy.sh`'s, ported: build only when
 a web path changed, build beside the live release, smoke-test 9 pages on

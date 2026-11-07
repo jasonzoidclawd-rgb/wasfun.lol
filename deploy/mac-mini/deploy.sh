@@ -144,7 +144,9 @@ else
 fi
 
 started=$(date +%s)
-low npm ci --no-audit --no-fund > "$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
+# --include=dev: NODE_ENV=production would otherwise skip devDependencies,
+# and the build needs them (jiti, typescript, tailwind).
+low npm ci --include=dev --no-audit --no-fund >"$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
 low npm run build >> "$STATE/build.log" 2>&1 || fail "npm run build (see $STATE/build.log)"
 unset NODE_OPTIONS
 log "built in $(( $(date +%s) - started ))s"
