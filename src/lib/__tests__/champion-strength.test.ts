@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, test } from "vitest";
 import {
+  championItems,
   championRoles,
   computeChampionStrength,
   handleChampionStrength,
@@ -107,6 +108,28 @@ describe("roles: what each champion brings a team", () => {
   test("carries the champion's gold per minute and KDA when the profile has them", () => {
     expect(championRoles({ ...profile(), goldEarned: 16_000, kda: 2.894 })).toMatchObject({ gold: 1000, kda: 2.89 });
     expect(championRoles(profile())).not.toHaveProperty("gold");
+  });
+
+  test("carries the champion's share of its team's damage when the profile has it", () => {
+    expect(championRoles({ ...profile(), damageShare: 21.07 })).toMatchObject({ share: 21.1 });
+    expect(championRoles({ ...profile(), damageShare: 0 })).not.toHaveProperty("share");
+    expect(championRoles({ ...profile(), damageShare: 140 })).not.toHaveProperty("share");
+  });
+
+  test("lists a champion's finished items and the ones its common builds use", () => {
+    const builds = {
+      items: [{ item: "3031" }, { item: "123430" }, { item: "3006" }, { item: "6333" }, { item: "x" }],
+      families: [
+        { key: "crit", pickRate: 64, cores: [{ items: ["123430", "3031"] }] },
+        { key: "ad", pickRate: 0.6, cores: [{ items: ["6333"] }] },
+      ],
+      slots: { "1": [{ item: "3006", pickRate: 21 }, { item: "6333", pickRate: 2 }], "4": [{ item: "6333", pickRate: 40 }] },
+    };
+    expect(championItems(builds)).toEqual({ finished: [3006, 3031, 6333, 123430], common: [3006, 3031, 123430] });
+    expect(championItems({ items: [] })).toBeNull();
+    expect(championItems(null)).toBeNull();
+    const answer = computeChampionStrength(file, { champions: { hecarim: { pickRate: 1, profile: profile(), builds } } });
+    expect(answer.champions[0].roles?.items?.common).toEqual([3006, 3031, 123430]);
   });
 
   test("leaves the split out when the provider does not give it, and the roles without a game length", () => {

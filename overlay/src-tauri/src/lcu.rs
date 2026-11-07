@@ -373,20 +373,35 @@ pub(crate) fn is_safe_puuid(puuid: &str) -> bool {
         && puuid.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
-/// The history page the client shows on a player's profile: their recent
+/// History pages read per teammate at most: the second only when the first
+/// holds too few Mayhem games (a player who mostly plays other modes).
+pub(crate) const HISTORY_PAGES: u8 = 2;
+
+/// A page of the history the client shows on a player's profile: 50 recent
 /// games, each with only their own row. Read for the players on the player's
 /// own side in champion select (`teammates.rs`); never for the other team.
-pub(crate) fn match_history_path(puuid: &str) -> Option<String> {
-    is_safe_puuid(puuid)
-        .then(|| format!("/lol-match-history/v1/products/lol/{puuid}/matches?begIndex=0&endIndex=49"))
+pub(crate) fn match_history_path(puuid: &str, page: u8) -> Option<String> {
+    (is_safe_puuid(puuid) && page < HISTORY_PAGES).then(|| {
+        let begin = u32::from(page) * 50;
+        format!(
+            "/lol-match-history/v1/products/lol/{puuid}/matches?begIndex={begin}&endIndex={}",
+            begin + 49
+        )
+    })
 }
 
-pub(crate) async fn get_match_history(
+/// One game as the client's game page shows it, all ten players. Read for
+/// games in a teammate's history (`teammates.rs`, for their share of their
+/// team's damage) and by match sharing for the player's own games.
+pub(crate) fn game_path(game_id: u64) -> Option<String> {
+    (game_id > 0).then(|| format!("/lol-match-history/v1/games/{game_id}"))
+}
+
+async fn get_history_json(
     credentials: &LeagueClientCredentials,
-    puuid: &str,
+    path: &str,
     timeout: std::time::Duration,
 ) -> Result<serde_json::Value, String> {
-    let path = match_history_path(puuid).ok_or("bad puuid")?;
     reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
         .timeout(timeout)
@@ -402,6 +417,25 @@ pub(crate) async fn get_match_history(
         .json()
         .await
         .map_err(|error| error.to_string())
+}
+
+pub(crate) async fn get_match_history(
+    credentials: &LeagueClientCredentials,
+    puuid: &str,
+    page: u8,
+    timeout: std::time::Duration,
+) -> Result<serde_json::Value, String> {
+    let path = match_history_path(puuid, page).ok_or("bad puuid")?;
+    get_history_json(credentials, &path, timeout).await
+}
+
+pub(crate) async fn get_game(
+    credentials: &LeagueClientCredentials,
+    game_id: u64,
+    timeout: std::time::Duration,
+) -> Result<serde_json::Value, String> {
+    let path = game_path(game_id).ok_or("bad game id")?;
+    get_history_json(credentials, &path, timeout).await
 }
 
 /// The player's item-set list as the client keeps it.
@@ -867,18 +901,30 @@ mod tests {
     }
 
     /// Compliance pin: teammates' histories (owner decision 2026-11-07) are
-    /// read through this one GET path, built only from a checked PUUID, and
-    /// the read-only gate never opens it for anything else.
+    /// read through two GET paths, the history pages built only from a
+    /// checked PUUID and the game page from a numeric id, and the read-only
+    /// gate never opens them for anything else.
     #[test]
-    fn teammate_history_is_one_get_path_from_a_checked_puuid() {
+    fn teammate_history_is_two_get_paths_from_checked_ids() {
         assert_eq!(
-            match_history_path("abc-DEF_123").as_deref(),
+            match_history_path("abc-DEF_123", 0).as_deref(),
             Some("/lol-match-history/v1/products/lol/abc-DEF_123/matches?begIndex=0&endIndex=49")
         );
+        assert_eq!(
+            match_history_path("abc", 1).as_deref(),
+            Some("/lol-match-history/v1/products/lol/abc/matches?begIndex=50&endIndex=99")
+        );
+        assert_eq!(match_history_path("abc", HISTORY_PAGES), None);
         for bad in ["", "a/b", "../x", "a?b", "a b", "%2e"] {
-            assert_eq!(match_history_path(bad), None, "{bad}");
+            assert_eq!(match_history_path(bad, 0), None, "{bad}");
         }
-        assert!(!is_allowed_gameflow_path(&match_history_path("abc").unwrap()));
+        assert_eq!(
+            game_path(4_242_000_111).as_deref(),
+            Some("/lol-match-history/v1/games/4242000111")
+        );
+        assert_eq!(game_path(0), None);
+        assert!(!is_allowed_gameflow_path(&match_history_path("abc", 0).unwrap()));
+        assert!(!is_allowed_gameflow_path(&game_path(1).unwrap()));
     }
 
     #[test]

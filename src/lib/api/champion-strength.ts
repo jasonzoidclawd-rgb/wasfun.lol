@@ -61,11 +61,20 @@ export type RoleRates = {
 export type DamageMix = { physical: number; magic: number; true: number };
 
 /**
- * `gold` (per minute) and `kda` ((kills + assists) / deaths) are the
- * champion's averages a teammate's own games are set against in the panel's
- * teammate scores; absent when the profile lacks them.
+ * The champion's averages a teammate's own games are set against in the
+ * panel's teammate scores, each absent when the provider lacks it: `gold`
+ * per minute, `kda` ((kills + assists) / deaths), `share` (percent of the
+ * team's damage to champions), and `items`: `finished` is every completed
+ * item the provider lists for the champion, `common` the ones in a build
+ * family's core with 3%+ of games or a first-three slot with 5%+.
  */
-export type ChampionRoles = RoleRates & { mix: DamageMix | null; gold?: number; kda?: number };
+export type ChampionRoles = RoleRates & {
+  mix: DamageMix | null;
+  gold?: number;
+  kda?: number;
+  share?: number;
+  items?: { finished: number[]; common: number[] };
+};
 
 export type ChampionStrengthAnswer = {
   patch: string | null;
@@ -77,8 +86,13 @@ export type ChampionStrengthAnswer = {
 
 /** The parts of the internal build feed (`data/internal/champion-build-feed.json`) read here. */
 export type RolesFeed = {
-  champions?: Record<string, { pickRate?: unknown; profile?: Record<string, unknown> | null }>;
+  champions?: Record<string, { pickRate?: unknown; profile?: Record<string, unknown> | null; builds?: unknown }>;
 };
+
+/** Families' cores at this share of games or more count as a common build. */
+export const COMMON_FAMILY_PICK = 3;
+/** Items in build slots 1-3 at this share of games or more count as common. */
+export const COMMON_SLOT_PICK = 5;
 
 export const STRENGTH_LIMIT = { limit: 30, windowMs: 10 * 60_000 };
 const TIERS = new Set(["S+", "S", "A", "B", "C"]);
@@ -126,7 +140,52 @@ export function championRoles(profile: Record<string, unknown> | null | undefine
     mix,
     ...(positive(profile.goldEarned) ? { gold: Math.round(profile.goldEarned / minutes) } : {}),
     ...(positive(profile.kda) ? { kda: round(profile.kda, 2) } : {}),
+    ...(positive(profile.damageShare) && profile.damageShare > 0 && profile.damageShare <= 100
+      ? { share: round1(profile.damageShare) }
+      : {}),
   };
+}
+
+const record = (value: unknown): Record<string, unknown> | null =>
+  typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+const itemId = (value: unknown): number | null => {
+  const id = typeof value === "string" ? Number(value) : value;
+  return typeof id === "number" && Number.isInteger(id) && id > 0 ? id : null;
+};
+const pick = (row: Record<string, unknown>) => (positive(row.pickRate) ? row.pickRate : 0);
+
+/** A champion's finished and common items from its build feed `builds`; null without a finished-item list. */
+export function championItems(builds: unknown): { finished: number[]; common: number[] } | null {
+  const root = record(builds);
+  if (!root) return null;
+  const finished = [
+    ...new Set(list(root.items).flatMap((row) => {
+      const id = itemId(record(row)?.item);
+      return id === null ? [] : [id];
+    })),
+  ].sort((a, b) => a - b);
+  if (finished.length === 0) return null;
+  const common = new Set<number>();
+  for (const family of list(root.families)) {
+    const familyRow = record(family);
+    if (!familyRow || pick(familyRow) < COMMON_FAMILY_PICK) continue;
+    for (const core of list(familyRow.cores)) {
+      for (const item of list(record(core)?.items)) {
+        const id = itemId(item);
+        if (id !== null) common.add(id);
+      }
+    }
+  }
+  const slots = record(root.slots);
+  for (const slot of ["1", "2", "3"]) {
+    for (const row of list(slots?.[slot])) {
+      const slotRow = record(row);
+      const id = itemId(slotRow?.item);
+      if (slotRow && id !== null && pick(slotRow) >= COMMON_SLOT_PICK) common.add(id);
+    }
+  }
+  return { finished, common: [...common].filter((id) => finished.includes(id)).sort((a, b) => a - b) };
 }
 
 /** Every champion's `roles` by slug, and the pick-weighted average of the four rates. */
@@ -137,7 +196,8 @@ export function computeRoles(feed: RolesFeed | null): { bySlug: Map<string, Cham
   for (const [slug, champion] of Object.entries(feed?.champions ?? {})) {
     const roles = championRoles(champion?.profile);
     if (!roles) continue;
-    bySlug.set(slug, roles);
+    const items = championItems(champion.builds);
+    bySlug.set(slug, items ? { ...roles, items } : roles);
     const weight = positive(champion.pickRate) && champion.pickRate > 0 ? champion.pickRate : 0;
     for (const key of ["front", "damage", "support", "cc"] as const) sums[key] += roles[key] * weight;
     weights += weight;

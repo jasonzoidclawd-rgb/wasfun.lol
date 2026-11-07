@@ -7,8 +7,10 @@ import "./teammates.css";
  * The "本隊五人" table (owner decision 2026-11-07, after alunhex): each player
  * on the player's side with their champion, Riot ID, a 0–100 score from their
  * recent Mayhem games (model/teammates.ts), their last results as dots
- * (newest left) and a label ranking them within the team. Read on this
- * computer only (teammates.rs); a player who hides their name shows none.
+ * (newest left), what the score rests on (their share of their side's damage
+ * against their champions' average, KDA, how they build) and a label ranking
+ * them within the team. Read on this computer only (teammates.rs); a player
+ * who hides their name shows none.
  */
 export function TeammateTable({
   rows,
@@ -47,6 +49,17 @@ export function TeammateTable({
             </span>
           </div>
           {label !== null && <span className={`cs-mate-rank r${label}`}>{labels.ranks[label]}</span>}
+          {score && (
+            <span className="cs-mate-detail">
+              {[
+                score.share ? labels.share(score.share.player, score.share.champion) : null,
+                labels.kda(score.kda.toFixed(1)),
+                score.build !== null ? labels.builds[score.build] : null,
+              ]
+                .filter((part): part is string => part !== null)
+                .join(labels.sep)}
+            </span>
+          )}
         </div>
       ))}
       <p className="cs-note">{labels.note}</p>

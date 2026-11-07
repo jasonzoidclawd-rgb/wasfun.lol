@@ -24,6 +24,21 @@ export interface ChampionRoles extends RoleRates {
   /** Gold per minute and (kills + assists) / deaths, the averages teammates' games are set against (teammates.ts). */
   gold?: number;
   kda?: number;
+  /** Percent of its team's damage to champions the champion deals on average. */
+  share?: number;
+  /** Every finished item the site lists for the champion, and the ones its common builds use. */
+  items?: { finished: number[]; common: number[] };
+}
+
+const itemList = (value: unknown): number[] | null =>
+  Array.isArray(value) && value.every((id) => Number.isInteger(id) && id > 0) ? (value as number[]) : null;
+
+function championItems(value: unknown): ChampionRoles["items"] | null {
+  if (typeof value !== "object" || value === null) return null;
+  const { finished, common } = value as Record<string, unknown>;
+  const finishedIds = itemList(finished);
+  const commonIds = itemList(common);
+  return finishedIds && commonIds && finishedIds.length > 0 ? { finished: finishedIds, common: commonIds } : null;
 }
 
 export interface RoleCatalog {
@@ -70,6 +85,8 @@ export function parseRoleCatalog(body: unknown): RoleCatalog | null {
       mix: mix(extra.mix),
       ...(isRate(extra.gold) ? { gold: extra.gold } : {}),
       ...(isRate(extra.kda) ? { kda: extra.kda } : {}),
+      ...(isRate(extra.share) && extra.share > 0 && extra.share <= 100 ? { share: extra.share } : {}),
+      ...(championItems(extra.items) ? { items: championItems(extra.items)! } : {}),
     });
   }
   return byId.size > 0 ? { baseline, byId } : null;

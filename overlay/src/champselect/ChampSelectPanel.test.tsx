@@ -181,6 +181,8 @@ describe("PanelView", () => {
     expect(markup).toContain('class="cs-mate-rank r0">大哥');
     expect(markup).toContain('class="cs-mate-rank r4">下等馬');
     expect(markup.match(/cs-mate-dots/g)).toHaveLength(2);
+    // What the score rests on; no share or build line without the site's champion numbers.
+    expect(markup).toContain('<span class="cs-mate-detail">KDA 3.3</span>');
     expect(markup).toContain("只在本機顯示");
     // The team's average stays, under the table instead of beside the portraits.
     expect(markup).toContain("cs-team-line");

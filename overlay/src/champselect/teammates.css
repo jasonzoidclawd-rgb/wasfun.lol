@@ -13,11 +13,13 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 0.5em;
+  gap: 0 0.5em;
   min-height: 2.4em;
 }
 
 .cs-mate-text {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -54,6 +56,26 @@
   gap: 0.5em;
   font-size: 0.74em;
   white-space: nowrap;
+}
+
+.cs-mate > .cs-portrait {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.cs-mate-rank {
+  grid-column: 3;
+  grid-row: 1;
+}
+/* Under the name and the label both, so it has the row's width. */
+.cs-mate-detail {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin-top: -0.15em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68em;
+  color: #9ca3af;
 }
 
 .cs-mate-score {
