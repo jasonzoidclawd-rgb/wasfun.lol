@@ -146,8 +146,8 @@
       "text": "Wenn du Gegnern mit deiner ultimativen Fähigkeit Schaden zufügst, werden sie 2 Sekunden lang in harmlose Kreaturen verwandelt, wobei ihr Grundlauftempo um 60 verringert wird, und für dieselbe Dauer entwaffnet (15 Sekunden Abklingzeit pro Ziel)."
     },
     "ARAM_Firebrand": {
-      "source": "b666f9f3427f3799",
-      "text": "Normale Angriffe belegen das Ziel 5 Sekunden lang mit Verbrennung, die zusätzlichen magischen Schaden verursacht in Höhe von「 0,4 % des maximalen Lebens des Ziels pro Sekunde. 」「 2 % des maximalen Lebens des Ziels über die Dauer. 」Diese Verbrennung ist unbegrenzt steigerbar und wird mit jeder Anwendung erneuert."
+      "source": "d1aa93d6a6b219ed",
+      "text": "Normale Angriffe belegen bei Treffer das Ziel 5 Sekunden lang mit Verbrennung, die zusätzlichen magischen Schaden verursacht in Höhe von「 0,4 % des maximalen Lebens des Ziels pro Sekunde. 」「 2 % des maximalen Lebens des Ziels über die Dauer. 」Diese Verbrennung ist unbegrenzt steigerbar und wird mit jeder Anwendung erneuert."
     },
     "ARAM_Firefox": {
       "source": "0b1270ef77c5e5fd",
@@ -210,8 +210,8 @@
       "text": "Deine Verlangsamungseffekte verringern das Lauftempo der Ziele zusätzlich um 75."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "343733c13710dfc7",
-      "text": "Für jede Schadensinstanz, die du verursachst oder erleidest (ausgenommen Schaden über Zeit), erzeugst du eine Steigerung von „Juggernauting“, die 6 Sekunden lang anhält und bei weiterem verursachtem oder erlittenem Schaden erneuert wird. Für je 10 Steigerungen von „Juggernauting“ erhältst du 15 – 45 (abhängig von der Stufe) zusätzlichen Angriffsschaden oder 25 – 75 (abhängig von der Stufe) Fähigkeitsstärke (adaptiv), 5 – 10 (abhängig von der Stufe) zusätzliche Rüstung und zusätzliche Magieresistenz, 10 % erhöhte Größe und 8 % Zähigkeit. Nach Ablauf der Dauer verfallen die Steigerungen einzeln, wobei sie umso schneller abfallen, je mehr Steigerungen du hast."
+      "source": "6b839c3b7550b81f",
+      "text": "Für jede Schadensinstanz, die du verursachst oder erleidest (ausgenommen Schaden über Zeit), erzeugst du eine Steigerung von „Juggernauting“, die 6 Sekunden lang anhält und bei weiterem verursachtem oder erlittenem Schaden erneuert wird. Für je 7 Steigerungen von „Juggernauting“ erhältst du 15 – 45 (abhängig von der Stufe) zusätzlichen Angriffsschaden oder 25 – 75 (abhängig von der Stufe) Fähigkeitsstärke (adaptiv), 5 – 10 (abhängig von der Stufe) zusätzliche Rüstung und zusätzliche Magieresistenz, 10 % erhöhte Größe und 8 % Zähigkeit. Nach Ablauf der Dauer verfallen die Steigerungen einzeln, wobei sie umso schneller abfallen, je mehr Steigerungen du hast."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -226,8 +226,8 @@
       "text": "Gewährt die Höllendrachenseele oder eine andere Drachenseele, falls du sie bereits besitzt."
     },
     "ARAM_InfernoTriggered": {
-      "source": "eaf15492736d1992",
-      "text": "Deine Schaden verursachenden normalen Angriffe und Fähigkeiten gegen mindestens einen gegnerischen Champion, der sich vom vorherigen Schaden verursachenden Treffer gegen Champions unterscheidet, erzeugen 6 Sekunden lang eine Steigerung von „Stil“; die Dauer wird bei weiteren unterschiedlichen oder gleichen Treffern erneuert und der Effekt ist bis zu 7-mal steigerbar. Pro Steigerung erhältst du 4,25 % / 4,5 % / 4,75 % / 5 % (abhängig von der Stufe) zusätzliches Lauftempo, bis zu maximal 29,75 % / 31,5 % / 33,25 % / 35 % (abhängig von der Stufe). Bei maximalen Steigerungen von „Stil“ entfesselst du, sofern sich ein gegnerischer Champion in Reichweite befindet, 2,277 Sekunden lang einen Kugelhagel. In den ersten 2,013 Sekunden schießt du in unregelmäßigen Abständen in Intervallen von je 0,2 Sekunden schnell auf Gegner innerhalb von 600 Einheiten (bis zu 10-mal pro Gegner) und verursachst mit jedem Schuss 20 – 40 (abhängig von der Stufe) (+ 40 % Angriffsschaden) (+ 25 % Fähigkeitsstärke) normalen Schaden, gegen Vasallen um 75 % verringert. Gegner unter 30 % ihres maximalen Lebens werden kritisch getroffen und erleiden「 doppelten Schaden 」「 40 – 80 (abhängig von der Stufe) (+ 80 % Angriffsschaden) (+ 50 % Fähigkeitsstärke) normalen Schaden 」(5 Sekunden Abklingzeit). Dieser Effekt endet vorzeitig, wenn du von Massenkontrolle betroffen wirst, die das Wirken verhindert. Steigerungen von „Stil“ werden durch Bewertungsstufen dargestellt (→→→→→→). Die Steigerungen werden am Ende des Schusseffekts verbraucht. Der Schussschaden wendet Lebensraub an. Die Anzahl der Steigerungen von „Stil“ und der zugehörige Symbolbuchstabe (siehe oben) werden unter dem Modell deines Champions angezeigt. Samira kann „Infernaler Abzug“ während „Ausgelöstes Inferno“ nicht einsetzen"
+      "source": "9d64a5cbe033506e",
+      "text": "Deine Schaden verursachenden normalen Angriffe und Fähigkeiten gegen mindestens einen gegnerischen Champion, der sich vom vorherigen Schaden verursachenden Treffer gegen Champions unterscheidet, erzeugen 6 Sekunden lang eine Steigerung von „Stil“; die Dauer wird bei weiteren unterschiedlichen oder gleichen Treffern erneuert und der Effekt ist bis zu 7-mal steigerbar. Pro Steigerung erhältst du 4,25 % / 4,5 % / 4,75 % / 5 % (abhängig von der Stufe) zusätzliches Lauftempo, bis zu maximal 29,75 % / 31,5 % / 33,25 % / 35 % (abhängig von der Stufe). Bei maximalen Steigerungen von „Stil“ entfesselst du, sofern sich ein gegnerischer Champion in Reichweite befindet, 2,277 Sekunden lang einen Kugelhagel. In den ersten 2,013 Sekunden schießt du in unregelmäßigen Abständen in Intervallen von je 0,2 Sekunden schnell auf Gegner innerhalb von 600 Einheiten (bis zu 10-mal pro Gegner) und verursachst mit jedem Schuss 20 – 40 (abhängig von der Stufe) (+ 40 % Angriffsschaden) (+ 25 % Fähigkeitsstärke) normalen Schaden, gegen Vasallen um 75 % verringert. Gegner unter 30 % ihres maximalen Lebens werden kritisch getroffen und erleiden「 doppelten Schaden 」「 40 – 80 (abhängig von der Stufe) (+ 80 % Angriffsschaden) (+ 50 % Fähigkeitsstärke) normalen Schaden 」(5 Sekunden Abklingzeit). Dieser Effekt endet vorzeitig, wenn du von Massenkontrolle betroffen wirst, die das Wirken verhindert. Steigerungen von „Stil“ werden durch Bewertungsstufen dargestellt (→→→→→→). Die Steigerungen werden am Ende des Schusseffekts verbraucht. Der Schussschaden wendet Lebensraub an. Die Anzahl der Steigerungen von „Stil“ und der zugehörige Symbolbuchstabe (siehe oben) werden unter dem Modell deines Champions angezeigt. Samira kann „Infernaler Abzug“ während „Ausgelöstes Inferno“ nicht einsetzen."
     },
     "ARAM_ItsCritical": {
       "source": "224a2d50737d4b16",
@@ -238,8 +238,8 @@
       "text": "Wenn du deine ultimative Fähigkeit einsetzt, belegst du alle gegnerischen Champions mit Zeds „Zeichen des Todes“ (8 Sekunden Abklingzeit). Das Zeichen speichert 40 % des gesamten Schadens nach Schadensminderung, den du dem betroffenen Ziel zufügst, und detoniert nach 5 Sekunden, wobei es absoluten Schaden in Höhe des gegen das Ziel gespeicherten Schadens verursacht."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "b0fcd829a8871946",
-      "text": "Deine Fähigkeiten können jetzt kritisch treffen und verursachen dann (145 % + zusätzlicher kritischer Trefferschaden) Schaden. Zusätzlich erhältst du 25 % (+ 4,5 % pro 100 Fähigkeitsstärke) Chance auf kritische Treffer. Sind sowohl Juwelenbesetzter Handschuh als auch Verwundbarkeit ausgerüstet, wird nur die Chance auf kritische Treffer der Augmentierung mit dem höheren kritischen Schaden ausgewürfelt (bei Gleichstand eine der beiden). Die Interaktion zwischen Juwelenbesetzter Handschuh und Verwundbarkeit kann sich bei andauernden Flächenschadenseffekten fehlerhaft verhalten. (Fehler)"
+      "source": "3aa87c2ce9e43086",
+      "text": "Deine Fähigkeiten können jetzt kritisch treffen und verursachen dann (145 % + zusätzlicher kritischer Trefferschaden) Schaden. Zusätzlich erhältst du 25 % (+ 4,5 % pro 100 Fähigkeitsstärke) Chance auf kritische Treffer. Sind sowohl Juwelenbesetzter Handschuh als auch Verwundbarkeit ausgerüstet, wird nur die Chance auf kritische Treffer der Augmentierung mit dem höheren kritischen Schaden ausgewürfelt (bei Gleichstand eine der beiden). Die Interaktion zwischen Juwelenbesetzter Handschuh und Verwundbarkeit kann sich bei andauernden Flächenschadenseffekten fehlerhaft verhalten. (Fehler) Juwelenbesetzter Handschuh hat keine Wirkung auf Fähigkeiten, die bereits kritisch treffen können."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -250,8 +250,8 @@
       "text": "Du erhältst 50 zusätzliches Lauftempo und 50 % Resistenz gegen Verlangsamung."
     },
     "ARAM_LightemUp": {
-      "source": "6e2183adf939f70a",
-      "text": "Normale Angriffe erzeugen eine Steigerung (bis zu 4). Die vierte Steigerung verbraucht alle Steigerungen, um schnell 4 Raketen auf das Ziel abzufeuern, die bei Treffer jeweils 11 – 80 (abhängig von der Stufe) (+ 35 % zusätzlicher Angriffsschaden) (+ 19 % Fähigkeitsstärke) zusätzlichen magischen Schaden verursachen, insgesamt 44 – 320 (abhängig von der Stufe) (+ 140 % zusätzlicher Angriffsschaden) (+ 76 % Fähigkeitsstärke)."
+      "source": "0a3b9d268114bb82",
+      "text": "Normale Angriffe erzeugen bei Treffer eine Steigerung (bis zu 4). Die vierte Steigerung verbraucht alle Steigerungen, um schnell 4 Raketen auf das Ziel abzufeuern, die bei Treffer jeweils 11 – 80 (abhängig von der Stufe) (+ 35 % zusätzlicher Angriffsschaden) (+ 19 % Fähigkeitsstärke) zusätzlichen magischen Schaden verursachen, insgesamt 44 – 320 (abhängig von der Stufe) (+ 140 % zusätzlicher Angriffsschaden) (+ 76 % Fähigkeitsstärke)."
     },
     "ARAM_LittleDevil": {
       "source": "514ccf59f302ffe2",
@@ -514,8 +514,8 @@
       "text": "Wertet Armschutz des Suchenden, Wooglets Hexenhaube und Zhonyas Stundenglas auf, sodass „Stase“ dich von allen Massenkontrolleffekten reinigt und es dir ermöglicht, dich während des aktiven Effekts zu bewegen; währenddessen erhältst du außerdem 50 % zusätzliches Lauftempo. Zusätzlich wird die Abklingzeit von „Stase“ bei Zhonyas Stundenglas auf 45 Sekunden verringert. Der Aktiveffekt kann nicht eingesetzt werden, während du von Massenkontrolle betroffen bist, die das Wirken verhindert, obwohl er den Anwender reinigt."
     },
     "ARAM_Vulnerability": {
-      "source": "4f7c5e6130a2a77a",
-      "text": "Schaden durch Gegenstände und Effekte mit Schaden über Zeit kann jetzt kritisch treffen und verursacht dann (145 % + zusätzlicher kritischer Trefferschaden) Schaden (5 Sekunden Abklingzeit pro Einsatz). Zusätzlich erhältst du 25 % Chance auf kritische Treffer. Sind sowohl Juwelenbesetzter Handschuh als auch Verwundbarkeit ausgerüstet, wird nur die Chance auf kritische Treffer der Augmentierung mit dem höheren kritischen Schaden ausgewürfelt (bei Gleichstand eine der beiden). Die Interaktion zwischen Juwelenbesetzter Handschuh und Verwundbarkeit kann sich bei andauernden Flächenschadenseffekten fehlerhaft verhalten. (Fehler)"
+      "source": "27cf1260c8b7c262",
+      "text": "Schaden durch Gegenstände und Effekte mit Schaden über Zeit kann jetzt kritisch treffen und verursacht dann (145 % + zusätzlicher kritischer Trefferschaden) Schaden (5 Sekunden Abklingzeit pro Einsatz). Zusätzlich erhältst du 25 % Chance auf kritische Treffer. Sind sowohl Juwelenbesetzter Handschuh als auch Verwundbarkeit ausgerüstet, wird nur die Chance auf kritische Treffer der Augmentierung mit dem höheren kritischen Schaden ausgewürfelt (bei Gleichstand eine der beiden). Die Interaktion zwischen Juwelenbesetzter Handschuh und Verwundbarkeit kann sich bei andauernden Flächenschadenseffekten fehlerhaft verhalten. (Fehler) Verwundbarkeit hat keine Wirkung, wenn die Quelle des Gegenstandsschadens oder des Effekts mit Schaden über Zeit bereits kritisch treffen kann."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -558,16 +558,16 @@
       "text": "Wenn du innerhalb von 3 Sekunden, nachdem du einem gegnerischen Champion Schaden zugefügt hast, eine Kill-Beteiligung an ihm erzielst, werden 15 % – 30 % (abhängig von der Stufe) der Gesamtabklingzeit deiner ultimativen Fähigkeit erstattet."
     },
     "ArmoredImpact": {
-      "source": "c9a59d1d36cc7995",
-      "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff innerhalb von 10 Sekunden verstärkt und fügt dem Ziel und umliegenden Gegnern 50 – 125 (abhängig von der Stufe) (+ 250 % zusätzliche Rüstung) zusätzlichen normalen Schaden zu."
+      "source": "d222b0b74ad1bb55",
+      "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff bei Treffer innerhalb von 10 Sekunden verstärkt und fügt dem Ziel und umliegenden Gegnern 25 – 125 (abhängig von der Stufe) (+ 220 % zusätzliche Rüstung) zusätzlichen normalen Schaden zu."
     },
     "BEES": {
-      "source": "5b39f00b2e83920c",
-      "text": "Wenn du einen gegnerischen Champion mit einer Fähigkeit triffst, wirfst du einen Bienenstock auf ihn, der bei der Ankunft in einem Radius von 425 explodiert und getroffene gegnerische Champions 2 Sekunden lang mit Bienen umschwärmt (15 – 10 (abhängig von der Stufe) Sekunden Abklingzeit). Während sie umschwärmt werden, erleiden Ziele über die Dauer「 75 – 200 (abhängig von der Stufe) (+ 150 % zusätzlicher Angriffsschaden) (+ 70 % Fähigkeitsstärke) magischen Schaden 」「 18,75 – 50 (abhängig von der Stufe) (+ 37,5 % zusätzlicher Angriffsschaden) (+ 17,5 % Fähigkeitsstärke) magischen Schaden alle 0,5 Sekunden 」, werden alle 0,5 Sekunden mit Treffereffekten mit 40 % Effektivität belegt (insgesamt 4-mal) und um 20 % verlangsamt."
+      "source": "af0129b4dc61d346",
+      "text": "Wenn du einen gegnerischen Champion mit einer Fähigkeit triffst, wirfst du über 1,1 Sekunden einen Bienenstock auf ihn, der bei der Ankunft in einem Radius von 425 explodiert und getroffene gegnerische Champions 2 Sekunden lang mit Bienen umschwärmt (15 – 10 (abhängig von der Stufe) Sekunden Abklingzeit). Während sie umschwärmt werden, erleiden Ziele über die Dauer「 75 – 140 (abhängig von der Stufe) (+ 150 % zusätzlicher Angriffsschaden) (+ 70 % Fähigkeitsstärke) magischen Schaden 」「 18,75 – 35 (abhängig von der Stufe) (+ 37,5 % zusätzlicher Angriffsschaden) (+ 17,5 % Fähigkeitsstärke) magischen Schaden alle 0,5 Sekunden 」, werden alle 0,5 Sekunden mit Treffereffekten mit 40 % Effektivität belegt (insgesamt 4-mal) und um 20 % verlangsamt."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Wandelt 75 % deines Gesamtangriffstempos im Verhältnis 0,67 % kritischer Trefferschaden pro 1 % Angriffstempo in kritischen Trefferschaden um. Zusätzlich erhältst du 25 % zusätzlichen Angriffsschaden und 35 % kritischen Trefferschaden."
+      "source": "119d8eaeb6f81fae",
+      "text": "Wandelt 75 % deines Gesamtangriffstempos im Verhältnis 0,67 % kritischer Trefferschaden pro 1 % Angriffstempo in kritischen Trefferschaden um. Zusätzlich erhältst du 25 % zusätzlichen Angriffsschaden und 35 % kritischen Trefferschaden. Durch diesen Effekt gewährter kritischer Trefferschaden gilt nur für normale Angriffe, die kritisch treffen."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -586,8 +586,8 @@
       "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff verstärkt und lässt eine Biene vom Primärziel zum nächsten gegnerischen Champion innerhalb von 700 Einheiten um dieses springen, die bei der Ankunft 50 % – 100 % (abhängig von der Stufe) des Schadens des auslösenden Angriffs verursacht. Zusätzlich erhältst du Quests, bei denen du Bienen eine bestimmte Anzahl von Malen auf gegnerische Champions springen lassen musst. Es gibt drei Quest-Stufen und jede abgeschlossene Stufe belohnt dich mit zusätzlichem Angriffsschaden und einem weiteren Bienensprung beim verstärkten Angriff, der sich mit jedem Sprung vom neuen Ziel aus wiederholt und so eine Kette von Bienenangriffen bildet."
     },
     "BrassBlast": {
-      "source": "d66d20e9af8e5b52",
-      "text": "Ersetzt einen Beschwörerzauber durch Messing-Explosion. Messing-Explosion – Aktiv: Du beschwörst eine große Trompete vor dir und beginnst, mindestens 0,25 Sekunden und bis zu 2,5 Sekunden lang aufzuladen, wodurch Reichweite, Schaden und Rückstoßdistanz von Messing-Explosion über die ersten 1,5 Sekunden der Kanalisierung erhöht werden. Während des Aufladens wirst du um 10 % verlangsamt und kannst den Zauber reaktivieren. Die Reaktivierung erfolgt automatisch, wenn das Aufladen seine maximale Dauer erreicht oder unterbrochen wird. Reaktivierung: Nach einer Verzögerung von 0,5 Sekunden bläst du in die Trompete und entfesselst einen Schallstoß in einem Kegel in die Zielrichtung, der getroffenen Gegnern zwischen 120 – 140 (abhängig von der Stufe) (+ 70 % zusätzlicher Angriffsschaden) (+ 50 % Fähigkeitsstärke) und 200 – 600 (abhängig von der Stufe) (+ 115 % zusätzlicher Angriffsschaden) (+ 80 % Fähigkeitsstärke) magischen Schaden zufügt und sie über 0,75 Sekunden bis zu 500 Einheiten zurückstößt. Wird das Aufladen unterbrochen, werden 50 % der Abklingzeit erstattet. Messing-Explosion verwendet standardmäßig Schnellzauber, wobei die Aktivierung gehalten werden muss und die Reaktivierung beim Loslassen erfolgt. Der Kegel hat einen anfänglichen Radius von 700 Einheiten. Die Rückstoßgeschwindigkeit beträgt 1300."
+      "source": "14a2950f3a6870a6",
+      "text": "Ersetzt einen Beschwörerzauber durch Messing-Explosion. Messing-Explosion – Aktiv: Du beschwörst eine große Trompete vor dir und beginnst, mindestens 0,25 Sekunden und bis zu 2,5 Sekunden lang aufzuladen, wodurch Reichweite, Schaden und Rückstoßdistanz von Messing-Explosion über die ersten 1,5 Sekunden der Kanalisierung erhöht werden. Während des Aufladens wirst du um 10 % verlangsamt und kannst den Zauber reaktivieren. Die Reaktivierung erfolgt automatisch, wenn das Aufladen seine maximale Dauer erreicht oder unterbrochen wird. Reaktivierung: Nach einer Verzögerung von 0,5 Sekunden bläst du in die Trompete und entfesselst einen Schallstoß in einem Kegel in die Zielrichtung, der getroffenen gegnerischen Champions zwischen 120 – 140 (abhängig von der Stufe) (+ 70 % zusätzlicher Angriffsschaden) (+ 50 % Fähigkeitsstärke) und 200 – 600 (abhängig von der Stufe) (+ 115 % zusätzlicher Angriffsschaden) (+ 80 % Fähigkeitsstärke) magischen Schaden zufügt und alle getroffenen Gegner über 0,75 Sekunden bis zu 500 Einheiten zurückstößt. Wird das Aufladen unterbrochen, werden 50 % der Abklingzeit erstattet. Messing-Explosion verwendet standardmäßig Schnellzauber, wobei die Aktivierung gehalten werden muss und die Reaktivierung beim Loslassen erfolgt. Der Kegel hat einen anfänglichen Radius von 700 Einheiten. Die Rückstoßgeschwindigkeit beträgt 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -598,16 +598,16 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, die einen Rückstoßeffekt besitzt, sodass sie eine Kettenreaktion auslöst, wenn verdrängte Champions innerhalb von 200 Einheiten auf andere Champions oder Terrain treffen. Kollidiert ein zurückgestoßener Champion während seiner Verdrängung mit einem anderen gegnerischen Champion, erleiden die Champions, mit denen er kollidiert ist, 100 – 400 (abhängig von der Stufe) magischen Schaden und werden 0,5 Sekunden lang in die Luft geschleudert. Kollidiert er während seiner Verdrängung mit Terrain, prallt er ab, erleidet 150 – 800 (abhängig von der Stufe) magischen Schaden, wird 0,75 Sekunden lang in die Luft geschleudert und 0,5 Sekunden lang betäubt. Die Dauer des In-die-Luft-Schleuderns wird abhängig von der Länge der Abklingzeit der Fähigkeit auf bis zu 1,1 Sekunden erhöht. Ist die aufgewertete Fähigkeit eine ultimative Fähigkeit, verursacht dieser Effekt 250 % Schaden, wodurch der Schaden bei Kollisionen mit Champions auf 250 – 1000 (abhängig von der Stufe) und bei Kollisionen mit Terrain auf 375 – 2000 (abhängig von der Stufe) steigt."
     },
     "CrimsonCobalt": {
-      "source": "e2279ac5e0545152",
-      "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie gegnerische Champions, denen sie Schaden zufügt, 4 Sekunden lang markiert. Dein nächster normaler Angriff gegen ein markiertes Ziel verbraucht die Markierung, verursacht 100 – 250 (abhängig von der Stufe) (+ 70 % zusätzlicher Angriffsschaden) (+ 35 % Fähigkeitsstärke) zusätzlichen magischen Schaden und verringert die aktuelle Abklingzeit der aufgewerteten Fähigkeit um 65 % ihrer Gesamtabklingzeit."
+      "source": "3ac37829c9323324",
+      "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie gegnerische Champions, denen sie Schaden zufügt, 4 Sekunden lang markiert. Dein nächster normaler Angriff, der ein markiertes Ziel trifft, verbraucht die Markierung, verursacht 100 – 250 (abhängig von der Stufe) (+ 70 % zusätzlicher Angriffsschaden) (+ 35 % Fähigkeitsstärke) zusätzlichen magischen Schaden und verringert die aktuelle Abklingzeit der aufgewerteten Fähigkeit um 65 % ihrer Gesamtabklingzeit."
     },
     "CriticalRhythm": {
       "source": "50bc76d069dd2bc2",
       "text": "Deine kritischen Treffer gewähren dir 6 Sekunden lang 6 % zusätzliches Angriffstempo, bis zu 10-mal steigerbar für insgesamt 60 %. Zusätzlich erhältst du 25 % Chance auf kritische Treffer."
     },
     "DarkWind": {
-      "source": "c0fed476f54527bc",
-      "text": "Wertet eine Fähigkeit deines Champions auf, die einen bewegungsunfähig machenden oder am Boden festsetzenden Effekt besitzt, sodass sie betroffenen Zielen 15 – 90 (abhängig von der Stufe) (+ 10 % Fähigkeitsstärke) (+ 0,5 % deines maximalen Lebens) magischen Schaden zufügt und dich um 50 – 200 (abhängig von der Stufe) (+ 5 % Fähigkeitsstärke) (+ 10 % zusätzliches Leben) heilt. Die Heilung wird abhängig von der Länge der Abklingzeit der Fähigkeit um bis zu 50 % erhöht."
+      "source": "99691b7823d30ab8",
+      "text": "Wertet eine Fähigkeit deines Champions auf, die einen bewegungsunfähig machenden oder am Boden festsetzenden Effekt besitzt, sodass sie betroffenen Zielen 15 – 90 (abhängig von der Stufe) (+ 10 % Fähigkeitsstärke) (+ 0,5 % deines maximalen Lebens) magischen Schaden zufügt und dich um 75 – 300 (abhängig von der Stufe) (+ 5 % Fähigkeitsstärke) (+ 12 % zusätzliches Leben) heilt. Die Heilung wird abhängig von der Länge der Abklingzeit der Fähigkeit um bis zu 50 % erhöht."
     },
     "Donation": {
       "source": "6b43be1abe391823",
@@ -670,8 +670,8 @@
       "text": "Gegnerische Champions, an deren Tötung du beteiligt bist, lassen an ihrem Todesort 10 Sekunden lang 3 / 4 / 5 / 6 (abhängig von der Stufe) Honigfrüchte fallen. Du und verbündete Champions könnt über eine Honigfrucht laufen, um sie zu verzehren, wodurch ihr euch um 6 % eures maximalen Lebens heilt und 6 % eures maximalen Manas sowie 10 Energie und Wut (falls zutreffend) wiederherstellt."
     },
     "GetJinxed": {
-      "source": "59cddcd1ac9ab623",
-      "text": "Ersetzt einen Beschwörerzauber durch Jinx-Alarm!. Jinx-Alarm!: Du beschwörst unter dir eine Rakete, die sofort 1,5 Sekunden lang Schwung holt. Danach schießt sie in die Richtung, die du beim Einsatz anvisiert hast, nach vorne, und du reitest bis zu 15 Sekunden lang auf der Rakete. Die Rakete steuert deine Bewegung unterwegs automatisch und du kannst ihre Flugbahn in Richtung deines Mauszeigers lenken, wobei die anfangs langsame Wendegeschwindigkeit mit der Zeit zunimmt. Nach 2 Sekunden im Flug verlangsamt sich die Rakete 0,6 Sekunden lang auf eine sehr geringe Geschwindigkeit, bevor sie einen enormen Geschwindigkeitsschub erhält und ihre erhöhte Geschwindigkeit für den Rest des Flugs beibehält. Bei einer Kollision mit einem gegnerischen Champion oder Terrain explodiert die Rakete in einem Radius von 400, beendet den Ritt und fügt getroffenen Gegnern (einschließlich Türmen) 20 – 80 (abhängig von der Stufe) (+ 12 % zusätzlicher Angriffsschaden) (+ 8 % Fähigkeitsstärke) (+ 3 % des fehlenden Lebens des Ziels) normalen Schaden zu. Dieser Schaden wird um 0 % – 700 % (abhängig von der von der Rakete zurückgelegten Distanz) erhöht, bis zu 160 – 640 (abhängig von der Stufe) (+ 96 % zusätzlicher Angriffsschaden) (+ 64 % Fähigkeitsstärke) (+ 24 % des fehlenden Lebens des Ziels) normalem Schaden. Während des anfänglichen Schwungholens und während du auf der Rakete reitest, bist du geisterhaft, unverwundbar, nicht anvisierbar und handlungsunfähig. Die Rakete hat einen Kollisionsradius von 50 Einheiten bei Terrain und 150 Einheiten gegen Champions. Nach dem Start fliegt die Rakete in den ersten 0,5 Sekunden mit einer Anfangsgeschwindigkeit von 250, bevor sie auf 750 beschleunigt. Nach weiteren 1,5 Sekunden bremst sie 0,6 Sekunden lang mit einer Geschwindigkeit von 50 fast bis zum Stillstand ab und beschleunigt dann sofort für den Rest ihres Flugs auf 1400."
+      "source": "b61322b84ff1ed1c",
+      "text": "Ersetzt einen Beschwörerzauber durch Jinx-Alarm!. Jinx-Alarm!: Du beschwörst unter dir eine Rakete, die sofort 1,5 Sekunden lang Schwung holt. Danach schießt sie in die Richtung, die du beim Einsatz anvisiert hast, nach vorne, und du reitest bis zu 15 Sekunden lang auf der Rakete. Die Rakete steuert deine Bewegung unterwegs automatisch und du kannst ihre Flugbahn in Richtung deines Mauszeigers lenken, wobei die anfangs langsame Wendegeschwindigkeit mit der Zeit zunimmt. Nach 2 Sekunden im Flug verlangsamt sich die Rakete 0,6 Sekunden lang auf eine sehr geringe Geschwindigkeit, bevor sie einen enormen Geschwindigkeitsschub erhält und ihre erhöhte Geschwindigkeit für den Rest des Flugs beibehält. Bei einer Kollision mit einem gegnerischen Champion oder Terrain explodiert die Rakete in einem Radius von 400, beendet den Ritt und fügt getroffenen Gegnern (einschließlich Gebäuden) 20 – 80 (abhängig von der Stufe) (+ 12 % zusätzlicher Angriffsschaden) (+ 8 % Fähigkeitsstärke) (+ 3 % des fehlenden Lebens des Ziels) normalen Schaden zu. Dieser Schaden wird um 0 % – 700 % (abhängig von der von der Rakete zurückgelegten Distanz) erhöht, bis zu 160 – 640 (abhängig von der Stufe) (+ 96 % zusätzlicher Angriffsschaden) (+ 64 % Fähigkeitsstärke) (+ 24 % des fehlenden Lebens des Ziels) normalem Schaden. Während des anfänglichen Schwungholens und während du auf der Rakete reitest, bist du geisterhaft, unverwundbar, nicht anvisierbar und handlungsunfähig. Die Rakete hat einen Kollisionsradius von 50 Einheiten bei Terrain und 150 Einheiten gegen Champions. Nach dem Start fliegt die Rakete in den ersten 0,5 Sekunden mit einer Anfangsgeschwindigkeit von 250, bevor sie auf 750 beschleunigt. Nach weiteren 1,5 Sekunden bremst sie 0,6 Sekunden lang mit einer Geschwindigkeit von 50 fast bis zum Stillstand ab und beschleunigt dann sofort für den Rest ihres Flugs auf 1400."
     },
     "GiftoftheDrowned": {
       "source": "5337b6210c965b57",
@@ -722,8 +722,8 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, die einen Effekt mit Dauer besitzt, sodass sie für die Dauer des Effekts 25 % – 45 % (abhängig von der Stufe) zusätzliches Lauftempo gewährt."
     },
     "JeweledBracelet": {
-      "source": "56a7df4a0cb58993",
-      "text": "Wertet eine Fähigkeit deines Champions auf, sodass ihr Schaden kritisch treffen kann und dann (145 % + zusätzlicher kritischer Trefferschaden) Schaden verursacht. Zusätzlich erhältst du 25 % Chance auf kritische Treffer."
+      "source": "db328efb468adc44",
+      "text": "Deine ultimative Fähigkeit kann jetzt kritisch treffen und verursacht dann (145 % + zusätzlicher kritischer Trefferschaden) Schaden. Zusätzlich erhältst du 25 % Chance auf kritische Treffer. Juwelenbesetztes Armband hat keine Wirkung, wenn der Schaden der ultimativen Fähigkeit bereits kritisch treffen kann."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -781,6 +781,10 @@
       "source": "3300d355f39ad3de",
       "text": "Der Einsatz deiner Fähigkeiten kostet jetzt Leben in Höhe von 5 % deines aktuellen Lebens. Im Gegenzug erhältst du Fähigkeitsstärke abhängig von deinem fehlenden Leben, bis zu 75 – 150 (abhängig von der Stufe) bei 70 % fehlendem Leben, 0 % – 50 % (abhängig vom fehlenden Leben) zusätzliches Lauftempo und 0 % – 20 % (abhängig vom fehlenden Leben) Omnivampir."
     },
+    "OneHitWonder": {
+      "source": "533f506d49444a84",
+      "text": "Verändert eine der Fähigkeiten deines Champions, sodass ihre Abklingzeit nicht mehr von Fähigkeitstempo beeinflusst wird. Im Gegenzug verursacht die Fähigkeit nun pro 10 Fähigkeitstempo, das du besitzt, 7,5 % mehr Schaden."
+    },
     "Overextender": {
       "source": "4b83dca9b81928e3",
       "text": "Dein Abschuss mit dem Kanonenwerfer ist jetzt verstärkt, wodurch die Abschussreichweite um 12.000 Einheiten, der Aufprallschaden um 50 % und die Fluggeschwindigkeit erheblich erhöht werden. Zusätzlich ist dein Rückruf jetzt funktionsfähig und wird zu „Verstärkter Rückruf“ aufgewertet. Die gesamte Abschussreichweite beträgt 18.500 Einheiten und sinkt auf 16.500, nachdem der äußere Turm deines Teams zerstört wurde. Der erhöhte Aufprallschaden beträgt 180 – 690 (abhängig von der Stufe) magischen Schaden."
@@ -826,8 +830,12 @@
       "text": "Du erhältst Quests, bei denen du bestimmte Aufgaben erfüllen musst, während du einen bestimmten Stiefel-Gegenstand ausgerüstet hast, der dir während der jeweiligen Quest kostenlos gewährt wird. Schließe die folgenden Quests ab, die dir in zufälliger Reihenfolge zugewiesen werden: Quest – Beinschienen des Berserkers: Führe 25-mal einen normalen Angriff aus. Quest – Stiefel der Wendigkeit: Laufe 300 Schritte. Quest – Ionische Stiefel der Deutlichkeit: Setze 20 Fähigkeiten ein. Quest – Merkurs Schuhe: Werde 5-mal von Massenkontrolle betroffen. Quest – Beschichtete Stahlkappen: Verringere mit „Panzerung“ insgesamt 200 Schaden. Quest – Zaubererschuhe: Verursache mit Fähigkeiten insgesamt 1500 Schaden. Belohnung: Nach Abschluss aller oben genannten Quests erhältst du Stiefel von Jarvan I. Solange du diese Augmentierung besitzt, kannst du keine Stiefel-Gegenstände kaufen. Besitzt du bereits einen Stiefel-Gegenstand, wird er durch die von diesem Effekt gewährten Stiefel ersetzt. Durch diesen Effekt erhaltene Stiefel-Gegenstände können nicht verkauft werden."
     },
     "Quest_UltraHydra": {
-      "source": "e2b08aaf1511f6bf",
-      "text": "Du kannst jetzt Tiamat, Gottlose Hydra, Gefräßige Hydra und Titanische Hydra kaufen, ungeachtet der Gegenstandsbegrenzung durch „Hydra“. Der Kauf eines legendären Hydra-Gegenstands (ausgenommen Schikane) gewährt dir kostenlos einen Tiamat. Quest: Besitze Gottlose Hydra, Gefräßige Hydra und Titanische Hydra. Belohnung: Nach Abschluss der Quest werden die für die Quest erhaltenen Gegenstände in Ultra-Hydra umgewandelt. Solange du Ultra-Hydra besitzt, unterliegst du der Gegenstandsbegrenzung von „Hydra“. Solange du diese Augmentierung besitzt, können Hydra-Gegenstände nicht verkauft werden."
+      "source": "fefded515f56d0da",
+      "text": "Du kannst jetzt Tiamat, Gottlose Hydra, Gefräßige Hydra und Titanische Hydra kaufen, ungeachtet der Gegenstandsbegrenzung durch „Hydra“. Der Kauf eines legendären Hydra-Gegenstands (ausgenommen Schikane) gewährt dir kostenlos einen Tiamat. Quest: Besitze Gottlose Hydra, Gefräßige Hydra und Titanische Hydra. Belohnung: Nach Abschluss der Quest werden die für die Quest erhaltenen Gegenstände in Ultra-Hydra umgewandelt. Solange du Ultra-Hydra besitzt, unterliegst du der Gegenstandsbegrenzung von „Hydra“. Solange du diese Augmentierung besitzt, können Hydra-Gegenstände nicht verkauft werden. Solange du diese Augmentierung besitzt, gelten die passiven und aktiven Effekte aller Hydra-Gegenstände nicht mehr als einzigartig. Die passiven Spaltungseffekte von Tiamat, Gottlose Hydra, Gefräßige Hydra und Titanische Hydra lösen alle gleichzeitig aus, sodass bei mehreren Hydra-Gegenständen im Inventar jeder Angriff mehrere Schadensflächen erzeugt. Die Abklingzeiten der aktiven Effekte werden nicht geteilt; das Aktivieren des aktiven Effekts eines Hydra-Gegenstands versetzt die anderen nicht in Abklingzeit."
+    },
+    "RISE": {
+      "source": "5b91f61274e7314d",
+      "text": "Deine ultimative Fähigkeit erhält 5 Sekunden lang eine Reaktivierung, wenn sie einem gegnerischen Champion den Todesstoß versetzt. Dies kann ab dem ersten Einsatz der ultimativen Fähigkeit bis zu 2-mal geschehen, also insgesamt zwei Reaktivierungen. Die Reaktivierung ahmt die aktiven Effekte der ultimativen Fähigkeit so nach, wie sie ursprünglich eingesetzt wurde, verursacht aber zusätzlich 25 % mehr Schaden als der vorherige Einsatz."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
@@ -866,8 +874,8 @@
       "text": "Setzt abwechselnd automatisch eine veränderte Version von Sonas „Arie der Beharrlichkeit“ und ein verändertes „Lied der Flinkheit“ ein, wobei Erstere zuerst eingesetzt wird (10 Sekunden Abklingzeit). Arie der Beharrlichkeit: Du heilst dich um 60 (+ 60 % Fähigkeitsstärke) und sendest einen Ton zum am stärksten verwundeten verbündeten Champion innerhalb von 1000 Einheiten, der ihn um denselben Betrag heilt. Zusätzlich erzeugst du eine Aura, die dir und markierten verbündeten Champions 1,5 Sekunden lang einen Schild in Höhe von 80 (+ 40 % Fähigkeitsstärke) gewährt. Lied der Flinkheit: Du erhältst 7 Sekunden lang 30 % zusätzliches Lauftempo. Wenn du während dieser Zeit Schaden erleidest, endet die Dauer vorzeitig, sobald bzw. falls 3 Sekunden vergangen sind. Zusätzlich erzeugst du eine Aura, die markierten verbündeten Champions 3 Sekunden lang 20 % zusätzliches Lauftempo gewährt."
     },
     "SoulEater": {
-      "source": "105ce69d842e2dfc",
-      "text": "Wenn du einen gegnerischen Champion bewegungsunfähig machst oder am Boden festsetzt, erhältst du 20 zusätzliches Leben, unbegrenzt steigerbar (5 Sekunden Abklingzeit pro Einsatz). Ist dies nicht deine erste Augmentierung, erhältst du 300 zusätzliches Leben."
+      "source": "93c51a7dd7232bdb",
+      "text": "Wenn du einen gegnerischen Champion bewegungsunfähig machst oder am Boden festsetzt, erhältst du 30 zusätzliches Leben, unbegrenzt steigerbar (5 Sekunden Abklingzeit pro Einsatz). Ist dies nicht deine erste Augmentierung, erhältst du 300 zusätzliches Leben."
     },
     "Sound_Barrier": {
       "source": "7ba845dd720b038c",
@@ -882,8 +890,8 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, die auf eine Einheit gezielt wird und ein Geschoss abfeuert, sodass die Fähigkeit ihre Geschosse auf zwei zusätzliche Gegner in der Nähe des Primärziels abfeuert. Weitere Treffer desselben Einsatzes gegen denselben Gegner verursachen 30 % Schaden."
     },
     "SquishySlappyGrab": {
-      "source": "ed8418fb4501f8fc",
-      "text": "Wenn sich ein gegnerischer Champion innerhalb von 450 Einheiten um dich befindet, schickst du nach einer Verzögerung von 1,5 Sekunden weiche Klatschhände aus, die sich an allen gegnerischen Champions in der Nähe innerhalb von 800 Einheiten festhalten und 4 Sekunden lang eine Verbindung zwischen dir und jedem Ziel herstellen (30 Sekunden Abklingzeit). Solange die Verbindungen bestehen (Verbindungsradius 950), ist dein nächster normaler Angriff verstärkt und zieht alle verbundenen Gegner zu dir heran, fügt betroffenen Zielen 50 – 150 (abhängig von der Stufe) (+ 15 % zusätzliches Leben) magischen Schaden zu und betäubt sie nach dem Heranziehen 0,25 Sekunden lang. Ziele werden über 450 Einheiten herangezogen, verringert auf 350 bei weiter entfernten Zielen. Zusätzlich erhältst du für jeden herangezogenen Gegner einen Schild in Höhe von 50 – 200 (abhängig von der Stufe) (+ 50 % zusätzliche Rüstung) (+ 50 % zusätzliche Magieresistenz), der 2,5 Sekunden lang hält."
+      "source": "e13ca33be90f64e1",
+      "text": "Wenn sich ein gegnerischer Champion innerhalb von 450 Einheiten um dich befindet, schickst du nach einer Verzögerung von 1,5 Sekunden weiche Klatschhände aus, die sich an allen gegnerischen Champions in der Nähe innerhalb von 800 Einheiten festhalten und 4 Sekunden lang eine Verbindung zwischen dir und jedem Ziel herstellen (30 Sekunden Abklingzeit). Solange die Verbindungen bestehen (Verbindungsradius 950), ist dein nächster normaler Angriff verstärkt und zieht alle verbundenen Gegner zu dir heran, fügt betroffenen Zielen 50 – 150 (abhängig von der Stufe) (+ 15 % zusätzliches Leben) magischen Schaden zu und betäubt sie nach dem Heranziehen 0,25 Sekunden lang. Ziele werden über 450 Einheiten herangezogen, verringert auf 350 bei weiter entfernten Zielen. Zusätzlich erhältst du für jeden herangezogenen Gegner einen Schild in Höhe von 100 – 300 (abhängig von der Stufe) (+ 70 % zusätzliche Rüstung) (+ 70 % zusätzliche Magieresistenz), der 2,5 Sekunden lang hält."
     },
     "StillHere": {
       "source": "35e629553933f7d5",
@@ -898,36 +906,36 @@
       "text": "Nach einem Sprint oder Blinzeln erhältst du einen Schild, der 2 Sekunden lang hält und 65 – 290 (abhängig von der Stufe) (+ 65 % Angriffsschaden) (+ 26 % Fähigkeitsstärke) Schaden absorbiert (5 Sekunden Abklingzeit)."
     },
     "TakeemDownDownDown": {
-      "source": "edab851a81450bea",
-      "text": "Normale Angriffe bei Treffer und Fähigkeitstreffer gegen gegnerische Champions belegen das Ziel 5 Sekunden lang mit einer Steigerung, die bei weiteren Anwendungen erneuert wird und bis zu 5-mal steigerbar ist, und verursachen ( 5 – 30 / 2,5 – 15) (abhängig von der Stufe) (+ ( 35 % / 17,5 %) zusätzlicher Angriffsschaden) (+ ( 15 % / 7,5 %) Fähigkeitsstärke) zusätzlichen magischen Schaden plus ( 1 – 6 / 0,5 – 3) (abhängig von der Stufe) (+ ( 7 % / 3,5 %) zusätzlicher Angriffsschaden) (+ ( 3 % / 1,5 %) Fähigkeitsstärke) weiteren magischen Schaden pro Steigerung auf dem Ziel. Die fünfte Steigerung gegen ein Ziel verbraucht alle Steigerungen, verursacht weiteren magischen Schaden in Höhe von ( 15 % / 7,5 %) (+ ( 5 % / 2,5 %) gesamtes zusätzliches Angriffstempo) (+ ( 1,5 % / 0,75 %) pro 10 Fähigkeitstempo) des fehlenden Lebens des Ziels und heilt dich um ( 67 % / 33,5 %) des verursachten Schadens nach Schadensminderung."
+      "source": "3abd18a0e0e7cc25",
+      "text": "Normale Angriffe bei Treffer und Fähigkeitstreffer gegen gegnerische Champions belegen das Ziel 5 Sekunden lang mit einer Steigerung, die bei weiteren Anwendungen erneuert wird und bis zu 5-mal steigerbar ist, und verursachen ( 5 – 30 / 2,5 – 15) (abhängig von der Stufe) (+ ( 35 % / 17,5 %) zusätzlicher Angriffsschaden) (+ ( 15 % / 7,5 %) Fähigkeitsstärke) zusätzlichen magischen Schaden plus ( 1 – 6 / 0,5 – 3) (abhängig von der Stufe) (+ ( 7 % / 3,5 %) zusätzlicher Angriffsschaden) (+ ( 3 % / 1,5 %) Fähigkeitsstärke) weiteren magischen Schaden pro Steigerung auf dem Ziel. Die fünfte Steigerung gegen ein Ziel verbraucht alle Steigerungen, verursacht weiteren magischen Schaden in Höhe von ( 17 % / 8,5 %) des fehlenden Lebens des Ziels und heilt dich um ( 67 % / 33,5 %) des verursachten Schadens nach Schadensminderung."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
       "text": "Wertet eine Fähigkeit deines Champions auf, die Terrain erschafft, sodass sie Gegnern in der Nähe des Terrains 20 – 180 (abhängig von der Stufe) (+ 20 % Fähigkeitsstärke) magischen Schaden zufügt. Dieser Schaden wird「 um 200 % 」「 auf 60 – 540 (abhängig von der Stufe) (+ 60 % Fähigkeitsstärke) 」erhöht, wenn die Fähigkeit eine ultimative Fähigkeit ist. Der von dieser Augmentierung verursachte Schaden zählt als Flächenschaden und kann daher Zaubereffekte auslösen."
     },
     "TheBoomAndTheBass": {
-      "source": "3a4153f85b81d07e",
-      "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff innerhalb von 6 Sekunden verstärkt, erhält 200 % zusätzliches Angriffstempo, verursacht ( 50 – 200 / 25 – 100) (abhängig von der Stufe) (+ ( 50 % / 25 %) zusätzlicher Angriffsschaden) (+ ( 30 % / 15 %) Fähigkeitsstärke) zusätzlichen magischen Schaden und gewährt dir 75 % – 150 % (abhängig von der Stufe) zusätzliches Lauftempo, das über 2 Sekunden abfällt."
+      "source": "c24a36ffd110e213",
+      "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff bei Treffer innerhalb von 6 Sekunden verstärkt, erhält 200 % zusätzliches Angriffstempo, verursacht ( 50 – 200 / 25 – 100) (abhängig von der Stufe) (+ ( 50 % / 25 %) zusätzlicher Angriffsschaden) (+ ( 30 % / 15 %) Fähigkeitsstärke) zusätzlichen magischen Schaden und gewährt dir 75 % – 150 % (abhängig von der Stufe) zusätzliches Lauftempo, das über 2 Sekunden abfällt."
     },
     "ThirdTimesTheHarm": {
-      "source": "fbb31cbaa53fe24d",
-      "text": "Deine normalen Angriffe belegen gegnerische Champions bei Treffer 4 Sekunden lang mit einer Markierung, die bei weiteren Treffern erneuert wird. Jeder dritte Angriff gegen das markierte Ziel gewährt dir eine Steigerung und verursacht zusätzlichen absoluten Schaden in Höhe von ( 6 % / 3 %) des maximalen Lebens des Ziels (+ ( 10 / 5) pro Steigerung, die du besitzt)."
+      "source": "967ae8d9668ed346",
+      "text": "Deine normalen Angriffe belegen gegnerische Champions bei Treffer 4 Sekunden lang mit einer Markierung, die bei weiteren Treffern erneuert wird. Jeder dritte Angriffstreffer gegen das markierte Ziel gewährt dir eine Steigerung und verursacht zusätzlichen absoluten Schaden in Höhe von ( 6 % / 3 %) des maximalen Lebens des Ziels (+ ( 10 / 5) pro Steigerung, die du besitzt)."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
       "text": "Wandelt deinen gesamten zusätzlichen Angriffsschaden im Verhältnis 1,75 % zusätzliches Angriffstempo pro 1 zusätzlichem Angriffsschaden in zusätzliches Angriffstempo um. Zusätzlich verursachen deine normalen Angriffe bei Treffer 5 – 50 (abhängig von der Stufe) zusätzlichen magischen Schaden."
     },
     "TitansPulse": {
-      "source": "0907fac48b5439db",
-      "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie dir dauerhaft 1 / 2 / 3 (abhängig von der Stufe) zusätzliche Rüstung oder zusätzliche Magieresistenz gewährt, wenn sie einem gegnerischen Champion Schaden zufügt, unbegrenzt steigerbar (5 Sekunden Abklingzeit pro Ziel und Einsatz). Die gewährte Resistenzart hängt vom adaptiven Typ des Ziels ab: zusätzliche Rüstung bei normalem und zusätzliche Magieresistenz bei magischem Typ. Ist dies nicht deine erste Augmentierung, erhältst du 20 zusätzliche Rüstung und zusätzliche Magieresistenz."
+      "source": "45117361d3e29ea6",
+      "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie dir dauerhaft 2 / 3 (abhängig von der Stufe) zusätzliche Rüstung oder zusätzliche Magieresistenz gewährt, wenn sie einem gegnerischen Champion Schaden zufügt, unbegrenzt steigerbar (5 Sekunden Abklingzeit pro Ziel und Einsatz). Die gewährte Resistenzart hängt vom adaptiven Typ des Ziels ab: zusätzliche Rüstung bei normalem und zusätzliche Magieresistenz bei magischem Typ. Ist dies nicht deine erste Augmentierung, erhältst du 20 zusätzliche Rüstung und zusätzliche Magieresistenz."
     },
     "Totentanz": {
       "source": "53f077e56992f597",
       "text": "Ersetzt einen Beschwörerzauber durch „Ein Tanz mit dem Tod“. Ein Tanz mit dem Tod: Du schließt 6 Sekunden lang einen Vertrag mit dem Tod, öffnest unter dir einen Riss in die Unterwelt und wirst für die Dauer an ihn gekettet; währenddessen bist du außerdem unverwundbar und erhältst eine Mindestlebensschwelle von 25 Leben. In der ersten Sekunde bist du immun gegen Verdrängung und handlungsunfähig und blinzelst danach in die Zielrichtung. Für die restliche Dauer wird dir eine Lebensschwelle in Höhe von 100 % – 1 % (abhängig von den vergangenen Sekunden) deines maximalen Lebens auferlegt. Liegt dein aktuelles Leben in einem Intervall über der Schwelle, wird es auf den Anteil des maximalen Lebens der Schwelle verringert. Erzielst du vor Ablauf der Dauer innerhalb von 3 Sekunden, nachdem du einem Champion Schaden zugefügt hast, eine Kill-Beteiligung an ihm, ist dein Vertrag erfüllt und dieser Effekt endet. Die Lebensschwelle wird aufgehoben, du wirst um 250 – 1000 (abhängig von der Stufe) (+ 10 pro 1 Tödlichkeitsfaktor) (+ 10 pro 1 fester Magiedurchdringung) geheilt, blinzelst zurück zur Position des Risses, der Riss schließt sich und die aktuelle Abklingzeit von „Ein Tanz mit dem Tod“ wird um 20 Sekunden verringert. Läuft die Dauer hingegen ab, scheiterst du an deinem Vertrag und wirst in den Riss gezogen, wo du bei der Ankunft exekutiert wirst. Die Lebensschwelle kann auf keine Weise verändert oder überschritten werden. Das Ziehen zum Riss ist eine erzwungene Verdrängung. Während er in den Riss gezogen wird, ist der Champion nicht anvisierbar und handlungsunfähig."
     },
     "TrustyWeapon": {
-      "source": "9e1ac9ff9f6f6292",
-      "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie 6 Sekunden lang eine Steigerung von „Freundschaft“ erzeugt, wenn sie einen gegnerischen Champion trifft. Für jede Steigerung von „Freundschaft“ verursacht die Fähigkeit 5 % mehr Schaden. Dieser Effekt ist bis zu einer bestimmten Anzahl von Malen steigerbar."
+      "source": "11faa4966c9b5dfc",
+      "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie 6 Sekunden lang eine Steigerung von „Freundschaft“ erzeugt, wenn sie einen gegnerischen Champion trifft; unbegrenzt steigerbar. Für jede Steigerung von „Freundschaft“ verursacht die Fähigkeit 5 % mehr Schaden."
     },
     "Twinfire": {
       "source": "e58779eb94872adf",
@@ -950,8 +958,8 @@
       "text": "Wertet Gefräßige Hydra auf, wodurch ihr Lebensraub auf 20 % erhöht wird und „Durchschlag“ seinen Effekt auch bei Fähigkeitstreffern gegen Gegner auslöst (1 Sekunde Abklingzeit pro Fähigkeit). Zusätzlich erhältst du 500 Gold."
     },
     "Upgrade_Stormsurge": {
-      "source": "671adcc807bf9791",
-      "text": "Wertet Sturmblitz auf, sodass „Sturmbö“ nach ihrer Verzögerung den Bereich um das Ziel mit einem Blitz trifft (Radius 350), der getroffenen Gegnern magischen Schaden in Höhe von 10 % (+ 2 % pro 100 Fähigkeitsstärke) des maximalen Lebens des Ziels zufügt. Von der Explosion getroffene gegnerische Champions werden ebenfalls mit „Sturmbö“ belegt, wodurch auch sie nach der Verzögerung vom selben Blitz getroffen werden und „Sturmbö“ auf andere von ihrer Explosion getroffene gegnerische Champions anwenden, die noch nicht betroffen waren. Zusätzlich erhältst du 500 Gold. Das elektrische Feld von „Sturmbö“, das entsteht, wenn das Ziel vor dem Blitzeinschlag stirbt, wendet ebenfalls die Effekte dieser Augmentierung an."
+      "source": "086a2d02859448b1",
+      "text": "Wertet Sturmblitz auf, sodass „Sturmbö“ nach ihrer Verzögerung den Bereich um das Hauptziel mit einem Blitz trifft (Radius 350), der getroffenen Gegnern magischen Schaden in Höhe von 10 % (+ 2 % pro 100 Fähigkeitsstärke) des maximalen Lebens des Ziels zufügt. Von der Explosion getroffene gegnerische Champions werden ebenfalls mit „Sturmbö“ belegt, wodurch nach derselben Verzögerung auch der Bereich um sie von einem Blitz getroffen wird. Die folgenden Explosionen dieser sekundären Ziele belegen getroffene Champions nicht mit „Sturmbö“. Zusätzlich erhältst du 500 Gold. Das elektrische Feld von „Sturmbö“, das entsteht, wenn das Ziel vor dem Blitzeinschlag stirbt, wendet die Effekte dieser Augmentierung nicht an."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -982,8 +990,8 @@
       "text": "Du erhältst 10 % (+ 3 % pro 100 Fähigkeitsstärke) Omnivampir."
     },
     "WeaponOfDestiny": {
-      "source": "05e0b8882ea9f16a",
-      "text": "Beim Erhalt dieser Augmentierung erhält der erste geeignete legendäre Gegenstand in deinem Inventar den passiven Effekt „Waffe des Schicksals“. Waffe des Schicksals: Wenn du innerhalb von 3 Sekunden, nachdem du einem gegnerischen Champion Schaden zugefügt hast, eine Kill-Beteiligung an ihm erzielst, wird der Goldwert aller aufwertbaren Werte dieses Gegenstands dauerhaft um genau 200 erhöht, gleichmäßig unter ihnen aufgeteilt. Dieser Gegenstand kann nicht mehr verkauft werden. „Waffe des Schicksals“ durchsucht jeden Gegenstandsplatz in deinem Inventar (Plätze 1-6) nach einem geeigneten legendären Gegenstand und gewährt den passiven Effekt dem ersten gefundenen geeigneten Gegenstand. Goldwert der Werte und erhöhbare Werte des Gegenstands: 50 pro 1 Punkt Fähigkeitstempo. 20 pro 1 Punkt Fähigkeitsstärke. 33,3 pro 1 Punkt Angriffsschaden. 25 pro 1 % Angriffstempo. 20 pro 1 Punkt Rüstung. 20 pro 1 Punkt Magieresistenz. 40 pro 1 % Chance auf kritische Treffer. 166,6 pro 1 % kritischer Trefferschaden. 28,571428 pro 1 Punkt Tödlichkeitsfaktor. 40 pro 1 Punkt feste Magiedurchdringung. 40 pro 1 % prozentuale Rüstungsdurchdringung. 66,6 pro 1 % prozentuale Magiedurchdringung. 40 pro 1 % Lebensraub. 40 pro 1 % Omnivampir. 66,6 pro 1 % prozentuales Lauftempo. 50 pro 1 % Heil- und Schildkraft. 2,6 pro 1 Punkt Leben. 1 pro 1 Punkt Mana."
+      "source": "9f03fdaf2fe6923c",
+      "text": "Beim Erhalt dieser Augmentierung erhält der erste geeignete legendäre Gegenstand in deinem Inventar den passiven Effekt „Waffe des Schicksals“. Waffe des Schicksals: Wenn du innerhalb von 3 Sekunden, nachdem du einem gegnerischen Champion Schaden zugefügt hast, eine Kill-Beteiligung an ihm erzielst, wird der Goldwert aller aufwertbaren Werte dieses Gegenstands dauerhaft um genau 200 erhöht, gleichmäßig unter ihnen aufgeteilt. Dieser Gegenstand kann nicht mehr verkauft werden. „Waffe des Schicksals“ durchsucht jeden Gegenstandsplatz in deinem Inventar (Plätze 1-6) nach einem geeigneten legendären Gegenstand und gewährt den passiven Effekt dem ersten gefundenen geeigneten Gegenstand. Goldwert der Werte und erhöhbare Werte des Gegenstands: 50 pro 1 Punkt Fähigkeitstempo. 20 pro 1 Punkt Fähigkeitsstärke. 33,3 pro 1 Punkt Angriffsschaden. 25 pro 1 % Angriffstempo. 20 pro 1 Punkt Rüstung. 20 pro 1 Punkt Magieresistenz. 40 pro 1 % Chance auf kritische Treffer. 166,6 pro 1 % kritischer Trefferschaden. 50 pro 1 Punkt Tödlichkeitsfaktor. 66,6 pro 1 Punkt feste Magiedurchdringung. 66,6 pro 1 % prozentuale Rüstungsdurchdringung. 111,1 pro 1 % prozentuale Magiedurchdringung. 40 pro 1 % Lebensraub. 40 pro 1 % Omnivampir. 66,6 pro 1 % prozentuales Lauftempo. 50 pro 1 % Heil- und Schildkraft. 2,6 pro 1 Punkt Leben. 1 pro 1 Punkt Mana. Wooglets Hexenhaube zählt nicht als legendärer Gegenstand. Stattdessen werden die Aufwertungen nach ihrer Fertigstellung gespeichert und sofort auf den nächsten geeigneten Gegenstand übertragen, den du kaufst."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",

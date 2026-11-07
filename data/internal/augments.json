@@ -80766,7 +80766,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {
@@ -84688,7 +84688,7 @@
         "system_breaker": false,
         "lifecycle": "removed"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "unverified_legacy",
         "signals": {
@@ -84879,7 +84879,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {
@@ -88335,7 +88335,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {
@@ -89223,7 +89223,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {
@@ -90405,7 +90405,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {
@@ -92773,7 +92773,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {
@@ -96613,7 +96613,7 @@
         "system_breaker": false,
         "lifecycle": "active"
       },
-      "type": "standalone",
+      "type": "ability",
       "availability": {
         "status": "confirmed_live",
         "signals": {

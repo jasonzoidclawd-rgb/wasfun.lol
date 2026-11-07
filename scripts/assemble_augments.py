@@ -429,6 +429,16 @@ def existing_removed_is_tombstone(
     return not currently_disabled(notes if isinstance(notes, list) else [])
 
 
+# Riot's ability-upgrade augments (the player picks which ability) read like this on the wiki; the curated
+# `type` of an existing row always wins, so this only decides a new augment's starting type.
+ABILITY_UPGRADE_OPENINGS = ("Upgrades one of your champion's abilities", "Modifies one of your champion's abilities")
+
+
+def default_type(wiki_row: dict | None) -> str:
+    text = ((wiki_row or {}).get("wikiDescription") or "").strip()
+    return "ability" if text.startswith(ABILITY_UPGRADE_OPENINGS) else "standalone"
+
+
 def field_provenance(base_provenance: dict, wiki_row: dict | None, has_win_rate: bool, existing_row: dict | None) -> dict:
     provenance = copy.deepcopy(base_provenance)
     provenance["availability"] = "resolved:assemble_augments"
@@ -439,7 +449,8 @@ def field_provenance(base_provenance: dict, wiki_row: dict | None, has_win_rate:
     provenance["kit_tags"] = "existing:data/internal/augments.json" if existing_row else "new:empty-unclassified"
     provenance["flags.system_breaker"] = "existing:data/internal/augments.json" if existing_row else "new:false"
     provenance["flags.lifecycle"] = "derived:availability.status"
-    provenance["type"] = "existing:data/internal/augments.json" if existing_row else "new:standalone-default"
+    provenance["type"] = ("existing:data/internal/augments.json" if existing_row
+                          else f"new:{default_type(wiki_row)}-default-from-wiki")
     return provenance
 
 
@@ -490,7 +501,7 @@ def build_cdragon_row(
         "win_rate": win_rate if has_win_rate else None,
         "kit_tags": copy.deepcopy((existing_row or {}).get("kit_tags") or []),
         "flags": preserved_flags(existing_row, lifecycle),
-        "type": (existing_row or {}).get("type", "standalone"),
+        "type": (existing_row or {}).get("type") or default_type(wiki_row),
         "availability": availability,
         "cdragon": copy.deepcopy(base.get("cdragon", {})),
         "provenance": field_provenance(base.get("provenance", {}), wiki_row, has_win_rate, existing_row),
