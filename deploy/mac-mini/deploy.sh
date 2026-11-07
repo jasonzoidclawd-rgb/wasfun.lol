@@ -30,7 +30,8 @@ LIVE_PORT=${WASFUN_PORT:-3300}
 WEB_PATHS=(src public messages package.json package-lock.json next.config.ts tsconfig.json
   scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
 # Pages every release must serve before it goes live.
-SMOKE_PATHS=(/en /zh-TW /de /en/champions /en/augments /en/tier-list /api/v1 /robots.txt /sitemap.xml)
+# English has no /en prefix (localePrefix "as-needed"): /en answers 307 to /.
+SMOKE_PATHS=(/ /zh-TW /de /champions /augments /tier-list /api/v1 /robots.txt /sitemap.xml)
 
 export GIT_DIR
 export PATH="$ROOT/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
