@@ -1,5 +1,6 @@
 import type { ChampionTag } from "../scoring/types";
 import type { OverlayBuilds } from "./builds";
+import { nameLocale } from "./itemSet";
 
 /**
  * Items an augment pays off, among the items this champion's players really
@@ -47,4 +48,21 @@ export function itemsForAugments(builds: OverlayBuilds, tagsPerAugment: readonly
     .filter((entry) => entry.fit > 0)
     .sort((a, b) => b.fit - a.fit || b.vs - a.vs)
     .slice(0, MAX_AUGMENT_ITEMS);
+}
+
+/** How many items a card's badge names. */
+export const BADGE_ITEMS = 3;
+
+/**
+ * The names, in the player's language, of the items one offered augment pays
+ * off: what the card's badge shows before the pick. Empty when the augment
+ * scales with no item stat, or the champion's builds are not known.
+ */
+export function augmentItemNames(builds: OverlayBuilds | null, tags: readonly ChampionTag[], locale: string): string[] {
+  if (!builds || tags.length === 0) return [];
+  const code = nameLocale(locale);
+  return itemsForAugments(builds, [tags])
+    .slice(0, BADGE_ITEMS)
+    .map((entry) => builds.items[entry.item]?.names[code] ?? builds.items[entry.item]?.names.en ?? "")
+    .filter((name) => name.length > 0);
 }

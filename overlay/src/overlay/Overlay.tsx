@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { augmentItemNames } from "../model/augmentItems";
 import { comboFor } from "../model/combos";
 import { allNames, displayName } from "../model/names";
 import { cardTier, tierLetter } from "../model/presentation";
@@ -276,6 +277,13 @@ export default function Overlay() {
     return found ? { partner: augmentName(found.partner), vs: found.pair.vs } : null;
   };
 
+  // The champion's items an offered augment pays off, by what it scales with
+  // (its kit tags), among the items this champion's players build.
+  const itemsFor = (slug: string): string[] => {
+    const tags = data?.augments.find((augment) => augment.slug === slug)?.kit_tags ?? [];
+    return augmentItemNames(fetched?.builds ?? null, tags, navigator.language);
+  };
+
   // The site's current tiers once fetched; the ones bundled at build time until then.
   const tierOf = (slug: string) =>
     fetched?.tiers
@@ -316,6 +324,7 @@ export default function Overlay() {
               pick={pick?.stats ?? null}
               swap={swap}
               combo={comboOf(card.augment.slug)}
+              items={itemsFor(card.augment.slug)}
               fresh={freshSlugs.has(card.augment.slug)}
               position={position}
             />

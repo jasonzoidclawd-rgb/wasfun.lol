@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
-import { MAX_AUGMENT_ITEMS, itemsForAugments } from "./augmentItems";
+import { BADGE_ITEMS, MAX_AUGMENT_ITEMS, augmentItemNames, itemsForAugments } from "./augmentItems";
 
-const item = (stats: string[]) => ({ names: { en: "x" }, cost: 3000, ids: [], stats });
+const item = (stats: string[], name = "x") => ({ names: { en: name, "zh-TW": `${name}台` }, cost: 3000, ids: [], stats });
 const builds = parseBuilds({
   families: [{ key: "tank", wr: 50, pr: 80, names: { en: "Tank" }, cores: [{ wr: 50, pr: 50, order: ["3068"], mostPlayed: true, boots: [], starters: [], later: [] }] }],
   items: {
     "3068": item(["Health", "Armor"]), // Sunfire Aegis
-    "6653": item(["SpellDamage", "Mana"]), // a mage item with mana
-    "3110": item(["Armor", "Mana", "AbilityHaste"]), // Frozen Heart
+    "6653": item(["SpellDamage", "Mana"], "Liandry"),
+    "3110": item(["Armor", "Mana", "AbilityHaste"], "Frozen Heart"),
     "3075": item(["Armor"]), // Thornmail
     "3031": item(["Damage", "CriticalStrike"]),
   },
@@ -43,5 +43,13 @@ describe("itemsForAugments", () => {
 
   it("keeps a handful", () => {
     expect(itemsForAugments(builds, [["tank", "mana", "crit"]]).length).toBeLessThanOrEqual(MAX_AUGMENT_ITEMS);
+  });
+
+  it("names a badge's few items in the player's language, English when it has none", () => {
+    expect(augmentItemNames(builds, ["tank", "mana"], "zh-TW")).toEqual(["Frozen Heart台", "Liandry台", "x台"]);
+    expect(augmentItemNames(builds, ["tank", "mana"], "zh-TW")).toHaveLength(BADGE_ITEMS);
+    expect(augmentItemNames(builds, ["mana"], "de")).toEqual(["Frozen Heart", "Liandry"]);
+    expect(augmentItemNames(builds, [], "en")).toEqual([]);
+    expect(augmentItemNames(null, ["mana"], "en")).toEqual([]);
   });
 });
