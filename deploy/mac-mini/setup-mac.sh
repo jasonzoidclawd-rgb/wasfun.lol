@@ -44,10 +44,14 @@ fi
 
 as_app() { sudo -u "$APP_USER" -H "$@"; }
 
-# Production values Vercel marks "Sensitive" come back EMPTY from `vercel env
-# pull`, and the dashboard cannot show them either, so they must come from
-# where they were made. An empty KEY="" must never reach the app: code such as
+# Production values Vercel marks "Sensitive" cannot be pulled: `vercel env pull`
+# writes KEY="[SENSITIVE]" for them (older CLIs wrote KEY=""), and the dashboard
+# cannot show them either, so they must come from where they were made. Neither
+# a placeholder nor an empty KEY="" may reach the app: `[SENSITIVE]` would be
+# baked into NEXT_PUBLIC_* values at build time, and code such as
 # `process.env.NEXT_PUBLIC_SITE_URL ?? default` treats "" as set.
+PLACEHOLDER='^[A-Za-z0-9_]+=("\[SENSITIVE\]"|\[SENSITIVE\]|""|)$'
+
 # KEY|where to find it
 NEEDED=(
   "SUPABASE_SERVICE_ROLE_KEY|Supabase -> project krmyzbcoifdpgrszcfun -> Project Settings -> API Keys -> service_role (Reveal)"
@@ -70,6 +74,43 @@ env_set() {
   mv "$tmp" "$ETC/web.env"
 }
 
+# Remove placeholder/empty values from web.env, then copy the public twins.
+clean_env() {
+  local tmp removed key val pair
+  [ -f "$ETC/web.env" ] || return 0
+  removed=$(grep -E "$PLACEHOLDER" "$ETC/web.env" | sed -E 's/=.*//' | sort || true)
+  if [ -n "$removed" ]; then
+    tmp=$(mktemp "$ETC/web.env.XXXXXX")
+    grep -Ev "$PLACEHOLDER" "$ETC/web.env" > "$tmp" || true
+    chown root:"$APP_USER" "$tmp"; chmod 0640 "$tmp"
+    mv "$tmp" "$ETC/web.env"
+    say "Removed $(echo "$removed" | wc -l | tr -d ' ') values Vercel would not give out (placeholders); the ones the app needs are asked below:"
+    echo "$removed" | sed 's/^/    /'
+  fi
+  for pair in "${TWINS[@]}"; do
+    key=${pair%%=*}
+    if [ -z "$(env_value "$key")" ]; then
+      val=$(env_value "${pair#*=}")
+      if [ -n "$val" ]; then env_set "$key" "$val"; echo "  $key copied from ${pair#*=}"; fi
+    fi
+  done
+}
+
+# Starts a build only if the services exist; says so plainly when they do not.
+start_build() {
+  if [ -d "$ROOT/repo.git" ] && launchctl print system/lol.wasfun.deploy >/dev/null 2>&1; then
+    touch "$ROOT/state/force" && chown "$APP_USER" "$ROOT/state/force" || true
+    launchctl kickstart -k system/lol.wasfun.web 2>/dev/null || true
+    launchctl kickstart system/lol.wasfun.deploy 2>/dev/null || true
+    echo
+    echo "A build with these values has started. Watch it: tail -f $ROOT/log/deploy.log"
+  else
+    echo
+    echo "NOT building yet: the repository is not cloned (GitHub does not have this Mac's deploy key)."
+    echo "Add the key, then run: sudo bash <this script>   (no arguments). It finishes the install and builds."
+  fi
+}
+
 fill_missing() {
   local entry key hint val asked=false
   for entry in "${NEEDED[@]}"; do
@@ -89,37 +130,19 @@ fill_missing() {
 }
 
 import_env() {
-  local src=$1 key val pair empty=""
+  local src=$1
   [ -f "$src" ] || { echo "No such file: $src" >&2; exit 1; }
   install -d -m 0750 -o root -g "$APP_USER" "$ETC"
-  # Drop comments, empty values and Vercel's own system variables (VERCEL=1
-  # would switch on Vercel-only scripts); keep everything else exactly as
-  # Vercel wrote it.
-  grep -Ev '^[[:space:]]*(#|$)|^(NEXT_PUBLIC_)?VERCEL(_[A-Z0-9_]*)?=|^(TURBO|NX)_[A-Z0-9_]*=' "$src" \
-    | grep -Ev '^[A-Za-z0-9_]+=("")?$' > "$ETC/web.env.new" || true
-  empty=$(grep -E '^[A-Za-z0-9_]+=("")?$' "$src" | sed -E 's/=.*//' | grep -Ev '^(NEXT_PUBLIC_)?VERCEL' || true)
+  # Drop comments and Vercel's own system variables (VERCEL=1 would switch on
+  # Vercel-only scripts); keep everything else exactly as Vercel wrote it.
+  grep -Ev '^[[:space:]]*(#|$)|^(NEXT_PUBLIC_)?VERCEL(_[A-Z0-9_]*)?=|^(TURBO|NX)_[A-Z0-9_]*=' "$src" > "$ETC/web.env.new" || true
   install -m 0640 -o root -g "$APP_USER" "$ETC/web.env.new" "$ETC/web.env"
   rm -f "$ETC/web.env.new" "$src"
-  for pair in "${TWINS[@]}"; do
-    key=${pair%%=*}
-    if [ -z "$(env_value "$key")" ]; then
-      val=$(env_value "${pair#*=}")
-      [ -n "$val" ] && env_set "$key" "$val" && echo "  $key copied from ${pair#*=}"
-    fi
-  done
-  say "Installed $ETC/web.env with $(grep -c '=' "$ETC/web.env") variables:"
+  clean_env
+  say "web.env now has $(grep -c '=' "$ETC/web.env") real values:"
   sed -E 's/=.*//' "$ETC/web.env" | sort | sed 's/^/    /'
-  if [ -n "$empty" ]; then
-    echo; echo "Vercel left these empty (Sensitive); unused ones are simply left out:"
-    echo "$empty" | sed 's/^/    /'
-  fi
   fill_missing
-  # NEXT_PUBLIC_* values are baked in at build time: rebuild with them.
-  touch "$ROOT/state/force" 2>/dev/null && chown "$APP_USER" "$ROOT/state/force" || true
-  launchctl kickstart -k system/lol.wasfun.web 2>/dev/null || true
-  launchctl kickstart system/lol.wasfun.deploy 2>/dev/null || true
-  echo
-  echo "A build with these values has started. Watch it: tail -f $ROOT/log/deploy.log"
+  start_build
 }
 
 uninstall() {
@@ -133,9 +156,7 @@ uninstall() {
 
 case "${1:-}" in
   --import-env) import_env "${2:?usage: --import-env FILE}"; exit 0 ;;
-  --fill-missing) fill_missing; touch "$ROOT/state/force"; chown "$APP_USER" "$ROOT/state/force"
-    launchctl kickstart -k system/lol.wasfun.web 2>/dev/null || true
-    launchctl kickstart system/lol.wasfun.deploy 2>/dev/null || true; exit 0 ;;
+  --fill-missing) clean_env; fill_missing; start_build; exit 0 ;;
   --uninstall) uninstall; exit 0 ;;
 esac
 
@@ -245,14 +266,17 @@ done
 
 say "Repository"
 if [ ! -d "$ROOT/repo.git" ]; then
-  if as_app env GIT_SSH_COMMAND="$SSH_CMD" /usr/bin/git ls-remote "$REPO_SSH" HEAD >/dev/null 2>&1; then
+  if err=$(as_app env GIT_SSH_COMMAND="$SSH_CMD" /usr/bin/git ls-remote "$REPO_SSH" HEAD 2>&1 >/dev/null); then
     as_app env GIT_SSH_COMMAND="$SSH_CMD" /usr/bin/git clone --bare --quiet "$REPO_SSH" "$ROOT/repo.git"
     as_app /usr/bin/git --git-dir="$ROOT/repo.git" config core.sshCommand "$SSH_CMD"
     as_app /usr/bin/git --git-dir="$ROOT/repo.git" config remote.origin.fetch '+refs/heads/main:refs/heads/main'
   else
     cat <<EOF
 
-GitHub does not accept this Mac's key yet. Add it as a READ-ONLY deploy key:
+GitHub does not accept this Mac's key yet. GitHub said:
+$(printf '%s\n' "$err" | tail -3 | sed 's/^/  /')
+
+Add it as a READ-ONLY deploy key ("Permission denied (publickey)" above means it is not added yet):
   GitHub -> jasonzoidclawd-rgb/wasfun.lol -> Settings -> Deploy keys -> Add deploy key
   Title: mac-mini    (leave "Allow write access" OFF)
   Key:
