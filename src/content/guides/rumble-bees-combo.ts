@@ -10,10 +10,10 @@ import type { Guide } from "@/lib/guides/catalog";
  * an augment's win rate. Item gaps in the prose are dated to 26.21. Spell
  * mechanics are Riot's tooltip text for 16.21 (= 26.21) plus CommunityDragon
  * spell data (ratios, ranges, "stops at the first hit"); the hive's numbers
- * are its wiki text, current as of 26.22 (75 to 140 damage, 1.1 second toss;
- * public/data/augments.json wikiDescription; the 26.22 notes in
- * patch-notes.json do not list the change, so the text cites the wiki, not
- * the notes). Heat numbers are the wiki's Junkyard Titan text and
+ * are its wiki text, current as of 26.22 (75 to 140 damage, 1.1 second toss:
+ * public/data/augments.json wikiDescription; Riot's 26.22 notes, as listed in
+ * patch-26-22-new-augments.ts: 75-200 becomes 75-140, travel 0.75 s becomes
+ * 1.1 s). Heat numbers are the wiki's Junkyard Titan text and
  * CommunityDragon's rumble.bin (owner 2026-11-04: state them, no Practice Tool
  * homework). A harpoon's 20 is the wiki's number and the one Riot's tooltip
  * shows; rumble.bin also has a blank SecondCastHeatCost that no text explains.
