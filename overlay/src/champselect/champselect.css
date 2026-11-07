@@ -277,6 +277,18 @@
   gap: 0.1em;
 }
 
+/* Where the build went: the sets the overlay put into the game's shop. */
+.cs-shop {
+  margin-top: 0.4em;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #86efac;
+}
+
+.cs-shop-mark {
+  margin-right: 0.35em;
+}
+
 .cs-note {
   margin-top: 0.15em;
   font-size: 0.72em;

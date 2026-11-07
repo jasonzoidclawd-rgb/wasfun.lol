@@ -21,6 +21,10 @@ pub struct ChampSelectView {
     pub team: Vec<u32>,
     /// The champions the player can swap to from the bench.
     pub bench: Vec<u32>,
+    /// The names of the build sets this overlay put into the shop's 建議 tab
+    /// for `own` in this champion select (`item_sets_lcu::shop_sets_for`), so
+    /// the panel can tell the player where to find them. Empty until written.
+    pub shop_sets: Vec<String>,
 }
 
 fn champion_id(value: &Value) -> Option<u32> {
@@ -73,7 +77,7 @@ pub fn view_from_session(session: &Value) -> ChampSelectView {
         }
     }
 
-    ChampSelectView { own, team, bench }
+    ChampSelectView { own, team, bench, shop_sets: Vec::new() }
 }
 
 #[cfg(test)]
@@ -101,6 +105,7 @@ mod tests {
                 own: Some(901),
                 team: vec![11, 22, 901, 4],
                 bench: vec![50, 51],
+                shop_sets: vec![],
             }
         );
     }
@@ -150,7 +155,13 @@ mod tests {
 
     #[test]
     fn serializes_for_the_frontend() {
-        let json = serde_json::to_value(ChampSelectView { own: Some(1), team: vec![1, 2], bench: vec![3] }).unwrap();
-        assert_eq!(json, json!({ "own": 1, "team": [1, 2], "bench": [3] }));
+        let json = serde_json::to_value(ChampSelectView {
+            own: Some(1),
+            team: vec![1, 2],
+            bench: vec![3],
+            shop_sets: vec!["Crit".to_string()],
+        })
+        .unwrap();
+        assert_eq!(json, json!({ "own": 1, "team": [1, 2], "bench": [3], "shopSets": ["Crit"] }));
     }
 }

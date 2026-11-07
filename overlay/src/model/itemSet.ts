@@ -87,7 +87,9 @@ function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): 
     });
   });
 
-  const later = fromFirstCore(family.cores, (core) => core.later);
+  // Items already in a core block above are not offered again as later buys.
+  const inCores = new Set(family.cores.slice(0, MAX_CORES).flatMap((core) => core.order));
+  const later = fromFirstCore(family.cores, (core) => core.later).filter((row) => !inCores.has(row.item));
   if (later.length) {
     blocks.push({ type: labels.later, items: fold(later.slice(0, MAX_LATER).map((row) => id(row.item))) });
   }
@@ -147,6 +149,22 @@ export function importFollowUp(outcome: ImportOutcome): "done" | "retry" | "stop
 /** Names one champion and the exact sets for it: the same key means nothing new to write. */
 export function importKey(championId: number, sets: ItemSetSpec[]): string {
   return `${championId}|${JSON.stringify(sets)}`;
+}
+
+/** The answers that leave the champion's sets in the client's list. */
+const IN_SHOP: ReadonlySet<ImportOutcome> = new Set<ImportOutcome>(["written", "unchanged", "unverified"]);
+
+/**
+ * The champion (slug) whose build sets the shop has, after `state`: the one
+ * just written, none when they were taken back or switched off, else as it was
+ * (`previous`). A write for one champion replaces the sets of any other
+ * (item_sets.rs), so there is only ever one.
+ */
+export function shopChampionAfter(state: ItemSetImportState, slug: string | null, previous: string | null): string | null {
+  if (state.step !== "answered" || slug === null) return previous;
+  if (IN_SHOP.has(state.outcome)) return slug;
+  if (state.outcome === "restored" || state.outcome === "disabled") return null;
+  return previous;
 }
 
 export type ItemSetImportState =

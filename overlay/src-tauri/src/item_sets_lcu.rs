@@ -3,7 +3,8 @@
 //! adding their build paths to the client's item sets.
 
 use crate::item_sets::{
-    import_with, local_champion_id, ImportOutcome, ItemSetClient, SetSpec,
+    import_with, local_champion_id, shop_names_for, shop_record, ImportOutcome, ItemSetClient,
+    SetSpec, ShopRecord, ShopSets,
 };
 use crate::lcu::{self, LeagueClientCredentials};
 use serde_json::Value;
@@ -34,6 +35,28 @@ impl ItemSetClient for LcuItemSets<'_> {
 /// One import at a time: two overlapping ones would each plan from the same
 /// list and the second write would undo the first.
 static IMPORT_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+/// The sets of ours the shop has after the last import, for the champion
+/// select panel to name. Forgotten when the app restarts; the next champion
+/// select writes (or finds) them again.
+static SHOP_SETS: std::sync::Mutex<Option<ShopSets>> = std::sync::Mutex::new(None);
+
+fn note_shop(record: ShopRecord) {
+    let Ok(mut shop) = SHOP_SETS.lock() else { return };
+    match record {
+        ShopRecord::Set(sets) => *shop = Some(sets),
+        ShopRecord::Clear => *shop = None,
+        ShopRecord::Keep => {}
+    }
+}
+
+/// The names of our sets in the shop for `own`, empty when none were written for it.
+pub(crate) fn shop_sets_for(own: Option<u32>) -> Vec<String> {
+    SHOP_SETS
+        .lock()
+        .map(|shop| shop_names_for(shop.as_ref(), own))
+        .unwrap_or_default()
+}
 
 /// The champion the local player has in champion select, for the overlay to
 /// look up builds for before the game starts. None outside champion select.
@@ -66,7 +89,9 @@ pub async fn get_champ_select_view(
         .champ_select_session()
         .await;
     crate::champ_select_window::note_view_read(session.is_ok());
-    Ok(Some(crate::champ_select::view_from_session(&session?)))
+    let mut view = crate::champ_select::view_from_session(&session?);
+    view.shop_sets = shop_sets_for(view.own);
+    Ok(Some(view))
 }
 
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
@@ -80,6 +105,7 @@ pub async fn import_item_sets(
     sets: Vec<SetSpec>,
 ) -> Result<ImportOutcome, String> {
     if !settings.get().import_item_sets {
+        note_shop(ShopRecord::Clear);
         return Ok(ImportOutcome::Disabled);
     }
     let latest = detection.latest();
@@ -90,5 +116,7 @@ pub async fn import_item_sets(
         return Ok(ImportOutcome::ClientUnavailable);
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
-    Ok(import_with(&LcuItemSets { credentials: &credentials }, champion_id, &sets).await)
+    let outcome = import_with(&LcuItemSets { credentials: &credentials }, champion_id, &sets).await;
+    note_shop(shop_record(outcome, champion_id, &sets));
+    Ok(outcome)
 }
