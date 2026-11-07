@@ -4,6 +4,7 @@ import { buildCard } from "../model/buildCard";
 import { parseBuilds } from "../model/builds";
 import { panelRows, parseChampionStrength, teamRows, teamStrength, type ChampionCatalog } from "../model/champSelect";
 import type { TeamComposition } from "../model/teamRoles";
+import { parseTeammateRecords, teammateRows } from "../model/teammates";
 import { PanelView, type PanelViewProps } from "./ChampSelectPanel";
 
 const catalog = parseChampionStrength({
@@ -157,5 +158,34 @@ describe("PanelView", () => {
     expect(markup).toContain("與一般隊伍相比・依英雄平均數據 (4/5)");
     // Champions only: no player's name, score or label anywhere.
     expect(html()).not.toContain("cs-roles");
+  });
+
+  it("lists the players on my side with their score, last results and in-team label, mine marked", () => {
+    const games = (win: boolean, count: number) =>
+      Array.from({ length: count }, () => ({
+        championId: 86, win, durationSeconds: 1200, kills: 8, deaths: 6, assists: 12, damage: 40000, soaked: 90000, gold: 14000,
+      }));
+    const mates = teammateRows(
+      parseTeammateRecords([
+        { cellId: 0, championId: 86, isSelf: true, name: "Me#TW2", hidden: false, games: games(true, 6) },
+        { cellId: 1, championId: 120, isSelf: false, name: "Alpha#TW2", hidden: false, games: games(false, 9) },
+        { cellId: 2, championId: 999, isSelf: false, name: null, hidden: true, games: null },
+      ]),
+      null,
+    );
+    const markup = html({ mates });
+    expect(markup).toContain('<span class="cs-mate-me">我</span>Me#TW2');
+    expect(markup).toContain("Alpha#TW2");
+    expect(markup).toContain("已隱藏");
+    expect(markup).toMatch(/\d+\.\d 分・6 場/);
+    expect(markup).toContain('class="cs-mate-rank r0">大哥');
+    expect(markup).toContain('class="cs-mate-rank r4">下等馬');
+    expect(markup.match(/cs-mate-dots/g)).toHaveLength(2);
+    expect(markup).toContain("只在本機顯示");
+    // The team's average stays, under the table instead of beside the portraits.
+    expect(markup).toContain("cs-team-line");
+    expect(markup).not.toContain("cs-faces");
+    // Without the table (switch off), the portraits as before.
+    expect(html()).toContain("cs-faces");
   });
 });

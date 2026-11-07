@@ -26,6 +26,7 @@ mod screen_recording;
 pub mod settings;
 mod setup_window;
 mod share_card;
+mod teammates;
 mod tray;
 mod upload_queue;
 mod visibility;
@@ -736,6 +737,7 @@ pub fn run() {
             overlay_data::read_overlay_data_cache,
             overlay_data::write_overlay_data_cache,
             item_sets_lcu::get_champ_select_view,
+            teammates::get_teammate_records,
             champ_select_window::get_champ_select_panel_state,
             champion_icons::get_champion_icon,
             champion_icons::get_item_icon,

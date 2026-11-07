@@ -365,6 +365,45 @@ fn item_sets_request(
         .basic_auth("riot", Some(&credentials.auth_token)))
 }
 
+/// A PUUID as the client gives it: letters, digits, `-` and `_`, so nothing
+/// else can be put into a path built from it.
+pub(crate) fn is_safe_puuid(puuid: &str) -> bool {
+    !puuid.is_empty()
+        && puuid.len() <= 128
+        && puuid.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+}
+
+/// The history page the client shows on a player's profile: their recent
+/// games, each with only their own row. Read for the players on the player's
+/// own side in champion select (`teammates.rs`); never for the other team.
+pub(crate) fn match_history_path(puuid: &str) -> Option<String> {
+    is_safe_puuid(puuid)
+        .then(|| format!("/lol-match-history/v1/products/lol/{puuid}/matches?begIndex=0&endIndex=49"))
+}
+
+pub(crate) async fn get_match_history(
+    credentials: &LeagueClientCredentials,
+    puuid: &str,
+    timeout: std::time::Duration,
+) -> Result<serde_json::Value, String> {
+    let path = match_history_path(puuid).ok_or("bad puuid")?;
+    reqwest::Client::builder()
+        .danger_accept_invalid_certs(true)
+        .timeout(timeout)
+        .build()
+        .map_err(|error| error.to_string())?
+        .get(format!("https://127.0.0.1:{}{}", credentials.port, path))
+        .basic_auth("riot", Some(&credentials.auth_token))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())
+}
+
 /// The player's item-set list as the client keeps it.
 pub(crate) async fn get_item_sets(
     credentials: &LeagueClientCredentials,
@@ -825,6 +864,21 @@ mod tests {
     fn the_only_client_write_is_the_item_set_list() {
         assert_eq!(item_sets_path(4242), "/lol-item-sets/v1/item-sets/4242/sets");
         assert!(!is_allowed_gameflow_path(&item_sets_path(4242)));
+    }
+
+    /// Compliance pin: teammates' histories (owner decision 2026-11-07) are
+    /// read through this one GET path, built only from a checked PUUID, and
+    /// the read-only gate never opens it for anything else.
+    #[test]
+    fn teammate_history_is_one_get_path_from_a_checked_puuid() {
+        assert_eq!(
+            match_history_path("abc-DEF_123").as_deref(),
+            Some("/lol-match-history/v1/products/lol/abc-DEF_123/matches?begIndex=0&endIndex=49")
+        );
+        for bad in ["", "a/b", "../x", "a?b", "a b", "%2e"] {
+            assert_eq!(match_history_path(bad), None, "{bad}");
+        }
+        assert!(!is_allowed_gameflow_path(&match_history_path("abc").unwrap()));
     }
 
     #[test]

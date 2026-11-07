@@ -104,6 +104,11 @@ describe("roles: what each champion brings a team", () => {
     });
   });
 
+  test("carries the champion's gold per minute and KDA when the profile has them", () => {
+    expect(championRoles({ ...profile(), goldEarned: 16_000, kda: 2.894 })).toMatchObject({ gold: 1000, kda: 2.89 });
+    expect(championRoles(profile())).not.toHaveProperty("gold");
+  });
+
   test("leaves the split out when the provider does not give it, and the roles without a game length", () => {
     const { physicalDamageToChampions, magicDamageToChampions, trueDamageToChampions, ...unsplit } = profile();
     void physicalDamageToChampions;

@@ -21,6 +21,9 @@ export interface DamageMix {
 
 export interface ChampionRoles extends RoleRates {
   mix: DamageMix | null;
+  /** Gold per minute and (kills + assists) / deaths, the averages teammates' games are set against (teammates.ts). */
+  gold?: number;
+  kda?: number;
 }
 
 export interface RoleCatalog {
@@ -61,7 +64,13 @@ export function parseRoleCatalog(body: unknown): RoleCatalog | null {
     const { id, roles } = row as Record<string, unknown>;
     const championRates = rates(roles);
     if (typeof id !== "number" || !Number.isInteger(id) || id <= 0 || !championRates) continue;
-    byId.set(id, { ...championRates, mix: mix((roles as Record<string, unknown>).mix) });
+    const extra = roles as Record<string, unknown>;
+    byId.set(id, {
+      ...championRates,
+      mix: mix(extra.mix),
+      ...(isRate(extra.gold) ? { gold: extra.gold } : {}),
+      ...(isRate(extra.kda) ? { kda: extra.kda } : {}),
+    });
   }
   return byId.size > 0 ? { baseline, byId } : null;
 }

@@ -31,6 +31,8 @@ import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
 import { teamComposition, type TeamComposition } from "../model/teamRoles";
 import { TeamRoles } from "./TeamRoles";
+import { parseTeammateRecords, teammateRows, type TeammateRow } from "../model/teammates";
+import { TeammateTable } from "./TeammateTable";
 import "../overlay/overlay.css";
 import "./champselect.css";
 
@@ -47,6 +49,9 @@ export default function ChampSelectPanel() {
   const { data } = useOverlayData();
   const rawView = usePolledCommand<unknown>("get_champ_select_view", 1000);
   const view = useMemo(() => parseChampSelectView(rawView), [rawView]);
+  // The players on the player's side with their recent games (teammates.rs);
+  // empty with the tray switch off. Read once per player, then from memory.
+  const rawMates = usePolledCommand<unknown>("get_teammate_records", 3000, view !== null);
   const strength = useChampionStrength();
   const catalog = strength.status === "ready" ? strength.catalog : null;
   const roles = strength.status === "ready" ? strength.roles : null;
@@ -90,6 +95,7 @@ export default function ChampSelectPanel() {
       team={teamRows(view, catalog)}
       teamSum={teamStrength(view, catalog)}
       composition={teamComposition(view.team, roles)}
+      mates={teammateRows(parseTeammateRecords(rawMates), roles)}
       own={view.own}
       build={build}
       pairs={pairs}
@@ -116,6 +122,8 @@ export interface PanelViewProps {
   teamSum: TeamStrength | null;
   /** What the team's champions bring, against an average team (none: no lines). */
   composition?: TeamComposition | null;
+  /** The players on the player's side with their scores (none: the portraits alone). */
+  mates?: TeammateRow[];
   own: number | null;
   build: BuildCard | null;
   /** The champion's best augment pairs, best first (none: no section). */
@@ -135,6 +143,7 @@ export function PanelView({
   team,
   teamSum,
   composition = null,
+  mates = [],
   own,
   build,
   pairs = [],
@@ -174,6 +183,7 @@ export function PanelView({
             team={team}
             sum={teamSum}
             composition={composition}
+            mates={mates}
             own={own}
             portrait={portrait}
             title={labels.team}
@@ -248,6 +258,7 @@ function TeamCard({
   team,
   sum,
   composition,
+  mates,
   own,
   portrait,
   title,
@@ -257,12 +268,39 @@ function TeamCard({
   team: ChampionRow[];
   sum: TeamStrength | null;
   composition: TeamComposition | null;
+  mates: TeammateRow[];
   own: number | null;
   portrait: (row: ChampionRow) => PortraitProps;
   title: string;
   note: string;
   locale: string;
 }) {
+  const change = (edge: number) => (
+    <Change direction={directionOf(edge)} points={edge} quiet={Math.abs(edge) < NOTABLE_WR_MOVE} className="cs-gap" />
+  );
+  if (mates.length > 0) {
+    const rowOf = (championId: number) => team.find((row) => row.id === championId) ?? { id: championId, strength: null, gap: null };
+    return (
+      <section className="cs-card">
+        <h3>{title}</h3>
+        <TeammateTable
+          rows={mates}
+          portrait={(championId, mine) => (
+            <Portrait {...portrait(rowOf(championId))} className={`small${mine ? " mine" : ""}`} />
+          )}
+          locale={locale}
+        />
+        {sum && (
+          <div className="cs-team-line">
+            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            {change(sum.edge)}
+            <span className="cs-note">{note}</span>
+          </div>
+        )}
+        {composition && <TeamRoles composition={composition} locale={locale} />}
+      </section>
+    );
+  }
   return (
     <section className="cs-card">
       <h3>{title}</h3>

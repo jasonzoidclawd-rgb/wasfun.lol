@@ -25,8 +25,9 @@ pub struct SafeMatchExport {
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum MatchSource {
-    /// The contributor's own games. The overlay never reads other players'
-    /// histories (`snowball` is the TW crawler's lane, on an alt account only).
+    /// The contributor's own games. The overlay never uploads other players'
+    /// histories (`snowball` is the TW crawler's lane, on an alt account only;
+    /// the teammate table in `teammates.rs` reads them for display only).
     OwnedHistory,
 }
 

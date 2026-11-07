@@ -8,7 +8,8 @@
 //!   changes. There is no pause: sharing stops by uninstalling.
 //! - Reads only the signed-in player's own history and those games' details,
 //!   with GETs (`CLIENT_READS`), and never while a game or champion select runs.
-//!   It never reads other players' histories.
+//!   It never reads other players' histories (the champion select panel's
+//!   teammate table does, on this computer only: `teammates.rs`).
 //! - Each augment screen the overlay read in the game rides along as a
 //!   contributor round: the cards on offer, rerolls, and the card taken.
 //! - At most `DAILY_EXPORT_LIMIT` games a day; a game is sent once.
@@ -32,8 +33,10 @@ use crate::upload_queue::UploadQueue;
 /// or an abuse of the upload.
 pub const DAILY_EXPORT_LIMIT: u16 = 40;
 /// Bump when the export gains a field, so players are asked again. 2: the
-/// terms became required (1 was the opt-in ask).
-pub const CONSENT_VERSION: u8 = 2;
+/// terms became required (1 was the opt-in ask). 3: the terms say the
+/// champion select panel reads teammates' recent games, on this computer only
+/// (`teammates.rs`, 2026-11-07).
+pub const CONSENT_VERSION: u8 = 3;
 /// How often the collector looks at the client while it is allowed to.
 pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
 /// Games read per tick, so a first look at 20 games spreads over minutes.

@@ -60,7 +60,12 @@ export type RoleRates = {
 /** Percent of damage to champions by type; sums to 100 (rounded). */
 export type DamageMix = { physical: number; magic: number; true: number };
 
-export type ChampionRoles = RoleRates & { mix: DamageMix | null };
+/**
+ * `gold` (per minute) and `kda` ((kills + assists) / deaths) are the
+ * champion's averages a teammate's own games are set against in the panel's
+ * teammate scores; absent when the profile lacks them.
+ */
+export type ChampionRoles = RoleRates & { mix: DamageMix | null; gold?: number; kda?: number };
 
 export type ChampionStrengthAnswer = {
   patch: string | null;
@@ -119,6 +124,8 @@ export function championRoles(profile: Record<string, unknown> | null | undefine
     support: Math.round((healsOnTeammates + damageShieldedOnTeammates) / minutes),
     cc: round(timeCcingOthers / minutes, 2),
     mix,
+    ...(positive(profile.goldEarned) ? { gold: Math.round(profile.goldEarned / minutes) } : {}),
+    ...(positive(profile.kda) ? { kda: round(profile.kda, 2) } : {}),
   };
 }
 
