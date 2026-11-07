@@ -271,7 +271,10 @@ done
 say "Repository"
 if [ ! -d "$ROOT/repo.git" ]; then
   if err=$(as_app env GIT_SSH_COMMAND="$SSH_CMD" /usr/bin/git ls-remote "$REPO_SSH" HEAD 2>&1 >/dev/null); then
-    as_app env GIT_SSH_COMMAND="$SSH_CMD" /usr/bin/git clone --bare --quiet "$REPO_SSH" "$ROOT/repo.git"
+    # $ROOT is root-owned, so the app user cannot create repo.git itself.
+    install -d -m 0755 -o "$APP_USER" -g "$APP_USER" "$ROOT/repo.git"
+    as_app env GIT_SSH_COMMAND="$SSH_CMD" /usr/bin/git clone --bare --quiet "$REPO_SSH" "$ROOT/repo.git" \
+      || { rm -rf "$ROOT/repo.git"; exit 1; }
     as_app /usr/bin/git --git-dir="$ROOT/repo.git" config core.sshCommand "$SSH_CMD"
     as_app /usr/bin/git --git-dir="$ROOT/repo.git" config remote.origin.fetch '+refs/heads/main:refs/heads/main'
   else
