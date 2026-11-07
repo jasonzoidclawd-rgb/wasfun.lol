@@ -10,12 +10,11 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * the one their game has. A custom ARAM room sold only the base ids
  * (2026-11-07, 0.3.5), and a set of copies alone came out nearly empty.
  *
- * The shop's item set tab draws the first item of every block cut off at its
- * left edge, and the first two characters of its heading with it (「核心路線 1」
- * read 「路線 1」, 「開局」 and 「鞋子」 showed nothing; a custom room and a Mayhem
- * queue game, 2026-11-07, 1920×1080). So each block starts with a spare copy
- * of its first item, the cut-off one, and each heading behind two ideographic
- * spaces.
+ * Blocks are written plainly, first item first. One game (2026-11-07,
+ * Caitlyn) showed the shop's list shifted about 30 px left and cut at its
+ * edge; the next game (same build, same 1920×1080) showed it whole, so the
+ * cut is the shop's state at that moment, not its layout, and padding every
+ * block with a spare item only showed the spare twice.
  */
 
 /** Names every set this overlay writes, so it only ever touches its own. */
@@ -24,8 +23,8 @@ export const ITEM_SET_PREFIX = "wasfun.lol";
 /** A family played less than this share of the time is left out (unless none reaches it). */
 const MIN_FAMILY_PICK_RATE = 5;
 const MAX_BOOTS = 3;
-// Five, as each is written under two ids behind a spare pair: 12 items, the most a block may hold.
-const MAX_LATER = 5;
+// Six, as each is written under two ids: 12 items, the most a block may hold.
+const MAX_LATER = 6;
 // What the app's side of the client accepts (item_sets.rs): sets per champion,
 // and with start, boots and later the blocks of one set; 12 items a block.
 const MAX_SETS = 4;
@@ -68,18 +67,10 @@ function fold(ids: string[]): ItemSetBlock["items"] {
   return items;
 }
 
-/**
- * The block's items behind a spare copy of the first item (both its ids, so
- * whichever the shop sells is the one cut off).
- */
+/** A block of the items in order, each under every id it is sold under. */
 function block(type: string, ids: string[][]): ItemSetBlock {
-  const items = fold(ids.flat());
-  const spare = (ids[0] ?? []).map((id) => ({ id, count: 1 }));
-  return { type: `${HEADING_INDENT}${type}`, items: [...spare, ...items] };
+  return { type, items: fold(ids.flat()) };
 }
-
-/** What the shop cuts off a heading's start: two ideographic spaces (U+3000). */
-export const HEADING_INDENT = "\u3000\u3000";
 
 /** The first core, best first, that has `pick` data: the core a block's data comes from. */
 function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T[] {
