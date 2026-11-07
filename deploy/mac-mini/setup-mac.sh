@@ -40,6 +40,10 @@ if [ "$(id -u)" -ne 0 ]; then
   echo "Run with sudo: sudo bash $0 $*" >&2
   exit 1
 fi
+# Everything below runs `sudo -u _wasfun ...`, which inherits this directory.
+# Run from the owner's home folder, _wasfun cannot read it and git dies with
+# "Unable to read current working directory".
+cd /
 [ "$(uname -s)" = "Darwin" ] || { echo "This script is for macOS; the Linux version is deploy/oracle/setup-vm.sh." >&2; exit 1; }
 
 as_app() { sudo -u "$APP_USER" -H "$@"; }
@@ -273,10 +277,10 @@ if [ ! -d "$ROOT/repo.git" ]; then
   else
     cat <<EOF
 
-GitHub does not accept this Mac's key yet. GitHub said:
+Could not read the repository over SSH. GitHub / git said:
 $(printf '%s\n' "$err" | tail -3 | sed 's/^/  /')
 
-Add it as a READ-ONLY deploy key ("Permission denied (publickey)" above means it is not added yet):
+Only if that says "Permission denied (publickey)" is the deploy key missing. Add it as a READ-ONLY deploy key:
   GitHub -> jasonzoidclawd-rgb/wasfun.lol -> Settings -> Deploy keys -> Add deploy key
   Title: mac-mini    (leave "Allow write access" OFF)
   Key:
