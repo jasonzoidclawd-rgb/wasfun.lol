@@ -23,11 +23,12 @@ const html = (over: Partial<PanelViewProps> = {}) =>
   renderToStaticMarkup(
     <PanelView
       rows={panelRows(view, catalog)}
+      benchOrder={view.bench}
       team={teamRows(view, catalog)}
       teamSum={teamStrength(view, catalog)}
       own={view.own}
       build={null}
-      icons={new Map([[4, "data:image/png;base64,AAAA"]])}
+      icons={new Map([[120, "data:image/png;base64,AAAA"]])}
       nameOf={(id) => NAMES[id] ?? String(id)}
       locale="zh-TW"
       failure={null}
@@ -41,22 +42,26 @@ describe("PanelView", () => {
     expect(html()).not.toContain("cs-shop");
   });
 
-  it("draws every champion as a portrait framed in its tier, with the letter in the corner", () => {
+  it("draws the player's champion and team as portraits framed in their tier, with the letter in the corner", () => {
     const markup = html();
-    expect(markup).toContain('<img src="data:image/png;base64,AAAA" alt="Twisted Fate"');
-    expect(markup).toMatch(/cs-portrait g-splus[^"]*" title="Twisted Fate"/);
+    expect(markup).toContain('<img src="data:image/png;base64,AAAA" alt="Hecarim"');
+    expect(markup).toMatch(/cs-portrait g-s small" title="Hecarim"/);
     expect(markup).toMatch(/cs-portrait g-b big" title="Garen"/);
     // No icon yet: the name's first letters on a plain tile.
-    expect(markup).toContain('<span class="cs-initials">Te</span>');
+    expect(markup).toContain('<span class="cs-initials">Ne</span>');
   });
 
-  it("lists the bench strongest first with each win rate, and lights up the one worth swapping to", () => {
+  it("marks the client's bench slots in its order with tier and gap, ringing the one worth swapping to", () => {
     const markup = html();
-    const order = ["Twisted Fate", "Hecarim", "Teemo"].map((name) => markup.indexOf(`title="${name}"><`));
+    expect(markup.match(/class="cs-mark-bench/g)).toHaveLength(3);
+    const order = [17, 4, 120].map((id) => markup.indexOf(`data-champion="${id}"`));
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(markup.match(/cs-tile best/g)).toHaveLength(1);
-    expect(markup).toMatch(/cs-tile best"><span class="cs-portrait g-splus/);
-    expect(markup).toContain("57.2%");
+    // The leftmost slot starts 562 px into a 2048 px wide client.
+    expect(markup).toMatch(/class="cs-mark-bench" style="left:27\.441%;top:1\.389%;width:3\.857%;height:6\.858%" data-champion="17"/);
+    expect(markup.match(/cs-mark-bench best/g)).toHaveLength(1);
+    expect(markup).toMatch(/cs-mark-bench best"[^>]*data-champion="4"><span class="cs-mark-tier g-splus">S\+/);
+    // No bench card in the panel any more.
+    expect(markup).not.toContain("cs-tile");
   });
 
   it("shows the team in pick order, the player's own ringed, and the team's average", () => {
@@ -73,9 +78,10 @@ describe("PanelView", () => {
       teamSum: null,
       failure: "HTTP 429",
     });
-    expect(markup).not.toContain("cs-tile best");
+    expect(markup).not.toContain("cs-mark-bench best");
     expect(markup).toContain("(HTTP 429)");
-    expect(markup.match(/class="cs-portrait none/g)?.length).toBe(1 + 3 + 3);
+    expect(markup.match(/class="cs-portrait none/g)?.length).toBe(1 + 3);
+    expect(markup.match(/class="cs-mark-tier none">–/g)).toHaveLength(3);
   });
 
   it("lists the champion's best augment pairs under its build, best first, with the most played marked", () => {
@@ -165,7 +171,7 @@ describe("PanelView", () => {
     expect(html()).not.toContain("cs-roles");
   });
 
-  it("lists the players on my side with their score, last results and in-team label, mine marked", () => {
+  it("marks each player's row in the client with label, score and last results, mine marked", () => {
     const games = (win: boolean, count: number) =>
       Array.from({ length: count }, () => ({
         championId: 86, win, durationSeconds: 1200, kills: 8, deaths: 6, assists: 12, damage: 40000, soaked: 90000, gold: 14000,
@@ -179,20 +185,22 @@ describe("PanelView", () => {
       null,
     );
     const markup = html({ mates });
-    expect(markup).toContain('<span class="cs-mate-me">我</span>Me#TW2');
-    expect(markup).toContain("Alpha#TW2");
-    expect(markup).toContain("已隱藏");
+    // The client shows the names; a player who hides theirs gets no mark.
+    expect(markup.match(/class="cs-mark-mate( mine)?"/g)).toHaveLength(2);
+    expect(markup).not.toContain("Alpha#TW2");
+    expect(markup).toMatch(/class="cs-mark-mate mine" style="left:10\.010%;top:/);
     expect(markup).toMatch(/\d+\.\d 分・6 場/);
     expect(markup).toContain('class="cs-mate-rank r0">大哥');
     expect(markup).toContain('class="cs-mate-rank r4">下等馬');
     expect(markup.match(/cs-mate-dots/g)).toHaveLength(2);
     // What the score rests on; no share or build line without the site's champion numbers.
-    expect(markup).toContain('<span class="cs-mate-detail">KDA 3.3</span>');
+    expect(markup).toContain('<span class="cs-mark-mate-detail">KDA 3.3</span></span>');
     expect(markup).toContain("只在本機顯示");
-    // The team's average stays, under the table instead of beside the portraits.
+    // The panel keeps the team's average, without the per-player table.
     expect(markup).toContain("cs-team-line");
     expect(markup).not.toContain("cs-faces");
-    // Without the table (switch off), the portraits as before.
+    expect(markup).not.toContain("cs-mates");
+    // Without the marks (switch off), the portraits as before.
     expect(html()).toContain("cs-faces");
   });
 });

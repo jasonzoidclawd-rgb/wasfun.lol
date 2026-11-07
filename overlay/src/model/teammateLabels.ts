@@ -1,4 +1,4 @@
-// The "本隊五人" table's words in the site's 13 languages (champselect/TeammateTable.tsx).
+// The teammate marks' words in the site's 13 languages (champselect/ClientMarks.tsx).
 
 import { badgeLocale, type BadgeLocale } from "./presentation";
 
