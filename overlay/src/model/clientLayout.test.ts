@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BENCH_SLOTS, benchSlot, boxStyle, teamRow } from "./clientLayout";
+import { BENCH_SLOTS, benchSlot, boxStyle, teamMark, teamRow } from "./clientLayout";
 
 describe("benchSlot", () => {
   it("steps the client's ten slots left to right inside the strip", () => {
@@ -36,6 +36,20 @@ describe("teamRow", () => {
     expect(teamRow(5, 5)).toBeNull();
     expect(teamRow(0, 0)).toBeNull();
     expect(teamRow(0, 6)).toBeNull();
+  });
+});
+
+describe("teamMark", () => {
+  it("sits right of each row's separator lines, at the row's height", () => {
+    [0, 1, 2, 3, 4].forEach((index) => {
+      const row = teamRow(index, 5)!;
+      const mark = teamMark(index, 5)!;
+      expect(mark.x).toBeGreaterThan(row.x + row.w);
+      expect(mark.y).toBeCloseTo(row.y, 6);
+      expect(mark.h).toBeCloseTo(row.h, 6);
+      expect(mark.x + mark.w).toBeLessThan(0.75);
+    });
+    expect(teamMark(5, 5)).toBeNull();
   });
 });
 

@@ -1,4 +1,4 @@
-import { boxStyle, benchSlot, teamRow } from "../model/clientLayout";
+import { boxStyle, benchSlot, teamMark } from "../model/clientLayout";
 import type { ChampionRow } from "../model/champSelect";
 import { TIER_CLASS } from "../model/presentation";
 import { NOTABLE_WR_MOVE, directionOf } from "../model/swap";
@@ -12,9 +12,8 @@ import "./teammates.css";
  * 2026-11-07, "貼在客戶端原位"), where the player already looks, rather than
  * in the panel: on each bench slot its champion's tier and how far its win
  * rate is above or below the player's own, the one worth swapping to ringed;
- * on each row of the player's team, in the gap above the names, the player's
- * label, score, last results and what the score rests on, on one line so it
- * cannot be read as the next row's. Where the
+ * beside each row of the player's team, at the row's height, the player's
+ * label, score and last results over what the score rests on. Where the
  * client draws those parts: model/clientLayout.ts.
  */
 export function BenchMarks({
@@ -63,7 +62,7 @@ export function MateMarks({ rows, locale }: { rows: readonly TeammateRow[]; loca
   return (
     <>
       {rows.map(({ record, score, label, loading }, index) => {
-        const box = teamRow(index, rows.length);
+        const box = teamMark(index, rows.length);
         if (!box || record.hidden) return null;
         const detail = score
           ? [
@@ -76,20 +75,22 @@ export function MateMarks({ rows, locale }: { rows: readonly TeammateRow[]; loca
           : null;
         return (
           <div key={record.cellId} className={`cs-mark-mate${record.isSelf ? " mine" : ""}`} style={boxStyle(box)}>
-            <span className="cs-mark-mate-top">
-              {label !== null && <span className={`cs-mate-rank r${label}`}>{labels.ranks[label]}</span>}
-              {score ? (
-                <>
-                  <span className="cs-mate-score">{labels.score(score.score.toFixed(1), score.games)}</span>
-                  <span className="cs-mate-dots" aria-hidden="true">
-                    {score.recent.map((win, at) => (
-                      <span key={at} className={win ? "w" : "l"} />
-                    ))}
-                  </span>
-                </>
-              ) : (
-                <span className="cs-mate-none">{loading ? labels.loading : labels.fewGames}</span>
-              )}
+            <span className="cs-mark-mate-card">
+              <span className="cs-mark-mate-top">
+                {label !== null && <span className={`cs-mate-rank r${label}`}>{labels.ranks[label]}</span>}
+                {score ? (
+                  <>
+                    <span className="cs-mate-score">{labels.score(score.score.toFixed(1), score.games)}</span>
+                    <span className="cs-mate-dots" aria-hidden="true">
+                      {score.recent.map((win, at) => (
+                        <span key={at} className={win ? "w" : "l"} />
+                      ))}
+                    </span>
+                  </>
+                ) : (
+                  <span className="cs-mate-none">{loading ? labels.loading : labels.fewGames}</span>
+                )}
+              </span>
               {detail && <span className="cs-mark-mate-detail">{detail}</span>}
             </span>
           </div>

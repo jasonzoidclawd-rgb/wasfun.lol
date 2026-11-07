@@ -50,6 +50,22 @@ export function teamRow(index: number, count: number): ClientBox | null {
   return { x: TEAM_TEXT_LEFT, y: centre - TEAM_ROW_H / 2, w: TEAM_ROW_RIGHT - TEAM_TEXT_LEFT, h: TEAM_ROW_H };
 }
 
+/** Space between a row's separator lines and the mark drawn beside them. */
+const TEAM_MARK_GAP = 12 / 2048;
+const TEAM_MARK_W = 520 / 2048;
+
+/**
+ * Beside the row of the player in team position `index` of `count`: right of
+ * the separator lines, over the edge of the splash art, at the row's height.
+ * The names fill the row itself, and a mark in the row hid them once its text
+ * was large enough to read (owner, 2026-11-07).
+ */
+export function teamMark(index: number, count: number): ClientBox | null {
+  const row = teamRow(index, count);
+  if (!row) return null;
+  return { x: TEAM_ROW_RIGHT + TEAM_MARK_GAP, y: row.y, w: TEAM_MARK_W, h: row.h };
+}
+
 /** A box as CSS percentages, for an element placed in the panel's full-window stage. */
 export function boxStyle(box: ClientBox): { left: string; top: string; width: string; height: string } {
   const pct = (value: number) => `${(value * 100).toFixed(3)}%`;

@@ -2,7 +2,8 @@
  * The champion select panel: a column on the right of the League client's
  * window, which the app sizes the transparent window to. Everything is in em
  * from one font size that follows the window, so it keeps its shape when the
- * client is resized.
+ * client is resized; never under 13px, which the smallest client (1024×576)
+ * would otherwise take below what reads (owner, 2026-11-07: 字體太小).
  */
 .cs-stage {
   position: relative;
@@ -10,7 +11,7 @@
   height: 100vh;
   overflow: hidden;
   pointer-events: none;
-  font-size: min(1.15vw, 2.05vh);
+  font-size: max(13px, min(1.15vw, 2.05vh));
 }
 
 .cs-column {
@@ -225,7 +226,7 @@
   border: 1.5px solid var(--t, #4b5563);
   background: rgba(10, 9, 16, 0.9);
   font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.72em;
+  font-size: 0.95em;
   font-weight: 600;
   line-height: 1;
   color: var(--t-ink, #9ca3af);
@@ -241,7 +242,7 @@
   padding: 0.05em 0.25em;
   border-radius: 0.3em;
   background: rgba(10, 9, 16, 0.9);
-  font-size: 0.7em;
+  font-size: 0.9em;
   white-space: nowrap;
 }
 .cs-mark-bench.best .cs-mark-gap {

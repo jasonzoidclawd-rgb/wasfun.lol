@@ -9,6 +9,13 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * its 22xxxx copy): the shop hides an id it does not sell, so the player sees
  * the one their game has. A custom ARAM room sold only the base ids
  * (2026-11-07, 0.3.5), and a set of copies alone came out nearly empty.
+ *
+ * The shop's item set tab draws the first item of every block cut off at its
+ * left edge, and the first two characters of its heading with it (「核心路線 1」
+ * read 「路線 1」, 「開局」 and 「鞋子」 showed nothing; a custom room and a Mayhem
+ * queue game, 2026-11-07, 1920×1080). So each block starts with a spare copy
+ * of its first item, the cut-off one, and each heading behind two ideographic
+ * spaces.
  */
 
 /** Names every set this overlay writes, so it only ever touches its own. */
@@ -17,9 +24,10 @@ export const ITEM_SET_PREFIX = "wasfun.lol";
 /** A family played less than this share of the time is left out (unless none reaches it). */
 const MIN_FAMILY_PICK_RATE = 5;
 const MAX_BOOTS = 3;
-const MAX_LATER = 6;
+// Five, as each is written under two ids behind a spare pair: 12 items, the most a block may hold.
+const MAX_LATER = 5;
 // What the app's side of the client accepts (item_sets.rs): sets per champion,
-// and with start, boots and later the blocks of one set.
+// and with start, boots and later the blocks of one set; 12 items a block.
 const MAX_SETS = 4;
 const MAX_CORES = 6;
 
@@ -60,6 +68,19 @@ function fold(ids: string[]): ItemSetBlock["items"] {
   return items;
 }
 
+/**
+ * The block's items behind a spare copy of the first item (both its ids, so
+ * whichever the shop sells is the one cut off).
+ */
+function block(type: string, ids: string[][]): ItemSetBlock {
+  const items = fold(ids.flat());
+  const spare = (ids[0] ?? []).map((id) => ({ id, count: 1 }));
+  return { type: `${HEADING_INDENT}${type}`, items: [...spare, ...items] };
+}
+
+/** What the shop cuts off a heading's start: two ideographic spaces (U+3000). */
+export const HEADING_INDENT = "\u3000\u3000";
+
 /** The first core, best first, that has `pick` data: the core a block's data comes from. */
 function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T[] {
   for (const core of cores) {
@@ -75,26 +96,23 @@ function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): 
   const blocks: ItemSetBlock[] = [];
 
   const starter = fromFirstCore(family.cores, (core) => core.starters)[0];
-  if (starter) blocks.push({ type: labels.start, items: fold(starter.items.flatMap(id)) });
+  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr)} WR`, starter.items.map(id)));
 
   const boots = fromFirstCore(family.cores, (core) => core.boots.filter((row) => row.item !== "0"));
   if (boots.length) {
-    blocks.push({ type: labels.boots, items: fold(boots.slice(0, MAX_BOOTS).flatMap((row) => id(row.item))) });
+    blocks.push(block(labels.boots, boots.slice(0, MAX_BOOTS).map((row) => id(row.item))));
   }
 
   family.cores.slice(0, MAX_CORES).forEach((core, index) => {
     const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
-    blocks.push({
-      type: `${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`,
-      items: fold(core.order.flatMap(id)),
-    });
+    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`, core.order.map(id)));
   });
 
   // Items already in a core block above are not offered again as later buys.
   const inCores = new Set(family.cores.slice(0, MAX_CORES).flatMap((core) => core.order));
   const later = fromFirstCore(family.cores, (core) => core.later).filter((row) => !inCores.has(row.item));
   if (later.length) {
-    blocks.push({ type: labels.later, items: fold(later.slice(0, MAX_LATER).flatMap((row) => id(row.item))) });
+    blocks.push(block(labels.later, later.slice(0, MAX_LATER).map((row) => id(row.item))));
   }
 
   const name = family.names[nameLocale(locale)] ?? family.names.en ?? family.key;

@@ -156,23 +156,31 @@
 .cs-mark-mate {
   position: absolute;
   box-sizing: border-box;
-  padding-top: 0.15em;
-  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+}
+.cs-mark-mate-card {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.3em 0.5em 0.3em 0.3em;
+  border-radius: 0.35em;
+  background: rgba(10, 9, 16, 0.88);
+  white-space: nowrap;
+}
+.cs-mark-mate.mine .cs-mark-mate-card {
+  box-shadow: inset 0 0 0 1px rgba(240, 211, 138, 0.6);
 }
 .cs-mark-mate-top {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.1em 0.4em 0.1em 0.1em;
-  border-radius: 0.35em;
-  background: rgba(10, 9, 16, 0.85);
-  font-size: 0.8em;
-  white-space: nowrap;
 }
 .cs-mark-mate-top .cs-mate-rank {
   font-size: 1em;
 }
 .cs-mark-mate-detail {
+  padding-left: 0.2em;
   color: #9ca3af;
-  font-size: 0.92em;
+  font-size: 0.9em;
 }

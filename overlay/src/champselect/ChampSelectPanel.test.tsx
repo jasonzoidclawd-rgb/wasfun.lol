@@ -188,8 +188,8 @@ describe("PanelView", () => {
     // The client shows the names; a player who hides theirs gets no mark.
     expect(markup.match(/class="cs-mark-mate( mine)?"/g)).toHaveLength(2);
     expect(markup).not.toContain("Alpha#TW2");
-    expect(markup).toMatch(/class="cs-mark-mate mine" style="left:10\.010%;top:/);
-    expect(markup).toMatch(/\d+\.\d 分・6 場/);
+    expect(markup).toMatch(/class="cs-mark-mate mine" style="left:25\.000%;top:/);
+    expect(markup).toMatch(/\d+\.\d 分・6 筆/);
     expect(markup).toContain('class="cs-mate-rank r0">大哥');
     expect(markup).toContain('class="cs-mate-rank r4">下等馬');
     expect(markup.match(/cs-mate-dots/g)).toHaveLength(2);
