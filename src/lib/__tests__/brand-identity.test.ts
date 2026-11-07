@@ -31,6 +31,7 @@ export const ALLOWLIST: { path: string; count: number; reason: string }[] = [
   { path: "docs/handoffs/mobile-dashboard-integration-packet.md", count: 3, reason: HISTORICAL },
   { path: "docs/handoffs/overlay-current-state.md", count: 1, reason: "names the retained Tauri identifier com.mayhem-oracle.overlay" },
   { path: "docs/operations/oracle-cloud-setup.zh-TW.md", count: 3, reason: "names the Vercel project mayhem-oracle (its real id) for `vercel link` and the dashboard path during the Oracle move" },
+  { path: "docs/operations/mac-mini-hosting.md", count: 1, reason: "names the Vercel project mayhem-oracle (its real id) for `vercel link` when pulling the production env onto the Mac mini" },
   { path: "docs/mobile-first-companion-addendum-2026-06.md", count: 2, reason: HISTORICAL },
   { path: "docs/modernization-proposal-2026-06.md", count: 2, reason: HISTORICAL },
   { path: "docs/patch-26-12-engine-impact.md", count: 1, reason: HISTORICAL },
