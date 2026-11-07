@@ -54,7 +54,8 @@ as_app() { sudo -u "$APP_USER" -H "$@"; }
 # a placeholder nor an empty KEY="" may reach the app: `[SENSITIVE]` would be
 # baked into NEXT_PUBLIC_* values at build time, and code such as
 # `process.env.NEXT_PUBLIC_SITE_URL ?? default` treats "" as set.
-PLACEHOLDER='^[A-Za-z0-9_]+=("\[SENSITIVE\]"|\[SENSITIVE\]|""|)$'
+# No empty alternative like `|)`: macOS grep -E rejects it ("empty (sub)expression").
+PLACEHOLDER='^[A-Za-z0-9_]+=("\[SENSITIVE\]"|\[SENSITIVE\]|"")?$'
 
 # KEY|where to find it
 NEEDED=(
