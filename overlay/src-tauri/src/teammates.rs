@@ -13,10 +13,12 @@
 //!   healing numbers; the other side is dropped as it is read.
 //! - A player who hides their name (streamer mode) is skipped: nothing is
 //!   read for them and the panel shows no name.
-//! - Shown on this computer only. Nothing here is uploaded or written to
-//!   disk; the games are kept in memory for `CACHE_TTL` so the panel's
-//!   polling does not ask the client again. Match sharing (`collector.rs`)
-//!   still reads only the player's own games.
+//! - The scores are shown on this computer only; the games are kept in
+//!   memory for `CACHE_TTL` so the panel's polling does not ask the client
+//!   again. The game pages read are also handed to match sharing
+//!   (`collector.rs` `queue_teammate_games`, owner decision 2026-11-07), which
+//!   uploads them de-identified like the player's own games: no Riot ID, name
+//!   or account id of anyone, at most `TEAMMATE_DAILY_LIMIT` a day.
 //! - The tray switch "Show teammates' recent games" turns it off
 //!   (`teammate_scores` in `settings.json`).
 //!
@@ -328,28 +330,38 @@ fn store_detail(game_id: u64, rows: Option<Vec<SideRow>>) {
 }
 
 /// Reads the claimed game pages, `DETAIL_PARALLEL` at a time, in the background;
-/// the panel's next poll picks the numbers up.
-fn read_details(credentials: LeagueClientCredentials, claimed: Vec<(u64, String)>) {
+/// the panel's next poll picks the numbers up, and match sharing gets the pages.
+fn read_details(
+    app: tauri::AppHandle,
+    credentials: LeagueClientCredentials,
+    claimed: Vec<(u64, String)>,
+    self_puuid: Option<String>,
+) {
     if claimed.is_empty() {
         return;
     }
     tauri::async_runtime::spawn(async move {
+        let mut pages = Vec::new();
         for chunk in claimed.chunks(DETAIL_PARALLEL) {
             let mut reads = tokio::task::JoinSet::new();
             for (game_id, puuid) in chunk.iter().cloned() {
                 let credentials = credentials.clone();
                 reads.spawn(async move {
-                    let rows = lcu::get_game(&credentials, game_id, DETAIL_TIMEOUT)
+                    let page = lcu::get_game(&credentials, game_id, DETAIL_TIMEOUT)
                         .await
-                        .ok()
-                        .map(|game| side_rows(&game, &puuid));
-                    (game_id, rows)
+                        .ok();
+                    let rows = page.as_ref().map(|game| side_rows(game, &puuid));
+                    (game_id, rows, page)
                 });
             }
-            while let Some(Ok((game_id, rows))) = reads.join_next().await {
+            while let Some(Ok((game_id, rows, page))) = reads.join_next().await {
                 store_detail(game_id, rows);
+                pages.extend(page);
             }
         }
+        use tauri::Manager;
+        let collector = app.state::<crate::collector::CollectorState>();
+        let _ = collector.queue_teammate_games(&pages, self_puuid.as_deref());
     });
 }
 
@@ -420,6 +432,7 @@ async fn read_history(
 /// tray switch off; the client is not asked then.
 #[tauri::command]
 pub async fn get_teammate_records(
+    app: tauri::AppHandle,
     detection: tauri::State<'_, crate::detection::DetectionState>,
     settings: tauri::State<'_, crate::settings::SettingsState>,
 ) -> Result<Vec<TeammateRecord>, String> {
@@ -454,7 +467,11 @@ pub async fn get_teammate_records(
             claim_missing(puuid, games, &mut claimed);
         }
     }
-    read_details(credentials, claimed);
+    let self_puuid = slots
+        .iter()
+        .find(|slot| slot.is_self)
+        .and_then(|slot| slot.puuid.clone());
+    read_details(app, credentials, claimed, self_puuid);
     Ok(slots
         .into_iter()
         .zip(histories)

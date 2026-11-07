@@ -314,6 +314,12 @@ describe("telemetry upload handler", () => {
     expect((await handleTelemetryUpload(upload("good-token"), linked)).status).toBe(200);
   });
 
+  test("an anonymous install may send the overlay's two daily limits together", () => {
+    const collector = readFileSync(path.join(process.cwd(), "overlay", "src-tauri", "src", "collector.rs"), "utf-8");
+    const limit = (name: string) => Number(new RegExp(`pub const ${name}: u16 = (\\d+);`).exec(collector)?.[1]);
+    expect(limit("DAILY_EXPORT_LIMIT") + limit("TEAMMATE_DAILY_LIMIT")).toBe(ANONYMOUS_DAILY_GAMES);
+  });
+
   test("rejects an oversized body (413)", async () => {
     const huge = "x".repeat(5_000_001);
     const request = new Request("http://test.local", {
