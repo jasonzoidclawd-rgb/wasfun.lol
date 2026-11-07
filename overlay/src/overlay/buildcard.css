@@ -238,23 +238,3 @@
     animation: none;
   }
 }
-
-/*
- * Once the whole build is in the game's shop (item sets), the in-game card is
- * cut to the next item and a line saying where the rest is: narrower, lighter,
- * and over less of the game.
- */
-.bc.compact {
-  gap: 0.3em;
-}
-.build-card-ingame.compact {
-  width: auto;
-  min-width: 0;
-  max-width: 18em;
-  padding: 0.4em 0.6em;
-  background: rgba(10, 9, 16, 0.78);
-}
-.bc-shop {
-  font-size: 0.78em;
-  color: #9ca3af;
-}

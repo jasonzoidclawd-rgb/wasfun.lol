@@ -122,11 +122,13 @@ export default function Overlay() {
     pickedSlug ? pickedChampionId : null,
     fetched?.builds ?? null,
   );
-  // The champion whose whole build the shop has (its item sets went in), so in
-  // game the card can shrink to the next item for that champion.
+  // The champion whose whole build the shop has (its item sets went in). In
+  // game the shop's item set is then the build, and the overlay draws no card
+  // over the game for that champion (owner decision 2026-11-07).
   const [shopSlug, setShopSlug] = useState<string | null>(null);
   const nextShopSlug = shopChampionAfter(itemSets, pickedSlug, shopSlug);
   if (nextShopSlug !== shopSlug) setShopSlug(nextShopSlug);
+  const buildInShop = shopSlug !== null && shopSlug === championSlug;
   const nameLookup = useMemo(() => {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
@@ -320,14 +322,8 @@ export default function Overlay() {
           );
         })}
 
-      {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && (
-        <BuildCardView
-          card={card}
-          icons={itemIcons}
-          locale={navigator.language}
-          className="build-card-ingame"
-          compact={shopSlug !== null && shopSlug === championSlug}
-        />
+      {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && !buildInShop && (
+        <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
       )}
 
       {inFront && ratesState.status === "failed" && scan.cards.length > 0 && positions[1] && (

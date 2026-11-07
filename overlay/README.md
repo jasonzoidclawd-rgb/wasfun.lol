@@ -20,8 +20,8 @@ through the League client's item-set list. Your own sets are never touched (the
 list is read fresh, only `wasfun.lol: …` sets are replaced, and it is checked
 and put back if anything of yours went missing); the tray item "Add builds to
 the in-game shop" turns it off. The champion select panel names the sets once
-they are in, and in game the build card then shrinks to the next item to buy and
-a line saying the full build is in the shop. The tray menu shows what the overlay is doing or
+they are in, and in game the overlay then draws no build card for that champion:
+the shop's item set is the build. The tray menu shows what the overlay is doing or
 what blocks it, can toggle an on-screen diagnostics panel, checks for updates
 and exits. There is no other window.
 
