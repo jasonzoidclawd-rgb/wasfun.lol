@@ -7,7 +7,7 @@ import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { readPatchClocks } from "@/lib/data/clocks";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
-import { isConfirmedLive, isDisabled, isNewThisPatch } from "@/lib/augments/availability";
+import { isConfirmedLive, isDisabled, isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
 import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
@@ -80,6 +80,8 @@ export default async function AugmentsPage({
       const s = a.augmentId ? stats?.byId.get(a.augmentId) : undefined;
       const tag = a.augmentId ? tagIndex?.byId.get(a.augmentId) : undefined;
       const status = isConfirmedLive(a) ? "live" : isDisabled(a) ? "disabled" : "retired";
+      // live in the catalog but in none of this patch's games the source measured: listed apart, never as removed
+      const unseen = unseenThisPatch(a, !!s, stats?.patch, patch);
       return {
         slug: a.slug,
         augmentId: a.augmentId ?? null,
@@ -89,15 +91,15 @@ export default async function AugmentsPage({
         rarity: a.rarity,
         type: a.type && a.type !== "standalone" ? a.type : null,
         kit: a.kit_tags ?? [],
-        onlyFor: status === "live" ? restrictedTo(offered, a.augmentId, s?.thin ?? true) : null,
+        onlyFor: status === "live" && !unseen ? restrictedTo(offered, a.augmentId, s?.thin ?? true) : null,
         desc: localizedDescription(a, locale),
-        status,
+        status: unseen ? "unseen" : status,
         wr: status === "live" ? (s?.wr ?? null) : null,
         pr: status === "live" ? (s?.pr ?? null) : null,
         wrDay: status === "live" ? (s?.wrDay ?? null) : null,
         prDay: status === "live" ? (s?.prDay ?? null) : null,
         thin: status === "live" ? (s?.thin ?? false) : false,
-        fresh: status === "live" && !s && isNewThisPatch(a, patch),
+        fresh: status === "live" && !s && !unseen && isNewThisPatch(a, patch),
         letter: status === "live" ? (tag?.letter ?? null) : null,
         outlined: status === "live" ? (tag?.outlined ?? false) : false,
         changes: (a.augmentId && changes.get(a.augmentId)) || [],
@@ -116,6 +118,7 @@ export default async function AugmentsPage({
     <ClientMessages><BroadcastAugmentList
       rows={rows}
       patch={patch}
+      source={getStatsProvider().name}
       statsOn={!!stats}
       deltaTitle={deltaTitle}
       header={

@@ -29,7 +29,7 @@ export type AugmentListRow = {
   onlyFor: number | null;
   desc: string;
   /** derived from availability.status on the server (augments/page.tsx) */
-  status: "live" | "disabled" | "retired"; // availability.status
+  status: "live" | "disabled" | "retired" | "unseen"; // availability.status; "unseen": live there, but in none of this patch's games the source measured
   wr: number | null;
   pr: number | null;
   wrDay: number | null;
@@ -78,6 +78,7 @@ export function StatCell({ value, day, big = true, title }: { value: number | nu
 export function BroadcastAugmentList({
   rows,
   patch,
+  source,
   statsOn,
   deltaTitle,
   header,
@@ -86,6 +87,8 @@ export function BroadcastAugmentList({
 }: {
   rows: AugmentListRow[];
   patch: string | null;
+  /** the statistics provider's name */
+  source: string;
   statsOn: boolean;
   /** "Change since the previous update, Oct 25"; null when no change was measured */
   deltaTitle: string | null;
@@ -163,7 +166,7 @@ export function BroadcastAugmentList({
               }}
               className="bc-tab"
             >
-              {k === "all" ? t("tabAll") : k === "retired" ? tb("retired") : rarityLabel(k)} {counts[k]}
+              {k === "all" ? t("tabAll") : k === "retired" ? t("tabNotInGames") : rarityLabel(k)} {counts[k]}
             </button>
           ))}
         </div>
@@ -233,7 +236,9 @@ export function BroadcastAugmentList({
     const meta = retired
       ? r.status === "disabled" // availability.status, derived per patch
         ? t("metaDisabled")
-        : t("metaRetired")
+        : r.status === "unseen"
+          ? t("metaUnseen", { source })
+          : t("metaRetired")
       : statsOn && r.wr == null
         ? r.fresh
           ? t("metaNew")
@@ -306,7 +311,7 @@ export function BroadcastAugmentList({
                 <SynergyPanel augmentId={r.augmentId} name={r.name} wr={r.wr} />
               ) : (
                 <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                  {retired ? t("synRetired") : t("synNoStats")}
+                  {retired && r.status !== "unseen" ? t("synRetired") : t("synNoStats")}
                 </p>
               )}
             </div>
