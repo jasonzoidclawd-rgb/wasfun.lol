@@ -10,6 +10,21 @@ const intlMiddleware = createIntlMiddleware(routing);
 const canonicalSite = new URL(SITE_URL);
 const AUTH_CALLBACK_PATH = "/auth/callback";
 
+/**
+ * Every route is an ASCII slug, so a path with other characters (a link
+ * pasted together with the sentence after it: /sitemap.xml，以及…) names no
+ * page. Answer it with the 404 here: rendered, it crashes on Vercel with a 500,
+ * because Next.js copies the path into the x-next-cache-tags header, which
+ * cannot carry characters past Latin-1 (ERR_INVALID_CHAR).
+ */
+export function isNonAsciiPath(pathname: string): boolean {
+  try {
+    return /[^\x00-\x7F]/.test(decodeURIComponent(pathname));
+  } catch {
+    return true; // malformed escapes name no page either
+  }
+}
+
 function canonicalEntryRedirectUrl(request: NextRequest): URL | null {
   const url = request.nextUrl.clone();
   let changed = false;
@@ -39,6 +54,10 @@ function canonicalEntryRedirectUrl(request: NextRequest): URL | null {
 }
 
 export default async function proxy(request: NextRequest) {
+  if (isNonAsciiPath(request.nextUrl.pathname)) {
+    return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
+  }
+
   const canonicalRedirect = canonicalEntryRedirectUrl(request);
   if (canonicalRedirect) {
     return NextResponse.redirect(canonicalRedirect);
@@ -84,5 +103,7 @@ export const config = {
   matcher: [
     "/patch-notes/:path*",
     "/((?!api|_next|_vercel|.*\\..*|manifest\\.json|sw\\.js).*)",
+    // a dotted path skips the line above; one with an encoded non-ASCII byte still needs the 404
+    "/((?!api|_next|_vercel).*%[89a-fA-F][0-9a-fA-F].*)",
   ],
 };
