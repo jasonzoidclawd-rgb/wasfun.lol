@@ -5,6 +5,7 @@
 #   sudo bash deploy/mac-mini/setup-mac.sh                     install / update everything
 #   sudo bash deploy/mac-mini/setup-mac.sh --import-env FILE   install FILE (from `vercel env pull`)
 #                                                              as /etc/wasfun/web.env, then delete FILE
+#   sudo bash deploy/mac-mini/setup-mac.sh --fill-missing      ask again for production secrets still missing
 #   sudo bash deploy/mac-mini/setup-mac.sh --uninstall         stop and remove the services (keeps /opt/wasfun)
 #
 # What it sets up (docs/operations/mac-mini-hosting.md has the why):
@@ -43,30 +44,82 @@ fi
 
 as_app() { sudo -u "$APP_USER" -H "$@"; }
 
+# Production values Vercel marks "Sensitive" come back EMPTY from `vercel env
+# pull`, and the dashboard cannot show them either, so they must come from
+# where they were made. An empty KEY="" must never reach the app: code such as
+# `process.env.NEXT_PUBLIC_SITE_URL ?? default` treats "" as set.
+# KEY|where to find it
+NEEDED=(
+  "SUPABASE_SERVICE_ROLE_KEY|Supabase -> project krmyzbcoifdpgrszcfun -> Project Settings -> API Keys -> service_role (Reveal)"
+  "NEXT_PUBLIC_GOOGLE_CLIENT_ID|Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client IDs (ends in .apps.googleusercontent.com); also in Supabase -> Authentication -> Providers -> Google"
+  "R2_ACCOUNT_ID|Cloudflare -> R2 -> Overview, right side: Account ID"
+  "R2_BUCKET|Cloudflare -> R2 -> the bucket's name"
+  "R2_ACCESS_KEY_ID|the R2 API token you made today (or R2 -> Manage API tokens -> Create, Object Read & Write on that bucket)"
+  "R2_SECRET_ACCESS_KEY|shown once next to the Access Key ID when the R2 token was created"
+)
+# Public twins the Supabase integration exports unmarked: KEY=SOURCE.
+TWINS=(NEXT_PUBLIC_SUPABASE_URL=SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY=SUPABASE_ANON_KEY)
+
+env_value() { grep -E "^$1=" "$ETC/web.env" 2>/dev/null | tail -1 | sed -E "s/^$1=//; s/^\"(.*)\"\$/\1/"; }
+env_set() {
+  local key=$1 val=$2 tmp
+  tmp=$(mktemp "$ETC/web.env.XXXXXX")
+  grep -Ev "^$key=" "$ETC/web.env" > "$tmp" || true
+  printf '%s=%s\n' "$key" "$val" >> "$tmp"
+  chown root:"$APP_USER" "$tmp"; chmod 0640 "$tmp"
+  mv "$tmp" "$ETC/web.env"
+}
+
+fill_missing() {
+  local entry key hint val asked=false
+  for entry in "${NEEDED[@]}"; do
+    key=${entry%%|*}; hint=${entry#*|}
+    [ -n "$(env_value "$key")" ] && continue
+    if ! $asked; then
+      say "Paste each missing value (typing is hidden; Enter alone skips it)"
+      asked=true
+    fi
+    printf '\n%s\n  where: %s\n  value: ' "$key" "$hint"
+    IFS= read -r -s val < /dev/tty || val=""
+    echo
+    val=$(printf '%s' "$val" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
+    if [ -n "$val" ]; then env_set "$key" "$val"; echo "  saved"; else echo "  skipped"; fi
+  done
+  $asked || say "Nothing missing."
+}
+
 import_env() {
-  local src=$1
+  local src=$1 key val pair empty=""
   [ -f "$src" ] || { echo "No such file: $src" >&2; exit 1; }
   install -d -m 0750 -o root -g "$APP_USER" "$ETC"
-  # Drop comments and Vercel's own system variables (VERCEL=1 would switch on
-  # Vercel-only scripts); keep everything else exactly as Vercel wrote it.
-  grep -Ev '^[[:space:]]*(#|$)|^(NEXT_PUBLIC_)?VERCEL(_[A-Z0-9_]*)?=|^(TURBO|NX)_[A-Z0-9_]*=' "$src" > "$ETC/web.env.new" || true
+  # Drop comments, empty values and Vercel's own system variables (VERCEL=1
+  # would switch on Vercel-only scripts); keep everything else exactly as
+  # Vercel wrote it.
+  grep -Ev '^[[:space:]]*(#|$)|^(NEXT_PUBLIC_)?VERCEL(_[A-Z0-9_]*)?=|^(TURBO|NX)_[A-Z0-9_]*=' "$src" \
+    | grep -Ev '^[A-Za-z0-9_]+=("")?$' > "$ETC/web.env.new" || true
+  empty=$(grep -E '^[A-Za-z0-9_]+=("")?$' "$src" | sed -E 's/=.*//' | grep -Ev '^(NEXT_PUBLIC_)?VERCEL' || true)
   install -m 0640 -o root -g "$APP_USER" "$ETC/web.env.new" "$ETC/web.env"
   rm -f "$ETC/web.env.new" "$src"
+  for pair in "${TWINS[@]}"; do
+    key=${pair%%=*}
+    if [ -z "$(env_value "$key")" ]; then
+      val=$(env_value "${pair#*=}")
+      [ -n "$val" ] && env_set "$key" "$val" && echo "  $key copied from ${pair#*=}"
+    fi
+  done
   say "Installed $ETC/web.env with $(grep -c '=' "$ETC/web.env") variables:"
   sed -E 's/=.*//' "$ETC/web.env" | sort | sed 's/^/    /'
-  local empty
-  empty=$(grep -E '^[A-Z0-9_]+=("")?$' "$ETC/web.env" | sed -E 's/=.*//' || true)
   if [ -n "$empty" ]; then
-    say "These came back EMPTY (Vercel does not export 'Sensitive' variables)."
-    echo "Copy each value from Vercel by hand: sudo nano $ETC/web.env"
+    echo; echo "Vercel left these empty (Sensitive); unused ones are simply left out:"
     echo "$empty" | sed 's/^/    /'
   fi
+  fill_missing
   # NEXT_PUBLIC_* values are baked in at build time: rebuild with them.
   touch "$ROOT/state/force" 2>/dev/null && chown "$APP_USER" "$ROOT/state/force" || true
   launchctl kickstart -k system/lol.wasfun.web 2>/dev/null || true
   launchctl kickstart system/lol.wasfun.deploy 2>/dev/null || true
   echo
-  echo "A rebuild with these values has started. Watch it: tail -f $ROOT/log/deploy.log"
+  echo "A build with these values has started. Watch it: tail -f $ROOT/log/deploy.log"
 }
 
 uninstall() {
@@ -80,6 +133,9 @@ uninstall() {
 
 case "${1:-}" in
   --import-env) import_env "${2:?usage: --import-env FILE}"; exit 0 ;;
+  --fill-missing) fill_missing; touch "$ROOT/state/force"; chown "$APP_USER" "$ROOT/state/force"
+    launchctl kickstart -k system/lol.wasfun.web 2>/dev/null || true
+    launchctl kickstart system/lol.wasfun.deploy 2>/dev/null || true; exit 0 ;;
   --uninstall) uninstall; exit 0 ;;
 esac
 

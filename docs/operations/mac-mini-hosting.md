@@ -35,6 +35,14 @@ Mac mini (macOS, Apple silicon)
 | Releases kept | 2 | Disk on the Mini is shared with replays and CI. |
 | Power | `pmset -a sleep 0 disksleep 0 autorestart 1 womp 1` | Never sleep; start again after a power cut. The display may still sleep. |
 
+Production secrets: 16 of Vercel's production variables are type
+"Sensitive" (checked 2026-11-07), which `vercel env pull` returns empty and
+the dashboard cannot reveal. Only six are read by the app; `setup-mac.sh`
+prompts for those (`NEEDED`, with where each comes from), copies the public
+Supabase twins from the integration's unmarked `SUPABASE_URL` /
+`SUPABASE_ANON_KEY`, and drops every empty value, because
+`process.env.X ?? default` treats `""` as set (`src/lib/site.ts`).
+
 The deploy contract is `deploy/oracle/deploy.sh`'s, ported: build only when
 a web path changed, build beside the live release, smoke-test 9 pages on
 3301, switch `/opt/wasfun/current`, restart, switch back by itself if the new
@@ -83,8 +91,12 @@ Vercel 已經整站封鎖，所以不用「先灰雲指向 Vercel」那一步，
    cd ~/Desktop/wasfun.lol && npx --yes vercel@latest link --yes --project mayhem-oracle && npx --yes vercel@latest env pull --yes --environment=production /tmp/wasfun.env && sudo bash deploy/mac-mini/setup-mac.sh --import-env /tmp/wasfun.env
    ```
 
-   列出的「EMPTY」是 Vercel 不給下載的敏感變數：到 Vercel → Settings → Environment Variables
-   複製值，`sudo nano /etc/wasfun/web.env` 填上。匯入後第一次建置會自動開始。
+   Vercel 標成「敏感（Sensitive）」的值下載回來是空的，**Vercel 網頁上也看不到**，所以腳本會接著
+   一個一個問你（輸入不顯示，按 Enter 可跳過），並寫出每個值在哪裡找：
+   `SUPABASE_SERVICE_ROLE_KEY`（Supabase）、`NEXT_PUBLIC_GOOGLE_CLIENT_ID`（Google Cloud）、
+   `R2_ACCOUNT_ID` / `R2_BUCKET` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY`（Cloudflare R2，
+   就是你今天換的那組）。Supabase 網址與公開金鑰會自動從整合帶進來；程式沒用到的空值直接略過。
+   之後要補：`sudo bash deploy/mac-mini/setup-mac.sh --fill-missing`。填完第一次建置會自動開始。
 
 3. **網域搬到 Cloudflare**：照 `docs/operations/oracle-cloud-setup.zh-TW.md` 第 5 節
    （先關 Porkbun 的 DNSSEC，再換 nameserver）。指向 Vercel 的兩筆紀錄可以直接刪。
