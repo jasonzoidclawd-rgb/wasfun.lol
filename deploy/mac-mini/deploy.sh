@@ -158,8 +158,9 @@ mkdir -p .next/cache
 ln -s "$SHARED/images-cache" .next/cache/images
 
 # Boot the new release on a spare port and check the pages that matter.
+# Same host flags as web-run.sh (why: see there).
 WASFUN_CLIENT_IP_HEADER=cf-connecting-ip \
-  "$ROOT/node/bin/node" ./node_modules/next/dist/bin/next start -H 127.0.0.1 -p "$SMOKE_PORT" \
+  "$ROOT/node/bin/node" --dns-result-order=ipv4first ./node_modules/next/dist/bin/next start -H localhost -p "$SMOKE_PORT" \
   > "$STATE/smoke.log" 2>&1 &
 smoke_pid=$!
 up=false
