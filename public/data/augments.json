@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-07T01:29:36.374475+00:00",
+  "scraped_at": "2026-11-07T15:59:36.339361+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,9 +10,9 @@
   "counts": {
     "augments": 318,
     "availability": {
-      "confirmed_live": 258,
+      "confirmed_live": 246,
       "candidate_registry_present": 0,
-      "disabled": 1,
+      "disabled": 13,
       "removed": 57,
       "unverified_legacy": 2,
       "conflict": 0
@@ -1736,11 +1736,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "靈魂炸彈",
       "name_zh_CN": "灵魄炸弹",
@@ -2761,11 +2761,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "大師鑄造",
       "name_zh_CN": "大师铸就",
@@ -3129,11 +3129,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "quest",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "牙仙",
       "name_zh_CN": "牙仙子",
@@ -7132,11 +7132,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "無盡屠滅",
       "name_zh_CN": "无尽大杀四方",
@@ -8103,11 +8103,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "鯊魚誘餌",
       "name_zh_CN": "鲨鱼诱饵",
@@ -8649,11 +8649,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "自然治療",
       "name_zh_CN": "自然即是治愈",
@@ -9201,11 +9201,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "陰魂不散",
       "name_zh_CN": "濒死悟道",
@@ -9689,11 +9689,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "鯊魚風暴",
       "name_zh_CN": "鲨鱼暴风",
@@ -10724,11 +10724,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "雪爆",
       "name_zh_CN": "冰雪爆裂",
@@ -10847,14 +10847,14 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active",
+        "lifecycle": "removed",
         "lifecycle_patch": "26.19",
         "lifecycle_event": "added",
         "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "高能量場域",
       "name_zh_CN": "电涌力场",
@@ -13211,11 +13211,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "拍拍鼓勵",
       "name_zh_CN": "轻拍背部",
@@ -14192,11 +14192,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "伸縮手掌黏黏樂",
       "name_zh_CN": "软弹啪叽抓",
@@ -16994,7 +16994,7 @@
       "name_vi": "ONG KÌA!!!",
       "name_tr": "ARILAR!!!",
       "name_pl": "PSZCZOŁY!!!",
-      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them over 1.1 seconds, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 140 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 35 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%.",
+      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them over 1.1 seconds, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 140 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 35 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%. The damage dealt by this augment counts as persistent area damage, thus it is able to trigger spell effects.",
       "wikiRarity": "gold",
       "description_zh_TW": "每隔一段時間，下一次技能命中敵方英雄時，丟出一個會爆炸的蜂巢，緩速敵軍並在一小段時間內造成一定的魔法傷害。 蜜蜂會附加命中效果。",
       "description_zh_CN": "每过一段时间，你的下一个命中敌方英雄的技能会发射一个会爆炸的小蜜蜂巢穴，在一段短时间里造成魔法伤害和减速。 小蜜蜂附带攻击特效。",
@@ -17055,7 +17055,7 @@
       "name_vi": "Tai To Mặt Lớn",
       "name_tr": "İtibarlı",
       "name_pl": "Gruba Ryba",
-      "wikiDescription": "Convert 75% of your total attack speed into critical strike damage, at a rate of 0.67% critical strike damage per 1% attack speed. Additionally, you gain 25% bonus attack damage and 35% critical strike damage. Critical strike damage granted from this effect only applies to basic attacks that critically strike.",
+      "wikiDescription": "Convert 75% of your total attack speed into critical strike damage, at a rate of 0.67% critical strike damage per 1% attack speed. Additionally, you gain 25% bonus attack damage and 35% critical strike damage.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得@Calc_Bonus_Crit_Damage@暴擊傷害和@Calc_Bonus_AD@額外物攻。 @Calc_Percent_AS_To_Convert@攻速轉換為暴擊傷害。",
       "description_zh_CN": "获得@Calc_Bonus_Crit_Damage@暴击伤害和@Calc_Bonus_AD@额外攻击力。 你的@Calc_Percent_AS_To_Convert@攻击速度转化为暴击伤害。",
@@ -18763,7 +18763,7 @@
       "name_vi": "Khúc Vũ Tử Thần",
       "name_tr": "Ölüm Dansı",
       "name_pl": "Taniec Śmierci",
-      "wikiDescription": "Replace a summoner spell with A Dance with Death. A Dance with Death: Enter a contract with death for 6 seconds, opening a rift to the underworld beneath you and chaining you to it for the duration, during which you are also invulnerable and gain a minimum health threshold equal to 25 health. Over the first second, you become displacement immune and unable to act, and afterwards blink in the target direction. For the remaining duration, you are inflicted with a health threshold equal to 100% – 1% (based on seconds elapsed) of your maximum health. If your current health is above the threshold at each interval, it is reduced to the maximum health ratio of the threshold. If you score a takedown against a champion within 3 seconds of damaging them before the end of the duration, your contract is fulfilled and this effect ends. The health threshold is removed, you are healed for 250 – 1000 (based on level) (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration), you blink back to the rift's location, the rift closes, and A Dance with Death's current cooldown is reduced by 20 seconds. Otherwise, if the duration expires, you fail your contract and are dragged into the rift, where you are executed upon arrival. The health threshold cannot be modified nor exceeded by any means. The pull towards the rift is a forced displacement. While being pulled into the rift, the champion is rendered untargetable and unable to act.",
+      "wikiDescription": "Replace a summoner spell with A Dance with Death. A Dance with Death: Enter a contract with death for 6 seconds, opening a rift to the underworld beneath you and chaining you to it for the duration, during which you are also invulnerable and gain a minimum health threshold equal to 25 health. Over the first second, you become displacement immune and unable to act, and afterwards blink in the target direction. For the remaining duration, you are inflicted with a health threshold equal to 100% – 1% (based on seconds elapsed) of your maximum health. If your current health is above the threshold at each interval, it is reduced to the maximum health ratio of the threshold. After the first second, if you score a takedown against a champion within 3 seconds of damaging them before the end of the duration, your contract is fulfilled and this effect ends. The health threshold is removed, you are healed for 250 – 1000 (based on level) (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration), you blink back to the rift's location, the rift closes, and A Dance with Death's current cooldown is reduced by 20 seconds. Otherwise, if the duration expires, you fail your contract and are dragged into the rift, where you are executed upon arrival. The health threshold cannot be modified nor exceeded by any means. The pull towards the rift is a forced displacement. While being pulled into the rift, the champion is rendered untargetable and unable to act.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "將一個召喚師技能替換為{{Kiwi_Augment_Totentanz_Summoner_Name}}。 {{Kiwi_Augment_Totentanz_Summoner_Name}}：向前瞬移，並變成不死之身。在@Buff_Duration@秒內參與擊殺，否則 你會死亡。",
       "description_zh_CN": "将一个召唤师技能替换为{{Kiwi_Augment_Totentanz_Summoner_Name}}。 {{Kiwi_Augment_Totentanz_Summoner_Name}}：向前闪烁并进入不可被击杀状态。在@Buff_Duration@秒内参与击杀一个英雄，否则 你会直接阵亡。",
@@ -18885,7 +18885,7 @@
       "name_vi": "Nâng Cấp Quyền Trượng Bão Tố",
       "name_tr": "Geliştirme: Yıldırım Asası",
       "name_pl": "Ulepsz Przepływ Burzy",
-      "wikiDescription": "Upgrades Stormsurge, empowering Squall to strike the area around the primary target with lightning (350 radius) after its delay, dealing magic damage equal to 10% (+ 2% per 100 AP) of the target's maximum health to enemies hit. Enemy champions hit by the blast are also inflicted with Squall, causing lightning to strike the area around them after the same delay. Subsequent blasts from these secondary targets do not inflict Squall to champions hit. Additionally, gain 500. Squall's electric field from the target dying before the lightning strike does not apply this augment's effects.",
+      "wikiDescription": "Upgrades Stormsurge, empowering Squall to strike the area around the primary target with lightning (350 radius) after its delay, dealing magic damage equal to 10% (+ 2% per 100 AP) of the target's maximum health to enemies hit. Enemy champions hit by the blast are also inflicted with Squall, causing lightning to strike the area around them after the same delay, dealing the same damage. Subsequent blasts from these secondary targets do not inflict Squall to champions hit. Additionally, gain 500. Squall's electric field from the target dying before the lightning strike does not apply this augment's effects.",
       "wikiRarity": "gold",
       "description_zh_TW": "雷霆風暴的暴風現在必定會在範圍內引爆，造成最大生命的魔法傷害。 最初爆炸波及到的敵方英雄會被附加暴風標記。 獲得 @Gold@金錢。",
       "description_zh_CN": "风暴狂涌 - 风啸现在总会在一个区域内引爆，基于最大生命值造成魔法伤害。 被初段引爆命中的敌方英雄会被风啸标记。 获得@Gold@金币。",
@@ -18946,7 +18946,7 @@
       "name_vi": "Vũ Khí Định Mệnh",
       "name_tr": "Kaderin Silahı",
       "name_pl": "Broń Przeznaczenia",
-      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 50 per 1 point of ability haste. 20 per 1 point of ability power. 33.3 per 1 point of attack damage. 25 per 1% of attack speed. 20 per 1 point of armor. 20 per 1 point of magic resistance. 40 per 1% of critical strike chance. 166.6 per 1% of critical strike damage. 50 per 1 point of lethality. 66.6 per 1 point of flat magic penetration. 66.6 per 1% of percentage armor penetration. 111.1 per 1% of percentage magic penetration. 40 per 1% of life steal. 40 per 1% of omnivamp. 66.6 per 1% of percentage movement speed. 50 per 1% of heal and shield power. 2.6 per 1 point of health. 1 per 1 point of mana. Wooglet's Witchcap is not recognized as a Legendary item. Instead, once completed, the upgrades get stored and immediately applied to the next eligible item you purchase",
+      "wikiDescription": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all upgradeable stats on this item by exactly 200, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found. Statistics' gold value and eligible stats to be increased for the item: 50 per 1 point of ability haste. 20 per 1 point of ability power. 33.3 per 1 point of attack damage. 25 per 1% of attack speed. 20 per 1 point of armor. 20 per 1 point of magic resistance. 40 per 1% of critical strike chance. 166.6 per 1% of critical strike damage. 50 per 1 point of lethality. 66.6 per 1 point of flat magic penetration. 66.6 per 1% of percentage armor penetration. 111.1 per 1% of percentage magic penetration. 40 per 1% of life steal. 40 per 1% of omnivamp. 66.6 per 1% of percentage movement speed. 50 per 1% of heal and shield power. 2.6 per 1 point of health. 1 per 1 point of mana. Weapon of Destiny's interaction with the Quest: Wooglet's Witchcap augment: If Weapon of Destiny upgrades Rabadon's Deathcap or Zhonya's Hourglass, and the quest is completed afterward, the upgrade is not transferred to Wooglet's Witchcap as it is not a Legendary item. Instead, the number of takedowns/stat upgrades from the previously upgraded item is stored and the upgrade is transferred to the first eligible Legendary item in the inventory, or to the next Legendary item that is purchased if none are available. PENDING FOR TEST: Weapon of Destiny's interaction with the Quest: Icathia's Fall and Quest: Urf's Champion augments.",
       "wikiRarity": "gold",
       "description_zh_TW": "你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。",
       "description_zh_CN": "你的第一件传说级装备成为命运之武器，属性基于参与击杀英雄数提升。",
