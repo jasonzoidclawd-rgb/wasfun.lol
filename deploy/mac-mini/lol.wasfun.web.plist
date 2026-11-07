@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- wasfun.lol web server (next start on 127.0.0.1:3300). Installed by
+     setup-mac.sh into /Library/LaunchDaemons, so it runs from boot, before
+     anyone logs in. Cloudflare Tunnel is the one way in. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>lol.wasfun.web</string>
+  <key>UserName</key>
+  <string>_wasfun</string>
+  <key>GroupName</key>
+  <string>_wasfun</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/opt/wasfun/bin/web-run.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/opt/wasfun/home</string>
+    <key>PATH</key>
+    <string>/opt/wasfun/node/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>3</integer>
+  <key>StandardOutPath</key>
+  <string>/opt/wasfun/log/web.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/wasfun/log/web.log</string>
+</dict>
+</plist>
