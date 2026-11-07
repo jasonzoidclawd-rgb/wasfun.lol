@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GUIDE_LANGUAGES } from "../setup/strings";
 import { SHARING_STRINGS } from "./strings";
@@ -15,9 +16,13 @@ describe("sharing strings", () => {
     }
   });
 
-  it("states the daily cap collector.rs enforces", () => {
+  it("states the daily cap collector.rs enforces: own games plus teammates' games", () => {
+    const collector = readFileSync(new URL("../../src-tauri/src/collector.rs", import.meta.url), "utf-8");
+    const limit = (name: string) => Number(new RegExp(`pub const ${name}: u16 = (\\d+);`).exec(collector)?.[1]);
+    const cap = String(limit("DAILY_EXPORT_LIMIT") + limit("TEAMMATE_DAILY_LIMIT"));
+    expect(cap).toBe("200");
     for (const language of GUIDE_LANGUAGES) {
-      expect(SHARING_STRINGS[language].how, language).toContain("40");
+      expect(SHARING_STRINGS[language].how, language).toContain(cap);
     }
   });
 

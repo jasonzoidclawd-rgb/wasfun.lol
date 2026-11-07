@@ -50,11 +50,13 @@ export interface TelemetryDeps {
 
 const MAX_BODY_BYTES = 5_000_000;
 /**
- * Games one device may add per day. The overlay stops at 40 (collector.rs
- * DAILY_EXPORT_LIMIT); a linked TW crawler on an alt sends more, so only
- * anonymous devices are held to it.
+ * Games one device may add per day: the overlay's own games plus the
+ * teammates' games its champion select table reads (collector.rs
+ * DAILY_EXPORT_LIMIT 40 + TEAMMATE_DAILY_LIMIT 160, owner decision
+ * 2026-11-07). A linked TW crawler on an alt sends more, so only anonymous
+ * devices are held to it.
  */
-export const ANONYMOUS_DAILY_GAMES = 40;
+export const ANONYMOUS_DAILY_GAMES = 200;
 
 function json(body: unknown, status: number): Response {
   return Response.json(body, { status });

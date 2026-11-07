@@ -8,11 +8,14 @@
 //!   changes. There is no pause: sharing stops by uninstalling.
 //! - Reads only the signed-in player's own history and those games' details,
 //!   with GETs (`CLIENT_READS`), and never while a game or champion select runs.
-//!   It never reads other players' histories (the champion select panel's
-//!   teammate table does, on this computer only: `teammates.rs`).
+//! - The game pages the champion select teammate table reads (`teammates.rs`)
+//!   are queued here too, in the same de-identified form as `snowball` games
+//!   without contributor rounds, at most `TEAMMATE_DAILY_LIMIT` a day (owner
+//!   decision 2026-11-07, "照著Ａ做都能順便收集數據").
 //! - Each augment screen the overlay read in the game rides along as a
 //!   contributor round: the cards on offer, rerolls, and the card taken.
-//! - At most `DAILY_EXPORT_LIMIT` games a day; a game is sent once.
+//! - At most `DAILY_EXPORT_LIMIT` own games and `TEAMMATE_DAILY_LIMIT`
+//!   teammates' games a day; a game is sent once.
 
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
@@ -32,17 +35,21 @@ use crate::upload_queue::UploadQueue;
 /// Nobody plays more Mayhem games than this in a day; more is a broken client
 /// or an abuse of the upload.
 pub const DAILY_EXPORT_LIMIT: u16 = 40;
+/// Teammates' games (`teammates.rs`) sent a day at most, on top of the
+/// player's own: about four champion selects' worth. The server's
+/// `ANONYMOUS_DAILY_GAMES` is the sum of the two.
+pub const TEAMMATE_DAILY_LIMIT: u16 = 160;
 /// Bump when the export gains a field, so players are asked again. 2: the
 /// terms became required (1 was the opt-in ask). 3: the terms say the
-/// champion select panel reads teammates' recent games, on this computer only
-/// (`teammates.rs`, 2026-11-07).
+/// champion select panel reads teammates' recent games and shares those games
+/// in the same anonymous form (`teammates.rs`, 2026-11-07).
 pub const CONSENT_VERSION: u8 = 3;
 /// How often the collector looks at the client while it is allowed to.
 pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
 /// Games read per tick, so a first look at 20 games spreads over minutes.
 const GAMES_PER_TICK: usize = 3;
-/// Game hashes remembered as sent; the client keeps about the last 20 games.
-const SENT_GAMES_KEPT: usize = 200;
+/// Game hashes remembered as sent: a day's own and teammates' games, several times over.
+const SENT_GAMES_KEPT: usize = 1000;
 /// Augment screens a game can hold (four picks plus Headliner extras).
 pub const MAX_SCREENS: u8 = 6;
 /// Screens recorded per pick: the first one plus rerolls.
@@ -68,6 +75,7 @@ struct CollectorSettings {
     consent_version: u8,
     export_date: String,
     exported_today: u16,
+    teammate_exported_today: u16,
     sent_games: VecDeque<String>,
     /// The anonymous upload key wasfun.lol issued this install.
     device_token: Option<String>,
@@ -79,6 +87,7 @@ impl CollectorSettings {
         if self.export_date != today {
             self.export_date = today;
             self.exported_today = 0;
+            self.teammate_exported_today = 0;
         }
     }
 
@@ -255,11 +264,76 @@ impl CollectorState {
         })
     }
 
+    /// Queues the game pages the teammate table read, de-identified, as one
+    /// batch; returns how many were queued. Nothing before the terms are
+    /// accepted or the frontend has sent the champion and augment lists. A
+    /// game with `self_puuid` in it is left to the player's own sharing, which
+    /// adds the augment screens they saw.
+    pub fn queue_teammate_games(
+        &self,
+        pages: &[serde_json::Value],
+        self_puuid: Option<&str>,
+    ) -> Result<usize, String> {
+        if !self.accepted() {
+            return Ok(0);
+        }
+        let Some(catalog) = self.catalog.lock().ok().and_then(|catalog| catalog.clone()) else {
+            return Ok(0);
+        };
+        let mut exports = Vec::new();
+        for page in pages {
+            let Some(game_id) = page.get("gameId").and_then(crate::sanitize::value_as_string) else {
+                continue;
+            };
+            let hash = game_hash(&game_id);
+            let mine = self_puuid.is_some_and(|puuid| has_player(page, puuid));
+            if mine || self.read(|settings| settings.sent_games.contains(&hash)) {
+                continue;
+            }
+            match sanitize_match(page, &catalog, MatchSource::Snowball, None) {
+                Ok(export) => {
+                    if !self.reserve_teammate_export(&hash)? {
+                        break;
+                    }
+                    exports.push(export);
+                }
+                Err(_) => self.update(|settings| settings.remember_sent(hash))?,
+            }
+        }
+        if !exports.is_empty() {
+            self.queue.enqueue_batch(&exports)?;
+        }
+        Ok(exports.len())
+    }
+
+    /// Takes one of today's teammate exports, or says the day's limit is reached.
+    fn reserve_teammate_export(&self, hash: &str) -> Result<bool, String> {
+        self.update(|settings| {
+            if settings.teammate_exported_today >= TEAMMATE_DAILY_LIMIT {
+                return false;
+            }
+            settings.teammate_exported_today += 1;
+            settings.remember_sent(hash.to_string());
+            true
+        })
+    }
+
     fn set_error(&self, error: Option<String>) {
         if let Ok(mut last_error) = self.last_error.lock() {
             *last_error = error;
         }
     }
+}
+
+/// Whether a game page lists the player with this PUUID.
+fn has_player(page: &serde_json::Value, puuid: &str) -> bool {
+    page.get("participantIdentities")
+        .and_then(serde_json::Value::as_array)
+        .is_some_and(|identities| {
+            identities.iter().any(|identity| {
+                identity.pointer("/player/puuid").and_then(serde_json::Value::as_str) == Some(puuid)
+            })
+        })
 }
 
 struct LcuClient {
@@ -947,6 +1021,58 @@ mod tests {
         let again = CollectorState::new(temp.path().to_path_buf()).unwrap();
         assert_eq!(again.status().exported_today, DAILY_EXPORT_LIMIT);
         assert!(again.read(|settings| settings.sent_games.contains(&"hash-0".to_string())));
+    }
+
+    #[test]
+    fn queues_teammates_games_de_identified_once_and_leaves_the_players_own_alone() {
+        let temp = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        let page = detail();
+        // Not before the terms are accepted and the lists are in.
+        assert_eq!(state.queue_teammate_games(&[page.clone()], None).unwrap(), 0);
+        state.accept().unwrap();
+        assert_eq!(state.queue_teammate_games(&[page.clone()], None).unwrap(), 0);
+        *state.catalog.lock().unwrap() = Some(catalog());
+
+        // A game the player is in is theirs to share, with their augment screens.
+        assert_eq!(
+            state.queue_teammate_games(&[page.clone()], Some("forbidden-puuid-1")).unwrap(),
+            0
+        );
+        assert_eq!(state.queue_teammate_games(&[page.clone(), page.clone()], Some("me")).unwrap(), 1);
+        assert_eq!(state.queue.queued_count(), 1);
+        // Sent once.
+        assert_eq!(state.queue_teammate_games(&[page.clone()], Some("me")).unwrap(), 0);
+        let batch = std::fs::read_dir(temp.path().join("telemetry-queue"))
+            .unwrap()
+            .flatten()
+            .map(|entry| entry.path())
+            .find(|path| path.to_string_lossy().ends_with(".json.gz"))
+            .map(|path| {
+                use std::io::Read;
+                let mut text = String::new();
+                flate2::read::GzDecoder::new(std::fs::File::open(path).unwrap())
+                    .read_to_string(&mut text)
+                    .unwrap();
+                text
+            })
+            .expect("a queued batch");
+        assert!(batch.contains("\"source\":\"snowball\""));
+        for forbidden in ["forbidden-puuid", "Forbidden Riot", "Forbidden Summoner", "991240001"] {
+            assert!(!batch.contains(forbidden), "{forbidden}");
+        }
+    }
+
+    #[test]
+    fn teammates_games_have_their_own_daily_limit() {
+        let temp = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        for index in 0..TEAMMATE_DAILY_LIMIT {
+            assert!(state.reserve_teammate_export(&format!("mate-{index}")).unwrap());
+        }
+        assert!(!state.reserve_teammate_export("one-more").unwrap());
+        // The player's own games still have theirs.
+        assert!(state.reserve_export("own").unwrap());
     }
 
     #[test]
