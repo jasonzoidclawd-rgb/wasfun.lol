@@ -28,7 +28,7 @@ describe("translated wiki text", () => {
       if (!suffix) continue;
       const text = curated(code).WeaponOfDestiny?.text ?? "";
       expect(text, code).not.toBe("");
-      expect(text.replace(/,/g, "."), code).toContain("28.571428");
+      expect(text.replace(/,/g, "."), code).toContain("111.1");
       expect(text, code).toContain("200");
     }
   });
