@@ -61,11 +61,20 @@ impl UploadQueue {
             .collect())
     }
 
-    pub fn mark_failure(&self, batch_path: &Path, now_epoch_seconds: i64) -> Result<(), String> {
+    /// Records why this attempt failed, so a stuck queue can be diagnosed from the
+    /// metadata file alone (status code and server message, or the network error).
+    pub fn mark_failure(
+        &self,
+        batch_path: &Path,
+        now_epoch_seconds: i64,
+        reason: &str,
+    ) -> Result<(), String> {
         let mut metadata = self.read_retry_metadata(batch_path)?;
         metadata.attempts += 1;
         metadata.next_attempt_epoch_seconds =
             now_epoch_seconds + retry_delay_seconds(metadata.attempts - 1) as i64;
+        metadata.last_attempt_epoch_seconds = Some(now_epoch_seconds);
+        metadata.last_error = Some(truncate_reason(reason));
         self.write_retry_metadata(batch_path, &metadata)
     }
 
@@ -103,14 +112,25 @@ impl UploadQueue {
                 .body(body)
                 .send()
                 .await;
-            match result.map(|response| upload_verdict(response.status().as_u16())) {
-                Ok(UploadVerdict::Accepted) => {
+            let response = match result {
+                Ok(response) => response,
+                Err(error) => {
+                    self.mark_failure(&path, now_epoch_seconds, &format!("network: {error}"))?;
+                    continue;
+                }
+            };
+            let status = response.status().as_u16();
+            match upload_verdict(status) {
+                UploadVerdict::Accepted => {
                     self.mark_success(&path)?;
                     uploaded += 1;
                 }
                 // The server will never take this batch; retrying only repeats the refusal.
-                Ok(UploadVerdict::Rejected) => self.mark_success(&path)?,
-                Ok(UploadVerdict::Retry) | Err(_) => self.mark_failure(&path, now_epoch_seconds)?,
+                UploadVerdict::Rejected => self.mark_success(&path)?,
+                UploadVerdict::Retry => {
+                    let body = response.text().await.unwrap_or_default();
+                    self.mark_failure(&path, now_epoch_seconds, &format!("HTTP {status}: {body}"))?;
+                }
             }
         }
         Ok(uploaded)
@@ -163,6 +183,22 @@ struct Batch<'a> {
 struct RetryMetadata {
     attempts: u32,
     next_attempt_epoch_seconds: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    last_attempt_epoch_seconds: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    last_error: Option<String>,
+}
+
+const MAX_REASON_CHARS: usize = 300;
+
+fn truncate_reason(reason: &str) -> String {
+    let trimmed = reason.trim();
+    if trimmed.chars().count() <= MAX_REASON_CHARS {
+        return trimmed.to_string();
+    }
+    let mut short: String = trimmed.chars().take(MAX_REASON_CHARS).collect();
+    short.push('…');
+    short
 }
 
 fn metadata_path(batch_path: &Path) -> PathBuf {
@@ -270,9 +306,72 @@ mod tests {
         .unwrap();
         let batch_path = queue.enqueue_batch(&[safe]).unwrap();
 
-        queue.mark_failure(&batch_path, 1_000).unwrap();
+        queue
+            .mark_failure(&batch_path, 1_000, "HTTP 503: unavailable")
+            .unwrap();
 
         assert!(queue.due_batches(1_029).unwrap().is_empty());
         assert_eq!(queue.due_batches(1_030).unwrap(), vec![batch_path]);
+    }
+
+    #[test]
+    fn a_failed_attempt_keeps_its_reason_and_time() {
+        let temp = tempfile::tempdir().unwrap();
+        let queue = UploadQueue::new(temp.path().to_path_buf()).unwrap();
+        let raw: Value =
+            serde_json::from_str(include_str!("../fixtures/lcu_match_mayhem.json")).unwrap();
+        let safe = sanitize_match(
+            &raw,
+            &MatchCatalog::default(),
+            MatchSource::OwnedHistory,
+            None,
+        )
+        .unwrap();
+        let batch_path = queue.enqueue_batch(&[safe]).unwrap();
+
+        queue
+            .mark_failure(
+                &batch_path,
+                1_000,
+                "HTTP 401: {\"error\":\"unauthenticated device\"}",
+            )
+            .unwrap();
+        queue
+            .mark_failure(
+                &batch_path,
+                2_000,
+                &format!("HTTP 500: {}", "x".repeat(1_000)),
+            )
+            .unwrap();
+
+        let meta: Value =
+            serde_json::from_slice(&std::fs::read(metadata_path(&batch_path)).unwrap()).unwrap();
+        assert_eq!(meta["attempts"], 2);
+        assert_eq!(meta["lastAttemptEpochSeconds"], 2_000);
+        let last_error = meta["lastError"].as_str().unwrap();
+        assert!(last_error.starts_with("HTTP 500: xxx"));
+        assert_eq!(last_error.chars().count(), MAX_REASON_CHARS + 1);
+    }
+
+    #[test]
+    fn metadata_written_before_reasons_existed_still_reads() {
+        let temp = tempfile::tempdir().unwrap();
+        let queue = UploadQueue::new(temp.path().to_path_buf()).unwrap();
+        let batch_path = temp.path().join("batch-1-00000000.json.gz");
+        std::fs::write(&batch_path, b"").unwrap();
+        std::fs::write(
+            metadata_path(&batch_path),
+            br#"{"attempts":26,"nextAttemptEpochSeconds":5}"#,
+        )
+        .unwrap();
+
+        assert_eq!(queue.due_batches(5).unwrap(), vec![batch_path.clone()]);
+        queue
+            .mark_failure(&batch_path, 10, "network: timed out")
+            .unwrap();
+        let meta: Value =
+            serde_json::from_slice(&std::fs::read(metadata_path(&batch_path)).unwrap()).unwrap();
+        assert_eq!(meta["attempts"], 27);
+        assert_eq!(meta["lastError"], "network: timed out");
     }
 }
