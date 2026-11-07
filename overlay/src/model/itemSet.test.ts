@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
 import {
-  HEADING_INDENT,
   ITEM_SET_PREFIX,
   buildItemSets,
   describeItemSetImport,
@@ -89,7 +88,7 @@ describe("buildItemSets", () => {
     expect(sets.map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Crit`, `${ITEM_SET_PREFIX}: Bruiser`]);
   });
 
-  const headings = (set: { blocks: { type: string }[] }) => set.blocks.map((block) => block.type.replace(HEADING_INDENT, ""));
+  const headings = (set: { blocks: { type: string }[] }) => set.blocks.map((block) => block.type);
 
   it("lays the first family out as start, boots, each core, then later items", () => {
     expect(headings(sets[0])).toEqual([
@@ -103,21 +102,21 @@ describe("buildItemSets", () => {
 
   it("writes each item under its base id and its 22xxxx copy, and folds repeats into a count", () => {
     const [start, boots, core1, core2, later] = sets[0].blocks;
-    const rest = (block: { items: { id: string; count: number }[] }, spare: number) => block.items.slice(spare);
-    expect(rest(start, 1)).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
-    expect(rest(core1, 2).map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
-    expect(rest(core2, 2).map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
+    const rest = (block: { items: { id: string; count: number }[] }) => block.items;
+    expect(rest(start)).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
+    expect(rest(core1).map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
+    expect(rest(core2).map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
     // 3036 is already in the first core, so it is not offered again as a later buy.
-    expect(rest(later, 1).map((item) => item.id)).toEqual(["3146", "6696"]);
-    expect(rest(boots, 1).map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
+    expect(rest(later).map((item) => item.id)).toEqual(["3146", "6696"]);
+    expect(rest(boots).map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
   });
 
-  it("starts every block with a spare of its first item and indents its heading, for the shop cuts both off", () => {
+  it("writes each block plainly, first item first, headings unpadded", () => {
     const [start, boots, core1] = sets[0].blocks;
-    expect(start.items.slice(0, 2)).toEqual([{ id: "2003", count: 1 }, { id: "2003", count: 2 }]);
-    expect(boots.items.slice(0, 2).map((item) => item.id)).toEqual(["3008", "3008"]);
-    expect(core1.items.slice(0, 3).map((item) => item.id)).toEqual(["3508", "223508", "3508"]);
-    sets.flatMap((set) => set.blocks).forEach((block) => expect(block.type.startsWith("\u3000\u3000")).toBe(true));
+    expect(start.items[0]).toEqual({ id: "2003", count: 2 });
+    expect(boots.items[0].id).toBe("3008");
+    expect(core1.items[0].id).toBe("3508");
+    sets.flatMap((set) => set.blocks).forEach((block) => expect(block.type).toBe(block.type.trim()));
   });
 
   it("leaves out boots the player skips and blocks with no items", () => {
