@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Installed as /opt/wasfun/bin/wasfun-deploy and run by launchd
+# (lol.wasfun.deploy) every 5 minutes. It fetches main and runs MAIN's own
+# deploy/mac-mini/deploy.sh, so deploy changes ship through a normal merge.
+set -euo pipefail
+export GIT_DIR=/opt/wasfun/repo.git
+export PATH="/opt/wasfun/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+git fetch --quiet origin +refs/heads/main:refs/heads/main
+script=/opt/wasfun/state/deploy.sh
+git show refs/heads/main:deploy/mac-mini/deploy.sh > "$script.tmp"
+mv "$script.tmp" "$script"
+exec bash "$script" "$@"

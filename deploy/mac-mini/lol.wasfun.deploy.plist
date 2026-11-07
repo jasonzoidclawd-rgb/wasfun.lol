@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- wasfun.lol deploy: every 5 minutes fetch main and run main's
+     deploy/mac-mini/deploy.sh. Installed by setup-mac.sh. Run it now with:
+     sudo launchctl kickstart system/lol.wasfun.deploy -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>lol.wasfun.deploy</string>
+  <key>UserName</key>
+  <string>_wasfun</string>
+  <key>GroupName</key>
+  <string>_wasfun</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/opt/wasfun/bin/wasfun-deploy</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/opt/wasfun/home</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>300</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/opt/wasfun/log/deploy.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/wasfun/log/deploy.log</string>
+</dict>
+</plist>
