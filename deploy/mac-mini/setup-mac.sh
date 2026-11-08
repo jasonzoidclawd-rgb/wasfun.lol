@@ -310,6 +310,9 @@ say "launchd daemons"
 for d in "${DAEMONS[@]}"; do
   install -m 0644 -o root -g wheel "$HERE/$d.plist" "/Library/LaunchDaemons/$d.plist"
   launchctl bootout "system/$d" 2>/dev/null || true
+  # bootout returns before a running job (a deploy mid-build) has stopped;
+  # bootstrapping then fails with "5: Input/output error". Wait until it is gone.
+  for _ in $(seq 1 30); do launchctl print "system/$d" >/dev/null 2>&1 || break; sleep 1; done
   launchctl bootstrap system "/Library/LaunchDaemons/$d.plist"
 done
 
