@@ -20,4 +20,8 @@ fi
 cd "$ROOT/current"
 # deploy.sh stops this pid to switch releases (exec keeps the pid).
 echo $$ > "$ROOT/state/web.pid"
-exec "$ROOT/node/bin/node" "$ROOT/current/node_modules/next/dist/bin/next" start -H 127.0.0.1 -p "${WASFUN_PORT:-3300}"
+# -H localhost, not 127.0.0.1: with -H 127.0.0.1 Next.js treats the i18n
+# middleware's rewrite (to http://localhost:PORT/en) as external and proxies
+# it, so every English page 307s to itself. ipv4first keeps the bind on
+# 127.0.0.1 (plain "localhost" would be ::1, which the tunnel does not use).
+exec "$ROOT/node/bin/node" --dns-result-order=ipv4first "$ROOT/current/node_modules/next/dist/bin/next" start -H localhost -p "${WASFUN_PORT:-3300}"
