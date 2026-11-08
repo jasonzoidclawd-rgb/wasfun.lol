@@ -74,8 +74,13 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 echo $$ > "$LOCK/pid"
 smoke_pid=
+rel=
+switched=false
 cleanup() {
   [ -n "${smoke_pid:-}" ] && kill "$smoke_pid" 2>/dev/null || true
+  # A run that stops before the switch (set -e, or launchd killing it) must not
+  # leave its ~4 GB release behind: repeated ones filled the disk (ENOSPC).
+  if [ -n "$rel" ] && ! $switched; then rm -rf "$rel"; fi
   rm -rf "$LOCK"
 }
 trap cleanup EXIT
@@ -202,6 +207,7 @@ wait_live() {
 # the link itself (macOS ln has no -T; -h stops it descending into the old target).
 previous=$(readlink "$CURRENT" 2>/dev/null || true)
 ln -sfhn "$rel" "$CURRENT"
+switched=true
 restart_web
 
 if ! wait_live; then
