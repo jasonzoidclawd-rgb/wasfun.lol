@@ -24,6 +24,9 @@ GIT_DIR=$ROOT/repo.git
 RELEASES=$ROOT/releases
 STATE=$ROOT/state
 SHARED=$ROOT/shared
+# $ROOT is root-owned, so this user cannot replace $ROOT/current itself. That is a
+# fixed symlink to shared/current (setup-mac.sh); the switch happens here.
+CURRENT=$SHARED/current
 KEEP_RELEASES=2
 SMOKE_PORT=3301
 LIVE_PORT=${WASFUN_PORT:-3300}
@@ -197,14 +200,14 @@ wait_live() {
 
 # Switch. The old release stays on disk for rollback.sh. `ln -sfhn` replaces
 # the link itself (macOS ln has no -T; -h stops it descending into the old target).
-previous=$(readlink "$ROOT/current" 2>/dev/null || true)
-ln -sfhn "$rel" "$ROOT/current"
+previous=$(readlink "$CURRENT" 2>/dev/null || true)
+ln -sfhn "$rel" "$CURRENT"
 restart_web
 
 if ! wait_live; then
   log "new release did not come up on :$LIVE_PORT; switching back to $previous"
   if [ -n "$previous" ] && [ -d "$previous" ]; then
-    ln -sfhn "$previous" "$ROOT/current"
+    ln -sfhn "$previous" "$CURRENT"
     restart_web
   fi
   echo "$head" > "$STATE/failed-sha"
@@ -235,7 +238,7 @@ fi
 
 # Keep the newest releases plus whatever is live. Release names start with
 # their UTC build time, so a name sort is age order.
-current=$(readlink "$ROOT/current")
+current=$(readlink "$CURRENT")
 find "$RELEASES" -mindepth 1 -maxdepth 1 -type d | sort -r | tail -n +$((KEEP_RELEASES + 1)) | while read -r old; do
   [ "$old" = "$current" ] || rm -rf "$old"
 done

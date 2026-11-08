@@ -209,6 +209,15 @@ install -d -m 0755 -o root -g wheel "$ROOT" "$ROOT/bin"
 install -d -m 0755 -o "$APP_USER" -g "$APP_USER" "$ROOT/releases" "$ROOT/state" "$ROOT/shared" \
   "$ROOT/shared/images-cache" "$ROOT/log"
 install -d -m 0700 -o "$APP_USER" -g "$APP_USER" "$ROOT/home" "$ROOT/home/.ssh"
+# $ROOT is root-owned, so _wasfun cannot create or replace $ROOT/current. Make it
+# a fixed symlink to shared/current (owned by _wasfun); deploy.sh switches that
+# one. If a live release is already linked directly, carry it over.
+old_target=$(readlink "$ROOT/current" 2>/dev/null || true)
+if [ -n "$old_target" ] && [ "$old_target" != "shared/current" ] && [ ! -e "$ROOT/shared/current" ]; then
+  ln -sfhn "$old_target" "$ROOT/shared/current"
+fi
+[ -L "$ROOT/shared/current" ] && chown -h "$APP_USER:$APP_USER" "$ROOT/shared/current"
+[ "$old_target" = "shared/current" ] || ln -sfhn shared/current "$ROOT/current"
 install -d -m 0750 -o root -g "$APP_USER" "$ETC"
 [ -f "$ETC/web.env" ] || install -m 0640 -o root -g "$APP_USER" /dev/null "$ETC/web.env"
 if [ ! -f "$ETC/deploy.env" ]; then
