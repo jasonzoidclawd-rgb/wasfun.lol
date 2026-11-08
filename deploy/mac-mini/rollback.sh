@@ -12,10 +12,11 @@ set -euo pipefail
 ROOT=/opt/wasfun
 RELEASES=$ROOT/releases
 STATE=$ROOT/state
+CURRENT=$ROOT/shared/current   # $ROOT/current -> shared/current (see deploy.sh)
 . "$ROOT/bin/env.sh"
 load_env_file /etc/wasfun/deploy.env
 
-current=$(readlink "$ROOT/current")
+current=$(readlink "$CURRENT")
 if [ -n "${1:-}" ]; then
   target="$RELEASES/$1"
 else
@@ -38,7 +39,7 @@ fi
 trap 'rm -rf "$LOCK"' EXIT
 echo $$ > "$LOCK/pid"
 
-ln -sfhn "$target" "$ROOT/current"
+ln -sfhn "$target" "$CURRENT"
 pid=$(cat "$STATE/web.pid" 2>/dev/null || true)
 [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
 printf 'rolled back to %s at %s\n' "$(basename "$target")" "$(date -u +%FT%TZ)" > "$STATE/hold"
