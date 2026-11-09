@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-08T16:28:57.691182+00:00",
+  "scraped_at": "2026-11-09T01:20:16.556253+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -19068,7 +19068,7 @@
       "name_vi": "RISE",
       "name_tr": "YÜKSEL",
       "name_pl": "POWSTAŃ",
-      "wikiDescription": "Your ultimate ability now gains a recast for 5 seconds if it scores the killing blow on an enemy champion. This may occur up to 2 times from the ultimate's initial cast, for a total of two recasts. The recast mimics the active effects of the ultimate ability as it was initially cast, but causes it to also deal 25% more damage than the previous cast.",
+      "wikiDescription": "Your ultimate ability now gains a recast for 5 seconds if it scores the killing blow on an enemy champion. This may occur up to 2 times from the ultimate's initial cast, for a total of two recasts. The recast mimics the active effects of the ultimate ability as it was initially cast, but causes it to also deal 25% more damage than the previous cast. Ultimate does not actually need to score the killing blow. Probably similar to Jhin Q.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "施放「{{SpellName}}」擊殺敵方英雄時，可以重施技能。 後續每次重施技能 都會造成額外傷害。",
       "description_zh_CN": "如果你使用【{{SpellName}}】技能击杀了一个敌方英雄，则可以再次施放一次该技能。 后续每次再次施放 都会造成额外伤害。",
