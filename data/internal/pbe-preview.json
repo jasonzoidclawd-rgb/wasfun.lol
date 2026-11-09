@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-  "observed_at": "2026-11-09T09:42:09.495762Z",
+  "observed_at": "2026-11-09T20:33:49.130099Z",
   "status": "fresh",
   "events": [
     {
@@ -585,7 +585,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8364504+branch.main.content.beta"
       },
-      "detected_at": "2026-11-09T09:42:09.495762Z",
+      "detected_at": "2026-11-09T20:33:49.130099Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -600,7 +600,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-      "last_seen_at": "2026-11-09T09:42:09.495762Z",
+      "last_seen_at": "2026-11-09T20:33:49.130099Z",
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png"
     },
     {
@@ -1533,7 +1533,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8364504+branch.main.content.beta"
       },
-      "detected_at": "2026-11-09T09:42:09.495762Z",
+      "detected_at": "2026-11-09T20:33:49.130099Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1548,7 +1548,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-      "last_seen_at": "2026-11-09T09:42:09.495762Z",
+      "last_seen_at": "2026-11-09T20:33:49.130099Z",
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png"
     },
     {
@@ -1987,7 +1987,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8364504+branch.main.content.beta"
       },
-      "detected_at": "2026-11-09T09:42:09.495762Z",
+      "detected_at": "2026-11-09T20:33:49.130099Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -2002,7 +2002,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-      "last_seen_at": "2026-11-09T09:42:09.495762Z",
+      "last_seen_at": "2026-11-09T20:33:49.130099Z",
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png"
     },
     {
@@ -4361,7 +4361,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8364504+branch.main.content.beta"
       },
-      "detected_at": "2026-11-09T09:42:09.495762Z",
+      "detected_at": "2026-11-09T20:33:49.130099Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.R.effect_amounts.Effect1Amount"
@@ -4378,7 +4378,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-      "last_seen_at": "2026-11-09T09:42:09.495762Z"
+      "last_seen_at": "2026-11-09T20:33:49.130099Z"
     },
     {
       "after": {

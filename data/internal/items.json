@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-09T09:30:22.443551+00:00",
+  "scraped_at": "2026-11-09T20:21:10.063458+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -2348,6 +2348,7 @@
       "wikiNotes": [
         "Dusk and Dawn's Spellblade does not apply any on-hit effects against structures.(unexpected)",
         "Dusk and Dawn's bonus damage and healing from Spellblade are triggered on-hit but do not do so again from the repeat on-hit application instance as Spellblade cannot be triggered more than once from the same attack on-hit.",
+        "Dusk and Dawn's repeat on-hit application will deal proc damage, and will transform the damage type of any on-hit effect applied this way to the same type.(unexpected)",
         "Spellblade's buff is granted at the start of an ability's cast time.",
         "The buff will not be removed if that ability is cancelled.(unexpected)"
       ],
