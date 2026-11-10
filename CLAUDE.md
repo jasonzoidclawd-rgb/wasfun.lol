@@ -182,15 +182,18 @@ folds the English text behind a label (`src/lib/patch-notes/locale-text.ts`).
 Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
 pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).
 Every server surface that returns augment statistics must check it; prove it
-with `scripts/verify_kill_switch.py --expect off` against a build.
+with `scripts/verify_kill_switch.py --expect off` against a build. On the Mac
+mini the variable lives in `/etc/wasfun/web.env`; after editing it, force a
+rebuild with `sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`
+(NEXT_PUBLIC values and prerendered pages are baked in at build time).
 
 ## Pointers
 
 - `docs/README.md` — docs lifecycle index (status of every doc)
 - `AGENTS.md` — agent operating rules · `CO_WORKFLOW.md` — Claude/Codex handoffs
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
-- `docs/handoffs/current-github-context.md` — dated operational handoff;
-  verify against git before trusting
+- `docs/handoffs/current-github-context.md` — historical snapshot of
+  2026-10-05; use `git log` / the GitHub PR list for current state
 - `docs/handoffs/overlay-current-state.md` — dated overlay operational
   handoff (auth, entitlement, collector, packaging); verify against code
 - `docs/plans/riot-api-bigquery-discovery.md` — draft future plan, not current

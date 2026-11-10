@@ -40,18 +40,22 @@ import_env() {
   install -d -m 0750 -o root -g "$APP_USER" "$ETC"
   # Drop comments and Vercel's own system variables (VERCEL=1 would switch on
   # Vercel-only scripts); keep everything else exactly as Vercel wrote it.
-  grep -Ev '^\s*(#|$)|^(NEXT_PUBLIC_)?VERCEL(_[A-Z0-9_]*)?=|^(TURBO|NX)_[A-Z0-9_]*=' "$src" > "$ETC/web.env.new" || true
+  # Also drop Vercel's "[SENSITIVE]" placeholders and empty KEY="" values: they
+  # would be baked into NEXT_PUBLIC_* at build time and "" counts as set.
+  local placeholder='^[A-Za-z0-9_]+=("\[SENSITIVE\]"|\[SENSITIVE\]|"")?$'
+  local dropped
+  dropped=$(grep -E "$placeholder" "$src" | sed -E 's/=.*//' | sort -u || true)
+  grep -Ev '^\s*(#|$)|^(NEXT_PUBLIC_)?VERCEL(_[A-Z0-9_]*)?=|^(TURBO|NX)_[A-Z0-9_]*=' "$src" | grep -Ev "$placeholder" > "$ETC/web.env.new" || true
   install -m 0640 -o root -g "$APP_USER" "$ETC/web.env.new" "$ETC/web.env"
   rm -f "$ETC/web.env.new"
   shred -u "$src" 2>/dev/null || rm -f "$src"
   say "Installed $ETC/web.env with $(grep -c '=' "$ETC/web.env") variables:"
   sed -E 's/=.*//' "$ETC/web.env" | sort | sed 's/^/    /'
-  local empty
-  empty=$(grep -E '^[A-Z0-9_]+=("")?$' "$ETC/web.env" | sed -E 's/=.*//' || true)
-  if [ -n "$empty" ]; then
-    say "These came back EMPTY (Vercel does not export 'Sensitive' variables)."
-    echo "Copy each value from Vercel by hand: sudo nano $ETC/web.env"
-    echo "$empty" | sed 's/^/    /'
+  if [ -n "$dropped" ]; then
+    say "Dropped (Vercel does not export 'Sensitive' variables, and cannot reveal them):"
+    echo "$dropped" | sed 's/^/    /'
+    echo "Add these by hand: sudo nano $ETC/web.env"
+    echo "The values come from where they were made (Supabase, Google Cloud, Cloudflare R2), not from Vercel."
   fi
   if systemctl is-active --quiet wasfun-web.service; then
     systemctl restart wasfun-web.service
