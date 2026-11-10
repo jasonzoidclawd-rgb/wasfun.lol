@@ -93,8 +93,8 @@ jobs:
         run: npm run build
 
       # A GITHUB_TOKEN push starts no workflows, so ci.yml and
-      # overlay-builds.yml never see the commit below, yet Vercel deploys it
-      # to production. Their checks therefore run here, before the push, copied
+      # overlay-builds.yml never see the commit below, yet the Mac mini deploy
+      # (deploy/mac-mini/) ships it to production. Their checks therefore run here, before the push, copied
       # verbatim (update-workflow-ordering.test.ts enforces the parity). They
       # run only when there is something to publish, to save Actions minutes;
       # the push shares their condition, so it cannot run without them.
@@ -226,7 +226,7 @@ jobs:
 
           exit "$check_status"
 
-      # Vercel auto-deploys on push via GitHub integration — no explicit step needed
+      # The Mac mini deploy (deploy/mac-mini/deploy.sh) picks up main on its own — no explicit step needed
 
       - name: Notify on failure
         if: failure()

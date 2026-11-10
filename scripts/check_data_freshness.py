@@ -24,7 +24,7 @@ from typing import Any
 
 from scrape_arammayhem import extract_patch, fetch
 import scrape_patch_notes
-from patch_version import compare_patches, patch_key
+from patch_version import RELEASES_PER_YEAR, compare_patches, patch_key
 import stats_freshness
 
 
@@ -111,9 +111,9 @@ def fetch_upstream_structural_patch() -> str | None:
 def patch_lag(published: str | None, upstream: str | None) -> int | None:
     """How many patches the published data trails upstream. None if unknowable.
 
-    Across a season rollover (26.24 -> 27.01) the minor number resets, so a
-    cross-major gap cannot be measured by subtraction; it is reported as
-    unbounded rather than as a small, reassuring number.
+    Across a season rollover (26.24 -> 27.01) the minor number resets, so the
+    gap counts RELEASES_PER_YEAR releases a year, as the ARAMGG lane does:
+    26.24 -> 27.1 is 1, the normal one-patch statistics lag.
     """
     if not published or not upstream:
         return None
@@ -123,9 +123,7 @@ def patch_lag(published: str | None, upstream: str | None) -> int | None:
         return None
     if pub >= up:
         return 0
-    if pub[0] == up[0]:
-        return up[1] - pub[1]
-    return sys.maxsize
+    return (up[0] * RELEASES_PER_YEAR + up[1]) - (pub[0] * RELEASES_PER_YEAR + pub[1])
 
 
 def observation_age_hours(observed_at: str | None, now: datetime | None = None) -> float | None:

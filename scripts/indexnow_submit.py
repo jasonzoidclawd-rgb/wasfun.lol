@@ -80,6 +80,14 @@ def parse_time(value: str | None) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
+def child_sitemaps(xml_text: str) -> list[str]:
+    """The section files a <sitemapindex> lists (empty for a plain <urlset>)."""
+    root = ET.fromstring(xml_text)
+    if root.tag != f"{SITEMAP_NS}sitemapindex":
+        return []
+    return [loc.strip() for loc in (s.findtext(f"{SITEMAP_NS}loc") for s in root.iter(f"{SITEMAP_NS}sitemap")) if loc]
+
+
 def sitemap_entries(xml_text: str) -> list[tuple[str, datetime | None]]:
     root = ET.fromstring(xml_text)
     entries = []
@@ -182,6 +190,13 @@ def run(
     if status != 200:
         return 1, [f"sitemap {base}/sitemap.xml returned HTTP {status}; nothing submitted"]
     entries = sitemap_entries(sitemap)
+    for child in child_sitemaps(sitemap):
+        # the index's own host may differ from --base on a preview; read each section from base
+        child_url = f"{base}{urllib.parse.urlsplit(child).path}"
+        status, section = get(child_url)
+        if status != 200:
+            return 1, [f"sitemap section {child_url} returned HTTP {status}; nothing submitted"]
+        entries.extend(sitemap_entries(section))
     urls = changed_urls(entries, host, now, window_hours)
     report.append(f"{len(urls)} of {len(entries)} sitemap URLs changed in the last {window_hours:g} h")
     if not all_locales:

@@ -37,7 +37,7 @@ Riot's live patch — exits non-zero.
 |---|---|---|---|---|---|
 | augment-base-catalog (2) | CDragon cherry-augments, stringtable | `augment-base-catalog.json` | catalog | **required** — explicit abort, keeps committed artifacts | all-or-nothing |
 | augment-identity (3) | base catalog, wiki, tencent, statistics | `augment-identity-map.json` + reports | catalog | required | all-or-nothing |
-| augment-wiki-feed (4) | LoL Wiki | `augment-wiki-feed.json` + reports | catalog | required — feeds availability resolution | all-or-nothing |
+| augment-wiki-feed (4) | LoL Wiki | `augment-wiki-feed.json` + reports | catalog | **optional** — one availability signal among several; a wiki outage keeps the committed feed (2026-11-10) | all-or-nothing |
 | tencent-feed (5) | Tencent notes | `augment-tencent-feed.json` | catalog | required | all-or-nothing |
 | **statistics (6)** | arammayhem.com | `champions.json` (tier/WR/PR), `augment-winrate-feed.json`, `combos.json`, `meta.json` | statistics | **optional** — different clock | previous snapshot retained on failure |
 | base-stats (7) | Data Dragon | champion identities, base stats | catalog | required | all-or-nothing |

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { comparePatch, patchDataState } from "@/lib/score/movers";
 
 /**
@@ -125,7 +126,7 @@ export function loadChampionChanges(): Map<string, ChampionChange> {
 }
 
 function computeChampionChanges(): Map<string, ChampionChange> {
-  const feed = readJson<BuildFeed & { provenance?: { provider?: string } }>("champion-build-feed.json");
+  const feed = loadBuildFeed<BuildFeed & { provenance?: { provider?: string } }>();
   if (!feed) return new Map();
   const start = patchStart(feed.patch);
   const { predates } = patchDataState(feed.dataDate, start);

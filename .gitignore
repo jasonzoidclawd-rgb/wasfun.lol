@@ -38,9 +38,11 @@ ruvector.db
 ruvector.db.lock
 agentdb.rvf
 agentdb.rvf.lock
-.claude/
-claude-flow.config.json
-.claude/
+# Local Claude Code state stays out; repo skills are tracked.
+.claude/*
+!.claude/skills/
+.claude/skills/**/__pycache__/
+.claude/skills/**/.pytest_cache/
 claude-flow.config.json
 .superpowers/
 

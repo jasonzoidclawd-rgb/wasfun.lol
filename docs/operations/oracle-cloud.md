@@ -1,6 +1,7 @@
 # Self-hosting on Oracle Cloud (leaving Vercel Hobby)
 
-> Status: **CURRENT OPERATIONAL HANDOFF** (2026-11-02). Verify against
+> Status: **DRAFT / FUTURE PLAN** (2026-11-02; fallback only, the Oracle VM was
+> never created: see `docs/operations/mac-mini-hosting.md`). Verify against
 > `deploy/oracle/` before acting. Owner steps in Traditional Chinese:
 > `docs/operations/oracle-cloud-setup.zh-TW.md`.
 

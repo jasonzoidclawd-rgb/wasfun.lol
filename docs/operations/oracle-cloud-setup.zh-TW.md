@@ -1,6 +1,6 @@
 # wasfun.lol 搬到 Oracle Cloud：Jason 的逐步指南
 
-> Status: **CURRENT OPERATIONAL HANDOFF**（2026-11-02）。技術細節與原因見
+> Status: **DRAFT / FUTURE PLAN**（2026-11-02；僅作備案，Oracle 主機從未建立，現在跑在 Mac mini，見 `docs/operations/mac-mini-hosting.md`）。技術細節與原因見
 > `docs/operations/oracle-cloud.md`；腳本在 `deploy/oracle/`。
 
 整體目標：每月 $0。Oracle 免費 ARM 主機跑網站，Cloudflare 免費方案當 CDN 和 HTTPS。
