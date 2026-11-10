@@ -58,9 +58,9 @@ export async function Footer() {
           </p>
           {donate && (
             <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--color-text-muted)]">
-              {t("donateFree")}{" "}
+              {tn("donateNote")}{" "}
               <a href={donate} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-rarity-gold)] hover:text-[var(--color-text-primary)]">
-                {tn("donateHint")} →
+                {tn("donateHint")}{"\u00a0→"}
               </a>
             </p>
           )}
