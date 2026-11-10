@@ -29,6 +29,7 @@ from pathlib import Path
 from aramgg_adapter_contract import ContractError, validate_contract_for_ingest
 from aramhex_contract import ARAMHEX_CONTRACT
 from fetch_aramgg_stats import RefreshFailed, run_refresh, structural_patch_now
+from patch_version import parse_patch
 
 ROOT = Path(__file__).resolve().parent.parent
 LANE_SWITCH = "WASFUN_ARAMHEX_LANE"
@@ -68,7 +69,11 @@ def main(argv: list[str] | None = None, *, client=None, normalizer=None, structu
     except Exception as exc:  # noqa: BLE001 - any failure here is a failed refresh
         print(f"AramHex release check failed; nothing promoted: {exc}", file=sys.stderr)
         return 3
-    if release_patch != structural:
+    try:
+        same_patch = parse_patch(release_patch) == parse_patch(structural)
+    except ValueError:
+        same_patch = False
+    if not same_patch:
         print(f"AramHex lane skipped: its newest release is {release_patch}, Riot's patch is {structural}")
         return 2
     try:

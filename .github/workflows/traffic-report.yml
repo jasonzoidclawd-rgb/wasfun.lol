@@ -4,7 +4,7 @@ name: Daily traffic report
 # downloads, accounts and (optionally) Search Console and Bing Webmaster, posted in zh-TW as a
 # comment on the open `traffic-report` issue. Read-only towards the repo: the
 # day-over-day numbers ride in a hidden marker in the previous comment, so no
-# commit (and no Vercel deploy) is made. Sources without a secret are skipped
+# commit (and no deploy) is made. Sources without a secret are skipped
 # with a line in the report, never a red run.
 on:
   schedule:

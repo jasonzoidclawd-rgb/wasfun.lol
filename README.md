@@ -18,7 +18,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Locale routes: `/` (en), `/zh-TW`, `/zh-CN`, `/ja`, `/ko`.
+Locale routes: `/` (en) and `/<code>` for every other locale in `src/i18n/locales.json`.
 
 Verification (also the pre-handoff floor): `npm test`, `npx eslint src scripts`,
 `npm run build`, `(cd overlay && npm run build)`.
@@ -43,7 +43,7 @@ Pages live under `src/app/[locale]/`:
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
 Supabase (auth, entitlements, telemetry receipts) · Stripe (built, flag-off) ·
-self-hosted on a Mac mini behind Cloudflare Tunnel (`deploy/mac-mini/`, deploys `main` within ~5 min plus build time) · GitHub Actions · optional Tauri 2 overlay
+Self-hosted Mac mini behind a Cloudflare Tunnel (deploys every `main` push; `deploy/mac-mini/`, `docs/operations/mac-mini-hosting.md`) · GitHub Actions · optional Tauri 2 overlay
 in `overlay/`.
 
 ## Generated data pipeline
@@ -59,14 +59,21 @@ never from this README.
 
 | Source | Provides | Code |
 |--------|----------|------|
-| arammayhem.com | Augment win/pick rates (HTML scrape; internal feed) | `scripts/scrape_arammayhem.py` |
+| ARAMKit | Augment and champion statistics (public files, first in precedence) | `scripts/fetch_aramkit_stats.py` |
+| AramHex | Gap filler, only while ARAMKit has no release for Riot's structural patch | `scripts/fetch_aramhex_stats.py` |
+| ARAMGG | Augment and champion statistics (developer API; used when ARAMKit does not promote) | `scripts/fetch_aramgg_stats.py` |
+| arammayhem.com | Roster; augment win/pick rates fallback until a provider has promoted (HTML scrape; internal feed) | `scripts/scrape_arammayhem.py` |
 | CommunityDragon | Champion/item/augment structure and icons | `scripts/scrape_community_dragon.py`, `scripts/cdragon_patch_pipeline.py` |
 | Data Dragon | Base stats, locale names, roster coverage | `scripts/scrape_base_stats.py`, `scripts/enrich_locale_names.py` |
 | LoL wiki | Augment descriptions, item passives | `scripts/augment_wiki_feed.py`, `scripts/enrich_wiki.py` |
 | Riot patch notes | Patch version and prose metadata | `scripts/scrape_patch_notes.py` |
 
-ARAMGG is not a provider: the ingest lane refuses until a contract is
-confirmed, and the offline Model C tooling (`scripts/aramgg_present.py`) has
+Statistics providers run in this order (`scripts/update-data.sh`): ARAMKit,
+then the AramHex gap lane only while ARAMKit lacks Riot's structural patch,
+then ARAMGG, with the arammayhem scrape as the fallback until a provider has
+promoted; feeds are never mixed across providers. The live provider is
+`statistics.augment_stats.provider` in `public/data/pipeline-status.json`. The
+offline Model C tooling (`scripts/aramgg_present.py`) is not a provider and has
 no production consumer.
 
 ## Disclosure ladder
@@ -95,7 +102,8 @@ update archive and the updater's `latest.json`.
 
 Device auth: the server half is implemented (`/api/device/code|link|token`,
 migration in `supabase/migrations/`); the overlay client is not wired to it
-yet, so the member coach shows unauthenticated.
+yet (except `/api/device/register`, an anonymous per-install upload token that the
+collector uses), so the member coach shows unauthenticated.
 
 Telemetry: the overlay collector sends anonymous, de-identified data to
 `/api/telemetry/upload` → R2 + Supabase receipts → nightly BigQuery load
@@ -103,15 +111,16 @@ Telemetry: the overlay collector sends anonymous, de-identified data to
 
 ## Locales
 
-Current: en, zh-TW, zh-CN, ja, ko (`src/i18n/routing.ts`; every string in all
-five `messages/*.json`). Broader Riot/Data Dragon locale coverage is a gated
+Registry: `src/i18n/locales.json` (`routing.locales` in `src/i18n/routing.ts`
+must match it; every string in every `messages/<locale>.json`, parity enforced
+by `i18n-messages.test.ts`). Broader Riot/Data Dragon locale coverage is a gated
 plan (`docs/plans/2026-07-02-full-riot-locale-coverage.md`), not started.
 
 ## Layout
 
 ```
 wasfun.lol/
-├── messages/            # per-locale strings (5 files)
+├── messages/            # per-locale strings (one file per registry locale)
 ├── public/              # PWA assets; data/ is generated
 ├── scripts/             # Python/TS pipeline + tests; update-data.sh
 ├── src/

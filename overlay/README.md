@@ -23,7 +23,10 @@ the in-game shop" turns it off. The champion select panel names the sets once
 they are in, and in game the overlay then draws no build card for that champion:
 the shop's item set is the build. The tray menu shows what the overlay is doing or
 what blocks it, can toggle an on-screen diagnostics panel, checks for updates
-and exits. There is no other window.
+and exits. Besides the overlay window (the only one in `tauri.conf.json`) the
+app opens, on demand, the champion select panel (`champselect`), the setup and
+sharing-terms pages (`setup`, `sharing`) and the post-game share card
+(`gamecard`).
 
 On macOS (10.15 or later; a local build, no published installer) the app asks
 once for Screen Recording, which it needs to read window titles and the cards.
@@ -69,14 +72,17 @@ listing text and the owner's steps: `docs/operations/microsoft-store.md`.
 
 ## Runtime configuration
 
-`MAYHEM_API_BASE` selects the web API the member coach talks to. It is read by
-the **Rust** process at launch (`src-tauri/src/member.rs`), so it must be a
-real environment variable in the shell that starts Tauri — it is *not* a
+`MAYHEM_API_BASE` selects the web origin the Rust process talks to: the
+overlay data requests (`src-tauri/src/lib.rs`) and the collector's device
+registration (`/api/device/register`) and upload (`/api/telemetry/upload`) in
+`src-tauri/src/collector.rs`. It is read by the **Rust** process, so it must be
+a real environment variable in the shell that starts Tauri — it is *not* a
 `VITE_*` variable and is *not* loaded from any `.env` file.
 
 - Unset → defaults to `https://wasfun.lol`.
-- Set, signed out → the banner shows `unauthenticated` (expected until
-  overlay device-linking ships).
+- Set → every request above goes to that origin instead, so a dev build never
+  registers with or uploads to production. `MAYHEM_TELEMETRY_ENDPOINT` still
+  overrides the upload URL alone.
 
 From the repo root, the deterministic dev launch is:
 

@@ -165,6 +165,10 @@ function plausibleGame(match: SafeMatchExport): boolean {
   );
 }
 
+// The overlay and the crawler send the lowercase SHA-256 hex of the game id
+// (sanitize.rs game_hash, lcu_crawler.py game_hash). Anything else is refused.
+const GAME_HASH_PATTERN = /^[0-9a-f]{64}$/;
+
 function parseMatch(raw: unknown): SafeMatchExport | null {
   if (!raw || typeof raw !== "object") return null;
   const m = raw as Record<string, unknown>;
@@ -172,7 +176,7 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
   if (m.queueId !== 2400) return null;
   if (
     typeof m.gameHash !== "string" ||
-    m.gameHash.length < 8 ||
+    !GAME_HASH_PATTERN.test(m.gameHash) ||
     typeof m.patch !== "string" ||
     !finiteInt(m.durationSeconds) ||
     m.durationSeconds <= 0 ||

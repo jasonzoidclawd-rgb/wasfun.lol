@@ -41,8 +41,8 @@ describe("update-data workflow ordering", () => {
 
 /**
  * A push made with GITHUB_TOKEN starts no workflows, so a data publisher's
- * commit never gets ci.yml or overlay-builds.yml, yet Vercel deploys it to
- * production. Until 2026-09-29 both publishers pushed after only a subset of
+ * commit never gets ci.yml or overlay-builds.yml, yet the Mac mini deploy
+ * ships it to production. Until 2026-09-29 both publishers pushed after only a subset of
  * those checks. Every workflow that can push must run all of them itself, in
  * the pushing job, where a failed or skipped check also stops the push.
  */

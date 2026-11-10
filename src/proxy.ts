@@ -25,15 +25,31 @@ export function isNonAsciiPath(pathname: string): boolean {
   }
 }
 
-function canonicalEntryRedirectUrl(request: NextRequest): URL | null {
+/**
+ * The host the visitor asked for. Self-hosted `next start -H localhost` behind
+ * the Cloudflare tunnel builds request.nextUrl on its own listen address
+ * (localhost:3300), so only the forwarded or Host header still names
+ * www.wasfun.lol.
+ */
+export function requestedHostname(request: NextRequest): string {
+  const header = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const host = header?.split(",")[0]?.trim().toLowerCase();
+  if (!host) return request.nextUrl.hostname;
+  return host.startsWith("[") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];
+}
+
+function canonicalEntryRedirectUrl(request: NextRequest): { url: URL; permanent: boolean } | null {
   const url = request.nextUrl.clone();
   let changed = false;
+  let permanent = false;
 
-  if (url.hostname === `www.${canonicalSite.hostname}`) {
+  if (requestedHostname(request) === `www.${canonicalSite.hostname}`) {
     url.protocol = canonicalSite.protocol;
     url.hostname = canonicalSite.hostname;
     url.port = canonicalSite.port;
     changed = true;
+    // www is a duplicate of the whole site: a 308 tells search engines to fold it into the apex
+    permanent = true;
   }
 
   if (url.pathname === "/" && url.searchParams.has("code")) {
@@ -42,6 +58,7 @@ function canonicalEntryRedirectUrl(request: NextRequest): URL | null {
     url.port = canonicalSite.port;
     url.pathname = "/auth/callback";
     changed = true;
+    permanent = false; // a one-off sign-in landing, never cached as permanent
   }
 
   const collapsedPath = collapseDuplicateLocalePrefix(url.pathname);
@@ -50,7 +67,7 @@ function canonicalEntryRedirectUrl(request: NextRequest): URL | null {
     changed = true;
   }
 
-  return changed ? url : null;
+  return changed ? { url, permanent } : null;
 }
 
 export default async function proxy(request: NextRequest) {
@@ -60,7 +77,7 @@ export default async function proxy(request: NextRequest) {
 
   const canonicalRedirect = canonicalEntryRedirectUrl(request);
   if (canonicalRedirect) {
-    return NextResponse.redirect(canonicalRedirect);
+    return NextResponse.redirect(canonicalRedirect.url, canonicalRedirect.permanent ? 308 : 307);
   }
 
   // Run intl middleware first to get locale cookies / redirects.

@@ -43,7 +43,8 @@ timestamp (see CLAUDE.md). Verification evidence: use `/usr/bin/diff`,
   code and git, not authority. Check `docs/README.md` for a doc's lifecycle
   first.
 - Never hand-edit `public/data/` (generated; curated fields are pipeline-owned).
-- New user-facing copy goes through all five `messages/*.json` in one commit.
+- New user-facing copy goes through every `messages/<locale>.json` in one commit
+  (the locale registry is `src/i18n/locales.json`; parity is test-enforced).
 - New configuration uses `WASFUN_*`; never introduce new `MAYHEM_*` names
   (existing ones are legacy deployment names; the brand guard enforces the
   list).
@@ -91,9 +92,10 @@ by `scripts/enrich_locale_names.py` and the augment pipeline).
   keys, static generation, API responses, or hydration.
 - Content cached or generated per patch is also keyed by locale whenever it is
   locale-dependent.
-- Locale lists live in `src/i18n/routing.ts` (web) and
-  `scripts/enrich_locale_names.py` (pipeline) — do not add new hardcoded lists
-  elsewhere. Expanding toward full Riot/Data Dragon coverage is a
+- The locale list lives in the registry `src/i18n/locales.json`, read by
+  `src/i18n/locales.ts` (web) and `scripts/locale_registry.py` (pipeline);
+  `routing.locales` in `src/i18n/routing.ts` must match it
+  (`locale-registry.test.ts`) — do not add new hardcoded lists elsewhere. Expanding toward full Riot/Data Dragon coverage is a
   product-owner decision; prefer deriving locales from Data Dragon language
   metadata over growing hardcoded subsets, and don't make that harder.
 
@@ -111,8 +113,8 @@ locale-degraded data breaks the product even when app tests are green.
   output; recover local failures via git, and curated fields flow only through
   the snapshot/restore steps.
 - A workflow's `GITHUB_TOKEN` push starts no workflows, yet the Mac mini
-  deploy loop (`deploy/mac-mini/deploy.sh`) ships every `main` push that touches
-  a web path to production. So every workflow that can push runs all
+  deploy (`deploy/mac-mini/deploy.sh`, launchd every 5 minutes) ships every `main`
+  push to production. So every workflow that can push runs all
   of `ci.yml` plus the data-relevant `overlay-builds.yml` checks itself,
   before the push and in the pushing job; a new publisher (e.g. an ARAMGG
   ingest) adopts the same steps. `update-workflow-ordering.test.ts` enforces it.
@@ -166,8 +168,10 @@ with a status — enforced by `src/lib/__tests__/docs-lifecycle.test.ts`.
   blocked work look complete.
 
 Lesson: PR #79 bundled the complete canonical Champion Overview/Plan UI with
-member-only true champion-specific WR/PR, which the provider cannot supply
-(per-champion augment WR is a copy of the global rate). It sat in Draft and
+member-only true champion-specific WR/PR, which the provider could not supply
+then (per-champion augment WR was a copy of the global rate; it is the
+champion's own only when the feed's `semantics["augments[].winRate"].status`
+is `"champion-specific"`). It sat in Draft and
 closed unmerged; the canonical UI and its drift guard never reached `main`
 and the legacy implementation survived. PR #90 later shipped the independent
 canonical slice plus its guard.

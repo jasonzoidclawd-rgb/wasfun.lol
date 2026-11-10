@@ -4,9 +4,8 @@ wasfun.lol (formerly Mayhem Oracle; surviving technical ids are listed in the
 brand guard `src/lib/__tests__/brand-identity.test.ts`). ARAM Mayhem decision
 engine: Next.js 16 PWA (App Router, TypeScript, Tailwind v4, next-intl) +
 optional Tauri overlay in `overlay/`. $0 architecture: static JSON in
-`public/data/`, scheduled GitHub Actions refresh, self-hosted on a Mac mini (`deploy/mac-mini/`,
-pulls `main` every 5 min, Cloudflare Tunnel; Vercel account blocked since
-2026-11-07, see `docs/operations/mac-mini-hosting.md`).
+`public/data/`, scheduled GitHub Actions refresh, self-hosted deploy from `main` (Mac mini behind
+a Cloudflare Tunnel; `deploy/mac-mini/`, `docs/operations/mac-mini-hosting.md`).
 "Mayhem" alone is the ARAM Mayhem game mode, not the brand.
 
 ## Source of Truth
@@ -44,7 +43,11 @@ so a checked-in snapshot only drifts.
 
 ## Durable Facts
 
-- Augment statistics provider: ARAMGG developer API (`scripts/fetch_aramgg_stats.py`,
+- Provider precedence: the ARAMKit lane runs first, the AramHex gap lane only while
+  ARAMKit has no release for Riot's structural patch, then ARAMGG, then the
+  arammayhem scrape as the pre-promotion fallback (`scripts/update-data.sh`); the
+  live provider is `public/data/pipeline-status.json` `statistics.augment_stats.provider`.
+  ARAMGG lane: developer API (`scripts/fetch_aramgg_stats.py`,
   lane on in `update-data.yml` since 2026-10-07) → `data/internal/augment-stats-feed.json`
   and `champion-build-feed.json`; provenance in `pipeline-status.json`
   `statistics.augment_stats.provider`. Until ARAMGG has promoted once, a failed
@@ -72,16 +75,20 @@ so a checked-in snapshot only drifts.
   patch (the ARAMKit lane exits 4); ARAMKit takes them back once it publishes that
   patch. AramHex has no item builds, stages or tiers: tiers are cut from its rank
   (`aramhex_normalize.TIER_SHARES`), and champion pages show no builds meanwhile.
-- Membership is live via invite code (`/membership`). Stripe checkout is built
+- Membership is live via invite code (`/account`; `/membership` redirects there). Stripe checkout is built
   but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.
 - Device auth: server implemented (`src/app/api/device/`); overlay client half
-  not wired.
+  not wired, except `/api/device/register` (an anonymous per-install upload
+  token), which `overlay/src-tauri/src/collector.rs` calls.
 
 ## Contracts
 
-- The 13 locales listed in `src/i18n/locales.json`: every user-facing string
-  lives in every `messages/*.json` (key parity is test-enforced). Internal locale-routed
+- Locales: the registry is `src/i18n/locales.json` (read by `src/i18n/locales.ts`
+  and `scripts/locale_registry.py`; `routing.locales` in `src/i18n/routing.ts`
+  must match it, pinned by `locale-registry.test.ts`). Every user-facing string
+  lives in every `messages/<locale>.json` (key parity over `routing.locales` is
+  enforced by `i18n-messages.test.ts`). Internal locale-routed
   links use `@/i18n/navigation`, not `next/link`.
 - 26.12 removed augment sets/traits. Historical `set` labels never affect
   scoring. Augment classes: `type` = ability / quest / standalone.
@@ -161,8 +168,9 @@ v3 statistics (internal only, optional lane `statistics-v3` in
 rate), `champion-build-feed.json` (per-champion rows), `changed-augments.json`,
 `augment-kit-tags.json`, `stats-snapshots/`, gated by
 `scripts/validate_stats_feeds.py`. Provider per-champion augment win rates are
-copies of the global rate (`semantics` in the feed); never present them as a
-champion's own. Results: `docs/research/2026-09-24-statistics-feeds-phase0-results.md`.
+a champion's own only when the feed's `semantics["augments[].winRate"].status`
+is `"champion-specific"` (the code gates on it); otherwise they are copies of
+the global rate and must never be presented as a champion's own. Results: `docs/research/2026-09-24-statistics-feeds-phase0-results.md`.
 
 Patch-notes text per language: CDragon snapshots are English only, so optional
 lane `patch-text-locales` (`scripts/patch_text_locales.py`, step 13c) reads each

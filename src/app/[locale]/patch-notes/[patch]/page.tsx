@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { Link, permanentRedirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -12,6 +12,7 @@ import { readPatchNotesFile } from "@/lib/data/read-public-file";
 import {
   buildPatchDetailStaticParams,
   findPatchByVersion,
+  isAgedOutPatch,
   patchDetailRoute,
 } from "@/lib/patch-notes/routes";
 import {
@@ -24,7 +25,8 @@ import type { PatchNotesData } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 // Languages outside PRERENDERED_LOCALES render on first visit; unknown
-// params still 404 through the page's own notFound().
+// params still 404 through the page's own notFound(), except a patch older
+// than the scraped window, which redirects to the index.
 export const dynamicParams = true;
 
 async function loadPatchNotes(): Promise<PatchNotesData> {
@@ -59,8 +61,13 @@ export async function generateMetadata({
     getTranslations({ locale, namespace: "patchNotes" }),
     loadPatchNotes(),
   ]);
-  const found = findPatchByVersion(data, safeDecode(patch));
-  if (!found) notFound();
+  const version = safeDecode(patch);
+  const found = findPatchByVersion(data, version);
+  if (!found) {
+    // An aged-out patch redirects from the page; emit no metadata that conflicts with it.
+    if (isAgedOutPatch(data, version)) return {};
+    notFound();
+  }
   const note = withLocaleTitle(found, locale);
 
   const route = patchDetailRoute(note.version);
@@ -84,8 +91,12 @@ export default async function PatchDetailPage({
     loadPatchNotes(),
     loadPatchEntityIndex(),
   ]);
-  const found = findPatchByVersion(data, safeDecode(patch));
-  if (!found) notFound();
+  const version = safeDecode(patch);
+  const found = findPatchByVersion(data, version);
+  if (!found) {
+    if (isAgedOutPatch(data, version)) permanentRedirect({ href: "/patch-notes", locale });
+    notFound();
+  }
   const note = withLocaleTitle(found, locale);
 
   const route = patchDetailRoute(note.version);

@@ -2,7 +2,7 @@
 
 **Status:** HISTORICAL RECORD · **Scope:** recent GitHub/merge context for a fresh agent · **Verified at:** 2026-10-05 against origin/main 86527dc
 
-Snapshot of 2026-10-05; superseded by `git log` and the GitHub PR list. CLAUDE.md holds the durable facts.
+> **Stale since 2026-10-05; superseded facts include** hosting (Mac mini since 2026-11-08, not Vercel), ARAMGG PR #77 (merged as 1693cd92, no longer a draft) and the ARAMKit and AramHex statistics lanes. Re-derive from git and `gh` before trusting any ref or PR state below.
 
 git and `gh` are the source of truth; re-verify before acting.
 

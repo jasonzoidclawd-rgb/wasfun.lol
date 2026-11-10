@@ -44,7 +44,7 @@ export type RequireEntitlementResult =
 export async function requireActiveEntitlement(deps?: {
   client?: EntitlementClient;
   bearerToken?: string | null;
-  resolveDeviceToken?: (token: string) => Promise<{ userId: string } | null>;
+  resolveDeviceToken?: (token: string) => Promise<{ userId: string } | "lookup-failed" | null>;
 }): Promise<RequireEntitlementResult> {
   let userId: string;
   let userEmail: string | undefined;
@@ -54,6 +54,8 @@ export async function requireActiveEntitlement(deps?: {
     const resolved = deps.resolveDeviceToken
       ? await deps.resolveDeviceToken(deps.bearerToken)
       : null;
+    // An outage is not a bad credential: only "device-token-invalid" tells a client to discard its token.
+    if (resolved === "lookup-failed") return { ok: false, status: 403, reason: "lookup-failed" };
     if (!resolved) return { ok: false, status: 401, reason: "device-token-invalid" };
     userId = resolved.userId;
     client = deps.client ?? (createServiceClient() as unknown as EntitlementClient);

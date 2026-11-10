@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { checkRateLimit, clientAddress } from "../api/rate-limit";
+import { readBytesWithLimit } from "../api/request-body";
 import { FEEDBACK_KINDS, IMAGE_MAX_BYTES, MAX_IMAGES, MESSAGE_MAX, MESSAGE_MIN, type FeedbackKind } from "./limits";
 
 export * from "./limits";
@@ -16,7 +17,7 @@ export * from "./limits";
  * is a bot, answered as a success and dropped.
  */
 
-// Vercel refuses request bodies over 4.5 MB before the route runs.
+// Counted as the body streams in: nothing in front of a self-hosted server caps it.
 const BODY_MAX_BYTES = 4_400_000;
 
 /** A warm instance's bound per address; the daily cap below is the global one. */
@@ -73,12 +74,14 @@ export function sniffImage(bytes: Uint8Array): ImageType | null {
 type Parsed = { ok: true; report: FeedbackReport; bot: boolean } | { ok: false; status: number; error: string };
 
 export async function parseFeedback(request: Request, now: number): Promise<Parsed> {
-  const declared = Number(request.headers.get("content-length") ?? 0);
-  if (Number.isFinite(declared) && declared > BODY_MAX_BYTES) return { ok: false, status: 413, error: "too-large" };
+  const read = await readBytesWithLimit(request, BODY_MAX_BYTES);
+  if (!read.ok) return read.status === 413 ? { ok: false, status: 413, error: "too-large" } : { ok: false, status: 400, error: "bad-form" };
 
   let form: FormData;
   try {
-    form = await request.formData();
+    form = await new Response(read.value as BodyInit, {
+      headers: { "content-type": request.headers.get("content-type") ?? "" },
+    }).formData();
   } catch {
     return { ok: false, status: 400, error: "bad-form" };
   }

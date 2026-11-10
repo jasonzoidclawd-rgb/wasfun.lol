@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import {
   computeChampionRates,
+  createChampionRatesDeps,
   liveAugments,
   handleChampionRates,
   RATES_LIMIT,
@@ -13,6 +14,7 @@ import {
 import { computeOverlayBuilds, OVERLAY_LOCALES, type OverlayBuildLabels } from "../api/overlay-builds";
 import type { ItemsFile } from "../items/catalog";
 import { resetRateLimits } from "../api/rate-limit";
+import { loadBuildFeed } from "../data/build-feed";
 
 const feed: ChampionRatesFeed = {
   patch: "26.20",
@@ -412,6 +414,18 @@ describe("handleChampionRates", () => {
     const response = handleChampionRates(get("?champion=garen"), deps({ buildNames: () => null }));
     expect((await response.json()).builds).toBeNull();
   });
+
+  test("the production feed is the shared cached parse, not a 45 MB re-read per request", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      const first = createChampionRatesDeps().feed();
+      expect(first).not.toBeNull();
+      expect(createChampionRatesDeps().feed()).toBe(first);
+      expect(loadBuildFeed()).toBe(first);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  }, 60000);
 
   test("the kill switch removes the rates", async () => {
     const response = handleChampionRates(get("?champion=garen"), deps({ statsEnabled: () => false }));
