@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.23.8368918+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
-  "observed_at": "2026-11-10T17:40:03.659637Z",
+  "source_version": "16.23.8373184+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+  "observed_at": "2026-11-10T22:42:56.973173Z",
   "source_url": "",
   "entities": [
     {
@@ -38685,7 +38685,7 @@
           "armorPerLevel": 5.0,
           "attackDamage": 56.0,
           "attackDamagePerLevel": 3.5,
-          "attackRange": 525.0,
+          "attackRange": 550.0,
           "attackSpeed": 0.625,
           "attackSpeedPerLevel": 5.0,
           "attackSpeedRatio": 0.6940000057220459,

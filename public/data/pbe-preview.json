@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
-  "observed_at": "2026-11-10T17:40:03.659637Z",
+  "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+  "observed_at": "2026-11-10T22:42:56.973173Z",
   "events": [
     {
       "entity_type": "augment",
@@ -35,8 +35,8 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-10T17:40:03.659637Z",
-      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png",
@@ -71,8 +71,8 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-10T17:40:03.659637Z",
-      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png",
@@ -107,12 +107,50 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-11-10T17:40:03.659637Z",
-      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
       "known": false
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "268",
+      "slug": "azir",
+      "names": {
+        "en": "Azir",
+        "zh-TW": "阿祈爾",
+        "zh-CN": "沙漠皇帝",
+        "ja": "アジール",
+        "ko": "아지르",
+        "es": "Azir",
+        "pt-BR": "Azir",
+        "de": "Azir",
+        "fr": "Azir",
+        "ru": "Азир",
+        "vi": "Azir",
+        "tr": "Azir",
+        "pl": "Azir"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackRange"
+      ],
+      "before": {
+        "base_stats.attackRange": 525.0
+      },
+      "after": {
+        "base_stats.attackRange": 550.0
+      },
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/azir"
     },
     {
       "entity_type": "champion",
@@ -161,8 +199,8 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-10T17:40:03.659637Z",
-      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -199,8 +237,8 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-10T17:40:03.659637Z",
-      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -237,8 +275,8 @@
       "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-10T17:40:03.659637Z",
-      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "detected_at": "2026-11-10T22:42:56.973173Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
