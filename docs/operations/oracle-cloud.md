@@ -50,8 +50,8 @@ sign-in and the domain stay the same.
 ## Deploy contract (`deploy/oracle/deploy.sh`)
 
 - Builds only when `main` changed a web path: `src public messages
-  package.json package-lock.json next.config.ts tsconfig.json` plus the two
-  prebuild scripts. This copies the Ignored Build Step that lives in the
+  package.json package-lock.json next.config.ts tsconfig.json .env.production`,
+  the deploy script itself and the two prebuild scripts. This copies the Ignored Build Step that lives in the
   Vercel dashboard (not in the repo).
 - Builds into `/srv/wasfun/releases/<UTC time>-<sha>` at low CPU and IO
   priority while the old release serves; boots it on port 3001 and requires

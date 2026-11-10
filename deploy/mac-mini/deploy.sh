@@ -30,8 +30,10 @@ CURRENT=$SHARED/current
 KEEP_RELEASES=2
 SMOKE_PORT=3301
 LIVE_PORT=${WASFUN_PORT:-3300}
+# .env.production holds public build settings (NEXT_PUBLIC_*, baked in at build
+# time), and this script is the build recipe: a change to either needs a build.
 WEB_PATHS=(src public messages package.json package-lock.json next.config.ts tsconfig.json
-  scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
+  .env.production deploy/mac-mini/deploy.sh scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
 # Pages every release must serve before it goes live.
 # English has no /en prefix (localePrefix "as-needed"): /en answers 307 to /.
 SMOKE_PATHS=(/ /zh-TW /de /champions /augments /tier-list /api/v1 /robots.txt /sitemap.xml)
