@@ -10,8 +10,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
+vi.mock("@/i18n/navigation", () => ({ usePathname: () => "/" }));
 
-import { DonateButton } from "@/components/ui/DonateButton";
+import { DonateButton, DonateFloat } from "@/components/ui/DonateButton";
+import { SEAL_GRID, SealSprite } from "@/components/ui/SealSprite";
 import { donateHref, donateLink } from "@/lib/donate/config";
 import { donateEnabled } from "@/lib/plans/flags";
 import locales from "@/i18n/locales.json";
@@ -61,6 +63,7 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
     vi.stubEnv("NEXT_PUBLIC_DONATE_URL", "http://ko-fi.com/wasfun");
     expect(donateHref()).toBeNull();
     expect(renderToStaticMarkup(createElement(DonateButton))).toBe("");
+    expect(renderToStaticMarkup(createElement(DonateFloat))).toBe("");
   });
 
   test("on with a valid link renders one external link that opens a new tab", () => {
@@ -71,6 +74,43 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain("donate");
+    expect(html.match(/<a /g)).toHaveLength(1);
+    // the hover bubble names the joke, the free note and where the link leaves to
+    expect(html).toContain("donateHint");
+    expect(html).toContain("donateNote");
+    expect(html).toContain("ko-fi.com");
+    expect(html).toContain('aria-label="donate: donateHint"');
+    expect(html).not.toContain("title=");
+  });
+
+  test("the corner seal is a button that opens the bubble first: no outbound link until then", () => {
+    vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", "on");
+    vi.stubEnv("NEXT_PUBLIC_DONATE_URL", KOFI);
+    const html = renderToStaticMarkup(createElement(DonateFloat));
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="donate-bubble"');
+    expect(html).toContain('aria-label="donate: donateHint"');
+    expect(html).not.toContain("href=");
+  });
+
+  test("the mascot is one decorative inline SVG on a pixel grid, with no image request", () => {
+    const html = renderToStaticMarkup(createElement(SealSprite));
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain(`viewBox="0 0 ${SEAL_GRID.width} ${SEAL_GRID.height}"`);
+    expect(html).not.toMatch(/<image|href=|url\(/);
+    for (const part of ["seal-cap", "seal-eyes-open", "seal-eyes-shut", "seal-eyes-happy", "seal-tail-a", "seal-tail-b", "seal-heart"]) {
+      expect(html).toContain(`class="${part}"`);
+    }
+    // every rect sits on whole grid pixels
+    for (const m of html.matchAll(/x="([^"]+)" y="([^"]+)" width="([^"]+)"/g)) {
+      expect(m.slice(1, 4).every((n) => Number.isInteger(Number(n)))).toBe(true);
+    }
+  });
+
+  test("mascot motion stops under prefers-reduced-motion", () => {
+    const css = readFileSync(path.join(process.cwd(), "src/styles/globals.css"), "utf8");
+    const block = css.slice(css.indexOf(".donate-bubble {"));
+    expect(block).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.seal-sprite \*[^}]*\.donate-bubble \{ animation: none; \}/);
   });
 
   test("production default: nothing in the repo turns it on", () => {
@@ -89,14 +129,17 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
 
 describe("donate copy in every language", () => {
   const codes = (locales.locales as Array<{ code: string }>).map((l) => l.code);
-  test.each(codes)("%s has the button label, the joke and the free note", (code) => {
+  test.each(codes)("%s has the button label, the joke, the free note and the bubble buttons", (code) => {
     const m = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${code}.json`), "utf8"));
-    for (const v of [m.nav.donate, m.nav.donateHint, m.footer.donateFree]) {
+    for (const v of [m.nav.donate, m.nav.donateHint, m.nav.donateNote, m.nav.donateCta, m.nav.donateLater]) {
       expect(typeof v).toBe("string");
       expect(v.trim().length).toBeGreaterThan(0);
       expect(v).not.toMatch(/\d+\s*games/i);
     }
     // the header label stays short enough for the desktop header
     expect([...m.nav.donate].length).toBeLessThanOrEqual(10);
+    // the bubble's two buttons each stay on one line on a 360 px phone
+    expect([...m.nav.donateCta].length).toBeLessThanOrEqual(24);
+    expect([...m.nav.donateLater].length).toBeLessThanOrEqual(18);
   });
 });
