@@ -11,6 +11,7 @@ import { OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { FollowingCard } from "@/components/member/FollowingCard";
 import { loadChampionHistory, loadChampionLetters } from "@/lib/score/pack";
 import { followedChampions } from "@/lib/member/following";
+import { AdStack } from "@/components/ads/AdLayouts";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { readPatchClocks } from "@/lib/data/clocks";
@@ -316,6 +317,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             )}
           </div>
         )}
+        {/* With ads on, the space this card only stretched into carries an ad: the tall one beside a long list. */}
+        <AdStack slot="home-plans" tall={Boolean(patch) && changed.length >= 12}>
         <div className="flex max-w-[560px] flex-[1_1_340px] flex-col justify-between gap-6 border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] p-7">
           <div>
             <div className="bc-kicker">{t("plansKicker")}</div>
@@ -334,6 +337,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           {plansEnabled() && <PlanLine />}
         </div>
+        </AdStack>
       </section>
     </></ClientMessages>
   );

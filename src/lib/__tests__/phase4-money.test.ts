@@ -16,6 +16,7 @@ vi.mock("@/i18n/navigation", () => ({
   usePathname: () => route.pathname,
   Link: ({ href, children }: { href: string; children: unknown }) => createElement("a", { href }, children as never),
 }));
+vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 vi.mock("next-intl/server", () => ({
   setRequestLocale: () => {},
   getTranslations: async () => Object.assign((k: string, v?: Record<string, string>) => (v ? `${k}:${Object.values(v).join("/")}` : k), {}),
@@ -101,7 +102,7 @@ describe("ads", () => {
     plan.current = "vip";
     expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toBe("");
     plan.current = "free";
-    expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toContain("min-height");
+    expect(renderToStaticMarkup(createElement(Slot, { placement: "x" }))).toContain("min-h-[250px]");
   });
 
   test("a build with ads switched off leaves no empty box", () => {
@@ -123,7 +124,7 @@ describe("ads", () => {
     plan.current = "free";
     const inline = renderToStaticMarkup(createElement(Slot, { placement: "v3-home" }));
     expect(inline).toContain('data-ad-slot="1234567890"');
-    expect(inline).not.toContain("v3-home");
+    expect(inline).not.toContain('data-ad-slot="v3-home"');
     const rail = renderToStaticMarkup(createElement(Slot, { placement: "rail", variant: "rail" }));
     expect(rail).toContain("width:300px;height:600px");
     expect(rail).not.toContain("data-ad-format");
@@ -131,7 +132,7 @@ describe("ads", () => {
 
   test("in-flow placements render with the switch on, and never on the Pick screen", async () => {
     const { V3Slot } = await slots(LIVE);
-    expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toContain("min-height");
+    expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toContain("min-h-[250px]");
     route.pathname = "/pick/yasuo";
     expect(renderToStaticMarkup(createElement(V3Slot, { slot: "v3-home" }))).toBe("");
   });

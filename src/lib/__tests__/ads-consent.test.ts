@@ -21,7 +21,7 @@ describe("ad gating", () => {
   test("the slot still renders nothing for members and nothing on the Pick screen", () => {
     const slot = readFileSync("src/components/ads/AdSlot.tsx", "utf8");
     const v3 = readFileSync("src/components/ads/V3AdSlot.tsx", "utf8");
-    expect(slot).toMatch(/if \(member \|\| !adsLive\) return null;/);
+    expect(slot).toMatch(/if \(member \|\| !adSlotsOn\) return null;/);
     expect(slot).toMatch(/plan === "free"/);
     expect(v3).toMatch(/\^\\\/pick/);
   });

@@ -317,6 +317,11 @@ body {
 /* the letter inside an augment mention's metadata line (AugmentMeta) */
 .grade-chip.is-sm { width: 20px; height: 20px; font-size: 11.5px; border-radius: 5px; }
 
+/* A slot AdSense answers with no ad gives its reserved space back. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+
 /* No ads on the Pick screen, even if an ad script survived a client-side navigation. */
 body:has([data-pick-screen]) ins.adsbygoogle,
 body:has([data-pick-screen]) .google-auto-placed { display: none !important; }

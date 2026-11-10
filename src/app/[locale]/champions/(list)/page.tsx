@@ -142,6 +142,7 @@ export default async function ChampionsIndexPage({
         </>
       }
       ad={<V3AdSlot slot="v3-champions" />}
+      midAd={<V3AdSlot slot="v3-champions-mid" className="mx-auto mt-10 max-w-[970px]" />}
     /></ClientMessages>
   );
 }

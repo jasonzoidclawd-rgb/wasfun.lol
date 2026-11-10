@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdGutterRail } from "@/components/ads/AdLayouts";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -46,7 +47,8 @@ export default async function RarityTierList({ params }: { params: Promise<{ loc
   // Live augments the source has no row for yet (new on patch day) are named, not left out.
   const noData = stats ? noDataRows(stats, augments, rarity as Rarity, locale, loadIconIndex(), (await readPatchClocks()).structuralPatch) : [];
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6">
+    <div className="relative mx-auto max-w-3xl px-4 py-6">
+      <AdGutterRail slot="rail-tier-list" />
       <h1 className="text-2xl font-bold">{t("title", { rarity: name })}</h1>
       <p className="mt-1 text-[var(--color-text-secondary)]">{t("lead", { rarity: name })}</p>
       <nav className="mt-3 flex gap-2" aria-label={t("indexTitle")}>
@@ -63,7 +65,13 @@ export default async function RarityTierList({ params }: { params: Promise<{ loc
       </nav>
       {stats ? (
         <section className="glass-card mt-4 p-4">
-          <AugmentTierRows rows={tierRows(stats, augments, rarity as Rarity, locale, loadIconIndex())} rarity={rarity as Rarity} />
+          <AugmentTierRows rows={tierRows(stats, augments, rarity as Rarity, locale, loadIconIndex())} rarity={rarity as Rarity}
+            breaks={{
+              // under 1200px only: wider screens carry the side rail instead
+              25: <V3AdSlot slot="v3-tier-list-mid-1" as="li" className="py-4 min-[1200px]:hidden" />,
+              70: <V3AdSlot slot="v3-tier-list-mid-2" as="li" className="py-4 min-[1200px]:hidden" />,
+            }}
+          />
           {noData.length > 0 && (
             <div className="mt-4 border-t border-[var(--color-border-default)] pt-3">
               <h2 className="text-sm font-semibold">{t("noDataHeading")}</h2>

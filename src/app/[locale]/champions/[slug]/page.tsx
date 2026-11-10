@@ -533,6 +533,8 @@ export default async function ChampionPage({
         />
       )}
 
+      {statsDetail.performance && <V3AdSlot slot="v3-champion-stats" className="mx-auto my-10 max-w-[970px]" />}
+
       {pickStages.available && (
         <ChampionPickStages
           championName={champName}
@@ -554,7 +556,7 @@ export default async function ChampionPage({
       )}
 
       <FollowButton slug={slug} champion={champName} />
-      <V3AdSlot slot="v3-champion" />
+      <V3AdSlot slot="v3-champion" className="mx-auto my-10 max-w-[970px]" />
 
       {abilityProfile && (
         <ChampionAbilities
@@ -595,6 +597,8 @@ export default async function ChampionPage({
           signIn: t("poolGateSignIn"),
         }) : undefined}
       />
+
+      <V3AdSlot slot="v3-champion-pool" className="mx-auto my-12 max-w-[970px]" />
 
       <EntityFaq
         items={championFaq(t, await getTranslations("faq"), champ, champName, publicData, locale, statisticsObservedAt)}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { formatPatchDate } from "@/lib/patch-notes/chrome";
 import { buildPatchDigest, patchChangeState } from "@/lib/patch-notes/digest";
 import {
@@ -79,6 +80,8 @@ export async function PatchNotesView({
         <aside className="min-w-0 space-y-8">
           {preview}
           <PatchHistory patches={history} locale={locale} />
+          {/* Under 1024px only, where this column closes the page: beside the changes it would only lengthen it. */}
+          <V3AdSlot slot="patch-notes-end" variant="box" className="mx-auto lg:hidden" />
         </aside>
       </div>
     </div>

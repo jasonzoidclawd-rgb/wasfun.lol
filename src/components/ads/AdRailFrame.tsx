@@ -3,7 +3,7 @@
 import { usePathname } from "@/i18n/navigation";
 import { railAllowed } from "@/lib/ads/adsense";
 import { usePlan } from "@/lib/plans/usePlan";
-import { AdSlot, adsLive } from "./AdSlot";
+import { AdSlot, adSlotsOn } from "./AdSlot";
 
 const MAIN = "mx-auto max-w-[1400px] px-[clamp(16px,4vw,28px)] pb-[calc(84px+env(safe-area-inset-bottom))] md:pb-0";
 
@@ -20,7 +20,7 @@ export function AdRailFrame({ children }: { children: React.ReactNode }) {
   const plan = usePlan();
   // While the plan is unknown the rail keeps its column, so free visitors see
   // no shift; a member's page closes the gap once the answer arrives.
-  const railed = adsLive && railAllowed(pathname) && plan !== "member" && plan !== "vip";
+  const railed = adSlotsOn && railAllowed(pathname) && plan !== "member" && plan !== "vip";
   return (
     <main className={railed ? `${MAIN} min-[1760px]:max-w-[1724px]` : MAIN}>
       <div className={railed ? "min-[1760px]:grid min-[1760px]:grid-cols-[minmax(0,1fr)_300px] min-[1760px]:gap-6" : undefined}>
@@ -28,7 +28,7 @@ export function AdRailFrame({ children }: { children: React.ReactNode }) {
         {railed ? (
           <aside className="hidden min-[1760px]:block">
             <div className="sticky top-[76px] pt-6">
-              <AdSlot placement="rail" variant="rail" />
+              <AdSlot placement="rail" variant="rail" className="" />
             </div>
           </aside>
         ) : null}
