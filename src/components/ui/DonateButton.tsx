@@ -33,15 +33,15 @@ export function DonateButton() {
       data-donate=""
       className="seal-host group relative hidden h-9 items-center gap-2 font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-rarity-gold)] outline-offset-4 hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)] xl:flex"
     >
-      <SealSprite className="w-[52px]" />
+      <SealSprite />
       <span className="hidden whitespace-nowrap border-b-2 border-[var(--color-rarity-gold)] pb-1 pt-1.5 min-[1440px]:inline">{t("donate")}</span>
       <span
         aria-hidden="true"
         data-donate-bubble=""
-        className="invisible absolute right-0 top-full z-40 w-[264px] pt-3 font-[family-name:var(--font-body)] normal-case tracking-normal opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 motion-reduce:transition-none"
+        className="invisible absolute left-[22px] top-full z-40 w-[264px] -translate-x-1/2 pt-3 font-[family-name:var(--font-body)] normal-case tracking-normal opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 motion-reduce:transition-none"
       >
         <span className="relative block border border-[var(--color-rarity-gold)] bg-[var(--color-bg-card)] p-3.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.6)]">
-          <span className="absolute -top-[5px] right-6 h-2 w-2 rotate-45 border-l border-t border-[var(--color-rarity-gold)] bg-[var(--color-bg-card)]" />
+          <span className="absolute -top-[5px] left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-l border-t border-[var(--color-rarity-gold)] bg-[var(--color-bg-card)]" />
           <span className="block text-[15px] font-semibold leading-[1.45] text-[var(--color-text-primary)]">{t("donateHint")}</span>
           <span className="mt-1.5 block text-[13px] font-normal leading-[1.5] text-[var(--color-text-muted)]">{t("donateNote")}</span>
           <span className="mt-2.5 block text-[12px] font-semibold leading-none text-[var(--color-rarity-gold)]">{hostOf(href)} ↗</span>
@@ -102,7 +102,7 @@ export function DonateFloat() {
           data-donate-bubble=""
           className="donate-bubble pointer-events-auto relative mb-2.5 w-[min(296px,calc(100vw-24px))] border border-[var(--color-rarity-gold)] bg-[var(--color-bg-card)] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.6)]"
         >
-          <span aria-hidden="true" className="absolute -bottom-[5px] right-9 h-2 w-2 rotate-45 border-b border-r border-[var(--color-rarity-gold)] bg-[var(--color-bg-card)]" />
+          <span aria-hidden="true" className="absolute -bottom-[5px] right-[35px] h-2 w-2 rotate-45 border-b border-r border-[var(--color-rarity-gold)] bg-[var(--color-bg-card)]" />
           <p className="text-[16px] font-semibold leading-[1.45] text-[var(--color-text-primary)]">{t("donateHint")}</p>
           <p className="mt-1.5 text-[13px] leading-[1.5] text-[var(--color-text-muted)]">{t("donateNote")}</p>
           <a
@@ -134,9 +134,9 @@ export function DonateFloat() {
         aria-controls="donate-bubble"
         aria-label={`${t("donate")}: ${t("donateHint")}`}
         onClick={() => setOpenAt(open ? null : pathname)}
-        className="seal-sticker pointer-events-auto block px-1 pt-2 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)]"
+        className="seal-sticker pointer-events-auto block px-2 pt-3 -outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)]"
       >
-        <SealSprite className="w-[65px] md:w-[78px]" />
+        <SealSprite />
       </button>
     </div>
   );

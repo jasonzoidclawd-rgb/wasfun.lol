@@ -1,12 +1,12 @@
 /**
  * The Donate mascot: an original pixel harp seal pup, seen from the front,
  * round as a rice cake, hugging a blue mug with a heart on it; its tail
- * fluke sticks up behind. Drawn on a 52 x 36 grid, so one grid pixel is 1 to
- * 1.5 screen pixels at the sizes the site uses (52 to 78 px wide): fine
- * enough for round outlines and a shine in the eyes, still pixel art.
+ * fluke sticks up behind. Drawn on a 52 x 36 grid and always shown 52 px
+ * wide: one grid pixel is exactly one CSS pixel, so it stays even on 1x
+ * screens and crisp on 2x and 3x ones.
  *
  * Plain SVG rects (crisp edges), animated by CSS in globals.css (`.seal-*`):
- * the top of the head sinks two pixels and back like slow breathing, a blink,
+ * the top of the head sinks one pixel and back like slow breathing, a blink,
  * a tail wag and a small heart now and then. When the element with
  * `seal-host` around it is hovered, focused or carries `data-happy`, the eyes
  * turn into happy arcs, the tail wags fast and hearts keep coming.
@@ -24,8 +24,8 @@ const BODY = [
   "......OWWLLWWWWWWWWWWWWWWWWWWWWWWWWWO...............",
   ".....OWWWLWWWWWWWWWWWWWWWWWWWWWWWWWWSO..............",
   "....OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO.............",
-  "....OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO.............",
-  "...OWWWWWWWWEEWWWWWWWWWWWWWWWWEEWWWWWSSO............",
+  "....OWWWWWWWEEWWWWWWWWWWWWWWWWEEWWWWWSO.............",
+  "...OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSO............",
   "...OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO............",
   "...OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO............",
   "..OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSO...........",
@@ -64,11 +64,11 @@ const EYES_SHUT: Layer[] = [{ x: 10, y: 15, rows: EYE_SHUT }, { x: 28, y: 15, ro
 const EYES_HAPPY: Layer[] = [{ x: 10, y: 13, rows: EYE_HAPPY }, { x: 28, y: 13, rows: EYE_HAPPY }];
 
 // The two-lobed tail fluke behind the body: two frames, the second leans right.
-const TAIL_A: Layer[] = [{ x: 33, y: 7, rows: [".......OOOOO.OOOO.", "......OWWWWWOWWWWO", "......OWWWWWWWWWWO", "......OWWWWWWWWWWO", "......OWWWWWWWWWWO", "......OWWWWWWWWWO.", ".....OWWWWWWWWWO..", ".....OWWWWWWWWO...", "....OWWWWWWWWO....", "....OWWWWWWWWO....", "....OWWWWWWWO.....", "...OWWWWWWWWO.....", "...OWWWWWWWWO.....", "..OWWWWWWWWWO.....", "..OWWWWWWWWWO.....", "..OWWWWWWWWO......", ".OWWWWWWWWWO......", ".OWWWWWWWWWO......", "OWWWWWWWWWWO......", "OWWWWWWWWWWO......", "OOOOOOOOOOOO......"] }];
-const TAIL_B: Layer[] = [{ x: 33, y: 7, rows: ["........OOOOO...OOO", "........OWWWWOOOWWO", ".......OWWWWWWWWWWO", "........OWWWWWWWWWO", ".......OWWWWWWWWWWO", ".......OWWWWWWWWWOO", "......OWWWWWWWWWO..", "......OWWWWWWWWO...", ".....OWWWWWWWWO....", ".....OWWWWWWWWO....", "....OWWWWWWWWO.....", "....OWWWWWWWWO.....", "...OWWWWWWWWWO.....", "...OWWWWWWWWO......", "...OWWWWWWWWO......", "..OWWWWWWWWWO......", "..OWWWWWWWWWO......", ".OWWWWWWWWWO.......", ".OWWWWWWWWWO.......", "OWWWWWWWWWWO.......", "OOOOOOOOOOOO......."] }];
+const TAIL_A: Layer[] = [{ x: 29, y: 4, rows: ["...........OOOO...OOO..", "..........OWWWO..OWWWO.", ".........OWWWWO..OWWWWO", ".........OWWWWWO.OWWWWO", "..........OWWWWWOWWWWWO", "..........OWWWWWWWWWOO.", "..........OWWWWWWWWO...", ".........OWWWWWWWWO....", ".........OWWWWWWWO.....", "........OWWWWWWWO......", "........OWWWWWWWO......", ".......OWWWWWWWWO......", "......OWWWWWWWWWO......", "......OWWWWWWWWWO......", ".....OWWWWWWWWWWO......", ".....OWWWWWWWWWWO......", "....OWWWWWWWWWWO.......", "....OWWWWWWWWWWO.......", "...OWWWWWWWWWWWO.......", "...OWWWWWWWWWWWO.......", "..OWWWWWWWWWWWWO.......", "..OWWWWWWWWWWWWO.......", ".OWWWWWWWWWWWWWO.......", "OOOOOOOOOOOOOOOO......."] }];
+const TAIL_B: Layer[] = [{ x: 29, y: 4, rows: ["............OOOO.......", "...........OWWWO...OOO.", "..........OWWWWO..OWWWO", "..........OWWWWWO.OWWWO", "..........OWWWWWWOWWWWO", "..........OWWWWWWWWWWWO", "..........OWWWWWWWWOOOO", "..........OWWWWWWWO....", ".........OWWWWWWWO.....", ".........OWWWWWWWO.....", "........OWWWWWWWWO.....", ".......OWWWWWWWWWO.....", ".......OWWWWWWWWO......", "......OWWWWWWWWWO......", "......OWWWWWWWWWO......", ".....OWWWWWWWWWWO......", ".....OWWWWWWWWWWO......", "....OWWWWWWWWWWWO......", "...OWWWWWWWWWWWO.......", "...OWWWWWWWWWWWO.......", "..OWWWWWWWWWWWWO.......", "..OWWWWWWWWWWWWO.......", ".OWWWWWWWWWWWWWO.......", "OOOOOOOOOOOOOOOO......."] }];
 
-// The heart that pops up between the head and the tail.
-const HEART: Layer[] = [{ x: 38, y: 0, rows: [".RR..RR.", "RRRRRRRR", "RRRRRRRR", ".RRRRRR.", "..RRRR..", "...RR..."] }];
+// The heart that pops up beside the head, opposite the tail.
+const HEART: Layer[] = [{ x: 1, y: -1, rows: [".RR..RR.", "RRRRRRRR", "RRRRRRRR", ".RRRRRR.", "..RRRR..", "...RR..."] }];
 
 const PALETTE: Record<string, string> = {
   O: "#8a7a66", // outline (warm taupe, readable on the dark theme)
@@ -111,9 +111,11 @@ function runs(rows: readonly string[], dx = 0, dy = 0): Run[] {
 
 const layerRuns = (layers: Layer[]) => layers.flatMap((l) => runs(l.rows, l.x, l.y));
 
-// Rows above this line are the top of the head: they sink two pixels to
-// "breathe", covering the row below, while everything else stays put.
-const CAP_END = 8;
+// Rows above this line are the top of the head: they sink one pixel to
+// "breathe", covering the row below, while everything else stays put. The
+// line sits where three rows in a row share the same outline, so the sunk
+// frame leaves no step on the silhouette.
+const CAP_END = 12;
 const BODY_RUNS = runs(BODY);
 const PARTS: Array<{ name: string; runs: Run[] }> = [
   { name: "seal-tail-a", runs: layerRuns(TAIL_A) },
@@ -126,14 +128,16 @@ const PARTS: Array<{ name: string; runs: Run[] }> = [
   { name: "seal-heart", runs: layerRuns(HEART) },
 ];
 
-/** Size it with a width class (`w-[52px]`); the height follows the grid. */
+/** One grid pixel per CSS pixel: 52 x 36. */
 export function SealSprite({ className = "" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox={`0 0 ${SEAL_GRID.width} ${SEAL_GRID.height}`}
+      width={SEAL_GRID.width}
+      height={SEAL_GRID.height}
       shapeRendering="crispEdges"
-      className={`seal-sprite block h-auto shrink-0 overflow-visible ${className}`}
+      className={`seal-sprite block shrink-0 overflow-visible ${className}`}
     >
       <g className="seal-all">
         {PARTS.map((part) => (
