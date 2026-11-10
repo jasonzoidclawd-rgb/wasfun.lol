@@ -192,6 +192,7 @@ rebuild with `sudo touch /opt/wasfun/state/force && sudo launchctl kickstart sys
 - `docs/README.md` — docs lifecycle index (status of every doc)
 - `AGENTS.md` — agent operating rules · `CO_WORKFLOW.md` — Claude/Codex handoffs
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
+- `.claude/skills/` — repo skills (slice-contract, test-league-augment-overlay); tracked since 2026-11-10
 - `docs/handoffs/current-github-context.md` — historical snapshot of
   2026-10-05; use `git log` / the GitHub PR list for current state
 - `docs/handoffs/overlay-current-state.md` — dated overlay operational
