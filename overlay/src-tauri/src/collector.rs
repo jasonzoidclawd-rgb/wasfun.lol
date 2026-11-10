@@ -57,8 +57,21 @@ const MAX_SCREENS_PER_PICK: usize = 8;
 /// Recorded screens older than this belong to no game the history will show.
 const SCREEN_RETENTION_MS: i64 = 3 * 3600 * 1000;
 
-pub const UPLOAD_ENDPOINT: &str = "https://wasfun.lol/api/telemetry/upload";
-pub const REGISTER_ENDPOINT: &str = "https://wasfun.lol/api/device/register";
+pub const UPLOAD_PATH: &str = "/api/telemetry/upload";
+pub const REGISTER_PATH: &str = "/api/device/register";
+
+/// `path` on the API base (`MAYHEM_API_BASE`, else production), so a build
+/// pointed elsewhere registers and uploads there and never to production.
+fn api_endpoint(api_base: Option<&str>, path: &str) -> Result<String, String> {
+    let base = crate::member::resolve_api_base(api_base)?;
+    base.join(path)
+        .map(|url| url.to_string())
+        .map_err(|error| error.to_string())
+}
+
+fn api_endpoint_from_env(path: &str) -> Result<String, String> {
+    api_endpoint(std::env::var("MAYHEM_API_BASE").ok().as_deref(), path)
+}
 
 /// Every client path the collector reads, all with GET. Pinned by a test.
 pub const CLIENT_READS: [&str; 4] = [
@@ -243,6 +256,11 @@ impl CollectorState {
         let bytes = serde_json::to_vec(&*settings).map_err(|error| error.to_string())?;
         std::fs::write(&self.settings_path, bytes).map_err(|error| error.to_string())?;
         Ok(result)
+    }
+
+    /// Drops the saved upload key (the server refused it); the next upload registers again.
+    fn forget_device_token(&self) -> Result<(), String> {
+        self.update(|settings| settings.device_token = None)
     }
 
     pub fn accept(&self) -> Result<(), String> {
@@ -594,10 +612,11 @@ async fn device_token(state: &CollectorState) -> Result<String, String> {
         "windows"
     };
     let answer: RegisterAnswer = reqwest::Client::builder()
+        .user_agent(crate::USER_AGENT)
         .timeout(Duration::from_secs(15))
         .build()
         .map_err(|error| error.to_string())?
-        .post(REGISTER_ENDPOINT)
+        .post(api_endpoint_from_env(REGISTER_PATH)?)
         .json(&serde_json::json!({
             "platform": platform,
             "overlayVersion": state.app_version,
@@ -631,13 +650,19 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
     }
 
     if state.queue.queued_count() > 0 {
-        let endpoint = std::env::var("MAYHEM_TELEMETRY_ENDPOINT")
-            .unwrap_or_else(|_| UPLOAD_ENDPOINT.to_string());
+        let endpoint = match std::env::var("MAYHEM_TELEMETRY_ENDPOINT") {
+            Ok(endpoint) => endpoint,
+            Err(_) => api_endpoint_from_env(UPLOAD_PATH)?,
+        };
         let token = device_token(state).await?;
-        state
+        let report = state
             .queue
             .upload_due(&endpoint, &token, chrono::Utc::now().timestamp())
             .await?;
+        if report.token_rejected {
+            // Revoked or unknown: forget it so the next tick registers a new one.
+            state.forget_device_token()?;
+        }
     }
 
     let Some(catalog) = state
@@ -811,6 +836,40 @@ mod tests {
     }
 
     const START: i64 = 1_793_100_000_000;
+
+    #[test]
+    fn endpoints_follow_the_api_base_and_default_to_production() {
+        assert_eq!(
+            api_endpoint(None, REGISTER_PATH).unwrap(),
+            "https://wasfun.lol/api/device/register"
+        );
+        assert_eq!(
+            api_endpoint(Some(" "), UPLOAD_PATH).unwrap(),
+            "https://wasfun.lol/api/telemetry/upload"
+        );
+        assert_eq!(
+            api_endpoint(Some("http://localhost:3000"), UPLOAD_PATH).unwrap(),
+            "http://localhost:3000/api/telemetry/upload"
+        );
+        assert!(api_endpoint(Some("not a url"), UPLOAD_PATH).is_err());
+    }
+
+    #[test]
+    fn a_refused_device_token_is_forgotten_and_saved_so_the_install_registers_again() {
+        let temp = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        state
+            .update(|settings| settings.device_token = Some("revoked".to_string()))
+            .unwrap();
+        assert_eq!(
+            state.read(|settings| settings.device_token.clone()),
+            Some("revoked".to_string())
+        );
+        state.forget_device_token().unwrap();
+        assert_eq!(state.read(|settings| settings.device_token.clone()), None);
+        let reopened = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        assert_eq!(reopened.read(|settings| settings.device_token.clone()), None);
+    }
 
     #[test]
     fn the_collector_only_reads_the_players_own_history_and_games() {

@@ -1,4 +1,6 @@
 import { hashInviteCode, type EntitlementKind } from "../entitlements/core";
+import { attemptsLimited } from "./rate-limit";
+import { readJsonWithLimit } from "./request-body";
 
 export interface RedeemOutcome {
   kind: EntitlementKind;
@@ -32,12 +34,13 @@ export async function handleRedeemInvite(
   const userId = await deps.getUserId();
   if (!userId) return Response.json({ error: "unauthenticated" }, { status: 401 });
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "invalid JSON body" }, { status: 400 });
-  }
+  // A code is a secret: bound the guesses each account can make.
+  const limited = attemptsLimited(`redeem-invite:${userId}`);
+  if (limited) return limited;
+
+  const read = await readJsonWithLimit(request);
+  if (!read.ok) return Response.json({ error: read.error }, { status: read.status });
+  const body = read.value;
   const { code, deviceId } = (body ?? {}) as Record<string, unknown>;
   if (typeof code !== "string" || code.trim().length < 6) {
     return Response.json({ error: "code is required" }, { status: 400 });

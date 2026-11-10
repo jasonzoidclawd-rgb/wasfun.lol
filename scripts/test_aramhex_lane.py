@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 from urllib.error import HTTPError
 
 import check_upstream_change as upstream
@@ -211,6 +212,23 @@ class Lane(unittest.TestCase):
 
     def test_the_lane_is_off_unless_switched_on(self):
         self.assertEqual(fetch_aramhex_stats.main([]), 2)
+
+    def test_a_zero_padded_release_patch_is_the_same_patch(self):
+        class Padded:
+            requests_made = 0
+
+            def fetch_version_payload(self):
+                return None
+
+            def release_patch(self, version):
+                return "27.01"
+
+        for structural, expected_calls, code in (("27.1", 1, 0), ("27.2", 0, 2)):
+            with self.subTest(structural=structural), \
+                    mock.patch.object(fetch_aramhex_stats, "run_refresh", return_value={}) as refresh:
+                self.assertEqual(fetch_aramhex_stats.main(["--enable"], client=Padded(), normalizer=Padded(),
+                                                          structural=structural), code)
+                self.assertEqual(refresh.call_count, expected_calls)
 
 
 class GapRule(unittest.TestCase):

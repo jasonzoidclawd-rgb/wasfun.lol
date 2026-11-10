@@ -46,7 +46,7 @@ def run(provider: str, patch: str = "26.19", build: dict | None = None):
     (data / "augment-stats-feed.json").write_text(json.dumps(stats(provider, patch)))
     (data / "augments.json").write_text(json.dumps(AUGMENTS))
     (data / "augment-winrate-feed.json").write_text(json.dumps(WINRATE))
-    result = subprocess.run([sys.executable, str(SCRIPT)], env={**os.environ, "DATA_DIR": str(data)},
+    result = subprocess.run([sys.executable, str(SCRIPT)], env={**os.environ, "MAYHEM_DATA_DIR": str(data)},
                             capture_output=True, text=True)
     out = {n: json.loads((data / n).read_text()) for n in ("champions.json", "meta.json", "augments.json", "augment-winrate-feed.json")}
     tmp.cleanup()
@@ -54,6 +54,16 @@ def run(provider: str, patch: str = "26.19", build: dict | None = None):
 
 
 class ChampionCatalogProviderTests(unittest.TestCase):
+    def test_data_dir_follows_the_repos_mayhem_data_dir_override(self):
+        # an isolated update-data.sh run exports MAYHEM_DATA_DIR only; reading it must not need a write
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, "-c", "import champion_catalog_provider as c; print(c.DATA_DIR)"],
+                cwd=SCRIPT.parent, capture_output=True, text=True,
+                env={**{k: v for k, v in os.environ.items() if k != "DATA_DIR"}, "MAYHEM_DATA_DIR": tmp})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(Path(result.stdout.strip()).resolve(), Path(tmp).resolve())
+
     def test_aramgg_replaces_every_statistic_and_names_itself(self):
         result, out = run("aramgg")
         self.assertEqual(result.returncode, 0, result.stderr)

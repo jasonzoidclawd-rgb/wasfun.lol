@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { resetRateLimits } from "../api/rate-limit";
 import { parseBatch } from "../telemetry/validate";
 import {
@@ -15,10 +15,14 @@ import {
   type TelemetryDeps,
 } from "../api/telemetry";
 
+// The overlay and the crawler send the lowercase SHA-256 hex of the game id.
+const GAME_HASH = "ab12cd34".repeat(8);
+const SEEN_HASH = "fe98dc76".repeat(8);
+
 function validMatch(overrides: Record<string, unknown> = {}) {
   return {
     schemaVersion: 1,
-    gameHash: "abc12345def",
+    gameHash: GAME_HASH,
     patch: "26.12",
     queueId: 2400,
     durationSeconds: 1180,
@@ -205,6 +209,22 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 
+  test("rejects a gameHash that is not a lowercase sha256 hex digest", () => {
+    const bad = [
+      "x/../../../../other-bucket/a.png#",
+      "../../x".padEnd(64, "0"),
+      "abc12345def",
+      GAME_HASH.toUpperCase(),
+      GAME_HASH.slice(1),
+      `${GAME_HASH}0`,
+      `${GAME_HASH.slice(0, 63)}/`,
+    ];
+    for (const gameHash of bad) {
+      expect(parseBatch([validMatch({ gameHash })]).ok, gameHash).toBe(false);
+    }
+    expect(parseBatch([validMatch({ gameHash: GAME_HASH })]).ok).toBe(true);
+  });
+
   test("rejects empty and oversized batches", () => {
     expect(parseBatch([])).toMatchObject({ ok: false, error: "empty batch" });
     expect(parseBatch(Array.from({ length: 101 }, () => validMatch()))).toMatchObject({
@@ -272,11 +292,11 @@ describe("telemetry upload handler", () => {
     const request = new Request("http://test.local", {
       method: "POST",
       headers: { authorization: "Bearer good-token", "x-mayhem-schema-version": "1" },
-      body: JSON.stringify([validMatch({ gameHash: "seen123456" })]),
+      body: JSON.stringify([validMatch({ gameHash: SEEN_HASH })]),
     });
     const response = await handleTelemetryUpload(
       request,
-      deps({ knownGameHashes: async () => new Set(["seen123456"]) }),
+      deps({ knownGameHashes: async () => new Set([SEEN_HASH]) }),
     );
     expect(response.status).toBe(200);
     const body = await response.json();
@@ -293,6 +313,74 @@ describe("telemetry upload handler", () => {
     });
     await handleTelemetryUpload(request, deps({ putBatch: async (key) => void keys.push(key) }));
     expect(keys[0]).toMatch(/^batches\/d1\//);
+  });
+
+  test("builds the object key from server-generated text, never the client's hash", async () => {
+    const keys: string[] = [];
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify([validMatch()]),
+    });
+    await handleTelemetryUpload(request, deps({ putBatch: async (key) => void keys.push(key) }));
+    expect(keys[0]).toMatch(/^batches\/d1\/\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.json$/);
+    expect(keys[0]).not.toContain(GAME_HASH);
+  });
+
+  test("never stores a path-traversal gameHash (400, nothing written)", async () => {
+    const keys: string[] = [];
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify([validMatch({ gameHash: "x/../../../../other-bucket/a.png#" })]),
+    });
+    const response = await handleTelemetryUpload(request, deps({ putBatch: async (key) => void keys.push(key) }));
+    expect(response.status).toBe(400);
+    expect(keys).toEqual([]);
+  });
+
+  test("answers 503 with Retry-After when the object store refuses, without recording the batch", async () => {
+    const recorded: unknown[] = [];
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const request = new Request("http://test.local", {
+        method: "POST",
+        headers: { authorization: "Bearer good-token" },
+        body: JSON.stringify([validMatch()]),
+      });
+      const response = await handleTelemetryUpload(
+        request,
+        deps({
+          putBatch: async () => {
+            throw new Error("R2 put failed: 403 <Error>secret-looking body</Error>");
+          },
+          recordBatch: async (meta) => void recorded.push(meta),
+        }),
+      );
+      expect(response.status).toBe(503);
+      expect(response.headers.get("Retry-After")).toBe("3600");
+      expect(await response.json()).toEqual({ error: "storage-unavailable" });
+      expect(recorded).toEqual([]);
+      // One concise line: no stack, none of the store's response body.
+      expect(log).toHaveBeenCalledTimes(1);
+      expect(log.mock.calls[0]).toHaveLength(1);
+      expect(String(log.mock.calls[0][0])).toContain("403");
+      expect(String(log.mock.calls[0][0])).not.toContain("secret-looking");
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  test("a device lookup that failed is 503, not an invalid token", async () => {
+    const request = new Request("http://test.local", {
+      method: "POST",
+      headers: { authorization: "Bearer good-token" },
+      body: JSON.stringify([validMatch()]),
+    });
+    const response = await handleTelemetryUpload(request, deps({ resolveDeviceToken: async () => "lookup-failed" }));
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Retry-After")).toBeTruthy();
+    expect(await response.json()).toEqual({ error: "lookup-failed" });
   });
 
   test("holds an anonymous install to its daily game limit", async () => {
@@ -495,6 +583,56 @@ describe("device code + link handlers", () => {
       handleDeviceCode(new Request("http://test.local", { method: "POST", headers: { "x-real-ip": ip }, body: JSON.stringify({ platform: "macos" }) }), deps());
     for (let i = 0; i < 10; i += 1) expect((await code("198.51.100.1")).status).toBe(200);
     expect((await code("198.51.100.1")).status).toBe(429);
+  });
+
+  test("the open device routes refuse an oversized body (413), declared or chunked", async () => {
+    const huge = JSON.stringify({ platform: "macos", pad: "x".repeat(20_000) });
+    const chunked = (text: string) =>
+      new Request("http://test.local", {
+        method: "POST",
+        body: new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(new TextEncoder().encode(text));
+            controller.close();
+          },
+        }),
+        // @ts-expect-error duplex is required by Node for streamed request bodies
+        duplex: "half",
+      });
+    const declared = new Request("http://test.local", {
+      method: "POST",
+      headers: { "content-length": String(huge.length) },
+      body: huge,
+    });
+    expect((await handleDeviceCode(declared, deps())).status).toBe(413);
+    expect((await handleDeviceCode(chunked(huge), deps())).status).toBe(413);
+    expect((await handleDeviceRegister(chunked(huge), deps())).status).toBe(413);
+    expect((await handleDeviceExchange(chunked(huge), deps())).status).toBe(413);
+    expect((await handleDeviceLink(chunked(huge), deps())).status).toBe(413);
+  });
+
+  test("device/link and device/token cap guesses at about ten per ten minutes", async () => {
+    const guess = (route: typeof handleDeviceLink, ip: string, getUserId: () => Promise<string | null>) =>
+      route(
+        new Request("http://test.local", {
+          method: "POST",
+          headers: { "x-real-ip": ip },
+          body: JSON.stringify({ code: "NOPE-0000" }),
+        }),
+        deps({ getUserId }),
+      );
+    // Signed in: keyed by user, whatever address it comes from.
+    for (let i = 0; i < 10; i += 1) expect((await guess(handleDeviceLink, `203.0.113.${i}`, async () => "u1")).status).toBe(400);
+    const blocked = await guess(handleDeviceLink, "203.0.113.99", async () => "u1");
+    expect(blocked.status).toBe(429);
+    expect(blocked.headers.get("Retry-After")).toBeTruthy();
+    expect((await guess(handleDeviceLink, "203.0.113.99", async () => "u2")).status).toBe(400);
+    // The desktop poll has no account: keyed by address (and polls often, so its budget is wider).
+    let status = 0;
+    for (let i = 0; i < 120; i += 1) status = (await guess(handleDeviceExchange, "198.51.100.1", async () => null)).status;
+    expect(status).toBe(400);
+    expect((await guess(handleDeviceExchange, "198.51.100.1", async () => null)).status).toBe(429);
+    expect((await guess(handleDeviceExchange, "198.51.100.2", async () => null)).status).toBe(400);
   });
 
   test("device/code issues a short-lived code without auth", async () => {

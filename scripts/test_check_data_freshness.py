@@ -95,9 +95,26 @@ class DataFreshnessTests(unittest.TestCase):
         self.assertEqual(status, "statistics_stale")
         self.assertNotIn(status, HEALTHY_STATUSES)
 
-    def test_cross_season_lag_is_not_reported_as_small(self):
+    def test_cross_season_lag_counts_releases_across_the_year_boundary(self):
         from check_data_freshness import patch_lag
-        self.assertGreater(patch_lag("25.24", "26.01"), 1)
+        # the normal one-patch statistics lag must survive a season rollover
+        self.assertEqual(patch_lag("26.24", "27.1"), 1)
+        self.assertEqual(patch_lag("25.24", "26.01"), 1)
+        # a real gap across the boundary is still a gap
+        self.assertEqual(patch_lag("26.22", "27.1"), 3)
+        self.assertGreater(patch_lag("26.20", "27.1"), 1)
+        self.assertEqual(patch_lag("27.1", "26.24"), 0)
+
+    def test_statistics_one_patch_behind_across_season_is_not_stale(self):
+        from check_data_freshness import HEALTHY_STATUSES, overall_status, patch_lag
+        status = overall_status(
+            freshness_status("27.1", "27.1"),
+            freshness_status("26.24", "27.1"),
+            stats_patch_lag=patch_lag("26.24", "27.1"),
+            stats_age_hours=1.0,
+            stats_structural_lag=patch_lag("26.24", "27.1"),
+        )
+        self.assertIn(status, HEALTHY_STATUSES)
 
     def test_freshness_status_flags_stale_published_data(self):
         self.assertEqual(freshness_status("26.12", "26.13"), "stale")

@@ -82,7 +82,7 @@ export function createOverlayDeps(): OverlayApiDeps {
     getUserId: async (bearerToken) => {
       if (bearerToken) {
         const resolved = await resolveMemberDeviceToken(bearerToken);
-        return resolved?.userId ?? null;
+        return resolved === "lookup-failed" ? null : (resolved?.userId ?? null);
       }
       const client = await createClient();
       const {

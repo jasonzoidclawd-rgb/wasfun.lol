@@ -25,6 +25,12 @@ function routeUrls(route: string): string[] {
 }
 
 describe("sitemap freshness", () => {
+  test("leaves out the member-gated Advisor", async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
+
+    expect(urls.filter((url) => new URL(url).pathname.endsWith("/advisor"))).toEqual([]);
+  });
+
   test("contains localized patch-note list and detail routes from public data", async () => {
     const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);

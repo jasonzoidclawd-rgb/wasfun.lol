@@ -11,6 +11,7 @@ import ja from "../../../messages/ja.json";
 import ko from "../../../messages/ko.json";
 import { computeOverlayBuilds, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
 import { championChanges, type ChampionChanges, type OverlayChanges } from "./overlay-changes";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { checkRateLimit, clientAddress } from "./rate-limit";
 
 /**
@@ -348,10 +349,7 @@ function parseOrNull<T>(read: () => string): T | null {
 export function createChampionRatesDeps(): ChampionRatesDeps {
   return {
     statsEnabled: () => augmentStatsEnabled(),
-    feed: () =>
-      parseOrNull<ChampionRatesFeed>(() =>
-        readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"),
-      ),
+    feed: () => loadBuildFeed<ChampionRatesFeed>(),
     catalog: () =>
       parseOrNull<{ augments: CatalogRow[] }>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "augments.json"), "utf-8"),
