@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.23.8364504+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-  "observed_at": "2026-11-09T20:33:49.130099Z",
+  "source_version": "16.23.8368918+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+  "observed_at": "2026-11-10T01:02:35.273227Z",
   "source_url": "",
   "entities": [
     {
@@ -8676,7 +8676,7 @@
           "AbilityHaste"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
       "id": "4015",
       "names": {
@@ -8995,7 +8995,7 @@
           "NonbootsMovement"
         ],
         "cost": 2750,
-        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
       "id": "443079",
       "names": {

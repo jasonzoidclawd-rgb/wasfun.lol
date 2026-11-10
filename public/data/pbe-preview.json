@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-  "observed_at": "2026-11-09T20:33:49.130099Z",
+  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+  "observed_at": "2026-11-10T01:02:35.273227Z",
   "events": [
     {
       "entity_type": "augment",
@@ -35,8 +35,8 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-09T20:33:49.130099Z",
-      "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
+      "detected_at": "2026-11-10T01:02:35.273227Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png",
@@ -71,8 +71,8 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-09T20:33:49.130099Z",
-      "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
+      "detected_at": "2026-11-10T01:02:35.273227Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png",
@@ -83,7 +83,7 @@
       "canonical_id": "SteadfastPresence",
       "slug": "steadfast-presence",
       "names": {
-        "en": "Steadfast Presence",
+        "en": "Steadfaster Presence",
         "zh-TW": "堅定不移",
         "zh-CN": "坚定风采",
         "ja": "ステッドファスト",
@@ -103,12 +103,12 @@
       "fields_changed": [],
       "before": {},
       "after": {
-        "name": "Steadfast Presence",
+        "name": "Steadfaster Presence",
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-11-09T20:33:49.130099Z",
-      "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
+      "detected_at": "2026-11-10T01:02:35.273227Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
@@ -161,12 +161,88 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-09T20:33:49.130099Z",
-      "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
+      "detected_at": "2026-11-10T01:02:35.273227Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
       "href": "/champions/velkoz"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "4015",
+      "slug": "perplexity",
+      "names": {
+        "en": "Perplexity",
+        "zh-TW": "困惑",
+        "zh-CN": "困惑",
+        "ja": "混乱",
+        "ko": "당혹",
+        "es": "Perplejidad",
+        "pt-BR": "Perplexidade",
+        "de": "Verwirrung",
+        "fr": "Perplexité",
+        "ru": "Замешательство",
+        "vi": "Cầu Xuyên Phá",
+        "tr": "Çetrefil",
+        "pl": "Konsternacja"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+      },
+      "detected_at": "2026-11-10T01:02:35.273227Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/4015"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "443079",
+      "slug": "turbo-chemtank",
+      "names": {
+        "en": "Turbo Chemtank",
+        "zh-TW": "渦輪煉金罐",
+        "zh-CN": "涡轮炼金罐",
+        "ja": "ターボ ケミタンク",
+        "ko": "터보 화공 탱크",
+        "es": "Quimotanque Turbo",
+        "pt-BR": "Quimiotanque Turbo",
+        "de": "Turbo-Chemtank",
+        "fr": "Chimico-scaphandre turbo",
+        "ru": "Реактивный химдоспех",
+        "vi": "Giáp Gia Tốc Hóa Cuồng",
+        "tr": "Turbo Kimyasal Tankı",
+        "pl": "Turbochemiczny Pojemnik"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+      },
+      "detected_at": "2026-11-10T01:02:35.273227Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/443079"
     }
   ]
 }
