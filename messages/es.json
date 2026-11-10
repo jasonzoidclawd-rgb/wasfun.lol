@@ -1267,6 +1267,7 @@
     "s3Body": "Las páginas públicas pueden mostrar anuncios de Google AdSense. Los miembros no ven ninguno, y la pantalla de selección y wasfun.app nunca muestran anuncios. A los visitantes del EEE, el Reino Unido y Suiza se les pregunta primero en el mensaje de consentimiento de Google, y pueden cambiar su elección desde su enlace de configuración de privacidad.",
     "s4Title": "Cookies",
     "s4Body": "Usamos cookies esenciales para iniciar sesión. Google y sus socios publicitarios pueden instalar cookies para mostrar y medir anuncios; en el EEE, el Reino Unido y Suiza, solo para lo que permitas en el mensaje de consentimiento de Google.",
+    "s4Optout": "Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este sitio web o a otros. Las cookies publicitarias permiten a Google y a sus socios mostrarte anuncios según tus visitas a este sitio y/o a otros sitios de Internet. Puedes desactivar la publicidad personalizada en la <link>configuración de anuncios de Google</link>.",
     "s5Title": "Conservación de datos",
     "s5Body": "Los datos sin procesar que sube el recolector se eliminan después de 30 días; a largo plazo solo se conservan agregados anonimizados. Puedes solicitar la eliminación de los datos de tu cuenta en cualquier momento.",
     "s6Title": "Con quién compartimos",
@@ -1578,6 +1579,7 @@
     "feedbackBody": "Reporta un error o sugiere una idea, con capturas si quieres."
   },
   "bc": {
+    "adLabel": "Publicidad",
     "rarity": {
       "prismatic": "Prismático",
       "gold": "Oro",

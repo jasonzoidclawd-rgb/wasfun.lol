@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { AdBeside } from "@/components/ads/AdLayouts";
 import { AugmentChampionLists } from "@/components/augments/AugmentChampionLists";
 import { Delta } from "@/components/ui/broadcast";
 import { bestPickRound, type ChampionPairRow, type PickRound } from "@/lib/augments/augment-champions";
@@ -75,6 +76,8 @@ export async function AugmentChampions({
 
       <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
 
+      {/* These blocks stop short of the right edge; with ads on, a sticky unit takes that space. */}
+      <AdBeside slot="rail-augment" tall={Boolean(roles) && Boolean(builds) && rounds.length > 0}>
       {roles}
 
       {builds}
@@ -143,6 +146,7 @@ export async function AugmentChampions({
       )}
 
       <p className="text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("whoNote", { name })}</p>
+      </AdBeside>
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
 import { searchMatches } from "@/lib/aliases/entity-aliases";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
@@ -48,6 +48,8 @@ const TABS = ["all", "prismatic", "gold", "silver", "retired"] as const;
 const SORTS = ["wr", "pr", "name"] as const;
 /** The in-flow ad break follows this many rows (layout B). */
 const AD_AFTER_ROWS = 24;
+/** Further breaks follow these many rows, 80 apart. */
+const MORE_ADS_AFTER_ROWS = [104, 184];
 const RARITIES = new Set(["prismatic", "gold", "silver"]);
 const KIT = new Set(["attack", "ability", "cc", "crit", "dot", "haste", "heal_shield", "movement", "on_hit", "tank", "mana"]);
 
@@ -84,6 +86,7 @@ export function BroadcastAugmentList({
   header,
   fresh,
   ad,
+  moreAds,
 }: {
   rows: AugmentListRow[];
   patch: string | null;
@@ -96,6 +99,8 @@ export function BroadcastAugmentList({
   header: React.ReactNode;
   fresh: React.ReactNode;
   ad: React.ReactNode;
+  /** further breaks down the long list, in order */
+  moreAds?: React.ReactNode[];
 }) {
   const t = useTranslations("augList");
   const tb = useTranslations("bc");
@@ -224,7 +229,14 @@ export function BroadcastAugmentList({
         {/* Layout B: the break follows the first rows, never above the list, and
             sits outside the row arrays so re-sorting never reloads it. */}
         {list.length > 0 && <div className="mx-auto max-w-[970px] py-4">{ad}</div>}
-        {list.slice(AD_AFTER_ROWS).map((r) => row(r))}
+        {list.slice(AD_AFTER_ROWS, MORE_ADS_AFTER_ROWS[0]).map((r) => row(r))}
+        {/* The list runs to a few hundred rows: a break every 80 rows, and only with 20 or more rows after it. */}
+        {MORE_ADS_AFTER_ROWS.map((at, i) => (
+          <Fragment key={at}>
+            {list.length >= at + 20 && moreAds?.[i]}
+            {list.slice(at, MORE_ADS_AFTER_ROWS[i + 1]).map((r) => row(r))}
+          </Fragment>
+        ))}
       </section>
     </>
   );

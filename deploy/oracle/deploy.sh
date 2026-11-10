@@ -33,8 +33,10 @@ SHARED=$ROOT/shared
 KEEP_RELEASES=3
 SMOKE_PORT=3001
 LIVE_PORT=3000
+# .env.production holds public build settings (NEXT_PUBLIC_*, baked in at build
+# time), and this script is the build recipe: a change to either needs a build.
 WEB_PATHS=(src public messages data/internal package.json package-lock.json next.config.ts tsconfig.json
-  scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
+  .env.production deploy/oracle/deploy.sh scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
 # Pages every release must serve before it goes live.
 SMOKE_PATHS=(/en /zh-TW /de /en/champions /en/augments /en/tier-list /api/v1 /robots.txt /sitemap.xml)
 

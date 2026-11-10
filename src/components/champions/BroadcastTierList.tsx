@@ -2,7 +2,7 @@
 
 import { useEntityAliases } from "@/lib/aliases/use-aliases";
 import { searchMatches } from "@/lib/aliases/entity-aliases";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta, TierLabel, TierMini } from "@/components/ui/broadcast";
@@ -38,11 +38,14 @@ export function BroadcastTierList({
   fromPatch,
   header,
   ad,
+  midAd,
 }: {
   rows: TierRow[];
   header: React.ReactNode;
   fromPatch: string | null;
   ad?: React.ReactNode;
+  /** a second break, between the long tiers of the unfiltered list */
+  midAd?: React.ReactNode;
 }) {
   const locale = useLocale();
   const t = useTranslations("tierList");
@@ -107,8 +110,11 @@ export function BroadcastTierList({
 
       {ad && <div className="mx-auto max-w-[970px] pt-9">{ad}</div>}
 
-      {rest.map((g) => (
-        <section key={g.tier} className="pt-10">
+      {rest.map((g, i) => (
+        <Fragment key={g.tier}>
+        {/* only in the full list: a filtered one is too short for a second break */}
+        {i === 2 && role === "all" && !q.trim() && midAd}
+        <section className="pt-10">
           <div className="mb-2 flex items-center gap-3">
             <TierLabel tier={g.tier}>{t(`tiers.${TIER_KEY[g.tier]}`)}</TierLabel>
             <span className="font-display text-sm font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
@@ -144,6 +150,7 @@ export function BroadcastTierList({
             ))}
           </div>
         </section>
+        </Fragment>
       ))}
       <div className="h-[72px]" />
     </>

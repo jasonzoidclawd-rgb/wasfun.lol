@@ -1,9 +1,10 @@
 "use client";
 
-import { adUnitId } from "@/lib/ads/adsense";
+import { adPreviewOn, adUnitId } from "@/lib/ads/adsense";
 import { shouldLoadAds } from "@/lib/ads/consent";
 import { track } from "@/lib/analytics";
 import { usePlan } from "@/lib/plans/usePlan";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED;
@@ -12,6 +13,93 @@ const AD_UNIT = adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT);
 
 /** True when this build can show ads at all: switched on, with a publisher and an ad unit. */
 export const adsLive = shouldLoadAds(ADS_ENABLED) && Boolean(AD_CLIENT) && Boolean(AD_UNIT);
+
+/**
+ * Development only: draw every slot as a labelled box (`adPreviewOn`). Always
+ * false in a production build; the NODE_ENV test is written out here as well
+ * so the bundler drops the preview's code from production bundles.
+ */
+const AD_PREVIEW =
+  process.env.NODE_ENV !== "production" && !adsLive && adPreviewOn(process.env.NODE_ENV, process.env.NEXT_PUBLIC_WASFUN_AD_PREVIEW);
+
+/** True when slots take up space at all: a build with ads on, or the development preview. */
+export const adSlotsOn = adsLive || AD_PREVIEW;
+
+export type AdVariant = "inline" | "rail" | "gutter" | "box" | "side";
+
+// Each slot's size is set here in CSS, so the space is reserved before the ad
+// arrives and the ad cannot grow past it. `inline` follows the width of its
+// own container, not the screen, so it also fits inside a narrow column.
+const SIZES: Record<Exclude<AdVariant, "rail">, { wrap: string; size: string; names: [string, string][] }> = {
+  // 300x250 in a narrow column, 728x90 from 728px, 970x90 from 970px
+  inline: {
+    wrap: "@container w-full",
+    size: "w-full @[300px]:w-[300px] @[728px]:w-[728px] @[970px]:w-[970px]",
+    names: [
+      ["300×250", "@[728px]:hidden"],
+      ["728×90", "hidden @[728px]:inline @[970px]:hidden"],
+      ["970×90", "hidden @[970px]:inline"],
+    ],
+  },
+  // a fixed 300x250 for a side column
+  box: { wrap: "w-[300px] max-w-full", size: "w-[300px] max-w-full", names: [["300×250", ""]] },
+  // for a side column that is tall on wide screens only: 300x250, 300x600 from 1024px
+  side: {
+    wrap: "w-[300px] max-w-full",
+    size: "w-[300px] max-w-full",
+    names: [
+      ["300×250", "lg:hidden"],
+      ["300×600", "hidden lg:inline"],
+    ],
+  },
+  // a skyscraper for a page's own side gutter: 160x600, 300x600 once the gutter is wide enough
+  gutter: {
+    wrap: "w-[160px] min-[1472px]:w-[300px]",
+    size: "w-[160px] min-[1472px]:w-[300px]",
+    names: [
+      ["160×600", "min-[1472px]:hidden"],
+      ["300×600", "hidden min-[1472px]:inline"],
+    ],
+  },
+};
+const HEIGHTS: Record<Exclude<AdVariant, "rail">, [string, string]> = {
+  inline: ["h-[250px] @[728px]:h-[90px]", "min-h-[250px] @[728px]:min-h-[90px]"],
+  box: ["h-[250px]", "min-h-[250px]"],
+  side: ["h-[250px] lg:h-[600px]", "min-h-[250px] lg:min-h-[600px]"],
+  gutter: ["h-[600px]", "min-h-[600px]"],
+};
+
+/** "Advertisement", above a slot. Its line is reserved with the slot, so it never shifts the page. */
+function AdLabel({ shown }: { shown: boolean }) {
+  return (
+    <div className="h-4 text-center font-display text-[10px] font-semibold uppercase leading-4 tracking-[.14em] text-[var(--color-text-muted)]">
+      {shown ? <AdLabelText /> : null}
+    </div>
+  );
+}
+function AdLabelText() {
+  const t = useTranslations("bc");
+  return t("adLabel");
+}
+
+/** The development preview's stand-in for an ad: the slot's name and size. */
+function PreviewBox({ placement, names }: { placement: string; names: [string, string][] }) {
+  return (
+    <div
+      data-ad-preview
+      className="flex h-full w-full flex-col items-center justify-center gap-1 overflow-hidden border border-dashed border-[#f5a04a] bg-[#f5a04a1f] text-center font-mono text-[12px] leading-tight text-[#f5a04a]"
+    >
+      <strong>{placement}</strong>
+      <span>
+        {names.map(([name, show]) => (
+          <span key={name} className={show}>
+            {name}
+          </span>
+        ))}
+      </span>
+    </div>
+  );
+}
 
 declare global {
   interface Window {
@@ -25,25 +113,32 @@ declare global {
  * lazily after hydration, never on first paint, and brings Google's certified
  * consent message with it, which asks visitors in the EEA, UK and Switzerland
  * before personalized ads (the owner publishes that message in AdSense's
- * Privacy & messaging). While ads are on, a fixed min-height is reserved so
- * the unit causes no layout shift; while they are off, nothing renders.
+ * Privacy & messaging). While ads are on, the slot's size is reserved so the
+ * unit causes no layout shift, and a slot AdSense leaves unfilled collapses
+ * (`.ad-slot` in globals.css); while ads are off, nothing renders.
  *
  * Members see no ads anywhere: for them the slot renders nothing. An ad loads
  * only once the plan is known to be free.
  *
- * `placement` names the spot for our own viewability counts; every placement
- * serves the one AdSense unit in NEXT_PUBLIC_ADSENSE_SLOT. "inline" is the
- * responsive in-flow break; "rail" is a fixed 300x600 for the wide-screen side
- * rail (AdRailFrame).
+ * `placement` names the spot for our own viewability counts (the names are
+ * listed in AD_PLACEMENTS); every placement serves the one AdSense unit in
+ * NEXT_PUBLIC_ADSENSE_SLOT, sized here in CSS. "inline" is the in-flow break,
+ * "rail" the fixed 300x600 of the wide-screen side rail (AdRailFrame),
+ * "gutter" a skyscraper for a page's own side gutter, "box" a 300x250 and
+ * "side" a 300x250 that becomes 300x600 on wide screens.
  */
 export function AdSlot({
   placement,
-  minHeight = 100,
   variant = "inline",
+  className = "my-4",
+  as: Tag = "div",
 }: {
   placement: string;
-  minHeight?: number;
-  variant?: "inline" | "rail";
+  variant?: AdVariant;
+  /** spacing around the slot; it only exists while the slot does */
+  className?: string;
+  /** "li" inside a list */
+  as?: "div" | "li";
 }) {
   const plan = usePlan();
   const pushed = useRef(false);
@@ -112,34 +207,44 @@ export function AdSlot({
 
   // Members see nothing, and neither does anyone while ads are switched off
   // for this build: an empty reserved box would only be a gap.
-  if (member || !adsLive) return null;
+  if (member || !adSlotsOn) return null;
+  const shown = active || AD_PREVIEW;
   // Reserve space while the plan resolves so the slot never shifts layout.
   if (variant === "rail") {
     return (
-      <div ref={slotRef} style={{ width: 300, minHeight: 600 }} aria-hidden={!active} className="overflow-hidden">
-        {active ? (
-          <ins
-            className="adsbygoogle"
-            style={{ display: "inline-block", width: 300, height: 600 }}
-            data-ad-client={AD_CLIENT}
-            data-ad-slot={AD_UNIT ?? undefined}
-          />
-        ) : null}
+      <div ref={slotRef} data-ad-placement={placement} aria-hidden={!active} className="ad-slot overflow-hidden" style={{ width: 300 }}>
+        <AdLabel shown={shown} />
+        <div style={{ width: 300, minHeight: 600 }}>
+          {active ? (
+            <ins
+              className="adsbygoogle"
+              style={{ display: "inline-block", width: 300, height: 600 }}
+              data-ad-client={AD_CLIENT}
+              data-ad-slot={AD_UNIT ?? undefined}
+            />
+          ) : AD_PREVIEW ? (
+            <div style={{ height: 600 }}>
+              <PreviewBox placement={placement} names={[["300×600", ""]]} />
+            </div>
+          ) : null}
+        </div>
       </div>
     );
   }
+  const { wrap, size, names } = SIZES[variant];
+  const [height, minHeight] = HEIGHTS[variant];
   return (
-    <div ref={slotRef} style={{ minHeight }} aria-hidden={!active} className="my-4 w-full overflow-hidden">
-      {active ? (
-        <ins
-          className="adsbygoogle"
-          style={{ display: "block" }}
-          data-ad-client={AD_CLIENT}
-          data-ad-slot={AD_UNIT ?? undefined}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        />
-      ) : null}
-    </div>
+    <Tag ref={slotRef as never} data-ad-placement={placement} aria-hidden={!active} className={`ad-slot list-none overflow-hidden ${wrap} ${className}`}>
+      <AdLabel shown={shown} />
+      <div className={`mx-auto ${minHeight} ${size}`}>
+        {active ? (
+          <ins className={`adsbygoogle block ${height} ${size}`} data-ad-client={AD_CLIENT} data-ad-slot={AD_UNIT ?? undefined} />
+        ) : AD_PREVIEW ? (
+          <div className={height}>
+            <PreviewBox placement={placement} names={names} />
+          </div>
+        ) : null}
+      </div>
+    </Tag>
   );
 }

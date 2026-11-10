@@ -16,6 +16,8 @@ export async function generateMetadata({
 
 const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
+const GOOGLE_AD_SETTINGS_URL = "https://adssettings.google.com";
+
 export default async function PrivacyPage({
   params,
 }: {
@@ -37,6 +39,23 @@ export default async function PrivacyPage({
       {SECTIONS.map((n) => (
         <LegalSection key={n} heading={t(`s${n}Title`)}>
           {t(`s${n}Body`, { email: CONTACT_EMAIL })}
+          {n === 4 ? (
+            // AdSense policy: third-party cookie disclosure + ad settings opt-out.
+            <p className="mt-2">
+              {t.rich("s4Optout", {
+                link: (chunks) => (
+                  <a
+                    href={GOOGLE_AD_SETTINGS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-[var(--color-text-primary)]"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          ) : null}
         </LegalSection>
       ))}
     </LegalArticle>
