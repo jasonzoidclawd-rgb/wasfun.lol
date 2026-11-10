@@ -136,6 +136,7 @@
     "lead_arammayhem": "Bậc, tỉ lệ thắng và kế hoạch cho mọi tướng. Số liệu từ arammayhem.com.",
     "lead_aramgg": "Bậc, tỉ lệ thắng và kế hoạch cho mọi tướng. Số liệu từ ARAMGG.",
     "lead_aramkit": "Bậc, tỉ lệ thắng và kế hoạch cho mọi tướng. Số liệu từ ARAMKit.",
+    "lead_aramhex": "Bậc, tỉ lệ thắng và kế hoạch cho mọi tướng. Số liệu từ AramHex.",
     "searchChamps": "Tìm trong {count} tướng",
     "browseTiers": "Xem các bậc",
     "statChampions": "Tướng",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Bậc và tỉ lệ thắng từ arammayhem.com.",
     "lead_aramgg": "Bậc và tỉ lệ thắng từ ARAMGG.",
     "lead_aramkit": "Bậc và tỉ lệ thắng từ ARAMKit.",
+    "lead_aramhex": "Bậc và tỉ lệ thắng từ AramHex.",
     "changeNote": "▲▼ cho thấy thay đổi từ phiên bản {patch}.",
     "pageTitle": "Bậc tướng",
     "sideBlue": "Phe xanh",
@@ -537,7 +539,7 @@
     "whoBuildsFull": "Xem đầy đủ",
     "whoMoreLead": "Đăng nhập miễn phí bằng Google để xem thêm các tướng mạnh và yếu với {name}.",
     "whoMoreCta": "Đăng nhập để xem thêm",
-    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao của ARAMKit (khoảng một phần tư số trận); mũi tên so với mọi rank."
+    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao (khoảng một phần tư số trận); mũi tên so với mọi rank."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",
@@ -622,11 +624,11 @@
     "standardCost": "Giá chuẩn {cost}",
     "rateWithin": "Xếp hạng trong nhóm {cls}",
     "usageChampions": "Tướng hay lên món này",
-    "usageChampionsNote": "Tỉ lệ thắng cao nhất trước, chỉ tướng có {min}+ trận. Số xanh hoặc đỏ so món này với các món hoàn chỉnh khác của tướng. wasfun cộng gộp dữ liệu ARAMKit.",
+    "usageChampionsNote": "Tỉ lệ thắng cao nhất trước, chỉ tướng có {min}+ trận. Số xanh hoặc đỏ so món này với các món hoàn chỉnh khác của tướng. wasfun cộng gộp.",
     "usageVs": "Điểm cao hơn hoặc thấp hơn các món hoàn chỉnh khác của tướng",
     "usageAugments": "Lõi Nâng Cấp người mua hay có",
-    "usageAugmentsNote": "Cộng gộp mọi tướng, chỉ {min}+ trận. Cạnh tỉ lệ thắng là mức tăng theo ARAMKit.",
-    "usageLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm",
+    "usageAugmentsNote": "Cộng gộp mọi tướng, chỉ {min}+ trận. Cạnh tỉ lệ thắng là mức tăng của cặp này.",
+    "usageLift": "Mức tăng của trang bị này với Lõi Nâng Cấp này, tính bằng điểm",
     "perfTitle": "Tỉ lệ thắng và tỉ lệ chọn",
     "perfAnswer": "{name} thắng {wr}% số trận được hoàn thành, hợp nhất với {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} thắng {wr}% số trận được hoàn thành.",
@@ -634,7 +636,7 @@
     "perfBySlot": "Theo thứ tự món",
     "perfSlot": "Món {slot}",
     "perfVsAll": "So với tỉ lệ thắng chung của món",
-    "perfNote": "Dữ liệu trang bị của ARAMKit trên mọi tướng. Tỉ lệ chọn là phần người chơi đã hoàn thành món này (tổng thể hoặc trong lớp đó); theo thứ tự, đó là phần của món trong mọi món hoàn thành ở thứ tự đó. Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
+    "perfNote": "Dữ liệu trang bị trên mọi tướng. Tỉ lệ chọn là phần người chơi đã hoàn thành món này (tổng thể hoặc trong lớp đó); theo thứ tự, đó là phần của món trong mọi món hoàn thành ở thứ tự đó. Món 1 là món hoàn thành đầu tiên của tướng. Các món sau xuất hiện trong trận dài hơn, nên hãy so các thứ tự với nhau, đừng so với tỉ lệ thắng của tướng. Chỉ ô có từ {min} trận trở lên."
   },
   "patchNotes": {
     "title": "Ghi chú cập nhật",
@@ -663,6 +665,7 @@
     "fileChanged": "Được thay đổi trong tệp trò chơi.",
     "textEnglishOnly": "Nội dung đã thay đổi. Xem văn bản tiếng Anh",
     "showEnglishText": "Xem văn bản tiếng Anh",
+    "effectTextPending": "Mô tả hiệu ứng chưa được công bố",
     "landedFromPbe": "Đã lên từ PBE",
     "hotfixBadge": "HOTFIX TRỰC TIẾP",
     "freshnessToday": "Phát hiện hôm nay",
@@ -809,6 +812,7 @@
     "dataSource_arammayhem": "Số liệu từ arammayhem.com, trang này không nêu nguồn dữ liệu và không công bố số trận; có vẻ dữ liệu đến từ máy chủ Trung Quốc (chưa xác minh). Dữ liệu game từ CommunityDragon và Data Dragon của Riot.",
     "dataSource_aramgg": "Số liệu Lõi Nâng Cấp từ ARAMGG, trang này cho biết xếp hạng dựa trên ảnh chụp số liệu công khai của Tencent Trung Quốc (chúng tôi chưa xác minh). Dữ liệu game từ CommunityDragon và Data Dragon của Riot.",
     "dataSource_aramkit": "Số liệu Lõi Nâng Cấp từ ARAMKit, trang này mô tả dữ liệu là các mẫu trận đấu và không nêu máy chủ nguồn (chúng tôi chưa xác minh). Dữ liệu game từ CommunityDragon và Data Dragon của Riot.",
+    "dataSource_aramhex": "Số liệu Lõi Nâng Cấp lấy từ AramHex (github.com/czgreat/aramhex-data), nơi tự thu thập các trận ARAM: Mayhem trên máy chủ Trung Quốc; chúng tôi chỉ dùng khi bản cập nhật vừa ra và nguồn chính chưa có dữ liệu (chúng tôi chưa xác minh). Dữ liệu game từ CommunityDragon và Data Dragon của Riot.",
     "notAffiliated": "Không liên kết với Riot Games",
     "patchLabel": "Phiên bản {patch}",
     "lastUpdated": "Cập nhật {date}",
@@ -1246,7 +1250,8 @@
     "dataTitle": "Dữ liệu và đính chính",
     "dataBody_arammayhem": "Dữ liệu game lấy từ arammayhem.com và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa.",
     "dataBody_aramgg": "Dữ liệu game lấy từ ARAMGG và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa.",
-    "dataBody_aramkit": "Dữ liệu game lấy từ ARAMKit và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa."
+    "dataBody_aramkit": "Dữ liệu game lấy từ ARAMKit và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa.",
+    "dataBody_aramhex": "Dữ liệu game lấy từ AramHex và Data Dragon của Riot. Thấy sai sót? Hãy báo cho chúng tôi để sửa."
   },
   "privacy": {
     "title": "Quyền riêng tư & sử dụng dữ liệu",
@@ -1255,7 +1260,7 @@
     "s1Title": "Chúng tôi thu thập gì",
     "s1Body": "Nếu bạn đăng nhập, chúng tôi lưu email tài khoản của bạn (qua đăng nhập Google) và lịch sử lựa chọn bạn đã lưu. Chúng tôi dùng Microsoft Clarity để hiểu cách khách truy cập sử dụng trang, qua số liệu sử dụng, bản đồ nhiệt và bản ghi phiên (văn bản bạn nhập được che). Clarity đặt cookie, trừ ở EEA, Vương quốc Anh và Thụy Sĩ, nơi nó không đặt cookie nếu bạn chưa đồng ý.",
     "s2Title": "Chia sẻ trận đấu trên wasfun.app",
-    "s2Body": "Để dùng wasfun.app, lớp phủ máy tính miễn phí của chúng tôi, bạn cần đồng ý chia sẻ trận đấu. Sau mỗi trận, ứng dụng đọc các trận ARAM Mayhem gần đây của chính bạn từ client League và tải lên bằng một khóa cài đặt ẩn danh: một mã trận đã xáo trộn, phiên bản, thời lượng và đội thắng, của mỗi người chơi gồm tướng, Lõi Nâng Cấp, trang bị, hạ gục, chết, hỗ trợ và sát thương, cùng các thẻ Lõi Nâng Cấp mà lớp phủ đọc được trên màn hình của bạn. Ứng dụng không bao giờ gửi Riot ID, tên, ID tài khoản hay trò chuyện của bạn, không đọc lịch sử đấu của người khác và gửi tối đa 40 mỗi ngày. Muốn dừng chia sẻ, hãy gỡ cài đặt ứng dụng.",
+    "s2Body": "Để dùng wasfun.app, lớp phủ máy tính miễn phí của chúng tôi, bạn cần đồng ý chia sẻ trận đấu. Sau mỗi trận, ứng dụng đọc các trận ARAM Mayhem gần đây của chính bạn từ client League và tải lên bằng một khóa cài đặt ẩn danh: một mã trận đã xáo trộn, phiên bản, thời lượng và đội thắng, của mỗi người chơi gồm tướng, Lõi Nâng Cấp, trang bị, hạ gục, chết, hỗ trợ và sát thương, cùng các thẻ Lõi Nâng Cấp mà lớp phủ đọc được trên màn hình của bạn. Ứng dụng không bao giờ gửi Riot ID, tên, ID tài khoản hay trò chuyện của bất kỳ ai và tải lên tối đa 200 mỗi ngày. Khi chọn tướng ARAM Mayhem, ứng dụng cũng đọc các trận Mayhem gần đây của người chơi trong đội bạn (không đọc đội đối phương và người ẩn tên) để hiện điểm và thứ hạng trong đội của họ trên màn hình của bạn, và tải các trận đó lên theo cùng dạng ẩn danh, không có thẻ Lõi Nâng Cấp. Công tắc \"Show teammates' recent games\" ở khay hệ thống dùng để tắt. Muốn dừng chia sẻ, hãy gỡ cài đặt ứng dụng.",
     "s3Title": "Quảng cáo",
     "s3Body": "Các trang công khai có thể hiển thị quảng cáo Google AdSense. Thành viên không thấy quảng cáo, và màn hình chọn cùng wasfun.app không bao giờ hiển thị quảng cáo. Khách truy cập từ EEA, Vương quốc Anh và Thụy Sĩ sẽ được hỏi trước qua thông báo đồng ý của Google và có thể đổi lựa chọn bất cứ lúc nào qua liên kết cài đặt quyền riêng tư trong đó.",
     "s4Title": "Cookie",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "Hệ thống dữ liệu công khai của chúng tôi kết hợp arammayhem, nguồn CommunityDragon và Data Dragon của Riot, và wiki Liên Minh Huyền Thoại. Hệ thống chạy hằng ngày và làm mới danh mục công khai khi phiên bản hiện tại và dữ liệu nguồn thay đổi.",
     "dataBody_aramgg": "Hệ thống dữ liệu công khai của chúng tôi kết hợp ARAMGG, nguồn CommunityDragon và Data Dragon của Riot, và wiki Liên Minh Huyền Thoại. Hệ thống chạy hằng ngày và làm mới danh mục công khai khi phiên bản hiện tại và dữ liệu nguồn thay đổi.",
     "dataBody_aramkit": "Hệ thống dữ liệu công khai của chúng tôi kết hợp ARAMKit, nguồn CommunityDragon và Data Dragon của Riot, và wiki Liên Minh Huyền Thoại. Hệ thống chạy hằng ngày và làm mới danh mục công khai khi phiên bản hiện tại và dữ liệu nguồn thay đổi.",
+    "dataBody_aramhex": "Hệ thống dữ liệu công khai của chúng tôi kết hợp AramHex (github.com/czgreat/aramhex-data, dùng khi bản cập nhật vừa ra), dữ liệu CommunityDragon và Data Dragon của Riot cùng wiki Liên Minh Huyền Thoại. Hệ thống chạy hằng ngày và cập nhật danh mục công khai khi phiên bản hiện tại hoặc dữ liệu nguồn thay đổi.",
     "disclaimerTitle": "Tuyên bố miễn trừ của Riot Games",
     "contactTitle": "Liên hệ",
     "contactBody": "Có câu hỏi, phát hiện lỗi dữ liệu hoặc muốn góp ý? Hãy liên hệ với chúng tôi.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "Xem bảng xếp hạng {rarity}",
     "detailUngraded": "Hiện chưa có hạng cho Lõi Nâng Cấp này: nó không có trong game, hoặc nguồn không có dữ liệu đáng tin cậy cho nó.",
     "detailNoData": "Chưa có tỉ lệ thắng, tỉ lệ chọn hay hạng: nguồn chưa đo Lõi Nâng Cấp này. Chúng sẽ tự hiện khi nguồn có số liệu.",
+    "detailUnseen": "{source} không có trận nào với Lõi Nâng Cấp này ở bản này, nên chưa có tỉ lệ thắng, tỉ lệ chọn hay hạng. Nó vẫn còn trong tệp trò chơi; chúng tôi chỉ đánh dấu đã ngừng khi Riot thông báo.",
     "noDataHeading": "Chưa có dữ liệu",
     "oddsTitle": "Tỉ lệ độ hiếm Lõi Nâng Cấp",
     "oddsAnswer": "Vòng Lõi Nâng Cấp đầu tiên là {rarity} {pct}% số lần, và Kim Cương {prismatic}%.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "Tỉ lệ của vòng tiếp theo, chia theo độ hiếm của vòng trước.",
     "oddsStep": "Vòng {from} → vòng {to}",
     "oddsAfter": "Sau {rarity}",
-    "oddsNote": "Từ các trận của bản này trên ARAMKit. Vòng được đếm theo Lõi Nâng Cấp thật sự được chọn, theo thứ tự.",
+    "oddsNote": "Từ các trận của bản này. Vòng được đếm theo Lõi Nâng Cấp thật sự được chọn, theo thứ tự.",
     "metaIndexTitle": "Bảng xếp hạng Lõi Nâng Cấp ARAM Mayhem mạnh nhất",
     "metaTitle": "Bảng xếp hạng Lõi Nâng Cấp {rarity} ARAM Mayhem"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "Tỉ lệ thắng và tỉ lệ chọn lấy từ arammayhem.com, cập nhật hằng ngày. Trang đó không nói số liệu đến từ đâu; có vẻ chúng bao phủ các trận trên máy chủ Trung Quốc, điều chúng tôi chưa thể xác minh. Trang công bố tỉ lệ chứ không công bố số trận, và công bố kết quả Lõi Nâng Cấp gộp chung mọi tướng: tỉ lệ thắng Lõi Nâng Cấp theo từng tướng của họ chỉ là bản sao tỉ lệ chung của mỗi Lõi Nâng Cấp, nên chúng tôi không bao giờ hiển thị chúng như số liệu riêng của một tướng.",
     "sources_p_aramgg": "Tỉ lệ thắng và tỉ lệ chọn lấy từ ARAMGG (aramgg.com), cập nhật hằng ngày. ARAMGG cho biết xếp hạng tướng và Lõi Nâng Cấp của họ dựa trên ảnh chụp số liệu công khai của Tencent Trung Quốc và lối lên đồ dùng API công khai của bên thứ ba; chúng tôi chưa xác minh cả hai tuyên bố này. ARAMGG công bố số trận cho một số dòng, và tỉ lệ thắng Lõi Nâng Cấp theo từng tướng của họ là riêng cho tướng đó khi có. Các trang công khai hiển thị tỉ lệ của mỗi Lõi Nâng Cấp trên mọi tướng.",
     "sources_p_aramkit": "Tỉ lệ thắng và tỉ lệ chọn lấy từ ARAMKit (aramkit.com), đọc một lần mỗi khi ARAMKit phát hành dữ liệu. ARAMKit cho biết dữ liệu của họ đến từ mẫu trận đấu, tài nguyên game công khai và xử lý tự động; họ không nêu máy chủ nguồn của các trận, và chúng tôi chưa xác minh dữ liệu của họ. ARAMKit công bố số trận cho các dòng, và tỉ lệ thắng Lõi Nâng Cấp theo từng tướng của họ là riêng cho tướng đó. Các trang công khai hiển thị tỉ lệ của mỗi Lõi Nâng Cấp trên mọi tướng.",
+    "sources_p_aramhex": "Tỉ lệ thắng và tỉ lệ chọn lấy từ AramHex (github.com/czgreat/aramhex-data), chỉ dùng khi bản cập nhật vừa ra và nguồn chính chưa có dữ liệu. AramHex thống kê các trận ARAM: Mayhem trên máy chủ Trung Quốc do chính nó thu thập; chúng tôi chưa xác minh dữ liệu này. Mỗi dòng đều có số trận và số trận thắng, và tỉ lệ thắng Lõi Nâng Cấp theo từng tướng là của chính tướng đó. Bậc và tỉ lệ chọn do chúng tôi tính từ số trận của nó. Trang công khai hiển thị tỉ lệ của mỗi Lõi Nâng Cấp trên tất cả tướng.",
     "estimand_h": "Đo lường điều gì",
     "estimand_p": "Con số là tỉ lệ thắng trong các trận có lấy lựa chọn đó. Đó là tương quan, không phải nhân quả: người chơi giỏi hơn và trận dài hơn có thể lấy một số lựa chọn thường xuyên hơn. Mỗi lựa chọn được so với các lựa chọn khác cùng độ hiếm (chênh lệch), và độ nhiễu của nó dùng tỉ lệ thắng trung bình của cả nhóm, không bao giờ dùng tỉ lệ của chính nó.",
     "letters_h": "Một hạng có nghĩa là gì",
@@ -1426,7 +1434,8 @@
     "cannot_p": "Nguồn không đưa sai số, và không bậc nào được xếp chỉ từ các trận của một tướng. WR thứ tự lên đồ chỉ tính các trận đã hoàn tất lộ trình, nên các lộ trình chỉ được xếp với nhau và không bao giờ được chấm bậc.",
     "provenance_arammayhem": "Dữ liệu: arammayhem.com (không nêu nguồn; chưa xác minh khu vực). Dữ liệu tướng và trang bị: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Dữ liệu: ARAMGG (cho biết xếp hạng dùng ảnh chụp số liệu công khai của Tencent Trung Quốc; chúng tôi chưa xác minh). Dữ liệu tướng và trang bị: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Dữ liệu: ARAMKit (không nêu máy chủ nguồn của các trận; chúng tôi chưa xác minh). Dữ liệu tướng và trang bị: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Dữ liệu: ARAMKit (không nêu máy chủ nguồn của các trận; chúng tôi chưa xác minh). Dữ liệu tướng và trang bị: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Dữ liệu: AramHex, github.com/czgreat/aramhex-data (trận máy chủ Trung Quốc; chúng tôi chưa xác minh). Dữ liệu tướng và trang bị: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Kiểm tra đổi tướng",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "Tỉ lệ thắng và tỉ lệ chọn trên mọi tướng, từ arammayhem.com. Chọn một Lõi Nâng Cấp để xem hiệu ứng, thay đổi theo phiên bản và các tướng phù hợp.",
     "lead_aramgg": "Tỉ lệ thắng và tỉ lệ chọn trên mọi tướng, từ ARAMGG. Chọn một Lõi Nâng Cấp để xem hiệu ứng, thay đổi theo phiên bản và các tướng phù hợp.",
     "lead_aramkit": "Tỉ lệ thắng và tỉ lệ chọn trên mọi tướng, từ ARAMKit. Chọn một Lõi Nâng Cấp để xem hiệu ứng, thay đổi theo phiên bản và các tướng phù hợp.",
+    "lead_aramhex": "Tỉ lệ thắng và tỉ lệ chọn trên tất cả tướng, từ AramHex. Chọn một Lõi Nâng Cấp để xem hiệu ứng, thay đổi qua các bản cập nhật và những tướng hợp với nó.",
     "leadNoStats": "Mọi Lõi Nâng Cấp trong ARAM Mayhem. Chọn một Lõi để xem hiệu ứng và thay đổi theo phiên bản.",
     "statsDate": "Số liệu đo ngày {date}",
     "tabAll": "Tất cả",
@@ -1636,6 +1646,8 @@
     "colAugment": "Lõi Nâng Cấp",
     "noMatch": "Không có Lõi Nâng Cấp nào khớp bộ lọc.",
     "metaDisabled": "Vô hiệu ở bản này · không được đưa ra trong Mayhem",
+    "metaUnseen": "Không xuất hiện trong các trận của {source} ở bản này",
+    "tabNotInGames": "Không có trong trận",
     "metaRetired": "Đã ngừng · không còn được đưa ra trong Mayhem",
     "metaNoStats": "Chưa có trong dữ liệu số liệu của nguồn",
     "metaNew": "Mới ở bản này · chưa có dữ liệu",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "Được công cụ chấm hạng của chúng tôi xếp hạng cho {champion}. WR và PR là tỉ lệ của mỗi Lõi Nâng Cấp trên mọi tướng, không phải của riêng {champion}. {wrNote} “Xuất hiện” là tỉ lệ xuất hiện của Lõi Nâng Cấp đó trên {champion} theo nguồn; nguồn không định nghĩa mẫu số và không công bố số trận, nên chúng tôi không gọi nó là PR. Số liệu từ arammayhem.com, trang này không nêu nguồn dữ liệu.",
     "footnote_aramgg": "Được công cụ chấm hạng của chúng tôi xếp hạng cho {champion}. WR và PR là tỉ lệ của mỗi Lõi Nâng Cấp trên mọi tướng, không phải của riêng {champion}. {wrNote} “Xuất hiện” là tỉ lệ xuất hiện của Lõi Nâng Cấp đó trên {champion} theo ARAMGG; mẫu số không được định nghĩa, nên chúng tôi không gọi nó là PR. Số liệu từ ARAMGG, trang này cho biết số liệu dựa trên ảnh chụp số liệu công khai của Tencent Trung Quốc.",
     "footnote_aramkit": "Được công cụ chấm hạng của chúng tôi xếp hạng cho {champion}. WR và PR là tỉ lệ của mỗi Lõi Nâng Cấp trên mọi tướng, không phải của riêng {champion}. {wrNote} “Xuất hiện” là tỉ lệ của Lõi Nâng Cấp đó trên {champion} theo ARAMKit; mẫu số không được định nghĩa, nên chúng tôi không gọi nó là PR. Số liệu từ ARAMKit.",
+    "footnote_aramhex": "Được sắp xếp bởi hệ thống chấm điểm cho {champion}. WR và PR là tỉ lệ của mỗi Lõi Nâng Cấp trên tất cả tướng, không phải của riêng {champion}. {wrNote} “Xuất hiện” là tỉ lệ số trận của {champion} có giữ Lõi Nâng Cấp đó, tính từ số trận của AramHex. Số liệu từ AramHex.",
     "footnoteChampion": "Tỉ lệ thắng và tỉ lệ chọn là của riêng {champion} với từng Lõi Nâng Cấp, theo {source}; khi chọn một lượt, chỉ hiện số liệu ở lượt đó. Các dòng dưới {min} trận bị làm mờ và xếp cuối. Lý do phù hợp đến từ công cụ chấm hạng của chúng tôi.",
     "footnoteChampionEmpirical": "Tỉ lệ thắng và tỉ lệ chọn là của riêng {champion} với từng Lõi Nâng Cấp, theo {source}; khi chọn một lượt, chỉ hiện số liệu ở lượt đó. Các dòng dưới {min} trận bị làm mờ và xếp cuối. Mỗi lý do so sánh hiệu quả của Lõi Nâng Cấp trên {champion} với trên mọi tướng.",
     "wrNote_globalCopy": "WR Lõi Nâng Cấp theo từng tướng của nguồn là bản sao của giá trị chung.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "Số liệu tướng và Lõi Nâng Cấp lấy từ arammayhem.com. Trang này không nêu nguồn dữ liệu và không công bố tổng thể mẫu hay số trận, nên hãy coi các tỉ lệ là ước tính. Tỉ lệ thắng và tỉ lệ chọn Lõi Nâng Cấp được đo trên mọi tướng. Hiệu ứng và biểu tượng lấy từ dữ liệu game của Riot.",
     "faqDataA_aramgg": "Số liệu tướng và Lõi Nâng Cấp lấy từ ARAMGG. ARAMGG cho biết xếp hạng của họ dựa trên ảnh chụp số liệu công khai của Tencent Trung Quốc; chúng tôi chưa xác minh điều đó, và họ không mô tả đầy đủ tổng thể mẫu, nên hãy coi các tỉ lệ là ước tính. Tỉ lệ thắng và tỉ lệ chọn Lõi Nâng Cấp được đo trên mọi tướng. Hiệu ứng và biểu tượng lấy từ dữ liệu game của Riot.",
     "faqDataA_aramkit": "Số liệu tướng và Lõi Nâng Cấp lấy từ ARAMKit. ARAMKit cho biết dữ liệu của họ đến từ mẫu trận đấu, tài nguyên game công khai và xử lý tự động; họ không nêu máy chủ nguồn của các trận và không mô tả đầy đủ tổng thể mẫu, và chúng tôi chưa xác minh, nên hãy coi các tỉ lệ là ước tính. Tỉ lệ thắng và tỉ lệ chọn Lõi Nâng Cấp được đo trên mọi tướng. Hiệu ứng và biểu tượng lấy từ dữ liệu game của Riot.",
+    "faqDataA_aramhex": "Khi bản cập nhật vừa ra và nguồn chính chưa có dữ liệu, số liệu tướng và Lõi Nâng Cấp lấy từ AramHex (github.com/czgreat/aramhex-data). AramHex thống kê các trận ARAM: Mayhem trên máy chủ Trung Quốc do chính nó thu thập; chúng tôi chưa xác minh, nên hãy xem các tỉ lệ là ước tính. Tỉ lệ thắng và tỉ lệ chọn của Lõi Nâng Cấp được tính trên tất cả tướng. Hiệu ứng và biểu tượng lấy từ dữ liệu game của Riot.",
     "faqRiotQ": "Riot có cho phép không?",
     "faqRiotA": "wasfun.lol dùng dữ liệu công khai và thông tin bạn tự nhập. Trang không tự động hóa lối chơi, không truy cập thông tin ẩn và không liên kết với Riot Games.",
     "billingTitle": "Thanh toán",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "Trang bị hợp Lõi Nâng Cấp của bạn",
     "fitsHint": "Bấm “Đã lấy” ở Lõi Nâng Cấp bạn chọn, các trang bị mà tướng này thắng nhiều nhất khi có lõi đó sẽ hiện ở đây.",
     "fitsNone": "Lõi Nâng Cấp bạn chọn chưa có trang bị nào đủ {min}+ trận.",
-    "fitsLift": "Mức tăng theo ARAMKit của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
+    "fitsLift": "Mức tăng của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
   },
   "loadout": {
     "title": "Thiết lập của {champion}",

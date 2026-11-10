@@ -146,8 +146,8 @@
       "text": "Zadanie wrogom obrażeń superumiejętnością polimorfuje ich w niegroźne zwierzątka na 2 sek., podczas których ich podstawowa prędkość ruchu jest zmniejszona o 60 jedn., i rozbraja ich na ten sam czas (15 sek. czasu odnowienia na cel)."
     },
     "ARAM_Firebrand": {
-      "source": "b666f9f3427f3799",
-      "text": "Ataki podstawowe nakładają Podpalenie trwające 5 sek., które zadaje dodatkowe obrażenia magiczne równe「 0,4% maksymalnego zdrowia celu na sekundę. 」「 2% maksymalnego zdrowia celu w czasie trwania. 」To Podpalenie kumuluje się bez ograniczeń i odnawia się przy każdym nałożeniu."
+      "source": "d1aa93d6a6b219ed",
+      "text": "Ataki podstawowe przy trafieniu nakładają Podpalenie trwające 5 sek., które zadaje dodatkowe obrażenia magiczne równe「 0,4% maksymalnego zdrowia celu na sekundę. 」「 2% maksymalnego zdrowia celu w czasie trwania. 」To Podpalenie kumuluje się bez ograniczeń i odnawia się przy każdym nałożeniu."
     },
     "ARAM_Firefox": {
       "source": "0b1270ef77c5e5fd",
@@ -210,8 +210,8 @@
       "text": "Twoje efekty spowalniające zmniejszają prędkość ruchu celów o dodatkowe 75 jedn."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "343733c13710dfc7",
-      "text": "Za każde zadanie lub otrzymanie obrażeń (z wyjątkiem obrażeń rozłożonych w czasie) zyskujesz ładunek Kolosa na 6 sek.; ładunki odnawiają się przy kolejnych zadanych lub otrzymanych obrażeniach. Za każde 10 ładunków Kolosa zyskujesz 15 – 45 (zależnie od poziomu) pkt. dodatkowych obrażeń od ataku lub 25 – 75 (zależnie od poziomu) pkt. mocy umiejętności (adaptacyjnie), 5 – 10 (zależnie od poziomu) pkt. dodatkowego pancerza i dodatkowej odporności na magię, rozmiar zwiększony o 10% i 8% nieustępliwości. Po zakończeniu czasu trwania ładunki wygasają jeden po drugim, a tempo ich zanikania jest tym szybsze, im więcej ładunków masz."
+      "source": "6b839c3b7550b81f",
+      "text": "Za każde zadanie lub otrzymanie obrażeń (z wyjątkiem obrażeń rozłożonych w czasie) zyskujesz ładunek Kolosa na 6 sek.; ładunki odnawiają się przy kolejnych zadanych lub otrzymanych obrażeniach. Za każde 7 ładunków Kolosa zyskujesz 15 – 45 (zależnie od poziomu) pkt. dodatkowych obrażeń od ataku lub 25 – 75 (zależnie od poziomu) pkt. mocy umiejętności (adaptacyjnie), 5 – 10 (zależnie od poziomu) pkt. dodatkowego pancerza i dodatkowej odporności na magię, rozmiar zwiększony o 10% i 8% nieustępliwości. Po zakończeniu czasu trwania ładunki wygasają jeden po drugim, a tempo ich zanikania jest tym szybsze, im więcej ładunków masz."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -226,8 +226,8 @@
       "text": "Zapewnia Duszę Piekielnego Smoka lub inną Duszę Smoka, jeśli już ją posiadasz."
     },
     "ARAM_InfernoTriggered": {
-      "source": "eaf15492736d1992",
-      "text": "Twoje ataki podstawowe i umiejętności zadające obrażenia co najmniej jednemu wrogiemu bohaterowi innemu niż przy poprzednim trafieniu zadającym obrażenia bohaterom zapewniają ładunek Stylu na 6 sek.; ładunki odnawiają się przy kolejnych trafieniach (zarówno w innych, jak i w tych samych bohaterów) i kumulują się do 7 razy. Za każdy ładunek zyskujesz 4,25% / 4,5% / 4,75% / 5% (zależnie od poziomu) dodatkowej prędkości ruchu, maksymalnie 29,75% / 31,5% / 33,25% / 35% (zależnie od poziomu). Po osiągnięciu maksymalnej liczby ładunków Stylu, jeśli w zasięgu znajduje się wrogi bohater, wyzwalasz grad strzałów trwający 2,277 sek. Przez pierwsze 2,013 sek. szybko strzelasz do wrogów w promieniu 600 jedn. w nieregularnych momentach, w odstępach co 0,2 sek. (maksymalnie 10 razy na wroga), zadając każdym strzałem 20 – 40 (zależnie od poziomu) (+ 40% obrażeń od ataku) (+ 25% mocy umiejętności) pkt. obrażeń fizycznych, zmniejszonych o 75% przeciwko stworom. Wrogowie mający mniej niż 30% maksymalnego zdrowia otrzymują trafienia krytyczne zadające「 podwójne obrażenia 」「 40 – 80 (zależnie od poziomu) (+ 80% obrażeń od ataku) (+ 50% mocy umiejętności) pkt. obrażeń fizycznych 」(5 sek. czasu odnowienia). Efekt kończy się przedwcześnie, jeśli zostaniesz objęty efektem kontroli tłumu uniemożliwiającym używanie umiejętności. Ładunki Stylu są przedstawiane jako oceny (→→→→→→). Ładunki zostają zużyte po zakończeniu strzelania. Obrażenia strzałów korzystają z kradzieży życia. Liczba ładunków Stylu i odpowiadający jej symbol literowy (patrz wyżej) są wyświetlane pod modelem twojego bohatera. Samira nie może używać Piekielnego Spustu podczas działania Rozpętanego Piekła"
+      "source": "9d64a5cbe033506e",
+      "text": "Twoje ataki podstawowe i umiejętności zadające obrażenia co najmniej jednemu wrogiemu bohaterowi innemu niż przy poprzednim trafieniu zadającym obrażenia bohaterom zapewniają ładunek Stylu na 6 sek.; ładunki odnawiają się przy kolejnych trafieniach (zarówno w innych, jak i w tych samych bohaterów) i kumulują się do 7 razy. Za każdy ładunek zyskujesz 4,25% / 4,5% / 4,75% / 5% (zależnie od poziomu) dodatkowej prędkości ruchu, maksymalnie 29,75% / 31,5% / 33,25% / 35% (zależnie od poziomu). Po osiągnięciu maksymalnej liczby ładunków Stylu, jeśli w zasięgu znajduje się wrogi bohater, wyzwalasz grad strzałów trwający 2,277 sek. Przez pierwsze 2,013 sek. szybko strzelasz do wrogów w promieniu 600 jedn. w nieregularnych momentach, w odstępach co 0,2 sek. (maksymalnie 10 razy na wroga), zadając każdym strzałem 20 – 40 (zależnie od poziomu) (+ 40% obrażeń od ataku) (+ 25% mocy umiejętności) pkt. obrażeń fizycznych, zmniejszonych o 75% przeciwko stworom. Wrogowie mający mniej niż 30% maksymalnego zdrowia otrzymują trafienia krytyczne zadające「 podwójne obrażenia 」「 40 – 80 (zależnie od poziomu) (+ 80% obrażeń od ataku) (+ 50% mocy umiejętności) pkt. obrażeń fizycznych 」(5 sek. czasu odnowienia). Efekt kończy się przedwcześnie, jeśli zostaniesz objęty efektem kontroli tłumu uniemożliwiającym używanie umiejętności. Ładunki Stylu są przedstawiane jako oceny (→→→→→→). Ładunki zostają zużyte po zakończeniu strzelania. Obrażenia strzałów korzystają z kradzieży życia. Liczba ładunków Stylu i odpowiadający jej symbol literowy (patrz wyżej) są wyświetlane pod modelem twojego bohatera. Samira nie może używać Piekielnego Spustu podczas działania Rozpętanego Piekła."
     },
     "ARAM_ItsCritical": {
       "source": "224a2d50737d4b16",
@@ -238,8 +238,8 @@
       "text": "Po użyciu superumiejętności nakładasz Znak Śmierci Zeda na wszystkich wrogich bohaterów (8 sek. czasu odnowienia). Znak przechowuje 40% wszystkich obrażeń po redukcji, które zadasz oznaczonemu celowi, i wybucha po 5 sek., zadając obrażenia nieuchronne równe przechowanym obrażeniom."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "b0fcd829a8871946",
-      "text": "Twoje umiejętności mogą teraz trafiać krytycznie, zadając (145% + dodatkowe obrażenia trafienia krytycznego) obrażeń. Dodatkowo zyskujesz 25% (+ 4,5% za każde 100 pkt. mocy umiejętności) szansy na trafienie krytyczne. Jeśli wyposażone są zarówno Brylantowa Rękawica, jak i Wrażliwość, losowana jest tylko szansa na trafienie krytyczne ulepszenia o wyższych obrażeniach krytycznych (lub dowolnego z nich, jeśli są równe). Interakcja między Brylantową Rękawicą a Wrażliwością może działać nieprawidłowo w przypadku trwałych efektów obrażeń obszarowych. (błąd)"
+      "source": "3aa87c2ce9e43086",
+      "text": "Twoje umiejętności mogą teraz trafiać krytycznie, zadając (145% + dodatkowe obrażenia trafienia krytycznego) obrażeń. Dodatkowo zyskujesz 25% (+ 4,5% za każde 100 pkt. mocy umiejętności) szansy na trafienie krytyczne. Jeśli wyposażone są zarówno Brylantowa Rękawica, jak i Wrażliwość, losowana jest tylko szansa na trafienie krytyczne ulepszenia o wyższych obrażeniach krytycznych (lub dowolnego z nich, jeśli są równe). Interakcja między Brylantową Rękawicą a Wrażliwością może działać nieprawidłowo w przypadku trwałych efektów obrażeń obszarowych. (błąd) Brylantowa Rękawica nie działa na umiejętności, które już mogą trafiać krytycznie."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -250,8 +250,8 @@
       "text": "Zyskujesz 50 jedn. dodatkowej prędkości ruchu i 50% odporności na spowolnienia."
     },
     "ARAM_LightemUp": {
-      "source": "6e2183adf939f70a",
-      "text": "Ataki podstawowe zapewniają ładunek, maksymalnie 4. Czwarty ładunek zużywa je wszystkie, by szybko wystrzelić w cel 4 pociski, z których każdy zadaje 11 – 80 (zależnie od poziomu) (+ 35% dodatkowych obrażeń od ataku) (+ 19% mocy umiejętności) pkt. dodatkowych obrażeń magicznych przy trafieniu, łącznie 44 – 320 (zależnie od poziomu) (+ 140% dodatkowych obrażeń od ataku) (+ 76% mocy umiejętności)."
+      "source": "0a3b9d268114bb82",
+      "text": "Ataki podstawowe przy trafieniu zapewniają ładunek, maksymalnie 4. Czwarty ładunek zużywa je wszystkie, by szybko wystrzelić w cel 4 pociski, z których każdy zadaje 11 – 80 (zależnie od poziomu) (+ 35% dodatkowych obrażeń od ataku) (+ 19% mocy umiejętności) pkt. dodatkowych obrażeń magicznych przy trafieniu, łącznie 44 – 320 (zależnie od poziomu) (+ 140% dodatkowych obrażeń od ataku) (+ 76% mocy umiejętności)."
     },
     "ARAM_LittleDevil": {
       "source": "514ccf59f302ffe2",
@@ -514,8 +514,8 @@
       "text": "Ulepsza Naramiennik Poszukiwacza, Wiedźmi Kapelusz Woogleta i Klepsydrę Zhonyi, wzmacniając Inercję tak, że oczyszcza cię ze wszystkich efektów kontroli tłumu i pozwala ci się poruszać w trakcie jej aktywnego efektu, podczas którego zyskujesz też 50% dodatkowej prędkości ruchu. Dodatkowo czas odnowienia Inercji Klepsydry Zhonyi zostaje skrócony do 45 sek. Efektu aktywnego nie można użyć pod wpływem efektów kontroli tłumu uniemożliwiających używanie umiejętności, mimo że oczyszcza on użytkownika."
     },
     "ARAM_Vulnerability": {
-      "source": "4f7c5e6130a2a77a",
-      "text": "Obrażenia zadawane przez przedmioty i efekty obrażeń rozłożonych w czasie mogą teraz trafiać krytycznie, zadając (145% + dodatkowe obrażenia trafienia krytycznego) obrażeń (5 sek. czasu odnowienia na każde użycie). Dodatkowo zyskujesz 25% szansy na trafienie krytyczne. Jeśli wyposażone są zarówno Brylantowa Rękawica, jak i Wrażliwość, losowana jest tylko szansa na trafienie krytyczne ulepszenia o wyższych obrażeniach krytycznych (lub dowolnego z nich, jeśli są równe). Interakcja między Brylantową Rękawicą a Wrażliwością może działać nieprawidłowo w przypadku trwałych efektów obrażeń obszarowych. (błąd)"
+      "source": "27cf1260c8b7c262",
+      "text": "Obrażenia zadawane przez przedmioty i efekty obrażeń rozłożonych w czasie mogą teraz trafiać krytycznie, zadając (145% + dodatkowe obrażenia trafienia krytycznego) obrażeń (5 sek. czasu odnowienia na każde użycie). Dodatkowo zyskujesz 25% szansy na trafienie krytyczne. Jeśli wyposażone są zarówno Brylantowa Rękawica, jak i Wrażliwość, losowana jest tylko szansa na trafienie krytyczne ulepszenia o wyższych obrażeniach krytycznych (lub dowolnego z nich, jeśli są równe). Interakcja między Brylantową Rękawicą a Wrażliwością może działać nieprawidłowo w przypadku trwałych efektów obrażeń obszarowych. (błąd) Wrażliwość nie działa, jeśli źródło obrażeń od przedmiotu lub efektu obrażeń rozłożonych w czasie może już trafiać krytycznie."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -558,16 +558,16 @@
       "text": "Zdobycie udziału w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń przywraca 15% – 30% (zależnie od poziomu) całkowitego czasu odnowienia twojej superumiejętności."
     },
     "ArmoredImpact": {
-      "source": "c9a59d1d36cc7995",
-      "text": "Po użyciu umiejętności twój następny atak podstawowy w ciągu 10 sek. zostaje wzmocniony i zadaje celowi oraz otaczającym go wrogom 50 – 125 (zależnie od poziomu) (+ 250% dodatkowego pancerza) pkt. dodatkowych obrażeń fizycznych."
+      "source": "d222b0b74ad1bb55",
+      "text": "Po użyciu umiejętności twój następny atak podstawowy przy trafieniu w ciągu 10 sek. zostaje wzmocniony i zadaje celowi oraz otaczającym go wrogom 25 – 125 (zależnie od poziomu) (+ 220% dodatkowego pancerza) pkt. dodatkowych obrażeń fizycznych."
     },
     "BEES": {
-      "source": "5b39f00b2e83920c",
-      "text": "Trafienie wrogiego bohatera umiejętnością sprawia, że rzucasz w niego ulem, który po dotarciu wybucha w promieniu 425 jedn., a pszczoły oblegają trafionych wrogich bohaterów przez 2 sek. (15 – 10 (zależnie od poziomu) sek. czasu odnowienia). Oblegane cele otrzymują「 75 – 200 (zależnie od poziomu) (+ 150% dodatkowych obrażeń od ataku) (+ 70% mocy umiejętności) pkt. obrażeń magicznych 」「 18,75 – 50 (zależnie od poziomu) (+ 37,5% dodatkowych obrażeń od ataku) (+ 17,5% mocy umiejętności) pkt. obrażeń magicznych co 0,5 sek. 」w czasie trwania, co 0,5 sek. zostają na nie nałożone efekty przy trafieniu z 40% skutecznością (łącznie 4 razy) i zostają spowolnione o 20%."
+      "source": "af0129b4dc61d346",
+      "text": "Trafienie wrogiego bohatera umiejętnością sprawia, że rzucasz w niego ulem, który leci 1,1 sek. i po dotarciu wybucha w promieniu 425 jedn., a pszczoły oblegają trafionych wrogich bohaterów przez 2 sek. (15 – 10 (zależnie od poziomu) sek. czasu odnowienia). Oblegane cele otrzymują「 75 – 140 (zależnie od poziomu) (+ 150% dodatkowych obrażeń od ataku) (+ 70% mocy umiejętności) pkt. obrażeń magicznych 」「 18,75 – 35 (zależnie od poziomu) (+ 37,5% dodatkowych obrażeń od ataku) (+ 17,5% mocy umiejętności) pkt. obrażeń magicznych co 0,5 sek. 」w czasie trwania, co 0,5 sek. zostają na nie nałożone efekty przy trafieniu z 40% skutecznością (łącznie 4 razy) i zostają spowolnione o 20%."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Zamienia 75% twojej całkowitej prędkości ataku na obrażenia trafienia krytycznego w stosunku 0,67% obrażeń trafienia krytycznego za każdy 1% prędkości ataku. Dodatkowo zyskujesz 25% dodatkowych obrażeń od ataku i 35% obrażeń trafienia krytycznego."
+      "source": "119d8eaeb6f81fae",
+      "text": "Zamienia 75% twojej całkowitej prędkości ataku na obrażenia trafienia krytycznego w stosunku 0,67% obrażeń trafienia krytycznego za każdy 1% prędkości ataku. Dodatkowo zyskujesz 25% dodatkowych obrażeń od ataku i 35% obrażeń trafienia krytycznego. Obrażenia trafienia krytycznego zapewniane przez ten efekt dotyczą tylko ataków podstawowych, które trafiają krytycznie."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -586,8 +586,8 @@
       "text": "Po użyciu umiejętności twój następny atak podstawowy zostaje wzmocniony i odbija pszczołę od głównego celu do najbliższego wrogiego bohatera w promieniu 700 jedn. od niego, która po dotarciu zadaje 50% – 100% (zależnie od poziomu) obrażeń ataku, który ją wywołał. Dodatkowo otrzymujesz zadania wymagające określonej liczby odbić pszczół we wrogich bohaterów. Istnieją trzy poziomy zadania, a każdy ukończony poziom nagradza cię dodatkowymi obrażeniami od ataku i dodatkowym odbiciem pszczoły przy wzmocnionym ataku, które przy każdym odbiciu powtarza się od nowego celu, tworząc łańcuch pszczelich ataków."
     },
     "BrassBlast": {
-      "source": "d66d20e9af8e5b52",
-      "text": "Zastępuje czar przywoływacza Mosiężnym Wybuchem. Mosiężny Wybuch – Użycie: Przywołujesz przed sobą wielką trąbę i zaczynasz ładować przez co najmniej 0,25 sek. i maksymalnie 2,5 sek., zwiększając zasięg, obrażenia i dystans odrzucenia Mosiężnego Wybuchu przez pierwsze 1,5 sek. ładowania. Podczas ładowania jesteś spowolniony o 10% i możesz ponownie aktywować czar. Ponowne użycie następuje automatycznie, jeśli ładowanie osiągnie maksymalny czas lub zostanie przerwane. Ponowne użycie: Po 0,5 sek. opóźnienia dmiesz w trąbę, uwalniając falę dźwięku w stożku we wskazanym kierunku, która zadaje trafionym wrogom od 120 – 140 (zależnie od poziomu) (+ 70% dodatkowych obrażeń od ataku) (+ 50% mocy umiejętności) do 200 – 600 (zależnie od poziomu) (+ 115% dodatkowych obrażeń od ataku) (+ 80% mocy umiejętności) pkt. obrażeń magicznych i odrzuca ich na odległość do 500 jedn. w ciągu 0,75 sek. Jeśli ładowanie zostanie przerwane, zwracane jest 50% czasu odnowienia. Mosiężny Wybuch domyślnie korzysta z szybkiego użycia, co wymaga przytrzymania przycisku aktywacji, a ponowne użycie następuje po jego zwolnieniu. Stożek ma początkowy promień 700 jedn. Prędkość odrzucenia wynosi 1300."
+      "source": "14a2950f3a6870a6",
+      "text": "Zastępuje czar przywoływacza Mosiężnym Wybuchem. Mosiężny Wybuch – Użycie: Przywołujesz przed sobą wielką trąbę i zaczynasz ładować przez co najmniej 0,25 sek. i maksymalnie 2,5 sek., zwiększając zasięg, obrażenia i dystans odrzucenia Mosiężnego Wybuchu przez pierwsze 1,5 sek. ładowania. Podczas ładowania jesteś spowolniony o 10% i możesz ponownie aktywować czar. Ponowne użycie następuje automatycznie, jeśli ładowanie osiągnie maksymalny czas lub zostanie przerwane. Ponowne użycie: Po 0,5 sek. opóźnienia dmiesz w trąbę, uwalniając falę dźwięku w stożku we wskazanym kierunku, która zadaje trafionym wrogim bohaterom od 120 – 140 (zależnie od poziomu) (+ 70% dodatkowych obrażeń od ataku) (+ 50% mocy umiejętności) do 200 – 600 (zależnie od poziomu) (+ 115% dodatkowych obrażeń od ataku) (+ 80% mocy umiejętności) pkt. obrażeń magicznych i odrzuca wszystkich trafionych wrogów na odległość do 500 jedn. w ciągu 0,75 sek. Jeśli ładowanie zostanie przerwane, zwracane jest 50% czasu odnowienia. Mosiężny Wybuch domyślnie korzysta z szybkiego użycia, co wymaga przytrzymania przycisku aktywacji, a ponowne użycie następuje po jego zwolnieniu. Stożek ma początkowy promień 700 jedn. Prędkość odrzucenia wynosi 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -598,16 +598,16 @@
       "text": "Ulepsza jedną z umiejętności twojego bohatera, która ma efekt odrzucenia, sprawiając, że wywołuje reakcję łańcuchową, gdy przemieszczeni bohaterowie uderzą w innych bohaterów lub teren w promieniu 200 jedn. Jeśli odrzucony bohater zderzy się podczas przemieszczenia z innym wrogim bohaterem, bohaterowie, z którymi się zderzył, otrzymują 100 – 400 (zależnie od poziomu) pkt. obrażeń magicznych i zostają podrzuceni na 0,5 sek. Jeśli podczas przemieszczenia zderzy się z terenem, odbija się, otrzymując 150 – 800 (zależnie od poziomu) pkt. obrażeń magicznych, i zostaje podrzucony na 0,75 sek. oraz ogłuszony na 0,5 sek. Czas podrzucenia zwiększa się maksymalnie do 1,1 sek. zależnie od długości czasu odnowienia umiejętności. Jeśli ulepszona umiejętność jest superumiejętnością, ten efekt zadaje 250% obrażeń, co zwiększa obrażenia od zderzenia z bohaterem do 250 – 1000 (zależnie od poziomu), a obrażenia od zderzenia z terenem do 375 – 2000 (zależnie od poziomu)."
     },
     "CrimsonCobalt": {
-      "source": "e2279ac5e0545152",
-      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że oznacza wrogich bohaterów, którym zada obrażenia, na 4 sek. Twój następny atak podstawowy przeciwko oznaczonemu celowi zużywa znak, zadając 100 – 250 (zależnie od poziomu) (+ 70% dodatkowych obrażeń od ataku) (+ 35% mocy umiejętności) pkt. dodatkowych obrażeń magicznych i skracając obecny czas odnowienia ulepszonej umiejętności o 65% jej całkowitego czasu odnowienia."
+      "source": "3ac37829c9323324",
+      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że oznacza wrogich bohaterów, którym zada obrażenia, na 4 sek. Twój następny atak podstawowy, który trafi oznaczony cel, zużywa znak, zadając 100 – 250 (zależnie od poziomu) (+ 70% dodatkowych obrażeń od ataku) (+ 35% mocy umiejętności) pkt. dodatkowych obrażeń magicznych i skracając obecny czas odnowienia ulepszonej umiejętności o 65% jej całkowitego czasu odnowienia."
     },
     "CriticalRhythm": {
       "source": "50bc76d069dd2bc2",
       "text": "Twoje trafienia krytyczne zapewniają ci 6% dodatkowej prędkości ataku na 6 sek.; efekt kumuluje się do 10 razy, łącznie do 60%. Dodatkowo zyskujesz 25% szansy na trafienie krytyczne."
     },
     "DarkWind": {
-      "source": "c0fed476f54527bc",
-      "text": "Ulepsza jedną z umiejętności twojego bohatera, która ma efekt unieruchamiający lub uziemiający, sprawiając, że zadaje dotkniętym celom 15 – 90 (zależnie od poziomu) (+ 10% mocy umiejętności) (+ 0,5% twojego maksymalnego zdrowia) pkt. obrażeń magicznych i leczy cię o 50 – 200 (zależnie od poziomu) (+ 5% mocy umiejętności) (+ 10% dodatkowego zdrowia) pkt. zdrowia. Leczenie zwiększa się maksymalnie o 50% zależnie od długości czasu odnowienia umiejętności."
+      "source": "99691b7823d30ab8",
+      "text": "Ulepsza jedną z umiejętności twojego bohatera, która ma efekt unieruchamiający lub uziemiający, sprawiając, że zadaje dotkniętym celom 15 – 90 (zależnie od poziomu) (+ 10% mocy umiejętności) (+ 0,5% twojego maksymalnego zdrowia) pkt. obrażeń magicznych i leczy cię o 75 – 300 (zależnie od poziomu) (+ 5% mocy umiejętności) (+ 12% dodatkowego zdrowia) pkt. zdrowia. Leczenie zwiększa się maksymalnie o 50% zależnie od długości czasu odnowienia umiejętności."
     },
     "Donation": {
       "source": "6b43be1abe391823",
@@ -670,8 +670,8 @@
       "text": "Wrodzy bohaterowie, w których zabójstwie weźmiesz udział, upuszczają w miejscu swojej śmierci 3 / 4 / 5 / 6 (zależnie od poziomu) Miodowych Owoców na 10 sek. Ty i sojuszniczy bohaterowie możecie zjeść Miodowy Owoc, przechodząc po nim, co leczy o 6% maksymalnego zdrowia i przywraca 6% maksymalnej many oraz 10 pkt. energii i Furii (jeśli dotyczy)."
     },
     "GetJinxed": {
-      "source": "59cddcd1ac9ab623",
-      "text": "Zastępuje czar przywoływacza czarem Jinxuj Się!. Jinxuj Się!: Przywołujesz spod siebie rakietę, która natychmiast przez 1,5 sek. nabiera rozpędu. Następnie wylatuje do przodu w kierunku wskazanym w chwili użycia, a ty dosiadasz jej przez maksymalnie 15 sek. Rakieta automatycznie kieruje twoim ruchem, a ty możesz sterować jej trajektorią w stronę kursora, przy czym powolne tempo skrętu rośnie z czasem. Po 2 sek. lotu rakieta zwalnia do bardzo niskiej prędkości na 0,6 sek., po czym otrzymuje ogromne przyspieszenie i utrzymuje zwiększoną prędkość do końca lotu. Po zderzeniu z wrogim bohaterem lub terenem rakieta wybucha w promieniu 400 jedn., kończąc przejażdżkę i zadając trafionym wrogom (w tym wieżom) 20 – 80 (zależnie od poziomu) (+ 12% dodatkowych obrażeń od ataku) (+ 8% mocy umiejętności) (+ 3% brakującego zdrowia celu) pkt. obrażeń fizycznych. Te obrażenia zwiększają się o 0% – 700% (zależnie od dystansu przebytego przez rakietę), maksymalnie do 160 – 640 (zależnie od poziomu) (+ 96% dodatkowych obrażeń od ataku) (+ 64% mocy umiejętności) (+ 24% brakującego zdrowia celu) pkt. obrażeń fizycznych. Podczas początkowego rozpędzania i jazdy na rakiecie zyskujesz efekt ducha, jesteś niewrażliwy, niemożliwy do obrania za cel i nie możesz działać. Promień kolizji rakiety wynosi 50 jedn. dla terenu i 150 jedn. dla bohaterów. Po wystrzeleniu rakieta przez pierwsze 0,5 sek. leci z początkową prędkością 250, po czym przyspiesza do 750. Po kolejnych 1,5 sek. zwalnia niemal do zatrzymania, do prędkości 50 na 0,6 sek., a następnie natychmiast przyspiesza do 1400 na resztę lotu."
+      "source": "b61322b84ff1ed1c",
+      "text": "Zastępuje czar przywoływacza czarem Jinxuj Się!. Jinxuj Się!: Przywołujesz spod siebie rakietę, która natychmiast przez 1,5 sek. nabiera rozpędu. Następnie wylatuje do przodu w kierunku wskazanym w chwili użycia, a ty dosiadasz jej przez maksymalnie 15 sek. Rakieta automatycznie kieruje twoim ruchem, a ty możesz sterować jej trajektorią w stronę kursora, przy czym powolne tempo skrętu rośnie z czasem. Po 2 sek. lotu rakieta zwalnia do bardzo niskiej prędkości na 0,6 sek., po czym otrzymuje ogromne przyspieszenie i utrzymuje zwiększoną prędkość do końca lotu. Po zderzeniu z wrogim bohaterem lub terenem rakieta wybucha w promieniu 400 jedn., kończąc przejażdżkę i zadając trafionym wrogom (w tym budowlom) 20 – 80 (zależnie od poziomu) (+ 12% dodatkowych obrażeń od ataku) (+ 8% mocy umiejętności) (+ 3% brakującego zdrowia celu) pkt. obrażeń fizycznych. Te obrażenia zwiększają się o 0% – 700% (zależnie od dystansu przebytego przez rakietę), maksymalnie do 160 – 640 (zależnie od poziomu) (+ 96% dodatkowych obrażeń od ataku) (+ 64% mocy umiejętności) (+ 24% brakującego zdrowia celu) pkt. obrażeń fizycznych. Podczas początkowego rozpędzania i jazdy na rakiecie zyskujesz efekt ducha, jesteś niewrażliwy, niemożliwy do obrania za cel i nie możesz działać. Promień kolizji rakiety wynosi 50 jedn. dla terenu i 150 jedn. dla bohaterów. Po wystrzeleniu rakieta przez pierwsze 0,5 sek. leci z początkową prędkością 250, po czym przyspiesza do 750. Po kolejnych 1,5 sek. zwalnia niemal do zatrzymania, do prędkości 50 na 0,6 sek., a następnie natychmiast przyspiesza do 1400 na resztę lotu."
     },
     "GiftoftheDrowned": {
       "source": "5337b6210c965b57",
@@ -722,8 +722,8 @@
       "text": "Ulepsza jedną z umiejętności twojego bohatera, której efekt trwa przez określony czas, sprawiając, że na czas trwania efektu zapewnia 25% – 45% (zależnie od poziomu) dodatkowej prędkości ruchu."
     },
     "JeweledBracelet": {
-      "source": "56a7df4a0cb58993",
-      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że jej obrażenia mogą trafiać krytycznie, zadając (145% + dodatkowe obrażenia trafienia krytycznego) obrażeń. Dodatkowo zyskujesz 25% szansy na trafienie krytyczne."
+      "source": "db328efb468adc44",
+      "text": "Twoja superumiejętność może teraz trafiać krytycznie, zadając (145% + dodatkowe obrażenia trafienia krytycznego) obrażeń. Dodatkowo zyskujesz 25% szansy na trafienie krytyczne. Brylantowa Bransoleta nie działa, jeśli obrażenia superumiejętności już mogą trafiać krytycznie."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -781,6 +781,10 @@
       "source": "3300d355f39ad3de",
       "text": "Użycie twoich umiejętności kosztuje teraz zdrowie równe 5% obecnego zdrowia. W zamian zyskujesz moc umiejętności zależną od brakującego zdrowia, maksymalnie 75 – 150 (zależnie od poziomu) pkt. przy 70% brakującego zdrowia, 0% – 50% (zależnie od brakującego zdrowia) dodatkowej prędkości ruchu i 0% – 20% (zależnie od brakującego zdrowia) wszechwampiryzmu."
     },
+    "OneHitWonder": {
+      "source": "533f506d49444a84",
+      "text": "Modyfikuje jedną z umiejętności twojego bohatera, tak aby jej czas odnowienia nie był już zależny od przyspieszenia umiejętności. W zamian umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności, które posiadasz."
+    },
     "Overextender": {
       "source": "4b83dca9b81928e3",
       "text": "Twój wyrzut z Wyrzutni Działowej jest teraz wzmocniony: zasięg wyrzutu zwiększa się o 12000 jedn., obrażenia przy uderzeniu o 50%, a prędkość lotu znacząco. Dodatkowo twój Powrót teraz działa i zostaje ulepszony do Wzmocnionego Powrotu. Całkowity zasięg wyrzutu wynosi 18500 jedn. i spada do 16500 jedn. po zniszczeniu zewnętrznej wieży twojej drużyny. Zwiększone obrażenia przy uderzeniu wynoszą 180 – 690 (zależnie od poziomu) pkt. obrażeń magicznych."
@@ -826,8 +830,12 @@
       "text": "Przydziela zadania wymagające wykonania określonych czynności podczas noszenia konkretnych Butów, które otrzymujesz za darmo na czas danego zadania. Ukończ następujące zadania, przydzielane w losowej kolejności: Zadanie – Nagolenniki Berserkera: Wykonaj 25 ataków podstawowych. Zadanie – Buty Prędkości: Przebiegnij 300 kroków. Zadanie – Ioniańskie Buty Jasności Umysłu: Użyj 20 umiejętności. Zadanie – Obuwie Merkurego: Zostań objęty efektami kontroli tłumu 5 razy. Zadanie – Pancerniaki: Zredukuj łącznie 200 pkt. obrażeń dzięki Poszyciu. Zadanie – Obuwie Maga: Zadaj łącznie 1500 pkt. obrażeń umiejętnościami. Nagroda: Po ukończeniu wszystkich powyższych zadań otrzymujesz Obuwie Jarvana I. Mając to ulepszenie, nie możesz kupować żadnych Butów. Jeśli masz już Buty, zostają one zastąpione Butami zapewnionymi przez ten efekt. Butów zdobytych dzięki temu efektowi nie można sprzedać."
     },
     "Quest_UltraHydra": {
-      "source": "e2b08aaf1511f6bf",
-      "text": "Możesz teraz kupić Tiamat, Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę mimo limitu przedmiotów narzuconego przez Hydrę. Zakup legendarnej Hydry (z wyjątkiem Łamacza Falangi) zapewnia ci Tiamat za darmo. Zadanie: Zdobądź Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę. Nagroda: Po ukończeniu zadania przedmioty zdobyte na potrzeby zadania zamieniają się w Ultra Hydrę. Gdy posiadasz Ultra Hydrę, obowiązuje cię limit przedmiotów Hydry. Mając to ulepszenie, nie możesz sprzedawać Hydr."
+      "source": "fefded515f56d0da",
+      "text": "Możesz teraz kupić Tiamat, Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę mimo limitu przedmiotów narzuconego przez Hydrę. Zakup legendarnej Hydry (z wyjątkiem Łamacza Falangi) zapewnia ci Tiamat za darmo. Zadanie: Zdobądź Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę. Nagroda: Po ukończeniu zadania przedmioty zdobyte na potrzeby zadania zamieniają się w Ultra Hydrę. Gdy posiadasz Ultra Hydrę, obowiązuje cię limit przedmiotów Hydry. Mając to ulepszenie, nie możesz sprzedawać Hydr. Gdy masz to ulepszenie, efekty bierne i aktywne wszystkich Hydr nie są już uznawane za unikalne. Efekty bierne Rozpłatanie Tiamatu, Bluźnierczej Hydry, Krwiożerczej Hydry i Kolosalnej Hydry aktywują się jednocześnie, więc przy kilku Hydrach w ekwipunku każdy atak tworzy kilka obszarów obrażeń. Czasy odnowienia efektów aktywnych nie są wspólne; użycie efektu aktywnego jednej Hydry nie powoduje odnowienia pozostałych."
+    },
+    "RISE": {
+      "source": "5b91f61274e7314d",
+      "text": "Twoja superumiejętność zyskuje ponowne użycie na 5 sek., jeśli zada ostatni cios wrogiemu bohaterowi. Może się to zdarzyć do 2 razy od początkowego użycia superumiejętności, co daje łącznie dwa ponowne użycia. Ponowne użycie odtwarza aktywne efekty superumiejętności w takiej postaci, w jakiej została początkowo użyta, ale zadaje też o 25% więcej obrażeń niż poprzednie użycie."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
@@ -866,8 +874,8 @@
       "text": "Na przemian automatycznie używasz zmodyfikowanej wersji Arii Wytrwałości Sony i zmodyfikowanej Pieśni Prędkości, zaczynając od tej pierwszej (10 sek. czasu odnowienia). Aria Wytrwałości: Leczysz się o 60 (+ 60% mocy umiejętności) pkt. zdrowia i wysyłasz ton do najbardziej rannego sojuszniczego bohatera w promieniu 1000 jedn., który leczy go o taką samą wartość. Dodatkowo tworzysz aurę, która zapewnia tobie i oznaczonym sojuszniczym bohaterom tarczę o wytrzymałości 80 (+ 40% mocy umiejętności) pkt. na 1,5 sek. Pieśń Prędkości: Zyskujesz 30% dodatkowej prędkości ruchu na 7 sek. Jeśli w tym czasie otrzymasz obrażenia, efekt kończy się przedwcześnie, gdy upłyną 3 sek. lub jeśli już upłynęły. Dodatkowo tworzysz aurę, która zapewnia oznaczonym sojuszniczym bohaterom 20% dodatkowej prędkości ruchu na 3 sek."
     },
     "SoulEater": {
-      "source": "105ce69d842e2dfc",
-      "text": "Unieruchomienie lub uziemienie wrogiego bohatera zapewnia ci 20 pkt. dodatkowego zdrowia, które kumuluje się bez ograniczeń (5 sek. czasu odnowienia na każde użycie). Jeśli to nie jest twoje pierwsze ulepszenie, zyskujesz 300 pkt. dodatkowego zdrowia."
+      "source": "93c51a7dd7232bdb",
+      "text": "Unieruchomienie lub uziemienie wrogiego bohatera zapewnia ci 30 pkt. dodatkowego zdrowia, które kumuluje się bez ograniczeń (5 sek. czasu odnowienia na każde użycie). Jeśli to nie jest twoje pierwsze ulepszenie, zyskujesz 300 pkt. dodatkowego zdrowia."
     },
     "Sound_Barrier": {
       "source": "7ba845dd720b038c",
@@ -882,8 +890,8 @@
       "text": "Ulepsza jedną z umiejętności twojego bohatera, która jest wymierzana w jednostkę i wystrzeliwuje pocisk, sprawiając, że wystrzeliwuje ona pociski również w dwóch dodatkowych wrogów w pobliżu głównego celu. Kolejne trafienia tego samego wroga z tego samego użycia zadają 30% obrażeń."
     },
     "SquishySlappyGrab": {
-      "source": "ed8418fb4501f8fc",
-      "text": "Gdy wrogi bohater znajduje się w promieniu 450 jedn. od ciebie, po 1,5 sek. opóźnienia wypuszczasz Lepkie Łapki, które chwytają wszystkich pobliskich wrogich bohaterów w promieniu 800 jedn., tworząc między tobą a każdym celem więź na 4 sek. (30 sek. czasu odnowienia). Dopóki więzi się utrzymują (promień więzi 950 jedn.), twój następny atak podstawowy zostaje wzmocniony i przyciąga do ciebie wszystkich związanych wrogów, zadając dotkniętym celom 50 – 150 (zależnie od poziomu) (+ 15% dodatkowego zdrowia) pkt. obrażeń magicznych i ogłuszając ich na 0,25 sek. po zakończeniu przyciągania. Cele są przyciągane na odległość 450 jedn., zmniejszoną do 350 jedn. dla tych, które są dalej od ciebie. Dodatkowo za każdego przyciągniętego wroga zyskujesz tarczę o wytrzymałości 50 – 200 (zależnie od poziomu) (+ 50% dodatkowego pancerza) (+ 50% dodatkowej odporności na magię) pkt., która utrzymuje się przez 2,5 sek."
+      "source": "e13ca33be90f64e1",
+      "text": "Gdy wrogi bohater znajduje się w promieniu 450 jedn. od ciebie, po 1,5 sek. opóźnienia wypuszczasz Lepkie Łapki, które chwytają wszystkich pobliskich wrogich bohaterów w promieniu 800 jedn., tworząc między tobą a każdym celem więź na 4 sek. (30 sek. czasu odnowienia). Dopóki więzi się utrzymują (promień więzi 950 jedn.), twój następny atak podstawowy zostaje wzmocniony i przyciąga do ciebie wszystkich związanych wrogów, zadając dotkniętym celom 50 – 150 (zależnie od poziomu) (+ 15% dodatkowego zdrowia) pkt. obrażeń magicznych i ogłuszając ich na 0,25 sek. po zakończeniu przyciągania. Cele są przyciągane na odległość 450 jedn., zmniejszoną do 350 jedn. dla tych, które są dalej od ciebie. Dodatkowo za każdego przyciągniętego wroga zyskujesz tarczę o wytrzymałości 100 – 300 (zależnie od poziomu) (+ 70% dodatkowego pancerza) (+ 70% dodatkowej odporności na magię) pkt., która utrzymuje się przez 2,5 sek."
     },
     "StillHere": {
       "source": "35e629553933f7d5",
@@ -898,36 +906,36 @@
       "text": "Po wykonaniu doskoku lub mignięcia zyskujesz trwającą 2 sek. tarczę, która pochłania 65 – 290 (zależnie od poziomu) (+ 65% obrażeń od ataku) (+ 26% mocy umiejętności) pkt. obrażeń (5 sek. czasu odnowienia)."
     },
     "TakeemDownDownDown": {
-      "source": "edab851a81450bea",
-      "text": "Ataki podstawowe przy trafieniu i trafienia umiejętnościami wrogich bohaterów nakładają ładunek na 5 sek., który odnawia się przy kolejnych nałożeniach i kumuluje się do 5 razy, oraz zadają ( 5 – 30 / 2,5 – 15) (zależnie od poziomu) (+ ( 35% / 17,5%) dodatkowych obrażeń od ataku) (+ ( 15% / 7,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych plus ( 1 – 6 / 0,5 – 3) (zależnie od poziomu) (+ ( 7% / 3,5%) dodatkowych obrażeń od ataku) (+ ( 3% / 1,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych za każdy ładunek na celu. Piąty ładunek na celu zużywa je wszystkie, zadając dodatkowe obrażenia magiczne równe ( 15% / 7,5%) (+ ( 5% / 2,5%) całkowitej dodatkowej prędkości ataku) (+ ( 1,5% / 0,75%) za każde 10 jedn. przyspieszenia umiejętności) brakującego zdrowia celu i lecząc cię o ( 67% / 33,5%) zadanych obrażeń po redukcji."
+      "source": "3abd18a0e0e7cc25",
+      "text": "Ataki podstawowe przy trafieniu i trafienia umiejętnościami wrogich bohaterów nakładają ładunek na 5 sek., który odnawia się przy kolejnych nałożeniach i kumuluje się do 5 razy, oraz zadają ( 5 – 30 / 2,5 – 15) (zależnie od poziomu) (+ ( 35% / 17,5%) dodatkowych obrażeń od ataku) (+ ( 15% / 7,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych plus ( 1 – 6 / 0,5 – 3) (zależnie od poziomu) (+ ( 7% / 3,5%) dodatkowych obrażeń od ataku) (+ ( 3% / 1,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych za każdy ładunek na celu. Piąty ładunek na celu zużywa je wszystkie, zadając dodatkowe obrażenia magiczne równe ( 17% / 8,5%) brakującego zdrowia celu i lecząc cię o ( 67% / 33,5%) zadanych obrażeń po redukcji."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
       "text": "Ulepsza jedną z umiejętności twojego bohatera, która tworzy teren, sprawiając, że zadaje 20 – 180 (zależnie od poziomu) (+ 20% mocy umiejętności) pkt. obrażeń magicznych wrogom w pobliżu terenu. Te obrażenia są zwiększone「 o 200% 」「 do 60 – 540 (zależnie od poziomu) (+ 60% mocy umiejętności) 」, jeśli umiejętność jest superumiejętnością. Obrażenia zadawane przez to ulepszenie liczą się jako obrażenia obszarowe, więc mogą aktywować efekty zaklęć."
     },
     "TheBoomAndTheBass": {
-      "source": "3a4153f85b81d07e",
-      "text": "Po użyciu umiejętności twój następny atak podstawowy w ciągu 6 sek. zostaje wzmocniony: zyskuje 200% dodatkowej prędkości ataku, zadaje ( 50 – 200 / 25 – 100) (zależnie od poziomu) (+ ( 50% / 25%) dodatkowych obrażeń od ataku) (+ ( 30% / 15%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych i zapewnia ci 75% – 150% (zależnie od poziomu) dodatkowej prędkości ruchu, która zanika w ciągu 2 sek."
+      "source": "c24a36ffd110e213",
+      "text": "Po użyciu umiejętności twój następny atak podstawowy przy trafieniu w ciągu 6 sek. zostaje wzmocniony: zyskuje 200% dodatkowej prędkości ataku, zadaje ( 50 – 200 / 25 – 100) (zależnie od poziomu) (+ ( 50% / 25%) dodatkowych obrażeń od ataku) (+ ( 30% / 15%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych i zapewnia ci 75% – 150% (zależnie od poziomu) dodatkowej prędkości ruchu, która zanika w ciągu 2 sek."
     },
     "ThirdTimesTheHarm": {
-      "source": "fbb31cbaa53fe24d",
-      "text": "Twoje ataki podstawowe przy trafieniu wrogich bohaterów nakładają na cel znak na 4 sek., który odnawia się przy kolejnych trafieniach. Co trzeci atak przeciwko oznaczonemu celowi zapewnia ci ładunek i zadaje dodatkowe obrażenia nieuchronne równe ( 6% / 3%) maksymalnego zdrowia celu (+ ( 10 / 5) za każdy posiadany ładunek)."
+      "source": "967ae8d9668ed346",
+      "text": "Twoje ataki podstawowe przy trafieniu wrogich bohaterów nakładają na cel znak na 4 sek., który odnawia się przy kolejnych trafieniach. Co trzeci atak, który trafi oznaczony cel, zapewnia ci ładunek i zadaje dodatkowe obrażenia nieuchronne równe ( 6% / 3%) maksymalnego zdrowia celu (+ ( 10 / 5) za każdy posiadany ładunek)."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
       "text": "Zamienia wszystkie twoje dodatkowe obrażenia od ataku na dodatkową prędkość ataku w stosunku 1,75% dodatkowej prędkości ataku za każdy 1 pkt. dodatkowych obrażeń od ataku. Dodatkowo twoje ataki podstawowe zadają przy trafieniu 5 – 50 (zależnie od poziomu) pkt. dodatkowych obrażeń magicznych."
     },
     "TitansPulse": {
-      "source": "0907fac48b5439db",
-      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że gdy zada obrażenia wrogiemu bohaterowi, trwale zapewnia ci 1 / 2 / 3 (zależnie od poziomu) pkt. dodatkowego pancerza lub dodatkowej odporności na magię; efekt kumuluje się bez ograniczeń (5 sek. czasu odnowienia na cel na każde użycie). Rodzaj zapewnianej odporności zależy od typu adaptacyjnego celu: dodatkowy pancerz dla fizycznego, a dodatkowa odporność na magię dla magicznego. Jeśli to nie jest twoje pierwsze ulepszenie, zyskujesz 20 pkt. dodatkowego pancerza i dodatkowej odporności na magię."
+      "source": "45117361d3e29ea6",
+      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że gdy zada obrażenia wrogiemu bohaterowi, trwale zapewnia ci 2 / 3 (zależnie od poziomu) pkt. dodatkowego pancerza lub dodatkowej odporności na magię; efekt kumuluje się bez ograniczeń (5 sek. czasu odnowienia na cel na każde użycie). Rodzaj zapewnianej odporności zależy od typu adaptacyjnego celu: dodatkowy pancerz dla fizycznego, a dodatkowa odporność na magię dla magicznego. Jeśli to nie jest twoje pierwsze ulepszenie, zyskujesz 20 pkt. dodatkowego pancerza i dodatkowej odporności na magię."
     },
     "Totentanz": {
       "source": "53f077e56992f597",
       "text": "Zastępuje czar przywoływacza Tańcem ze Śmiercią. Taniec ze Śmiercią: Zawierasz ze śmiercią kontrakt na 6 sek., otwierając pod sobą szczelinę do zaświatów i przykuwając się do niej na czas trwania, podczas którego jesteś też niewrażliwy i zyskujesz próg minimalnego zdrowia równy 25 pkt. zdrowia. Przez pierwszą sekundę jesteś odporny na przemieszczenia i nie możesz działać, a następnie migasz we wskazanym kierunku. Przez pozostały czas trwania obowiązuje cię próg zdrowia równy 100% – 1% (zależnie od liczby upłyniętych sekund) twojego maksymalnego zdrowia. Jeśli w danym interwale twoje obecne zdrowie przekracza próg, zostaje zmniejszone do odsetka maksymalnego zdrowia wyznaczonego przez próg. Jeśli przed końcem czasu trwania zdobędziesz udział w zabójstwie bohatera w ciągu 3 sek. od zadania mu obrażeń, kontrakt zostaje wypełniony, a ten efekt się kończy. Próg zdrowia zostaje usunięty, zostajesz uleczony o 250 – 1000 (zależnie od poziomu) (+ 10 za każdy 1 pkt. destrukcji) (+ 10 za każdy 1 pkt. stałego przebicia odporności na magię) pkt. zdrowia, migasz z powrotem do szczeliny, szczelina się zamyka, a obecny czas odnowienia Tańca ze Śmiercią zostaje skrócony o 20 sek. W przeciwnym razie, jeśli czas trwania upłynie, nie wypełniasz kontraktu i zostajesz wciągnięty do szczeliny, gdzie po dotarciu zostajesz wykończony. Progu zdrowia nie można w żaden sposób zmienić ani przekroczyć. Przyciąganie do szczeliny jest wymuszonym przemieszczeniem. Podczas wciągania do szczeliny bohater jest niemożliwy do obrania za cel i nie może działać."
     },
     "TrustyWeapon": {
-      "source": "9e1ac9ff9f6f6292",
-      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że po trafieniu wrogiego bohatera zapewnia ładunek Przyjaźni na 6 sek. Za każdy posiadany ładunek Przyjaźni umiejętność zadaje o 5% więcej obrażeń. Ten efekt może się kumulować do określonej liczby razy."
+      "source": "11faa4966c9b5dfc",
+      "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że po trafieniu wrogiego bohatera zapewnia ładunek Przyjaźni na 6 sek., który kumuluje się bez ograniczeń. Za każdy posiadany ładunek Przyjaźni umiejętność zadaje o 5% więcej obrażeń."
     },
     "Twinfire": {
       "source": "e58779eb94872adf",
@@ -950,8 +958,8 @@
       "text": "Ulepsza Krwiożerczą Hydrę, zwiększając jej kradzież życia do 20% i wzmacniając Rozpłatanie tak, że aktywuje swój efekt przy trafieniach wrogów umiejętnościami (1 sek. czasu odnowienia na umiejętność). Dodatkowo zyskujesz 500 szt. złota."
     },
     "Upgrade_Stormsurge": {
-      "source": "671adcc807bf9791",
-      "text": "Ulepsza Przepływ Burzy, wzmacniając Nawałnicę tak, że po opóźnieniu uderza piorunem w obszar wokół celu (promień 350 jedn.), zadając trafionym wrogom obrażenia magiczne równe 10% (+ 2% za każde 100 pkt. mocy umiejętności) maksymalnego zdrowia celu. Wrodzy bohaterowie trafieni wybuchem również zostają objęci Nawałnicą, przez co po opóźnieniu także w nich uderza ten sam piorun, a Nawałnica zostaje nałożona na innych wrogich bohaterów trafionych ich wybuchem, którzy nie byli nią jeszcze objęci. Dodatkowo zyskujesz 500 szt. złota. Pole elektryczne Nawałnicy powstające, gdy cel zginie przed uderzeniem pioruna, również nakłada efekty tego ulepszenia."
+      "source": "086a2d02859448b1",
+      "text": "Ulepsza Przepływ Burzy, wzmacniając Nawałnicę tak, że po opóźnieniu uderza piorunem w obszar wokół głównego celu (promień 350 jedn.), zadając trafionym wrogom obrażenia magiczne równe 10% (+ 2% za każde 100 pkt. mocy umiejętności) maksymalnego zdrowia celu. Wrodzy bohaterowie trafieni wybuchem również zostają objęci Nawałnicą, przez co po tym samym opóźnieniu piorun uderza także w obszar wokół nich. Kolejne wybuchy tych celów pobocznych nie nakładają Nawałnicy na trafionych bohaterów. Dodatkowo zyskujesz 500 szt. złota. Pole elektryczne Nawałnicy powstające, gdy cel zginie przed uderzeniem pioruna, nie nakłada efektów tego ulepszenia."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -982,8 +990,8 @@
       "text": "Zyskujesz 10% (+ 3% za każde 100 pkt. mocy umiejętności) wszechwampiryzmu."
     },
     "WeaponOfDestiny": {
-      "source": "05e0b8882ea9f16a",
-      "text": "Po zdobyciu tego ulepszenia pierwszy kwalifikujący się legendarny przedmiot w twoim ekwipunku otrzymuje efekt bierny Broń Przeznaczenia. Broń Przeznaczenia: Zdobycie udziału w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń trwale zwiększa wartość w złocie wszystkich ulepszalnych statystyk tego przedmiotu dokładnie o 200, rozdzielone po równo między nie. Tego przedmiotu nie można już sprzedać. Broń Przeznaczenia przeszukuje każde miejsce w twoim ekwipunku (miejsca 1-6) w poszukiwaniu kwalifikującego się legendarnego przedmiotu i zapewnia efekt bierny pierwszemu znalezionemu kwalifikującemu się przedmiotowi. Wartość statystyk w złocie i statystyki przedmiotu, które mogą zostać zwiększone: 50 za 1 jedn. przyspieszenia umiejętności. 20 za 1 pkt. mocy umiejętności. 33,3 za 1 pkt. obrażeń od ataku. 25 za 1% prędkości ataku. 20 za 1 pkt. pancerza. 20 za 1 pkt. odporności na magię. 40 za 1% szansy na trafienie krytyczne. 166,6 za 1% obrażeń trafienia krytycznego. 28,571428 za 1 pkt. destrukcji. 40 za 1 pkt. stałego przebicia odporności na magię. 40 za 1% procentowego przebicia pancerza. 66,6 za 1% procentowego przebicia odporności na magię. 40 za 1% kradzieży życia. 40 za 1% wszechwampiryzmu. 66,6 za 1% procentowej prędkości ruchu. 50 za 1% siły leczenia i tarcz. 2,6 za 1 pkt. zdrowia. 1 za 1 pkt. many."
+      "source": "9f03fdaf2fe6923c",
+      "text": "Po zdobyciu tego ulepszenia pierwszy kwalifikujący się legendarny przedmiot w twoim ekwipunku otrzymuje efekt bierny Broń Przeznaczenia. Broń Przeznaczenia: Zdobycie udziału w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń trwale zwiększa wartość w złocie wszystkich ulepszalnych statystyk tego przedmiotu dokładnie o 200, rozdzielone po równo między nie. Tego przedmiotu nie można już sprzedać. Broń Przeznaczenia przeszukuje każde miejsce w twoim ekwipunku (miejsca 1-6) w poszukiwaniu kwalifikującego się legendarnego przedmiotu i zapewnia efekt bierny pierwszemu znalezionemu kwalifikującemu się przedmiotowi. Wartość statystyk w złocie i statystyki przedmiotu, które mogą zostać zwiększone: 50 za 1 jedn. przyspieszenia umiejętności. 20 za 1 pkt. mocy umiejętności. 33,3 za 1 pkt. obrażeń od ataku. 25 za 1% prędkości ataku. 20 za 1 pkt. pancerza. 20 za 1 pkt. odporności na magię. 40 za 1% szansy na trafienie krytyczne. 166,6 za 1% obrażeń trafienia krytycznego. 50 za 1 pkt. destrukcji. 66,6 za 1 pkt. stałego przebicia odporności na magię. 66,6 za 1% procentowego przebicia pancerza. 111,1 za 1% procentowego przebicia odporności na magię. 40 za 1% kradzieży życia. 40 za 1% wszechwampiryzmu. 66,6 za 1% procentowej prędkości ruchu. 50 za 1% siły leczenia i tarcz. 2,6 za 1 pkt. zdrowia. 1 za 1 pkt. many. Wiedźmi Kapelusz Woogleta nie jest uznawany za przedmiot legendarny. Zamiast tego po jego ukończeniu ulepszenia zostają zachowane i natychmiast zastosowane do następnego kwalifikującego się przedmiotu, który kupisz."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",

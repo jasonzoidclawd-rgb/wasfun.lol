@@ -136,6 +136,7 @@
     "lead_arammayhem": "Her şampiyon için kademeler, kazanma oranları ve bir plan. İstatistikler arammayhem.com'dan.",
     "lead_aramgg": "Her şampiyon için kademeler, kazanma oranları ve bir plan. İstatistikler ARAMGG'den.",
     "lead_aramkit": "Her şampiyon için kademeler, kazanma oranları ve bir plan. İstatistikler ARAMKit'ten.",
+    "lead_aramhex": "Her şampiyon için kademeler, kazanma oranları ve bir plan. İstatistikler AramHex'ten.",
     "searchChamps": "{count} şampiyon içinde ara",
     "browseTiers": "Kademelere göz at",
     "statChampions": "Şampiyonlar",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Kademeler ve kazanma oranları arammayhem.com'dan.",
     "lead_aramgg": "Kademeler ve kazanma oranları ARAMGG'den.",
     "lead_aramkit": "Kademeler ve kazanma oranları ARAMKit'ten.",
+    "lead_aramhex": "Kademeler ve kazanma oranları AramHex'ten.",
     "changeNote": "▲▼ {patch} yamasından beri değişimi gösterir.",
     "pageTitle": "Şampiyon kademeleri",
     "sideBlue": "Mavi taraf",
@@ -537,7 +539,7 @@
     "whoBuildsFull": "Tüm dizilim",
     "whoMoreLead": "{name} ile güçlü ve zayıf olan daha fazla şampiyonu görmek için Google ile ücretsiz giriş yap.",
     "whoMoreCta": "Daha fazlası için giriş yap",
-    "highRankNote": "ARAMKit'in yüksek dereceler grubundaki kazanma oranı (maçların yaklaşık dörtte biri); ok tüm derecelerle karşılaştırır."
+    "highRankNote": "Yüksek dereceler grubundaki kazanma oranı (maçların yaklaşık dörtte biri); ok tüm derecelerle karşılaştırır."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",
@@ -622,11 +624,11 @@
     "standardCost": "Standart fiyat {cost}",
     "rateWithin": "{cls} arasında sıralandı",
     "usageChampions": "Bu eşyayı alan şampiyonlar",
-    "usageChampionsNote": "En yüksek kazanma oranı önce, yalnızca {min}+ maçı olan şampiyonlar. Yeşil veya kırmızı sayı eşyayı şampiyonun diğer tamamlanmış eşyalarıyla karşılaştırır. ARAMKit verilerinin wasfun toplamı.",
+    "usageChampionsNote": "En yüksek kazanma oranı önce, yalnızca {min}+ maçı olan şampiyonlar. Yeşil veya kırmızı sayı eşyayı şampiyonun diğer tamamlanmış eşyalarıyla karşılaştırır. wasfun toplamı.",
     "usageVs": "Şampiyonun diğer tamamlanmış eşyalarının üstünde veya altında kalan puan",
     "usageAugments": "Alıcılarının taşıdığı eklentiler",
-    "usageAugmentsNote": "Tüm şampiyonlar toplandı, yalnızca {min}+ maç. Kazanma oranının yanında ARAMKit artışı var.",
-    "usageLift": "Bu eklentiyle bu eşya için ARAMKit artışı, puan olarak",
+    "usageAugmentsNote": "Tüm şampiyonlar toplandı, yalnızca {min}+ maç. Kazanma oranının yanında bu ikilinin artışı var.",
+    "usageLift": "Bu eklentiyle bu eşya için artış, puan olarak",
     "perfTitle": "Kazanma ve seçilme oranı",
     "perfAnswer": "{name} tamamlandığı maçların %{wr} kadarını kazanıyor; en iyi {role} sınıfında (%{roleWr}).",
     "perfAnswerPlain": "{name} tamamlandığı maçların %{wr} kadarını kazanıyor.",
@@ -634,7 +636,7 @@
     "perfBySlot": "Eşya sırasına göre",
     "perfSlot": "{slot}. eşya",
     "perfVsAll": "Eşyanın genel kazanma oranıyla karşılaştırma",
-    "perfNote": "ARAMKit'in tüm şampiyonlardaki eşya verileri. Seçilme oranı, eşyayı tamamlayan oyuncuların payıdır (genel veya o sınıfta); sıraya göre ise eşyanın o sırada tamamlanan tüm eşyalar içindeki payıdır. 1. eşya, şampiyonun tamamladığı ilk eşyadır. Sonraki eşyalar daha uzun maçlarda gelir; sıraları birbiriyle karşılaştırın, şampiyon kazanma oranlarıyla değil. Yalnızca en az {min} maçlık kutular."
+    "perfNote": "Tüm şampiyonlardaki eşya verileri. Seçilme oranı, eşyayı tamamlayan oyuncuların payıdır (genel veya o sınıfta); sıraya göre ise eşyanın o sırada tamamlanan tüm eşyalar içindeki payıdır. 1. eşya, şampiyonun tamamladığı ilk eşyadır. Sonraki eşyalar daha uzun maçlarda gelir; sıraları birbiriyle karşılaştırın, şampiyon kazanma oranlarıyla değil. Yalnızca en az {min} maçlık kutular."
   },
   "patchNotes": {
     "title": "Yama Notları",
@@ -663,6 +665,7 @@
     "fileChanged": "Oyun dosyalarında değiştirildi.",
     "textEnglishOnly": "Metin değişti. İngilizce metni göster",
     "showEnglishText": "İngilizce metni göster",
+    "effectTextPending": "Etki metni henüz yayımlanmadı",
     "landedFromPbe": "PBE'den canlıya geçti",
     "hotfixBadge": "CANLI DÜZELTME",
     "freshnessToday": "Bugün tespit edildi",
@@ -809,6 +812,7 @@
     "dataSource_arammayhem": "İstatistikler arammayhem.com'dan; site veri kaynağını belirtmiyor ve maç sayılarını yayımlamıyor. Veriler Çin sunucularını kapsıyor gibi görünüyor (doğrulanmadı). Oyun verileri Riot'un CommunityDragon ve Data Dragon kaynaklarından.",
     "dataSource_aramgg": "Eklenti istatistikleri ARAMGG'den; site sıralamalarının Tencent Çin herkese açık istatistik anlık görüntülerine dayandığını söylüyor (bunu doğrulamadık). Oyun verileri Riot'un CommunityDragon ve Data Dragon kaynaklarından.",
     "dataSource_aramkit": "Eklenti istatistikleri ARAMKit'ten; site verilerini maç örnekleri olarak tanımlıyor ve hangi sunucudan geldiklerini belirtmiyor (bunu doğrulamadık). Oyun verileri Riot'un CommunityDragon ve Data Dragon kaynaklarından.",
+    "dataSource_aramhex": "Eklenti istatistikleri AramHex'ten (github.com/czgreat/aramhex-data); AramHex, Çin sunucusundaki ARAM: Şamata maçlarını kendisi toplayıp sayar. Bir yamanın başında, ana kaynağımızda henüz veri yokken kullanırız (tarafımızca doğrulanmadı). Oyun verileri Riot'un CommunityDragon ve Data Dragon kaynaklarından.",
     "notAffiliated": "Riot Games ile bağlantılı değildir",
     "patchLabel": "Yama {patch}",
     "lastUpdated": "Güncellendi: {date}",
@@ -1246,7 +1250,8 @@
     "dataTitle": "Veriler ve düzeltmeler",
     "dataBody_arammayhem": "Oyun verileri arammayhem.com ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
     "dataBody_aramgg": "Oyun verileri ARAMGG ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
-    "dataBody_aramkit": "Oyun verileri ARAMKit ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim."
+    "dataBody_aramkit": "Oyun verileri ARAMKit ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
+    "dataBody_aramhex": "Oyun verileri AramHex ve Riot'un Data Dragon kaynağından alınır. Bir hata mı gördün? Bize bildir, düzeltelim."
   },
   "privacy": {
     "title": "Gizlilik ve veri kullanımı",
@@ -1255,7 +1260,7 @@
     "s1Title": "Neleri topluyoruz",
     "s1Body": "Giriş yaparsan hesap e-posta adresini (Google ile giriş üzerinden) ve kayıtlı karar geçmişini saklarız. Ziyaretçilerin siteyi nasıl kullandığını görmek için Microsoft Clarity kullanırız: kullanım istatistikleri, ısı haritaları ve yazılan metnin gizlendiği oturum kayıtları. Clarity çerez kullanır; AEA, Birleşik Krallık ve İsviçre'de ise onayın olmadan çerez kullanmaz.",
     "s2Title": "wasfun.app oyun paylaşımı",
-    "s2Body": "Ücretsiz masaüstü katmanımız wasfun.app'i kullanmak için oyun paylaşımını kabul etmen gerekir. Her oyundan sonra League istemcisinden kendi son ARAM: Şamata oyunlarını okur ve anonim bir kurulum anahtarıyla yükler: oyun başına karıştırılmış bir kod, yama, oyun süresi ve kazanan takım, her oyuncunun şampiyonu, eklentileri, eşyaları, öldürme, ölüm, asist ve hasarı, ayrıca katmanın ekranında okuduğu eklenti kartları. Riot ID'ni, adını, hesap kimliğini veya sohbetini asla göndermez, başka oyuncuların geçmişini asla okumaz ve günde en fazla 40 oyun gönderir. Paylaşımı durdurmak için uygulamayı kaldır.",
+    "s2Body": "Ücretsiz masaüstü katmanımız wasfun.app'i kullanmak için oyun paylaşımını kabul etmen gerekir. Her oyundan sonra League istemcisinden kendi son ARAM: Şamata oyunlarını okur ve anonim bir kurulum anahtarıyla yükler: oyun başına karıştırılmış bir kod, yama, oyun süresi ve kazanan takım, her oyuncunun şampiyonu, eklentileri, eşyaları, öldürme, ölüm, asist ve hasarı, ayrıca katmanın ekranında okuduğu eklenti kartları. Kimsenin Riot ID'sini, adını, hesap kimliğini veya sohbetini asla göndermez ve günde en fazla 200 oyun yükler. ARAM: Şamata şampiyon seçiminde, ekranında puanlarını ve takım içi sıralarını göstermek için kendi takımındaki oyuncuların (asla rakip takımın ve adını gizleyen oyuncuların değil) son Şamata oyunlarını da okur ve bu oyunları aynı anonim biçimde, eklenti kartları olmadan yükler. Tepsideki \"Show teammates' recent games\" anahtarı bunu kapatır. Paylaşımı durdurmak için uygulamayı kaldır.",
     "s3Title": "Reklamlar",
     "s3Body": "Herkese açık sayfalarda Google AdSense reklamları gösterilebilir. Üyeler reklam görmez; seçim ekranı ve wasfun.app hiçbir zaman reklam göstermez. AEA, Birleşik Krallık ve İsviçre'den gelen ziyaretçilere önce Google'ın izin mesajında sorulur ve seçimlerini buradaki gizlilik ayarları bağlantısından istedikleri zaman değiştirebilirler.",
     "s4Title": "Çerezler",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "Herkese açık veri hattımız arammayhem'i, Riot'un CommunityDragon ve Data Dragon akışlarını ve League of Legends wiki'sini birleştirir. Her gün çalışır ve güncel yama ile kaynak veriler değiştikçe herkese açık kataloğu yeniler.",
     "dataBody_aramgg": "Herkese açık veri hattımız ARAMGG'yi, Riot'un CommunityDragon ve Data Dragon akışlarını ve League of Legends wiki'sini birleştirir. Her gün çalışır ve güncel yama ile kaynak veriler değiştikçe herkese açık kataloğu yeniler.",
     "dataBody_aramkit": "Herkese açık veri hattımız ARAMKit'i, Riot'un CommunityDragon ve Data Dragon akışlarını ve League of Legends wiki'sini birleştirir. Her gün çalışır ve güncel yama ile kaynak veriler değiştikçe herkese açık kataloğu yeniler.",
+    "dataBody_aramhex": "Herkese açık veri hattımız AramHex'i (github.com/czgreat/aramhex-data, yamanın başında), Riot'un CommunityDragon ve Data Dragon verilerini ve League of Legends wikisini birleştirir. Her gün çalışır ve güncel yama ya da kaynak veriler değiştikçe herkese açık kataloğu yeniler.",
     "disclaimerTitle": "Riot Games sorumluluk reddi",
     "contactTitle": "İletişim",
     "contactBody": "Bir sorun mu var, veri hatası mı buldun ya da geri bildirim mi vermek istiyorsun? Lütfen bize ulaş.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "{rarity} kademe listesini gör",
     "detailUngraded": "Bu eklenti için şu anda not yok: canlıda değil ya da kaynakta güvenilir bir satırı yok.",
     "detailNoData": "Henüz kazanma oranı, seçilme oranı veya not yok: kaynak bu eklentiyi henüz ölçmedi. Ölçtüğünde kendiliğinden görünür.",
+    "detailUnseen": "{source} kaynağında bu yamada bu eklentiyle oynanmış maç yok, bu yüzden kazanma oranı, seçilme oranı veya not yok. Hâlâ oyun dosyalarında; kaldırıldı olarak yalnızca Riot duyurduğunda işaretliyoruz.",
     "noDataHeading": "Henüz veri yok",
     "oddsTitle": "Eklenti nadirlik olasılıkları",
     "oddsAnswer": "İlk eklenti turu %{pct} oranında {rarity}, %{prismatic} oranında prizmatik.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "Sonraki turun olasılıkları, önceki turun nadirliğine göre.",
     "oddsStep": "{from}. tur → {to}. tur",
     "oddsAfter": "{rarity} sonrası",
-    "oddsNote": "ARAMKit'teki bu yamanın maçlarından. Turlar, gerçekten seçilen eklentilere göre sırayla sayılır.",
+    "oddsNote": "Bu yamanın maçlarından. Turlar, gerçekten seçilen eklentilere göre sırayla sayılır.",
     "metaIndexTitle": "ARAM: Şamata (ARAM Mayhem) eklenti kademe listesi",
     "metaTitle": "{rarity} eklenti kademe listesi – ARAM: Şamata (ARAM Mayhem)"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "Kazanma ve seçilme oranları her gün arammayhem.com'dan alınır. Site, rakamlarının nereden geldiğini belirtmiyor; Çin sunucularındaki maçları kapsıyor gibi görünüyor, ancak bunu doğrulayamadık. Maç sayılarını değil oranları yayımlıyor ve eklenti sonuçlarını tüm şampiyonlar için birlikte veriyor: şampiyon başına eklenti kazanma oranları, her eklentinin genel oranının kopyasıdır; bu yüzden bunları asla bir şampiyonun kendi oranı olarak göstermiyoruz.",
     "sources_p_aramgg": "Kazanma ve seçilme oranları her gün ARAMGG'den (aramgg.com) alınır. ARAMGG, şampiyon ve eklenti sıralamalarının Tencent Çin herkese açık istatistik anlık görüntülerine dayandığını ve dizilimlerinin herkese açık üçüncü taraf API'leri kullandığını söylüyor; bu iddiaların hiçbirini doğrulamadık. ARAMGG bazı satırlar için maç sayılarını yayımlıyor ve sağladığı yerlerde şampiyon başına eklenti kazanma oranları şampiyona özeldir. Herkese açık sayfalar her eklentinin tüm şampiyonlardaki oranını gösterir.",
     "sources_p_aramkit": "Kazanma ve seçilme oranları ARAMKit'ten (aramkit.com) alınır; her ARAMKit veri yayınında bir kez okunur. ARAMKit, verilerinin maç örneklerinden, herkese açık oyun kaynaklarından ve otomatik işlemeden geldiğini söylüyor; maçların hangi sunucudan geldiğini belirtmiyor ve verilerini doğrulamadık. ARAMKit satırları için maç sayılarını yayımlıyor ve şampiyon başına eklenti kazanma oranları şampiyona özeldir. Herkese açık sayfalar her eklentinin tüm şampiyonlardaki oranını gösterir.",
+    "sources_p_aramhex": "Kazanma ve seçilme oranları AramHex'ten (github.com/czgreat/aramhex-data) gelir; bunu bir yamanın başında, ana kaynağımızda veri olana kadar kullanırız. AramHex, Çin sunucusundaki ARAM: Şamata maçlarını kendisi toplayıp sayar; verilerini doğrulamadık. Her satır için maç ve galibiyet sayısını yayımlar; şampiyon başına eklenti kazanma oranları o şampiyonun kendisine aittir. Kademeleri ve seçilme oranlarını onun sayılarından biz hesaplarız. Herkese açık sayfalar her eklentinin tüm şampiyonlardaki oranını gösterir.",
     "estimand_h": "Ne ölçülüyor",
     "estimand_p": "Rakam, seçeneğin alındığı maçlardaki kazanma oranıdır. Bu bir neden değil, bir ilişkidir: daha güçlü oyuncular ve daha uzun maçlar bazı seçenekleri daha sık alabilir. Her seçenek kendi nadirliğindeki diğer seçeneklerle karşılaştırılır (fark) ve gürültüsü kendi oranı değil, kümenin ortalama kazanma oranı kullanılarak hesaplanır.",
     "letters_h": "Bir harf ne anlama gelir",
@@ -1426,7 +1434,8 @@
     "cannot_p": "Kaynak hata payı vermez ve hiçbir not tek bir şampiyonun maçlarından verilmez. Build sırası KO'su yalnızca yolu tamamlayan maçları sayar; bu yüzden yollar yalnızca birbirine göre sıralanır, notlanmaz.",
     "provenance_arammayhem": "Veri: arammayhem.com (kaynak belirtilmemiş; bölge doğrulanmadı). Şampiyon ve eşya verileri: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Veri: ARAMGG (sıralamalarının Tencent Çin herkese açık istatistik anlık görüntülerine dayandığını söylüyor; tarafımızdan doğrulanmadı). Şampiyon ve eşya verileri: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Veri: ARAMKit (maçların hangi sunucudan geldiğini belirtmiyor; tarafımızdan doğrulanmadı). Şampiyon ve eşya verileri: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Veri: ARAMKit (maçların hangi sunucudan geldiğini belirtmiyor; tarafımızdan doğrulanmadı). Şampiyon ve eşya verileri: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Veri: AramHex, github.com/czgreat/aramhex-data (Çin sunucusu maçları; tarafımızca doğrulanmadı). Şampiyon ve eşya verileri: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Değişim kontrolü",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "Tüm şampiyonlardaki kazanma ve seçilme oranları, arammayhem.com'dan. Etkisini, yama değişikliklerini ve uyduğu şampiyonları görmek için bir eklenti seç.",
     "lead_aramgg": "Tüm şampiyonlardaki kazanma ve seçilme oranları, ARAMGG'den. Etkisini, yama değişikliklerini ve uyduğu şampiyonları görmek için bir eklenti seç.",
     "lead_aramkit": "Tüm şampiyonlardaki kazanma ve seçilme oranları, ARAMKit'ten. Etkisini, yama değişikliklerini ve uyduğu şampiyonları görmek için bir eklenti seç.",
+    "lead_aramhex": "Tüm şampiyonlardaki kazanma ve seçilme oranları, AramHex'ten. Etkisini, yama değişikliklerini ve uygun şampiyonları görmek için bir eklenti seç.",
     "leadNoStats": "ARAM: Şamata'daki tüm eklentiler. Etkisini ve yama değişikliklerini görmek için birini seç.",
     "statsDate": "İstatistikler {date} tarihinde ölçüldü",
     "tabAll": "Tümü",
@@ -1636,6 +1646,8 @@
     "colAugment": "Eklenti",
     "noMatch": "Bu filtreye uyan eklenti yok.",
     "metaDisabled": "Bu yamada devre dışı · Şamata'da sunulmuyor",
+    "metaUnseen": "Bu yamada {source} maçlarında görülmedi",
+    "tabNotInGames": "Maçlarda yok",
     "metaRetired": "Kaldırıldı · artık Şamata'da sunulmuyor",
     "metaNoStats": "Henüz kaynağın istatistik akışında yok",
     "metaNew": "Bu yamada yeni · henüz veri yok",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "{champion} için not motorumuzla sıralandı. KO ve SO, her eklentinin tüm şampiyonlardaki oranlarıdır; {champion} şampiyonunun kendi oranları değildir. {wrNote} “Görülme”, kaynağın o eklenti için {champion} üzerindeki görünme oranıdır; kaynak paydasını tanımlamadığı ve maç sayılarını yayımlamadığı için bunu SO olarak adlandırmıyoruz. İstatistikler arammayhem.com'dan; site veri kaynağını belirtmiyor.",
     "footnote_aramgg": "{champion} için not motorumuzla sıralandı. KO ve SO, her eklentinin tüm şampiyonlardaki oranlarıdır; {champion} şampiyonunun kendi oranları değildir. {wrNote} “Görülme”, ARAMGG'nin o eklenti için {champion} üzerindeki görünme oranıdır; paydası tanımlanmadığı için bunu SO olarak adlandırmıyoruz. İstatistikler ARAMGG'den; site bunların Tencent Çin herkese açık istatistik anlık görüntülerine dayandığını söylüyor.",
     "footnote_aramkit": "{champion} için not motorumuzla sıralandı. KO ve SO, her eklentinin tüm şampiyonlardaki oranlarıdır; {champion} şampiyonunun kendi oranları değildir. {wrNote} “Görülme”, ARAMKit'in o eklenti için {champion} üzerindeki oranıdır; paydası tanımlanmadığı için bunu SO olarak adlandırmıyoruz. İstatistikler ARAMKit'ten.",
+    "footnote_aramhex": "{champion} için değerlendirme motorumuzla sıralandı. WR ve PR her eklentinin tüm şampiyonlardaki oranlarıdır, {champion} şampiyonunun kendisine ait değildir. {wrNote} “Görülme”, {champion} maçlarında eklentinin elde tutulduğu maçların payıdır; AramHex'in sayılarından hesaplanır. İstatistikler AramHex'ten.",
     "footnoteChampion": "Kazanma ve seçilme oranları, {champion} şampiyonunun her eklentiyle kendi oranlarıdır, kaynak: {source}; bir seçim sekmesi bunları yalnızca o seçim için gösterir. {min} maçın altındaki satırlar soluk gösterilir ve en sona sıralanır. Uyum gerekçeleri not motorumuzdan gelir.",
     "footnoteChampionEmpirical": "Kazanma ve seçilme oranları, {champion} şampiyonunun her eklentiyle kendi oranlarıdır, kaynak: {source}; bir seçim sekmesi bunları yalnızca o seçim için gösterir. {min} maçın altındaki satırlar soluk gösterilir ve en sona sıralanır. Her gerekçe, bir eklentinin {champion} ile ve tüm şampiyonlarla nasıl performans gösterdiğini karşılaştırır.",
     "wrNote_globalCopy": "Kaynağın şampiyon başına eklenti KO'su, genel değerin bir kopyasıdır.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "Şampiyon ve eklenti istatistikleri arammayhem.com'dan gelir. Site veri kaynağını belirtmiyor, kapsadığı oyuncu kitlesini ve maç sayılarını yayımlamıyor; bu yüzden oranları tahmin olarak değerlendir. Eklenti kazanma ve seçilme oranları tüm şampiyonlar genelinde ölçülür. Etkiler ve simgeler Riot'un oyun verilerinden gelir.",
     "faqDataA_aramgg": "Şampiyon ve eklenti istatistikleri ARAMGG'den gelir. ARAMGG sıralamalarının Tencent Çin herkese açık istatistik anlık görüntülerine dayandığını söylüyor; bunu doğrulamadık ve kapsadığı oyuncu kitlesini tam olarak belgelemiyor, bu yüzden oranları tahmin olarak değerlendir. Eklenti kazanma ve seçilme oranları tüm şampiyonlar genelinde ölçülür. Etkiler ve simgeler Riot'un oyun verilerinden gelir.",
     "faqDataA_aramkit": "Şampiyon ve eklenti istatistikleri ARAMKit'ten gelir. ARAMKit verilerinin maç örneklerinden, herkese açık oyun kaynaklarından ve otomatik işlemeden geldiğini söylüyor; maçların hangi sunucudan geldiğini belirtmiyor, kapsadığı oyuncu kitlesini tam olarak belgelemiyor ve biz de doğrulamadık, bu yüzden oranları tahmin olarak değerlendir. Eklenti kazanma ve seçilme oranları tüm şampiyonlar genelinde ölçülür. Etkiler ve simgeler Riot'un oyun verilerinden gelir.",
+    "faqDataA_aramhex": "Bir yamanın başında, ana kaynağımızda veri olana kadar şampiyon ve eklenti istatistikleri AramHex'ten (github.com/czgreat/aramhex-data) gelir. AramHex, Çin sunucusundaki ARAM: Şamata maçlarını kendisi toplayıp sayar; bunu doğrulamadık, bu yüzden oranları tahmin olarak gör. Eklenti kazanma ve seçilme oranları tüm şampiyonlar üzerinden ölçülür. Etkiler ve simgeler Riot'un oyun verilerinden gelir.",
     "faqRiotQ": "Riot buna izin veriyor mu?",
     "faqRiotA": "wasfun.lol herkese açık verileri ve senin elle girdiğin bilgileri kullanır. Oynanışı otomatikleştirmez, gizli bilgilere erişmez ve Riot Games ile bağlantılı değildir.",
     "billingTitle": "Faturalandırma",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "Eklentilerine uygun eşyalar",
     "fitsHint": "Aldığın eklentide “Bunu aldım”a dokun; bu şampiyonun onu taşırken en çok kazandığı eşyalar burada görünür.",
     "fitsNone": "Aldığın eklentilerle henüz {min}+ maçı olan eşya yok.",
-    "fitsLift": "Bu eklentiyle bu eşya için ARAMKit artışı, puan olarak"
+    "fitsLift": "Bu eklentiyle bu eşya için artış, puan olarak"
   },
   "loadout": {
     "title": "{champion} kurulumu",

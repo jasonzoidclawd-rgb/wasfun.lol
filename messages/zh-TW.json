@@ -73,6 +73,7 @@
     "lead_arammayhem": "每位英雄的梯隊、勝率與攻略。數據來自 arammayhem.com。",
     "lead_aramgg": "每位英雄的梯隊、勝率與攻略。數據來自 ARAMGG。",
     "lead_aramkit": "每位英雄的梯隊、勝率與攻略。數據來自 ARAMKit。",
+    "lead_aramhex": "每位英雄的梯隊、勝率與攻略。數據來自 AramHex。",
     "searchChamps": "搜尋 {count} 位英雄",
     "browseTiers": "瀏覽梯隊",
     "statChampions": "英雄",
@@ -181,6 +182,7 @@
     "lead_arammayhem": "梯隊與勝率來自 arammayhem.com。",
     "lead_aramgg": "梯隊與勝率來自 ARAMGG。",
     "lead_aramkit": "梯隊與勝率來自 ARAMKit。",
+    "lead_aramhex": "梯隊與勝率來自 AramHex。",
     "changeNote": "▲▼ 表示較 {patch} 版本的變化。",
     "pageTitle": "英雄梯隊",
     "sideBlue": "藍方",
@@ -455,7 +457,7 @@
     "whoBuildsFull": "完整出裝",
     "whoMoreLead": "免費用 Google 登入，就能看到更多 {name} 的強勢與弱勢英雄。",
     "whoMoreCta": "登入查看更多英雄",
-    "highRankNote": "ARAMKit 高分段（約佔全部對戰的四分之一）的勝率；箭頭是與全部分段的差距。"
+    "highRankNote": "高分段（約佔全部對戰的四分之一）的勝率；箭頭是與全部分段的差距。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",
@@ -540,11 +542,11 @@
     "standardCost": "一般模式價格 {cost}",
     "rateWithin": "在{cls}中排名",
     "usageChampions": "最常出這件的英雄",
-    "usageChampionsNote": "依勝率排序，只算 {min} 場以上的英雄；綠色或紅色數字是和這隻英雄其他裝備的勝率相比。由 wasfun 加總 ARAMKit 資料。",
+    "usageChampionsNote": "依勝率排序，只算 {min} 場以上的英雄；綠色或紅色數字是和這隻英雄其他裝備的勝率相比。由 wasfun 加總。",
     "usageVs": "高於或低於這隻英雄其他裝備勝率的百分點",
     "usageAugments": "出這件的人常帶的增幅裝置",
-    "usageAugmentsNote": "所有英雄加總，只算 {min} 場以上；勝率旁是 ARAMKit 算的加成。",
-    "usageLift": "ARAMKit 算的加成：帶這張增幅裝置時這件裝多出的百分點",
+    "usageAugmentsNote": "所有英雄加總，只算 {min} 場以上；勝率旁是這個組合的加成。",
+    "usageLift": "加成：帶這張增幅裝置時這件裝多出的百分點",
     "perfTitle": "勝率與選用率",
     "perfAnswer": "做出{name}的對戰勝率 {wr}%，{role}用最好（{roleWr}%）。",
     "perfAnswerPlain": "做出{name}的對戰勝率 {wr}%。",
@@ -552,7 +554,7 @@
     "perfBySlot": "依第幾件裝備",
     "perfSlot": "第 {slot} 件",
     "perfVsAll": "與這件裝備整體勝率的差距",
-    "perfNote": "ARAMKit 全部英雄的裝備數據。選用率是做出這件裝備的玩家比例（整體或該定位內）；依第幾件時，是這件裝備在所有第 N 件完成裝備中的比例。第 1 件是英雄做出的第一件完成裝備。越後面的裝備出現在越長的對戰，所以請在順序之間互相比較，不要拿來跟英雄勝率比。只顯示至少 {min} 場的格子。"
+    "perfNote": "全部英雄的裝備數據。選用率是做出這件裝備的玩家比例（整體或該定位內）；依第幾件時，是這件裝備在所有第 N 件完成裝備中的比例。第 1 件是英雄做出的第一件完成裝備。越後面的裝備出現在越長的對戰，所以請在順序之間互相比較，不要拿來跟英雄勝率比。只顯示至少 {min} 場的格子。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -581,6 +583,7 @@
     "fileChanged": "已在遊戲檔案中調整。",
     "textEnglishOnly": "說明文字已調整。顯示英文原文",
     "showEnglishText": "顯示英文原文",
+    "effectTextPending": "效果說明尚未公開",
     "landedFromPbe": "已由 PBE 上線",
     "hotfixBadge": "正式服即時修正",
     "freshnessToday": "今日偵測",
@@ -727,6 +730,7 @@
     "dataSource_arammayhem": "統計數據來自 arammayhem.com，該網站未註明資料出處，也未公布場次；資料似乎來自中國伺服器（未經證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "dataSource_aramgg": "增幅裝置統計數據來自 ARAMGG；該網站表示其排名依據騰訊中國公開統計快照（我們尚未證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "dataSource_aramkit": "增幅裝置統計數據來自 ARAMKit；該網站表示其資料為對局樣本，未說明來自哪個伺服器（我們尚未證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
+    "dataSource_aramhex": "增幅裝置統計數據來自 AramHex（github.com/czgreat/aramhex-data），統計它自行收集的國服大混戰對局；版本剛更新、主要來源還沒有新版數據時才會使用（我們尚未證實）。遊戲資料來自 Riot 的 CommunityDragon 與 Data Dragon。",
     "notAffiliated": "與拳頭遊戲無關聯",
     "patchLabel": "版本 {patch}",
     "lastUpdated": "更新於 {date}",
@@ -1178,7 +1182,8 @@
     "dataTitle": "資料與更正",
     "dataBody_arammayhem": "遊戲資料來源為 arammayhem.com 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
     "dataBody_aramgg": "遊戲資料來源為 ARAMGG 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
-    "dataBody_aramkit": "遊戲資料來源為 ARAMKit 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
+    "dataBody_aramkit": "遊戲資料來源為 ARAMKit 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
+    "dataBody_aramhex": "遊戲資料來源為 AramHex 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
   },
   "privacy": {
     "title": "隱私權與資料使用",
@@ -1187,7 +1192,7 @@
     "s1Title": "我們蒐集的資料",
     "s1Body": "若你登入，我們會儲存你的帳號電子郵件（透過 Google 登入）與你儲存的決策紀錄。我們使用 Microsoft Clarity 了解訪客如何使用本站，包括使用統計、熱點圖與工作階段錄影（輸入的文字會被遮蔽）。Clarity 會設定 Cookie；在歐洲經濟區、英國與瑞士，未經你同意不會設定。",
     "s2Title": "wasfun.app 對戰分享",
-    "s2Body": "使用我們的免費桌面覆蓋層 wasfun.app，必須同意對戰分享。每場對戰結束後，它會從英雄聯盟用戶端讀取你自己最近的大混戰對戰，並以匿名安裝金鑰上傳：一組打亂的對戰代碼、版本、對戰時間長度與獲勝隊伍、每位玩家的英雄、增幅裝置、裝備、擊殺、死亡、助攻與傷害，以及覆蓋層在你畫面上讀到的增幅裝置卡片。它絕不傳送你的 Riot ID、名稱、帳號 ID 或聊天內容，絕不讀取其他玩家的對戰紀錄，每天最多傳送 40 場。要停止分享，請解除安裝本程式。",
+    "s2Body": "使用我們的免費桌面覆蓋層 wasfun.app，必須同意對戰分享。每場對戰結束後，它會從英雄聯盟用戶端讀取你自己最近的大混戰對戰，並以匿名安裝金鑰上傳：一組打亂的對戰代碼、版本、對戰時間長度與獲勝隊伍、每位玩家的英雄、增幅裝置、裝備、擊殺、死亡、助攻與傷害，以及覆蓋層在你畫面上讀到的增幅裝置卡片。它絕不傳送任何人的 Riot ID、名稱、帳號 ID 或聊天內容，每天最多上傳 200 場。在大混戰選角時，它也會讀取你自己隊伍玩家最近的大混戰對戰（不讀對方隊伍，也不讀隱藏名稱的玩家），在你的畫面上顯示他們的實力分與隊內排名，並以同樣的匿名形式上傳這些對戰（不含增幅裝置卡片）。托盤的「Show teammates' recent games」開關可以關掉。要停止分享，請解除安裝本程式。",
     "s3Title": "廣告",
     "s3Body": "公開頁面可能顯示 Google AdSense 廣告。會員不會看到廣告，選擇畫面與 wasfun.app 也從不顯示廣告。歐洲經濟區、英國與瑞士的訪客會先看到 Google 的同意訊息，並可隨時透過其中的隱私設定連結變更選擇。",
     "s4Title": "Cookie",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "公開資料管線整合 arammayhem、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
     "dataBody_aramgg": "公開資料管線整合 ARAMGG、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
     "dataBody_aramkit": "公開資料管線整合 ARAMKit、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
+    "dataBody_aramhex": "公開資料管線整合 AramHex（github.com/czgreat/aramhex-data，版本剛更新時使用）、Riot 的 CommunityDragon 與 Data Dragon 資料，以及英雄聯盟 Wiki。管線每日執行，並會隨當前版本與來源資料變化更新公開目錄。",
     "disclaimerTitle": "Riot Games 聲明",
     "contactTitle": "聯絡我們",
     "contactBody": "有問題、發現資料錯誤，或想提供意見嗎？歡迎聯絡我們。",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "查看 {rarity} 強度榜",
     "detailUngraded": "此增幅裝置目前沒有評級：未上線，或資料來源沒有可靠資料。",
     "detailNoData": "尚無勝率、選取率與評級：資料來源還沒有這個增幅裝置的數據，有數據後會自動顯示。",
+    "detailUnseen": "本版本 {source} 的對局中沒有這個增幅裝置，所以沒有勝率、選取率與評級。遊戲檔案裡仍有它；只有 Riot 公告後，我們才會標示為已移除。",
     "noDataHeading": "尚無數據",
     "oddsTitle": "增幅裝置稀有度機率",
     "oddsAnswer": "第 1 輪增幅裝置有 {pct}% 是{rarity}，{prismatic}% 是稜彩。",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "依上一輪的稀有度，下一輪各稀有度的機率。",
     "oddsStep": "第 {from} 輪 → 第 {to} 輪",
     "oddsAfter": "上一輪{rarity}",
-    "oddsNote": "資料來自 ARAMKit 本版本的對戰。輪次依實際選取增幅裝置的順序計算。",
+    "oddsNote": "資料來自本版本的對戰。輪次依實際選取增幅裝置的順序計算。",
     "metaIndexTitle": "大混戰（大亂鬥、海斗）增幅裝置強度榜：最強增幅裝置排名",
     "metaTitle": "大混戰（大亂鬥、海斗）{rarity}增幅裝置強度榜"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "勝率與選取率來自 arammayhem.com，每日擷取。該網站沒有說明數據來源；看起來涵蓋中國伺服器的對局，但我們無法證實。它只公布比率、不公布場數，而且增幅裝置結果是所有英雄合計：各英雄的增幅裝置勝率只是每個增幅裝置整體勝率的複本，所以我們從不把它當成英雄自己的勝率。",
     "sources_p_aramgg": "勝率與選取率來自 ARAMGG（aramgg.com），每日擷取。ARAMGG 表示其英雄與增幅裝置排名依據騰訊中國公開統計快照，且其配置使用公開的第三方 API；這兩項說法我們都尚未證實。ARAMGG 對部分資料列公布場數，其各英雄的增幅裝置勝率在有提供時為該英雄自身的數據。公開頁面顯示的是每個增幅裝置在所有英雄合計的比率。",
     "sources_p_aramkit": "勝率與選取率來自 ARAMKit（aramkit.com），每次 ARAMKit 發布新資料時擷取一次。ARAMKit 表示其資料來自對局樣本、公開遊戲資源與自動化處理；它未說明對局來自哪個伺服器，我們也尚未證實其資料。ARAMKit 為其資料列公布場數，其各英雄的增幅裝置勝率為該英雄自身的數據。公開頁面顯示的是每個增幅裝置在所有英雄合計的比率。",
+    "sources_p_aramhex": "勝率與選取率來自 AramHex（github.com/czgreat/aramhex-data），只在版本剛更新、主要來源還沒有新版數據時使用。AramHex 統計它自行收集的國服大混戰對局；我們尚未證實其資料。它為每一列公布場數與勝場，各英雄的增幅裝置勝率為該英雄自身的數據。梯隊與選取率由我們依它的場數計算。公開頁面顯示的是每個增幅裝置在所有英雄合計的比率。",
     "estimand_h": "測量的是什麼",
     "estimand_p": "數字是「選了這個選項的對局勝率」。這是關聯而非因果：較強的玩家與較長的對局可能更常選某些選項。每個選項會與同稀有度的其他選項比較（差值），雜訊以整組的平均勝率計算，而非它自己的勝率。",
     "letters_h": "評級的意義",
@@ -1426,7 +1434,8 @@
     "cannot_p": "來源沒有誤差範圍，評級也不會只用單一英雄的對局來評。出裝順序的勝率只計算完成該路線的對局，因此路線只互相排名，從不給評級。",
     "provenance_arammayhem": "數據：arammayhem.com（未說明來源；地區未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
     "provenance_aramgg": "數據：ARAMGG（表示其排名使用騰訊中國公開統計快照；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
-    "provenance_aramkit": "數據：ARAMKit（未說明對局來自哪個伺服器；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。"
+    "provenance_aramkit": "數據：ARAMKit（未說明對局來自哪個伺服器；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。",
+    "provenance_aramhex": "數據：AramHex，github.com/czgreat/aramhex-data（國服對局；我們未證實）。英雄與物品資料：Riot Games（Data Dragon、CommunityDragon）。"
   },
   "swap": {
     "title": "換角檢查",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "所有英雄合計的勝率與選取率，來自 arammayhem.com。點選增幅裝置查看效果、版本變更與適合的英雄。",
     "lead_aramgg": "所有英雄合計的勝率與選取率，來自 ARAMGG。點選增幅裝置查看效果、版本變更與適合的英雄。",
     "lead_aramkit": "所有英雄合計的勝率與選取率，來自 ARAMKit。點選增幅裝置查看效果、版本變更與適合的英雄。",
+    "lead_aramhex": "所有英雄合計的勝率與選取率，來自 AramHex。點選增幅裝置查看效果、版本變更與適合的英雄。",
     "leadNoStats": "隨機單中：大混戰的所有增幅裝置。點選查看效果與版本變更。",
     "statsDate": "數據統計於 {date}",
     "tabAll": "全部",
@@ -1636,6 +1646,8 @@
     "colAugment": "增幅裝置",
     "noMatch": "沒有符合篩選條件的增幅裝置。",
     "metaDisabled": "本版本停用 · 大混戰不會出現",
+    "metaUnseen": "本版本 {source} 對局中沒有出現",
+    "tabNotInGames": "不在對局中",
     "metaRetired": "已移除 · 大混戰不再出現",
     "metaNoStats": "來源數據尚未收錄",
     "metaNew": "本版本新增 · 尚無數據",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "依評分引擎為 {champion} 排序。WR 與 PR 都是該增幅裝置在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是來源給出的該增幅裝置在 {champion} 上的出現率；來源未定義分母，也未公布場次，因此我們不把它標成 PR。數據來自 arammayhem.com（未註明資料出處）。",
     "footnote_aramgg": "依評分引擎為 {champion} 排序。WR 與 PR 都是該增幅裝置在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是 ARAMGG 給出的該增幅裝置在 {champion} 上的出現率；其分母未定義，因此我們不把它標成 PR。數據來自 ARAMGG，該網站表示其依據騰訊中國公開統計快照。",
     "footnote_aramkit": "依評分引擎為 {champion} 排序。WR 與 PR 都是該增幅裝置在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是 ARAMKit 給出的該增幅裝置在 {champion} 上的比率；其分母未定義，因此我們不把它標成 PR。數據來自 ARAMKit。",
+    "footnote_aramhex": "依評分引擎為 {champion} 排序。WR 與 PR 都是該增幅裝置在所有英雄合計的整體數據，並非 {champion} 自身。{wrNote}「出現」是 {champion} 的對局中持有該增幅裝置的比例，依 AramHex 的場數計算。數據來自 AramHex。",
     "footnoteChampion": "勝率與選用率是 {champion} 自身搭配每個增幅裝置的數據，來自 {source}；選擇某一次選取時只顯示該次的數據。少於 {min} 場的列會變暗並排在最後。搭配理由來自我們的評分引擎。",
     "footnoteChampionEmpirical": "勝率與選用率是 {champion} 自身搭配每個增幅裝置的數據，來自 {source}；選擇某一次選取時只顯示該次的數據。少於 {min} 場的列會變暗並排在最後。每條理由比較該增幅裝置在 {champion} 身上與在所有英雄身上的表現。",
     "wrNote_globalCopy": "來源的分英雄增幅裝置 WR 只是整體 WR 的複製值。",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "英雄與增幅裝置數據來自 arammayhem.com。該網站未註明資料出處，也未公布樣本群體與場次，請將比率視為估計值。增幅裝置勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqDataA_aramgg": "英雄與增幅裝置數據來自 ARAMGG。ARAMGG 表示其排名依據騰訊中國公開統計快照；我們尚未證實，且其樣本群體並未完整公開，請將比率視為估計值。增幅裝置勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqDataA_aramkit": "英雄與增幅裝置數據來自 ARAMKit。ARAMKit 表示其資料來自對局樣本、公開遊戲資源與自動化處理；它未說明對局來自哪個伺服器，樣本群體也未完整公開，我們尚未證實，請將比率視為估計值。增幅裝置勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
+    "faqDataA_aramhex": "版本剛更新、主要來源還沒有新版數據時，英雄與增幅裝置數據來自 AramHex（github.com/czgreat/aramhex-data）。AramHex 統計它自行收集的國服大混戰對局；我們尚未證實，請將比率視為估計值。增幅裝置勝率與選取率為所有英雄合計。效果與圖示來自 Riot 的遊戲資料。",
     "faqRiotQ": "Riot 允許嗎？",
     "faqRiotA": "wasfun.lol 使用公開資料與你自行輸入的內容，不會自動操作遊戲或存取隱藏資訊，且與 Riot Games 無關。",
     "billingTitle": "帳單",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "配合你拿的增幅裝置",
     "fitsHint": "在你拿的增幅裝置上按「選了這張」，這裡就會列出這隻英雄帶著它時勝率最高的裝備。",
     "fitsNone": "你拿的增幅裝置還沒有 {min} 場以上的搭配裝備。",
-    "fitsLift": "ARAMKit 算的加成：帶這張增幅裝置時這件裝多出的百分點"
+    "fitsLift": "加成：帶這張增幅裝置時這件裝多出的百分點"
   },
   "loadout": {
     "title": "{champion} 的出場配置",

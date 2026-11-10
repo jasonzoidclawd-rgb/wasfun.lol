@@ -1,12 +1,702 @@
 {
   "schema_version": 3,
-  "patch": "26.21",
+  "patch": "26.22",
   "source": "CommunityDragon snapshot diffs",
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
-  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
-  "scraped_at": "2026-11-03T17:40:12.050045Z",
+  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
+  "scraped_at": "2026-11-10T04:08:27.231581Z",
   "patches": [
+    {
+      "version": "26.22",
+      "title": "League of Legends Patch 26.22 Notes",
+      "released": "2026-11-03",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
+      "publishedAt": "2026-11-03T19:00:00.000Z",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "I’m a game designer, and I like to give you content // got some balance changes here, to help you with Mayhem’s event. / got some buffs and some nerfs for our stuff to meet intent // I'mma develop this game, I'm a game designer Hope you’ve all been enjoying the latest ARAM Mayhem release - “Journey to Stardom”! We’ve got quite a few changes to augments and fixes to bugs there, and on Summoner’s Rift we have another round of buffs to some pro suppressed champions like Corki & Rumble, some nerfs to some of our most-banned champions like Locke & Yasuo, and adjustments to make Doran’s Bow & Gluttonous Greaves less of the build for ADCs. For full details, check out below! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "structuredDiff": "available",
+      "sections": [
+        {
+          "id": "champions",
+          "title": "Champions",
+          "changes": [
+            {
+              "subject": {
+                "en": "Kayle",
+                "zh-tw": "凱爾",
+                "zh-cn": "正义天使",
+                "ja-jp": "ケイル",
+                "ko-kr": "케일",
+                "es-mx": "Kayle",
+                "pt-br": "Kayle",
+                "de-de": "Kayle",
+                "fr-fr": "Kayle",
+                "ru-ru": "Кейл",
+                "vi-vn": "Kayle",
+                "tr-tr": "Kayle",
+                "pl-pl": "Kayle"
+              },
+              "text": {
+                "en": "abilities.Q.cooldown_coefficients: [12.0, 11.0, 10.0, 9.0, 8.0, 7.0] → [10.0, 9.5, 9.0, 8.5, 8.0, 8.0]; abilities.R.cooldown_coefficients: [160.0, 120.0, 80.0, 80.0, 80.0, 80.0] → [140.0, 110.0, 80.0, 80.0, 80.0, 80.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "kayle",
+                  "name": "Kayle",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "凱爾",
+                    "zh-cn": "正义天使",
+                    "ja-jp": "ケイル",
+                    "ko-kr": "케일",
+                    "es-mx": "Kayle",
+                    "pt-br": "Kayle",
+                    "de-de": "Kayle",
+                    "fr-fr": "Kayle",
+                    "ru-ru": "Кейл",
+                    "vi-vn": "Kayle",
+                    "tr-tr": "Kayle",
+                    "pl-pl": "Kayle"
+                  },
+                  "href": "/champions/kayle"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.Q.cooldown_coefficients",
+                  "before": "[12.0, 11.0, 10.0, 9.0, 8.0, 7.0]",
+                  "after": "[10.0, 9.5, 9.0, 8.5, 8.0, 8.0]"
+                },
+                {
+                  "label": "abilities.R.cooldown_coefficients",
+                  "before": "[160.0, 120.0, 80.0, 80.0, 80.0, 80.0]",
+                  "after": "[140.0, 110.0, 80.0, 80.0, 80.0, 80.0]"
+                }
+              ],
+              "labels": [
+                "abilities.Q.cooldown_coefficients",
+                "abilities.R.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Mel",
+                "zh-tw": "梅爾",
+                "zh-cn": "流光镜影",
+                "ja-jp": "メル",
+                "ko-kr": "멜",
+                "es-mx": "Mel",
+                "pt-br": "Mel",
+                "de-de": "Mel",
+                "fr-fr": "Mel",
+                "ru-ru": "Мэл",
+                "vi-vn": "Mel",
+                "tr-tr": "Mel",
+                "pl-pl": "Mel"
+              },
+              "text": {
+                "en": "abilities.E.cost_coefficients: [50.0, 60.0, 70.0, 80.0, 90.0, 90.0] → [40.0, 50.0, 60.0, 70.0, 80.0, 90.0]; abilities.Q.cooldown_coefficients: [10.0, 9.0, 8.0, 7.0, 6.0, 6.0] → [10.0, 9.0, 8.0, 7.0, 6.0, 5.0]; abilities.Q.cost_coefficients: [70.0, 75.0, 80.0, 85.0, 90.0, 90.0] → [60.0, 65.0, 70.0, 75.0, 80.0, 85.0]; abilities.R.cooldown_coefficients: [120.0, 100.0, 80.0, 80.0, 80.0, 60.0] → [120.0, 90.0, 60.0, 30.0, 15.0, 10.0]; abilities.W.cooldown_coefficients: [38.0, 35.0, 33.0, 29.0, 26.0, 26.0] → [30.0, 28.5, 27.0, 25.5, 24.0, 22.5]; abilities.W.cost_coefficients: [80.0, 60.0, 40.0, 20.0, 0.0, 0.0] → [100.0, 75.0, 50.0, 25.0, 0.0, 0.0]; abilities.W.range: [250.0, 250.0, 250.0, 250.0, 250.0, 250.0] → [400.0, 400.0, 400.0, 400.0, 400.0, 400.0]; base_stats.armorPerLevel: 5.199999809265137 → 5.400000095367432; base_stats.attackDamage: 54.0 → 52.0; base_stats.attackSpeedPerLevel: 2.5 → 2.75; base_stats.health: 630.0 → 590.0; base_stats.healthPerLevel: 99.0 → 107.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "mel",
+                  "name": "Mel",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "梅爾",
+                    "zh-cn": "流光镜影",
+                    "ja-jp": "メル",
+                    "ko-kr": "멜",
+                    "es-mx": "Mel",
+                    "pt-br": "Mel",
+                    "de-de": "Mel",
+                    "fr-fr": "Mel",
+                    "ru-ru": "Мэл",
+                    "vi-vn": "Mel",
+                    "tr-tr": "Mel",
+                    "pl-pl": "Mel"
+                  },
+                  "href": "/champions/mel"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.E.cost_coefficients",
+                  "before": "[50.0, 60.0, 70.0, 80.0, 90.0, 90.0]",
+                  "after": "[40.0, 50.0, 60.0, 70.0, 80.0, 90.0]"
+                },
+                {
+                  "label": "abilities.Q.cooldown_coefficients",
+                  "before": "[10.0, 9.0, 8.0, 7.0, 6.0, 6.0]",
+                  "after": "[10.0, 9.0, 8.0, 7.0, 6.0, 5.0]"
+                },
+                {
+                  "label": "abilities.Q.cost_coefficients",
+                  "before": "[70.0, 75.0, 80.0, 85.0, 90.0, 90.0]",
+                  "after": "[60.0, 65.0, 70.0, 75.0, 80.0, 85.0]"
+                },
+                {
+                  "label": "abilities.R.cooldown_coefficients",
+                  "before": "[120.0, 100.0, 80.0, 80.0, 80.0, 60.0]",
+                  "after": "[120.0, 90.0, 60.0, 30.0, 15.0, 10.0]"
+                },
+                {
+                  "label": "abilities.W.cooldown_coefficients",
+                  "before": "[38.0, 35.0, 33.0, 29.0, 26.0, 26.0]",
+                  "after": "[30.0, 28.5, 27.0, 25.5, 24.0, 22.5]"
+                },
+                {
+                  "label": "abilities.W.cost_coefficients",
+                  "before": "[80.0, 60.0, 40.0, 20.0, 0.0, 0.0]",
+                  "after": "[100.0, 75.0, 50.0, 25.0, 0.0, 0.0]"
+                },
+                {
+                  "label": "abilities.W.range",
+                  "before": "[250.0, 250.0, 250.0, 250.0, 250.0, 250.0]",
+                  "after": "[400.0, 400.0, 400.0, 400.0, 400.0, 400.0]"
+                },
+                {
+                  "label": "base_stats.armorPerLevel",
+                  "before": "5.199999809265137",
+                  "after": "5.400000095367432"
+                },
+                {
+                  "label": "base_stats.attackDamage",
+                  "before": "54.0",
+                  "after": "52.0"
+                },
+                {
+                  "label": "base_stats.attackSpeedPerLevel",
+                  "before": "2.5",
+                  "after": "2.75"
+                },
+                {
+                  "label": "base_stats.health",
+                  "before": "630.0",
+                  "after": "590.0"
+                },
+                {
+                  "label": "base_stats.healthPerLevel",
+                  "before": "99.0",
+                  "after": "107.0"
+                }
+              ],
+              "labels": [
+                "abilities.E.cost_coefficients",
+                "abilities.Q.cooldown_coefficients",
+                "abilities.Q.cost_coefficients",
+                "abilities.R.cooldown_coefficients",
+                "abilities.W.cooldown_coefficients",
+                "abilities.W.cost_coefficients",
+                "abilities.W.range",
+                "base_stats.armorPerLevel",
+                "base_stats.attackDamage",
+                "base_stats.attackSpeedPerLevel",
+                "base_stats.health",
+                "base_stats.healthPerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Thresh",
+                "zh-tw": "瑟雷西",
+                "zh-cn": "魂锁典狱长",
+                "ja-jp": "スレッシュ",
+                "ko-kr": "쓰레쉬",
+                "es-mx": "Thresh",
+                "pt-br": "Thresh",
+                "de-de": "Thresh",
+                "fr-fr": "Thresh",
+                "ru-ru": "Треш",
+                "vi-vn": "Thresh",
+                "tr-tr": "Thresh",
+                "pl-pl": "Thresh"
+              },
+              "text": {
+                "en": "base_stats.attackDamage: 56.0 → 54.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "thresh",
+                  "name": "Thresh",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "瑟雷西",
+                    "zh-cn": "魂锁典狱长",
+                    "ja-jp": "スレッシュ",
+                    "ko-kr": "쓰레쉬",
+                    "es-mx": "Thresh",
+                    "pt-br": "Thresh",
+                    "de-de": "Thresh",
+                    "fr-fr": "Thresh",
+                    "ru-ru": "Треш",
+                    "vi-vn": "Thresh",
+                    "tr-tr": "Thresh",
+                    "pl-pl": "Thresh"
+                  },
+                  "href": "/champions/thresh"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamage",
+                  "before": "56.0",
+                  "after": "54.0"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamage"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Viktor",
+                "zh-tw": "維克特",
+                "zh-cn": "奥术先驱",
+                "ja-jp": "ビクター",
+                "ko-kr": "빅토르",
+                "es-mx": "Viktor",
+                "pt-br": "Viktor",
+                "de-de": "Viktor",
+                "fr-fr": "Viktor",
+                "ru-ru": "Виктор",
+                "vi-vn": "Viktor",
+                "tr-tr": "Viktor",
+                "pl-pl": "Viktor"
+              },
+              "text": {
+                "en": "base_stats.healthPerLevel: 100.0 → 105.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "viktor",
+                  "name": "Viktor",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "維克特",
+                    "zh-cn": "奥术先驱",
+                    "ja-jp": "ビクター",
+                    "ko-kr": "빅토르",
+                    "es-mx": "Viktor",
+                    "pt-br": "Viktor",
+                    "de-de": "Viktor",
+                    "fr-fr": "Viktor",
+                    "ru-ru": "Виктор",
+                    "vi-vn": "Viktor",
+                    "tr-tr": "Viktor",
+                    "pl-pl": "Viktor"
+                  },
+                  "href": "/champions/viktor"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.healthPerLevel",
+                  "before": "100.0",
+                  "after": "105.0"
+                }
+              ],
+              "labels": [
+                "base_stats.healthPerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Zaahen",
+                "zh-tw": "薩亨",
+                "zh-cn": "不落魔锋",
+                "ja-jp": "ザーヘン",
+                "ko-kr": "자헨",
+                "es-mx": "Zaahen",
+                "pt-br": "Zaahen",
+                "de-de": "Zaahen",
+                "fr-fr": "Zaahen",
+                "ru-ru": "Заахен",
+                "vi-vn": "Zaahen",
+                "tr-tr": "Zaahen",
+                "pl-pl": "Zaahen"
+              },
+              "text": {
+                "en": "abilities.Q.cooldown_coefficients: [10.0, 9.0, 8.0, 7.0, 6.0, 5.0] → [8.0, 7.5, 7.0, 6.5, 6.0, 6.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "zaahen",
+                  "name": "Zaahen",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "薩亨",
+                    "zh-cn": "不落魔锋",
+                    "ja-jp": "ザーヘン",
+                    "ko-kr": "자헨",
+                    "es-mx": "Zaahen",
+                    "pt-br": "Zaahen",
+                    "de-de": "Zaahen",
+                    "fr-fr": "Zaahen",
+                    "ru-ru": "Заахен",
+                    "vi-vn": "Zaahen",
+                    "tr-tr": "Zaahen",
+                    "pl-pl": "Zaahen"
+                  },
+                  "href": "/champions/zaahen"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.Q.cooldown_coefficients",
+                  "before": "[10.0, 9.0, 8.0, 7.0, 6.0, 5.0]",
+                  "after": "[8.0, 7.5, 7.0, 6.5, 6.0, 6.0]"
+                }
+              ],
+              "labels": [
+                "abilities.Q.cooldown_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "new_items",
+          "title": "New Items",
+          "changes": [
+            {
+              "subject": {
+                "en": "Doran's Bow",
+                "zh-tw": "多蘭之弓",
+                "zh-cn": "多兰之弓",
+                "ja-jp": "ドラン ボウ",
+                "ko-kr": "도란의 활",
+                "es-mx": "Arco de Doran",
+                "pt-br": "Arco de Doran",
+                "de-de": "Dorans Bogen",
+                "fr-fr": "Arc de Doran",
+                "ru-ru": "Лук Дорана",
+                "vi-vn": "Cung Doran",
+                "tr-tr": "Doran'ın Yayı",
+                "pl-pl": "Łuk Dorana"
+              },
+              "text": {
+                "en": "description: 8 Attack Damage 15% Attack Speed 1.5% Omnivamp → 7 Attack Damage 15% Attack Speed 1.5% Omnivamp"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "doran-s-bow",
+                  "name": "Doran's Bow",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "多蘭之弓",
+                    "zh-cn": "多兰之弓",
+                    "ja-jp": "ドラン ボウ",
+                    "ko-kr": "도란의 활",
+                    "es-mx": "Arco de Doran",
+                    "pt-br": "Arco de Doran",
+                    "de-de": "Dorans Bogen",
+                    "fr-fr": "Arc de Doran",
+                    "ru-ru": "Лук Дорана",
+                    "vi-vn": "Cung Doran",
+                    "tr-tr": "Doran'ın Yayı",
+                    "pl-pl": "Łuk Dorana"
+                  },
+                  "href": "/items/1086"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "8 Attack Damage 15% Attack Speed 1.5% Omnivamp",
+                  "after": "7 Attack Damage 15% Attack Speed 1.5% Omnivamp",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "8 Angriffsschaden 15 % Angriffstempo 1.5 % Omnivampir",
+                      "after": "7 Angriffsschaden 15 % Angriffstempo 1.5 % Omnivampir"
+                    },
+                    "es-mx": {
+                      "before": "8 de Daño de Ataque 15% de Velocidad de Ataque 1.5% de Omnivampirismo",
+                      "after": "7 de Daño de Ataque 15% de Velocidad de Ataque 1.5% de Omnivampirismo"
+                    },
+                    "fr-fr": {
+                      "before": "+8 dégâts d'attaque +15% de vitesse d'attaque +1.5% d'omnivampirisme",
+                      "after": "+7 dégâts d'attaque +15% de vitesse d'attaque +1.5% d'omnivampirisme"
+                    },
+                    "ja-jp": {
+                      "before": "攻撃力 8 攻撃速度 15% オムニヴァンプ 1.5%",
+                      "after": "攻撃力 7 攻撃速度 15% オムニヴァンプ 1.5%"
+                    },
+                    "ko-kr": {
+                      "before": "공격력 8 공격 속도 15% 모든 피해 흡혈 1.5%",
+                      "after": "공격력 7 공격 속도 15% 모든 피해 흡혈 1.5%"
+                    },
+                    "pl-pl": {
+                      "before": "8 pkt. obrażeń od ataku 15% prędkości ataku 1.5% wszechwampiryzmu",
+                      "after": "7 pkt. obrażeń od ataku 15% prędkości ataku 1.5% wszechwampiryzmu"
+                    },
+                    "pt-br": {
+                      "before": "8 de Dano de Ataque 15% de Velocidade de Ataque 1.5% de Vampirismo Universal",
+                      "after": "7 de Dano de Ataque 15% de Velocidade de Ataque 1.5% de Vampirismo Universal"
+                    },
+                    "ru-ru": {
+                      "before": "8 силы атаки 15% скорости атаки 1.5% всестороннего вытягивания жизни",
+                      "after": "7 силы атаки 15% скорости атаки 1.5% всестороннего вытягивания жизни"
+                    },
+                    "tr-tr": {
+                      "before": "8 Saldırı Gücü %15 Saldırı Hızı %1.5 Mutlak Sömürü",
+                      "after": "7 Saldırı Gücü %15 Saldırı Hızı %1.5 Mutlak Sömürü"
+                    },
+                    "vi-vn": {
+                      "before": "8 Sức Mạnh Công Kích 15% Tốc Độ Đánh 1.5% Hút Máu Toàn Phần",
+                      "after": "7 Sức Mạnh Công Kích 15% Tốc Độ Đánh 1.5% Hút Máu Toàn Phần"
+                    },
+                    "zh-cn": {
+                      "before": "8 攻击力 15% 攻击速度 1.5% 全能吸血",
+                      "after": "7 攻击力 15% 攻击速度 1.5% 全能吸血"
+                    },
+                    "zh-tw": {
+                      "before": "8 物理攻擊 15% 攻擊速度 1.5% 全能吸血",
+                      "after": "7 物理攻擊 15% 攻擊速度 1.5% 全能吸血"
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Overlord's Bloodmail",
+                "zh-tw": "狂霸血甲",
+                "zh-cn": "霸王血铠",
+                "ja-jp": "覇王のブラッドメイル",
+                "ko-kr": "지배자의 피갑옷",
+                "es-mx": "Cota Sangrienta del Soberano",
+                "pt-br": "Armadura Sangrenta do Suserano",
+                "de-de": "Blutpanzer des Gebieters",
+                "fr-fr": "Armure sanguine",
+                "ru-ru": "Кровавая кольчуга господина",
+                "vi-vn": "Huyết Giáp Chúa Tể",
+                "tr-tr": "Savaş Beyinin Kanzırhı",
+                "pl-pl": "Krwawa Kolczuga Władcy"
+              },
+              "text": {
+                "en": "description: 30 Attack Damage 550 Health Tyranny Gain 2.5% of your bonus Health as Attack Damage . Retribution Gain up to 12% increased Attack Damage based on your percent missing Health. → 40 Attack Damage 550 Health Tyranny Gain 2.5% of your bonus Health as Attack Damage . Retribution Gain up to 10% increased Attack Damage based on your percent missing Health."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-04T15:45:12.820419Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "overlord-s-bloodmail",
+                  "name": "Overlord's Bloodmail",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "狂霸血甲",
+                    "zh-cn": "霸王血铠",
+                    "ja-jp": "覇王のブラッドメイル",
+                    "ko-kr": "지배자의 피갑옷",
+                    "es-mx": "Cota Sangrienta del Soberano",
+                    "pt-br": "Armadura Sangrenta do Suserano",
+                    "de-de": "Blutpanzer des Gebieters",
+                    "fr-fr": "Armure sanguine",
+                    "ru-ru": "Кровавая кольчуга господина",
+                    "vi-vn": "Huyết Giáp Chúa Tể",
+                    "tr-tr": "Savaş Beyinin Kanzırhı",
+                    "pl-pl": "Krwawa Kolczuga Władcy"
+                  },
+                  "href": "/items/2501"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "30 Attack Damage 550 Health Tyranny Gain 2.5% of your bonus Health as Attack Damage . Retribution Gain up to 12% increased Attack Damage based on your percent missing Health.",
+                  "after": "40 Attack Damage 550 Health Tyranny Gain 2.5% of your bonus Health as Attack Damage . Retribution Gain up to 10% increased Attack Damage based on your percent missing Health.",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "30 Angriffsschaden 550 Leben Tyrannei Du erhältst Angriffsschaden in Höhe von 2.5 % deines zusätzlichen Lebens . Vergeltung Dein Angriffsschaden wird um bis zu 12 % erhöht (abhängig von deinem prozentualen fehlenden Leben).",
+                      "after": "40 Angriffsschaden 550 Leben Tyrannei Du erhältst Angriffsschaden in Höhe von 2.5 % deines zusätzlichen Lebens . Vergeltung Dein Angriffsschaden wird um bis zu 10 % erhöht (abhängig von deinem prozentualen fehlenden Leben)."
+                    },
+                    "es-mx": {
+                      "before": "30 de Daño de Ataque 550 de Vida Tiranía Obtienes un 2.5% de tu Vida adicional como Daño de Ataque . Reprensión Obtienes hasta un 12% de Daño de Ataque aumentado según el porcentaje de tu vida faltante.",
+                      "after": "40 de Daño de Ataque 550 de Vida Tiranía Obtienes un 2.5% de tu Vida adicional como Daño de Ataque . Reprensión Obtienes hasta un 10% de Daño de Ataque aumentado según el porcentaje de tu vida faltante."
+                    },
+                    "fr-fr": {
+                      "before": "+30 dégâts d'attaque +550 PV Tyrannie Vous gagnez des dégâts d'attaque équivalents à 2.5% de vos PV bonus . Représailles Vous gagnez jusqu'à +12% de dégâts d'attaque selon un pourcentage de vos PV manquants.",
+                      "after": "+40 dégâts d'attaque +550 PV Tyrannie Vous gagnez des dégâts d'attaque équivalents à 2.5% de vos PV bonus . Représailles Vous gagnez jusqu'à +10% de dégâts d'attaque selon un pourcentage de vos PV manquants."
+                    },
+                    "ja-jp": {
+                      "before": "攻撃力 30 体力 550 暴君 増加体力 の2.5%を 攻撃力 として獲得する。 報復 減少体力の割合に応じて、 攻撃力 が最大12%まで増加する。",
+                      "after": "攻撃力 40 体力 550 暴君 増加体力 の2.5%を 攻撃力 として獲得する。 報復 減少体力の割合に応じて、 攻撃力 が最大10%まで増加する。"
+                    },
+                    "ko-kr": {
+                      "before": "공격력 30 체력 550 폭정 추가 체력 의 2.5%에 해당하는 공격력 을 얻습니다. 응징 잃은 체력에 비례해 공격력 이 12%까지 증가합니다.",
+                      "after": "공격력 40 체력 550 폭정 추가 체력 의 2.5%에 해당하는 공격력 을 얻습니다. 응징 잃은 체력에 비례해 공격력 이 10%까지 증가합니다."
+                    },
+                    "pl-pl": {
+                      "before": "30 pkt. obrażeń od ataku 550 pkt. zdrowia Tyrania Zyskujesz 2.5% swojego dodatkowego zdrowia jako obrażenia od ataku . Odkupienie Zyskujesz do 12% zwiększonych obrażeń od ataku w zależności od procenta brakującego zdrowia.",
+                      "after": "40 pkt. obrażeń od ataku 550 pkt. zdrowia Tyrania Zyskujesz 2.5% swojego dodatkowego zdrowia jako obrażenia od ataku . Odkupienie Zyskujesz do 10% zwiększonych obrażeń od ataku w zależności od procenta brakującego zdrowia."
+                    },
+                    "pt-br": {
+                      "before": "30 de Dano de Ataque 550 de Vida Tirania Recebe 2.5% da sua Vida adicional como Dano de Ataque . Retaliação Recebe até 12% de Dano de Ataque aumentado com base no percentual de Vida perdida.",
+                      "after": "40 de Dano de Ataque 550 de Vida Tirania Recebe 2.5% da sua Vida adicional como Dano de Ataque . Retaliação Recebe até 10% de Dano de Ataque aumentado com base no percentual de Vida perdida."
+                    },
+                    "ru-ru": {
+                      "before": "30 силы атаки 550 здоровья Тирания Вы получаете силу атаки в размере 2.5% от дополнительного здоровья . Воздаяние Вы получаете до 12% силы атаки в зависимости от недостающего здоровья в процентах.",
+                      "after": "40 силы атаки 550 здоровья Тирания Вы получаете силу атаки в размере 2.5% от дополнительного здоровья . Воздаяние Вы получаете до 10% силы атаки в зависимости от недостающего здоровья в процентах."
+                    },
+                    "tr-tr": {
+                      "before": "30 Saldırı Gücü 550 Can Tiranlık İlave canının %2.5 kadarına eşdeğer miktarda saldırı gücü sağlar. Öç Eksik canının yüzdesine bağlı olarak en fazla %12 Saldırı Gücü artışı sağlar.",
+                      "after": "40 Saldırı Gücü 550 Can Tiranlık İlave canının %2.5 kadarına eşdeğer miktarda saldırı gücü sağlar. Öç Eksik canının yüzdesine bağlı olarak en fazla %10 Saldırı Gücü artışı sağlar."
+                    },
+                    "vi-vn": {
+                      "before": "30 Sức Mạnh Công Kích 550 Máu Bạo Quyền Nhận Sức Mạnh Công Kích tương đương với 2.5% Máu cộng thêm . Báo Oán Nhận tối đa 12% Sức Mạnh Công Kích tăng thêm dựa trên phần trăm Máu đã mất.",
+                      "after": "40 Sức Mạnh Công Kích 550 Máu Bạo Quyền Nhận Sức Mạnh Công Kích tương đương với 2.5% Máu cộng thêm . Báo Oán Nhận tối đa 10% Sức Mạnh Công Kích tăng thêm dựa trên phần trăm Máu đã mất."
+                    },
+                    "zh-cn": {
+                      "before": "30 攻击力 550 生命值 专横 获得相当于你2.5% 额外生命值 的 攻击力 。 报复 获得基于你的百分比已损失生命值的12% 攻击力 提升。",
+                      "after": "40 攻击力 550 生命值 专横 获得相当于你2.5% 额外生命值 的 攻击力 。 报复 获得基于你的百分比已损失生命值的10% 攻击力 提升。"
+                    },
+                    "zh-tw": {
+                      "before": "30 物理攻擊 550 生命 暴政 增加等同於2.5% 額外生命 的 物理攻擊 。 報應 根據自身已損失的生命百分比，獲得最多12% 物理攻擊 。",
+                      "after": "40 物理攻擊 550 生命 暴政 增加等同於2.5% 額外生命 的 物理攻擊 。 報應 根據自身已損失的生命百分比，獲得最多10% 物理攻擊 。"
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        }
+      ],
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [],
+          "newAugments": [
+            {
+              "name": "One Hit Wonder",
+              "rarity": null
+            },
+            {
+              "name": "RISE!",
+              "rarity": null
+            }
+          ],
+          "removedAugments": [],
+          "counts": {
+            "headliners": 0,
+            "newAugments": 2,
+            "removedAugments": 0,
+            "newByRarity": {}
+          },
+          "lead": {
+            "en": "Hello Superstars! This patch, we’re lowering the power of some new augments on the scene, buffing some survivability augments, and fixing a bunch of bugs.",
+            "zh-tw": "哈囉，超級巨星們！這次版本更新我們會削弱一些新增幅裝置，增強一些生存型增幅裝置，並修正多項錯誤。",
+            "ja-jp": "スーパースターの皆さん、こんにちは！今回のパッチでは、新たに追加された一部のオーグメントを弱体化し、耐久力を向上させる一部のオーグメントを強化するとともに、いろいろな不具合を修正します。",
+            "ko-kr": "슈퍼스타 여러분, 안녕하세요! 이번 패치에서는 새롭게 등장한 일부 증강의 위력이 낮아지고, 생존 증강이 상향되며, 다양한 버그가 수정됩니다.",
+            "es-mx": "¡Hola, superestrellas! En esta versión, reduciremos el poder de algunos aumentos nuevos, mejoraremos ciertos aumentos de supervivencia y corregiremos un montón de errores.",
+            "pt-br": "Olá, superestrelas! Nesta atualização, vamos enfraquecer alguns Aprimoramentos novos, fortalecer algumas opções de sobrevivência e corrigir um montão de bugs.",
+            "de-de": "Hallo, Superstar! In diesem Patch schwächen wir einige neue Augmentierungen ab, verstärken einige Augmentierungen für die Überlebensfähigkeit und beheben eine Reihe von Fehlern.",
+            "fr-fr": "Salut, les superstars ! Dans ce patch, nous réduisons la puissance de certaines nouvelles optimisations, renforçons quelques optimisations de survie et corrigeons de nombreux bugs.",
+            "ru-ru": "Привет, суперзвезды! В этом обновлении мы ослабим ряд новых аугментаций, усилим те из них, что способствуют живучести, и исправим множество ошибок.",
+            "vi-vn": "Xin chào các Siêu Sao! Trong bản cập nhật này, chúng tôi sẽ giảm sức mạnh một số Nâng Cấp mới đang nổi lên, tăng sức mạnh cho các Nâng Cấp giúp cải thiện khả năng sống sót và sửa hàng loạt lỗi.",
+            "tr-tr": "Selam Süper Yıldızlar! Bu yamada oyuna yeni katılan bazı eklentilerin gücünü azaltıyor, bazı hayatta kalma eklentilerini güçlendiriyor ve bir sürü hatayı gideriyoruz.",
+            "pl-pl": "Witajcie, supergwiazdy! W tym patchu osłabiamy moc kilku nowych ulepszeń, wzmacniamy niektóre ulepszenia zwiększające przeżywalność i naprawiamy masę błędów."
+          }
+        }
+      },
+      "summary": {
+        "totalChanges": 7,
+        "byKind": {
+          "changed": 7
+        },
+        "byEntityType": {
+          "champion": 5,
+          "item": 2
+        },
+        "byLabel": {},
+        "damageRelevant": 0
+      }
+    },
     {
       "version": "26.21",
       "title": "League of Legends Patch 26.21 Notes",
@@ -132,6 +822,61 @@
               "labels": [
                 "tooltip"
               ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Multishot",
+                "zh-tw": "多重射擊",
+                "zh-cn": "多重射击",
+                "ja-jp": "マルチショット",
+                "ko-kr": "다중 공격",
+                "es-mx": "Multidisparo",
+                "pt-br": "Disparos Múltiplos",
+                "de-de": "Mehrfachschuss",
+                "fr-fr": "Multiples coups",
+                "ru-ru": "Град снарядов",
+                "vi-vn": "Bắn Liên Hoàn",
+                "tr-tr": "Çoklu Atış",
+                "pl-pl": "Wielostrzał"
+              },
+              "text": {
+                "en": "Removed in the CommunityDragon snapshot."
+              },
+              "kind": "removed",
+              "detectedAt": "2026-10-21T15:48:18.828108Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "multishot",
+                  "name": "Multishot",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "多重射擊",
+                    "zh-cn": "多重射击",
+                    "ja-jp": "マルチショット",
+                    "ko-kr": "다중 공격",
+                    "es-mx": "Multidisparo",
+                    "pt-br": "Disparos Múltiplos",
+                    "de-de": "Mehrfachschuss",
+                    "fr-fr": "Multiples coups",
+                    "ru-ru": "Град снарядов",
+                    "vi-vn": "Bắn Liên Hoàn",
+                    "tr-tr": "Çoklu Atış",
+                    "pl-pl": "Wielostrzał"
+                  },
+                  "href": "/augments/multishot"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
               "impact": {
                 "damageRelevant": false,
                 "modelSignals": [],
@@ -1365,13 +2110,14 @@
         ]
       },
       "summary": {
-        "totalChanges": 15,
+        "totalChanges": 16,
         "byKind": {
           "changed": 13,
+          "removed": 1,
           "added": 2
         },
         "byEntityType": {
-          "augment": 3,
+          "augment": 4,
           "champion": 7,
           "item": 5
         },
@@ -3307,7 +4053,44 @@
       ],
       "intro": "The Beacon of Hope has officially been inducted into the Hall of Legends. Congratulations, Caps! This week's patch kicks off our event that honors the most decorated player in European League of Legends history. The Hall of Legends battle pass will take you on a journey through his storied career, and features new cosmetics plus brand new skins co-developed by Caps himself. We can't wait to celebrate such a humble, confident, and resilient competitor with you all. This patch also features changes to Summoner's Rift balance, with some targeted nerfs on overperforming pro supports like Nautilus and Bard, as well as some taps to Seraphine bot and Zeri. A round of buffs is in order for Viego, Zaahen, Master Yi, Ekko, and Kassadin. Finally, Cassiopeia has slithered her way into an adjustment to help reduce her pro skew. Classic will be having a big old Demacian reunion this week as Fiora, Galio, Poppy, Shyvana, and Xin Zhao join the fray in addition to a host of balance changes and the results of our first Council vote! For all you Mayhem heads out there, we're making sure that the Augment choices you receive make more sense for the champion you're playing, as we continue to improve the Augment pools. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
       "structuredDiff": "unavailable",
-      "sections": []
+      "sections": [],
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [],
+          "newAugments": [
+            {
+              "name": "Clown College",
+              "rarity": null
+            },
+            {
+              "name": "Ultra Hydra",
+              "rarity": null
+            }
+          ],
+          "removedAugments": [],
+          "counts": {
+            "headliners": 0,
+            "newAugments": 2,
+            "removedAugments": 0,
+            "newByRarity": {}
+          },
+          "lead": {
+            "en": "Hello Mayhemers! In this patch, we're making more behind-the-scenes adjustments to Augment offerings.",
+            "zh-tw": "哈囉，隨機單中的狂熱玩家！在這個版本中，我們將進一步調整增幅裝置。",
+            "ja-jp": "メイヘムプレイヤーの皆さん、こんにちは！今回のパッチでは、オーグメントの提示内容について、さらなる内部調整を行います。",
+            "ko-kr": "안녕하세요, 아수라장 플레이어 여러분! 이번 패치에서는 증강 선택지 등장 방식이 내부적으로 추가 조정됩니다.",
+            "es-mx": "¡Hola, amantes del caos! En esta versión, haremos más ajustes internos a las ofertas de Aumentos.",
+            "pt-br": "Fala, galerinha da Desordem! Nesta atualização, estamos fazendo mais ajustes nos bastidores das opções de Aprimoramentos.",
+            "de-de": "Hallo, Chaosstifter! In diesem Patch nehmen wir hinter den Kulissen weitere Anpassungen an den Augmentierungsangeboten vor.",
+            "fr-fr": "Bonjour, fanatiques du chaos ! Dans ce patch, nous apportons davantage de modifications en coulisses aux propositions d'optimisations.",
+            "ru-ru": "Привет, любители \"ARAM: Хаос\"! В этом обновлении мы внесем ряд закулисных изменений, которые коснутся аугментаций.",
+            "vi-vn": "Xin chào các chiến binh Hỗn Loạn! Trong bản cập nhật này, chúng tôi sẽ tiếp tục thực hiện một số điều chỉnh hậu trường đối với cách các Nâng Cấp được đề xuất.",
+            "tr-tr": "Selamlar şamatacılar! Bu yamada eklenti seçenekleri için arka planda daha fazla düzenleme yapıyoruz.",
+            "pl-pl": "Witajcie, miłośnicy Chaosu! W tym patchu wprowadzamy kolejne zakulisowe poprawki do oferty ulepszeń."
+          }
+        }
+      }
     },
     {
       "version": "26.17",
@@ -3321,22 +4104,6 @@
         "sternest"
       ],
       "intro": "In 26.17 we’ve got a small amount of relief for top lane with Nasus and Vayne nerfs, and some followup on last patch to a handful of champions and items. We’re buffing a variety of melee AD carries, like Irelia, Qiyana, Yasuo, and Yone, who’ve been forced to snowball-or-lose for a while instead of having a reliable endgame to scale towards. Xerath continues to overperform in the mid lane in particular, as do Nocturne and Graves in the jungle. Finally, Sundered Sky wasn’t hit quite as hard as we were looking for, and we’re also looking to give Stormrazor a place in some builds again. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
-      "structuredDiff": "unavailable",
-      "sections": []
-    },
-    {
-      "version": "26.16",
-      "title": "League of Legends Patch 26.16 Notes",
-      "released": "2026-08-11",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-16-notes",
-      "publishedAt": "2026-08-11T18:00:00.000Z",
-      "authors": [
-        "Riot wroadie",
-        "Riot Cashmiir",
-        "sternest",
-        "Riot Yina"
-      ],
-      "intro": "With this patch, we have a bunch of systems adjustments aimed at some of the strategies that have been emerging in bot lane, as well as opening up some space for itemization diversity in jungle. Recently we've been seeing increased support roaming really early into the game, to the point where they seem to be operating as a second jungler. While this may be interesting as a strategic option, we feel it is damaging to game integrity when it's the default approach and supports are no longer meaningfully participating in a lane, so we're making higher tradeoffs for this playstyle by tweaking role quest progress for supports and directly addressing specific champions like Camille who have moved into the support role leading this meta. Related, mages are picking up as a prominent class selection in bot lane in both pro and regular play. While they've been niche but powerful picks for a long time, both from your feedback and the stats, it's clear that it's time for some adjustments to equalize the power here a bit between mages and ADCs. Similar to the approach with supports above, they'll still be viable, just not clearly dominant. Additionally, we are tweaking the AD fighter itemization space and the jungle pets to encourage a more diverse meta beyond Sundered Sky users to include more AP and Tank junglers. We're excited to see what shakes out next! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
       "structuredDiff": "unavailable",
       "sections": []
     }

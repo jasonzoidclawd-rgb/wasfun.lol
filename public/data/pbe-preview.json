@@ -3,412 +3,189 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-  "observed_at": "2026-11-04T13:35:56.371135Z",
+  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+  "observed_at": "2026-11-10T04:08:33.853755Z",
   "events": [
     {
-      "entity_type": "champion",
-      "canonical_id": "10",
-      "slug": "kayle",
+      "entity_type": "augment",
+      "canonical_id": "Fortified",
+      "slug": "fortified",
       "names": {
-        "en": "Kayle",
-        "zh-TW": "凱爾",
-        "zh-CN": "正义天使",
-        "ja": "ケイル",
-        "ko": "케일",
-        "es": "Kayle",
-        "pt-BR": "Kayle",
-        "de": "Kayle",
-        "fr": "Kayle",
-        "ru": "Кейл",
-        "vi": "Kayle",
-        "tr": "Kayle",
-        "pl": "Kayle"
+        "en": "Fortified",
+        "zh-TW": "全面強化",
+        "zh-CN": "坚不可破",
+        "ja": "要塞化",
+        "ko": "요새화",
+        "es": "Fortificación",
+        "pt-BR": "Fortalecido",
+        "de": "Gestärkt",
+        "fr": "Fortification",
+        "ru": "Укрепление",
+        "vi": "Kiên Cố",
+        "tr": "Tahkimli",
+        "pl": "Umocnienie"
       },
       "branch": "pbe",
       "lane": "preview",
-      "change_kind": "numeric",
-      "fields_changed": [
-        "abilities.Q.cooldown_coefficients",
-        "abilities.R.cooldown_coefficients"
-      ],
-      "before": {
-        "abilities.Q.cooldown_coefficients": [
-          12.0,
-          11.0,
-          10.0,
-          9.0,
-          8.0,
-          7.0
-        ],
-        "abilities.R.cooldown_coefficients": [
-          160.0,
-          120.0,
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ]
-      },
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
       "after": {
-        "abilities.Q.cooldown_coefficients": [
-          10.0,
-          9.5,
-          9.0,
-          8.5,
-          8.0,
-          8.0
-        ],
-        "abilities.R.cooldown_coefficients": [
-          140.0,
-          110.0,
-          80.0,
-          80.0,
-          80.0,
-          80.0
-        ]
+        "name": "Fortified",
+        "rarity": "silver",
+        "tooltip": ""
       },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
-      "known": true,
-      "href": "/champions/kayle"
+      "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png",
+      "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "MysticGuard",
+      "slug": "mystic-guard",
+      "names": {
+        "en": "Mystic Guard",
+        "zh-TW": "祕術衛士",
+        "zh-CN": "秘术卫士",
+        "ja": "ミスティックガード",
+        "ko": "신비한 방호",
+        "es": "Guardia Mística",
+        "pt-BR": "Guarda Mística",
+        "de": "Mystischer Wächter",
+        "fr": "Garde mystique",
+        "ru": "Мистическая защита",
+        "vi": "Giáp Trụ Bí Ẩn",
+        "tr": "Mistik Muhafız",
+        "pl": "Mistyczny Strażnik"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Mystic Guard",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png",
+      "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SteadfastPresence",
+      "slug": "steadfast-presence",
+      "names": {
+        "en": "Steadfaster Presence",
+        "zh-TW": "堅定不移",
+        "zh-CN": "坚定风采",
+        "ja": "ステッドファスト",
+        "ko": "굳건한 태세",
+        "es": "Presencia Inalterable",
+        "pt-BR": "Presença Inabalável",
+        "de": "Unerschütterliche Präsenz",
+        "fr": "Présence immuable",
+        "ru": "Неколебимая мощь",
+        "vi": "Không Thể Lay Chuyển",
+        "tr": "Sağlam Duruş",
+        "pl": "Niezłomna Postawa"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Steadfaster Presence",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+      "known": false
     },
     {
       "entity_type": "champion",
-      "canonical_id": "800",
-      "slug": "mel",
+      "canonical_id": "161",
+      "slug": "velkoz",
       "names": {
-        "en": "Mel",
-        "zh-TW": "梅爾",
-        "zh-CN": "流光镜影",
-        "ja": "メル",
-        "ko": "멜",
-        "es": "Mel",
-        "pt-BR": "Mel",
-        "de": "Mel",
-        "fr": "Mel",
-        "ru": "Мэл",
-        "vi": "Mel",
-        "tr": "Mel",
-        "pl": "Mel"
+        "en": "Vel'Koz",
+        "zh-TW": "威寇茲",
+        "zh-CN": "虚空之眼",
+        "ja": "ヴェル＝コズ",
+        "ko": "벨코즈",
+        "es": "Vel'Koz",
+        "pt-BR": "Vel'Koz",
+        "de": "Vel'Koz",
+        "fr": "Vel'Koz",
+        "ru": "Вел'Коз",
+        "vi": "Vel'Koz",
+        "tr": "Vel'Koz",
+        "pl": "Vel'Koz"
       },
       "branch": "pbe",
       "lane": "preview",
       "change_kind": "numeric",
       "fields_changed": [
-        "abilities.E.cost_coefficients",
-        "abilities.Q.cooldown_coefficients",
-        "abilities.Q.cost_coefficients",
-        "abilities.R.cooldown_coefficients",
-        "abilities.W.cooldown_coefficients",
-        "abilities.W.cost_coefficients",
-        "abilities.W.range",
-        "base_stats.armorPerLevel",
-        "base_stats.attackDamage",
-        "base_stats.attackSpeedPerLevel",
-        "base_stats.health",
-        "base_stats.healthPerLevel"
-      ],
-      "before": {
-        "abilities.E.cost_coefficients": [
-          50.0,
-          60.0,
-          70.0,
-          80.0,
-          90.0,
-          90.0
-        ],
-        "abilities.Q.cooldown_coefficients": [
-          10.0,
-          9.0,
-          8.0,
-          7.0,
-          6.0,
-          6.0
-        ],
-        "abilities.Q.cost_coefficients": [
-          70.0,
-          75.0,
-          80.0,
-          85.0,
-          90.0,
-          90.0
-        ],
-        "abilities.R.cooldown_coefficients": [
-          120.0,
-          100.0,
-          80.0,
-          80.0,
-          80.0,
-          60.0
-        ],
-        "abilities.W.cooldown_coefficients": [
-          38.0,
-          35.0,
-          33.0,
-          29.0,
-          26.0,
-          26.0
-        ],
-        "abilities.W.cost_coefficients": [
-          80.0,
-          60.0,
-          40.0,
-          20.0,
-          0.0,
-          0.0
-        ],
-        "abilities.W.range": [
-          250.0,
-          250.0,
-          250.0,
-          250.0,
-          250.0,
-          250.0
-        ],
-        "base_stats.armorPerLevel": 5.199999809265137,
-        "base_stats.attackDamage": 54.0,
-        "base_stats.attackSpeedPerLevel": 2.5,
-        "base_stats.health": 630.0,
-        "base_stats.healthPerLevel": 99.0
-      },
-      "after": {
-        "abilities.E.cost_coefficients": [
-          40.0,
-          50.0,
-          60.0,
-          70.0,
-          80.0,
-          90.0
-        ],
-        "abilities.Q.cooldown_coefficients": [
-          10.0,
-          9.0,
-          8.0,
-          7.0,
-          6.0,
-          5.0
-        ],
-        "abilities.Q.cost_coefficients": [
-          60.0,
-          65.0,
-          70.0,
-          75.0,
-          80.0,
-          85.0
-        ],
-        "abilities.R.cooldown_coefficients": [
-          120.0,
-          90.0,
-          60.0,
-          30.0,
-          15.0,
-          10.0
-        ],
-        "abilities.W.cooldown_coefficients": [
-          30.0,
-          28.5,
-          27.0,
-          25.5,
-          24.0,
-          22.5
-        ],
-        "abilities.W.cost_coefficients": [
-          100.0,
-          75.0,
-          50.0,
-          25.0,
-          0.0,
-          0.0
-        ],
-        "abilities.W.range": [
-          400.0,
-          400.0,
-          400.0,
-          400.0,
-          400.0,
-          400.0
-        ],
-        "base_stats.armorPerLevel": 5.400000095367432,
-        "base_stats.attackDamage": 52.0,
-        "base_stats.attackSpeedPerLevel": 2.75,
-        "base_stats.health": 590.0,
-        "base_stats.healthPerLevel": 107.0
-      },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/champions/mel"
-    },
-    {
-      "entity_type": "champion",
-      "canonical_id": "412",
-      "slug": "thresh",
-      "names": {
-        "en": "Thresh",
-        "zh-TW": "瑟雷西",
-        "zh-CN": "魂锁典狱长",
-        "ja": "スレッシュ",
-        "ko": "쓰레쉬",
-        "es": "Thresh",
-        "pt-BR": "Thresh",
-        "de": "Thresh",
-        "fr": "Thresh",
-        "ru": "Треш",
-        "vi": "Thresh",
-        "tr": "Thresh",
-        "pl": "Thresh"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "numeric",
-      "fields_changed": [
-        "abilities.R.effect_amounts.Effect1Amount",
-        "base_stats.attackDamage"
+        "abilities.R.effect_amounts.Effect1Amount"
       ],
       "before": {
         "abilities.R.effect_amounts.Effect1Amount": [
           0.0,
-          250.0,
-          400.0,
-          550.0,
-          175.0,
-          175.0,
+          450.0,
+          700.0,
+          925.0,
+          0.0,
+          0.0,
           0.0
-        ],
-        "base_stats.attackDamage": 56.0
+        ]
       },
       "after": {
         "abilities.R.effect_amounts.Effect1Amount": [
           0.0,
-          0.0,
-          0.0,
-          0.0,
+          450.0,
+          700.0,
+          950.0,
           0.0,
           0.0,
           0.0
-        ],
-        "base_stats.attackDamage": 54.0
-      },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/champions/thresh"
-    },
-    {
-      "entity_type": "champion",
-      "canonical_id": "112",
-      "slug": "viktor",
-      "names": {
-        "en": "Viktor",
-        "zh-TW": "維克特",
-        "zh-CN": "奥术先驱",
-        "ja": "ビクター",
-        "ko": "빅토르",
-        "es": "Viktor",
-        "pt-BR": "Viktor",
-        "de": "Viktor",
-        "fr": "Viktor",
-        "ru": "Виктор",
-        "vi": "Viktor",
-        "tr": "Viktor",
-        "pl": "Viktor"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "numeric",
-      "fields_changed": [
-        "base_stats.healthPerLevel"
-      ],
-      "before": {
-        "base_stats.healthPerLevel": 100.0
-      },
-      "after": {
-        "base_stats.healthPerLevel": 105.0
-      },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "landed": false,
-      "is_hotfix": false,
-      "known": true,
-      "href": "/champions/viktor"
-    },
-    {
-      "entity_type": "champion",
-      "canonical_id": "904",
-      "slug": "zaahen",
-      "names": {
-        "en": "Zaahen",
-        "zh-TW": "薩亨",
-        "zh-CN": "不落魔锋",
-        "ja": "ザーヘン",
-        "ko": "자헨",
-        "es": "Zaahen",
-        "pt-BR": "Zaahen",
-        "de": "Zaahen",
-        "fr": "Zaahen",
-        "ru": "Заахен",
-        "vi": "Zaahen",
-        "tr": "Zaahen",
-        "pl": "Zaahen"
-      },
-      "branch": "pbe",
-      "lane": "preview",
-      "change_kind": "numeric",
-      "fields_changed": [
-        "abilities.Q.cooldown_coefficients"
-      ],
-      "before": {
-        "abilities.Q.cooldown_coefficients": [
-          10.0,
-          9.0,
-          8.0,
-          7.0,
-          6.0,
-          5.0
         ]
       },
-      "after": {
-        "abilities.Q.cooldown_coefficients": [
-          8.0,
-          7.5,
-          7.0,
-          6.5,
-          6.0,
-          6.0
-        ]
-      },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
-      "href": "/champions/zaahen"
+      "href": "/champions/velkoz"
     },
     {
       "entity_type": "item",
-      "canonical_id": "1086",
-      "slug": "doran-s-bow",
+      "canonical_id": "4015",
+      "slug": "perplexity",
       "names": {
-        "en": "Doran's Bow",
-        "zh-TW": "多蘭之弓",
-        "zh-CN": "多兰之弓",
-        "ja": "ドラン ボウ",
-        "ko": "도란의 활",
-        "es": "Arco de Doran",
-        "pt-BR": "Arco de Doran",
-        "de": "Dorans Bogen",
-        "fr": "Arc de Doran",
-        "ru": "Лук Дорана",
-        "vi": "Cung Doran",
-        "tr": "Doran'ın Yayı",
-        "pl": "Łuk Dorana"
+        "en": "Perplexity",
+        "zh-TW": "困惑",
+        "zh-CN": "困惑",
+        "ja": "混乱",
+        "ko": "당혹",
+        "es": "Perplejidad",
+        "pt-BR": "Perplexidade",
+        "de": "Verwirrung",
+        "fr": "Perplexité",
+        "ru": "Замешательство",
+        "vi": "Cầu Xuyên Phá",
+        "tr": "Çetrefil",
+        "pl": "Konsternacja"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -417,36 +194,36 @@
         "description"
       ],
       "before": {
-        "description": "<mainText><stats><attention> 8</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
       "after": {
-        "description": "<mainText><stats><attention> 7</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
-      "href": "/items/1086"
+      "href": "/items/4015"
     },
     {
       "entity_type": "item",
-      "canonical_id": "2501",
-      "slug": "overlord-s-bloodmail",
+      "canonical_id": "443079",
+      "slug": "turbo-chemtank",
       "names": {
-        "en": "Overlord's Bloodmail",
-        "zh-TW": "狂霸血甲",
-        "zh-CN": "霸王血铠",
-        "ja": "覇王のブラッドメイル",
-        "ko": "지배자의 피갑옷",
-        "es": "Cota Sangrienta del Soberano",
-        "pt-BR": "Armadura Sangrenta do Suserano",
-        "de": "Blutpanzer des Gebieters",
-        "fr": "Armure sanguine",
-        "ru": "Кровавая кольчуга господина",
-        "vi": "Huyết Giáp Chúa Tể",
-        "tr": "Savaş Beyinin Kanzırhı",
-        "pl": "Krwawa Kolczuga Władcy"
+        "en": "Turbo Chemtank",
+        "zh-TW": "渦輪煉金罐",
+        "zh-CN": "涡轮炼金罐",
+        "ja": "ターボ ケミタンク",
+        "ko": "터보 화공 탱크",
+        "es": "Quimotanque Turbo",
+        "pt-BR": "Quimiotanque Turbo",
+        "de": "Turbo-Chemtank",
+        "fr": "Chimico-scaphandre turbo",
+        "ru": "Реактивный химдоспех",
+        "vi": "Giáp Gia Tốc Hóa Cuồng",
+        "tr": "Turbo Kimyasal Tankı",
+        "pl": "Turbochemiczny Pojemnik"
       },
       "branch": "pbe",
       "lane": "preview",
@@ -455,17 +232,17 @@
         "description"
       ],
       "before": {
-        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 12% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
       "after": {
-        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 10% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-04T13:35:56.371135Z",
-      "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
-      "href": "/items/2501"
+      "href": "/items/443079"
     }
   ]
 }

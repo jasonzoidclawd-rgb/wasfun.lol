@@ -683,6 +683,15 @@ class AssembleCatalogTests(unittest.TestCase):
         self.assertEqual(output["patch"], "26.13")
 
 
+class DefaultTypeTests(unittest.TestCase):
+    def test_a_new_ability_upgrade_starts_as_ability_and_everything_else_as_standalone(self):
+        from assemble_augments import default_type
+        self.assertEqual(default_type({"wikiDescription": "Modifies one of your champion's abilities to have ..."}), "ability")
+        self.assertEqual(default_type({"wikiDescription": "Upgrades one of your champion's abilities, empowering ..."}), "ability")
+        self.assertEqual(default_type({"wikiDescription": "Your ultimate ability now gains a recast ..."}), "standalone")
+        self.assertEqual(default_type(None), "standalone")
+
+
 class ProviderGamesStaleTombstoneTests(unittest.TestCase):
     """26.21: the catalog kept Pursuit of Power and Pat On The Back removed from a
     tombstone left by an earlier run, while the statistics provider counted over

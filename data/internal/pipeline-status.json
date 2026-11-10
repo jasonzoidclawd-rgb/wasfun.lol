@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T17:41:33.946430Z",
+  "generated_at": "2026-11-10T04:09:49.803679Z",
   "overall": "ok",
   "degraded_lanes": [],
   "structural_lane": {
@@ -10,17 +10,17 @@
     "bootstrappedWithoutBaseStats": []
   },
   "structural": {
-    "patch": "26.21",
+    "patch": "26.22",
     "source": "riot_patch_notes"
   },
   "statistics": {
-    "patch": "26.21",
-    "observed_at": "2026-11-03T09:34:12.863641+00:00",
+    "patch": "26.22",
+    "observed_at": "2026-11-09T09:43:16.000289+00:00",
     "source": "https://aramkit.com",
     "augment_stats": {
       "provider": "aramkit",
-      "patch": "26.21",
-      "data_date": "2026-11-02"
+      "patch": "26.22",
+      "data_date": "2026-11-09"
     }
   }
 }

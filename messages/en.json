@@ -136,6 +136,7 @@
     "lead_arammayhem": "Tiers, win rates and a plan for every champion. Stats from arammayhem.com.",
     "lead_aramgg": "Tiers, win rates and a plan for every champion. Stats from ARAMGG.",
     "lead_aramkit": "Tiers, win rates and a plan for every champion. Stats from ARAMKit.",
+    "lead_aramhex": "Tiers, win rates and a plan for every champion. Stats from AramHex.",
     "searchChamps": "Search {count} champions",
     "browseTiers": "Browse tiers",
     "statChampions": "Champions",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Tiers and win rates from arammayhem.com.",
     "lead_aramgg": "Tiers and win rates from ARAMGG.",
     "lead_aramkit": "Tiers and win rates from ARAMKit.",
+    "lead_aramhex": "Tiers and win rates from AramHex.",
     "changeNote": "▲▼ show the change since patch {patch}.",
     "pageTitle": "Champion tiers",
     "sideBlue": "Blue side",
@@ -451,7 +453,7 @@
     "subtitle": "{count} live augments · Patch {patch}",
     "metaTitle": "All ARAM Mayhem Augments: Full List & Tiers",
     "metaDescription": "Every ARAM Mayhem augment with win and pick rates across all champions, rarity, patch changes and retired augments.",
-    "metaDetailTitle": "{name} ARAM Mayhem Augment: What It Does & Tier",
+    "metaDetailTitle": "{name} – LoL ARAM Mayhem Augment",
     "metaDetailDescription": "{name} is a {rarity} ARAM Mayhem augment. See effect context, patch status, and strongest public champion combos.",
     "metaLiveStats": "{name} ({rarity}) in ARAM Mayhem patch {patch}: {wr} win rate, {pr} pick rate.",
     "metaLiveTail": "See its effect, who should take it and at which pick.",
@@ -537,7 +539,7 @@
     "whoBuildsFull": "Full build",
     "whoMoreLead": "Sign in free with Google to see more champions {name} is strong and weak with.",
     "whoMoreCta": "Sign in to see more",
-    "highRankNote": "Win rate in ARAMKit's high-rank bracket (about a quarter of games); the arrow compares it with all ranks."
+    "highRankNote": "Win rate in the high-rank bracket (about a quarter of games); the arrow compares it with all ranks."
   },
   "items": {
     "title": "ARAM Mayhem Items",
@@ -622,11 +624,11 @@
     "standardCost": "Standard price {cost}",
     "rateWithin": "Ranked among {cls}",
     "usageChampions": "Champions who build it",
-    "usageChampionsNote": "Best win rate first, champions with {min}+ games only. The green or red number compares the item with the champion's other finished items. wasfun's sums of ARAMKit data.",
+    "usageChampionsNote": "Best win rate first, champions with {min}+ games only. The green or red number compares the item with the champion's other finished items. Summed by wasfun.",
     "usageVs": "Points above or below the champion's other finished items",
     "usageAugments": "Augments its buyers hold",
-    "usageAugmentsNote": "All champions added up, {min}+ games only. Beside the win rate is ARAMKit's lift for the pair.",
-    "usageLift": "ARAMKit's lift for this item with this augment, in points",
+    "usageAugmentsNote": "All champions added up, {min}+ games only. Beside the win rate is the lift for the pair.",
+    "usageLift": "Lift for this item with this augment, in points",
     "perfTitle": "Win and pick rate",
     "perfAnswer": "{name} wins {wr}% of the games it is finished in, and does best for {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} wins {wr}% of the games it is finished in.",
@@ -634,7 +636,7 @@
     "perfBySlot": "By item order",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Compared with the item's overall win rate",
-    "perfNote": "ARAMKit's item rates across all champions. Pick rate is the share of players who finished the item (overall or in that class); by item order it is the item's share of all items finished at that number. Item 1 is the champion's first finished item. Later items come in longer games, so compare item numbers with each other, not with champion win rates. Only cells with {min}+ games."
+    "perfNote": "Item rates across all champions. Pick rate is the share of players who finished the item (overall or in that class); by item order it is the item's share of all items finished at that number. Item 1 is the champion's first finished item. Later items come in longer games, so compare item numbers with each other, not with champion win rates. Only cells with {min}+ games."
   },
   "patchNotes": {
     "title": "Patch Notes",
@@ -663,6 +665,7 @@
     "fileChanged": "Changed in the game files.",
     "textEnglishOnly": "Wording changed. Show the English text",
     "showEnglishText": "Show the English text",
+    "effectTextPending": "Effect text not published yet",
     "landedFromPbe": "Landed from PBE",
     "hotfixBadge": "LIVE HOTFIX",
     "freshnessToday": "Detected today",
@@ -809,6 +812,7 @@
     "dataSource_arammayhem": "Stats from arammayhem.com, which doesn’t name its data source or publish game counts; they appear to cover the Chinese servers (unverified). Game data from Riot's CommunityDragon and Data Dragon.",
     "dataSource_aramgg": "Augment stats from ARAMGG, which says its rankings are based on Tencent China public-statistics snapshots (we have not verified this). Game data from Riot's CommunityDragon and Data Dragon.",
     "dataSource_aramkit": "Augment stats from ARAMKit, which describes its data as match samples and does not name the server they come from (we have not verified it). Game data from Riot's CommunityDragon and Data Dragon.",
+    "dataSource_aramhex": "Augment stats from AramHex (github.com/czgreat/aramhex-data), which counts China-server ARAM: Mayhem matches it collects itself; we use it at the start of a patch until our main source has data for it (not verified by us). Game data from Riot's CommunityDragon and Data Dragon.",
     "notAffiliated": "Not affiliated with Riot Games",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Updated {date}",
@@ -1246,7 +1250,8 @@
     "dataTitle": "Data and corrections",
     "dataBody_arammayhem": "Game data is sourced from arammayhem.com and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
     "dataBody_aramgg": "Game data is sourced from ARAMGG and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
-    "dataBody_aramkit": "Game data is sourced from ARAMKit and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it."
+    "dataBody_aramkit": "Game data is sourced from ARAMKit and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
+    "dataBody_aramhex": "Game data is sourced from AramHex and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it."
   },
   "privacy": {
     "title": "Privacy & data use",
@@ -1255,7 +1260,7 @@
     "s1Title": "What we collect",
     "s1Body": "If you sign in, we store your account email (via Google sign-in) and your saved decision history. We use Microsoft Clarity to see how visitors use the site, through usage statistics, heatmaps and session recordings with typed text masked. Clarity sets cookies, except in the EEA, the UK and Switzerland, where it sets none without your consent.",
     "s2Title": "wasfun.app game sharing",
-    "s2Body": "Using wasfun.app, our free desktop overlay, requires accepting game sharing. After each game it reads your own recent ARAM Mayhem games from the League client and uploads them with an anonymous install key: a scrambled game code, the patch, the game's length and winning team, each player's champion, augments, items, kills, deaths, assists and damage, and the augment cards the overlay read on your screen. It never sends your Riot ID, name, account ID or chat, never reads other players' histories, and uploads at most 40 a day. To stop sharing, uninstall the app.",
+    "s2Body": "Using wasfun.app, our free desktop overlay, requires accepting game sharing. After each game it reads your own recent ARAM Mayhem games from the League client and uploads them with an anonymous install key: a scrambled game code, the patch, the game's length and winning team, each player's champion, augments, items, kills, deaths, assists and damage, and the augment cards the overlay read on your screen. It never sends anyone's Riot ID, name, account ID or chat, and uploads at most 200 a day. In ARAM Mayhem champion select it also reads the recent Mayhem games of the players on your own team (never the other team, and never a player who hides their name) to show their score and in-team rank on your screen, and uploads those games in the same anonymous form, without augment cards. The tray switch \"Show teammates' recent games\" turns it off. To stop sharing, uninstall the app.",
     "s3Title": "Advertising",
     "s3Body": "Public pages may show Google AdSense ads. Members see none, and the Pick screen and wasfun.app never show ads. Visitors in the EEA, the UK and Switzerland are asked first in Google's consent message and can change their choice from its privacy settings link.",
     "s4Title": "Cookies",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "Our public data pipeline combines arammayhem, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
     "dataBody_aramgg": "Our public data pipeline combines ARAMGG, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
     "dataBody_aramkit": "Our public data pipeline combines ARAMKit, Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
+    "dataBody_aramhex": "Our public data pipeline combines AramHex (github.com/czgreat/aramhex-data, used at the start of a patch), Riot's CommunityDragon and Data Dragon feeds, and the League of Legends wiki. It runs daily and refreshes the public catalog as the current patch and source data change.",
     "disclaimerTitle": "Riot Games disclaimer",
     "contactTitle": "Contact",
     "contactBody": "Have a question, found a data issue, or want to share feedback? Please get in touch.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "See the {rarity} tier list",
     "detailUngraded": "No grade for this augment right now: it is not live, or the source has no reliable row for it.",
     "detailNoData": "No win rate, pick rate or grade yet: the source has not measured this augment. They appear on their own once it has.",
+    "detailUnseen": "{source} has no game with this augment in this patch, so it has no win rate, pick rate or grade. It is still in the game files; we mark an augment removed only when Riot announces it.",
     "noDataHeading": "No data yet",
     "oddsTitle": "Augment rarity odds",
     "oddsAnswer": "The first augment round is {rarity} {pct}% of the time, and prismatic {prismatic}%.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "The next round's odds, split by the rarity of the round before.",
     "oddsStep": "Round {from} → round {to}",
     "oddsAfter": "After {rarity}",
-    "oddsNote": "From ARAMKit's games this patch. Rounds count the augments actually chosen, in order.",
+    "oddsNote": "From this patch's games. Rounds count the augments actually chosen, in order.",
     "metaIndexTitle": "ARAM Mayhem Augment Tier List: Best Augments",
     "metaTitle": "Best {rarity} Augments: ARAM Mayhem Tier List"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "Win and pick rates come from arammayhem.com, fetched daily. That site doesn't say where its numbers come from; they appear to cover games on the Chinese servers, which we haven't been able to verify. It publishes rates, not game counts, and it publishes augment results for all champions together: its per-champion augment win rates are copies of each augment's overall rate, so we never show them as a champion's own.",
     "sources_p_aramgg": "Win and pick rates come from ARAMGG (aramgg.com), fetched daily. ARAMGG says its champion and augment rankings are based on Tencent China public-statistics snapshots and that its builds use public third-party APIs; we have not verified either claim. ARAMGG publishes game counts for some rows, and its per-champion augment win rates are champion-specific where it provides them. Public pages show each augment's rate across all champions.",
     "sources_p_aramkit": "Win and pick rates come from ARAMKit (aramkit.com), read once per ARAMKit data release. ARAMKit says its data comes from match samples, public game resources and automated processing; it does not name the server its matches come from, and we have not verified its data. ARAMKit publishes game counts for its rows, and its per-champion augment win rates are champion-specific. Public pages show each augment's rate across all champions.",
+    "sources_p_aramhex": "Win and pick rates come from AramHex (github.com/czgreat/aramhex-data), which we use at the start of a patch until our main source has data for it. AramHex counts China-server ARAM: Mayhem matches it collects itself; we have not verified its data. It publishes games and wins for every row, and its per-champion augment win rates are champion-specific. Tiers and pick rates are worked out by us from its counts. Public pages show each augment's rate across all champions.",
     "estimand_h": "What is measured",
     "estimand_p": "The number is the win rate in games where the option was taken. That is an association, not a cause: stronger players and longer games can take some options more often. Each option is compared with the other options of its rarity (lift), and its noise uses the set's average win rate, never its own.",
     "letters_h": "What a letter means",
@@ -1426,7 +1434,8 @@
     "cannot_p": "No margins of error from the source, and no letters graded from a single champion's games. Build-order win rates count only games that finished the path, so paths are ranked against each other and never graded.",
     "provenance_arammayhem": "Data: arammayhem.com (source unstated; region unverified). Champion and item data: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Data: ARAMGG (says its rankings use Tencent China public-statistics snapshots; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Data: ARAMKit (does not name the server its matches come from; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Data: ARAMKit (does not name the server its matches come from; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Data: AramHex, github.com/czgreat/aramhex-data (China-server matches; not verified by us). Champion and item data: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Swap check",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "Win and pick rates across all champions, from arammayhem.com. Select an augment for its effect, its patch changes and the champions it suits.",
     "lead_aramgg": "Win and pick rates across all champions, from ARAMGG. Select an augment for its effect, its patch changes and the champions it suits.",
     "lead_aramkit": "Win and pick rates across all champions, from ARAMKit. Select an augment for its effect, its patch changes and the champions it suits.",
+    "lead_aramhex": "Win and pick rates across all champions, from AramHex. Select an augment for its effect, its patch changes and the champions it suits.",
     "leadNoStats": "Every augment in ARAM Mayhem. Select one for its effect and patch changes.",
     "statsDate": "Stats measured {date}",
     "tabAll": "All",
@@ -1636,6 +1646,8 @@
     "colAugment": "Augment",
     "noMatch": "No augment matches that filter.",
     "metaDisabled": "Disabled this patch · not offered in Mayhem",
+    "metaUnseen": "Not seen in this patch's {source} games",
+    "tabNotInGames": "Not in games",
     "metaRetired": "Retired · no longer offered in Mayhem",
     "metaNoStats": "Not in the source’s stats feed yet",
     "metaNew": "New this patch · no data yet",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is the source’s appearance rate for that augment on {champion}; the source does not define its denominator or publish game counts, so we do not relabel it as PR. Stats from arammayhem.com, which doesn’t name its data source.",
     "footnote_aramgg": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is ARAMGG’s appearance rate for that augment on {champion}; its denominator is not defined, so we do not relabel it as PR. Stats from ARAMGG, which says they are based on Tencent China public-statistics snapshots.",
     "footnote_aramkit": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is ARAMKit’s rate for that augment on {champion}; its denominator is not defined, so we do not relabel it as PR. Stats from ARAMKit.",
+    "footnote_aramhex": "Ranked by our grading engine for {champion}. WR and PR are each augment’s rates across all champions, not {champion}’s own. {wrNote} “Seen” is the share of {champion}’s games in which the augment was held, from AramHex’s counts. Stats from AramHex.",
     "footnoteChampion": "Win rate and pick rate are {champion}’s own with each augment, from {source}; a pick shows them at that pick only. Rows under {min} games are dimmed and ranked last. Fit reasons come from our grading engine.",
     "footnoteChampionEmpirical": "Win rate and pick rate are {champion}’s own with each augment, from {source}; a pick shows them at that pick only. Rows under {min} games are dimmed and ranked last. Each reason compares how an augment does on {champion} with how it does across all champions.",
     "wrNote_globalCopy": "The source’s per-champion augment WR is a copy of the global value.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "Champion and augment stats come from arammayhem.com. It doesn’t name its data source or publish its population or game counts, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
     "faqDataA_aramgg": "Champion and augment stats come from ARAMGG. ARAMGG says its rankings are based on Tencent China public-statistics snapshots; we have not verified that, and it does not fully document its population, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
     "faqDataA_aramkit": "Champion and augment stats come from ARAMKit. ARAMKit says its data comes from match samples, public game resources and automated processing; it does not name the server its matches come from or fully document its population, and we have not verified it, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
+    "faqDataA_aramhex": "Champion and augment stats come from AramHex (github.com/czgreat/aramhex-data) at the start of a patch, until our main source has data for it. AramHex counts China-server ARAM: Mayhem matches it collects itself; we have not verified it, so treat rates as estimates. Augment win and pick rates are measured across all champions. Effects and icons come from Riot’s game data.",
     "faqRiotQ": "Is this allowed by Riot?",
     "faqRiotA": "wasfun.lol uses public data and your own manual inputs. It doesn’t automate gameplay or access hidden information, and it isn’t affiliated with Riot Games.",
     "billingTitle": "Billing",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "Items for your augments",
     "fitsHint": "Tap “Took this” on the augment you take, and the items this champion did best with while holding it show here.",
     "fitsNone": "No item has {min}+ games with the augments you took yet.",
-    "fitsLift": "ARAMKit's lift for this item with this augment, in points"
+    "fitsLift": "Lift for this item with this augment, in points"
   },
   "loadout": {
     "title": "{champion} setup",

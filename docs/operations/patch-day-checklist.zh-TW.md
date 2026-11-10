@@ -1,0 +1,83 @@
+# 版本日 Checklist（每個版本重複使用）
+
+狀態：維運手冊。數字與狀態一律從來源讀，不要抄這份文件裡的快照。
+來源：`public/data/pipeline-status.json`、`public/data/augments.json`、
+`data/internal/patch-metadata.json`、`data/internal/augment-riot-releases.json`。
+
+## A. 版本日之前（T-1 天）
+
+- [ ] Riot 英文版本說明已出？（`patch-watch.yml` 每小時看，會自動帶起資料更新）
+- [ ] 版本說明格式有沒有變？新增增幅裝置的寫法在 26.22 從「New Augments 標題」改成
+      「綠色 NEW 標籤」。打開 `data/internal/patch-metadata.json` 的
+      `modeNotes.mayhem.newAugments`，數量要和 Riot 頁面一致；是 0 就是解析器
+      沒讀到，先修解析器，不要等資料刷新。
+- [ ] 指南文章（`src/content/guides/patch-XX-XX-*.ts`）已合併，`published` 是版本當天。
+- [ ] 概念上會變動的舊指南（例如 Rumble 的小蜜蜂數值）列出清單，版本日後逐一對數字。
+- [ ] 上一個版本的測試全綠：Update Data workflow 裡有測試失敗會**靜默擋住發布**
+      （#263 的教訓），先看最近一次 `update-data.yml` 是不是綠的。
+
+## B. 自動發生的（只確認，不要手動插手）
+
+| 項目 | 何時 | 怎麼確認 |
+|---|---|---|
+| 結構資料換新版（CDragon + Riot 說明） | 版本說明出來後一小時內（patch-watch） | `pipeline-status.json` 的 `structural.patch` 變成新版 |
+| 新增增幅裝置進目錄 | CDragon 上線該增幅裝置之後的下一次刷新 | `augments.json` 出現該 slug，且 `flags.lifecycle_patch` 是新版 |
+| 統計資料（ARAMKit） | ARAMKit 放出新版數據後約 3 小時內 | `statistics.patch` 與 `data_date` 變新；在那之前會是上一版，屬正常 |
+| 定時刷新 | UTC 22:00 / 10:00 | `generated_at` 往前走、`overall` 為 `ok` |
+| PBE 預覽 | 每 6 小時 | 不影響正式目錄 |
+
+沒有自動發生的情況先看：CDragon 是否已含新增幅裝置（沒有就是外部來源還沒出，等）、
+`overall` 是否 `degraded`、Update Data 是否被測試擋住。
+
+## C. 需要 Jason 動手
+
+- [ ] 把版本指南 PR 按 Ready（要在刷新之前，否則解析器修正和文章會晚一輪）。
+- [ ] Mini 上拉 main（`git pull`），讓本機的 TW 爬蟲／重播工具用最新程式。
+- [ ] 要不要發新的 overlay 版本（Actions → Release Overlay；補丁變更時會自動發）。
+      Mac 與 Windows 都要能建。
+- [ ] 舊版重播在換版後打不開：要錄的話在換版**之前**決定。
+- [ ] 金流／廣告旗標只有 Jason 能開，這份清單不碰。
+
+## D. 版本日後驗證（逐項打勾）
+
+1. **結構版本**：`structural.patch` 是新版。
+2. **NEW 標籤解析**：`newAugments` 數量 = Riot 頁面綠色 NEW 的數量；沒有稜彩／黃金
+   資訊時，名稱要能對上資料庫並帶出稀有度（`riot_release_manifests` 的名稱比對）。
+3. **增幅裝置版本標籤**：新增的、以及人工覆核名單（`data/internal/augment-playable-patch.json`）
+   裡的，`lifecycle_patch` 都是新版；標籤依「實際上線的版本」，不是 Riot 列出的版本。
+   增幅裝置頁應顯示「X 版新增」。
+4. **新增增幅裝置的分類**：`type` 要人工補（ability / quest / standalone）。新進來的預設
+   是 standalone，要對照卡面文字確認。
+5. **多語系名稱**：新增幅裝置在五個主要語系（en / zh-TW / zh-CN / ja / ko）都有名稱；
+   命定之武器（Weapon of Destiny）這類有官方譯名的，確認用的是官方 zh-TW。
+   wiki 文字翻譯要重新對雜湊，否則會退回 Riot 卡面文字。
+6. **改動表**：Riot 列出的數值改動（削弱／加強）和版本頁、增幅裝置頁、overlay 的
+   「本版新增」清單一致。**任何受影響的詞條要同時反映在所有相關頁面**。
+7. **不亂寫移除**：Riot 沒列的移除不要寫；PBE 與正式服不一致的（例如 PBE 移除但正式服還在）
+   以正式服為準並標註。
+8. **指南頁**：zh-TW 與 en 都能打開、連結 token 解析正常、沒有被 GUIDE_RULES
+   測試擋住的詞（練習模式／木樁／「Riot 的說明沒有」／「實戰已確認」）。
+9. **舊指南數字**：A 區清單上的舊指南逐一對新數值，不確定就先下架那段，不要留舊數字。
+10. **部署**：Vercel 最新 production 部署為 READY（建置約 12–17 分鐘，不要承諾時間）。
+11. **索引**：IndexNow／sitemap 有送出新的指南與增幅裝置頁。
+12. **統計開關**：`WASFUN_AUGMENT_STATS` 沒被誤開關；統計還是舊版時，頁面不要宣稱是新版數據。
+
+## E. 常見卡關對照
+
+| 現象 | 先查 |
+|---|---|
+| 資料沒更新 | `update-data.yml` 最近一次是否被測試擋；`overall`；CDragon 是否已更新 |
+| 新增幅裝置沒出現 | CDragon latest 有沒有；有的話看名稱比對（`!`、大小寫、稀有度） |
+| `newAugments` 為空 | 解析器對不上 Riot 新格式 |
+| 標籤顯示舊版本 | `augment-playable-patch.json` 與 `riot_patch_notes` 誰在覆蓋；下一次刷新才生效 |
+| 網頁看不出改動 | 程式已部署但資料還沒重新產生；看 `generated_at` |
+
+## 本次紀錄：26.22（台北 2026-11-05）
+
+- 結構資料 `structural.patch` 26.22 自 UTC 11/4 起。
+- 目錄已含 One Hit Wonder（一片歌手）、RISE（崛起），`lifecycle_patch` 26.22、
+  來源 `riot_patch_notes`；拯救、搔癢怪獸、彈跳蜜蜂 `lifecycle_patch` 26.22、
+  來源 `owner_review`。
+- 統計資料在 ARAMKit 放出 26.22 前仍是 26.21，屬正常。
+- 待人工：RISE 與 One Hit Wonder 的 `type` 目前都是 standalone，需對照卡面確認；
+  Rumble 指南裡小蜜蜂的舊數值需對新版。

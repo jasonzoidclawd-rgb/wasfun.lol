@@ -136,6 +136,7 @@
     "lead_arammayhem": "Tiers, Siegesraten und ein Plan für jeden Champion. Statistiken von arammayhem.com.",
     "lead_aramgg": "Tiers, Siegesraten und ein Plan für jeden Champion. Statistiken von ARAMGG.",
     "lead_aramkit": "Tiers, Siegesraten und ein Plan für jeden Champion. Statistiken von ARAMKit.",
+    "lead_aramhex": "Tiers, Siegraten und ein Plan für jeden Champion. Statistiken von AramHex.",
     "searchChamps": "{count} Champions durchsuchen",
     "browseTiers": "Tiers ansehen",
     "statChampions": "Champions",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Tiers und Siegesraten von arammayhem.com.",
     "lead_aramgg": "Tiers und Siegesraten von ARAMGG.",
     "lead_aramkit": "Tiers und Siegesraten von ARAMKit.",
+    "lead_aramhex": "Tiers und Siegraten von AramHex.",
     "changeNote": "▲▼ zeigen die Veränderung seit Patch {patch}.",
     "pageTitle": "Champion-Tiers",
     "sideBlue": "Blaue Seite",
@@ -537,7 +539,7 @@
     "whoBuildsFull": "Ganzer Build",
     "whoMoreLead": "Melde dich kostenlos mit Google an, um mehr Champions zu sehen, mit denen {name} stark oder schwach ist.",
     "whoMoreCta": "Anmelden und mehr sehen",
-    "highRankNote": "Siegrate in der Gruppe hoher Ränge bei ARAMKit (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen."
+    "highRankNote": "Siegrate in der Gruppe hoher Ränge (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",
@@ -622,11 +624,11 @@
     "standardCost": "Standardpreis {cost}",
     "rateWithin": "Gerankt unter {cls}",
     "usageChampions": "Champions, die es bauen",
-    "usageChampionsNote": "Beste Siegesrate zuerst, nur Champions mit {min}+ Spielen. Die grüne oder rote Zahl vergleicht das Item mit den anderen fertigen Items des Champions. Summen von wasfun aus ARAMKit-Daten.",
+    "usageChampionsNote": "Beste Siegesrate zuerst, nur Champions mit {min}+ Spielen. Die grüne oder rote Zahl vergleicht das Item mit den anderen fertigen Items des Champions. Summen von wasfun.",
     "usageVs": "Punkte über oder unter den anderen fertigen Items des Champions",
     "usageAugments": "Augmentierungen seiner Käufer",
-    "usageAugmentsNote": "Alle Champions zusammen, nur {min}+ Spiele. Neben der Siegesrate steht ARAMKits Zugewinn.",
-    "usageLift": "ARAMKits Zugewinn für dieses Item mit dieser Augmentierung, in Punkten",
+    "usageAugmentsNote": "Alle Champions zusammen, nur {min}+ Spiele. Neben der Siegesrate steht der Zugewinn für dieses Paar.",
+    "usageLift": "Zugewinn für dieses Item mit dieser Augmentierung, in Punkten",
     "perfTitle": "Sieg- und Pickrate",
     "perfAnswer": "{name} gewinnt {wr} % der Spiele, in denen es fertig gebaut wird, am besten für {role} ({roleWr} %).",
     "perfAnswerPlain": "{name} gewinnt {wr} % der Spiele, in denen es fertig gebaut wird.",
@@ -634,7 +636,7 @@
     "perfBySlot": "Nach Reihenfolge",
     "perfSlot": "Item {slot}",
     "perfVsAll": "Verglichen mit der Gesamtsiegrate des Items",
-    "perfNote": "Item-Werte von ARAMKit über alle Champions. Die Pickrate ist der Anteil der Spieler, die das Item fertig gebaut haben (insgesamt oder in dieser Klasse); nach Reihenfolge ist es der Anteil des Items an allen Items, die an dieser Stelle fertig wurden. Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
+    "perfNote": "Item-Werte über alle Champions. Die Pickrate ist der Anteil der Spieler, die das Item fertig gebaut haben (insgesamt oder in dieser Klasse); nach Reihenfolge ist es der Anteil des Items an allen Items, die an dieser Stelle fertig wurden. Item 1 ist das erste fertige Item des Champions. Spätere Items kommen in längeren Spielen, also vergleiche die Stellen untereinander, nicht mit Champion-Siegraten. Nur Felder mit mindestens {min} Spielen."
   },
   "patchNotes": {
     "title": "Patchnotes",
@@ -663,6 +665,7 @@
     "fileChanged": "In den Spieldateien geändert.",
     "textEnglishOnly": "Text geändert. Englischen Text anzeigen",
     "showEnglishText": "Englischen Text anzeigen",
+    "effectTextPending": "Effekttext noch nicht veröffentlicht",
     "landedFromPbe": "Von der PBE übernommen",
     "hotfixBadge": "LIVE-HOTFIX",
     "freshnessToday": "Heute erkannt",
@@ -809,6 +812,7 @@
     "dataSource_arammayhem": "Statistiken von arammayhem.com, das weder seine Datenquelle nennt noch Spielzahlen veröffentlicht; sie scheinen die chinesischen Server abzudecken (nicht überprüft). Spieldaten aus Riots CommunityDragon und Data Dragon.",
     "dataSource_aramgg": "Augmentierungsstatistiken von ARAMGG, das angibt, seine Rankings basierten auf öffentlichen Statistik-Snapshots von Tencent China (von uns nicht überprüft). Spieldaten aus Riots CommunityDragon und Data Dragon.",
     "dataSource_aramkit": "Augmentierungsstatistiken von ARAMKit, das seine Daten als Match-Stichproben beschreibt und nicht nennt, von welchem Server sie stammen (von uns nicht überprüft). Spieldaten aus Riots CommunityDragon und Data Dragon.",
+    "dataSource_aramhex": "Augmentierungs-Statistiken von AramHex (github.com/czgreat/aramhex-data), das selbst gesammelte ARAM: Chaos-Spiele vom chinesischen Server auswertet; wir nutzen es zu Beginn eines Patches, bis unsere Hauptquelle Daten dafür hat (von uns nicht geprüft). Spieldaten von Riots CommunityDragon und Data Dragon.",
     "notAffiliated": "Nicht mit Riot Games verbunden",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Aktualisiert: {date}",
@@ -1246,7 +1250,8 @@
     "dataTitle": "Daten und Korrekturen",
     "dataBody_arammayhem": "Die Spieldaten stammen von arammayhem.com und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es.",
     "dataBody_aramgg": "Die Spieldaten stammen von ARAMGG und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es.",
-    "dataBody_aramkit": "Die Spieldaten stammen von ARAMKit und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es."
+    "dataBody_aramkit": "Die Spieldaten stammen von ARAMKit und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es.",
+    "dataBody_aramhex": "Die Spieldaten stammen von AramHex und Riots Data Dragon. Etwas falsch? Sag uns Bescheid, wir korrigieren es."
   },
   "privacy": {
     "title": "Datenschutz & Datennutzung",
@@ -1255,7 +1260,7 @@
     "s1Title": "Was wir erheben",
     "s1Body": "Wenn du dich anmeldest, speichern wir die E-Mail-Adresse deines Kontos (über die Google-Anmeldung) und deinen gespeicherten Entscheidungsverlauf. Wir nutzen Microsoft Clarity, um zu sehen, wie die Seite genutzt wird: Nutzungsstatistiken, Heatmaps und Sitzungsaufzeichnungen, in denen eingegebener Text verdeckt ist. Clarity setzt Cookies, außer im EWR, im Vereinigten Königreich und in der Schweiz, wo es ohne deine Einwilligung keine setzt.",
     "s2Title": "Spiele teilen mit wasfun.app",
-    "s2Body": "Die Nutzung von wasfun.app, unserem kostenlosen Desktop-Overlay, setzt voraus, dass du dem Teilen deiner Spiele zustimmst. Nach jedem Spiel liest es deine eigenen letzten ARAM: Chaos-Spiele aus dem League-Client und lädt sie mit einem anonymen Installationsschlüssel hoch: einen verschlüsselten Code pro Spiel, den Patch, Spieldauer und Siegerteam, für jeden Spieler Champion, Augmentierungen, Gegenstände, Kills, Tode, Assists und Schaden sowie die Augment-Karten, die das Overlay auf deinem Bildschirm gelesen hat. Es sendet nie deine Riot ID, deinen Namen, deine Konto-ID oder Chats, liest nie den Spielverlauf anderer Spieler und sendet höchstens 40 pro Tag. Um das Teilen zu beenden, deinstalliere die App.",
+    "s2Body": "Die Nutzung von wasfun.app, unserem kostenlosen Desktop-Overlay, setzt voraus, dass du dem Teilen deiner Spiele zustimmst. Nach jedem Spiel liest es deine eigenen letzten ARAM: Chaos-Spiele aus dem League-Client und lädt sie mit einem anonymen Installationsschlüssel hoch: einen verschlüsselten Code pro Spiel, den Patch, Spieldauer und Siegerteam, für jeden Spieler Champion, Augmentierungen, Gegenstände, Kills, Tode, Assists und Schaden sowie die Augment-Karten, die das Overlay auf deinem Bildschirm gelesen hat. Es sendet nie die Riot ID, den Namen, die Konto-ID oder Chats von irgendwem und lädt höchstens 200 pro Tag hoch. In der Championauswahl von ARAM: Chaos liest es außerdem die letzten Chaos-Spiele der Spieler in deinem eigenen Team (nie des gegnerischen Teams und nie von Spielern, die ihren Namen verbergen), um ihre Wertung und ihren Rang im Team auf deinem Bildschirm zu zeigen, und lädt diese Spiele in derselben anonymen Form hoch, ohne Augment-Karten. Der Tray-Schalter „Show teammates' recent games“ schaltet es ab. Um das Teilen zu beenden, deinstalliere die App.",
     "s3Title": "Werbung",
     "s3Body": "Öffentliche Seiten können Google-AdSense-Anzeigen zeigen. Mitglieder sehen keine, und der Auswahlbildschirm und wasfun.app zeigen nie Anzeigen. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz werden zuerst in Googles Einwilligungsmeldung gefragt und können ihre Wahl über deren Link zu den Datenschutzeinstellungen jederzeit ändern.",
     "s4Title": "Cookies",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "Unsere öffentliche Datenpipeline kombiniert arammayhem, Riots Feeds von CommunityDragon und Data Dragon sowie das League of Legends Wiki. Sie läuft täglich und aktualisiert den öffentlichen Katalog, wenn sich der aktuelle Patch und die Quelldaten ändern.",
     "dataBody_aramgg": "Unsere öffentliche Datenpipeline kombiniert ARAMGG, Riots Feeds von CommunityDragon und Data Dragon sowie das League of Legends Wiki. Sie läuft täglich und aktualisiert den öffentlichen Katalog, wenn sich der aktuelle Patch und die Quelldaten ändern.",
     "dataBody_aramkit": "Unsere öffentliche Datenpipeline kombiniert ARAMKit, Riots Feeds von CommunityDragon und Data Dragon sowie das League of Legends Wiki. Sie läuft täglich und aktualisiert den öffentlichen Katalog, wenn sich der aktuelle Patch und die Quelldaten ändern.",
+    "dataBody_aramhex": "Unsere öffentliche Datenpipeline kombiniert AramHex (github.com/czgreat/aramhex-data, zu Beginn eines Patches), Riots CommunityDragon- und Data-Dragon-Daten sowie das League of Legends Wiki. Sie läuft täglich und aktualisiert den öffentlichen Katalog, wenn sich der aktuelle Patch oder die Quelldaten ändern.",
     "disclaimerTitle": "Haftungsausschluss zu Riot Games",
     "contactTitle": "Kontakt",
     "contactBody": "Du hast eine Frage, einen Datenfehler gefunden oder möchtest Feedback geben? Melde dich gerne bei uns.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "Zur {rarity}-Tier-Liste",
     "detailUngraded": "Für diese Augmentierung gibt es gerade keine Note: Sie ist nicht aktiv, oder die Quelle hat keine verlässliche Zeile dafür.",
     "detailNoData": "Noch keine Siegrate, Pickrate oder Note: Die Quelle hat diese Augmentierung noch nicht gemessen. Sie erscheinen von selbst, sobald sie es hat.",
+    "detailUnseen": "{source} hat in diesem Patch kein Spiel mit dieser Augmentierung, daher gibt es keine Sieges-, Pickrate oder Note. Sie steht noch in den Spieldateien; als ausgemustert markieren wir sie erst, wenn Riot es ankündigt.",
     "noDataHeading": "Noch keine Daten",
     "oddsTitle": "Chancen auf die Seltenheit der Augmentierungen",
     "oddsAnswer": "Die erste Augmentierungsrunde ist zu {pct} % {rarity} und zu {prismatic} % prismatisch.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "Die Chancen der nächsten Runde, aufgeteilt nach der Seltenheit der vorherigen Runde.",
     "oddsStep": "Runde {from} → Runde {to}",
     "oddsAfter": "Nach {rarity}",
-    "oddsNote": "Aus den Spielen dieses Patches bei ARAMKit. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach.",
+    "oddsNote": "Aus den Spielen dieses Patches. Runden zählen die tatsächlich gewählten Augmentierungen der Reihe nach.",
     "metaIndexTitle": "ARAM: Chaos (ARAM Mayhem) Tierliste – beste Augmentierungen",
     "metaTitle": "{rarity}-Augmentierungen Tierliste – ARAM: Chaos (ARAM Mayhem)"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "Sieges- und Pickraten stammen von arammayhem.com und werden täglich abgerufen. Die Seite nennt nicht, woher ihre Zahlen kommen; sie scheinen Spiele auf den chinesischen Servern abzudecken, was wir nicht überprüfen konnten. Sie veröffentlicht Raten, keine Spielzahlen, und Augmentierungsergebnisse für alle Champions zusammen: Ihre championspezifischen Augmentierungs-Siegesraten sind Kopien der Gesamtrate jeder Augmentierung, daher zeigen wir sie nie als die eines Champions selbst.",
     "sources_p_aramgg": "Sieges- und Pickraten stammen von ARAMGG (aramgg.com) und werden täglich abgerufen. ARAMGG gibt an, seine Champion- und Augmentierungsrankings basierten auf öffentlichen Statistik-Snapshots von Tencent China und seine Builds nutzten öffentliche APIs von Drittanbietern; keine der beiden Angaben haben wir überprüft. ARAMGG veröffentlicht für einige Zeilen Spielzahlen, und seine championspezifischen Augmentierungs-Siegesraten sind, wo vorhanden, tatsächlich championspezifisch. Öffentliche Seiten zeigen die Rate jeder Augmentierung über alle Champions.",
     "sources_p_aramkit": "Sieges- und Pickraten stammen von ARAMKit (aramkit.com) und werden einmal pro ARAMKit-Datenveröffentlichung gelesen. ARAMKit gibt an, seine Daten stammten aus Match-Stichproben, öffentlichen Spielressourcen und automatisierter Verarbeitung; es nennt nicht den Server, von dem seine Matches stammen, und wir haben seine Daten nicht überprüft. ARAMKit veröffentlicht Spielzahlen für seine Zeilen, und seine championspezifischen Augmentierungs-Siegesraten sind tatsächlich championspezifisch. Öffentliche Seiten zeigen die Rate jeder Augmentierung über alle Champions.",
+    "sources_p_aramhex": "Sieg- und Pickraten stammen von AramHex (github.com/czgreat/aramhex-data), das wir zu Beginn eines Patches nutzen, bis unsere Hauptquelle Daten dafür hat. AramHex wertet selbst gesammelte ARAM: Chaos-Spiele vom chinesischen Server aus; wir haben seine Daten nicht geprüft. Es veröffentlicht Spiele und Siege für jede Zeile, und seine Augmentierungs-Siegraten pro Champion gelten für diesen Champion selbst. Tiers und Pickraten berechnen wir aus seinen Zahlen. Öffentliche Seiten zeigen die Rate jeder Augmentierung über alle Champions.",
     "estimand_h": "Was gemessen wird",
     "estimand_p": "Die Zahl ist die Siegesrate in Spielen, in denen die Option gewählt wurde. Das ist ein Zusammenhang, keine Ursache: Stärkere Spieler und längere Spiele können manche Optionen häufiger wählen. Jede Option wird mit den anderen Optionen ihrer Seltenheit verglichen (Abweichung), und ihr Rauschen nutzt die durchschnittliche Siegesrate der Gruppe, nie ihre eigene.",
     "letters_h": "Was eine Note bedeutet",
@@ -1426,7 +1434,8 @@
     "cannot_p": "Keine Fehlerspannen von der Quelle und keine Noten aus den Spielen eines einzelnen Champions. Siegesraten von Build-Reihenfolgen zählen nur Spiele, die den Pfad abgeschlossen haben, daher werden Pfade nur untereinander gereiht und nie benotet.",
     "provenance_arammayhem": "Daten: arammayhem.com (Quelle nicht angegeben; Region nicht überprüft). Champion- und Gegenstandsdaten: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Daten: ARAMGG (gibt an, seine Rankings nutzten öffentliche Statistik-Snapshots von Tencent China; von uns nicht überprüft). Champion- und Gegenstandsdaten: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Daten: ARAMKit (nennt nicht den Server, von dem seine Matches stammen; von uns nicht überprüft). Champion- und Gegenstandsdaten: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Daten: ARAMKit (nennt nicht den Server, von dem seine Matches stammen; von uns nicht überprüft). Champion- und Gegenstandsdaten: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Daten: AramHex, github.com/czgreat/aramhex-data (Spiele vom chinesischen Server; von uns nicht geprüft). Champion- und Itemdaten: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Tausch-Check",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "Sieges- und Pickraten über alle Champions, von arammayhem.com. Wähle eine Augmentierung für ihren Effekt, ihre Patchänderungen und die Champions, zu denen sie passt.",
     "lead_aramgg": "Sieges- und Pickraten über alle Champions, von ARAMGG. Wähle eine Augmentierung für ihren Effekt, ihre Patchänderungen und die Champions, zu denen sie passt.",
     "lead_aramkit": "Sieges- und Pickraten über alle Champions, von ARAMKit. Wähle eine Augmentierung für ihren Effekt, ihre Patchänderungen und die Champions, zu denen sie passt.",
+    "lead_aramhex": "Sieg- und Pickraten über alle Champions, von AramHex. Wähle eine Augmentierung für ihren Effekt, ihre Patch-Änderungen und die passenden Champions.",
     "leadNoStats": "Alle Augmentierungen in ARAM: Chaos. Wähle eine für ihren Effekt und ihre Patchänderungen.",
     "statsDate": "Statistiken gemessen am {date}",
     "tabAll": "Alle",
@@ -1636,6 +1646,8 @@
     "colAugment": "Augmentierung",
     "noMatch": "Keine Augmentierung passt zu diesem Filter.",
     "metaDisabled": "In diesem Patch deaktiviert · in ARAM: Chaos nicht angeboten",
+    "metaUnseen": "In den {source}-Spielen dieses Patches nicht gesehen",
+    "tabNotInGames": "Nicht in Spielen",
     "metaRetired": "Ausgemustert · in ARAM: Chaos nicht mehr angeboten",
     "metaNoStats": "Noch nicht im Statistik-Feed der Quelle",
     "metaNew": "Neu in diesem Patch · noch keine Daten",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "Von unserer Bewertungs-Engine für {champion} gerankt. SR und PR sind die Raten jeder Augmentierung über alle Champions, nicht die von {champion} selbst. {wrNote} „Gesehen“ ist die Erscheinungsrate der Quelle für diese Augmentierung bei {champion}; die Quelle definiert ihre Bezugsgröße nicht und veröffentlicht keine Spielzahlen, daher bezeichnen wir sie nicht als PR. Statistiken von arammayhem.com, das seine Datenquelle nicht nennt.",
     "footnote_aramgg": "Von unserer Bewertungs-Engine für {champion} gerankt. SR und PR sind die Raten jeder Augmentierung über alle Champions, nicht die von {champion} selbst. {wrNote} „Gesehen“ ist die Erscheinungsrate von ARAMGG für diese Augmentierung bei {champion}; ihre Bezugsgröße ist nicht definiert, daher bezeichnen wir sie nicht als PR. Statistiken von ARAMGG, das angibt, sie basierten auf öffentlichen Statistik-Snapshots von Tencent China.",
     "footnote_aramkit": "Von unserer Bewertungs-Engine für {champion} gerankt. SR und PR sind die Raten jeder Augmentierung über alle Champions, nicht die von {champion} selbst. {wrNote} „Gesehen“ ist die Rate von ARAMKit für diese Augmentierung bei {champion}; ihre Bezugsgröße ist nicht definiert, daher bezeichnen wir sie nicht als PR. Statistiken von ARAMKit.",
+    "footnote_aramhex": "Von unserer Bewertung für {champion} sortiert. WR und PR sind die Raten jeder Augmentierung über alle Champions, nicht die von {champion}. {wrNote} „Gesehen“ ist der Anteil der Spiele von {champion}, in denen die Augmentierung gehalten wurde, aus den Zahlen von AramHex. Statistiken von AramHex.",
     "footnoteChampion": "Sieges- und Pickrate sind die von {champion} mit jeder Augmentierung, von {source}; eine Wahl zeigt sie nur für diese Wahl. Zeilen unter {min} Spielen sind abgeblendet und stehen am Ende. Die Begründungen stammen aus unserer Bewertungs-Engine.",
     "footnoteChampionEmpirical": "Sieges- und Pickrate sind die von {champion} mit jeder Augmentierung, von {source}; eine Wahl zeigt sie nur für diese Wahl. Zeilen unter {min} Spielen sind abgeblendet und stehen am Ende. Jede Begründung vergleicht, wie eine Augmentierung auf {champion} und über alle Champions abschneidet.",
     "wrNote_globalCopy": "Die championspezifische Augmentierungs-SR der Quelle ist eine Kopie des globalen Werts.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "Champion- und Augmentierungsstatistiken stammen von arammayhem.com. Die Seite nennt weder ihre Datenquelle noch veröffentlicht sie ihre Grundgesamtheit oder Spielzahlen, betrachte die Raten also als Schätzungen. Sieges- und Pickraten von Augmentierungen werden über alle Champions gemessen. Effekte und Symbole stammen aus Riots Spieldaten.",
     "faqDataA_aramgg": "Champion- und Augmentierungsstatistiken stammen von ARAMGG. ARAMGG gibt an, seine Rankings basierten auf öffentlichen Statistik-Snapshots von Tencent China; wir haben das nicht überprüft, und die Grundgesamtheit ist nicht vollständig dokumentiert, betrachte die Raten also als Schätzungen. Sieges- und Pickraten von Augmentierungen werden über alle Champions gemessen. Effekte und Symbole stammen aus Riots Spieldaten.",
     "faqDataA_aramkit": "Champion- und Augmentierungsstatistiken stammen von ARAMKit. ARAMKit gibt an, seine Daten stammten aus Match-Stichproben, öffentlichen Spielressourcen und automatisierter Verarbeitung; es nennt weder den Server, von dem seine Matches stammen, noch dokumentiert es seine Grundgesamtheit vollständig, und wir haben es nicht überprüft, betrachte die Raten also als Schätzungen. Sieges- und Pickraten von Augmentierungen werden über alle Champions gemessen. Effekte und Symbole stammen aus Riots Spieldaten.",
+    "faqDataA_aramhex": "Zu Beginn eines Patches, bis unsere Hauptquelle Daten dafür hat, stammen Champion- und Augmentierungs-Statistiken von AramHex (github.com/czgreat/aramhex-data). AramHex wertet selbst gesammelte ARAM: Chaos-Spiele vom chinesischen Server aus; wir haben das nicht geprüft, sieh die Raten also als Schätzungen. Sieg- und Pickraten der Augmentierungen gelten über alle Champions. Effekte und Icons stammen aus Riots Spieldaten.",
     "faqRiotQ": "Ist das von Riot erlaubt?",
     "faqRiotA": "wasfun.lol nutzt öffentliche Daten und deine eigenen manuellen Eingaben. Es automatisiert kein Gameplay, greift auf keine verborgenen Informationen zu und steht in keiner Verbindung zu Riot Games.",
     "billingTitle": "Abrechnung",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "Items für deine Augmentierungen",
     "fitsHint": "Tippe bei der Augmentierung, die du nimmst, auf „Genommen“, dann stehen hier die Items, mit denen dieser Champion damit am häufigsten gewann.",
     "fitsNone": "Für deine Augmentierungen hat noch kein Item {min}+ Spiele.",
-    "fitsLift": "ARAMKits Zugewinn für dieses Item mit dieser Augmentierung, in Punkten"
+    "fitsLift": "Zugewinn für dieses Item mit dieser Augmentierung, in Punkten"
   },
   "loadout": {
     "title": "Setup für {champion}",

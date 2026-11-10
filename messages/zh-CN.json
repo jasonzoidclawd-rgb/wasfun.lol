@@ -73,6 +73,7 @@
     "lead_arammayhem": "每位英雄的梯队、胜率与攻略。数据来自 arammayhem.com。",
     "lead_aramgg": "每位英雄的梯队、胜率与攻略。数据来自 ARAMGG。",
     "lead_aramkit": "每位英雄的梯队、胜率与攻略。数据来自 ARAMKit。",
+    "lead_aramhex": "每位英雄的梯队、胜率与攻略。数据来自 AramHex。",
     "searchChamps": "搜索 {count} 位英雄",
     "browseTiers": "浏览梯队",
     "statChampions": "英雄",
@@ -181,6 +182,7 @@
     "lead_arammayhem": "梯队与胜率来自 arammayhem.com。",
     "lead_aramgg": "梯队与胜率来自 ARAMGG。",
     "lead_aramkit": "梯队与胜率来自 ARAMKit。",
+    "lead_aramhex": "梯队与胜率来自 AramHex。",
     "changeNote": "▲▼ 表示较 {patch} 版本的变化。",
     "pageTitle": "英雄梯队",
     "sideBlue": "蓝方",
@@ -455,7 +457,7 @@
     "whoBuildsFull": "完整出装",
     "whoMoreLead": "免费用 Google 登录，就能看到更多 {name} 的强势与弱势英雄。",
     "whoMoreCta": "登录查看更多英雄",
-    "highRankNote": "ARAMKit 高分段（约占全部对局的四分之一）的胜率；箭头是与全部分段的差距。"
+    "highRankNote": "高分段（约占全部对局的四分之一）的胜率；箭头是与全部分段的差距。"
   },
   "items": {
     "title": "海克斯大乱斗装备",
@@ -540,11 +542,11 @@
     "standardCost": "普通模式价格 {cost}",
     "rateWithin": "在{cls}中排名",
     "usageChampions": "最常出这件的英雄",
-    "usageChampionsNote": "按胜率排序，只算 {min} 场以上的英雄；绿色或红色数字是和这个英雄其他装备的胜率相比。由 wasfun 汇总 ARAMKit 数据。",
+    "usageChampionsNote": "按胜率排序，只算 {min} 场以上的英雄；绿色或红色数字是和这个英雄其他装备的胜率相比。由 wasfun 汇总。",
     "usageVs": "高于或低于这个英雄其他装备胜率的百分点",
     "usageAugments": "出这件的人常带的强化符文",
-    "usageAugmentsNote": "所有英雄汇总，只算 {min} 场以上；胜率旁是 ARAMKit 算的加成。",
-    "usageLift": "ARAMKit 算的加成：带这张强化符文时这件装备多出的百分点",
+    "usageAugmentsNote": "所有英雄汇总，只算 {min} 场以上；胜率旁是这个组合的加成。",
+    "usageLift": "加成：带这张强化符文时这件装备多出的百分点",
     "perfTitle": "胜率与选用率",
     "perfAnswer": "做出{name}的对局胜率 {wr}%，{role}用最好（{roleWr}%）。",
     "perfAnswerPlain": "做出{name}的对局胜率 {wr}%。",
@@ -552,7 +554,7 @@
     "perfBySlot": "按第几件装备",
     "perfSlot": "第 {slot} 件",
     "perfVsAll": "与这件装备整体胜率的差距",
-    "perfNote": "ARAMKit 全部英雄的装备数据。选用率是做出这件装备的玩家比例（整体或该定位内）；按第几件时，是这件装备在所有第 N 件完成装备中的比例。第 1 件是英雄做出的第一件完成装备。越靠后的装备出现在越长的对局，所以请在顺序之间互相比较，不要拿来跟英雄胜率比。只显示至少 {min} 场的格子。"
+    "perfNote": "全部英雄的装备数据。选用率是做出这件装备的玩家比例（整体或该定位内）；按第几件时，是这件装备在所有第 N 件完成装备中的比例。第 1 件是英雄做出的第一件完成装备。越靠后的装备出现在越长的对局，所以请在顺序之间互相比较，不要拿来跟英雄胜率比。只显示至少 {min} 场的格子。"
   },
   "patchNotes": {
     "title": "版本更新",
@@ -581,6 +583,7 @@
     "fileChanged": "已在游戏文件中调整。",
     "textEnglishOnly": "说明文字已调整。显示英文原文",
     "showEnglishText": "显示英文原文",
+    "effectTextPending": "效果说明尚未公开",
     "landedFromPbe": "已从 PBE 上线",
     "hotfixBadge": "正式服即时修正",
     "freshnessToday": "今日检测",
@@ -727,6 +730,7 @@
     "dataSource_arammayhem": "统计数据来自 arammayhem.com，该网站未注明数据出处，也未公布场次；数据似乎来自国服（未经证实）。游戏数据来自 Riot 的 CommunityDragon 和 Data Dragon。",
     "dataSource_aramgg": "强化符文统计数据来自 ARAMGG；该网站表示其排名基于腾讯中国公开统计快照（我们尚未证实）。游戏数据来自 Riot 的 CommunityDragon 和 Data Dragon。",
     "dataSource_aramkit": "强化符文统计数据来自 ARAMKit；该网站表示其数据为对局样本，未说明来自哪个服务器（我们尚未证实）。游戏数据来自 Riot 的 CommunityDragon 和 Data Dragon。",
+    "dataSource_aramhex": "强化符文统计数据来自 AramHex（github.com/czgreat/aramhex-data），统计它自行采集的国服海克斯大乱斗对局；仅在版本刚更新、主要来源还没有新版数据时使用（我们尚未核实）。游戏资料来自 Riot 的 CommunityDragon 与 Data Dragon。",
     "notAffiliated": "与拳头游戏无关联",
     "patchLabel": "版本 {patch}",
     "lastUpdated": "更新于 {date}",
@@ -1178,7 +1182,8 @@
     "dataTitle": "数据与更正",
     "dataBody_arammayhem": "游戏数据来源为 arammayhem.com 与 Riot 的 Data Dragon。发现错误吗？告诉我们，我们会修正。",
     "dataBody_aramgg": "游戏数据来源为 ARAMGG 与 Riot 的 Data Dragon。发现错误吗？告诉我们，我们会修正。",
-    "dataBody_aramkit": "游戏数据来源为 ARAMKit 与 Riot 的 Data Dragon。发现错误吗？告诉我们，我们会修正。"
+    "dataBody_aramkit": "游戏数据来源为 ARAMKit 与 Riot 的 Data Dragon。发现错误吗？告诉我们，我们会修正。",
+    "dataBody_aramhex": "游戏资料来源为 AramHex 与 Riot 的 Data Dragon。发现错误？告诉我们，我们会修正。"
   },
   "privacy": {
     "title": "隐私与数据使用",
@@ -1187,7 +1192,7 @@
     "s1Title": "我们收集的数据",
     "s1Body": "若你登录，我们会存储你的账号电子邮件（通过 Google 登录）与你保存的决策记录。我们使用 Microsoft Clarity 了解访客如何使用本站，包括使用统计、热图与会话录制（输入的文字会被遮蔽）。Clarity 会设置 Cookie；在欧洲经济区、英国与瑞士，未经你同意不会设置。",
     "s2Title": "wasfun.app 对局分享",
-    "s2Body": "使用我们的免费桌面悬浮窗 wasfun.app，必须同意对局分享。每局结束后，它会从英雄联盟客户端读取你自己最近的海克斯大乱斗对局，并以匿名安装密钥上传：一组打乱的对局代码、版本、对局时长与获胜队伍、每位玩家的英雄、强化符文、装备、击杀、死亡、助攻与伤害，以及悬浮窗在你屏幕上读到的强化符文卡片。它绝不发送你的 Riot ID、名称、账号 ID 或聊天内容，绝不读取其他玩家的对局记录，每天最多发送 40 局。要停止分享，请卸载本程序。",
+    "s2Body": "使用我们的免费桌面悬浮窗 wasfun.app，必须同意对局分享。每局结束后，它会从英雄联盟客户端读取你自己最近的海克斯大乱斗对局，并以匿名安装密钥上传：一组打乱的对局代码、版本、对局时长与获胜队伍、每位玩家的英雄、强化符文、装备、击杀、死亡、助攻与伤害，以及悬浮窗在你屏幕上读到的强化符文卡片。它绝不发送任何人的 Riot ID、名称、账号 ID 或聊天内容，每天最多上传 200 局。在海克斯大乱斗选人时，它也会读取你自己队伍玩家最近的海克斯大乱斗对局（不读对方队伍，也不读隐藏名称的玩家），在你的屏幕上显示他们的实力分与队内排名，并以同样的匿名形式上传这些对局（不含强化符文卡片）。托盘的“Show teammates' recent games”开关可以关闭。要停止分享，请卸载本程序。",
     "s3Title": "广告",
     "s3Body": "公开页面可能显示 Google AdSense 广告。会员不会看到广告，选择界面和 wasfun.app 也从不显示广告。欧洲经济区、英国和瑞士的访客会先看到 Google 的同意消息，并可随时通过其中的隐私设置链接更改选择。",
     "s4Title": "Cookie",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "公开数据管线整合 arammayhem、Riot 的 CommunityDragon 与 Data Dragon 数据，以及英雄联盟 Wiki。管线每日运行，并会随当前版本与来源数据变化更新公开目录。",
     "dataBody_aramgg": "公开数据管线整合 ARAMGG、Riot 的 CommunityDragon 与 Data Dragon 数据，以及英雄联盟 Wiki。管线每日运行，并会随当前版本与来源数据变化更新公开目录。",
     "dataBody_aramkit": "公开数据管线整合 ARAMKit、Riot 的 CommunityDragon 与 Data Dragon 数据，以及英雄联盟 Wiki。管线每日运行，并会随当前版本与来源数据变化更新公开目录。",
+    "dataBody_aramhex": "公开数据管线整合 AramHex（github.com/czgreat/aramhex-data，版本刚更新时使用）、Riot 的 CommunityDragon 与 Data Dragon 数据，以及英雄联盟 Wiki。管线每日运行，并随当前版本与来源数据变化更新公开目录。",
     "disclaimerTitle": "Riot Games 声明",
     "contactTitle": "联系我们",
     "contactBody": "有问题、发现数据错误，或想提供意见吗？欢迎联系我们。",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "查看 {rarity} 强度榜",
     "detailUngraded": "此强化符文目前没有评级：未上线，或数据来源没有可靠数据。",
     "detailNoData": "暂无胜率、选取率与评级：数据来源还没有这个强化符文的数据，有数据后会自动显示。",
+    "detailUnseen": "本版本 {source} 的对局中没有这个强化符文，所以没有胜率、选取率与评级。游戏文件里仍有它；只有 Riot 公告后，我们才会标示为已移除。",
     "noDataHeading": "暂无数据",
     "oddsTitle": "强化符文稀有度概率",
     "oddsAnswer": "第 1 轮强化符文有 {pct}% 是{rarity}，{prismatic}% 是棱彩。",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "按上一轮的稀有度，下一轮各稀有度的概率。",
     "oddsStep": "第 {from} 轮 → 第 {to} 轮",
     "oddsAfter": "上一轮{rarity}",
-    "oddsNote": "数据来自 ARAMKit 本版本的对局。轮次按实际选取强化符文的顺序计算。",
+    "oddsNote": "数据来自本版本的对局。轮次按实际选取强化符文的顺序计算。",
     "metaIndexTitle": "海克斯大乱斗（海斗）强化符文强度榜：最强符文排名",
     "metaTitle": "海克斯大乱斗（海斗）{rarity}强化符文强度榜"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "胜率与选取率来自 arammayhem.com，每日抓取。该网站没有说明数据来源；看起来覆盖中国服务器的对局，但我们无法证实。它只公布比率、不公布场数，而且强化符文结果是所有英雄合计：各英雄的强化符文胜率只是每个强化符文整体胜率的副本，所以我们从不把它当成英雄自己的胜率。",
     "sources_p_aramgg": "胜率与选取率来自 ARAMGG（aramgg.com），每日抓取。ARAMGG 表示其英雄与强化符文排名基于腾讯中国公开统计快照，且其出装使用公开的第三方 API；这两项说法我们都尚未证实。ARAMGG 对部分数据行公布场数，其各英雄的强化符文胜率在有提供时为该英雄自身的数据。公开页面显示的是每个强化符文在所有英雄合计的比率。",
     "sources_p_aramkit": "胜率与选取率来自 ARAMKit（aramkit.com），每次 ARAMKit 发布新数据时抓取一次。ARAMKit 表示其数据来自对局样本、公开游戏资源与自动化处理；它未说明对局来自哪个服务器，我们也尚未证实其数据。ARAMKit 为其数据行公布场数，其各英雄的强化符文胜率为该英雄自身的数据。公开页面显示的是每个强化符文在所有英雄合计的比率。",
+    "sources_p_aramhex": "胜率与选取率来自 AramHex（github.com/czgreat/aramhex-data），仅在版本刚更新、主要来源还没有新版数据时使用。AramHex 统计它自行采集的国服海克斯大乱斗对局；我们尚未核实其数据。它为每一行公布场数与胜场，各英雄的强化符文胜率是该英雄自身的数据。梯队与选取率由我们根据它的场数计算。公开页面显示的是每个强化符文在所有英雄合计的比率。",
     "estimand_h": "测量的是什么",
     "estimand_p": "数字是“选了这个选项的对局胜率”。这是关联而非因果：较强的玩家和较长的对局可能更常选某些选项。每个选项会与同稀有度的其他选项比较（差值），噪声按整组的平均胜率计算，而不是它自己的胜率。",
     "letters_h": "评级的含义",
@@ -1426,7 +1434,8 @@
     "cannot_p": "来源没有误差范围，评级也不会只用单一英雄的对局来评。出装顺序的胜率只计算完成该路线的对局，因此路线只互相排名，从不给评级。",
     "provenance_arammayhem": "数据：arammayhem.com（未说明来源；地区未证实）。英雄与物品数据：Riot Games（Data Dragon、CommunityDragon）。",
     "provenance_aramgg": "数据：ARAMGG（表示其排名使用腾讯中国公开统计快照；我们未证实）。英雄与物品数据：Riot Games（Data Dragon、CommunityDragon）。",
-    "provenance_aramkit": "数据：ARAMKit（未说明对局来自哪个服务器；我们未证实）。英雄与物品数据：Riot Games（Data Dragon、CommunityDragon）。"
+    "provenance_aramkit": "数据：ARAMKit（未说明对局来自哪个服务器；我们未证实）。英雄与物品数据：Riot Games（Data Dragon、CommunityDragon）。",
+    "provenance_aramhex": "数据：AramHex，github.com/czgreat/aramhex-data（国服对局；我们未核实）。英雄与装备资料：Riot Games（Data Dragon、CommunityDragon）。"
   },
   "swap": {
     "title": "换角检查",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "所有英雄合计的胜率与选取率，来自 arammayhem.com。点击强化符文查看效果、版本改动与适合的英雄。",
     "lead_aramgg": "所有英雄合计的胜率与选取率，来自 ARAMGG。点击强化符文查看效果、版本改动与适合的英雄。",
     "lead_aramkit": "所有英雄合计的胜率与选取率，来自 ARAMKit。点击强化符文查看效果、版本改动与适合的英雄。",
+    "lead_aramhex": "所有英雄合计的胜率与选取率，来自 AramHex。点击强化符文查看效果、版本变更与适合的英雄。",
     "leadNoStats": "海克斯大乱斗的所有强化符文。点击查看效果与版本改动。",
     "statsDate": "数据统计于 {date}",
     "tabAll": "全部",
@@ -1636,6 +1646,8 @@
     "colAugment": "强化符文",
     "noMatch": "没有符合筛选条件的强化符文。",
     "metaDisabled": "本版本停用 · 海克斯大乱斗中不会出现",
+    "metaUnseen": "本版本 {source} 对局中没有出现",
+    "tabNotInGames": "不在对局中",
     "metaRetired": "已移除 · 海克斯大乱斗中不再出现",
     "metaNoStats": "来源数据尚未收录",
     "metaNew": "本版本新增 · 暂无数据",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "按评分引擎为 {champion} 排序。WR 与 PR 都是该强化符文在所有英雄合计的整体数据，并非 {champion} 自身。{wrNote}“出现”是来源给出的该强化符文在 {champion} 上的出现率；来源未定义分母，也未公布场次，因此我们不把它标成 PR。数据来自 arammayhem.com（未注明数据出处）。",
     "footnote_aramgg": "按评分引擎为 {champion} 排序。WR 与 PR 都是该强化符文在所有英雄合计的整体数据，并非 {champion} 自身。{wrNote}“出现”是 ARAMGG 给出的该强化符文在 {champion} 上的出现率；其分母未定义，因此我们不把它标成 PR。数据来自 ARAMGG，该网站表示其基于腾讯中国公开统计快照。",
     "footnote_aramkit": "按评分引擎为 {champion} 排序。WR 与 PR 都是该强化符文在所有英雄合计的整体数据，并非 {champion} 自身。{wrNote}“出现”是 ARAMKit 给出的该强化符文在 {champion} 上的比率；其分母未定义，因此我们不把它标成 PR。数据来自 ARAMKit。",
+    "footnote_aramhex": "按评分引擎为 {champion} 排序。WR 与 PR 都是该强化符文在所有英雄合计的整体数据，并非 {champion} 自身。{wrNote}“出现”是 {champion} 的对局中持有该强化符文的比例，根据 AramHex 的场数计算。数据来自 AramHex。",
     "footnoteChampion": "胜率与选用率是 {champion} 自身搭配每个强化符文的数据，来自 {source}；选择某一次选取时只显示该次的数据。少于 {min} 场的行会变暗并排在最后。搭配理由来自我们的评分引擎。",
     "footnoteChampionEmpirical": "胜率与选用率是 {champion} 自身搭配每个强化符文的数据，来自 {source}；选择某一次选取时只显示该次的数据。少于 {min} 场的行会变暗并排在最后。每条理由比较该强化符文在 {champion} 身上与在所有英雄身上的表现。",
     "wrNote_globalCopy": "来源的分英雄强化符文 WR 只是整体 WR 的复制值。",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "英雄与强化符文数据来自 arammayhem.com。该网站未注明数据出处，也未公布样本群体和场次，请将比率视为估计值。强化符文胜率与选取率为所有英雄合计。效果与图标来自 Riot 的游戏数据。",
     "faqDataA_aramgg": "英雄与强化符文数据来自 ARAMGG。ARAMGG 表示其排名基于腾讯中国公开统计快照；我们尚未证实，且其样本群体并未完整公开，请将比率视为估计值。强化符文胜率与选取率为所有英雄合计。效果与图标来自 Riot 的游戏数据。",
     "faqDataA_aramkit": "英雄与强化符文数据来自 ARAMKit。ARAMKit 表示其数据来自对局样本、公开游戏资源与自动化处理；它未说明对局来自哪个服务器，样本群体也未完整公开，我们尚未证实，请将比率视为估计值。强化符文胜率与选取率为所有英雄合计。效果与图标来自 Riot 的游戏数据。",
+    "faqDataA_aramhex": "版本刚更新、主要来源还没有新版数据时，英雄与强化符文数据来自 AramHex（github.com/czgreat/aramhex-data）。AramHex 统计它自行采集的国服海克斯大乱斗对局；我们尚未核实，请把比率视为估计值。强化符文胜率与选取率为所有英雄合计。效果与图标来自 Riot 的游戏资料。",
     "faqRiotQ": "Riot 允许吗？",
     "faqRiotA": "wasfun.lol 使用公开数据与你自行输入的内容，不会自动操作游戏或访问隐藏信息，且与 Riot Games 无关。",
     "billingTitle": "账单",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "配合你拿的强化符文",
     "fitsHint": "在你拿的强化符文上点「选了这张」，这里就会列出这个英雄带着它时胜率最高的装备。",
     "fitsNone": "你拿的强化符文还没有 {min} 场以上的搭配装备。",
-    "fitsLift": "ARAMKit 算的加成：带这张强化符文时这件装备多出的百分点"
+    "fitsLift": "加成：带这张强化符文时这件装备多出的百分点"
   },
   "loadout": {
     "title": "{champion} 的出场配置",

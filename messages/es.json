@@ -136,6 +136,7 @@
     "lead_arammayhem": "Tiers, tasas de victorias y un plan para cada campeón. Estadísticas de arammayhem.com.",
     "lead_aramgg": "Tiers, tasas de victorias y un plan para cada campeón. Estadísticas de ARAMGG.",
     "lead_aramkit": "Tiers, tasas de victorias y un plan para cada campeón. Estadísticas de ARAMKit.",
+    "lead_aramhex": "Niveles, tasas de victoria y un plan para cada campeón. Estadísticas de AramHex.",
     "searchChamps": "Buscar entre {count} campeones",
     "browseTiers": "Ver tiers",
     "statChampions": "Campeones",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Tiers y tasas de victorias de arammayhem.com.",
     "lead_aramgg": "Tiers y tasas de victorias de ARAMGG.",
     "lead_aramkit": "Tiers y tasas de victorias de ARAMKit.",
+    "lead_aramhex": "Niveles y tasas de victoria de AramHex.",
     "changeNote": "▲▼ muestran el cambio desde el parche {patch}.",
     "pageTitle": "Tiers de campeones",
     "sideBlue": "Lado azul",
@@ -537,7 +539,7 @@
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Inicia sesión gratis con Google para ver más campeones con los que {name} es fuerte o débil.",
     "whoMoreCta": "Inicia sesión para ver más",
-    "highRankNote": "Tasa de victoria en el grupo de rangos altos de ARAMKit (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos."
+    "highRankNote": "Tasa de victoria en el grupo de rangos altos (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",
@@ -622,11 +624,11 @@
     "standardCost": "Precio estándar {cost}",
     "rateWithin": "Clasificado entre {cls}",
     "usageChampions": "Campeones que lo construyen",
-    "usageChampionsNote": "Mejor tasa de victorias primero, solo campeones con {min}+ partidas. El número verde o rojo compara el objeto con los demás objetos terminados del campeón. Sumas de wasfun con datos de ARAMKit.",
+    "usageChampionsNote": "Mejor tasa de victorias primero, solo campeones con {min}+ partidas. El número verde o rojo compara el objeto con los demás objetos terminados del campeón. Sumas de wasfun.",
     "usageVs": "Puntos por encima o por debajo de los demás objetos terminados del campeón",
     "usageAugments": "Aumentos que llevan sus compradores",
-    "usageAugmentsNote": "Todos los campeones sumados, solo {min}+ partidas. Junto a la tasa de victorias está la mejora de ARAMKit.",
-    "usageLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos",
+    "usageAugmentsNote": "Todos los campeones sumados, solo {min}+ partidas. Junto a la tasa de victorias está la mejora de la pareja.",
+    "usageLift": "Mejora para este objeto con este aumento, en puntos",
     "perfTitle": "Tasa de victoria y de selección",
     "perfAnswer": "{name} gana el {wr}% de las partidas en las que se completa, y rinde mejor en {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} gana el {wr}% de las partidas en las que se completa.",
@@ -634,7 +636,7 @@
     "perfBySlot": "Por orden de objeto",
     "perfSlot": "Objeto {slot}",
     "perfVsAll": "Comparado con la tasa de victoria total del objeto",
-    "perfNote": "Datos de objetos de ARAMKit con todos los campeones. La tasa de selección es la parte de jugadores que completaron el objeto (en total o en esa clase); por orden, es la parte del objeto entre todos los objetos completados en ese puesto. El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
+    "perfNote": "Datos de objetos con todos los campeones. La tasa de selección es la parte de jugadores que completaron el objeto (en total o en esa clase); por orden, es la parte del objeto entre todos los objetos completados en ese puesto. El objeto 1 es el primer objeto completado del campeón. Los objetos posteriores llegan en partidas más largas, así que compara los órdenes entre sí, no con las tasas de victoria de campeones. Solo casillas con {min}+ partidas."
   },
   "patchNotes": {
     "title": "Notas del parche",
@@ -663,6 +665,7 @@
     "fileChanged": "Cambiado en los archivos del juego.",
     "textEnglishOnly": "El texto cambió. Mostrar el texto en inglés",
     "showEnglishText": "Mostrar el texto en inglés",
+    "effectTextPending": "Texto del efecto aún no publicado",
     "landedFromPbe": "Llegó desde el PBE",
     "hotfixBadge": "CORRECCIÓN EN VIVO",
     "freshnessToday": "Detectado hoy",
@@ -809,6 +812,7 @@
     "dataSource_arammayhem": "Estadísticas de arammayhem.com, que no indica su fuente de datos ni publica el número de partidas; parecen cubrir los servidores chinos (sin verificar). Datos del juego de CommunityDragon y Data Dragon de Riot.",
     "dataSource_aramgg": "Estadísticas de aumentos de ARAMGG, que afirma que sus clasificaciones se basan en capturas de estadísticas públicas de Tencent China (no lo hemos verificado). Datos del juego de CommunityDragon y Data Dragon de Riot.",
     "dataSource_aramkit": "Estadísticas de aumentos de ARAMKit, que describe sus datos como muestras de partidas y no indica de qué servidor provienen (no lo hemos verificado). Datos del juego de CommunityDragon y Data Dragon de Riot.",
+    "dataSource_aramhex": "Estadísticas de aumentos de AramHex (github.com/czgreat/aramhex-data), que cuenta partidas de ARAM: Caos del servidor chino que recoge por su cuenta; lo usamos al inicio de un parche hasta que nuestra fuente principal tenga datos (no lo hemos verificado). Datos del juego de CommunityDragon y Data Dragon de Riot.",
     "notAffiliated": "No afiliado a Riot Games",
     "patchLabel": "Parche {patch}",
     "lastUpdated": "Actualizado el {date}",
@@ -1246,7 +1250,8 @@
     "dataTitle": "Datos y correcciones",
     "dataBody_arammayhem": "Los datos del juego provienen de arammayhem.com y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos.",
     "dataBody_aramgg": "Los datos del juego provienen de ARAMGG y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos.",
-    "dataBody_aramkit": "Los datos del juego provienen de ARAMKit y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos."
+    "dataBody_aramkit": "Los datos del juego provienen de ARAMKit y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos.",
+    "dataBody_aramhex": "Los datos del juego provienen de AramHex y de Data Dragon de Riot. ¿Ves algún error? Avísanos y lo corregiremos."
   },
   "privacy": {
     "title": "Privacidad y uso de datos",
@@ -1255,7 +1260,7 @@
     "s1Title": "Qué recopilamos",
     "s1Body": "Si inicias sesión, guardamos el correo de tu cuenta (mediante el inicio de sesión con Google) y tu historial de decisiones guardado. Usamos Microsoft Clarity para ver cómo se usa el sitio, mediante estadísticas de uso, mapas de calor y grabaciones de sesión con el texto escrito oculto. Clarity usa cookies, salvo en el EEE, el Reino Unido y Suiza, donde no las usa sin tu consentimiento.",
     "s2Title": "Compartir partidas en wasfun.app",
-    "s2Body": "Usar wasfun.app, nuestra superposición de escritorio gratuita, requiere aceptar compartir partidas. Después de cada partida lee tus propias partidas recientes de ARAM: Caos desde el cliente de League y las sube con una clave de instalación anónima: un código cifrado por partida, el parche, la duración y el equipo ganador, y de cada jugador el campeón, los aumentos, los objetos, asesinatos, muertes, asistencias y daño, además de las cartas de aumento que la superposición leyó en tu pantalla. Nunca envía tu Riot ID, nombre, ID de cuenta ni chat, nunca lee el historial de otros jugadores y envía como máximo 40 al día. Para dejar de compartir, desinstala la aplicación.",
+    "s2Body": "Usar wasfun.app, nuestra superposición de escritorio gratuita, requiere aceptar compartir partidas. Después de cada partida lee tus propias partidas recientes de ARAM: Caos desde el cliente de League y las sube con una clave de instalación anónima: un código cifrado por partida, el parche, la duración y el equipo ganador, y de cada jugador el campeón, los aumentos, los objetos, asesinatos, muertes, asistencias y daño, además de las cartas de aumento que la superposición leyó en tu pantalla. Nunca envía el Riot ID, nombre, ID de cuenta ni chat de nadie y sube como máximo 200 al día. En la selección de campeones de ARAM: Caos también lee las partidas recientes de Caos de los jugadores de tu propio equipo (nunca del equipo rival ni de quien oculta su nombre) para mostrar en tu pantalla su puntuación y su puesto dentro del equipo, y sube esas partidas de la misma forma anónima, sin cartas de aumento. El interruptor de la bandeja \"Show teammates' recent games\" lo desactiva. Para dejar de compartir, desinstala la aplicación.",
     "s3Title": "Publicidad",
     "s3Body": "Las páginas públicas pueden mostrar anuncios de Google AdSense. Los miembros no ven ninguno, y la pantalla de selección y wasfun.app nunca muestran anuncios. A los visitantes del EEE, el Reino Unido y Suiza se les pregunta primero en el mensaje de consentimiento de Google, y pueden cambiar su elección desde su enlace de configuración de privacidad.",
     "s4Title": "Cookies",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "Nuestro proceso de datos públicos combina arammayhem, los datos de CommunityDragon y Data Dragon de Riot y la wiki de League of Legends. Se ejecuta a diario y actualiza el catálogo público a medida que cambian el parche actual y los datos de origen.",
     "dataBody_aramgg": "Nuestro proceso de datos públicos combina ARAMGG, los datos de CommunityDragon y Data Dragon de Riot y la wiki de League of Legends. Se ejecuta a diario y actualiza el catálogo público a medida que cambian el parche actual y los datos de origen.",
     "dataBody_aramkit": "Nuestro proceso de datos públicos combina ARAMKit, los datos de CommunityDragon y Data Dragon de Riot y la wiki de League of Legends. Se ejecuta a diario y actualiza el catálogo público a medida que cambian el parche actual y los datos de origen.",
+    "dataBody_aramhex": "Nuestro sistema de datos públicos combina AramHex (github.com/czgreat/aramhex-data, al inicio de un parche), los datos de CommunityDragon y Data Dragon de Riot y la wiki de League of Legends. Se ejecuta a diario y actualiza el catálogo público cuando cambian el parche actual o los datos de origen.",
     "disclaimerTitle": "Aviso legal de Riot Games",
     "contactTitle": "Contacto",
     "contactBody": "¿Tienes una pregunta, encontraste un problema con los datos o quieres darnos tu opinión? Ponte en contacto.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "Ver la lista de tiers de {rarity}",
     "detailUngraded": "Este aumento no tiene letra por ahora: no está activo o la fuente no tiene una fila confiable para él.",
     "detailNoData": "Aún no hay tasa de victoria, de selección ni nota: la fuente no ha medido este aumento. Aparecerán solas cuando lo haga.",
+    "detailUnseen": "{source} no tiene ninguna partida con este aumento en este parche, así que no hay tasa de victoria, de selección ni nota. Sigue en los archivos del juego; solo lo marcamos como retirado cuando Riot lo anuncia.",
     "noDataHeading": "Aún sin datos",
     "oddsTitle": "Probabilidad de rareza de los aumentos",
     "oddsAnswer": "La primera ronda de aumentos es {rarity} el {pct}% de las veces, y prismática el {prismatic}%.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "La probabilidad de la siguiente ronda, según la rareza de la ronda anterior.",
     "oddsStep": "Ronda {from} → ronda {to}",
     "oddsAfter": "Tras {rarity}",
-    "oddsNote": "Partidas de este parche en ARAMKit. Las rondas cuentan los aumentos elegidos de verdad, en orden.",
+    "oddsNote": "Partidas de este parche. Las rondas cuentan los aumentos elegidos de verdad, en orden.",
     "metaIndexTitle": "Tier list de aumentos de ARAM: Caos (ARAM Mayhem)",
     "metaTitle": "Aumentos de {rarity}: tier list de ARAM: Caos (ARAM Mayhem)"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "Las tasas de victorias y de selección provienen de arammayhem.com y se obtienen a diario. Ese sitio no dice de dónde vienen sus números; parecen cubrir partidas de los servidores chinos, algo que no hemos podido verificar. Publica tasas, no cantidades de partidas, y publica los resultados de los aumentos de todos los campeones juntos: sus tasas de victorias de aumentos por campeón son copias de la tasa general de cada aumento, así que nunca las mostramos como propias de un campeón.",
     "sources_p_aramgg": "Las tasas de victorias y de selección provienen de ARAMGG (aramgg.com) y se obtienen a diario. ARAMGG dice que sus clasificaciones de campeones y aumentos se basan en capturas de estadísticas públicas de Tencent China y que sus builds usan API públicas de terceros; no hemos verificado ninguna de las dos afirmaciones. ARAMGG publica cantidades de partidas en algunas filas, y sus tasas de victorias de aumentos por campeón son específicas de cada campeón cuando las proporciona. Las páginas públicas muestran la tasa de cada aumento entre todos los campeones.",
     "sources_p_aramkit": "Las tasas de victorias y de selección provienen de ARAMKit (aramkit.com) y se leen una vez por cada publicación de datos de ARAMKit. ARAMKit dice que sus datos provienen de muestras de partidas, recursos públicos del juego y procesamiento automatizado; no indica de qué servidor provienen sus partidas, y no hemos verificado sus datos. ARAMKit publica cantidades de partidas en sus filas, y sus tasas de victorias de aumentos por campeón son específicas de cada campeón. Las páginas públicas muestran la tasa de cada aumento entre todos los campeones.",
+    "sources_p_aramhex": "Las tasas de victoria y de elección vienen de AramHex (github.com/czgreat/aramhex-data), que usamos al inicio de un parche hasta que nuestra fuente principal tenga datos. AramHex cuenta partidas de ARAM: Caos del servidor chino que recoge por su cuenta; no hemos verificado sus datos. Publica partidas y victorias en cada fila, y sus tasas de victoria de aumentos por campeón son las de ese campeón. Los niveles y las tasas de elección los calculamos nosotros a partir de sus cifras. Las páginas públicas muestran la tasa de cada aumento con todos los campeones.",
     "estimand_h": "Qué se mide",
     "estimand_p": "El número es la tasa de victorias en las partidas en las que se tomó la opción. Es una asociación, no una causa: los jugadores más fuertes y las partidas más largas pueden tomar algunas opciones con más frecuencia. Cada opción se compara con las demás opciones de su rareza (diferencia), y su ruido usa la tasa de victorias promedio del conjunto, nunca la propia.",
     "letters_h": "Qué significa una letra",
@@ -1426,7 +1434,8 @@
     "cannot_p": "La fuente no da márgenes de error, y ninguna letra se califica con las partidas de un solo campeón. Las tasas de victorias del orden de la build solo cuentan partidas que completaron la ruta, así que las rutas se ordenan entre sí y nunca se califican.",
     "provenance_arammayhem": "Datos: arammayhem.com (fuente no indicada; región sin verificar). Datos de campeones y objetos: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Datos: ARAMGG (dice que sus clasificaciones usan capturas de estadísticas públicas de Tencent China; no lo hemos verificado). Datos de campeones y objetos: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Datos: ARAMKit (no indica de qué servidor provienen sus partidas; no lo hemos verificado). Datos de campeones y objetos: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Datos: ARAMKit (no indica de qué servidor provienen sus partidas; no lo hemos verificado). Datos de campeones y objetos: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Datos: AramHex, github.com/czgreat/aramhex-data (partidas del servidor chino; no verificado por nosotros). Datos de campeones y objetos: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Revisión de cambio",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "Tasas de victorias y de selección entre todos los campeones, de arammayhem.com. Selecciona un aumento para ver su efecto, sus cambios de parche y los campeones a los que les queda.",
     "lead_aramgg": "Tasas de victorias y de selección entre todos los campeones, de ARAMGG. Selecciona un aumento para ver su efecto, sus cambios de parche y los campeones a los que les queda.",
     "lead_aramkit": "Tasas de victorias y de selección entre todos los campeones, de ARAMKit. Selecciona un aumento para ver su efecto, sus cambios de parche y los campeones a los que les queda.",
+    "lead_aramhex": "Tasas de victoria y de elección con todos los campeones, de AramHex. Elige un aumento para ver su efecto, sus cambios de parche y los campeones que le van bien.",
     "leadNoStats": "Todos los aumentos de ARAM: Caos. Selecciona uno para ver su efecto y sus cambios de parche.",
     "statsDate": "Estadísticas medidas el {date}",
     "tabAll": "Todos",
@@ -1636,6 +1646,8 @@
     "colAugment": "Aumento",
     "noMatch": "Ningún aumento coincide con ese filtro.",
     "metaDisabled": "Desactivado este parche · no se ofrece en ARAM: Caos",
+    "metaUnseen": "No aparece en las partidas de {source} de este parche",
+    "tabNotInGames": "Fuera de partidas",
     "metaRetired": "Retirado · ya no se ofrece en ARAM: Caos",
     "metaNoStats": "Todavía no está en las estadísticas de la fuente",
     "metaNew": "Nuevo en este parche · aún sin datos",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "Clasificado por nuestro motor de calificación para {champion}. Las tasas de victorias y de selección son las de cada aumento entre todos los campeones, no las propias de {champion}. {wrNote} “Visto” es la tasa de aparición que la fuente da para ese aumento en {champion}; la fuente no define su denominador ni publica cantidades de partidas, así que no la presentamos como tasa de selección. Estadísticas de arammayhem.com, que no indica su fuente de datos.",
     "footnote_aramgg": "Clasificado por nuestro motor de calificación para {champion}. Las tasas de victorias y de selección son las de cada aumento entre todos los campeones, no las propias de {champion}. {wrNote} “Visto” es la tasa de aparición de ARAMGG para ese aumento en {champion}; su denominador no está definido, así que no la presentamos como tasa de selección. Estadísticas de ARAMGG, que dice que se basan en capturas de estadísticas públicas de Tencent China.",
     "footnote_aramkit": "Clasificado por nuestro motor de calificación para {champion}. Las tasas de victorias y de selección son las de cada aumento entre todos los campeones, no las propias de {champion}. {wrNote} “Visto” es la tasa de ARAMKit para ese aumento en {champion}; su denominador no está definido, así que no la presentamos como tasa de selección. Estadísticas de ARAMKit.",
+    "footnote_aramhex": "Ordenado por nuestro motor de valoración para {champion}. WR y PR son las tasas de cada aumento con todos los campeones, no las de {champion}. {wrNote} «Visto» es la proporción de partidas de {champion} en las que se tenía el aumento, según las cifras de AramHex. Estadísticas de AramHex.",
     "footnoteChampion": "La tasa de victorias y la tasa de selección son las propias de {champion} con cada aumento, de {source}; una elección las muestra solo para esa elección. Las filas con menos de {min} partidas aparecen atenuadas y al final. Los motivos de encaje provienen de nuestro motor de calificación.",
     "footnoteChampionEmpirical": "La tasa de victorias y la tasa de selección son las propias de {champion} con cada aumento, de {source}; una elección las muestra solo para esa elección. Las filas con menos de {min} partidas aparecen atenuadas y al final. Cada motivo compara cómo rinde un aumento con {champion} y con todos los campeones.",
     "wrNote_globalCopy": "La tasa de victorias de aumentos por campeón de la fuente es una copia del valor global.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "Las estadísticas de campeones y aumentos provienen de arammayhem.com. No indica su fuente de datos ni publica su población ni sus cantidades de partidas, así que considera las tasas como estimaciones. Las tasas de victorias y de selección de los aumentos se miden entre todos los campeones. Los efectos y los íconos provienen de los datos del juego de Riot.",
     "faqDataA_aramgg": "Las estadísticas de campeones y aumentos provienen de ARAMGG. ARAMGG dice que sus clasificaciones se basan en capturas de estadísticas públicas de Tencent China; no lo hemos verificado, y no documenta del todo su población, así que considera las tasas como estimaciones. Las tasas de victorias y de selección de los aumentos se miden entre todos los campeones. Los efectos y los íconos provienen de los datos del juego de Riot.",
     "faqDataA_aramkit": "Las estadísticas de campeones y aumentos provienen de ARAMKit. ARAMKit dice que sus datos provienen de muestras de partidas, recursos públicos del juego y procesamiento automatizado; no indica de qué servidor provienen sus partidas ni documenta del todo su población, y no lo hemos verificado, así que considera las tasas como estimaciones. Las tasas de victorias y de selección de los aumentos se miden entre todos los campeones. Los efectos y los íconos provienen de los datos del juego de Riot.",
+    "faqDataA_aramhex": "Al inicio de un parche, hasta que nuestra fuente principal tenga datos, las estadísticas de campeones y aumentos vienen de AramHex (github.com/czgreat/aramhex-data). AramHex cuenta partidas de ARAM: Caos del servidor chino que recoge por su cuenta; no lo hemos verificado, así que toma las tasas como estimaciones. Las tasas de victoria y de elección de los aumentos se miden con todos los campeones. Los efectos y los iconos vienen de los datos del juego de Riot.",
     "faqRiotQ": "¿Riot permite esto?",
     "faqRiotA": "wasfun.lol usa datos públicos y lo que tú ingresas manualmente. No automatiza el juego ni accede a información oculta, y no está afiliado a Riot Games.",
     "billingTitle": "Facturación",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "Objetos para tus aumentos",
     "fitsHint": "Toca «Tomé esta» en el aumento que elijas y aquí verás los objetos con los que este campeón ganó más llevándolo.",
     "fitsNone": "Aún ningún objeto tiene {min}+ partidas con los aumentos que tomaste.",
-    "fitsLift": "Mejora de ARAMKit para este objeto con este aumento, en puntos"
+    "fitsLift": "Mejora para este objeto con este aumento, en puntos"
   },
   "loadout": {
     "title": "Configuración de {champion}",

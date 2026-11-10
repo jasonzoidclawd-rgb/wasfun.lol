@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "latest",
   "lane": "live",
-  "current_open_cycle": "26.21",
-  "observed_at": "2026-11-03T17:40:12.050045Z",
+  "current_open_cycle": "26.22",
+  "observed_at": "2026-11-10T04:08:27.231581Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -317,6 +317,54 @@
       "base_version": "16.21.8342754+branch.releases-16-21.content.release",
       "target_branch": "latest",
       "target_version": "16.21.8342754+branch.releases-16-21.content.release"
+    },
+    {
+      "entity_type": "augment",
+      "source_patch_label": "26.22",
+      "base_branch": "latest",
+      "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+      "target_branch": "latest",
+      "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+    },
+    {
+      "entity_type": "augment",
+      "source_patch_label": "26.22",
+      "base_branch": "latest",
+      "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+      "target_branch": "latest",
+      "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.22",
+      "base_branch": "latest",
+      "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+      "target_branch": "latest",
+      "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.22",
+      "base_branch": "latest",
+      "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+      "target_branch": "latest",
+      "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.22",
+      "base_branch": "latest",
+      "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+      "target_branch": "latest",
+      "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.22",
+      "base_branch": "latest",
+      "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+      "target_branch": "latest",
+      "target_version": "16.22.8348910+branch.releases-16-22.content.release"
     }
   ],
   "events": [
@@ -14354,6 +14402,411 @@
         "base_version": "16.20.8248524+branch.releases-16-20.content.release",
         "target_branch": "latest",
         "target_version": "16.21.8298620+branch.releases-16-21.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "10",
+      "slug": "kayle",
+      "names": {
+        "en": "Kayle"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.Q.cooldown_coefficients",
+        "abilities.R.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.Q.cooldown_coefficients": [
+          12.0,
+          11.0,
+          10.0,
+          9.0,
+          8.0,
+          7.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          160.0,
+          120.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "after": {
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.5,
+          9.0,
+          8.5,
+          8.0,
+          8.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          140.0,
+          110.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "800",
+      "slug": "mel",
+      "names": {
+        "en": "Mel"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.cost_coefficients",
+        "abilities.Q.cooldown_coefficients",
+        "abilities.Q.cost_coefficients",
+        "abilities.R.cooldown_coefficients",
+        "abilities.W.cooldown_coefficients",
+        "abilities.W.cost_coefficients",
+        "abilities.W.range",
+        "base_stats.armorPerLevel",
+        "base_stats.attackDamage",
+        "base_stats.attackSpeedPerLevel",
+        "base_stats.health",
+        "base_stats.healthPerLevel"
+      ],
+      "before": {
+        "abilities.E.cost_coefficients": [
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          90.0
+        ],
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          6.0
+        ],
+        "abilities.Q.cost_coefficients": [
+          70.0,
+          75.0,
+          80.0,
+          85.0,
+          90.0,
+          90.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          120.0,
+          100.0,
+          80.0,
+          80.0,
+          80.0,
+          60.0
+        ],
+        "abilities.W.cooldown_coefficients": [
+          38.0,
+          35.0,
+          33.0,
+          29.0,
+          26.0,
+          26.0
+        ],
+        "abilities.W.cost_coefficients": [
+          80.0,
+          60.0,
+          40.0,
+          20.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.range": [
+          250.0,
+          250.0,
+          250.0,
+          250.0,
+          250.0,
+          250.0
+        ],
+        "base_stats.armorPerLevel": 5.199999809265137,
+        "base_stats.attackDamage": 54.0,
+        "base_stats.attackSpeedPerLevel": 2.5,
+        "base_stats.health": 630.0,
+        "base_stats.healthPerLevel": 99.0
+      },
+      "after": {
+        "abilities.E.cost_coefficients": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0
+        ],
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ],
+        "abilities.Q.cost_coefficients": [
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0,
+          85.0
+        ],
+        "abilities.R.cooldown_coefficients": [
+          120.0,
+          90.0,
+          60.0,
+          30.0,
+          15.0,
+          10.0
+        ],
+        "abilities.W.cooldown_coefficients": [
+          30.0,
+          28.5,
+          27.0,
+          25.5,
+          24.0,
+          22.5
+        ],
+        "abilities.W.cost_coefficients": [
+          100.0,
+          75.0,
+          50.0,
+          25.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.range": [
+          400.0,
+          400.0,
+          400.0,
+          400.0,
+          400.0,
+          400.0
+        ],
+        "base_stats.armorPerLevel": 5.400000095367432,
+        "base_stats.attackDamage": 52.0,
+        "base_stats.attackSpeedPerLevel": 2.75,
+        "base_stats.health": 590.0,
+        "base_stats.healthPerLevel": 107.0
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "412",
+      "slug": "thresh",
+      "names": {
+        "en": "Thresh"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.effect_amounts.Effect1Amount",
+        "base_stats.attackDamage"
+      ],
+      "before": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          250.0,
+          400.0,
+          550.0,
+          175.0,
+          175.0,
+          0.0
+        ],
+        "base_stats.attackDamage": 56.0
+      },
+      "after": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "base_stats.attackDamage": 54.0
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "112",
+      "slug": "viktor",
+      "names": {
+        "en": "Viktor"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.healthPerLevel"
+      ],
+      "before": {
+        "base_stats.healthPerLevel": 100.0
+      },
+      "after": {
+        "base_stats.healthPerLevel": 105.0
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "904",
+      "slug": "zaahen",
+      "names": {
+        "en": "Zaahen"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.Q.cooldown_coefficients"
+      ],
+      "before": {
+        "abilities.Q.cooldown_coefficients": [
+          10.0,
+          9.0,
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ]
+      },
+      "after": {
+        "abilities.Q.cooldown_coefficients": [
+          8.0,
+          7.5,
+          7.0,
+          6.5,
+          6.0,
+          6.0
+        ]
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "1086",
+      "slug": "doran-s-bow",
+      "names": {
+        "en": "Doran's Bow"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 8</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 7</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "2501",
+      "slug": "overlord-s-bloodmail",
+      "names": {
+        "en": "Overlord's Bloodmail"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 12% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 10% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
+      },
+      "detected_at": "2026-11-04T15:45:12.820419Z",
+      "source_patch_label": "26.22",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.21.8342754+branch.releases-16-21.content.release",
+        "target_branch": "latest",
+        "target_version": "16.22.8348910+branch.releases-16-22.content.release"
       }
     }
   ]

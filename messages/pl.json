@@ -136,6 +136,7 @@
     "lead_arammayhem": "Poziomy, współczynniki zwycięstw i plan dla każdego bohatera. Statystyki z arammayhem.com.",
     "lead_aramgg": "Poziomy, współczynniki zwycięstw i plan dla każdego bohatera. Statystyki z ARAMGG.",
     "lead_aramkit": "Poziomy, współczynniki zwycięstw i plan dla każdego bohatera. Statystyki z ARAMKit.",
+    "lead_aramhex": "Poziomy, współczynniki zwycięstw i plan dla każdego bohatera. Statystyki z AramHex.",
     "searchChamps": "Szukaj wśród {count} bohaterów",
     "browseTiers": "Przeglądaj poziomy",
     "statChampions": "Bohaterowie",
@@ -244,6 +245,7 @@
     "lead_arammayhem": "Poziomy i współczynniki zwycięstw z arammayhem.com.",
     "lead_aramgg": "Poziomy i współczynniki zwycięstw z ARAMGG.",
     "lead_aramkit": "Poziomy i współczynniki zwycięstw z ARAMKit.",
+    "lead_aramhex": "Poziomy i współczynniki zwycięstw z AramHex.",
     "changeNote": "▲▼ pokazują zmianę od patcha {patch}.",
     "pageTitle": "Poziomy bohaterów",
     "sideBlue": "Strona niebieska",
@@ -537,7 +539,7 @@
     "whoBuildsFull": "Pełny build",
     "whoMoreLead": "Zaloguj się za darmo przez Google, aby zobaczyć więcej bohaterów, z którymi {name} jest silne lub słabe.",
     "whoMoreCta": "Zaloguj się, aby zobaczyć więcej",
-    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang ARAMKit (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami."
+    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",
@@ -622,11 +624,11 @@
     "standardCost": "Standardowa cena {cost}",
     "rateWithin": "Uszeregowane wśród: {cls}",
     "usageChampions": "Bohaterowie, którzy go budują",
-    "usageChampionsNote": "Najpierw najwyższy współczynnik zwycięstw, tylko bohaterowie z {min}+ grami. Zielona lub czerwona liczba porównuje przedmiot z innymi ukończonymi przedmiotami bohatera. Sumy wasfun z danych ARAMKit.",
+    "usageChampionsNote": "Najpierw najwyższy współczynnik zwycięstw, tylko bohaterowie z {min}+ grami. Zielona lub czerwona liczba porównuje przedmiot z innymi ukończonymi przedmiotami bohatera. Sumy wasfun.",
     "usageVs": "Punkty powyżej lub poniżej innych ukończonych przedmiotów bohatera",
     "usageAugments": "Ulepszenia jego kupujących",
-    "usageAugmentsNote": "Wszyscy bohaterowie razem, tylko {min}+ gier. Obok współczynnika zwycięstw jest wzrost wg ARAMKit.",
-    "usageLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach",
+    "usageAugmentsNote": "Wszyscy bohaterowie razem, tylko {min}+ gier. Obok współczynnika zwycięstw jest wzrost dla tej pary.",
+    "usageLift": "Wzrost dla tego przedmiotu z tym ulepszeniem, w punktach",
     "perfTitle": "Współczynnik zwycięstw i wyborów",
     "perfAnswer": "{name} wygrywa {wr}% gier, w których zostaje ukończony, najlepiej sprawdza się u klasy {role} ({roleWr}%).",
     "perfAnswerPlain": "{name} wygrywa {wr}% gier, w których zostaje ukończony.",
@@ -634,7 +636,7 @@
     "perfBySlot": "Według kolejności",
     "perfSlot": "Przedmiot {slot}",
     "perfVsAll": "W porównaniu z ogólnym współczynnikiem zwycięstw przedmiotu",
-    "perfNote": "Dane przedmiotów z ARAMKit dla wszystkich bohaterów. Współczynnik wyborów to odsetek graczy, którzy ukończyli przedmiot (ogółem lub w tej klasie); według kolejności to udział przedmiotu wśród wszystkich przedmiotów ukończonych na tym miejscu. Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
+    "perfNote": "Dane przedmiotów dla wszystkich bohaterów. Współczynnik wyborów to odsetek graczy, którzy ukończyli przedmiot (ogółem lub w tej klasie); według kolejności to udział przedmiotu wśród wszystkich przedmiotów ukończonych na tym miejscu. Przedmiot 1 to pierwszy ukończony przedmiot bohatera. Późniejsze przedmioty pojawiają się w dłuższych grach, więc porównuj miejsca między sobą, a nie ze współczynnikami bohaterów. Tylko pola z co najmniej {min} grami."
   },
   "patchNotes": {
     "title": "Opis patcha",
@@ -663,6 +665,7 @@
     "fileChanged": "Zmienione w plikach gry.",
     "textEnglishOnly": "Tekst się zmienił. Pokaż tekst angielski",
     "showEnglishText": "Pokaż tekst angielski",
+    "effectTextPending": "Opis efektu nie został jeszcze opublikowany",
     "landedFromPbe": "Trafiło z PBE",
     "hotfixBadge": "POPRAWKA NA ŻYWO",
     "freshnessToday": "Wykryto dzisiaj",
@@ -809,6 +812,7 @@
     "dataSource_arammayhem": "Statystyki z arammayhem.com, który nie podaje źródła danych ani liczby gier; wydają się obejmować chińskie serwery (niezweryfikowane). Dane gry z CommunityDragon i Data Dragon od Riot.",
     "dataSource_aramgg": "Statystyki ulepszeń z ARAMGG, który podaje, że jego rankingi opierają się na migawkach publicznych statystyk Tencent China (nie zweryfikowaliśmy tego). Dane gry z CommunityDragon i Data Dragon od Riot.",
     "dataSource_aramkit": "Statystyki ulepszeń z ARAMKit, który opisuje swoje dane jako próbki meczów i nie podaje, z jakiego serwera pochodzą (nie zweryfikowaliśmy tego). Dane gry z CommunityDragon i Data Dragon od Riot.",
+    "dataSource_aramhex": "Statystyki ulepszeń z AramHex (github.com/czgreat/aramhex-data), który liczy samodzielnie zebrane mecze ARAM: Chaos z chińskiego serwera; używamy go na początku patcha, dopóki nasze główne źródło nie ma danych (niezweryfikowane przez nas). Dane gry z CommunityDragon i Data Dragon od Riot.",
     "notAffiliated": "Niepowiązany z Riot Games",
     "patchLabel": "Patch {patch}",
     "lastUpdated": "Aktualizacja: {date}",
@@ -1246,7 +1250,8 @@
     "dataTitle": "Dane i poprawki",
     "dataBody_arammayhem": "Dane gry pochodzą z arammayhem.com i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go.",
     "dataBody_aramgg": "Dane gry pochodzą z ARAMGG i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go.",
-    "dataBody_aramkit": "Dane gry pochodzą z ARAMKit i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go."
+    "dataBody_aramkit": "Dane gry pochodzą z ARAMKit i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go.",
+    "dataBody_aramhex": "Dane gry pochodzą z AramHex i Data Dragon od Riot. Widzisz błąd? Daj nam znać, poprawimy go."
   },
   "privacy": {
     "title": "Prywatność i wykorzystanie danych",
@@ -1255,7 +1260,7 @@
     "s1Title": "Co zbieramy",
     "s1Body": "Jeśli się zalogujesz, przechowujemy adres e-mail twojego konta (przez logowanie Google) oraz zapisaną historię decyzji. Korzystamy z Microsoft Clarity, aby widzieć, jak odwiedzający korzystają ze strony: statystyki użytkowania, mapy cieplne i nagrania sesji z ukrytym wpisywanym tekstem. Clarity ustawia pliki cookie, z wyjątkiem EOG, Wielkiej Brytanii i Szwajcarii, gdzie bez twojej zgody nie ustawia żadnych.",
     "s2Title": "Udostępnianie gier w wasfun.app",
-    "s2Body": "Korzystanie z wasfun.app, naszej darmowej nakładki na komputer, wymaga zgody na udostępnianie gier. Po każdej grze odczytuje ona twoje ostatnie gry ARAM: Chaos z klienta League i wysyła je z anonimowym kluczem instalacji: zaszyfrowany kod gry, patch, czas trwania i zwycięską drużynę, dla każdego gracza bohatera, wzmocnienia, przedmioty, zabójstwa, zgony, asysty i obrażenia, a także karty wzmocnień odczytane przez nakładkę z twojego ekranu. Nigdy nie wysyła twojego Riot ID, nazwy, ID konta ani czatu, nigdy nie czyta historii innych graczy i wysyła najwyżej 40 dziennie. Aby przestać udostępniać, odinstaluj aplikację.",
+    "s2Body": "Korzystanie z wasfun.app, naszej darmowej nakładki na komputer, wymaga zgody na udostępnianie gier. Po każdej grze odczytuje ona twoje ostatnie gry ARAM: Chaos z klienta League i wysyła je z anonimowym kluczem instalacji: zaszyfrowany kod gry, patch, czas trwania i zwycięską drużynę, dla każdego gracza bohatera, wzmocnienia, przedmioty, zabójstwa, zgony, asysty i obrażenia, a także karty wzmocnień odczytane przez nakładkę z twojego ekranu. Nigdy nie wysyła niczyjego Riot ID, nazwy, ID konta ani czatu i wysyła najwyżej 200 dziennie. Podczas wyboru bohaterów w ARAM: Chaos odczytuje też ostatnie gry Chaos graczy z twojej drużyny (nigdy drużyny przeciwnej ani graczy, którzy ukrywają nazwę), żeby pokazać na twoim ekranie ich wynik i miejsce w drużynie, i wysyła te gry w tej samej anonimowej formie, bez kart wzmocnień. Przełącznik w zasobniku „Show teammates' recent games” to wyłącza. Aby przestać udostępniać, odinstaluj aplikację.",
     "s3Title": "Reklamy",
     "s3Body": "Na stronach publicznych mogą pojawiać się reklamy Google AdSense. Członkowie ich nie widzą, a ekran wyboru i wasfun.app nigdy nie wyświetlają reklam. Odwiedzających z EOG, Wielkiej Brytanii i Szwajcarii najpierw pytamy w komunikacie Google o zgodę, a swój wybór mogą zmienić w dowolnej chwili przez jego link do ustawień prywatności.",
     "s4Title": "Pliki cookie",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "Nasz publiczny potok danych łączy arammayhem, dane CommunityDragon i Data Dragon od Riot oraz wiki League of Legends. Działa codziennie i odświeża publiczny katalog, gdy zmienia się bieżący patch i dane źródłowe.",
     "dataBody_aramgg": "Nasz publiczny potok danych łączy ARAMGG, dane CommunityDragon i Data Dragon od Riot oraz wiki League of Legends. Działa codziennie i odświeża publiczny katalog, gdy zmienia się bieżący patch i dane źródłowe.",
     "dataBody_aramkit": "Nasz publiczny potok danych łączy ARAMKit, dane CommunityDragon i Data Dragon od Riot oraz wiki League of Legends. Działa codziennie i odświeża publiczny katalog, gdy zmienia się bieżący patch i dane źródłowe.",
+    "dataBody_aramhex": "Nasz publiczny potok danych łączy AramHex (github.com/czgreat/aramhex-data, na początku patcha), dane CommunityDragon i Data Dragon od Riot oraz wiki League of Legends. Działa codziennie i odświeża publiczny katalog, gdy zmienia się bieżący patch lub dane źródłowe.",
     "disclaimerTitle": "Zastrzeżenie dotyczące Riot Games",
     "contactTitle": "Kontakt",
     "contactBody": "Masz pytanie, znalazłeś problem z danymi albo chcesz podzielić się opinią? Skontaktuj się z nami.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "Zobacz ranking ulepszeń: {rarity}",
     "detailUngraded": "To ulepszenie nie ma teraz oceny: nie jest aktywne albo źródło nie ma dla niego wiarygodnego wiersza.",
     "detailNoData": "Brak jeszcze współczynnika wygranych, wyborów i oceny: źródło jeszcze nie zmierzyło tego ulepszenia. Pojawią się same, gdy to zrobi.",
+    "detailUnseen": "{source} nie ma w tym patchu żadnej gry z tym ulepszeniem, więc nie ma współczynnika wygranych, wyborów ani oceny. Nadal jest w plikach gry; jako wycofane oznaczamy je dopiero, gdy Riot to ogłosi.",
     "noDataHeading": "Brak danych",
     "oddsTitle": "Szanse na rzadkość ulepszeń",
     "oddsAnswer": "Pierwsza runda ulepszeń jest {rarity} w {pct}% przypadków, a pryzmatyczna w {prismatic}%.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "Szanse następnej rundy według rzadkości poprzedniej rundy.",
     "oddsStep": "Runda {from} → runda {to}",
     "oddsAfter": "Po: {rarity}",
-    "oddsNote": "Gry z tego patcha w ARAMKit. Rundy liczą faktycznie wybrane ulepszenia, po kolei.",
+    "oddsNote": "Gry z tego patcha. Rundy liczą faktycznie wybrane ulepszenia, po kolei.",
     "metaIndexTitle": "ARAM: Chaos (ARAM Mayhem) tier lista – najlepsze ulepszenia",
     "metaTitle": "Tier lista ulepszeń: {rarity} – ARAM: Chaos (ARAM Mayhem)"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "Współczynniki zwycięstw i wyborów pochodzą z arammayhem.com i są pobierane codziennie. Ta strona nie podaje, skąd ma swoje liczby; wydają się obejmować gry na chińskich serwerach, czego nie udało nam się zweryfikować. Publikuje współczynniki, a nie liczbę gier, i publikuje wyniki ulepszeń dla wszystkich bohaterów łącznie: jej współczynniki zwycięstw ulepszeń dla poszczególnych bohaterów są kopiami ogólnego współczynnika każdego ulepszenia, więc nigdy nie pokazujemy ich jako własnych wartości bohatera.",
     "sources_p_aramgg": "Współczynniki zwycięstw i wyborów pochodzą z ARAMGG (aramgg.com) i są pobierane codziennie. ARAMGG podaje, że jego rankingi bohaterów i ulepszeń opierają się na migawkach publicznych statystyk Tencent China, a buildy korzystają z publicznych zewnętrznych API; nie zweryfikowaliśmy żadnego z tych twierdzeń. ARAMGG publikuje liczbę gier dla niektórych wierszy, a jego współczynniki zwycięstw ulepszeń dla poszczególnych bohaterów są specyficzne dla bohatera tam, gdzie je podaje. Strony publiczne pokazują współczynnik każdego ulepszenia u wszystkich bohaterów.",
     "sources_p_aramkit": "Współczynniki zwycięstw i wyborów pochodzą z ARAMKit (aramkit.com) i są odczytywane raz na każde wydanie danych ARAMKit. ARAMKit podaje, że jego dane pochodzą z próbek meczów, publicznych zasobów gry i automatycznego przetwarzania; nie podaje, z jakiego serwera pochodzą mecze, a my nie zweryfikowaliśmy jego danych. ARAMKit publikuje liczbę gier dla swoich wierszy, a jego współczynniki zwycięstw ulepszeń dla poszczególnych bohaterów są specyficzne dla bohatera. Strony publiczne pokazują współczynnik każdego ulepszenia u wszystkich bohaterów.",
+    "sources_p_aramhex": "Współczynniki zwycięstw i wyborów pochodzą z AramHex (github.com/czgreat/aramhex-data), którego używamy na początku patcha, dopóki nasze główne źródło nie ma danych. AramHex liczy samodzielnie zebrane mecze ARAM: Chaos z chińskiego serwera; nie weryfikowaliśmy jego danych. Publikuje liczbę gier i zwycięstw dla każdego wiersza, a jego współczynniki zwycięstw ulepszeń dla bohaterów dotyczą danego bohatera. Poziomy i współczynniki wyborów wyliczamy sami z jego liczb. Strony publiczne pokazują współczynnik każdego ulepszenia dla wszystkich bohaterów.",
     "estimand_h": "Co jest mierzone",
     "estimand_p": "Liczba to współczynnik zwycięstw w grach, w których wybrano daną opcję. To korelacja, a nie przyczyna: lepsi gracze i dłuższe gry mogą częściej wybierać niektóre opcje. Każda opcja jest porównywana z innymi opcjami tej samej rzadkości (różnica), a jej szum wylicza się ze średniego współczynnika zwycięstw zestawu, nigdy z jej własnego.",
     "letters_h": "Co oznacza litera",
@@ -1426,7 +1434,8 @@
     "cannot_p": "Źródło nie podaje marginesów błędu, a żadna ocena nie powstaje z gier jednego bohatera. WR kolejności buildu liczy tylko gry, które ukończyły ścieżkę, więc ścieżki są tylko porównywane ze sobą i nigdy nie oceniane.",
     "provenance_arammayhem": "Dane: arammayhem.com (źródło niepodane; region niezweryfikowany). Dane bohaterów i przedmiotów: Riot Games (Data Dragon, CommunityDragon).",
     "provenance_aramgg": "Dane: ARAMGG (podaje, że rankingi korzystają z migawek publicznych statystyk Tencent China; niezweryfikowane przez nas). Dane bohaterów i przedmiotów: Riot Games (Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "Dane: ARAMKit (nie podaje, z jakiego serwera pochodzą mecze; niezweryfikowane przez nas). Dane bohaterów i przedmiotów: Riot Games (Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "Dane: ARAMKit (nie podaje, z jakiego serwera pochodzą mecze; niezweryfikowane przez nas). Dane bohaterów i przedmiotów: Riot Games (Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "Dane: AramHex, github.com/czgreat/aramhex-data (mecze z chińskiego serwera; niezweryfikowane przez nas). Dane bohaterów i przedmiotów: Riot Games (Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "Sprawdź zamianę",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "Współczynniki zwycięstw i wyborów u wszystkich bohaterów, z arammayhem.com. Wybierz ulepszenie, aby zobaczyć jego efekt, zmiany w patchach i pasujących bohaterów.",
     "lead_aramgg": "Współczynniki zwycięstw i wyborów u wszystkich bohaterów, z ARAMGG. Wybierz ulepszenie, aby zobaczyć jego efekt, zmiany w patchach i pasujących bohaterów.",
     "lead_aramkit": "Współczynniki zwycięstw i wyborów u wszystkich bohaterów, z ARAMKit. Wybierz ulepszenie, aby zobaczyć jego efekt, zmiany w patchach i pasujących bohaterów.",
+    "lead_aramhex": "Współczynniki zwycięstw i wyborów dla wszystkich bohaterów, z AramHex. Wybierz ulepszenie, aby zobaczyć jego efekt, zmiany w patchach i pasujących bohaterów.",
     "leadNoStats": "Wszystkie ulepszenia w ARAM: Chaos. Wybierz jedno, aby zobaczyć jego efekt i zmiany w patchach.",
     "statsDate": "Statystyki zmierzone {date}",
     "tabAll": "Wszystkie",
@@ -1636,6 +1646,8 @@
     "colAugment": "Ulepszenie",
     "noMatch": "Żadne ulepszenie nie pasuje do tego filtra.",
     "metaDisabled": "Wyłączone w tym patchu · nieoferowane w ARAM: Chaos",
+    "metaUnseen": "Nie wystąpiło w grach {source} w tym patchu",
+    "tabNotInGames": "Poza grami",
     "metaRetired": "Wycofane · już nieoferowane w ARAM: Chaos",
     "metaNoStats": "Jeszcze nie ma go w statystykach źródła",
     "metaNew": "Nowość w tej łatce · brak danych",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "Uszeregowane przez nasz silnik ocen dla bohatera {champion}. WR i PR to współczynniki każdego ulepszenia u wszystkich bohaterów, a nie własne wartości bohatera {champion}. {wrNote} „Widziane” to wskaźnik pojawiania się tego ulepszenia u bohatera {champion} według źródła; źródło nie definiuje mianownika ani nie publikuje liczby gier, więc nie nazywamy go PR. Statystyki z arammayhem.com, który nie podaje źródła swoich danych.",
     "footnote_aramgg": "Uszeregowane przez nasz silnik ocen dla bohatera {champion}. WR i PR to współczynniki każdego ulepszenia u wszystkich bohaterów, a nie własne wartości bohatera {champion}. {wrNote} „Widziane” to wskaźnik pojawiania się tego ulepszenia u bohatera {champion} według ARAMGG; jego mianownik nie jest zdefiniowany, więc nie nazywamy go PR. Statystyki z ARAMGG, który podaje, że opierają się na migawkach publicznych statystyk Tencent China.",
     "footnote_aramkit": "Uszeregowane przez nasz silnik ocen dla bohatera {champion}. WR i PR to współczynniki każdego ulepszenia u wszystkich bohaterów, a nie własne wartości bohatera {champion}. {wrNote} „Widziane” to wskaźnik tego ulepszenia u bohatera {champion} według ARAMKit; jego mianownik nie jest zdefiniowany, więc nie nazywamy go PR. Statystyki z ARAMKit.",
+    "footnote_aramhex": "Uszeregowane przez nasz system ocen dla {champion}. WR i PR to współczynniki każdego ulepszenia dla wszystkich bohaterów, nie samego {champion}. {wrNote} „Widziane” to odsetek gier {champion}, w których bohater miał to ulepszenie, z liczb AramHex. Statystyki z AramHex.",
     "footnoteChampion": "Współczynnik zwycięstw i wyborów to własne wartości bohatera {champion} z każdym ulepszeniem, ze źródła {source}; wybrany numer wyboru pokazuje je tylko dla tego wyboru. Wiersze z mniej niż {min} grami są przyciemnione i na końcu. Uzasadnienie dopasowania pochodzi z naszego silnika ocen.",
     "footnoteChampionEmpirical": "Współczynnik zwycięstw i wyborów to własne wartości bohatera {champion} z każdym ulepszeniem, ze źródła {source}; wybrany numer wyboru pokazuje je tylko dla tego wyboru. Wiersze z mniej niż {min} grami są przyciemnione i na końcu. Każde uzasadnienie porównuje wyniki ulepszenia u bohatera {champion} z wynikami u wszystkich bohaterów.",
     "wrNote_globalCopy": "WR ulepszenia dla bohatera podawany przez źródło to kopia wartości globalnej.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "Statystyki bohaterów i ulepszeń pochodzą z arammayhem.com. Strona nie podaje źródła danych ani nie publikuje populacji czy liczby gier, więc traktuj współczynniki jako szacunki. Współczynniki zwycięstw i wyborów ulepszeń są mierzone u wszystkich bohaterów. Efekty i ikony pochodzą z danych gry od Riot.",
     "faqDataA_aramgg": "Statystyki bohaterów i ulepszeń pochodzą z ARAMGG. ARAMGG podaje, że jego rankingi opierają się na migawkach publicznych statystyk Tencent China; nie zweryfikowaliśmy tego, a populacja nie jest w pełni udokumentowana, więc traktuj współczynniki jako szacunki. Współczynniki zwycięstw i wyborów ulepszeń są mierzone u wszystkich bohaterów. Efekty i ikony pochodzą z danych gry od Riot.",
     "faqDataA_aramkit": "Statystyki bohaterów i ulepszeń pochodzą z ARAMKit. ARAMKit podaje, że jego dane pochodzą z próbek meczów, publicznych zasobów gry i automatycznego przetwarzania; nie podaje, z jakiego serwera pochodzą mecze, ani w pełni nie dokumentuje populacji, a my tego nie zweryfikowaliśmy, więc traktuj współczynniki jako szacunki. Współczynniki zwycięstw i wyborów ulepszeń są mierzone u wszystkich bohaterów. Efekty i ikony pochodzą z danych gry od Riot.",
+    "faqDataA_aramhex": "Na początku patcha, dopóki nasze główne źródło nie ma danych, statystyki bohaterów i ulepszeń pochodzą z AramHex (github.com/czgreat/aramhex-data). AramHex liczy samodzielnie zebrane mecze ARAM: Chaos z chińskiego serwera; nie weryfikowaliśmy tego, więc traktuj współczynniki jako szacunki. Współczynniki zwycięstw i wyborów ulepszeń są liczone dla wszystkich bohaterów. Efekty i ikony pochodzą z danych gry Riot.",
     "faqRiotQ": "Czy Riot na to pozwala?",
     "faqRiotA": "wasfun.lol korzysta z publicznych danych i informacji, które sam wpisujesz. Nie automatyzuje rozgrywki ani nie sięga po ukryte informacje i nie jest powiązany z Riot Games.",
     "billingTitle": "Rozliczenie",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "Przedmioty do twoich ulepszeń",
     "fitsHint": "Stuknij „Wziąłem to” przy wybranym ulepszeniu, a tu pojawią się przedmioty, z którymi ten bohater z nim najczęściej wygrywał.",
     "fitsNone": "Żaden przedmiot nie ma jeszcze {min}+ gier z twoimi ulepszeniami.",
-    "fitsLift": "Wzrost wg ARAMKit dla tego przedmiotu z tym ulepszeniem, w punktach"
+    "fitsLift": "Wzrost dla tego przedmiotu z tym ulepszeniem, w punktach"
   },
   "loadout": {
     "title": "Ustawienia: {champion}",

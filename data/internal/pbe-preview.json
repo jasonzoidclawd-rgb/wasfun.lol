@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-  "observed_at": "2026-11-04T13:35:56.371135Z",
+  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+  "observed_at": "2026-11-10T04:08:33.853755Z",
   "status": "fresh",
   "events": [
     {
@@ -568,6 +568,40 @@
       "observed_cycles": 11,
       "last_seen_cycle": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
       "last_seen_at": "2026-10-30T03:52:16.151766Z"
+    },
+    {
+      "after": {
+        "name": "Fortified",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "Fortified",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8368918+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "entity_type": "augment",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Fortified"
+      },
+      "slug": "fortified",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "last_seen_at": "2026-11-10T04:08:33.853755Z",
+      "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png"
     },
     {
       "after": {
@@ -1485,6 +1519,40 @@
     },
     {
       "after": {
+        "name": "Mystic Guard",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "MysticGuard",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8368918+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "entity_type": "augment",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mystic Guard"
+      },
+      "slug": "mystic-guard",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "last_seen_at": "2026-11-10T04:08:33.853755Z",
+      "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png"
+    },
+    {
+      "after": {
         "name": "No Mana, No Problem",
         "rarity": "silver",
         "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> from your items is converted into <scaleAP>%i:scaleAP% Ability Power</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ Mana</scaleMana> to <scaleAP>@Calc_APPerMana@ Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by @APAmp*100@%</scaleAP>.<br><br><rules>Bonus Ability Power: @f1.1@</rules>"
@@ -1902,6 +1970,40 @@
       "observed_cycles": 9,
       "last_seen_cycle": "pbe-cycle-16.20.8214880+branch.main.content.beta",
       "last_seen_at": "2026-09-23T15:53:23.923101Z"
+    },
+    {
+      "after": {
+        "name": "Steadfaster Presence",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "SteadfastPresence",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8368918+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "entity_type": "augment",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Steadfaster Presence"
+      },
+      "slug": "steadfast-presence",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "last_seen_at": "2026-11-10T04:08:33.853755Z",
+      "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png"
     },
     {
       "after": {
@@ -2885,7 +2987,7 @@
       },
       "slug": "kayle",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -3338,7 +3440,7 @@
       },
       "slug": "mel",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "observed_cycles": 10,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -3889,7 +3991,7 @@
       },
       "slug": "thresh",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8331392+branch.main.content.beta",
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -4229,6 +4331,57 @@
     },
     {
       "after": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          950.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "before": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          925.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "161",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8368918+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "abilities.R.effect_amounts.Effect1Amount"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Vel'Koz"
+      },
+      "slug": "velkoz",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "last_seen_at": "2026-11-10T04:08:33.853755Z"
+    },
+    {
+      "after": {
         "base_stats.attackDamage": 61.0,
         "base_stats.attackDamagePerLevel": 3.9000000953674316
       },
@@ -4294,7 +4447,7 @@
       },
       "slug": "viktor",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -4514,7 +4667,7 @@
       },
       "slug": "zaahen",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8326211+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -4804,7 +4957,7 @@
       },
       "slug": "doran-s-bow",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8331392+branch.main.content.beta",
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -5739,7 +5892,7 @@
       },
       "slug": "overlord-s-bloodmail",
       "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.22.8331392+branch.main.content.beta",
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
@@ -5811,6 +5964,41 @@
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "last_seen_at": "2026-10-21T11:15:10.725628Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "4015",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.23.8368918+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-10T04:08:33.853755Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Perplexity"
+      },
+      "slug": "perplexity",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "last_seen_at": "2026-11-10T04:08:33.853755Z"
     },
     {
       "after": {
@@ -6132,21 +6320,21 @@
     },
     {
       "after": {
-        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
       "before": {
-        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>4% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
       "branch": "pbe",
       "canonical_id": "443079",
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.20.8248524+branch.releases-16-20.content.release",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
         "target_branch": "pbe",
-        "target_version": "16.22.8301522+branch.main.content.beta"
+        "target_version": "16.23.8368918+branch.main.content.beta"
       },
-      "detected_at": "2026-10-21T11:15:10.725628Z",
+      "detected_at": "2026-11-10T04:08:33.853755Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -6158,12 +6346,12 @@
         "en": "Turbo Chemtank"
       },
       "slug": "turbo-chemtank",
-      "source_patch_label": "pbe-cycle-16.22.8301522+branch.main.content.beta",
-      "lifecycle": "aged_out",
+      "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
-      "observed_cycles": 5,
-      "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
-      "last_seen_at": "2026-10-21T11:15:10.725628Z"
+      "observed_cycles": 6,
+      "last_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+      "last_seen_at": "2026-11-10T04:08:33.853755Z"
     },
     {
       "after": {

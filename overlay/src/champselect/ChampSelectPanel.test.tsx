@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { buildCard } from "../model/buildCard";
 import { parseBuilds } from "../model/builds";
 import { panelRows, parseChampionStrength, teamRows, teamStrength, type ChampionCatalog } from "../model/champSelect";
+import type { TeamComposition } from "../model/teamRoles";
+import { parseTeammateRecords, teammateRows } from "../model/teammates";
 import { PanelView, type PanelViewProps } from "./ChampSelectPanel";
 
 const catalog = parseChampionStrength({
@@ -21,11 +23,12 @@ const html = (over: Partial<PanelViewProps> = {}) =>
   renderToStaticMarkup(
     <PanelView
       rows={panelRows(view, catalog)}
+      benchOrder={view.bench}
       team={teamRows(view, catalog)}
       teamSum={teamStrength(view, catalog)}
       own={view.own}
       build={null}
-      icons={new Map([[4, "data:image/png;base64,AAAA"]])}
+      icons={new Map([[120, "data:image/png;base64,AAAA"]])}
       nameOf={(id) => NAMES[id] ?? String(id)}
       locale="zh-TW"
       failure={null}
@@ -34,22 +37,31 @@ const html = (over: Partial<PanelViewProps> = {}) =>
   );
 
 describe("PanelView", () => {
-  it("draws every champion as a portrait framed in its tier, with the letter in the corner", () => {
-    const markup = html();
-    expect(markup).toContain('<img src="data:image/png;base64,AAAA" alt="Twisted Fate"');
-    expect(markup).toMatch(/cs-portrait g-splus[^"]*" title="Twisted Fate"/);
-    expect(markup).toMatch(/cs-portrait g-b big" title="Garen"/);
-    // No icon yet: the name's first letters on a plain tile.
-    expect(markup).toContain('<span class="cs-initials">Te</span>');
+  it("says which build sets went into the game's shop, and nothing before they did", () => {
+    expect(html({ shopSets: ["輔助", "法術"] })).toContain("已加入商店裝備方案: 輔助 · 法術");
+    expect(html()).not.toContain("cs-shop");
   });
 
-  it("lists the bench strongest first with each win rate, and lights up the one worth swapping to", () => {
+  it("draws the player's champion and team as portraits framed in their tier, with the letter in the corner", () => {
     const markup = html();
-    const order = ["Twisted Fate", "Hecarim", "Teemo"].map((name) => markup.indexOf(`title="${name}"><`));
+    expect(markup).toContain('<img src="data:image/png;base64,AAAA" alt="Hecarim"');
+    expect(markup).toMatch(/cs-portrait g-s small" title="Hecarim"/);
+    expect(markup).toMatch(/cs-portrait g-b big" title="Garen"/);
+    // No icon yet: the name's first letters on a plain tile.
+    expect(markup).toContain('<span class="cs-initials">Ne</span>');
+  });
+
+  it("marks the client's bench slots in its order with tier and gap, ringing the one worth swapping to", () => {
+    const markup = html();
+    expect(markup.match(/class="cs-mark-bench/g)).toHaveLength(3);
+    const order = [17, 4, 120].map((id) => markup.indexOf(`data-champion="${id}"`));
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(markup.match(/cs-tile best/g)).toHaveLength(1);
-    expect(markup).toMatch(/cs-tile best"><span class="cs-portrait g-splus/);
-    expect(markup).toContain("57.2%");
+    // The leftmost slot starts 562 px into a 2048 px wide client.
+    expect(markup).toMatch(/class="cs-mark-bench" style="left:27\.441%;top:1\.389%;width:3\.857%;height:6\.858%" data-champion="17"/);
+    expect(markup.match(/cs-mark-bench best/g)).toHaveLength(1);
+    expect(markup).toMatch(/cs-mark-bench best"[^>]*data-champion="4"><span class="cs-mark-tier g-splus">S\+/);
+    // No bench card in the panel any more.
+    expect(markup).not.toContain("cs-tile");
   });
 
   it("shows the team in pick order, the player's own ringed, and the team's average", () => {
@@ -66,9 +78,10 @@ describe("PanelView", () => {
       teamSum: null,
       failure: "HTTP 429",
     });
-    expect(markup).not.toContain("cs-tile best");
+    expect(markup).not.toContain("cs-mark-bench best");
     expect(markup).toContain("(HTTP 429)");
-    expect(markup.match(/class="cs-portrait none/g)?.length).toBe(1 + 3 + 3);
+    expect(markup.match(/class="cs-portrait none/g)?.length).toBe(1 + 3);
+    expect(markup.match(/class="cs-mark-tier none">–/g)).toHaveLength(3);
   });
 
   it("lists the champion's best augment pairs under its build, best first, with the most played marked", () => {
@@ -131,5 +144,63 @@ describe("PanelView", () => {
     expect(markup).not.toContain("bc-next");
     expect(markup).not.toContain("held");
     expect(html()).not.toContain("bc-core");
+  });
+
+  it("shows what the team's champions bring under its portraits, the measure it lacks called out", () => {
+    const composition: TeamComposition = {
+      lines: [
+        { key: "front", vs: 25, lacking: false },
+        { key: "damage", vs: 0, lacking: false },
+        { key: "support", vs: -100, lacking: true },
+        { key: "cc", vs: -6, lacking: false },
+      ],
+      mix: { physical: 64, magic: 21, true: 15 },
+      known: 4,
+      total: 5,
+    };
+    const markup = html({ composition });
+    expect(markup.indexOf("cs-faces")).toBeLessThan(markup.indexOf("cs-roles"));
+    expect(markup).toContain("承傷");
+    expect(markup).toContain("+25%");
+    expect(markup).toContain("\u2212100%");
+    expect(markup.match(/cs-role lacking/g)).toHaveLength(1);
+    expect(markup).toContain("偏少");
+    expect(markup).toContain("物理 64% · 魔法 21% · 真實 15%");
+    expect(markup).toContain("與一般隊伍相比・依英雄平均數據 (4/5)");
+    // Champions only: no player's name, score or label anywhere.
+    expect(html()).not.toContain("cs-roles");
+  });
+
+  it("marks each player's row in the client with label, score and last results, mine marked", () => {
+    const games = (win: boolean, count: number) =>
+      Array.from({ length: count }, () => ({
+        championId: 86, win, durationSeconds: 1200, kills: 8, deaths: 6, assists: 12, damage: 40000, soaked: 90000, gold: 14000,
+      }));
+    const mates = teammateRows(
+      parseTeammateRecords([
+        { cellId: 0, championId: 86, isSelf: true, name: "Me#TW2", hidden: false, games: games(true, 6) },
+        { cellId: 1, championId: 120, isSelf: false, name: "Alpha#TW2", hidden: false, games: games(false, 9) },
+        { cellId: 2, championId: 999, isSelf: false, name: null, hidden: true, games: null },
+      ]),
+      null,
+    );
+    const markup = html({ mates });
+    // The client shows the names; a player who hides theirs gets no mark.
+    expect(markup.match(/class="cs-mark-mate( mine)?"/g)).toHaveLength(2);
+    expect(markup).not.toContain("Alpha#TW2");
+    expect(markup).toMatch(/class="cs-mark-mate mine" style="left:25\.000%;top:/);
+    expect(markup).toMatch(/\d+\.\d 分・6 筆/);
+    expect(markup).toContain('class="cs-mate-rank r0">大哥');
+    expect(markup).toContain('class="cs-mate-rank r4">下等馬');
+    expect(markup.match(/cs-mate-dots/g)).toHaveLength(2);
+    // What the score rests on; no share or build line without the site's champion numbers.
+    expect(markup).toContain('<span class="cs-mark-mate-detail">KDA 3.3</span></span>');
+    expect(markup).toContain("只在本機顯示");
+    // The panel keeps the team's average, without the per-player table.
+    expect(markup).toContain("cs-team-line");
+    expect(markup).not.toContain("cs-faces");
+    expect(markup).not.toContain("cs-mates");
+    // Without the marks (switch off), the portraits as before.
+    expect(html()).toContain("cs-faces");
   });
 });

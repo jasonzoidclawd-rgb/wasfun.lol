@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.23.8350685+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.23.8350685+branch.main.content.beta",
-  "observed_at": "2026-11-04T13:35:56.371135Z",
+  "source_version": "16.23.8368918+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+  "observed_at": "2026-11-10T04:08:33.853755Z",
   "source_url": "",
   "entities": [
     {
@@ -4642,6 +4642,19 @@
     },
     {
       "fields": {
+        "name": "Fortified",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_small.png",
+      "id": "Fortified",
+      "names": {
+        "en": "Fortified"
+      },
+      "slug": "fortified"
+    },
+    {
+      "fields": {
         "name": "Fruitify",
         "rarity": "silver",
         "tooltip": "Scoring a Takedown causes the slain champion to explode into @FruitsPerTakedown@ <keyword>Fruit</keyword>.<br><keyword>Fruit</keyword> <healing>restores @HealingPerFruit@ of your maximum health</healing> and restores <scaleMana>@ManaPerFruit@ of your maximum Mana</scaleMana>.<br><br><rules><keyword>Fruit</keyword> also grant @WeirdResourcePerFruit@ <energy>Energy</energy>, <energy>Fury</energy>, <energy>Rage</energy>, <energy>Dragonfury</energy>, and <energy>Courage</energy>.<br><br>Fruit Generated: @f1@</rules>"
@@ -5314,6 +5327,19 @@
     },
     {
       "fields": {
+        "name": "Mystic Guard",
+        "rarity": "silver",
+        "tooltip": ""
+      },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_small.png",
+      "id": "MysticGuard",
+      "names": {
+        "en": "Mystic Guard"
+      },
+      "slug": "mystic-guard"
+    },
+    {
+      "fields": {
         "name": "Nature is Healing",
         "rarity": "gold",
         "tooltip": "Entering <keyword>Brush</keyword> restores <healing>@FlatHeal@ + @MissingHealthHeal@ Missing Health</healing>, @BrushCooldown@ second cooldown per brush.<br><br>Total Healing: @f1.0@"
@@ -5911,6 +5937,19 @@
         "zh-TW": "刺刺"
       },
       "slug": "stabby-stabby"
+    },
+    {
+      "fields": {
+        "name": "Steadfaster Presence",
+        "rarity": "gold",
+        "tooltip": ""
+      },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png",
+      "id": "SteadfastPresence",
+      "names": {
+        "en": "Steadfaster Presence"
+      },
+      "slug": "steadfast-presence"
     },
     {
       "fields": {

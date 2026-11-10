@@ -4,9 +4,9 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 70,
+    "existence": 77,
     "rarity": 3,
-    "availability": 14
+    "availability": 18
   },
   "existence": [
     {
@@ -135,6 +135,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "ARAM_LittleDevil",
+      "name": "Devil on Your Shoulder",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "ARAM_MissingPingAugment",
       "name": "???",
       "rarity": "prismatic"
@@ -149,6 +156,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "ARAM_Perseverance",
+      "name": "Perseverance",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "ARAM_PoroKing",
       "name": "Bounce of the Poro King",
       "rarity": "prismatic"
@@ -159,6 +173,13 @@
       "augmentId": "ARAM_Poro_Blast",
       "name": "Poro Blaster",
       "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "ARAM_QuantumComputing",
+      "name": "Quantum Computing",
+      "rarity": "prismatic"
     },
     {
       "kind": "cdragon_only",
@@ -263,6 +284,13 @@
       "source": "cdragon",
       "augmentId": "ARAM_WeightedPopoffs",
       "name": "Weighted Popoffs",
+      "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "Adamant",
+      "name": "Adamant",
       "rarity": "silver"
     },
     {
@@ -443,6 +471,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "SnowballUpgrade",
+      "name": "Snowball Upgrade",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "StabbyStabby",
       "name": "Stabby Stabby",
       "rarity": "silver"
@@ -492,9 +527,23 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "Vampirism",
+      "name": "Vampirism",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "VirtuousCycle",
       "name": "Virtuous Cycle",
       "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "VoidDash",
+      "name": "Void Dash",
+      "rarity": "gold"
     },
     {
       "kind": "cdragon_only",
@@ -533,36 +582,6 @@
   "availability": [
     {
       "source": "lol_wiki",
-      "augmentId": "Adamant",
-      "name": "Adamant",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "ARAM_LittleDevil",
-      "name": "Devil on Your Shoulder",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "DoubleStrike",
-      "name": "Double Strike",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment exists in the internal augment data but appears to be disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
       "augmentId": "ARAM_DrawYourSword",
       "name": "Draw Your Sword",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
@@ -584,6 +603,46 @@
     },
     {
       "source": "lol_wiki",
+      "augmentId": "EndlessDecimation",
+      "name": "Endless Decimation",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "ForgedByTheMaster",
+      "name": "Forged By The Master",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "ARAM_Hellbent",
+      "name": "Hellbent",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "NatureIsHealing",
+      "name": "Nature is Healing",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
       "augmentId": "Overextender",
       "name": "Overextender",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
@@ -594,19 +653,8 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "ARAM_Perseverance",
-      "name": "Perseverance",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled.",
-        "This augment prevents the user from being offered the Vampirism augment."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "ARAM_QuantumComputing",
-      "name": "Quantum Computing",
+      "augmentId": "PatOnTheBack",
+      "name": "Pat On The Back",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
@@ -635,6 +683,26 @@
     },
     {
       "source": "lol_wiki",
+      "augmentId": "FishBait",
+      "name": "Shark Bait",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "SharkTempest",
+      "name": "Shark Tempest",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
       "augmentId": "SnapBack",
       "name": "Snap Back",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
@@ -645,8 +713,8 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "SnowballUpgrade",
-      "name": "Snowball Upgrade",
+      "augmentId": "Snowbomb",
+      "name": "Snowblast",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
@@ -655,20 +723,38 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "Vampirism",
-      "name": "Vampirism",
+      "augmentId": "ARAM_SpiritBomb",
+      "name": "Spirit Bomb",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
-        "This augment is currently disabled.",
-        "This augment prevents the user from being offered the Perseverance augment.",
-        "This augment is not offered if the champion has built Warmog's Armor."
+        "This augment is currently disabled."
       ],
       "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
     },
     {
       "source": "lol_wiki",
-      "augmentId": "VoidDash",
-      "name": "Void Dash",
+      "augmentId": "SquishySlappyGrab",
+      "name": "Squishy Slappy Grab",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "SurgeField",
+      "name": "Surge Field",
+      "signal": "wiki_availability_note_with_cdragon_registry_presence",
+      "wikiAvailabilityNotes": [
+        "This augment is currently disabled."
+      ],
+      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
+    },
+    {
+      "source": "lol_wiki",
+      "augmentId": "BurstingTeeth",
+      "name": "Tooth Fairy",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."

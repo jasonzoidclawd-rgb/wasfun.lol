@@ -36,13 +36,27 @@ const num = (v: unknown): v is number => typeof v === "number" && Number.isFinit
 
 let cached: AramkitExtras | null = null;
 
-/** The file, or null when it is missing or unreadable. Cached in production like the build feed. */
+/**
+ * Pure: the extras only while they belong to the release the promoted feeds came from. When
+ * another provider holds the feeds (the AramHex gap lane at the start of a patch), ARAMKit's
+ * older item and map rates would sit beside another provider's numbers, so they are dropped.
+ */
+export function extrasForFeed(doc: AramkitExtras | null, feedDataVersion: unknown): AramkitExtras | null {
+  if (!doc || typeof doc.dataVersion !== "string" || doc.dataVersion !== feedDataVersion) return null;
+  return doc;
+}
+
+const readInternal = (file: string): unknown =>
+  JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", file), "utf-8"));
+
+/** The file, or null when it is missing, unreadable or not the promoted feeds' release. Cached in production like the build feed. */
 export function loadAramkitExtras(): AramkitExtras | null {
   const production = process.env.NODE_ENV === "production";
   if (production && cached) return cached;
   try {
-    const doc = JSON.parse(readFileSync(path.join(process.cwd(), "data", "internal", "aramkit-extras.json"), "utf-8")) as AramkitExtras;
-    if (production) cached = doc;
+    const feed = readInternal("augment-stats-feed.json") as { dataVersion?: unknown };
+    const doc = extrasForFeed(readInternal("aramkit-extras.json") as AramkitExtras, feed?.dataVersion);
+    if (production && doc) cached = doc;
     return doc;
   } catch {
     return null;

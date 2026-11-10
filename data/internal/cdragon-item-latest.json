@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.21.8342754+branch.releases-16-21.content.release",
-  "source_patch_label": "26.21",
-  "observed_at": "2026-11-03T17:40:12.050045Z",
+  "source_version": "16.22.8348910+branch.releases-16-22.content.release",
+  "source_patch_label": "26.22",
+  "observed_at": "2026-11-10T04:08:27.231581Z",
   "source_url": "",
   "entities": [
     {
@@ -460,7 +460,7 @@
           "Lane"
         ],
         "cost": 400,
-        "description": "<mainText><stats><attention> 8</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
+        "description": "<mainText><stats><attention> 7</attention> Attack Damage<br><attention> 15%</attention> Attack Speed<br><attention> 1.5%</attention> Omnivamp</stats><br><br></mainText>"
       },
       "id": "1086",
       "names": {
@@ -5058,7 +5058,7 @@
           "Damage"
         ],
         "cost": 3300,
-        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 12% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
+        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 550</attention> Health</stats><br><br><passive>Tyranny</passive><br>Gain 2.5% of your <healing>bonus Health</healing> as <scaleAD>Attack Damage</scaleAD>. <br><br><passive>Retribution</passive><br>Gain up to 10% increased <scaleAD>Attack Damage</scaleAD> based on your percent missing Health. </mainText>"
       },
       "id": "2501",
       "names": {

@@ -43,3 +43,21 @@ const UNSPACED = /^(zh|ja)\b/;
 export function sentences(locale: string, ...parts: (string | null | undefined)[]): string {
   return parts.filter((part): part is string => !!part).join(UNSPACED.test(locale) ? "" : " ");
 }
+
+/** Search results cut a description near 160 Latin characters; a CJK character is about two wide. */
+const LEAD_MAX = { spaced: 110, unspaced: 60 };
+
+/**
+ * A text's first sentence, for leading a search description with what the
+ * thing does. Wiki footnote marks ("[1]") drop; a sentence past the limit is
+ * cut at a word (or, in Chinese and Japanese, a character) and ends in "…".
+ */
+export function leadSentence(text: string, locale: string): string {
+  const unspaced = UNSPACED.test(locale);
+  const first = text.replace(/\[\d+\]/g, "").trim().split(/(?<=[.!?])\s+|(?<=[。！？])\s*/u)[0] ?? "";
+  const max = unspaced ? LEAD_MAX.unspaced : LEAD_MAX.spaced;
+  if (first.length <= max) return first;
+  const cut = first.slice(0, max);
+  const atWord = unspaced ? cut : cut.slice(0, Math.max(cut.lastIndexOf(" "), 1));
+  return `${atWord.replace(/[\s,;:(（、，]+$/u, "")}…`;
+}

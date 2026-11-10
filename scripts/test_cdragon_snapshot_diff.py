@@ -362,6 +362,33 @@ class CDragonSnapshotDiffTests(unittest.TestCase):
         self.assertNotIn("history", projection)
         self.assertNotIn("private", json.dumps(projection))
 
+    def test_a_new_pbe_augment_carries_its_art_without_making_art_a_field(self):
+        rows = normalize_augment_entities([
+            {"nameId": "ARAM_ADAPt", "slug": "a-d-a-pt", "name": "ADAPt", "rarity": "silver", "tooltip": "Convert",
+             "icon": {"small": "", "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ADAPt_small.png"}},
+            {"nameId": "Fortified", "slug": "fortified", "name": "Fortified", "rarity": "silver", "tooltip": "",
+             "icon": {"rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Fortified_small.png"}},
+        ])
+        self.assertNotIn("icon", rows[0]["fields"])
+        latest = snapshot("augment", "latest", "16.22.1", [rows[0]])
+        pbe = snapshot("augment", "pbe", "16.23.1", rows)
+
+        events = compare_snapshots(latest, pbe, detected_at="2026-11-06T00:00:00Z",
+                                   comparison_base={"branch": "latest", "source_version": "16.22.1"})
+
+        self.assertEqual([event["canonical_id"] for event in events], ["Fortified"])
+        self.assertEqual(
+            events[0]["icon"],
+            "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/"
+            "assets/ux/cherry/augments/icons/fortified_small.png",
+        )
+
+        # A moved icon file alone is not a change.
+        moved = copy.deepcopy(rows)
+        moved[0]["icon"] = "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ADAPt_v2_small.png"
+        again = compare_snapshots(pbe, snapshot("augment", "pbe", "16.23.2", moved), detected_at="2026-11-06T01:00:00Z")
+        self.assertEqual(again, [])
+
     def test_adapters_use_stable_ids_and_reject_unmapped_positional_effects(self):
         augments = normalize_augment_entities([
             {"nameId": "ARAM_ADAPt", "slug": "a-d-a-pt", "name": "ADAPt", "names": {"en": "ADAPt"}, "rarity": "silver", "tooltip": "Convert"},

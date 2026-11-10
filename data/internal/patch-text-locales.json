@@ -128,6 +128,64 @@
     },
     {
       "entity_type": "item",
+      "canonical_id": "1086",
+      "field": "description",
+      "base_patch": "16.21",
+      "target_patch": "16.22",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>8</attention> 物理攻擊<br><attention>15%</attention> 攻擊速度<br><attention>1.5%</attention> 全能吸血</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention> 物理攻擊<br><attention>15%</attention> 攻擊速度<br><attention>1.5%</attention> 全能吸血</stats><br><br></mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>8</attention>攻击力<br><attention>15%</attention>攻击速度<br><attention>1.5%</attention>全能吸血</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention>攻击力<br><attention>15%</attention>攻击速度<br><attention>1.5%</attention>全能吸血</stats><br><br></mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>攻撃力<attention>8</attention><br>攻撃速度<attention>15%</attention><br>オムニヴァンプ<attention>1.5%</attention></stats><br><br></mainText>",
+          "after": "<mainText><stats>攻撃力<attention>7</attention><br>攻撃速度<attention>15%</attention><br>オムニヴァンプ<attention>1.5%</attention></stats><br><br></mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>공격력 <attention>8</attention><br>공격 속도 <attention>15%</attention><br>모든 피해 흡혈 <attention>1.5%</attention></stats><br><br></mainText>",
+          "after": "<mainText><stats>공격력 <attention>7</attention><br>공격 속도 <attention>15%</attention><br>모든 피해 흡혈 <attention>1.5%</attention></stats><br><br></mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>8</attention> de Daño de Ataque<br><attention>15%</attention> de Velocidad de Ataque<br><attention>1.5%</attention> de Omnivampirismo</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention> de Daño de Ataque<br><attention>15%</attention> de Velocidad de Ataque<br><attention>1.5%</attention> de Omnivampirismo</stats><br><br></mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>8</attention> de Dano de Ataque<br><attention>15%</attention> de Velocidade de Ataque<br><attention>1.5%</attention> de Vampirismo Universal</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention> de Dano de Ataque<br><attention>15%</attention> de Velocidade de Ataque<br><attention>1.5%</attention> de Vampirismo Universal</stats><br><br></mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>8</attention>&nbsp;Angriffsschaden<br><attention>15&nbsp;%</attention> Angriffstempo<br><attention>1.5&nbsp;%</attention> Omnivampir</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention>&nbsp;Angriffsschaden<br><attention>15&nbsp;%</attention> Angriffstempo<br><attention>1.5&nbsp;%</attention> Omnivampir</stats><br><br></mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+8</attention> dégâts d'attaque<br><attention>+15%</attention> de vitesse d'attaque<br><attention>+1.5%</attention> d'omnivampirisme</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>+7</attention> dégâts d'attaque<br><attention>+15%</attention> de vitesse d'attaque<br><attention>+1.5%</attention> d'omnivampirisme</stats><br><br></mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>8</attention> силы атаки<br><attention>15%</attention> скорости атаки<br><attention>1.5%</attention> всестороннего вытягивания жизни</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention> силы атаки<br><attention>15%</attention> скорости атаки<br><attention>1.5%</attention> всестороннего вытягивания жизни</stats><br><br></mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>8</attention> Sức Mạnh Công Kích<br><attention>15%</attention> Tốc Độ Đánh<br><attention>1.5%</attention> Hút Máu Toàn Phần</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention> Sức Mạnh Công Kích<br><attention>15%</attention> Tốc Độ Đánh<br><attention>1.5%</attention> Hút Máu Toàn Phần</stats><br><br></mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>8</attention> Saldırı Gücü<br><attention>%15</attention> Saldırı Hızı<br><attention>%1.5</attention> Mutlak Sömürü</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7</attention> Saldırı Gücü<br><attention>%15</attention> Saldırı Hızı<br><attention>%1.5</attention> Mutlak Sömürü</stats><br><br></mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>8 pkt.</attention> obrażeń od ataku<br><attention>15%</attention> prędkości ataku<br><attention>1.5%</attention> wszechwampiryzmu</stats><br><br></mainText>",
+          "after": "<mainText><stats><attention>7 pkt.</attention> obrażeń od ataku<br><attention>15%</attention> prędkości ataku<br><attention>1.5%</attention> wszechwampiryzmu</stats><br><br></mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
       "canonical_id": "1221",
       "field": "description",
       "base_patch": "16.19",
@@ -401,6 +459,64 @@
         "vi-vn": "numbers differ from the English change",
         "tr-tr": "numbers differ from the English change",
         "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "2501",
+      "field": "description",
+      "base_patch": "16.21",
+      "target_patch": "16.22",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>30</attention> 物理攻擊<br><attention>550</attention> 生命</stats><br><br><passive>暴政</passive><br>增加等同於2.5%<healing>額外生命</healing>的<scaleAD>物理攻擊</scaleAD>。<br><br><passive>報應</passive><br>根據自身已損失的生命百分比，獲得最多12%<scaleAD>物理攻擊</scaleAD>。 </mainText>",
+          "after": "<mainText><stats><attention>40</attention> 物理攻擊<br><attention>550</attention> 生命</stats><br><br><passive>暴政</passive><br>增加等同於2.5%<healing>額外生命</healing>的<scaleAD>物理攻擊</scaleAD>。<br><br><passive>報應</passive><br>根據自身已損失的生命百分比，獲得最多10%<scaleAD>物理攻擊</scaleAD>。 </mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>30</attention>攻击力<br><attention>550</attention>生命值</stats><br><br><passive>专横</passive><br>获得相当于你2.5%<healing>额外生命值</healing>的<scaleAD>攻击力</scaleAD>。<br><br><passive>报复</passive><br>获得基于你的百分比已损失生命值的12%<scaleAD>攻击力</scaleAD>提升。</mainText>",
+          "after": "<mainText><stats><attention>40</attention>攻击力<br><attention>550</attention>生命值</stats><br><br><passive>专横</passive><br>获得相当于你2.5%<healing>额外生命值</healing>的<scaleAD>攻击力</scaleAD>。<br><br><passive>报复</passive><br>获得基于你的百分比已损失生命值的10%<scaleAD>攻击力</scaleAD>提升。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>攻撃力<attention>30</attention><br>体力<attention>550</attention></stats><br><br><passive>暴君</passive><br><healing>増加体力</healing>の2.5%を<scaleAD>攻撃力</scaleAD>として獲得する。<br><br><passive>報復</passive><br>減少体力の割合に応じて、<scaleAD>攻撃力</scaleAD>が最大12%まで増加する。 </mainText>",
+          "after": "<mainText><stats>攻撃力<attention>40</attention><br>体力<attention>550</attention></stats><br><br><passive>暴君</passive><br><healing>増加体力</healing>の2.5%を<scaleAD>攻撃力</scaleAD>として獲得する。<br><br><passive>報復</passive><br>減少体力の割合に応じて、<scaleAD>攻撃力</scaleAD>が最大10%まで増加する。 </mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>공격력 <attention>30</attention><br>체력 <attention>550</attention></stats><br><br><passive>폭정</passive><br><healing>추가 체력</healing>의 2.5%에 해당하는 <scaleAD>공격력</scaleAD>을 얻습니다. <br><br><passive>응징</passive><br>잃은 체력에 비례해 <scaleAD>공격력</scaleAD>이 12%까지 증가합니다. </mainText>",
+          "after": "<mainText><stats>공격력 <attention>40</attention><br>체력 <attention>550</attention></stats><br><br><passive>폭정</passive><br><healing>추가 체력</healing>의 2.5%에 해당하는 <scaleAD>공격력</scaleAD>을 얻습니다. <br><br><passive>응징</passive><br>잃은 체력에 비례해 <scaleAD>공격력</scaleAD>이 10%까지 증가합니다. </mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>30</attention> de Daño de Ataque<br><attention>550</attention> de Vida</stats><br><br><passive>Tiranía</passive><br>Obtienes un 2.5% de tu <healing>Vida adicional</healing> como <scaleAD>Daño de Ataque</scaleAD>. <br><br><passive>Reprensión</passive><br>Obtienes hasta un 12% de <scaleAD>Daño de Ataque</scaleAD> aumentado según el porcentaje de tu vida faltante. </mainText>",
+          "after": "<mainText><stats><attention>40</attention> de Daño de Ataque<br><attention>550</attention> de Vida</stats><br><br><passive>Tiranía</passive><br>Obtienes un 2.5% de tu <healing>Vida adicional</healing> como <scaleAD>Daño de Ataque</scaleAD>. <br><br><passive>Reprensión</passive><br>Obtienes hasta un 10% de <scaleAD>Daño de Ataque</scaleAD> aumentado según el porcentaje de tu vida faltante. </mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>30</attention> de Dano de Ataque<br><attention>550</attention> de Vida</stats><br><br><passive>Tirania</passive><br>Recebe 2.5% da sua <healing>Vida adicional</healing> como <scaleAD>Dano de Ataque</scaleAD>. <br><br><passive>Retaliação</passive><br>Recebe até 12% de <scaleAD>Dano de Ataque</scaleAD> aumentado com base no percentual de Vida perdida. </mainText>",
+          "after": "<mainText><stats><attention>40</attention> de Dano de Ataque<br><attention>550</attention> de Vida</stats><br><br><passive>Tirania</passive><br>Recebe 2.5% da sua <healing>Vida adicional</healing> como <scaleAD>Dano de Ataque</scaleAD>. <br><br><passive>Retaliação</passive><br>Recebe até 10% de <scaleAD>Dano de Ataque</scaleAD> aumentado com base no percentual de Vida perdida. </mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>30</attention>&nbsp;Angriffsschaden<br><attention>550</attention>&nbsp;Leben</stats><br><br><passive>Tyrannei</passive><br>Du erhältst <scaleAD>Angriffsschaden</scaleAD> in Höhe von 2.5&nbsp;% deines <healing>zusätzlichen Lebens</healing>. <br><br><passive>Vergeltung</passive><br>Dein <scaleAD>Angriffsschaden</scaleAD> wird um bis zu 12&nbsp;% erhöht (abhängig von deinem prozentualen fehlenden Leben). </mainText>",
+          "after": "<mainText><stats><attention>40</attention>&nbsp;Angriffsschaden<br><attention>550</attention>&nbsp;Leben</stats><br><br><passive>Tyrannei</passive><br>Du erhältst <scaleAD>Angriffsschaden</scaleAD> in Höhe von 2.5&nbsp;% deines <healing>zusätzlichen Lebens</healing>. <br><br><passive>Vergeltung</passive><br>Dein <scaleAD>Angriffsschaden</scaleAD> wird um bis zu 10&nbsp;% erhöht (abhängig von deinem prozentualen fehlenden Leben). </mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+30</attention> dégâts d'attaque<br><attention>+550</attention> PV</stats><br><br><passive>Tyrannie</passive><br>Vous gagnez des <scaleAD>dégâts d'attaque</scaleAD> équivalents à 2.5% de vos <healing>PV bonus</healing>. <br><br><passive>Représailles</passive><br>Vous gagnez jusqu'à +12% de <scaleAD>dégâts d'attaque</scaleAD> selon un pourcentage de vos PV manquants. </mainText>",
+          "after": "<mainText><stats><attention>+40</attention> dégâts d'attaque<br><attention>+550</attention> PV</stats><br><br><passive>Tyrannie</passive><br>Vous gagnez des <scaleAD>dégâts d'attaque</scaleAD> équivalents à 2.5% de vos <healing>PV bonus</healing>. <br><br><passive>Représailles</passive><br>Vous gagnez jusqu'à +10% de <scaleAD>dégâts d'attaque</scaleAD> selon un pourcentage de vos PV manquants. </mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>30</attention> силы атаки<br><attention>550</attention> здоровья</stats><br><br><passive>Тирания</passive><br>Вы получаете <scaleAD>силу атаки</scaleAD> в размере 2.5% от <healing>дополнительного здоровья</healing>. <br><br><passive>Воздаяние</passive><br>Вы получаете до 12% <scaleAD>силы атаки</scaleAD> в зависимости от недостающего здоровья в процентах. </mainText>",
+          "after": "<mainText><stats><attention>40</attention> силы атаки<br><attention>550</attention> здоровья</stats><br><br><passive>Тирания</passive><br>Вы получаете <scaleAD>силу атаки</scaleAD> в размере 2.5% от <healing>дополнительного здоровья</healing>. <br><br><passive>Воздаяние</passive><br>Вы получаете до 10% <scaleAD>силы атаки</scaleAD> в зависимости от недостающего здоровья в процентах. </mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>30</attention> Sức Mạnh Công Kích<br><attention>550</attention> Máu</stats><br><br><passive>Bạo Quyền</passive><br>Nhận <scaleAD>Sức Mạnh Công Kích</scaleAD> tương đương với 2.5% <healing>Máu cộng thêm</healing>. <br><br><passive>Báo Oán</passive><br>Nhận tối đa 12% <scaleAD>Sức Mạnh Công Kích</scaleAD> tăng thêm dựa trên phần trăm Máu đã mất. </mainText>",
+          "after": "<mainText><stats><attention>40</attention> Sức Mạnh Công Kích<br><attention>550</attention> Máu</stats><br><br><passive>Bạo Quyền</passive><br>Nhận <scaleAD>Sức Mạnh Công Kích</scaleAD> tương đương với 2.5% <healing>Máu cộng thêm</healing>. <br><br><passive>Báo Oán</passive><br>Nhận tối đa 10% <scaleAD>Sức Mạnh Công Kích</scaleAD> tăng thêm dựa trên phần trăm Máu đã mất. </mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>30</attention> Saldırı Gücü<br><attention>550</attention> Can</stats><br><br><passive>Tiranlık</passive><br><healing>İlave canının</healing> %2.5 kadarına eşdeğer miktarda <scaleAD>saldırı gücü</scaleAD> sağlar. <br><br><passive>Öç</passive><br>Eksik canının yüzdesine bağlı olarak en fazla %12 <scaleAD>Saldırı Gücü</scaleAD> artışı sağlar. </mainText>",
+          "after": "<mainText><stats><attention>40</attention> Saldırı Gücü<br><attention>550</attention> Can</stats><br><br><passive>Tiranlık</passive><br><healing>İlave canının</healing> %2.5 kadarına eşdeğer miktarda <scaleAD>saldırı gücü</scaleAD> sağlar. <br><br><passive>Öç</passive><br>Eksik canının yüzdesine bağlı olarak en fazla %10 <scaleAD>Saldırı Gücü</scaleAD> artışı sağlar. </mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>30 pkt.</attention> obrażeń od ataku<br><attention>550 pkt.</attention> zdrowia</stats><br><br><passive>Tyrania</passive><br>Zyskujesz 2.5% swojego <healing>dodatkowego zdrowia</healing> jako <scaleAD>obrażenia od ataku</scaleAD>. <br><br><passive>Odkupienie</passive><br>Zyskujesz do 12% zwiększonych <scaleAD>obrażeń od ataku</scaleAD> w zależności od procenta brakującego zdrowia. </mainText>",
+          "after": "<mainText><stats><attention>40 pkt.</attention> obrażeń od ataku<br><attention>550 pkt.</attention> zdrowia</stats><br><br><passive>Tyrania</passive><br>Zyskujesz 2.5% swojego <healing>dodatkowego zdrowia</healing> jako <scaleAD>obrażenia od ataku</scaleAD>. <br><br><passive>Odkupienie</passive><br>Zyskujesz do 10% zwiększonych <scaleAD>obrażeń od ataku</scaleAD> w zależności od procenta brakującego zdrowia. </mainText>"
+        }
       }
     },
     {
@@ -1059,30 +1175,47 @@
   ],
   "names": {
     "augment": {
-      "OneHitWonder": {
-        "zh-tw": "一片歌手",
-        "zh-cn": "单曲红人",
-        "ja-jp": "一発屋",
-        "ko-kr": "원 히트 원더",
-        "es-mx": "Artista de un solo éxito",
-        "pt-br": "Estrela de Um Sucesso Só",
-        "de-de": "One-Hit-Wonder",
-        "fr-fr": "Tube unique",
-        "ru-ru": "Группа одного хита",
-        "vi-vn": "Một Bài Nổi Luôn",
-        "tr-tr": "Tek Kişilik Dev Kadro",
-        "pl-pl": "Artysta Jednego Hitu"
+      "Fortified": {
+        "zh-tw": "全面強化",
+        "zh-cn": "坚不可破",
+        "ja-jp": "要塞化",
+        "ko-kr": "요새화",
+        "es-mx": "Fortificación",
+        "pt-br": "Fortalecido",
+        "de-de": "Gestärkt",
+        "fr-fr": "Fortification",
+        "ru-ru": "Укрепление",
+        "vi-vn": "Kiên Cố",
+        "tr-tr": "Tahkimli",
+        "pl-pl": "Umocnienie"
       },
-      "RISE": {
-        "zh-tw": "崛起",
-        "zh-cn": "登峰造极境",
-        "ja-jp": "昇れ",
-        "es-mx": "ASCIENDE",
-        "pt-br": "ASCENDA",
-        "fr-fr": "ASCENSION",
-        "ru-ru": "ВОСХОЖДЕНИЕ",
-        "tr-tr": "YÜKSEL",
-        "pl-pl": "POWSTAŃ"
+      "MysticGuard": {
+        "zh-tw": "祕術衛士",
+        "zh-cn": "秘术卫士",
+        "ja-jp": "ミスティックガード",
+        "ko-kr": "신비한 방호",
+        "es-mx": "Guardia Mística",
+        "pt-br": "Guarda Mística",
+        "de-de": "Mystischer Wächter",
+        "fr-fr": "Garde mystique",
+        "ru-ru": "Мистическая защита",
+        "vi-vn": "Giáp Trụ Bí Ẩn",
+        "tr-tr": "Mistik Muhafız",
+        "pl-pl": "Mistyczny Strażnik"
+      },
+      "SteadfastPresence": {
+        "zh-tw": "堅定不移",
+        "zh-cn": "坚定风采",
+        "ja-jp": "ステッドファスト",
+        "ko-kr": "굳건한 태세",
+        "es-mx": "Presencia Inalterable",
+        "pt-br": "Presença Inabalável",
+        "de-de": "Unerschütterliche Präsenz",
+        "fr-fr": "Présence immuable",
+        "ru-ru": "Неколебимая мощь",
+        "vi-vn": "Không Thể Lay Chuyển",
+        "tr-tr": "Sağlam Duruş",
+        "pl-pl": "Niezłomna Postawa"
       }
     }
   }

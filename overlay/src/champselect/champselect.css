@@ -2,7 +2,8 @@
  * The champion select panel: a column on the right of the League client's
  * window, which the app sizes the transparent window to. Everything is in em
  * from one font size that follows the window, so it keeps its shape when the
- * client is resized.
+ * client is resized; never under 13px, which the smallest client (1024×576)
+ * would otherwise take below what reads (owner, 2026-11-07: 字體太小).
  */
 .cs-stage {
   position: relative;
@@ -10,7 +11,7 @@
   height: 100vh;
   overflow: hidden;
   pointer-events: none;
-  font-size: min(1.15vw, 2.05vh);
+  font-size: max(13px, min(1.15vw, 2.05vh));
 }
 
 .cs-column {
@@ -195,45 +196,56 @@
   font-size: 1.6em;
 }
 
-/* The bench: five portraits a row, strongest first, the one worth swapping to lit up. */
-.cs-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.45em 0.4em;
-}
-.cs-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15em;
-  min-width: 0;
-}
-.cs-tile .cs-portrait {
-  width: 100%;
-}
-.cs-tile .cs-gap {
+/*
+ * Marks on the client's own bench strip (ClientMarks.tsx): each box is the
+ * slot itself, placed from model/clientLayout.ts. The tier sits in the top
+ * left corner, the win-rate gap to the player's champion along the bottom,
+ * and the one worth swapping to gets a gold ring.
+ */
+.cs-mark-bench {
   position: absolute;
-  right: 0.12em;
-  top: calc(100% - 2.75em);
-  padding: 0.12em 0.25em;
+  box-sizing: border-box;
+  border-radius: 0.2em;
+}
+.cs-mark-bench.best {
+  border: 2px solid #f0d38a;
+  box-shadow: 0 0 0.8em rgba(240, 211, 138, 0.8);
+}
+.cs-mark-tier {
+  position: absolute;
+  left: -0.2em;
+  top: -0.2em;
+  min-width: 1.35em;
+  height: 1.2em;
+  padding: 0 0.15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   border-radius: 0.3em;
-  background: rgba(10, 9, 16, 0.86);
-  font-size: 0.78em;
-}
-.cs-tile-wr {
+  border: 1.5px solid var(--t, #4b5563);
+  background: rgba(10, 9, 16, 0.9);
   font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.92em;
-  font-weight: 500;
+  font-size: 0.95em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--t-ink, #9ca3af);
 }
-.cs-tile.best .cs-portrait {
-  border-color: #f0d38a;
-  box-shadow:
-    0 0 0 1px #f0d38a,
-    0 0 0.9em rgba(240, 211, 138, 0.75);
+.cs-mark-tier.none {
+  color: #6b7280;
 }
-.cs-tile.best .cs-tile-wr {
-  color: #f0d38a;
+.cs-mark-gap {
+  position: absolute;
+  left: 50%;
+  bottom: -0.55em;
+  transform: translateX(-50%);
+  padding: 0.05em 0.25em;
+  border-radius: 0.3em;
+  background: rgba(10, 9, 16, 0.9);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.cs-mark-bench.best .cs-mark-gap {
   font-weight: 700;
 }
 
@@ -275,6 +287,18 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 0.1em;
+}
+
+/* Where the build went: the sets the overlay put into the game's shop. */
+.cs-shop {
+  margin-top: 0.4em;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #86efac;
+}
+
+.cs-shop-mark {
+  margin-right: 0.35em;
 }
 
 .cs-note {

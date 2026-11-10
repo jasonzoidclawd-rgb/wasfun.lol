@@ -146,8 +146,8 @@
       "text": "Infligir daño a los enemigos con tu habilidad definitiva les aplica polimorfia y los convierte en criaturas inofensivas durante 2 seg, tiempo durante el cual su velocidad de movimiento base se reduce en 60, y los desarma durante el mismo tiempo (15 seg de enfriamiento por objetivo)."
     },
     "ARAM_Firebrand": {
-      "source": "b666f9f3427f3799",
-      "text": "Los ataques básicos aplican una Quemadura durante 5 seg que inflige daño mágico adicional equivalente al「 0.4% de la vida máxima del objetivo por segundo. 」「 2% de la vida máxima del objetivo a lo largo de la duración. 」Esta Quemadura se acumula de forma ilimitada y se renueva con cada aplicación."
+      "source": "d1aa93d6a6b219ed",
+      "text": "Los ataques básicos al impactar aplican una Quemadura durante 5 seg que inflige daño mágico adicional equivalente al「 0.4% de la vida máxima del objetivo por segundo. 」「 2% de la vida máxima del objetivo a lo largo de la duración. 」Esta Quemadura se acumula de forma ilimitada y se renueva con cada aplicación."
     },
     "ARAM_Firefox": {
       "source": "0b1270ef77c5e5fd",
@@ -210,8 +210,8 @@
       "text": "Tus efectos de ralentización reducen la velocidad de movimiento de los objetivos en 75 adicionales."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "343733c13710dfc7",
-      "text": "Generas una acumulación de Juggernauting por cada instancia de daño que infliges o recibes (salvo el daño prolongado), que dura 6 seg y se renueva con el siguiente daño infligido o recibido. Por cada 10 acumulaciones de Juggernauting, obtienes 15 – 45 (según el nivel) de daño de ataque adicional o 25 – 75 (según el nivel) de poder de habilidad (adaptable), 5 – 10 (según el nivel) de armadura adicional y de resistencia mágica adicional, un 10% más de tamaño y un 8% de tenacidad. Las acumulaciones expiran una a una cuando termina la duración, y se pierden más rápido cuantas más acumulaciones tengas."
+      "source": "6b839c3b7550b81f",
+      "text": "Generas una acumulación de Juggernauting por cada instancia de daño que infliges o recibes (salvo el daño prolongado), que dura 6 seg y se renueva con el siguiente daño infligido o recibido. Por cada 7 acumulaciones de Juggernauting, obtienes 15 – 45 (según el nivel) de daño de ataque adicional o 25 – 75 (según el nivel) de poder de habilidad (adaptable), 5 – 10 (según el nivel) de armadura adicional y de resistencia mágica adicional, un 10% más de tamaño y un 8% de tenacidad. Las acumulaciones expiran una a una cuando termina la duración, y se pierden más rápido cuantas más acumulaciones tengas."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -226,8 +226,8 @@
       "text": "Otorga el Alma de Dragón Infernal, o un Alma de Dragón diferente si ya la tienes."
     },
     "ARAM_InfernoTriggered": {
-      "source": "eaf15492736d1992",
-      "text": "Tus ataques básicos y habilidades que infligen daño a por lo menos un campeón enemigo distinto del alcanzado por el impacto de daño anterior contra campeones generan una acumulación de Estilo durante 6 seg, que se renueva con los siguientes impactos (distintos o no) y se acumula hasta 7 veces. Por cada acumulación, obtienes un 4.25% / 4.5% / 4.75% / 5% (según el nivel) de velocidad de movimiento adicional, hasta un máximo de 29.75% / 31.5% / 33.25% / 35% (según el nivel). Al alcanzar el máximo de acumulaciones de Estilo, si hay un campeón enemigo dentro del alcance, desatas un torrente de disparos durante 2.277 seg. Durante los primeros 2.013 seg, disparas rápidamente a los enemigos en un radio de 600 unidades en momentos esporádicos, a intervalos de 0.2 seg cada uno (hasta 10 veces por enemigo), lo que inflige 20 – 40 (según el nivel) (+ 40% del DA) (+ 25% del PH) de daño físico con cada disparo, que se reduce un 75% contra súbditos. Los enemigos por debajo del 30% de su vida máxima reciben golpes críticos que infligen「 el doble de daño 」「 40 – 80 (según el nivel) (+ 80% del DA) (+ 50% del PH) de daño físico 」(5 seg de enfriamiento). Este efecto termina antes de tiempo si quedas afectado por control de masas que impida lanzar habilidades. Las acumulaciones de Estilo se representan con calificaciones (→→→→→→). Las acumulaciones se consumen al final del efecto de disparos. El daño de los disparos aplica robo de vida. La cantidad de acumulaciones de Estilo y la letra del símbolo correspondiente (ver arriba) se indican debajo del modelo de tu campeón. Samira no puede usar Gatillo Infernal durante Provocación Infernal"
+      "source": "9d64a5cbe033506e",
+      "text": "Tus ataques básicos y habilidades que infligen daño a por lo menos un campeón enemigo distinto del alcanzado por el impacto de daño anterior contra campeones generan una acumulación de Estilo durante 6 seg, que se renueva con los siguientes impactos (distintos o no) y se acumula hasta 7 veces. Por cada acumulación, obtienes un 4.25% / 4.5% / 4.75% / 5% (según el nivel) de velocidad de movimiento adicional, hasta un máximo de 29.75% / 31.5% / 33.25% / 35% (según el nivel). Al alcanzar el máximo de acumulaciones de Estilo, si hay un campeón enemigo dentro del alcance, desatas un torrente de disparos durante 2.277 seg. Durante los primeros 2.013 seg, disparas rápidamente a los enemigos en un radio de 600 unidades en momentos esporádicos, a intervalos de 0.2 seg cada uno (hasta 10 veces por enemigo), lo que inflige 20 – 40 (según el nivel) (+ 40% del DA) (+ 25% del PH) de daño físico con cada disparo, que se reduce un 75% contra súbditos. Los enemigos por debajo del 30% de su vida máxima reciben golpes críticos que infligen「 el doble de daño 」「 40 – 80 (según el nivel) (+ 80% del DA) (+ 50% del PH) de daño físico 」(5 seg de enfriamiento). Este efecto termina antes de tiempo si quedas afectado por control de masas que impida lanzar habilidades. Las acumulaciones de Estilo se representan con calificaciones (→→→→→→). Las acumulaciones se consumen al final del efecto de disparos. El daño de los disparos aplica robo de vida. La cantidad de acumulaciones de Estilo y la letra del símbolo correspondiente (ver arriba) se indican debajo del modelo de tu campeón. Samira no puede usar Gatillo Infernal durante Provocación Infernal."
     },
     "ARAM_ItsCritical": {
       "source": "224a2d50737d4b16",
@@ -238,8 +238,8 @@
       "text": "Al lanzar tu habilidad definitiva, aplicas Marca de la Muerte de Zed a todos los campeones enemigos (8 seg de enfriamiento). La marca almacena el 40% de todo el daño después de mitigaciones que infliges al objetivo afectado y detona tras 5 seg para infligirle daño verdadero equivalente al daño almacenado."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "b0fcd829a8871946",
-      "text": "Tus habilidades ahora pueden asestar golpes críticos que infligen un (145% + daño de golpe crítico adicional) del daño. Además, obtienes un 25% (+ 4.5% por cada 100 de PH) de probabilidad de golpe crítico. Si tienes equipados tanto Guantelete Deslumbrante como Vulnerabilidad, solo se tira la probabilidad de golpe crítico del Aumento con mayor daño crítico (o la de cualquiera de los dos si son iguales). La interacción entre Guantelete Deslumbrante y Vulnerabilidad puede funcionar de forma incorrecta con efectos de daño en área persistentes. (error)"
+      "source": "3aa87c2ce9e43086",
+      "text": "Tus habilidades ahora pueden asestar golpes críticos que infligen un (145% + daño de golpe crítico adicional) del daño. Además, obtienes un 25% (+ 4.5% por cada 100 de PH) de probabilidad de golpe crítico. Si tienes equipados tanto Guantelete Deslumbrante como Vulnerabilidad, solo se tira la probabilidad de golpe crítico del Aumento con mayor daño crítico (o la de cualquiera de los dos si son iguales). La interacción entre Guantelete Deslumbrante y Vulnerabilidad puede funcionar de forma incorrecta con efectos de daño en área persistentes. (error) Guantelete Deslumbrante no tiene efecto en las habilidades que ya pueden asestar golpes críticos."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -250,8 +250,8 @@
       "text": "Obtienes 50 de velocidad de movimiento adicional y un 50% de resistencia a ralentizaciones."
     },
     "ARAM_LightemUp": {
-      "source": "6e2183adf939f70a",
-      "text": "Los ataques básicos generan una acumulación, hasta 4. La cuarta acumulación las consume todas para lanzar rápidamente 4 misiles al objetivo que infligen cada uno 11 – 80 (según el nivel) (+ 35% del DA adicional) (+ 19% del PH) de daño mágico adicional al impactar, para un total de 44 – 320 (según el nivel) (+ 140% del DA adicional) (+ 76% del PH)."
+      "source": "0a3b9d268114bb82",
+      "text": "Los ataques básicos al impactar generan una acumulación, hasta 4. La cuarta acumulación las consume todas para lanzar rápidamente 4 misiles al objetivo que infligen cada uno 11 – 80 (según el nivel) (+ 35% del DA adicional) (+ 19% del PH) de daño mágico adicional al impactar, para un total de 44 – 320 (según el nivel) (+ 140% del DA adicional) (+ 76% del PH)."
     },
     "ARAM_LittleDevil": {
       "source": "514ccf59f302ffe2",
@@ -514,8 +514,8 @@
       "text": "Mejora Guardabrazo del Buscador, Sombrero de Wooglet y Reloj de Arena de Zhonya, lo que potencia Estasis para que te limpie de todos los efectos de control de masas y te permita moverte durante su efecto activo, tiempo durante el cual también obtienes un 50% de velocidad de movimiento adicional. Además, el enfriamiento de Estasis de Reloj de Arena de Zhonya se reduce a 45 seg. El efecto activo no se puede usar mientras estés afectado por control de masas que impida lanzar habilidades, a pesar de que limpia al usuario."
     },
     "ARAM_Vulnerability": {
-      "source": "4f7c5e6130a2a77a",
-      "text": "El daño que infligen los objetos y los efectos de daño prolongado ahora puede asestar golpes críticos que infligen un (145% + daño de golpe crítico adicional) del daño (5 seg de enfriamiento por lanzamiento). Además, obtienes un 25% de probabilidad de golpe crítico. Si tienes equipados tanto Guantelete Deslumbrante como Vulnerabilidad, solo se tira la probabilidad de golpe crítico del Aumento con mayor daño crítico (o la de cualquiera de los dos si son iguales). La interacción entre Guantelete Deslumbrante y Vulnerabilidad puede funcionar de forma incorrecta con efectos de daño en área persistentes. (error)"
+      "source": "27cf1260c8b7c262",
+      "text": "El daño que infligen los objetos y los efectos de daño prolongado ahora puede asestar golpes críticos que infligen un (145% + daño de golpe crítico adicional) del daño (5 seg de enfriamiento por lanzamiento). Además, obtienes un 25% de probabilidad de golpe crítico. Si tienes equipados tanto Guantelete Deslumbrante como Vulnerabilidad, solo se tira la probabilidad de golpe crítico del Aumento con mayor daño crítico (o la de cualquiera de los dos si son iguales). La interacción entre Guantelete Deslumbrante y Vulnerabilidad puede funcionar de forma incorrecta con efectos de daño en área persistentes. (error) Vulnerabilidad no tiene efecto si la fuente del daño del objeto o del efecto de daño prolongado ya puede asestar golpes críticos."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -558,16 +558,16 @@
       "text": "Lograr un derribo contra un campeón enemigo en un lapso de 3 seg tras infligirle daño reembolsa un 15% – 30% (según el nivel) del enfriamiento total de tu habilidad definitiva."
     },
     "ArmoredImpact": {
-      "source": "c9a59d1d36cc7995",
-      "text": "Tras lanzar una habilidad, tu siguiente ataque básico en un lapso de 10 seg se potencia para infligir 50 – 125 (según el nivel) (+ 250% de la armadura adicional) de daño físico adicional al objetivo y a los enemigos circundantes."
+      "source": "d222b0b74ad1bb55",
+      "text": "Tras lanzar una habilidad, tu siguiente ataque básico al impactar en un lapso de 10 seg se potencia para infligir 25 – 125 (según el nivel) (+ 220% de la armadura adicional) de daño físico adicional al objetivo y a los enemigos circundantes."
     },
     "BEES": {
-      "source": "5b39f00b2e83920c",
-      "text": "Impactar a un campeón enemigo con una habilidad te hace lanzarle una colmena que, al llegar, explota en un radio de 425 y envuelve en un enjambre de abejas a los campeones enemigos alcanzados durante 2 seg (15 – 10 (según el nivel) seg de enfriamiento). Mientras están envueltos por el enjambre, los objetivos reciben「 75 – 200 (según el nivel) (+ 150% del DA adicional) (+ 70% del PH) de daño mágico 」「 18.75 – 50 (según el nivel) (+ 37.5% del DA adicional) (+ 17.5% del PH) de daño mágico cada 0.5 seg 」a lo largo de la duración, se les aplican efectos al impacto con un 40% de eficacia cada 0.5 seg (4 veces en total) y quedan ralentizados un 20%."
+      "source": "af0129b4dc61d346",
+      "text": "Impactar a un campeón enemigo con una habilidad te hace lanzarle una colmena que tarda 1.1 seg en llegar y que, al llegar, explota en un radio de 425 y envuelve en un enjambre de abejas a los campeones enemigos alcanzados durante 2 seg (15 – 10 (según el nivel) seg de enfriamiento). Mientras están envueltos por el enjambre, los objetivos reciben「 75 – 140 (según el nivel) (+ 150% del DA adicional) (+ 70% del PH) de daño mágico 」「 18.75 – 35 (según el nivel) (+ 37.5% del DA adicional) (+ 17.5% del PH) de daño mágico cada 0.5 seg 」a lo largo de la duración, se les aplican efectos al impacto con un 40% de eficacia cada 0.5 seg (4 veces en total) y quedan ralentizados un 20%."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Convierte el 75% de tu velocidad de ataque total en daño de golpe crítico, a razón de un 0.67% de daño de golpe crítico por cada 1% de velocidad de ataque. Además, obtienes un 25% de daño de ataque adicional y un 35% de daño de golpe crítico."
+      "source": "119d8eaeb6f81fae",
+      "text": "Convierte el 75% de tu velocidad de ataque total en daño de golpe crítico, a razón de un 0.67% de daño de golpe crítico por cada 1% de velocidad de ataque. Además, obtienes un 25% de daño de ataque adicional y un 35% de daño de golpe crítico. El daño de golpe crítico otorgado por este efecto solo se aplica a los ataques básicos que asestan golpes críticos."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -586,8 +586,8 @@
       "text": "Tras lanzar una habilidad, tu siguiente ataque básico se potencia para hacer rebotar una abeja desde el objetivo principal hasta el campeón enemigo más cercano en un radio de 700 unidades de él, que al llegar inflige un 50% – 100% (según el nivel) del daño del ataque que la activó. Además, se te asignan misiones que requieren hacer rebotar abejas en campeones enemigos cierta cantidad de veces. Hay tres niveles de misión, y cada nivel completado te recompensa con daño de ataque adicional y un rebote de abeja adicional en el ataque potenciado, que se repite desde el nuevo objetivo con cada rebote y forma una cadena de ataques de abeja."
     },
     "BrassBlast": {
-      "source": "d66d20e9af8e5b52",
-      "text": "Reemplaza un hechizo de invocador por Estallido de Latón. Estallido de Latón - Activa: Invocas una gran trompeta frente a ti y empiezas a cargar durante un mínimo de 0.25 seg y hasta 2.5 seg para aumentar el alcance, el daño y la distancia de lanzamiento hacia atrás de Estallido de Latón durante los primeros 1.5 seg de la canalización. Mientras cargas, quedas ralentizado un 10% y puedes reactivar el hechizo. El relanzamiento ocurre automáticamente si la carga alcanza su duración máxima o se interrumpe. Relanzamiento: Tras un retraso de 0.5 seg, soplas la trompeta y desatas una ráfaga de sonido en un cono en la dirección objetivo que inflige entre 120 – 140 (según el nivel) (+ 70% del DA adicional) (+ 50% del PH) y 200 – 600 (según el nivel) (+ 115% del DA adicional) (+ 80% del PH) de daño mágico a los enemigos alcanzados y los lanza hacia atrás hasta 500 unidades a lo largo de 0.75 seg. Si la carga se interrumpe, se reembolsa el 50% del enfriamiento. Estallido de Latón usa el lanzamiento rápido de forma predeterminada, lo que requiere mantener presionado el efecto activo y que el relanzamiento ocurra al soltarlo. El cono tiene un radio inicial de 700 unidades. La velocidad del lanzamiento hacia atrás es de 1300."
+      "source": "14a2950f3a6870a6",
+      "text": "Reemplaza un hechizo de invocador por Estallido de Latón. Estallido de Latón - Activa: Invocas una gran trompeta frente a ti y empiezas a cargar durante un mínimo de 0.25 seg y hasta 2.5 seg para aumentar el alcance, el daño y la distancia de lanzamiento hacia atrás de Estallido de Latón durante los primeros 1.5 seg de la canalización. Mientras cargas, quedas ralentizado un 10% y puedes reactivar el hechizo. El relanzamiento ocurre automáticamente si la carga alcanza su duración máxima o se interrumpe. Relanzamiento: Tras un retraso de 0.5 seg, soplas la trompeta y desatas una ráfaga de sonido en un cono en la dirección objetivo que inflige entre 120 – 140 (según el nivel) (+ 70% del DA adicional) (+ 50% del PH) y 200 – 600 (según el nivel) (+ 115% del DA adicional) (+ 80% del PH) de daño mágico a los campeones enemigos alcanzados y lanza hacia atrás a todos los enemigos alcanzados hasta 500 unidades a lo largo de 0.75 seg. Si la carga se interrumpe, se reembolsa el 50% del enfriamiento. Estallido de Latón usa el lanzamiento rápido de forma predeterminada, lo que requiere mantener presionado el efecto activo y que el relanzamiento ocurra al soltarlo. El cono tiene un radio inicial de 700 unidades. La velocidad del lanzamiento hacia atrás es de 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -598,16 +598,16 @@
       "text": "Mejora una de las habilidades de tu campeón que tenga un efecto de lanzar hacia atrás, lo que hace que active un efecto de reacción en cadena cuando los campeones desplazados chocan con otros campeones o con terreno dentro de 200 unidades. Si un campeón lanzado hacia atrás choca con otro campeón enemigo durante su desplazamiento, los campeones con los que chocó reciben 100 – 400 (según el nivel) de daño mágico y quedan lanzados por el aire durante 0.5 seg. Si choca con terreno durante su desplazamiento, rebota, recibe 150 – 800 (según el nivel) de daño mágico, queda lanzado por el aire durante 0.75 seg y aturdido durante 0.5 seg. La duración del lanzamiento por el aire aumenta hasta 1.1 seg según la duración del enfriamiento de la habilidad. Si la habilidad mejorada es una definitiva, este efecto inflige un 250% del daño, lo que aumenta el daño por choque con campeones a 250 – 1000 (según el nivel) y el daño por choque con terreno a 375 – 2000 (según el nivel)."
     },
     "CrimsonCobalt": {
-      "source": "e2279ac5e0545152",
-      "text": "Mejora una de las habilidades de tu campeón, lo que hace que marque durante 4 seg a los campeones enemigos a los que inflige daño. Tu siguiente ataque básico contra un objetivo marcado consume la marca para infligir 100 – 250 (según el nivel) (+ 70% del DA adicional) (+ 35% del PH) de daño mágico adicional y reducir el enfriamiento actual de la habilidad mejorada en un 65% de su enfriamiento total."
+      "source": "3ac37829c9323324",
+      "text": "Mejora una de las habilidades de tu campeón, lo que hace que marque durante 4 seg a los campeones enemigos a los que inflige daño. Tu siguiente ataque básico que impacte a un objetivo marcado consume la marca para infligir 100 – 250 (según el nivel) (+ 70% del DA adicional) (+ 35% del PH) de daño mágico adicional y reducir el enfriamiento actual de la habilidad mejorada en un 65% de su enfriamiento total."
     },
     "CriticalRhythm": {
       "source": "50bc76d069dd2bc2",
       "text": "Tus golpes críticos te otorgan un 6% de velocidad de ataque adicional durante 6 seg; se acumula hasta 10 veces, para un total de 60%. Además, obtienes un 25% de probabilidad de golpe crítico."
     },
     "DarkWind": {
-      "source": "c0fed476f54527bc",
-      "text": "Mejora una de las habilidades de tu campeón que tenga un efecto de inmovilización o anclaje, lo que hace que inflija 15 – 90 (según el nivel) (+ 10% del PH) (+ 0.5% de tu vida máxima) de daño mágico a los objetivos afectados y te cure 50 – 200 (según el nivel) (+ 5% del PH) (+ 10% de la vida adicional). La curación aumenta hasta un 50% según la duración del enfriamiento de la habilidad."
+      "source": "99691b7823d30ab8",
+      "text": "Mejora una de las habilidades de tu campeón que tenga un efecto de inmovilización o anclaje, lo que hace que inflija 15 – 90 (según el nivel) (+ 10% del PH) (+ 0.5% de tu vida máxima) de daño mágico a los objetivos afectados y te cure 75 – 300 (según el nivel) (+ 5% del PH) (+ 12% de la vida adicional). La curación aumenta hasta un 50% según la duración del enfriamiento de la habilidad."
     },
     "Donation": {
       "source": "6b43be1abe391823",
@@ -670,8 +670,8 @@
       "text": "Los campeones enemigos a los que derribas sueltan 3 / 4 / 5 / 6 (según el nivel) Frutas de Miel en el lugar de su muerte durante 10 seg. Tú y los campeones aliados pueden pasar sobre una Fruta de Miel para consumirla, lo que cura un 6% de la vida máxima y restaura un 6% del maná máximo, además de 10 de energía y Furia (si corresponde)."
     },
     "GetJinxed": {
-      "source": "59cddcd1ac9ab623",
-      "text": "Reemplaza un hechizo de invocador por Jinxéate. Jinxéate: Invocas un cohete debajo de ti que se prepara de inmediato durante 1.5 seg. Después, sale propulsado hacia adelante en la dirección que elegiste al lanzarlo, y montas el cohete durante hasta 15 seg. El cohete dirige automáticamente tu movimiento durante el trayecto y puedes orientar su trayectoria hacia tu cursor, con una velocidad de giro lenta que aumenta con el tiempo. Tras 2 seg de vuelo, el cohete desacelera a una velocidad muy lenta durante 0.6 seg antes de recibir un enorme impulso de velocidad, que mantiene durante el resto del vuelo. Al chocar con un campeón enemigo o con terreno, el cohete explota en un radio de 400, lo que termina el viaje e inflige 20 – 80 (según el nivel) (+ 12% del DA adicional) (+ 8% del PH) (+ 3% de la vida faltante del objetivo) de daño físico a los enemigos alcanzados (incluidas las torretas). Este daño aumenta un 0% – 700% (según la distancia recorrida por el cohete), hasta 160 – 640 (según el nivel) (+ 96% del DA adicional) (+ 64% del PH) (+ 24% de la vida faltante del objetivo) de daño físico. Durante la preparación inicial y mientras montas el cohete, obtienes el efecto de Fantasma y eres invulnerable, imposible de seleccionar como objetivo y no puedes actuar. El cohete tiene un radio de colisión de 50 unidades contra el terreno y de 150 unidades contra campeones. Una vez propulsado, el cohete viaja a una velocidad inicial de 250 durante los primeros 0.5 seg, antes de acelerar a 750. Tras otros 1.5 seg, desacelera casi hasta detenerse, a una velocidad de 50, durante 0.6 seg, y luego acelera al instante a 1400 durante el resto de su vuelo."
+      "source": "b61322b84ff1ed1c",
+      "text": "Reemplaza un hechizo de invocador por Jinxéate. Jinxéate: Invocas un cohete debajo de ti que se prepara de inmediato durante 1.5 seg. Después, sale propulsado hacia adelante en la dirección que elegiste al lanzarlo, y montas el cohete durante hasta 15 seg. El cohete dirige automáticamente tu movimiento durante el trayecto y puedes orientar su trayectoria hacia tu cursor, con una velocidad de giro lenta que aumenta con el tiempo. Tras 2 seg de vuelo, el cohete desacelera a una velocidad muy lenta durante 0.6 seg antes de recibir un enorme impulso de velocidad, que mantiene durante el resto del vuelo. Al chocar con un campeón enemigo o con terreno, el cohete explota en un radio de 400, lo que termina el viaje e inflige 20 – 80 (según el nivel) (+ 12% del DA adicional) (+ 8% del PH) (+ 3% de la vida faltante del objetivo) de daño físico a los enemigos alcanzados (incluidas las estructuras). Este daño aumenta un 0% – 700% (según la distancia recorrida por el cohete), hasta 160 – 640 (según el nivel) (+ 96% del DA adicional) (+ 64% del PH) (+ 24% de la vida faltante del objetivo) de daño físico. Durante la preparación inicial y mientras montas el cohete, obtienes el efecto de Fantasma y eres invulnerable, imposible de seleccionar como objetivo y no puedes actuar. El cohete tiene un radio de colisión de 50 unidades contra el terreno y de 150 unidades contra campeones. Una vez propulsado, el cohete viaja a una velocidad inicial de 250 durante los primeros 0.5 seg, antes de acelerar a 750. Tras otros 1.5 seg, desacelera casi hasta detenerse, a una velocidad de 50, durante 0.6 seg, y luego acelera al instante a 1400 durante el resto de su vuelo."
     },
     "GiftoftheDrowned": {
       "source": "5337b6210c965b57",
@@ -722,8 +722,8 @@
       "text": "Mejora una de las habilidades de tu campeón que tenga un efecto con duración, lo que hace que otorgue un 25% – 45% (según el nivel) de velocidad de movimiento adicional mientras dure el efecto."
     },
     "JeweledBracelet": {
-      "source": "56a7df4a0cb58993",
-      "text": "Mejora una de las habilidades de tu campeón, lo que permite que su daño asiente golpes críticos que infligen un (145% + daño de golpe crítico adicional) del daño. Además, obtienes un 25% de probabilidad de golpe crítico."
+      "source": "db328efb468adc44",
+      "text": "Tu habilidad definitiva ahora puede asestar golpes críticos que infligen un (145% + daño de golpe crítico adicional) del daño. Además, obtienes un 25% de probabilidad de golpe crítico. Brazalete Deslumbrante no tiene efecto si el daño de la habilidad definitiva ya puede asestar golpes críticos."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -781,6 +781,10 @@
       "source": "3300d355f39ad3de",
       "text": "Ahora tus habilidades cuestan un 5% de tu vida actual al lanzarlas. A cambio, obtienes poder de habilidad según tu vida faltante, hasta 75 – 150 (según el nivel) con un 70% de vida faltante, un 0% – 50% (según la vida faltante) de velocidad de movimiento adicional y un 0% – 20% (según la vida faltante) de omnivampirismo."
     },
+    "OneHitWonder": {
+      "source": "533f506d49444a84",
+      "text": "Modifica una de las habilidades de tu campeón para que su enfriamiento ya no se vea afectado por la aceleración de habilidad. A cambio, la habilidad ahora inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas."
+    },
     "Overextender": {
       "source": "4b83dca9b81928e3",
       "text": "Tu lanzamiento con el Cañón Lanzador ahora está potenciado, lo que aumenta su alcance en 12,000 unidades y el daño de impacto un 50%, además de aumentar considerablemente la velocidad de desplazamiento. Además, tu Retirada ahora funciona y se mejora a Retirada Potenciada. El alcance total del lanzamiento es de 18,500 unidades, que se reduce a 16,500 después de que se destruya la torreta exterior de tu equipo. El daño de impacto aumentado es de 180 – 690 (según el nivel) de daño mágico."
@@ -826,8 +830,12 @@
       "text": "Asigna misiones que requieren realizar tareas específicas mientras llevas equipado un objeto de Botas concreto, que se te otorga gratis durante su misión correspondiente. Completa las siguientes misiones, que se te asignan en orden aleatorio: Misión - Grebas del Berserker: Realiza 25 ataques básicos. Misión - Botas de Rapidez: Recorre 300 pasos. Misión - Botas Jonias de la Lucidez: Lanza 20 habilidades. Misión - Botas de Mercurio: Queda afectado por control de masas 5 veces. Misión - Punteras de Acero Revestidas: Reduce un total de 200 de daño con Blindaje. Misión - Botas del Hechicero: Inflige un total de 1500 de daño con habilidades. Recompensa: Al completar todas las misiones anteriores, recibes Las Favoritas de Jarvan I. No puedes comprar objetos de Botas mientras tengas equipado este Aumento. Si ya tienes un objeto de Botas, se reemplaza por las Botas que otorga este efecto. Los objetos de Botas obtenidos con este efecto no se pueden vender."
     },
     "Quest_UltraHydra": {
-      "source": "e2b08aaf1511f6bf",
-      "text": "Ahora puedes comprar Tiamat, Hidra Profana, Hidra Voraz e Hidra Titánica a pesar del límite de objetos que impone Hidra. Comprar un objeto Hidra de categoría Legendaria (excepto Rompeavances) te otorga un Tiamat gratis. Misión: Consigue Hidra Profana, Hidra Voraz e Hidra Titánica. Recompensa: Al completar tu Misión, los objetos que conseguiste para la misión se convierten en Ultrahidra. Mientras tengas Ultrahidra, se te aplicará el límite de objetos de Hidra. Los objetos Hidra no se pueden vender mientras tengas equipado este Aumento."
+      "source": "fefded515f56d0da",
+      "text": "Ahora puedes comprar Tiamat, Hidra Profana, Hidra Voraz e Hidra Titánica a pesar del límite de objetos que impone Hidra. Comprar un objeto Hidra de categoría Legendaria (excepto Rompeavances) te otorga un Tiamat gratis. Misión: Consigue Hidra Profana, Hidra Voraz e Hidra Titánica. Recompensa: Al completar tu Misión, los objetos que conseguiste para la misión se convierten en Ultrahidra. Mientras tengas Ultrahidra, se te aplicará el límite de objetos de Hidra. Los objetos Hidra no se pueden vender mientras tengas equipado este Aumento. Mientras tengas este Aumento, los efectos pasivos y activos de todos los objetos Hidra dejan de considerarse únicos. Los efectos pasivos Hendidura de Tiamat, Hidra Profana, Hidra Voraz e Hidra Titánica se activan todos a la vez, lo que crea varias áreas de daño con cada ataque si tienes varios objetos Hidra en el inventario. Los enfriamientos de los efectos activos no se comparten; activar el efecto activo de un objeto Hidra no pone en enfriamiento a los demás."
+    },
+    "RISE": {
+      "source": "5b91f61274e7314d",
+      "text": "Tu habilidad definitiva obtiene una reactivación durante 5 seg si asesta el golpe de gracia a un campeón enemigo. Esto puede ocurrir hasta 2 veces desde el lanzamiento inicial de la definitiva, para un total de dos reactivaciones. La reactivación imita los efectos activos de la definitiva tal como se lanzó inicialmente, pero además inflige un 25% más de daño que el lanzamiento anterior."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
@@ -866,8 +874,8 @@
       "text": "Alternas entre lanzar automáticamente una versión modificada de Aria de la Perseverancia de Sona y una versión modificada de Canción de la Celeridad, empezando por la primera (10 seg de enfriamiento). Aria de la Perseverancia: Te curas 60 (+ 60% del PH) y envías una nota al campeón aliado más herido en un radio de 1000 unidades que lo cura la misma cantidad. Además, generas un aura que te otorga a ti y a los campeones aliados marcados un escudo de 80 (+ 40% del PH) durante 1.5 seg. Canción de la Celeridad: Obtienes un 30% de velocidad de movimiento adicional durante 7 seg. Si recibes daño durante este tiempo, la duración termina antes de tiempo en cuanto hayan transcurrido 3 seg, o de inmediato si ya transcurrieron. Además, generas un aura que otorga a los campeones aliados marcados un 20% de velocidad de movimiento adicional durante 3 seg."
     },
     "SoulEater": {
-      "source": "105ce69d842e2dfc",
-      "text": "Inmovilizar o anclar a un campeón enemigo te otorga 20 de vida adicional, que se acumula de forma ilimitada (5 seg de enfriamiento por lanzamiento). Si este no es tu primer Aumento, obtienes 300 de vida adicional."
+      "source": "93c51a7dd7232bdb",
+      "text": "Inmovilizar o anclar a un campeón enemigo te otorga 30 de vida adicional, que se acumula de forma ilimitada (5 seg de enfriamiento por lanzamiento). Si este no es tu primer Aumento, obtienes 300 de vida adicional."
     },
     "Sound_Barrier": {
       "source": "7ba845dd720b038c",
@@ -882,8 +890,8 @@
       "text": "Mejora una de las habilidades de tu campeón que se lance sobre una unidad y dispare un misil, lo que hace que dispare sus misiles a dos enemigos adicionales cerca del objetivo principal. Los impactos posteriores del mismo lanzamiento contra el mismo enemigo infligen un 30% del daño."
     },
     "SquishySlappyGrab": {
-      "source": "ed8418fb4501f8fc",
-      "text": "Cuando un campeón enemigo está en un radio de 450 unidades de ti, tras un retraso de 1.5 seg, lanzas Manotazos Pegajosos que se aferran a todos los campeones enemigos cercanos en un radio de 800 unidades y forman un vínculo entre tú y cada objetivo durante 4 seg (30 seg de enfriamiento). Mientras los vínculos persisten (radio de vínculo de 950), tu siguiente ataque básico se potencia para atraer hacia ti a todos los enemigos vinculados, lo que inflige 50 – 150 (según el nivel) (+ 15% de la vida adicional) de daño mágico a los objetivos afectados y los aturde durante 0.25 seg al terminar la atracción. Los objetivos son atraídos 450 unidades, que se reducen a 350 para los que están más lejos de ti. Además, obtienes un escudo de 50 – 200 (según el nivel) (+ 50% de la armadura adicional) (+ 50% de la resistencia mágica adicional) por cada enemigo atraído, que dura 2.5 seg."
+      "source": "e13ca33be90f64e1",
+      "text": "Cuando un campeón enemigo está en un radio de 450 unidades de ti, tras un retraso de 1.5 seg, lanzas Manotazos Pegajosos que se aferran a todos los campeones enemigos cercanos en un radio de 800 unidades y forman un vínculo entre tú y cada objetivo durante 4 seg (30 seg de enfriamiento). Mientras los vínculos persisten (radio de vínculo de 950), tu siguiente ataque básico se potencia para atraer hacia ti a todos los enemigos vinculados, lo que inflige 50 – 150 (según el nivel) (+ 15% de la vida adicional) de daño mágico a los objetivos afectados y los aturde durante 0.25 seg al terminar la atracción. Los objetivos son atraídos 450 unidades, que se reducen a 350 para los que están más lejos de ti. Además, obtienes un escudo de 100 – 300 (según el nivel) (+ 70% de la armadura adicional) (+ 70% de la resistencia mágica adicional) por cada enemigo atraído, que dura 2.5 seg."
     },
     "StillHere": {
       "source": "35e629553933f7d5",
@@ -898,36 +906,36 @@
       "text": "Tras desplazarte o teletransportarte, obtienes un escudo que dura 2 seg y absorbe 65 – 290 (según el nivel) (+ 65% del DA) (+ 26% del PH) de daño (5 seg de enfriamiento)."
     },
     "TakeemDownDownDown": {
-      "source": "edab851a81450bea",
-      "text": "Los ataques básicos al impactar y los impactos de habilidades contra campeones enemigos aplican una acumulación durante 5 seg, que se renueva con las siguientes aplicaciones y se acumula hasta 5 veces, e infligen ( 5 – 30 / 2.5 – 15) (según el nivel) (+ ( 35% / 17.5%) del DA adicional) (+ ( 15% / 7.5%) del PH) de daño mágico adicional más ( 1 – 6 / 0.5 – 3) (según el nivel) (+ ( 7% / 3.5%) del DA adicional) (+ ( 3% / 1.5%) del PH) de daño mágico adicional por cada acumulación en el objetivo. La quinta acumulación contra un objetivo las consume todas para infligir daño mágico adicional equivalente al ( 15% / 7.5%) (+ ( 5% / 2.5%) de la velocidad de ataque adicional total) (+ ( 1.5% / 0.75%) por cada 10 de aceleración de habilidad) de la vida faltante del objetivo y curarte un ( 67% / 33.5%) del daño después de mitigaciones infligido."
+      "source": "3abd18a0e0e7cc25",
+      "text": "Los ataques básicos al impactar y los impactos de habilidades contra campeones enemigos aplican una acumulación durante 5 seg, que se renueva con las siguientes aplicaciones y se acumula hasta 5 veces, e infligen ( 5 – 30 / 2.5 – 15) (según el nivel) (+ ( 35% / 17.5%) del DA adicional) (+ ( 15% / 7.5%) del PH) de daño mágico adicional más ( 1 – 6 / 0.5 – 3) (según el nivel) (+ ( 7% / 3.5%) del DA adicional) (+ ( 3% / 1.5%) del PH) de daño mágico adicional por cada acumulación en el objetivo. La quinta acumulación contra un objetivo las consume todas para infligir daño mágico adicional equivalente al ( 17% / 8.5%) de la vida faltante del objetivo y curarte un ( 67% / 33.5%) del daño después de mitigaciones infligido."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
       "text": "Mejora una de las habilidades de tu campeón que genere terreno, lo que hace que inflija 20 – 180 (según el nivel) (+ 20% del PH) de daño mágico a los enemigos cercanos al terreno. Este daño aumenta「 un 200% 」「 a 60 – 540 (según el nivel) (+ 60% del PH) 」si la habilidad es una definitiva. El daño que inflige este Aumento cuenta como daño en área, por lo que puede activar efectos de hechizo."
     },
     "TheBoomAndTheBass": {
-      "source": "3a4153f85b81d07e",
-      "text": "Tras lanzar una habilidad, tu siguiente ataque básico en un lapso de 6 seg se potencia para obtener un 200% de velocidad de ataque adicional, infligir ( 50 – 200 / 25 – 100) (según el nivel) (+ ( 50% / 25%) del DA adicional) (+ ( 30% / 15%) del PH) de daño mágico adicional y otorgarte un 75% – 150% (según el nivel) de velocidad de movimiento adicional que decae a lo largo de 2 seg."
+      "source": "c24a36ffd110e213",
+      "text": "Tras lanzar una habilidad, tu siguiente ataque básico al impactar en un lapso de 6 seg se potencia para obtener un 200% de velocidad de ataque adicional, infligir ( 50 – 200 / 25 – 100) (según el nivel) (+ ( 50% / 25%) del DA adicional) (+ ( 30% / 15%) del PH) de daño mágico adicional y otorgarte un 75% – 150% (según el nivel) de velocidad de movimiento adicional que decae a lo largo de 2 seg."
     },
     "ThirdTimesTheHarm": {
-      "source": "fbb31cbaa53fe24d",
-      "text": "Tus ataques básicos al impactar contra campeones enemigos aplican una marca al objetivo durante 4 seg, que se renueva con los siguientes impactos. Cada tercer ataque contra el objetivo marcado te otorga una acumulación e inflige daño verdadero adicional equivalente al ( 6% / 3%) de la vida máxima del objetivo (+ ( 10 / 5) por cada acumulación que tengas)."
+      "source": "967ae8d9668ed346",
+      "text": "Tus ataques básicos al impactar contra campeones enemigos aplican una marca al objetivo durante 4 seg, que se renueva con los siguientes impactos. Cada tercer ataque que impacte al objetivo marcado te otorga una acumulación e inflige daño verdadero adicional equivalente al ( 6% / 3%) de la vida máxima del objetivo (+ ( 10 / 5) por cada acumulación que tengas)."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
       "text": "Convierte todo tu daño de ataque adicional en velocidad de ataque adicional a razón de un 1.75% de velocidad de ataque adicional por cada 1 de daño de ataque adicional. Además, tus ataques básicos infligen 5 – 50 (según el nivel) de daño mágico adicional al impactar."
     },
     "TitansPulse": {
-      "source": "0907fac48b5439db",
-      "text": "Mejora una de las habilidades de tu campeón, lo que hace que te otorgue 1 / 2 / 3 (según el nivel) de armadura adicional o de resistencia mágica adicional de forma permanente cuando inflige daño a un campeón enemigo; se acumula de forma ilimitada (5 seg de enfriamiento por objetivo por lanzamiento). El tipo de resistencia otorgada depende del tipo adaptable del objetivo: armadura adicional para físico y resistencia mágica adicional para mágico. Si este no es tu primer Aumento, obtienes 20 de armadura adicional y de resistencia mágica adicional."
+      "source": "45117361d3e29ea6",
+      "text": "Mejora una de las habilidades de tu campeón, lo que hace que te otorgue 2 / 3 (según el nivel) de armadura adicional o de resistencia mágica adicional de forma permanente cuando inflige daño a un campeón enemigo; se acumula de forma ilimitada (5 seg de enfriamiento por objetivo por lanzamiento). El tipo de resistencia otorgada depende del tipo adaptable del objetivo: armadura adicional para físico y resistencia mágica adicional para mágico. Si este no es tu primer Aumento, obtienes 20 de armadura adicional y de resistencia mágica adicional."
     },
     "Totentanz": {
       "source": "53f077e56992f597",
       "text": "Reemplaza un hechizo de invocador por Danza con la Muerte. Danza con la Muerte: Firmas un contrato con la muerte durante 6 seg: abres debajo de ti una grieta hacia el inframundo y quedas encadenado a ella durante ese tiempo, durante el cual también eres invulnerable y obtienes un umbral de vida mínimo equivalente a 25 de vida. Durante el primer segundo, te vuelves inmune a desplazamientos y no puedes actuar, y después te teletransportas en la dirección objetivo. Durante el resto de la duración, se te impone un umbral de vida equivalente al 100% – 1% (según los segundos transcurridos) de tu vida máxima. Si tu vida actual está por encima del umbral en cada intervalo, se reduce a la proporción de vida máxima del umbral. Si logras un derribo contra un campeón en un lapso de 3 seg tras infligirle daño antes de que termine la duración, tu contrato se cumple y este efecto termina. Se elimina el umbral de vida, te curas 250 – 1000 (según el nivel) (+ 10 por cada 1 de letalidad) (+ 10 por cada 1 de penetración de magia fija), te teletransportas de vuelta a la ubicación de la grieta, la grieta se cierra y el enfriamiento actual de Danza con la Muerte se reduce en 20 seg. De lo contrario, si la duración expira, incumples tu contrato y eres arrastrado a la grieta, donde eres ejecutado al llegar. El umbral de vida no puede modificarse ni superarse de ningún modo. La atracción hacia la grieta es un desplazamiento forzado. Mientras es arrastrado hacia la grieta, el campeón es imposible de seleccionar como objetivo y no puede actuar."
     },
     "TrustyWeapon": {
-      "source": "9e1ac9ff9f6f6292",
-      "text": "Mejora una de las habilidades de tu campeón, lo que hace que genere una acumulación de Amistad durante 6 seg cuando impacta a un campeón enemigo. Por cada acumulación de Amistad que tengas, la habilidad inflige un 5% más de daño. Este efecto puede acumularse hasta cierta cantidad de veces."
+      "source": "11faa4966c9b5dfc",
+      "text": "Mejora una de las habilidades de tu campeón, lo que hace que genere una acumulación de Amistad durante 6 seg cuando impacta a un campeón enemigo, que se acumula de forma ilimitada. Por cada acumulación de Amistad que tengas, la habilidad inflige un 5% más de daño."
     },
     "Twinfire": {
       "source": "e58779eb94872adf",
@@ -950,8 +958,8 @@
       "text": "Mejora Hidra Voraz, lo que aumenta su estadística de robo de vida a 20% y potencia Hender para que active su efecto con los impactos de habilidades contra enemigos (1 seg de enfriamiento por habilidad). Además, obtienes 500 de oro."
     },
     "Upgrade_Stormsurge": {
-      "source": "671adcc807bf9791",
-      "text": "Mejora Descarga Tormentosa, lo que potencia Aguacero para que, tras su retraso, golpee con un rayo el área alrededor del objetivo (radio de 350) e inflija daño mágico equivalente al 10% (+ 2% por cada 100 de PH) de la vida máxima del objetivo a los enemigos alcanzados. Los campeones enemigos alcanzados por la explosión también quedan afectados por Aguacero, lo que hace que también reciban el mismo rayo tras el retraso y apliquen Aguacero a otros campeones enemigos alcanzados por su explosión que aún no estuvieran afectados. Además, obtienes 500 de oro. El campo eléctrico de Aguacero que se genera si el objetivo muere antes del impacto del rayo también aplica los efectos de este Aumento."
+      "source": "086a2d02859448b1",
+      "text": "Mejora Descarga Tormentosa, lo que potencia Aguacero para que, tras su retraso, golpee con un rayo el área alrededor del objetivo principal (radio de 350) e inflija daño mágico equivalente al 10% (+ 2% por cada 100 de PH) de la vida máxima del objetivo a los enemigos alcanzados. Los campeones enemigos alcanzados por la explosión también quedan afectados por Aguacero, lo que hace que un rayo golpee el área a su alrededor tras el mismo retraso. Las explosiones posteriores de estos objetivos secundarios no aplican Aguacero a los campeones alcanzados. Además, obtienes 500 de oro. El campo eléctrico de Aguacero que se genera si el objetivo muere antes del impacto del rayo no aplica los efectos de este Aumento."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -982,8 +990,8 @@
       "text": "Obtienes un 10% (+ 3% por cada 100 de PH) de omnivampirismo."
     },
     "WeaponOfDestiny": {
-      "source": "05e0b8882ea9f16a",
-      "text": "Al obtener este Aumento, el primer objeto Legendario válido de tu inventario recibe el efecto pasivo Arma del Destino. Arma del Destino: Lograr un derribo contra un campeón enemigo en un lapso de 3 seg tras infligirle daño aumenta de forma permanente el valor en oro de todas las estadísticas mejorables de este objeto exactamente en 200, repartido en partes iguales entre ellas. Este objeto ya no se puede vender. Arma del Destino revisa cada casilla de tu inventario (casillas 1-6) en busca de un objeto Legendario válido y otorga el efecto pasivo al primer objeto válido que encuentra. Valor en oro de las estadísticas y estadísticas que pueden aumentar en el objeto: 50 por cada 1 punto de aceleración de habilidad. 20 por cada 1 punto de poder de habilidad. 33.3 por cada 1 punto de daño de ataque. 25 por cada 1% de velocidad de ataque. 20 por cada 1 punto de armadura. 20 por cada 1 punto de resistencia mágica. 40 por cada 1% de probabilidad de golpe crítico. 166.6 por cada 1% de daño de golpe crítico. 28.571428 por cada 1 punto de letalidad. 40 por cada 1 punto de penetración de magia fija. 40 por cada 1% de penetración de armadura porcentual. 66.6 por cada 1% de penetración de magia porcentual. 40 por cada 1% de robo de vida. 40 por cada 1% de omnivampirismo. 66.6 por cada 1% de velocidad de movimiento porcentual. 50 por cada 1% de poder de curaciones y escudos. 2.6 por cada 1 punto de vida. 1 por cada 1 punto de maná."
+      "source": "9f03fdaf2fe6923c",
+      "text": "Al obtener este Aumento, el primer objeto Legendario válido de tu inventario recibe el efecto pasivo Arma del Destino. Arma del Destino: Lograr un derribo contra un campeón enemigo en un lapso de 3 seg tras infligirle daño aumenta de forma permanente el valor en oro de todas las estadísticas mejorables de este objeto exactamente en 200, repartido en partes iguales entre ellas. Este objeto ya no se puede vender. Arma del Destino revisa cada casilla de tu inventario (casillas 1-6) en busca de un objeto Legendario válido y otorga el efecto pasivo al primer objeto válido que encuentra. Valor en oro de las estadísticas y estadísticas que pueden aumentar en el objeto: 50 por cada 1 punto de aceleración de habilidad. 20 por cada 1 punto de poder de habilidad. 33.3 por cada 1 punto de daño de ataque. 25 por cada 1% de velocidad de ataque. 20 por cada 1 punto de armadura. 20 por cada 1 punto de resistencia mágica. 40 por cada 1% de probabilidad de golpe crítico. 166.6 por cada 1% de daño de golpe crítico. 50 por cada 1 punto de letalidad. 66.6 por cada 1 punto de penetración de magia fija. 66.6 por cada 1% de penetración de armadura porcentual. 111.1 por cada 1% de penetración de magia porcentual. 40 por cada 1% de robo de vida. 40 por cada 1% de omnivampirismo. 66.6 por cada 1% de velocidad de movimiento porcentual. 50 por cada 1% de poder de curaciones y escudos. 2.6 por cada 1 punto de vida. 1 por cada 1 punto de maná. El Sombrero de Wooglet no se considera un objeto Legendario. En su lugar, al completarlo, las mejoras se almacenan y se aplican de inmediato al siguiente objeto válido que compres."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",

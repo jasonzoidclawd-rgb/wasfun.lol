@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { GameText } from "@/components/augments/GameText";
+import { ChangeCard } from "@/components/augments/ChangeCard";
 import { SynergyPanel } from "@/components/augments/SynergyPanel";
 import { ChangeBadge, Delta, DeltaHead } from "@/components/ui/broadcast";
 import { LetterChip } from "@/components/grades/LetterChip";
@@ -28,7 +29,7 @@ export type AugmentListRow = {
   onlyFor: number | null;
   desc: string;
   /** derived from availability.status on the server (augments/page.tsx) */
-  status: "live" | "disabled" | "retired"; // availability.status
+  status: "live" | "disabled" | "retired" | "unseen"; // availability.status; "unseen": live there, but in none of this patch's games the source measured
   wr: number | null;
   pr: number | null;
   wrDay: number | null;
@@ -77,6 +78,7 @@ export function StatCell({ value, day, big = true, title }: { value: number | nu
 export function BroadcastAugmentList({
   rows,
   patch,
+  source,
   statsOn,
   deltaTitle,
   header,
@@ -85,6 +87,8 @@ export function BroadcastAugmentList({
 }: {
   rows: AugmentListRow[];
   patch: string | null;
+  /** the statistics provider's name */
+  source: string;
   statsOn: boolean;
   /** "Change since the previous update, Oct 25"; null when no change was measured */
   deltaTitle: string | null;
@@ -162,7 +166,7 @@ export function BroadcastAugmentList({
               }}
               className="bc-tab"
             >
-              {k === "all" ? t("tabAll") : k === "retired" ? tb("retired") : rarityLabel(k)} {counts[k]}
+              {k === "all" ? t("tabAll") : k === "retired" ? t("tabNotInGames") : rarityLabel(k)} {counts[k]}
             </button>
           ))}
         </div>
@@ -232,7 +236,9 @@ export function BroadcastAugmentList({
     const meta = retired
       ? r.status === "disabled" // availability.status, derived per patch
         ? t("metaDisabled")
-        : t("metaRetired")
+        : r.status === "unseen"
+          ? t("metaUnseen", { source })
+          : t("metaRetired")
       : statsOn && r.wr == null
         ? r.fresh
           ? t("metaNew")
@@ -305,7 +311,7 @@ export function BroadcastAugmentList({
                 <SynergyPanel augmentId={r.augmentId} name={r.name} wr={r.wr} />
               ) : (
                 <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                  {retired ? t("synRetired") : t("synNoStats")}
+                  {retired && r.status !== "unseen" ? t("synRetired") : t("synNoStats")}
                 </p>
               )}
             </div>
@@ -314,50 +320,4 @@ export function BroadcastAugmentList({
       </div>
     );
   }
-}
-
-
-export function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) {
-  const t = useTranslations("augList");
-  const tb = useTranslations("bc");
-  const date = c.date
-    ? new Date(`${c.date}T12:00:00Z`).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
-    : null;
-  return (
-    <div className="border border-[var(--color-border-hover)] bg-[var(--color-bg-secondary)]">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--color-border-default)] px-3 py-[9px]">
-        <ChangeBadge kind={c.kind}>
-          {c.patch} · {tb(`kind.${c.kind}`)}
-        </ChangeBadge>
-        <span className="text-[13px] font-medium text-[var(--color-text-muted)]">{date ? t("released", { date }) : t("patchN", { patch: c.patch })}</span>
-        {c.url && (
-          <a href={c.url} target="_blank" rel="noopener noreferrer" className="bc-link ml-auto text-[12.5px]">
-            {t("riotNotes")}
-          </a>
-        )}
-      </div>
-      {c.lines.length > 0 ? (
-        <div className="py-2">
-          {c.lines.map((ln, i) => (
-            <div key={i}>
-              {ln.before && (
-                <div className="grid grid-cols-[30px_minmax(0,1fr)] items-baseline bg-[rgba(239,68,68,0.12)] text-[#ffb4b4]">
-                  <span className="py-[5px] text-center font-mono text-sm font-bold">−</span>
-                  <span className="py-[5px] pr-3 text-[14.5px] font-medium leading-[1.45]">{ln.before}</span>
-                </div>
-              )}
-              {ln.after && (
-                <div className="grid grid-cols-[30px_minmax(0,1fr)] items-baseline bg-[rgba(34,197,94,0.12)] text-[#a3ecbd]">
-                  <span className="py-[5px] text-center font-mono text-sm font-bold">+</span>
-                  <span className="py-[5px] pr-3 text-[14.5px] font-medium leading-[1.45]">{ln.after}</span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p className="px-3 py-2.5 text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("noDiffLines")}</p>
-      )}
-    </div>
-  );
 }

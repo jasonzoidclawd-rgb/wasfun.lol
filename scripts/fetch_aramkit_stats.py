@@ -22,9 +22,16 @@ refresh at once and the previous feeds stay.
 The lane runs only when switched on (`WASFUN_ARAMKIT_LANE=on`, or --enable for
 a manual run).
 
+Gap rule (owner decision 2026-11-06, "Gap filler, ship now"): while the AramHex
+gap lane is on (`WASFUN_ARAMHEX_LANE=on`), this lane steps aside, touching
+nothing, when ARAMKit's newest release is older than Riot's structural patch
+(so AramHex may fill the gap) or older than the feeds already promoted (never
+step back a patch). `WASFUN_ARAMHEX_GAP=off` drops the first check only:
+update-data.sh sets it to rerun this lane after AramHex had nothing to give.
+
 Exit codes: 0 promoted, or the release is unchanged (feeds kept, `checkedAt`
 stamped) · 2 lane not enabled (skipped, nothing touched) · 3 refresh failed
-(nothing promoted).
+(nothing promoted) · 4 stepped aside under the gap rule (nothing touched).
 """
 
 from __future__ import annotations
@@ -37,13 +44,47 @@ from pathlib import Path
 
 from aramgg_adapter_contract import ContractError, validate_contract_for_ingest
 from aramkit_contract import ARAMKIT_CONTRACT
-from fetch_aramgg_stats import RefreshFailed, run_refresh, structural_patch_now
+from data_paths import INTERNAL_DATA_DIR
+from fetch_aramgg_stats import FEEDS, RefreshFailed, run_refresh, structural_patch_now
+from patch_version import parse_patch
 
 ROOT = Path(__file__).resolve().parent.parent
 LANE_SWITCH = "WASFUN_ARAMKIT_LANE"
 # raw ARAMKit bytes, kept only so a failed refresh can recover without fetching
 # every champion file again (--resume, --replay); never validated, promoted or committed
 RAW_ARCHIVE_DIR = ROOT / ".aramkit-raw-archive"
+GAP_LANE_SWITCH = "WASFUN_ARAMHEX_LANE"
+GAP_CHECK_SWITCH = "WASFUN_ARAMHEX_GAP"
+STEPPED_ASIDE = 4
+
+
+def _older(patch: str | None, than: str | None) -> bool:
+    try:
+        return patch is not None and than is not None and parse_patch(patch)[:2] < parse_patch(than)[:2]
+    except ValueError:
+        return False
+
+
+def promoted_patch(data_dir: Path = INTERNAL_DATA_DIR) -> str | None:
+    """The statistics patch of the promoted feeds, whoever's they are."""
+    try:
+        patch = json.loads((data_dir / FEEDS[0]).read_text(encoding="utf-8")).get("patch")
+    except (OSError, ValueError):
+        return None
+    return patch if isinstance(patch, str) else None
+
+
+def gap_reason(release_patch: str, structural: str | None, promoted: str | None,
+               environ: dict | None = None) -> str | None:
+    """Why this lane steps aside for the AramHex gap lane, or None to run as usual."""
+    env = os.environ if environ is None else environ
+    if env.get(GAP_LANE_SWITCH, "").strip().lower() != "on":
+        return None
+    if _older(release_patch, promoted):
+        return f"ARAMKit's newest release is {release_patch}; the promoted feeds already hold {promoted}"
+    if env.get(GAP_CHECK_SWITCH, "").strip().lower() != "off" and _older(release_patch, structural):
+        return f"ARAMKit's newest release is {release_patch}; Riot's patch is {structural}"
+    return None
 
 
 def lane_enabled(flag: bool = False) -> bool:
@@ -75,8 +116,19 @@ def main(argv: list[str] | None = None) -> int:
     structural = structural_patch_now()
     if structural is None:
         print("warning: no structural patch (patch-metadata.json): the patch cross-check is skipped", file=sys.stderr)
+    normalizer = AramkitNormalizer()
+    if not args.replay and os.environ.get(GAP_LANE_SWITCH, "").strip().lower() == "on":
+        try:
+            release_patch = normalizer.release_patch(client.fetch_version_payload())
+        except Exception as exc:  # noqa: BLE001 - the refresh below reports the same failure
+            release_patch = None
+            print(f"warning: ARAMKit release check failed ({exc}); running the refresh as usual", file=sys.stderr)
+        reason = gap_reason(release_patch, structural, promoted_patch()) if release_patch else None
+        if reason:
+            print(f"ARAMKit lane stepped aside for the AramHex gap lane: {reason}")
+            return STEPPED_ASIDE
     try:
-        summary = run_refresh(client, AramkitNormalizer(), ARAMKIT_CONTRACT,
+        summary = run_refresh(client, normalizer, ARAMKIT_CONTRACT,
                               structural_patch=structural, force=args.force,
                               resume=args.resume, replay=args.replay, archive_dir=RAW_ARCHIVE_DIR)
     except RefreshFailed as exc:

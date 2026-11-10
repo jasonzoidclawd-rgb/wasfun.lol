@@ -38,6 +38,8 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data" / "internal"))
 PROVIDERS = {
     "aramgg": {"name": "ARAMGG", "url": "https://aramgg.com"},
     "aramkit": {"name": "ARAMKit", "url": "https://aramkit.com"},
+    # the gap filler while ARAMKit has no release for Riot's patch (aramhex_contract.py)
+    "aramhex": {"name": "AramHex", "url": "https://github.com/czgreat/aramhex-data"},
 }
 TIER_BY_SOURCE_TIER = {1: "S+", 2: "S", 3: "A", 4: "B", 5: "C"}
 STAT_FIELDS = ("tier", "rank", "win_rate", "pick_rate")

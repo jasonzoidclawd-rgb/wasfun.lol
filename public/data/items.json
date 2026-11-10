@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-03T17:29:12.238681+00:00",
+  "scraped_at": "2026-11-10T03:56:50.603077+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -200,7 +200,9 @@
         }
       ],
       "wikiNotes": [
-        "Wooglet's Witchcap by itself grants 450 ability power due to the increase from Magical Opus."
+        "Wooglet's Witchcap by itself grants 450 ability power due to the increase from Magical Opus.",
+        "Wooglet's Witchcap is not eligible to be upgraded by the Weapon of Destiny augment.",
+        "If Weapon of Destiny upgrades Rabadon's Deathcap or Zhonya's Hourglass, and the quest from the Quest: Wooglet's Witchcap augment is completed afterward, the upgrade is not transferred to Wooglet's Witchcap. Instead, the number of takedowns/stat upgrades from the previously upgraded item is stored and the upgrade is transferred to the first eligible Legendary item in the inventory, or to the next Legendary item that is purchased if none are available."
       ]
     }
   ],
@@ -340,7 +342,9 @@
         }
       ],
       "wikiNotes": [
-        "Wooglet's Witchcap by itself grants 450 ability power due to the increase from Magical Opus."
+        "Wooglet's Witchcap by itself grants 450 ability power due to the increase from Magical Opus.",
+        "Wooglet's Witchcap is not eligible to be upgraded by the Weapon of Destiny augment.",
+        "If Weapon of Destiny upgrades Rabadon's Deathcap or Zhonya's Hourglass, and the quest from the Quest: Wooglet's Witchcap augment is completed afterward, the upgrade is not transferred to Wooglet's Witchcap. Instead, the number of takedowns/stat upgrades from the previously upgraded item is stored and the upgrade is transferred to the first eligible Legendary item in the inventory, or to the next Legendary item that is purchased if none are available."
       ],
       "recipe": [],
       "tier": null,
@@ -864,7 +868,7 @@
         "Health",
         "Damage"
       ],
-      "description": "30 Attack Damage 550 HealthTyrannyGain 2.5% of your bonus Health as Attack Damage. RetributionGain up to 12% increased Attack Damage based on your percent missing Health.",
+      "description": "40 Attack Damage 550 HealthTyrannyGain 2.5% of your bonus Health as Attack Damage. RetributionGain up to 10% increased Attack Damage based on your percent missing Health.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -2344,6 +2348,7 @@
       "wikiNotes": [
         "Dusk and Dawn's Spellblade does not apply any on-hit effects against structures.(unexpected)",
         "Dusk and Dawn's bonus damage and healing from Spellblade are triggered on-hit but do not do so again from the repeat on-hit application instance as Spellblade cannot be triggered more than once from the same attack on-hit.",
+        "Dusk and Dawn's repeat on-hit application will deal proc damage, and will transform the damage type of any on-hit effect applied this way to the same type.(unexpected)",
         "Spellblade's buff is granted at the start of an ability's cast time.",
         "The buff will not be removed if that ability is cancelled.(unexpected)"
       ],
@@ -2511,7 +2516,8 @@
         "Focused Will grants stacks from damage dealt by pets, unless the pets were summoned by an innate ability.",
         "Focused Will stacks do not amplify the triggering ability's damage. The first ability hit will not benefit from any stack, the second will benefit from one stack, and so on.",
         "Damage tagged as basic in addition to other damage tags will still be amplified by Focused Will.",
-        "If Mordekaiser's Darkness Rise is activated through either Obliterate or Death's Grasp, it is considered sourced from the ability and will grant Focused Will stacks.(bug)"
+        "If Mordekaiser's Darkness Rise is activated through either Obliterate or Death's Grasp, it is considered sourced from the ability and will grant Focused Will stacks.(bug)",
+        "Udyr's Wilding Claw's Stance applies 1 stack while the temporary buff is ticking, but it applies 2 stacks while the permanent buff remains after the temporary one has run out. (bug)"
       ],
       "recipe": [
         "Pickaxe",
@@ -11769,6 +11775,7 @@
         "Shield Reaver will affect all shields (including physical damage shields) except magic damage shields.",
         "Shield Reaver will reduce all active shields before the triggering damage instance.",
         "Shield Reaver's debuff cannot be refreshed within its duration by subsequent damage dealt to the target.",
+        "Shield Reaver's on-damage shield reduction may apply to the same shield multiple times, provided the shield is still active on the target and Shield Reaver's debuff expires. A subsequent application of Shield Reaver will reduce the shield despite having been reduced from a previous application.",
         "Shield Reaver will not trigger against damage blocked by spell shield.",
         "Since Fiora is immune to debuffs during Riposte, she can have any current shield penetrated multiple times.(bug)"
       ],
@@ -11919,7 +11926,7 @@
       ],
       "wikiNotes": [
         "Tyranny grants 13.75 bonus attack damage by itself.",
-        "With Overlord's Bloodmail's attack damage stat this totals to 43.75."
+        "With Overlord's Bloodmail's attack damage stat this totals to 53.75."
       ],
       "recipe": [
         "Tunneler",
@@ -20386,7 +20393,7 @@
         "SpellVamp",
         "Lane"
       ],
-      "description": "8 Attack Damage 15% Attack Speed 1.5% Omnivamp",
+      "description": "7 Attack Damage 15% Attack Speed 1.5% Omnivamp",
       "tier": "starter",
       "wikiPassives": [],
       "wikiNotes": [],

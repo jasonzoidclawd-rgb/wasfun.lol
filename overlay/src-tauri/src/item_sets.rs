@@ -249,6 +249,50 @@ pub fn session_map_id(gameflow_session: &Value) -> i64 {
         .unwrap_or(HOWLING_ABYSS_MAP_ID)
 }
 
+/// The sets of ours the shop has for one champion after an import, by their
+/// names without the `wasfun.lol: ` prefix. Kept so champion select can tell
+/// the player where the builds went.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ShopSets {
+    pub champion_id: u32,
+    pub names: Vec<String>,
+}
+
+/// What an import leaves the shop with: `Some` when our sets for the champion
+/// are in the client's list (written, already there, or written but not
+/// read back), `None` when they are not, and the previous record stands for
+/// an outcome that says nothing about the list (`Keep`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ShopRecord {
+    Set(ShopSets),
+    Clear,
+    Keep,
+}
+
+pub fn shop_record(outcome: ImportOutcome, champion_id: u32, specs: &[SetSpec]) -> ShopRecord {
+    match outcome {
+        ImportOutcome::Written | ImportOutcome::Unchanged | ImportOutcome::Unverified => {
+            ShopRecord::Set(ShopSets {
+                champion_id,
+                names: specs
+                    .iter()
+                    .map(|spec| spec.title.strip_prefix(OWN_PREFIX).unwrap_or(&spec.title).to_string())
+                    .collect(),
+            })
+        }
+        ImportOutcome::Restored | ImportOutcome::Disabled => ShopRecord::Clear,
+        _ => ShopRecord::Keep,
+    }
+}
+
+/// The names to show for `own`: the record's, when it is for that champion.
+pub fn shop_names_for(record: Option<&ShopSets>, own: Option<u32>) -> Vec<String> {
+    match (record, own) {
+        (Some(record), Some(own)) if record.champion_id == own => record.names.clone(),
+        _ => Vec::new(),
+    }
+}
+
 /// What an import came to; the frontend decides from it whether to try again.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -651,5 +695,27 @@ mod tests {
 
         assert_eq!(outcome, ImportOutcome::BadRequest);
         assert!(client.calls().is_empty());
+    }
+
+    #[test]
+    fn records_the_sets_the_shop_has_for_the_champion() {
+        let specs = [spec("wasfun.lol: Crit"), spec("wasfun.lol: 輔助")];
+        let expected = ShopSets { champion_id: 901, names: vec!["Crit".into(), "輔助".into()] };
+        for outcome in [ImportOutcome::Written, ImportOutcome::Unchanged, ImportOutcome::Unverified] {
+            assert_eq!(shop_record(outcome, 901, &specs), ShopRecord::Set(expected.clone()));
+        }
+        assert_eq!(shop_record(ImportOutcome::Restored, 901, &specs), ShopRecord::Clear);
+        assert_eq!(shop_record(ImportOutcome::Disabled, 901, &specs), ShopRecord::Clear);
+        assert_eq!(shop_record(ImportOutcome::ClientUnavailable, 901, &specs), ShopRecord::Keep);
+        assert_eq!(shop_record(ImportOutcome::ChampionChanged, 901, &specs), ShopRecord::Keep);
+    }
+
+    #[test]
+    fn names_only_the_champion_the_sets_were_written_for() {
+        let record = ShopSets { champion_id: 901, names: vec!["Crit".into()] };
+        assert_eq!(shop_names_for(Some(&record), Some(901)), vec!["Crit".to_string()]);
+        assert!(shop_names_for(Some(&record), Some(22)).is_empty());
+        assert!(shop_names_for(Some(&record), None).is_empty());
+        assert!(shop_names_for(None, Some(901)).is_empty());
     }
 }

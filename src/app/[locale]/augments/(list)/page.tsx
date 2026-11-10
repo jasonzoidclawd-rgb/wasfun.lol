@@ -1,0 +1,146 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
+import type { Metadata } from "next";
+import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments/BroadcastAugmentList";
+import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
+import { readPatchClocks } from "@/lib/data/clocks";
+import { readAugmentsFile } from "@/lib/data/read-public-file";
+import { isConfirmedLive, isDisabled, isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
+import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
+import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
+import { patchDataState } from "@/lib/score/movers";
+import { patchStartOf } from "@/lib/data/patch-start";
+import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { shortMonthDay } from "@/lib/i18n/short-date";
+
+type CatalogAugment = LocalizedNameRecord &
+  LocalizedDescriptionRecord & {
+    augmentId?: string;
+    slug: string;
+    icon: string;
+    rarity: string;
+    type?: string;
+    kit_tags?: string[];
+    availability?: { status?: string };
+    flags?: { lifecycle_patch?: string; lifecycle_event?: string };
+    recentChanges?: { patch: string; changes: string[] };
+  };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "augments" });
+  const route = "/augments";
+  const title = t("metaTitle");
+  const description = t("metaDescription");
+  return pageMetadata({ locale, path: route, title, description });
+}
+
+/**
+ * Augments (Broadcast): every live augment with its win and pick rate across
+ * all champions and their change since the previous update, rarity tabs plus a Retired tab, sorting, and
+ * an expandable row with the effect, this patch's change cards and the
+ * members' synergy panel. Statistics come from the internal feed when the
+ * page is built and vanish from the next build/deploy with the kill switch;
+ * synergy is fetched from a gated API that checks the switch per request.
+ */
+export default async function AugmentsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("augList");
+  const tb = await getTranslations("bc");
+
+  const [{ augments }, clocks] = await Promise.all([
+    readAugmentsFile<{ augments: CatalogAugment[] }>(),
+    readPatchClocks(),
+  ]);
+  const stats = loadAugmentStats();
+  // the tier list's letter joins each row as tag metadata (null: stats off)
+  const tagIndex = loadAugmentTagIndex();
+  const changes = loadChanges(augments);
+  const offered = loadOfferedCounts();
+  const patch = clocks.structuralPatch;
+
+  // Retired = withdrawn from Mayhem (removed) or switched off this patch
+  // (disabled); both read from availability.status, never written down.
+  const rows: AugmentListRow[] = augments
+    .filter((a) => isConfirmedLive(a) || isDisabled(a) || a.availability?.status === "removed")
+    .map((a) => {
+      const s = a.augmentId ? stats?.byId.get(a.augmentId) : undefined;
+      const tag = a.augmentId ? tagIndex?.byId.get(a.augmentId) : undefined;
+      const status = isConfirmedLive(a) ? "live" : isDisabled(a) ? "disabled" : "retired";
+      // live in the catalog but in none of this patch's games the source measured: listed apart, never as removed
+      const unseen = unseenThisPatch(a, !!s, stats?.patch, patch);
+      return {
+        slug: a.slug,
+        augmentId: a.augmentId ?? null,
+        name: localizedName(a, locale),
+        en: a.name,
+        icon: a.icon,
+        rarity: a.rarity,
+        type: a.type && a.type !== "standalone" ? a.type : null,
+        kit: a.kit_tags ?? [],
+        onlyFor: status === "live" && !unseen ? restrictedTo(offered, a.augmentId, s?.thin ?? true) : null,
+        desc: localizedDescription(a, locale),
+        status: unseen ? "unseen" : status,
+        wr: status === "live" ? (s?.wr ?? null) : null,
+        pr: status === "live" ? (s?.pr ?? null) : null,
+        wrDay: status === "live" ? (s?.wrDay ?? null) : null,
+        prDay: status === "live" ? (s?.prDay ?? null) : null,
+        thin: status === "live" ? (s?.thin ?? false) : false,
+        fresh: status === "live" && !s && !unseen && isNewThisPatch(a, patch),
+        letter: status === "live" ? (tag?.letter ?? null) : null,
+        outlined: status === "live" ? (tag?.outlined ?? false) : false,
+        changes: (a.augmentId && changes.get(a.augmentId)) || [],
+      };
+    });
+
+  const liveCount = rows.filter((r) => r.status === "live").length;
+  const tHome = await getTranslations("home");
+  // Same rule as Home: were these rates measured before the live patch (whose changes the badges show)?
+  const predates = !!stats?.dataDate && !!patch && patchDataState(stats.dataDate, patchStartOf(patch)).predates;
+  const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
+  // the 24H-style change is against the previous update, which may be a few days back
+  const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
+
+  return (
+    <ClientMessages><BroadcastAugmentList
+      rows={rows}
+      patch={patch}
+      source={getStatsProvider().name}
+      statsOn={!!stats}
+      deltaTitle={deltaTitle}
+      header={
+        <>
+          <div className="bc-kicker">
+            {statsDate ? t("kickerDate", { count: liveCount, date: statsDate }) : t("kickerNoStats", { count: liveCount })}
+          </div>
+          <h1 className="bc-h1">{t("title")}</h1>
+          <p className="mt-3.5 max-w-[560px] text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
+            {stats ? t(providerMessageKey("lead", getStatsProvider())) : t("leadNoStats")}
+          </p>
+          {deltaTitle && <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">▲▼ {deltaTitle}</p>}
+          {/* the patch-change badges below are this patch's; say when the rates were measured before it */}
+          {predates && stats?.dataDate && patch && (
+            <p className="mt-2 max-w-[560px] text-[13.5px] leading-normal text-[var(--color-text-muted)]">
+              {tHome("changedPredates", { date: stats.dataDate, patch })}
+            </p>
+          )}
+        </>
+      }
+      fresh={statsDate ? <StatsFreshLine measuredOn={stats?.dataDate ?? null}>{t("statsDate", { date: statsDate })}</StatsFreshLine> : null}
+      ad={<V3AdSlot slot="v3-augments" />}
+    /></ClientMessages>
+  );
+}

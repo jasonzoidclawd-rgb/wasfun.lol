@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { comboFor } from "../model/combos";
 import { allNames, displayName } from "../model/names";
@@ -52,6 +52,7 @@ import { useChampionEngine } from "./useChampionEngine";
 import { useChampionRates } from "./useChampionRates";
 import { useEarlierCards } from "./useEarlierCards";
 import { useItemSetImport } from "./useItemSetImport";
+import { shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
 
@@ -67,7 +68,7 @@ import "./overlay.css";
  * in the tray.
  */
 export default function Overlay() {
-  const { data, loaded, error: dataError } = useOverlayData();
+  const { data, loaded, updateWaiting, error: dataError } = useOverlayData();
   const detection = useTauriEvent<GameDetection>(GAME_DETECTION_EVENT, "get_game_detection");
   // Windows and macOS push this from the window-following loop; elsewhere it stays null.
   const windowState = useTauriEvent<GameWindowState>(GAME_WINDOW_EVENT, "get_game_window_state");
@@ -121,6 +122,13 @@ export default function Overlay() {
     pickedSlug ? pickedChampionId : null,
     fetched?.builds ?? null,
   );
+  // The champion whose whole build the shop has (its item sets went in). In
+  // game the shop's item set is then the build, and the overlay draws no card
+  // over the game for that champion (owner decision 2026-11-07).
+  const [shopSlug, setShopSlug] = useState<string | null>(null);
+  const nextShopSlug = shopChampionAfter(itemSets, pickedSlug, shopSlug);
+  if (nextShopSlug !== shopSlug) setShopSlug(nextShopSlug);
+  const buildInShop = shopSlug !== null && shopSlug === championSlug;
   const nameLookup = useMemo(() => {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
@@ -194,6 +202,7 @@ export default function Overlay() {
     ocrReady,
     cardReading,
     dataError,
+    updateWaiting,
     dataVersion: loaded ? { version: loaded.version, source: loaded.source } : null,
     update,
     itemSets,
@@ -313,7 +322,7 @@ export default function Overlay() {
           );
         })}
 
-      {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && (
+      {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && !buildInShop && (
         <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
       )}
 

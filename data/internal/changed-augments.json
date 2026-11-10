@@ -210,6 +210,118 @@
     }
    ],
    "unmatchedNames": []
+  },
+  "26.22": {
+   "patch": "26.22",
+   "parsedAt": "2026-11-06T23:36:37.607858+00:00",
+   "status": "complete",
+   "policyWhileProvisional": "treat every augment as changed",
+   "sources": {
+    "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
+    "patchNotesPublishedAt": "2026-11-03T19:00:00.000Z",
+    "patchNotesMayhemSection": true,
+    "cdragonDiffEvents": 0
+   },
+   "changed": [
+    {
+     "augmentId": "ARAM_ImTheJuggernaut",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "ARAM_JeweledGauntlet",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ArmoredImpact",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "BrassBlast",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "CrimsonCobalt",
+     "evidence": [
+      "patch-notes:balance",
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "DarkWind",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "GetJinxed",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "MoshMonster",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "OneHitWonder",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "SoulEater",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "SquishySlappyGrab",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "TakeemDownDownDown",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "TitansPulse",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "WeaponOfDestiny",
+     "evidence": [
+      "patch-notes:balance",
+      "patch-notes:bugfix"
+     ]
+    }
+   ],
+   "unmatchedNames": [
+    {
+     "augmentId": null,
+     "name": "BEES!!!",
+     "evidence": "patch-notes:balance"
+    },
+    {
+     "augmentId": null,
+     "name": "RISE!",
+     "evidence": "patch-notes:balance"
+    }
+   ]
   }
  }
 }

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "rumble-heat-cast",
+    "text": "火焰噴射器、鐵屑電磁盾和高壓電魚叉每次加 20 熱能；普攻和等離子飛彈不加。",
+    "source_kind": "wiki",
+    "source_ref": "src/content/guides/rumble-bees-combo.ts, zh-TW 熱能數字 / 加熱途中的危險禁區; source documented in module header: League of Legends Wiki, Rumble / Junkyard Titan (heat numbers). Checked against the merged repo text, not a new in-game observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "rumble-danger",
+    "text": "50 熱能進入危險禁區。",
+    "source_kind": "wiki",
+    "source_ref": "src/content/guides/rumble-bees-combo.ts, zh-TW 熱能數字 / 加熱途中的危險禁區; source documented in module header: League of Legends Wiki, Rumble / Junkyard Titan (heat numbers). Checked against the merged repo text, not a new in-game observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "rumble-overheat",
+    "text": "150 熱能觸發系統過熱，持續 4 秒，期間熱能條降到 0。",
+    "source_kind": "wiki",
+    "source_ref": "src/content/guides/rumble-bees-combo.ts, zh-TW 熱能數字 / 加熱途中的危險禁區; source documented in module header: League of Legends Wiki, Rumble / Junkyard Titan (heat numbers). Checked against the merged repo text, not a new in-game observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "rumble-heat-decay",
+    "text": "最後一個基本技能之後熱能維持 4 秒，等離子飛彈之後是 2 秒，接著每秒掉 10。",
+    "source_kind": "wiki",
+    "source_ref": "src/content/guides/rumble-bees-combo.ts, zh-TW 熱能數字 / 加熱途中的危險禁區; source documented in module header: League of Legends Wiki, Rumble / Junkyard Titan (heat numbers). Checked against the merged repo text, not a new in-game observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "rumble-heat-setup",
+    "text": "從零開始且沒有熱能衰減時，七招累積 140 熱能；再一招觸發過熱。",
+    "source_kind": "wiki",
+    "source_ref": "src/content/guides/rumble-bees-combo.ts, zh-TW 熱能數字 / 加熱途中的危險禁區; source documented in module header: League of Legends Wiki, Rumble / Junkyard Titan (heat numbers). Checked against the merged repo text, not a new in-game observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "bees-swarm",
+    "text": "技能命中敵方英雄會丟蜂巢，蜂群持續 2 秒，範圍 425 單位。",
+    "source_kind": "wiki",
+    "source_ref": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments; checked-in evidence: data/internal/augment-wiki-feed.json, augments.BEES.wikiDescription (wikiFetchedAt 2026-11-03T17:27:35+00:00); also src/content/guides/rumble-bees-combo.ts, zh-TW 一個蜂巢值多少.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "bees-on-hit",
+    "text": "蜂群每 0.5 秒以 40% 效果觸發命中效果，共 4 次，並緩速 20%。",
+    "source_kind": "wiki",
+    "source_ref": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments; checked-in evidence: data/internal/augment-wiki-feed.json, augments.BEES.wikiDescription (wikiFetchedAt 2026-11-03T17:27:35+00:00); also src/content/guides/rumble-bees-combo.ts, zh-TW 一個蜂巢值多少.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "bees-cooldown",
+    "text": "蜂巢冷卻隨等級從 15 秒降至 10 秒。",
+    "source_kind": "wiki",
+    "source_ref": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments; checked-in evidence: data/internal/augment-wiki-feed.json, augments.BEES.wikiDescription (wikiFetchedAt 2026-11-03T17:27:35+00:00); also src/content/guides/rumble-bees-combo.ts, zh-TW 一個蜂巢值多少.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "bees-damage",
+    "text": "26.21 蜂群總魔法傷害為隨等級 75 到 200，加 150% 額外物攻和 70% 魔攻。",
+    "source_kind": "wiki",
+    "source_ref": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments; checked-in evidence: data/internal/augment-wiki-feed.json, augments.BEES.wikiDescription (wikiFetchedAt 2026-11-03T17:27:35+00:00); also src/content/guides/rumble-bees-combo.ts, zh-TW 一個蜂巢值多少.",
+    "checked_at": "2026-11-05",
+    "patch": "26.21"
+  },
+  {
+    "id": "new-rise",
+    "text": "26.22 攻略依 Riot 更新公告列出的全新增幅裝置：崛起（RISE!）。",
+    "source_kind": "riot_notes",
+    "source_ref": "src/content/guides/patch-26-22-new-augments.ts, module source note and zh-TW opening: Riot English 26.22 patch notes. This ledger records the repo-backed notes claim; no live availability observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
+  },
+  {
+    "id": "new-one-hit-wonder",
+    "text": "26.22 攻略依 Riot 更新公告列出的全新增幅裝置：一片歌手（One Hit Wonder）。",
+    "source_kind": "riot_notes",
+    "source_ref": "src/content/guides/patch-26-22-new-augments.ts, module source note and zh-TW opening: Riot English 26.22 patch notes. This ledger records the repo-backed notes claim; no live availability observation.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
+  },
+  {
+    "id": "new-salvation",
+    "text": "創作者的 26.22 新增幅盤點包含救贖（Salvation）；攻略註明它已列在 26.21 公告、26.22 才開放。",
+    "source_kind": "creator_video",
+    "source_ref": "https://www.youtube.com/watch?v=NkduIZSyy38 (防御塔质检员, 2026-11-02); repo evidence: data/internal/augment-playable-patch.json source and src/content/guides/patch-26-22-new-augments.ts opening. This is the documented creator attribution, not a new viewing.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
+  },
+  {
+    "id": "new-tickle-monster",
+    "text": "創作者的 26.22 新增幅盤點包含搔癢怪獸（Tickle Monster）；攻略註明它已列在 26.21 公告、26.22 才開放。",
+    "source_kind": "creator_video",
+    "source_ref": "https://www.youtube.com/watch?v=NkduIZSyy38 (防御塔质检员, 2026-11-02); repo evidence: data/internal/augment-playable-patch.json source and src/content/guides/patch-26-22-new-augments.ts opening. This is the documented creator attribution, not a new viewing.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
+  },
+  {
+    "id": "new-bouncing-bees",
+    "text": "創作者的 26.22 新增幅盤點包含彈跳蜜蜂（Bouncing Bees）；攻略註明它已列在 26.21 公告、26.22 才開放。",
+    "source_kind": "creator_video",
+    "source_ref": "https://www.youtube.com/watch?v=NkduIZSyy38 (防御塔质检员, 2026-11-02); repo evidence: data/internal/augment-playable-patch.json source and src/content/guides/patch-26-22-new-augments.ts opening. This is the documented creator attribution, not a new viewing.",
+    "checked_at": "2026-11-05",
+    "patch": "26.22"
+  }
+]

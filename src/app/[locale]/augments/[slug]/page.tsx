@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
@@ -33,16 +34,16 @@ import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
-import { isNewThisPatch } from "@/lib/augments/availability";
+import { isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
 import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
-import { ChangeCard } from "@/components/augments/BroadcastAugmentList";
+import { ChangeCard } from "@/components/augments/ChangeCard";
 import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
-import { keywordLabels } from "@/lib/augments/game-text";
+import { keywordLabels, resolveKeywordSlots, stripIconSlots, type GameTextKeywords } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
 import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
@@ -53,7 +54,7 @@ import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
-import { nameList, percent, sentences } from "@/lib/seo/live-description";
+import { leadSentence, nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
@@ -155,12 +156,30 @@ export async function generateMetadata({
   const tc = await getTranslations({ locale, namespace: "common" });
   const aliases = aliasesForPage("augments", augment.slug, locale);
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
+  const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
   const description = withAliases(
-    (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+    sentences(
+      locale,
+      augmentEffectLead(augment, locale, keywords),
+      (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+    ),
     aliases.description,
     tc,
   );
   return pageMetadata({ locale, path: route, title, description });
+}
+
+/**
+ * The search snippet leads with what the augment does, the question most of
+ * its searches ask: the first sentence of the wiki text in the page's language
+ * (the page's own source order), else of Riot's card text when that sentence
+ * has no slot the client would fill. Never English prose on another locale.
+ */
+function augmentEffectLead(augment: AugmentRecord, locale: string, keywords: GameTextKeywords): string | null {
+  const wiki = locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale);
+  if (wiki) return leadSentence(wiki, locale) || null;
+  const card = leadSentence(resolveKeywordSlots(stripIconSlots(nativeDescription(augment, locale)), keywords), locale);
+  return card && !hasUnfilledValues(card, keywords) ? card : null;
 }
 
 /**
@@ -309,7 +328,9 @@ export default async function AugmentDetailPage({
   const stat = live && statId ? (stats?.byId.get(statId) ?? null) : null;
   // A live augment the statistics feed has no row for: say so (and "new" only when the catalog dates it to this patch).
   const noData = live && !!stats && !stat;
-  const freshNoData = noData && isNewThisPatch(augment, clocks.structuralPatch);
+  // no game in this patch's statistics offered it: said as the source shows it, never as a removal
+  const unseen = noData && unseenThisPatch(augment, !!stat, stats?.patch, clocks.structuralPatch);
+  const freshNoData = noData && !unseen && isNewThisPatch(augment, clocks.structuralPatch);
   const changes = (statId && loadChanges(augments).get(statId)) || [];
   // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
   const highFeed = stat && statId ? loadBuildFeed<BracketFeed>() : null;
@@ -411,7 +432,7 @@ export default async function AugmentDetailPage({
     tl("anyChampion");
 
   return (
-    <>
+    <ClientMessages scope="augment"><>
       <JsonLd data={augmentJsonLd} />
       <div className="pb-[72px]">
         {/* ─── Header (Broadcast): chrome rarity icon, name, kit, the stat box ─── */}
@@ -514,7 +535,7 @@ export default async function AugmentDetailPage({
               )}
               {noData && (
                 <p className="font-display inline-flex min-h-[28px] items-center border border-[var(--color-border-hover)] px-3 text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)]">
-                  {freshNoData ? tl("metaNew") : tl("metaNoStats")}
+                  {unseen ? tl("metaUnseen", { source: getStatsProvider().name }) : freshNoData ? tl("metaNew") : tl("metaNoStats")}
                 </p>
               )}
               <StatsFreshLine measuredOn={stat ? (stats?.dataDate ?? null) : null}>
@@ -615,7 +636,7 @@ export default async function AugmentDetailPage({
                   <div><OverlayPromo from="augment" /></div>
                 </>
               ) : (
-                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{noData ? tt("detailNoData") : stats ? tt("detailUngraded") : tt("unavailable")}</p>
+                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{unseen ? tt("detailUnseen", { source: getStatsProvider().name }) : noData ? tt("detailNoData") : stats ? tt("detailUngraded") : tt("unavailable")}</p>
               )}
             </section>
           </aside>
@@ -649,6 +670,6 @@ export default async function AugmentDetailPage({
           <V3AdSlot slot="v3-augment" />
         </div>
       </div>
-    </>
+    </></ClientMessages>
   );
 }

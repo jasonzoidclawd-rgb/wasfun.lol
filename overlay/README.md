@@ -19,7 +19,9 @@ its 建議 (Recommended) tab: one `wasfun.lol: …` set per build family, writte
 through the League client's item-set list. Your own sets are never touched (the
 list is read fresh, only `wasfun.lol: …` sets are replaced, and it is checked
 and put back if anything of yours went missing); the tray item "Add builds to
-the in-game shop" turns it off. The tray menu shows what the overlay is doing or
+the in-game shop" turns it off. The champion select panel names the sets once
+they are in, and in game the overlay then draws no build card for that champion:
+the shop's item set is the build. The tray menu shows what the overlay is doing or
 what blocks it, can toggle an on-screen diagnostics panel, checks for updates
 and exits. There is no other window.
 
@@ -43,10 +45,14 @@ select panel stay empty (`RequireTerms`); declining quits. There is no pause:
 the tray's "Game sharing…" only shows the page again. Once accepted, the
 collector looks at the client every minute, never during champion select
 or a game, and reads only the player's own match history and those games'
-details (`CLIENT_READS`, GETs, pinned by a test); it never reads other players'
-histories. Each new Mayhem game becomes the de-identified `SafeMatchExport`
+details (`CLIENT_READS`, GETs, pinned by a test). In Mayhem champion select
+the panel reads the recent games of the players on the player's own side for
+their scores (`src-tauri/src/teammates.rs`, tray switch "Show teammates'
+recent games"); the game pages it reads are queued in the same de-identified
+form as `snowball` games without contributor rounds, at most 160 a day on top
+of the player's own (`queue_teammate_games`, owner decision 2026-11-07). Each new Mayhem game becomes the de-identified `SafeMatchExport`
 (`sanitize.rs`: champion id and `stats.playerAugmentN` to slugs through the
-bundled lists, client patch 16.x as 26.x, 5v5 games only), at most 40 a day,
+bundled lists, client patch 16.x as 26.x, 5v5 games only), at most 40 of the player's own a day,
 each sent once. The augment screens the overlay read in that game ride along
 as contributor rounds: cards left to right, rerolls, seconds from game start,
 and the card taken when the final augments say so. Uploads go to

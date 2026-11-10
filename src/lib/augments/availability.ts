@@ -70,3 +70,20 @@ export function isNewThisPatch(
   if (parsePatch(added) === null || parsePatch(patch) === null) return false;
   return sameRelease(added, patch) || comparePatch(added, patch) >= 0;
 }
+
+/**
+ * Live in the catalog, yet the statistics for the patch being played have no
+ * row for it: no game in the source's sample offered it (26.22: 36 augments,
+ * 12 of them after their 26.21 games stopped between Oct 25 and Oct 27). The
+ * catalog reads game files and cannot see a server-side switch-off, so this
+ * is said as what the source shows, never as a removal. Statistics from an
+ * earlier patch (release day) say nothing about the current one.
+ */
+export function unseenThisPatch(
+  augment: AvailabilityRecord,
+  hasRow: boolean,
+  statsPatch: string | null | undefined,
+  patch: string | null | undefined,
+): boolean {
+  return isConfirmedLive(augment) && !hasRow && sameRelease(statsPatch, patch);
+}

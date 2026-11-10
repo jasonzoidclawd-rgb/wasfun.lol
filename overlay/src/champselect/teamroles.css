@@ -1,0 +1,102 @@
+/*
+ * The team's composition under its portraits (TeamRoles.tsx): one line per
+ * measure, a bar that grows right (more) or left (less) from an average
+ * team's mark in the middle, and the damage-type split.
+ */
+.cs-roles {
+  margin-top: 0.45em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+}
+
+.cs-role {
+  display: grid;
+  grid-template-columns: 5.2em 1fr 3.1em 3.2em;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+.cs-role-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #d1d5db;
+}
+
+.cs-role-bar {
+  position: relative;
+  height: 0.5em;
+  border-radius: 0.25em;
+  background: rgba(255, 255, 255, 0.08);
+}
+/* The average team's mark. */
+.cs-role-bar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.15em;
+  bottom: -0.15em;
+  width: 1px;
+  background: rgba(200, 170, 110, 0.8);
+}
+
+.cs-role-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.cs-role-fill.up {
+  left: 50%;
+  border-radius: 0 0.25em 0.25em 0;
+  background: #4ade80;
+}
+.cs-role-fill.down {
+  right: 50%;
+  border-radius: 0.25em 0 0 0.25em;
+  background: #9ca3af;
+}
+.cs-role.lacking .cs-role-fill.down {
+  background: #f87171;
+}
+
+.cs-role-vs {
+  text-align: right;
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-role-low {
+  font-weight: 700;
+  color: #f87171;
+}
+
+.cs-mix {
+  margin-top: 0.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+}
+
+.cs-mix-bar {
+  display: flex;
+  height: 0.45em;
+  border-radius: 0.25em;
+  overflow: hidden;
+}
+.cs-mix-physical {
+  background: #f59e0b;
+}
+.cs-mix-magic {
+  background: #60a5fa;
+}
+.cs-mix-true {
+  background: #e5e7eb;
+}
+
+.cs-mix-text {
+  font-size: 0.72em;
+  color: #d1d5db;
+  white-space: nowrap;
+}

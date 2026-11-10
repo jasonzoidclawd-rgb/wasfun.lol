@@ -435,7 +435,7 @@ def _read_previous(path: Path) -> dict | None:
 
 
 # providers whose promoted feeds this legacy lane never replaces
-PROMOTED_PROVIDERS = ("aramgg", "aramkit")
+PROMOTED_PROVIDERS = ("aramgg", "aramkit", "aramhex")
 
 
 def promoted_aramgg_feeds() -> list[str]:

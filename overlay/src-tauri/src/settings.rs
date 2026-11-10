@@ -19,6 +19,10 @@ pub struct Settings {
     /// Add the champion's build paths to the game's shop 建議 tab as item sets
     /// (`item_sets.rs`). The tray has the switch.
     pub import_item_sets: bool,
+    /// Show the players on the player's side with their recent Mayhem games,
+    /// score and in-team label in champion select (`teammates.rs`). The tray
+    /// has the switch.
+    pub teammate_scores: bool,
 }
 
 impl Default for Settings {
@@ -28,6 +32,7 @@ impl Default for Settings {
             overlay_enabled: true,
             auto_check_updates: true,
             import_item_sets: true,
+            teammate_scores: true,
         }
     }
 }
@@ -106,6 +111,7 @@ mod tests {
         assert!(settings.overlay_enabled);
         assert!(settings.auto_check_updates);
         assert!(settings.import_item_sets);
+        assert!(settings.teammate_scores);
     }
 
     #[test]
@@ -124,6 +130,7 @@ mod tests {
             overlay_enabled: true,
             auto_check_updates: false,
             import_item_sets: false,
+            teammate_scores: false,
         };
 
         let saved = state.set(wanted.clone()).unwrap();
@@ -140,6 +147,7 @@ mod tests {
         assert_eq!(on_disk["overlay_enabled"], true);
         assert_eq!(on_disk["auto_check_updates"], false);
         assert_eq!(on_disk["import_item_sets"], false);
+        assert_eq!(on_disk["teammate_scores"], false);
     }
 
     #[test]

@@ -5,7 +5,16 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * The champion's ARAMKit builds as item sets for the game's own shop (the
  * 建議 tab): one set per build family, laid out as the starting items, the
  * boots, each core route in buy order and the items bought after the core.
- * Every id is the one the Mayhem shop sells.
+ * Each item is written under both ids it can be sold under (the base item and
+ * its 22xxxx copy): the shop hides an id it does not sell, so the player sees
+ * the one their game has. A custom ARAM room sold only the base ids
+ * (2026-11-07, 0.3.5), and a set of copies alone came out nearly empty.
+ *
+ * Blocks are written plainly, first item first. One game (2026-11-07,
+ * Caitlyn) showed the shop's list shifted about 30 px left and cut at its
+ * edge; the next game (same build, same 1920×1080) showed it whole, so the
+ * cut is the shop's state at that moment, not its layout, and padding every
+ * block with a spare item only showed the spare twice.
  */
 
 /** Names every set this overlay writes, so it only ever touches its own. */
@@ -14,9 +23,10 @@ export const ITEM_SET_PREFIX = "wasfun.lol";
 /** A family played less than this share of the time is left out (unless none reaches it). */
 const MIN_FAMILY_PICK_RATE = 5;
 const MAX_BOOTS = 3;
+// Six, as each is written under two ids: 12 items, the most a block may hold.
 const MAX_LATER = 6;
 // What the app's side of the client accepts (item_sets.rs): sets per champion,
-// and with start, boots and later the blocks of one set.
+// and with start, boots and later the blocks of one set; 12 items a block.
 const MAX_SETS = 4;
 const MAX_CORES = 6;
 
@@ -32,13 +42,13 @@ export interface ItemSetSpec {
 }
 
 /**
- * The id the Mayhem shop sells: the item's Mayhem copy (220000 to 229999)
- * where it has one, else its base id. Items the list does not know keep their id.
+ * The ids the item can be sold under, base first: its base id and, where it
+ * has one, its 22xxxx copy. Items the list does not know keep their id.
  */
-export function mayhemItemId(builds: OverlayBuilds, id: string): string {
+export function shopItemIds(builds: OverlayBuilds, id: string): string[] {
   const ids = builds.items[id]?.ids ?? [];
   const copy = ids.find((alias) => alias >= 220_000 && alias <= 229_999);
-  return copy === undefined ? id : String(copy);
+  return copy === undefined ? [id] : [id, String(copy)];
 }
 
 export function nameLocale(locale: string): ItemLocale {
@@ -57,6 +67,11 @@ function fold(ids: string[]): ItemSetBlock["items"] {
   return items;
 }
 
+/** A block of the items in order, each under every id it is sold under. */
+function block(type: string, ids: string[][]): ItemSetBlock {
+  return { type, items: fold(ids.flat()) };
+}
+
 /** The first core, best first, that has `pick` data: the core a block's data comes from. */
 function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T[] {
   for (const core of cores) {
@@ -68,28 +83,27 @@ function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T
 
 function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): ItemSetSpec {
   const labels = localizedItemSetLabels(locale);
-  const id = (item: string) => mayhemItemId(builds, item);
+  const id = (item: string) => shopItemIds(builds, item);
   const blocks: ItemSetBlock[] = [];
 
   const starter = fromFirstCore(family.cores, (core) => core.starters)[0];
-  if (starter) blocks.push({ type: labels.start, items: fold(starter.items.map(id)) });
+  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr)} WR`, starter.items.map(id)));
 
   const boots = fromFirstCore(family.cores, (core) => core.boots.filter((row) => row.item !== "0"));
   if (boots.length) {
-    blocks.push({ type: labels.boots, items: fold(boots.slice(0, MAX_BOOTS).map((row) => id(row.item))) });
+    blocks.push(block(labels.boots, boots.slice(0, MAX_BOOTS).map((row) => id(row.item))));
   }
 
   family.cores.slice(0, MAX_CORES).forEach((core, index) => {
     const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
-    blocks.push({
-      type: `${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`,
-      items: fold(core.order.map(id)),
-    });
+    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`, core.order.map(id)));
   });
 
-  const later = fromFirstCore(family.cores, (core) => core.later);
+  // Items already in a core block above are not offered again as later buys.
+  const inCores = new Set(family.cores.slice(0, MAX_CORES).flatMap((core) => core.order));
+  const later = fromFirstCore(family.cores, (core) => core.later).filter((row) => !inCores.has(row.item));
   if (later.length) {
-    blocks.push({ type: labels.later, items: fold(later.slice(0, MAX_LATER).map((row) => id(row.item))) });
+    blocks.push(block(labels.later, later.slice(0, MAX_LATER).map((row) => id(row.item))));
   }
 
   const name = family.names[nameLocale(locale)] ?? family.names.en ?? family.key;
@@ -147,6 +161,22 @@ export function importFollowUp(outcome: ImportOutcome): "done" | "retry" | "stop
 /** Names one champion and the exact sets for it: the same key means nothing new to write. */
 export function importKey(championId: number, sets: ItemSetSpec[]): string {
   return `${championId}|${JSON.stringify(sets)}`;
+}
+
+/** The answers that leave the champion's sets in the client's list. */
+const IN_SHOP: ReadonlySet<ImportOutcome> = new Set<ImportOutcome>(["written", "unchanged", "unverified"]);
+
+/**
+ * The champion (slug) whose build sets the shop has, after `state`: the one
+ * just written, none when they were taken back or switched off, else as it was
+ * (`previous`). A write for one champion replaces the sets of any other
+ * (item_sets.rs), so there is only ever one.
+ */
+export function shopChampionAfter(state: ItemSetImportState, slug: string | null, previous: string | null): string | null {
+  if (state.step !== "answered" || slug === null) return previous;
+  if (IN_SHOP.has(state.outcome)) return slug;
+  if (state.outcome === "restored" || state.outcome === "disabled") return null;
+  return previous;
 }
 
 export type ItemSetImportState =

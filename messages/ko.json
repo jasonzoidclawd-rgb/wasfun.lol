@@ -73,6 +73,7 @@
     "lead_arammayhem": "모든 챔피언의 티어, 승률, 플랜. 통계 출처: arammayhem.com.",
     "lead_aramgg": "모든 챔피언의 티어, 승률, 플랜. 통계 출처: ARAMGG.",
     "lead_aramkit": "모든 챔피언의 티어, 승률, 플랜. 통계 출처: ARAMKit.",
+    "lead_aramhex": "모든 챔피언의 티어, 승률, 플랜. 통계 출처: AramHex.",
     "searchChamps": "챔피언 {count}명 검색",
     "browseTiers": "티어 보기",
     "statChampions": "챔피언",
@@ -181,6 +182,7 @@
     "lead_arammayhem": "티어와 승률 출처: arammayhem.com.",
     "lead_aramgg": "티어와 승률 출처: ARAMGG.",
     "lead_aramkit": "티어와 승률 출처: ARAMKit.",
+    "lead_aramhex": "티어와 승률 출처: AramHex.",
     "changeNote": "▲▼는 {patch} 패치 대비 변화입니다.",
     "pageTitle": "챔피언 티어",
     "sideBlue": "블루 진영",
@@ -369,7 +371,7 @@
     "subtitle": "{count}개 사용 가능 증강 · 패치 {patch}",
     "metaTitle": "무작위 총력전: 아수라장 증강 목록",
     "metaDescription": "아수라장 모든 증강의 전체 챔피언 승률·선택률, 희귀도, 패치 변경, 삭제된 증강.",
-    "metaDetailTitle": "{name} 아수라장 증강: 효과와 티어",
+    "metaDetailTitle": "{name} 롤 아수라장 증강: 효과와 티어",
     "metaDetailDescription": "{name}은 {rarity} 아수라장 증강입니다. 효과 맥락, 패치 상태, 공개 챔피언 강력 조합을 확인하세요.",
     "metaLiveStats": "무작위 총력전: 아수라장 패치 {patch}의 {name}({rarity}): 승률 {wr}, 픽률 {pr}.",
     "metaLiveTail": "효과, 추천 챔피언, 몇 번째 선택에서 고를지 확인하세요.",
@@ -455,7 +457,7 @@
     "whoBuildsFull": "전체 빌드",
     "whoMoreLead": "Google로 무료 로그인하면 {name}에 강한 챔피언과 약한 챔피언을 더 볼 수 있습니다.",
     "whoMoreCta": "로그인하고 더 보기",
-    "highRankNote": "ARAMKit 상위 랭크 구간(전체 게임의 약 4분의 1)의 승률이며, 화살표는 전체 랭크와의 차이입니다."
+    "highRankNote": "상위 랭크 구간(전체 게임의 약 4분의 1)의 승률이며, 화살표는 전체 랭크와의 차이입니다."
   },
   "items": {
     "title": "아수라장 아이템",
@@ -540,11 +542,11 @@
     "standardCost": "일반 모드 가격 {cost}",
     "rateWithin": "{cls} 내 순위",
     "usageChampions": "이 아이템을 가는 챔피언",
-    "usageChampionsNote": "승률순, {min}판 이상인 챔피언만. 초록 또는 빨강 숫자는 그 챔피언의 다른 완성 아이템과 비교한 값이에요. ARAMKit 데이터를 wasfun이 합산.",
+    "usageChampionsNote": "승률순, {min}판 이상인 챔피언만. 초록 또는 빨강 숫자는 그 챔피언의 다른 완성 아이템과 비교한 값이에요. wasfun이 합산.",
     "usageVs": "그 챔피언의 다른 완성 아이템 대비 승률 차이(포인트)",
     "usageAugments": "구매자가 자주 든 증강",
-    "usageAugmentsNote": "모든 챔피언 합산, {min}판 이상만. 승률 옆은 ARAMKit 리프트예요.",
-    "usageLift": "ARAMKit 리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)",
+    "usageAugmentsNote": "모든 챔피언 합산, {min}판 이상만. 승률 옆은 이 조합의 리프트예요.",
+    "usageLift": "리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)",
     "perfTitle": "승률과 선택률",
     "perfAnswer": "{name}을(를) 완성한 게임의 승률은 {wr}%이며, {role}에게 가장 좋습니다({roleWr}%).",
     "perfAnswerPlain": "{name}을(를) 완성한 게임의 승률은 {wr}%입니다.",
@@ -552,7 +554,7 @@
     "perfBySlot": "몇 번째 아이템인지",
     "perfSlot": "{slot}번째",
     "perfVsAll": "이 아이템 전체 승률과의 차이",
-    "perfNote": "ARAMKit의 전체 챔피언 아이템 데이터입니다. 선택률은 이 아이템을 완성한 플레이어의 비율(전체 또는 그 역할군 안)이며, 순서별로는 그 순서에 완성된 아이템 전체에서 이 아이템이 차지하는 비율입니다. 1번째는 챔피언이 처음 완성한 아이템입니다. 뒤 순서 아이템일수록 긴 게임에서 완성되므로 순서끼리 비교하고 챔피언 승률과는 비교하지 마세요. {min}게임 이상인 칸만 표시합니다."
+    "perfNote": "전체 챔피언 아이템 데이터입니다. 선택률은 이 아이템을 완성한 플레이어의 비율(전체 또는 그 역할군 안)이며, 순서별로는 그 순서에 완성된 아이템 전체에서 이 아이템이 차지하는 비율입니다. 1번째는 챔피언이 처음 완성한 아이템입니다. 뒤 순서 아이템일수록 긴 게임에서 완성되므로 순서끼리 비교하고 챔피언 승률과는 비교하지 마세요. {min}게임 이상인 칸만 표시합니다."
   },
   "patchNotes": {
     "title": "패치 노트",
@@ -581,6 +583,7 @@
     "fileChanged": "게임 파일에서 변경되었습니다.",
     "textEnglishOnly": "설명이 변경되었습니다. 영어 원문 보기",
     "showEnglishText": "영어 원문 보기",
+    "effectTextPending": "효과 설명이 아직 공개되지 않았습니다",
     "landedFromPbe": "PBE에서 적용됨",
     "hotfixBadge": "라이브 핫픽스",
     "freshnessToday": "오늘 감지됨",
@@ -727,6 +730,7 @@
     "dataSource_arammayhem": "통계 출처: arammayhem.com. 이 사이트는 데이터 출처나 게임 수를 공개하지 않으며, 중국 서버 데이터로 보입니다(미확인). 게임 데이터: Riot CommunityDragon 및 Data Dragon.",
     "dataSource_aramgg": "증강 통계 출처: ARAMGG. 이 사이트는 순위가 텐센트 중국 공개 통계 스냅샷을 기반으로 한다고 밝히고 있습니다(저희는 확인하지 못했습니다). 게임 데이터: Riot CommunityDragon 및 Data Dragon.",
     "dataSource_aramkit": "증강 통계 출처: ARAMKit. 이 사이트는 데이터를 경기 표본이라고 설명하지만 어느 서버의 경기인지는 밝히지 않습니다(저희는 확인하지 못했습니다). 게임 데이터: Riot CommunityDragon 및 Data Dragon.",
+    "dataSource_aramhex": "증강 통계는 AramHex(github.com/czgreat/aramhex-data)에서 가져옵니다. AramHex가 직접 수집한 중국 서버 무작위 총력전: 아수라장 경기를 집계한 것으로, 패치 직후 주 데이터 출처에 새 패치 데이터가 아직 없을 때만 사용합니다(당사 미검증). 게임 데이터는 Riot의 CommunityDragon과 Data Dragon에서 가져옵니다.",
     "notAffiliated": "Riot Games와 무관합니다",
     "patchLabel": "패치 {patch}",
     "lastUpdated": "업데이트 {date}",
@@ -1178,7 +1182,8 @@
     "dataTitle": "데이터 및 정정",
     "dataBody_arammayhem": "게임 데이터는 arammayhem.com과 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
     "dataBody_aramgg": "게임 데이터는 ARAMGG와 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
-    "dataBody_aramkit": "게임 데이터는 ARAMKit와 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다."
+    "dataBody_aramkit": "게임 데이터는 ARAMKit와 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
+    "dataBody_aramhex": "게임 데이터는 AramHex와 Riot의 Data Dragon에서 가져옵니다. 잘못된 점을 발견하셨나요? 알려 주시면 수정하겠습니다."
   },
   "privacy": {
     "title": "개인정보 및 데이터 이용",
@@ -1187,7 +1192,7 @@
     "s1Title": "수집하는 정보",
     "s1Body": "로그인하면 계정 이메일(Google 로그인)과 저장된 의사결정 기록을 저장합니다. 방문자가 사이트를 어떻게 이용하는지 파악하기 위해 Microsoft Clarity를 사용합니다(이용 통계, 히트맵, 세션 녹화이며 입력한 텍스트는 가려집니다). Clarity는 쿠키를 설정하지만, EEA, 영국, 스위스에서는 동의 없이 설정하지 않습니다.",
     "s2Title": "wasfun.app 게임 공유",
-    "s2Body": "무료 데스크톱 오버레이 wasfun.app을 사용하려면 게임 공유에 동의해야 합니다. 게임이 끝날 때마다 리그 오브 레전드 클라이언트에서 내 최근 무작위 총력전: 아수라장 게임을 읽어 익명 설치 키로 업로드합니다. 게임별 암호화 코드, 패치, 게임 시간과 승리 팀, 각 플레이어의 챔피언, 증강, 아이템, 킬, 데스, 어시스트, 피해량, 그리고 오버레이가 화면에서 읽은 증강 카드가 포함됩니다. Riot ID, 이름, 계정 ID, 채팅은 절대 보내지 않고, 다른 플레이어의 전적은 읽지 않으며, 하루 최대 40개만 보냅니다. 공유를 멈추려면 앱을 제거하세요.",
+    "s2Body": "무료 데스크톱 오버레이 wasfun.app을 사용하려면 게임 공유에 동의해야 합니다. 게임이 끝날 때마다 리그 오브 레전드 클라이언트에서 내 최근 무작위 총력전: 아수라장 게임을 읽어 익명 설치 키로 업로드합니다. 게임별 암호화 코드, 패치, 게임 시간과 승리 팀, 각 플레이어의 챔피언, 증강, 아이템, 킬, 데스, 어시스트, 피해량, 그리고 오버레이가 화면에서 읽은 증강 카드가 포함됩니다. 누구의 Riot ID, 이름, 계정 ID, 채팅도 절대 보내지 않으며, 하루 최대 200개만 업로드합니다. 아수라장 챔피언 선택 중에는 우리 팀 플레이어(상대 팀과 이름을 숨긴 플레이어 제외)의 최근 아수라장 전적도 읽어 점수와 팀 내 순위를 내 화면에 보여 주고, 그 게임들도 같은 익명 형태로 업로드합니다(증강 카드 제외). 트레이의 \"Show teammates' recent games\"로 끌 수 있습니다. 공유를 멈추려면 앱을 제거하세요.",
     "s3Title": "광고",
     "s3Body": "공개 페이지에는 Google AdSense 광고가 표시될 수 있습니다. 회원에게는 광고가 표시되지 않으며, 선택 화면과 wasfun.app에는 누구에게도 광고를 표시하지 않습니다. EEA, 영국, 스위스 방문자에게는 먼저 Google 동의 메시지가 표시되며, 그 안의 개인정보 설정 링크에서 언제든지 선택을 바꿀 수 있습니다.",
     "s4Title": "쿠키",
@@ -1278,6 +1283,7 @@
     "dataBody_arammayhem": "공개 데이터 파이프라인은 arammayhem, Riot의 CommunityDragon 및 Data Dragon 피드, 리그 오브 레전드 위키를 함께 사용합니다. 파이프라인은 매일 실행되며 현재 패치와 각 출처의 변경에 맞춰 공개 카탈로그를 업데이트합니다.",
     "dataBody_aramgg": "공개 데이터 파이프라인은 ARAMGG, Riot의 CommunityDragon 및 Data Dragon 피드, 리그 오브 레전드 위키를 함께 사용합니다. 파이프라인은 매일 실행되며 현재 패치와 각 출처의 변경에 맞춰 공개 카탈로그를 업데이트합니다.",
     "dataBody_aramkit": "공개 데이터 파이프라인은 ARAMKit, Riot의 CommunityDragon 및 Data Dragon 피드, 리그 오브 레전드 위키를 함께 사용합니다. 파이프라인은 매일 실행되며 현재 패치와 각 출처의 변경에 맞춰 공개 카탈로그를 업데이트합니다.",
+    "dataBody_aramhex": "공개 데이터 파이프라인은 AramHex(github.com/czgreat/aramhex-data, 패치 직후 사용), Riot의 CommunityDragon과 Data Dragon 데이터, 리그 오브 레전드 위키를 결합합니다. 매일 실행되며 현재 패치와 원본 데이터 변화에 맞춰 공개 카탈로그를 갱신합니다.",
     "disclaimerTitle": "Riot Games 면책 고지",
     "contactTitle": "문의",
     "contactBody": "질문이 있거나 데이터 오류를 발견했거나 의견을 보내고 싶다면 연락해 주세요.",
@@ -1395,6 +1401,7 @@
     "detailSeeList": "{rarity} 티어 리스트 보기",
     "detailUngraded": "이 증강은 현재 등급이 없습니다: 라이브가 아니거나 출처에 신뢰할 만한 데이터가 없습니다.",
     "detailNoData": "승률, 선택률, 등급이 아직 없습니다: 출처가 이 증강을 아직 집계하지 않았습니다. 집계되면 자동으로 표시됩니다.",
+    "detailUnseen": "이번 패치의 {source} 게임에 이 증강이 등장하지 않아 승률, 선택률, 등급이 없습니다. 게임 파일에는 아직 있습니다. 삭제 표시는 Riot이 발표했을 때만 합니다.",
     "noDataHeading": "아직 데이터 없음",
     "oddsTitle": "증강 희귀도 확률",
     "oddsAnswer": "첫 번째 증강 라운드는 {pct}%가 {rarity}, {prismatic}%가 프리즘입니다.",
@@ -1403,7 +1410,7 @@
     "oddsNextLead": "이전 라운드의 희귀도에 따른 다음 라운드의 희귀도별 확률입니다.",
     "oddsStep": "{from}라운드 → {to}라운드",
     "oddsAfter": "이전 {rarity}",
-    "oddsNote": "ARAMKit의 이번 패치 게임 기준입니다. 라운드는 실제로 고른 증강의 순서로 셉니다.",
+    "oddsNote": "이번 패치 게임 기준입니다. 라운드는 실제로 고른 증강의 순서로 셉니다.",
     "metaIndexTitle": "아수라장 증강 티어 리스트: 최고의 증강",
     "metaTitle": "아수라장 {rarity} 증강 티어 리스트"
   },
@@ -1414,6 +1421,7 @@
     "sources_p_arammayhem": "승률과 선택률은 arammayhem.com에서 매일 가져옵니다. 이 사이트는 수치의 출처를 밝히지 않습니다. 중국 서버의 게임을 집계한 것으로 보이지만 확인하지 못했습니다. 비율만 공개하고 게임 수는 공개하지 않으며, 증강 결과는 모든 챔피언 합계입니다. 챔피언별 증강 승률은 각 증강 전체 승률의 복사본이므로 챔피언 자신의 승률로 표시하지 않습니다.",
     "sources_p_aramgg": "승률과 선택률은 ARAMGG(aramgg.com)에서 매일 가져옵니다. ARAMGG는 챔피언과 증강 순위가 텐센트 중국 공개 통계 스냅샷을 기반으로 하고 빌드는 공개된 서드파티 API를 사용한다고 밝히고 있지만, 저희는 두 설명 모두 확인하지 못했습니다. ARAMGG는 일부 항목에 게임 수를 공개하며, 챔피언별 증강 승률은 제공되는 경우 해당 챔피언 자신의 수치입니다. 공개 페이지에는 각 증강의 모든 챔피언 합산 수치를 표시합니다.",
     "sources_p_aramkit": "승률과 선택률은 ARAMKit(aramkit.com)에서 ARAMKit가 새 데이터를 공개할 때마다 한 번 가져옵니다. ARAMKit는 데이터가 경기 표본, 공개 게임 리소스, 자동 처리에서 나온다고 밝히지만 어느 서버의 경기인지는 밝히지 않으며, 저희도 데이터를 확인하지 못했습니다. ARAMKit는 각 항목의 게임 수를 공개하며, 챔피언별 증강 승률은 해당 챔피언 자신의 수치입니다. 공개 페이지에는 각 증강의 모든 챔피언 합산 수치를 표시합니다.",
+    "sources_p_aramhex": "승률과 픽률은 AramHex(github.com/czgreat/aramhex-data)에서 가져오며, 패치 직후 주 데이터 출처에 새 패치 데이터가 아직 없을 때만 사용합니다. AramHex는 직접 수집한 중국 서버 무작위 총력전: 아수라장 경기를 집계하며, 당사는 그 데이터를 검증하지 않았습니다. 모든 행에 경기 수와 승리 수가 공개되며, 챔피언별 증강 승률은 해당 챔피언 자신의 수치입니다. 티어와 픽률은 그 경기 수로 당사가 계산합니다. 공개 페이지에는 각 증강의 전체 챔피언 합산 비율이 표시됩니다.",
     "estimand_h": "무엇을 측정하는가",
     "estimand_p": "숫자는 '그 선택지를 고른 판의 승률'입니다. 이는 인과가 아니라 연관입니다. 더 강한 플레이어나 더 긴 판이 특정 선택지를 더 자주 고를 수 있습니다. 각 선택지는 같은 희귀도의 다른 선택지와 비교하며(차이), 노이즈는 그 선택지 자신의 승률이 아니라 세트 전체의 평균 승률로 계산합니다.",
     "letters_h": "등급의 의미",
@@ -1426,7 +1434,8 @@
     "cannot_p": "출처는 오차 범위를 제공하지 않으며, 한 챔피언의 경기만으로 등급을 매기지 않습니다. 빌드 순서 승률은 해당 경로를 완성한 경기만 세므로 경로끼리 순위만 매기고 등급은 매기지 않습니다.",
     "provenance_arammayhem": "데이터: arammayhem.com(출처 미기재, 지역 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon).",
     "provenance_aramgg": "데이터: ARAMGG(순위에 텐센트 중국 공개 통계 스냅샷을 사용한다고 밝힘, 저희는 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon).",
-    "provenance_aramkit": "데이터: ARAMKit(어느 서버의 경기인지 밝히지 않음, 저희는 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon)."
+    "provenance_aramkit": "데이터: ARAMKit(어느 서버의 경기인지 밝히지 않음, 저희는 미확인). 챔피언·아이템 데이터: Riot Games(Data Dragon, CommunityDragon).",
+    "provenance_aramhex": "데이터: AramHex, github.com/czgreat/aramhex-data(중국 서버 경기, 당사 미검증). 챔피언 및 아이템 데이터: Riot Games(Data Dragon, CommunityDragon)."
   },
   "swap": {
     "title": "교체 확인",
@@ -1624,6 +1633,7 @@
     "lead_arammayhem": "모든 챔피언 합산 승률과 선택률(arammayhem.com). 증강을 선택하면 효과, 패치 변경, 잘 맞는 챔피언을 볼 수 있습니다.",
     "lead_aramgg": "모든 챔피언 합산 승률과 선택률(ARAMGG). 증강을 선택하면 효과, 패치 변경, 잘 맞는 챔피언을 볼 수 있습니다.",
     "lead_aramkit": "모든 챔피언 합산 승률과 선택률(ARAMKit). 증강을 선택하면 효과, 패치 변경, 잘 맞는 챔피언을 볼 수 있습니다.",
+    "lead_aramhex": "전체 챔피언 합산 승률과 픽률(AramHex 제공). 증강을 선택하면 효과, 패치 변경 사항, 잘 맞는 챔피언을 볼 수 있습니다.",
     "leadNoStats": "ARAM 아수라장의 모든 증강. 선택하면 효과와 패치 변경을 볼 수 있습니다.",
     "statsDate": "통계 측정일 {date}",
     "tabAll": "전체",
@@ -1636,6 +1646,8 @@
     "colAugment": "증강",
     "noMatch": "필터에 맞는 증강이 없습니다.",
     "metaDisabled": "이번 패치 비활성 · 아수라장에서 제시되지 않음",
+    "metaUnseen": "이번 패치 {source} 게임에 등장하지 않음",
+    "tabNotInGames": "등장 없음",
     "metaRetired": "삭제됨 · 아수라장에서 더 이상 제시되지 않음",
     "metaNoStats": "출처 통계에 아직 없음",
     "metaNew": "이번 패치 신규 · 아직 데이터 없음",
@@ -1704,6 +1716,7 @@
     "footnote_arammayhem": "{champion}에 맞춰 평가 엔진으로 순위를 매겼습니다. WR과 PR은 모두 전체 챔피언 합산 수치이며 {champion} 자체 수치가 아닙니다. {wrNote} '등장'은 출처가 표시하는 {champion}에서의 등장률이며, 분모와 게임 수가 공개되지 않아 PR로 표기하지 않습니다. 통계 출처: arammayhem.com(데이터 출처 비공개).",
     "footnote_aramgg": "{champion}에 맞춰 평가 엔진으로 순위를 매겼습니다. WR과 PR은 모두 전체 챔피언 합산 수치이며 {champion} 자체 수치가 아닙니다. {wrNote} '등장'은 ARAMGG가 표시하는 {champion}에서의 등장률이며, 분모가 정의되어 있지 않아 PR로 표기하지 않습니다. 통계 출처: ARAMGG(텐센트 중국 공개 통계 스냅샷 기반이라고 밝힘).",
     "footnote_aramkit": "{champion}에 맞춰 평가 엔진으로 순위를 매겼습니다. WR과 PR은 모두 전체 챔피언 합산 수치이며 {champion} 자체 수치가 아닙니다. {wrNote} '등장'은 ARAMKit가 표시하는 {champion}에서의 해당 증강 비율이며, 분모가 정의되어 있지 않아 PR로 표기하지 않습니다. 통계 출처: ARAMKit.",
+    "footnote_aramhex": "{champion}에 맞춰 평가 엔진이 정렬했습니다. WR과 PR은 각 증강의 전체 챔피언 합산 비율이며 {champion} 자신의 수치가 아닙니다. {wrNote} '등장'은 {champion}의 경기 중 그 증강을 보유한 비율로, AramHex의 경기 수로 계산합니다. 통계 출처: AramHex.",
     "footnoteChampion": "승률과 픽률은 {champion} 자체의 증강별 수치이며 출처는 {source}입니다. 픽을 선택하면 해당 픽의 수치만 표시합니다. {min}게임 미만인 행은 흐리게 표시되고 마지막에 놓입니다. 조합 이유는 저희 평가 엔진에서 나옵니다.",
     "footnoteChampionEmpirical": "승률과 픽률은 {champion} 자체의 증강별 수치이며 출처는 {source}입니다. 픽을 선택하면 해당 픽의 수치만 표시합니다. {min}게임 미만인 행은 흐리게 표시되고 마지막에 놓입니다. 이유는 각 증강의 {champion} 성적을 모든 챔피언에서의 성적과 비교한 것입니다.",
     "wrNote_globalCopy": "출처의 챔피언별 증강 WR은 전체 WR을 복사한 값입니다.",
@@ -1777,6 +1790,7 @@
     "faqDataA_arammayhem": "챔피언과 증강 통계는 arammayhem.com에서 가져옵니다. 이 사이트는 데이터 출처, 표본 집단, 게임 수를 공개하지 않으므로 수치는 추정치로 보세요. 증강 승률과 선택률은 모든 챔피언 합산입니다. 효과와 아이콘은 Riot 게임 데이터입니다.",
     "faqDataA_aramgg": "챔피언과 증강 통계는 ARAMGG에서 가져옵니다. ARAMGG는 순위가 텐센트 중국 공개 통계 스냅샷을 기반으로 한다고 밝히지만 저희는 확인하지 못했고 표본 집단도 완전히 공개되지 않으므로 수치는 추정치로 보세요. 증강 승률과 선택률은 모든 챔피언 합산입니다. 효과와 아이콘은 Riot 게임 데이터입니다.",
     "faqDataA_aramkit": "챔피언과 증강 통계는 ARAMKit에서 가져옵니다. ARAMKit는 데이터가 경기 표본, 공개 게임 리소스, 자동 처리에서 나온다고 밝히지만 어느 서버의 경기인지 밝히지 않고 표본 집단도 완전히 공개하지 않으며, 저희도 확인하지 못했으므로 수치는 추정치로 보세요. 증강 승률과 선택률은 모든 챔피언 합산입니다. 효과와 아이콘은 Riot 게임 데이터입니다.",
+    "faqDataA_aramhex": "패치 직후 주 데이터 출처에 새 패치 데이터가 아직 없을 때는 챔피언 및 증강 통계를 AramHex(github.com/czgreat/aramhex-data)에서 가져옵니다. AramHex는 직접 수집한 중국 서버 무작위 총력전: 아수라장 경기를 집계하며, 당사는 검증하지 않았으므로 비율은 추정치로 보세요. 증강 승률과 픽률은 전체 챔피언 합산입니다. 효과와 아이콘은 Riot의 게임 데이터에서 가져옵니다.",
     "faqRiotQ": "Riot에서 허용하나요?",
     "faqRiotA": "wasfun.lol은 공개 데이터와 사용자가 직접 입력한 내용만 사용하며, 게임을 자동화하거나 숨겨진 정보에 접근하지 않고 Riot Games와 제휴하지 않았습니다.",
     "billingTitle": "결제",
@@ -1898,7 +1912,7 @@
     "fitsTitle": "고른 증강에 맞는 아이템",
     "fitsHint": "고른 증강에서 「이걸 골랐어요」를 누르면, 이 챔피언이 그 증강을 들고 승률이 가장 높았던 아이템이 여기 나와요.",
     "fitsNone": "고른 증강에는 아직 {min}판 이상 데이터가 있는 아이템이 없어요.",
-    "fitsLift": "ARAMKit 리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)"
+    "fitsLift": "리프트: 이 증강을 들었을 때 이 아이템이 더하는 승률(포인트)"
   },
   "loadout": {
     "title": "{champion} 세팅",

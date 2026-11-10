@@ -1272,6 +1272,8 @@ def pending_pbe_augments(
             "slug": slug,
             "rarity": RARITY_MAP.get(row.get("rarity", ""), row.get("rarity", "")),
             "tooltip": "",
+            # The roster row carries the card art before any text resolves.
+            "icon": {"rosterSmall": str(row.get("augmentSmallIconPath") or "")},
         })
     pending.sort(key=lambda x: x["nameId"])
     return pending

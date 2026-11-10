@@ -25,6 +25,9 @@ or `docs/pipeline` must be added to the table below
 
 | Path | Status | Scope | Notes |
 | --- | --- | --- | --- |
+| `docs/research/mayhem-knowledge-base.zh-TW.md` | RESEARCH / EVIDENCE ONLY | ARAM: Mayhem knowledge base (zh-TW): sourced facts, data-source limits, Riot rule boundaries, owner game observations, open verification list | Created 2026-11-07; each row carries its own date and source. |
+| `docs/shorts/voice.zh-TW.md` | DRAFT / FUTURE PLAN | zh-TW short-video voice and citation rules | Pending owner adoption. Offline ledger checker reads its banned phrases. |
+| `docs/shorts/skeletons.md` | DRAFT / FUTURE PLAN | Short-video timing and Friday review | Pending owner adoption. Manual CSV exports; no traffic attribution inferred. |
 | `docs/design/2026-09-27-prototype-baseline-red-team.md` | CURRENT STANDING CONTRACT | Canonical website product/UI baseline | Owner-adopted 2026-09-27; production UI is not the spec. |
 | `docs/design/2026-09-27-aramgg-adapter-interface.md` | DRAFT / FUTURE PLAN | Internal ARAMGG adapter seam | Client/lane code now exists (`scripts/aramgg_client.py`) but refuses until a contract is confirmed in code. |
 | `docs/plans/2026-09-27-broadcast-redesign.md` | CURRENT STANDING CONTRACT | Owner product decisions of 2026-09-27 | Includes the decision that augment WR/PR may render on public pages. |
@@ -35,6 +38,8 @@ or `docs/pipeline` must be added to the table below
 | `docs/operations/macos-signing.md` | CURRENT OPERATIONAL HANDOFF | Mac Developer ID signing and notarization | Dated 2026-10-30; owner steps and the six secrets; verify against `release-overlay.yml`. |
 | `docs/operations/oracle-cloud.md` | CURRENT OPERATIONAL HANDOFF | Self-hosting on an Oracle Always Free VM behind Cloudflare Tunnel | Dated 2026-11-02; deploy contract, Cloudflare settings, cut-over and rollback; verify against `deploy/oracle/`. |
 | `docs/operations/oracle-cloud-setup.zh-TW.md` | CURRENT OPERATIONAL HANDOFF | Owner steps (zh-TW) for the Oracle / Cloudflare move | Dated 2026-11-02; Oracle sign-up, VM, DNS, tunnel, cut-over; verify against `deploy/oracle/setup-vm.sh`. |
+| `docs/operations/mac-mini-hosting.md` | CURRENT OPERATIONAL HANDOFF | Self-hosting on the Mac mini behind Cloudflare Tunnel while Vercel is blocked and Oracle has no capacity | Dated 2026-11-07; launchd daemons, deploy contract differences, owner steps (zh-TW); verify against `deploy/mac-mini/`. |
+| `docs/operations/patch-day-checklist.zh-TW.md` | CURRENT OPERATIONAL HANDOFF | Reusable patch-day checklist (zh-TW): what is automatic, what needs the owner, what to verify | Dated 2026-11-05; includes a 26.22 record; verify against `public/data/pipeline-status.json`. |
 | `docs/handoffs/current-github-context.md` | CURRENT OPERATIONAL HANDOFF | Dated GitHub refs and PR state | Context only; re-derived 2026-10-05; verify against git before merge/release decisions. |
 | `docs/handoffs/overlay-current-state.md` | CURRENT OPERATIONAL HANDOFF | Overlay findings | Context only; re-derived from code 2026-10-05; verify before acting. |
 | `docs/handoffs/2026-09-27-aramgg-ingest.md` | CURRENT OPERATIONAL HANDOFF | ARAMGG ingest blockers | Branch/PR status lines are dated 2026-09-27; draft PR #77 edits this file. |

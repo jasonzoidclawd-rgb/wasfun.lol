@@ -6,7 +6,8 @@ import {
   describeItemSetImport,
   importFollowUp,
   importKey,
-  mayhemItemId,
+  shopItemIds,
+  shopChampionAfter,
   type ImportOutcome,
 } from "./itemSet";
 
@@ -68,15 +69,15 @@ const body = {
 };
 const builds = parseBuilds(body) as OverlayBuilds;
 
-describe("mayhemItemId", () => {
-  it("is the Mayhem copy (22xxxx) when the item has one, else the base id", () => {
-    expect(mayhemItemId(builds, "3031")).toBe("223031");
-    expect(mayhemItemId(builds, "3161")).toBe("3161");
-    expect(mayhemItemId(builds, "2003")).toBe("2003");
+describe("shopItemIds", () => {
+  it("is the base id and the 22xxxx copy when the item has one, base first", () => {
+    expect(shopItemIds(builds, "3031")).toEqual(["3031", "223031"]);
+    expect(shopItemIds(builds, "3161")).toEqual(["3161"]);
+    expect(shopItemIds(builds, "2003")).toEqual(["2003"]);
   });
 
   it("keeps an id the item list does not know", () => {
-    expect(mayhemItemId(builds, "9999")).toBe("9999");
+    expect(shopItemIds(builds, "9999")).toEqual(["9999"]);
   });
 });
 
@@ -87,9 +88,11 @@ describe("buildItemSets", () => {
     expect(sets.map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Crit`, `${ITEM_SET_PREFIX}: Bruiser`]);
   });
 
+  const headings = (set: { blocks: { type: string }[] }) => set.blocks.map((block) => block.type);
+
   it("lays the first family out as start, boots, each core, then later items", () => {
-    expect(sets[0].blocks.map((block) => block.type)).toEqual([
-      "Start",
+    expect(headings(sets[0])).toEqual([
+      "Start · 53.4% WR",
       "Boots",
       "Core build 1 · 50.7% WR · Most built",
       "Core build 2 · 49.6% WR",
@@ -97,25 +100,35 @@ describe("buildItemSets", () => {
     ]);
   });
 
-  it("uses the Mayhem item ids and folds repeats into a count", () => {
+  it("writes each item under its base id and its 22xxxx copy, and folds repeats into a count", () => {
     const [start, boots, core1, core2, later] = sets[0].blocks;
-    expect(start.items).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
-    expect(core1.items.map((item) => item.id)).toEqual(["223508", "223031", "223036"]);
-    expect(core2.items.map((item) => item.id)).toEqual(["223508", "3161", "223031"]);
-    expect(later.items.map((item) => item.id)).toEqual(["3146", "6696", "223036"]);
-    expect(boots.items.map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
+    const rest = (block: { items: { id: string; count: number }[] }) => block.items;
+    expect(rest(start)).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
+    expect(rest(core1).map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
+    expect(rest(core2).map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
+    // 3036 is already in the first core, so it is not offered again as a later buy.
+    expect(rest(later).map((item) => item.id)).toEqual(["3146", "6696"]);
+    expect(rest(boots).map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
+  });
+
+  it("writes each block plainly, first item first, headings unpadded", () => {
+    const [start, boots, core1] = sets[0].blocks;
+    expect(start.items[0]).toEqual({ id: "2003", count: 2 });
+    expect(boots.items[0].id).toBe("3008");
+    expect(core1.items[0].id).toBe("3508");
+    sets.flatMap((set) => set.blocks).forEach((block) => expect(block.type).toBe(block.type.trim()));
   });
 
   it("leaves out boots the player skips and blocks with no items", () => {
-    expect(sets[1].blocks.map((block) => block.type)).toEqual(["Core build 1 · 49.5% WR · Most built"]);
+    expect(headings(sets[1])).toEqual(["Core build 1 · 49.5% WR · Most built"]);
     expect(sets[0].blocks.flatMap((block) => block.items).some((item) => item.id === "0")).toBe(false);
   });
 
   it("speaks the client's language", () => {
     const zh = buildItemSets(builds, "zh-TW");
     expect(zh[0].title).toBe(`${ITEM_SET_PREFIX}: 暴擊`);
-    expect(zh[0].blocks.map((block) => block.type)).toEqual([
-      "開局",
+    expect(headings(zh[0])).toEqual([
+      "開局 · 53.4% WR",
       "鞋子",
       "核心路線 1 · 50.7% WR · 最多人出",
       "核心路線 2 · 49.6% WR",
@@ -126,6 +139,17 @@ describe("buildItemSets", () => {
   it("falls back to the most played family when none reaches 5%", () => {
     const rare = parseBuilds({ ...body, families: [body.families[2]] }) as OverlayBuilds;
     expect(buildItemSets(rare, "en-US").map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Hybrid`]);
+  });
+
+  it("keeps every block within the 12 items the app accepts, however many later items have copies", () => {
+    const ids = ["3001", "3002", "3003", "3004", "3005", "3006", "3007", "3009"];
+    const many = parseBuilds({
+      families: [{ ...body.families[1], cores: [{ ...body.families[1].cores[0], later: ids.map((id) => row(id, 55, 5)) }] }],
+      items: Object.fromEntries(ids.map((id) => [id, { names: names(id), cost: 3000, ids: [Number(id), 220000 + Number(id)] }])),
+    }) as OverlayBuilds;
+    const blocks = buildItemSets(many, "en-US")[0].blocks;
+    expect(Math.max(...blocks.map((block) => block.items.length))).toBeLessThanOrEqual(12);
+    expect(blocks.at(-1)!.items).toHaveLength(12);
   });
 
   it("is empty without builds", () => {
@@ -216,5 +240,27 @@ describe("describeItemSetImport", () => {
     expect(describeItemSetImport({ step: "answered", outcome: "restored", sets: 2 })).toContain("put back");
     expect(describeItemSetImport({ step: "answered", outcome: "disabled", sets: 2 })).toBe("off in the tray");
     expect(describeItemSetImport({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe("listUnreadable");
+  });
+});
+
+describe("shopChampionAfter", () => {
+  const answered = (outcome: ImportOutcome) => ({ step: "answered" as const, outcome, sets: 2 });
+
+  it("is the champion whose sets just went in, or were already there", () => {
+    expect(shopChampionAfter(answered("written"), "milio", null)).toBe("milio");
+    expect(shopChampionAfter(answered("unchanged"), "milio", "garen")).toBe("milio");
+    expect(shopChampionAfter(answered("unverified"), "milio", null)).toBe("milio");
+  });
+
+  it("is none once the sets were taken back or the player switched them off", () => {
+    expect(shopChampionAfter(answered("restored"), "milio", "milio")).toBeNull();
+    expect(shopChampionAfter(answered("disabled"), "milio", "garen")).toBeNull();
+  });
+
+  it("stays as it was while nothing is known, or a write failed", () => {
+    expect(shopChampionAfter({ step: "idle" }, null, "milio")).toBe("milio");
+    expect(shopChampionAfter({ step: "working", attempt: 1 }, "garen", "milio")).toBe("milio");
+    expect(shopChampionAfter(answered("writeFailed"), "garen", "milio")).toBe("milio");
+    expect(shopChampionAfter(answered("written"), null, "milio")).toBe("milio");
   });
 });

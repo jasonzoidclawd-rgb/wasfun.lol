@@ -25,9 +25,13 @@ pub struct SafeMatchExport {
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum MatchSource {
-    /// The contributor's own games. The overlay never reads other players'
-    /// histories (`snowball` is the TW crawler's lane, on an alt account only).
+    /// The contributor's own games.
     OwnedHistory,
+    /// Games from other players' histories: the TW crawler's alt-account
+    /// lane, and the games of the player's own side that the champion select
+    /// teammate table reads (`teammates.rs`, owner decision 2026-11-07).
+    /// They carry no contributor rounds.
+    Snowball,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -247,7 +251,7 @@ fn sanitize_participant(
     })
 }
 
-fn value_as_string(value: &serde_json::Value) -> Option<String> {
+pub(crate) fn value_as_string(value: &serde_json::Value) -> Option<String> {
     value
         .as_str()
         .map(str::to_string)
