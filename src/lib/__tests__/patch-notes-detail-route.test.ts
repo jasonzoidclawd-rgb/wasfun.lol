@@ -5,6 +5,7 @@ import { localizedUrl } from "@/lib/site";
 import {
   buildPatchDetailStaticParams,
   findPatchByVersion,
+  isAgedOutPatch,
   patchDetailRoute,
 } from "@/lib/patch-notes/routes";
 import { routing } from "@/i18n/routing";
@@ -81,6 +82,24 @@ describe("patch-note detail routes", () => {
     );
     expect(findPatchByVersion(fixture, "26.11")).toBeNull();
     expect(patchDetailRoute("26.13")).toBe("/patch-notes/26.13");
+  });
+
+  test("a valid patch older than the window is aged out; unknown, future and malformed versions are not", () => {
+    expect(isAgedOutPatch(fixture, "26.11")).toBe(true);
+    expect(isAgedOutPatch(fixture, "25.24.1")).toBe(true);
+    expect(isAgedOutPatch(fixture, "26.12")).toBe(false); // still in the data
+    expect(isAgedOutPatch(fixture, "26.14")).toBe(false); // not released yet: a later patch may claim it
+    expect(isAgedOutPatch(fixture, "latest")).toBe(false);
+    expect(isAgedOutPatch(fixture, "26.11/../x")).toBe(false);
+    expect(isAgedOutPatch(null, "26.11")).toBe(false);
+  });
+
+  test("the detail page sends an aged-out patch to the localized index and keeps 404 for the rest", () => {
+    const source = readFileSync(path.join(process.cwd(), "src/app/[locale]/patch-notes/[patch]/page.tsx"), "utf8");
+
+    expect(source).toContain('import { Link, permanentRedirect } from "@/i18n/navigation"');
+    expect(source).toContain('permanentRedirect({ href: "/patch-notes", locale })');
+    expect(source).toMatch(/if \(!found\) \{\s*if \(isAgedOutPatch\(data, version\)\) permanentRedirect[^\n]*\n\s*notFound\(\);/);
   });
 
   test("default-locale dotted patch detail routes are generated and proxy-covered", () => {
