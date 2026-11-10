@@ -10,7 +10,9 @@ overlay、所有 markdown、使用者層級 skills（`~/.claude/skills`）。基
 
 ## 已修（本分支）
 
-每個 commit 都有對應測試（先紅後綠）；不碰 `public/data/`、`data/internal/`。
+程式碼修補（網站、API、管線、overlay）都有對應測試（先紅後綠）；`deploy.sh` 只在暫存目錄演練過，
+**從未在 Mac mini 上跑過，merge 後下一輪（≤300 秒）就會生效**；文件 commit 沒有測試。
+不碰 `public/data/`、`data/internal/`。
 
 1. **部署（`deploy/mac-mini/deploy.sh`，d5b8b025）**
    - smoke 確認回應的是**新** release（`wasfun-release.txt` 第 2 行 = 新 id），
