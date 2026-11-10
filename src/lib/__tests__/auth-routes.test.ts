@@ -200,10 +200,44 @@ describe("auth routes", () => {
       new NextRequest("https://www.wasfun.lol/champions/brand?tab=build"),
     );
 
-    expect(response.status).toBe(307);
+    expect(response.status).toBe(308);
     expect(response.headers.get("location")).toBe(
       "https://wasfun.lol/champions/brand?tab=build",
     );
+  });
+
+  test("canonicalizes www behind the self-hosted tunnel, where nextUrl is the listen address", async () => {
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    const { default: proxy } = await import("@/proxy");
+    const viaHost = await proxy(
+      new NextRequest("http://localhost:3300/champions/brand?tab=build", {
+        headers: { host: "www.wasfun.lol" },
+      }),
+    );
+    expect(viaHost.status).toBe(308);
+    expect(viaHost.headers.get("location")).toBe("https://wasfun.lol/champions/brand?tab=build");
+
+    const viaForwarded = await proxy(
+      new NextRequest("http://localhost:3300/augments", {
+        headers: { host: "localhost:3300", "x-forwarded-host": "WWW.wasfun.lol:443" },
+      }),
+    );
+    expect(viaForwarded.status).toBe(308);
+    expect(viaForwarded.headers.get("location")).toBe("https://wasfun.lol/augments");
+  });
+
+  test("leaves the apex alone behind the tunnel", async () => {
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    const { default: proxy } = await import("@/proxy");
+    const response = await proxy(
+      new NextRequest("http://localhost:3300/augments", { headers: { host: "wasfun.lol" } }),
+    );
+    expect(response.status).not.toBe(308);
+    expect(response.headers.get("location")).toBeNull();
   });
 
   test("lets the auth callback route handle Supabase code exchange", async () => {
