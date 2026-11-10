@@ -38,6 +38,8 @@ use crate::sanitize::is_mayhem_game;
 pub const MAX_GAMES: usize = 20;
 /// How long a teammate's games are reused before the client is asked again.
 pub const CACHE_TTL: Duration = Duration::from_secs(10 * 60);
+/// How long a history the client would not give (private, throttled) is left alone.
+pub const FAILURE_TTL: Duration = Duration::from_secs(60);
 /// One history page at most this long.
 pub const READ_TIMEOUT: Duration = Duration::from_secs(5);
 /// Fewer Mayhem games than this on the first history page and the second is read too (the panel's MIN_GAMES).
@@ -385,6 +387,26 @@ struct Cached {
 }
 
 static CACHE: Mutex<Option<HashMap<String, Cached>>> = Mutex::new(None);
+/// When the client last refused each player's history.
+static FAILED: Mutex<Option<HashMap<String, Instant>>> = Mutex::new(None);
+
+fn failed_recently(puuid: &str) -> bool {
+    let Ok(guard) = FAILED.lock() else {
+        return false;
+    };
+    guard
+        .as_ref()
+        .and_then(|map| map.get(puuid))
+        .is_some_and(|at| at.elapsed() < FAILURE_TTL)
+}
+
+fn remember_failure(puuid: &str) {
+    if let Ok(mut guard) = FAILED.lock() {
+        let map = guard.get_or_insert_with(HashMap::new);
+        map.retain(|_, at| at.elapsed() < FAILURE_TTL);
+        map.insert(puuid.to_string(), Instant::now());
+    }
+}
 
 fn cached(puuid: &str) -> Option<Vec<RecentGame>> {
     let guard = CACHE.lock().ok()?;
@@ -413,9 +435,16 @@ async fn read_history(
     if let Some(games) = cached(puuid) {
         return Some(games);
     }
-    let history = lcu::get_match_history(credentials, puuid, 0, READ_TIMEOUT)
-        .await
-        .ok()?;
+    if failed_recently(puuid) {
+        return None;
+    }
+    let history = match lcu::get_match_history(credentials, puuid, 0, READ_TIMEOUT).await {
+        Ok(history) => history,
+        Err(_) => {
+            remember_failure(puuid);
+            return None;
+        }
+    };
     let mut games = recent_games(&history);
     if games.len() < MIN_GAMES {
         if let Ok(older) = lcu::get_match_history(credentials, puuid, 1, READ_TIMEOUT).await {
@@ -657,6 +686,14 @@ mod tests {
         let mut again = Vec::new();
         claim_missing("mate-x", &games, &mut again);
         assert!(again.is_empty());
+    }
+
+    #[test]
+    fn a_refused_history_is_not_asked_for_again_straight_away() {
+        assert!(!failed_recently("private-x"));
+        remember_failure("private-x");
+        assert!(failed_recently("private-x"));
+        assert!(!failed_recently("someone-else-x"));
     }
 
     #[test]
