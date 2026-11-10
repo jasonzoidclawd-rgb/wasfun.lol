@@ -410,12 +410,12 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 .seal-tail-a { animation: seal-wag-a 5.4s steps(1, end) infinite; }
 .seal-tail-b { opacity: 0; animation: seal-wag-b 5.4s steps(1, end) infinite; }
 .seal-heart { opacity: 0; animation: seal-heart 9s steps(1, end) infinite; }
-@keyframes seal-breathe { 0% { transform: translateY(0); } 55% { transform: translateY(1px); } }
+@keyframes seal-breathe { 0% { transform: translateY(0); } 55% { transform: translateY(2px); } }
 @keyframes seal-blink { 0%, 93% { opacity: 0; } 94%, 97% { opacity: 1; } 98% { opacity: 0; } }
 @keyframes seal-blink-open { 0%, 93% { opacity: 1; } 94%, 97% { opacity: 0; } 98% { opacity: 1; } }
 @keyframes seal-wag-a { 0%, 79% { opacity: 1; } 80% { opacity: 0; } 85% { opacity: 1; } 90% { opacity: 0; } 95% { opacity: 1; } }
 @keyframes seal-wag-b { 0%, 79% { opacity: 0; } 80% { opacity: 1; } 85% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes seal-heart { 0%, 77% { opacity: 0; transform: translateY(1px); } 78% { opacity: 1; transform: translateY(1px); } 84% { opacity: 1; transform: translateY(0); } 90% { opacity: 1; transform: translateY(-1px); } 96% { opacity: 1; transform: translateY(-2px); } 100% { opacity: 0; } }
+@keyframes seal-heart { 0%, 77% { opacity: 0; transform: translateY(0); } 78% { opacity: 1; transform: translateY(0); } 84% { opacity: 1; transform: translateY(-1px); } 90% { opacity: 1; transform: translateY(-2px); } 96% { opacity: 1; transform: translateY(-3px); } 100% { opacity: 0; } }
 /* Happy: hovered, focused, or the speech bubble is open. */
 .seal-host:is(:hover, :focus-visible, [data-happy]) :is(.seal-eyes-open, .seal-eyes-shut) { animation: none; opacity: 0; }
 .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-eyes-happy { opacity: 1; }
@@ -424,8 +424,8 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-heart { animation: seal-heart-pop 1.4s steps(1, end) infinite; }
 .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-all { animation: seal-hop 0.36s steps(1, end) 2; }
 @keyframes seal-flip { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes seal-heart-pop { 0% { opacity: 1; transform: translateY(1px); } 25% { opacity: 1; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-1px); } 75% { opacity: 1; transform: translateY(-2px); } 90% { opacity: 0; } }
-@keyframes seal-hop { 0% { transform: translateY(-1px); } 50% { transform: translateY(0); } }
+@keyframes seal-heart-pop { 0% { opacity: 1; transform: translateY(0); } 25% { opacity: 1; transform: translateY(-1px); } 50% { opacity: 1; transform: translateY(-2px); } 75% { opacity: 1; transform: translateY(-3px); } 90% { opacity: 0; } }
+@keyframes seal-hop { 0% { transform: translateY(-2px); } 50% { transform: translateY(0); } }
 /* A dark edge the width of the page background, so the free-standing seal reads over any content. */
 .seal-sticker { filter: drop-shadow(2px 0 0 #0b0a10) drop-shadow(-2px 0 0 #0b0a10) drop-shadow(0 -2px 0 #0b0a10) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)); }
 .donate-bubble { animation: donate-bubble 0.16s ease-out; transform-origin: bottom right; }

@@ -1,12 +1,12 @@
 /**
  * The Donate mascot: an original pixel harp seal pup, seen from the front,
  * round as a rice cake, hugging a blue mug with a heart on it; its tail
- * fluke sticks up behind. Drawn on a 26 x 18 grid so that one grid pixel is
- * 2 to 3 screen pixels at the sizes the site uses (52 to 78 px wide): the
- * face stays readable instead of turning into a smudge.
+ * fluke sticks up behind. Drawn on a 52 x 36 grid, so one grid pixel is 1 to
+ * 1.5 screen pixels at the sizes the site uses (52 to 78 px wide): fine
+ * enough for round outlines and a shine in the eyes, still pixel art.
  *
  * Plain SVG rects (crisp edges), animated by CSS in globals.css (`.seal-*`):
- * the top of the head sinks one pixel and back like slow breathing, a blink,
+ * the top of the head sinks two pixels and back like slow breathing, a blink,
  * a tail wag and a small heart now and then. When the element with
  * `seal-host` around it is hovered, focused or carries `data-happy`, the eyes
  * turn into happy arcs, the tail wags fast and hearts keep coming.
@@ -15,42 +15,60 @@
 
 // One character per pixel; "." is empty. Eyes and tail are separate layers.
 const BODY = [
-  ".......OOOOOOOO...........",
-  ".....OOWWWWWWWWOO.........",
-  "....OWWLLWWWWWWWWO........",
-  "...OWWLWWWWWWWWWWWO.......",
-  "..OWWWWWWWWWWWWWWWWO......",
-  "..OWWWEWWWWWWWWEWWWO......",
-  ".OWWWWWWWWWWWWWWWWWWO.....",
-  ".OWWWWWWWWNNWWWWWWWWO.....",
-  ".OWWWWWWWMWWMWWWWWWWO.....",
-  ".OWPPPWWWWMMWWWWPPPWO.....",
-  ".OWWWWWTTTTTTTTWWWWWWSO...",
-  "OOWWWOODCCCCCCDDDWWWWSO...",
-  "OWWWOWWDRRBBRRDWDOWWWSO...",
-  "OWWWOWWDRRRRRRDWDOWWSO....",
-  "OWWWWOODBRRRRBDDDWWWSO....",
-  ".OWWWWWDBBRRBBDWWWWSO.....",
-  "..OOSSSSDDDDDDSSSSOO......",
-  "....OOOOOOOOOOOOOO........",
+  "................OOOOOOOOOOO.........................",
+  ".............OOOWWWWWWWWWWWOOO......................",
+  "...........OOWWWWWWWWWWWWWWWWWOO....................",
+  ".........OOWWWWWWWWWWWWWWWWWWWWWOO..................",
+  "........OWWLLLLLWWWWWWWWWWWWWWWWWWO.................",
+  ".......OWWLLLWWWWWWWWWWWWWWWWWWWWWWO................",
+  "......OWWLLWWWWWWWWWWWWWWWWWWWWWWWWWO...............",
+  ".....OWWWLWWWWWWWWWWWWWWWWWWWWWWWWWWSO..............",
+  "....OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO.............",
+  "....OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO.............",
+  "...OWWWWWWWWEEWWWWWWWWWWWWWWWWEEWWWWWSSO............",
+  "...OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO............",
+  "...OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO............",
+  "..OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSSO...........",
+  "..OWWWWWWWWWWWWWWWWWNNNNWWWWWWWWWWWWWWSSO...........",
+  "..OWWWWWWWWWWWWWWWWWWNNWWWWWWWWWWWWWWWSSO...........",
+  "..OWWWWWWWWWWWWWWWMWWMMWWMWWWWWWWWWWWWSSO...........",
+  "..OWWWWWWWWWWWWWWWWMMWWMMWWWWWWWWWWWWWSSO...........",
+  "..OWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWSO...........",
+  "..OWWWPPPPWWWWWWWWWWWWWWWWWWWWWWWWPPPPWWO...........",
+  ".OWWWPPPPPPWWWWUUUUUUUUUUUUUUWWWWPPPPPPWWO..........",
+  ".OWWWWPPPPWWWWUTTTTTTTTTTTTTTUWWWWPPPPWWWSO.........",
+  "OWWWWWWWWWWWWWUCCCCCCCCCCCCCCUUWWWWWWWWWWWSO........",
+  "OWWWWWWWWWWWWWUBTBBBBBBBBBBBBUDUUWWWWWWWWWSO........",
+  "OWWWWWWWWOOOWWUBTBRRBBBBRRBBDUUUDUWWWWWWWWSSO.......",
+  "OSWWWWWOOWWWOOUBTRRRRBBRRRRBDUWWUDUWWWWWWWSSO.......",
+  "OSSWWWOWWWWWWWUBBRRRRRRRRRRBDUWWWUUWWWWWWWSSO.......",
+  ".OSSWWOWWWWWWWUBBRRRRRRRRRRBDUWWWUUWWWWWWWSSO.......",
+  ".OSSSSOWWWWWWWUBBBRRRRRRRRBBDUWWUDUWWWWWWSSSO.......",
+  "..OSSSSOOWWWOOUBBBBRRRRRRBBBDUUUDUWWWWWWWSSSO.......",
+  "...OSSSSSOOOWWUBBBBBRRRRBBBDDUDUUSSWWWWWSSSO........",
+  "....OOSSSSSSSSUBBBBBBRRBBBDDDUUSSSSSSSSSSSSO........",
+  "......OOSSSSSSSUDDDDDDDDDDDDUSSSSSSSSSSSSSO.........",
+  "........OOOSSSSSUUUUUUUUUUUUSSSSOOOSSSSSOO..........",
+  "...........OOOOSSSSSSSSSSSSSOOOO...OOOOO............",
+  "...............OOOOOOOOOOOOO........................",
 ];
 
 /** A small layer: rows of pixels placed with their top-left corner at (x, y). */
 type Layer = { x: number; y: number; rows: readonly string[] };
 
-const EYE_OPEN = ["HKK", "KKK", "KKK"];
-const EYE_SHUT = ["KKK"];
-const EYE_HAPPY = [".K.", "K.K"];
-const EYES_OPEN: Layer[] = [{ x: 5, y: 6, rows: EYE_OPEN }, { x: 14, y: 6, rows: EYE_OPEN }];
-const EYES_SHUT: Layer[] = [{ x: 5, y: 7, rows: EYE_SHUT }, { x: 14, y: 7, rows: EYE_SHUT }];
-const EYES_HAPPY: Layer[] = [{ x: 5, y: 6, rows: EYE_HAPPY }, { x: 14, y: 6, rows: EYE_HAPPY }];
+const EYE_OPEN = [".KKKK.", "KHHKKK", "KHHKKK", "KKKKKK", "KKKKHK", ".KKKK."];
+const EYE_SHUT = ["K....K", ".KKKK."];
+const EYE_HAPPY = ["..KK..", ".KKKK.", "KK..KK", "K....K"];
+const EYES_OPEN: Layer[] = [{ x: 10, y: 12, rows: EYE_OPEN }, { x: 28, y: 12, rows: EYE_OPEN }];
+const EYES_SHUT: Layer[] = [{ x: 10, y: 15, rows: EYE_SHUT }, { x: 28, y: 15, rows: EYE_SHUT }];
+const EYES_HAPPY: Layer[] = [{ x: 10, y: 13, rows: EYE_HAPPY }, { x: 28, y: 13, rows: EYE_HAPPY }];
 
-// The tail fluke behind the body: two frames, the second leans right.
-const TAIL_A: Layer[] = [{ x: 21, y: 5, rows: ["O.O.", "WOWO", "WWWO", "WWO.", "WO.."] }];
-const TAIL_B: Layer[] = [{ x: 21, y: 5, rows: [".O.O.", "OWOWO", "WWWWO", "WWWO.", "WO..."] }];
+// The two-lobed tail fluke behind the body: two frames, the second leans right.
+const TAIL_A: Layer[] = [{ x: 33, y: 7, rows: [".......OOOOO.OOOO.", "......OWWWWWOWWWWO", "......OWWWWWWWWWWO", "......OWWWWWWWWWWO", "......OWWWWWWWWWWO", "......OWWWWWWWWWO.", ".....OWWWWWWWWWO..", ".....OWWWWWWWWO...", "....OWWWWWWWWO....", "....OWWWWWWWWO....", "....OWWWWWWWO.....", "...OWWWWWWWWO.....", "...OWWWWWWWWO.....", "..OWWWWWWWWWO.....", "..OWWWWWWWWWO.....", "..OWWWWWWWWO......", ".OWWWWWWWWWO......", ".OWWWWWWWWWO......", "OWWWWWWWWWWO......", "OWWWWWWWWWWO......", "OOOOOOOOOOOO......"] }];
+const TAIL_B: Layer[] = [{ x: 33, y: 7, rows: ["........OOOOO...OOO", "........OWWWWOOOWWO", ".......OWWWWWWWWWWO", "........OWWWWWWWWWO", ".......OWWWWWWWWWWO", ".......OWWWWWWWWWOO", "......OWWWWWWWWWO..", "......OWWWWWWWWO...", ".....OWWWWWWWWO....", ".....OWWWWWWWWO....", "....OWWWWWWWWO.....", "....OWWWWWWWWO.....", "...OWWWWWWWWWO.....", "...OWWWWWWWWO......", "...OWWWWWWWWO......", "..OWWWWWWWWWO......", "..OWWWWWWWWWO......", ".OWWWWWWWWWO.......", ".OWWWWWWWWWO.......", "OWWWWWWWWWWO.......", "OOOOOOOOOOOO......."] }];
 
 // The heart that pops up between the head and the tail.
-const HEART: Layer[] = [{ x: 20, y: 0, rows: ["RR.RR", "RRRRR", ".RRR.", "..R.."] }];
+const HEART: Layer[] = [{ x: 38, y: 0, rows: [".RR..RR.", "RRRRRRRR", "RRRRRRRR", ".RRRRRR.", "..RRRR..", "...RR..."] }];
 
 const PALETTE: Record<string, string> = {
   O: "#8a7a66", // outline (warm taupe, readable on the dark theme)
@@ -65,7 +83,8 @@ const PALETTE: Record<string, string> = {
   P: "#ffb3c8", // blush
   R: "#ff5d8f", // hearts
   B: "#bfe2ff", // mug
-  D: "#8fc4ee", // mug edge and handle
+  D: "#8fc4ee", // mug shade
+  U: "#5a9fd4", // mug outline, rim line and handle
   T: "#ffffff", // mug rim
   C: "#7a4a2a", // coffee
 };
@@ -92,9 +111,9 @@ function runs(rows: readonly string[], dx = 0, dy = 0): Run[] {
 
 const layerRuns = (layers: Layer[]) => layers.flatMap((l) => runs(l.rows, l.x, l.y));
 
-// Rows above this line are the top of the head: they sink one pixel to
+// Rows above this line are the top of the head: they sink two pixels to
 // "breathe", covering the row below, while everything else stays put.
-const CAP_END = 4;
+const CAP_END = 8;
 const BODY_RUNS = runs(BODY);
 const PARTS: Array<{ name: string; runs: Run[] }> = [
   { name: "seal-tail-a", runs: layerRuns(TAIL_A) },
