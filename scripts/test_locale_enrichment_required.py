@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "update-data.sh"
 LOCALE_STEP = "scripts/enrich_locale_names.py"
+WIKI_STEP = "scripts/augment_wiki_feed.py"
 PUBLISH_STEP = "scripts/export_public_catalog.py"
 sys.path.insert(0, str(ROOT / "scripts"))
 from locale_registry import SUFFIXES as LOCALES  # noqa: E402
@@ -41,6 +42,7 @@ case "$1" in
   scripts/*)
     echo "$1" >> "$STUB_LOG"
     if [ "$1" = "{LOCALE_STEP}" ]; then exit "${{LOCALE_EXIT:-0}}"; fi
+    if [ "$1" = "{WIKI_STEP}" ]; then exit "${{WIKI_EXIT:-0}}"; fi
     exit 0 ;;
   *) exec "{sys.executable}" "$@" ;;
 esac
@@ -56,7 +58,8 @@ def localized(**fields: object) -> dict:
 
 
 class LocaleEnrichmentRequiredTests(unittest.TestCase):
-    def run_pipeline(self, locale_exit: int) -> tuple[subprocess.CompletedProcess, list[str], dict]:
+    def run_pipeline(self, locale_exit: int, wiki_exit: int = 0,
+                     scratch: bool = False) -> tuple[subprocess.CompletedProcess, list[str], dict]:
         with tempfile.TemporaryDirectory() as tmp:
             sandbox = Path(tmp)
             (sandbox / "scripts").mkdir()
@@ -72,7 +75,7 @@ class LocaleEnrichmentRequiredTests(unittest.TestCase):
                 (bin_dir / name).write_text(body, encoding="utf-8")
                 (bin_dir / name).chmod(0o755)
 
-            data = sandbox / "data" / "internal"
+            data = sandbox / ("scratch" if scratch else "data/internal")
             data.mkdir(parents=True)
             (data / "meta.json").write_text(json.dumps({"patch": "26.17"}))
             (data / "patch-metadata.json").write_text(json.dumps({"patch": "26.18"}))
@@ -91,8 +94,11 @@ class LocaleEnrichmentRequiredTests(unittest.TestCase):
                 "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
                 "STUB_LOG": str(log),
                 "LOCALE_EXIT": str(locale_exit),
+                "WIKI_EXIT": str(wiki_exit),
             }
             env.pop("MAYHEM_DATA_DIR", None)
+            if scratch:
+                env["MAYHEM_DATA_DIR"] = str(data)
             result = subprocess.run(
                 ["bash", str(sandbox / "scripts" / "update-data.sh")],
                 cwd=str(sandbox), env=env, capture_output=True, text=True,
@@ -123,6 +129,25 @@ class LocaleEnrichmentRequiredTests(unittest.TestCase):
         self.assertIn("scripts/check_roster_coverage.py", calls)
         self.assertEqual(status["overall"], "ok")
         self.assertEqual(status["degraded_lanes"], [])
+
+    def test_wiki_outage_degrades_the_run_instead_of_stopping_it(self):
+        # one Fandom 502 stopped the 2026-10-21 refresh; the committed feed stays and the run publishes
+        result, calls, status = self.run_pipeline(locale_exit=0, wiki_exit=1)
+
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+        self.assertIn(WIKI_STEP, calls)
+        self.assertIn(PUBLISH_STEP, calls)
+        self.assertIn("optional lane 'augment-wiki-feed' failed", result.stderr)
+        self.assertEqual(status["overall"], "degraded")
+        self.assertEqual(status["degraded_lanes"], ["augment-wiki-feed"])
+
+    def test_the_classification_gate_reads_the_isolated_data_dir(self):
+        # step 17's inline gate used to read data/internal whatever MAYHEM_DATA_DIR said
+        result, calls, status = self.run_pipeline(locale_exit=0, scratch=True)
+
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+        self.assertIn(PUBLISH_STEP, calls)
+        self.assertEqual(status["overall"], "ok")
 
 
 if __name__ == "__main__":

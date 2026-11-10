@@ -14,6 +14,10 @@ import re
 # any Unicode digit, which the TypeScript twin rejects (scripts/fixtures/patch_grammar.json)
 PATCH_RE = re.compile(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{1,3}))?", re.ASCII)
 
+# nominal releases per year, for the distance between two patches across a year boundary
+# (26.24 -> 27.1 is 1); the minor number resets each year, so subtraction alone cannot span it
+RELEASES_PER_YEAR = 24
+
 
 def parse_patch(patch: object) -> tuple[int, int, int]:
     """(major, minor, hotfix); hotfix is 0 for a release. ValueError otherwise."""
