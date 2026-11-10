@@ -50,7 +50,7 @@ sign-in and the domain stay the same.
 
 ## Deploy contract (`deploy/oracle/deploy.sh`)
 
-- Builds only when `main` changed a web path: `src public messages
+- Builds only when `main` changed a web path: `src public messages data/internal
   package.json package-lock.json next.config.ts tsconfig.json .env.production`,
   the deploy script itself and the two prebuild scripts. This copies the Ignored Build Step that lives in the
   Vercel dashboard (not in the repo).
