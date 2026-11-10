@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
-  "observed_at": "2026-11-10T09:43:32.184422Z",
+  "observed_at": "2026-11-10T17:40:03.659637Z",
   "events": [
     {
       "entity_type": "augment",
@@ -35,7 +35,7 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-10T09:43:32.184422Z",
+      "detected_at": "2026-11-10T17:40:03.659637Z",
       "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -71,7 +71,7 @@
         "rarity": "silver",
         "tooltip": ""
       },
-      "detected_at": "2026-11-10T09:43:32.184422Z",
+      "detected_at": "2026-11-10T17:40:03.659637Z",
       "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -107,7 +107,7 @@
         "rarity": "gold",
         "tooltip": ""
       },
-      "detected_at": "2026-11-10T09:43:32.184422Z",
+      "detected_at": "2026-11-10T17:40:03.659637Z",
       "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -161,7 +161,7 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-10T09:43:32.184422Z",
+      "detected_at": "2026-11-10T17:40:03.659637Z",
       "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -199,7 +199,7 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-10T09:43:32.184422Z",
+      "detected_at": "2026-11-10T17:40:03.659637Z",
       "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -237,7 +237,7 @@
       "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-10T09:43:32.184422Z",
+      "detected_at": "2026-11-10T17:40:03.659637Z",
       "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
