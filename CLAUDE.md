@@ -75,7 +75,7 @@ so a checked-in snapshot only drifts.
   patch (the ARAMKit lane exits 4); ARAMKit takes them back once it publishes that
   patch. AramHex has no item builds, stages or tiers: tiers are cut from its rank
   (`aramhex_normalize.TIER_SHARES`), and champion pages show no builds meanwhile.
-- Membership is live via invite code (`/membership`). Stripe checkout is built
+- Membership is live via invite code (`/account`; `/membership` redirects there). Stripe checkout is built
   but flag-off (`src/lib/billing/config.ts`). `/plans` + VIP are dark
   placeholders (`src/lib/plans/flags.ts`); their fate is an owner decision.
 - Device auth: server implemented (`src/app/api/device/`); overlay client half
