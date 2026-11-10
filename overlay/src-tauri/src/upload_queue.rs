@@ -94,13 +94,13 @@ impl UploadQueue {
         endpoint: &str,
         device_token: &str,
         now_epoch_seconds: i64,
-    ) -> Result<usize, String> {
+    ) -> Result<UploadReport, String> {
         let client = reqwest::Client::builder()
             .user_agent(crate::USER_AGENT)
             .timeout(std::time::Duration::from_secs(15))
             .build()
             .map_err(|error| error.to_string())?;
-        let mut uploaded = 0;
+        let mut report = UploadReport::default();
         for path in self.due_batches(now_epoch_seconds)? {
             let body = std::fs::read(&path).map_err(|error| error.to_string())?;
             let result = client
@@ -123,7 +123,7 @@ impl UploadQueue {
             match upload_verdict(status) {
                 UploadVerdict::Accepted => {
                     self.mark_success(&path)?;
-                    uploaded += 1;
+                    report.uploaded += 1;
                 }
                 // The server will never take this batch; retrying only repeats the refusal.
                 UploadVerdict::Rejected => self.mark_success(&path)?,
@@ -131,9 +131,15 @@ impl UploadQueue {
                     let body = response.text().await.unwrap_or_default();
                     self.mark_failure(&path, now_epoch_seconds, &format!("HTTP {status}: {body}"))?;
                 }
+                // The batch stays queued; the rest would meet the same dead token.
+                UploadVerdict::TokenRejected => {
+                    self.mark_failure(&path, now_epoch_seconds, &format!("HTTP {status}: upload token refused"))?;
+                    report.token_rejected = true;
+                    break;
+                }
             }
         }
-        Ok(uploaded)
+        Ok(report)
     }
 
     fn batch_paths(&self) -> Result<Vec<PathBuf>, String> {
@@ -205,12 +211,22 @@ fn metadata_path(batch_path: &Path) -> PathBuf {
     PathBuf::from(format!("{}.meta.json", batch_path.display()))
 }
 
+/// What one `upload_due` pass did.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct UploadReport {
+    pub uploaded: usize,
+    /// The server answered 401: the saved device token is no longer valid.
+    pub token_rejected: bool,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UploadVerdict {
     Accepted,
     /// Malformed, too large or carrying an identity field (400, 413, 422).
     Rejected,
-    /// The token (401), rate limits (429) or the server (5xx): try again later.
+    /// The device token was refused (401): ask for a new one, then try again.
+    TokenRejected,
+    /// Rate limits (429) or the server (5xx): try again later.
     Retry,
 }
 
@@ -218,6 +234,7 @@ pub fn upload_verdict(status: u16) -> UploadVerdict {
     match status {
         200..=299 => UploadVerdict::Accepted,
         400 | 413 | 422 => UploadVerdict::Rejected,
+        401 => UploadVerdict::TokenRejected,
         _ => UploadVerdict::Retry,
     }
 }
@@ -278,7 +295,7 @@ mod tests {
         assert_eq!(upload_verdict(200), UploadVerdict::Accepted);
         assert_eq!(upload_verdict(422), UploadVerdict::Rejected);
         assert_eq!(upload_verdict(400), UploadVerdict::Rejected);
-        assert_eq!(upload_verdict(401), UploadVerdict::Retry);
+        assert_eq!(upload_verdict(401), UploadVerdict::TokenRejected);
         assert_eq!(upload_verdict(429), UploadVerdict::Retry);
         assert_eq!(upload_verdict(503), UploadVerdict::Retry);
     }

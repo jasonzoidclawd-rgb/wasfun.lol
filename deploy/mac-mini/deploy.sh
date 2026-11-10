@@ -24,13 +24,17 @@ GIT_DIR=$ROOT/repo.git
 RELEASES=$ROOT/releases
 STATE=$ROOT/state
 SHARED=$ROOT/shared
+# $ROOT is root-owned, so this user cannot replace $ROOT/current itself. That is a
+# fixed symlink to shared/current (setup-mac.sh); the switch happens here.
+CURRENT=$SHARED/current
 KEEP_RELEASES=2
 SMOKE_PORT=3301
 LIVE_PORT=${WASFUN_PORT:-3300}
-WEB_PATHS=(src public messages package.json package-lock.json next.config.ts tsconfig.json
+WEB_PATHS=(src public messages data/internal package.json package-lock.json next.config.ts tsconfig.json
   scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
 # Pages every release must serve before it goes live.
-SMOKE_PATHS=(/en /zh-TW /de /en/champions /en/augments /en/tier-list /api/v1 /robots.txt /sitemap.xml)
+# English has no /en prefix (localePrefix "as-needed"): /en answers 307 to /.
+SMOKE_PATHS=(/ /zh-TW /de /champions /augments /tier-list /api/v1 /robots.txt /sitemap.xml)
 
 export GIT_DIR
 export PATH="$ROOT/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -50,13 +54,6 @@ if [ ! -s /etc/wasfun/web.env ]; then
   exit 0
 fi
 
-force=false
-[ "${1:-}" = "--force" ] && force=true
-if [ -e "$STATE/force" ]; then
-  force=true
-  rm -f "$STATE/force"
-fi
-
 # One deploy at a time. A lock left by a crashed run (its pid is gone) is taken over.
 LOCK=$STATE/deploy.lock.d
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -70,11 +67,25 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 echo $$ > "$LOCK/pid"
 smoke_pid=
+rel=
+switched=false
 cleanup() {
   [ -n "${smoke_pid:-}" ] && kill "$smoke_pid" 2>/dev/null || true
+  # A run that stops before the switch (set -e, or launchd killing it) must not
+  # leave its ~4 GB release behind: repeated ones filled the disk (ENOSPC).
+  if [ -n "$rel" ] && ! $switched; then rm -rf "$rel"; fi
   rm -rf "$LOCK"
 }
 trap cleanup EXIT
+
+# Only the run that holds the lock may spend state/force: one that lost the
+# race above must leave it for the next run.
+force=false
+[ "${1:-}" = "--force" ] && force=true
+if [ -e "$STATE/force" ]; then
+  force=true
+  rm -f "$STATE/force"
+fi
 
 if [ -e "$STATE/hold" ] && ! $force; then
   log "held by $STATE/hold ($(cat "$STATE/hold")); force a deploy or delete the file"
@@ -144,7 +155,9 @@ else
 fi
 
 started=$(date +%s)
-low npm ci --no-audit --no-fund > "$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
+# --include=dev: NODE_ENV=production would otherwise skip devDependencies,
+# and the build needs them (jiti, typescript, tailwind).
+low npm ci --include=dev --no-audit --no-fund >"$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
 low npm run build >> "$STATE/build.log" 2>&1 || fail "npm run build (see $STATE/build.log)"
 unset NODE_OPTIONS
 log "built in $(( $(date +%s) - started ))s"
@@ -155,16 +168,22 @@ mkdir -p .next/cache
 ln -s "$SHARED/images-cache" .next/cache/images
 
 # Boot the new release on a spare port and check the pages that matter.
+# Same host flags as web-run.sh (why: see there).
 WASFUN_CLIENT_IP_HEADER=cf-connecting-ip \
-  "$ROOT/node/bin/node" ./node_modules/next/dist/bin/next start -H 127.0.0.1 -p "$SMOKE_PORT" \
+  "$ROOT/node/bin/node" --dns-result-order=ipv4first ./node_modules/next/dist/bin/next start -H localhost -p "$SMOKE_PORT" \
   > "$STATE/smoke.log" 2>&1 &
 smoke_pid=$!
 up=false
 for _ in $(seq 1 60); do
-  if curl -fsS -o /dev/null "http://127.0.0.1:$SMOKE_PORT/robots.txt"; then up=true; break; fi
+  if curl -fsS -o /dev/null "http://127.0.0.1:$SMOKE_PORT/robots.txt" 2>/dev/null; then up=true; break; fi
   sleep 2
 done
 $up || fail "release did not start (see $STATE/smoke.log)"
+# The answers must come from THIS build: an orphaned server still holding the
+# smoke port would otherwise let old code pass. Line 2 of the release file is $id.
+kill -0 "$smoke_pid" 2>/dev/null || fail "smoke server exited (see $STATE/smoke.log)"
+smoke_id=$(curl -fs --max-time 10 "http://127.0.0.1:$SMOKE_PORT/.well-known/wasfun-release.txt" | sed -n 2p || true)
+[ "$smoke_id" = "$id" ] || fail "smoke port serves release '${smoke_id:-none}', expected $id"
 for path in "${SMOKE_PATHS[@]}"; do
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "http://127.0.0.1:$SMOKE_PORT$path")
   [ "$code" = "200" ] || fail "smoke $path answered $code"
@@ -183,9 +202,12 @@ restart_web() {
     kill -9 "$pid" 2>/dev/null || true
   fi
 }
+# Ready means this release answers: a stale web.pid would leave the old server up.
 wait_live() {
+  local live_id
   for _ in $(seq 1 60); do
-    if curl -fsS -o /dev/null "http://127.0.0.1:$LIVE_PORT/en"; then return 0; fi
+    live_id=$(curl -fs --max-time 10 "http://127.0.0.1:$LIVE_PORT/.well-known/wasfun-release.txt" | sed -n 2p || true)
+    if [ "$live_id" = "$id" ] && curl -fsS -o /dev/null "http://127.0.0.1:$LIVE_PORT/en"; then return 0; fi
     sleep 2
   done
   return 1
@@ -193,15 +215,27 @@ wait_live() {
 
 # Switch. The old release stays on disk for rollback.sh. `ln -sfhn` replaces
 # the link itself (macOS ln has no -T; -h stops it descending into the old target).
-previous=$(readlink "$ROOT/current" 2>/dev/null || true)
-ln -sfhn "$rel" "$ROOT/current"
+previous=$(readlink "$CURRENT" 2>/dev/null || true)
+# Tabs opened on the previous release still request its hashed chunks: carry
+# them over (never overwriting) so they keep loading after the switch. Only
+# chunks under 3 days old come along, with their times kept (cp -p), so the
+# inherited set ages out instead of growing with every release.
+if [ -n "$previous" ] && [ -d "$previous/.next/static" ]; then
+  (cd "$previous/.next/static" && find . -type f -mtime -3) | while IFS= read -r f; do
+    [ -e "$rel/.next/static/$f" ] && continue
+    mkdir -p "$rel/.next/static/$(dirname "$f")" && cp -p "$previous/.next/static/$f" "$rel/.next/static/$f"
+  done || true
+fi
+ln -sfhn "$rel" "$CURRENT"
+switched=true
 restart_web
 
 if ! wait_live; then
   log "new release did not come up on :$LIVE_PORT; switching back to $previous"
   if [ -n "$previous" ] && [ -d "$previous" ]; then
-    ln -sfhn "$previous" "$ROOT/current"
+    ln -sfhn "$previous" "$CURRENT"
     restart_web
+    switched=false # the broken release is no longer live: the exit trap deletes it
   fi
   echo "$head" > "$STATE/failed-sha"
   printf '%s failed %s: did not start on the live port\n' "$(date -u +%FT%TZ)" "${head:0:12}" > "$STATE/last-result"
@@ -209,6 +243,7 @@ if ! wait_live; then
 fi
 
 echo "$head" > "$STATE/deployed-sha"
+if [ -n "$previous" ]; then echo "$previous" > "$STATE/previous-release"; fi
 # A successful (forced) deploy also ends a rollback hold.
 rm -f "$STATE/failed-sha" "$STATE/hold"
 printf '%s deployed %s (%s)\n' "$(date -u +%FT%TZ)" "${head:0:12}" "$id" > "$STATE/last-result"
@@ -229,9 +264,17 @@ else
   log "WARNING: CF_API_TOKEN / CF_ZONE_ID not set; Cloudflare cache was not purged"
 fi
 
-# Keep the newest releases plus whatever is live. Release names start with
-# their UTC build time, so a name sort is age order.
-current=$(readlink "$ROOT/current")
-find "$RELEASES" -mindepth 1 -maxdepth 1 -type d | sort -r | tail -n +$((KEEP_RELEASES + 1)) | while read -r old; do
-  [ "$old" = "$current" ] || rm -rf "$old"
-done
+# Keep what is live plus the release it replaced (state/previous-release, the
+# one rollback.sh goes back to). Without that record, keep the newest releases.
+# Release names start with their UTC build time, so a name sort is age order.
+current=$(readlink "$CURRENT")
+keep_prev=$(cat "$STATE/previous-release" 2>/dev/null || true)
+if [ -n "$keep_prev" ] && [ -d "$keep_prev" ]; then
+  find "$RELEASES" -mindepth 1 -maxdepth 1 -type d | while read -r old; do
+    [ "$old" = "$current" ] || [ "$old" = "$keep_prev" ] || rm -rf "$old"
+  done
+else
+  find "$RELEASES" -mindepth 1 -maxdepth 1 -type d | sort -r | tail -n +$((KEEP_RELEASES + 1)) | while read -r old; do
+    [ "$old" = "$current" ] || rm -rf "$old"
+  done
+fi

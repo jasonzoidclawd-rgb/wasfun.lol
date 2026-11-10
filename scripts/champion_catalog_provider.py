@@ -29,10 +29,11 @@ from __future__ import annotations
 import json
 import os
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data" / "internal"))
+from data_paths import INTERNAL_DATA_DIR
+
+# data/internal, or MAYHEM_DATA_DIR for an isolated run (the repo's one convention)
+DATA_DIR = INTERNAL_DATA_DIR
 
 # the providers whose promoted feeds own the catalog, and the source meta.json names
 PROVIDERS = {

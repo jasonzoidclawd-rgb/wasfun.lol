@@ -33,7 +33,7 @@ SHARED=$ROOT/shared
 KEEP_RELEASES=3
 SMOKE_PORT=3001
 LIVE_PORT=3000
-WEB_PATHS=(src public messages package.json package-lock.json next.config.ts tsconfig.json
+WEB_PATHS=(src public messages data/internal package.json package-lock.json next.config.ts tsconfig.json
   scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
 # Pages every release must serve before it goes live.
 SMOKE_PATHS=(/en /zh-TW /de /en/champions /en/augments /en/tier-list /api/v1 /robots.txt /sitemap.xml)

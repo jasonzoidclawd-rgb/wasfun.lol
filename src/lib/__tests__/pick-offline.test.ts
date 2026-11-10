@@ -71,6 +71,20 @@ function sandbox() {
 }
 
 describe("the Pick screen works offline", () => {
+  test("every locale's Pick page is cached, so the pack cannot silently skip a language", async () => {
+    const { locales } = JSON.parse(readFileSync(path.join(process.cwd(), "src/i18n/locales.json"), "utf-8")) as { locales: { code: string }[] };
+    const sw = sandbox();
+    for (const { code } of locales) {
+      await sw.request(`https://wasfun.lol/${code}/pick/yasuo`);
+      await sw.request(`https://wasfun.lol/${code}/pick`);
+    }
+    sw.goOffline();
+    for (const { code } of locales) {
+      expect(await (await sw.request(`https://wasfun.lol/${code}/pick/yasuo`))!.text(), code).toBe(`body of /${code}/pick/yasuo`);
+      expect(await (await sw.request(`https://wasfun.lol/${code}/pick`))!.text(), code).toBe(`body of /${code}/pick`);
+    }
+  });
+
   test("a Pick page and its assets visited once are served with no network", async () => {
     const sw = sandbox();
     for (const url of ["https://wasfun.lol/pick/yasuo", "https://wasfun.lol/ja/pick/yasuo", "https://wasfun.lol/_next/static/chunks/app.js", "https://wasfun.lol/assets/icons/aug/ARAM_TankEngine.png"]) {

@@ -1,12 +1,16 @@
+import { randomUUID } from "node:crypto";
 import { parseBatch } from "../telemetry/validate";
-import { checkRateLimit, clientAddress } from "./rate-limit";
+import { attemptsLimited, checkRateLimit, clientAddress } from "./rate-limit";
+import { readJsonWithLimit, readTextWithLimit } from "./request-body";
 
 export interface TelemetryDeps {
   /**
-   * Resolve a device bearer token to its device and owner, or null. An
-   * anonymous overlay install has no owner (userId null).
+   * Resolve a device bearer token to its device and owner, or null when the
+   * token is unknown or revoked; "lookup-failed" when the store could not be
+   * asked (an outage is not an invalid token). An anonymous overlay install
+   * has no owner (userId null).
    */
-  resolveDeviceToken(token: string): Promise<{ deviceId: string; userId: string | null } | null>;
+  resolveDeviceToken(token: string): Promise<{ deviceId: string; userId: string | null } | "lookup-failed" | null>;
   /**
    * Mint an anonymous device for an overlay install that opted in to sharing
    * games; returns the bearer token, whose hash alone is stored.
@@ -62,45 +66,6 @@ function json(body: unknown, status: number): Response {
   return Response.json(body, { status });
 }
 
-async function readTextWithLimit(
-  request: Request,
-): Promise<{ ok: true; text: string } | { ok: false; status: number; error: string }> {
-  const declaredHeader = request.headers.get("content-length");
-  const declaredLength = declaredHeader ? Number(declaredHeader) : 0;
-  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
-    return { ok: false, status: 413, error: "batch too large" };
-  }
-
-  if (!request.body) return { ok: true, text: "" };
-
-  // The overlay gzips its batches; the byte cap below then counts
-  // decompressed bytes, so a small compressed body cannot expand past it.
-  const encoding = request.headers.get("content-encoding")?.trim().toLowerCase();
-  const stream =
-    encoding === "gzip" ? request.body.pipeThrough(new DecompressionStream("gzip")) : request.body;
-  const reader = stream.getReader();
-  const decoder = new TextDecoder();
-  let bytes = 0;
-  let text = "";
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      bytes += value.byteLength;
-      if (bytes > MAX_BODY_BYTES) {
-        await reader.cancel();
-        return { ok: false, status: 413, error: "batch too large" };
-      }
-      text += decoder.decode(value, { stream: true });
-    }
-    text += decoder.decode();
-    return { ok: true, text };
-  } catch {
-    return { ok: false, status: 400, error: "invalid request body" };
-  }
-}
-
 // Both device routes are open (an install has no account yet) and each call
 // writes a row, so they are bounded per address and, per instance, overall.
 const DEVICE_CODE_LIMIT = { limit: 10, windowMs: 10 * 60_000 };
@@ -129,12 +94,9 @@ export function normalizeDeviceCode(raw: string): string {
 export async function handleDeviceCode(request: Request, deps: TelemetryDeps): Promise<Response> {
   const limited = deviceRateLimited(request, "code", DEVICE_CODE_LIMIT);
   if (limited) return limited;
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "invalid JSON body" }, 400);
-  }
+  const read = await readJsonWithLimit(request);
+  if (!read.ok) return json({ error: read.error }, read.status);
+  const body = read.value;
   const platform = (body as Record<string, unknown>)?.platform;
   if (platform !== "windows" && platform !== "macos") {
     return json({ error: "platform must be windows|macos" }, 400);
@@ -150,12 +112,9 @@ export async function handleDeviceCode(request: Request, deps: TelemetryDeps): P
 export async function handleDeviceRegister(request: Request, deps: TelemetryDeps): Promise<Response> {
   const limited = deviceRateLimited(request, "register", DEVICE_REGISTER_LIMIT);
   if (limited) return limited;
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "invalid JSON body" }, 400);
-  }
+  const read = await readJsonWithLimit(request);
+  if (!read.ok) return json({ error: read.error }, read.status);
+  const body = read.value;
   const { platform, overlayVersion, consentVersion } = (body ?? {}) as Record<string, unknown>;
   if (platform !== "windows" && platform !== "macos") {
     return json({ error: "platform must be windows|macos" }, 400);
@@ -173,13 +132,12 @@ export async function handleDeviceRegister(request: Request, deps: TelemetryDeps
 export async function handleDeviceLink(request: Request, deps: TelemetryDeps): Promise<Response> {
   const userId = await deps.getUserId();
   if (!userId) return json({ error: "unauthenticated" }, 401);
+  const limited = attemptsLimited(`device-link:${userId}`);
+  if (limited) return limited;
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "invalid JSON body" }, 400);
-  }
+  const read = await readJsonWithLimit(request);
+  if (!read.ok) return json({ error: read.error }, read.status);
+  const body = read.value;
   const { code, label } = (body ?? {}) as Record<string, unknown>;
   if (typeof code !== "string" || code.length < 4) {
     return json({ error: "code is required" }, 400);
@@ -189,13 +147,16 @@ export async function handleDeviceLink(request: Request, deps: TelemetryDeps): P
   return json({ approved: true }, 200);
 }
 
+// The desktop polls this while the browser approves, so its budget is wide enough
+// for a poll every five seconds over a code's life; guessing 8 characters still gets nowhere.
+const DEVICE_EXCHANGE_LIMIT = { limit: 120, windowMs: 10 * 60_000 };
+
 export async function handleDeviceExchange(request: Request, deps: TelemetryDeps): Promise<Response> {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "invalid JSON body" }, 400);
-  }
+  const limited = attemptsLimited(`device-token:${clientAddress(request)}`, DEVICE_EXCHANGE_LIMIT);
+  if (limited) return limited;
+  const read = await readJsonWithLimit(request);
+  if (!read.ok) return json({ error: read.error }, read.status);
+  const body = read.value;
   const { code } = (body ?? {}) as Record<string, unknown>;
   if (typeof code !== "string" || code.length < 4) {
     return json({ error: "code is required" }, 400);
@@ -220,14 +181,17 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
   const auth = request.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   const device = token ? await deps.resolveDeviceToken(token) : null;
+  if (device === "lookup-failed") {
+    return Response.json({ error: "lookup-failed" }, { status: 503, headers: { "Retry-After": "60" } });
+  }
   if (!device) return json({ error: "unauthenticated device" }, 401);
 
-  const body = await readTextWithLimit(request);
+  const body = await readTextWithLimit(request, MAX_BODY_BYTES, { gzip: true });
   if (!body.ok) return json({ error: body.error }, body.status);
 
   let raw: unknown;
   try {
-    raw = JSON.parse(body.text);
+    raw = JSON.parse(body.value);
   } catch {
     return json({ error: "invalid JSON body" }, 400);
   }
@@ -253,8 +217,17 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
 
   if (fresh.length > 0) {
     // Keyed by device, so one install's uploads can be found and removed.
-    const r2Key = `batches/${device.deviceId}/${Date.now()}-${fresh[0].gameHash}.json`;
-    await deps.putBatch(r2Key, JSON.stringify(fresh));
+    // Server-made text only: nothing the client sent can steer the object path.
+    const r2Key = `batches/${device.deviceId}/${Date.now()}-${randomUUID()}.json`;
+    try {
+      await deps.putBatch(r2Key, JSON.stringify(fresh));
+    } catch (error) {
+      // The store refused or is down: the overlay keeps the batch and retries later.
+      const message = error instanceof Error ? error.message : "";
+      const status = /^R2 put failed: (\d{3})/.exec(message)?.[1];
+      console.error(`telemetry: object store put failed: ${status ?? (message.slice(0, 80) || "unknown")}`);
+      return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
+    }
     await deps.recordBatch({
       deviceId: device.deviceId,
       userId: device.userId,

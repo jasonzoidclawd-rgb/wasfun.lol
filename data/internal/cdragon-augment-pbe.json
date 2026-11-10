@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.23.8364504+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.23.8364504+branch.main.content.beta",
-  "observed_at": "2026-11-07T16:13:21.907653Z",
+  "source_version": "16.23.8368918+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.23.8368918+branch.main.content.beta",
+  "observed_at": "2026-11-10T09:43:32.184422Z",
   "source_url": "",
   "entities": [
     {
@@ -5940,14 +5940,14 @@
     },
     {
       "fields": {
-        "name": "Steadfast Presence",
+        "name": "Steadfaster Presence",
         "rarity": "gold",
         "tooltip": ""
       },
       "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png",
       "id": "SteadfastPresence",
       "names": {
-        "en": "Steadfast Presence"
+        "en": "Steadfaster Presence"
       },
       "slug": "steadfast-presence"
     },

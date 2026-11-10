@@ -19,7 +19,8 @@ SNAPSHOTTING_ARAMGG = 'mkdir -p "$DATA_DIR/stats-snapshots/2026-09-26"; echo new
 
 
 def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2, aramgg_extra: str = "",
-             aramkit_exit: int | tuple[int, ...] = 2, aramhex_exit: int = 2) -> subprocess.CompletedProcess:
+             aramkit_exit: int | tuple[int, ...] = 2, aramhex_exit: int = 2,
+             cp_fails: bool = False) -> subprocess.CompletedProcess:
     """Stub python3: every step 'writes' its outputs; the step named fail_at exits 1.
     The ARAMKit, AramHex and ARAMGG steps exit `aramkit_exit` / `aramhex_exit` /
     `aramgg_exit` (2 = not enabled) and write their provider's feeds only on 0.
@@ -54,6 +55,9 @@ exit 0
     bin_dir.mkdir(exist_ok=True)
     (bin_dir / "python3").write_text(stub)
     os.chmod(bin_dir / "python3", 0o755)
+    if cp_fails:  # a backup copy that cannot be made (disk full, permissions)
+        (bin_dir / "cp").write_text("#!/usr/bin/env bash\nexit 1\n")
+        os.chmod(bin_dir / "cp", 0o755)
     env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "DATA_DIR": str(data)}
     return subprocess.run(["bash", "-c", FUNCTION + "\nrun_stats_v3"], env=env, capture_output=True, text=True)
 
@@ -71,6 +75,19 @@ class StatsLaneRollbackTests(unittest.TestCase):
                 for f in FILES[:3]:
                     self.assertEqual((data / f).read_text(), "old", f"{step}: {f}")
                 self.assertFalse((data / FILES[3]).exists(), f"{step}: a file that did not exist is removed")
+
+    def test_a_failed_backup_stops_the_lane_before_anything_can_be_deleted(self):
+        # the lane runs with errexit off; the restore would otherwise rm a live feed that has no backup
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            data.mkdir()
+            for f in FILES[:3]:
+                (data / f).write_text("old")
+            result = run_lane(data, "never-matches", cp_fails=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            for f in FILES[:3]:
+                self.assertEqual((data / f).read_text(), "old", f)
+            self.assertFalse((Path(tmp) / "calls").exists(), "no acquisition ran after the failed backup")
 
     def test_success_keeps_the_new_files(self):
         with tempfile.TemporaryDirectory() as tmp:

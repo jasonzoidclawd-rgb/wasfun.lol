@@ -198,7 +198,11 @@ step "3/19  CDragon/Wiki/Tencent/arammayhem  →  augment identity map"
 python3 scripts/augment_identity_resolver.py
 
 step "4/19  LoL Wiki augment feed  →  internal augment-wiki-feed/reports"
-python3 scripts/augment_wiki_feed.py
+# Optional: the wiki is one availability signal among several (CDragon, Tencent,
+# the statistics feed). It fetches before it writes, so a Fandom outage (a 502
+# stopped the 2026-10-21 refresh) keeps the committed feed and reports, which
+# assemble_augments.py reads as before; only wiki-derived notes go stale.
+run_lane augment-wiki-feed optional python3 scripts/augment_wiki_feed.py
 
 step "5/19  Tencent current patch notes  →  augment-tencent-feed"
 python3 scripts/build_tencent_feed.py
@@ -326,13 +330,14 @@ python3 scripts/classify_champions.py --allow-partial
 python3 scripts/classify_augments.py --skip-classified --allow-partial
 python3 - <<'PY'
 import json
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, "scripts")
 from locale_registry import SUFFIXES
 
-data_dir = Path("data/internal")
+data_dir = Path(os.environ["MAYHEM_DATA_DIR"])
 champions = json.loads((data_dir / "champions.json").read_text())["champions"]
 augments = json.loads((data_dir / "augments.json").read_text())["augments"]
 
@@ -388,11 +393,16 @@ run_stats_v3() {
   local backup f
   backup="$(mktemp -d)"
   local files=(augment-stats-feed.json champion-build-feed.json changed-augments.json augment-kit-tags.json)
+  # run_lane calls this as `"$@" || code=$?`, so errexit is off in here: a backup
+  # that fails to copy must stop the lane, or the restore below would delete a
+  # live feed that has no backup.
   for f in "${files[@]}"; do
-    [ -f "$DATA_DIR/$f" ] && cp "$DATA_DIR/$f" "$backup/$f"
+    if [ -f "$DATA_DIR/$f" ]; then cp "$DATA_DIR/$f" "$backup/$f" || { rm -rf "$backup"; return 1; }; fi
   done
   # the ARAMKit/ARAMGG lanes promote their snapshots with their feeds: they go back together
-  [ -d "$DATA_DIR/stats-snapshots" ] && cp -a "$DATA_DIR/stats-snapshots" "$backup/stats-snapshots"
+  if [ -d "$DATA_DIR/stats-snapshots" ]; then
+    cp -a "$DATA_DIR/stats-snapshots" "$backup/stats-snapshots" || { rm -rf "$backup"; return 1; }
+  fi
   # ARAMGG developer API first (its own atomic refresh). 0 = promoted (or the
   # release is unchanged), so the legacy scrape must not overwrite it; 2 = not
   # enabled or not configured (WASFUN_ARAMGG_LANE off, no confirmed contract or

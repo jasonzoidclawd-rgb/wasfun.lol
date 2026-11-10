@@ -5,9 +5,9 @@ Scope: M3 from `docs/plans/windows-client-acceleration-plan.md`.
 
 ## CI Build Path
 
-The Windows overlay build is verified by `.github/workflows/windows-overlay.yml`.
+The Windows overlay build is verified by `.github/workflows/overlay-builds.yml` (which replaced the original `windows-overlay.yml`).
 
-The workflow runs on `windows-latest` and performs:
+When this was written the workflow ran on `windows-latest` and performed:
 
 - Checkout.
 - Node 22 setup with the overlay package-lock cache.

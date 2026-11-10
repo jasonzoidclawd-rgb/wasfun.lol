@@ -24,6 +24,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { criticalZ, patchDataState } from "@/lib/score/movers";
 import { sameRelease } from "@/lib/patch";
@@ -204,7 +205,7 @@ export function computeSynergy(feed: BuildFeed, augmentId: string, globalWr: num
 export function loadSynergy(augmentId: string): Synergy {
   const stats = loadAugmentStats();
   if (!stats) return { available: false, reason: augmentStatsEnabled() ? "no-stats" : "kill-switch" };
-  const feed = readJson<BuildFeed>("champion-build-feed.json");
+  const feed = loadBuildFeed<BuildFeed>();
   if (!feed) return { available: false, reason: "no-stats" };
   return computeSynergy(feed, augmentId, stats.byId.get(augmentId)?.wr ?? null);
 }

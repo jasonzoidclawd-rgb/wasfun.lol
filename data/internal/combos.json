@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-07T15:59:45.986027+00:00",
+  "scraped_at": "2026-11-10T09:30:34.822727+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -250,6 +250,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -490,13 +497,6 @@
       "champion": "aatrox",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W"
-    },
-    {
-      "champion": "aatrox",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W"
     },
@@ -1531,6 +1531,13 @@
     },
     {
       "champion": "akali",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "akali",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -1659,13 +1666,6 @@
       "champion": "akali",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "akali",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -3064,6 +3064,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "ambessa",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -3304,13 +3311,6 @@
       "champion": "ambessa",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:W/E/R"
-    },
-    {
-      "champion": "ambessa",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:W/E/R"
     },
@@ -6340,6 +6340,13 @@
     },
     {
       "champion": "azir",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "azir",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -6512,13 +6519,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "azir",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "azir",
@@ -7446,6 +7446,13 @@
     },
     {
       "champion": "belveth",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "belveth",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -7737,13 +7744,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "belveth",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "belveth",
@@ -10519,6 +10519,13 @@
     },
     {
       "champion": "camille",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "camille",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -10640,13 +10647,6 @@
       "champion": "camille",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:W/E"
-    },
-    {
-      "champion": "camille",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:W/E"
     },
@@ -13270,6 +13270,13 @@
     },
     {
       "champion": "diana",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "diana",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -13412,13 +13419,6 @@
       "champion": "diana",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "diana",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -13998,6 +13998,13 @@
     },
     {
       "champion": "draven",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "draven",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -14240,13 +14247,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "draven",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "draven",
@@ -18009,6 +18009,13 @@
     },
     {
       "champion": "fizz",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "fizz",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -18193,13 +18200,6 @@
       "champion": "fizz",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "fizz",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -21145,6 +21145,13 @@
     },
     {
       "champion": "graves",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "graves",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -21369,13 +21376,6 @@
     },
     {
       "champion": "graves",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "graves",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
       "tier": "B",
@@ -21443,6 +21443,13 @@
       "augmentSlug": "master-of-duality",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "gwen",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "gwen",
@@ -21618,13 +21625,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "gwen",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "gwen",
@@ -24190,6 +24190,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "irelia",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -24346,13 +24353,6 @@
       "champion": "irelia",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "irelia",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -24617,6 +24617,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "ivern",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -24759,13 +24766,6 @@
       "champion": "ivern",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "ivern",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -28264,6 +28264,13 @@
     },
     {
       "champion": "kaisa",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kaisa",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -28420,13 +28427,6 @@
       "champion": "kaisa",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "kaisa",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -28705,6 +28705,13 @@
     },
     {
       "champion": "kalista",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kalista",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -28947,13 +28954,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "kalista",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "kalista",
@@ -31225,6 +31225,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kayn",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -31411,13 +31418,6 @@
       "augmentSlug": "mystic-punch",
       "tier": "B",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kayn",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "kayn",
@@ -32709,6 +32709,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "khazix",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -32816,13 +32823,6 @@
       "champion": "khazix",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "khazix",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
     },
@@ -33528,6 +33528,13 @@
     },
     {
       "champion": "kled",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kled",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -33763,13 +33770,6 @@
       "augmentSlug": "mystic-punch",
       "tier": "B",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kled",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "kled",
@@ -34690,6 +34690,13 @@
     },
     {
       "champion": "ksante",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "ksante",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -34799,13 +34806,6 @@
       "augmentSlug": "mind-to-matter",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "ksante",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "ksante",
@@ -34953,6 +34953,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "leblanc",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "leblanc",
@@ -35112,13 +35119,6 @@
       "champion": "leblanc",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "leblanc",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -35691,6 +35691,13 @@
     },
     {
       "champion": "leesin",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "leesin",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -35943,13 +35950,6 @@
     },
     {
       "champion": "leesin",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "leesin",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
       "tier": "B",
@@ -36104,6 +36104,13 @@
     },
     {
       "champion": "leona",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "leona",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -36241,13 +36248,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "leona",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "leona",
@@ -38050,6 +38050,13 @@
     },
     {
       "champion": "lucian",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "lucian",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -38278,13 +38285,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "lucian",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "lucian",
@@ -43391,6 +43391,13 @@
     },
     {
       "champion": "monkeyking",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "monkeyking",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -43724,13 +43731,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "monkeyking",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "monkeyking",
@@ -44924,6 +44924,13 @@
     },
     {
       "champion": "naafiri",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "naafiri",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -45138,13 +45145,6 @@
       "augmentSlug": "mystic-punch",
       "tier": "B",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "naafiri",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "naafiri",
@@ -48270,6 +48270,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "nilah",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -48512,13 +48519,6 @@
       "augmentSlug": "mystic-punch",
       "tier": "B",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "nilah",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "nilah",
@@ -51749,6 +51749,13 @@
     },
     {
       "champion": "pantheon",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "pantheon",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -52061,13 +52068,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "pantheon",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "pantheon",
@@ -52414,6 +52414,13 @@
     },
     {
       "champion": "poppy",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "poppy",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -52649,13 +52656,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "poppy",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "poppy",
@@ -52988,6 +52988,13 @@
     },
     {
       "champion": "pyke",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "pyke",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -53272,13 +53279,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "pyke",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "pyke",
@@ -53632,6 +53632,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "qiyana",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -53879,13 +53886,6 @@
       "champion": "qiyana",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "qiyana",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -54241,6 +54241,13 @@
     },
     {
       "champion": "quinn",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "quinn",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -54507,13 +54514,6 @@
     },
     {
       "champion": "quinn",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "quinn",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
       "tier": "B",
@@ -54710,6 +54710,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "rakan",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -54866,13 +54873,6 @@
       "champion": "rakan",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "rakan",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -57202,6 +57202,13 @@
     },
     {
       "champion": "renekton",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "renekton",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -57514,13 +57521,6 @@
       "augmentSlug": "mystic-punch",
       "tier": "B",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "renekton",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "renekton",
@@ -57972,6 +57972,13 @@
     },
     {
       "champion": "rengar",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "rengar",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -58107,13 +58114,6 @@
       "champion": "rengar",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "rengar",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -60135,6 +60135,13 @@
     },
     {
       "champion": "samira",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "samira",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -60349,13 +60356,6 @@
       "augmentSlug": "mystic-punch",
       "tier": "B",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "samira",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "samira",
@@ -63264,6 +63264,13 @@
     },
     {
       "champion": "shen",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "shen",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -63385,13 +63392,6 @@
       "champion": "shen",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "shen",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -67947,6 +67947,13 @@
     },
     {
       "champion": "sylas",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "sylas",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -68154,13 +68161,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "sylas",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "sylas",
@@ -69830,6 +69830,13 @@
     },
     {
       "champion": "taliyah",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "taliyah",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -69916,13 +69923,6 @@
       "champion": "taliyah",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "taliyah",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -70432,6 +70432,13 @@
     },
     {
       "champion": "talon",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "talon",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -70716,13 +70723,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "talon",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "talon",
@@ -71573,6 +71573,13 @@
     },
     {
       "champion": "thresh",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "thresh",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -71701,13 +71708,6 @@
       "champion": "thresh",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "thresh",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -76655,6 +76655,13 @@
     },
     {
       "champion": "vayne",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "vayne",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -76918,13 +76925,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "vayne",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "vayne",
@@ -78321,6 +78321,13 @@
     },
     {
       "champion": "vex",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "vex",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -78414,13 +78421,6 @@
       "champion": "vex",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "vex",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -84012,6 +84012,13 @@
     },
     {
       "champion": "yasuo",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "yasuo",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -84224,13 +84231,6 @@
       "champion": "yasuo",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "yasuo",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -84565,6 +84565,13 @@
     },
     {
       "champion": "yone",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "yone",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -84777,13 +84784,6 @@
       "champion": "yone",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "yone",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -86630,6 +86630,13 @@
     },
     {
       "champion": "zaahen",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "zaahen",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -86891,13 +86898,6 @@
       "champion": "zaahen",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -87750,6 +87750,13 @@
     },
     {
       "champion": "zed",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "zed",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -87974,13 +87981,6 @@
     },
     {
       "champion": "zed",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "zed",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
       "tier": "B",
@@ -88195,6 +88195,13 @@
       "augmentSlug": "mystic-punch",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zeri",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "zeri",
@@ -88440,13 +88447,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "zeri",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "zeri",
@@ -89675,6 +89675,13 @@
     },
     {
       "champion": "zoe",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "zoe",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
@@ -89868,13 +89875,6 @@
       "augmentSlug": "ominous-pact",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "zoe",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "zoe",

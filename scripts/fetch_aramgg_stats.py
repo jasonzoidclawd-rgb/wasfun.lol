@@ -70,7 +70,7 @@ from aramgg_raw_archive import RawArchive
 from augment_stats_identity import needs_review
 from cdragon_snapshot_diff import atomic_write_many, recover_pending_transaction
 from data_paths import INTERNAL_DATA_DIR
-from patch_version import parse_patch
+from patch_version import RELEASES_PER_YEAR, parse_patch
 import stats_snapshots
 import stats_freshness
 from stats_freshness import carry_first_seen
@@ -79,8 +79,6 @@ import validate_stats_feeds
 ROOT = Path(__file__).resolve().parent.parent
 # The production switch: off until the owner turns the lane on (see the module docstring).
 LANE_SWITCH = "WASFUN_ARAMGG_LANE"
-# nominal releases per year, for the distance between two patches across a year boundary
-RELEASES_PER_YEAR = 24
 ROSTER_PATH = ROOT / "public" / "data" / "champions.json"
 FEEDS = ("augment-stats-feed.json", "champion-build-feed.json")
 # validate_stats_feeds reads these alongside the two statistics feeds

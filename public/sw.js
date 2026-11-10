@@ -4,7 +4,8 @@ const ICON_CACHE = "mo-icons-v1";
 // last copy when not), their build assets cache-first (content-hashed).
 const PICK_CACHE = "mo-pick-v1";
 const ASSET_CACHE = "mo-assets-v1";
-const PICK_PAGE = /^\/(?:(?:en|zh-TW|zh-CN|ja|ko)\/)?pick(?:\/[^/]+)?\/?$/;
+// Any locale prefix (xx or xx-XX), so adding a language to locales.json needs no edit here.
+const PICK_PAGE = /^\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?pick(?:\/[^/]+)?\/?$/;
 const KNOWN_CACHES = [DATA_CACHE, ICON_CACHE, PICK_CACHE, ASSET_CACHE];
 // On a weak connection, fall back to the last copy instead of hanging.
 const NETWORK_TIMEOUT_MS = 4000;

@@ -4,6 +4,8 @@
 > `deploy/mac-mini/` before acting. Same shape as the Oracle plan
 > (`docs/operations/oracle-cloud.md`); read that for the Cloudflare cache
 > rule, Bot Fight Mode and the app changes, which apply unchanged.
+>
+> Live since 2026-11-08 16:54Z (first deploy in `/opt/wasfun/log/deploy.log`); DNS is on Cloudflare.
 
 ## Why
 
@@ -36,12 +38,14 @@ Mac mini (macOS, Apple silicon)
 | Power | `pmset -a sleep 0 disksleep 0 autorestart 1 womp 1` | Never sleep; start again after a power cut. The display may still sleep. |
 
 Production secrets: 16 of Vercel's production variables are type
-"Sensitive" (checked 2026-11-07), which `vercel env pull` returns empty and
-the dashboard cannot reveal. Only six are read by the app; `setup-mac.sh`
+"Sensitive" (checked 2026-11-07). `vercel env pull` writes `"[SENSITIVE]"` for them
+(not empty; seen on the first Mini run) and the dashboard cannot reveal them. Only six are read by the app; `setup-mac.sh`
 prompts for those (`NEEDED`, with where each comes from), copies the public
 Supabase twins from the integration's unmarked `SUPABASE_URL` /
-`SUPABASE_ANON_KEY`, and drops every empty value, because
-`process.env.X ?? default` treats `""` as set (`src/lib/site.ts`).
+`SUPABASE_ANON_KEY`, and drops every placeholder or empty value: `[SENSITIVE]`
+would be baked into `NEXT_PUBLIC_*` at build time, and `process.env.X ?? default`
+treats `""` as set (`src/lib/site.ts`; a dropped `NEXT_PUBLIC_SITE_URL` falls back
+to `https://wasfun.lol`).
 
 The deploy contract is `deploy/oracle/deploy.sh`'s, ported: build only when
 a web path changed, build beside the live release, smoke-test 9 pages on
@@ -79,16 +83,17 @@ Vercel 已經整站封鎖，所以不用「先灰雲指向 Vercel」那一步，
 1. **Mac mini 安裝（貼一次，要輸入 Mac 密碼）**
 
    ```bash
-   cd ~/Desktop/wasfun.lol && git switch main && git pull --ff-only && sudo bash deploy/mac-mini/setup-mac.sh
+   git -C ~/Desktop/wasfun.lol fetch origin main && rm -rf /tmp/wasfun-setup && mkdir /tmp/wasfun-setup && git -C ~/Desktop/wasfun.lol archive origin/main deploy/mac-mini | tar -x -C /tmp/wasfun-setup && sudo bash /tmp/wasfun-setup/deploy/mac-mini/setup-mac.sh
    ```
 
    第一次會印出一把 **deploy key**。GitHub → wasfun.lol → Settings → Deploy keys →
    Add deploy key → 標題 `mac-mini`，**不要**勾 Allow write access → 貼上 → 再跑一次同一行。
+   不要在 Desktop 那份 checkout 上 git switch（它有未提交的變更）。
 
 2. **環境變數**（第一次會開瀏覽器登入 Vercel）：
 
    ```bash
-   cd ~/Desktop/wasfun.lol && npx --yes vercel@latest link --yes --project mayhem-oracle && npx --yes vercel@latest env pull --yes --environment=production /tmp/wasfun.env && sudo bash deploy/mac-mini/setup-mac.sh --import-env /tmp/wasfun.env
+   cd ~/Desktop/wasfun.lol && npx --yes vercel@latest link --yes --project mayhem-oracle && npx --yes vercel@latest env pull --yes --environment=production /tmp/wasfun.env && sudo bash /tmp/wasfun-setup/deploy/mac-mini/setup-mac.sh --import-env /tmp/wasfun.env
    ```
 
    Vercel 標成「敏感（Sensitive）」的值下載回來是空的，**Vercel 網頁上也看不到**，所以腳本會接著
@@ -96,7 +101,7 @@ Vercel 已經整站封鎖，所以不用「先灰雲指向 Vercel」那一步，
    `SUPABASE_SERVICE_ROLE_KEY`（Supabase）、`NEXT_PUBLIC_GOOGLE_CLIENT_ID`（Google Cloud）、
    `R2_ACCOUNT_ID` / `R2_BUCKET` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY`（Cloudflare R2，
    就是你今天換的那組）。Supabase 網址與公開金鑰會自動從整合帶進來；程式沒用到的空值直接略過。
-   之後要補：`sudo bash deploy/mac-mini/setup-mac.sh --fill-missing`。填完第一次建置會自動開始。
+   之後要補：`sudo bash /tmp/wasfun-setup/deploy/mac-mini/setup-mac.sh --fill-missing`。填完第一次建置會自動開始。
 
 3. **網域搬到 Cloudflare**：照 `docs/operations/oracle-cloud-setup.zh-TW.md` 第 5 節
    （先關 Porkbun 的 DNSSEC，再換 nameserver）。指向 Vercel 的兩筆紀錄可以直接刪。
@@ -108,5 +113,6 @@ Vercel 已經整站封鎖，所以不用「先灰雲指向 Vercel」那一步，
 
 5. **快取規則、清快取 Token、Bot Fight Mode 關閉**：照 Oracle 指南第 6 節 6–8 步，
    Token 填在 Mac mini 的 `sudo nano /etc/wasfun/deploy.env`。
+   檢查方式：`curl -sI https://wasfun.lol/zh-TW | grep -i cf-cache-status`，顯示 `HIT` 或 `MISS` 才代表快取規則生效；`DYNAMIC` 代表規則還沒設好，每次瀏覽都打到 Mac mini。
 
 6. 打開 <https://wasfun.lol/.well-known/wasfun-release.txt>，第三行是 `mac-mini` 就是切好了。
