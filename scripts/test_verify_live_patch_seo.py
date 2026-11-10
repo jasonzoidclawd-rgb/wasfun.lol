@@ -7,6 +7,9 @@ import unittest
 
 from verify_live_patch_seo import (
     SUPPORTED_LOCALES,
+    ExpectedRoutes,
+    FetchResponse,
+    check_sitemap,
     SeoCheck,
     build_expected_routes,
     extract_json_ld_nodes,
@@ -127,6 +130,21 @@ class VerifyLivePatchSeoTests(unittest.TestCase):
             patch_note_section_anchor("26.13", "!!!"),
             "patch-26-13-section",
         )
+
+    def test_check_sitemap_follows_a_sitemap_index_into_its_sections(self):
+        ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+        bodies = {
+            "https://wasfun.lol/sitemap.xml": f"<sitemapindex {ns}><sitemap><loc>https://wasfun.lol/sitemaps/pages.xml</loc></sitemap></sitemapindex>",
+            "https://wasfun.lol/sitemaps/pages.xml": f"<urlset {ns}><url><loc>https://wasfun.lol/patch-notes</loc></url><url><loc>https://wasfun.lol/patch-notes/26.13</loc></url></urlset>",
+        }
+        fetch = lambda url: FetchResponse(url, 200, bodies[url]) if url in bodies else FetchResponse(url, 404, "")  # noqa: E731
+        routes = ExpectedRoutes(list_paths=["/patch-notes"], detail_paths=["/patch-notes/26.13"], newest_patch={})
+        self.assertTrue(check_sitemap(base_url="https://wasfun.lol", routes=routes, fetcher=fetch).passed)
+
+        bodies.pop("https://wasfun.lol/sitemaps/pages.xml")
+        result = check_sitemap(base_url="https://wasfun.lol", routes=routes, fetcher=fetch)
+        self.assertFalse(result.passed)
+        self.assertEqual(result.url, "https://wasfun.lol/sitemaps/pages.xml")
 
     def test_summarize_checks_reports_failures_and_exit_status(self):
         checks = [

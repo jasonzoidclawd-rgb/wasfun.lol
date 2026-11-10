@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import sitemap from "@/app/sitemap";
+import { sitemapEntries as sitemap } from "@/lib/sitemap/entries";
 import { routing } from "@/i18n/routing";
 import {
   buildPatchDetailStaticParams,
