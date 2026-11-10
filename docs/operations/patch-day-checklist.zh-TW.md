@@ -58,7 +58,7 @@
 8. **指南頁**：zh-TW 與 en 都能打開、連結 token 解析正常、沒有被 GUIDE_RULES
    測試擋住的詞（練習模式／木樁／「Riot 的說明沒有」／「實戰已確認」）。
 9. **舊指南數字**：A 區清單上的舊指南逐一對新數值，不確定就先下架那段，不要留舊數字。
-10. **部署**：Vercel 最新 production 部署為 READY（建置約 12–17 分鐘，不要承諾時間）。
+10. **部署**：打開 https://wasfun.lol/.well-known/wasfun-release.txt ，第一行是 main 最新 commit、第三行是 `mac-mini` 才算上線（Mac mini 每 5 分鐘檢查一次，建置約 5 分鐘，不要承諾時間）。
 11. **索引**：IndexNow／sitemap 有送出新的指南與增幅裝置頁。
 12. **統計開關**：`WASFUN_AUGMENT_STATS` 沒被誤開關；統計還是舊版時，頁面不要宣稱是新版數據。
 

@@ -1,6 +1,8 @@
 # Current GitHub Context
 
-**Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** recent GitHub/merge context for a fresh agent · **Verified at:** 2026-10-05 against origin/main 86527dc
+**Status:** HISTORICAL RECORD · **Scope:** recent GitHub/merge context for a fresh agent · **Verified at:** 2026-10-05 against origin/main 86527dc
+
+Snapshot of 2026-10-05; superseded by `git log` and the GitHub PR list. CLAUDE.md holds the durable facts.
 
 git and `gh` are the source of truth; re-verify before acting.
 

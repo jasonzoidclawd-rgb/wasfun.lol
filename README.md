@@ -43,7 +43,7 @@ Pages live under `src/app/[locale]/`:
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
 Supabase (auth, entitlements, telemetry receipts) · Stripe (built, flag-off) ·
-Vercel (deploys every `main` push) · GitHub Actions · optional Tauri 2 overlay
+self-hosted on a Mac mini behind Cloudflare Tunnel (`deploy/mac-mini/`, deploys `main` within ~5 min plus build time) · GitHub Actions · optional Tauri 2 overlay
 in `overlay/`.
 
 ## Generated data pipeline

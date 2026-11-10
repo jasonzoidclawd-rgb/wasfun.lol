@@ -110,8 +110,9 @@ locale-degraded data breaks the product even when app tests are green.
   page. Promotion is the git commit — never commit partial regeneration
   output; recover local failures via git, and curated fields flow only through
   the snapshot/restore steps.
-- A workflow's `GITHUB_TOKEN` push starts no workflows, yet Vercel deploys
-  every `main` push to production. So every workflow that can push runs all
+- A workflow's `GITHUB_TOKEN` push starts no workflows, yet the Mac mini
+  deploy loop (`deploy/mac-mini/deploy.sh`) ships every `main` push that touches
+  a web path to production. So every workflow that can push runs all
   of `ci.yml` plus the data-relevant `overlay-builds.yml` checks itself,
   before the push and in the pushing job; a new publisher (e.g. an ARAMGG
   ingest) adopts the same steps. `update-workflow-ordering.test.ts` enforces it.

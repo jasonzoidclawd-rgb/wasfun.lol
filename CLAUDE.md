@@ -4,7 +4,9 @@ wasfun.lol (formerly Mayhem Oracle; surviving technical ids are listed in the
 brand guard `src/lib/__tests__/brand-identity.test.ts`). ARAM Mayhem decision
 engine: Next.js 16 PWA (App Router, TypeScript, Tailwind v4, next-intl) +
 optional Tauri overlay in `overlay/`. $0 architecture: static JSON in
-`public/data/`, scheduled GitHub Actions refresh, Vercel deploy-on-push.
+`public/data/`, scheduled GitHub Actions refresh, self-hosted on a Mac mini (`deploy/mac-mini/`,
+pulls `main` every 5 min, Cloudflare Tunnel; Vercel account blocked since
+2026-11-07, see `docs/operations/mac-mini-hosting.md`).
 "Mayhem" alone is the ARAM Mayhem game mode, not the brand.
 
 ## Source of Truth
@@ -78,8 +80,8 @@ so a checked-in snapshot only drifts.
 
 ## Contracts
 
-- Locales en / zh-TW / zh-CN / ja / ko: every user-facing string lives in all
-  five `messages/*.json` (key parity is test-enforced). Internal locale-routed
+- The 13 locales listed in `src/i18n/locales.json`: every user-facing string
+  lives in every `messages/*.json` (key parity is test-enforced). Internal locale-routed
   links use `@/i18n/navigation`, not `next/link`.
 - 26.12 removed augment sets/traits. Historical `set` labels never affect
   scoring. Augment classes: `type` = ability / quest / standalone.
@@ -172,15 +174,18 @@ folds the English text behind a label (`src/lib/patch-notes/locale-text.ts`).
 Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
 pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).
 Every server surface that returns augment statistics must check it; prove it
-with `scripts/verify_kill_switch.py --expect off` against a build.
+with `scripts/verify_kill_switch.py --expect off` against a build. On the Mac
+mini the variable lives in `/etc/wasfun/web.env`; after editing it, force a
+rebuild with `sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`
+(NEXT_PUBLIC values and prerendered pages are baked in at build time).
 
 ## Pointers
 
 - `docs/README.md` — docs lifecycle index (status of every doc)
 - `AGENTS.md` — agent operating rules · `CO_WORKFLOW.md` — Claude/Codex handoffs
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
-- `docs/handoffs/current-github-context.md` — dated operational handoff;
-  verify against git before trusting
+- `docs/handoffs/current-github-context.md` — historical snapshot of
+  2026-10-05; use `git log` / the GitHub PR list for current state
 - `docs/handoffs/overlay-current-state.md` — dated overlay operational
   handoff (auth, entitlement, collector, packaging); verify against code
 - `docs/plans/riot-api-bigquery-discovery.md` — draft future plan, not current

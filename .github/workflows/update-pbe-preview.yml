@@ -49,7 +49,7 @@ jobs:
           python3 scripts/verify_public_bundle_boundary.py
 
       # A GITHUB_TOKEN push starts no workflows, so ci.yml and
-      # overlay-builds.yml never see the commit below, yet Vercel deploys it
+      # overlay-builds.yml never see the commit below, yet the Mac mini deploy loop ships it
       # to production. Their checks therefore run here, before the push, copied
       # verbatim (update-workflow-ordering.test.ts enforces the parity). They
       # run only when there is something to publish, to save Actions minutes;
@@ -69,7 +69,7 @@ jobs:
             echo "publish=false" >> "$GITHUB_OUTPUT"
           elif python3 scripts/timestamp_only_diff.py; then
             # Only observed_at / detected_at / last_seen_at moved. Publishing
-            # that is a full Vercel production deploy for nothing; the
+            # that is a full Mac mini production build for nothing; the
             # twice-daily refresh carries the new timestamps anyway.
             echo "PBE preview unchanged apart from observation timestamps; not publishing"
             echo "publish=false" >> "$GITHUB_OUTPUT"
