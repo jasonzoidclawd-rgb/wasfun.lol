@@ -431,6 +431,15 @@ describe("requireActiveEntitlement", () => {
     expect(result).toMatchObject({ ok: false, status: 401, reason: "device-token-invalid" });
   });
 
+  test("a bearer lookup that failed is lookup-failed, not device-token-invalid", async () => {
+    const result = await requireActiveEntitlement({
+      bearerToken: "any-token",
+      resolveDeviceToken: async () => "lookup-failed",
+      client: fakeClient({ user: null }),
+    });
+    expect(result).toMatchObject({ ok: false, status: 403, reason: "lookup-failed" });
+  });
+
   test("a resolvable bearer token authenticates without any cookie session", async () => {
     const result = await requireActiveEntitlement({
       bearerToken: "good-token",

@@ -79,6 +79,31 @@ describe("handleFeedback", () => {
     expect(calls.issues).toHaveLength(0);
   });
 
+  test("counts the bytes of a chunked upload that declares no length (413)", async () => {
+    const { deps, calls } = fakeDeps();
+    const boundary = "----cap";
+    const head = new TextEncoder().encode(
+      `--${boundary}\r\nContent-Disposition: form-data; name="message"\r\n\r\n${"x".repeat(100)}\r\n--${boundary}\r\nContent-Disposition: form-data; name="images"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n`,
+    );
+    const pad = new Uint8Array(1_000_000);
+    const request = new Request("https://wasfun.lol/api/feedback", {
+      method: "POST",
+      headers: { "content-type": `multipart/form-data; boundary=${boundary}`, "x-forwarded-for": "9.9.9.9" },
+      body: new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(head);
+          for (let i = 0; i < 5; i += 1) controller.enqueue(pad);
+          controller.close();
+        },
+      }),
+      // @ts-expect-error duplex is required by Node for streamed request bodies
+      duplex: "half",
+    });
+    expect(request.headers.get("content-length")).toBeNull();
+    expect((await handleFeedback(request, deps)).status).toBe(413);
+    expect(calls.issues).toHaveLength(0);
+  });
+
   test("answers a bot that filled the hidden field as a success and files nothing", async () => {
     const { deps, calls } = fakeDeps();
     const response = await handleFeedback(post({ ...valid, website: "http://spam.example" }), deps);

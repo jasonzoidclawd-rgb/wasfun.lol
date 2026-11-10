@@ -201,6 +201,41 @@ describe("handleRedeemInvite", () => {
     expect(response.status).toBe(401);
   });
 
+  test("refuses an oversized body (413), declared or chunked", async () => {
+    const huge = JSON.stringify({ code: "MAYHEM-AAAA-BBBB", pad: "x".repeat(20_000) });
+    const declared = new Request("http://test.local/api", {
+      method: "POST",
+      headers: { "content-length": String(huge.length) },
+      body: huge,
+    });
+    expect((await handleRedeemInvite(declared, inviteDeps())).status).toBe(413);
+    const chunked = new Request("http://test.local/api", {
+      method: "POST",
+      body: new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode(huge));
+          controller.close();
+        },
+      }),
+      // @ts-expect-error duplex is required by Node for streamed request bodies
+      duplex: "half",
+    });
+    expect((await handleRedeemInvite(chunked, inviteDeps())).status).toBe(413);
+  });
+
+  test("caps guesses at about ten per ten minutes for each user", async () => {
+    const guess = (userId: string) =>
+      handleRedeemInvite(
+        post({ code: "MAYHEM-WRONG-CODE" }),
+        inviteDeps({ getUserId: async () => userId, redeem: async () => ({ data: null, error: { message: "invalid invite code" } }) }),
+      );
+    for (let i = 0; i < 10; i += 1) expect((await guess("user-1")).status).toBe(400);
+    const blocked = await guess("user-1");
+    expect(blocked.status).toBe(429);
+    expect(blocked.headers.get("Retry-After")).toBeTruthy();
+    expect((await guess("user-2")).status).toBe(400);
+  });
+
   test("hashes the code before redeeming — plaintext never reaches the deps", async () => {
     let seenHash = "";
     await handleRedeemInvite(
