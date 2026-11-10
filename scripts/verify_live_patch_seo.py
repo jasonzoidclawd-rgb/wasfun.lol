@@ -295,6 +295,15 @@ def check_sitemap(
 
     try:
         urls = parse_sitemap_urls(response.body)
+        if ET.fromstring(response.body).tag.rsplit("}", 1)[-1] == "sitemapindex":
+            # an index lists one file per section; the pages are inside them
+            sections, urls = sorted(urls), set()
+            for section in sections:
+                section_url = absolute_url(base_url, urllib.parse.urlsplit(section).path)
+                section_response = fetcher(section_url)
+                if not check_status(section_response, failures):
+                    return SeoCheck("sitemap", section_url, False, failures)
+                urls |= parse_sitemap_urls(section_response.body)
     except ET.ParseError as exc:
         failures.append(f"sitemap XML parse failed: {exc}")
         return SeoCheck("sitemap", url, False, failures)

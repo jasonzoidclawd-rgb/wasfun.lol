@@ -112,7 +112,37 @@ async function patchNoteRoutes(): Promise<Map<string, Date | null>> {
   }
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+/**
+ * The sitemap is published as an index (/sitemap.xml) of one file per
+ * section: the single 20 MB file (14k URLs, 200k hreflang links) sat at
+ * "Couldn't fetch" in Search Console from Oct 28, and per-section files also
+ * give Search Console a per-section indexing count.
+ */
+export const SITEMAP_SECTIONS = ["pages", "champions", "augments", "items"] as const;
+export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];
+
+export function sitemapSectionOf(routePath: string): SitemapSection {
+  if (routePath.startsWith("/champions/") || routePath.startsWith("/pick/")) return "champions";
+  if (routePath.startsWith("/augments/")) return "augments";
+  if (routePath.startsWith("/items/")) return "items";
+  return "pages";
+}
+
+export async function sitemapSections(): Promise<Record<SitemapSection, MetadataRoute.Sitemap>> {
+  const sections = Object.fromEntries(SITEMAP_SECTIONS.map((id) => [id, [] as MetadataRoute.Sitemap])) as Record<
+    SitemapSection,
+    MetadataRoute.Sitemap
+  >;
+  for (const { routePath, entry } of await taggedEntries()) sections[sitemapSectionOf(routePath)].push(entry);
+  return sections;
+}
+
+/** Every page in the sitemap, all sections together. */
+export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
+  return (await taggedEntries()).map(({ entry }) => entry);
+}
+
+async function taggedEntries(): Promise<{ routePath: string; entry: MetadataRoute.Sitemap[number] }[]> {
   const [
     slugs,
     augmentIds,
@@ -142,14 +172,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // a guide exists only in the languages it is written in, dated by its own text
-  const guides: MetadataRoute.Sitemap = guideParams().flatMap(({ locale, slug }) => {
+  const guides = guideParams().flatMap(({ locale, slug }) => {
     const guide = getGuide(slug, locale);
     if (!guide) return [];
     const p = `/guides/${slug}`;
-    return [{ url: localizedUrl(p, locale), lastModified: new Date(`${guide.updated}T00:00:00Z`), alternates: { languages: languageAlternates(p, guide.locales) } }];
+    return [{ routePath: p, entry: { url: localizedUrl(p, locale), lastModified: new Date(`${guide.updated}T00:00:00Z`), alternates: { languages: languageAlternates(p, guide.locales) } } }];
   });
 
-  const pages: MetadataRoute.Sitemap = paths.flatMap((p) =>
+  const pages = paths.flatMap((p) =>
     routing.locales.map((locale) => {
       const lastModified =
         patchRoutes.get(p) ??
@@ -158,9 +188,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : publicDataLastModified ?? undefined);
 
       return {
-        url: localizedUrl(p, locale),
-        lastModified,
-        alternates: { languages: languageAlternates(p) },
+        routePath: p,
+        entry: { url: localizedUrl(p, locale), lastModified, alternates: { languages: languageAlternates(p) } },
       };
     }),
   );

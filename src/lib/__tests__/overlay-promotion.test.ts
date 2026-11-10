@@ -22,7 +22,7 @@ import { OVERLAY_PROMO_SOURCES, isClickEvent, resetAnalyticsSenderForTests, setA
 import { OVERLAY_CARDS_SHOT, overlayShot } from "@/lib/overlay/shots";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import OverlayPage from "@/app/[locale]/overlay/page";
-import sitemap from "@/app/sitemap";
+import { sitemapEntries as sitemap } from "@/lib/sitemap/entries";
 import { localizedUrl } from "@/lib/site";
 
 const read = (p: string) => readFileSync(path.join(process.cwd(), p), "utf8");

@@ -71,6 +71,40 @@ class IndexNowTests(unittest.TestCase):
             self.assertEqual(payload["key"], KEY)
             self.assertEqual(payload["keyLocation"], f"https://wasfun.lol/{KEY}.txt")
 
+    def test_a_sitemap_index_is_followed_into_its_section_files(self):
+        index = (
+            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            "<sitemap><loc>https://wasfun.lol/sitemaps/pages.xml</loc></sitemap>"
+            "<sitemap><loc>https://wasfun.lol/sitemaps/champions.xml</loc></sitemap>"
+            "</sitemapindex>"
+        )
+        pages = (
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            "<url><loc>https://wasfun.lol</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url></urlset>"
+        )
+        champions = (
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            "<url><loc>https://wasfun.lol/champions/ahri</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url></urlset>"
+        )
+        bodies = {
+            f"https://wasfun.lol/{KEY}.txt": KEY,
+            "https://wasfun.lol/sitemap.xml": index,
+            "https://wasfun.lol/sitemaps/pages.xml": pages,
+            "https://wasfun.lol/sitemaps/champions.xml": champions,
+        }
+        get = lambda url: (200, bodies[url]) if url in bodies else (404, "")  # noqa: E731
+        sent: list[dict] = []
+        code, report = run(
+            "https://wasfun.lol", KEY, now=NOW, get=get, post=lambda url, body: sent.append(json.loads(body)) or 200
+        )
+        self.assertEqual(code, 0, report)
+        self.assertEqual(sent[0]["urlList"], ["https://wasfun.lol", "https://wasfun.lol/champions/ahri"])
+
+        bodies.pop("https://wasfun.lol/sitemaps/champions.xml")
+        code, report = run("https://wasfun.lol", KEY, now=NOW, get=get, post=lambda url, body: 1 / 0)
+        self.assertEqual(code, 1)
+        self.assertIn("champions.xml returned HTTP 404", report[0])
+
     def test_url_locale_reads_the_prefix_and_defaults_to_english(self):
         self.assertEqual(url_locale("https://wasfun.lol"), "en")
         self.assertEqual(url_locale("https://wasfun.lol/champions/ahri"), "en")
