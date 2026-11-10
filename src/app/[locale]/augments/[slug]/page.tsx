@@ -157,11 +157,12 @@ export async function generateMetadata({
   const aliases = aliasesForPage("augments", augment.slug, locale);
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
   const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
+  const lead = augmentEffectLead(augment, locale, keywords);
   const description = withAliases(
     sentences(
       locale,
-      augmentEffectLead(augment, locale, keywords),
-      (await augmentLiveDescription(t, augment, name, rarity, locale)) ?? t("metaDetailDescription", { name, rarity }),
+      lead,
+      (await augmentLiveDescription(t, augment, name, rarity, locale, !!lead)) ?? t("metaDetailDescription", { name, rarity }),
     ),
     aliases.description,
     tc,
@@ -185,8 +186,11 @@ function augmentEffectLead(augment: AugmentRecord, locale: string, keywords: Gam
 /**
  * The search snippet states what the page's header and "who should take it"
  * say: win and pick rate, and the champions with the highest win rate on it.
- * Null (the static description) for a retired augment, thin data or the
- * augment-stats kill switch, the cases where the page shows no rates.
+ * After an effect lead the rates come in their short sentence (no name,
+ * rarity or mode, which the title already carries), so a result cut near 160
+ * characters still shows them. Null (the static description) for a retired
+ * augment, thin data or the augment-stats kill switch, the cases where the
+ * page shows no rates.
  */
 async function augmentLiveDescription(
   t: Awaited<ReturnType<typeof getTranslations<"augments">>>,
@@ -194,6 +198,7 @@ async function augmentLiveDescription(
   name: string,
   rarity: string,
   locale: string,
+  afterLead: boolean,
 ): Promise<string | null> {
   const stats = loadAugmentStats();
   const id = augment.augmentId;
@@ -211,7 +216,9 @@ async function augmentLiveDescription(
   }
   return sentences(
     locale,
-    t("metaLiveStats", { name, rarity, patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
+    afterLead
+      ? t("metaLiveStatsShort", { patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) })
+      : t("metaLiveStats", { name, rarity, patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
     best.length ? t("whoAnswerBest", { name, best: nameList(best, locale) }) : null,
     t("metaLiveTail"),
   );
