@@ -65,3 +65,30 @@ describe("ad units and the side rail", () => {
     }
   });
 });
+
+describe("production build settings (.env.production)", () => {
+  const settings = Object.fromEntries(
+    readFileSync(".env.production", "utf8")
+      .split("\n")
+      .filter((line) => line.trim() && !line.trimStart().startsWith("#"))
+      .map((line) => {
+        const at = line.indexOf("=");
+        return [line.slice(0, at).trim(), line.slice(at + 1).trim()];
+      }),
+  );
+
+  test("holds only public NEXT_PUBLIC_ values, never secrets", () => {
+    for (const key of Object.keys(settings)) expect(key).toMatch(/^NEXT_PUBLIC_[A-Z0-9_]+$/);
+  });
+
+  test("names a valid AdSense publisher, so /ads.txt and the meta tag ship on any host", () => {
+    expect(adsensePublisherId(settings.NEXT_PUBLIC_ADSENSE_CLIENT)).toBe("pub-3605957424730683");
+  });
+
+  test("ads stay off unless both a real unit and the switch are set", () => {
+    const unit = settings.NEXT_PUBLIC_ADSENSE_SLOT ?? "";
+    expect(unit === "" || adUnitId(unit) !== null).toBe(true);
+    expect(["true", "false"]).toContain(settings.NEXT_PUBLIC_ADS_ENABLED);
+    if (settings.NEXT_PUBLIC_ADS_ENABLED === "true") expect(adUnitId(unit)).not.toBeNull();
+  });
+});
