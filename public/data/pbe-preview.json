@@ -4,8 +4,52 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-  "observed_at": "2026-11-11T01:52:52.913126Z",
+  "observed_at": "2026-11-11T18:01:27.634562Z",
   "events": [
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_Firefox",
+      "slug": "firefox",
+      "names": {
+        "de": "FeuerFuchs",
+        "en": "FireFox",
+        "es": "Fuego Zorruno",
+        "fr": "Lucioles",
+        "ja": "ファイヤーフォックス",
+        "ko": "불여우",
+        "pl": "Ognisty Lis",
+        "pt-BR": "Fogo de Raposa",
+        "ru": "Огненная лисица",
+        "tr": "Ateş Tilkisi",
+        "vi": "Lửa Hồ Ly",
+        "zh-CN": "火狐",
+        "zh-TW": "火狐"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.SingleFireDamage.0.EndValue",
+        "formulas.SingleFireDamage.0.StartValue",
+        "formulas.SingleFireDamage.1.Coefficient"
+      ],
+      "before": {
+        "formulas.SingleFireDamage.0.EndValue": 160.0,
+        "formulas.SingleFireDamage.0.StartValue": 35.0,
+        "formulas.SingleFireDamage.1.Coefficient": 0.25
+      },
+      "after": {
+        "formulas.SingleFireDamage.0.EndValue": 200.0,
+        "formulas.SingleFireDamage.0.StartValue": 45.0,
+        "formulas.SingleFireDamage.1.Coefficient": 0.4
+      },
+      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/firefox"
+    },
     {
       "entity_type": "augment",
       "canonical_id": "Fortified",
@@ -31,16 +75,62 @@
       "fields_changed": [],
       "before": {},
       "after": {
+        "formulas": {
+          "{07edcbdc}.0.DataValue": "BonusArmorPercent",
+          "{fbde9d2d}.0.DataValue": "FlatArmor"
+        },
         "name": "Fortified",
         "rarity": "silver",
-        "tooltip": ""
+        "tooltip": "",
+        "values": {
+          "BonusArmorPercent": 0.25,
+          "FlatArmor": 20.0
+        }
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png",
       "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "GroupHug",
+      "slug": "group-hug",
+      "names": {
+        "de": "Gruppenumarmung",
+        "en": "Group Hug",
+        "es": "Abrazo Grupal",
+        "fr": "Câlin collectif",
+        "ja": "みんなでハグ",
+        "ko": "단체 포옹",
+        "pl": "Grupowy Przytulas",
+        "pt-BR": "Abraço em Grupo",
+        "ru": "Групповые обнимашки",
+        "tr": "Grup Kucaklaşması",
+        "vi": "Ôm Tập Thể",
+        "zh-CN": "一起抱抱",
+        "zh-TW": "大家來抱抱"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "values.MinRange"
+      ],
+      "before": {
+        "values.MinRange": 500.0
+      },
+      "after": {
+        "values.MinRange": 600.0
+      },
+      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/group-hug"
     },
     {
       "entity_type": "augment",
@@ -67,16 +157,100 @@
       "fields_changed": [],
       "before": {},
       "after": {
+        "formulas": {
+          "{18c8b391}.0.DataValue": "FlatMR",
+          "{c9cf0174}.0.DataValue": "BonusMRPercent"
+        },
         "name": "Mystic Guard",
         "rarity": "silver",
-        "tooltip": ""
+        "tooltip": "",
+        "values": {
+          "BonusMRPercent": 0.25,
+          "FlatMR": 20.0
+        }
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png",
       "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "NoManaNoProblem",
+      "slug": "no-mana-no-problem",
+      "names": {
+        "de": "Kein Mana, kein Problem",
+        "en": "No Mana, No Problem",
+        "es": "Sin Maná, Sin Problemas",
+        "fr": "Pas de mana, pas de problème",
+        "ja": "マナなんていらない",
+        "ko": "마나 없음, 상관없음",
+        "pl": "Brak Many To Nie Problem",
+        "pt-BR": "Sem Mana, sem Problema",
+        "ru": "Нет маны – нет проблем",
+        "tr": "Mana Yoksa Problem Yok",
+        "vi": "Hết Năng Lượng, Không Vấn Đề",
+        "zh-CN": "没法力，没问题",
+        "zh-TW": "沒有魔力也沒問題"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.{f717dc88}.0.Number"
+      ],
+      "before": {
+        "formulas.{f717dc88}.0.Number": 0.8
+      },
+      "after": {
+        "formulas.{f717dc88}.0.Number": 1.0
+      },
+      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/no-mana-no-problem"
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "Salvation",
+      "slug": "salvation",
+      "names": {
+        "de": "Erlösung",
+        "en": "Salvation",
+        "es": "Salvación",
+        "fr": "Expiation",
+        "ja": "救済の足音",
+        "ko": "구원",
+        "pl": "Zbawienie",
+        "pt-BR": "Salvação",
+        "ru": "Спасение",
+        "tr": "Kurtuluş",
+        "vi": "Cứu Rỗi",
+        "zh-CN": "拯救",
+        "zh-TW": "救贖"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "values.AuraCooldown"
+      ],
+      "before": {
+        "values.AuraCooldown": 90.0
+      },
+      "after": {
+        "values.AuraCooldown": 70.0
+      },
+      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/salvation"
     },
     {
       "entity_type": "augment",
@@ -103,16 +277,74 @@
       "fields_changed": [],
       "before": {},
       "after": {
+        "formulas": {
+          "{0b1d572f}.0.DataValue": "EmpoweredTenacity",
+          "{3bd7755a}.0.DataValue": "PassiveTenacity",
+          "{51b63618}.0.DataValue": "PassiveResistPercent",
+          "{8bf19183}.0.DataValue": "EmpoweredResistPercent",
+          "{bb59a6d3}.0.DataValue": "EmpoweredHealthPercent"
+        },
         "name": "Steadfaster Presence",
         "rarity": "gold",
-        "tooltip": ""
+        "tooltip": "",
+        "values": {
+          "EmpoweredHealthPercent": 0.4,
+          "EmpoweredResistPercent": 0.32,
+          "EmpoweredTenacity": 0.4,
+          "PassiveResistPercent": 0.16,
+          "PassiveTenacity": 0.2
+        }
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
       "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "TheBoomAndTheBass",
+      "slug": "the-boom-and-the-bass",
+      "names": {
+        "de": "Der Wumms und der Bass",
+        "en": "The Boom and the Bass",
+        "es": "Que Truene la Bocina",
+        "fr": "Ça va faire boum",
+        "ja": "ブーム＆ベース",
+        "ko": "붐 앤 베이스",
+        "pl": "Bum i Bas",
+        "pt-BR": "O Boom e o Grave",
+        "ru": "Бум и бас",
+        "tr": "Güm ve Bas",
+        "vi": "Nốt Trầm Bùng Nổ",
+        "zh-CN": "鼓声暴起 低音轰鸣",
+        "zh-TW": "轟鳴低音"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.Calc_Damage.0.EndValue",
+        "formulas.Calc_Damage.1.Coefficient",
+        "formulas.Calc_Damage.2.Coefficient"
+      ],
+      "before": {
+        "formulas.Calc_Damage.0.EndValue": 200.0,
+        "formulas.Calc_Damage.1.Coefficient": 0.5,
+        "formulas.Calc_Damage.2.Coefficient": 0.3
+      },
+      "after": {
+        "formulas.Calc_Damage.0.EndValue": 175.0,
+        "formulas.Calc_Damage.1.Coefficient": 0.4,
+        "formulas.Calc_Damage.2.Coefficient": 0.25
+      },
+      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/the-boom-and-the-bass"
     },
     {
       "entity_type": "champion",
@@ -145,7 +377,7 @@
       "after": {
         "base_stats.attackRange": 550.0
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -199,7 +431,7 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -237,7 +469,7 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -275,7 +507,7 @@
       "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-11T01:52:52.913126Z",
+      "detected_at": "2026-11-11T18:01:27.634562Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

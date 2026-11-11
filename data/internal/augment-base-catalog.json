@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-11-11T01:38:30.961277+00:00",
+  "generated_at": "2026-11-11T17:47:11.581194+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -80,8 +80,9 @@
     "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 24,
-    "manifestListedRows": 0
+    "wikiCorroboratedRows": 0,
+    "manifestListedRows": 0,
+    "kiwiPoolRows": 24
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1399,129 +1400,119 @@
       ],
       "duplicateRegistryIds": []
     },
-    "wikiMembership": {
+    "kiwiPool": {
+      "available": true,
+      "size": 240,
       "admitted": [
-        {
-          "augmentNameId": "WardingWeapon",
-          "rosterId": 2138,
-          "wikiName": "Adaptive Ward"
-        },
-        {
-          "augmentNameId": "BouncingBees",
-          "rosterId": 3048,
-          "wikiName": "Bouncing Bees"
-        },
-        {
-          "augmentNameId": "DontChangeTheChannel",
-          "rosterId": 2131,
-          "wikiName": "Don't Change the Channel"
-        },
-        {
-          "augmentNameId": "ForgedByTheMaster",
-          "rosterId": 2127,
-          "wikiName": "Forged By The Master"
-        },
-        {
-          "augmentNameId": "ARAM_BangBang",
-          "rosterId": 2103,
-          "wikiName": "From Downtown"
-        },
-        {
-          "augmentNameId": "ItsGoTime",
-          "rosterId": 2125,
-          "wikiName": "It's Go Time"
-        },
-        {
-          "augmentNameId": "OneHitWonder",
-          "rosterId": 3060,
-          "wikiName": "One Hit Wonder"
-        },
-        {
-          "augmentNameId": "PatOnTheBack",
-          "rosterId": 2137,
-          "wikiName": "Pat On The Back"
-        },
-        {
-          "augmentNameId": "Overkill",
-          "rosterId": 2135,
-          "wikiName": "Pin Cushion"
-        },
-        {
-          "augmentNameId": "PinCushion",
-          "rosterId": 2139,
-          "wikiName": "Porcupine"
-        },
-        {
-          "augmentNameId": "ARAM_SpecializedRecursion",
-          "rosterId": 2100,
-          "wikiName": "Pursuit of Haste"
-        },
-        {
-          "augmentNameId": "SpecializedEmpowerment",
-          "rosterId": 2116,
-          "wikiName": "Pursuit of Power"
-        },
-        {
-          "augmentNameId": "RISE",
-          "rosterId": 3159,
-          "wikiName": "RISE"
-        },
-        {
-          "augmentNameId": "Recoil",
-          "rosterId": 3075,
-          "wikiName": "Recoil"
-        },
-        {
-          "augmentNameId": "KeepGoing",
-          "rosterId": 2126,
-          "wikiName": "Reload"
-        },
-        {
-          "augmentNameId": "ARAM_SustainingStrike",
-          "rosterId": 2073,
-          "wikiName": "Siphon"
-        },
-        {
-          "augmentNameId": "SquishySlappyGrab",
-          "rosterId": 2115,
-          "wikiName": "Squishy Slappy Grab"
-        },
-        {
-          "augmentNameId": "Terraind",
-          "rosterId": 2129,
-          "wikiName": "Terrain'd"
-        },
-        {
-          "augmentNameId": "TrustyWeapon",
-          "rosterId": 2136,
-          "wikiName": "Trusty Weapon"
-        },
-        {
-          "augmentNameId": "Quest_UltraHydra",
-          "rosterId": 2141,
-          "wikiName": "Ultra Hydra"
-        },
-        {
-          "augmentNameId": "Upgrade_DeathDance",
-          "rosterId": 2157,
-          "wikiName": "Upgrade Death's Dance"
-        },
-        {
-          "augmentNameId": "Upgrade_Ravenous",
-          "rosterId": 2140,
-          "wikiName": "Upgrade Ravenous Hydra"
-        },
-        {
-          "augmentNameId": "Upgrade_SunderedSky",
-          "rosterId": 2143,
-          "wikiName": "Upgrade Sundered Sky"
-        },
-        {
-          "augmentNameId": "WarlockJuicebox",
-          "rosterId": 2132,
-          "wikiName": "Warlock Juicebox"
-        }
+        "ARAM_BangBang",
+        "ARAM_SpecializedRecursion",
+        "ARAM_SustainingStrike",
+        "BouncingBees",
+        "DontChangeTheChannel",
+        "ForgedByTheMaster",
+        "ItsGoTime",
+        "KeepGoing",
+        "OneHitWonder",
+        "Overkill",
+        "PatOnTheBack",
+        "PinCushion",
+        "Quest_UltraHydra",
+        "RISE",
+        "Recoil",
+        "SpecializedEmpowerment",
+        "SquishySlappyGrab",
+        "Terraind",
+        "TrustyWeapon",
+        "Upgrade_DeathDance",
+        "Upgrade_Ravenous",
+        "Upgrade_SunderedSky",
+        "WardingWeapon",
+        "WarlockJuicebox"
       ],
+      "keyedButNotInPool": [
+        "ARAM_BuffBuddies",
+        "ARAM_Cerberus",
+        "ARAM_CrackOpenThatEgg",
+        "ARAM_DemonsDance",
+        "ARAM_DropBear",
+        "ARAM_Dropkick",
+        "ARAM_Executioner",
+        "ARAM_FanTheHammer",
+        "ARAM_FeeltheBurn",
+        "ARAM_FrostWraith",
+        "ARAM_GuiltyPleasure",
+        "ARAM_HolyFire",
+        "ARAM_KeystoneConjurer",
+        "ARAM_LightningStrikes",
+        "ARAM_LittleDevil",
+        "ARAM_MissingPingAugment",
+        "ARAM_OrbitalLaser_Active",
+        "ARAM_Perseverance",
+        "ARAM_PoroKing",
+        "ARAM_Poro_Blast",
+        "ARAM_QuantumComputing",
+        "ARAM_Recall",
+        "ARAM_Repulsor",
+        "ARAM_RestlessRestoration",
+        "ARAM_SelfDestruct",
+        "ARAM_SlowAndSteady",
+        "ARAM_SlowCooker",
+        "ARAM_SpeedDemon",
+        "ARAM_SpiritualPurification",
+        "ARAM_TheBrutalizer",
+        "ARAM_Tormentor",
+        "ARAM_TrueshotProdigy",
+        "ARAM_TwiceThrice",
+        "ARAM_Upgrade_Cutlass",
+        "ARAM_Upgrade_Hubris",
+        "ARAM_VoidRift",
+        "ARAM_WatchOutGrapefruit",
+        "ARAM_WeightedPopoffs",
+        "ARAM_YowchMyCoins",
+        "Adamant",
+        "BabyKitty",
+        "BloodMoneyBurn",
+        "BrushPower",
+        "CritNCast",
+        "CriticalMissile",
+        "DimensionShift_Active",
+        "DoOrDie",
+        "DontStopCleavin",
+        "DoransBiggestFan",
+        "DrinkUp",
+        "Dropybara_Active",
+        "DustToDiamonds",
+        "Equilibrium",
+        "FullyAutomated",
+        "FutureSightHeartsteel",
+        "Gash",
+        "GrandmasChiliOil",
+        "HasteMakesWaste",
+        "HatOnAHat",
+        "LaserHeal",
+        "PoroCharge_Active",
+        "Quest_Sneakerhead",
+        "ReEnergize",
+        "RedEnvelopes",
+        "SkipTheBasics",
+        "SnapBack",
+        "SnowballRoulette",
+        "SnowballUpgrade",
+        "StabbyStabby",
+        "TrainOfTheDead",
+        "Upgrade_DeathFireGrasp",
+        "Upgrade_InnervatingLocket",
+        "Upgrade_MikaelsBlessing",
+        "Upgrade_Thornmail",
+        "Upgrade_ZzRotPortal",
+        "Vampirism",
+        "VirtuousCycle",
+        "VoidDash",
+        "WindBeneathBlade"
+      ]
+    },
+    "wikiMembership": {
+      "admitted": [],
       "ambiguous": [],
       "rarityMismatch": [],
       "noRegistryRow": [
@@ -1643,7 +1634,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "ADAPt",
@@ -1883,7 +1875,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "All For You",
@@ -2095,7 +2088,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Apex Inventor",
@@ -2318,7 +2312,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Archmage",
@@ -2511,7 +2506,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Back To Basics",
@@ -2760,14 +2756,14 @@
           "fromdowntown"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "From Downtown"
+          "source": "kiwi_pool"
         }
       },
       "name": "From Downtown",
@@ -2938,7 +2934,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -2965,7 +2961,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Big Brain",
@@ -3218,7 +3215,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Blade Waltz",
@@ -3515,7 +3513,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Blunt Force",
@@ -3729,7 +3728,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Bread And Butter",
@@ -3961,7 +3961,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Bread and Cheese",
@@ -4193,7 +4194,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Bread And Jam",
@@ -4423,7 +4425,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Buff Buddies",
@@ -4626,7 +4629,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Can't Touch This",
@@ -4847,7 +4851,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Celestial Body",
@@ -5068,7 +5073,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Cerberus",
@@ -5430,7 +5436,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Circle of Death",
@@ -5653,7 +5660,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Clown College",
@@ -5990,7 +5998,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Courage of the Colossus",
@@ -6264,7 +6273,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Crack Open That Egg",
@@ -6459,7 +6469,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Critical Healing",
@@ -6728,7 +6739,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Cruelty",
@@ -6921,7 +6933,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Dashing",
@@ -7153,7 +7166,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Dawnbringer's Resolve",
@@ -7403,7 +7417,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Deft",
@@ -7617,7 +7632,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Demon's Dance",
@@ -7960,7 +7976,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Dive Bomber",
@@ -8186,7 +8203,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Rite of Ascension",
@@ -8381,7 +8399,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Divine Intervention",
@@ -8649,7 +8668,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Don't Blink",
@@ -8866,7 +8886,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Double Tap",
@@ -9061,7 +9082,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Draw Your Sword",
@@ -9349,7 +9371,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "DropBear",
@@ -9546,7 +9569,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Dropkick",
@@ -9741,7 +9765,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Dual Wield",
@@ -10004,7 +10029,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Earthwake",
@@ -10286,7 +10312,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Empowered By The Faithful",
@@ -10484,7 +10511,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "En Passant",
@@ -10677,7 +10705,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Erosion",
@@ -10936,7 +10965,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ethereal Weapon",
@@ -11157,7 +11187,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Eureka",
@@ -11383,7 +11414,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Executioner",
@@ -11608,7 +11640,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Fan The Hammer",
@@ -11873,7 +11906,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Feel the Burn",
@@ -12177,7 +12211,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Fey Magic",
@@ -12409,7 +12444,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Firebrand",
@@ -12641,7 +12677,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "FireFox",
@@ -12991,7 +13028,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "First-Aid Kit",
@@ -13207,7 +13245,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Flashbang",
@@ -13402,7 +13441,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Flashy",
@@ -13672,7 +13712,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "From Beginning To End",
@@ -14094,7 +14135,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Frost Wraith",
@@ -14328,7 +14370,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Get Excited!",
@@ -14525,7 +14568,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Giant Slayer",
@@ -14782,7 +14826,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Goliath",
@@ -15030,7 +15075,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Goredrink",
@@ -15244,7 +15290,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Guilty Pleasure",
@@ -15481,7 +15528,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Heavy Hitter",
@@ -15717,7 +15765,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Hellbent",
@@ -15912,7 +15961,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Holy Fire",
@@ -16179,7 +16229,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Homeguard",
@@ -16402,7 +16453,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ice Cold",
@@ -16619,7 +16671,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Titan's Resolve",
@@ -16814,7 +16867,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Impassable",
@@ -17250,7 +17304,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Infernal Conduit",
@@ -17527,7 +17582,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Infernal Soul",
@@ -17735,7 +17791,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Triggered Inferno",
@@ -17928,7 +17985,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "It's Critical",
@@ -18153,7 +18211,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "It's Killing Time",
@@ -18403,7 +18462,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Jeweled Gauntlet",
@@ -18652,7 +18712,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Juiced",
@@ -18847,7 +18908,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Keystone Conjurer",
@@ -19185,7 +19247,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Leg Day",
@@ -19410,7 +19473,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Light 'Em Up!",
@@ -19680,7 +19744,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Lightning Strikes",
@@ -19924,7 +19989,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Devil on Your Shoulder",
@@ -20121,7 +20187,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mad Scientist",
@@ -20382,7 +20449,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Magic Missile",
@@ -20650,7 +20718,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Marksmage",
@@ -20876,7 +20945,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Master of Duality",
@@ -21100,7 +21170,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mind to Matter",
@@ -21335,7 +21406,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Minionmancer",
@@ -21565,7 +21637,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "???",
@@ -21758,7 +21831,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mountain Soul",
@@ -21961,7 +22035,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Multishot",
@@ -22154,7 +22229,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mystic Punch",
@@ -22377,7 +22453,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ocean Soul",
@@ -22582,7 +22659,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ok Boomerang",
@@ -22869,7 +22947,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Omni Soul",
@@ -23082,7 +23161,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Orbital Laser",
@@ -23370,7 +23450,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Outlaw's Grit",
@@ -23628,7 +23709,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Overflow",
@@ -23886,7 +23968,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Pandora's Box",
@@ -24091,7 +24174,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Perseverance",
@@ -24325,7 +24409,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Phenomenal Evil",
@@ -24587,7 +24672,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Bounce of the Poro King",
@@ -24785,7 +24871,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Poro Blaster",
@@ -24982,7 +25069,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Protein Shake",
@@ -25179,7 +25267,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Purist - Caster",
@@ -25376,7 +25465,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Quantum Computing",
@@ -25827,7 +25917,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Steel Your Heart",
@@ -26062,7 +26153,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Urf's Champion",
@@ -26288,7 +26380,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Icathia's Fall",
@@ -26482,7 +26575,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Wooglet's Witchcap",
@@ -26690,7 +26784,8 @@
             "desc",
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Quickstep",
@@ -26888,7 +26983,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Rejuvenation",
@@ -27117,7 +27213,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Cheating",
@@ -27310,7 +27407,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Recursion",
@@ -27526,7 +27624,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Repulsor",
@@ -27765,7 +27864,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Restless Restoration",
@@ -27993,7 +28093,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Scoped Weapons",
@@ -28186,7 +28287,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Scopier Weapons",
@@ -28379,7 +28481,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Scopiest Weapons",
@@ -28618,7 +28721,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Searing Dawn",
@@ -28854,7 +28958,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Self Destruct",
@@ -29097,7 +29202,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Shadow Runner",
@@ -29320,7 +29426,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Shrink Ray",
@@ -29581,7 +29688,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Skilled Sniper",
@@ -29815,7 +29923,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Slap Around",
@@ -30040,7 +30149,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Slow And Steady",
@@ -30235,7 +30345,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Slow Cooker",
@@ -30486,7 +30597,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Snowday",
@@ -30680,7 +30792,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Sonic Boom",
@@ -30932,7 +31045,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Soul Siphon",
@@ -31145,14 +31259,14 @@
           "pursuitofhaste"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Pursuit of Haste"
+          "source": "kiwi_pool"
         }
       },
       "name": "Pursuit of Haste",
@@ -31323,7 +31437,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -31348,7 +31462,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Speed Demon",
@@ -31545,7 +31660,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Spin To Win",
@@ -31770,7 +31886,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Spirit Bomb",
@@ -31967,7 +32084,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Spiritual Purification",
@@ -32160,7 +32278,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Stackosaurus Rex",
@@ -32374,7 +32493,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Stats!",
@@ -32595,7 +32715,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Stats on Stats!",
@@ -32818,7 +32939,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Stats on Stats on Stats!",
@@ -33043,7 +33165,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Stuck In Here With Me",
@@ -33228,14 +33351,14 @@
           "siphon"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Siphon"
+          "source": "kiwi_pool"
         }
       },
       "name": "Siphon",
@@ -33406,7 +33529,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -33431,7 +33554,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Symphony of War",
@@ -33843,7 +33967,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Tank Engine",
@@ -34077,7 +34202,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Tank It Or Leave It",
@@ -34337,7 +34463,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Tap Dancer",
@@ -34574,7 +34701,8 @@
             "desc",
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Terror",
@@ -34767,7 +34895,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "The Brutalizer",
@@ -34997,7 +35126,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Thread the Needle",
@@ -35211,7 +35341,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Tormentor",
@@ -35441,7 +35572,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Transmute: Chaos",
@@ -35689,7 +35821,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Transmute: Gold",
@@ -35892,7 +36025,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Transmute: Prismatic",
@@ -36097,7 +36231,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Trueshot Prodigy",
@@ -36357,7 +36492,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Twice Thrice",
@@ -36573,7 +36709,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Typhoon",
@@ -36798,7 +36935,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ultimate Revolution",
@@ -37001,7 +37139,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ultimate Unstoppable",
@@ -37226,7 +37365,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Collector",
@@ -37423,7 +37563,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade Cutlass",
@@ -37620,7 +37761,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade Hubris",
@@ -37818,7 +37960,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Infinity Edge",
@@ -38015,7 +38158,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Immolate",
@@ -38212,7 +38356,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Sheen",
@@ -38410,7 +38555,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Zhonya's",
@@ -38607,7 +38753,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Void Rift",
@@ -38802,7 +38949,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Vulnerability",
@@ -39037,7 +39185,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Heads Up Cupcake!",
@@ -39235,7 +39384,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Wee Woo Wee Woo",
@@ -39432,7 +39582,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Weighted Popoffs",
@@ -39625,7 +39776,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Windspeaker's Blessing",
@@ -39818,7 +39970,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Witchful Thinking",
@@ -40030,7 +40183,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "With Haste",
@@ -40258,7 +40412,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Yowch, My Coins!",
@@ -40455,7 +40610,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Zealot",
@@ -40648,7 +40804,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "escAPADe",
@@ -40894,7 +41051,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Echo Cast",
@@ -41091,7 +41249,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Adamant",
@@ -41286,7 +41445,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Arcane Axiom",
@@ -41481,7 +41641,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Armored Impact",
@@ -41676,7 +41837,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "BEES!!!",
@@ -41874,7 +42036,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "I'm a Baby Kitty Where is Mama",
@@ -42069,7 +42232,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Big Shot",
@@ -42266,7 +42430,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Biggest Snowball Ever",
@@ -42461,7 +42626,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Combusting Interest",
@@ -42656,7 +42822,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Blue Barrier",
@@ -42853,7 +43020,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "BONK!",
@@ -43037,14 +43205,14 @@
           "bouncingbees"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Bouncing Bees"
+          "source": "kiwi_pool"
         }
       },
       "name": "Bouncing Bees",
@@ -43215,7 +43383,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -43240,7 +43408,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Brass Blast",
@@ -43438,7 +43607,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Hide on Bush",
@@ -43636,7 +43806,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Tooth Fairy",
@@ -43833,7 +44004,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Chain Reaction",
@@ -44028,7 +44200,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "CRIMSON COBALT",
@@ -44225,7 +44398,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Crit 'n Cast",
@@ -44422,7 +44596,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Critical Missile",
@@ -44619,7 +44794,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Critical Rhythm",
@@ -44817,7 +44993,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ravenous Bind",
@@ -45015,7 +45192,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Dimension Shift",
@@ -45210,7 +45388,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Do or Die",
@@ -45407,7 +45586,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Donation",
@@ -45591,14 +45771,14 @@
           "dontchangethechannel"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Don't Change the Channel"
+          "source": "kiwi_pool"
         }
       },
       "name": "Don't Change the Channel",
@@ -45769,7 +45949,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -45794,7 +45974,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Don't Stop Cleavin'",
@@ -45989,7 +46170,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Doran's Biggest Fan",
@@ -46187,7 +46369,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Bolstered",
@@ -46382,7 +46565,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Double Time",
@@ -46577,7 +46761,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Drink Up",
@@ -46771,7 +46956,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Droppybara",
@@ -46966,7 +47152,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Dust To Diamonds",
@@ -47161,7 +47348,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Empyrean Promise",
@@ -47356,7 +47544,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Enchanting Butterflies",
@@ -47553,7 +47742,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Endless Decimation",
@@ -47751,7 +47941,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Our Healing",
@@ -47948,7 +48139,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Escape Plan",
@@ -48145,7 +48337,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Final Form",
@@ -48343,7 +48536,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Shark Bait",
@@ -48538,7 +48732,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Flash 2",
@@ -48733,7 +48928,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Flow of Spirit",
@@ -48917,14 +49113,14 @@
           "forgedbythemaster"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Forged By The Master"
+          "source": "kiwi_pool"
         }
       },
       "name": "Forged By The Master",
@@ -49095,7 +49291,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -49120,7 +49316,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Fruitify",
@@ -49314,7 +49511,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Fully Automated",
@@ -49510,7 +49708,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Time Warp: Heartsteel",
@@ -49707,7 +49906,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Gash",
@@ -49902,7 +50102,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Get Jinxed",
@@ -50097,7 +50298,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Gift of the Drowned",
@@ -50294,7 +50496,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Glass Cannon",
@@ -50492,7 +50695,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Holy Snowball",
@@ -50689,7 +50893,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Goldrend",
@@ -50886,7 +51091,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Grandma's Chili Oil",
@@ -51081,7 +51287,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Group Hug",
@@ -51278,7 +51485,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Growth Spurt",
@@ -51473,7 +51681,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Hand of Baron",
@@ -51668,7 +51877,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Hands off the Talent",
@@ -51863,7 +52073,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Haste Makes Waste",
@@ -52060,7 +52271,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Hat on a Hat",
@@ -52255,7 +52467,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Heavy Is The Crown",
@@ -52450,7 +52663,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Hextech Soul",
@@ -52647,7 +52861,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Infinite Recursion",
@@ -52831,14 +53046,14 @@
           "itsgotime"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "It's Go Time"
+          "source": "kiwi_pool"
         }
       },
       "name": "It's Go Time",
@@ -53009,7 +53224,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -53034,7 +53249,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Jeweled Bracelet",
@@ -53219,14 +53435,14 @@
           "reload"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Reload"
+          "source": "kiwi_pool"
         }
       },
       "name": "Reload",
@@ -53397,7 +53613,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -53424,7 +53640,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Kill Secured",
@@ -53619,7 +53836,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "King Me",
@@ -53816,7 +54034,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Laser Heal",
@@ -54011,7 +54230,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Lich Brain",
@@ -54209,7 +54429,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Lil' Extra Help",
@@ -54404,7 +54625,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Lonely Warrior",
@@ -54601,7 +54823,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mercy's Strike",
@@ -54796,7 +55019,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mighty Shield",
@@ -54994,7 +55218,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Spell Split",
@@ -55189,7 +55414,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Mosh Monster",
@@ -55386,7 +55612,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Nature is Healing",
@@ -55583,7 +55810,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Nightstalking",
@@ -55778,7 +56006,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "No Mana, No Problem",
@@ -55973,7 +56202,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ominous Pact",
@@ -56157,14 +56387,14 @@
           "onehitwonder"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "One Hit Wonder"
+          "source": "kiwi_pool"
         }
       },
       "name": "One Hit Wonder",
@@ -56335,7 +56565,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -56362,7 +56592,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Overextender",
@@ -56547,14 +56778,14 @@
           "pincushion"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Pin Cushion"
+          "source": "kiwi_pool"
         }
       },
       "name": "Pin Cushion",
@@ -56725,7 +56956,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -56748,7 +56979,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Overloaded",
@@ -56932,14 +57164,14 @@
           "patontheback"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Pat On The Back"
+          "source": "kiwi_pool"
         }
       },
       "name": "Pat On The Back",
@@ -57110,7 +57342,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -57125,14 +57357,14 @@
           "porcupine"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Porcupine"
+          "source": "kiwi_pool"
         }
       },
       "name": "Porcupine",
@@ -57303,7 +57535,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -57331,7 +57563,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Pinball",
@@ -57526,7 +57759,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Poltergeist",
@@ -57720,7 +57954,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Poro Stampede",
@@ -57918,7 +58153,8 @@
             "desc",
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Pressure Cooker",
@@ -58113,7 +58349,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Prom Queen",
@@ -58311,7 +58548,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Sneakerhead",
@@ -58496,14 +58734,14 @@
           "ultrahydra"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Ultra Hydra"
+          "source": "kiwi_pool"
         }
       },
       "name": "Ultra Hydra",
@@ -58674,7 +58912,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -58688,14 +58926,14 @@
           "rise"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "RISE"
+          "source": "kiwi_pool"
         }
       },
       "name": "RISE",
@@ -58866,7 +59104,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -58893,7 +59131,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "ReEnergize",
@@ -59077,14 +59316,14 @@
           "recoil"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Recoil"
+          "source": "kiwi_pool"
         }
       },
       "name": "Recoil",
@@ -59255,7 +59494,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -59282,7 +59521,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Red Envelopes",
@@ -59477,7 +59717,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Salvation",
@@ -59672,7 +59913,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Sap Magic",
@@ -59869,7 +60111,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Shark Tempest",
@@ -60066,7 +60309,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Shrink Engine",
@@ -60262,7 +60506,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Ult Bot",
@@ -60459,7 +60704,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Snap Back",
@@ -60652,7 +60898,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Snowball Roulette",
@@ -60849,7 +61096,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Snowball Upgrade",
@@ -61048,7 +61296,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Snowblast",
@@ -61243,7 +61492,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Sonata",
@@ -61440,7 +61690,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Soul Eater",
@@ -61635,7 +61886,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Sound Barrier",
@@ -61820,14 +62072,14 @@
           "pursuitofpower"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Pursuit of Power"
+          "source": "kiwi_pool"
         }
       },
       "name": "Pursuit of Power",
@@ -61998,7 +62250,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -62026,7 +62278,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Tripleshot",
@@ -62210,14 +62463,14 @@
           "squishyslappygrab"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Squishy Slappy Grab"
+          "source": "kiwi_pool"
         }
       },
       "name": "Squishy Slappy Grab",
@@ -62388,7 +62641,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -62413,7 +62666,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Stabby Stabby",
@@ -62608,7 +62862,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Still Here",
@@ -62801,7 +63056,8 @@
           ],
           "kinds": [
             "name"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Surge Field",
@@ -62996,7 +63252,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Swift and Safe",
@@ -63191,7 +63448,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Take'em Down Down Down",
@@ -63375,14 +63633,14 @@
           "terraind"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Terrain'd"
+          "source": "kiwi_pool"
         }
       },
       "name": "Terrain'd",
@@ -63553,7 +63811,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -63578,7 +63836,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "The Boom and the Bass",
@@ -63773,7 +64032,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Third Times the Harm",
@@ -63968,7 +64228,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Tickle Monster",
@@ -64166,7 +64427,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Stay Resolute",
@@ -64361,7 +64623,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Totentanz",
@@ -64559,7 +64822,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Final City Transit",
@@ -64743,14 +65007,14 @@
           "trustyweapon"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Trusty Weapon"
+          "source": "kiwi_pool"
         }
       },
       "name": "Trusty Weapon",
@@ -64921,7 +65185,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -64948,7 +65212,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Twin Fire",
@@ -65143,7 +65408,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ultimate Awakening",
@@ -65338,7 +65604,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Ultimate Recursion",
@@ -65523,14 +65790,14 @@
           "upgradedeathsdance"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Upgrade Death's Dance"
+          "source": "kiwi_pool"
         }
       },
       "name": "Upgrade Death's Dance",
@@ -65701,7 +65968,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -65726,7 +65993,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade: Deathfire Grasp",
@@ -65921,7 +66189,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade: Innervating Locket",
@@ -66116,7 +66385,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade Mikael's Blessing",
@@ -66301,14 +66571,14 @@
           "upgraderavenoushydra"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Upgrade Ravenous Hydra"
+          "source": "kiwi_pool"
         }
       },
       "name": "Upgrade Ravenous Hydra",
@@ -66479,7 +66749,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -66504,7 +66774,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Stormsurge",
@@ -66688,14 +66959,14 @@
           "upgradesunderedsky"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Upgrade Sundered Sky"
+          "source": "kiwi_pool"
         }
       },
       "name": "Upgrade Sundered Sky",
@@ -66866,7 +67137,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -66894,7 +67165,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Upgrade Sword of Blossoming Dawn",
@@ -67091,7 +67363,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade Thornmail",
@@ -67286,7 +67559,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Upgrade: Zz'Rot Portal",
@@ -67481,7 +67755,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Vampirism",
@@ -67676,7 +67951,8 @@
           "kinds": [
             "name",
             "summary"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Veil of Warding",
@@ -67871,7 +68147,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Virtuous Cycle",
@@ -68068,7 +68345,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Void Dash",
@@ -68253,14 +68531,14 @@
           "adaptiveward"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Adaptive Ward"
+          "source": "kiwi_pool"
         }
       },
       "name": "Adaptive Ward",
@@ -68431,7 +68709,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -68445,14 +68723,14 @@
           "warlockjuicebox"
         ],
         "kiwi": {
-          "present": false,
+          "present": true,
           "tokens": [],
           "keys": [],
-          "kinds": []
+          "kinds": [],
+          "pool": true
         },
         "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Warlock Juicebox"
+          "source": "kiwi_pool"
         }
       },
       "name": "Warlock Juicebox",
@@ -68623,7 +68901,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -68648,7 +68926,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Weapon of Destiny",
@@ -68845,7 +69124,8 @@
             "name",
             "summary",
             "tooltip"
-          ]
+          ],
+          "pool": false
         }
       },
       "name": "Wind Beneath Blade",
@@ -69041,7 +69321,8 @@
           "kinds": [
             "name",
             "tooltip"
-          ]
+          ],
+          "pool": true
         }
       },
       "name": "Spin Me Right Round",
