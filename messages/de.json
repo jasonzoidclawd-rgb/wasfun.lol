@@ -2017,6 +2017,10 @@
     "augmentGoodQ": "Ist {name} in ARAM: Chaos eine gute Augmentierung?",
     "augmentWhoQ": "Welche Champions sollten {name} nehmen?",
     "augmentPickQ": "Bei welcher Wahl sollte man {name} nehmen?",
+    "championPickQ": "Welche der drei angebotenen Augmentierungen sollte {name} nehmen?",
+    "championPickA": "Öffne den kostenlosen Wahlbildschirm unter {url}, tippe die drei angebotenen Augmentierungen an, und er zeigt, welche du nehmen solltest, mit einer Note für jede Karte.",
+    "augmentOfferedQ": "{name} wurde neben zwei anderen Augmentierungen angeboten. Welche soll ich nehmen?",
+    "augmentOfferedA": "Öffne den kostenlosen Wahlbildschirm unter {url}, wähle deinen Champion und tippe die drei angebotenen Karten an: Er zeigt, welche du nehmen solltest, mit einer Note für jede Karte.",
     "updatedQ": "Wie aktuell sind diese Zahlen?",
     "updatedA": "Sie stammen von {source} und wurden zuletzt am {date} aktualisiert. Wir prüfen zweimal täglich auf neue Daten."
   }

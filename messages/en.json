@@ -2017,6 +2017,10 @@
     "augmentGoodQ": "Is {name} a good augment in ARAM Mayhem?",
     "augmentWhoQ": "Which champions should take {name}?",
     "augmentPickQ": "At which pick should you take {name}?",
+    "championPickQ": "Which augment should {name} take from the three offered?",
+    "championPickA": "Open the free Pick screen at {url}, tap the three augments you were offered, and it shows which one to take, with a grade for each card.",
+    "augmentOfferedQ": "{name} came up next to two other augments. Which should I take?",
+    "augmentOfferedA": "Open the free Pick screen at {url}, choose your champion and tap the three cards you were offered: it shows which one to take, with a grade for each card.",
     "updatedQ": "How current are these numbers?",
     "updatedA": "They come from {source} and were last refreshed on {date}. We check for new data twice a day."
   }

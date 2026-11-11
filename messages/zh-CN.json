@@ -2017,6 +2017,10 @@
     "augmentGoodQ": "{name} 在海克斯大乱斗好用吗？",
     "augmentWhoQ": "哪些英雄适合拿 {name}？",
     "augmentPickQ": "{name} 第几轮拿最好？",
+    "championPickQ": "{name} 遇到三个强化符文时该选哪个？",
+    "championPickA": "打开免费的选择界面 {url}，点选你拿到的三个强化符文，就会告诉你该拿哪个，并给出每张卡的评级。",
+    "augmentOfferedQ": "{name} 和另外两个强化符文一起出现，该拿哪个？",
+    "augmentOfferedA": "打开免费的选择界面 {url}，选好你的英雄，再点选拿到的三张卡，就会告诉你该拿哪个，并给出每张卡的评级。",
     "updatedQ": "这些数据有多新？",
     "updatedA": "数据来自 {source}，最近一次更新于 {date}。我们每天检查两次新数据。"
   }
