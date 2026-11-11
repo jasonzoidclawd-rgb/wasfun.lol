@@ -169,7 +169,7 @@ Tunnel 讓主機主動連到 Cloudflare，主機不用開放任何網站連接�
    - 點「編輯運算式（Edit expression）」，貼上：
 
      ```
-     (http.request.method eq "GET" and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/auth/") and not http.request.uri.query contains "_rsc" and not any(http.request.headers["rsc"][*] eq "1") and not any(http.request.headers["next-router-prefetch"][*] eq "1"))
+     (http.request.method eq "GET" and not http.request.uri.query contains "_rsc" and not any(http.request.headers["rsc"][*] eq "1") and not any(http.request.headers["next-router-prefetch"][*] eq "1") and (http.request.uri.path in {"/zh-TW" "/zh-CN" "/ja" "/ko" "/es" "/pt-BR" "/de" "/fr" "/ru" "/vi" "/tr" "/pl"} or starts_with(http.request.uri.path, "/zh-TW/") or starts_with(http.request.uri.path, "/zh-CN/") or starts_with(http.request.uri.path, "/ja/") or starts_with(http.request.uri.path, "/ko/") or starts_with(http.request.uri.path, "/es/") or starts_with(http.request.uri.path, "/pt-BR/") or starts_with(http.request.uri.path, "/de/") or starts_with(http.request.uri.path, "/fr/") or starts_with(http.request.uri.path, "/ru/") or starts_with(http.request.uri.path, "/vi/") or starts_with(http.request.uri.path, "/tr/") or starts_with(http.request.uri.path, "/pl/")))
      ```
 
    - 快取資格（Cache eligibility）：**符合快取資格（Eligible for cache）**
@@ -177,6 +177,7 @@ Tunnel 讓主機主動連到 Cloudflare，主機不用開放任何網站連接�
    - 瀏覽器 TTL（Browser TTL）：**遵循來源（Respect origin）**
    - 部署（Deploy）。
    - 運算式後面兩段（`rsc`、`next-router-prefetch` 標頭）一定要有。2026-11-11 少了這兩段，首頁 `/` 被存成網頁背後的資料，所有訪客都看到一串亂碼。
+     只快取帶語言前綴的網址（`/zh-TW/...` 等）。沒有前綴的英文網址要回 Mac mini，因為中文瀏覽器打開它們會被轉到 `/zh-TW/...`，被快取就不會轉了。
      設好後檢查：`curl -s -o /dev/null -w '%{content_type}\n' https://wasfun.lol/` 要顯示 `text/html`。
 7. **部署後清快取用的 Token**：右上頭像 → 我的設定檔（My Profile）→ API 權杖（API Tokens）→ 建立權杖（Create Token）→
    自訂權杖（Custom token）：
