@@ -110,5 +110,53 @@
     "source_ref": "https://www.youtube.com/watch?v=NkduIZSyy38 (防御塔质检员, 2026-11-02); repo evidence: data/internal/augment-playable-patch.json source and src/content/guides/patch-26-22-new-augments.ts opening. This is the documented creator attribution, not a new viewing.",
     "checked_at": "2026-11-05",
     "patch": "26.22"
+  },
+  {
+    "id": "tristana-dys-rank",
+    "text": "26.22 數據：拔劍吧是崔絲塔娜第一到第三輪排第一的增幅，第四輪排第二。",
+    "source_kind": "aramkit",
+    "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), per-pick ranks among augment rows with at least 400 games; the same ranks the guide src/content/guides/tristana-draw-your-sword.ts states.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "tristana-infinite-jump-rank",
+    "text": "26.22 數據：大法師和無限循環都排在崔絲塔娜增幅清單的最後四分之一。",
+    "source_kind": "aramkit",
+    "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), per-pick ranks among augment rows with at least 400 games; the same ranks the guide src/content/guides/tristana-draw-your-sword.ts states.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "draw-your-sword-stats",
+    "text": "拔劍吧：變近戰，攻擊距離 200；增加 24% 額外物攻、20% 額外攻速、24% 額外生命、20% 額外跑速和 20% 吸血；犧牲的距離越多，加成越大（最多再多 100%）。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json draw-your-sword wikiDescription; Riot's zh-TW tooltip (description_zh_TW) says growth depends on the range given up.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "tristana-rocket-jump",
+    "text": "火箭跳躍跳到目標區域（900 距離），落地造成傷害並短暫緩速附近敵人。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json tristana W (Riot tooltip text, range 900).",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "heavy-crown",
+    "text": "沉重王冠：給 10 物攻和 25 魔攻，額外物攻、魔攻和攻速多 10%，每次參與擊殺再多 5%；進入戰鬥 1.5 秒後跑速少 5%。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json heavy-is-the-crown wikiDescription.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "bees-2622-nerf",
+    "text": "26.22：蜜蜂來襲的蜂巢傷害從 75–200 改為 75–140，飛行時間從 0.75 秒改為 1.1 秒。",
+    "source_kind": "riot_notes",
+    "source_ref": "Riot 26.22 patch notes as listed in src/content/guides/patch-26-22-new-augments.ts; public/data/augments.json bees wikiDescription agrees.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
   }
 ]
