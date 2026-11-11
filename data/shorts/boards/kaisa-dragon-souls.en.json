@@ -7,15 +7,15 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "kaisa-w2.webm",
-      "from": 4.6,
+      "clip": "kaisa-w3.webm",
+      "from": 0.5,
       "title": "Top damage: *Kai'Sa* [[c:ks-game]]",
       "say": "This Kai'Sa dealt about a hundred and twenty thousand damage. The most of all ten players. [[c:ks-game]]",
       "sub": "This Kai'Sa dealt *about 120,000 damage*. The most of all 10 players. [[c:ks-game]]"
     },
     {
       "kind": "clip",
-      "clip": "kaisa-w2.webm",
+      "clip": "kaisa-w3.webm",
       "title": "Top damage: *Kai'Sa* [[c:ks-game]]",
       "say": "And her augments were unusual: two dragon souls on one champion. [[c:ks-game]]",
       "sub": "Her augments were unusual: *2 dragon souls* on one champion. [[c:ks-game]]"
@@ -23,6 +23,7 @@
     {
       "kind": "clip",
       "clip": "kaisa-w2.webm",
+      "from": 4.6,
       "title": "*Two dragon souls* [[c:dragon-souls]]",
       "say": "Infernal Soul gives one. Hextech Soul gives another. [[c:dragon-souls]]",
       "sub": "*Infernal Soul* gives one. *Hextech Soul* gives another. [[c:dragon-souls]]"
@@ -36,7 +37,7 @@
     },
     {
       "kind": "clip",
-      "clip": "kaisa-w3.webm",
+      "clip": "kaisa-w1.webm",
       "from": 0.5,
       "hold": 0.5,
       "card": {
@@ -49,7 +50,7 @@
     },
     {
       "kind": "clip",
-      "clip": "kaisa-w3.webm",
+      "clip": "kaisa-w1.webm",
       "title": "What 26.22 data says [[c:ks-rank]]",
       "say": "Pandora's Box ranks a hundred and thirty-third for her. Almost last. [[c:ks-rank]]",
       "sub": "Pandora's Box ranks *133rd* for her. Almost last. [[c:ks-rank]]"
@@ -57,7 +58,7 @@
     {
       "kind": "clip",
       "clip": "kaisa-w1.webm",
-      "from": 3.5,
+      "from": 8.0,
       "hold": 0.6,
       "title": "What 26.22 data says [[c:ks-rank]]",
       "say": "So what's her number one? Bees. Again. [[c:ks-rank]]",
@@ -67,6 +68,6 @@
   "end": {
     "title": "Three cards. Which one?",
     "say": "Three cards and no idea which to take? Open the wasfun Pick screen. It grades every one.",
-    "line": "wasfun.lol Pick screen: Kai'Sa"
+    "line": "wasfun.lol\nPick screen: Kai'Sa"
   }
 }

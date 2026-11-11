@@ -38,8 +38,8 @@
       "clip": "graves-w2.webm",
       "from": 3.3,
       "title": "The build: *Big Shot* [[c:big-shot]]",
-      "say": "It turns seventy-five percent of his attack speed into crit damage. [[c:big-shot]]",
-      "sub": "It turns *75% of his attack speed* into crit damage. [[c:big-shot]]"
+      "say": "Seventy-five percent of his attack speed becomes crit damage. [[c:big-shot]]",
+      "sub": "*75% of attack speed* becomes crit damage. [[c:big-shot]]"
     },
     {
       "kind": "clip",
@@ -61,8 +61,8 @@
       "clip": "graves-w3.webm",
       "from": 6.0,
       "title": "What 26.22 data says [[c:gv-rank]]",
-      "say": "But in patch twenty-six twenty-two data, out of his hundred and twenty-two augments, Big Shot ranks fifty-first and Critical Rhythm seventy-first. [[c:gv-rank]]",
-      "sub": "But in 26.22 data, out of his 122 augments, Big Shot ranks *51st* and Critical Rhythm *71st*. [[c:gv-rank]]"
+      "say": "But in patch twenty-six twenty-two data, out of his hundred and twenty-two augments, Big Shot ranks fifty-first. Critical Rhythm ranks seventy-first. [[c:gv-rank]]",
+      "sub": "But in 26.22 data, out of his 122 augments, Big Shot ranks *51st*. Critical Rhythm ranks *71st*. [[c:gv-rank]]"
     },
     {
       "kind": "clip",
@@ -83,6 +83,6 @@
   "end": {
     "title": "Three cards. Which one?",
     "say": "Three cards and no idea which to take? Open the wasfun Pick screen. It grades every one.",
-    "line": "wasfun.lol Pick screen: Graves"
+    "line": "wasfun.lol\nPick screen: Graves"
   }
 }

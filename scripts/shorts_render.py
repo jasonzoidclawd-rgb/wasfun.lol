@@ -132,16 +132,46 @@ def greedy(text: str, measure, width: float) -> list[str]:
 
 def balanced(text: str, measure, width: float) -> list[str]:
     """The same number of lines as `greedy`, but about equally long, so a wrap never
-    leaves one word or one character alone on the last line."""
+    leaves one word or one character alone on the last line. A line break in the
+    text is kept. Two lines break after punctuation when that is not much less even,
+    and never between a number and the word after it."""
+    if "\n" in text:
+        return [line for part in text.split("\n") for line in balanced(part.strip(), measure, width)]
     lines = greedy(text, measure, width)
     if len(lines) < 2:
         return lines
+    if len(lines) == 2:
+        return two_lines(text, measure, width) or lines
     narrow = measure(text) / len(lines)
     for step in range(13):
         tried = greedy(text, measure, narrow + (width - narrow) * step / 12)
         if len(tried) == len(lines):
             return tried
     return lines
+
+
+def two_lines(text: str, measure, width: float) -> list[str] | None:
+    """The best single break: even lines, better after punctuation, never after a number."""
+    wide = lambda ch: ord(ch) > 0x2E7F  # noqa: E731  CJK text breaks between any two characters
+    best = None
+    for at in range(1, len(text)):
+        before, after = text[at - 1], text[at]
+        if before == " ":
+            first, second = text[:at - 1], text[at:]
+        elif after != " " and (wide(before) or wide(after)) and after not in CLOSERS:
+            first, second = text[:at], text[at:]
+        else:
+            continue
+        if not first or not second or measure(first) > width or measure(second) > width:
+            continue
+        score = abs(measure(first) - measure(second))
+        if first[-1] in CLOSERS:
+            score -= 0.45 * width  # 「暴擊換攻速，/ 攻速再換暴擊傷害。」 reads better than an even split inside a word
+        if first[-1].isdigit():
+            score += 0.5 * width  # "got 31 / kills"
+        if best is None or score < best[0]:
+            best = (score, [first, second])
+    return best[1] if best else None
 
 
 def timed(pieces: list[str], duration: float) -> list[tuple[float, float, str]]:
@@ -459,7 +489,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.rounded_rectangle((cx - 3, cy - 3, cx + cw + 2, cy + ch + 2), radius=38, outline=(255, 255, 255, 200), width=4)
         card = scene.get("card")
         if card:
-            rise = ease((t - 0.2) / 0.3)
+            rise = ease(t / 0.25)  # from the first frame: the card stands where the caption was
             top = cy + ch + 18 + int(60 * (1 - rise))  # under the footage, where the caption would be
             panel = Image.new("RGBA", (cw - 40, 230), (0, 0, 0, 0))
             panel_draw = ImageDraw.Draw(panel)

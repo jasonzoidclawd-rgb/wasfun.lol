@@ -53,6 +53,17 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual(render.balanced("This Tahm Kench got 37 kills", len, 24), ["This Tahm Kench", "got 37 kills"])
         self.assertEqual(render.balanced("fits on one line", len, 24), ["fits on one line"])
 
+    def test_two_lines_break_after_punctuation_and_never_after_a_number(self):
+        # from the second render review
+        self.assertEqual(render.balanced("暴擊換攻速，攻速再換暴擊傷害。", len, 13), ["暴擊換攻速，", "攻速再換暴擊傷害。"])
+        self.assertEqual(render.balanced("This Wukong got 31 kills in one game.", len, 24), ["This Wukong got", "31 kills in one game."])
+        self.assertEqual(render.balanced("So what's her number one? BEES!!! Again.", len, 26), ["So what's her number one?", "BEES!!! Again."])
+        # a break far from the middle is not worth its comma
+        self.assertGreaterEqual(min(map(len, render.balanced("贏了，不代表你真的選到最好的那張。", len, 13))), 8)
+
+    def test_a_line_break_written_in_the_text_is_kept(self):
+        self.assertEqual(render.balanced("wasfun.lol\nPick screen: Wukong", len, 24), ["wasfun.lol", "Pick screen: Wukong"])
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
     def test_a_long_pause_inside_a_voiced_line_is_shortened(self):
         with tempfile.TemporaryDirectory() as folder:

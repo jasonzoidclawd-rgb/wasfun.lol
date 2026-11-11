@@ -6,15 +6,15 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "kaisa-w2.webm",
-      "from": 4.6,
+      "clip": "kaisa-w3.webm",
+      "from": 0.5,
       "title": "傷害全場最高的 *凱莎* [[c:ks-game]]",
       "say": "這隻凱莎打了大約十二萬傷害，十個人裡最高。[[c:ks-game]]",
       "sub": "這隻凱莎打了*約 12 萬傷害*，十個人裡最高。[[c:ks-game]]"
     },
     {
       "kind": "clip",
-      "clip": "kaisa-w2.webm",
+      "clip": "kaisa-w3.webm",
       "title": "傷害全場最高的 *凱莎* [[c:ks-game]]",
       "say": "她的增幅很少見：一個人拿了兩個龍魂。[[c:ks-game]]",
       "sub": "她的增幅很少見：一個人拿了*兩個龍魂*。[[c:ks-game]]"
@@ -22,6 +22,7 @@
     {
       "kind": "clip",
       "clip": "kaisa-w2.webm",
+      "from": 4.6,
       "title": "一個人 *兩個龍魂* [[c:dragon-souls]]",
       "say": "煉獄惡靈給一個，海克斯科技龍魂再給一個。[[c:dragon-souls]]",
       "sub": "*煉獄惡靈*給一個，*海克斯科技龍魂*再給一個。[[c:dragon-souls]]"
@@ -35,7 +36,7 @@
     },
     {
       "kind": "clip",
-      "clip": "kaisa-w3.webm",
+      "clip": "kaisa-w1.webm",
       "from": 0.5,
       "hold": 0.5,
       "card": {
@@ -48,7 +49,7 @@
     },
     {
       "kind": "clip",
-      "clip": "kaisa-w3.webm",
+      "clip": "kaisa-w1.webm",
       "title": "26.22 的數據怎麼說 [[c:ks-rank]]",
       "say": "潘朵拉的寶盒在她身上排第一百三十三，幾乎墊底。[[c:ks-rank]]",
       "sub": "潘朵拉的寶盒，在她身上排*第 133*，幾乎墊底。[[c:ks-rank]]"
@@ -56,7 +57,7 @@
     {
       "kind": "clip",
       "clip": "kaisa-w1.webm",
-      "from": 3.5,
+      "from": 8.0,
       "hold": 0.6,
       "title": "26.22 的數據怎麼說 [[c:ks-rank]]",
       "say": "那她排第一的是哪張？又是蜜蜂來襲。[[c:ks-rank]]",
