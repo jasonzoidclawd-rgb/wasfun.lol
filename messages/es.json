@@ -2017,6 +2017,10 @@
     "augmentGoodQ": "¿Qué tan bueno es el aumento {name} en ARAM: Caos?",
     "augmentWhoQ": "¿Qué campeones deberían elegir {name}?",
     "augmentPickQ": "¿En qué elección conviene tomar {name}?",
+    "championPickQ": "¿Qué aumento debe elegir {name} entre los tres que le ofrecen?",
+    "championPickA": "Abre la pantalla de elección gratuita en {url}, toca los tres aumentos que te ofrecieron y te dice cuál tomar, con una nota para cada carta.",
+    "augmentOfferedQ": "{name} salió junto a otros dos aumentos. ¿Cuál debo elegir?",
+    "augmentOfferedA": "Abre la pantalla de elección gratuita en {url}, elige tu campeón y toca las tres cartas que te ofrecieron: te dice cuál tomar, con una nota para cada una.",
     "updatedQ": "¿Qué tan actuales son estas cifras?",
     "updatedA": "Provienen de {source} y se actualizaron por última vez el {date}. Buscamos datos nuevos dos veces al día."
   }

@@ -56,6 +56,18 @@ describe("entity FAQ", () => {
     }
   });
 
+  // A reader (or an AI answer quoting the page) can read the numbers anywhere; what
+  // only this site does is rank the three cards they were offered. The FAQ names
+  // that tool and its address, so an answer that quotes it gives a reason to visit.
+  test("champion and augment FAQs point to the Pick screen by its address", () => {
+    const champion = read("src/app/[locale]/champions/[slug]/page.tsx");
+    expect(champion).toContain('tq("championPickQ"');
+    expect(champion).toMatch(/tq\("championPickA", \{ url: localizedUrl\(`\/pick\/\$\{champ\.slug\}`/);
+    const augment = read("src/app/[locale]/augments/[slug]/page.tsx");
+    expect(augment).toContain('tq("augmentOfferedQ"');
+    expect(augment).toMatch(/tq\("augmentOfferedA", \{ url: localizedUrl\("\/pick"/);
+  });
+
   test("champion and augment pages render the FAQ before related guides", () => {
     for (const file of ["src/app/[locale]/champions/[slug]/page.tsx", "src/app/[locale]/augments/[slug]/page.tsx"]) {
       const source = read(file);

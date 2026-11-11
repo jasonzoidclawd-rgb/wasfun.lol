@@ -411,6 +411,8 @@ export default async function AugmentDetailPage({
     }
   }
   const faqDate = faq.length ? longDate(stats?.dataDate, locale) : null;
+  // the one thing a quoted answer can't do for the reader: rank the three cards they were offered
+  if (live) faq.push({ question: tq("augmentOfferedQ", { name: augmentName }), answer: tq("augmentOfferedA", { url: localizedUrl("/pick", locale as Locale) }) });
   if (faqDate) faq.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date: faqDate }) });
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   // The wiki's full text translated into this language, when a current

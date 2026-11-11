@@ -139,7 +139,8 @@ function bestAugmentNames(champ: ChampionDetailChampion, data: ChampionDetailDat
 
 /**
  * Questions and answers from the numbers the page shows: how strong the
- * champion is, its best augments, and how fresh the data is. A question
+ * champion is, its best augments, and how fresh the data is, plus where to
+ * rank the three augments a game offers (the Pick screen). A question
  * whose numbers are missing is left out; with no numbers at all, none.
  */
 function championFaq(
@@ -166,6 +167,8 @@ function championFaq(
   ];
   const best = bestAugmentNames(champ, data, locale);
   if (best.length) items.push({ question: tq("championAugmentsQ", { name }), answer: t("metaLiveAugments", { augments: nameList(best, locale) }) });
+  // the one thing a quoted answer can't do for the reader: rank the three cards they were offered
+  items.push({ question: tq("championPickQ", { name }), answer: tq("championPickA", { url: localizedUrl(`/pick/${champ.slug}`, locale as Locale) }) });
   const date = longDate(refreshedAt, locale);
   if (date) items.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date }) });
   return items;
