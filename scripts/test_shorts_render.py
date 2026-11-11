@@ -23,9 +23,21 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertAlmostEqual(out[0][1], 1.0)
         self.assertAlmostEqual(out[-1][1], 3.0)
 
-    def test_every_line_is_checked_including_subtitles_and_end_card(self):
-        board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "labels": ["l"]}], "end": {"say": "d", "title": "e", "line": "f"}}
-        self.assertEqual(render.check_lines(board), ["a", "b", "c", "l", "d", "e", "f"])
+    def test_every_line_is_checked_including_cards_chips_and_end_card(self):
+        board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "badge": "g", "labels": ["l"], "chips": ["h"],
+                             "cards": [{"name": "n", "image": "x.png"}]}],
+                 "end": {"say": "d", "title": "e", "line": "f"}}
+        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "d", "e", "f"])
+
+    def test_screen_scene_holds_on_the_verdict_after_three_taps(self):
+        taps, verdict, shortest = render.screen_timeline(3)
+        self.assertEqual(len(taps), 3)
+        self.assertTrue(all(b - a >= 0.8 for a, b in zip(taps, taps[1:])))
+        self.assertGreater(verdict, taps[-1])
+        self.assertGreaterEqual(shortest - verdict, 2.0)
+
+    def test_ease_is_clamped(self):
+        self.assertEqual((render.ease(-1), render.ease(0.5), render.ease(2)), (0.0, 0.5, 1.0))
 
     def test_checked_in_storyboards_pass_the_ledger(self):
         boards = sorted((ROOT / "data/shorts/boards").glob("*.json"))
