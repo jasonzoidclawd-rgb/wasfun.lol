@@ -16,7 +16,7 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
 
 Scene kinds: "cards" lays out an augment offer (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
-capture made by scripts/shorts_capture_pick.js (taps, then the verdict); the
+capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. <image> is a URL or a path;
 relative paths and captures resolve against the storyboard's folder.
 

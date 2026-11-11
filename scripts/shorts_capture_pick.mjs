@@ -4,17 +4,20 @@
  * screenshot of every state, with the tapped buttons' positions, for
  * scripts/shorts_render.py to animate ("screen" scenes).
  *
- *   node scripts/shorts_capture_pick.js <pick url> <rarity> <out dir> <card name> <card name> <card name>
+ *   node scripts/shorts_capture_pick.mjs <pick url> <rarity> <out dir> <card name> <card name> <card name>
  *   e.g. https://wasfun.lol/zh-TW/pick/tristana prismatic out/ 大法師 無限循環 拔劍吧
  *
  * Needs the `playwright` package (not a dependency of the site: install it
- * where you run this). The page is captured 1080 px wide (450 CSS px at 2.4x).
+ * in the folder you run this from). The page is captured 1080 px wide (450 CSS px at 2.4x).
  * Shorts never show an augment's win rate (docs/shorts/voice.zh-TW.md), so the
  * rate line under each chosen card is hidden before capturing; grades stay.
  */
-const fs = require("fs");
-const path = require("path");
-const { chromium } = require("playwright");
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+
+// playwright is installed where this is run from, not in the site's node_modules
+const { chromium } = createRequire(path.join(process.cwd(), "shorts.js"))("playwright");
 
 const DPR = 2.4;
 const HIDE = `
@@ -27,7 +30,7 @@ const HIDE = `
 async function main() {
   const [url, rarity, out, ...names] = process.argv.slice(2);
   if (!url || !rarity || !out || names.length !== 3) {
-    console.error("usage: shorts_capture_pick.js <pick url> <rarity> <out dir> <name> <name> <name>");
+    console.error("usage: shorts_capture_pick.mjs <pick url> <rarity> <out dir> <name> <name> <name>");
     process.exit(2);
   }
   fs.mkdirSync(out, { recursive: true });
