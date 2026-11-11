@@ -12,13 +12,14 @@ their own date and a guide keeps the date of its text. Only URLs modified in
 the last --window-hours are sent, so an old patch page or an untouched guide
 is never resubmitted.
 
-Only languages built at deploy time are pushed (locale_registry
-PRERENDERED_CODES). Every other language renders on its first request after
-each deploy, so pushing ~9,000 of those URLs a day asked Bing to make Vercel
-render and cache-write all of them: that, on the Hobby plan, paused the site on
-2026-11-02 (Fluid Active CPU and ISR writes over their limits). Those pages
-stay in the sitemap and are crawled at the engines' own pace. --all-locales
-restores the old behaviour.
+By default only languages built at deploy time are pushed (locale_registry
+PRERENDERED_CODES): every other language renders on its first request after
+each deploy, and on Vercel's Hobby plan pushing ~9,000 of those URLs a day
+paused the site on 2026-11-02 (Fluid Active CPU and ISR writes over their
+limits). Since 2026-11-08 the site is self-hosted on the Mac mini, where such a
+render costs no quota, so the scheduled run passes --all-locales
+(verify-live-seo.yml): Bing feeds ChatGPT search, and its French and Spanish
+pages are where those visitors land.
 
 The key is public by design: it lives in public/<key>.txt and the engines
 fetch it from the site to prove we own the host. The script refuses to submit
@@ -227,7 +228,7 @@ def main() -> int:
     parser.add_argument(
         "--all-locales",
         action="store_true",
-        help="also send languages that render on demand (each costs a Vercel render and ISR write)",
+        help="also send languages that render on demand (one render each on the host)",
     )
     args = parser.parse_args()
 

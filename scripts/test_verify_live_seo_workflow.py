@@ -96,6 +96,14 @@ class VerifyLiveSeoWorkflowTests(unittest.TestCase):
         self.assertNotIn("inputs.base_url", step)
         self.assertNotIn("continue-on-error", step)
 
+    def test_indexnow_sends_every_language(self):
+        # Self-hosted on the Mac mini since 2026-11-08: an on-demand render no longer
+        # costs Vercel quota, and Bing (which ChatGPT search reads) is where the
+        # French and Spanish visitors come from, so those languages are pushed too.
+        text = self.workflow_text()
+        step = text[text.index("- name: Submit changed pages to IndexNow"):]
+        self.assertIn("--all-locales", step)
+
 
 if __name__ == "__main__":
     unittest.main()
