@@ -27,6 +27,8 @@ the same patch it was played in.
 
 Usage on the Mac mini:
   python3 scripts/replay_clips.py probe                        # read-only checks
+  python3 scripts/replay_clips.py scan                         # replay files on disk, best games first
+  python3 scripts/replay_clips.py scan --augment bees --patch 16.22
   python3 scripts/replay_clips.py find --champion rumble --augment bees
   python3 scripts/replay_clips.py enable-replay-api            # once; backs up game.cfg
   python3 scripts/replay_clips.py record --game 1234567890 --champion rumble --dry-run
@@ -54,6 +56,7 @@ from lcu_crawler import (  # noqa: E402
     LcuHttp,
     find_lockfile,
     game_hash,
+    load_augments,
     load_champions,
     parse_lockfile,
 )
@@ -63,6 +66,7 @@ GAME_CFG_PATHS = (
     Path(r"C:\Riot Games\League of Legends\Config\game.cfg"),
 )
 REPLAY_API = "https://127.0.0.1:2999"
+REPLAY_DIR = Path.home() / "Documents" / "League of Legends" / "Replays"
 DEFAULT_OUT = Path.home() / "Desktop" / "wasfun.lol" / ".shorts-review" / "replays"
 
 # A highlight is a run of takedowns the target took part in, each within
@@ -166,6 +170,58 @@ def highlight_windows(times: list[float], count: int, duration: float | None = N
         windows.append({"start": round(start, 1), "end": round(end, 1), "takedowns": len(cluster)})
     best = sorted(windows, key=lambda w: (-w["takedowns"], w["start"]))[:count]
     return sorted(best, key=lambda w: w["start"])
+
+
+def read_rofl(path: Path) -> tuple[str, dict]:
+    """(game version, metadata) of a .rofl in format 2: "RIOT", a length-prefixed
+    version string at byte 14, and at the end of the file a JSON document followed
+    by its own length (uint32 LE). Reads the two ends only, not the ~10 MB between."""
+    with path.open("rb") as handle:
+        head = handle.read(64)
+        if head[:4] != b"RIOT" or len(head) < 16:
+            raise ValueError(f"{path.name} is not a .rofl file")
+        version = head[15:15 + head[14]].decode("ascii", "replace")
+        handle.seek(-4, 2)
+        size = int.from_bytes(handle.read(4), "little")
+        handle.seek(-4 - size, 2)
+        return version, json.loads(handle.read(size))
+
+
+def _count(row: dict, key: str) -> int:
+    value = str(row.get(key, "")).strip()
+    return int(value) if value.lstrip("-").isdigit() else 0
+
+
+def rofl_players(game_id: str, version: str, meta: dict, augments: dict[int, str]) -> list[dict]:
+    """One row per player from a replay's own end-of-game stats. Only the champion,
+    the augments and the score are read: a player's name or id never leaves the file."""
+    rows = []
+    for raw in json.loads(meta.get("statsJson") or "[]"):
+        ids = [_count(raw, f"PLAYER_AUGMENT_{slot}") for slot in range(1, 7)]
+        rows.append({
+            "gameId": game_id,
+            "patch": ".".join(version.split(".")[:2]),
+            "champion": _key(raw.get("SKIN")),
+            "augments": [augments.get(number, str(number)) for number in ids if number],
+            "kills": _count(raw, "CHAMPIONS_KILLED"),
+            "deaths": _count(raw, "NUM_DEATHS"),
+            "assists": _count(raw, "ASSISTS"),
+            "multikill": _count(raw, "LARGEST_MULTI_KILL"),
+            "damage": _count(raw, "TOTAL_DAMAGE_DEALT_TO_CHAMPIONS"),
+            "won": raw.get("WIN") == "Win",
+            "minutes": round(_count(meta, "gameLength") / 60000, 1),
+        })
+    return rows
+
+
+def rank_players(rows: list[dict], champion: str | None = None, augment: str | None = None,
+                 patch: str | None = None) -> list[dict]:
+    """The rows worth filming first: biggest multikill, then most kills."""
+    kept = [row for row in rows
+            if (not champion or row["champion"] == _key(champion))
+            and (not augment or augment in row["augments"])
+            and (not patch or row["patch"] == patch)]
+    return sorted(kept, key=lambda row: (-row["multikill"], -row["kills"], row["deaths"], row["gameId"]))
 
 
 def client_is_idle(phase: object) -> bool:
@@ -314,6 +370,32 @@ def cmd_find(args) -> int:
     return 0
 
 
+def cmd_scan(args) -> int:
+    folder, patch = Path(args.dir) if args.dir else None, args.patch
+    if not folder or not patch:
+        # the client knows where it keeps replays and which patch it can still play
+        try:
+            lcu = lcu_client(args.lockfile)
+            folder = folder or Path(lcu.get("/lol-replays/v1/rofls/path"))
+            patch = patch or ".".join(str(lcu.get("/lol-patch/v1/game-version")).split(".")[:2])
+        except (SystemExit, urllib.error.URLError, OSError, TypeError):
+            folder = folder or REPLAY_DIR
+    augments, rows = load_augments(), []
+    for path in sorted(folder.glob("*.rofl")):
+        try:
+            version, meta = read_rofl(path)
+        except (OSError, ValueError) as exc:
+            print(f"skipped {path.name}: {exc}", file=sys.stderr)
+            continue
+        rows += rofl_players(path.stem.rsplit("-", 1)[-1], version, meta, augments)
+    found = rank_players(rows, args.champion, args.augment, None if args.all_patches else patch)
+    for row in found[: args.limit]:
+        print(json.dumps(row, ensure_ascii=False))
+    scope = "any patch" if args.all_patches or not patch else f"patch {patch}"
+    print(f"{len(found)} player rows on {scope} in {folder}", file=sys.stderr)
+    return 0
+
+
 def cmd_enable(args) -> int:
     cfg = Path(args.game_cfg) if args.game_cfg else find_game_cfg()
     if not cfg:
@@ -398,6 +480,13 @@ def main(argv: list[str] | None = None) -> int:
     find.add_argument("--augment")
     find.add_argument("--db", default=str(DEFAULT_STATE_DIR / "crawler.sqlite"))
     find.add_argument("--limit", type=int, default=10)
+    scan = sub.add_parser("scan", help="replay files on disk: who played what with which augments, best first")
+    scan.add_argument("--dir", help="replay folder (default: the client's own, else ~/Documents/League of Legends/Replays)")
+    scan.add_argument("--patch", help="e.g. 16.22 (default: the running client's patch; replays only play on it)")
+    scan.add_argument("--all-patches", action="store_true")
+    scan.add_argument("--champion")
+    scan.add_argument("--augment")
+    scan.add_argument("--limit", type=int, default=15)
     enable = sub.add_parser("enable-replay-api", help="set EnableReplayApi=1 in game.cfg (backs it up)")
     enable.add_argument("--game-cfg")
     record = sub.add_parser("record", help="download, open and film one game's highlights")
@@ -407,7 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--out", default=str(DEFAULT_OUT))
     record.add_argument("--dry-run", action="store_true", help="print the highlight plan only")
     args = parser.parse_args(argv)
-    return {"probe": cmd_probe, "find": cmd_find, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
+    return {"probe": cmd_probe, "find": cmd_find, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
 
 
 if __name__ == "__main__":

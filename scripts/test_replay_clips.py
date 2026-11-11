@@ -128,5 +128,68 @@ class ReplayClipTests(unittest.TestCase):
         self.assertEqual(calls, ["/lol-match-history/v1/games/5", "/lol-match-history/v1/game-timelines/5"])
 
 
+def rofl(folder, name, version, players, length_ms=1_494_367):
+    """A file with a .rofl's two ends: header with the version, metadata with its length."""
+    meta = json.dumps({"gameLength": length_ms, "lastGameChunkId": 52, "statsJson": json.dumps(players)}).encode()
+    head = b"RIOT" + b"\x02\x00" + b"\x00" * 8 + bytes([len(version)]) + version.encode()
+    path = Path(folder) / name
+    path.write_bytes(head + b"\x00" * 4096 + meta + len(meta).to_bytes(4, "little"))
+    return path
+
+
+def player(skin, kills, multikill, augments, **extra):
+    row = {"SKIN": skin, "CHAMPIONS_KILLED": str(kills), "NUM_DEATHS": "8", "ASSISTS": "37",
+           "LARGEST_MULTI_KILL": str(multikill), "TOTAL_DAMAGE_DEALT_TO_CHAMPIONS": "50000", "WIN": "Win",
+           "NAME": "someone", "RIOT_ID_GAME_NAME": "someone", "PUUID": "abc", "SUMMONER_ID": "77"}
+    row.update({f"PLAYER_AUGMENT_{slot}": str(number) for slot, number in enumerate(augments + [0] * 6, start=1) if slot <= 6})
+    return {**row, **extra}
+
+
+class RoflScanTests(unittest.TestCase):
+    AUGMENTS = {1353: "tank-engine", 1390: "phenomenal-evil"}
+
+    def scan(self, folder):
+        rows = []
+        for path in sorted(Path(folder).glob("*.rofl")):
+            version, meta = rc.read_rofl(path)
+            rows += rc.rofl_players(path.stem.rsplit("-", 1)[-1], version, meta, self.AUGMENTS)
+        return rows
+
+    def test_a_replay_file_gives_patch_champion_augments_and_score(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-462221664.rofl", "16.22.834.8910", [player("TahmKench", 37, 4, [1353, 1390, 9999])])
+            row = self.scan(folder)[0]
+        self.assertEqual((row["gameId"], row["patch"], row["champion"]), ("462221664", "16.22", "tahmkench"))
+        # an id the catalog does not know stays visible as its number; empty slots are dropped
+        self.assertEqual(row["augments"], ["tank-engine", "phenomenal-evil", "9999"])
+        self.assertEqual((row["kills"], row["deaths"], row["assists"], row["multikill"]), (37, 8, 37, 4))
+        self.assertTrue(row["won"])
+        self.assertEqual(row["minutes"], 24.9)
+
+    def test_no_player_name_or_id_leaves_the_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-1.rofl", "16.22.1.1", [player("Zeri", 14, 2, [1353])])
+            printed = json.dumps(self.scan(folder))
+        for secret in ("someone", "abc", "77"):
+            self.assertNotIn(secret, printed)
+
+    def test_best_rows_first_and_filters_by_champion_augment_and_patch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-1.rofl", "16.22.1.1", [player("Zeri", 14, 2, [1353]), player("TahmKench", 37, 4, [1353])])
+            rofl(folder, "TW2-2.rofl", "16.21.1.1", [player("Draven", 40, 5, [1390])])
+            rows = self.scan(folder)
+        self.assertEqual([row["champion"] for row in rc.rank_players(rows)], ["draven", "tahmkench", "zeri"])
+        self.assertEqual([row["champion"] for row in rc.rank_players(rows, patch="16.22")], ["tahmkench", "zeri"])
+        self.assertEqual([row["gameId"] for row in rc.rank_players(rows, augment="phenomenal-evil")], ["2"])
+        self.assertEqual([row["champion"] for row in rc.rank_players(rows, champion="Tahm Kench")], ["tahmkench"])
+
+    def test_a_file_that_is_not_a_replay_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "x.rofl"
+            path.write_bytes(b"not a replay at all, just some bytes")
+            with self.assertRaises(ValueError):
+                rc.read_rofl(path)
+
+
 if __name__ == "__main__":
     unittest.main()
