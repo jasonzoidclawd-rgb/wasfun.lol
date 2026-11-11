@@ -1,14 +1,14 @@
 {
   "voice": "en-US-AndrewMultilingualNeural",
   "rate": "+10%",
-  "caption_width": 26,
+  "caption_width": 40,
   "guide": "/pick/tahmkench",
   "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TahmKench_0.jpg",
   "scenes": [
     {
       "kind": "clip",
       "clip": "tahmkench-w2.webm",
-      "from": 3.0,
+      "from": 5.5,
       "title": "*37 kills* on Tahm Kench [[c:tk-37-game]]",
       "say": "This Tahm Kench got thirty-seven kills in one game. [[c:tk-37-game]]",
       "sub": "This Tahm Kench got *37 kills* in one game. [[c:tk-37-game]]"
@@ -23,14 +23,14 @@
     {
       "kind": "clip",
       "clip": "tahmkench-w2.webm",
-      "seconds": 4.2,
       "title": "*37 kills* on Tahm Kench [[c:tk-37-game]]",
       "say": "Honestly, it comes down to this card.",
       "card": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
         "name": "Tank Engine",
         "text": "Each takedown: +5% max health and size. Dying loses 65% of stacks. [[c:tank-engine]]"
-      }
+      },
+      "hold": 0.6
     },
     {
       "kind": "clip",
@@ -64,7 +64,8 @@
       "clip": "tahmkench-w3.webm",
       "from": 0.3,
       "title": "His *build* this game [[c:tk-37-items]]",
-      "say": "His items this game: Heartsteel, Warmog's Armor, Riftmaker and Rabadon's Deathcap. [[c:tk-37-items]]"
+      "say": "His items this game: Heartsteel, Warmog's Armor, Riftmaker and Rabadon's Deathcap. [[c:tk-37-items]]",
+      "sub": "His items: Heartsteel, Warmog's Armor, Riftmaker, Rabadon's Deathcap. [[c:tk-37-items]]"
     },
     {
       "kind": "clip",

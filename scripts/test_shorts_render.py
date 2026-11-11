@@ -21,8 +21,17 @@ class ShortsRenderTests(unittest.TestCase):
     def test_chunks_break_at_punctuation_and_keep_every_character(self):
         text = "拿了會變近戰，換來額外物攻、攻速、生命、跑速和吸血，犧牲的射程越多，加成越大。"
         pieces = render.chunks(text)
-        self.assertTrue(all(len(p) <= 13 for p in pieces))
-        self.assertEqual("".join(pieces).replace("，", ""), text.replace("，", ""))
+        self.assertTrue(all(len(p) <= 15 for p in pieces))
+        # a page break stands in for the comma it replaces; nothing else is lost
+        plain = lambda value: value.replace("，", "").replace("、", "")  # noqa: E731
+        self.assertEqual(plain("".join(pieces)), plain(text))
+
+    def test_a_caption_page_ends_at_its_comma_not_one_word_short(self):
+        self.assertEqual(render.chunks("這隻貪啃奇，一場殺了 37 個。"), ["這隻貪啃奇", "一場殺了 37 個。"])
+        self.assertEqual(render.chunks("每層最大生命和體型多 5%，沒有上限。"), ["每層最大生命和體型多 5%", "沒有上限。"])
+        pages = render.chunks("Every takedown adds a stack. Each stack is 5% more max health and size, with no cap.", 40)
+        self.assertEqual(pages[0], "Every takedown adds a stack.")
+        self.assertTrue(all(not page.endswith((" a", " of", " his", " the")) for page in pages), pages)
 
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)

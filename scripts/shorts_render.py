@@ -86,14 +86,19 @@ def segments(line: str, marks: list[str]) -> list[tuple[str, bool]]:
 
 
 def chunks(text: str, width: int = 13) -> list[str]:
-    """Split a sentence into subtitle pieces of at most `width` characters, at punctuation when possible."""
+    """Split a sentence into caption pages of about `width` characters. A page ends at
+    punctuation when one is in reach (up to two characters past the width), at a
+    space otherwise, so a page does not stop one word short of its comma."""
     out, rest = [], text.strip()
-    while len(rest) > width:
-        cut = max((i + 1 for i, ch in enumerate(rest[:width]) if ch in BREAK), default=width)
-        out.append(rest[:cut].strip(" ，,"))
+    while len(rest) > width + 2:
+        strong = max((i + 1 for i, ch in enumerate(rest[:width + 2]) if ch in BREAK and ch != " "), default=0)
+        soft = max((i + 1 for i, ch in enumerate(rest[:width]) if ch == " "), default=0)
+        floor = width * 0.4  # a page shorter than this reads as a stray word
+        cut = strong if strong >= floor else soft if soft >= floor else strong or soft or width
+        out.append(rest[:cut].strip(" ，、,"))
         rest = rest[cut:].strip()
     if rest:
-        out.append(rest.strip(" ，,"))
+        out.append(rest.strip(" ，、,"))
     return [piece for piece in out if piece]
 
 
@@ -204,6 +209,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     cache = work / "art"
     cache.mkdir(parents=True, exist_ok=True)
     huge, big, mid, small, tiny = (ImageFont.truetype(str(font), size) for size in (150, 96, 72, 50, 38))
+    headline_faces = [big] + [ImageFont.truetype(str(font), size) for size in (84, 72, 62)]
+    measure = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+
+    def headline_face(title: str):
+        """The largest face that keeps a headline on one line (a second line would sit on the footage)."""
+        return next((face for face in headline_faces if measure.textlength(title, font=face) <= W - 120), headline_faces[-1])
     art = lambda ref: Image.open(fetch(ref, cache, base))  # noqa: E731
 
     # background: the art, darkened, a little larger than the frame so it can drift
@@ -303,7 +314,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         current = next((piece for begin, end, piece in plan["subs"] if begin <= t < end), "")
         if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
             current = plan["subs"][-1][2]
-        if current:
+        if current and not plan["scene"].get("card"):  # an augment card takes the caption's place
             centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
 
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
@@ -411,7 +422,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         card = scene.get("card")
         if card:
             rise = ease((t - 0.2) / 0.3)
-            top = cy + ch - 250 + int(60 * (1 - rise))
+            top = cy + ch + 18 + int(60 * (1 - rise))  # under the footage, where the caption would be
             panel = Image.new("RGBA", (cw - 40, 230), (0, 0, 0, 0))
             panel_draw = ImageDraw.Draw(panel)
             panel_draw.rounded_rectangle((0, 0, cw - 41, 229), radius=26, fill=(12, 14, 30, 225), outline=(190, 160, 255, 255), width=4)
@@ -450,7 +461,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
         y = 300
         if title:
-            y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title, big, GOLD + (int(255 * rise),),
+            y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
+                         headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
                          marks=marked(scene.get("title", "")), hot=HOT)
         if scene.get("kind") == "clip":
             draw_clip(frame, draw, plan, t, fresh)
