@@ -113,6 +113,6 @@ Vercel 已經整站封鎖，所以不用「先灰雲指向 Vercel」那一步，
 
 5. **快取規則、清快取 Token、Bot Fight Mode 關閉**：照 Oracle 指南第 6 節 6–8 步，
    Token 填在 Mac mini 的 `sudo nano /etc/wasfun/deploy.env`。
-   檢查方式：`curl -sI https://wasfun.lol/zh-TW | grep -i cf-cache-status`，顯示 `HIT` 或 `MISS` 才代表快取規則生效；`DYNAMIC` 代表規則還沒設好，每次瀏覽都打到 Mac mini。
+   檢查方式：`curl -sI https://wasfun.lol/zh-TW | grep -i cf-cache-status`，顯示 `HIT` 或 `MISS` 才代表快取規則生效；`DYNAMIC` 代表規則還沒設好，每次瀏覽都打到 Mac mini。另外 `curl -s -o /dev/null -w '%{content_type}\n' https://wasfun.lol/` 必須是 `text/html`；若是 `text/x-component`，代表規則漏了 RSC 標頭排除，立刻停用規則並清除全部快取。
 
 6. 打開 <https://wasfun.lol/.well-known/wasfun-release.txt>，第三行是 `mac-mini` 就是切好了。
