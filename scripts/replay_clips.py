@@ -168,6 +168,11 @@ def highlight_windows(times: list[float], count: int, duration: float | None = N
     return sorted(best, key=lambda w: w["start"])
 
 
+def client_is_idle(phase: object) -> bool:
+    """True when the client's gameflow phase means nobody is in a lobby, queue, champion select or game."""
+    return phase in (None, "", "None", "EndOfGame", "PreEndOfGame", "WaitingForStats")
+
+
 def _key(name: object) -> str:
     return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
 
@@ -341,6 +346,11 @@ def cmd_record(args) -> int:
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:
         return 0
+
+    # opening a replay takes over the game window: never while the owner is in a lobby, queue or game
+    phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
+    if not client_is_idle(phase):
+        raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
 
     metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
     state = (metadata() or {}).get("state")

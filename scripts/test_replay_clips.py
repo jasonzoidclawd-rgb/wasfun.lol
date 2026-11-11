@@ -44,6 +44,12 @@ class ReplayClipTests(unittest.TestCase):
         ])
         self.assertEqual(rc.highlight_windows([], 2), [])
 
+    def test_recording_waits_for_an_idle_client(self):
+        for phase in (None, "None", "EndOfGame"):
+            self.assertTrue(rc.client_is_idle(phase))
+        for phase in ("Lobby", "Matchmaking", "ChampSelect", "InProgress", "Reconnect"):
+            self.assertFalse(rc.client_is_idle(phase))
+
     def test_clip_is_capped(self):
         times = [100.0 + 10 * i for i in range(8)]
         (window,) = rc.highlight_windows(times, 1)
