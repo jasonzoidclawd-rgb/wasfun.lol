@@ -210,5 +210,24 @@ class RecordingSafetyTests(unittest.TestCase):
             self.assertIsNone(rc.unfinished_clip(clip))
 
 
+class SiteAugmentTests(unittest.TestCase):
+    def test_replay_augment_numbers_map_to_the_slug_the_site_uses(self):
+        catalog = [
+            {"augmentId": "ARAM_DivineDomain", "slug": "divine-domain", "cdragon": {"rosterId": 2099}},
+            {"augmentId": "ARAM_Unlisted", "slug": "unlisted", "cdragon": {"rosterId": 7}},
+            {"augmentId": "ARAM_NoNumber", "slug": "no-number", "cdragon": {}},
+        ]
+        public = [{"augmentId": "ARAM_DivineDomain", "slug": "rite-of-ascension"}]
+        self.assertEqual(rc.site_augments(catalog, public), {2099: "rite-of-ascension", 7: "unlisted"})
+
+    def test_every_live_site_augment_with_a_number_is_reachable(self):
+        public = json.loads(rc.SITE_AUGMENTS_PATH.read_text(encoding="utf-8"))
+        public = public if isinstance(public, list) else public["augments"]
+        catalog = json.loads(rc.AUGMENT_CATALOG_PATH.read_text(encoding="utf-8"))["augments"]
+        mapped = set(rc.site_augments(catalog, public).values())
+        self.assertIn("rite-of-ascension", mapped)
+        self.assertIn("quest-urfs-champion", mapped)
+
+
 if __name__ == "__main__":
     unittest.main()

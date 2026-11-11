@@ -55,9 +55,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lcu_crawler import (  # noqa: E402
     DEFAULT_STATE_DIR,
     LcuHttp,
+    AUGMENT_CATALOG_PATH,
     find_lockfile,
     game_hash,
-    load_augments,
     load_champions,
     parse_lockfile,
 )
@@ -68,6 +68,7 @@ GAME_CFG_PATHS = (
 )
 REPLAY_API = "https://127.0.0.1:2999"
 REPLAY_DIR = Path.home() / "Documents" / "League of Legends" / "Replays"
+SITE_AUGMENTS_PATH = Path(__file__).resolve().parent.parent / "public" / "data" / "augments.json"
 DEFAULT_OUT = Path.home() / "Desktop" / "wasfun.lol" / ".shorts-review" / "replays"
 
 # A highlight is a run of takedowns the target took part in, each within
@@ -191,6 +192,21 @@ def read_rofl(path: Path) -> tuple[str, dict]:
 def _count(row: dict, key: str) -> int:
     value = str(row.get(key, "")).strip()
     return int(value) if value.lstrip("-").isdigit() else 0
+
+
+def site_augments(catalog: list[dict], public: list[dict]) -> dict[int, str]:
+    """The game's numeric augment id -> the slug the site uses. The internal catalog
+    knows the number and Riot's name id; its own slug is cut from that name id and
+    differs from the site's for many augments (divine-domain vs rite-of-ascension)."""
+    by_name_id = {row["augmentId"]: row["slug"] for row in public if row.get("augmentId") and row.get("slug")}
+    out = {}
+    for row in catalog:
+        number = (row.get("cdragon") or {}).get("rosterId")
+        if number is not None:
+            slug = by_name_id.get(row.get("augmentId")) or row.get("slug")
+            if slug:
+                out[int(number)] = slug
+    return out
 
 
 def rofl_players(game_id: str, version: str, meta: dict, augments: dict[int, str]) -> list[dict]:
@@ -432,7 +448,9 @@ def cmd_scan(args) -> int:
             patch = patch or ".".join(str(lcu.get("/lol-patch/v1/game-version")).split(".")[:2])
         except (SystemExit, urllib.error.URLError, OSError, TypeError):
             folder = folder or REPLAY_DIR
-    augments, rows = load_augments(), []
+    public = json.loads(SITE_AUGMENTS_PATH.read_text(encoding="utf-8"))
+    catalog = json.loads(AUGMENT_CATALOG_PATH.read_text(encoding="utf-8"))["augments"]
+    augments, rows = site_augments(catalog, public if isinstance(public, list) else public["augments"]), []
     for path in sorted(folder.glob("*.rofl")):
         try:
             version, meta = read_rofl(path)
