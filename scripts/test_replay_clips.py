@@ -166,6 +166,15 @@ class RoflScanTests(unittest.TestCase):
         self.assertTrue(row["won"])
         self.assertEqual(row["minutes"], 24.9)
 
+    def test_a_row_counts_each_multikill_size_apart_from_the_biggest_one(self):
+        # A largest multikill of 3 once read as "three triple kills" in a script.
+        meta = {"gameLength": "1646000", "statsJson": json.dumps([player(
+            "MonkeyKing", 31, 3, [], DOUBLE_KILLS="8", TRIPLE_KILLS="1", LARGEST_KILLING_SPREE="6")])}
+        row = rc.rofl_players("462830723", "16.22.834.8910", meta, {})[0]
+        self.assertEqual(row["multikill"], 3)
+        self.assertEqual(row["multikills"], {"double": 8, "triple": 1, "quadra": 0, "penta": 0})
+        self.assertEqual(row["spree"], 6)
+
     def test_no_player_name_or_id_leaves_the_file(self):
         with tempfile.TemporaryDirectory() as folder:
             rofl(folder, "TW2-1.rofl", "16.22.1.1", [player("Zeri", 14, 2, [1353])])

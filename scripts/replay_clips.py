@@ -223,7 +223,9 @@ def rofl_players(game_id: str, version: str, meta: dict, augments: dict[int, str
             "kills": _count(raw, "CHAMPIONS_KILLED"),
             "deaths": _count(raw, "NUM_DEATHS"),
             "assists": _count(raw, "ASSISTS"),
-            "multikill": _count(raw, "LARGEST_MULTI_KILL"),
+            "multikill": _count(raw, "LARGEST_MULTI_KILL"),  # the biggest one, not how many
+            "multikills": {size: _count(raw, f"{size.upper()}_KILLS") for size in ("double", "triple", "quadra", "penta")},
+            "spree": _count(raw, "LARGEST_KILLING_SPREE"),
             "damage": _count(raw, "TOTAL_DAMAGE_DEALT_TO_CHAMPIONS"),
             "won": raw.get("WIN") == "Win",
             "minutes": round(_count(meta, "gameLength") / 60000, 1),

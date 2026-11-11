@@ -201,9 +201,9 @@
   },
   {
     "id": "wk-31-game",
-    "text": "26.22 一場大混戰：悟空 31 殺 17 死 23 助攻，三殺 3 次，所屬隊伍落敗；增幅是閃光俠、大絕循環、衝鋒、活力流轉。",
+    "text": "26.22 一場大混戰：悟空 31 殺 17 死 23 助攻，雙殺 8 次、三殺 1 次，所屬隊伍落敗；增幅是閃光俠、大絕循環、衝鋒、活力流轉。",
     "source_kind": "owner_in_game",
-    "source_ref": "Replay file TW2-462830723.rofl (game version 16.22), end-of-game stats read with scripts/replay_clips.py scan on 2026-11-11: Wukong row CHAMPIONS_KILLED 31, NUM_DEATHS 17, ASSISTS 23, TRIPLE_KILLS 3, WIN Fail, PLAYER_AUGMENT_1-4. The footage is recorded from the same replay.",
+    "source_ref": "Replay file TW2-462830723.rofl (game version 16.22), end-of-game stats read with scripts/replay_clips.py scan on 2026-11-11: Wukong row CHAMPIONS_KILLED 31, NUM_DEATHS 17, ASSISTS 23, DOUBLE_KILLS 8, TRIPLE_KILLS 1, WIN Fail (re-read from the file header on 2026-11-12), PLAYER_AUGMENT_1-4. The footage is recorded from the same replay.",
     "checked_at": "2026-11-11",
     "patch": "26.22"
   },
@@ -269,6 +269,38 @@
     "source_kind": "aramkit",
     "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), augment rows with at least 400 games, ordered by the feed's champion-specific result; champions.kaisa.",
     "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "gv-game",
+    "text": "26.22 同一場大混戰：葛雷夫 20 殺 15 死 17 助攻，所屬隊伍獲勝；增幅是暴擊節奏、射程強化改造、狂暴一擊、降雪之日。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462830723.rofl (game version 16.22), end-of-game stats re-read from the file header on 2026-11-12: Graves row CHAMPIONS_KILLED 20, NUM_DEATHS 15, ASSISTS 17, WIN Win, PLAYER_AUGMENT_1-4. The footage is recorded from the same replay.",
+    "checked_at": "2026-11-12",
+    "patch": "26.22"
+  },
+  {
+    "id": "big-shot",
+    "text": "狂暴一擊：把 75% 的總攻速換成暴擊傷害，每 1% 攻速換 0.67% 暴擊傷害；另外獲得 25% 額外物攻和 35% 暴擊傷害。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json big-shot wikiDescription.",
+    "checked_at": "2026-11-12",
+    "patch": "26.22"
+  },
+  {
+    "id": "critical-rhythm",
+    "text": "暴擊節奏：暴擊時獲得 6% 額外攻速，持續 6 秒，最多疊 10 層共 60%；另外獲得 25% 暴擊率。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json critical-rhythm wikiDescription.",
+    "checked_at": "2026-11-12",
+    "patch": "26.22"
+  },
+  {
+    "id": "gv-rank",
+    "text": "26.22 數據：葛雷夫至少 400 筆的 122 張增幅裡，射程強化改造排第 45、狂暴一擊第 51、降雪之日第 57、暴擊節奏第 71；拔劍吧排第 1，它會把英雄變成近戰。",
+    "source_kind": "aramkit",
+    "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), augment rows with at least 400 games, ordered by the feed's champion-specific result; champions.graves. Melee: public/data/augments.json draw-your-sword wikiDescription.",
+    "checked_at": "2026-11-12",
     "patch": "26.22"
   }
 ]

@@ -1,0 +1,88 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "caption_width": 40,
+  "guide": "/pick/graves",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Graves_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "graves-w1.webm",
+      "from": 0.5,
+      "title": "*20 kills* on Graves [[c:gv-game]]",
+      "say": "This Graves got twenty kills, and won the game. [[c:gv-game]]",
+      "sub": "This Graves got *20 kills*, and won the game. [[c:gv-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w1.webm",
+      "title": "*20 kills* on Graves [[c:gv-game]]",
+      "hold": 0.4,
+      "say": "His trick: he trades attack speed for crit damage.",
+      "sub": "His trick: he trades *attack speed* for *crit damage*."
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "from": 0.5,
+      "hold": 0.6,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+        "name": "Big Shot",
+        "text": "Convert 75% of attack speed into crit damage. Plus 25% bonus AD and 35% crit damage [[c:big-shot]]"
+      },
+      "title": "The build: *Big Shot* [[c:big-shot]]",
+      "say": "It all runs on this prismatic card. Big Shot."
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "title": "The build: *Big Shot* [[c:big-shot]]",
+      "say": "It turns seventy-five percent of his attack speed into crit damage. [[c:big-shot]]",
+      "sub": "It turns *75% of his attack speed* into crit damage. [[c:big-shot]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "title": "The build: *Big Shot* [[c:big-shot]]",
+      "say": "So where does the attack speed come from? Critical Rhythm. Every crit gives six percent attack speed, up to ten stacks. [[c:critical-rhythm]]",
+      "sub": "Where does the attack speed come from? *Critical Rhythm*. Every crit gives 6% attack speed, up to 10 stacks. [[c:critical-rhythm]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "title": "The build: *Big Shot* [[c:big-shot]]",
+      "hold": 0.4,
+      "say": "Crits give attack speed. Attack speed becomes crit damage.",
+      "sub": "Crits give attack speed. Attack speed becomes *crit damage*."
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w3.webm",
+      "from": 0.5,
+      "title": "What 26.22 data says [[c:gv-rank]]",
+      "say": "But in patch twenty-six twenty-two data, out of his hundred and twenty-two augments, these two rank fifty-first and seventy-first. [[c:gv-rank]]",
+      "sub": "But in 26.22 data, out of his 122 augments, these two rank *51st and 71st*. [[c:gv-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w3.webm",
+      "title": "What 26.22 data says [[c:gv-rank]]",
+      "say": "Number one is Draw Your Sword, a card that turns him melee. [[c:gv-rank]]",
+      "sub": "Number one is *Draw Your Sword*, a card that turns him *melee*. [[c:gv-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w3.webm",
+      "title": "What 26.22 data says [[c:gv-rank]]",
+      "hold": 0.6,
+      "say": "A win doesn't mean it was the best pick.",
+      "sub": "A win *doesn't mean it was the best pick*."
+    }
+  ],
+  "end": {
+    "title": "Three cards. Which one?",
+    "say": "Three cards and no idea which to take? Open the wasfun Pick screen. It grades every one.",
+    "line": "wasfun.lol Pick screen: Graves"
+  }
+}
