@@ -34,8 +34,126 @@ def _sorted(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: (row["id"], row["slug"]))
 
 
-def normalize_augment_entities(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Adapt the established Mayhem augment extractor without changing its ids."""
+AUGMENT_NUMBER_GROUPS = ("values", "formulas")
+
+
+def _data_value(values: Any) -> float | list[float] | None:
+    """One spell DataValue: a number when all ranks agree, else the rank list.
+
+    The bins store float32 (0.15 reads 0.15000000596046448); six significant
+    digits give back the number Riot typed.
+    """
+    if not isinstance(values, list) or not values:
+        return None
+    if not all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in values):
+        return None
+    rounded = [float(f"{value:.6g}") for value in values]
+    return rounded[0] if len(set(rounded)) == 1 else rounded
+
+
+def _spell_data_values(row: Any) -> dict[str, float | list[float]]:
+    spell = row.get("mSpell") if isinstance(row, dict) else None
+    entries = spell.get("DataValues") if isinstance(spell, dict) else None
+    out: dict[str, float | list[float]] = {}
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str) or not entry["name"]:
+            continue
+        value = _data_value(entry.get("values"))
+        if value is not None:
+            out[entry["name"]] = value
+    return out
+
+
+# Calculation fields that only steer how a tooltip prints a number.
+_FORMULA_DISPLAY_FIELDS = frozenset({
+    "__type", "mSimpleTooltipCalculationDisplay", "mExpandedTooltipCalculationDisplay",
+    "mPrecision", "mDisplayAsPercent", "tooltipOnly",
+})
+
+
+def _formula_leaves(value: Any, path: str, out: dict[str, float | str]) -> None:
+    if isinstance(value, bool) or value is None:
+        return
+    if isinstance(value, (int, float)):
+        out[path] = float(f"{value:.6g}")
+    elif isinstance(value, str):
+        out[path] = value
+    elif isinstance(value, list):
+        for index, entry in enumerate(value):
+            _formula_leaves(entry, f"{path}.{index}", out)
+    elif isinstance(value, dict):
+        for key in sorted(value):
+            if key in _FORMULA_DISPLAY_FIELDS:
+                continue
+            # "Calc_Damage.mFormulaParts.0.mEndValue" reads "Calc_Damage.0.EndValue"
+            if key == "mFormulaParts":
+                _formula_leaves(value[key], path, out)
+                continue
+            label = key[1:] if len(key) > 1 and key[0] == "m" and key[1].isupper() else key
+            _formula_leaves(value[key], f"{path}.{label}", out)
+
+
+def _spell_formulas(row: Any) -> dict[str, float | str]:
+    """Every number (and named reference) inside a spell's mSpellCalculations, by path."""
+    spell = row.get("mSpell") if isinstance(row, dict) else None
+    calculations = spell.get("mSpellCalculations") if isinstance(spell, dict) else None
+    out: dict[str, float | str] = {}
+    for name in sorted(calculations) if isinstance(calculations, dict) else []:
+        _formula_leaves(calculations[name], str(name), out)
+    return out
+
+
+def augment_numbers(kiwi_bin: Any) -> dict[str, dict[str, dict[str, Any]]]:
+    """AugmentNameId → {"values": ..., "formulas": ...}, the numbers behind its tooltip.
+
+    Riot tunes augments in Mayhem's kiwi.bin without touching the tooltip text,
+    so a tooltip diff alone misses the change. 26.22 did it both ways:
+      values    spell DataValues (Weapon of Destiny's four penetration values);
+      formulas  numbers written inside mSpellCalculations (BEES 75-200 became
+                75-140, with no DataValue behind it).
+    Spells are found by following RootSpell and AdditionalSpells, never by
+    folder: 36 additional spells sit under hashed keys. Root-spell entries keep
+    their name; an additional spell's are keyed `<spell>.<name>` (Snap Back's
+    only numbers live there). `DataValuesModeOverride` is Arena's and is not read.
+    """
+    if not isinstance(kiwi_bin, dict):
+        return {}
+    out: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in kiwi_bin.values():
+        if not isinstance(row, dict) or row.get("__type") != "AugmentData":
+            continue
+        name_id = row.get("AugmentNameId")
+        if not isinstance(name_id, str) or not name_id or name_id in out:
+            continue
+        root = kiwi_bin.get(row.get("RootSpell")) if isinstance(row.get("RootSpell"), str) else None
+        values: dict[str, Any] = dict(_spell_data_values(root))
+        formulas: dict[str, Any] = dict(_spell_formulas(root))
+        extra = row.get("AdditionalSpells")
+        for link in extra if isinstance(extra, list) else []:
+            spell_row = kiwi_bin.get(link) if isinstance(link, str) else None
+            label = str((spell_row or {}).get("ObjectName") or str(link).rsplit("/", 1)[-1])
+            for name, value in _spell_data_values(spell_row).items():
+                if name not in values:
+                    values[f"{label}.{name}"] = value
+            for name, value in _spell_formulas(spell_row).items():
+                formulas[f"{label}.{name}"] = value
+        groups = {key: group for key, group in (("values", values), ("formulas", formulas)) if group}
+        if groups:
+            out[name_id] = groups
+    return out
+
+
+def normalize_augment_entities(
+    rows: list[dict[str, Any]],
+    numbers: dict[str, dict[str, dict[str, Any]]] | None = None,
+) -> list[dict[str, Any]]:
+    """Adapt the established Mayhem augment extractor without changing its ids.
+
+    `numbers` is `augment_numbers(kiwi.bin)`; an augment it covers gets
+    `fields.values` / `fields.formulas`, which the snapshot diff compares only
+    between two snapshots that both carry the group
+    (cdragon_snapshot_diff.OPTIONAL_FIELD_GROUPS).
+    """
     normalized = []
     for row in rows:
         canonical_id = row.get("nameId") or row.get("augmentId")
@@ -53,6 +171,9 @@ def normalize_augment_entities(rows: list[dict[str, Any]]) -> list[dict[str, Any
                 "tooltip": row.get("tooltip", ""),
             },
         }
+        for group, entries in ((numbers or {}).get(str(canonical_id)) or {}).items():
+            if group in AUGMENT_NUMBER_GROUPS and entries:
+                entity["fields"][group] = copy.deepcopy(entries)
         # Art is carried beside `fields`, never in them: a moved icon file is
         # not a gameplay change and must not surface as a patch event.
         icon = _icon_path(row.get("icon"))

@@ -15,6 +15,7 @@ from cdragon_patch_pipeline import (
     _latest_patch_label,
     build_branch_update,
     fetch_branch_entities,
+    previous_augment_numbers,
     promote_branch,
     read_snapshot_lineage,
 )
@@ -383,7 +384,7 @@ def _detail(champ_id, alias, name, *, derived=False):
     return detail
 
 
-def make_cdragon_fetcher(prime_count=40, variant_count=10, missing_bins=()):
+def make_cdragon_fetcher(prime_count=40, variant_count=10, missing_bins=(), kiwi_bin=None):
     """Fake CDragon exposing prime champions plus Jade_* derived variants."""
     primes = [(i, f"Champ{i}", f"Champ {i}") for i in range(1, prime_count + 1)]
     variants = [(60000 + i, f"Jade_Champ{i}", f"Champ {i}") for i in range(1, variant_count + 1)]
@@ -404,6 +405,10 @@ def make_cdragon_fetcher(prime_count=40, variant_count=10, missing_bins=()):
             return summary
         if url.endswith("/items.json"):
             return []
+        if url.endswith("/kiwi.bin.json"):
+            if kiwi_bin is None:
+                raise HTTPError(url, 404, "Not Found", {}, None)
+            return kiwi_bin
         match = re.search(r"/champions/(\d+)\.json$", url)
         if match:
             return details[match.group(1)]
@@ -443,6 +448,35 @@ class CDragonSourceShapeTests(unittest.TestCase):
         with self.assertRaises(SnapshotValidationError) as ctx:
             fetch_branch_entities("latest", fetch_json=fetch, known_base_stats=known)
         self.assertIn("acquisition collapse", str(ctx.exception))
+
+    def test_augment_numbers_come_from_kiwi_bin_and_carry_forward_when_it_is_missing(self):
+        spell = "Maps/ModeSpecificData/Augments/Fortified/Augment_Fortified"
+        kiwi_bin = {
+            "Maps/ModeSpecificData/Augments/Fortified": {
+                "__type": "AugmentData", "AugmentNameId": "Fortified", "RootSpell": spell,
+            },
+            spell: {"mSpell": {"DataValues": [{"name": "FlatArmor", "values": [20.0] * 7}]}},
+        }
+        fetch, _ = make_cdragon_fetcher(prime_count=5, variant_count=0, kiwi_bin=kiwi_bin)
+        report: dict = {}
+        fetch_branch_entities("latest", fetch_json=fetch, report=report)
+        self.assertEqual(report["augment_numbers"], {"augments": 1, "carried_forward": False})
+
+        # kiwi.bin gone: the lane still promotes and keeps the last numbers
+        fetch, _ = make_cdragon_fetcher(prime_count=5, variant_count=0)
+        report = {}
+        known = {"Fortified": {"values": {"FlatArmor": 20.0}}}
+        fetch_branch_entities("latest", fetch_json=fetch, known_augment_numbers=known, report=report)
+        self.assertEqual(report["augment_numbers"], {"augments": 1, "carried_forward": True})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            internal = Path(tmp)
+            (internal / "cdragon-augment-latest.json").write_text(json.dumps({"entities": [
+                {"id": "Fortified", "fields": {"name": "Fortified", "values": {"FlatArmor": 20.0}, "formulas": {}}},
+                {"id": "Plain", "fields": {"name": "Plain"}},
+            ]}))
+            self.assertEqual(previous_augment_numbers(internal, "latest"), known)
+            self.assertEqual(previous_augment_numbers(internal, "pbe"), {})
 
     def test_non_404_errors_still_abort(self):
         fetch, _ = make_cdragon_fetcher(prime_count=5)

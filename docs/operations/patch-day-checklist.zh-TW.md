@@ -44,6 +44,13 @@
 2. **池子清單**：Update Data 的輸出有一行 `kiwi pool: N entries; admitted by pool only: [...]`。
    新卡字串只有雜湊鍵時是靠這行進目錄；看到 `[WARN] kiwi.bin augment pool unreadable` 代表 CDragon 改了格式，新卡會進不來，先修。
    `kiwi key but not in pool` 只是報告，不會把卡標成移除。
+2a. **只改數字的增幅改動**：每次刷新會把每張增幅的技能數值（CDragon `kiwi.bin` 的 DataValues）和
+   計算公式裡的數字（mSpellCalculations）存進快照，和上一版正式服、以及 PBE 逐項比對。說明文字沒變、
+   只有數字變的改動會以 `values.<名稱>`（26.22 命定武器的四項穿透）或 `formulas.<公式>.<位置>`
+   （26.22 小蜜蜂 75-200 → 75-140）出現在 `patch-events.json`／`pbe-preview.json` 和版本頁。
+   Update Data 輸出若有 `augment numbers not read ... carried forward` 代表這次沒抓到 `kiwi.bin`，
+   這一輪沿用上次的數字、不會報改動，下一輪抓到就會比出來。
+   版本日前一天看 PBE 預覽頁有沒有 `values.`／`formulas.` 開頭的改動，逐項對照 Riot 說明。
 2b. **NEW 標籤解析**：`newAugments` 數量 = Riot 頁面綠色 NEW 的數量；沒有稜彩／黃金
    資訊時，名稱要能對上資料庫並帶出稀有度（`riot_release_manifests` 的名稱比對）。
 3. **增幅裝置版本標籤**：新增的、以及人工覆核名單（`data/internal/augment-playable-patch.json`）
@@ -97,4 +104,12 @@
 - 4 個新主秀（決勝賭豪 劫、巨擘 燼、幻靈夜總會、Bit Rush）：主秀頁資料來自正式服字串，上線後下一次刷新才會有。
 - 官方預告沒提大亂鬥；英雄改動以 Riot 正式說明為準。
 - 史萊姆時間的數字 PBE 沒給，上線後再補翻譯。
-
+- 只改數字（11/11 在 Mini 比 CDragon `kiwi.bin`）：
+  - PBE 16.23.8373184 對正式服：GroupHug MinRange 500 → 600、Salvation AuraCooldown 90 → 70、
+    The Boom and the Bass 傷害 50-200 → 50-175 且係數 0.5 → 0.4、0.3 → 0.25、Firefox 35-160 → 45-200 且係數 0.25 → 0.4、
+    彈跳蜜蜂 0.5-1.0 → 固定 0.6、No Mana No Problem 0.8 → 1.0。上線與否以 Riot 26.23 說明為準。
+  - 26.22 補記（當時快照只比文字，版本頁沒抓到）：命定武器 UpgradeArmorPenFlat 35 → 20、UpgradeMagicPenFlat 25 → 15、
+    UpgradeArmorPenPercent 0.25 → 0.15、UpgradeMagicPenPercent 0.15 → 0.09；小蜜蜂 75-200 → 75-140；
+    Armored Impact 50-125 → 25-125；Dark Wind 治療 50-200 → 75-300；Squishy Slappy Grab 護盾 50-200 → 100-300、係數 0.5 → 0.7；
+    Take'em Down Down Down 改為固定 17%；Titan's Pulse 成長改動；Dawnbringer's Resolve HealAmount 0.30 → 0.35；
+    I'm the Juggernaut Stacks_Max 10 → 7；Soul Eater HealthGainPerStack 20 → 30。
