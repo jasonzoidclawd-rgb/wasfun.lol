@@ -91,16 +91,57 @@ def chunks(text: str, width: int = 13) -> list[str]:
     space otherwise, so a page does not stop one word short of its comma."""
     out, rest = [], text.strip()
     while len(rest) > width + 2:
+        # 26.22, 120,000 and wasfun.lol stay whole: Latin punctuation ends a page only before a space
         strong = max((i + 1 for i, ch in enumerate(rest[:width + 2]) if ch in BREAK and ch != " "
-                      and not (ch in ".," and rest[i - 1:i].isdigit() and rest[i + 1:i + 2].isdigit())), default=0)  # 26.22, 120,000
-        soft = max((i + 1 for i, ch in enumerate(rest[:width]) if ch == " "), default=0)
+                      and not (ch in ".,:;!?" and rest[i + 1:i + 2].strip())), default=0)
+        spaces = [i + 1 for i, ch in enumerate(rest[:width]) if ch == " "]
+        soft = max(spaces, default=0)
         floor = width * 0.4  # a page shorter than this reads as a stray word
         cut = strong if strong >= floor else soft if soft >= floor else strong or soft or width
+        if cut == soft and strong < floor and len(rest) - cut < floor:
+            cut = min(spaces, key=lambda at: abs(at - len(rest) / 2))  # two even pages, not a page and a stray word
         out.append(rest[:cut].strip(" ，、,"))
         rest = rest[cut:].strip()
     if rest:
         out.append(rest.strip(" ，、,"))
     return [piece for piece in out if piece]
+
+
+CLOSERS = "，。！？、：；,.!?:;）」』"  # never the first character of a line
+
+
+def greedy(text: str, measure, width: float) -> list[str]:
+    """Lines no wider than `width` by `measure`. Words stay whole; text without spaces breaks between characters."""
+    lines, line = [], ""
+    for word in text.split(" "):
+        candidate = f"{line} {word}" if line else word
+        if measure(candidate) <= width:
+            line = candidate
+            continue
+        if line:
+            lines.append(line)
+        line = ""
+        for ch in word:
+            if measure(line + ch) > width and line and ch not in CLOSERS:
+                lines.append(line)
+                line = ch
+            else:
+                line += ch
+    return lines + [line] if line else lines
+
+
+def balanced(text: str, measure, width: float) -> list[str]:
+    """The same number of lines as `greedy`, but about equally long, so a wrap never
+    leaves one word or one character alone on the last line."""
+    lines = greedy(text, measure, width)
+    if len(lines) < 2:
+        return lines
+    narrow = measure(text) / len(lines)
+    for step in range(13):
+        tried = greedy(text, measure, narrow + (width - narrow) * step / 12)
+        if len(tried) == len(lines):
+            return tried
+    return lines
 
 
 def timed(pieces: list[str], duration: float) -> list[tuple[float, float, str]]:
@@ -196,9 +237,19 @@ def voice(text: str, name: str, rate: str, out: Path) -> Path:
         run("say", "-v", "Meijia", "-o", str(raw), text)
     else:
         raise SystemExit("no voice: install edge-tts (pip install edge-tts) or run on macOS")
-    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
-    target = out.with_suffix(".wav")
-    run("ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", f"{trim},areverse,{trim},areverse", "-ar", "44100", "-ac", "1", str(target))
+    return tidy(raw, out.with_suffix(".wav"))
+
+
+TRIM = "silenceremove=start_periods=1:start_threshold=-45dB"
+# a pause inside a line longer than PAUSE seconds is cut down to PAUSE (voices rest about a second after ？ and 。)
+PAUSE = 0.35
+SQUEEZE = f"silenceremove=stop_periods=-1:stop_duration={PAUSE}:stop_threshold=-45dB"
+
+
+def tidy(raw: Path, target: Path) -> Path:
+    """Trim the silence a voice pads a line with, and shorten long pauses inside it."""
+    run("ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", f"{TRIM},areverse,{TRIM},areverse,{SQUEEZE}",
+        "-ar", "44100", "-ac", "1", str(target))
     if length(target) < 0.3:  # nothing but silence (a stub voice): keep the original length
         run("ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ar", "44100", "-ac", "1", str(target))
     return target
@@ -230,25 +281,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     black = Image.new("RGB", (W, H), (0, 0, 0))
 
     def wrap(draw, text: str, face, width: int) -> list[str]:
-        lines, line = [], ""
-        for word in text.split(" "):
-            candidate = f"{line} {word}" if line else word
-            if draw.textlength(candidate, font=face) <= width:
-                line = candidate
-                continue
-            if line:
-                lines.append(line)
-            line = ""
-            for ch in word:
-                if draw.textlength(line + ch, font=face) > width and line:
-                    lines.append(line)
-                    line = ch
-                else:
-                    line += ch
-        return lines + [line] if line else lines
+        return greedy(text, lambda value: draw.textlength(value, font=face), width)
 
     def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD) -> int:
-        for line in wrap(draw, text, face, W - 120):
+        for line in balanced(text, lambda value: draw.textlength(value, font=face), W - 120):
             box = draw.textbbox((0, 0), line, font=face)
             x = (W - draw.textlength(line, font=face)) // 2
             for run_text, coloured in segments(line, list(marks)):
@@ -304,7 +340,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
-        plan["subs"] = timed(chunks(shown, int(board.get("caption_width", 13))), said or seconds) if shown else []
+        pages = [shown] if scene is scenes[-1] else chunks(shown, int(board.get("caption_width", 13)))  # the end card's line stays whole
+        plan["subs"] = timed(pages, said or seconds) if shown else []
         plan["marks"] = marked(scene.get("sub") or scene.get("say", ""))
         plan["seconds"] = seconds
         plans.append(plan)

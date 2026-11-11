@@ -7,7 +7,7 @@
     {
       "kind": "clip",
       "clip": "graves-w1.webm",
-      "from": 0.5,
+      "from": 7.0,
       "title": "*20 殺* 的葛雷夫 [[c:gv-game]]",
       "say": "這隻葛雷夫，二十殺，而且這場贏了。[[c:gv-game]]",
       "sub": "這隻葛雷夫 *20 殺*，而且這場贏了。[[c:gv-game]]"
@@ -22,8 +22,7 @@
     },
     {
       "kind": "clip",
-      "clip": "graves-w2.webm",
-      "from": 0.5,
+      "clip": "graves-w1.webm",
       "hold": 0.6,
       "card": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
@@ -36,6 +35,7 @@
     {
       "kind": "clip",
       "clip": "graves-w2.webm",
+      "from": 3.3,
       "title": "他的套路：*狂暴一擊* [[c:big-shot]]",
       "say": "它把百分之七十五的攻速，換成暴擊傷害。[[c:big-shot]]",
       "sub": "它把 *75% 的攻速*，換成暴擊傷害。[[c:big-shot]]"
@@ -58,10 +58,10 @@
     {
       "kind": "clip",
       "clip": "graves-w3.webm",
-      "from": 0.5,
+      "from": 6.0,
       "title": "但 26.22 的數據說 [[c:gv-rank]]",
-      "say": "但在二十六點二二的數據裡，葛雷夫有一百二十二張增幅，這兩張排第五十一和第七十一。[[c:gv-rank]]",
-      "sub": "但 26.22 的數據裡，葛雷夫有 122 張增幅，這兩張排*第 51 和第 71*。[[c:gv-rank]]"
+      "say": "但在二十六點二二的數據裡，葛雷夫有一百二十二張增幅，狂暴一擊排第五十一，暴擊節奏排第七十一。[[c:gv-rank]]",
+      "sub": "但 26.22 的數據裡，葛雷夫有 122 張增幅，狂暴一擊排*第 51*，暴擊節奏排*第 71*。[[c:gv-rank]]"
     },
     {
       "kind": "clip",

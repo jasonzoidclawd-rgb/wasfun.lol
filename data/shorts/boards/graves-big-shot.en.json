@@ -8,7 +8,7 @@
     {
       "kind": "clip",
       "clip": "graves-w1.webm",
-      "from": 0.5,
+      "from": 7.0,
       "title": "*20 kills* on Graves [[c:gv-game]]",
       "say": "This Graves got twenty kills, and won the game. [[c:gv-game]]",
       "sub": "This Graves got *20 kills*, and won the game. [[c:gv-game]]"
@@ -18,13 +18,12 @@
       "clip": "graves-w1.webm",
       "title": "*20 kills* on Graves [[c:gv-game]]",
       "hold": 0.4,
-      "say": "His trick: he trades attack speed for crit damage.",
-      "sub": "His trick: he trades *attack speed* for *crit damage*."
+      "say": "He trades attack speed for crit damage.",
+      "sub": "He trades *attack speed* for *crit damage*."
     },
     {
       "kind": "clip",
-      "clip": "graves-w2.webm",
-      "from": 0.5,
+      "clip": "graves-w1.webm",
       "hold": 0.6,
       "card": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
@@ -37,6 +36,7 @@
     {
       "kind": "clip",
       "clip": "graves-w2.webm",
+      "from": 3.3,
       "title": "The build: *Big Shot* [[c:big-shot]]",
       "say": "It turns seventy-five percent of his attack speed into crit damage. [[c:big-shot]]",
       "sub": "It turns *75% of his attack speed* into crit damage. [[c:big-shot]]"
@@ -59,10 +59,10 @@
     {
       "kind": "clip",
       "clip": "graves-w3.webm",
-      "from": 0.5,
+      "from": 6.0,
       "title": "What 26.22 data says [[c:gv-rank]]",
-      "say": "But in patch twenty-six twenty-two data, out of his hundred and twenty-two augments, these two rank fifty-first and seventy-first. [[c:gv-rank]]",
-      "sub": "But in 26.22 data, out of his 122 augments, these two rank *51st and 71st*. [[c:gv-rank]]"
+      "say": "But in patch twenty-six twenty-two data, out of his hundred and twenty-two augments, Big Shot ranks fifty-first and Critical Rhythm seventy-first. [[c:gv-rank]]",
+      "sub": "But in 26.22 data, out of his 122 augments, Big Shot ranks *51st* and Critical Rhythm *71st*. [[c:gv-rank]]"
     },
     {
       "kind": "clip",

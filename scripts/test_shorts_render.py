@@ -1,5 +1,8 @@
 """Storyboard checks and the subtitle helpers of the shorts renderer (no rendering)."""
 import json
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -33,6 +36,34 @@ class ShortsRenderTests(unittest.TestCase):
         pages = render.chunks("Every takedown adds a stack. Each stack is 5% more max health and size, with no cap.", 40)
         self.assertEqual(pages[0], "Every takedown adds a stack.")
         self.assertTrue(all(not page.endswith((" a", " of", " his", " the")) for page in pages), pages)
+
+    def test_a_site_address_is_never_split_at_its_dot(self):
+        self.assertEqual(render.chunks("wasfun.lol 選擇畫面：葛雷夫"), ["wasfun.lol", "選擇畫面：葛雷夫"])
+
+    def test_two_latin_pages_split_near_the_middle_not_before_the_last_word(self):
+        pages = render.chunks("His trick is that he trades attack speed for crit damage.", 40)
+        self.assertEqual(len(pages), 2)
+        self.assertGreaterEqual(min(len(page) for page in pages), 16)
+
+    def test_a_wrapped_caption_leaves_no_word_or_character_alone(self):
+        # the first renders showed 「…越來越大 / 隻。」 and "This Tahm Kench got 37 / kills"
+        # a full stop never starts a line: it hangs on the one before
+        self.assertEqual(render.greedy("坦克引擎每層讓他越來越大隻。", len, 13), ["坦克引擎每層讓他越來越大隻。"])
+        self.assertEqual(render.balanced("參與擊殺就疊一層，每層讓他越來越大隻。", len, 13), ["參與擊殺就疊一層，", "每層讓他越來越大隻。"])
+        self.assertEqual(render.balanced("This Tahm Kench got 37 kills", len, 24), ["This Tahm Kench", "got 37 kills"])
+        self.assertEqual(render.balanced("fits on one line", len, 24), ["fits on one line"])
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+    def test_a_long_pause_inside_a_voiced_line_is_shortened(self):
+        with tempfile.TemporaryDirectory() as folder:
+            raw = Path(folder) / "raw.wav"
+            # half a second of silence, a tone, 1.2 s of silence, a tone, half a second of silence
+            tone = "sine=frequency=440:duration=0.5"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", tone, "-f", "lavfi", "-i", tone, "-filter_complex",
+                            "[0]adelay=500[a];[1]adelay=1200,apad=pad_dur=0.5[b];[a][b]concat=n=2:v=0:a=1", str(raw)], check=True)
+            self.assertAlmostEqual(render.length(raw), 3.2, delta=0.1)
+            spoken = render.length(render.tidy(raw, Path(folder) / "tidy.wav"))
+        self.assertAlmostEqual(spoken, 0.5 + render.PAUSE + 0.5, delta=0.12)
 
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)
