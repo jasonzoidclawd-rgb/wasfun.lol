@@ -61,6 +61,13 @@ class ShortsRenderTests(unittest.TestCase):
         # a break far from the middle is not worth its comma
         self.assertGreaterEqual(min(map(len, render.balanced("贏了，不代表你真的選到最好的那張。", len, 13))), 8)
 
+    def test_chinese_text_with_a_latin_word_breaks_at_the_space(self):
+        # the third render showed 「wasfun.lol 選 / 擇畫面：葛雷夫」: Latin letters are narrow, so the even split fell inside 選擇
+        pixels = lambda value: sum(1.0 if ord(ch) > 0x2E7F else 0.55 for ch in value)  # noqa: E731
+        self.assertEqual(render.balanced("wasfun.lol 選擇畫面：葛雷夫", pixels, 13), ["wasfun.lol", "選擇畫面：葛雷夫"])
+        # the seam before a number is fine, the one after it is not
+        self.assertFalse(render.balanced("他這一場一個人就殺了 37 個敵人。", pixels, 13)[0].endswith("37"))
+
     def test_a_line_break_written_in_the_text_is_kept(self):
         self.assertEqual(render.balanced("wasfun.lol\nPick screen: Wukong", len, 24), ["wasfun.lol", "Pick screen: Wukong"])
 

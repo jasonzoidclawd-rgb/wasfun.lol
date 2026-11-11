@@ -165,6 +165,8 @@ def two_lines(text: str, measure, width: float) -> list[str] | None:
         if not first or not second or measure(first) > width or measure(second) > width:
             continue
         score = abs(measure(first) - measure(second))
+        if before == " " and any(wide(ch) for ch in text):
+            score -= 0.3 * width  # in Chinese text a space is a seam: 「wasfun.lol / 選擇畫面」, not 「wasfun.lol 選 / 擇畫面」
         if first[-1] in CLOSERS:
             score -= 0.45 * width  # 「暴擊換攻速，/ 攻速再換暴擊傷害。」 reads better than an even split inside a word
         if first[-1].isdigit():
