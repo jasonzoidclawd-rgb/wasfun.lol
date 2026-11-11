@@ -91,7 +91,8 @@ def chunks(text: str, width: int = 13) -> list[str]:
     space otherwise, so a page does not stop one word short of its comma."""
     out, rest = [], text.strip()
     while len(rest) > width + 2:
-        strong = max((i + 1 for i, ch in enumerate(rest[:width + 2]) if ch in BREAK and ch != " "), default=0)
+        strong = max((i + 1 for i, ch in enumerate(rest[:width + 2]) if ch in BREAK and ch != " "
+                      and not (ch in ".," and rest[i - 1:i].isdigit() and rest[i + 1:i + 2].isdigit())), default=0)  # 26.22, 120,000
         soft = max((i + 1 for i, ch in enumerate(rest[:width]) if ch == " "), default=0)
         floor = width * 0.4  # a page shorter than this reads as a stray word
         cut = strong if strong >= floor else soft if soft >= floor else strong or soft or width

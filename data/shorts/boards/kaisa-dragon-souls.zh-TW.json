@@ -1,0 +1,71 @@
+{
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/pick/kaisa",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "from": 4.6,
+      "title": "傷害全場最高的 *凱莎* [[c:ks-game]]",
+      "say": "這隻凱莎打了大約十二萬傷害，十個人裡最高。[[c:ks-game]]",
+      "sub": "這隻凱莎打了*約 12 萬傷害*，十個人裡最高。[[c:ks-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "title": "傷害全場最高的 *凱莎* [[c:ks-game]]",
+      "say": "她的增幅很少見：一個人拿了兩個龍魂。[[c:ks-game]]",
+      "sub": "她的增幅很少見：一個人拿了*兩個龍魂*。[[c:ks-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "title": "一個人 *兩個龍魂* [[c:dragon-souls]]",
+      "say": "煉獄惡靈給一個，海克斯科技龍魂再給一個。[[c:dragon-souls]]",
+      "sub": "*煉獄惡靈*給一個，*海克斯科技龍魂*再給一個。[[c:dragon-souls]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "title": "26.22 的數據怎麼說 [[c:ks-rank]]",
+      "say": "在二十六點二二的數據裡，她有一百三十六張增幅，這兩張排第三十六和第四十四，算前段。[[c:ks-rank]]",
+      "sub": "26.22 的數據裡，她有 136 張增幅，這兩張排*第 36 和第 44*，算前段。[[c:ks-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w3.webm",
+      "from": 0.5,
+      "hold": 0.5,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/pandoras_box_small.png",
+        "name": "潘朵拉的寶盒",
+        "text": "拿一張隨機稜彩，並把現有的增幅全換成隨機稜彩 [[c:pandora]]"
+      },
+      "title": "26.22 的數據怎麼說 [[c:ks-rank]]",
+      "say": "問題在第四張。"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w3.webm",
+      "title": "26.22 的數據怎麼說 [[c:ks-rank]]",
+      "say": "潘朵拉的寶盒在她身上排第一百三十三，幾乎墊底。[[c:ks-rank]]",
+      "sub": "潘朵拉的寶盒，在她身上排*第 133*，幾乎墊底。[[c:ks-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w1.webm",
+      "from": 3.5,
+      "hold": 0.6,
+      "title": "26.22 的數據怎麼說 [[c:ks-rank]]",
+      "say": "那她排第一的是哪張？又是蜜蜂來襲。[[c:ks-rank]]",
+      "sub": "那她排第一的是哪張？又是*蜜蜂來襲*。[[c:ks-rank]]"
+    }
+  ],
+  "end": {
+    "title": "三張卡不知道選哪張？",
+    "say": "三張卡不知道選哪張？打開 wasfun 選擇畫面，每張都幫你打分數。",
+    "line": "wasfun.lol 選擇畫面：凱莎"
+  }
+}

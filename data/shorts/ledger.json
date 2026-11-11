@@ -198,5 +198,77 @@
     "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), champions.tahmkench.augments rows with at least 400 games, ordered by the feed's champion-specific result; Tank Engine 6th of 130, BEES!!! 1st.",
     "checked_at": "2026-11-11",
     "patch": "26.22"
+  },
+  {
+    "id": "wk-31-game",
+    "text": "26.22 一場大混戰：悟空 31 殺 17 死 23 助攻，三殺 3 次，所屬隊伍落敗；增幅是閃光俠、大絕循環、衝鋒、活力流轉。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462830723.rofl (game version 16.22), end-of-game stats read with scripts/replay_clips.py scan on 2026-11-11: Wukong row CHAMPIONS_KILLED 31, NUM_DEATHS 17, ASSISTS 23, TRIPLE_KILLS 3, WIN Fail, PLAYER_AUGMENT_1-4. The footage is recorded from the same replay.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "dashing",
+    "text": "衝鋒：有衝刺或閃現的技能獲得 175 技能加速。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json dashing wikiDescription.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "wk-e-dashing",
+    "text": "悟空的筋斗突擊（E）會衝向目標，5 級冷卻 7 秒；有 175 技能加速時是 7 ÷ 2.75，約 2.5 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json monkeyking E Nimbus Strike (description: dashes to a targeted enemy; cooldown 7 s at rank 5) with the 175 ability haste of dashing (public/data/augments.json wikiDescription); cooldown = base x 100 / (100 + haste), before any other haste.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "wk-r-recursion",
+    "text": "大絕循環給 50 大絕加速；悟空的無極風暴（R）3 級冷卻 90 秒，有 50 大絕加速時是 90 ÷ 1.5 = 60 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json monkeyking R Cyclone cooldown 90 s at rank 3; public/data/augments.json ultimate-recursion wikiDescription (50 ultimate haste); cooldown = base x 100 / (100 + haste), before any other haste.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "wk-rank",
+    "text": "26.22 數據：悟空至少 400 筆的 137 張增幅裡，活力流轉排第 53、衝鋒第 59、閃光俠第 98、大絕循環第 103；彈跳蜜蜂排第 1。",
+    "source_kind": "aramkit",
+    "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), augment rows with at least 400 games, ordered by the feed's champion-specific result; champions.monkeyking.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "ks-game",
+    "text": "26.22 同一場大混戰：凱莎 15 殺 12 死 37 助攻，對英雄傷害約 12 萬，是十名玩家中最高；所屬隊伍落敗；增幅是潘朵拉的寶盒、煉獄惡靈、見縫插針、海克斯科技龍魂。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462830723.rofl (game version 16.22), end-of-game stats read with scripts/replay_clips.py scan on 2026-11-11: Kai'Sa row CHAMPIONS_KILLED 15, NUM_DEATHS 12, ASSISTS 37, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS (about 120,000, the highest of the ten rows), WIN Fail, PLAYER_AUGMENT_1-4. The footage is recorded from the same replay.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "dragon-souls",
+    "text": "煉獄惡靈給煉獄龍魂，海克斯科技龍魂給海克斯科技龍魂；已經有那個龍魂時改給另一個。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json infernal-soul and hextech-soul wikiDescription.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "pandora",
+    "text": "潘朵拉的寶盒：獲得一張隨機稜彩增幅，並把你現有的增幅換成同樣數量的隨機稜彩增幅。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json pandorasbox wikiDescription.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "ks-rank",
+    "text": "26.22 數據：凱莎至少 400 筆的 136 張增幅裡，煉獄惡靈排第 36、海克斯科技龍魂第 44、見縫插針第 83、潘朵拉的寶盒第 133；蜜蜂來襲排第 1。",
+    "source_kind": "aramkit",
+    "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), augment rows with at least 400 games, ordered by the feed's champion-specific result; champions.kaisa.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
   }
 ]

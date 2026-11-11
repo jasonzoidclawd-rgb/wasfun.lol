@@ -1,0 +1,72 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "caption_width": 40,
+  "guide": "/pick/kaisa",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "from": 4.6,
+      "title": "Top damage: *Kai'Sa* [[c:ks-game]]",
+      "say": "This Kai'Sa dealt about a hundred and twenty thousand damage. The most of all ten players. [[c:ks-game]]",
+      "sub": "This Kai'Sa dealt *about 120,000 damage*. The most of all 10 players. [[c:ks-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "title": "Top damage: *Kai'Sa* [[c:ks-game]]",
+      "say": "And her augments were unusual: two dragon souls on one champion. [[c:ks-game]]",
+      "sub": "Her augments were unusual: *2 dragon souls* on one champion. [[c:ks-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "title": "*Two dragon souls* [[c:dragon-souls]]",
+      "say": "Infernal Soul gives one. Hextech Soul gives another. [[c:dragon-souls]]",
+      "sub": "*Infernal Soul* gives one. *Hextech Soul* gives another. [[c:dragon-souls]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w2.webm",
+      "title": "What 26.22 data says [[c:ks-rank]]",
+      "say": "In patch twenty-six twenty-two data, out of her hundred and thirty-six augments, those two rank thirty-sixth and forty-fourth. Upper third. [[c:ks-rank]]",
+      "sub": "In 26.22 data, out of her 136 augments, those two rank *36th and 44th*. Upper third. [[c:ks-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w3.webm",
+      "from": 0.5,
+      "hold": 0.5,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/pandoras_box_small.png",
+        "name": "Pandora's Box",
+        "text": "Gain a random Prismatic augment and turn your current ones into random Prismatics. [[c:pandora]]"
+      },
+      "title": "What 26.22 data says [[c:ks-rank]]",
+      "say": "The problem is the fourth card."
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w3.webm",
+      "title": "What 26.22 data says [[c:ks-rank]]",
+      "say": "Pandora's Box ranks a hundred and thirty-third for her. Almost last. [[c:ks-rank]]",
+      "sub": "Pandora's Box ranks *133rd* for her. Almost last. [[c:ks-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kaisa-w1.webm",
+      "from": 3.5,
+      "hold": 0.6,
+      "title": "What 26.22 data says [[c:ks-rank]]",
+      "say": "So what's her number one? Bees. Again. [[c:ks-rank]]",
+      "sub": "So what's her number one? *BEES!!!* Again. [[c:ks-rank]]"
+    }
+  ],
+  "end": {
+    "title": "Three cards. Which one?",
+    "say": "Three cards and no idea which to take? Open the wasfun Pick screen. It grades every one.",
+    "line": "wasfun.lol Pick screen: Kai'Sa"
+  }
+}

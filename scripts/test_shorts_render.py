@@ -29,6 +29,7 @@ class ShortsRenderTests(unittest.TestCase):
     def test_a_caption_page_ends_at_its_comma_not_one_word_short(self):
         self.assertEqual(render.chunks("這隻貪啃奇，一場殺了 37 個。"), ["這隻貪啃奇", "一場殺了 37 個。"])
         self.assertEqual(render.chunks("每層最大生命和體型多 5%，沒有上限。"), ["每層最大生命和體型多 5%", "沒有上限。"])
+        self.assertEqual(render.chunks("聽起來很猛，但 26.22 的數據裡，他有 137 張增幅。")[1], "但 26.22 的數據裡")
         pages = render.chunks("Every takedown adds a stack. Each stack is 5% more max health and size, with no cap.", 40)
         self.assertEqual(pages[0], "Every takedown adds a stack.")
         self.assertTrue(all(not page.endswith((" a", " of", " his", " the")) for page in pages), pages)

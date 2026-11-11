@@ -1,0 +1,88 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "caption_width": 40,
+  "guide": "/pick/monkeyking",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/MonkeyKing_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1b.webm",
+      "from": 5.0,
+      "title": "*31 kills* on Wukong [[c:wk-31-game]]",
+      "say": "This Wukong got thirty-one kills in one game. [[c:wk-31-game]]",
+      "sub": "This Wukong got *31 kills* in one game. [[c:wk-31-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1b.webm",
+      "title": "*31 kills* on Wukong [[c:wk-31-game]]",
+      "say": "With three triple kills. [[c:wk-31-game]]",
+      "sub": "With *3 triple kills*. [[c:wk-31-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1b.webm",
+      "hold": 0.5,
+      "title": "*31 kills* on Wukong [[c:wk-31-game]]",
+      "say": "And he still lost. [[c:wk-31-game]]",
+      "sub": "And he *still lost*. [[c:wk-31-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w3.webm",
+      "from": 0.5,
+      "hold": 0.6,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+        "name": "Dashing",
+        "text": "Abilities with dashes or blinks gain 175 ability haste. [[c:dashing]]"
+      },
+      "title": "His combo: *Dashing* [[c:dashing]]",
+      "say": "Honestly, his whole game was this card."
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w3.webm",
+      "title": "His combo: *Dashing* [[c:dashing]]",
+      "say": "Wukong's Nimbus Strike is a dash. Seven seconds at max rank, so that works out to about one every two and a half seconds. [[c:wk-e-dashing]]",
+      "sub": "Nimbus Strike is a dash. 7 seconds at max rank, so about *one every 2.5 seconds*. [[c:wk-e-dashing]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w3.webm",
+      "title": "His combo: *Dashing* [[c:dashing]]",
+      "say": "Add Ultimate Recursion, and Cyclone goes from ninety seconds to sixty. [[c:wk-r-recursion]]",
+      "sub": "Add Ultimate Recursion, and Cyclone goes from 90 seconds *to 60*. [[c:wk-r-recursion]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w2.webm",
+      "from": 0.7,
+      "title": "What 26.22 data says [[c:wk-rank]]",
+      "say": "Sounds strong. But in patch twenty-six twenty-two data, out of his hundred and thirty-seven augments, all four rank outside the top fifty. [[c:wk-rank]]",
+      "sub": "Sounds strong. But in 26.22 data, out of his 137 augments, all four rank *outside the top 50*. [[c:wk-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w2.webm",
+      "title": "What 26.22 data says [[c:wk-rank]]",
+      "say": "Number one is Bouncing Bees. [[c:wk-rank]]",
+      "sub": "Number one is *Bouncing Bees*. [[c:wk-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1.webm",
+      "from": 3.5,
+      "hold": 0.6,
+      "title": "What 26.22 data says [[c:wk-rank]]",
+      "say": "More kills doesn't mean better picks.",
+      "sub": "More kills *doesn't mean better picks*."
+    }
+  ],
+  "end": {
+    "title": "Three cards. Which one?",
+    "say": "Three cards and no idea which to take? Open the wasfun Pick screen. It grades every one.",
+    "line": "wasfun.lol Pick screen: Wukong"
+  }
+}
