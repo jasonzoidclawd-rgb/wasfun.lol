@@ -322,7 +322,8 @@ def cmd_enable(args) -> int:
     if not changed:
         print(f"{cfg}: EnableReplayApi=1 already set")
         return 0
-    backup = cfg.with_suffix(".cfg.wasfun-backup")
+    # a dated copy each time: an older backup (another patch's settings) is never overwritten
+    backup = cfg.with_name(f"{cfg.name}.wasfun-backup-{time.strftime('%Y%m%dT%H%M%S')}")
     shutil.copy2(cfg, backup)
     cfg.write_text(text)
     print(f"{cfg}: EnableReplayApi=1 set (backup {backup}); restart the client")
