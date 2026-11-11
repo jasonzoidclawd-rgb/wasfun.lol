@@ -9,8 +9,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class ShortsRenderTests(unittest.TestCase):
-    def test_spoken_strips_citations(self):
-        self.assertEqual(render.spoken("前三輪都排第一。[[c:a-b]] [[c:c]]"), "前三輪都排第一。")
+    def test_spoken_strips_citations_and_colour_marks(self):
+        self.assertEqual(render.spoken("前三輪都排*第一*。[[c:a-b]] [[c:c]]"), "前三輪都排第一。")
+
+    def test_marked_phrases_colour_only_their_own_run(self):
+        marks = render.marked("小砲拿這張，*直接變近戰*。[[c:x]]")
+        self.assertEqual(marks, ["直接變近戰"])
+        self.assertEqual(render.segments("直接變近戰。", marks), [("直接變近戰", True), ("。", False)])
+        self.assertEqual(render.segments("小砲拿這張", marks), [("小砲拿這張", False)])
 
     def test_chunks_break_at_punctuation_and_keep_every_character(self):
         text = "拿了會變近戰，換來額外物攻、攻速、生命、跑速和吸血，犧牲的射程越多，加成越大。"
@@ -25,9 +31,9 @@ class ShortsRenderTests(unittest.TestCase):
 
     def test_every_line_is_checked_including_cards_chips_and_end_card(self):
         board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "badge": "g", "labels": ["l"], "chips": ["h"],
-                             "cards": [{"name": "n", "image": "x.png"}]}],
+                             "cards": [{"name": "n", "image": "x.png"}], "card": {"name": "k", "text": "t", "image": "x.png"}}],
                  "end": {"say": "d", "title": "e", "line": "f"}}
-        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "d", "e", "f"])
+        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "d", "e", "f"])
 
     def test_screen_scene_holds_on_the_verdict_after_three_taps(self):
         taps, verdict, shortest = render.screen_timeline(3)

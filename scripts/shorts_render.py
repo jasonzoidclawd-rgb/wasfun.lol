@@ -9,15 +9,21 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
      "scenes": [
        {"kind": "cards", "say": "…", "title": "…", "countdown": 3,
         "cards": [{"image": "<image>", "name": "…"}, …]},
+       {"kind": "clip", "say": "…", "title": "…", "clip": "<video>", "from": 12.5,
+        "card": {"image": "<image>", "name": "…", "text": "…"}},
        {"kind": "screen", "say": "…", "title": "…", "capture": "<dir>"},
        {"kind": "cards", "say": "…", "reveal": 2, "badge": "S+", "chips": ["…"], "cards": […]},
        {"say": "…", "title": "…", "sub": "…", "images": ["<image>"], "labels": ["…"]}],
      "end": {"title": "…", "say": "…", "line": "…"}}
 
-Scene kinds: "cards" lays out an augment offer (optionally a countdown, or a
+Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
+it from a replay) in a frame, with the headline above, the caption below and
+optionally an augment card over its lower edge; consecutive scenes on the
+same clip keep playing it unless "from" is given. "cards" lays out an augment offer (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
-default is a headline with optional icons. <image> is a URL or a path;
+default is a headline with optional icons. Wrap a phrase in *asterisks* to
+colour it. <image> is a URL or a path;
 relative paths and captures resolve against the storyboard's folder.
 
 `check` runs every spoken and on-screen line through the shorts ledger
@@ -43,15 +49,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
 CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
+MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "
-GOLD, WHITE, INK = (255, 214, 92), (255, 255, 255), (8, 10, 22)
+GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 64)
+CLIP_BOX = (30, 410, 1020, 908)  # x, y, width, height of gameplay footage in the frame
 # seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
 TAP_LEAD, TAP_BEAT, VERDICT_PAN, VERDICT_HOLD = 0.45, 0.9, 0.5, 2.0
 
 
 def spoken(text: str) -> str:
-    """The text without its ledger citations."""
-    return CITATION.sub("", text).strip()
+    """The text without its ledger citations and colour marks."""
+    return CITATION.sub("", text).replace("*", "").strip()
+
+
+def marked(text: str) -> list[str]:
+    """The phrases a line wraps in *asterisks*."""
+    return MARKED.findall(CITATION.sub("", text))
+
+
+def segments(line: str, marks: list[str]) -> list[tuple[str, bool]]:
+    """Split a line into (text, coloured) runs at every marked phrase."""
+    spans = sorted((at, at + len(mark)) for mark in marks if mark for at in [line.find(mark)] if at >= 0)
+    out, cursor = [], 0
+    for begin, end in spans:
+        if begin < cursor:
+            continue
+        if begin > cursor:
+            out.append((line[cursor:begin], False))
+        out.append((line[begin:end], True))
+        cursor = end
+    if cursor < len(line):
+        out.append((line[cursor:], False))
+    return out
 
 
 def chunks(text: str, width: int = 13) -> list[str]:
@@ -96,6 +125,7 @@ def check_lines(board: dict) -> list[str]:
     for scene in board["scenes"]:
         lines += [scene.get("say", ""), scene.get("title", ""), scene.get("sub", ""), scene.get("badge", "")]
         lines += [*scene.get("labels", []), *scene.get("chips", []), *(card.get("name", "") for card in scene.get("cards", []))]
+        lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
     end = board["end"]
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in lines if line]
@@ -203,10 +233,14 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                     line += ch
         return lines + [line] if line else lines
 
-    def centered(draw, y: int, text: str, face, fill, stroke: int = 5) -> int:
+    def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD) -> int:
         for line in wrap(draw, text, face, W - 120):
             box = draw.textbbox((0, 0), line, font=face)
-            draw.text(((W - (box[2] - box[0])) // 2, y), line, font=face, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
+            x = (W - draw.textlength(line, font=face)) // 2
+            for run_text, coloured in segments(line, list(marks)):
+                colour = hot + tuple(fill[3:]) if coloured else fill
+                draw.text((x, y), run_text, font=face, fill=colour, stroke_width=stroke, stroke_fill=(0, 0, 0))
+                x += draw.textlength(run_text, font=face)
             y += box[3] - box[1] + 26
         return y
 
@@ -243,6 +277,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             plan["capture"] = capture
             plan["pages"] = [Image.open(folder / name).convert("RGB") for name in capture["states"]]
             seconds = max(seconds, screen_timeline(len(capture["taps"]))[2])
+        if scene.get("kind") == "clip":
+            seconds = max(seconds, float(scene.get("seconds", 0)))
+            card = scene.get("card")
+            if card:
+                plan["card_icon"] = art(card["image"]).convert("RGBA").resize((150, 150))
         if scene.get("kind") == "cards":
             plan["cards"] = [card_image(card) for card in scene["cards"]]
             if "reveal" in scene:
@@ -252,6 +291,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
         plan["subs"] = timed(chunks(shown), said or seconds) if shown else []
+        plan["marks"] = marked(scene.get("sub") or scene.get("say", ""))
         plan["seconds"] = seconds
         plans.append(plan)
         start += seconds
@@ -262,7 +302,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
             current = plan["subs"][-1][2]
         if current:
-            centered(draw, 1330, current, mid, WHITE, stroke=7)
+            centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
 
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
         scene, cards = plan["scene"], plan["cards"]
@@ -339,17 +379,60 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                                    radius=30, outline=GOLD + (int(255 * pulse),), width=10)
         return frame
 
+    cx, cy, cw, ch = CLIP_BOX
+    clip_mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(clip_mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=36, fill=255)
+    decoders: dict[str, dict] = {}
+
+    def clip_frame(scene: dict, fresh: bool):
+        """The next frame of the scene's footage; the last one again once the footage runs out."""
+        source = str(fetch(scene["clip"], cache, base))
+        state = decoders.get(source)
+        if state is None or (fresh and "from" in scene):
+            if state:
+                state["proc"].kill()
+            crop = f"crop='min(iw,ih*{cw}/{ch})':ih,scale={cw}:{ch},fps={FPS}"
+            proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(scene.get("from", 0)), "-i", source, "-vf", crop,
+                                     "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+            state = decoders[source] = {"proc": proc, "last": None}
+        raw = state["proc"].stdout.read(cw * ch * 3)
+        if len(raw) == cw * ch * 3:
+            state["last"] = Image.frombytes("RGB", (cw, ch), raw)
+        if state["last"] is None:
+            raise SystemExit(f"no frames in {source} from {scene.get('from', 0)} s")
+        return state["last"]
+
+    def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
+        scene = plan["scene"]
+        frame.paste(clip_frame(scene, fresh), (cx, cy), clip_mask)
+        draw.rounded_rectangle((cx - 3, cy - 3, cx + cw + 2, cy + ch + 2), radius=38, outline=(255, 255, 255, 200), width=4)
+        card = scene.get("card")
+        if card:
+            rise = ease((t - 0.2) / 0.3)
+            top = cy + ch - 250 + int(60 * (1 - rise))
+            panel = Image.new("RGBA", (cw - 40, 230), (0, 0, 0, 0))
+            panel_draw = ImageDraw.Draw(panel)
+            panel_draw.rounded_rectangle((0, 0, cw - 41, 229), radius=26, fill=(12, 14, 30, 225), outline=(190, 160, 255, 255), width=4)
+            panel.alpha_composite(plan["card_icon"], (26, 40))
+            panel_draw.text((200, 22), card["name"], font=small, fill=GOLD + (255,))
+            y = 92
+            for line in wrap(panel_draw, spoken(card.get("text", "")), tiny, cw - 40 - 230)[:3]:
+                panel_draw.text((200, y), line, font=tiny, fill=WHITE + (255,))
+                y += 44
+            frame.alpha_composite(faded(panel, rise), (cx + 20, top))
+
     video = work / "video.mp4"
     encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                                 "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", str(video)],
                                stdin=subprocess.PIPE)
     frames = round(total * FPS)
-    index = 0
+    index, entered = 0, -1
     for frame_no in range(frames):
         now = frame_no / FPS
         while index + 1 < len(plans) and now >= plans[index + 1]["start"]:
             index += 1
         plan = plans[index]
+        fresh, entered = index != entered, index
         scene, t = plan["scene"], now - plan["start"]
         if scene.get("kind") == "screen":
             frame = draw_screen(plan, t)
@@ -360,9 +443,14 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw = ImageDraw.Draw(frame)
         rise = ease(t / 0.25)
         title = spoken(scene.get("title", ""))
-        has_art = scene.get("kind") in ("cards", "screen") or plan.get("icons")
-        y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title, big, GOLD + (int(255 * rise),)) if title else 300
-        if scene.get("kind") == "cards":
+        has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
+        y = 300
+        if title:
+            y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title, big, GOLD + (int(255 * rise),),
+                         marks=marked(scene.get("title", "")), hot=HOT)
+        if scene.get("kind") == "clip":
+            draw_clip(frame, draw, plan, t, fresh)
+        elif scene.get("kind") == "cards":
             draw_cards(frame, draw, plan, t, max(y + 70, 520))
         elif plan.get("icons"):
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
@@ -377,6 +465,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.text((W // 2, 110), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
         encoder.stdin.write(frame.convert("RGB").tobytes())
     encoder.stdin.close()
+    for state in decoders.values():
+        state["proc"].kill()
     if encoder.wait():
         raise SystemExit("ffmpeg could not encode the frames")
 
