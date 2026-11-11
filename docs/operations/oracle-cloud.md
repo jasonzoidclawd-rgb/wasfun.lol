@@ -78,11 +78,18 @@ sudo touch /srv/wasfun/state/force && sudo systemctl start --no-block wasfun-dep
 
 - SSL/TLS mode **Full (strict)**.
 - Cache Rule "wasfun pages": expression
-  `(http.request.method eq "GET" and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/auth/") and not http.request.uri.query contains "_rsc")`
+  `(http.request.method eq "GET" and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/auth/") and not http.request.uri.query contains "_rsc" and not any(http.request.headers["rsc"][*] eq "1") and not any(http.request.headers["next-router-prefetch"][*] eq "1"))`
   → Eligible for cache; Edge TTL "Use cache-control header if present, bypass
   cache if not"; Browser TTL "Respect origin". Dynamic and signed-in pages
   answer `private, no-store`, so they are never stored. RSC payloads
-  (`?_rsc=`) are left to the origin because Cloudflare ignores `Vary`.
+  (`?_rsc=` or an `RSC: 1` / `Next-Router-Prefetch: 1` request header) are
+  left to the origin because Cloudflare ignores `Vary`. The header clauses are
+  required: on 2026-11-11 the rule without them stored an RSC response for `/`
+  (a client navigation followed the `/en` → `/` redirect with `RSC: 1` and no
+  `_rsc` query), and every visitor got the raw flight payload until the rule
+  was disabled and the cache purged. After enabling, check that
+  `curl -s -o /dev/null -w '%{content_type}\n' https://wasfun.lol/` prints
+  `text/html`.
 - **Bot Fight Mode off.** On the free plan it cannot exempt `/api/`, and it
   would challenge the overlay (not a browser). This replaces Vercel's
   "Overlay API" firewall bypass.

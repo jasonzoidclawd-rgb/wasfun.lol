@@ -169,13 +169,15 @@ Tunnel 讓主機主動連到 Cloudflare，主機不用開放任何網站連接�
    - 點「編輯運算式（Edit expression）」，貼上：
 
      ```
-     (http.request.method eq "GET" and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/auth/") and not http.request.uri.query contains "_rsc")
+     (http.request.method eq "GET" and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/auth/") and not http.request.uri.query contains "_rsc" and not any(http.request.headers["rsc"][*] eq "1") and not any(http.request.headers["next-router-prefetch"][*] eq "1"))
      ```
 
    - 快取資格（Cache eligibility）：**符合快取資格（Eligible for cache）**
    - Edge TTL：**使用快取控制標頭（若有），沒有則略過快取（Use cache-control header if present, bypass cache if not）**
    - 瀏覽器 TTL（Browser TTL）：**遵循來源（Respect origin）**
    - 部署（Deploy）。
+   - 運算式後面兩段（`rsc`、`next-router-prefetch` 標頭）一定要有。2026-11-11 少了這兩段，首頁 `/` 被存成網頁背後的資料，所有訪客都看到一串亂碼。
+     設好後檢查：`curl -s -o /dev/null -w '%{content_type}\n' https://wasfun.lol/` 要顯示 `text/html`。
 7. **部署後清快取用的 Token**：右上頭像 → 我的設定檔（My Profile）→ API 權杖（API Tokens）→ 建立權杖（Create Token）→
    自訂權杖（Custom token）：
    - 權限（Permissions）：區域（Zone）／ 快取清除（Cache Purge）／ 清除（Purge）
