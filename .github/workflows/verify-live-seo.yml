@@ -70,7 +70,9 @@ jobs:
       # Runs only after the checks above pass on the live site, once a day
       # (the 23:30 run, after the 22:00 data refresh has deployed), so Bing and
       # the other IndexNow engines re-crawl the pages that refresh changed.
+      # Every language is sent: the site is self-hosted, so a page that renders
+      # on demand costs no hosting quota (see the script's docstring).
       # Set the repository variable WASFUN_INDEXNOW=off to stop it.
       - name: Submit changed pages to IndexNow
         if: github.event_name == 'schedule' && github.event.schedule == '30 23 * * *' && vars.WASFUN_INDEXNOW != 'off'
-        run: python3 scripts/indexnow_submit.py --base-url https://wasfun.lol
+        run: python3 scripts/indexnow_submit.py --base-url https://wasfun.lol --all-locales
