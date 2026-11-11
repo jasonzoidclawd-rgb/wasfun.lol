@@ -279,7 +279,7 @@ def selection_name(players: list[dict], champion: str) -> str | None:
     return None
 
 
-def recording_body(window: dict, path: Path, fps: int = 60) -> dict:
+def recording_body(window: dict, path: Path, fps: int = 60, enforce: bool = True) -> dict:
     return {
         "recording": True,
         "path": str(path),
@@ -287,7 +287,7 @@ def recording_body(window: dict, path: Path, fps: int = 60) -> dict:
         "startTime": window["start"],
         "endTime": window["end"],
         "framesPerSecond": fps,
-        "enforceFrameRate": True,
+        "enforceFrameRate": enforce,
         "lossless": False,
         "replaySpeed": 1.0,
     }
@@ -537,13 +537,19 @@ def cmd_record(args) -> int:
     recorded, frozen = 0, False
     try:
         for index, window in enumerate(windows, start=1):
+            if args.window_index and index != args.window_index:
+                continue
             clip_dir = out / f"clip{index}"
             clip_dir.mkdir(exist_ok=True)
+            length = window["end"] - window["start"]
             try:
                 replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
-                replay.post("/replay/recording", recording_body(window, clip_dir))
-                wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"),
-                         window["end"] - window["start"] + 60, step=1.0)
+                replay.post("/replay/recording", recording_body(window, clip_dir, enforce=not args.free_frame_rate))
+                if not args.poll:
+                    # On 16.22 the game froze mid-capture twice while this script asked for the
+                    # recording state every second; leave it alone until the clip should be done.
+                    time.sleep(length + 3)
+                wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"), length + 60, step=1.0)
                 replay.get("/replay/playback")  # a frozen game still accepts the connection but never answers
             except (urllib.error.URLError, OSError):
                 frozen = True
@@ -583,6 +589,9 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--windows", type=int, default=2)
     record.add_argument("--out", default=str(DEFAULT_OUT))
     record.add_argument("--dry-run", action="store_true", help="print the highlight plan only")
+    record.add_argument("--window-index", type=int, default=0, help="record only this window of the plan (1 = first)")
+    record.add_argument("--poll", action="store_true", help="ask the game for the recording state while it captures")
+    record.add_argument("--free-frame-rate", action="store_true", help="do not make the game hold the clip's frame rate")
     record.add_argument("--idle-seconds", type=float, default=0,
                         help="macOS: wait until nobody has touched the keyboard or mouse for this long")
     record.add_argument("--idle-wait", type=float, default=3600, help="give up after waiting this many seconds")

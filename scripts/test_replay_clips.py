@@ -229,5 +229,12 @@ class SiteAugmentTests(unittest.TestCase):
         self.assertIn("quest-urfs-champion", mapped)
 
 
+class RecordingBodyTests(unittest.TestCase):
+    def test_the_frame_rate_lock_can_be_left_off(self):
+        window = {"start": 10.0, "end": 20.0}
+        self.assertTrue(rc.recording_body(window, Path("/tmp/x"))["enforceFrameRate"])
+        self.assertFalse(rc.recording_body(window, Path("/tmp/x"), enforce=False)["enforceFrameRate"])
+
+
 if __name__ == "__main__":
     unittest.main()
