@@ -90,6 +90,8 @@ def make_fetcher(*, arena_available=True):
             return {"x": {"__type": "CharacterRecord", "baseHPModifiable": {"baseValue": 600}}}
         if url.endswith("/items.json"):
             return []
+        if url.endswith("/kiwi.bin.json"):
+            return {}
         raise AssertionError(f"unexpected URL: {url}")
 
     return fetch

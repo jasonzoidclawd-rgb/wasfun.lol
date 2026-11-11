@@ -21,6 +21,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from cdragon_entity_adapters import (
+    AUGMENT_NUMBER_GROUPS,
+    augment_numbers,
     normalize_augment_entities,
     normalize_champion_entities,
     normalize_item_entities,
@@ -439,6 +441,7 @@ def fetch_branch_entities(
     *,
     fetch_json: FetchJson = _fetch_json,
     known_base_stats: dict[str, dict[str, Any]] | None = None,
+    known_augment_numbers: dict[str, dict[str, dict[str, Any]]] | None = None,
     report: dict[str, Any] | None = None,
 ) -> tuple[str, dict[str, list[dict[str, Any]]], dict[str, str]]:
     """Fetch all source inputs for one lane before normalization/promotion."""
@@ -570,7 +573,9 @@ def fetch_branch_entities(
     )
     if branch == "pbe":
         extracted.extend(_pending_pbe_augments(api, roster, extracted, fetch_json, report))
-    augments = normalize_augment_entities(extracted)
+    augments = normalize_augment_entities(
+        extracted, _augment_numbers(base, fetch_json, branch, report, known_augment_numbers)
+    )
     champions = normalize_champion_entities(playable_summary, details, base_stats)
     normalized_items = normalize_item_entities(items)
     return source_version, {
@@ -582,6 +587,53 @@ def fetch_branch_entities(
         "champion": f"{api}/champion-summary.json",
         "item": f"{api}/items.json",
     }
+
+
+def previous_augment_numbers(internal_dir: Path, branch: str) -> dict[str, dict[str, dict[str, Any]]]:
+    """Augment values/formulas from this lane's last trusted snapshot, by canonical id."""
+    snapshot = _read_json(internal_dir / snapshot_filename("augment", branch))
+    numbers: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in (snapshot or {}).get("entities", []) if isinstance(snapshot, dict) else []:
+        fields = row.get("fields") if isinstance(row, dict) else None
+        groups = {
+            group: fields[group]
+            for group in AUGMENT_NUMBER_GROUPS
+            if isinstance(fields, dict) and isinstance(fields.get(group), dict) and fields[group]
+        }
+        if groups:
+            numbers[str(row.get("id"))] = groups
+    return numbers
+
+
+def _augment_numbers(
+    base: str,
+    fetch_json: FetchJson,
+    branch: str,
+    report: dict[str, Any] | None,
+    known: dict[str, dict[str, dict[str, Any]]] | None,
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """Each augment's spell numbers from kiwi.bin.
+
+    A missing or unreadable file never fails the lane: the last snapshot's
+    numbers are carried forward, so the run reports no number change and the
+    next run that reads the file still compares against real values.
+    """
+    carried = False
+    try:
+        numbers = augment_numbers(fetch_json(f"{base}/game/maps/modespecificdata/kiwi.bin.json"))
+        if not numbers:
+            raise ValueError("no AugmentData numbers in kiwi.bin")
+    except (OSError, ValueError, KeyError) as exc:
+        numbers = copy.deepcopy(known or {})
+        carried = True
+        print(
+            f"[CDragon:{branch}] augment numbers not read ({exc}); "
+            f"carried forward for {len(numbers)} augment(s)",
+            file=sys.stderr,
+        )
+    if report is not None:
+        report["augment_numbers"] = {"augments": len(numbers), "carried_forward": carried}
+    return numbers
 
 
 def _pending_pbe_augments(
@@ -648,6 +700,7 @@ def promote_branch(
         fetch_json=fetch_json,
         # Continuity is measured against this lane's own last trusted snapshot.
         known_base_stats=previous_base_stats(internal_dir, branch),
+        known_augment_numbers=previous_augment_numbers(internal_dir, branch),
         report=report,
     )
     source_patch_label = (

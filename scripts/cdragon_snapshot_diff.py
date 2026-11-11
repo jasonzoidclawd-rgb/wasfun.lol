@@ -220,6 +220,12 @@ def validate_snapshot(
             )
 
 
+# Field groups a snapshot may lack: an older snapshot written before the group
+# existed, or a run whose source file was unavailable. A group on one side only
+# is not a change (else the first run would report every augment's numbers).
+OPTIONAL_FIELD_GROUPS = ("values", "formulas")
+
+
 def _flatten(value: Any, prefix: str = "") -> dict[str, Any]:
     if isinstance(value, dict):
         if not value and prefix:
@@ -336,6 +342,11 @@ def compare_snapshots(
         new = new_by_id[entity_id]
         old_fields = _flatten(old["fields"])
         new_fields = _flatten(new["fields"])
+        for group in OPTIONAL_FIELD_GROUPS:
+            if isinstance(old["fields"].get(group), dict) != isinstance(new["fields"].get(group), dict):
+                for flattened in (old_fields, new_fields):
+                    for field in [key for key in flattened if key == group or key.startswith(f"{group}.")]:
+                        del flattened[field]
         fields = sorted(
             field for field in old_fields.keys() | new_fields.keys()
             if old_fields.get(field) != new_fields.get(field)

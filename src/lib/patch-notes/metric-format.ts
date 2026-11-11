@@ -78,6 +78,10 @@ export function describeMetricLabel(label: string): MetricLabel {
   if (parts[0] === "base_stats") {
     return { field: fieldKey(parts[1]), ability: null, raw: label };
   }
+  if ((parts[0] === "values" || parts[0] === "formulas") && parts.length > 1) {
+    // An augment's spell number (kiwi.bin DataValues / calculations): Riot's own name is the label.
+    return { field: null, ability: null, raw: parts.slice(1).join(".") };
+  }
   if (parts[0] === "stats") {
     return { field: "stats", ability: null, raw: label };
   }

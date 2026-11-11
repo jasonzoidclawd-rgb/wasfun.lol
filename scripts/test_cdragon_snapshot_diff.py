@@ -12,6 +12,7 @@ from pathlib import Path
 from cdragon_entity_adapters import (
     AdapterError,
     extract_base_stats_from_bin,
+    augment_numbers,
     normalize_augment_entities,
     normalize_champion_entities,
     normalize_item_entities,
@@ -361,6 +362,107 @@ class CDragonSnapshotDiffTests(unittest.TestCase):
         self.assertEqual([event["slug"] for event in projection["events"]], ["active"])
         self.assertNotIn("history", projection)
         self.assertNotIn("private", json.dumps(projection))
+
+    def test_a_number_only_augment_change_is_a_numeric_event(self):
+        # 26.22: Weapon of Destiny's penetration values dropped while its tooltip
+        # stayed word for word the same, so the tooltip diff saw nothing.
+        def kiwi_bin(pen_flat, pen_percent, calc_end=200.0):
+            spell = "Maps/ModeSpecificData/Augments/WeaponOfDestiny/Augment_WeaponOfDestiny"
+            extra = "Maps/ModeSpecificData/Augments/WeaponOfDestiny/Augment_WeaponOfDestiny_Stacks"
+            return {
+                "Maps/ModeSpecificData/Augments/WeaponOfDestiny": {
+                    "__type": "AugmentData", "AugmentNameId": "WeaponOfDestiny",
+                    "RootSpell": spell, "AdditionalSpells": [extra],
+                },
+                spell: {"__type": "SpellObject", "mSpell": {
+                    "DataValues": [
+                        {"name": "GoldValue", "values": [200.0] * 7},
+                        {"name": "UpgradeArmorPenFlat", "values": [pen_flat] * 7},
+                        # float32 noise, as CommunityDragon prints it
+                        {"name": "UpgradeArmorPenPercent", "values": [pen_percent] * 7},
+                        {"name": "PerRank", "values": [20.0, 45.0, 70.0, 95.0, 120.0, 145.0, 170.0]},
+                        {"name": "NoValues"},
+                    ],
+                    # Arena's numbers; never Mayhem's
+                    "DataValuesModeOverride": {"cherry": [{"name": "GoldValue", "values": [999.0] * 7}]},
+                    # 26.22 BEES: 75-200 became 75-140 inside the formula, no DataValue behind it
+                    "mSpellCalculations": {"Calc_Damage": {
+                        "__type": "{e9a3c91d}", "mDisplayAsPercent": True, "mPrecision": 1,
+                        "mFormulaParts": [
+                            {"mStartValue": 75.0, "mEndValue": calc_end,
+                             "__type": "ByCharLevelInterpolationCalculationPart"},
+                            {"mStat": 2, "mCoefficient": 0.30000001192092896,
+                             "__type": "StatByCoefficientCalculationPart"},
+                            {"mDataValue": "GoldValue", "__type": "NamedDataValueCalculationPart"},
+                        ],
+                        "mRangedMultiplier": {"mNumber": 0.5, "__type": "NumberCalculationPart"},
+                    }},
+                }},
+                extra: {"__type": "SpellObject", "ObjectName": "Augment_WeaponOfDestiny_Stacks", "mSpell": {
+                    "DataValues": [
+                        {"name": "GoldValue", "values": [1.0] * 7},  # the root spell's name wins
+                        {"name": "MaxStacks", "values": [5.0] * 7},
+                    ],
+                    "mSpellCalculations": {"{7a4416b1}": {"mFormulaParts": [{"mNumber": 0.5}]}},
+                }},
+            }
+
+        def rows(values):
+            return normalize_augment_entities(
+                [{"nameId": "WeaponOfDestiny", "slug": "weapon-of-destiny", "name": "Weapon of Destiny",
+                  "rarity": "gold", "tooltip": "same words"}],
+                values,
+            )
+
+        before_numbers = augment_numbers(kiwi_bin(35.0, 0.25))
+        after_numbers = augment_numbers(kiwi_bin(20.0, 0.15000000596046448, calc_end=140.0))
+        self.assertEqual(after_numbers["WeaponOfDestiny"], {
+            "values": {
+                "GoldValue": 200.0,
+                "UpgradeArmorPenFlat": 20.0,
+                "UpgradeArmorPenPercent": 0.15,
+                "PerRank": [20.0, 45.0, 70.0, 95.0, 120.0, 145.0, 170.0],
+                "Augment_WeaponOfDestiny_Stacks.MaxStacks": 5.0,
+            },
+            # display-only fields and __type are left out
+            "formulas": {
+                "Calc_Damage.0.StartValue": 75.0,
+                "Calc_Damage.0.EndValue": 140.0,
+                "Calc_Damage.1.Stat": 2.0,
+                "Calc_Damage.1.Coefficient": 0.3,
+                "Calc_Damage.2.DataValue": "GoldValue",
+                "Calc_Damage.RangedMultiplier.Number": 0.5,
+                "Augment_WeaponOfDestiny_Stacks.{7a4416b1}.0.Number": 0.5,
+            },
+        })
+
+        old = snapshot("augment", "latest", "16.21.1", rows(before_numbers))
+        new = snapshot("augment", "latest", "16.22.1", rows(after_numbers))
+        events = compare_snapshots(old, new, detected_at="2026-11-04T00:00:00Z")
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["change_kind"], "numeric")
+        self.assertEqual(events[0]["fields_changed"], [
+            "formulas.Calc_Damage.0.EndValue", "values.UpgradeArmorPenFlat", "values.UpgradeArmorPenPercent",
+        ])
+        self.assertEqual(events[0]["before"], {
+            "formulas.Calc_Damage.0.EndValue": 200.0,
+            "values.UpgradeArmorPenFlat": 35.0, "values.UpgradeArmorPenPercent": 0.25,
+        })
+        self.assertEqual(events[0]["after"], {
+            "formulas.Calc_Damage.0.EndValue": 140.0,
+            "values.UpgradeArmorPenFlat": 20.0, "values.UpgradeArmorPenPercent": 0.15,
+        })
+
+        # a snapshot written before the numbers existed is not a change, group by group
+        bare = snapshot("augment", "latest", "16.21.1", rows(None))
+        self.assertEqual(compare_snapshots(bare, new, detected_at="2026-11-04T00:00:00Z"), [])
+        values_only = {"WeaponOfDestiny": {"values": before_numbers["WeaponOfDestiny"]["values"]}}
+        partial = compare_snapshots(
+            snapshot("augment", "latest", "16.21.1", rows(values_only)), new, detected_at="2026-11-04T00:00:00Z"
+        )
+        self.assertEqual(partial[0]["fields_changed"], ["values.UpgradeArmorPenFlat", "values.UpgradeArmorPenPercent"])
+        self.assertEqual(augment_numbers(None), {})
+        self.assertEqual(augment_numbers([]), {})
 
     def test_a_new_pbe_augment_carries_its_art_without_making_art_a_field(self):
         rows = normalize_augment_entities([

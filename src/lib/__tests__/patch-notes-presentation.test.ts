@@ -32,6 +32,9 @@ describe("patch metric labels", () => {
     expect(describeMetricLabel("base_stats.movespeed").field).toBe("moveSpeed");
     expect(describeMetricLabel("tooltip").field).toBe("tooltip");
     expect(describeMetricLabel("mystery.path")).toEqual({ field: null, ability: null, raw: "mystery.path" });
+    // an augment's spell number reads as Riot's own value name
+    expect(describeMetricLabel("values.UpgradeArmorPenFlat")).toEqual({ field: null, ability: null, raw: "UpgradeArmorPenFlat" });
+    expect(describeMetricLabel("formulas.Calc_Damage.0.EndValue").raw).toBe("Calc_Damage.0.EndValue");
   });
 
   test("every field label exists in every locale", () => {
