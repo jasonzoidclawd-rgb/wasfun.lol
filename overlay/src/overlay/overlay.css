@@ -213,6 +213,16 @@ html, body, #root {
 .badge-stats .reroll {
   font-size: 14px;
 }
+/* The champion's items the card's augment pays off (model/augmentItems.ts). */
+.badge-stats .items {
+  font-size: 14px;
+  color: #a7f3d0;
+}
+.badge-stats .items-names {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
 /* The partner a card pairs with, from an earlier screen (model/combos.ts). */
 .badge-stats .combo {
   font-size: 14px;

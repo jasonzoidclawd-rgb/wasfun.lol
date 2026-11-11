@@ -2,6 +2,7 @@ import {
   TIER_CLASS,
   formatChance,
   formatRate,
+  localizedItemsLabel,
   localizedPairLabels,
   localizedPending,
   localizedPickRateLabel,
@@ -65,7 +66,9 @@ export interface BadgeCombo {
  * brought pops in, rolls its letter over and says whether it beats the card it
  * replaced (`swap`). A card that makes one of the champion's best augment
  * pairs with a card from an earlier screen names that partner, with how the
- * pair compares with the champion's other listed pairs (`combo`).
+ * pair compares with the champion's other listed pairs (`combo`). A card
+ * whose augment pays off some of the champion's items names them (`items`),
+ * so the player knows what to build before picking.
  */
 export function Badge({
   tier,
@@ -74,6 +77,7 @@ export function Badge({
   pick,
   swap,
   combo = null,
+  items = null,
   fresh = false,
   position,
 }: {
@@ -84,6 +88,8 @@ export function Badge({
   pick: number | null;
   swap?: BadgeSwap | null;
   combo?: BadgeCombo | null;
+  /** The champion's items this augment pays off, best first, in the player's language. */
+  items?: readonly string[] | null;
   /** The site marks this card as new this patch: with no grade, the frame says so instead of "collecting". */
   fresh?: boolean;
   position: { left: string; top: string };
@@ -132,7 +138,7 @@ export function Badge({
           <span className="badge-swap-label">{localizedSwapLabel(navigator.language)}</span>
         </span>
       )}
-      {(shown || combo) && (
+      {(shown || combo || items?.length) && (
         <div className="badge-stats">
           {shown && (
             <span className="stat">
@@ -174,6 +180,12 @@ export function Badge({
                   className="stat-change"
                 />
               )}
+            </span>
+          )}
+          {items && items.length > 0 && (
+            <span className="stat items">
+              <span className="stat-label">{localizedItemsLabel(navigator.language)}</span>{" "}
+              <span className="items-names">{items.join("・")}</span>
             </span>
           )}
           {shown && reroll && (

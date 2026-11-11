@@ -29,9 +29,19 @@ export interface BuildItem {
   cost: number | null;
   /** Every id the game may report the item under (base item and Mayhem copies). */
   ids: number[];
+  /** The shop's categories for it (Mana, CriticalStrike, Health, …); empty from older answers. */
+  stats: string[];
+}
+/** A finished item this champion's players buy in slots 2-6: where most buy it, and its win rate against that slot's items. */
+export interface PoolItem {
+  item: string;
+  slot: number;
+  vs: number;
 }
 export interface OverlayBuilds {
   families: BuildFamily[];
+  /** Best against its slot first; empty from older answers. */
+  pool: PoolItem[];
   /** Item id ("0" = no boots) to its names, cost and ids. */
   items: Record<string, BuildItem>;
 }
@@ -104,7 +114,15 @@ export function parseBuilds(value: unknown): OverlayBuilds | null {
       names: names(entry.names),
       cost: isNumber(entry.cost) ? entry.cost : null,
       ids: Array.isArray(entry.ids) ? entry.ids.filter((n): n is number => Number.isInteger(n)) : [],
+      stats: Array.isArray(entry.stats) ? entry.stats.filter((c): c is string => typeof c === "string") : [],
     };
   }
-  return { families, items };
+  const pool: PoolItem[] = Array.isArray(value.pool)
+    ? value.pool.flatMap((entry) =>
+        isObject(entry) && isId(entry.item) && Number.isInteger(entry.slot) && isNumber(entry.vs) && items[entry.item]
+          ? [{ item: entry.item, slot: entry.slot as number, vs: entry.vs }]
+          : [],
+      )
+    : [];
+  return { families, pool, items };
 }

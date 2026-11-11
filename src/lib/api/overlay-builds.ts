@@ -23,7 +23,12 @@ import {
  * Each core also lists the items most bought after it (`later`), and each
  * item its gold cost and every id the game may report it under (`ids`: the
  * base item and its Mayhem copies), so the overlay can tell which items the
- * player already holds and what to buy next.
+ * player already holds and what to buy next. Each item also carries its shop
+ * categories (`stats`: Mana, CriticalStrike, …), and `pool` lists the finished
+ * items this champion's players buy in slots 2-6, each where it is bought most
+ * with its win rate against the slot's other items (`vs`), so the overlay can
+ * put first the items an augment pays off (Mind to Matter: mana) among the
+ * items players of this champion really build.
  */
 
 /** The languages the overlay draws in, as message-file locale codes. */
@@ -48,14 +53,17 @@ export type OverlayCore = OverlayBuildRow & {
 export type OverlayFamily = OverlayBuildRow & { key: string; names: Names; cores: OverlayCore[] };
 /** `lift`: ARAMKit's lift for the item with the augment, in points. */
 export type OverlayFit = { item: string; wr: number; lift: number };
+/** `vs`: win rate minus the games-weighted win rate of the slot's items, in points. */
+export type OverlayPoolItem = { item: string; slot: number; vs: number };
 export type OverlayBuilds = {
   families: OverlayFamily[];
   fits: Record<string, OverlayFit[]>;
+  pool: OverlayPoolItem[];
   /**
    * Every item id above ("0" = no boots), with its names, art, gold cost and
    * the ids the game can report it under.
    */
-  items: Record<string, { names: Names; icon: string | null; cost: number | null; ids: number[] }>;
+  items: Record<string, { names: Names; icon: string | null; cost: number | null; ids: number[]; stats: string[] }>;
 };
 
 export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, later: 3, fits: 3 } as const;
@@ -107,6 +115,18 @@ export function computeOverlayBuilds(
     if (rows.length) fits[augment] = rows.map((r) => ({ item: r.item, wr: oneDecimal(r.wr), lift: oneDecimal(r.lift) }));
   }
 
+  // Slot 1 is mostly starters and boots; past it, each item where most players buy it.
+  const where = new Map<string, OverlayPoolItem & { games: number }>();
+  for (const { slot, rows } of builds.slots) {
+    if (slot < 2) continue;
+    for (const r of solid(rows)) {
+      if (r.vs === null || r.item === NO_BOOTS) continue;
+      const seen = where.get(r.item);
+      if (!seen || r.games > seen.games) where.set(r.item, { item: r.item, slot, vs: oneDecimal(r.vs), games: r.games });
+    }
+  }
+  const pool = [...where.values()].sort((a, b) => b.vs - a.vs).map(({ item, slot, vs }) => ({ item, slot, vs }));
+
   const ids = new Set<string>();
   for (const f of families) {
     for (const c of f.cores) {
@@ -117,6 +137,7 @@ export function computeOverlayBuilds(
     }
   }
   for (const list of Object.values(fits)) list.forEach((f) => ids.add(f.item));
+  pool.forEach((p) => ids.add(p.item));
   const perLocale = OVERLAY_LOCALES.map((locale) => resolveBuildItems([...ids], itemsFile, locale));
   const catalog = [...itemsFile.items, ...itemsFile.mayhemExclusive].filter((it) => it.id != null);
   const byId = new Map(catalog.map((it) => [it.id, it]));
@@ -128,6 +149,7 @@ export function computeOverlayBuilds(
         icon: null,
         cost: null,
         ids: [],
+        stats: [],
       };
       continue;
     }
@@ -143,7 +165,8 @@ export function computeOverlayBuilds(
       cost: typeof row?.cost === "number" ? row.cost : null,
       // The base item and its Mayhem copies share a name; the game reports any of them.
       ids: [...new Set(catalog.filter((it) => it.name.toLowerCase() === name).map((it) => it.id as number))].sort((a, b) => a - b),
+      stats: Array.isArray(row?.categories) ? row.categories.filter((c): c is string => typeof c === "string") : [],
     };
   }
-  return { families, fits, items };
+  return { families, fits, pool: pool.filter((p) => items[p.item]), items };
 }

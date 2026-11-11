@@ -627,6 +627,27 @@ const PAIR_LABELS: Record<BadgeLocale, { title: string; mostPlayed: string; comb
   pl: { title: "Najlepsze pary ulepszeń", mostPlayed: "Najczęściej grane", combo: "Kombo" },
 };
 
+/** Before the items an offered augment pays off, on its badge. */
+const ITEMS_LABELS: Record<BadgeLocale, string> = {
+  en: "Items",
+  "zh-TW": "出裝",
+  "zh-CN": "出装",
+  ja: "アイテム",
+  ko: "아이템",
+  es: "Objetos",
+  "pt-BR": "Itens",
+  de: "Items",
+  fr: "Objets",
+  ru: "Предметы",
+  vi: "Trang bị",
+  tr: "Eşyalar",
+  pl: "Przedmioty",
+};
+
+export function localizedItemsLabel(locale: string): string {
+  return ITEMS_LABELS[badgeLocale(locale)];
+}
+
 export function localizedPairLabels(locale: string): { title: string; mostPlayed: string; combo: string } {
   return PAIR_LABELS[badgeLocale(locale)];
 }

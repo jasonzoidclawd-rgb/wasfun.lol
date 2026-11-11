@@ -94,17 +94,30 @@ feed.champions.garen.builds = {
     ],
     ARAM_Thin: [{ item: "3078", games: 50, share: 1, winRate: 60, lift: 2 }],
   },
+  slots: {
+    "1": [{ item: "1055", games: 9000, pickRate: 60, winRate: 50 }],
+    "2": [
+      { item: "3078", games: 6000, pickRate: 60, winRate: 51 },
+      { item: "3053", games: 4000, pickRate: 40, winRate: 49 },
+      { item: "3071", games: 100, pickRate: 1, winRate: 70 },
+    ],
+    "3": [
+      { item: "3053", games: 5000, pickRate: 50, winRate: 56 },
+      { item: "3065", games: 5000, pickRate: 50, winRate: 54 },
+    ],
+  },
 };
-const item = (id: number, name: string, zh: string, cost?: number) => ({
+const item = (id: number, name: string, zh: string, cost?: number, categories?: string[]) => ({
   id,
   name,
   name_zh_TW: zh,
   icon: `https://cdn.example/${id}.png`,
   cost,
+  categories,
 });
 const itemsFile = {
   items: [
-    item(3078, "Trinity Force", "三相之力", 3333),
+    item(3078, "Trinity Force", "三相之力", 3333, ["Damage", "Mana", "AttackSpeed"]),
     item(223078, "Trinity Force", "三相之力", 3333),
     item(3300, "Death's Dance", "死亡之舞", 3300),
     item(3053, "Sterak's Gage", "史特拉克的挑戰護手"),
@@ -315,6 +328,7 @@ describe("computeOverlayBuilds", () => {
       icon: "https://cdn.example/3078.png",
       cost: 3333,
       ids: [3078, 223078],
+      stats: ["Damage", "Mana", "AttackSpeed"],
     });
     expect(builds.items["0"].names["zh-TW"]).toBe("不出鞋");
     expect(builds.items["3071"]).toBeUndefined();
@@ -322,6 +336,15 @@ describe("computeOverlayBuilds", () => {
 
   test("lists the items that fit each augment, enough games only, one decimal", () => {
     expect(builds.fits).toEqual({ ARAM_Fit: [{ item: "3053", wr: 55, lift: 3.3 }] });
+  });
+
+  test("pools the items bought in slots 2-6, each where most players buy it, best against its slot first", () => {
+    // 3053: slot 3 (5,000 games) beats slot 2 (4,000); 3071 is under 400 games; slot 1 is starters.
+    expect(builds.pool).toEqual([
+      { item: "3053", slot: 3, vs: 1 },
+      { item: "3078", slot: 2, vs: 0.6 },
+      { item: "3065", slot: 3, vs: -1 },
+    ]);
   });
 
   test("gives nothing without builds", () => {

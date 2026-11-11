@@ -145,4 +145,12 @@ describe("Badge", () => {
     expect(markup).not.toContain("WR");
     expect(markup).not.toContain("stat-change");
   });
+
+  it("names the champion's items the card's augment pays off, on a card with or without rates", () => {
+    const markup = html({ items: ["冰霜之心", "冥火之擁"] });
+    expect(markup).toContain("出裝");
+    expect(markup).toContain("冰霜之心・冥火之擁");
+    expect(html({ rate: null, items: ["冰霜之心"] })).toContain("冰霜之心");
+    expect(html({ items: [] })).not.toContain("出裝");
+  });
 });
