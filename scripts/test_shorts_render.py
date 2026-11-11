@@ -34,7 +34,7 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual(len(taps), 3)
         self.assertTrue(all(b - a >= 0.8 for a, b in zip(taps, taps[1:])))
         self.assertGreater(verdict, taps[-1])
-        self.assertGreaterEqual(shortest - verdict, 2.0)
+        self.assertAlmostEqual(shortest - verdict, render.VERDICT_HOLD)
 
     def test_ease_is_clamped(self):
         self.assertEqual((render.ease(-1), render.ease(0.5), render.ease(2)), (0.0, 0.5, 1.0))
