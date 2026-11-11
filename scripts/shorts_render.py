@@ -24,7 +24,9 @@ reveal of one card with a grade badge and stat chips); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
 colour it. <image> is a URL or a path;
-relative paths and captures resolve against the storyboard's folder.
+relative paths and captures resolve against the storyboard's folder, or
+against --media when given (footage lives outside the repository). Set
+"caption_width" (characters per caption, default 13) wider for English.
 
 `check` runs every spoken and on-screen line through the shorts ledger
 (scripts/shorts_ledger.py: claims, patch, banned phrases) with citations
@@ -290,7 +292,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
-        plan["subs"] = timed(chunks(shown), said or seconds) if shown else []
+        plan["subs"] = timed(chunks(shown, int(board.get("caption_width", 13))), said or seconds) if shown else []
         plan["marks"] = marked(scene.get("sub") or scene.get("say", ""))
         plan["seconds"] = seconds
         plans.append(plan)
@@ -441,8 +443,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             frame = bg.crop((int(160 * drift), int(160 * (1 - drift)), int(160 * drift) + W, int(160 * (1 - drift)) + H)).convert("RGBA")
         frame = Image.composite(black, frame.convert("RGB"), shade).convert("RGBA")
         draw = ImageDraw.Draw(frame)
-        rise = ease(t / 0.25)
         title = spoken(scene.get("title", ""))
+        # a headline that carries over from the scene before stays put instead of fading in again
+        carried = index > 0 and title == spoken(plans[index - 1]["scene"].get("title", ""))
+        rise = 1.0 if carried else ease(t / 0.25)
         has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
         y = 300
         if title:
@@ -487,6 +491,7 @@ def main() -> int:
     parser.add_argument("storyboard", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--font", type=Path, help="a CJK font file (OTF/TTF/TTC)")
+    parser.add_argument("--media", type=Path, help="folder that relative clip, capture and image paths resolve against")
     args = parser.parse_args()
     board = json.loads(args.storyboard.read_text(encoding="utf-8"))
     errors = check(board)
@@ -499,7 +504,7 @@ def main() -> int:
     if not args.out or not args.font:
         parser.error("render needs --out and --font")
     with tempfile.TemporaryDirectory() as work:
-        render(board, args.out, args.font, Path(work), args.storyboard.resolve().parent)
+        render(board, args.out, args.font, Path(work), (args.media or args.storyboard.parent).resolve())
     print(f"wrote {args.out}")
     return 0
 

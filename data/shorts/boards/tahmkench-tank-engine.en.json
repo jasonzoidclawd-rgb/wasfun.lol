@@ -1,0 +1,90 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "caption_width": 26,
+  "guide": "/pick/tahmkench",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TahmKench_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "from": 3.0,
+      "title": "*37 kills* on Tahm Kench [[c:tk-37-game]]",
+      "say": "This Tahm Kench got thirty-seven kills in one game. [[c:tk-37-game]]",
+      "sub": "This Tahm Kench got *37 kills* in one game. [[c:tk-37-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "title": "*37 kills* on Tahm Kench [[c:tk-37-game]]",
+      "say": "Nineteen of them in a row, without dying. [[c:tk-37-game]]",
+      "sub": "*19 in a row*, without dying. [[c:tk-37-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "seconds": 4.2,
+      "title": "*37 kills* on Tahm Kench [[c:tk-37-game]]",
+      "say": "Honestly, it comes down to this card.",
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+        "name": "Tank Engine",
+        "text": "Each takedown: +5% max health and size. Dying loses 65% of stacks. [[c:tank-engine]]"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "from": 8.1,
+      "title": "Tank Engine: *bigger every kill* [[c:tank-engine]]",
+      "say": "Every takedown adds a stack. Each stack is five percent more max health and size, with no cap. [[c:tank-engine]]",
+      "sub": "Every takedown adds a stack. Each stack is *5% more* max health and size, with no cap. [[c:tank-engine]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "title": "Tank Engine: *bigger every kill* [[c:tank-engine]]",
+      "say": "The catch: dying costs sixty-five percent of your stacks. So don't die. [[c:tank-engine]]",
+      "sub": "The catch: dying costs *65%* of your stacks. So don't die. [[c:tank-engine]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "title": "Why *Tahm Kench* [[c:tk-passive]]",
+      "say": "Why him? His attacks already hit harder the more health he has. [[c:tk-passive]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "title": "Why *Tahm Kench* [[c:tk-passive]]",
+      "say": "More health, more damage, and he just keeps growing. [[c:tk-passive]] [[c:tank-engine]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "from": 0.3,
+      "title": "His *build* this game [[c:tk-37-items]]",
+      "say": "His items this game: Heartsteel, Warmog's Armor, Riftmaker and Rabadon's Deathcap. [[c:tk-37-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "title": "Ranked *6th* in 26.22 [[c:tk-tank-engine-rank]]",
+      "say": "In patch twenty-six twenty-two data, Tank Engine ranks sixth of his hundred and thirty augments. [[c:tk-tank-engine-rank]]",
+      "sub": "Patch 26.22 data: Tank Engine ranks *6th* of his 130 augments. [[c:tk-tank-engine-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "hold": 0.6,
+      "title": "Ranked *6th* in 26.22 [[c:tk-tank-engine-rank]]",
+      "say": "So what's number one? Bees. Again. [[c:tk-tank-engine-rank]]",
+      "sub": "So what's number one? *BEES!!!* Again. [[c:tk-tank-engine-rank]]"
+    }
+  ],
+  "end": {
+    "title": "Three cards. Which one?",
+    "say": "Three cards and no idea which to take? Open the wasfun Pick screen. It grades every one.",
+    "line": "wasfun.lol Pick screen: Tahm Kench"
+  }
+}

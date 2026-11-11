@@ -158,5 +158,45 @@
     "source_ref": "Riot 26.22 patch notes as listed in src/content/guides/patch-26-22-new-augments.ts; public/data/augments.json bees wikiDescription agrees.",
     "checked_at": "2026-11-11",
     "patch": "26.22"
+  },
+  {
+    "id": "tk-37-game",
+    "text": "26.22 一場大混戰：貪啃奇 37 殺 8 死 37 助攻，最長連殺 19，增幅是坦克引擎、極度邪惡、昇華儀式、土司和奶油。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462221664.rofl (game version 16.22), end-of-game stats of the Tahm Kench row: CHAMPIONS_KILLED 37, NUM_DEATHS 8, ASSISTS 37, LARGEST_KILLING_SPREE 19, PLAYER_AUGMENT_1-4; read 2026-11-11. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "tk-37-items",
+    "text": "同一場貪啃奇的裝備：雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽、虛空之杖、法師之靴。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462221664.rofl, Tahm Kench row ITEM0-ITEM6 (3084, 3083, 4633, 3089, 3135, 3020); item names from public/data/items.json name_zh_TW.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "tank-engine",
+    "text": "坦克引擎：參與擊殺英雄得一層，層數沒有上限；每層最大生命和體型加 5%；死亡時失去 65% 的層數。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json tank-engine wikiDescription.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "tk-passive",
+    "text": "貪啃奇的被動品味獨到：普攻會根據自身的總生命獲得額外傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json tahmkench passive An Acquired Taste, description and description_zh_TW.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
+  },
+  {
+    "id": "tk-tank-engine-rank",
+    "text": "26.22 數據：貪啃奇至少 400 筆的 130 張增幅裡，坦克引擎排第 6，蜜蜂來襲排第 1。",
+    "source_kind": "aramkit",
+    "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), champions.tahmkench.augments rows with at least 400 games, ordered by the feed's champion-specific result; Tank Engine 6th of 130, BEES!!! 1st.",
+    "checked_at": "2026-11-11",
+    "patch": "26.22"
   }
 ]

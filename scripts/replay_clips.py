@@ -251,7 +251,7 @@ def idle_seconds(ioreg_text: str) -> float | None:
 def unfinished_clip(folder: Path) -> Path | None:
     """The game writes a clip as <name>.webm.tmp and renames it when the recording
     closes. When the replay freezes first, that file still holds the frames."""
-    if any(folder.glob("*.webm")):
+    if any(not clip.name.endswith("-salvaged.webm") for clip in folder.glob("*.webm")):
         return None
     return next(iter(sorted(folder.glob("*.webm.tmp"))), None)
 
@@ -539,7 +539,7 @@ def cmd_record(args) -> int:
         for index, window in enumerate(windows, start=1):
             if args.window_index and index != args.window_index:
                 continue
-            clip_dir = out / f"clip{index}"
+            clip_dir = out / f"{args.champion}-w{index}"  # a second champion of the same game gets its own folders
             clip_dir.mkdir(exist_ok=True)
             length = window["end"] - window["start"]
             try:

@@ -206,6 +206,9 @@ class RecordingSafetyTests(unittest.TestCase):
             self.assertEqual(rc.unfinished_clip(clip), stuck)
             command = rc.salvage_command(stuck, clip / "16-22_TW2-1_01-salvaged.webm")
             self.assertEqual(command[command.index("-c") + 1], "copy")
+            # an earlier recovery does not hide a newer unclosed recording
+            (clip / "16-22_TW2-1_01-salvaged.webm").write_bytes(b"older")
+            self.assertEqual(rc.unfinished_clip(clip), stuck)
             (clip / "16-22_TW2-1_01.webm").write_bytes(b"done")
             self.assertIsNone(rc.unfinished_clip(clip))
 

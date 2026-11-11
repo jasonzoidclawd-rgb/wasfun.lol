@@ -1,0 +1,89 @@
+{
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/pick/tahmkench",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TahmKench_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "from": 3.0,
+      "title": "*37 殺* 的貪啃奇 [[c:tk-37-game]]",
+      "say": "這隻貪啃奇，一場殺了三十七個。[[c:tk-37-game]]",
+      "sub": "這隻貪啃奇，一場殺了 *37 個*。[[c:tk-37-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "title": "*37 殺* 的貪啃奇 [[c:tk-37-game]]",
+      "say": "中間連殺十九個沒死。[[c:tk-37-game]]",
+      "sub": "中間 *連殺 19 個* 沒死。[[c:tk-37-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "seconds": 4.2,
+      "title": "*37 殺* 的貪啃奇 [[c:tk-37-game]]",
+      "say": "說白了，關鍵就是這張卡。",
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+        "name": "坦克引擎",
+        "text": "參與擊殺疊一層，每層最大生命和體型 +5%，死亡掉 65% 層數 [[c:tank-engine]]"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "from": 8.1,
+      "title": "坦克引擎：*越殺越大隻* [[c:tank-engine]]",
+      "say": "每參與一次擊殺就疊一層，每層最大生命和體型多百分之五，沒有上限。[[c:tank-engine]]",
+      "sub": "每參與一次擊殺就疊一層，每層最大生命和體型 *多 5%*，沒有上限。[[c:tank-engine]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "title": "坦克引擎：*越殺越大隻* [[c:tank-engine]]",
+      "say": "代價是死掉會掉百分之六十五的層數，所以重點是別死。[[c:tank-engine]]",
+      "sub": "代價是死掉會掉 *65%* 的層數，所以重點是別死。[[c:tank-engine]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "title": "為什麼是 *貪啃奇* [[c:tk-passive]]",
+      "say": "為什麼貪啃奇特別適合？他的普攻本來就看總生命加傷害。[[c:tk-passive]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "title": "為什麼是 *貪啃奇* [[c:tk-passive]]",
+      "say": "血越多打越痛，人還越來越大隻。[[c:tk-passive]] [[c:tank-engine]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "from": 0.3,
+      "title": "這場的 *裝備* [[c:tk-37-items]]",
+      "say": "這場他的裝備：雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽。[[c:tk-37-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "title": "26.22 排 *第 6* [[c:tk-tank-engine-rank]]",
+      "say": "在二十六點二二的數據裡，坦克引擎在他一百三十張增幅裡排第六。[[c:tk-tank-engine-rank]]",
+      "sub": "26.22 的數據：坦克引擎在他 130 張增幅裡 *排第 6*。[[c:tk-tank-engine-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "hold": 0.6,
+      "title": "26.22 排 *第 6* [[c:tk-tank-engine-rank]]",
+      "say": "那排第一的是誰？又是蜜蜂來襲。[[c:tk-tank-engine-rank]]",
+      "sub": "那排第一的是誰？又是 *蜜蜂來襲*。[[c:tk-tank-engine-rank]]"
+    }
+  ],
+  "end": {
+    "title": "三張卡不知道選哪張？",
+    "say": "三張卡不知道選哪張？打開 wasfun 選擇畫面，每張都幫你打分數。",
+    "line": "wasfun.lol 選擇畫面：貪啃奇"
+  }
+}
