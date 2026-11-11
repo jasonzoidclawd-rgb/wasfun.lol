@@ -60,9 +60,23 @@ describe("live search descriptions", () => {
     expect(placeholders(m.champion.metaLiveTail)).toEqual([]);
     expect(placeholders(m.augments.metaLiveStats)).toEqual(["name", "patch", "pr", "rarity", "wr"]);
     expect(placeholders(m.augments.metaLiveTail)).toEqual([]);
+    expect(placeholders(m.augments.metaLiveStatsShort)).toEqual(["patch", "pr", "wr"]);
     // the augment description reuses the page's own "who should take it" answer line
     expect(placeholders(m.augments.whoAnswerBest)).toEqual(["best", "name"]);
     // rates arrive already formatted with their percent sign
-    for (const s of [m.champion.metaLiveStats, m.augments.metaLiveStats]) expect(s).not.toMatch(/%/);
+    for (const s of [m.champion.metaLiveStats, m.augments.metaLiveStats, m.augments.metaLiveStatsShort]) expect(s).not.toMatch(/%/);
+  });
+
+  // Search results show about 160 Latin characters (80 CJK). After a full-length
+  // effect lead (110 / 60) the rates must still be read in the result itself,
+  // so the sentence that follows the lead carries no name, rarity or mode.
+  test.each(LOCALES)("%s augment rates fit after a full effect lead", (locale) => {
+    const unspaced = /^(zh|ja)\b/.test(locale);
+    const short = (messages(locale).augments.metaLiveStatsShort as string)
+      .replace("{patch}", "26.22")
+      .replace("{wr}", percent(51.8, locale))
+      .replace("{pr}", percent(7.4, locale));
+    const lead = unspaced ? 60 : 110;
+    expect(lead + (unspaced ? 0 : 1) + short.length).toBeLessThanOrEqual(unspaced ? 95 : 160);
   });
 });
