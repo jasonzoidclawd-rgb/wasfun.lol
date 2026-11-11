@@ -1,0 +1,87 @@
+{
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/pick/monkeyking",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/MonkeyKing_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1b.webm",
+      "from": 5.0,
+      "title": "*31 殺* 的悟空 [[c:wk-31-game]]",
+      "say": "這隻悟空，一場殺了三十一個。[[c:wk-31-game]]",
+      "sub": "這隻悟空，一場殺了 *31 個*。[[c:wk-31-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1b.webm",
+      "title": "*31 殺* 的悟空 [[c:wk-31-game]]",
+      "say": "光是雙殺，就拿了八次。[[c:wk-31-game]]",
+      "sub": "光是雙殺，就拿了 *8 次*。[[c:wk-31-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1b.webm",
+      "hold": 0.5,
+      "title": "*31 殺* 的悟空 [[c:wk-31-game]]",
+      "say": "結果這場，他輸了。[[c:wk-31-game]]",
+      "sub": "結果這場，*他輸了*。[[c:wk-31-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w3.webm",
+      "from": 0.5,
+      "hold": 0.6,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+        "name": "衝鋒",
+        "text": "有衝刺或閃現的技能，獲得 175 技能加速 [[c:dashing]]"
+      },
+      "title": "他的套路：*衝鋒* [[c:dashing]]",
+      "say": "說白了，他玩的就是這張卡。"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w3.webm",
+      "title": "他的套路：*衝鋒* [[c:dashing]]",
+      "say": "悟空的筋斗突擊是衝刺，五級冷卻七秒，算下來大約二點五秒就能用一次。[[c:wk-e-dashing]]",
+      "sub": "筋斗突擊是衝刺，5 級冷卻 7 秒，算下來*約 2.5 秒一次*。[[c:wk-e-dashing]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w3.webm",
+      "title": "他的套路：*衝鋒* [[c:dashing]]",
+      "say": "再加大絕循環，無極風暴從九十秒變成六十秒。[[c:wk-r-recursion]]",
+      "sub": "再加大絕循環，無極風暴 90 秒，變成 *60 秒*。[[c:wk-r-recursion]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w2.webm",
+      "from": 0.7,
+      "title": "但 26.22 的數據說 [[c:wk-rank]]",
+      "say": "聽起來很猛，但在二十六點二二的數據裡，他有一百三十七張增幅，這四張都排在五十名之後。[[c:wk-rank]]",
+      "sub": "聽起來很猛，但 26.22 的數據裡，他有 137 張增幅，這四張*都排在 50 名之後*。[[c:wk-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w2.webm",
+      "title": "但 26.22 的數據說 [[c:wk-rank]]",
+      "say": "排第一的是彈跳蜜蜂。[[c:wk-rank]]",
+      "sub": "排第一的是*彈跳蜜蜂*。[[c:wk-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "monkeyking-w1.webm",
+      "from": 3.5,
+      "hold": 0.6,
+      "title": "但 26.22 的數據說 [[c:wk-rank]]",
+      "say": "殺得多，不等於選得對。",
+      "sub": "殺得多，*不等於選得對*。"
+    }
+  ],
+  "end": {
+    "title": "三張卡不知道選哪張？",
+    "say": "三張卡不知道選哪張？打開 wasfun 選擇畫面，每張都幫你打分數。",
+    "line": "wasfun.lol 選擇畫面：悟空"
+  }
+}

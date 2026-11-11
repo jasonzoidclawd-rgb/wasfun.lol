@@ -14,7 +14,8 @@ from patch_version import parse_patch
 ROOT = Path(__file__).resolve().parent.parent
 CITATION = re.compile(r"\[\[c:([A-Za-z0-9_-]+)\]\]")
 HANZI_NUMBER = re.compile(r"([零〇一二兩三四五六七八九十百千萬億]+)(?:秒|招|次|層|倍|級|點|趴|成|個|單位|分鐘|%)")
-KINDS = {"pbe_build", "riot_notes", "aramkit", "creator_video", "wiki", "owner_in_game"}
+# riot_game_data: Riot's own client text and game files (tooltips in public/data, CommunityDragon bins)
+KINDS = {"pbe_build", "riot_notes", "riot_game_data", "aramkit", "creator_video", "wiki", "owner_in_game"}
 
 
 def validate_ledger(rows: object) -> dict[str, dict]:

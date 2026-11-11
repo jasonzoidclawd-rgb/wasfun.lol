@@ -1,0 +1,87 @@
+{
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/pick/graves",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Graves_0.jpg",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "graves-w1.webm",
+      "from": 0.5,
+      "title": "*20 殺* 的葛雷夫 [[c:gv-game]]",
+      "say": "這隻葛雷夫，二十殺，而且這場贏了。[[c:gv-game]]",
+      "sub": "這隻葛雷夫 *20 殺*，而且這場贏了。[[c:gv-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w1.webm",
+      "title": "*20 殺* 的葛雷夫 [[c:gv-game]]",
+      "hold": 0.4,
+      "say": "他的玩法很特別：把攻速拿去換暴擊傷害。",
+      "sub": "他的玩法很特別：把*攻速*拿去換*暴擊傷害*。"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "from": 0.5,
+      "hold": 0.6,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+        "name": "狂暴一擊",
+        "text": "75% 的攻速換成暴擊傷害，再加 25% 物攻和 35% 暴擊傷害 [[c:big-shot]]"
+      },
+      "title": "他的套路：*狂暴一擊* [[c:big-shot]]",
+      "say": "關鍵是這張稜彩卡，狂暴一擊。"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "title": "他的套路：*狂暴一擊* [[c:big-shot]]",
+      "say": "它把百分之七十五的攻速，換成暴擊傷害。[[c:big-shot]]",
+      "sub": "它把 *75% 的攻速*，換成暴擊傷害。[[c:big-shot]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "title": "他的套路：*狂暴一擊* [[c:big-shot]]",
+      "say": "那攻速從哪來？暴擊節奏。每次暴擊加百分之六攻速，最多疊十層。[[c:critical-rhythm]]",
+      "sub": "攻速從哪來？*暴擊節奏*。每次暴擊加 6% 攻速，最多疊 10 層。[[c:critical-rhythm]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w2.webm",
+      "title": "他的套路：*狂暴一擊* [[c:big-shot]]",
+      "hold": 0.4,
+      "say": "暴擊換攻速，攻速再換暴擊傷害。",
+      "sub": "暴擊換攻速，攻速再換*暴擊傷害*。"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w3.webm",
+      "from": 0.5,
+      "title": "但 26.22 的數據說 [[c:gv-rank]]",
+      "say": "但在二十六點二二的數據裡，葛雷夫有一百二十二張增幅，這兩張排第五十一和第七十一。[[c:gv-rank]]",
+      "sub": "但 26.22 的數據裡，葛雷夫有 122 張增幅，這兩張排*第 51 和第 71*。[[c:gv-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w3.webm",
+      "title": "但 26.22 的數據說 [[c:gv-rank]]",
+      "say": "排第一的是拔劍吧，一張把他變成近戰的卡。[[c:gv-rank]]",
+      "sub": "排第一的是*拔劍吧*，一張把他*變成近戰*的卡。[[c:gv-rank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "graves-w3.webm",
+      "title": "但 26.22 的數據說 [[c:gv-rank]]",
+      "hold": 0.6,
+      "say": "贏了，不代表選到最好的。",
+      "sub": "贏了，*不代表選到最好的*。"
+    }
+  ],
+  "end": {
+    "title": "三張卡不知道選哪張？",
+    "say": "三張卡不知道選哪張？打開 wasfun 選擇畫面，每張都幫你打分數。",
+    "line": "wasfun.lol 選擇畫面：葛雷夫"
+  }
+}

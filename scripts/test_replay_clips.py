@@ -44,6 +44,12 @@ class ReplayClipTests(unittest.TestCase):
         ])
         self.assertEqual(rc.highlight_windows([], 2), [])
 
+    def test_recording_waits_for_an_idle_client(self):
+        for phase in (None, "None", "EndOfGame"):
+            self.assertTrue(rc.client_is_idle(phase))
+        for phase in ("Lobby", "Matchmaking", "ChampSelect", "InProgress", "Reconnect"):
+            self.assertFalse(rc.client_is_idle(phase))
+
     def test_clip_is_capped(self):
         times = [100.0 + 10 * i for i in range(8)]
         (window,) = rc.highlight_windows(times, 1)
@@ -120,6 +126,126 @@ class ReplayClipTests(unittest.TestCase):
         finally:
             rc.lcu_client, rc.load_champions = original
         self.assertEqual(calls, ["/lol-match-history/v1/games/5", "/lol-match-history/v1/game-timelines/5"])
+
+
+def rofl(folder, name, version, players, length_ms=1_494_367):
+    """A file with a .rofl's two ends: header with the version, metadata with its length."""
+    meta = json.dumps({"gameLength": length_ms, "lastGameChunkId": 52, "statsJson": json.dumps(players)}).encode()
+    head = b"RIOT" + b"\x02\x00" + b"\x00" * 8 + bytes([len(version)]) + version.encode()
+    path = Path(folder) / name
+    path.write_bytes(head + b"\x00" * 4096 + meta + len(meta).to_bytes(4, "little"))
+    return path
+
+
+def player(skin, kills, multikill, augments, **extra):
+    row = {"SKIN": skin, "CHAMPIONS_KILLED": str(kills), "NUM_DEATHS": "8", "ASSISTS": "37",
+           "LARGEST_MULTI_KILL": str(multikill), "TOTAL_DAMAGE_DEALT_TO_CHAMPIONS": "50000", "WIN": "Win",
+           "NAME": "someone", "RIOT_ID_GAME_NAME": "someone", "PUUID": "abc", "SUMMONER_ID": "77"}
+    row.update({f"PLAYER_AUGMENT_{slot}": str(number) for slot, number in enumerate(augments + [0] * 6, start=1) if slot <= 6})
+    return {**row, **extra}
+
+
+class RoflScanTests(unittest.TestCase):
+    AUGMENTS = {1353: "tank-engine", 1390: "phenomenal-evil"}
+
+    def scan(self, folder):
+        rows = []
+        for path in sorted(Path(folder).glob("*.rofl")):
+            version, meta = rc.read_rofl(path)
+            rows += rc.rofl_players(path.stem.rsplit("-", 1)[-1], version, meta, self.AUGMENTS)
+        return rows
+
+    def test_a_replay_file_gives_patch_champion_augments_and_score(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-462221664.rofl", "16.22.834.8910", [player("TahmKench", 37, 4, [1353, 1390, 9999])])
+            row = self.scan(folder)[0]
+        self.assertEqual((row["gameId"], row["patch"], row["champion"]), ("462221664", "16.22", "tahmkench"))
+        # an id the catalog does not know stays visible as its number; empty slots are dropped
+        self.assertEqual(row["augments"], ["tank-engine", "phenomenal-evil", "9999"])
+        self.assertEqual((row["kills"], row["deaths"], row["assists"], row["multikill"]), (37, 8, 37, 4))
+        self.assertTrue(row["won"])
+        self.assertEqual(row["minutes"], 24.9)
+
+    def test_a_row_counts_each_multikill_size_apart_from_the_biggest_one(self):
+        # A largest multikill of 3 once read as "three triple kills" in a script.
+        meta = {"gameLength": "1646000", "statsJson": json.dumps([player(
+            "MonkeyKing", 31, 3, [], DOUBLE_KILLS="8", TRIPLE_KILLS="1", LARGEST_KILLING_SPREE="6")])}
+        row = rc.rofl_players("462830723", "16.22.834.8910", meta, {})[0]
+        self.assertEqual(row["multikill"], 3)
+        self.assertEqual(row["multikills"], {"double": 8, "triple": 1, "quadra": 0, "penta": 0})
+        self.assertEqual(row["spree"], 6)
+
+    def test_no_player_name_or_id_leaves_the_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-1.rofl", "16.22.1.1", [player("Zeri", 14, 2, [1353])])
+            printed = json.dumps(self.scan(folder))
+        for secret in ("someone", "abc", "77"):
+            self.assertNotIn(secret, printed)
+
+    def test_best_rows_first_and_filters_by_champion_augment_and_patch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-1.rofl", "16.22.1.1", [player("Zeri", 14, 2, [1353]), player("TahmKench", 37, 4, [1353])])
+            rofl(folder, "TW2-2.rofl", "16.21.1.1", [player("Draven", 40, 5, [1390])])
+            rows = self.scan(folder)
+        self.assertEqual([row["champion"] for row in rc.rank_players(rows)], ["draven", "tahmkench", "zeri"])
+        self.assertEqual([row["champion"] for row in rc.rank_players(rows, patch="16.22")], ["tahmkench", "zeri"])
+        self.assertEqual([row["gameId"] for row in rc.rank_players(rows, augment="phenomenal-evil")], ["2"])
+        self.assertEqual([row["champion"] for row in rc.rank_players(rows, champion="Tahm Kench")], ["tahmkench"])
+
+    def test_a_file_that_is_not_a_replay_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "x.rofl"
+            path.write_bytes(b"not a replay at all, just some bytes")
+            with self.assertRaises(ValueError):
+                rc.read_rofl(path)
+
+
+class RecordingSafetyTests(unittest.TestCase):
+    def test_idle_time_is_read_from_ioreg_in_seconds(self):
+        text = '    | |   "HIDIdleTime" = 107000000000\n    | |   "HIDParameters" = {}'
+        self.assertEqual(rc.idle_seconds(text), 107.0)
+        self.assertIsNone(rc.idle_seconds("no such line"))
+
+    def test_a_clip_the_game_never_closed_is_found_only_when_no_finished_clip_exists(self):
+        with tempfile.TemporaryDirectory() as folder:
+            clip = Path(folder)
+            self.assertIsNone(rc.unfinished_clip(clip))
+            stuck = clip / "16-22_TW2-1_01.webm.tmp"
+            stuck.write_bytes(b"frames")
+            self.assertEqual(rc.unfinished_clip(clip), stuck)
+            command = rc.salvage_command(stuck, clip / "16-22_TW2-1_01-salvaged.webm")
+            self.assertEqual(command[command.index("-c") + 1], "copy")
+            # an earlier recovery does not hide a newer unclosed recording
+            (clip / "16-22_TW2-1_01-salvaged.webm").write_bytes(b"older")
+            self.assertEqual(rc.unfinished_clip(clip), stuck)
+            (clip / "16-22_TW2-1_01.webm").write_bytes(b"done")
+            self.assertIsNone(rc.unfinished_clip(clip))
+
+
+class SiteAugmentTests(unittest.TestCase):
+    def test_replay_augment_numbers_map_to_the_slug_the_site_uses(self):
+        catalog = [
+            {"augmentId": "ARAM_DivineDomain", "slug": "divine-domain", "cdragon": {"rosterId": 2099}},
+            {"augmentId": "ARAM_Unlisted", "slug": "unlisted", "cdragon": {"rosterId": 7}},
+            {"augmentId": "ARAM_NoNumber", "slug": "no-number", "cdragon": {}},
+        ]
+        public = [{"augmentId": "ARAM_DivineDomain", "slug": "rite-of-ascension"}]
+        self.assertEqual(rc.site_augments(catalog, public), {2099: "rite-of-ascension", 7: "unlisted"})
+
+    def test_every_live_site_augment_with_a_number_is_reachable(self):
+        public = json.loads(rc.SITE_AUGMENTS_PATH.read_text(encoding="utf-8"))
+        public = public if isinstance(public, list) else public["augments"]
+        catalog = json.loads(rc.AUGMENT_CATALOG_PATH.read_text(encoding="utf-8"))["augments"]
+        mapped = set(rc.site_augments(catalog, public).values())
+        self.assertIn("rite-of-ascension", mapped)
+        self.assertIn("quest-urfs-champion", mapped)
+
+
+class RecordingBodyTests(unittest.TestCase):
+    def test_the_frame_rate_lock_can_be_left_off(self):
+        window = {"start": 10.0, "end": 20.0}
+        self.assertTrue(rc.recording_body(window, Path("/tmp/x"))["enforceFrameRate"])
+        self.assertFalse(rc.recording_body(window, Path("/tmp/x"), enforce=False)["enforceFrameRate"])
 
 
 if __name__ == "__main__":

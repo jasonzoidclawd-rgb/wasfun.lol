@@ -27,6 +27,8 @@ the same patch it was played in.
 
 Usage on the Mac mini:
   python3 scripts/replay_clips.py probe                        # read-only checks
+  python3 scripts/replay_clips.py scan                         # replay files on disk, best games first
+  python3 scripts/replay_clips.py scan --augment bees --patch 16.22
   python3 scripts/replay_clips.py find --champion rumble --augment bees
   python3 scripts/replay_clips.py enable-replay-api            # once; backs up game.cfg
   python3 scripts/replay_clips.py record --game 1234567890 --champion rumble --dry-run
@@ -37,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sqlite3
 import ssl
@@ -52,6 +55,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lcu_crawler import (  # noqa: E402
     DEFAULT_STATE_DIR,
     LcuHttp,
+    AUGMENT_CATALOG_PATH,
     find_lockfile,
     game_hash,
     load_champions,
@@ -63,6 +67,8 @@ GAME_CFG_PATHS = (
     Path(r"C:\Riot Games\League of Legends\Config\game.cfg"),
 )
 REPLAY_API = "https://127.0.0.1:2999"
+REPLAY_DIR = Path.home() / "Documents" / "League of Legends" / "Replays"
+SITE_AUGMENTS_PATH = Path(__file__).resolve().parent.parent / "public" / "data" / "augments.json"
 DEFAULT_OUT = Path.home() / "Desktop" / "wasfun.lol" / ".shorts-review" / "replays"
 
 # A highlight is a run of takedowns the target took part in, each within
@@ -168,6 +174,100 @@ def highlight_windows(times: list[float], count: int, duration: float | None = N
     return sorted(best, key=lambda w: w["start"])
 
 
+def read_rofl(path: Path) -> tuple[str, dict]:
+    """(game version, metadata) of a .rofl in format 2: "RIOT", a length-prefixed
+    version string at byte 14, and at the end of the file a JSON document followed
+    by its own length (uint32 LE). Reads the two ends only, not the ~10 MB between."""
+    with path.open("rb") as handle:
+        head = handle.read(64)
+        if head[:4] != b"RIOT" or len(head) < 16:
+            raise ValueError(f"{path.name} is not a .rofl file")
+        version = head[15:15 + head[14]].decode("ascii", "replace")
+        handle.seek(-4, 2)
+        size = int.from_bytes(handle.read(4), "little")
+        handle.seek(-4 - size, 2)
+        return version, json.loads(handle.read(size))
+
+
+def _count(row: dict, key: str) -> int:
+    value = str(row.get(key, "")).strip()
+    return int(value) if value.lstrip("-").isdigit() else 0
+
+
+def site_augments(catalog: list[dict], public: list[dict]) -> dict[int, str]:
+    """The game's numeric augment id -> the slug the site uses. The internal catalog
+    knows the number and Riot's name id; its own slug is cut from that name id and
+    differs from the site's for many augments (divine-domain vs rite-of-ascension)."""
+    by_name_id = {row["augmentId"]: row["slug"] for row in public if row.get("augmentId") and row.get("slug")}
+    out = {}
+    for row in catalog:
+        number = (row.get("cdragon") or {}).get("rosterId")
+        if number is not None:
+            slug = by_name_id.get(row.get("augmentId")) or row.get("slug")
+            if slug:
+                out[int(number)] = slug
+    return out
+
+
+def rofl_players(game_id: str, version: str, meta: dict, augments: dict[int, str]) -> list[dict]:
+    """One row per player from a replay's own end-of-game stats. Only the champion,
+    the augments and the score are read: a player's name or id never leaves the file."""
+    rows = []
+    for raw in json.loads(meta.get("statsJson") or "[]"):
+        ids = [_count(raw, f"PLAYER_AUGMENT_{slot}") for slot in range(1, 7)]
+        rows.append({
+            "gameId": game_id,
+            "patch": ".".join(version.split(".")[:2]),
+            "champion": _key(raw.get("SKIN")),
+            "augments": [augments.get(number, str(number)) for number in ids if number],
+            "kills": _count(raw, "CHAMPIONS_KILLED"),
+            "deaths": _count(raw, "NUM_DEATHS"),
+            "assists": _count(raw, "ASSISTS"),
+            "multikill": _count(raw, "LARGEST_MULTI_KILL"),  # the biggest one, not how many
+            "multikills": {size: _count(raw, f"{size.upper()}_KILLS") for size in ("double", "triple", "quadra", "penta")},
+            "spree": _count(raw, "LARGEST_KILLING_SPREE"),
+            "damage": _count(raw, "TOTAL_DAMAGE_DEALT_TO_CHAMPIONS"),
+            "won": raw.get("WIN") == "Win",
+            "minutes": round(_count(meta, "gameLength") / 60000, 1),
+        })
+    return rows
+
+
+def rank_players(rows: list[dict], champion: str | None = None, augment: str | None = None,
+                 patch: str | None = None) -> list[dict]:
+    """The rows worth filming first: biggest multikill, then most kills."""
+    kept = [row for row in rows
+            if (not champion or row["champion"] == _key(champion))
+            and (not augment or augment in row["augments"])
+            and (not patch or row["patch"] == patch)]
+    return sorted(kept, key=lambda row: (-row["multikill"], -row["kills"], row["deaths"], row["gameId"]))
+
+
+def idle_seconds(ioreg_text: str) -> float | None:
+    """Seconds since the last key press or mouse move, from `ioreg -c IOHIDSystem`
+    (HIDIdleTime is in nanoseconds). None when the text has no such line."""
+    match = re.search(r'"HIDIdleTime"\s*=\s*(\d+)', ioreg_text)
+    return int(match.group(1)) / 1e9 if match else None
+
+
+def unfinished_clip(folder: Path) -> Path | None:
+    """The game writes a clip as <name>.webm.tmp and renames it when the recording
+    closes. When the replay freezes first, that file still holds the frames."""
+    if any(not clip.name.endswith("-salvaged.webm") for clip in folder.glob("*.webm")):
+        return None
+    return next(iter(sorted(folder.glob("*.webm.tmp"))), None)
+
+
+def salvage_command(source: Path, target: Path) -> list[str]:
+    # copy the video stream as it is into a file with a proper index
+    return ["ffmpeg", "-y", "-v", "error", "-i", str(source), "-map", "0:v:0", "-c", "copy", str(target)]
+
+
+def client_is_idle(phase: object) -> bool:
+    """True when the client's gameflow phase means nobody is in a lobby, queue, champion select or game."""
+    return phase in (None, "", "None", "EndOfGame", "PreEndOfGame", "WaitingForStats")
+
+
 def _key(name: object) -> str:
     return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
 
@@ -181,7 +281,7 @@ def selection_name(players: list[dict], champion: str) -> str | None:
     return None
 
 
-def recording_body(window: dict, path: Path, fps: int = 60) -> dict:
+def recording_body(window: dict, path: Path, fps: int = 60, enforce: bool = True) -> dict:
     return {
         "recording": True,
         "path": str(path),
@@ -189,7 +289,7 @@ def recording_body(window: dict, path: Path, fps: int = 60) -> dict:
         "startTime": window["start"],
         "endTime": window["end"],
         "framesPerSecond": fps,
-        "enforceFrameRate": True,
+        "enforceFrameRate": enforce,
         "lossless": False,
         "replaySpeed": 1.0,
     }
@@ -264,6 +364,37 @@ def crawler_rows(db_path: Path) -> list[tuple[str, dict]]:
     return [(game_id, bodies[game_hash(game_id)]) for game_id in ids if game_hash(game_id) in bodies]
 
 
+def user_idle_seconds() -> float | None:
+    """How long nobody has touched this Mac's keyboard or mouse (None elsewhere)."""
+    if sys.platform != "darwin":
+        return None
+    done = subprocess.run(["ioreg", "-c", "IOHIDSystem", "-d", "4"], capture_output=True, text=True, check=False)
+    return idle_seconds(done.stdout)
+
+
+def close_replay() -> None:
+    """End the replay by ending the one process that serves the Replay API port."""
+    if sys.platform == "win32" or not shutil.which("lsof"):
+        print("close the replay window by hand", file=sys.stderr)
+        return
+    found = subprocess.run(["lsof", "-ti", "tcp:2999", "-sTCP:LISTEN"], capture_output=True, text=True, check=False)
+    for pid in found.stdout.split():
+        subprocess.run(["kill", pid], check=False)
+
+
+def finish_clip(clip_dir: Path) -> list[Path]:
+    """The finished recordings in `clip_dir`, with a 9:16 copy of each. A recording
+    the game never closed is recovered from its .tmp file first."""
+    stuck = unfinished_clip(clip_dir)
+    if stuck and shutil.which("ffmpeg"):
+        subprocess.run(salvage_command(stuck, clip_dir / stuck.name.replace(".webm.tmp", "-salvaged.webm")), check=False)
+    clips = sorted(clip_dir.glob("*.webm"))
+    for webm in clips:
+        if shutil.which("ffmpeg"):
+            subprocess.run(vertical_command(webm, clip_dir / (webm.stem + "-9x16.mp4")), check=False)
+    return clips
+
+
 def find_game_cfg() -> Path | None:
     return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
 
@@ -309,6 +440,34 @@ def cmd_find(args) -> int:
     return 0
 
 
+def cmd_scan(args) -> int:
+    folder, patch = Path(args.dir) if args.dir else None, args.patch
+    if not folder or not patch:
+        # the client knows where it keeps replays and which patch it can still play
+        try:
+            lcu = lcu_client(args.lockfile)
+            folder = folder or Path(lcu.get("/lol-replays/v1/rofls/path"))
+            patch = patch or ".".join(str(lcu.get("/lol-patch/v1/game-version")).split(".")[:2])
+        except (SystemExit, urllib.error.URLError, OSError, TypeError):
+            folder = folder or REPLAY_DIR
+    public = json.loads(SITE_AUGMENTS_PATH.read_text(encoding="utf-8"))
+    catalog = json.loads(AUGMENT_CATALOG_PATH.read_text(encoding="utf-8"))["augments"]
+    augments, rows = site_augments(catalog, public if isinstance(public, list) else public["augments"]), []
+    for path in sorted(folder.glob("*.rofl")):
+        try:
+            version, meta = read_rofl(path)
+        except (OSError, ValueError) as exc:
+            print(f"skipped {path.name}: {exc}", file=sys.stderr)
+            continue
+        rows += rofl_players(path.stem.rsplit("-", 1)[-1], version, meta, augments)
+    found = rank_players(rows, args.champion, args.augment, None if args.all_patches else patch)
+    for row in found[: args.limit]:
+        print(json.dumps(row, ensure_ascii=False))
+    scope = "any patch" if args.all_patches or not patch else f"patch {patch}"
+    print(f"{len(found)} player rows on {scope} in {folder}", file=sys.stderr)
+    return 0
+
+
 def cmd_enable(args) -> int:
     cfg = Path(args.game_cfg) if args.game_cfg else find_game_cfg()
     if not cfg:
@@ -317,7 +476,8 @@ def cmd_enable(args) -> int:
     if not changed:
         print(f"{cfg}: EnableReplayApi=1 already set")
         return 0
-    backup = cfg.with_suffix(".cfg.wasfun-backup")
+    # a dated copy each time: an older backup (another patch's settings) is never overwritten
+    backup = cfg.with_name(f"{cfg.name}.wasfun-backup-{time.strftime('%Y%m%dT%H%M%S')}")
     shutil.copy2(cfg, backup)
     cfg.write_text(text)
     print(f"{cfg}: EnableReplayApi=1 set (backup {backup}); restart the client")
@@ -342,6 +502,20 @@ def cmd_record(args) -> int:
     if args.dry_run or not windows:
         return 0
 
+    # opening a replay takes over the game window: never while the owner is in a lobby, queue or game
+    phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
+    if not client_is_idle(phase):
+        raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
+
+    # A replay opens full screen. Someone switching away from it mid-recording stalls
+    # the game, so with --idle-seconds the recording waits until the Mac is left alone.
+    if args.idle_seconds and user_idle_seconds() is not None:
+        if not wait_for(lambda: (user_idle_seconds() or 0) >= args.idle_seconds, args.idle_wait, step=15.0):
+            raise SystemExit(f"someone used this Mac throughout the last {args.idle_wait} s; nothing was recorded")
+        phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
+        if not client_is_idle(phase):
+            raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
+
     metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
     state = (metadata() or {}).get("state")
     if state not in READY_STATES:
@@ -361,19 +535,34 @@ def cmd_record(args) -> int:
 
     out = Path(args.out) / str(args.game)
     out.mkdir(parents=True, exist_ok=True)
-    for index, window in enumerate(windows, start=1):
-        replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
-        clip_dir = out / f"clip{index}"
-        clip_dir.mkdir(exist_ok=True)
-        replay.post("/replay/recording", recording_body(window, clip_dir))
-        wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"),
-                 window["end"] - window["start"] + 60, step=1.0)
-        for webm in sorted(clip_dir.glob("*.webm")):
-            vertical = clip_dir / (webm.stem + "-9x16.mp4")
-            if shutil.which("ffmpeg"):
-                subprocess.run(vertical_command(webm, vertical), check=False)
     (out / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
-    print(f"clips in {out}")
+    recorded, frozen = 0, False
+    try:
+        for index, window in enumerate(windows, start=1):
+            if args.window_index and index != args.window_index:
+                continue
+            clip_dir = out / f"{args.champion}-w{index}"  # a second champion of the same game gets its own folders
+            clip_dir.mkdir(exist_ok=True)
+            length = window["end"] - window["start"]
+            try:
+                replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
+                replay.post("/replay/recording", recording_body(window, clip_dir, enforce=not args.free_frame_rate))
+                if not args.poll:
+                    # On 16.22 the game froze mid-capture twice while this script asked for the
+                    # recording state every second; leave it alone until the clip should be done.
+                    time.sleep(length + 3)
+                wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"), length + 60, step=1.0)
+                replay.get("/replay/playback")  # a frozen game still accepts the connection but never answers
+            except (urllib.error.URLError, OSError):
+                frozen = True
+            recorded += len(finish_clip(clip_dir))
+            if frozen:
+                break
+    finally:
+        close_replay()
+    if frozen:
+        raise SystemExit(f"the replay stopped answering during clip {index}; {recorded} clip(s) kept in {out}")
+    print(f"{recorded} clip(s) in {out}")
     return 0
 
 
@@ -387,6 +576,13 @@ def main(argv: list[str] | None = None) -> int:
     find.add_argument("--augment")
     find.add_argument("--db", default=str(DEFAULT_STATE_DIR / "crawler.sqlite"))
     find.add_argument("--limit", type=int, default=10)
+    scan = sub.add_parser("scan", help="replay files on disk: who played what with which augments, best first")
+    scan.add_argument("--dir", help="replay folder (default: the client's own, else ~/Documents/League of Legends/Replays)")
+    scan.add_argument("--patch", help="e.g. 16.22 (default: the running client's patch; replays only play on it)")
+    scan.add_argument("--all-patches", action="store_true")
+    scan.add_argument("--champion")
+    scan.add_argument("--augment")
+    scan.add_argument("--limit", type=int, default=15)
     enable = sub.add_parser("enable-replay-api", help="set EnableReplayApi=1 in game.cfg (backs it up)")
     enable.add_argument("--game-cfg")
     record = sub.add_parser("record", help="download, open and film one game's highlights")
@@ -395,8 +591,14 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--windows", type=int, default=2)
     record.add_argument("--out", default=str(DEFAULT_OUT))
     record.add_argument("--dry-run", action="store_true", help="print the highlight plan only")
+    record.add_argument("--window-index", type=int, default=0, help="record only this window of the plan (1 = first)")
+    record.add_argument("--poll", action="store_true", help="ask the game for the recording state while it captures")
+    record.add_argument("--free-frame-rate", action="store_true", help="do not make the game hold the clip's frame rate")
+    record.add_argument("--idle-seconds", type=float, default=0,
+                        help="macOS: wait until nobody has touched the keyboard or mouse for this long")
+    record.add_argument("--idle-wait", type=float, default=3600, help="give up after waiting this many seconds")
     args = parser.parse_args(argv)
-    return {"probe": cmd_probe, "find": cmd_find, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
+    return {"probe": cmd_probe, "find": cmd_find, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
 
 
 if __name__ == "__main__":

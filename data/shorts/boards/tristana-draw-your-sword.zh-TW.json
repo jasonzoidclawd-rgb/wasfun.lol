@@ -1,0 +1,61 @@
+{
+  "voice": "zh-TW-HsiaoChenNeural",
+  "guide": "/zh-TW/guides/tristana-draw-your-sword",
+  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Tristana_0.jpg",
+  "scenes": [
+    {
+      "title": "崔絲塔娜最強的增幅 不是無限跳 [[c:tristana-dys-rank]]",
+      "say": "崔絲塔娜最強的增幅，不是無限跳。[[c:tristana-dys-rank]]"
+    },
+    {
+      "title": "大法師 ＋ 無限循環",
+      "say": "短影音很紅的無限火箭跳躍，是大法師加無限循環。",
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/infiniterecursion_small.png"
+      ],
+      "labels": [
+        "大法師",
+        "無限循環"
+      ]
+    },
+    {
+      "title": "兩張都在最後四分之一 [[c:tristana-infinite-jump-rank]]",
+      "say": "可是在二十六點二二版的數據裡，這兩張都排在她的最後四分之一。[[c:tristana-infinite-jump-rank]]",
+      "sub": "可是在 26.22 版的數據裡，這兩張都排在她的最後四分之一。[[c:tristana-infinite-jump-rank]]"
+    },
+    {
+      "title": "拔劍吧 前三輪都排第一 [[c:tristana-dys-rank]]",
+      "say": "她真正最強的是拔劍吧，前三輪都排第一。[[c:tristana-dys-rank]]",
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png"
+      ],
+      "labels": [
+        "拔劍吧"
+      ]
+    },
+    {
+      "title": "物攻 攻速 生命 跑速 吸血 [[c:draw-your-sword-stats]]",
+      "say": "變近戰，換來物攻、攻速、生命、跑速和吸血，射程犧牲越多，加成越大。[[c:draw-your-sword-stats]]"
+    },
+    {
+      "title": "火箭跳躍跳進去 [[c:tristana-rocket-jump]]",
+      "say": "火箭跳躍跳進去，落地緩速，吸血讓你站得住。[[c:tristana-rocket-jump]] [[c:draw-your-sword-stats]]"
+    },
+    {
+      "title": "下一張：沉重王冠 [[c:heavy-crown]]",
+      "say": "下一張補沉重王冠，攻速和物攻再往上加。[[c:heavy-crown]]",
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/heavyisthecrown_small.png"
+      ],
+      "labels": [
+        "沉重王冠"
+      ]
+    }
+  ],
+  "end": {
+    "title": "三張卡不知道選哪張？",
+    "say": "三張卡不知道選哪張？打開 wasfun 選擇畫面，每張都幫你打分數。",
+    "line": "wasfun.lol 攻略：崔絲塔娜拿拔劍吧"
+  }
+}

@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""Render a 9:16 short from a storyboard: AI voice, moving art, the Pick screen, captions.
+
+Owner decisions 2026-11-11: combo shorts use an AI voice, fully automatic;
+the first cut (a slideshow of headlines) was rejected, so every scene here
+moves and the Pick screen itself is on screen. A storyboard is JSON:
+
+    {"voice": "zh-TW-HsiaoChenNeural", "rate": "+15%", "background": "<image>",
+     "scenes": [
+       {"kind": "cards", "say": "…", "title": "…", "countdown": 3,
+        "cards": [{"image": "<image>", "name": "…"}, …]},
+       {"kind": "clip", "say": "…", "title": "…", "clip": "<video>", "from": 12.5,
+        "card": {"image": "<image>", "name": "…", "text": "…"}},
+       {"kind": "screen", "say": "…", "title": "…", "capture": "<dir>"},
+       {"kind": "cards", "say": "…", "reveal": 2, "badge": "S+", "chips": ["…"], "cards": […]},
+       {"say": "…", "title": "…", "sub": "…", "images": ["<image>"], "labels": ["…"]}],
+     "end": {"title": "…", "say": "…", "line": "…"}}
+
+Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
+it from a replay) in a frame, with the headline above, the caption below and
+optionally an augment card over its lower edge; consecutive scenes on the
+same clip keep playing it unless "from" is given. "cards" lays out an augment offer (optionally a countdown, or a
+reveal of one card with a grade badge and stat chips); "screen" animates a
+capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
+default is a headline with optional icons. Wrap a phrase in *asterisks* to
+colour it. <image> is a URL or a path;
+relative paths and captures resolve against the storyboard's folder, or
+against --media when given (footage lives outside the repository). Set
+"caption_width" (characters per caption, default 13) wider for English.
+
+`check` runs every spoken and on-screen line through the shorts ledger
+(scripts/shorts_ledger.py: claims, patch, banned phrases) with citations
+kept; `render` strips the citations, voices each scene, and times the scene
+to its audio. Voice: edge-tts when installed, otherwise macOS `say`. Needs
+ffmpeg and Pillow; runs on the Mac mini, which can reach the art hosts.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+W, H, FPS = 1080, 1920, 30
+CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
+MARKED = re.compile(r"\*([^*]+)\*")
+BREAK = "，。：；！？、,.:;!? "
+GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 64)
+CLIP_BOX = (30, 410, 1020, 908)  # x, y, width, height of gameplay footage in the frame
+# seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
+TAP_LEAD, TAP_BEAT, VERDICT_PAN, VERDICT_HOLD = 0.45, 0.9, 0.5, 2.0
+
+
+def spoken(text: str) -> str:
+    """The text without its ledger citations and colour marks."""
+    return CITATION.sub("", text).replace("*", "").strip()
+
+
+def marked(text: str) -> list[str]:
+    """The phrases a line wraps in *asterisks*."""
+    return MARKED.findall(CITATION.sub("", text))
+
+
+def segments(line: str, marks: list[str]) -> list[tuple[str, bool]]:
+    """Split a line into (text, coloured) runs at every marked phrase."""
+    spans = sorted((at, at + len(mark)) for mark in marks if mark for at in [line.find(mark)] if at >= 0)
+    out, cursor = [], 0
+    for begin, end in spans:
+        if begin < cursor:
+            continue
+        if begin > cursor:
+            out.append((line[cursor:begin], False))
+        out.append((line[begin:end], True))
+        cursor = end
+    if cursor < len(line):
+        out.append((line[cursor:], False))
+    return out
+
+
+def chunks(text: str, width: int = 13) -> list[str]:
+    """Split a sentence into caption pages of about `width` characters. A page ends at
+    punctuation when one is in reach (up to two characters past the width), at a
+    space otherwise, so a page does not stop one word short of its comma."""
+    out, rest = [], text.strip()
+    while len(rest) > width + 2:
+        strong = max((i + 1 for i, ch in enumerate(rest[:width + 2]) if ch in BREAK and ch != " "
+                      and not (ch in ".," and rest[i - 1:i].isdigit() and rest[i + 1:i + 2].isdigit())), default=0)  # 26.22, 120,000
+        soft = max((i + 1 for i, ch in enumerate(rest[:width]) if ch == " "), default=0)
+        floor = width * 0.4  # a page shorter than this reads as a stray word
+        cut = strong if strong >= floor else soft if soft >= floor else strong or soft or width
+        out.append(rest[:cut].strip(" ，、,"))
+        rest = rest[cut:].strip()
+    if rest:
+        out.append(rest.strip(" ，、,"))
+    return [piece for piece in out if piece]
+
+
+def timed(pieces: list[str], duration: float) -> list[tuple[float, float, str]]:
+    """Give each subtitle piece a share of the scene's duration in proportion to its length."""
+    total = sum(len(p) for p in pieces) or 1
+    out, start = [], 0.0
+    for piece in pieces:
+        end = start + duration * len(piece) / total
+        out.append((start, end, piece))
+        start = end
+    return out
+
+
+def ease(x: float) -> float:
+    """Smoothstep, clamped to 0..1."""
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def screen_timeline(taps: int) -> tuple[list[float], float, float]:
+    """When each tap lands, when the verdict is in view, and the shortest scene that shows it."""
+    tap_times = [TAP_LEAD + i * TAP_BEAT for i in range(taps)]
+    verdict = (tap_times[-1] if tap_times else 0.0) + 0.35 + VERDICT_PAN
+    return tap_times, verdict, verdict + VERDICT_HOLD
+
+
+def check_lines(board: dict) -> list[str]:
+    """Every line a viewer hears or reads."""
+    lines = []
+    for scene in board["scenes"]:
+        lines += [scene.get("say", ""), scene.get("title", ""), scene.get("sub", ""), scene.get("badge", "")]
+        lines += [*scene.get("labels", []), *scene.get("chips", []), *(card.get("name", "") for card in scene.get("cards", []))]
+        lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
+    end = board["end"]
+    lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
+    return [line for line in lines if line]
+
+
+def check(board: dict) -> list[str]:
+    import shorts_ledger as ledger
+
+    claims = ledger.validate_ledger(json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8")))
+    status = json.loads((ROOT / "public/data/pipeline-status.json").read_text(encoding="utf-8"))
+    banned = ledger.load_banned(ROOT / "docs/shorts/voice.zh-TW.md")
+    return ledger.check_script("\n".join(check_lines(board)), claims, status["structural"]["patch"], banned)
+
+
+def fetch(ref: str, cache: Path, base: Path) -> Path:
+    if not ref.startswith("http"):
+        path = Path(ref)
+        return path if path.is_absolute() else base / path
+    path = cache / (hashlib.sha1(ref.encode()).hexdigest()[:16] + Path(ref.split("?")[0]).suffix)
+    if not path.exists():
+        # CommunityDragon augment icons come in _small and _large; the large one is sharper at 300 px
+        for url in ([ref.replace("_small.", "_large."), ref] if "_small." in ref else [ref]):
+            try:
+                request = urllib.request.Request(url, headers={"User-Agent": "wasfun-shorts"})
+                path.write_bytes(urllib.request.urlopen(request, timeout=30).read())
+                break
+            except OSError:
+                if url == ref:
+                    raise
+    return path
+
+
+def run(*command: str) -> None:
+    subprocess.run(command, check=True)
+
+
+def length(audio: Path) -> float:
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(audio)],
+                           check=True, capture_output=True, text=True)
+    try:
+        return float(probe.stdout.strip())
+    except ValueError:  # an empty file after trimming
+        return 0.0
+
+
+def voice(text: str, name: str, rate: str, out: Path) -> Path:
+    """Voice one line and trim the silence the voice service pads it with."""
+    raw = out.with_suffix(".raw.mp3")
+    if shutil.which("edge-tts"):
+        command = ["edge-tts", "--voice", name, f"--rate={rate}", "--text", text, "--write-media", str(raw)]
+        # the voice service drops about half of first connections from the Mac mini (2026-11-11); retry with backoff
+        for attempt in range(8):
+            if subprocess.run(command).returncode == 0 and raw.exists() and raw.stat().st_size:
+                break
+            time.sleep(min(2 ** attempt, 20))
+        else:
+            raise SystemExit(f"edge-tts failed 8 times for: {text}")
+    elif shutil.which("say"):
+        raw = out.with_suffix(".aiff")
+        run("say", "-v", "Meijia", "-o", str(raw), text)
+    else:
+        raise SystemExit("no voice: install edge-tts (pip install edge-tts) or run on macOS")
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    target = out.with_suffix(".wav")
+    run("ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", f"{trim},areverse,{trim},areverse", "-ar", "44100", "-ac", "1", str(target))
+    if length(target) < 0.3:  # nothing but silence (a stub voice): keep the original length
+        run("ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ar", "44100", "-ac", "1", str(target))
+    return target
+
+
+def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+    cache = work / "art"
+    cache.mkdir(parents=True, exist_ok=True)
+    huge, big, mid, small, tiny = (ImageFont.truetype(str(font), size) for size in (150, 96, 72, 50, 38))
+    headline_faces = [big] + [ImageFont.truetype(str(font), size) for size in (84, 72, 62)]
+    measure = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+
+    def headline_face(title: str):
+        """The largest face that keeps a headline on one line (a second line would sit on the footage)."""
+        return next((face for face in headline_faces if measure.textlength(title, font=face) <= W - 120), headline_faces[-1])
+    art = lambda ref: Image.open(fetch(ref, cache, base))  # noqa: E731
+
+    # background: the art, darkened, a little larger than the frame so it can drift
+    bg = art(board["background"]).convert("RGB")
+    scale = max((W + 160) / bg.width, (H + 160) / bg.height)
+    bg = bg.resize((int(bg.width * scale) + 1, int(bg.height * scale) + 1)).filter(ImageFilter.GaussianBlur(4))
+    bg = Image.blend(bg, Image.new("RGB", bg.size, INK), 0.5)
+    shade = Image.new("L", (1, H), 0)
+    for y in range(H):  # darker at the top (headline) and from the caption down
+        shade.putpixel((0, y), int(150 * max(0.0, 1 - y / 420) + 190 * max(0.0, min(1.0, (y - 1080) / 380))))
+    shade = shade.resize((W, H))
+    black = Image.new("RGB", (W, H), (0, 0, 0))
+
+    def wrap(draw, text: str, face, width: int) -> list[str]:
+        lines, line = [], ""
+        for word in text.split(" "):
+            candidate = f"{line} {word}" if line else word
+            if draw.textlength(candidate, font=face) <= width:
+                line = candidate
+                continue
+            if line:
+                lines.append(line)
+            line = ""
+            for ch in word:
+                if draw.textlength(line + ch, font=face) > width and line:
+                    lines.append(line)
+                    line = ch
+                else:
+                    line += ch
+        return lines + [line] if line else lines
+
+    def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD) -> int:
+        for line in wrap(draw, text, face, W - 120):
+            box = draw.textbbox((0, 0), line, font=face)
+            x = (W - draw.textlength(line, font=face)) // 2
+            for run_text, coloured in segments(line, list(marks)):
+                colour = hot + tuple(fill[3:]) if coloured else fill
+                draw.text((x, y), run_text, font=face, fill=colour, stroke_width=stroke, stroke_fill=(0, 0, 0))
+                x += draw.textlength(run_text, font=face)
+            y += box[3] - box[1] + 26
+        return y
+
+    def card_image(card: dict, grow: float = 1.0):
+        width, height = int(310 * grow), int(470 * grow)
+        image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((0, 0, width - 1, height - 1), radius=28, fill=(18, 20, 40, 235), outline=(190, 160, 255, 255), width=5)
+        size = int(210 * grow)
+        icon = art(card["image"]).convert("RGBA").resize((size, size))
+        image.alpha_composite(icon, ((width - size) // 2, int(40 * grow)))
+        face = small if draw.textlength(card["name"], font=small) <= width - 30 else tiny
+        draw.text((width // 2, int(350 * grow)), card["name"], font=face, fill=WHITE, anchor="mm")
+        return image
+
+    def faded(image, alpha: float):
+        if alpha >= 1:
+            return image
+        out_image = image.copy()
+        out_image.putalpha(out_image.getchannel("A").point(lambda a: int(a * alpha)))
+        return out_image
+
+    scenes = [*board["scenes"], {**board["end"], "sub": board["end"].get("line", "")}]
+    plans, start = [], 0.0
+    for index, scene in enumerate(scenes):
+        text = spoken(scene.get("say", ""))
+        track = voice(text, board.get("voice", "zh-TW-HsiaoChenNeural"), board.get("rate", "+15%"), work / f"say{index}") if text else None
+        said = length(track) if track else 0.0
+        seconds = said + 0.15 + float(scene.get("hold", 0)) + float(scene.get("countdown", 0))
+        plan = {"scene": scene, "said": said, "track": track, "start": start}
+        if scene.get("kind") == "screen":
+            folder = fetch(scene["capture"], cache, base)
+            capture = json.loads((folder / "capture.json").read_text(encoding="utf-8"))
+            plan["capture"] = capture
+            plan["pages"] = [Image.open(folder / name).convert("RGB") for name in capture["states"]]
+            seconds = max(seconds, screen_timeline(len(capture["taps"]))[2])
+        if scene.get("kind") == "clip":
+            seconds = max(seconds, float(scene.get("seconds", 0)))
+            card = scene.get("card")
+            if card:
+                plan["card_icon"] = art(card["image"]).convert("RGBA").resize((150, 150))
+        if scene.get("kind") == "cards":
+            plan["cards"] = [card_image(card) for card in scene["cards"]]
+            if "reveal" in scene:
+                plan["chosen"] = card_image(scene["cards"][scene["reveal"]], 1.18)
+        elif scene.get("images"):
+            plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
+        seconds = max(seconds, 1.2)
+        shown = spoken(scene.get("sub") or "") or text
+        plan["subs"] = timed(chunks(shown, int(board.get("caption_width", 13))), said or seconds) if shown else []
+        plan["marks"] = marked(scene.get("sub") or scene.get("say", ""))
+        plan["seconds"] = seconds
+        plans.append(plan)
+        start += seconds
+    total = start
+
+    def caption(draw, plan: dict, t: float) -> None:
+        current = next((piece for begin, end, piece in plan["subs"] if begin <= t < end), "")
+        if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
+            current = plan["subs"][-1][2]
+        if current and not plan["scene"].get("card"):  # an augment card takes the caption's place
+            centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
+
+    def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
+        scene, cards = plan["scene"], plan["cards"]
+        gap = (W - 3 * 310) // 4
+        reveal = scene.get("reveal")
+        for index, card in enumerate(cards):
+            enter = ease((t - 0.08 * index) / 0.28)
+            x, y = gap + index * (310 + gap), top + int(90 * (1 - enter))
+            if reveal is None:
+                frame.alpha_composite(faded(card, enter), (x, y))
+            elif index != reveal:
+                frame.alpha_composite(faded(card, 1 - 0.65 * ease(t / 0.3)), (x, y))
+        if reveal is not None:
+            pop = ease(t / 0.3)
+            chosen = plan["chosen"]
+            x = gap + reveal * (310 + gap) - int((chosen.width - 310) / 2 * pop)
+            x = max(20, min(W - chosen.width - 20, x))
+            y = top - int((chosen.height - 470) / 2 * pop)
+            frame.alpha_composite(chosen if pop >= 1 else plan["cards"][reveal], (x, y))
+            if pop >= 1:
+                draw.rounded_rectangle((x - 4, y - 4, x + chosen.width + 3, y + chosen.height + 3), radius=32, outline=GOLD + (255,), width=8)
+                if scene.get("badge"):
+                    cx, cy = x + chosen.width - 30, y + 20
+                    draw.ellipse((cx - 78, cy - 78, cx + 78, cy + 78), fill=GOLD + (255,), outline=(0, 0, 0, 255), width=5)
+                    draw.text((cx, cy), scene["badge"], font=mid, fill=(20, 16, 0, 255), anchor="mm")
+            chips = scene.get("chips", [])
+            if chips and plan["said"]:
+                shown_chips = chips[: int(len(chips) * min(1.0, t / (plan["said"] * 0.9)) + 0.999)] if t > 0.3 else []
+                cx, cy = 60, top + 600
+                for chip in shown_chips:
+                    width = int(draw.textlength(chip, font=small)) + 56
+                    if cx + width > W - 60:
+                        cx, cy = 60, cy + 100
+                    draw.rounded_rectangle((cx, cy, cx + width, cy + 80), radius=40, fill=(255, 214, 92, 235))
+                    draw.text((cx + width // 2, cy + 40), chip, font=small, fill=(20, 16, 0, 255), anchor="mm")
+                    cx += width + 20
+        count = float(scene.get("countdown", 0))
+        left = plan["seconds"] - t
+        if count and left <= count:
+            draw.text((W // 2, top + 640), str(max(1, int(left + 0.999))), font=huge, fill=GOLD + (255,), anchor="mm",
+                      stroke_width=8, stroke_fill=(0, 0, 0, 255))
+            draw.rounded_rectangle((140, top + 760, 140 + int(800 * left / count), top + 780), radius=10, fill=GOLD + (255,))
+
+    def draw_screen(plan: dict, t: float):
+        capture, pages = plan["capture"], plan["pages"]
+        taps = capture["taps"]
+        tap_times, verdict, _ = screen_timeline(len(taps))
+        centre = lambda box: box["y"] + box["h"] / 2 - 980  # noqa: E731
+        state, cam, ripple = 0, centre(taps[0]["before"]), None
+        for index, tap in enumerate(taps):
+            at = tap_times[index]
+            if at <= t < at + 0.25:
+                ripple = (tap["before"]["x"] + tap["before"]["w"] / 2, tap["before"]["y"] + tap["before"]["h"] / 2, (t - at) / 0.25)
+            if t < at + 0.25:
+                break
+            state, ripple = index + 1, None
+            cam += tap["after"]["y"] - tap["before"]["y"]
+            target = centre(taps[index + 1]["before"]) if index + 1 < len(taps) else capture["take"]["y"] - 430
+            span = VERDICT_PAN if index + 1 == len(taps) else 0.45
+            cam += (target - cam) * ease((t - at - 0.35) / span)
+        page = pages[state]
+        cam = int(max(0, min(page.height - H, cam)))
+        frame = page.crop((0, cam, W, cam + H)).convert("RGBA")
+        draw = ImageDraw.Draw(frame)
+        if ripple:
+            x, y, k = ripple[0], ripple[1] - cam, ripple[2]
+            r = 40 + 90 * k
+            draw.ellipse((x - r, y - r, x + r, y + r), outline=(255, 255, 255, int(255 * (1 - k))), width=10)
+            draw.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(255, 255, 255, int(170 * (1 - k))))
+        if t >= verdict:
+            box = capture["take"]
+            pulse = 0.5 + 0.5 * abs(((t - verdict) * 1.6) % 2 - 1)
+            draw.rounded_rectangle((box["x"] - 8, box["y"] - cam - 8, box["x"] + box["w"] + 8, box["y"] - cam + box["h"] + 8),
+                                   radius=30, outline=GOLD + (int(255 * pulse),), width=10)
+        return frame
+
+    cx, cy, cw, ch = CLIP_BOX
+    clip_mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(clip_mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=36, fill=255)
+    decoders: dict[str, dict] = {}
+
+    def clip_frame(scene: dict, fresh: bool):
+        """The next frame of the scene's footage; the last one again once the footage runs out."""
+        source = str(fetch(scene["clip"], cache, base))
+        state = decoders.get(source)
+        if state is None or (fresh and "from" in scene):
+            if state:
+                state["proc"].kill()
+            crop = f"crop='min(iw,ih*{cw}/{ch})':ih,scale={cw}:{ch},fps={FPS}"
+            proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(scene.get("from", 0)), "-i", source, "-vf", crop,
+                                     "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+            state = decoders[source] = {"proc": proc, "last": None}
+        raw = state["proc"].stdout.read(cw * ch * 3)
+        if len(raw) == cw * ch * 3:
+            state["last"] = Image.frombytes("RGB", (cw, ch), raw)
+        if state["last"] is None:
+            raise SystemExit(f"no frames in {source} from {scene.get('from', 0)} s")
+        return state["last"]
+
+    def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
+        scene = plan["scene"]
+        frame.paste(clip_frame(scene, fresh), (cx, cy), clip_mask)
+        draw.rounded_rectangle((cx - 3, cy - 3, cx + cw + 2, cy + ch + 2), radius=38, outline=(255, 255, 255, 200), width=4)
+        card = scene.get("card")
+        if card:
+            rise = ease((t - 0.2) / 0.3)
+            top = cy + ch + 18 + int(60 * (1 - rise))  # under the footage, where the caption would be
+            panel = Image.new("RGBA", (cw - 40, 230), (0, 0, 0, 0))
+            panel_draw = ImageDraw.Draw(panel)
+            panel_draw.rounded_rectangle((0, 0, cw - 41, 229), radius=26, fill=(12, 14, 30, 225), outline=(190, 160, 255, 255), width=4)
+            panel.alpha_composite(plan["card_icon"], (26, 40))
+            panel_draw.text((200, 22), card["name"], font=small, fill=GOLD + (255,))
+            y = 92
+            for line in wrap(panel_draw, spoken(card.get("text", "")), tiny, cw - 40 - 230)[:3]:
+                panel_draw.text((200, y), line, font=tiny, fill=WHITE + (255,))
+                y += 44
+            frame.alpha_composite(faded(panel, rise), (cx + 20, top))
+
+    video = work / "video.mp4"
+    encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                                "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", str(video)],
+                               stdin=subprocess.PIPE)
+    frames = round(total * FPS)
+    index, entered = 0, -1
+    for frame_no in range(frames):
+        now = frame_no / FPS
+        while index + 1 < len(plans) and now >= plans[index + 1]["start"]:
+            index += 1
+        plan = plans[index]
+        fresh, entered = index != entered, index
+        scene, t = plan["scene"], now - plan["start"]
+        if scene.get("kind") == "screen":
+            frame = draw_screen(plan, t)
+        else:
+            drift = now / max(total, 1)
+            frame = bg.crop((int(160 * drift), int(160 * (1 - drift)), int(160 * drift) + W, int(160 * (1 - drift)) + H)).convert("RGBA")
+        frame = Image.composite(black, frame.convert("RGB"), shade).convert("RGBA")
+        draw = ImageDraw.Draw(frame)
+        title = spoken(scene.get("title", ""))
+        # a headline that carries over from the scene before stays put instead of fading in again
+        carried = index > 0 and title == spoken(plans[index - 1]["scene"].get("title", ""))
+        rise = 1.0 if carried else ease(t / 0.25)
+        has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
+        y = 300
+        if title:
+            y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
+                         headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
+                         marks=marked(scene.get("title", "")), hot=HOT)
+        if scene.get("kind") == "clip":
+            draw_clip(frame, draw, plan, t, fresh)
+        elif scene.get("kind") == "cards":
+            draw_cards(frame, draw, plan, t, max(y + 70, 520))
+        elif plan.get("icons"):
+            icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
+            x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
+            for icon, label in zip(icons, labels):
+                frame.alpha_composite(icon, (x, icon_y))
+                if label:
+                    draw.text((x + 150, icon_y + 345), label, font=small, fill=WHITE + (int(255 * rise),), anchor="mm",
+                              stroke_width=4, stroke_fill=(0, 0, 0))
+                x += 340
+        caption(draw, plan, t)
+        draw.text((W // 2, 110), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+        encoder.stdin.write(frame.convert("RGB").tobytes())
+    encoder.stdin.close()
+    for state in decoders.values():
+        state["proc"].kill()
+    if encoder.wait():
+        raise SystemExit("ffmpeg could not encode the frames")
+
+    listing = work / "audio.txt"
+    with listing.open("w", encoding="utf-8") as handle:
+        for number, plan in enumerate(plans):
+            padded = work / f"scene{number}.wav"
+            source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
+            run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", f"{plan['seconds']:.3f}", "-ar", "44100", "-ac", "1", str(padded))
+            handle.write(f"file '{padded}'\n")
+    run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing),
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["check", "render"])
+    parser.add_argument("storyboard", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--font", type=Path, help="a CJK font file (OTF/TTF/TTC)")
+    parser.add_argument("--media", type=Path, help="folder that relative clip, capture and image paths resolve against")
+    args = parser.parse_args()
+    board = json.loads(args.storyboard.read_text(encoding="utf-8"))
+    errors = check(board)
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    if args.command == "check":
+        print(f"OK: {args.storyboard}")
+        return 0
+    if not args.out or not args.font:
+        parser.error("render needs --out and --font")
+    with tempfile.TemporaryDirectory() as work:
+        render(board, args.out, args.font, Path(work), (args.media or args.storyboard.parent).resolve())
+    print(f"wrote {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
