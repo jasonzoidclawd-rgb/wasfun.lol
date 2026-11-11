@@ -243,6 +243,41 @@ def augment_text_keys_from_bins(bins: list[dict | list]) -> dict[str, dict[str, 
     return keys
 
 
+KIWI_BIN_URL = AUGMENT_BIN_URLS[0]
+
+
+def kiwi_pool_roster_ids(kiwi_bin: dict | list | None) -> set[str] | None:
+    """Roster ids in Mayhem's augment pool: kiwi.bin's AugmentList, or None.
+
+    The list's entries are links to AugmentData rows of the same file (never
+    names; five Pentakill rows sit under hashed keys), and its size equals the
+    file's AugmentData count. The pool is read only when exactly one list
+    resolves completely and that size check holds; anything else is None, so a
+    reshaped file never empties or invents a pool. 26.23 PBE is why: the four
+    new augments only have hashed stringtable keys, so the kiwi_ token gate
+    below cannot see them, while three augments left the list but kept their
+    readable kiwi_ keys.
+    """
+    if not isinstance(kiwi_bin, dict):
+        return None
+    augment_rows = {
+        key: row for key, row in kiwi_bin.items()
+        if isinstance(row, dict) and row.get("__type") == "AugmentData"
+    }
+    lists = [
+        row["AugmentList"] for row in kiwi_bin.values()
+        if isinstance(row, dict) and isinstance(row.get("AugmentList"), list) and row["AugmentList"]
+        and all(isinstance(link, str) and link in augment_rows for link in row["AugmentList"])
+    ]
+    if len(lists) != 1 or len(set(lists[0])) != len(augment_rows):
+        return None
+    rows = [augment_rows[link] for link in lists[0]]
+    if any(row.get("AugmentPlatformId") is None for row in rows):
+        return None
+    # "Enabled": false sits on rows switched off in the game (SnapBack, Sneakerhead).
+    return {str(row["AugmentPlatformId"]) for row in rows if row.get("Enabled") is not False}
+
+
 def stringtable_value(stringtable: dict | list | None, key: str) -> str | None:
     """A stringtable entry by its readable key, else by the hashed form CDragon prints."""
     entries = stringtable.get("entries", stringtable) if isinstance(stringtable, dict) else None
@@ -886,11 +921,10 @@ def _base_row(
     }
     if membership:
         cdragon["membership"] = membership
-        provenance["membership"] = (
-            "release_manifest:augment-release-manifest.json"
-            if membership.get("source") == "release_manifest"
-            else "lol_wiki:ARAM:_Mayhem/Augments"
-        )
+        provenance["membership"] = {
+            "release_manifest": "release_manifest:augment-release-manifest.json",
+            "kiwi_pool": "cdragon:kiwi.bin.AugmentList",
+        }.get(membership.get("source"), "lol_wiki:ARAM:_Mayhem/Augments")
 
     return {
         "augmentId": augment_id,
@@ -926,8 +960,14 @@ def build_base_catalog(
     rosters_by_locale: dict[str, dict | list] | None = None,
     release_manifest: dict | list | None = None,
     augment_bins: list[dict | list] | None = None,
+    kiwi_pool: set[str] | None = None,
 ) -> dict:
     """Build the Step 2 CDragon authoritative base catalog.
+
+    `kiwi_pool` is `kiwi_pool_roster_ids(kiwi.bin)`. Registry rows it lists
+    join with kiwi presence even without a readable kiwi_ key; rows it does not
+    list are only reported (`reports.kiwiPool`), never demoted: a removal is
+    Riot's to announce, and the release manifest carries it.
 
     `release_manifest` is the reviewed manifest, or a list of manifests (the
     reviewed one, then Riot's own lists); each admits its listed rows in turn.
@@ -957,6 +997,29 @@ def build_base_catalog(
         _base_row(roster_row, kiwi_definition, membership=None, **row_inputs)
         for roster_row, kiwi_definition in mayhem_roster
     ]
+    pool_report: dict = {"available": kiwi_pool is not None}
+    if kiwi_pool is not None:
+        admitted_ids = {augment["augmentId"] for augment in augments}
+        pool_rows = [
+            row for row in _roster_rows(roster)
+            if str(row.get("id")) in kiwi_pool and row["augmentNameId"] not in admitted_ids
+        ]
+        pool_definition = {"present": True, "tokens": [], "keys": [], "kinds": []}
+        augments.extend(
+            _base_row(row, pool_definition, membership={"source": "kiwi_pool"}, **row_inputs)
+            for row in pool_rows
+        )
+        pool_report.update({
+            "size": len(kiwi_pool),
+            "admitted": sorted(row["augmentNameId"] for row in pool_rows),
+            "keyedButNotInPool": sorted(
+                augment["augmentId"] for augment in augments
+                if str(augment["cdragon"].get("rosterId")) not in kiwi_pool
+                and augment["cdragon"]["kiwi"]["present"]
+            ),
+        })
+        for augment in augments:
+            augment["cdragon"]["kiwi"]["pool"] = str(augment["cdragon"].get("rosterId")) in kiwi_pool
     wiki_roster, wiki_report = _wiki_corroborated_roster_augments(roster, augments, wiki_rows or [])
     augments.extend(
         _base_row(roster_row, None, membership=membership, **row_inputs)
@@ -1013,8 +1076,14 @@ def build_base_catalog(
             "kiwiAliasedTokens": len(kiwi_report["aliasedTokens"]),
             "wikiCorroboratedRows": len(wiki_report["admitted"]),
             "manifestListedRows": len(manifest_report["admitted"]),
+            "kiwiPoolRows": len(pool_report.get("admitted", [])),
         },
-        "reports": {"kiwiDefinitions": kiwi_report, "wikiMembership": wiki_report, "releaseManifest": manifest_report},
+        "reports": {
+            "kiwiDefinitions": kiwi_report,
+            "kiwiPool": pool_report,
+            "wikiMembership": wiki_report,
+            "releaseManifest": manifest_report,
+        },
         "augments": augments,
     }
 
@@ -1032,12 +1101,12 @@ def fetch_roster_names_by_locale() -> dict[str, dict | list]:
     return rosters
 
 
-def fetch_augment_bins() -> list[dict | list]:
-    """AugmentData bins; text keys only, so a failed file just leaves its rows unfilled."""
-    bins: list[dict | list] = []
+def fetch_augment_bins() -> dict[str, dict | list]:
+    """AugmentData bins by URL; a failed file just leaves its text keys (or the pool) out."""
+    bins: dict[str, dict | list] = {}
     for url in AUGMENT_BIN_URLS:
         try:
-            bins.append(fetch_json(url))
+            bins[url] = fetch_json(url)
         except (OSError, ValueError) as exc:
             print(f"  [WARN] augment bin unavailable ({url}: {exc}); its text keys are skipped")
     return bins
@@ -1125,6 +1194,10 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
     alias_table = load_json(IDENTITY_ALIAS_PATH) or {}
     reviewed = load_json(RELEASE_MANIFEST_PATH) if RELEASE_MANIFEST_PATH.exists() else None
     manifests = [*([reviewed] if reviewed else []), *write_riot_releases(roster)]
+    bins = fetch_augment_bins()
+    kiwi_pool = kiwi_pool_roster_ids(bins.get(KIWI_BIN_URL))
+    if kiwi_pool is None:
+        print("  [WARN] kiwi.bin augment pool unreadable; pool rows not admitted this run")
     catalog = build_base_catalog(
         roster,
         arena_by_locale,
@@ -1133,7 +1206,8 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
         wiki_rows=fetch_wiki_membership_rows(load_json(path)),
         rosters_by_locale=fetch_roster_names_by_locale(),
         release_manifest=manifests,
-        augment_bins=fetch_augment_bins(),
+        augment_bins=list(bins.values()),
+        kiwi_pool=kiwi_pool,
     )
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     manifest_report = catalog["reports"]["releaseManifest"]
@@ -1147,6 +1221,12 @@ def write_base_catalog(path: Path = BASE_CATALOG_PATH) -> dict:
         f"{catalog['counts']['manifestListedRows']} admitted by release manifest"
         + (f" (not admitted: {rejected})" if rejected else "")
     )
+    pool = catalog["reports"]["kiwiPool"]
+    if pool.get("available"):
+        print(
+            f"  kiwi pool: {pool['size']} entries; admitted by pool only: {pool['admitted']}; "
+            f"kiwi key but not in pool: {pool['keyedButNotInPool']}"
+        )
     print(f"  → {path.name} written")
     return catalog
 
