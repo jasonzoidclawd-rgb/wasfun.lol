@@ -1,0 +1,96 @@
+import type { SafeMatchExport } from "../contracts/telemetry";
+
+// Pure projection of validated safe matches into the rows of the match store
+// (supabase/migrations/20261111_telemetry_match_store.sql). Nothing is dropped
+// here: short games, old patches and unsure augment reads all stay, each with
+// the column a query needs to leave it out.
+
+export interface StoreMatchRow {
+  game_hash: string;
+  batch_id: string;
+  patch: string;
+  duration_seconds: number;
+  source: string;
+  collected_at: string | null;
+  contributor_slot: string | null;
+}
+
+export interface StoreParticipantRow {
+  game_hash: string;
+  slot: string;
+  team: number;
+  champion_slug: string;
+  augment_slugs: string[];
+  item_ids: string[];
+  won: boolean;
+  kills: number;
+  deaths: number;
+  assists: number;
+  damage_to_champions: number;
+}
+
+export interface StoreRoundRow {
+  game_hash: string;
+  round: number;
+  /** Left to right; "" for the one card the overlay could not read. */
+  offered_augment_slugs: string[];
+  /** Earlier screens of this pick that rerolls replaced, oldest first. */
+  rerolled_from: (string | null)[][];
+  selected_augment_slug: string | null;
+  offset_seconds: number;
+  ocr_confidence: number;
+}
+
+export interface StoreRows {
+  matches: StoreMatchRow[];
+  participants: StoreParticipantRow[];
+  rounds: StoreRoundRow[];
+}
+
+/** The upload only checks that the time is text; the column wants a real time. */
+function timestampOrNull(value: string): string | null {
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? new Date(time).toISOString() : null;
+}
+
+export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreRows {
+  const rows: StoreRows = { matches: [], participants: [], rounds: [] };
+  for (const match of matches) {
+    rows.matches.push({
+      game_hash: match.gameHash,
+      batch_id: batchId,
+      patch: match.patch,
+      duration_seconds: match.durationSeconds,
+      source: match.source,
+      collected_at: timestampOrNull(match.collectedAt),
+      contributor_slot: match.contributorSlot ?? null,
+    });
+    for (const participant of match.participants) {
+      rows.participants.push({
+        game_hash: match.gameHash,
+        slot: participant.slot,
+        team: participant.team,
+        champion_slug: participant.championSlug,
+        augment_slugs: participant.augmentSlugs,
+        item_ids: participant.itemIds,
+        won: participant.won,
+        kills: participant.stats.kills,
+        deaths: participant.stats.deaths,
+        assists: participant.stats.assists,
+        damage_to_champions: participant.stats.damageToChampions,
+      });
+    }
+    for (const round of match.contributorRounds ?? []) {
+      rows.rounds.push({
+        game_hash: match.gameHash,
+        round: round.round,
+        offered_augment_slugs: round.offeredAugmentSlugs.map((slug) => slug ?? ""),
+        rerolled_from: round.rerolledFrom ?? [],
+        selected_augment_slug: round.selectedAugmentSlug ?? null,
+        offset_seconds: round.offsetSeconds,
+        ocr_confidence: round.ocrConfidence,
+      });
+    }
+  }
+  return rows;
+}

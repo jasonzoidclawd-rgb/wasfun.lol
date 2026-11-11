@@ -5,6 +5,8 @@ import { AwsClient } from "aws4fetch";
 
 export interface R2Storage {
   put(key: string, body: ArrayBuffer | string, contentType?: string): Promise<void>;
+  /** The object's text, or null when there is no such object. */
+  get(key: string): Promise<string | null>;
 }
 
 interface R2Config {
@@ -28,13 +30,12 @@ export function createR2Storage(): R2Storage {
   if (!config) {
     // Fail loudly at call time, not import time, so unconfigured local/dev
     // environments still build and run everything except actual uploads.
-    return {
-      put: async () => {
-        throw new Error(
-          "R2 is not configured: set R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET",
-        );
-      },
+    const unconfigured = async (): Promise<never> => {
+      throw new Error(
+        "R2 is not configured: set R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET",
+      );
     };
+    return { put: unconfigured, get: unconfigured };
   }
 
   const client = new AwsClient({
@@ -55,6 +56,12 @@ export function createR2Storage(): R2Storage {
       if (!response.ok) {
         throw new Error(`R2 put failed: ${response.status} ${await response.text()}`);
       }
+    },
+    async get(key) {
+      const response = await client.fetch(`${endpoint}/${key}`);
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error(`R2 get failed: ${response.status}`);
+      return response.text();
     },
   };
 }

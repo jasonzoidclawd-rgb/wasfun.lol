@@ -1,0 +1,211 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test, vi } from "vitest";
+import type { SafeMatchExport } from "../contracts/telemetry";
+import { drainStoredBatches, type DrainDeps } from "../telemetry/drain";
+import { toStoreRows, type StoreRows } from "../telemetry/store-rows";
+
+const GAME_HASH = "ab12cd34".repeat(8);
+const BATCH_ID = "0b0b0b0b-0000-4000-8000-000000000001";
+
+function match(overrides: Partial<SafeMatchExport> = {}): SafeMatchExport {
+  return {
+    schemaVersion: 1,
+    gameHash: GAME_HASH,
+    patch: "26.22",
+    queueId: 2400,
+    durationSeconds: 1180,
+    collectedAt: "2026-11-10T12:00:00Z",
+    source: "owned-history",
+    participants: Array.from({ length: 10 }, (_, i) => ({
+      slot: `s${i}`,
+      team: (i < 5 ? 100 : 200) as 100 | 200,
+      championSlug: i === 0 ? "rumble" : "brand",
+      augmentSlugs: ["bees"],
+      itemIds: ["3020"],
+      won: i < 5,
+      stats: { kills: 1, deaths: 2, assists: 3, damageToChampions: 1000 },
+    })),
+    ...overrides,
+  };
+}
+
+describe("toStoreRows", () => {
+  test("one match row and ten participant rows, tied to the batch", () => {
+    const rows = toStoreRows([match()], BATCH_ID);
+    expect(rows.matches).toEqual([
+      {
+        game_hash: GAME_HASH,
+        batch_id: BATCH_ID,
+        patch: "26.22",
+        duration_seconds: 1180,
+        source: "owned-history",
+        collected_at: "2026-11-10T12:00:00.000Z",
+        contributor_slot: null,
+      },
+    ]);
+    expect(rows.participants).toHaveLength(10);
+    expect(rows.participants[0]).toEqual({
+      game_hash: GAME_HASH,
+      slot: "s0",
+      team: 100,
+      champion_slug: "rumble",
+      augment_slugs: ["bees"],
+      item_ids: ["3020"],
+      won: true,
+      kills: 1,
+      deaths: 2,
+      assists: 3,
+      damage_to_champions: 1000,
+    });
+    expect(rows.rounds).toEqual([]);
+  });
+
+  test("keeps every augment screen, with rerolls and the unread card", () => {
+    const rows = toStoreRows(
+      [
+        match({
+          contributorSlot: "s0",
+          contributorRounds: [
+            {
+              round: 1,
+              offeredAugmentSlugs: ["bees", null, "rise"],
+              rerolledFrom: [["a", "b", "c"]],
+              selectedAugmentSlug: "bees",
+              offsetSeconds: 12,
+              ocrConfidence: 0.91,
+            },
+            { round: 2, offeredAugmentSlugs: ["x", "y", "z"], offsetSeconds: 300, ocrConfidence: 0.4 },
+          ],
+        }),
+      ],
+      BATCH_ID,
+    );
+    expect(rows.matches[0].contributor_slot).toBe("s0");
+    expect(rows.rounds).toEqual([
+      {
+        game_hash: GAME_HASH,
+        round: 1,
+        offered_augment_slugs: ["bees", "", "rise"],
+        rerolled_from: [["a", "b", "c"]],
+        selected_augment_slug: "bees",
+        offset_seconds: 12,
+        ocr_confidence: 0.91,
+      },
+      {
+        game_hash: GAME_HASH,
+        round: 2,
+        offered_augment_slugs: ["x", "y", "z"],
+        rerolled_from: [],
+        selected_augment_slug: null,
+        offset_seconds: 300,
+        ocr_confidence: 0.4,
+      },
+    ]);
+  });
+
+  test("a time the database cannot read is stored as unknown, not refused", () => {
+    expect(toStoreRows([match({ collectedAt: "yesterday" })], BATCH_ID).matches[0].collected_at).toBeNull();
+  });
+});
+
+function deps(overrides: Partial<DrainDeps> = {}): DrainDeps & { stored: StoreRows[]; marks: Array<[string, string]> } {
+  const stored: StoreRows[] = [];
+  const marks: Array<[string, string]> = [];
+  return {
+    stored,
+    marks,
+    listStoredBatches: vi.fn(async () => [{ id: BATCH_ID, r2Key: "batches/d/1.json" }]),
+    readBatch: vi.fn(async () => JSON.stringify([match()])),
+    storeRows: vi.fn(async (rows: StoreRows) => {
+      stored.push(rows);
+    }),
+    markBatch: vi.fn(async (id: string, status: string) => {
+      marks.push([id, status]);
+    }),
+    ...overrides,
+  };
+}
+
+describe("drainStoredBatches", () => {
+  test("a stored batch becomes rows and is marked processed", async () => {
+    const d = deps();
+    expect(await drainStoredBatches(d)).toEqual({ processed: 1, quarantined: 0, failed: 0 });
+    expect(d.stored[0].matches[0].game_hash).toBe(GAME_HASH);
+    expect(d.stored[0].participants).toHaveLength(10);
+    expect(d.marks).toEqual([[BATCH_ID, "processed"]]);
+  });
+
+  test("a batch whose file is gone or unreadable is set aside, never retried forever", async () => {
+    for (const body of [null, "not json", JSON.stringify([{ nope: true }])]) {
+      const d = deps({ readBatch: vi.fn(async () => body) });
+      expect(await drainStoredBatches(d)).toEqual({ processed: 0, quarantined: 1, failed: 0 });
+      expect(d.stored).toEqual([]);
+      expect(d.marks).toEqual([[BATCH_ID, "quarantined"]]);
+    }
+  });
+
+  test("an identity field in a stored file never reaches the tables", async () => {
+    const dirty = match() as unknown as Record<string, unknown>;
+    dirty.summonerName = "someone";
+    const d = deps({ readBatch: vi.fn(async () => JSON.stringify([dirty])) });
+    expect(await drainStoredBatches(d)).toMatchObject({ quarantined: 1 });
+    expect(d.stored).toEqual([]);
+  });
+
+  test("a storage or database failure leaves the batch stored for the next run", async () => {
+    const down = deps({
+      readBatch: vi.fn(async () => {
+        throw new Error("R2 get failed: 503");
+      }),
+    });
+    expect(await drainStoredBatches(down)).toEqual({ processed: 0, quarantined: 0, failed: 1 });
+    expect(down.marks).toEqual([]);
+
+    const refused = deps({
+      storeRows: vi.fn(async () => {
+        throw new Error("insert failed");
+      }),
+    });
+    expect(await drainStoredBatches(refused)).toEqual({ processed: 0, quarantined: 0, failed: 1 });
+    expect(refused.marks).toEqual([]);
+  });
+
+  test("one bad batch does not stop the ones after it", async () => {
+    const d = deps({
+      listStoredBatches: vi.fn(async () => [
+        { id: "bad", r2Key: "batches/d/0.json" },
+        { id: BATCH_ID, r2Key: "batches/d/1.json" },
+      ]),
+      readBatch: vi.fn(async (key: string) => (key.endsWith("0.json") ? null : JSON.stringify([match()]))),
+    });
+    expect(await drainStoredBatches(d)).toEqual({ processed: 1, quarantined: 1, failed: 0 });
+    expect(d.marks).toEqual([
+      ["bad", "quarantined"],
+      [BATCH_ID, "processed"],
+    ]);
+  });
+});
+
+describe("match store migration", () => {
+  const sql = readFileSync(
+    path.join(process.cwd(), "supabase", "migrations", "20261111_telemetry_match_store.sql"),
+    "utf-8",
+  );
+
+  test("every table is service-role only: row level security on, no policy", () => {
+    for (const table of ["telemetry_matches", "telemetry_participants", "telemetry_round_choices"]) {
+      expect(sql).toContain(`alter table public.${table} enable row level security`);
+    }
+    expect(sql).not.toMatch(/create policy/i);
+  });
+
+  test("removing a batch removes its games' rows", () => {
+    expect(sql).toMatch(/references public\.telemetry_batches\(id\) on delete cascade/);
+    expect(sql.match(/references public\.telemetry_matches\(game_hash\) on delete cascade/g)).toHaveLength(2);
+  });
+
+  test("no identity column", () => {
+    expect(sql).not.toMatch(/puuid|riot_id|summoner|device_id|user_id|contributor_id/i);
+  });
+});
