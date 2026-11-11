@@ -24,8 +24,8 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertAlmostEqual(out[-1][1], 3.0)
 
     def test_every_line_is_checked_including_subtitles_and_end_card(self):
-        board = {"scenes": [{"say": "a", "title": "b", "sub": "c"}], "end": {"say": "d", "title": "e", "line": "f"}}
-        self.assertEqual(render.check_lines(board), ["a", "b", "c", "d", "e", "f"])
+        board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "labels": ["l"]}], "end": {"say": "d", "title": "e", "line": "f"}}
+        self.assertEqual(render.check_lines(board), ["a", "b", "c", "l", "d", "e", "f"])
 
     def test_checked_in_storyboards_pass_the_ledger(self):
         boards = sorted((ROOT / "data/shorts/boards").glob("*.json"))

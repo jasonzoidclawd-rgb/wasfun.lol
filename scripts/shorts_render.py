@@ -6,7 +6,7 @@ A storyboard is JSON:
 
     {"voice": "zh-TW-HsiaoChenNeural", "background": "<image url or path>",
      "scenes": [{"say": "narration [[c:id]]", "title": "on-screen line",
-                 "images": ["<url or path>", ...]}, ...],
+                 "images": ["<url or path>", ...], "labels": ["name under each image"]}, ...],
      "end": {"title": "wasfun.lol", "line": "/zh-TW/guides/..."}}
 
 `check` runs every spoken and on-screen line through the shorts ledger
@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -65,7 +66,7 @@ def timed(pieces: list[str], duration: float) -> list[tuple[float, float, str]]:
 def check_lines(board: dict) -> list[str]:
     lines = []
     for scene in board["scenes"]:
-        lines += [scene["say"], scene.get("title", ""), scene.get("sub", "")]
+        lines += [scene["say"], scene.get("title", ""), scene.get("sub", ""), *scene.get("labels", [])]
     end = board["end"]
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in lines if line]
@@ -100,8 +101,13 @@ def fetch(ref: str, cache: Path) -> Path:
 def voice(text: str, name: str, out: Path) -> Path:
     if shutil.which("edge-tts"):
         target = out.with_suffix(".mp3")
-        subprocess.run(["edge-tts", "--voice", name, "--rate=+8%", "--text", text, "--write-media", str(target)], check=True)
-        return target
+        command = ["edge-tts", "--voice", name, "--rate=+8%", "--text", text, "--write-media", str(target)]
+        # the voice service drops about half of first connections from the Mac mini (2026-11-11); retry with backoff
+        for attempt in range(8):
+            if subprocess.run(command).returncode == 0 and target.exists() and target.stat().st_size:
+                return target
+            time.sleep(min(2 ** attempt, 20))
+        raise SystemExit(f"edge-tts failed 8 times for: {text}")
     if shutil.which("say"):
         target = out.with_suffix(".aiff")
         subprocess.run(["say", "-v", "Meijia", "-o", str(target), text], check=True)
@@ -152,6 +158,7 @@ def render(board: dict, out: Path, font: Path, work: Path) -> None:
                             "-t", str(seconds), str(silent)], check=True)
             audio.append(silent)
         icons = [Image.open(fetch(ref, cache)).convert("RGBA").resize((300, 300)) for ref in scene.get("images", [])]
+        labels = (scene.get("labels") or []) + [""] * len(icons)
         shown = spoken(scene.get("sub") or "") or text
         subs = timed(chunks(shown), seconds) if shown else []
         frames = work / f"scene{index}"
@@ -177,8 +184,12 @@ def render(board: dict, out: Path, font: Path, work: Path) -> None:
                 gap = 40
                 row = len(icons) * 300 + (len(icons) - 1) * gap
                 x = (W - row) // 2
-                for icon in icons:
-                    layer.alpha_composite(icon, (x, max(y + 60, 720) + int(40 * (1 - fade))))
+                icon_y = max(y + 60, 720) + int(40 * (1 - fade))
+                for icon, label in zip(icons, labels):
+                    layer.alpha_composite(icon, (x, icon_y))
+                    if label:
+                        draw.text((x + 150, icon_y + 340), label, font=small, fill=(255, 255, 255, int(255 * fade)),
+                                  anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
                     x += 300 + gap
             if current:
                 centered(draw, 1450, current, mid, (255, 255, 255, 255))
