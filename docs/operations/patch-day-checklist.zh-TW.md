@@ -41,7 +41,10 @@
 ## D. 版本日後驗證（逐項打勾）
 
 1. **結構版本**：`structural.patch` 是新版。
-2. **NEW 標籤解析**：`newAugments` 數量 = Riot 頁面綠色 NEW 的數量；沒有稜彩／黃金
+2. **池子清單**：Update Data 的輸出有一行 `kiwi pool: N entries; admitted by pool only: [...]`。
+   新卡字串只有雜湊鍵時是靠這行進目錄；看到 `[WARN] kiwi.bin augment pool unreadable` 代表 CDragon 改了格式，新卡會進不來，先修。
+   `kiwi key but not in pool` 只是報告，不會把卡標成移除。
+2b. **NEW 標籤解析**：`newAugments` 數量 = Riot 頁面綠色 NEW 的數量；沒有稜彩／黃金
    資訊時，名稱要能對上資料庫並帶出稀有度（`riot_release_manifests` 的名稱比對）。
 3. **增幅裝置版本標籤**：新增的、以及人工覆核名單（`data/internal/augment-playable-patch.json`）
    裡的，`lifecycle_patch` 都是新版；標籤依「實際上線的版本」，不是 Riot 列出的版本。
@@ -59,6 +62,10 @@
    測試擋住的詞（練習模式／木樁／「Riot 的說明沒有」／「實戰已確認」）。
 9. **舊指南數字**：A 區清單上的舊指南逐一對新數值，不確定就先下架那段，不要留舊數字。
 10. **部署**：Mac mini 已部署最新 `main`：開 https://wasfun.lol/.well-known/wasfun-release.txt，第 1 行是目前上線的 commit（要等於 `main` 的最新 commit），第 3 行是主機 `mac-mini`（建置需要幾分鐘，不要承諾時間）。
+    **Cloudflare 快取**：有語系前綴的頁面由 Cloudflare 邊緣快取，每次部署切換時
+    `deploy/mac-mini/deploy.sh` 會清整個 zone。看 `/opt/wasfun/log/deploy.log` 這次部署有
+    `Cloudflare cache purged`；寫的是 `WARNING ... not purged`／`purge failed` 就代表訪客還會看到舊頁，
+    先修 `/etc/wasfun/deploy.env` 的權杖再強制重建（`sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`）。
 11. **索引**：IndexNow／sitemap 有送出新的指南與增幅裝置頁。
 12. **統計開關**：`WASFUN_AUGMENT_STATS` 沒被誤開關；統計還是舊版時，頁面不要宣稱是新版數據。
 
@@ -81,3 +88,13 @@
 - 統計資料在 ARAMKit 放出 26.22 前仍是 26.21，屬正常。
 - 待人工：RISE 與 One Hit Wonder 的 `type` 目前都是 standalone，需對照卡面確認；
   Rumble 指南裡小蜜蜂的舊數值需對新版。
+
+## 本次預備：26.23（台北 2026-11-18；PBE 2026-11-11 查）
+
+- PBE 池子加 4 張：全面強化 Fortified、祕術衛士 MysticGuard、亦加堅定 SteadfastPresence、史萊姆時間 ARAM_SlimeTime。
+  字串都是雜湊鍵 → 靠池子清單進目錄（上面 D-2）。上線後確認四張都在 `augments.json`、`lifecycle_patch` 26.23、`type` 人工確認（四張看起來都是 standalone）。
+- PBE 池子少 3 張：鯊魚風暴、高能量場域、拍拍鼓勵。26.22 已是停用，站上不必改；Riot 沒列就不寫移除。
+- 4 個新主秀（決勝賭豪 劫、巨擘 燼、幻靈夜總會、Bit Rush）：主秀頁資料來自正式服字串，上線後下一次刷新才會有。
+- 官方預告沒提大亂鬥；英雄改動以 Riot 正式說明為準。
+- 史萊姆時間的數字 PBE 沒給，上線後再補翻譯。
+

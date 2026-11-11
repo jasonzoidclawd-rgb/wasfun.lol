@@ -127,10 +127,26 @@ Claude 會做三件事：
 - [CDRAGON] 大混戰池（KIWI 清單）正式服 249 張 → PBE 242 張；只加了崛起和一片歌手，拿掉 9 張：Adamant、Devil on Your Shoulder、Perseverance、Quantum Computing、Double Strike、Snowball Upgrade、Support Main、Vampirism、Void Dash。正式服 26.22 是否同樣拿掉 → V7。
 - 我們標「正式服可用」的 258 張裡，有 36 張在 ARAMKit 26.22（資料日 11/6）沒有列（清單見 V7）。沒有列可能是低於門檻、名字對不上、或真的不在池子裡。
 
-### 26.23（PBE）
+### 26.23（PBE，2026-11-11 Mac mini 查；11/18 上線）
 
-- 新卡的效果說明還沒公開，站上預覽改成卡面圖 + 「效果說明尚未公開」（draft #291）。
-- 創作者寧靜的小貓咪說 26.23 有 4 個新主秀（GYka77spWHY，2026-11-04）。**未證實** → V5
+來源：CDragon PBE 16.23.8373184（`cherry-augments.json`、`kiwi.bin.json`、en_us / zh_tw `lol.stringtable.json`），
+Riot Phroxzon 11/10 預告（x.com/RiotPhroxzon/status/2120080366765502972）。
+
+- [CDRAGON] 大混戰池（kiwi.bin AugmentList）正式服 242 → PBE 243：加 4 張，少 3 張。
+  - 新增：全面強化 Fortified（銀，20 物防，額外物防 +25%）、祕術衛士 Mystic Guard（銀，同樣換成魔防）、
+    亦加堅定 Steadfaster Presence（金，20% 韌性、額外雙抗 +16%；生命低於 40% 時 32% 雙抗、40% 韌性）、
+    史萊姆時間 Slime Time（銀，每 6 秒對 450 範圍噴史萊姆造成魔法傷害，命中英雄留下黏液，踩到回血；
+    傷害與回血數字 PBE 未給 → V19）。
+  - 不在 PBE 池子：鯊魚風暴、高能量場域、拍拍鼓勵。三張在 26.22 已是停用（ARAMKit 26.22 無對局，
+    站上標停用），不是正式服可用卡被拿掉。Riot 沒公告前不寫「移除」。
+  - 新卡字串只有雜湊鍵（例 `Fortified_Name`），舊的 kiwi_ 字串比對看不到 → 爬蟲改讀 AugmentList（26.22 串的 draft PR）。
+- [CDRAGON] PBE 新主秀 4 個（kiwi.bin Guest-of-Honor）：決勝賭豪 劫（增幅給額外金錢和帽子）、
+  巨擘 燼（從 4 種增幅選擇）、幻靈夜總會（友軍死亡掉蠟燭，撿起給護盾）、Bit Rush（擊殺收代幣，4 枚可死亡復活）。
+  另有「樂團爭霸戰」字串，用途不明 → V20。V5 的「4 個新主秀」由此證實。
+- [RIOT] 官方預告沒提大亂鬥。加強 Akshan、Annie、Azir、Bard、Ezreal、Galio、Gnar、K'Sante、Mel、Vel'Koz、Vi；
+  削弱 LeBlanc、Master Yi、Syndra、Voltaic Cyclosword。PBE 已見 Azir 普攻距離 525 → 550、Vel'Koz R 三級 925 → 950。
+- [CDRAGON] 疑點：正式服站上標可用的 246 張裡，22 張不在正式服 AugmentList，ARAMKit 26.22 也都 0 場
+  （13 張只在 kiwi_jade 清單，如 7001-7010 系列）。可能目前多算 → V21。
 
 ---
 
@@ -216,11 +232,11 @@ Claude 會做三件事：
 | # | 待驗 | 為什麼重要 | 怎麼驗 | 誰 | 狀態 |
 | --- | --- | --- | --- | --- | --- |
 | V1 | 自己 / 台服對局數據 | 所有勝率都是中國伺服器的；隊友分數的輸出佔比基準、出裝基準都要自己的資料校正 | 修好 R2 金鑰：新建 R2 token，把 Access Key ID（32 字）和 Secret 貼進 Vercel，Redeploy；之後看 Supabase `ingested_games` > 0 | J（金鑰）→ M | 開放；R2 串負責 |
-| V2 | 崛起、一片歌手、彈跳蜜蜂的類型 | 目錄三張都是 `standalone`。崛起改大絕、一片歌手改指定技能，可能該是 `ability`；彈跳蜜蜂卡面有任務，可能該是 `quest`；類型會影響評分 | 拿到時截圖卡面：有沒有寫技能名（`{{SpellName}}` 代入哪招）、有沒有任務進度條 | J | 開放；26.22 串負責 |
-| V3 | 命定武器等 24 張的翻譯過時 | wiki 英文改了，12 種語言的翻譯全部失效，非英文頁退回 Riot 一句話卡面；崛起、一片歌手沒有翻譯 | 在 Mini 抓新 wiki → 草稿 → `scripts/augment_wiki_translations.py check-draft` → `import-draft`。過時名單：`status` 指令（2026-11-07：ARAM_Firebrand、ARAM_ImTheJuggernaut、ARAM_InfernoTriggered、ARAM_JeweledGauntlet、ARAM_LightemUp、ARAM_Vulnerability、ArmoredImpact、BEES、BigShot、BrassBlast、CrimsonCobalt、DarkWind、GetJinxed、JeweledBracelet、Quest_UltraHydra、SoulEater、SquishySlappyGrab、TakeemDownDownDown、TheBoomAndTheBass、ThirdTimesTheHarm、TitansPulse、TrustyWeapon、Upgrade_Stormsurge、WeaponOfDestiny） | M | 開放；26.22 串負責 |
+| V2 | 崛起、一片歌手、彈跳蜜蜂的類型 | 目錄三張都是 `standalone`。崛起改大絕、一片歌手改指定技能，可能該是 `ability`；彈跳蜜蜂卡面有任務，可能該是 `quest`；類型會影響評分 | 拿到時截圖卡面：有沒有寫技能名（`{{SpellName}}` 代入哪招）、有沒有任務進度條 | J | 已解（#303，11/7）：崛起、彈跳蜜蜂維持 standalone，一片歌手改 ability |
+| V3 | 命定武器等 24 張的翻譯過時 | wiki 英文改了，12 種語言的翻譯全部失效，非英文頁退回 Riot 一句話卡面；崛起、一片歌手沒有翻譯 | 在 Mini 抓新 wiki → 草稿 → `scripts/augment_wiki_translations.py check-draft` → `import-draft`。過時名單：`status` 指令（2026-11-07：ARAM_Firebrand、ARAM_ImTheJuggernaut、ARAM_InfernoTriggered、ARAM_JeweledGauntlet、ARAM_LightemUp、ARAM_Vulnerability、ArmoredImpact、BEES、BigShot、BrassBlast、CrimsonCobalt、DarkWind、GetJinxed、JeweledBracelet、Quest_UltraHydra、SoulEater、SquishySlappyGrab、TakeemDownDownDown、TheBoomAndTheBass、ThirdTimesTheHarm、TitansPulse、TrustyWeapon、Upgrade_Stormsurge、WeaponOfDestiny） | M | 已解（#303，11/7）：12 語系 241 條全部最新 |
 | V4 | 藍寶小蜜蜂指南數字過時 | `src/content/guides/rumble-bees-combo.ts` 還寫「75 到 200」，26.22 已改 75-140、蜂巢飛行 1.1 秒；文中「約 300」的估算也要重算 | 照 [RIOT] 26.22 改數字，重算估算 | R（已有）→ 高玩專區串 | 開放，可直接做 |
-| V5 | 26.23 新卡說明與新主秀 | 預覽頁現在只有卡面；創作者說 4 個新主秀 | Riot 26.23 公告；PBE 字串更新後在 Mini 抓 CDragon PBE | R、M、PBE | 等 26.23；#291 |
-| V6 | 拍拍鼓勵是否被關 | 站上還標「正式服可用」，計畫頁會推薦它 | 26.22 ARAMKit（11/6）沒有它的列；Mini 讀正式服 KIWI 池；Jason 只要看到一次就截圖（看到一次 = 還在池裡） | J、M、AK | 開放；增幅池串負責 |
+| V5 | 26.23 新卡說明與新主秀 | PBE 11/11：4 張新卡有說明、4 個新主秀（§3 26.23） | Riot 26.23 版本說明確認上線內容 | R | 等 11/18 |
+| V6 | 拍拍鼓勵是否被關 | 站上還標「正式服可用」，計畫頁會推薦它 | 26.22 ARAMKit（11/6）沒有它的列；Mini 讀正式服 KIWI 池；Jason 只要看到一次就截圖（看到一次 = 還在池裡） | J、M、AK | 已解（11/11）：正式服 kiwi.bin 雖列入但站上已標停用，PBE 26.23 池子已無此卡 |
 | V7 | 36 張「正式服可用」但 ARAMKit 26.22 沒有列 | 可能不在池子裡卻還顯示在站上 | Mini 讀正式服 26.22 KIWI 清單逐張對；等 ARAMKit 下一次發布再比。名單（2026-11-07）：Spirit Bomb、Forged By The Master、Tooth Fairy、Yowch, My Coins!、Endless Decimation、Shark Bait、Nature is Healing、Hellbent、Shark Tempest、Snowblast、Surge Field、Devil on Your Shoulder、Guilty Pleasure、Orbital Laser、Pat On The Back、Perseverance、Quantum Computing、Slow Cooker、Squishy Slappy Grab、Upgrade Mikael's Blessing、Fully Automated、ReEnergize、Snap Back、Virtuous Cycle、Dust To Diamonds、Do or Die、Don't Stop Cleavin'、Doran's Biggest Fan、Drink Up、Time Warp: Heartsteel、Haste Makes Waste、Stabby Stabby、Upgrade: Deathfire Grasp、Upgrade: Innervating Locket、Upgrade: Zz'Rot Portal、Reload | M、AK | 開放；增幅池串負責 |
 | V8 | 增幅勝率禁令是否涵蓋大混戰 | 涵蓋的話，站上和 overlay 的增幅勝率都要拿掉才過得了審 | Developer Portal 登記時直接問 | J | 開放；等 Jason 決定由哪條串負責 |
 | V9 | 隊友實力分能不能過審 | Riot 禁 MMR/ELO 計算器 | 同 V8，一起問 | J | 開放 |
@@ -233,6 +249,9 @@ Claude 會做三件事：
 | V16 | 主秀是否兩隊共用 | 影響主秀相關增幅的評分 | 有主秀的場次截圖兩隊的主秀標示 | J、RP | 開放 |
 | V17 | No Mana, No Problem 該標 26.21 還是 26.22 | 26.21 ARAMKit 沒有列，26.22 有 1,188,914 場 [ARAMKIT 11/6] | 有無 26.21 正式服畫面；或照 Riot 公告維持 26.21 | J 決定 | 開放 |
 | V18 | 創作者影片片段 | 2 個 Varus 片段待看、15 個 26.21 回放打不開 | 見短影音串 | J | 短影音串負責 |
+| V19 | 史萊姆時間的傷害與回血數字 | PBE DataValues 沒有這兩個數字，卡面無法完整翻譯 | 11/18 正式服 CDragon 或 Riot 說明 | M | 開放；等 26.23 |
+| V20 | 「樂團爭霸戰」字串用途 | PBE 新增，可能是新活動或新主秀 | 11/18 後看正式服字串與畫面 | M、J | 開放 |
+| V21 | 22 張站上「可用」卻不在正式服 AugmentList（ARAMKit 26.22 都 0 場） | 可能多算可用卡（例 7001-7010 系列、Virtuous Cycle、Fully Automated） | 對照 26.23 ARAMKit 與池子清單；kiwi_jade 清單用途待查 | M、AK | 開放；增幅池串 |
 
 ### 已確認（從待驗移過來的放這裡，寫上怎麼確認的）
 

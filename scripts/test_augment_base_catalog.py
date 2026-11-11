@@ -6,6 +6,7 @@ from scrape_mayhem_augments_cdragon import (
     build_base_catalog,
     build_tooltip_index,
     extract_augments,
+    kiwi_pool_roster_ids,
 )
 
 
@@ -320,6 +321,86 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         juicebox = by_id["WarlockJuicebox"]
         self.assertEqual(juicebox["effectTextByLocale"]["ko"]["desc"], "흑마법사 주스 상자 요약")
         self.assertEqual(juicebox["effectTextByLocale"]["ko"]["tooltip"], "흑마법사 주스 상자 툴팁")
+
+    def test_kiwi_pool_admits_hashed_key_rows_and_reports_keyed_rows_outside_it(self):
+        # 26.23 PBE: Fortified's stringtable keys are hashed only, so no kiwi_ token
+        # sees it; SharkTempest left kiwi.bin's AugmentList but kept kiwi_ keys.
+        def augment(name_id, platform_id):
+            return {"__type": "AugmentData", "AugmentNameId": name_id, "AugmentPlatformId": platform_id}
+
+        kiwi_bin = {
+            "{51c6c2b4}": {"__type": "{eb5adb26}", "AugmentList": [
+                "Maps/ModeSpecificData/Augments/Fortified",
+                "Maps/ModeSpecificData/Augments/Overloaded",
+                "{a6c26eaf}",
+            ]},
+            "Maps/ModeSpecificData/Augments/Fortified": augment("Fortified", 3265),
+            "Maps/ModeSpecificData/Augments/Overloaded": augment("Overloaded", 2123),
+            "{a6c26eaf}": augment("GoH_PentakillAug_Q", 3170),
+        }
+        pool = kiwi_pool_roster_ids(kiwi_bin)
+        self.assertEqual(pool, {"3265", "2123", "3170"})
+
+        roster = [
+            {"id": 3265, "augmentNameId": "Fortified", "nameTRA": "Fortified", "rarity": "kSilver"},
+            {"id": 2123, "augmentNameId": "Overloaded", "nameTRA": "Overloaded", "rarity": "kPrismatic"},
+            {"id": 2034, "augmentNameId": "SharkTempest", "nameTRA": "Shark Tempest", "rarity": "kGold"},
+            {"id": 3170, "augmentNameId": "GoH_PentakillAug_Q", "nameTRA": "HEAVY", "rarity": "kGold"},
+            {"id": 3999, "augmentNameId": "Unlisted", "nameTRA": "Unlisted", "rarity": "kGold"},
+        ]
+        stringtables = {"en": {"entries": {
+            "kiwi_overloaded_name": "Overloaded",
+            "kiwi_augment_sharktempest_name": "Shark Tempest",
+        }}}
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables,
+            fetched_at="2026-11-11T00:00:00+00:00",
+            kiwi_pool=pool,
+        )
+        by_id = {row["augmentId"]: row for row in catalog["augments"]}
+        # the Pentakill upgrade is in the pool but is never a card; Unlisted has no signal
+        self.assertEqual(sorted(by_id), ["Fortified", "Overloaded", "SharkTempest"])
+        self.assertEqual(by_id["Fortified"]["cdragon"]["membership"], {"source": "kiwi_pool"})
+        self.assertEqual(by_id["Fortified"]["cdragon"]["kiwi"]["present"], True)
+        self.assertEqual(by_id["Fortified"]["cdragon"]["kiwi"]["pool"], True)
+        # outside the pool is reported, never demoted: removals are Riot's to announce
+        self.assertEqual(by_id["SharkTempest"]["cdragon"]["kiwi"]["present"], True)
+        self.assertEqual(by_id["SharkTempest"]["cdragon"]["kiwi"]["pool"], False)
+        report = catalog["reports"]["kiwiPool"]
+        self.assertEqual(report["admitted"], ["Fortified"])
+        self.assertEqual(report["keyedButNotInPool"], ["SharkTempest"])
+        self.assertEqual(catalog["counts"]["kiwiPoolRows"], 1)
+
+        # without a pool nothing changes
+        plain = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale=stringtables,
+            fetched_at="2026-11-11T00:00:00+00:00",
+        )
+        self.assertEqual(sorted(row["augmentId"] for row in plain["augments"]), ["Overloaded", "SharkTempest"])
+        self.assertEqual(plain["reports"]["kiwiPool"], {"available": False})
+
+    def test_kiwi_pool_is_none_unless_exactly_one_list_resolves_every_row(self):
+        def augment(platform_id):
+            return {"__type": "AugmentData", "AugmentPlatformId": platform_id}
+
+        rows = {"A": augment(1), "B": augment(2)}
+        ok = {**rows, "{p}": {"__type": "{eb5adb26}", "AugmentList": ["A", "B"]}}
+        self.assertEqual(kiwi_pool_roster_ids(ok), {"1", "2"})
+        # an entry that does not resolve, a list short of the AugmentData count, two lists
+        self.assertIsNone(kiwi_pool_roster_ids({**rows, "{p}": {"AugmentList": ["A", "C"]}}))
+        self.assertIsNone(kiwi_pool_roster_ids({**rows, "{p}": {"AugmentList": ["A"]}}))
+        self.assertIsNone(kiwi_pool_roster_ids({**ok, "{q}": {"AugmentList": ["B", "A"]}}))
+        self.assertIsNone(kiwi_pool_roster_ids({**rows, "{p}": {"AugmentList": ["A", "B"]}, "B": {"__type": "AugmentData"}}))
+        # a row switched off in the game is not in the pool
+        off = {**ok, "B": {**augment(2), "Enabled": False}}
+        self.assertEqual(kiwi_pool_roster_ids(off), {"1"})
+        self.assertIsNone(kiwi_pool_roster_ids(None))
+        self.assertIsNone(kiwi_pool_roster_ids([]))
+
 
     def test_pentakill_headliner_upgrades_never_enter_the_catalog(self):
         # 26.21: Pentakill's HEAVY/POWER/THRASH/DOOM screen lives in the augment registry
