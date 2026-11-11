@@ -191,5 +191,24 @@ class RoflScanTests(unittest.TestCase):
                 rc.read_rofl(path)
 
 
+class RecordingSafetyTests(unittest.TestCase):
+    def test_idle_time_is_read_from_ioreg_in_seconds(self):
+        text = '    | |   "HIDIdleTime" = 107000000000\n    | |   "HIDParameters" = {}'
+        self.assertEqual(rc.idle_seconds(text), 107.0)
+        self.assertIsNone(rc.idle_seconds("no such line"))
+
+    def test_a_clip_the_game_never_closed_is_found_only_when_no_finished_clip_exists(self):
+        with tempfile.TemporaryDirectory() as folder:
+            clip = Path(folder)
+            self.assertIsNone(rc.unfinished_clip(clip))
+            stuck = clip / "16-22_TW2-1_01.webm.tmp"
+            stuck.write_bytes(b"frames")
+            self.assertEqual(rc.unfinished_clip(clip), stuck)
+            command = rc.salvage_command(stuck, clip / "16-22_TW2-1_01-salvaged.webm")
+            self.assertEqual(command[command.index("-c") + 1], "copy")
+            (clip / "16-22_TW2-1_01.webm").write_bytes(b"done")
+            self.assertIsNone(rc.unfinished_clip(clip))
+
+
 if __name__ == "__main__":
     unittest.main()

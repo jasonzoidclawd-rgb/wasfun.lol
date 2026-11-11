@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sqlite3
 import ssl
@@ -224,6 +225,26 @@ def rank_players(rows: list[dict], champion: str | None = None, augment: str | N
     return sorted(kept, key=lambda row: (-row["multikill"], -row["kills"], row["deaths"], row["gameId"]))
 
 
+def idle_seconds(ioreg_text: str) -> float | None:
+    """Seconds since the last key press or mouse move, from `ioreg -c IOHIDSystem`
+    (HIDIdleTime is in nanoseconds). None when the text has no such line."""
+    match = re.search(r'"HIDIdleTime"\s*=\s*(\d+)', ioreg_text)
+    return int(match.group(1)) / 1e9 if match else None
+
+
+def unfinished_clip(folder: Path) -> Path | None:
+    """The game writes a clip as <name>.webm.tmp and renames it when the recording
+    closes. When the replay freezes first, that file still holds the frames."""
+    if any(folder.glob("*.webm")):
+        return None
+    return next(iter(sorted(folder.glob("*.webm.tmp"))), None)
+
+
+def salvage_command(source: Path, target: Path) -> list[str]:
+    # copy the video stream as it is into a file with a proper index
+    return ["ffmpeg", "-y", "-v", "error", "-i", str(source), "-map", "0:v:0", "-c", "copy", str(target)]
+
+
 def client_is_idle(phase: object) -> bool:
     """True when the client's gameflow phase means nobody is in a lobby, queue, champion select or game."""
     return phase in (None, "", "None", "EndOfGame", "PreEndOfGame", "WaitingForStats")
@@ -323,6 +344,37 @@ def crawler_rows(db_path: Path) -> list[tuple[str, dict]]:
     finally:
         db.close()
     return [(game_id, bodies[game_hash(game_id)]) for game_id in ids if game_hash(game_id) in bodies]
+
+
+def user_idle_seconds() -> float | None:
+    """How long nobody has touched this Mac's keyboard or mouse (None elsewhere)."""
+    if sys.platform != "darwin":
+        return None
+    done = subprocess.run(["ioreg", "-c", "IOHIDSystem", "-d", "4"], capture_output=True, text=True, check=False)
+    return idle_seconds(done.stdout)
+
+
+def close_replay() -> None:
+    """End the replay by ending the one process that serves the Replay API port."""
+    if sys.platform == "win32" or not shutil.which("lsof"):
+        print("close the replay window by hand", file=sys.stderr)
+        return
+    found = subprocess.run(["lsof", "-ti", "tcp:2999", "-sTCP:LISTEN"], capture_output=True, text=True, check=False)
+    for pid in found.stdout.split():
+        subprocess.run(["kill", pid], check=False)
+
+
+def finish_clip(clip_dir: Path) -> list[Path]:
+    """The finished recordings in `clip_dir`, with a 9:16 copy of each. A recording
+    the game never closed is recovered from its .tmp file first."""
+    stuck = unfinished_clip(clip_dir)
+    if stuck and shutil.which("ffmpeg"):
+        subprocess.run(salvage_command(stuck, clip_dir / stuck.name.replace(".webm.tmp", "-salvaged.webm")), check=False)
+    clips = sorted(clip_dir.glob("*.webm"))
+    for webm in clips:
+        if shutil.which("ffmpeg"):
+            subprocess.run(vertical_command(webm, clip_dir / (webm.stem + "-9x16.mp4")), check=False)
+    return clips
 
 
 def find_game_cfg() -> Path | None:
@@ -435,6 +487,15 @@ def cmd_record(args) -> int:
     if not client_is_idle(phase):
         raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
 
+    # A replay opens full screen. Someone switching away from it mid-recording stalls
+    # the game, so with --idle-seconds the recording waits until the Mac is left alone.
+    if args.idle_seconds and user_idle_seconds() is not None:
+        if not wait_for(lambda: (user_idle_seconds() or 0) >= args.idle_seconds, args.idle_wait, step=15.0):
+            raise SystemExit(f"someone used this Mac throughout the last {args.idle_wait} s; nothing was recorded")
+        phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
+        if not client_is_idle(phase):
+            raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
+
     metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
     state = (metadata() or {}).get("state")
     if state not in READY_STATES:
@@ -454,19 +515,28 @@ def cmd_record(args) -> int:
 
     out = Path(args.out) / str(args.game)
     out.mkdir(parents=True, exist_ok=True)
-    for index, window in enumerate(windows, start=1):
-        replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
-        clip_dir = out / f"clip{index}"
-        clip_dir.mkdir(exist_ok=True)
-        replay.post("/replay/recording", recording_body(window, clip_dir))
-        wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"),
-                 window["end"] - window["start"] + 60, step=1.0)
-        for webm in sorted(clip_dir.glob("*.webm")):
-            vertical = clip_dir / (webm.stem + "-9x16.mp4")
-            if shutil.which("ffmpeg"):
-                subprocess.run(vertical_command(webm, vertical), check=False)
     (out / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
-    print(f"clips in {out}")
+    recorded, frozen = 0, False
+    try:
+        for index, window in enumerate(windows, start=1):
+            clip_dir = out / f"clip{index}"
+            clip_dir.mkdir(exist_ok=True)
+            try:
+                replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
+                replay.post("/replay/recording", recording_body(window, clip_dir))
+                wait_for(lambda: not (replay.get("/replay/recording") or {}).get("recording"),
+                         window["end"] - window["start"] + 60, step=1.0)
+                replay.get("/replay/playback")  # a frozen game still accepts the connection but never answers
+            except (urllib.error.URLError, OSError):
+                frozen = True
+            recorded += len(finish_clip(clip_dir))
+            if frozen:
+                break
+    finally:
+        close_replay()
+    if frozen:
+        raise SystemExit(f"the replay stopped answering during clip {index}; {recorded} clip(s) kept in {out}")
+    print(f"{recorded} clip(s) in {out}")
     return 0
 
 
@@ -495,6 +565,9 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--windows", type=int, default=2)
     record.add_argument("--out", default=str(DEFAULT_OUT))
     record.add_argument("--dry-run", action="store_true", help="print the highlight plan only")
+    record.add_argument("--idle-seconds", type=float, default=0,
+                        help="macOS: wait until nobody has touched the keyboard or mouse for this long")
+    record.add_argument("--idle-wait", type=float, default=3600, help="give up after waiting this many seconds")
     args = parser.parse_args(argv)
     return {"probe": cmd_probe, "find": cmd_find, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
 
