@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-12T02:40:34.589386+00:00",
+  "scraped_at": "2026-11-12T09:35:19.405280+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -6731,6 +6731,7 @@
       ],
       "wikiNotes": [
         "Immolate deals proc damage and is tagged as periodic and area of effect without applying spell effects.",
+        "Immolate will trigger from its own damage, burning infinitely so long and there is an enemy in range.",
         "Desolate deals proc damage and is tagged as area of effect without applying spell effects.",
         "Immolate and Desolate are auto-targeted effects.",
         "Immolate deals 18.75 (+ 1.25% bonus health) magic damage per tick against minions and monsters.",
@@ -9178,6 +9179,7 @@
       ],
       "wikiNotes": [
         "Immolate deals proc damage and is tagged as periodic without applying spell effects.",
+        "Immolate will trigger from its own damage, burning infinitely so long and there is an enemy in range.",
         "Immolate is an auto-targeted effect.",
         "Immolate's current damage per second is displayed on the item's icon as a counter which dynamically updates.",
         "This is exclusive to Sunfire Aegis and is not present in Hollow Radiance; it is vestigial functionality due to the former's Immolate effect dealing a variable amount of damage in a previous iteration."
