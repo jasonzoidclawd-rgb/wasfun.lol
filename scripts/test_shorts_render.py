@@ -1,5 +1,8 @@
 """Storyboard checks and the subtitle helpers of the shorts renderer (no rendering)."""
 import json
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -33,6 +36,52 @@ class ShortsRenderTests(unittest.TestCase):
         pages = render.chunks("Every takedown adds a stack. Each stack is 5% more max health and size, with no cap.", 40)
         self.assertEqual(pages[0], "Every takedown adds a stack.")
         self.assertTrue(all(not page.endswith((" a", " of", " his", " the")) for page in pages), pages)
+
+    def test_a_site_address_is_never_split_at_its_dot(self):
+        self.assertEqual(render.chunks("wasfun.lol 選擇畫面：葛雷夫"), ["wasfun.lol", "選擇畫面：葛雷夫"])
+
+    def test_two_latin_pages_split_near_the_middle_not_before_the_last_word(self):
+        pages = render.chunks("His trick is that he trades attack speed for crit damage.", 40)
+        self.assertEqual(len(pages), 2)
+        self.assertGreaterEqual(min(len(page) for page in pages), 16)
+
+    def test_a_wrapped_caption_leaves_no_word_or_character_alone(self):
+        # the first renders showed 「…越來越大 / 隻。」 and "This Tahm Kench got 37 / kills"
+        # a full stop never starts a line: it hangs on the one before
+        self.assertEqual(render.greedy("坦克引擎每層讓他越來越大隻。", len, 13), ["坦克引擎每層讓他越來越大隻。"])
+        self.assertEqual(render.balanced("參與擊殺就疊一層，每層讓他越來越大隻。", len, 13), ["參與擊殺就疊一層，", "每層讓他越來越大隻。"])
+        self.assertEqual(render.balanced("This Tahm Kench got 37 kills", len, 24), ["This Tahm Kench", "got 37 kills"])
+        self.assertEqual(render.balanced("fits on one line", len, 24), ["fits on one line"])
+
+    def test_two_lines_break_after_punctuation_and_never_after_a_number(self):
+        # from the second render review
+        self.assertEqual(render.balanced("暴擊換攻速，攻速再換暴擊傷害。", len, 13), ["暴擊換攻速，", "攻速再換暴擊傷害。"])
+        self.assertEqual(render.balanced("This Wukong got 31 kills in one game.", len, 24), ["This Wukong got", "31 kills in one game."])
+        self.assertEqual(render.balanced("So what's her number one? BEES!!! Again.", len, 26), ["So what's her number one?", "BEES!!! Again."])
+        # a break far from the middle is not worth its comma
+        self.assertGreaterEqual(min(map(len, render.balanced("贏了，不代表你真的選到最好的那張。", len, 13))), 8)
+
+    def test_chinese_text_with_a_latin_word_breaks_at_the_space(self):
+        # the third render showed 「wasfun.lol 選 / 擇畫面：葛雷夫」: Latin letters are narrow, so the even split fell inside 選擇
+        pixels = lambda value: sum(1.0 if ord(ch) > 0x2E7F else 0.55 for ch in value)  # noqa: E731
+        self.assertEqual(render.balanced("wasfun.lol 選擇畫面：葛雷夫", pixels, 13), ["wasfun.lol", "選擇畫面：葛雷夫"])
+        # the seam before a number is fine, the one after it is not
+        self.assertFalse(render.balanced("他這一場一個人就殺了 37 個敵人。", pixels, 13)[0].endswith("37"))
+
+    def test_a_line_break_written_in_the_text_is_kept(self):
+        self.assertEqual(render.balanced("wasfun.lol\nPick screen: Wukong", len, 24), ["wasfun.lol", "Pick screen: Wukong"])
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+    def test_a_long_pause_inside_a_voiced_line_is_shortened(self):
+        with tempfile.TemporaryDirectory() as folder:
+            raw = Path(folder) / "raw.wav"
+            # half a second of silence, a tone, 1.2 s of silence, a tone, half a second of silence
+            tone = "sine=frequency=440:duration=0.5"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", tone, "-f", "lavfi", "-i", tone, "-filter_complex",
+                            "[0]adelay=500[a];[1]adelay=1200,apad=pad_dur=0.5[b];[a][b]concat=n=2:v=0:a=1", str(raw)], check=True)
+            self.assertAlmostEqual(render.length(raw), 3.2, delta=0.1)
+            spoken = render.length(render.tidy(raw, Path(folder) / "tidy.wav"))
+        self.assertAlmostEqual(spoken, 0.5 + render.PAUSE + 0.5, delta=0.12)
 
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)
