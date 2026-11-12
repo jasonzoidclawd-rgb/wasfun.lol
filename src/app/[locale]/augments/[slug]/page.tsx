@@ -436,7 +436,7 @@ export default async function AugmentDetailPage({
   const faqDate = faq.length ? longDate(stats?.dataDate, locale) : null;
   // what it does comes first: it is what most searches for an augment ask
   const effectAnswer = augmentEffectAnswer(augment, locale, gameTextKeywords);
-  if (effectAnswer) faq.unshift({ question: tq("augmentWorkQ", { name: augmentName }), answer: effectAnswer });
+  if (effectAnswer) faq.unshift({ question: tq("augmentWorkQ", { name: augmentName }), answer: effectAnswer, gameText: true });
   // the one thing a quoted answer can't do for the reader: rank the three cards they were offered
   if (live) faq.push({ question: tq("augmentOfferedQ", { name: augmentName }), answer: tq("augmentOfferedA", { url: localizedUrl("/pick", locale as Locale) }) });
   if (faqDate) faq.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date: faqDate }) });

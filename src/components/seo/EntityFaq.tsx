@@ -18,7 +18,7 @@ export async function EntityFaq({ items, url, locale, className = "" }: { items:
         {items.map((item) => (
           <div key={item.question}>
             <dt className="text-[15px] font-semibold leading-snug text-[var(--color-text-primary)]">{item.question}</dt>
-            <dd className="mt-1.5 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{item.answer}</dd>
+            <dd data-game-text={item.gameText} className="mt-1.5 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{item.answer}</dd>
           </div>
         ))}
       </dl>
