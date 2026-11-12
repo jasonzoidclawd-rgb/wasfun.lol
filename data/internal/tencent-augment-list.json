@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-12T09:33:42Z",
+ "fetchedAt": "2026-11-12T12:52:15Z",
  "source": "https://game.gtimg.cn/images/lol/act/img/js/kiwi/kiwi_augments.json",
  "augments": [
   {
@@ -1185,6 +1185,11 @@
   {
    "augmentId": "ARAM_PandorasBox",
    "name": "潘朵拉的盒子",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "ARAM_Quest_VoidImmolation",
+   "name": "艾卡西亚的陷落",
    "mode": "KIWI"
   }
  ]

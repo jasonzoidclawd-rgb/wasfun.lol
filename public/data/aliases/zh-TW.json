@@ -480,7 +480,7 @@
   "veil-of-warding": [{"alias":"防護面紗","kind":"cross-region","source":"tencent:kiwi_augments name (s2t)","show":true},{"alias":"Veil of Warding","kind":"english","source":"riot:name","show":true}],
   "virtuous-cycle": [{"alias":"Virtuous Cycle","kind":"english","source":"riot:name","show":true}],
   "void-dash": [{"alias":"Void Dash","kind":"english","source":"riot:name","show":true}],
-  "void-immolation": [{"alias":"Void Immolation","kind":"nickname","source":"riot:augmentNameId ARAM_Quest_VoidImmolation (its earlier name)","show":false},{"alias":"艾卡西亞的陷落","kind":"cross-region","source":"riot:name_zh_CN (s2t)","show":true},{"alias":"Icathia's Fall","kind":"english","source":"riot:name","show":true}],
+  "void-immolation": [{"alias":"Void Immolation","kind":"nickname","source":"riot:augmentNameId ARAM_Quest_VoidImmolation (its earlier name)","show":false},{"alias":"艾卡西亞的陷落","kind":"cross-region","source":"tencent:kiwi_augments name (s2t)","show":true},{"alias":"Icathia's Fall","kind":"english","source":"riot:name","show":true}],
   "void-rift": [{"alias":"虛空裂隙","kind":"nickname","source":"tencent:patch notes keywords (s2t)","show":true},{"alias":"Void Rift","kind":"english","source":"riot:name","show":true}],
   "vulnerability": [{"alias":"易損","kind":"cross-region","source":"tencent:kiwi_augments name (s2t)","show":true},{"alias":"Vulnerability","kind":"english","source":"riot:name","show":true}],
   "warlock-juicebox": [{"alias":"Warlock Juicebox","kind":"english","source":"riot:name","show":true}],

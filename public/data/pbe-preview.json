@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
-  "observed_at": "2026-11-12T09:47:22.770139Z",
+  "observed_at": "2026-11-12T13:06:29.675014Z",
   "events": [
     {
       "entity_type": "augment",
@@ -43,7 +43,7 @@
         "formulas.SingleFireDamage.0.StartValue": 45.0,
         "formulas.SingleFireDamage.1.Coefficient": 0.4
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -80,6 +80,10 @@
           "{fbde9d2d}.0.DataValue": "FlatArmor"
         },
         "name": "Fortified",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -87,7 +91,7 @@
           "FlatArmor": 20.0
         }
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -125,7 +129,7 @@
       "after": {
         "values.MinRange": 600.0
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -162,6 +166,10 @@
           "{c9cf0174}.0.DataValue": "BonusMRPercent"
         },
         "name": "Mystic Guard",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -169,7 +177,7 @@
           "FlatMR": 20.0
         }
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -207,7 +215,7 @@
       "after": {
         "formulas.{f717dc88}.0.Number": 1.0
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -245,12 +253,53 @@
       "after": {
         "values.AuraCooldown": 70.0
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
       "href": "/augments/salvation"
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SharkTempest",
+      "slug": "shark-tempest",
+      "names": {
+        "de": "Haisturm",
+        "en": "Shark Tempest",
+        "es": "Tormentiburón",
+        "fr": "Tempête de requins",
+        "ja": "シャークテンペスト",
+        "ko": "상어 폭풍",
+        "pl": "Nawałnica Rekinów",
+        "pt-BR": "Tempestade de Tubarões",
+        "ru": "Акулья буря",
+        "tr": "Köpekbalığı Fırtınası",
+        "vi": "Bão Cá Mập",
+        "zh-CN": "鲨鱼暴风",
+        "zh-TW": "鯊魚風暴"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "pool.enabled",
+        "pool.listed"
+      ],
+      "before": {
+        "pool.enabled": true,
+        "pool.listed": true
+      },
+      "after": {
+        "pool.enabled": null,
+        "pool.listed": false
+      },
+      "detected_at": "2026-11-12T13:06:29.675014Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/shark-tempest"
     },
     {
       "entity_type": "augment",
@@ -285,6 +334,10 @@
           "{bb59a6d3}.0.DataValue": "EmpoweredHealthPercent"
         },
         "name": "Steadfaster Presence",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -295,12 +348,53 @@
           "PassiveTenacity": 0.2
         }
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
       "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SurgeField",
+      "slug": "surge-field",
+      "names": {
+        "de": "Wogenfeld",
+        "en": "Surge Field",
+        "es": "Campo de Sobrecarga",
+        "fr": "Champ de surcharge",
+        "ja": "サージフィールド",
+        "ko": "방출 역장",
+        "pl": "Pole Przypływu",
+        "pt-BR": "Campo de Impulso",
+        "ru": "Разрядное поле",
+        "tr": "Akım Bölgesi",
+        "vi": "Trường Năng Lượng",
+        "zh-CN": "电涌力场",
+        "zh-TW": "高能量場域"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "pool.enabled",
+        "pool.listed"
+      ],
+      "before": {
+        "pool.enabled": true,
+        "pool.listed": true
+      },
+      "after": {
+        "pool.enabled": null,
+        "pool.listed": false
+      },
+      "detected_at": "2026-11-12T13:06:29.675014Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/surge-field"
     },
     {
       "entity_type": "augment",
@@ -339,7 +433,7 @@
         "formulas.Calc_Damage.1.Coefficient": 0.4,
         "formulas.Calc_Damage.2.Coefficient": 0.25
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -377,7 +471,7 @@
       "after": {
         "base_stats.attackRange": 550.0
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -429,7 +523,7 @@
           45.0
         ]
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -498,7 +592,7 @@
           60.0
         ]
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -552,7 +646,7 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -590,7 +684,7 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -628,7 +722,7 @@
       "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-12T09:47:22.770139Z",
+      "detected_at": "2026-11-12T13:06:29.675014Z",
       "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

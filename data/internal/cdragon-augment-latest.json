@@ -5,7 +5,7 @@
   "lane": "live",
   "source_version": "16.22.8348910+branch.releases-16-22.content.release",
   "source_patch_label": "26.22",
-  "observed_at": "2026-11-12T09:47:14.249221Z",
+  "observed_at": "2026-11-12T13:06:18.780535Z",
   "source_url": "",
   "entities": [
     {
@@ -14,6 +14,10 @@
           "APAmpCalcTooltip.0.DataValue": "APAmp"
         },
         "name": "ADAPt",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@APAmpCalcTooltip@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
         "values": {
@@ -43,6 +47,10 @@
     {
       "fields": {
         "name": "All For You",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your <healing>Heals</healing> and <shield>Shields</shield> are @HealShieldAmp*100@% stronger when used on an ally.",
         "values": {
@@ -70,6 +78,10 @@
     {
       "fields": {
         "name": "Apex Inventor",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <scaleBonus>@ItemHaste@ Item Haste</scaleBonus> (equivalent to @TooltipCDR@% Item CDR).<br><br><rules>Item Haste reduces the cooldown %i:cooldown% of all Item Abilities.</rules>",
         "values": {
@@ -98,6 +110,10 @@
     {
       "fields": {
         "name": "Archmage",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -126,6 +142,10 @@
     {
       "fields": {
         "name": "Back To Basics",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your Ultimate Ability is sealed. Gain @DamageAmp*100@% Ability Damage, <healing>Healing</healing>, <shield>Shielding</shield>, and <scaleAbilityHaste>@Haste@ Ability Haste</scaleAbilityHaste>.",
         "values": {
@@ -159,6 +179,10 @@
           "TotalShield.0.DataValue": "APRatio"
         },
         "name": "Big Brain",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain a <shield>@TotalShield@ Shield</shield>. Resets on death or 70 seconds after depletion.",
         "values": {
@@ -196,6 +220,10 @@
           "Damage.2.Coefficient": 0.06
         },
         "name": "Blade Waltz",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Makes you untargetable while you dash at and deal @Damage@ damage to enemies @TotalHits@ times (deals 50% On-Hit damage).",
         "values": {
@@ -223,6 +251,10 @@
     {
       "fields": {
         "name": "Blunt Force",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <scaleAD>@ADAmp*100@% (@f1@) Attack Damage</scaleAD>.",
         "values": {
@@ -250,6 +282,10 @@
     {
       "fields": {
         "name": "Bread And Butter",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your {{SpellName}} gains @QAbilityHaste@ Ability Haste.",
         "values": {
@@ -278,6 +314,10 @@
     {
       "fields": {
         "name": "Bread and Cheese",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your E gains @EAbilityHaste@ Ability Haste.",
         "values": {
@@ -305,6 +345,10 @@
     {
       "fields": {
         "name": "Bread And Jam",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your W gains @WAbilityHaste@ Ability Haste.",
         "values": {
@@ -332,6 +376,9 @@
     {
       "fields": {
         "name": "Buff Buddies",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "You gain <font color = '#f30c1a'>Crest of Cinders</font> and <font color = '#1542ea'>Crest of Insight</font>.<br><br><rules><font color = '#f30c1a'>Crest of Cinders</font>: Basic attacks <keywordMajor>Burn</keywordMajor> and <status>Slow</status> enemy champions. While out of combat <healing>heal a percentage of your maximum health</healing>.<br><br><font color = '#1542ea'>Crest of Insight</font>: Gain Ability Haste, and restore <scaleMana>Mana</scaleMana> and <energy>Energy</energy> each second.</rules>"
       },
@@ -356,6 +403,10 @@
     {
       "fields": {
         "name": "Can't Touch This",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Casting your <attention>Ultimate</attention> makes you <status>Invulnerable</status> for @InvulnDuration@ seconds (@Cooldown@s Cooldown).",
         "values": {
@@ -384,6 +435,10 @@
     {
       "fields": {
         "name": "Celestial Body",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <scaleHealth>@Health@ Health</scaleHealth>, but you deal @DamageReduction*100@% less damage.",
         "values": {
@@ -412,6 +467,9 @@
     {
       "fields": {
         "name": "Cerberus",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Gain the <spellName>Hail of Blades</spellName> and <spellName>Press the Attack</spellName> Keystone Runes.<br><li><spellName>Hail of Blades</spellName> - Your first 3 Attacks have massively increased <attackSpeed>Attack Speed</attackSpeed>.<br><li><spellName>Press the Attack</spellName> - Hitting 3 Attacks against the same enemy deals a burst of damage and increases your damage until you leave combat."
       },
@@ -436,6 +494,10 @@
     {
       "fields": {
         "name": "Circle of Death",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your <health>healing</health> and <health>Health Regen</health> deal <magicDamage>@HealToDamageConversion*100@% of the value magic damage</magicDamage> to the nearest enemy champion.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -510,6 +572,10 @@
           "TotalDamage.2.Coefficient": 0.55
         },
         "name": "Clown College",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, deal a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies.",
         "values": {
@@ -559,6 +625,10 @@
           "TotalShield.1.Stat": 12.0
         },
         "name": "Courage of the Colossus",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <shield>@TotalShield@ Shield</shield> after <status>Immobilizing</status> or <status>Grounding</status> an enemy champion.<br><br>Shields Generated This Round: @f1@<br>Shields Generated Total: @f2@",
         "values": {
@@ -587,6 +657,9 @@
     {
       "fields": {
         "name": "Crack Open That Egg",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "When a <shield>shield</shield>, protecting you, expires or breaks create an explosion dealing @DamageMultiplier*100@% of that <shield>shield's Max Health</shield> as <magicDamage>magic damage</magicDamage>.<br><br>Damage Dealt: @f1.0@"
       },
@@ -611,6 +684,10 @@
     {
       "fields": {
         "name": "Critical Healing",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "{{Cherry_CriticalHealing_Summary}}",
         "values": {
@@ -648,6 +725,10 @@
           "TotalDamage.2.Stat": 12.0
         },
         "name": "Cruelty",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "On <status>Immobilizing</status> or <status>Grounding</status> an enemy champion, summon a comet above them. The comet lands after @DelayTime@ second, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage> to nearby enemies. <br><rules>This effect has a @PerSpellLockout@ seconds Cooldown per target per spell cast.</rules><br><br>Damage Dealt: @f1@",
         "values": {
@@ -677,6 +758,10 @@
     {
       "fields": {
         "name": "Dashing",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your dash, leap, blink, or teleport Abilities gain <scaleAbilityHaste>@Haste@ Ability Haste</scaleAbilityHaste>.",
         "values": {
@@ -709,6 +794,10 @@
           "HealCalc.Multiplier.Number": 0.083
         },
         "name": "Dawnbringer's Resolve",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "{{Cherry_DawnbringersResolve_Summary}}",
         "values": {
@@ -739,6 +828,10 @@
     {
       "fields": {
         "name": "Deft",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain %i:scaleAS% @AttackSpeed*100@% <speed>Attack Speed</speed>.",
         "values": {
@@ -766,6 +859,9 @@
     {
       "fields": {
         "name": "Demon's Dance",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Gain the <spellName>Fleet Footwork</spellName> and <spellName>Grasp of the Undying</spellName> Keystone Runes.<br><li> <spellName>Fleet Footwork</spellName>: Attacking and moving builds Energy stacks. At 100 stacks, your next Attack heals you and grants increased <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_MS'>Movement Speed</lol-uikit-tooltipped-keyword>.<li><spellName>Grasp of the Undying</spellName>: Every @GRTriggerTime@ stacks, your next Attack on a champion deals bonus magic damage, heals you, and permanently increases your Health.<br><br>Total Healing Done: @f2@<br>Max Health Gained: @f3@"
       },
@@ -790,6 +886,10 @@
     {
       "fields": {
         "name": "Dive Bomber",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Explodes when you die, dealing <trueDamage>@PercentMaxHPDamage*100@% of the target's max Health as true damage</trueDamage> to nearby enemies.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -839,6 +939,10 @@
           "Calc_Move_Speed.0.Number": 1.0
         },
         "name": "Rite of Ascension",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Champion takedowns within @Kill_Track_Duration@ seconds of damaging them causes them to leave behind their <keywordMajor>Essence</keywordMajor> for @Soul_Duration@ seconds. Attacking an <keywordMajor>Essence</keywordMajor> consumes it.<br><br>Consuming an <keywordMajor>Essence</keywordMajor> blinks you to its location, makes you <attention>Untargetable</attention> and <attention>Unstoppable</attention>, grants <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds, <healing>heals you @Calc_Heal_Min@ to @Calc_Heal_Max@ based on your Missing Health</healing>, and resets your basic Ability cooldowns. <br><br><rules>Healing: @f1.0@<br>Cooldown Time Refunded: @f3.0@</rules><br><br><flavorText>Today, you will see the power of Ascension! — Azir, the Emperor of the Sands</flavorText>",
         "values": {
@@ -860,6 +964,10 @@
     {
       "fields": {
         "name": "Divine Intervention",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Every @BaseCD@ seconds, <keywordMajor>Autocast</keywordMajor> a protective star that slowly descends upon you. When it lands, you and nearby allies become <keywordMajor>Invulnerable</keywordMajor> for @InvulnerabilityDuration@ seconds.",
         "values": {
@@ -891,6 +999,10 @@
     {
       "fields": {
         "name": "Don't Blink",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain @BonusDamagePerMSDifference*1000@% bonus damage per <speed>10 Movement Speed</speed> more you have than the target.<br><br>Bonus Damage: @f2@",
         "values": {
@@ -921,6 +1033,10 @@
           "Calc_Crit_Chance.0.Number": 0.25
         },
         "name": "Double Tap",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your Critical Strikes apply <OnHit>%i:OnHit% On-Hit</OnHit> effects an additional time.<br><br>Gain <attention>%i:scaleCrit% @Calc_Crit_Chance@ Crit chance</attention>.",
         "values": {
@@ -950,6 +1066,10 @@
     {
       "fields": {
         "name": "Draw Your Sword",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "You are now melee. Gain <physicalDamage>@BonusAD*100@% Attack Damage</physicalDamage>, <healing>@BonusHP*100@% Health</healing>, <attackSpeed>@BonusAS*100@% Attack Speed</attackSpeed>, <lifesteal>@BonusLifesteal*100@% Lifesteal</lifesteal>, and <speed>@BonusMS*100@% Move Speed</speed> (each further increased based on Attack Range lost).",
         "values": {
@@ -985,6 +1105,9 @@
     {
       "fields": {
         "name": "DropBear",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "On Death, summon Tibbers, dealing <magicDamage>@AOEDamage@ Magic Damage</magicDamage> to all enemies around you, <status>Stunning</status> them for <attention>@StunDuration@</attention> seconds. Tibbers then chases your Killer.<br><br><font color=\"#cb42f5\">Tibbers also has all of your Augments.</font>"
       },
@@ -1009,6 +1132,9 @@
     {
       "fields": {
         "name": "Dropkick",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Your Attacks and Abilities execute enemy champions below <scaleHealth>@Calc_Execute_Threshold@ max Health</scaleHealth>, <healing>restoring @Calc_Heal@ Health</healing> and <status>Knocking Back</status> the target.<br><br>Upon colliding with an enemy or terrain or reaching their terminus, <status>Knocked Back</status> enemies will explode dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> to nearby enemies.<br><br><rules>These explosions can chain.<br><br>Enemies Dropkicked: @f3.0@<br>Total Health Gained: @f2.0@<br>Damage Dealt: @f1.0@</rules>"
       },
@@ -1037,6 +1163,10 @@
           "{84eb6ffe}.0.Stat": 2.0
         },
         "name": "Dual Wield",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "When you Attack, fire a bolt that deals @AttackReduction*100@% damage and applies your {{ Item_Keyword_OnHit }} effects at @OnHitMod*100@% effectiveness. <br><br>Gain <attackSpeed>@AttackSpeed*100@% total Attack Speed</attackSpeed>.",
         "values": {
@@ -1075,6 +1205,10 @@
           "Damage.2.StatFormula": 2.0
         },
         "name": "Earthwake",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your dash, leap, blink, or teleport Abilities leave behind a trail that detonates after 1 second, dealing <physicalDamage>@Damage@ physical damage</physicalDamage>.<br><br>Damage Dealt Total: @f2@",
         "values": {
@@ -1116,6 +1250,10 @@
           "Calc_Execute_Threshold.0.Stat": 34.0
         },
         "name": "Empowered By The Faithful",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> an ally blesses them for @Buff_Duration@ seconds. When blessed allies deal damage to enemy champions, gain stacks of <keywordMajor>Devotion</keywordMajor>. At @Devotion_Threshold@ <keywordMajor>Devotion</keywordMajor>, unleash a shockwave that deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> and executes enemies below <scaleHealth>@Calc_Execute_Threshold@ Health</scaleHealth>.<br><br><rules>Damage Dealt: @f1.0@<br>Faithless Killed: @f2.0@</rules>",
         "values": {
@@ -1159,6 +1297,10 @@
           "VitalHeal.0.StartValue": 50.0
         },
         "name": "En Passant",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Periodically identify <keywordMajor>Vitals</keywordMajor> on enemy champions. Hitting <keywordMajor>Vitals</keywordMajor> with Attacks or Abilities deals an additional <trueDamage>@BaseVitalDamage*100@% + @StackDamage*100@% per stack max Health true damage</trueDamage>, restores <healing>@VitalHeal@ + @MissingHealthHeal*100@% Missing Health</healing>, and grants<speed> @MovementSpeed@ + 5% per stack Bonus Movement Speed,</speed> decaying over @MSDuration@ seconds.<br><br>Most Vitals hit in a row: @f1@",
         "values": {
@@ -1184,6 +1326,10 @@
           "MaxShredTooltipOnly.2.Number": 10.0
         },
         "name": "Erosion",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Damaging enemies shreds @Shred*100@% <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for @ShredDuration@s, up to @MaxShredTooltipOnly@% at @MaxStacks@ stacks.",
         "values": {
@@ -1213,6 +1359,10 @@
     {
       "fields": {
         "name": "Ethereal Weapon",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Abilities apply {{ Item_Keyword_OnHit }} effects. 1 second Cooldown per target.<br><br>Times Triggered: @f2@",
         "values": {
@@ -1243,6 +1393,10 @@
           "APToHasteConversionCalc.0.DataValue": "APToHasteConversion"
         },
         "name": "Eureka",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <scaleAbilityHaste>@APToHasteConversionCalc@ Ability Haste</scaleAbilityHaste>.",
         "values": {
@@ -1270,6 +1424,9 @@
     {
       "fields": {
         "name": "Executioner",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Deal @BonusDamage*100@% more damage to enemies below @HealthThreshold*100@% Health. Reset your basic Abilities on takedown.<br><br>Damage Dealt: @f2@"
       },
@@ -1294,6 +1451,9 @@
     {
       "fields": {
         "name": "Fan The Hammer",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "When you Attack enemy champions, fire @AdditionalBolts@ missiles that each deal <physicalDamage>@DamagePerBolt@ physical damage</physicalDamage>, increased up to @MaxDamageAmp*100@% with distance traveled. Each cardinal direction has a @Cooldown@ second Cooldown.<br><br>Each bolt can Critically Strike and applies On-Hits at @OnHitRatio*100@% effectiveness.<br><br>Damage Dealt: @f2@"
       },
@@ -1318,6 +1478,9 @@
     {
       "fields": {
         "name": "Feel the Burn",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "<rules>Casts <spellName>Ignite</spellName> and <spellName>Exhaust</spellName> on all nearby enemy champions.</rules>"
       },
@@ -1342,6 +1505,10 @@
     {
       "fields": {
         "name": "Fey Magic",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Damaging with your <attention>Ultimate</attention> <status>Polymorphs</status> enemies for @PolyDuration@ seconds (@PolyCooldown@ second Cooldown).",
         "values": {
@@ -1372,6 +1539,10 @@
     {
       "fields": {
         "name": "Firebrand",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Attacks also <keywordMajor>Burn</keywordMajor> enemies, dealing <magicDamage>@PercentMaxHPDamagePer5Seconds*20@% max Health magic damage</magicDamage> damage per second over @BleedDuration@ seconds. This <keywordMajor>Burn</keywordMajor> stacks infinitely.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -1418,6 +1589,10 @@
           "SingleFireDamage.2.StatFormula": 2.0
         },
         "name": "FireFox",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<keywordMajor>Autocast</keywordMajor>: Gain <speed>@MovementSpeed*100@% movement speed</speed> and conjure three flames that orbit you every @Cooldown@ seconds, targetting the closest visible enemy in range and dealing @SingleFireDamage@ adaptive damage. Subsequent hits do @RepeatDamageMod*100@% damage.<br><br>Damage Dealt Total: @f1@",
         "values": {
@@ -1466,6 +1641,10 @@
     {
       "fields": {
         "name": "First-Aid Kit",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <healing>@HealShieldAmp*100@% Heal and Shield Power</healing>.",
         "values": {
@@ -1500,6 +1679,10 @@
           "ExplosiveDamage.2.Level1Value": 70.0
         },
         "name": "Flashbang",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Your Flash causes an explosion that deals @ExplosiveDamage@ damage and <status>Slows</status> (resets on death).<br><br>Damage Dealt: @f2@",
         "values": {
@@ -1529,6 +1712,10 @@
     {
       "fields": {
         "name": "Flashy",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Flash has @FlashAmmoTooltip@ charges. After @AmmoRechargeTime@ seconds, regain all charges.",
         "values": {
@@ -1567,6 +1754,10 @@
           "{792cf56b}.0.Number": 1.0
         },
         "name": "From Beginning To End",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain the <spellName>First Strike</spellName> and <spellName>Dark Harvest</spellName> Keystone Runes.<br><li><spellName>First Strike</spellName>: When you initiate champion combat, deal @DamageAmp*100@% extra damage for @AugDuration@ seconds and gain Gold based on damage dealt.<br><li><spellName>Dark Harvest</spellName>: Damaging a low Health champion inflicts <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_AdaptiveDmg'>adaptive damage</lol-uikit-tooltipped-keyword> and harvests a soul from the victim.<br><br>Damage Dealt: @f2@<br>Gold Gained: @f3@",
         "values": {
@@ -1612,6 +1803,9 @@
     {
       "fields": {
         "name": "Frost Wraith",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "<keywordMajor>Autocast</keywordMajor> <status>Root</status> nearby enemies for @RootDuration@ seconds every @Cooldown@ seconds.<br><br>Enemies Rooted: @f2@"
       },
@@ -1636,6 +1830,10 @@
     {
       "fields": {
         "name": "Get Excited!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <speed>@MSBuff*100@% Movement Speed</speed> and <attackSpeed>@ASBuff*100@% Attack Speed</attackSpeed> for @BuffDuration@ seconds on takedown.",
         "values": {
@@ -1666,6 +1864,10 @@
     {
       "fields": {
         "name": "Giant Slayer",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Become tiny, gain <speed>@MovespeedMod*100@% Movement Speed</speed>, and deal between @SmallBonusDamage*100@% and @XLargeBonusDamage*100@% bonus damage to champions based on how much larger they are than you.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -1698,6 +1900,10 @@
     {
       "fields": {
         "name": "Goliath",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Become large, gaining <scaleHealth>@HealthAmp*100@% Health</scaleHealth> and <scaleAF>@AFAmp*100@% Adaptive Force</scaleAF>.",
         "values": {
@@ -1729,6 +1935,10 @@
     {
       "fields": {
         "name": "Goredrink",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain @Omnivamp*100@% Omnivamp",
         "values": {
@@ -1756,6 +1966,9 @@
     {
       "fields": {
         "name": "Guilty Pleasure",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "<status>Immobilizing</status> or <status>Grounding</status> enemy champions <healing>restores @TotalHeal@ Health</healing>.<br><br>Total Healing Done: @f2@"
       },
@@ -1784,6 +1997,10 @@
           "HealthPercentDamage.0.Stat": 12.0
         },
         "name": "Heavy Hitter",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Your Attacks deal additional <physicalDamage>@HealthPercentDamage@ physical damage</physicalDamage>.",
         "values": {
@@ -1822,6 +2039,10 @@
           "{7530a709}.0.Number": 0.5
         },
         "name": "Hellbent",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Striking enemy champions with Attacks or Abilities grants you a stack of <attention>Revivemaxxing</attention> for @Stacks_Duration@ seconds (max: @Stacks_Max@). At max stacks become <danger>Hellbent</danger>.<br><br><danger>Hellbent</danger>: Upon dying, <attention>revive</attention> over the course of @Revive_Duration@ seconds at <scaleHealth>@Calc_Revive_Max_Health@ max Health</scaleHealth>. Afterwards, you gain <attention>@Calc_AdaptiveForce@ Adaptive Force</attention>, <speed>@Calc_MoveSpeed@ Move Speed towards enemy champions</speed>, and <lifeSteal>@Calc_Omnivamp@ Omnivamp</lifeSteal> for @Buff_Duration@ seconds.<br><br>This has a @Cooldown@ second cooldown.",
         "values": {
@@ -1854,6 +2075,9 @@
     {
       "fields": {
         "name": "Holy Fire",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> applies an infinitely stacking <keywordMajor>Burn</keywordMajor> to a nearby enemy, dealing up to <magicDamage>@BurnPercentMax*100@% max Health magic damage</magicDamage> over @BurnDuration@ seconds (minimum @BurnPercentMin*100@%).<br><br>Damage scales with the relative size of the <healing>heal</healing> or <shield>Shielding</shield> to the <scaleHealth>max Health</scaleHealth> of the champion being aided.<br><br>Damage Dealt: @f2@"
       },
@@ -1882,6 +2106,10 @@
           "{5d09db83}.RangedMultiplier.Number": 0.75
         },
         "name": "Homeguard",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <speed>@spell.Augment_Homeguard:MovementSpeed*100@% Move Speed</speed>, disabled for @spell.Augment_Homeguard:DisableCooldown@ seconds after taking damage.",
         "values": {
@@ -1912,6 +2140,10 @@
     {
       "fields": {
         "name": "Ice Cold",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -1949,6 +2181,10 @@
           "Calc_Tenacity.0.Number": 0.08
         },
         "name": "Titan's Resolve",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Dealing and receiving champion damage grants you @StacksPerHit@ stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>",
         "values": {
@@ -1967,6 +2203,10 @@
     {
       "fields": {
         "name": "Impassable",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain the <spellName>Aftershock</spellName> and <spellName>Glacial Augment</spellName> Keystone Runes.<br><li><spellName>Aftershock</spellName>: After <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_Immobilize'>Immobilizing</lol-uikit-tooltipped-keyword> an enemy champion, gain defenses and later deal a burst of magic damage around you.<li><spellName>Glacial Augment</spellName>: Immobilizing an enemy champion will spawn @RayCount@ glacial rays that Slow nearby enemies and reduce their damage to your allies.",
         "values": {
@@ -2026,6 +2266,10 @@
           "{d5b286d1}.2.StatFormula": 2.0
         },
         "name": "Infernal Conduit",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your Abilities apply an infinitely stacking <keywordMajor>Burn</keywordMajor>, dealing <magicDamage>@BleedDamagePerSecond@ magic damage</magicDamage> per second for @BleedDuration@ seconds.<br><br>All your <keywordMajor>Burn</keywordMajor> effects lower your basic Ability Cooldowns by @FlatCooldownRefundPerTick@ seconds when they damage enemy champions.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -2055,6 +2299,10 @@
     {
       "fields": {
         "name": "Infernal Soul",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "You gain the Infernal Soul, dealing bonus damage when you hit enemies with Abilities or Attacks."
       },
@@ -2097,6 +2345,10 @@
           "Calc_Style_MS_Per_Stack.0.Level1Value": 0.0425
         },
         "name": "Triggered Inferno",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Damaging enemy champions with Attacks or Abilities different from the previous one grants <keywordMajor>Style</keywordMajor> (from F to S).<br><br>Gain <speed>@Calc_Style_MS_Per_Stack@ Movement Speed</speed> per <keywordMajor>Style</keywordMajor> rank.<br><br>At S <keywordMajor>Style</keywordMajor> consume your <keywordMajor>Style</keywordMajor> to unleash a torrent of gunshots at all nearby enemies 10 times over 2 seconds. Each shot deals <physicalDamage>@Calc_Damage_Per_Shot@ physical damage</physicalDamage>. Enemies below <scaleHealth>@Calc_Crit_Threshold@ Health</scaleHealth> are struck Critically for <physicalDamage>@Calc_Crit_Damage_Per_Shot@ physical damage</physicalDamage>.This has a @Cooldown@ second Cooldown.<br><br><rules>Shots apply Lifesteal and deal @MinionDamageMod*100@% damage to minions.<br><br>Damage Dealt: @f1.0@<br>Infernos Triggered: @f2.0@</rules>",
         "values": {
@@ -2115,6 +2367,10 @@
     {
       "fields": {
         "name": "It's Critical",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -2142,6 +2398,10 @@
     {
       "fields": {
         "name": "It's Killing Time",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "After casting your Ultimate, mark all enemies and store @DamageStorePercentage*100@% of damage you deal to them. After @MarkDuration@ seconds, detonate the stored damage (@Cooldown@ second Cooldown).<br><br>Damage Dealt: @f2@",
         "values": {
@@ -2176,6 +2436,10 @@
           "CritGranted.1.DataValue": "CritConverRatio"
         },
         "name": "Jeweled Gauntlet",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@",
         "values": {
@@ -2213,6 +2477,10 @@
           "{89615869}.Multiplier.Stat": 9.0
         },
         "name": "Juiced",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>",
         "values": {
@@ -2243,6 +2511,9 @@
     {
       "fields": {
         "name": "Keystone Conjurer",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Gain the <spellName>Summon Aery</spellName> and <spellName>Arcane Comet</spellName> Keystone Runes.<br><li><spellName>Summon Aery</spellName>: Your Attacks and Abilities send Aery to a target, damaging enemies or Shielding allies.<li><spellName>Arcane Comet</spellName>: Damaging a champion with an Ability hurls a damaging comet at their location.<br><br>Damage Dealt: @f1@<br>Shields Generated: @f2@"
       },
@@ -2267,6 +2538,10 @@
     {
       "fields": {
         "name": "Leg Day",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <speed>@MovementSpeed@ Movement Speed</speed> and <speed>@SlowResist*100@% Slow Resist</speed>.",
         "values": {
@@ -2309,6 +2584,10 @@
           "TOOLTIPONLYDamage.2.Coefficient": 0.76
         },
         "name": "Light 'Em Up!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Every 4th Attack shoots 4 missiles dealing <magicDamage>@TOOLTIPONLYDamage@ magic damage</magicDamage>.<br><br>Damage Dealt: @f2@"
       },
@@ -2333,6 +2612,9 @@
     {
       "fields": {
         "name": "Lightning Strikes",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Gain <attackSpeed>@TotalASValue*100@% total Attack Speed</attackSpeed>.<br><br>At @Breakpoint1@ <attackSpeed>Attacks per second</attackSpeed>, gain @OnHitDamage@ <magicDamage>magic damage</magicDamage> {{ Item_Keyword_OnHit }}.<br><br><rules><attackSpeed>Total Attack Speed</attackSpeed> is calculated as a multiplier of your <attackSpeed>Bonus Attack Speed</attackSpeed></rules><br><br>On-hit Magic Damage Dealt: @f1@"
       },
@@ -2357,6 +2639,9 @@
     {
       "fields": {
         "name": "Devil on Your Shoulder",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "You've forged a pact with the Little Devil himself. He <omnivamp>drains @Calc_Drain_Per_Second_Non_Combat@ of your current Health per second, increased to @Calc_Drain_Per_Second@ if there are nearby enemies</omnivamp>.<br><br>In return, he amplifies your Attacks and Abilities to deal an additional <trueDamage>@Calc_Damage_Amp@ true damage</trueDamage>, which cause a <omnivamp>Life Remnant</omnivamp> to appear nearby for @Remnant_Duration@ seconds.<br><br>Absorbing a <omnivamp>Life Remnant</omnivamp> <healing>heals you for @Calc_Remnant_Healing@</healing> and grants you <speed>@Calc_Move_Speed@ Movement Speed</speed> for @Move_Speed_Duration@ second.<br><br><rules>Health Drained: @f1.0@<br>Damage Dealt: @f2.0@<br>Remnants Acquired: @f4.0@<br>Health Restored: @f5.0@<br>Periodic damage has a @DotDamageCooldown@ second cooldown</rules>"
       },
@@ -2369,6 +2654,10 @@
     {
       "fields": {
         "name": "Mad Scientist",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "On each Revive, you grow large (gaining <font color = '#8347ff'>@ADAmp*100@% Adaptive Force</font> and <scaleHealth>@HealthAmp*100@% Health</scaleHealth>) or tiny (gaining @Haste@ Ability Haste and <speed>@MovespeedAmp*100@% Movement Speed</speed>).",
         "values": {
@@ -2401,6 +2690,10 @@
     {
       "fields": {
         "name": "Magic Missile",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Dealing Ability damage fires @NumberOfMissiles@ missiles at each enemy hit, each dealing up to <trueDamage>@MaxHealthDamageTooltip@% max Health true damage</trueDamage> based on distance traveled.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -2435,6 +2728,10 @@
           "APDamage.0.DataValue": "APRatio"
         },
         "name": "Marksmage",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Attacks deal an additional <physicalDamage>@APDamage@ physical damage</physicalDamage>.<br><br>Damage Dealt Total: @f2@",
         "values": {
@@ -2468,6 +2765,10 @@
           "APGained.0.StartValue": 6.0
         },
         "name": "Master of Duality",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your Attacks grant you <scaleAP>@APGained@ Ability Power</scaleAP> and your Abilities that damage enemies grant you <scaleAD>@ADGained@ Attack Damage</scaleAD>.<br><br><rule>This buff stacks and refreshes infinitely but lasts @StackDuration@ seconds.</rule>",
         "values": {
@@ -2498,6 +2799,10 @@
           "ManaToHealthCalc.0.Coefficient": 0.5
         },
         "name": "Mind to Matter",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <scaleHealth>@ManaToHealthCalc@ Health</scaleHealth>.",
         "values": {
@@ -2525,6 +2830,10 @@
     {
       "fields": {
         "name": "Minionmancer",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your summons gain @MinionAmp*100@% increased size, health, and damage.",
         "values": {
@@ -2554,6 +2863,9 @@
     {
       "fields": {
         "name": "???",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -2578,6 +2890,10 @@
     {
       "fields": {
         "name": "Mountain Soul",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "You gain the Mountain Soul, gaining <shield>Shield</shield> after being out of combat for a short time.<br><br>Shields Generated Total: @f1@"
       },
@@ -2602,6 +2918,10 @@
     {
       "fields": {
         "name": "Multishot",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -2629,6 +2949,10 @@
     {
       "fields": {
         "name": "Mystic Punch",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -2657,6 +2981,10 @@
     {
       "fields": {
         "name": "Ocean Soul",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain the Ocean Soul, granting high <healing>Health</healing> and <scaleMana>Mana Regen</scaleMana> after damaging enemies.<br><br>Total Healing Done: @f2@"
       },
@@ -2695,6 +3023,10 @@
           "Damage.2.Coefficient": 0.2
         },
         "name": "Ok Boomerang",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<keywordMajor>Autocast</keywordMajor> a boomerang at a nearby enemy every @BaseCooldown@ seconds, dealing @Damage@ adaptive damage to enemies hit.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -2722,6 +3054,10 @@
     {
       "fields": {
         "name": "Omni Soul",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -2749,6 +3085,9 @@
     {
       "fields": {
         "name": "Orbital Laser",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -2765,6 +3104,10 @@
           "MaxResistTooltipOnly.0.Part2.DataValue": "MaxStacks"
         },
         "name": "Outlaw's Grit",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "After using a Dash, Blink, or Teleport Ability you gain <scaleArmor>@ResistsPerStack@ Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> up to @MaxResistTooltipOnly@ at @MaxStacks@ stacks. <br>Resets every @Refresh@ seconds.",
         "values": {
@@ -2799,6 +3142,10 @@
           "ManaCalc.Multiplier.Number": 0.01
         },
         "name": "Overflow",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your <scaleMana>Mana</scaleMana> costs double. Your Ability <healing>Heals</healing>, <shield>Shields</shield>, and damage are <scaleMana>@ManaCalc@</scaleMana> more effective.",
         "values": {
@@ -2826,6 +3173,10 @@
     {
       "fields": {
         "name": "Pandora's Box",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -2850,6 +3201,9 @@
     {
       "fields": {
         "name": "Perseverance",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Gain <healing>@BaseRegen*100@% base Health Regen</healing>, increased to <healing>@AmpedRegen*100@% base Health Regen</healing> below <scaleHealth>25% Health</scaleHealth>.<br><br>Total Healing Done: @f2@"
       },
@@ -2874,6 +3228,10 @@
     {
       "fields": {
         "name": "Phenomenal Evil",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Permanently gain <scaleAP>@APPerProc@ Ability Power</scaleAP> when you damage enemy champions with Abilities.<br><br>If taken as your second Augment, starts with <scaleAP>@StartingAPIfSecondAugment@ Ability Power</scaleAP>.<br><br>You have gained <scaleAP>@f1@ AP</scaleAP>. Veigar would be proud!",
         "values": {
@@ -2904,6 +3262,9 @@
     {
       "fields": {
         "name": "Bounce of the Poro King",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <spellName>Bounce of the Poro King</spellName>!<br><br><spellName>Bounce of the Poro King</spellName>: For @Buff_Duration@ seconds, transform into the Poro King! You are now Unstoppable and Ghosted. Gain @Calc_Damage_Reduction@ damage reduction and <speed>@Calc_MoveSpeed@ Movement Speed</speed>, but become Silenced and unable to Attack.<br><br>Additionally, bounce every 1 second, dealing <physicalDamage>@Calc_Damage@ physical damage</physicalDamage> and <status>Knock Back</status> nearby enemy champions on landing.<br><br><rules>The Poro King cannot <status>Knock Back</status> the same enemy more than once per cast.<br><br>Damage Prevented: @f1.0@<br>Damage Dealt: @f2.0@<br>Enemies Bounced: @f3.0@</rules>"
       },
@@ -2916,6 +3277,9 @@
     {
       "fields": {
         "name": "Poro Blaster",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": ""
       },
@@ -2937,6 +3301,10 @@
           "BonusHSPower.2.StatFormula": 2.0
         },
         "name": "Protein Shake",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <healing>%i:scaleHealShield%@BonusHSPower@% Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>.",
         "values": {
@@ -2969,6 +3337,10 @@
           "Calc_CDR.0.Number": 0.1
         },
         "name": "Purist - Caster",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain @Calc_CDR@ Cooldown Reduction and convert all of your <attackSpeed>Attack Speed</attackSpeed> into Ability Haste (current: @f1.1@ Ability Haste).<br><br><rules>Conversion Rate: @Haste_Per_AS@ Ability Haste per <attackSpeed>1% Attack Speed</attackSpeed></rules>",
         "values": {
@@ -2997,6 +3369,9 @@
     {
       "fields": {
         "name": "Quantum Computing",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Every @AutoCastCooldown@ seconds, <keywordMajor>Autocast</keywordMajor> a massive slash around you, dealing <physicalDamage>@BaseDamageTotal@ physical damage</physicalDamage>. Enemies hit by the outer half are <status>Slowed</status> by @SlowPercentage@% decaying over @SlowDuration@ seconds, and take an additional <physicalDamage>@OuterEdgeTooltip@ max Health physical damage</physicalDamage>. You restore <healing>@OuterConeHealingRatio@% champion damage dealt as Health</healing>.<br><br>Total Healing Done: @f2@"
       },
@@ -3021,6 +3396,10 @@
     {
       "fields": {
         "name": "Steel Your Heart",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -3049,6 +3428,10 @@
     {
       "fields": {
         "name": "Urf's Champion",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_Quest_UrfsChampion_Summary}}<br><br>Takedowns: @f1@"
       },
@@ -3073,6 +3456,10 @@
     {
       "fields": {
         "name": "Icathia's Fall",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Immediately: Gain a Bami's Cinder.<br><br>Requirement: Possess <keywordMajor>Sunfire Aegis</keywordMajor> and <keywordMajor>Hollow Radiance</keywordMajor>.<br><br>Reward: Combine <keywordMajor>Sunfire Aegis</keywordMajor> and <keywordMajor>Hollow Radiance</keywordMajor> into <keywordMajor>Void Immolation</keywordMajor>."
       },
@@ -3085,6 +3472,10 @@
     {
       "fields": {
         "name": "Wooglet's Witchcap",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -3109,6 +3500,10 @@
     {
       "fields": {
         "name": "Quickstep",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -3147,6 +3542,10 @@
           "HealAmount.3.StatFormula": 2.0
         },
         "name": "Rejuvenation",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Using {{SpellName}} restores <healing>@f1@ Health</healing><br><br>Total Healing Done: @f2@<br><rules>Heal amount equal to @HealAmount@, scale up to @BonusPercentMax*100@% more for longer cooldown abilities.</rules>",
         "values": {
@@ -3166,6 +3565,9 @@
     {
       "fields": {
         "name": "Cheating",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": ""
       },
@@ -3178,6 +3580,10 @@
     {
       "fields": {
         "name": "Recursion",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -3205,6 +3611,9 @@
     {
       "fields": {
         "name": "Repulsor",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "On dropping below @HealthThreshold*100@% Health, <status>Knock Back</status> nearby enemies and <status>Slow</status> them for @SlowAmount*100@% for @SlowDuration@ seconds (@Cooldown@ seconds Cooldown or reset on death)."
       },
@@ -3229,6 +3638,9 @@
     {
       "fields": {
         "name": "Restless Restoration",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "You restore <healing>@HealCalcPer1000Units@ Health</healing> per 1000 distance traveled.<br><br>Healing Done This Round: @f1@<br>Healing Done Total: @f2@"
       },
@@ -3258,6 +3670,10 @@
           "RangeIncrease.ResultModifier": 2.0
         },
         "name": "Scoped Weapons",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -3290,6 +3706,10 @@
           "RangeIncrease.RangedMultiplier.Number": 0.667
         },
         "name": "Scopier Weapons",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -3322,6 +3742,10 @@
           "RangeIncrease.RangedMultiplier.Number": 0.6
         },
         "name": "Scopiest Weapons",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @RangeIncrease@ Attack Range.",
         "values": {
@@ -3354,6 +3778,10 @@
           "Damage.0.StartValue": 40.0
         },
         "name": "Searing Dawn",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Abilities mark enemies, causing them to take an additional <magicDamage>@Damage@ magic damage</magicDamage> from your ally's next Attack or Ability.<br><br>Damage Dealt Total: @f2@",
         "values": {
@@ -3381,6 +3809,9 @@
     {
       "fields": {
         "name": "Self Destruct",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Every @BaseCooldown@ seconds, attach a bomb to yourself. After @BombDelay@ seconds, it explodes, dealing @MaxHealthDamage*100@% of the target's <trueDamage>max Health as true damage</trueDamage> and <status>Knocks Up</status> the target for @KnockupDuration@ seconds.<br><br>Damage Dealt total: @f2@"
       },
@@ -3405,6 +3836,10 @@
     {
       "fields": {
         "name": "Shadow Runner",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "After using a Dash, Blink, or Teleport Ability or exiting <stealth>Stealth</stealth>, gain <speed>@MSAmount@ Movement Speed</speed> for @BuffDuration@ seconds.",
         "values": {
@@ -3433,6 +3868,10 @@
     {
       "fields": {
         "name": "Shrink Ray",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Attacks reduce an enemy's damage by @DamageReduction*100@% for 3 seconds.<br><br>Damage Reduced: @f2@",
         "values": {
@@ -3460,6 +3899,10 @@
     {
       "fields": {
         "name": "Skilled Sniper",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<keywordMajor>Snipe</keywordMajor> an enemy with a non-Ultimate Ability refunds @ReducedCooldownPercent*100@% Cooldown (@PeriodicReductionAmount*100@% for periodic Abilities).<br><br><rules><keywordMajor>Snipe</keywordMajor> - Damage enemies over @SnipeDistance@ distance away</rules><br><br>",
         "values": {
@@ -3489,6 +3932,10 @@
     {
       "fields": {
         "name": "Slap Around",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Each time you <status>Immobilize</status> or <status>Ground</status> an enemy, gain a stack granting <scaleAF>@AdaptiveForce@ Adaptive Force</scaleAF>. Lose @PercentOfStacksLost*100@% stacks on death.<br>",
         "values": {
@@ -3518,6 +3965,9 @@
     {
       "fields": {
         "name": "Slow And Steady",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "{{Kiwi_SlowAndSteady_Summary}}<br><br>Currently Gaining: @f1@ <scaleAD>Attack Damage</scaleAD>"
       },
@@ -3542,6 +3992,9 @@
     {
       "fields": {
         "name": "Slow Cooker",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Every second, apply an infinitely stacking <keywordMajor>Burn</keywordMajor> to nearby enemy champions, dealing <magicDamage>@BleedDamageTooltip@ magic damage</magicDamage> per second for @BleedDuration@ seconds.<br><br>Damage Dealt: @f2@"
       },
@@ -3566,6 +4019,10 @@
     {
       "fields": {
         "name": "Snowday",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<spellName>Snowball</spellName> gains @AH@ Ability Haste and deals 100% increased <magicDamage>damage</magicDamage>.",
         "values": {
@@ -3598,6 +4055,10 @@
           "Damage.0.StartValue": 30.0
         },
         "name": "Sonic Boom",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Buffing, <healing>Healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for @SlowDuration@ seconds.<br><br><rules>@ProcCooldown@ second cooldown per cast.</rules><br><br>Damage Dealt This Round: @f1@<br>Damage Dealt Total: @f2@",
         "values": {
@@ -3627,6 +4088,10 @@
     {
       "fields": {
         "name": "Soul Siphon",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <crit>@CritChance*100@% Crit Chance</crit> and <lifeSteal>@HealPercentage*100@% Lifesteal on <crit>Critical Strikes</crit></lifeSteal>.<br><br>Total Healing Done: @f2@",
         "values": {
@@ -3655,6 +4120,9 @@
     {
       "fields": {
         "name": "Speed Demon",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Gain <speed>@SpeedPerHit@ Movement Speed</speed> when damaging an enemy champion with an Ability, decaying over @SpeedDuration@ seconds."
       },
@@ -3683,6 +4151,10 @@
           "{90a024ae}.0.Number": 0.5
         },
         "name": "Spin To Win",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "{{ Kiwi_SpinToWin_Summary }}<br><br>Damage Dealt: @f2@",
         "values": {
@@ -3718,6 +4190,10 @@
           "Stacks_Max.0.StartValue": 200.0
         },
         "name": "Spirit Bomb",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "<healing>Healing</healing> and <shield>Shielding</shield> builds up a <keywordMajor>Spirit Bomb</keywordMajor>. At max stacks, toss the <keywordMajor>Spirit Bomb</keywordMajor> at your <scaleHealth>lowest Health ally</scaleHealth>. After reaching the target, it <healing>heals nearby allies for @Calc_Heal@ of their missing Health</healing> and grants them a <shield>@Calc_Shield@ current Health shield</shield> for @Shield_Duration@ seconds.<br><br><rules>Spirit Bombs Tossed: @f1.0@<br>Healing: @f2.0@<br>Shielding: @f3.0@</rules>",
         "values": {
@@ -3750,6 +4226,9 @@
     {
       "fields": {
         "name": "Spiritual Purification",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Takedowns create an explosion that deals damage to nearby enemies equal to @PercentCurrentHealthDamage*100@% of their <scaleHealth>current health</scaleHealth> and leave a slowing area. Enemies within are <status>slowed</status> by @SlowAmount*100@% for @SlowDuration@ seconds."
       },
@@ -3774,6 +4253,10 @@
     {
       "fields": {
         "name": "Stackosaurus Rex",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "{{ Cherry_StackosaurusRex_Summary }}<br><br>Stacks Gained: @f1@",
         "values": {
@@ -3801,6 +4284,10 @@
     {
       "fields": {
         "name": "Stats!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain @AmountOfStatAnvils@ Stat Anvils, with a higher chance of Gold and Prismatic Anvils!",
         "values": {
@@ -3828,6 +4315,10 @@
     {
       "fields": {
         "name": "Stats on Stats!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain @AmountOfStatAnvils@ %i:StatAnvil% Stat Anvils!",
         "values": {
@@ -3855,6 +4346,10 @@
     {
       "fields": {
         "name": "Stats on Stats on Stats!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @AmountOfStatAnvils@ Stat Anvils, with a higher chance of Gold and Prismatic Anvils!<br><br>On your next Augment selection, gain one additional reroll per slot.",
         "values": {
@@ -3885,6 +4380,10 @@
           "DamageMitigation.0.Number": 0.5
         },
         "name": "Stuck In Here With Me",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "After using your <keywordMajor>Ultimate</keywordMajor>, gain @DamageMitigation@ damage reduction for @TauntChannelTime@ seconds, after which you <status>Taunt</status> enemies inside for @TauntDuration@ seconds. <br><br>Gain @UltimateHaste@ Ultimate Ability Haste.",
         "values": {
@@ -3946,6 +4445,10 @@
           "NoteDamage.RangedMultiplier.Number": 0.8
         },
         "name": "Symphony of War",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain the <spellName>Lethal Tempo</spellName> and <spellName>Conqueror</spellName> Keystone Runes.<br><li><spellName>Lethal Tempo</spellName> - Attacking champions grants <attackSpeed>Attack Speed</attackSpeed>, stacking up to 6 times. At 6 stacks, your Attacks launch a bolt that deals additional damage.<br><li><spellName>Conqueror</spellName>: Gain stacks of Adaptive Force when attacking enemy champions. After reaching @MaxStacks@ stacks, heal for a portion of damage you deal to champions.",
         "values": {
@@ -3984,6 +4487,10 @@
     {
       "fields": {
         "name": "Tank Engine",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "On takedown, gain a stack that grants @SizeIncrement*100@% increased size and <scaleHealth>@MaxHPIncrement*100@% max Health</scaleHealth>. Lose @PercentOfStacksLost*100@% of stacks on death.<br><br>Total Health Gained: @f1@<br>",
         "values": {
@@ -4013,6 +4520,10 @@
     {
       "fields": {
         "name": "Tank It Or Leave It",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "You can <crit>Critically Defend</crit> using your Crit Chance (max @MaxChance*100@% chance), giving you a chance to reduce damage taken by @DamageReduction*100@%. Gain @CritChance*100@% Crit Chance.<br><br>Damage Reduced: @f2@",
         "values": {
@@ -4047,6 +4558,10 @@
           "MSToASConversionCalc.0.Stat": 7.0
         },
         "name": "Tap Dancer",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your Attacks grant you <speed>@MSPerHit@ Movement Speed</speed>. Gain <attackSpeed>@MSToASConversionCalc@ Attack Speed</attackSpeed>.<br><br><rule>The buff stacks and refreshes infinitely but lasts @StackDuration@ seconds.</rule>",
         "values": {
@@ -4077,6 +4592,10 @@
     {
       "fields": {
         "name": "Terror",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Whenever you cast {{SpellName}}, <status>Fear</status> enemies around you for @MaximumFearDuration@ seconds.",
         "values": {
@@ -4108,6 +4627,9 @@
     {
       "fields": {
         "name": "The Brutalizer",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": ""
       },
@@ -4132,6 +4654,10 @@
     {
       "fields": {
         "name": "Thread the Needle",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -4159,6 +4685,9 @@
     {
       "fields": {
         "name": "Tormentor",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "<status>Immobilizing</status> or <status>Grounding</status> enemy champions applies a <keywordMajor>Burn</keywordMajor>, dealing <scaleAP>@PercentMaxHPDamagePer5Seconds*20@% max Health magic damage</scaleAP> per second for @BleedDuration@ seconds. The <keywordMajor>Burn</keywordMajor> stacks infinitely.<br><br>Damage Dealt: @f2@"
       },
@@ -4183,6 +4712,10 @@
     {
       "fields": {
         "name": "Transmute: Chaos",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <keywordMajor>@AugmentsToGrantToolTipOnly@ random %i:Augment%Augments</keywordMajor>.",
         "values": {
@@ -4214,6 +4747,10 @@
     {
       "fields": {
         "name": "Transmute: Gold",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain a random <keywordMajor>%i:Augment% Gold Augment</keywordMajor>."
       },
@@ -4238,6 +4775,10 @@
     {
       "fields": {
         "name": "Transmute: Prismatic",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain a random <keywordMajor>%i:Augment% Prismatic Augment</keywordMajor>."
       },
@@ -4262,6 +4803,9 @@
     {
       "fields": {
         "name": "Trueshot Prodigy",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "When you damage someone from over @SnipeDistance@ units away, fire a <abilityName>Trueshot Barrage</abilityName>, dealing <magicDamage>@Damage@ magic damage</magicDamage>. @Cooldown@s cooldown.<br><br>Total Damage Dealt to Champion: @f2@"
       },
@@ -4286,6 +4830,9 @@
     {
       "fields": {
         "name": "Twice Thrice",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Every @ProcCadence@ attacks, your {{ Item_Keyword_OnHit }} effects trigger a second time."
       },
@@ -4314,6 +4861,10 @@
           "Damage.0.Stat": 2.0
         },
         "name": "Typhoon",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Your Attacks shoot a missile at an additional target, dealing @ADRatio*100@% damage and applying {{ Item_Keyword_OnHit }} effects.",
         "values": {
@@ -4341,6 +4892,10 @@
     {
       "fields": {
         "name": "Ultimate Revolution",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Once per round, refresh your <attention>Ultimate</attention> after casting it.",
         "values": {
@@ -4368,6 +4923,10 @@
     {
       "fields": {
         "name": "Ultimate Unstoppable",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "After using your Ultimate, you become immune to <status>crowd control</status> for @UnstoppableDuration@ seconds. (@Cooldown@ second Cooldown).",
         "values": {
@@ -4396,6 +4955,10 @@
     {
       "fields": {
         "name": "Upgrade Collector",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Executing enemies with The Collector's Passive increases execute threshold by @ExecutionInc*100@% and grant additional <gold>@UpgradedGoldAmount@ Gold</gold>. <br><br>Gain <gold>250 Gold</gold>.",
         "values": {
@@ -4427,6 +4990,9 @@
     {
       "fields": {
         "name": "Upgrade Cutlass",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Reduce <attention>Spectral Cutlass</attention> and <attention>Lifeline's</attention> Cooldown to @UpgradeCD@ seconds. When active, gain @DamageAmp*100@% damage amplification.<br>"
       },
@@ -4451,6 +5017,9 @@
     {
       "fields": {
         "name": "Upgrade Hubris",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "On takedown, Hubris <healing>restores @MaxHealthRestored*100@% of your max Health plus @MissingHealthStackAmount*100@% of your missing Health</healing> and grants <speed>@MSBase@ plus @MSBonusPerStack@ Movement Speed</speed> for the buff duration, both scaling with your stacks.<br><br>Gain <gold>+%i:goldCoins% 250 Gold.</gold>"
       },
@@ -4475,6 +5044,10 @@
     {
       "fields": {
         "name": "Upgrade Infinity Edge",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <gold>500 Gold</gold>.<br>Having Infinity Edge allows your Critical Strikes to deal random <keyword>bonus Critical Strike Damage</keyword>, scaling up to @CritChanceToDamage*100@% of your Critical Strike Chance.<br><br>Crit Damage Dealt: <attention>@f1@</attention><br><br><br>",
         "values": {
@@ -4491,6 +5064,10 @@
     {
       "fields": {
         "name": "Upgrade Immolate",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@",
         "values": {
@@ -4518,6 +5095,10 @@
     {
       "fields": {
         "name": "Upgrade Sheen",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your <passive>Spellblade</passive> effects deal <physicalDamage>additional damage</physicalDamage> equal to @DamageMaxHP*100@% of the target's health and <healing>heal</healing> you for @HealMaxHP*100@% of the target's health. Additionally, gain <gold>250 Gold</gold>.<br><br>Damage Dealt: @f1@<br>Total Healing Done: @f2@",
         "values": {
@@ -4546,6 +5127,10 @@
     {
       "fields": {
         "name": "Upgrade Zhonya's",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Reduce <attention>Zhonya's Hourglass</attention> Cooldown to @UpgradeCD@ seconds. You can now move when in <attention>Zhonya's Hourglass, Seeker's Armguard,</attention> or <attention>Wooglet's Witchcap</attention> stasis and gain <speed>@UpgradeMS*100@% Movement Speed</speed> during it.<br>",
         "values": {
@@ -4562,6 +5147,9 @@
     {
       "fields": {
         "name": "Void Rift",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Damaging enemies with an Ability creates a Void scar for @Lifetime@ seconds. If another Void scar is created nearby, both are consumed to create a rift between them, dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> to enemies inside and <status>Slowing by @Calc_Slow_Amount@</status>, decaying over @Slow_Duration@ second. (@Cooldown@ second cooldown)<br><br><rules>Damage Dealt: @f1.0@</rules>"
       },
@@ -4586,6 +5174,10 @@
     {
       "fields": {
         "name": "Vulnerability",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Item and damage over time effects can <crit>Critically Strike for @CritDamage*100@% extra damage</crit>. <br><br>Gain <crit>%i:scaleCrit% @CritChance*100@% Crit chance</crit>.<br><br>Damage Dealt: @f2@",
         "values": {
@@ -4615,6 +5207,9 @@
     {
       "fields": {
         "name": "Heads Up Cupcake!",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Periodically a <keyword>Cupcake</keyword> will fly across the bridge. Grab the <keyword>Cupcake</keyword> to gain <gold>@Catch_Gold@ %i:goldCoins% Gold</gold>. The <keyword>Cupcake</keyword> also restores <healing>@Calc_Heal_Flat@ + @Calc_Heal@ missing Health</healing> for you and nearby allies, but you are <status>Slowed by @Calc_Slow@</status> for @Slow_Duration@ seconds.<br><br>Every <scaleHealth>@Gold_Healing_Interval@ Health</scaleHealth> your <keyword>Cupcake</keyword> <healing>heals</healing> grants you <gold>@Gold@ %i:goldCoins% Gold</gold>.<br><br><rules>Total Health Gained: @f1.0@<br>Gold Earned: @f2.0@</rules>"
       },
@@ -4631,6 +5226,10 @@
           "Calc_Move_Speed_Max.0.Number": 0.5
         },
         "name": "Wee Woo Wee Woo",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -4660,6 +5259,9 @@
     {
       "fields": {
         "name": "Weighted Popoffs",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Striking enemy champions with Abilities grants you stacks of <keyword>Popoff</keyword> (max: @Stacks_Max@) for @Stack_Duration@ seconds.<br><br>Each stack of <keyword>Popoff</keyword> lowers your non-Ultimate Ability Cooldowns to @Calc_Cooldown_Acceleration@, increased to @Calc_Cooldown_Acceleration_Maximum@ at @Stacks_Max@ stacks.<br><br><rules>Cooldown Time Accelerated: @f1.1@</rules>"
       },
@@ -4688,6 +5290,10 @@
           "Resists.0.StartValue": 30.0
         },
         "name": "Windspeaker's Blessing",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Your <healing>Healing</healing> and <shield>Shielding</shield> also increases the target's <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> by @Resists@ for 3 seconds."
       },
@@ -4716,6 +5322,10 @@
           "AP.0.StartValue": 20.0
         },
         "name": "Witchful Thinking",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -4747,6 +5357,10 @@
           "AbilityHasteToMSConversionCalc.0.Stat": 11.0
         },
         "name": "With Haste",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <speed>@AbilityHasteToMSConversionCalc@ Move Speed</speed>.",
         "values": {
@@ -4774,6 +5388,9 @@
     {
       "fields": {
         "name": "Yowch, My Coins!",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": ""
       },
@@ -4804,6 +5421,10 @@
           "Calc_Crit_Chance.1.DataValue": "CritAPRatio"
         },
         "name": "Zealot",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <attention>@Calc_Crit_Chance@ Critical Strike Chance</attention> and <attackSpeed>@Calc_AS@ Attack Speed</attackSpeed>.",
         "values": {
@@ -4839,6 +5460,10 @@
           "ADAmpCalcTooltip.0.Stat": 2.0
         },
         "name": "escAPADe",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Convert <scaleAP>Ability Power</scaleAP> to <scaleAD>Bonus Attack Damage</scaleAD> and gain <scaleAD>@ADAmpCalcTooltip@ Attack Damage</scaleAD>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAD>@ConversionRate@ Attack Damage</scaleAD> per point of <scaleAP>Ability Power</scaleAP>.</rules>",
         "values": {
@@ -4868,6 +5493,10 @@
     {
       "fields": {
         "name": "Echo Cast",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Casting your {{SpellName}} sends a clone of the ability toward your mouse position and recasts it after @DelayTime@ seconds.",
         "values": {
@@ -4887,6 +5516,9 @@
     {
       "fields": {
         "name": "Adamant",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Each time you <status>Immobilize</status> or <status>Ground</status> an enemy, gain @ResistsPerLevel@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for @AugDuration@ seconds (up to @MaxStacks@ stacks)."
       },
@@ -4915,6 +5547,10 @@
           "UltimateRefund.0.StartValue": 0.15
         },
         "name": "Arcane Axiom",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "When a champion that you damaged within @ResetWindow@ seconds dies, refund @UltimateRefund@ of your Ultimate Ability's total cooldown.",
         "values": {
@@ -4949,6 +5585,10 @@
           "ArmorDamage.1.StartValue": 25.0
         },
         "name": "Armored Impact",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "After casting an Ability, your next Attack deals @ArmorDamage@ bonus physical damage to nearby enemies.",
         "values": {
@@ -4991,6 +5631,10 @@
           "{a21a0bfc}.0.Number": 0.4
         },
         "name": "BEES!!!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Every @Calc_Cooldown@ seconds, your next Ability hit against an enemy champion throws a beehive at the target. Upon arriving, the hive explodes and <keyword>Bees</keyword> swarm to all nearby enemy champions, <status>Slowing</status> them by @Calc_Slow@ and dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> over @Damage_Duration@ seconds.<br><br><rules><keyword>Bees</keyword> apply <OnHit>%i:OnHit% On-Hit</OnHit> effects at @Calc_OnHit_Efficacy@ effectiveness.<br><br>Enemies Bee'd: @f3@<br><br><flavorText>According to all known laws of aviation, there is no way a bee should be able to fly...</flavorText></rules>",
         "values": {
@@ -5020,6 +5664,9 @@
     {
       "fields": {
         "name": "I'm a Baby Kitty Where is Mama",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Standing next to an ally marks them as your mama. <br>Gain <speed>@HuntPercentMS*100@% Movement Speed</speed> when moving towards Mama. Gain <speed>@MamaBonusPercentMS*100@% Movement Speed</speed> and <scaleLevel>@BonusHSP@</scaleLevel> <healing>Heal</healing> and <shield>Shield</shield> Power when close to your mama."
       },
@@ -5039,6 +5686,10 @@
           "{d130a2db}.0.Number": 0.35
         },
         "name": "Big Shot",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
         "values": {
@@ -5077,6 +5728,10 @@
           "SnowballDamage.2.StatFormula": 2.0
         },
         "name": "Biggest Snowball Ever",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. It <status>Slows</status> enemies for @MoveSpeedModTooltip*100@% for @SlowDuration@ seconds, <status>Knocks Up</status> for @KnockUpDuration@ seconds, and deals an additional <magicDamage>@SnowballDamage@ damage</magicDamage>.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
         "values": {
@@ -5110,6 +5765,9 @@
     {
       "fields": {
         "name": "Combusting Interest",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Burn and damage-over-time on champions generate <gold>@GoldPerProc@ + @PercentGoldFromDamage*100@% of damage dealt as Gold</gold>.<br><br>Gold Generated: <b>@f1@</b>"
       },
@@ -5128,6 +5786,10 @@
           "{fbcf6ee7}.0.StartValue": 2.0
         },
         "name": "Blue Barrier",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>Shields up to @ShieldMax@</rules>",
         "values": {
@@ -5155,6 +5817,10 @@
     {
       "fields": {
         "name": "BONK!",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Attacks and Abilities empowered by {{SpellName}} deal an additional @DamageMultiplier*100@% damage to the target and nearby enemies.<br><br>Additional Champions Bonked: @f1@",
         "values": {
@@ -5209,6 +5875,10 @@
           "{3646cf34}.2.StatFormula": 2.0
         },
         "name": "Brass Blast",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Replace a Summoner Spell with <spellName>Brass Blast</spellName>.<br><br><charge>Begin Charging</charge>: Charge up a large trumpet for up to @ChargeTimeTT@ seconds.<br><br><release>Release: Blow the trumpet, </release> <status>Knock Back</status> and deal between <magicDamage>@BrassBlastDamage_Min@ to @BrassBlastDamage_Max@ magic damage</magicDamage> based on charge time. <br><br><rules>Minimum Charge Time: @MinChargeTimeTT@ seconds</rules>",
         "values": {
@@ -5244,6 +5914,9 @@
     {
       "fields": {
         "name": "Hide on Bush",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Entering <keyword>Brush</keyword> grants <spellName>Brush Power</spellName> for @BuffDuration@ seconds. While <spellName>Brush Power</spellName> is active, you deal @DamageAmplification*100@% more damage.<br><br>Damage done: <attention>@f1@</attention><br><br><rules>Staying in Brush refreshes Brush Power.</rules>"
       },
@@ -5269,6 +5942,10 @@
           "{ddb49807}.1.IconKey": "%i:KiwiAugmentBurstingTeeth%"
         },
         "name": "Tooth Fairy",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "When you deal more than <attention>@BurstRequirement@</attention> of an enemy champion's Health in less than <attention>@BurstDurationCheck@</attention> seconds, they drop a <keyword>Tooth</keyword>.<br><br>Your <attention>@f1@</attention> <keyword>Teeth</keyword> collection currently gives you <scaleLethality>@LethalityPerTooth@ Lethality</scaleLethality> and <magicPen>@MPenPerTooth@ Magic Penetration</magicPen>.<br><br><rules> @PerTargetCooldown@ seconds cooldown per target</rules>",
         "values": {
@@ -5292,6 +5969,10 @@
           "{166093f6}.0.Number": 2.5
         },
         "name": "Chain Reaction",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "If a champion you <status>Knock Back</status> with {{SpellName}} hits another champion, they are <status>Knocked Up</status> for @ChampCollideKnockupDuration@ seconds and are dealt <magicDamage>@EnemyHitDamage@ magic damage</magicDamage>. If enemy champions collide with terrain, they are <status>Knocked Up</status> for @MinKnockUpDuration@ seconds and are dealt <magicDamage>@WallCollisionDamage@ magic damage</magicDamage>.<br><br>Enemies Knocked Up: @f1@<br>Walls Hit: @f2@<br><br><rules>Knock Up Duration and Height scale with your spell's cooldown.<br><rules>Damage is increased to @Ult_DamageAmp@ for Ultimate Abilities.</rules></rules>",
         "values": {
@@ -5339,6 +6020,10 @@
           "{8a7e6cfb}.0.Number": 0.65
         },
         "name": "CRIMSON COBALT",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Enemy champions damaged by {{SpellName}} are marked for @Debuff_Duration@ seconds. Attacking a marked enemy consumes the mark to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage> and reduce the cooldown of {{SpellName}} by @Calc_Cooldown_Refund@.<br><br><rules>Damage Dealt: @f1@<br>Marks Consumed: @f3@</rules>",
         "values": {
@@ -5366,6 +6051,9 @@
     {
       "fields": {
         "name": "Crit 'n Cast",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Gain @f1@ Ability Haste (@CritToHasteConversion*100@%%i:scaleCrit%)."
       },
@@ -5390,6 +6078,9 @@
     {
       "fields": {
         "name": "Critical Missile",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "When you <crit>Crit</crit>, fire 1 plus @AdditionalMis@ missiles that deal <magicDamage>@Damage@ magic damage</magicDamage> each. <br><br>Gain <crit>%i:scaleCrit% @CrtiChance*100@% Crit chance</crit>."
       },
@@ -5414,6 +6105,10 @@
     {
       "fields": {
         "name": "Critical Rhythm",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your basic Attack stacks <attackSpeed>@ASPerStack*100@% Attack Speed</attackSpeed> on <crit>Critical Strikes</crit> up to @MaxStack@ stacks.<br><br>Gain <crit>%i:scaleCrit% @CritChance*100@% Crit chance</crit>.",
         "values": {
@@ -5461,6 +6156,10 @@
           "{e5d3c722}.0.StartValue": 0.25
         },
         "name": "Ravenous Bind",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<status>Immobilizing</status> or <status>Grounding</status> enemy champions with {{SpellName}} deals an additional <magicDamage>@Damage@ magic damage</magicDamage> and heals <healing>@f3@ Health.</healing><br><br>Total Damage: <magicDamage>@f2@</magicDamage><br>Minimum healing: <healing>@Heal@</healing><br>Total Healing: <healing>@f1@</healing><br><br><rules>Healing increases up to @BonusHealingPercent_Max*100@% based on spell cooldown.</rules>",
         "values": {
@@ -5482,6 +6181,9 @@
     {
       "fields": {
         "name": "Dimension Shift",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -5494,6 +6196,9 @@
     {
       "fields": {
         "name": "Do or Die",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Double the max stacks of <keywordMajor>Mejai's Soulstealer</keywordMajor>, <keywordMajor>Leviathan</keywordMajor>, and <keywordMajor>Sword of the Occult</keywordMajor>.<br><br><flavorText>'No no Jarvan I said do OR die'</flavorText>"
       },
@@ -5518,6 +6223,10 @@
     {
       "fields": {
         "name": "Donation",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Receive <font color=\"#ffd138\">@GoldAmount@</font> Gold. Thanks chat! :)",
         "values": {
@@ -5547,6 +6256,9 @@
     {
       "fields": {
         "name": "Don't Stop Cleavin'",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "You may purchase unlimited amounts of <keywordMajor>The Black Cleaver</keywordMajor>. On purchase, increase the new <keywordMajor>Black Cleaver's</keywordMajor> stats by @PercentageAmp*100@% for each copy you already have.<br><br>Instantly gain <keywordMajor>The Brutalizer</keywordMajor>."
       },
@@ -5571,6 +6283,9 @@
     {
       "fields": {
         "name": "Doran's Biggest Fan",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Each purchase of <keywordMajor>Doran's Blade</keywordMajor>, <keywordMajor>Ring</keywordMajor>, and <keywordMajor>Shield</keywordMajor> beyond the first grants a stack to the original item. <br><br>Each stack grants @EffectivenessMod*100@% of the item's stats.<br><br><rules>The passive effects of these items do not increase. Your respective <keywordMajor>Doran's items</keywordMajor> are no longer sellable.</rules><br><br><flavorText>Like 30 Doran's Items</flavorText>"
       },
@@ -5595,6 +6310,10 @@
     {
       "fields": {
         "name": "Bolstered",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Shields granted from {{SpellName}} are up to @BonusRatioMax*100@% stronger, scaling with target's missing Health.<br><br>Bonus Shield: @f1@<br><rules>Most effective at @MinHealthThreshold*100@% max health</rules>.",
         "values": {
@@ -5627,6 +6346,10 @@
           "{aa7499cd}.0.Coefficient": 0.1
         },
         "name": "Double Time",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Damaging an enemy champion with 2 separate Abilities within @DamageWindowSeconds@ seconds deals <magicDamage>@PercentOfManaDamage@ magic damage</magicDamage> and grants <scaleMana>@ManaGain@ %i:scaleMana% max Mana</scaleMana>.<br><br><rules>Mana Gained: @f1@<br><br>@ManaGainCD@ second Cooldown Per Target</rules>",
         "values": {
@@ -5655,6 +6378,9 @@
     {
       "fields": {
         "name": "Drink Up",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Everyone on your team instantly gains @InitalHealthPots@ <keywordMajor>Health Potions</keywordMajor>.<br><br>Gain @HealthPotsPerEvent@ <keywordMajor>Health Potions</keywordMajor> every @TakeDownCount@ takedowns."
       },
@@ -5679,6 +6405,9 @@
     {
       "fields": {
         "name": "Droppybara",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -5691,6 +6420,9 @@
     {
       "fields": {
         "name": "Dust To Diamonds",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "When <keywordMajor>Dust To Diamonds</keywordMajor> is removed or replaced gain a <keywordMajor>@AnvilsGranted@ %i:StatAnvil% Prismatic Stat Anvils</keywordMajor>."
       },
@@ -5732,6 +6464,10 @@
           "ShieldAmount.2.StatFormula": 2.0
         },
         "name": "Empyrean Promise",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -5786,6 +6522,10 @@
           "{f461bf9b}.0.StartValue": 10.0
         },
         "name": "Enchanting Butterflies",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting @MaxButterfly@ <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>@SingleFireDamage@ Magic damage</magicDamage> with subsequent hits dealing @RepeatDamageMod@ damage.<br><br><rules>Damage Dealt: @f1@</rules>",
         "values": {
@@ -5824,6 +6564,10 @@
           "{8bda434b}.Multiplier.DataValue": "InnerRadiusDamageMod"
         },
         "name": "Endless Decimation",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<keywordMajor>Autocast</keywordMajor> a circular axe swing that deals <physicalDamage>physical damage</physicalDamage> every @Cooldown@ seconds in combat. Enemies along the outer edge take increased damage (@FullDamage@) and <healing>heal you @BaseHealPercent*100@% of your Missing Health</healing>. Each enemy hit along the outer edge reduces this ability's cooldown by 10% down to a minimum of 3 seconds.",
         "values": {
@@ -5856,6 +6600,9 @@
     {
       "fields": {
         "name": "Our Healing",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "{{Kiwi_Augment_Equilibrium_Summary}}"
       },
@@ -5872,6 +6619,10 @@
           "ShieldAmount.0.Stat": 12.0
         },
         "name": "Escape Plan",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain a massive <shield>@ShieldAmount@ decaying Shield</shield>, decaying <speed>@MovespeedModEnhanced*100@% Movement Speed</speed>, and a decaying shrink effect upon reaching <scaleHealth>@HealthThreshold*100@% Health</scaleHealth> (@Cooldown@ seconds Cooldown).",
         "values": {
@@ -5911,6 +6662,10 @@
           "ShieldAmount.0.Stat": 12.0
         },
         "name": "Final Form",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "After casting your <attention>Ultimate</attention>, gain a <shield>@MaxHealthShield*100@% max Health Shield</shield>, <lifeSteal>@OmniVamp*100@% Omnivamp</lifeSteal> and <speed>@MSBonus*100@% bonus Movement Speed</speed> for @AugDuration@ seconds. (@Cooldown@ seconds Cooldown).",
         "values": {
@@ -5949,6 +6704,10 @@
           "MissingHealthPercentDamage.0.DataValue": "MissingHealthPercent"
         },
         "name": "Shark Bait",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "On death, become <keyword>Shark Bait</keyword>. You can take no actions other than moving, which <status>slows nearby enemies by @Slow*100@%</status>. After a few seconds, a <keyword>Shark</keyword> emerges, <status>knocking up</status> all nearby Enemies and biting them for <magicDamage>@BaseDamageToApply@ + @MissingHealthPercentDamage@ Missing Health Magic Damage</magicDamage>.<br><br>Times the Shark consumed an Enemy Champion: <attention>@f2.0@</attention>",
         "values": {
@@ -5969,6 +6728,10 @@
     {
       "fields": {
         "name": "Flash 2",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -6001,6 +6764,10 @@
           "Calc_Attack_Speed.0.StartValue": 0.6
         },
         "name": "Flow of Spirit",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Casting {{SpellName}} grants you <attackSpeed>@Calc_Attack_Speed@ %i:scaleAS% Attack Speed</attackSpeed> for @Buff_Duration@ seconds.<br><br><rules>Attacks Launched: @f2@</rules>",
         "values": {
@@ -6040,6 +6807,10 @@
           "{b4540a0e}.0.Level1Value": 3.0
         },
         "name": "Fruitify",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Scoring a Takedown causes the slain champion to explode into @FruitsPerTakedown@ <keyword>Fruit</keyword>.<br><keyword>Fruit</keyword> <healing>restores @HealingPerFruit@ of your maximum health</healing> and restores <scaleMana>@ManaPerFruit@ of your maximum Mana</scaleMana>.<br><br><rules><keyword>Fruit</keyword> also grant @WeirdResourcePerFruit@ <energy>Energy</energy>, <energy>Fury</energy>, <energy>Rage</energy>, <energy>Dragonfury</energy>, and <energy>Courage</energy>.<br><br>Fruit Generated: @f1@</rules>",
         "values": {
@@ -6067,6 +6838,9 @@
     {
       "fields": {
         "name": "Fully Automated",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Your <keywordMajor>Autocast</keywordMajor> Cooldowns are reduced by @AutocastFlatCDR@ seconds and benefit from your Ability Haste."
       },
@@ -6091,6 +6865,9 @@
     {
       "fields": {
         "name": "Time Warp: Heartsteel",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "After gaining <scaleHealth>@BonusHealthRequirement@ Bonus Health</scaleHealth>, reach into the future and gain a <keywordMajor>Heartsteel</keywordMajor>.<br><br><rules>Heartsteel is not sellable.</rules><br><br><flavorText>Tap 10 Energy...</flavorText>"
       },
@@ -6103,6 +6880,9 @@
     {
       "fields": {
         "name": "Gash",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @AS*100@% <speed>Attack Speed</speed>. Attacks apply <trueDamage>{{ Item_Melee_Ranged_Split_Dynamic }} true damage</trueDamage> {{ Item_Keyword_OnHit }}.<br><br>Total Damage Dealt to Champions: @f1@"
       },
@@ -6156,6 +6936,10 @@
           "{f233ad4d}.0.Number": 0.03
         },
         "name": "Get Jinxed",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Replace a Summoner Spell with <spellName>Get Jinxed!</spellName><br><br><spellName>Get Jinxed!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"Aww, c'mon. What's the worst that could happen?\" — Jinx, the Loose Cannon</flavorText></rules>",
         "values": {
@@ -6216,6 +7000,10 @@
           "{6f2c817a}.0.Number": 100.0
         },
         "name": "Gift of the Drowned",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<scaleHealth>%i:scaleHealth% Bonus Health</scaleHealth> is converted into <scaleLethality>%i:scaleAPen% Lethality</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ Health</scaleHealth> to <scaleLethality>@Calc_LethalitytoHP@ Lethality</scaleLethality>)<br><br>Gain <scaleLethality>@Calc_BonusLethality@ Lethality</scaleLethality>.<br><br><rules>Bonus Lethality: @f1.1@</rules>"
       },
@@ -6246,6 +7034,10 @@
           "{3fb72b56}.0.Stat": 12.0
         },
         "name": "Glass Cannon",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_GlassCannon_Summary}}<br><br>Damage Dealt: @f1@",
         "values": {
@@ -6284,6 +7076,10 @@
     {
       "fields": {
         "name": "Holy Snowball",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>You become <keywordMajor>Invulnerable</keywordMajor> for @InvulnerabilityDuration@ seconds when you dash with Snowball.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules><br><br>",
         "values": {
@@ -6310,6 +7106,10 @@
           "TotalGoldPerProcTooltip.Multiplier.DataValue": "GoldPerProc"
         },
         "name": "Goldrend",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Damaging a champion with Attacks or Abilities deals an additional <magicDamage>@ReaperDamage@ magic damage</magicDamage>, grants you <gold>@TotalGoldPerProcTooltip@</gold> Gold and <speed>@PercentMovespeedGain*100@% Movement Speed</speed> for @MovementSpeedDuration@ seconds (@TimerDuration@ seconds Cooldown per champion).<br><br>Damage Dealt: @f1@<br>Gold Earned: @f2@",
         "values": {
@@ -6343,6 +7143,9 @@
     {
       "fields": {
         "name": "Grandma's Chili Oil",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Basic attacks and ability hits against enemies inflicts them with a Burn that deals <magicDamage>@FireStarterDamage@ magic damage</magicDamage> for @FireStarterDuration@ seconds. Applying a <keywordMajor>Burn</keywordMajor> drops a <keywordMajor>Chili Oil</keywordMajor> pool nearby for @GroundDuration@ seconds. <keywordMajor>Chili Oil</keywordMajor> restores <healing>@HealPerSecond@ Health</healing> and <keywordMajor>Burns</keywordMajor> enemies for <magicDamage>@CurrentEnemyBlazeBurnPerSecond@ magic damage</magicDamage> per second. <br><br><rules><keywordMajor>Chili Oil</keywordMajor> effects become stronger for each <keywordMajor>Burn</keywordMajor> you apply.<br><keywordMajor>Burn</keywordMajor> damage equals to @BaseFireDamagePerSecond@ plus @FireDamagePerBurn@ per Burn source, up to 10 sources.</rules>"
       },
@@ -6371,6 +7174,10 @@
           "{ab1f92f0}.0.Number": 1.0
         },
         "name": "Group Hug",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> an allied champion with {{SpellName}} casts that spell again on @TargetToPick@ other nearby allied champions.<br><br><rules>Heals and Shields are @Efficiency_Heal@ effective.<br><flavorText>The power of friendship!</flavorText></rules>",
         "values": {
@@ -6404,6 +7211,10 @@
           "TotalBonusHealth.1.Stat": 12.0
         },
         "name": "Growth Spurt",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <active>Growth Spurt</active> as a Summoner Spell.<br><br>Growth Spurt suddenly increases your size, <status>Knocking Up</status> nearby enemies for @KnockbackDuration@ second and granting <scaleHealth>@TotalBonusHealth@ max Health</scaleHealth> for @BuffDuration@ seconds.",
         "values": {
@@ -6446,6 +7257,10 @@
     {
       "fields": {
         "name": "Hand of Baron",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain <scaleAP>@AFAmp*100@% Adaptive Force</scaleAP>. Nearby allied minions are greatly empowered.",
         "values": {
@@ -6481,6 +7296,10 @@
           "{b076eb71}.0.DataValue": "IncreasedDamage"
         },
         "name": "Hands off the Talent",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Attacks fired at more than @MaxDistanceProximityTooltip@ of max Attack Range deal bonus <physicalDamage>@AdditionalDamage@ physical damage</physicalDamage> {{ Item_Keyword_OnHit }}.<br><br><rules>Long Range Attacks Fired: @f1@</rules><br>",
         "values": {
@@ -6509,6 +7328,9 @@
     {
       "fields": {
         "name": "Haste Makes Waste",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @AddedCDR*100@% %i:scaleCooldown% Cooldown Reduction.<br><br>Increase your  %i:scaleCooldown% Cooldown Reduction cap by @IncCapCDR*100@%."
       },
@@ -6533,6 +7355,9 @@
     {
       "fields": {
         "name": "Hat on a Hat",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Headwear items and hats give <scaleAP>@HatAPAdd@ Ability Power</scaleAP> and <scaleMR>@HatMRAdd@ Magic Resist</scaleMR>.<br>Cappa Juice gives <scaleAP>@CapAPAdd@ Ability Power</scaleAP> and <scaleMR>@CapMRAdd@ Magic Resist</scaleMR>.<br><br>Your headwear items and hats are currently granting:<li>@f1.1@ Ability Power<li>@f2.1@ Magic Resist"
       },
@@ -6557,6 +7382,10 @@
     {
       "fields": {
         "name": "Heavy Is The Crown",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain %i:scaleAD% <scaleAD>@InitialFlatAD@ Attack Damage</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ Ability Power</scaleAP>, and increase your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @InitialStatIncrease*100@%. <danger>Decrease your total</danger> <speed>Move Speed </speed>by @InitialMSDecrease*-100@% in combat.<br><br>Getting a takedown grants you a stack of Burden, increasing your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @StatIncreasePercentPerTakedown*100@%, while further decreasing your <speed>Move Speed</speed> by @MSDecreasePerTakedown*-100@% per stack to a minimum of 50%.<br><br>Lose @PercentStackLostOnDeath*100@% of your stacks on death.<br><br><rules>Percent Stat Increase: @f1@%<br>Movement Speed Decrease: @f2@% </rules><br><br><flavorText>This is what you asked for...</flavorText>",
         "values": {
@@ -6596,6 +7425,10 @@
     {
       "fields": {
         "name": "Hextech Soul",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": ""
       },
@@ -6625,6 +7458,10 @@
           "CurrentHaste.1.DataValue": "StartingHaste"
         },
         "name": "Infinite Recursion",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Gain @StartingHaste@ Ability Haste, plus @HastePerStack@ Ability Haste per takedown.<br><br>Current Ability Haste: @CurrentHaste@",
         "values": {
@@ -6660,6 +7497,10 @@
           "{af5cdd21}.0.Number": 0.45
         },
         "name": "Jeweled Bracelet",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "{{SpellName}} can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain %i:scaleCrit% <crit>@CritChance@ Critical Strike Chance</crit>.<br><br><rules>Damage Dealt to Champions: @f1.0@</rules>"
       },
@@ -6684,6 +7525,10 @@
     {
       "fields": {
         "name": "Kill Secured",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <speed>@MovementSpeed*100@% Movement Speed</speed> towards enemies below <health>@HealthThreshold*100@% health</health>.",
         "values": {
@@ -6713,6 +7558,10 @@
     {
       "fields": {
         "name": "King Me",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "The first time you take the enemy transport <attention>with a Legendary Item</attention> you become <font color = '#d158f9'>Kinged</font>, upgrading your item and gaining a random Prismatic Augment.",
         "values": {
@@ -6750,6 +7599,9 @@
     {
       "fields": {
         "name": "Laser Heal",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Cast a laser for 2.5 seconds that heals allies for <scaleHealth>@TotalHeal@ health</scaleHealth>, and deals <scaleAP>@TotalDamage@ magic damage</scaleAP> to enemies and <status>Slows</status> them for @MoveSpeedMod*100@%.<br><br>Damage Dealt: @f1@<br>Total Healing Done: @f2@"
       },
@@ -6780,6 +7632,10 @@
           "{00cdd620}.1.StatFormula": 2.0
         },
         "name": "Lich Brain",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <scaleAP>@Calc_AP@ Ability Power</scaleAP>."
       },
@@ -6810,6 +7666,10 @@
           "RangeIncrease.RangedMultiplier.Number": 0.667
         },
         "name": "Lil' Extra Help",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain @RangeIncrease@ Attack Range and @ExtraAttackSpeed@ <attackSpeed>Attack Speed</attackSpeed> during your {{SpellName}} duration."
       },
@@ -6825,6 +7685,10 @@
           "{132c7d3b}.0.DataValue": "ASPerEnemy"
         },
         "name": "Lonely Warrior",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain <attackSpeed>@ASPerEnemyTooltip@ Attack Speed</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ Armor</scaleArmor>, and <scaleMR>@MRPerEnemy@ Magic Resist</scaleMR> for each nearby enemy champion within @ProximityRange@ Range.",
         "values": {
@@ -6863,6 +7727,10 @@
           "{09458241}.1.Stat": 34.0
         },
         "name": "Mercy's Strike",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "After healing or shielding your ally with {{SpellName}}, your next basic attack gains <attention>@AttackRangeInc@ bonus attack range</attention>, <speed>@ASBonus*100@% attack speed</speed> and deals an additional <magicDamage>@MaxHealthDamage@ max Health magic damage</magicDamage>.<br><br>Total Damage Dealt: @f1.0@<br><rules>Turret take @HealthPercentBase*100@% max health magic damage. </rules>",
         "values": {
@@ -6897,6 +7765,10 @@
           "AdaptiveAmp.0.StartValue": 40.0
         },
         "name": "Mighty Shield",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -6925,6 +7797,10 @@
     {
       "fields": {
         "name": "Spell Split",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_Missile_Split_Summary}} <br><br>Additional target hit: @f1@<br><rules>Enemies take less damage if hit by the same spell.</rules>",
         "values": {
@@ -6953,6 +7829,10 @@
           "{b6bcdeac}.0.StartValue": 300.0
         },
         "name": "Mosh Monster",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Casting {{SpellName}} grants <scaleHealth>@InitialHPGain@ bonus Health</scaleHealth> and <status>Slows</status> nearby enemies by @SlowAmount@ for the duration of {{SpellName}}<br><br>Getting takedowns permanently increases the Health gained by @HPIncreasePerTakedown@ and increases the area of the slow zone.<br><br><rules>Takedowns earned while using {{SpellName}} are worth <attention>triple</attention>.</rules>",
         "values": {
@@ -6987,6 +7867,10 @@
           "MissingHealthHeal.0.Number": 0.15
         },
         "name": "Nature is Healing",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Entering <keyword>Brush</keyword> restores <healing>@FlatHeal@ + @MissingHealthHeal@ Missing Health</healing>, @BrushCooldown@ second cooldown per brush.<br><br>Total Healing: @f1.0@",
         "values": {
@@ -7015,6 +7899,10 @@
     {
       "fields": {
         "name": "Nightstalking",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Takedowns against enemy champions within @TakedownWindow@ seconds of damaging them grants you <speed>@StealthMoveSpeed*100@% Move Speed</speed> and renders you invisible for @StealthDuration@ seconds.",
         "values": {
@@ -7050,6 +7938,10 @@
           "{f717dc88}.0.Number": 0.8
         },
         "name": "No Mana, No Problem",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> from your items is converted into <scaleAP>%i:scaleAP% Ability Power</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ Mana</scaleMana> to <scaleAP>@Calc_APPerMana@ Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by @APAmp*100@%</scaleAP>.<br><br><rules>Bonus Ability Power: @f1.1@</rules>",
         "values": {
@@ -7081,6 +7973,10 @@
           "APPerLevel.0.StartValue": 75.0
         },
         "name": "Ominous Pact",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -7112,6 +8008,10 @@
     {
       "fields": {
         "name": "Overextender",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your Cannon Launcher has significantly increased range, travel speed, and damage. Recall to enter your Cannon Launcher. <br><br>Units Travelled: @f1@",
         "values": {
@@ -7140,6 +8040,10 @@
     {
       "fields": {
         "name": "Overloaded",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -7168,6 +8072,10 @@
           "TrueDamage.0.StartValue": 100.0
         },
         "name": "Pinball",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your <spellName>Snowball</spellName> gains @AbilityHaste@ Ability Haste, deals extra @TrueDamage@ <trueDamage>true damage</trueDamage> and bounces off walls. Each bounce increases its size by @SizeAmp*100@%, increases its damage dealt by @DamageAmp*100@% and reduces its Cooldown by @CDRefundOnBounce*100@%.<br><br>Number of Bounces: <statTracking>@f1@</statTracking>",
         "values": {
@@ -7194,6 +8102,10 @@
           "HealAmount.0.StartValue": 80.0
         },
         "name": "Poltergeist",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -7223,6 +8135,9 @@
     {
       "fields": {
         "name": "Poro Stampede",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": ""
       },
@@ -7243,6 +8158,10 @@
           "{0a242b94}.0.Stat": 12.0
         },
         "name": "Pressure Cooker",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -7274,6 +8193,10 @@
     {
       "fields": {
         "name": "Prom Queen",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -7314,6 +8237,10 @@
           "{792cf56b}.0.Number": 1.0
         },
         "name": "Sneakerhead",
+        "pool": {
+          "enabled": false,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "<mainText><font color='#a327ef'>Do the following quests for a super reward: </font></mainText><br><br>Quest 1: Attack <attackSpeed>@f1@ of @BGAttacks@ times</attackSpeed> with Berserker's Greaves<br>Quest 2: Run <speed>@f2@ of @BOSSteps@ steps</speed> with Boots of Swiftness<br>Quest 3: Cast <scaleAP>@f3@ of @IBOLSpells@ spells</scaleAP> with Ionian Boots of Lucidity<br>Quest 4: Be CC'd <status>@f4@ of @MTCCs@ times</status> with Mercury's Treads<br>Quest 5: Reduce <scaleAD>@f5@ of @PSDamageMelee@ attack damage</scaleAD> with Plated Steelcaps<br>Quest 6: Deal <attention>@f6@ of @SSSDamage@ spell damage</attention> with Sorcerer's Shoes<br>",
         "values": {
@@ -7335,6 +8262,9 @@
     {
       "fields": {
         "name": "ReEnergize",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Gain an <keyword>Energized Attack</keyword> that deals <magicDamage>@TargetCurrentHealthRatio*100@% target current Health</magicDamage>. Charges are fully refunded if the target is not the same as your previous.<br><br>Charges Refunded: @f1@"
       },
@@ -7359,6 +8289,9 @@
     {
       "fields": {
         "name": "Red Envelopes",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "<keyword>Red Envelopes</keyword> appear randomly around you every @TimeBetweenEnvelopes@ seconds. Picking them up gives you between <font color=\"#ffd138\">@EnvelopeValueMin@</font> and <font color=\"#ffd138\">@EnvelopeValueMax@</font> Gold, plus <speed>@MSBuff@ Move Speed</speed> for @BuffDuration@ seconds.<br><br>You have opened <important>@f1@</important> <keyword>Red Envelopes</keyword> and received <font color=\"#ffd138\">@f2@</font> Gold from them.<br><br>Additional Stats Gained:<br>%i:scaleAH% <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>: @f5@<br>%i:scaleMS% <speed>Move Speed</speed>: @f10@<br>%i:scaleAD% <scaleAD>Attack Damage</scaleAD>: @f3@<br>%i:scaleAP% <scaleAP>Ability Power</scaleAP>: @f4@<br>%i:scaleArmor% <scaleArmor>Armor</scaleArmor>: @f6@<br>%i:scaleMR% <scaleMR>Magic Resistance</scaleMR>: @f7@<br>%i:scaleHealth% <scaleHealth>Health</scaleHealth>: @f8@<br>%i:scaleAS% <attackSpeed>Attack Speed</attackSpeed>: @f9*100@%<br>%i:scaleAPen% <armorPen>Lethality</armorPen>: @f11@<br>%i:scaleMPen% <magicPen>Magic Penetration</magicPen>: @f12@"
       },
@@ -7399,6 +8332,10 @@
           "{77ad423e}.Multiplier.Number": 100.0
         },
         "name": "Salvation",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Taking damage that would reduce your Health below <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> releases a shockwave which deals <magicDamage>@Damage@ magic damage</magicDamage> and <Status>Knocks Back</Status> enemy champions while <healing>restoring @TotalHeal@ health to all allied champions</healing> hit.",
         "values": {
@@ -7451,6 +8388,10 @@
           "{70f4bc4e}.0.Number": 3.0
         },
         "name": "Sap Magic",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Every @TimeLockout@ seconds, your next Attack deals <physicalDamage>@CalcDamage@ bonus physical damage</physicalDamage> and restores <healing>@CalcHeal@ Health </healing>{{ Item_Keyword_OnHit }}.<br><br>Casting an Ability reduces this effect's cooldown by <attention>@TimeRefund@ seconds</attention>.<br><br><rules>Health Restored: @f2@</rules>"
       },
@@ -7485,6 +8426,10 @@
           "BaseDamageTotal.0.StartValue": 100.0
         },
         "name": "Shark Tempest",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<keyword>Sharks</keyword> circle your Snowball, <status>slowing</status> and dealing <magicDamage>@BaseDamageTotal@ magic damage</magicDamage> to enemies they pass through. If your Snowball hits a Champion, the Sharks attach to them and create a <keyword>Shark Tempest</keyword>, which deals <magicDamage>@AttachedDamagePerSecond@ magic damage</magicDamage> per second and <status>Slows nearby enemies by @SlowStrengthTT*100@% for @AttachedSlowDuration@ seconds</status>.",
         "values": {
@@ -7518,6 +8463,10 @@
     {
       "fields": {
         "name": "Shrink Engine",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Takedowns grant a stack that makes you @SizeReductionPerStack*100@% smaller, grants <speed>@HastePerStack@ Ability Haste</speed>, and <speed>@MoveSpeedAmpPerStack*100@% Movement Speed</speed>.<br><br>Lose @PercentOfStacksLost*100@% stacks on death.<br>------------------------------------------------------------<br>You currently have <font color=\"#80eeff\">@f3@</font> stacks, granting you:<br>+ <font color=\"#f2deff\">@f1@</font> Ability Haste<br>+ <font color=\"#f2deff\">@f2@%</font> Movement Speed",
         "values": {
@@ -7550,6 +8499,9 @@
     {
       "fields": {
         "name": "Ult Bot",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Your <scaleAbilityHaste>Ability Haste</scaleAbilityHaste> only applies to your <keyword>Ultimate</keyword>, but is 50% more effective. Gain <scaleAbilityHaste>100 Ability Haste</scaleAbilityHaste>."
       },
@@ -7574,6 +8526,10 @@
           "SnapDamage.2.StartValue": 100.0
         },
         "name": "Snap Back",
+        "pool": {
+          "enabled": false,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Recast {{SpellName}} to explode for @SnapDamage@ magic damage and return to your original position.",
         "values": {
@@ -7603,6 +8559,9 @@
     {
       "fields": {
         "name": "Snowball Roulette",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": ""
       },
@@ -7627,6 +8586,9 @@
     {
       "fields": {
         "name": "Snowball Upgrade",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Gain @AbilityHaste@ Ability Haste on your Snowball. <br>Hitting a target creates an area that <status>Slows</status> enemies by @TotalSlowAmount@ and deals <magicDamage>@TotalDamagePerSecond@ magic damage</magicDamage> per second for @BaseDuration@ seconds (total <magicDamage>@TotalDamage@ magic damage</magicDamage>).<br><br><br>"
       },
@@ -7662,6 +8624,10 @@
           "DamageAmp.0.Number": 1.0
         },
         "name": "Snowblast",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -7691,6 +8657,10 @@
           "Augment_Sonata_SonaW.TotalShield.1.DataValue": "ShieldRatio"
         },
         "name": "Sonata",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "",
         "values": {
@@ -7770,6 +8740,10 @@
           "{b709bd5f}.0.Part2.Number": 0.05
         },
         "name": "Soul Eater",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<status>Immobilizing</status> an enemy champion grants <scaleHealth>@HealthGainPerStack@ max Health</scaleHealth>.<br><br>Total Health Gained: <scaleHealth>@HealthGained@</scaleHealth><br><rules>If taken as your second Augment, starts with <scaleHealth>@StartingHPIfSecondAugmentTT@ Health</scaleHealth>.</rules>",
         "values": {
@@ -7808,6 +8782,10 @@
           "{999c5311}.1.Stat": 34.0
         },
         "name": "Sound Barrier",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "<shield>Shielding</shield> an ally grants @SpeedPercent@ <speed>Move Speed</speed> and <status>Ghost</status> decaying over @BurstDecayDuration@ seconds.<br><br><rules>Cooldown per target: @PerTargetCooldown@ seconds.</rules>",
         "values": {
@@ -7836,6 +8814,10 @@
     {
       "fields": {
         "name": "Tripleshot",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_SpellVolley_Summary}}<br><br>Additional Targets Hit: @f1@<br><rules>Units take less damage from the same spell.</rules>",
         "values": {
@@ -7856,6 +8838,9 @@
     {
       "fields": {
         "name": "Stabby Stabby",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Gain <armorPen>@ARPenConversion@</armorPen> Cooldown Reduction.<br><br>Increase your Cooldown Reduction Cap by @CDRCapIncrease*100@%."
       },
@@ -7880,6 +8865,10 @@
     {
       "fields": {
         "name": "Still Here",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Gain <attackSpeed>%i:scaleAS% @ASPerMissingPercentHP*100@% Attack Speed</attackSpeed> and <lifeSteal>%i:scaleLS% @OmnivampPerMissingPercentHP*100@% Lifesteal</lifeSteal> for each 1% of missing <scaleHealth>%i:scaleHealth% Health</scaleHealth>.",
         "values": {
@@ -7909,6 +8898,10 @@
     {
       "fields": {
         "name": "Surge Field",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -7949,6 +8942,10 @@
           "ShieldAmount.2.StatFormula": 2.0
         },
         "name": "Swift and Safe",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain a <shield>@ShieldAmount@ Shield</shield> for @ShieldDuration@ seconds after a Dash or Blink (@Cooldown@ seconds Cooldown).<br>",
         "values": {
@@ -7994,6 +8991,10 @@
           "{c75ec8fe}.RangedMultiplier.Number": 0.5
         },
         "name": "Take'em Down Down Down",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Attacks and Abilities apply a stack to enemy champions for @Stack_Duration@ seconds and deal <magicDamage>@Calc_Damage_Hit@ magic damage</magicDamage> + <magicDamage>@Calc_Damage_Per_Previous_Stack@ magic damage per stack</magicDamage>.<br><br>Damaging an enemy that has @Stacks_Max@ stacks consumes them to deal <magicDamage>@Calc_Damage_Consume@ missing Health magic damage</magicDamage> and <healing>you restore health equal to @Calc_Healing@ of the damage dealt</healing>.<br><br><rules>Times Triggered: @f1@<br>Damage Dealt: @f2@<br>Healing: @f3@</rules>",
         "values": {
@@ -8038,6 +9039,10 @@
           "Calc_Move_Speed.0.StartValue": 0.75
         },
         "name": "The Boom and the Bass",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "After casting an Ability, your next Attack within @Charge_Duration@ seconds is faster, deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>, and grants you <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds.<br><br><rules>Attacks Empowered: @f1@<br>Damage Dealt: @f2@</rules>",
         "values": {
@@ -8073,6 +9078,10 @@
           "{05d32a8f}.RangedMultiplier.Number": 0.5
         },
         "name": "Third Times the Harm",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Every third consecutive Attack against an enemy champion within @Mark_Duration@ seconds grants you a stack and deals <trueDamage>@Calc_Damage@ max Health true damage + @f2@ true damage</trueDamage> (<trueDamage>@Calc_Damage_Per_Stack@</trueDamage> damage per stack).<br><br><rules>Stacks: @f1.0@<br>Damage Dealt: @f3@</rules>",
         "values": {
@@ -8107,6 +9116,10 @@
           "{ece391e0}.0.Number": 0.3
         },
         "name": "Tickle Monster",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<scaleAD>%i:scaleAD% Attack Damage</scaleAD> is converted into <attackSpeed>%i:scaleAS% Attack Speed</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ Attack Damage</scaleAD> to <attackSpeed>@Calc_ASPerAD@ Attack Speed</attackSpeed>)<br><br>Attacks deal <magicDamage>@Calc_OnHitDamage@ bonus magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>.<br><br><rules>Bonus Attack Speed: @f1.1*100@%</rules>",
         "values": {
@@ -8143,6 +9156,10 @@
           "Augment_TitansPulse_Counter.{02cf8f9f}.0.Stat": 12.0
         },
         "name": "Stay Resolute",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>",
         "values": {
@@ -8171,6 +9188,10 @@
           "{8a7e6cfb}.0.Number": 20.0
         },
         "name": "Totentanz",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "Replace a Summoner Spell with <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>Deaths Defied: @f1@<br>Lives Forfeited: @f3@<br><br><flavorText>\"You all die, why not choose how?\" — Karthus, the Deathsinger</flavorText></rules>",
         "values": {
@@ -8202,6 +9223,9 @@
     {
       "fields": {
         "name": "Final City Transit",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "When you die, launch a train towards your killer, dealing <physicalDamage>@Damage@ physical damage</physicalDamage> to enemies it hits. The train does not stop.<br><br>Your locomotive has dealt a total of <attention>@f2@</attention> damage to <attention>@f1@</attention> enemy champions.<br>It has \"accidentally\" killed <attention>@f3@</attention>."
       },
@@ -8224,6 +9248,10 @@
           "Damage.2.DataValue": "APRatio"
         },
         "name": "Twin Fire",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "{{Kiwi_TwinFire_Summary}}",
         "values": {
@@ -8256,6 +9284,10 @@
     {
       "fields": {
         "name": "Ultimate Awakening",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "",
         "values": {
@@ -8289,6 +9321,10 @@
           "UltimateHaste.0.Number": 50.0
         },
         "name": "Ultimate Recursion",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Gain @UltimateHaste@ Ultimate Ability Haste."
       },
@@ -8313,6 +9349,9 @@
     {
       "fields": {
         "name": "Upgrade: Deathfire Grasp",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Increase <keywordMajor>Deathfire Grasp's</keywordMajor> damage amplification to @NewDamageAmpOverwriteItem*100@% and reduce its Cooldown by @CooldownMod*100@%. <br><br><keywordMajor>Deathfire Grasp</keywordMajor> now targets all enemy champions within a @TargetAoE@ radius of your target."
       },
@@ -8337,6 +9376,9 @@
     {
       "fields": {
         "name": "Upgrade: Innervating Locket",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "Increase <keywordMajor>Innervating Locket's</keywordMajor> <healing>Health</healing> and <scaleMana>Mana</scaleMana> restored by @RestoreMultiplier*100@%.<br><br><keywordMajor>Innervating Locket</keywordMajor> restores <healing>Health</healing> and <scaleMana>Mana</scaleMana> to all allied champions around your target.<br><br><flavorText>If you thought that Udyr was unkillable before...</flavorText>"
       },
@@ -8361,6 +9403,9 @@
     {
       "fields": {
         "name": "Upgrade Mikael's Blessing",
+        "pool": {
+          "listed": false
+        },
         "rarity": "prismatic",
         "tooltip": "Gain Mikael's Blessing. Reduce Mikael's Blessing Cooldown to @Cooldown@ seconds.<br><br>On Mikael's Blessing activate, unleashes a wave to nearby ally champions, cleansing <status>Disabling</status> and <status>Immobilizing</status> effects, restoring <healing>@HealCalc@ Health</healing>, and granting @TenacityAmount*100@% Tenacity for @TenacityDuration@ seconds."
       },
@@ -8391,6 +9436,10 @@
           "PercentHealthDamage.DamageType": 1.0
         },
         "name": "Upgrade Stormsurge",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "<passive>Stormsurge's Squall</passive> now always detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions caught in the initial blast are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>",
         "values": {
@@ -8421,6 +9470,10 @@
     {
       "fields": {
         "name": "Upgrade Sword of Blossoming Dawn",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "prismatic",
         "tooltip": "{{Kiwi_Upgrade_SwordOfBlossom_Summary}}",
         "values": {
@@ -8439,6 +9492,9 @@
     {
       "fields": {
         "name": "Upgrade Thornmail",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "After @ThornshieldCooldown@ seconds out of combat, your Thornmail or Bramble Vest generates a shell that reflects @ThornShieldDamage@ damage from Attacks."
       },
@@ -8463,6 +9519,9 @@
     {
       "fields": {
         "name": "Upgrade: Zz'Rot Portal",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "<keywordMajor>Zz'Rot Portal</keywordMajor> spawns @BaseMinionAdd@ additional minion, plus an additional minion for every @LevelsPerMinion@ levels you have.<br><br>Minions are also spawned when the portal is destroyed."
       },
@@ -8487,6 +9546,9 @@
     {
       "fields": {
         "name": "Vampirism",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": ""
       },
@@ -8511,6 +9573,10 @@
     {
       "fields": {
         "name": "Veil of Warding",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "",
         "values": {
@@ -8540,6 +9606,9 @@
     {
       "fields": {
         "name": "Virtuous Cycle",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Your <healing>heals</healing> grant an extra <shield>@ShieldFromHealPercentage*100@% Shield</shield> and your <shield>Shields</shield> grant an extra <healing>@HealFromShieldPercentage*100@% Healing</healing>.<br><br>Total Healing Done: @f1@<br>Shields Generated: @f2@"
       },
@@ -8564,6 +9633,9 @@
     {
       "fields": {
         "name": "Void Dash",
+        "pool": {
+          "listed": false
+        },
         "rarity": "gold",
         "tooltip": "{{SpellName}} spawns a Void Zone at the targeted destination. It <status>Slows</status> enemy champions for @SlowAmount*100@% for @SlowDuration@ seconds, and deals <magicDamage>@TotalDamage@ magic damage</magicDamage>. <br><br>Champions Slowed: @f1@"
       },
@@ -8588,6 +9660,10 @@
     {
       "fields": {
         "name": "Weapon of Destiny",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "gold",
         "tooltip": "Your first Legendary Item becomes the <prismatic>Weapon of Destiny</prismatic>. When a champion you damaged within the last 3 seconds dies, increase the <prismatic>Weapon of Destiny's</prismatic> stats.<br><br><rules>The <prismatic>Weapon of Destiny</prismatic> cannot be sold.<br>Upgrades: @f1@</rules>",
         "values": {
@@ -8634,6 +9710,9 @@
     {
       "fields": {
         "name": "Wind Beneath Blade",
+        "pool": {
+          "listed": false
+        },
         "rarity": "silver",
         "tooltip": "Gain <speed>@MSFromBasePen@ Movement Speed</speed> from flat <armorPen>%i:scaleAPen%Armor Penetration</armorPen> and <magicPen>%i:scaleMPen%Magic Penetration</magicPen>. Gain <speed>@PercentPenConversion@ Movement Speed</speed> every @PercentPenConversion@% of your percent <armorPen>%i:scaleAPen%Armor Penetration</armorPen> and <magicPen>%i:scaleMPen%Magic Penetration</magicPen><br><br>Gain <speed>@f2@ Movement Speed</speed>."
       },
@@ -8668,6 +9747,10 @@
           "DamageToDeal.1.Stat": 2.0
         },
         "name": "Spin Me Right Round",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
         "rarity": "silver",
         "tooltip": "Replace a Summoner Spell with <spellName>Heroic Swing</spellName>.<br><br><rules><spellName>Heroic Swing</spellName> fires a grappling hook, sticking into terrain, after which you can <recast>Recast</recast> to swing around it. While swinging, automatically Attack the nearest enemy. Colliding with an enemy champion or <recast>Recasting</recast> ends the swing.</rules>",
         "values": {
