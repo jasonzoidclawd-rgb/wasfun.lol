@@ -14,6 +14,7 @@ from generate_pool_rules import (
 )
 from patch_event_projection import (
     _dated_events,
+    _metric_is_publishable,
     build_patch_notes_projection,
     build_preview_projection,
     catalog_names,
@@ -1514,6 +1515,14 @@ class LocalizedRowsTests(unittest.TestCase):
             with self.subTest(broken=broken):
                 (row,) = self.project([self.description_event()], locale_text=broken)
                 self.assertNotIn("byLocale", row["metrics"][0])
+
+
+class PoolStateIsInternalTests(unittest.TestCase):
+    def test_kiwi_pool_fields_never_reach_a_page(self):
+        # the file's list and Enabled flag are not what a player is offered (26.22's nine)
+        self.assertFalse(_metric_is_publishable("pool.listed", True, False))
+        self.assertFalse(_metric_is_publishable("pool.enabled", False, True))
+        self.assertTrue(_metric_is_publishable("values.MinRange", 500.0, 600.0))
 
 
 if __name__ == "__main__":

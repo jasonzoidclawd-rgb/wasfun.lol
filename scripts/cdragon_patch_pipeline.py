@@ -573,8 +573,11 @@ def fetch_branch_entities(
     )
     if branch == "pbe":
         extracted.extend(_pending_pbe_augments(api, roster, extracted, fetch_json, report))
+    numbers, numbers_carried = _augment_numbers(base, fetch_json, branch, report, known_augment_numbers)
     augments = normalize_augment_entities(
-        extracted, _augment_numbers(base, fetch_json, branch, report, known_augment_numbers)
+        extracted,
+        numbers,
+        pool_read=not numbers_carried and any("pool" in groups for groups in numbers.values()),
     )
     champions = normalize_champion_entities(playable_summary, details, base_stats)
     normalized_items = normalize_item_entities(items)
@@ -611,8 +614,8 @@ def _augment_numbers(
     branch: str,
     report: dict[str, Any] | None,
     known: dict[str, dict[str, dict[str, Any]]] | None,
-) -> dict[str, dict[str, dict[str, Any]]]:
-    """Each augment's spell numbers from kiwi.bin.
+) -> tuple[dict[str, dict[str, dict[str, Any]]], bool]:
+    """Each augment's spell numbers and pool state from kiwi.bin, and whether they were carried forward.
 
     A missing or unreadable file never fails the lane: the last snapshot's
     numbers are carried forward, so the run reports no number change and the
@@ -633,7 +636,7 @@ def _augment_numbers(
         )
     if report is not None:
         report["augment_numbers"] = {"augments": len(numbers), "carried_forward": carried}
-    return numbers
+    return numbers, carried
 
 
 def _pending_pbe_augments(

@@ -34,7 +34,7 @@ def _sorted(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: (row["id"], row["slug"]))
 
 
-AUGMENT_NUMBER_GROUPS = ("values", "formulas")
+AUGMENT_NUMBER_GROUPS = ("values", "formulas", "pool")
 
 
 def _data_value(values: Any) -> float | list[float] | None:
@@ -115,11 +115,23 @@ def augment_numbers(kiwi_bin: Any) -> dict[str, dict[str, dict[str, Any]]]:
     folder: 36 additional spells sit under hashed keys. Root-spell entries keep
     their name; an additional spell's are keyed `<spell>.<name>` (Snap Back's
     only numbers live there). `DataValuesModeOverride` is Arena's and is not read.
+
+    A third group, `pool`, is the file's own word on availability: `listed`
+    (the row is linked from the mode's AugmentList) and `enabled` (no
+    `"Enabled": false`, the flag on Sneakerhead and Snap Back). It is written
+    only when the file has an AugmentList. It is not the whole truth: Riot also
+    switches augments off server-side with no trace here (26.22's nine), which
+    is what assemble_augments' provider-games rule is for.
     """
     if not isinstance(kiwi_bin, dict):
         return {}
-    out: dict[str, dict[str, dict[str, Any]]] = {}
+    listed: set[str] | None = None
     for row in kiwi_bin.values():
+        links = row.get("AugmentList") if isinstance(row, dict) else None
+        if isinstance(links, list) and links:
+            listed = (listed or set()) | {link for link in links if isinstance(link, str)}
+    out: dict[str, dict[str, dict[str, Any]]] = {}
+    for row_key, row in kiwi_bin.items():
         if not isinstance(row, dict) or row.get("__type") != "AugmentData":
             continue
         name_id = row.get("AugmentNameId")
@@ -138,6 +150,8 @@ def augment_numbers(kiwi_bin: Any) -> dict[str, dict[str, dict[str, Any]]]:
             for name, value in _spell_formulas(spell_row).items():
                 formulas[f"{label}.{name}"] = value
         groups = {key: group for key, group in (("values", values), ("formulas", formulas)) if group}
+        if listed is not None:
+            groups["pool"] = {"listed": row_key in listed, "enabled": row.get("Enabled") is not False}
         if groups:
             out[name_id] = groups
     return out
@@ -146,6 +160,8 @@ def augment_numbers(kiwi_bin: Any) -> dict[str, dict[str, dict[str, Any]]]:
 def normalize_augment_entities(
     rows: list[dict[str, Any]],
     numbers: dict[str, dict[str, dict[str, Any]]] | None = None,
+    *,
+    pool_read: bool = False,
 ) -> list[dict[str, Any]]:
     """Adapt the established Mayhem augment extractor without changing its ids.
 
@@ -153,6 +169,11 @@ def normalize_augment_entities(
     `fields.values` / `fields.formulas`, which the snapshot diff compares only
     between two snapshots that both carry the group
     (cdragon_snapshot_diff.OPTIONAL_FIELD_GROUPS).
+
+    `pool_read` says kiwi.bin was read in this run (not carried forward) and
+    has an AugmentList: an augment with no row in it then gets
+    `pool.listed = False`, so a row Riot deletes from the file (26.23 PBE:
+    Shark Tempest, Surge Field, Pat On The Back) reads as leaving the pool.
     """
     normalized = []
     for row in rows:
@@ -174,6 +195,8 @@ def normalize_augment_entities(
         for group, entries in ((numbers or {}).get(str(canonical_id)) or {}).items():
             if group in AUGMENT_NUMBER_GROUPS and entries:
                 entity["fields"][group] = copy.deepcopy(entries)
+        if pool_read and "pool" not in entity["fields"]:
+            entity["fields"]["pool"] = {"listed": False}
         # Art is carried beside `fields`, never in them: a moved icon file is
         # not a gameplay change and must not surface as a patch event.
         icon = _icon_path(row.get("icon"))

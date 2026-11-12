@@ -398,7 +398,14 @@ def _metric_is_publishable(field: str, before: Any, after: Any) -> bool:
                          cost that really becomes 0 is a change;
       a huge sentinel  — "forever" stored as 25000;
       a number gone    — a text that only lost the numbers its value slots held.
+
+    `pool.*` (kiwi.bin's list membership and Enabled flag) is never published:
+    it is the file's state, and Riot switches augments on and off server-side
+    without touching it, so "back in the pool" on a page could be false. It
+    stays in the internal events for the patch-day check.
     """
+    if field == "pool" or field.startswith("pool."):
+        return False
     if _display(before) == _display(after):
         return False
     if _only_numbers_went_missing(before, after):

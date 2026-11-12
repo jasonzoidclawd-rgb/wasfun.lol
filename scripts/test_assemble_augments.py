@@ -744,6 +744,60 @@ class ProviderGamesStaleTombstoneTests(unittest.TestCase):
         self.assertEqual(availability["status"], "candidate_registry_present")
         self.assertNotIn("provider", availability["signals"])
 
+
+class ProviderGamesStaleWikiDisableTests(unittest.TestCase):
+    """26.22: nine augments (Tooth Fairy, Hellbent, ...) sat in kiwi.bin's pool
+    with no Enabled flag while Riot kept them off server-side; the wiki's
+    "currently disabled" note was the only source saying so. When Riot turns
+    them back on no file changes, so games on the patch being played are what
+    tells us, and they must outrank a note the wiki has not caught up on."""
+
+    DISABLED_WIKI_ROW = {
+        "wikiDescription": "A wiki row.",
+        "wikiAvailabilityNotes": ["This augment is currently disabled."],
+    }
+
+    def resolve(self, **overrides):
+        args = dict(
+            augment_id="BurstingTeeth",
+            slug="tooth-fairy",
+            cdragon_present=True,
+            kiwi_present=True,
+            wiki_row=self.DISABLED_WIKI_ROW,
+            definition_placeholder=False,
+            tombstone_removed=False,
+        )
+        args.update(overrides)
+        return resolve_availability(**args)
+
+    def test_a_wiki_only_disable_stands_without_games(self):
+        availability = self.resolve()
+
+        self.assertEqual(availability["status"], "disabled")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_games_on_the_played_patch_release_a_wiki_only_disable(self):
+        availability = self.resolve(provider_games=412_000)
+
+        self.assertEqual(availability["status"], "confirmed_live")
+        self.assertEqual(
+            availability["signals"]["provider"], {"games": 412_000, "releasedWikiDisable": True}
+        )
+        self.assertEqual(availability["signals"]["wiki"]["status"], "disabled")
+        self.assertEqual(availability["signals"]["resolution"]["disabledSources"], [])
+
+    def test_an_official_disable_beats_provider_games(self):
+        availability = self.resolve(tencent_status="disabled", provider_games=412_000)
+
+        self.assertEqual(availability["status"], "disabled")
+        self.assertNotIn("provider", availability["signals"])
+
+    def test_an_official_removal_beats_provider_games(self):
+        availability = self.resolve(tencent_status="removed", provider_games=412_000)
+
+        self.assertNotEqual(availability["status"], "confirmed_live")
+        self.assertNotIn("provider", availability["signals"])
+
     def assemble(
         self,
         *,

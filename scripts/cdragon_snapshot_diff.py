@@ -223,7 +223,7 @@ def validate_snapshot(
 # Field groups a snapshot may lack: an older snapshot written before the group
 # existed, or a run whose source file was unavailable. A group on one side only
 # is not a change (else the first run would report every augment's numbers).
-OPTIONAL_FIELD_GROUPS = ("values", "formulas")
+OPTIONAL_FIELD_GROUPS = ("values", "formulas", "pool")
 
 
 def _flatten(value: Any, prefix: str = "") -> dict[str, Any]:

@@ -182,7 +182,8 @@ def resolve_availability(
     `provider_games` is the statistics provider's game count with the augment on
     the patch being played (release_manifest.provider_games). It only releases
     a tombstone that no current source backs: real play outranks a removal an
-    earlier run left behind (26.21: Pursuit of Power, Pat On The Back). An
+    earlier run left behind (26.21: Pursuit of Power, Pat On The Back), and it
+    overrides a "currently disabled" note that only the wiki carries. An
     official removal or disable still wins, and it makes no row live by itself.
     """
 
@@ -225,12 +226,26 @@ def resolve_availability(
     # non-current source; wiki text alone does not keep an augment offerable.
     observed_live_sources = [s for s in live_sources if s == "telemetry"]
 
+    # The wiki's "currently disabled" note is hand-kept and nothing in the game
+    # files mirrors it: Riot switches an augment off and on server-side while
+    # kiwi.bin keeps listing it (26.22: nine listed, none played). So when the
+    # wiki is the only source saying disabled and the provider counts real games
+    # on the patch being played, the note is stale and play wins.
+    wiki_disable_released = (
+        provider_games is not None
+        and disabled_sources == ["wiki"]
+        and not removed_sources
+        and not diff_removes
+    )
+    if wiki_disable_released:
+        disabled_sources.remove("wiki")
+
     tombstone_released = (
         provider_games is not None
         and bool(stale_removed_sources)
         and not (removed_sources or disabled_sources)
     )
-    if tombstone_released:
+    if tombstone_released or wiki_disable_released:
         live_sources.append("provider")
 
     if definition_placeholder:
@@ -289,8 +304,12 @@ def resolve_availability(
     }
     if release_signal is not None:
         signals["release_manifest"] = release_signal
-    if tombstone_released:
-        signals["provider"] = {"games": provider_games, "releasedTombstone": True}
+    if tombstone_released or wiki_disable_released:
+        signals["provider"] = {
+            "games": provider_games,
+            **({"releasedTombstone": True} if tombstone_released else {}),
+            **({"releasedWikiDisable": True} if wiki_disable_released else {}),
+        }
     return {"status": status, "signals": signals}
 
 

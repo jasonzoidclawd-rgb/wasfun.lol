@@ -363,6 +363,44 @@ class CDragonSnapshotDiffTests(unittest.TestCase):
         self.assertNotIn("history", projection)
         self.assertNotIn("private", json.dumps(projection))
 
+    def test_pool_membership_and_the_enabled_flag_are_compared(self):
+        # 26.23 PBE: Riot deleted three rows from kiwi.bin; an Enabled flag can also flip
+        # (Sneakerhead carries "Enabled": false). Neither touches name, rarity or tooltip.
+        def kiwi_bin(*, sneakerhead_enabled, with_shark=True):
+            rows = {
+                "Augments/Sneakerhead": {"__type": "AugmentData", "AugmentNameId": "Quest_Sneakerhead",
+                                         **({} if sneakerhead_enabled else {"Enabled": False})},
+                "Augments/Plain": {"__type": "AugmentData", "AugmentNameId": "Plain"},
+            }
+            if with_shark:
+                rows["Augments/SharkTempest"] = {"__type": "AugmentData", "AugmentNameId": "SharkTempest"}
+            return {**rows, "{51c6c2b4}": {"AugmentList": sorted(rows)}}
+
+        def rows(kiwi):
+            return normalize_augment_entities(
+                [{"nameId": name, "slug": name.lower(), "name": name, "rarity": "gold", "tooltip": "same"}
+                 for name in ("Quest_Sneakerhead", "Plain", "SharkTempest")],
+                augment_numbers(kiwi) if kiwi else None,
+                pool_read=bool(kiwi),
+            )
+
+        live = kiwi_bin(sneakerhead_enabled=False)
+        self.assertEqual(augment_numbers(live)["Quest_Sneakerhead"], {"pool": {"listed": True, "enabled": False}})
+        old = snapshot("augment", "latest", "16.22.1", rows(live))
+        new = snapshot("augment", "latest", "16.23.1", rows(kiwi_bin(sneakerhead_enabled=True, with_shark=False)))
+        events = {event["canonical_id"]: event for event in compare_snapshots(
+            old, new, detected_at="2026-11-19T00:00:00Z",
+        )}
+        self.assertEqual(sorted(events), ["Quest_Sneakerhead", "SharkTempest"])
+        self.assertEqual(events["Quest_Sneakerhead"]["before"], {"pool.enabled": False})
+        self.assertEqual(events["Quest_Sneakerhead"]["after"], {"pool.enabled": True})
+        self.assertEqual(events["SharkTempest"]["before"], {"pool.enabled": True, "pool.listed": True})
+        self.assertEqual(events["SharkTempest"]["after"], {"pool.enabled": None, "pool.listed": False})
+
+        # a snapshot written before the group existed is not "everything left the pool"
+        legacy = snapshot("augment", "latest", "16.22.0", rows(None))
+        self.assertEqual(compare_snapshots(legacy, old, detected_at="2026-11-12T00:00:00Z"), [])
+
     def test_a_number_only_augment_change_is_a_numeric_event(self):
         # 26.22: Weapon of Destiny's penetration values dropped while its tooltip
         # stayed word for word the same, so the tooltip diff saw nothing.
