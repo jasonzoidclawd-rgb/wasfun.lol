@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-  "observed_at": "2026-11-12T02:52:03.672214Z",
+  "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
+  "observed_at": "2026-11-12T05:14:47.903068Z",
   "events": [
     {
       "entity_type": "augment",
@@ -43,8 +43,8 @@
         "formulas.SingleFireDamage.0.StartValue": 45.0,
         "formulas.SingleFireDamage.1.Coefficient": 0.4
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -87,8 +87,8 @@
           "FlatArmor": 20.0
         }
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png",
@@ -125,8 +125,8 @@
       "after": {
         "values.MinRange": 600.0
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -169,8 +169,8 @@
           "FlatMR": 20.0
         }
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png",
@@ -207,8 +207,8 @@
       "after": {
         "formulas.{f717dc88}.0.Number": 1.0
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -245,8 +245,8 @@
       "after": {
         "values.AuraCooldown": 70.0
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -295,8 +295,8 @@
           "PassiveTenacity": 0.2
         }
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
@@ -339,8 +339,8 @@
         "formulas.Calc_Damage.1.Coefficient": 0.4,
         "formulas.Calc_Damage.2.Coefficient": 0.25
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -377,12 +377,133 @@
       "after": {
         "base_stats.attackRange": 550.0
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
       "href": "/champions/azir"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "897",
+      "slug": "ksante",
+      "names": {
+        "en": "K'Sante",
+        "zh-TW": "卡桑帝",
+        "zh-CN": "纳祖芒荣耀",
+        "ja": "カ・サンテ",
+        "ko": "크산테",
+        "es": "K'Sante",
+        "pt-BR": "K'Sante",
+        "de": "K'Sante",
+        "fr": "K'Santé",
+        "ru": "К'Санте",
+        "vi": "K'Sante",
+        "tr": "K'Sante",
+        "pl": "K'Sante"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.cost_coefficients"
+      ],
+      "before": {
+        "abilities.W.cost_coefficients": [
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0
+        ]
+      },
+      "after": {
+        "abilities.W.cost_coefficients": [
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ]
+      },
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/ksante"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "134",
+      "slug": "syndra",
+      "names": {
+        "en": "Syndra",
+        "zh-TW": "星朵拉",
+        "zh-CN": "暗黑元首",
+        "ja": "シンドラ",
+        "ko": "신드라",
+        "es": "Syndra",
+        "pt-BR": "Syndra",
+        "de": "Syndra",
+        "fr": "Syndra",
+        "ru": "Синдра",
+        "vi": "Syndra",
+        "tr": "Syndra",
+        "pl": "Syndra"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.cooldown_coefficients",
+        "abilities.E.cost_coefficients"
+      ],
+      "before": {
+        "abilities.E.cooldown_coefficients": [
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "abilities.E.cost_coefficients": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ]
+      },
+      "after": {
+        "abilities.E.cooldown_coefficients": [
+          17.0,
+          16.5,
+          16.0,
+          15.5,
+          15.0,
+          15.0
+        ],
+        "abilities.E.cost_coefficients": [
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0
+        ]
+      },
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/syndra"
     },
     {
       "entity_type": "champion",
@@ -431,8 +552,8 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -469,8 +590,8 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -507,8 +628,8 @@
       "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-12T02:52:03.672214Z",
-      "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
+      "detected_at": "2026-11-12T05:14:47.903068Z",
+      "source_patch_label": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
