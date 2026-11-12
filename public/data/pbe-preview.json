@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-  "observed_at": "2026-11-11T18:01:27.634562Z",
+  "observed_at": "2026-11-12T02:52:03.672214Z",
   "events": [
     {
       "entity_type": "augment",
@@ -43,7 +43,7 @@
         "formulas.SingleFireDamage.0.StartValue": 45.0,
         "formulas.SingleFireDamage.1.Coefficient": 0.4
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -87,7 +87,7 @@
           "FlatArmor": 20.0
         }
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -125,7 +125,7 @@
       "after": {
         "values.MinRange": 600.0
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -169,7 +169,7 @@
           "FlatMR": 20.0
         }
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -207,7 +207,7 @@
       "after": {
         "formulas.{f717dc88}.0.Number": 1.0
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -245,7 +245,7 @@
       "after": {
         "values.AuraCooldown": 70.0
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -295,7 +295,7 @@
           "PassiveTenacity": 0.2
         }
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -339,7 +339,7 @@
         "formulas.Calc_Damage.1.Coefficient": 0.4,
         "formulas.Calc_Damage.2.Coefficient": 0.25
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -377,7 +377,7 @@
       "after": {
         "base_stats.attackRange": 550.0
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -431,7 +431,7 @@
           0.0
         ]
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -469,7 +469,7 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -507,7 +507,7 @@
       "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

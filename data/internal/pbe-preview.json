@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-  "observed_at": "2026-11-11T18:01:27.634562Z",
+  "observed_at": "2026-11-12T02:52:03.672214Z",
   "status": "fresh",
   "events": [
     {
@@ -544,7 +544,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [
         "formulas.SingleFireDamage.0.EndValue",
@@ -575,7 +575,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -646,7 +646,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -661,7 +661,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z",
+      "last_seen_at": "2026-11-12T02:52:03.672214Z",
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fortified_small.png"
     },
     {
@@ -992,7 +992,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [
         "values.MinRange"
@@ -1021,7 +1021,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -1649,7 +1649,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -1664,7 +1664,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z",
+      "last_seen_at": "2026-11-12T02:52:03.672214Z",
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/mysticguard_small.png"
     },
     {
@@ -1728,7 +1728,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [
         "formulas.{f717dc88}.0.Number"
@@ -1757,7 +1757,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -2023,7 +2023,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [
         "values.AuraCooldown"
@@ -2052,7 +2052,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -2211,7 +2211,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -2226,7 +2226,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8355229+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z",
+      "last_seen_at": "2026-11-12T02:52:03.672214Z",
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png"
     },
     {
@@ -2422,7 +2422,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "augment",
       "fields_changed": [
         "formulas.Calc_Damage.0.EndValue",
@@ -2453,7 +2453,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -2872,7 +2872,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackRange"
@@ -2889,7 +2889,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -4673,7 +4673,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "champion",
       "fields_changed": [
         "abilities.R.effect_amounts.Effect1Amount"
@@ -4690,7 +4690,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8359444+branch.main.content.beta",
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -6293,7 +6293,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -6310,7 +6310,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8368918+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
@@ -6646,7 +6646,7 @@
         "target_branch": "pbe",
         "target_version": "16.23.8373184+branch.main.content.beta"
       },
-      "detected_at": "2026-11-11T18:01:27.634562Z",
+      "detected_at": "2026-11-12T02:52:03.672214Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -6663,7 +6663,7 @@
       "first_seen_cycle": "pbe-cycle-16.21.8277638+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-16.23.8373184+branch.main.content.beta",
-      "last_seen_at": "2026-11-11T18:01:27.634562Z"
+      "last_seen_at": "2026-11-12T02:52:03.672214Z"
     },
     {
       "after": {
