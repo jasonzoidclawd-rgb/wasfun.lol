@@ -54,7 +54,7 @@ import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
-import { leadSentence, nameList, percent, sentences } from "@/lib/seo/live-description";
+import { leadSentence, leadSentences, nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
@@ -181,6 +181,18 @@ function augmentEffectLead(augment: AugmentRecord, locale: string, keywords: Gam
   if (wiki) return leadSentence(wiki, locale) || null;
   const card = leadSentence(resolveKeywordSlots(stripIconSlots(nativeDescription(augment, locale)), keywords), locale);
   return card && !hasUnfilledValues(card, keywords) ? card : null;
+}
+
+/**
+ * "How does it work?", answered in the page's language from the same text the
+ * page shows: the wiki's opening sentences, else Riot's card text when no slot
+ * in it is left for the client to fill (else its first sentence, on the same condition).
+ */
+function augmentEffectAnswer(augment: AugmentRecord, locale: string, keywords: GameTextKeywords): string | null {
+  const wiki = locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale);
+  const answer = leadSentences(wiki || resolveKeywordSlots(stripIconSlots(nativeDescription(augment, locale)), keywords), locale);
+  // card text with a number only the client fills: its first sentence still answers when it has none
+  return answer && !hasUnfilledValues(answer, keywords) ? answer : augmentEffectLead(augment, locale, keywords);
 }
 
 /**
@@ -409,8 +421,22 @@ export default async function AugmentDetailPage({
         answer: t("whoRoundsBest", { name: augmentName, pick: round.pick, wr: formatDecimal(round.wr!, 1, locale), delta: formatDecimal(round.wr! - who.baseline, 1, locale) }),
       });
     }
+    // what its strongest champions build, said with the section's own caveat: the builds are theirs, not the augment's
+    if (whoBuilds.length) {
+      faq.push({
+        question: tq("augmentBuildsQ", { name: augmentName }),
+        answer: sentences(
+          locale,
+          ...whoBuilds.map((b) => tq("augmentBuildsRow", { champion: b.champion.name, items: nameList(b.items.map((it) => it.name), locale) })),
+          t("whoBuildsLead", { name: augmentName }),
+        ),
+      });
+    }
   }
   const faqDate = faq.length ? longDate(stats?.dataDate, locale) : null;
+  // what it does comes first: it is what most searches for an augment ask
+  const effectAnswer = augmentEffectAnswer(augment, locale, gameTextKeywords);
+  if (effectAnswer) faq.unshift({ question: tq("augmentWorkQ", { name: augmentName }), answer: effectAnswer });
   // the one thing a quoted answer can't do for the reader: rank the three cards they were offered
   if (live) faq.push({ question: tq("augmentOfferedQ", { name: augmentName }), answer: tq("augmentOfferedA", { url: localizedUrl("/pick", locale as Locale) }) });
   if (faqDate) faq.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date: faqDate }) });

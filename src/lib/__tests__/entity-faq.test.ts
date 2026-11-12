@@ -68,6 +68,19 @@ describe("entity FAQ", () => {
     expect(augment).toMatch(/tq\("augmentOfferedA", \{ url: localizedUrl\("\/pick"/);
   });
 
+  // Search Console, Nov 4-10 2026: "how does weapon of destiny work", "weapon of destiny scaling"
+  // and "best item for weapon of destiny" reached the page at positions 7-9 and nobody clicked.
+  // The page answers both in its own words, the effect first.
+  test("an augment's FAQ opens with what it does and names what its best champions build", () => {
+    const augment = read("src/app/[locale]/augments/[slug]/page.tsx");
+    expect(augment).toMatch(/faq\.unshift\(\{ question: tq\("augmentWorkQ"/);
+    expect(augment).toContain('tq("augmentBuildsQ"');
+    // the builds are each champion's own, and the answer says so in the section's words
+    expect(augment).toMatch(/tq\("augmentBuildsRow"[\s\S]{0,400}t\("whoBuildsLead"/);
+    // "how current are these numbers" still needs a number above it
+    expect(augment.indexOf("const faqDate")).toBeLessThan(augment.indexOf("faq.unshift("));
+  });
+
   test("champion and augment pages render the FAQ before related guides", () => {
     for (const file of ["src/app/[locale]/champions/[slug]/page.tsx", "src/app/[locale]/augments/[slug]/page.tsx"]) {
       const source = read(file);
