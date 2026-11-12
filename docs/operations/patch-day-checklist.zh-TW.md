@@ -51,6 +51,16 @@
    Update Data 輸出若有 `augment numbers not read ... carried forward` 代表這次沒抓到 `kiwi.bin`，
    這一輪沿用上次的數字、不會報改動，下一輪抓到就會比出來。
    版本日前一天看 PBE 預覽頁有沒有 `values.`／`formulas.` 開頭的改動，逐項對照 Riot 說明。
+2c. **停用觀察名單（伺服器端開關）**：Riot 會在伺服器端把增幅關掉或開回來，遊戲檔案完全不變
+   （26.22 有 9 張一直在 `kiwi.bin` 池子清單內、沒有 `Enabled: false`，卻沒有任何對局）。所以分兩層看：
+   - 檔案層：快照的 `pool.listed`（在不在池子清單）和 `pool.enabled`（有沒有 `Enabled: false`）每次刷新都會比對，
+     改動只寫進內部的 `data/internal/patch-events.json`／`pbe-preview.json`（`pool.` 開頭），**不上版本頁**，
+     因為檔案狀態不等於實際能不能抽到。
+   - 實際層：列出 `augments.json` 裡 `availability.status == "disabled"` 的每一張，逐一看
+     `data/internal/augment-stats-feed.json` 在新版本有沒有對局數。有對局 = 已開回來，下一次刷新會自動改成
+     在對局中（`signals.provider.releasedWikiDisable`），不必等 LoL Wiki 拿掉「currently disabled」。
+     反過來，上一版有對局、新版本整張消失的，就是可能被關掉，對照 Riot 說明與 Wiki。
+   - 社群說「某幾張解禁」而檔案看不出來時：記在「本次預備」，標明來源與「檔案無法驗證」，版本日用對局數驗。
 2b. **NEW 標籤解析**：`newAugments` 數量 = Riot 頁面綠色 NEW 的數量；沒有稜彩／黃金
    資訊時，名稱要能對上資料庫並帶出稀有度（`riot_release_manifests` 的名稱比對）。
 3. **增幅裝置版本標籤**：新增的、以及人工覆核名單（`data/internal/augment-playable-patch.json`）
@@ -104,6 +114,12 @@
 - 4 個新主秀（決勝賭豪 劫、巨擘 燼、幻靈夜總會、Bit Rush）：主秀頁資料來自正式服字串，上線後下一次刷新才會有。
 - 官方預告沒提大亂鬥；英雄改動以 Riot 正式說明為準。
 - 史萊姆時間的數字 PBE 沒給，上線後再補翻譯。
+- 社群消息（小紅書 像素脆皮，11/12 Jason 轉來）：26.23「9 個舊海克斯解禁」＝牙仙 BurstingTeeth、大師鑄造 ForgedByTheMaster、
+  靈魂炸彈 ARAM_SpiritBomb、陰魂不散 ARAM_Hellbent、無盡屠滅 EndlessDecimation、雪爆 Snowbomb、自然治療 NatureIsHealing、
+  鯊魚誘餌 FishBait、伸縮手掌黏黏樂 SquishySlappyGrab。11/12 在 Mini 比 `kiwi.bin`（正式服 16.22.8348910 對 PBE 16.23.8377539）：
+  9 張在兩邊都在池子清單內、都沒有 `Enabled: false`、沒有任何欄位不同，**檔案無法證實也無法否定**。
+  我們標停用的依據只有 LoL Wiki 註記，加上統計來源 26.22 沒有這 9 張的對局（檔案池子 240、有對局 222）。
+  版本日照 D-2c 用 26.23 的對局數逐張驗；另外 3 張停用的（鯊魚風暴、高能量場域、拍拍鼓勵）PBE 已從檔案刪掉。
 - 只改數字（11/11 在 Mini 比 CDragon `kiwi.bin`）：
   - PBE 16.23.8373184 對正式服：GroupHug MinRange 500 → 600、Salvation AuraCooldown 90 → 70、
     The Boom and the Bass 傷害 50-200 → 50-175 且係數 0.5 → 0.4、0.3 → 0.25、Firefox 35-160 → 45-200 且係數 0.25 → 0.4、
