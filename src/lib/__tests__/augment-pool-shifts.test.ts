@@ -87,16 +87,20 @@ describe("augments that joined or left games, by the statistics", () => {
     expect(undocumentedShifts(data, notes, roster, "26.23")).toEqual([]);
   });
 
-  test("every language labels it without claiming a removal", () => {
+  test("every language labels it without claiming a removal, and the list renders it", () => {
     for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pl", "pt-BR", "ru", "tr", "vi"]) {
-      const m = JSON.parse(readFileSync(path.join(process.cwd(), `messages/${locale}.json`), "utf8")).patchNotes;
-      for (const key of ["poolShiftsTitle", "poolShiftsNote", "poolShiftJoined", "poolShiftLeft", "stealthBadge"]) {
-        expect(m[key], `${locale} patchNotes.${key}`).toBeTruthy();
-      }
-      expect(m.poolShiftsNote).toContain("{source}");
+      const m = JSON.parse(readFileSync(path.join(process.cwd(), `messages/${locale}.json`), "utf8")).augList;
+      for (const key of ["shiftBadge", "shiftJoined", "shiftLeft"]) expect(m[key], `${locale} augList.${key}`).toBeTruthy();
+      expect(m.shiftJoined).toContain("{source}");
+      expect(m.shiftLeft).toContain("{source}");
     }
-    const zh = JSON.parse(readFileSync(path.join(process.cwd(), "messages/zh-TW.json"), "utf8")).patchNotes;
-    expect(zh.stealthBadge).toBe("暗改");
-    expect(`${zh.poolShiftLeft}${zh.poolShiftsNote}`).not.toContain("移除");
+    const zh = JSON.parse(readFileSync(path.join(process.cwd(), "messages/zh-TW.json"), "utf8")).augList;
+    expect(zh.shiftBadge).toBe("暗改");
+    expect(zh.shiftLeft).not.toContain("移除");
+    const read = (f: string) => readFileSync(path.join(process.cwd(), f), "utf8");
+    expect(read("src/app/[locale]/augments/(list)/page.tsx")).toContain("undocumentedShifts(loadPoolShifts(), riotLists, augments, patch)");
+    expect(read("src/components/augments/BroadcastAugmentList.tsx")).toContain('t("shiftBadge")');
+    // /patch-notes ships only public data (scripts/verify_public_bundle_boundary.py): the statistics never go there
+    expect(read("src/app/[locale]/patch-notes/(list)/page.tsx")).not.toContain("pool-shifts");
   });
 });

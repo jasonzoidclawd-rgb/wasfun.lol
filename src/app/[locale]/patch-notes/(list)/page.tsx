@@ -5,9 +5,6 @@ import { HeadlinerStrip } from "@/components/patch-notes/HeadlinerStrip";
 import { MayhemAugments } from "@/components/patch-notes/MayhemAugments";
 import { MayhemLead } from "@/components/patch-notes/MayhemLead";
 import { MidPatchUpdates } from "@/components/patch-notes/MidPatchUpdates";
-import { PoolShifts } from "@/components/patch-notes/PoolShifts";
-import { loadPoolShifts } from "@/lib/augments/pool-shifts";
-import { getStatsProvider } from "@/lib/data/stats-provider";
 import {
   PatchNotesView,
   type RemovedPatchAugment,
@@ -217,16 +214,6 @@ export default async function PatchNotesPage({
                 locale={locale}
                 patch={current?.version ?? data.patch}
                 sourceUrl={sourceUrl}
-              />
-              {/* What the statistics saw and Riot's notes did not say. */}
-              <PoolShifts
-                data={loadPoolShifts()}
-                notes={current?.modeNotes?.mayhem}
-                roster={roster}
-                entities={entities}
-                locale={locale}
-                patch={current?.version ?? data.patch}
-                source={getStatsProvider().name}
               />
               {/* Layout B: the one in-flow break follows the Mayhem answer. */}
               <V3AdSlot slot="v3-patch-notes" />

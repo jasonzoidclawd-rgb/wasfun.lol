@@ -6,9 +6,11 @@ import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { readAugmentsFile } from "@/lib/data/read-public-file";
+import { readAugmentsFile, readPatchNotesFile } from "@/lib/data/read-public-file";
+import type { PatchNotesData } from "@/lib/types";
 import { isConfirmedLive, isDisabled, isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
+import { loadPoolShifts, undocumentedShifts } from "@/lib/augments/pool-shifts";
 import { loadOfferedCounts, restrictedTo } from "@/lib/augments/augment-champions";
 import { loadAugmentTagIndex } from "@/lib/augments/tag-meta";
 import { patchDataState } from "@/lib/score/movers";
@@ -16,6 +18,7 @@ import { patchStartOf } from "@/lib/data/patch-start";
 import { localizedDescription, localizedName, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { shortMonthDay } from "@/lib/i18n/short-date";
+import { sameRelease } from "@/lib/patch";
 
 type CatalogAugment = LocalizedNameRecord &
   LocalizedDescriptionRecord & {
@@ -71,6 +74,12 @@ export default async function AugmentsPage({
   const changes = loadChanges(augments);
   const offered = loadOfferedCounts();
   const patch = clocks.structuralPatch;
+  // joined or left this patch's games with no word in Riot's notes: the row says so
+  const notes = await readPatchNotesFile<PatchNotesData>().catch(() => null);
+  const riotLists = notes?.patches?.find((p) => sameRelease(p.version, patch))?.modeNotes?.mayhem;
+  const shifts = new Map(
+    (patch ? undocumentedShifts(loadPoolShifts(), riotLists, augments, patch) : []).map((s) => [s.slug, s]),
+  );
 
   // Retired = withdrawn from Mayhem (removed) or switched off this patch
   // (disabled); both read from availability.status, never written down.
@@ -103,6 +112,7 @@ export default async function AugmentsPage({
         letter: status === "live" ? (tag?.letter ?? null) : null,
         outlined: status === "live" ? (tag?.outlined ?? false) : false,
         changes: (a.augmentId && changes.get(a.augmentId)) || [],
+        shift: shifts.has(a.slug) ? { direction: shifts.get(a.slug)!.direction, timing: shifts.get(a.slug)!.timing } : null,
       };
     });
 
