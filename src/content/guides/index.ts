@@ -6,6 +6,7 @@ import { tristanaDrawYourSword } from "./tristana-draw-your-sword";
 import { masterYiThirdTimesTheHarm } from "./master-yi-third-times-the-harm";
 import { drMundoBees } from "./dr-mundo-bees";
 import { aramMayhem40 } from "./aram-mayhem-4-0";
+import { aramMayhemOverlayAppsCompared } from "./aram-mayhem-overlay-apps-compared";
 
 /** Every published guide. A new guide is a module in this folder, added here. */
 export const GUIDES: Guide[] = [
@@ -16,4 +17,5 @@ export const GUIDES: Guide[] = [
   masterYiThirdTimesTheHarm,
   drMundoBees,
   aramMayhem40,
+  aramMayhemOverlayAppsCompared,
 ];

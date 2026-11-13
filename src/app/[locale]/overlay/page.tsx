@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LinkDeviceForm } from "@/components/membership/AccountClient";
 import { OverlayDownloadButtons, visitorPlatform } from "@/components/overlay/OverlayDownloadButtons";
 import { Link } from "@/i18n/navigation";
+import { getGuide } from "@/lib/guides/catalog";
 import { LATEST_RELEASE, createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
 import { fetchLatestOverlayRelease } from "@/lib/overlay/latest-release";
@@ -70,6 +71,8 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const badges = overlayShot(locale, "badges");
   const shot = { width: OVERLAY_SHOT_SIZE.width, height: OVERLAY_SHOT_SIZE.height };
   const open = overlayDownloadEnabled();
+  // how the other in-game helpers compare, in the languages that guide is written in
+  const comparison = getGuide("aram-mayhem-overlay-apps-compared", locale);
   const signedIn = open ? await readSignedIn() : false;
   const platforms = availableOverlayPlatforms(createOverlayDownloadDeps().artifactUrl);
   const release = open && platforms.length > 0 ? await fetchLatestOverlayRelease(`${LATEST_RELEASE}/latest.json`) : null;
@@ -235,6 +238,13 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
           ))}
         </ul>
       </section>
+      {comparison && (
+        <p className="mt-4 text-[14px]">
+          <Link href={`/guides/${comparison.slug}`} className="bc-link">
+            {comparison.title} →
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

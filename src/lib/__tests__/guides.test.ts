@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { GUIDES } from "@/content/guides";
 import { RELEASE_4_0, aramMayhem40 } from "@/content/guides/aram-mayhem-4-0";
+import { aramMayhemOverlayAppsCompared } from "@/content/guides/aram-mayhem-overlay-apps-compared";
 import { routing } from "@/i18n/routing";
 import { getGuide, guideParams, guidesMentioning, listGuides, type Guide } from "@/lib/guides/catalog";
 import { mentionedEntities, parseGuideBody, parseInline } from "@/lib/guides/markdown";
@@ -320,4 +321,24 @@ describe("the 4.0 (Journey to Stardom) guide", () => {
       expect(translation!.body, locale).not.toMatch(/\d(?:[.,]\d+)?\s?%/);
     }
   });
+});
+
+describe("the overlay comparison guide", () => {
+  const TOOLS = ["wasfun.app", "OP.GG Desktop", "Blitz", "YOUR.GG", "aramgg", "ARAMKit", "AramHex", "alunhex"];
+  // each tool's line points at the page it was read on
+  const SOURCES = ["/overlay", "https://op.gg/desktop/en/patch-notes", "https://blitz.gg/lol/overlays", "https://github.com/valkia/aramgg_client", "https://aramkit.com/en-US/client", "https://aramhex.com", "https://alunhex.com"];
+
+  for (const [locale, translation] of Object.entries(aramMayhemOverlayAppsCompared.translations)) {
+    test(`${locale}: names all eight tools, links each source, and claims no numbers about them`, () => {
+      for (const tool of TOOLS) expect(translation!.body, tool).toContain(tool);
+      const links = parseGuideBody(translation!.body).flatMap((block) =>
+        block.kind === "table" ? block.rows.flatMap((row) => row[0].filter((part) => part.kind === "link").map((part) => (part as { href: string }).href)) : [],
+      );
+      expect(links).toEqual(SOURCES);
+      // no win rates, user counts or prices: nothing here is a number we measured
+      expect(translation!.body).not.toMatch(/\d(?:[.,]\d+)?\s?%|[$€￦]\s?\d/);
+      // a comparison, not a verdict on tools whose accuracy we cannot measure
+      expect(`${translation!.title} ${translation!.body}`).not.toMatch(/\bbest overlay\b|\bworst\b|最強的工具|最差|최고의 프로그램|최악/i);
+    });
+  }
 });
