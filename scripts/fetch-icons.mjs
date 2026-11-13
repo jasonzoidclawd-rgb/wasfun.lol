@@ -6,7 +6,9 @@
  *   champions  Data Dragon squares, by champion slug   → public/assets/icons/champ/<slug>.png
  *   items      CommunityDragon art, by item id         → public/assets/icons/item/<id>.png
  *
- * Writes public/assets/icons/manifest.json listing what exists. Anything that
+ * Writes public/assets/icons/manifest.json listing what exists, plus `urls`:
+ * each entity's CommunityDragon path → its mirrored file, which the
+ * /assets/cd/<path> route serves (src/lib/assets/asset-src.ts). Anything that
  * fails to download keeps its placeholder glyph: a blocked network degrades
  * the art, never the build. Runs as `prebuild`.
  */
@@ -22,6 +24,7 @@ const CONCURRENCY = 12;
 // deploy (a kill-switch deploy included); whatever is missing keeps its placeholder.
 const DEADLINE = Date.now() + Number(process.env.ICON_FETCH_DEADLINE_MS ?? 120_000);
 
+const CDRAGON = "https://raw.communitydragon.org/";
 const norm = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
 async function exists(file) {
@@ -74,7 +77,10 @@ async function readJson(file) {
 
 async function main() {
   for (const dir of ["aug", "champ", "item"]) await mkdir(path.join(OUT, dir), { recursive: true });
-  const manifest = { generatedAt: new Date().toISOString(), augments: [], champions: [], items: {} };
+  const manifest = { generatedAt: new Date().toISOString(), augments: [], champions: [], items: {}, urls: {} };
+  const link = (url, file) => {
+    if (typeof url === "string" && url.startsWith(CDRAGON)) manifest.urls[url.slice(CDRAGON.length)] = file;
+  };
 
   const augments = (await readJson(path.join(DATA, "augments.json"))).augments.filter((a) => a.augmentId && a.icon);
   const seen = new Set();
@@ -82,7 +88,10 @@ async function main() {
     .filter((a) => !seen.has(a.augmentId) && seen.add(a.augmentId))
     .map((a) => async () => {
       const ok = await download(a.icon, path.join(OUT, "aug", `${a.augmentId}.png`));
-      if (ok) manifest.augments.push(a.augmentId);
+      if (ok) {
+        manifest.augments.push(a.augmentId);
+        link(a.icon, `/assets/icons/aug/${a.augmentId}.png`);
+      }
       return ok;
     });
 
@@ -99,7 +108,10 @@ async function main() {
       .map((c) => async () => {
         const url = `https://ddragon.leagueoflegends.com/cdn/${v}/img/champion/${byKey.get(String(c.id))}.png`;
         const ok = await download(url, path.join(OUT, "champ", `${c.slug}.png`));
-        if (ok) manifest.champions.push(c.slug);
+        if (ok) {
+          manifest.champions.push(c.slug);
+          link(c.icon, `/assets/icons/champ/${c.slug}.png`);
+        }
         return ok;
       });
   } catch {
@@ -110,7 +122,10 @@ async function main() {
   const items = [...(itemsDoc.mayhemExclusive ?? []), ...(itemsDoc.items ?? [])].filter((i) => i.id && i.icon);
   const itemTasks = items.map((i) => async () => {
     const ok = await download(i.icon, path.join(OUT, "item", `${i.id}.png`));
-    if (ok) manifest.items[norm(i.name)] = String(i.id);
+    if (ok) {
+      manifest.items[norm(i.name)] = String(i.id);
+      link(i.icon, `/assets/icons/item/${i.id}.png`);
+    }
     return ok;
   });
 

@@ -1,3 +1,4 @@
+import { assetSrc } from "@/lib/assets/asset-src";
 import { getTranslations } from "next-intl/server";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
@@ -56,7 +57,7 @@ export async function PatchEntityIcon({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={info.icon}
+        src={assetSrc(info.icon)}
         alt=""
         width={size}
         height={size}

@@ -1,3 +1,5 @@
+import { EntityArt } from "./EntityArt";
+
 export type FrameGrade = "S+" | "S" | "A" | "B" | "C";
 
 const GRADE_CLASS: Record<FrameGrade, string> = { "S+": "g-splus", S: "g-s", A: "g-a", B: "g-b", C: "g-c" };
@@ -45,25 +47,7 @@ export function EntityFrame({
       style={{ width: size, height: size }}
     >
       <span className="ring" aria-hidden="true" />
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={decorative ? "" : name}
-          width={size}
-          height={size}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          decoding="async"
-          draggable={false}
-          className="tile"
-          style={tile}
-        />
-      ) : (
-        <span className="tile initials" style={{ ...tile, fontSize: Math.round(size * 0.38) }} aria-hidden="true">
-          {(name.trim()[0] ?? "?").toUpperCase()}
-        </span>
-      )}
+      <EntityArt src={src} name={name} decorative={decorative} size={size} priority={priority} tile={tile} />
       {(grade === "S+" || grade === "S") && <span className="sheen" aria-hidden="true" />}
     </span>
   );
