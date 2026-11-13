@@ -363,3 +363,73 @@
   font-weight: 600;
   color: #fcd34d;
 }
+
+/* The champion's play styles: its build families with their share of its games. */
+.cs-styles {
+  margin-top: 0.35em;
+  font-size: 0.8em;
+  color: #e5e7eb;
+}
+.cs-styles-label {
+  margin-right: 0.5em;
+  color: #c8aa6e;
+  font-weight: 700;
+}
+.cs-style-pr {
+  color: #9ca3af;
+}
+
+/* Key augments: name and why, the core of the games that held it, win rate, pick rate. */
+.cs-keys {
+  margin-top: 0.5em;
+  padding-top: 0.5em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr max-content max-content max-content;
+  column-gap: 0.6em;
+  row-gap: 0.3em;
+  align-items: center;
+  font-size: 0.82em;
+  line-height: 1.35;
+}
+.cs-keys h4 {
+  grid-column: 1 / -1;
+  margin-bottom: 0.1em;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #c8aa6e;
+}
+.cs-key {
+  display: contents;
+}
+.cs-key-why {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 0.45em;
+  padding: 0 0.35em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 0.82em;
+  color: #9ca3af;
+}
+.cs-key-why.best {
+  border-color: rgba(134, 239, 172, 0.5);
+  color: #86efac;
+}
+.cs-key-core {
+  display: flex;
+  gap: 0.2em;
+}
+.cs-key-wr {
+  font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+.cs-key-pr {
+  font-size: 0.9em;
+  color: #9ca3af;
+}
+.cs-keys-note {
+  grid-column: 1 / -1;
+}

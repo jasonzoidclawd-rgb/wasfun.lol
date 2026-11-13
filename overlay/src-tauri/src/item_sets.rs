@@ -23,7 +23,8 @@ pub const OWN_PREFIX: &str = "wasfun.lol: ";
 /// game session does not name the map.
 pub const HOWLING_ABYSS_MAP_ID: i64 = 12;
 
-const MAX_SETS: usize = 4;
+/// Up to four play-style sets and four augment sets (model/itemSet.ts).
+const MAX_SETS: usize = 8;
 const MAX_BLOCKS: usize = 12;
 const MAX_ITEMS: usize = 12;
 const MAX_TEXT: usize = 120;
@@ -472,6 +473,10 @@ mod tests {
         assert_eq!(check_specs(&[no_items]), Err(PlanError::BadSet("number of items")));
 
         assert_eq!(check_specs(&[]), Err(PlanError::BadSet("number of sets")));
+        let eight: Vec<SetSpec> = (0..8).map(|i| spec(&format!("wasfun.lol: Set {i}"))).collect();
+        assert_eq!(check_specs(&eight), Ok(()));
+        let nine: Vec<SetSpec> = (0..9).map(|i| spec(&format!("wasfun.lol: Set {i}"))).collect();
+        assert_eq!(check_specs(&nine), Err(PlanError::BadSet("number of sets")));
     }
 
     #[test]

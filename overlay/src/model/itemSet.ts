@@ -1,4 +1,5 @@
 import type { BuildCore, BuildFamily, ItemLocale, OverlayBuilds } from "./builds";
+import { localizedKeyAugments } from "./keyAugmentLabels";
 import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation";
 
 /**
@@ -9,6 +10,12 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * its 22xxxx copy): the shop hides an id it does not sell, so the player sees
  * the one their game has. A custom ARAM room sold only the base ids
  * (2026-11-07, 0.3.5), and a set of copies alone came out nearly empty.
+ *
+ * After them, one set per key augment (keyAugments.ts) that has a build of its
+ * own, titled with the augment's name: the build of the games that held it, in
+ * the same layout. The overlay cannot tell which augment the player took (the
+ * client has no endpoint for it), so the shop lists them all and the player
+ * opens the one for the card they took.
  *
  * Blocks are written plainly, first item first. One game (2026-11-07,
  * Caitlyn) showed the shop's list shifted about 30 px left and cut at its
@@ -25,9 +32,11 @@ const MIN_FAMILY_PICK_RATE = 5;
 const MAX_BOOTS = 3;
 // Six, as each is written under two ids: 12 items, the most a block may hold.
 const MAX_LATER = 6;
-// What the app's side of the client accepts (item_sets.rs): sets per champion,
-// and with start, boots and later the blocks of one set; 12 items a block.
-const MAX_SETS = 4;
+// What the app's side of the client accepts (item_sets.rs): sets per champion
+// (play styles, then augments), and with start, boots and later the blocks of
+// one set; 12 items a block.
+const MAX_STYLE_SETS = 4;
+const MAX_AUGMENT_SETS = 4;
 const MAX_CORES = 6;
 
 export interface ItemSetBlock {
@@ -110,13 +119,40 @@ function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): 
   return { title: `${ITEM_SET_PREFIX}: ${name}`, blocks };
 }
 
-/** The item sets for the champion's builds, in the language of `locale`; none without builds. */
-export function buildItemSets(builds: OverlayBuilds | null, locale: string): ItemSetSpec[] {
+/** An augment the shop gets a set for: its slug and its name in the player's language. */
+export interface AugmentSetName {
+  slug: string;
+  name: string;
+}
+
+/**
+ * The item sets for the champion's builds, in the language of `locale`: one
+ * per play style, then one per augment in `augments` (in that order) that the
+ * builds carry a build for. None without builds.
+ */
+export function buildItemSets(
+  builds: OverlayBuilds | null,
+  locale: string,
+  augments: readonly AugmentSetName[] = [],
+): ItemSetSpec[] {
   if (!builds) return [];
   const byPlay = [...builds.families].sort((a, b) => b.pr - a.pr);
   const played = byPlay.filter((family) => family.pr >= MIN_FAMILY_PICK_RATE);
-  const chosen = (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_SETS);
-  return chosen.map((family) => familySet(builds, family, locale));
+  const chosen = (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_STYLE_SETS);
+  const sets = chosen.map((family) => familySet(builds, family, locale));
+  const prefix = localizedKeyAugments(locale).setPrefix;
+  const titles = new Set(sets.map((set) => set.title));
+  for (const augment of augments) {
+    if (sets.length >= chosen.length + MAX_AUGMENT_SETS) break;
+    const family = builds.augments[augment.slug];
+    const name = augment.name.trim();
+    if (!family || !name) continue;
+    const title = `${ITEM_SET_PREFIX}: ${prefix} · ${name}`;
+    if (titles.has(title)) continue;
+    titles.add(title);
+    sets.push({ ...familySet(builds, family, locale), title });
+  }
+  return sets;
 }
 
 /** What the app answers when asked to put the sets into the client (item_sets.rs). */

@@ -94,6 +94,29 @@ feed.champions.garen.builds = {
     ],
     ARAM_Thin: [{ item: "3078", games: 50, share: 1, winRate: 60, lift: 2 }],
   },
+  augmentBuilds: {
+    ARAM_TankEngine: {
+      games: 5000,
+      families: [
+        // Most played, but no core with 400 games: the next family is the build shown.
+        { key: "tank", games: 3000, pickRate: 60, winRate: 52, cores: [{ items: ["3065", "3053", "3078"], games: 300, share: 10, winRate: 60, routes: [route(["3065", "3053", "3078"], 300, 60)] }] },
+        {
+          key: "bruiser",
+          games: 2000,
+          pickRate: 40,
+          winRate: 55,
+          cores: [
+            { items: ["3078", "3053", "3065"], games: 1500, share: 75, winRate: 55.04, routes: [route(["3078", "3065", "3053"], 1500, 55)] },
+            { items: ["6631", "3053", "3065"], games: 500, share: 25, winRate: 56, routes: [route(["6631", "3053", "3065"], 500, 56)] },
+          ],
+        },
+      ],
+    },
+    ARAM_NotInCatalog: {
+      games: 5000,
+      families: [{ key: "bruiser", games: 5000, pickRate: 100, winRate: 50, cores: [{ items: ["3078", "3053", "3065"], games: 5000, share: 100, winRate: 50, routes: [route(["3078", "3053", "3065"], 5000, 50)] }] }],
+    },
+  },
   slots: {
     "1": [{ item: "1055", games: 9000, pickRate: 60, winRate: 50 }],
     "2": [
@@ -345,6 +368,23 @@ describe("computeOverlayBuilds", () => {
       { item: "3078", slot: 2, vs: 0.6 },
       { item: "3065", slot: 3, vs: -1 },
     ]);
+  });
+
+  test("gives each augment the catalog knows the most played build of the games that held it", () => {
+    const slugOf = (augmentId: string) => catalog.find((row) => row.augmentId === augmentId)?.slug;
+    const withAugments = computeOverlayBuilds(feed.champions.garen.builds, itemsFile, labels, 400, slugOf)!;
+    expect(Object.keys(withAugments.augments)).toEqual(["tank-engine"]);
+    const family = withAugments.augments["tank-engine"];
+    expect(family.key).toBe("bruiser");
+    expect(family.names["zh-TW"]).toBe("戰士");
+    expect(family.cores.map((c) => c.order)).toEqual([
+      ["6631", "3053", "3065"],
+      ["3078", "3065", "3053"],
+    ]);
+    expect(family.cores.map((c) => c.mostPlayed)).toEqual([false, true]);
+    expect(family.cores[1]).toMatchObject({ wr: 55, pr: 75 });
+    // Without a way to name augments, none are sent.
+    expect(builds.augments).toEqual({});
   });
 
   test("gives nothing without builds", () => {

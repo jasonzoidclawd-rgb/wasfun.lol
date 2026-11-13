@@ -86,14 +86,19 @@ const PANEL_NAMES: Record<string, Record<number, string>> = {
   "zh-TW": { 24: "賈克斯", 4: "逆命", 17: "提摩" },
   en: { 24: "Jax", 4: "Twisted Fate", 17: "Teemo" },
 };
-const PANEL_PAIRS: Record<string, [string, string][]> = {
-  "zh-TW": [["轟鳴低音", "全面擊潰"], ["無限循環", "全面擊潰"], ["幻影武器", "祕術拳擊"]],
-  en: [["The Boom and the Bass", "Take'em Down Down Down"], ["Infinite Recursion", "Take'em Down Down Down"], ["Ethereal Weapon", "Mystic Punch"]],
+const PANEL_KEYS: Record<string, { styles: [string, string]; keys: [string, string, string] }> = {
+  "zh-TW": { styles: ["戰士", "暴擊"], keys: ["轟鳴低音", "全面擊潰", "小蜜蜂！"] },
+  en: { styles: ["Bruiser", "Crit"], keys: ["The Boom and the Bass", "Take'em Down Down Down", "BEES!"] },
 };
 
 function Panel() {
-  const lang = navigator.language in PANEL_PAIRS ? navigator.language : "en";
-  const [a, b, c] = PANEL_PAIRS[lang];
+  const lang = navigator.language in PANEL_KEYS ? navigator.language : "en";
+  const { styles, keys } = PANEL_KEYS[lang];
+  const core = [
+    { id: "3078", name: "Trinity Force" },
+    { id: "3053", name: "Sterak's Gage" },
+    { id: "3065", name: "Spirit Visage" },
+  ];
   return (
     <PanelView
       rows={panelRows(PANEL_VIEW, PANEL_CATALOG)}
@@ -101,10 +106,14 @@ function Panel() {
       teamSum={teamStrength(PANEL_VIEW, PANEL_CATALOG)}
       own={24}
       build={null}
-      pairs={[
-        { names: a, wr: 70.9, vs: 1.8, mostPlayed: false },
-        { names: b, wr: 69.8, vs: 0.7, mostPlayed: false },
-        { names: c, wr: 69.7, vs: 0.6, mostPlayed: true },
+      styles={[
+        { key: "bruiser", name: styles[0], pr: 62.4, wr: 51.2 },
+        { key: "crit", name: styles[1], pr: 30.1, wr: 50.3 },
+      ]}
+      keys={[
+        { slug: "a", name: keys[0], wr: 54.3, pr: 12.4, why: "played", core },
+        { slug: "b", name: keys[1], wr: 52.8, pr: 9.7, why: "played", core },
+        { slug: "c", name: keys[2], wr: 61.2, pr: 1.6, why: "best", core },
       ]}
       icons={new Map()}
       nameOf={(id) => PANEL_NAMES[lang][id] ?? String(id)}

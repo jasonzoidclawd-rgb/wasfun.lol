@@ -3,6 +3,7 @@ import {
   computeChampionBuilds,
   NO_BOOTS,
   resolveBuildItems,
+  type BuildFamily,
   type BuildRow,
   type FeedBuilds,
 } from "@/lib/champions/champion-builds";
@@ -28,7 +29,12 @@ import {
  * items this champion's players buy in slots 2-6, each where it is bought most
  * with its win rate against the slot's other items (`vs`), so the overlay can
  * put first the items an augment pays off (Mind to Matter: mana) among the
- * items players of this champion really build.
+ * items players of this champion really build. `augments` carries, by augment
+ * slug, the build of the games that held that augment (ARAMKit's per-augment
+ * builds, the champion's most played and best augments only): the most played
+ * family among rows with `minGames` games, in the families' own layout, so the
+ * overlay can show it in champion select and write it into the shop as one
+ * item set per augment.
  */
 
 /** The languages the overlay draws in, as message-file locale codes. */
@@ -59,6 +65,8 @@ export type OverlayBuilds = {
   families: OverlayFamily[];
   fits: Record<string, OverlayFit[]>;
   pool: OverlayPoolItem[];
+  /** By augment slug: the build of the games that held it; empty without per-augment builds. */
+  augments: Record<string, OverlayFamily>;
   /**
    * Every item id above ("0" = no boots), with its names, art, gold cost and
    * the ids the game can report it under.
@@ -66,7 +74,7 @@ export type OverlayBuilds = {
   items: Record<string, { names: Names; icon: string | null; cost: number | null; ids: number[]; stats: string[] }>;
 };
 
-export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, later: 3, fits: 3 } as const;
+export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, later: 3, fits: 3, augmentCores: 2 } as const;
 
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 const short = (r: BuildRow): OverlayBuildRow => ({ wr: oneDecimal(r.wr), pr: oneDecimal(r.share) });
@@ -77,15 +85,16 @@ export function computeOverlayBuilds(
   itemsFile: ItemsFile,
   labels: OverlayBuildLabels,
   minGames: number,
+  /** The catalog's slug for an augmentId; augments it does not know are left out. */
+  slugOf: (augmentId: string) => string | undefined = () => undefined,
 ): OverlayBuilds | null {
   const builds = computeChampionBuilds(feed, minGames, { augmentStats: true });
   if (!builds) return null;
   const solid = <T extends BuildRow>(rows: T[]) => rows.filter((r) => r.games >= minGames);
 
-  const families: OverlayFamily[] = [];
-  for (const family of solid(builds.families).slice(0, OVERLAY_BUILD_LIMITS.families)) {
+  const familyOf = (family: BuildFamily, maxCores: number): OverlayFamily | null => {
     const ranked = solid(family.cores);
-    const shown = ranked.slice(0, OVERLAY_BUILD_LIMITS.cores);
+    const shown = ranked.slice(0, maxCores);
     // The most played core always shows, after the best ones when it is not among them.
     const most = ranked.find((c) => c.mostBuilt);
     if (most && !shown.includes(most)) shown.push(most);
@@ -102,13 +111,33 @@ export function computeOverlayBuilds(
         later: solid(route.later).slice(0, OVERLAY_BUILD_LIMITS.later).map((l) => ({ ...short(l), item: l.item })),
       });
     }
-    if (!cores.length) continue;
+    if (!cores.length) return null;
     const names = Object.fromEntries(
       OVERLAY_LOCALES.map((locale) => [locale, labels[locale].family[family.key] ?? family.key]),
     ) as Names;
-    families.push({ ...short(family), key: family.key, names, cores });
+    return { ...short(family), key: family.key, names, cores };
+  };
+
+  const families: OverlayFamily[] = [];
+  for (const family of solid(builds.families).slice(0, OVERLAY_BUILD_LIMITS.families)) {
+    const made = familyOf(family, OVERLAY_BUILD_LIMITS.cores);
+    if (made) families.push(made);
   }
   if (!families.length) return null;
+  // Families stay most played first (computeChampionBuilds), so the first that
+  // holds a solid core is the augment's most played build.
+  const augments: OverlayBuilds["augments"] = {};
+  for (const [augmentId, sub] of Object.entries(builds.byAugment)) {
+    const slug = slugOf(augmentId);
+    if (!slug) continue;
+    for (const family of solid(sub.families)) {
+      const made = familyOf(family, OVERLAY_BUILD_LIMITS.augmentCores);
+      if (made) {
+        augments[slug] = made;
+        break;
+      }
+    }
+  }
   const fits: OverlayBuilds["fits"] = {};
   for (const [augment, list] of Object.entries(builds.fits)) {
     const rows = solid(list).slice(0, OVERLAY_BUILD_LIMITS.fits);
@@ -128,7 +157,7 @@ export function computeOverlayBuilds(
   const pool = [...where.values()].sort((a, b) => b.vs - a.vs).map(({ item, slot, vs }) => ({ item, slot, vs }));
 
   const ids = new Set<string>();
-  for (const f of families) {
+  for (const f of [...families, ...Object.values(augments)]) {
     for (const c of f.cores) {
       c.order.forEach((id) => ids.add(id));
       c.boots.forEach((b) => ids.add(b.item));
@@ -168,5 +197,5 @@ export function computeOverlayBuilds(
       stats: Array.isArray(row?.categories) ? row.categories.filter((c): c is string => typeof c === "string") : [],
     };
   }
-  return { families, fits, pool: pool.filter((p) => items[p.item]), items };
+  return { families, fits, pool: pool.filter((p) => items[p.item]), augments, items };
 }

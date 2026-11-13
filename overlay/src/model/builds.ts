@@ -42,6 +42,11 @@ export interface OverlayBuilds {
   families: BuildFamily[];
   /** Best against its slot first; empty from older answers. */
   pool: PoolItem[];
+  /**
+   * By augment slug: the build of the games that held that augment (the
+   * champion's most played and best augments only); empty from older answers.
+   */
+  augments: Record<string, BuildFamily>;
   /** Item id ("0" = no boots) to its names, cost and ids. */
   items: Record<string, BuildItem>;
 }
@@ -96,17 +101,25 @@ function core(value: unknown): BuildCore | null {
   };
 }
 
+function family(entry: unknown): BuildFamily | null {
+  const base = row(entry);
+  if (!base || !isObject(entry) || typeof entry.key !== "string" || !Array.isArray(entry.cores)) return null;
+  const cores = entry.cores.map(core).filter((c): c is BuildCore => c !== null);
+  return cores.length ? { ...base, key: entry.key, names: names(entry.names), cores } : null;
+}
+
 /** The builds from the site's answer, keeping well-formed rows; null when there are none. */
 export function parseBuilds(value: unknown): OverlayBuilds | null {
   if (!isObject(value) || !Array.isArray(value.families) || !isObject(value.items)) return null;
-  const families: BuildFamily[] = [];
-  for (const entry of value.families) {
-    const base = row(entry);
-    if (!base || !isObject(entry) || typeof entry.key !== "string" || !Array.isArray(entry.cores)) continue;
-    const cores = entry.cores.map(core).filter((c): c is BuildCore => c !== null);
-    if (cores.length) families.push({ ...base, key: entry.key, names: names(entry.names), cores });
-  }
+  const families = value.families.map(family).filter((f): f is BuildFamily => f !== null);
   if (!families.length) return null;
+  const augments: Record<string, BuildFamily> = {};
+  if (isObject(value.augments)) {
+    for (const [slug, entry] of Object.entries(value.augments)) {
+      const made = /^[a-z0-9-]{1,80}$/.test(slug) ? family(entry) : null;
+      if (made) augments[slug] = made;
+    }
+  }
   const items: Record<string, BuildItem> = {};
   for (const [id, entry] of Object.entries(value.items)) {
     if (!isId(id) || !isObject(entry)) continue;
@@ -124,5 +137,5 @@ export function parseBuilds(value: unknown): OverlayBuilds | null {
           : [],
       )
     : [];
-  return { families, pool, items };
+  return { families, pool, augments, items };
 }

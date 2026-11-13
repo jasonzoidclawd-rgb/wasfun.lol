@@ -1,0 +1,95 @@
+// What the champion select panel shows about how the player's champion is
+// played (ChampSelectPanel.tsx): its play styles (ARAMKit's build families
+// with their share of the champion's games) and its key augments, each with
+// the build of the games that held it, which also go into the game's shop as
+// one item set per augment (itemSet.ts). Pure.
+//
+// Single augments only: a champion's win rate with one augment is measured on
+// every game that held it, while a two-augment pair's only counts games long
+// enough for both picks, which lifts it (survivor bias, 2026-11-13), so pairs
+// are never what picks the key augments.
+
+import type { BuildFamily, ItemLocale, OverlayBuilds } from "./builds";
+import type { AugmentRate } from "./reroll";
+
+/** The most played augments listed, then the best by win rate not already among them. */
+export const KEY_BY_PLAY = 3;
+export const KEY_BY_WIN = 2;
+/** An augment taken in less than this share of the champion's games is never listed as its best. */
+export const KEY_MIN_PICK_RATE = 1;
+/** A play style played in less than this share of the champion's games is left out (unless none reaches it). */
+export const STYLE_MIN_PICK_RATE = 5;
+const MAX_STYLES = 3;
+
+export interface KeyAugment {
+  slug: string;
+  /** The champion's own win rate with the augment, percent. */
+  wr: number;
+  /** How often the champion takes it, percent. */
+  pr: number | null;
+  /** Listed as one of the most played, or as one of the best by win rate. */
+  why: "played" | "best";
+  /** The build of the games that held it; null when the site sends none for it. */
+  build: BuildFamily | null;
+}
+
+/**
+ * The champion's key augments: its KEY_BY_PLAY most played, then its KEY_BY_WIN
+ * best by win rate among those taken in at least KEY_MIN_PICK_RATE percent of
+ * its games. Only augments in `live` when it is given (the ones this patch
+ * offers). The rates are the site's, already at its games floor.
+ */
+export function keyAugments(
+  augments: Readonly<Record<string, AugmentRate>>,
+  builds: OverlayBuilds | null,
+  live: ReadonlySet<string> | null = null,
+): KeyAugment[] {
+  const rows = Object.entries(augments).filter(([slug]) => !live || live.size === 0 || live.has(slug));
+  const played = rows
+    .filter(([, rate]) => rate.pr !== null)
+    .sort(([, a], [, b]) => (b.pr as number) - (a.pr as number) || b.wr - a.wr)
+    .slice(0, KEY_BY_PLAY);
+  const chosen = new Set(played.map(([slug]) => slug));
+  const best = rows
+    .filter(([slug, rate]) => !chosen.has(slug) && rate.pr !== null && rate.pr >= KEY_MIN_PICK_RATE)
+    .sort(([, a], [, b]) => b.wr - a.wr || (b.pr as number) - (a.pr as number))
+    .slice(0, KEY_BY_WIN);
+  const make = (why: KeyAugment["why"]) => ([slug, rate]: [string, AugmentRate]): KeyAugment => ({
+    slug,
+    wr: rate.wr,
+    pr: rate.pr,
+    why,
+    build: builds?.augments[slug] ?? null,
+  });
+  return [...played.map(make("played")), ...best.map(make("best"))];
+}
+
+export interface PlayStyle {
+  key: string;
+  name: string;
+  /** Share of the champion's games, percent. */
+  pr: number;
+  wr: number;
+}
+
+/** The champion's play styles, most played first, in the player's language. */
+export function playStyles(builds: OverlayBuilds | null, locale: ItemLocale): PlayStyle[] {
+  if (!builds) return [];
+  const byPlay = [...builds.families].sort((a, b) => b.pr - a.pr);
+  const played = byPlay.filter((family) => family.pr >= STYLE_MIN_PICK_RATE);
+  return (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_STYLES).map((family) => ({
+    key: family.key,
+    name: family.names[locale] ?? family.names.en ?? family.key,
+    pr: family.pr,
+    wr: family.wr,
+  }));
+}
+
+/**
+ * The three items a key augment's build opens on, in buy order: its first core
+ * (best first, as the build card and the shop's item set list them); empty
+ * without a build.
+ */
+export function keyCore(augment: KeyAugment): string[] {
+  return augment.build?.cores[0]?.order ?? [];
+}

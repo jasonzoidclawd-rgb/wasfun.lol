@@ -84,22 +84,34 @@ describe("PanelView", () => {
     expect(markup.match(/class="cs-mark-tier none">–/g)).toHaveLength(3);
   });
 
-  it("lists the champion's best augment pairs under its build, best first, with the most played marked", () => {
+  it("lists the champion's play styles and key augments, each with its rates, why it is listed and its core", () => {
     const markup = html({
-      pairs: [
-        { names: ["轟鳴低音", "全面擊潰"], wr: 70.9, vs: 1.8, mostPlayed: false },
-        { names: ["幻影武器", "祕術拳擊"], wr: 69.7, vs: 0.6, mostPlayed: true },
-        { names: ["裝甲衝擊", "全面擊潰"], wr: 67.2, vs: null, mostPlayed: false },
+      styles: [
+        { key: "bruiser", name: "戰士", pr: 62.4, wr: 51.2 },
+        { key: "tank", name: "坦克", pr: 30.1, wr: 50.3 },
       ],
+      keys: [
+        { slug: "tank-engine", name: "坦克引擎", wr: 54.3, pr: 12.4, why: "played", core: [{ id: "3078", name: "三相之力" }, { id: "3053", name: "史特拉克的挑戰護手" }, { id: "3065", name: "振奮盔甲" }] },
+        { slug: "bees", name: "小蜜蜂！", wr: 61.2, pr: 1.6, why: "best", core: [] },
+      ],
+      icons: new Map(),
+      itemIcons: new Map([["3078", "data:image/png;base64,AAAA"]]),
     });
-    expect(markup).toContain("最佳增幅裝置組合");
-    expect(markup.indexOf("轟鳴低音 + 全面擊潰")).toBeLessThan(markup.indexOf("幻影武器 + 祕術拳擊"));
-    expect(markup).toContain("70.9%");
-    expect(markup).toMatch(/祕術拳擊<span class="cs-pair-most">最多人用<\/span>/);
-    expect(markup.match(/cs-pair-most/g)).toHaveLength(1);
-    // Every row keeps three cells, so a row without a comparison still lines up.
-    expect(markup.match(/class="cs-pair"/g)).toHaveLength(3);
-    expect(html()).not.toContain("最佳增幅裝置組合");
+    expect(markup).toContain("常見玩法");
+    expect(markup.indexOf("戰士")).toBeLessThan(markup.indexOf("坦克"));
+    expect(markup).toContain("62.4%");
+    expect(markup).toContain("關鍵增幅裝置");
+    expect(markup).toMatch(/坦克引擎<span class="cs-key-why played">最常拿<\/span>/);
+    expect(markup).toMatch(/小蜜蜂！<span class="cs-key-why best">勝率高<\/span>/);
+    expect(markup).toContain("PR 12.4%");
+    // The core's icons in buy order; an item without an icon is a tile with its initials.
+    expect(markup).toContain('src="data:image/png;base64,AAAA"');
+    expect(markup).toContain('<span class="bc-initials">史特</span>');
+    // Every row keeps its four cells, so a row without a core still lines up.
+    expect(markup.match(/class="cs-key-core"/g)).toHaveLength(2);
+    expect(markup).not.toContain("最佳增幅裝置組合");
+    expect(html()).not.toContain("關鍵增幅裝置");
+    expect(html()).not.toContain("常見玩法");
   });
 
   it("draws the champion's build as a card under its portrait, items as tiles, nothing held before the game", () => {
