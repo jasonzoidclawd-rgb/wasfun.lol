@@ -5,6 +5,7 @@ import { localizedUrl, languageAlternates } from "@/lib/site";
 import { routing } from "@/i18n/routing";
 import { resolvePatchNotesLastModified } from "@/lib/patch-notes/seo";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
+import { patchChangeState } from "@/lib/patch-notes/digest";
 import type { PatchNotesData } from "@/lib/types";
 import { itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import { overlayDownloadEnabled } from "@/lib/plans/flags";
@@ -96,13 +97,22 @@ async function patchNotesLastModified(): Promise<Date | null> {
   }
 }
 
-/** Each patch page with its own publish date: an older patch never claims the newest one's. */
+/**
+ * Pages whose text does not move with the data refresh: they carry no lastmod
+ * rather than the statistics clock, which would claim a change twice a day.
+ */
+const UNDATED_PATHS: ReadonlySet<string> = new Set(["/about", "/privacy", "/terms", "/contact", "/feedback"]);
+
+/**
+ * Each patch page with its own publish date: an older patch never claims the newest one's.
+ * A patch with no computed change list is left out (its page is noindex: [patch]/page.tsx).
+ */
 async function patchNoteRoutes(): Promise<Map<string, Date | null>> {
   try {
     const file = path.join(process.cwd(), "public", "data", "patch-notes.json");
     const data = JSON.parse(await readFile(file, "utf-8")) as PatchNotesData;
     return new Map(
-      (data.patches ?? []).map((patch) => {
+      (data.patches ?? []).filter((patch) => patchChangeState(patch) !== "unavailable").map((patch) => {
         const date = new Date(patch.publishedAt || patch.released || "");
         return [patchDetailRoute(patch.version), Number.isNaN(date.getTime()) ? null : date] as const;
       }),
@@ -181,11 +191,12 @@ async function taggedEntries(): Promise<{ routePath: string; entry: MetadataRout
 
   const pages = paths.flatMap((p) =>
     routing.locales.map((locale) => {
-      const lastModified =
-        patchRoutes.get(p) ??
-        (p === "/patch-notes" || p.startsWith("/patch-notes/")
-          ? patchNoteLastModified ?? publicDataLastModified ?? undefined
-          : publicDataLastModified ?? undefined);
+      const lastModified = UNDATED_PATHS.has(p)
+        ? undefined
+        : patchRoutes.get(p) ??
+          (p === "/patch-notes" || p.startsWith("/patch-notes/")
+            ? patchNoteLastModified ?? publicDataLastModified ?? undefined
+            : publicDataLastModified ?? undefined);
 
       return {
         routePath: p,

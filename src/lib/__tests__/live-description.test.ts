@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { leadSentence, leadSentences, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
+import { fitTail, leadSentence, leadSentences, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
 
 const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "tr", "pl", "vi"];
 const messages = (locale: string) =>
@@ -32,6 +32,16 @@ describe("live search descriptions", () => {
     expect(topAugmentIds(rows, 400)).toEqual(["a", "c", "b"]);
     expect(topAugmentIds(rows, 400, 1)).toEqual(["a"]);
     expect(topAugmentIds([], 400)).toEqual([]);
+  });
+
+  test("the closing sentence stays only while the description fits a search result", () => {
+    expect(fitTail("en", "Ashe: C tier.", "Boots and build orders.")).toBe("Ashe: C tier. Boots and build orders.");
+    const long = "x".repeat(150) + ".";
+    expect(fitTail("en", long, "Boots and build orders.")).toBe(long);
+    expect(fitTail("en", long, null)).toBe(long);
+    // a CJK character is about two wide: the limit halves
+    expect(fitTail("zh-TW", "一".repeat(60) + "。", "另有鞋子、出裝順序。")).toBe("一".repeat(60) + "。" + "另有鞋子、出裝順序。");
+    expect(fitTail("ja", "一".repeat(78) + "。", "ブーツとビルド順。")).toBe("一".repeat(78) + "。");
   });
 
   test("sentences drop the missing ones and space the way the language does", () => {

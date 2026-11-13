@@ -55,7 +55,7 @@ import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { loadAugmentStats, loadChanges } from "@/lib/augments/broadcast-stats";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
-import { leadSentence, leadSentences, nameList, percent, sentences } from "@/lib/seo/live-description";
+import { fitTail, leadSentence, leadSentences, nameList, percent, sentences } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
@@ -163,7 +163,7 @@ export async function generateMetadata({
     sentences(
       locale,
       lead,
-      (await augmentLiveDescription(t, augment, name, rarity, locale, !!lead)) ?? t("metaDetailDescription", { name, rarity }),
+      (await augmentLiveDescription(t, augment, name, rarity, locale, lead)) ?? t("metaDetailDescription", { name, rarity }),
     ),
     aliases.description,
     tc,
@@ -211,7 +211,7 @@ async function augmentLiveDescription(
   name: string,
   rarity: string,
   locale: string,
-  afterLead: boolean,
+  lead: string | null,
 ): Promise<string | null> {
   const stats = loadAugmentStats();
   const id = augment.augmentId;
@@ -227,14 +227,16 @@ async function augmentLiveDescription(
       return champion ? [localizedName(champion, locale)] : [];
     });
   }
-  return sentences(
+  const body = sentences(
     locale,
-    afterLead
+    lead
       ? t("metaLiveStatsShort", { patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) })
       : t("metaLiveStats", { name, rarity, patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
     best.length ? t("whoAnswerBest", { name, best: nameList(best, locale) }) : null,
-    t("metaLiveTail"),
   );
+  // the closing sentence is measured against the whole snippet, effect lead included
+  const before = sentences(locale, lead, body);
+  return fitTail(locale, before, t("metaLiveTail")) === before ? body : sentences(locale, body, t("metaLiveTail"));
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

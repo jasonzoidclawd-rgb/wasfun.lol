@@ -77,7 +77,7 @@ export function AugmentIcon({
         <img
           key={current}
           src={current}
-          alt=""
+          alt={name}
           width={size}
           height={size}
           draggable={false}

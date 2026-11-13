@@ -48,7 +48,7 @@ import { loadPickStages } from "@/lib/augments/pick-stages";
 import { ChampionPickStages, type PickStageAugment } from "@/components/champions/ChampionPickStages";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { loadChampionAugmentTable, loadChampionStatsDetail } from "@/lib/champions/champion-stats-detail";
-import { nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
+import { fitTail, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ChampionPerformance } from "@/components/champions/ChampionPerformance";
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
@@ -119,10 +119,13 @@ function championDescription(
     return t("metaDetailDescription", { name, patch: data.patch });
   }
   const best = bestAugmentNames(champ, data, locale);
-  return sentences(
+  return fitTail(
     locale,
-    t("metaLiveStats", { name, patch: data.patch, tier, wr: percent(wr, locale), pr: percent(pr, locale) }),
-    best.length ? t("metaLiveAugments", { augments: nameList(best, locale) }) : null,
+    sentences(
+      locale,
+      t("metaLiveStats", { name, patch: data.patch, tier, wr: percent(wr, locale), pr: percent(pr, locale) }),
+      best.length ? t("metaLiveAugments", { augments: nameList(best, locale) }) : null,
+    ),
     t("metaLiveTail"),
   );
 }

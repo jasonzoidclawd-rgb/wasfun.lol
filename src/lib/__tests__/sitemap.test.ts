@@ -9,6 +9,8 @@ import {
 } from "@/lib/patch-notes/routes";
 import { resolvePatchNotesLastModified } from "@/lib/patch-notes/seo";
 import { localizedUrl } from "@/lib/site";
+import { patchChangeState } from "@/lib/patch-notes/digest";
+import type { PatchNotesData } from "@/lib/types";
 import patchNotesData from "../../../public/data/patch-notes.json";
 import championsData from "../../../public/data/champions.json";
 import augmentsData from "../../../public/data/augments.json";
@@ -19,6 +21,11 @@ function lastModifiedIso(value: Date | string | undefined): string {
   if (typeof value === "string") return new Date(value).toISOString();
   return "";
 }
+
+/** Patches with a computed change list: the only patch pages the sitemap advertises. */
+const allPatches = (patchNotesData as unknown as PatchNotesData).patches ?? [];
+const listedPatches = patchNotesData.patches.filter((_, i) => patchChangeState(allPatches[i]) !== "unavailable");
+const thinPatches = patchNotesData.patches.filter((_, i) => patchChangeState(allPatches[i]) === "unavailable");
 
 function routeUrls(route: string): string[] {
   return routing.locales.map((locale) => localizedUrl(route, locale));
@@ -35,7 +42,7 @@ describe("sitemap freshness", () => {
     const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
     const expectedListUrls = routeUrls("/patch-notes");
-    const expectedDetailUrls = patchNotesData.patches.flatMap((patch) =>
+    const expectedDetailUrls = listedPatches.flatMap((patch) =>
       routeUrls(patchDetailRoute(patch.version)),
     );
 
@@ -45,15 +52,33 @@ describe("sitemap freshness", () => {
       routing.locales.length,
     );
     expect(urls.filter((url) => expectedDetailUrls.includes(url))).toHaveLength(
-      patchNotesData.patches.length * routing.locales.length,
+      listedPatches.length * routing.locales.length,
     );
+  });
+
+  test("leaves out patch pages with no computed change list (they are noindex)", async () => {
+    const urls = new Set((await sitemap()).map((entry) => entry.url));
+    for (const patch of thinPatches) {
+      for (const url of routeUrls(patchDetailRoute(patch.version))) expect(urls.has(url), url).toBe(false);
+    }
+  });
+
+  test("pages that do not move with the data refresh carry no lastmod", async () => {
+    const entries = await sitemap();
+    for (const route of ["/about", "/privacy", "/terms", "/contact", "/feedback"]) {
+      const own = entries.filter((entry) => routeUrls(route).includes(entry.url));
+      expect(own).toHaveLength(routing.locales.length);
+      for (const entry of own) expect(entry.lastModified, entry.url).toBeUndefined();
+    }
+    const champions = entries.find((entry) => entry.url === localizedUrl("/champions", "en"));
+    expect(champions?.lastModified).toBeDefined();
   });
 
   test("uses stable public patch-note timestamps for localized patch-note routes", async () => {
     const entries = await sitemap();
     const expectedPatchUrls = [
       ...routeUrls("/patch-notes"),
-      ...patchNotesData.patches.flatMap((patch) =>
+      ...listedPatches.flatMap((patch) =>
         routeUrls(patchDetailRoute(patch.version)),
       ),
     ];
@@ -71,7 +96,7 @@ describe("sitemap freshness", () => {
     };
     const expectedDates = [
       ...routeUrls("/patch-notes").map(() => expectedLastModified),
-      ...patchNotesData.patches.flatMap((patch) => routeUrls(patchDetailRoute(patch.version)).map(() => ownDate(patch))),
+      ...listedPatches.flatMap((patch) => routeUrls(patchDetailRoute(patch.version)).map(() => ownDate(patch))),
     ];
     expect(
       expectedPatchUrls.map((url) => lastModifiedIso(patchEntries.find((entry) => entry.url === url)?.lastModified)),
@@ -98,7 +123,7 @@ describe("sitemap freshness", () => {
         localizedUrl(patchDetailRoute(patch), locale),
       ),
     );
-    const expectedDetailUrls = patchNotesData.patches.flatMap((patch) =>
+    const expectedDetailUrls = listedPatches.flatMap((patch) =>
       routeUrls(patchDetailRoute(patch.version)),
     );
     const proxySource = readFileSync(

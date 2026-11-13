@@ -311,6 +311,13 @@ export function BroadcastAugmentList({
             </>
           )}
         </button>
+        {/* The row is a button, so its page link lives beside it: in the HTML for crawlers and
+            keyboard users while the row is closed (the open panel shows its own link). */}
+        {!isOpen && (
+          <Link href={`/augments/${r.slug}`} className="sr-only focus:not-sr-only bc-link text-[13px]">
+            {r.name}
+          </Link>
+        )}
 
         {isOpen && (
           <div className="flex flex-wrap gap-x-10 gap-y-4 pb-5 pt-1.5 md:pl-14">
