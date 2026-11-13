@@ -109,6 +109,16 @@ describe("resolveBuildItems", () => {
       "126697": { name: "傲慢", icon: "b.png", href: "/items/6697" },
     });
   });
+
+  it("keeps the viewer's language when the Mayhem row has no name in it", () => {
+    // Rite of Ruin 16.22: the Mayhem row has no id and only an English name
+    const rite = {
+      mayhemExclusive: [{ id: null, name: "Rite of Ruin", cost: 0, description: "", icon: "m.png" }],
+      items: [{ id: 123430, name: "Rite of Ruin", name_zh_TW: "殞落之祭", cost: 3000, description: "", icon: "r.png" }],
+    } as unknown as ItemsFile;
+    expect(resolveBuildItems(["123430"], rite, "zh-TW")["123430"].name).toBe("殞落之祭");
+    expect(resolveBuildItems(["123430"], rite, "en")["123430"].name).toBe("Rite of Ruin");
+  });
 });
 
 describe("builds per augment", () => {

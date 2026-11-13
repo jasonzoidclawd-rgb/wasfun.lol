@@ -158,7 +158,7 @@ export function PickItemBuild({
                             <BuildItemIcon key={`${id}-${i}`} id={id} items={items} name={name(id)} size={24} />
                           ))}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--color-text-secondary)]">
+                        <span className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-[var(--color-text-secondary)]">
                           {(augmentCore.routes[0]?.order ?? augmentCore.items).map((id, i) => (
                             <span key={`${id}-${i}`}>
                               {i > 0 && " → "}

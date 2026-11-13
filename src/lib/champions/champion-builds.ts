@@ -248,7 +248,10 @@ export function resolveBuildItems(itemIds: string[], data: ItemsFile, locale: st
     if (!row) continue;
     const shown = mayhemCounterpart(data, row) ?? row;
     const ident = itemIdentifier(shown);
-    out[raw] = { name: localizedName(shown, locale), icon: shown.icon ?? row.icon ?? null, href: ident ? `/items/${ident}` : null };
+    // the Mayhem row can carry only the English name (Rite of Ruin, 16.22): the id's own row then names it
+    const own = localizedName(shown, locale);
+    const name = shown !== row && own === shown.name ? localizedName(row, locale) : own;
+    out[raw] = { name, icon: shown.icon ?? row.icon ?? null, href: ident ? `/items/${ident}` : null };
   }
   return out;
 }
