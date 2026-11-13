@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItemIds, computeChampionBuilds, headlineCore, fitsForAugments, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { augmentHeadlineCore, buildItemIds, computeChampionBuilds, headlineCore, fitsForAugments, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import type { ItemsFile } from "@/lib/items/catalog";
 
 const r = (games: number, share: number, winRate: number) => ({ games, share, winRate });
@@ -108,6 +108,39 @@ describe("resolveBuildItems", () => {
     expect(resolveBuildItems(["126697", "999"], data, "zh-TW")).toEqual({
       "126697": { name: "傲慢", icon: "b.png", href: "/items/6697" },
     });
+  });
+
+  it("keeps the viewer's language when the Mayhem row has no name in it", () => {
+    // Rite of Ruin 16.22: the Mayhem row has no id and only an English name
+    const rite = {
+      mayhemExclusive: [{ id: null, name: "Rite of Ruin", cost: 0, description: "", icon: "m.png" }],
+      items: [{ id: 123430, name: "Rite of Ruin", name_zh_TW: "殞落之祭", cost: 3000, description: "", icon: "r.png" }],
+    } as unknown as ItemsFile;
+    expect(resolveBuildItems(["123430"], rite, "zh-TW")["123430"].name).toBe("殞落之祭");
+    expect(resolveBuildItems(["123430"], rite, "en")["123430"].name).toBe("Rite of Ruin");
+  });
+});
+
+describe("builds per augment", () => {
+  const withAugment = (): FeedBuilds => {
+    const sub = feed();
+    delete sub.itemFits;
+    sub.families![0].cores![0] = { ...sub.families![0].cores![0], items: ["3031", "6676", "3036"], routes: [
+      { order: ["6676", "3031", "3036"], ...r(3000, 90, 61), starters: [], boots: [{ item: "3006", ...r(2500, 80, 60) }], later: [] },
+    ] };
+    return { ...feed(), augmentBuilds: { ARAM_A: sub, ARAM_THIN: { ...sub, families: [] } } };
+  };
+
+  it("are read like the champion's own, only while augment statistics are on", () => {
+    expect(computeChampionBuilds(withAugment(), 400)!.byAugment).toEqual({});
+    const b = computeChampionBuilds(withAugment(), 400, { augmentStats: true })!;
+    expect(Object.keys(b.byAugment)).toEqual(["ARAM_A"]); // one without families is left out
+    expect(b.byAugment.ARAM_A.byAugment).toEqual({});
+    expect(augmentHeadlineCore(b, "ARAM_A", 400)?.routes[0].order).toEqual(["6676", "3031", "3036"]);
+    // no per-augment build: null, so callers fall back to the champion's own and say so
+    expect(augmentHeadlineCore(b, "ARAM_B", 400)).toBeNull();
+    expect(augmentHeadlineCore(b, "ARAM_A", 7000)).toBeNull();
+    expect(buildItemIds(b)).toContain("3006");
   });
 });
 

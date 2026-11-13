@@ -539,6 +539,9 @@
     "whoRolesNote": "Champions nach ihrer Hauptklasse gruppiert; die Siegrate jeder Rolle mit {name} zählt ihre Champions mit genug Daten. Genannt: die höchsten Siegraten der Rolle.",
     "whoBuildsTitle": "Builds der besten Champions für {name}",
     "whoBuildsLead": "Der erste Kern-Build auf der Build-Seite jedes Champions, aus allen seinen Spielen, nicht nur mit {name}.",
+    "whoBuildsLeadAugment": "Der erste Kern-Build in den Spielen jedes Champions mit {name}.",
+    "whoBuildsLeadMixed": "Der erste Kern-Build in den Spielen jedes Champions mit {name}; ein Champion mit „alle Spiele“ zeigt seinen ersten Kern-Build aus allen Spielen.",
+    "whoBuildsAllGames": "alle Spiele",
     "whoBuildsFull": "Ganzer Build",
     "whoMoreLead": "Melde dich kostenlos mit Google an, um mehr Champions zu sehen, mit denen {name} stark oder schwach ist.",
     "whoMoreCta": "Anmelden und mehr sehen",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "Items für deine Augmentierungen",
     "fitsHint": "Tippe bei der Augmentierung, die du nimmst, auf „Genommen“, dann stehen hier die Items, mit denen dieser Champion damit am häufigsten gewann.",
     "fitsNone": "Für deine Augmentierungen hat noch kein Item {min}+ Spiele.",
+    "augmentCore": "Kern-Build damit",
+    "augmentCoreBoots": "Stiefel: {boots}",
     "fitsLift": "Zugewinn für dieses Item mit dieser Augmentierung, in Punkten"
   },
   "loadout": {

@@ -40,6 +40,12 @@ export type FeedBuilds = {
   slots?: Record<string, FeedItemRow[]>;
   /** By augmentNameId (scripts/aramkit_normalize.py `_item_fits`). */
   itemFits?: Record<string, FeedFitRow[]>;
+  /**
+   * By augmentNameId: the builds of the games that held the augment, in this
+   * same layout cut short (scripts/aramkit_normalize.py `_augment_builds`, the
+   * champion's most played augments only).
+   */
+  augmentBuilds?: Record<string, FeedBuilds>;
 };
 
 /** Item id "0" is the provider's "finished no boots". */
@@ -59,6 +65,8 @@ export type ChampionBuilds = {
   slots: { slot: number; rows: BuildItemRow[] }[];
   /** By augmentNameId, best first (`ranked`); empty while augment statistics are off. */
   fits: Record<string, BuildFit[]>;
+  /** By augmentNameId: the builds of games that held it (`augmentBuilds`); empty while augment statistics are off. */
+  byAugment: Record<string, ChampionBuilds>;
 };
 
 const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -154,7 +162,24 @@ export function computeChampionBuilds(
       if (r.length) fits[augment] = r;
     }
   }
-  return { games: num(builds.games) ? builds.games : null, families, slots, fits };
+  const byAugment: ChampionBuilds["byAugment"] = {};
+  if (augmentStats) {
+    for (const [augment, sub] of Object.entries(builds.augmentBuilds ?? {})) {
+      // one level only: a per-augment build never carries builds of its own
+      const b = sub && typeof sub === "object" ? computeChampionBuilds({ ...sub, augmentBuilds: undefined, itemFits: undefined }, minGames) : null;
+      if (b && b.families.length) byAugment[augment] = b;
+    }
+  }
+  return { games: num(builds.games) ? builds.games : null, families, slots, fits, byAugment };
+}
+
+/**
+ * The build a player holding `augment` should open on: the headline core of
+ * the games that held it, when the provider publishes one with `minGames`
+ * games; otherwise null (callers fall back to the champion's own, and say so).
+ */
+export function augmentHeadlineCore(b: ChampionBuilds | null, augment: string, minGames: number): BuildCore | null {
+  return headlineCore(b?.byAugment[augment] ?? null, minGames);
 }
 
 /**
@@ -200,6 +225,7 @@ export function buildItemIds(b: ChampionBuilds): string[] {
   }
   for (const s of b.slots) s.rows.forEach((x) => out.add(x.item));
   for (const list of Object.values(b.fits)) list.forEach((x) => out.add(x.item));
+  for (const sub of Object.values(b.byAugment)) buildItemIds(sub).forEach((i) => out.add(i));
   out.delete(NO_BOOTS);
   return [...out];
 }
@@ -222,7 +248,10 @@ export function resolveBuildItems(itemIds: string[], data: ItemsFile, locale: st
     if (!row) continue;
     const shown = mayhemCounterpart(data, row) ?? row;
     const ident = itemIdentifier(shown);
-    out[raw] = { name: localizedName(shown, locale), icon: shown.icon ?? row.icon ?? null, href: ident ? `/items/${ident}` : null };
+    // the Mayhem row can carry only the English name (Rite of Ruin, 16.22): the id's own row then names it
+    const own = localizedName(shown, locale);
+    const name = shown !== row && own === shown.name ? localizedName(row, locale) : own;
+    out[raw] = { name, icon: shown.icon ?? row.icon ?? null, href: ident ? `/items/${ident}` : null };
   }
   return out;
 }

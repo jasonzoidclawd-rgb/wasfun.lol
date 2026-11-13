@@ -125,7 +125,9 @@ def item_slots(i: int) -> dict:
     variant = {"sampleCount": 60000, "pickRate": 0.71, "all": every, "slots": slots}
     # The unfiltered variant also lists, per item, the augments its buyers held (the real layout,
     # Nocturne 16.20 read 2026-10-21): augment roster id, games, share of the item's games, win
-    # rate and ARAMKit's lift. Item 9999 stands for one an augment grants (absent from `filtered`).
+    # rate and ARAMKit's lift. Item 9999 stands for one an augment grants: absent from `filtered`
+    # and, as in the real files, without `augmentSpecific`. Item 3302 (Terminus) is the real layout read
+    # 2026-11-13: ARAMKit's `filtered` leaves out every item it links to an augment.
     a, b, c = (int(AUGMENTS[(i + n) % len(AUGMENTS)]) for n in range(3))
 
     def fits(*rows):
@@ -134,8 +136,22 @@ def item_slots(i: int) -> dict:
                                                    (3170, 900, 0.1, 0.55, 0.02), (999999, 800, 0.1, 0.5, 0.01))},
               {**every[1], "augmentSpecific": fits((a, 4000, 0.2, 0.52, 0.01))},
               every[2],
-              {"rank": 4, "id": 9999, **_r(66051, 0.5, 0.52), "augmentSpecific": fits((c, 66051, 0.8784, 0.5219, 0.0311))}]
+              {"rank": 4, "id": 9999, **_r(66051, 0.5, 0.52)},
+              {"rank": 5, "id": 3302, **_r(5000, 0.03, 0.55), "augmentSpecific": fits((a, 1200, 0.24, 0.57, 0.03))}]
     return {"filtered": variant, "unfiltered": {**variant, "all": linked}}
+
+
+def single_augments(i: int) -> dict:
+    """The real layout of champion-details/<id>-single-augments.json (Yasuo 16.22, read
+    2026-11-13): one `builds` row and one `items` row per augment the champion took, each in the
+    champion file's own builds/items layout. Here: a mainstream augment, a smaller one that still
+    counts, one under MIN_AUGMENT_BUILD_GAMES, a Headliner upgrade and an augment our catalog lacks."""
+    picked = AUGMENTS[i % 40:(i % 40) + 12][::-1][:3]  # the champion file's three most played
+    families = item_builds(i)["filtered"]["archetypes"]
+    rows = [(int(picked[0]), 34_591 + i), (int(picked[1]), 2_500), (int(picked[2]), 1_500), (3170, 9_000), (999999, 9_000)]
+    return {"builds": [{"augmentId": a, "sampleCount": g, "pickRate": 0.01, "archetypes": families} for a, g in rows],
+            "items": [{"augmentId": a, "sampleCount": g, "pickRate": 0.01, "all": [],
+                       "slots": item_slots(i)["filtered"]["slots"]} for a, g in rows]}
 
 
 def quarter(doc):
@@ -164,6 +180,8 @@ class FakeSite:
         self.files[f"{base}/champion-rankings.json"] = json.dumps(champion_rankings()).encode()
         for i, c in enumerate(ROSTER):
             self.files[f"{base}/champion-details/{c['id']}.json"] = json.dumps(champion_detail(str(c["id"]), i)).encode()
+            if i < len(ROSTER) - 1:  # the last champion has no per-augment file (404)
+                self.files[f"{base}/champion-details/{c['id']}-single-augments.json"] = json.dumps(single_augments(i)).encode()
         # the high bracket: the same files over a quarter of the games
         high = f"{DATA_HOST}/{NEW_PATH}/stats/high"
         for name, url in list(self.files.items()):
@@ -317,7 +335,9 @@ class Normalize(unittest.TestCase):
         a, b, c = (CATALOG[AUGMENTS[n]]["augmentId"] for n in range(3))
         # keyed by our augmentNameId, most games first; rates in percent, lift in points
         self.assertEqual(fits[a], [{"item": "3031", "games": 5689, "share": 18.84, "winRate": 59.59, "lift": 7.81},
-                                   {"item": "3006", "games": 4000, "share": 20.0, "winRate": 52.0, "lift": 1.0}])
+                                   {"item": "3006", "games": 4000, "share": 20.0, "winRate": 52.0, "lift": 1.0},
+                                   # absent from `filtered`, as every linked item is in ARAMKit's files
+                                   {"item": "3302", "games": 1200, "share": 24.0, "winRate": 57.0, "lift": 3.0}])
         self.assertEqual(fits[b], [{"item": "3031", "games": 300, "share": 2.0, "winRate": 60.0, "lift": -1.2}])
         # an item an augment grants is not a buy: left out
         self.assertNotIn(c, fits)
@@ -325,6 +345,111 @@ class Normalize(unittest.TestCase):
         cid = champ.source_champion_id
         self.assertIn([cid, ["3170", "999999"]], report["itemFitsNotInCatalog"])
         self.assertNotEqual(batch.champions[0].builds["itemFits"], batch.champions[1].builds["itemFits"])
+        self.assertEqual(report["itemFitsEmpty"], [])
+
+    def test_item_fits_survive_when_filtered_lists_none_of_the_linked_items(self):
+        # ARAMKit 16.22 (read 2026-11-13): no item with augmentSpecific appears in `filtered`.
+        def real_layout(glob, index, details):
+            for detail in details.values():
+                items = detail["all"]["items"]
+                linked = {r["id"] for r in items["unfiltered"]["all"] if r.get("augmentSpecific")}
+                items["filtered"] = {**items["filtered"], "all": [r for r in items["filtered"]["all"] if r["id"] not in linked]}
+        batch, report = self.batch(real_layout)
+        a = CATALOG[AUGMENTS[0]]["augmentId"]
+        fits = batch.champions[0].builds["itemFits"]
+        self.assertEqual([r["item"] for r in fits[a]], ["3031", "3006", "3302"])
+        self.assertEqual(report["itemFitsEmpty"], [])
+
+    def test_upgrade_augments_do_not_restate_the_item_they_upgrade(self):
+        upgrade = next(rid for rid, card in CATALOG.items() if card["augmentId"].startswith("Upgrade_"))
+
+        def add_upgrade(glob, index, details):
+            for detail in details.values():
+                row = detail["all"]["items"]["unfiltered"]["all"][4]  # Terminus
+                row["augmentSpecific"] = [*row["augmentSpecific"], {"id": int(upgrade), "sampleCount": 3800,
+                                          "pickRate": 0.76, "winRate": 0.5443, "synergyDelta": 0.0079}]
+        batch, report = self.batch(add_upgrade)
+        self.assertNotIn(CATALOG[upgrade]["augmentId"], batch.champions[0].builds["itemFits"])
+        self.assertEqual(report["itemFitsNotInCatalog"][0][1], ["3170", "999999"])  # dropped, not reported
+
+    def test_builds_per_augment_keep_the_mainstream_augments_cut_short(self):
+        batch, report = self.batch()
+        champ = batch.champions[0]
+        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:12][::-1][:3]]
+        per = champ.builds["augmentBuilds"]
+        # our augmentNameIds, most games first; under MIN_AUGMENT_BUILD_GAMES, Headliner and unknown left out
+        self.assertEqual(list(per), picked[:2])
+        top = per[picked[0]]
+        self.assertEqual(top["games"], 34_591)
+        self.assertLessEqual(len(top["families"]), 2)
+        for fam in top["families"]:
+            self.assertLessEqual(len(fam["cores"]), 3)
+            for core in fam["cores"]:
+                self.assertEqual(len(core["routes"]), 1)
+                route = core["routes"][0]
+                self.assertLessEqual(len(route["boots"]), 2)
+                self.assertLessEqual(len(route["starters"]), 1)
+                self.assertEqual(route["later"], [])
+        self.assertEqual(top["families"][0]["cores"][0]["items"], ["126697", "6696", "6676"])
+        self.assertEqual(sorted(top["slots"]), ["1", "2", "3"])
+        self.assertTrue(all(len(v) <= 4 for v in top["slots"].values()))
+        self.assertEqual(report["augmentBuildsNotRecognised"], [])
+        # a champion without the file keeps its builds and gets none, without a report
+        last = batch.champions[-1]
+        self.assertTrue(last.builds["families"])
+        self.assertNotIn("augmentBuilds", last.builds)
+
+    def test_the_per_augment_file_is_read_once_per_champion_in_the_main_bracket(self):
+        site = FakeSite()
+        client = client_for(site)
+        client.fetch_version_payload()
+        cid = str(ROSTER[0]["id"])
+        client.fetch_champion_detail_payload(cid)
+        single = [u for u in site.requests if u.endswith("-single-augments.json")]
+        self.assertEqual(single, [f"{DATA_HOST}/{NEW_PATH}/stats/all/champion-details/{cid}-single-augments.json"])
+
+    def test_unreadable_builds_per_augment_are_reported_and_only_they_are_left_out(self):
+        def break_one(glob, index, details):
+            single = details[next(iter(details))]["all"]["singleAugments"]
+            single["builds"][0] = {**single["builds"][0], "archetypes": [{"key": "crit", "sampleCount": 9, "pickRate": 0.1, "winRate": "high"}]}
+        batch, report = self.batch(break_one)
+        self.assertEqual(report["augmentBuildsNotRecognised"][0][0].split()[0], batch.champions[0].source_champion_id)
+        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:12][::-1][:3]]
+        self.assertEqual(list(batch.champions[0].builds["augmentBuilds"]), [picked[1]])
+        self.assertIn("augmentBuilds", batch.champions[1].builds)
+
+    def test_the_client_keeps_only_the_most_played_augments(self):
+        from aramkit_client import SINGLE_AUGMENT_KEEP, keep_main_single_augments
+        doc = {"builds": [{"augmentId": n, "sampleCount": n} for n in range(40)],
+               "items": [{"augmentId": n, "sampleCount": n} for n in range(40)]}
+        kept = keep_main_single_augments(doc)
+        self.assertEqual([r["augmentId"] for r in kept["builds"]], list(range(39, 39 - SINGLE_AUGMENT_KEEP, -1)))
+        self.assertEqual(sorted(r["augmentId"] for r in kept["items"]), sorted(r["augmentId"] for r in kept["builds"]))
+        self.assertIsNone(keep_main_single_augments(None))
+        self.assertEqual([r["augmentId"] for r in keep_main_single_augments(doc, ["3", "7"])["builds"]], [3, 7])
+
+    def test_mainstream_augments_are_the_most_played_plus_the_strongest(self):
+        from aramkit_normalize import AUGMENT_BUILDS_BY_GAMES, mainstream_augments
+        rows = [{"id": n, "sampleCount": 100_000 - n * 1000, "winRate": 0.5} for n in range(20)]
+        rows.append({"id": 99, "sampleCount": 45_734, "winRate": 0.7539})  # Yasuo + BEES, 16.22
+        rows.append({"id": 98, "sampleCount": 900, "winRate": 0.9})  # too few games to count as strong
+        got = mainstream_augments({"augments": {"all": rows}})
+        self.assertEqual(got[:AUGMENT_BUILDS_BY_GAMES], [str(n) for n in range(AUGMENT_BUILDS_BY_GAMES)])
+        self.assertIn("99", got)
+        self.assertNotIn("98", got)
+        self.assertEqual(len(got), len(set(got)))
+        self.assertIsNone(mainstream_augments({}))
+
+    def test_linked_rows_that_yield_no_fit_are_reported(self):
+        def only_unknown(glob, index, details):
+            for detail in details.values():
+                items = detail["all"]["items"]
+                first = items["unfiltered"]["all"][0]
+                items["unfiltered"] = {**items["unfiltered"], "all": [
+                    {**first, "augmentSpecific": [f for f in first["augmentSpecific"] if f["id"] in (3170, 999999)]}]}
+        batch, report = self.batch(only_unknown)
+        self.assertTrue(all("itemFits" not in c.builds for c in batch.champions))
+        self.assertEqual(sorted(report["itemFitsEmpty"]), sorted(c.source_champion_id for c in batch.champions))
 
     def test_unreadable_item_fits_are_reported_and_only_they_are_left_out(self):
         def break_one(glob, index, details):

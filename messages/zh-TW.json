@@ -458,6 +458,9 @@
     "whoRolesNote": "依英雄的主要定位分組，合計資料足夠的英雄使用 {name} 的勝率；列出的是該定位勝率最高的英雄。",
     "whoBuildsTitle": "{name} 強勢英雄怎麼出裝",
     "whoBuildsLead": "各英雄出裝頁首推的核心出裝（算所有對局，不只拿了 {name} 的局）。",
+    "whoBuildsLeadAugment": "各英雄拿了 {name} 的對局裡首推的核心出裝。",
+    "whoBuildsLeadMixed": "各英雄拿了 {name} 的對局裡首推的核心出裝；標「所有對局」的英雄則是它所有對局首推的核心出裝。",
+    "whoBuildsAllGames": "所有對局",
     "whoBuildsFull": "完整出裝",
     "whoMoreLead": "免費用 Google 登入，就能看到更多 {name} 的強勢與弱勢英雄。",
     "whoMoreCta": "登入查看更多英雄",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "配合你拿的增幅裝置",
     "fitsHint": "在你拿的增幅裝置上按「選了這張」，這裡就會列出這隻英雄帶著它時勝率最高的裝備。",
     "fitsNone": "你拿的增幅裝置還沒有 {min} 場以上的搭配裝備。",
+    "augmentCore": "拿這張時的核心出裝",
+    "augmentCoreBoots": "鞋子：{boots}",
     "fitsLift": "加成：帶這張增幅裝置時這件裝多出的百分點"
   },
   "loadout": {

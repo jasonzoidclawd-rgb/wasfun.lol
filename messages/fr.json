@@ -539,6 +539,9 @@
     "whoRolesNote": "Champions regroupés par leur classe principale ; le taux de victoire de chaque rôle avec {name} compte ses champions ayant assez de données. Champions cités : les meilleurs taux du rôle.",
     "whoBuildsTitle": "Builds des meilleurs champions pour {name}",
     "whoBuildsLead": "Le premier build principal de la page de builds de chaque champion, sur toutes ses parties, pas seulement avec {name}.",
+    "whoBuildsLeadAugment": "Le premier build principal dans les parties de chaque champion avec {name}.",
+    "whoBuildsLeadMixed": "Le premier build principal dans les parties de chaque champion avec {name} ; un champion marqué « toutes les parties » montre son premier build sur toutes ses parties.",
+    "whoBuildsAllGames": "toutes les parties",
     "whoBuildsFull": "Build complet",
     "whoMoreLead": "Connecte-toi gratuitement avec Google pour voir plus de champions avec lesquels {name} est fort ou faible.",
     "whoMoreCta": "Se connecter pour voir plus",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "Objets pour vos augments",
     "fitsHint": "Touchez « Pris » sur l'augment choisi : les objets avec lesquels ce champion a le plus gagné en le portant s'affichent ici.",
     "fitsNone": "Aucun objet n'a encore {min}+ parties avec les augments choisis.",
+    "augmentCore": "Build principal avec",
+    "augmentCoreBoots": "Bottes : {boots}",
     "fitsLift": "Gain pour cet objet avec cet augment, en points"
   },
   "loadout": {

@@ -539,6 +539,9 @@
     "whoRolesNote": "Campeões agrupados pela classe principal; a taxa de vitória de cada função com {name} conta os campeões com dados suficientes. Citados: as maiores taxas da função.",
     "whoBuildsTitle": "Builds dos melhores campeões para {name}",
     "whoBuildsLead": "A build principal que abre a página de builds de cada campeão, de todas as partidas, não só com {name}.",
+    "whoBuildsLeadAugment": "A build principal em destaque nas partidas de cada campeão com {name}.",
+    "whoBuildsLeadMixed": "A build principal em destaque nas partidas de cada campeão com {name}; um campeão marcado \"todas as partidas\" mostra a build principal de todas as suas partidas.",
+    "whoBuildsAllGames": "todas as partidas",
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Entre grátis com o Google para ver mais campeões com que {name} é forte ou fraco.",
     "whoMoreCta": "Entre para ver mais",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "Itens para seus aprimoramentos",
     "fitsHint": "Toque em “Peguei esta” no aprimoramento que você pegar, e os itens com que este campeão mais venceu usando-o aparecem aqui.",
     "fitsNone": "Nenhum item tem {min}+ partidas com os aprimoramentos que você pegou ainda.",
+    "augmentCore": "Build principal com ele",
+    "augmentCoreBoots": "Botas: {boots}",
     "fitsLift": "Ganho deste item com este aprimoramento, em pontos"
   },
   "loadout": {

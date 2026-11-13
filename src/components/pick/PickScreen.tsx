@@ -95,7 +95,7 @@ export function PickScreen({
   const game = member ? live : null;
   // Anyone can say which card they took, for the items that fit their augments;
   // the log then also shapes the grades, the odds and "This game", for members only.
-  const fitsShown = !!builds && Object.keys(builds.builds.fits).length > 0;
+  const fitsShown = !!builds && (Object.keys(builds.builds.fits).length > 0 || Object.keys(builds.builds.byAugment).length > 0);
   const canTake = member || fitsShown;
   // a just-finished game's augments still pick the items until the next game starts
   const finished = stored && stored.champion === payload.champion.slug && stored.patch === payload.meta.patch && nextLevel(stored) === null ? stored : null;
