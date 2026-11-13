@@ -61,3 +61,23 @@ export function leadSentence(text: string, locale: string): string {
   const atWord = unspaced ? cut : cut.slice(0, Math.max(cut.lastIndexOf(" "), 1));
   return `${atWord.replace(/[\s,;:(（、，]+$/u, "")}…`;
 }
+
+/** An FAQ answer is read in full, so it gets whole sentences rather than one cut one. */
+const ANSWER_MAX = { spaced: 600, unspaced: 300 };
+
+/**
+ * A text's opening sentences, as many whole ones as fit an answer. Wiki
+ * footnote marks drop. A first sentence that alone is over the limit comes
+ * back as the cut lead sentence.
+ */
+export function leadSentences(text: string, locale: string): string {
+  const clean = text.replace(/\[\d+\]/g, "").trim();
+  const max = UNSPACED.test(locale) ? ANSWER_MAX.unspaced : ANSWER_MAX.spaced;
+  if (clean.length <= max) return clean;
+  let end = 0;
+  for (const gap of clean.matchAll(/(?<=[.!?])\s+|(?<=[。！？])\s*/gu)) {
+    if (gap.index > max) break;
+    end = gap.index;
+  }
+  return end ? clean.slice(0, end) : leadSentence(clean, locale);
+}

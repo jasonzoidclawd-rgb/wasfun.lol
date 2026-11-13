@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { leadSentence, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
+import { leadSentence, leadSentences, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
 
 const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "tr", "pl", "vi"];
 const messages = (locale: string) =>
@@ -50,6 +50,22 @@ describe("live search descriptions", () => {
     expect(long.length).toBeLessThanOrEqual(111);
     expect(long).toMatch(/\w…$/);
     expect(leadSentence("", "en")).toBe("");
+  });
+
+  test("an answer keeps whole sentences up to its limit and never ends mid-sentence", () => {
+    const short = "Gain 25% (+ 4.5% per 100 AP) crit chance. Then more.[1]";
+    expect(leadSentences(short, "en")).toBe("Gain 25% (+ 4.5% per 100 AP) crit chance. Then more.");
+    const filler = "Takedowns add 33.3 gold of stats to the item. ";
+    const long = leadSentences(`${filler.repeat(20)}`, "en");
+    expect(long.length).toBeLessThanOrEqual(600);
+    expect(long.length).toBeGreaterThan(500);
+    expect(long.endsWith("to the item.")).toBe(true);
+    const chinese = leadSentences("擊殺會永久提升這件裝備的數值。".repeat(40), "zh-TW");
+    expect(chinese.length).toBeLessThanOrEqual(300);
+    expect(chinese.endsWith("數值。")).toBe(true);
+    // one sentence longer than the limit falls back to the cut lead
+    expect(leadSentences(`Upgrades ${"the item again and ".repeat(40)}more.`, "en")).toMatch(/\w…$/);
+    expect(leadSentences("", "en")).toBe("");
   });
 
   test.each(LOCALES)("%s has every live description string, with its placeholders", (locale) => {

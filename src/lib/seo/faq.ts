@@ -7,7 +7,12 @@
  * kill switch, thin data) is simply not passed.
  */
 
-export type FaqItem = { question: string; answer: string };
+/**
+ * `gameText` marks an answer that quotes Riot's or the wiki's own description
+ * ("0.67% critical strike damage per 1%"): game text, not a statistic of ours,
+ * rendered in a `data-game-text` container like every other quoted description.
+ */
+export type FaqItem = { question: string; answer: string; gameText?: true };
 
 /** schema.org FAQPage for the same questions, word for word as rendered. */
 export function buildFaqJsonLd(items: readonly FaqItem[], url: string, locale: string): Record<string, unknown> {
