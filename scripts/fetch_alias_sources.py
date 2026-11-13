@@ -34,7 +34,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from safe_http import read_url_with_retries
 
 from data_paths import INTERNAL_DATA_DIR
 
@@ -60,8 +62,7 @@ FetchJson = Callable[[str], Any]
 
 
 def fetch_json(url: str) -> Any:
-    with urlopen(Request(url, headers=HEADERS), timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    return json.loads(read_url_with_retries(Request(url, headers=HEADERS), timeout=60).decode("utf-8"))
 
 
 def clean_name(text: Any) -> str:

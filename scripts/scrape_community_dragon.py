@@ -17,7 +17,9 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import urlopen, Request
+from urllib.request import Request
+
+from safe_http import read_url_with_retries
 from urllib.error import URLError
 
 from data_paths import INTERNAL_DATA_DIR
@@ -117,8 +119,7 @@ MAYHEM_EXCLUSIVE_ITEMS: list[dict] = [
 
 def fetch_json(url: str) -> object:
     req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+    return json.loads(read_url_with_retries(req, timeout=30))
 
 
 def cdn_url(path: str) -> str:
