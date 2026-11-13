@@ -192,6 +192,14 @@ def _check_builds(rep: Report, where: str, builds) -> None:
             lift = r.get("lift")
             if isinstance(lift, bool) or not isinstance(lift, (int, float)) or not -100 <= lift <= 100:
                 rep.err(f"{fw}: lift {lift!r} is not a difference in points")
+    per_augment = builds.get("augmentBuilds")
+    if per_augment is not None and not isinstance(per_augment, dict):
+        rep.err(f"{where} builds augmentBuilds: not an object")
+    for augment, sub in (per_augment or {}).items():
+        if isinstance(sub, dict) and "augmentBuilds" in sub:
+            rep.err(f"{where} builds augmentBuilds {augment}: nested augmentBuilds")
+            continue
+        _check_builds(rep, f"{where} augmentBuilds {augment}", sub)
 
 
 def check_champion_builds(rep: Report, doc: dict) -> None:

@@ -27,6 +27,14 @@ Brackets: every file exists under stats/all/ and under stats/high/ (ARAMKit's
 high-rank bracket). The champion list and each champion file are read from
 both and returned as {"all": ..., "high": ...}; a high-bracket file that is
 missing (404) is None, never an error, since the bracket only adds columns.
+
+Per-augment builds: each champion file is followed by its
+`champion-details/<id>-single-augments.json` (main bracket only; read
+2026-11-13: one row per augment the champion took, each with the same
+builds/items layout as the champion file, about 0.5 MB gzip). Only the
+SINGLE_AUGMENT_KEEP rows with the most build games are kept, attached to the
+main payload as `singleAugments`; the rows themselves are left untouched. A
+404 there leaves `singleAugments` None, never an error.
 """
 
 from __future__ import annotations
@@ -58,6 +66,28 @@ _open = build_opener(_NoRedirect).open
 VERSION_PAGE = f"{SITE_URL}/en-US"
 
 
+# Per-augment build rows kept per champion: the ones with the most build games. The normalizer
+# keeps fewer (aramkit_normalize.MAX_AUGMENT_BUILDS); this only bounds the raw archive.
+SINGLE_AUGMENT_KEEP = 16
+
+
+def keep_main_single_augments(payload: object) -> object:
+    """`{items: [...], builds: [...]}` cut to the SINGLE_AUGMENT_KEEP augments whose `builds` row
+    has the most games (their `items` rows too). Rows are not changed; anything else is
+    returned as it came, for the normalizer to report."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("builds"), list):
+        return payload
+    def games(row: object) -> float:
+        n = row.get("sampleCount") if isinstance(row, dict) else None
+        return n if isinstance(n, (int, float)) and not isinstance(n, bool) else -1
+    builds = sorted(payload["builds"], key=games, reverse=True)[:SINGLE_AUGMENT_KEEP]
+    kept = {r.get("augmentId") for r in builds if isinstance(r, dict)}
+    items = payload.get("items")
+    if isinstance(items, list):
+        items = [r for r in items if isinstance(r, dict) and r.get("augmentId") in kept]
+    return {**payload, "builds": builds, "items": items}
+
+
 class AramkitHttpClient:
     """`AramggRawClient` over aramkit.com + data.aramkit.com. Returns parsed JSON, untouched."""
 
@@ -72,8 +102,10 @@ class AramkitHttpClient:
         min_interval: float = 1.0,
         bracket: str = BRACKET,
         high_bracket: str | None = HIGH_BRACKET,
+        single_augments: bool = True,
     ) -> None:
         self._opener = opener
+        self._single_augments = single_augments
         self._sleep = sleep
         self._monotonic = monotonic
         self._timeout = timeout
@@ -110,7 +142,16 @@ class AramkitHttpClient:
     def fetch_champion_detail_payload(self, source_champion_id: str) -> object:
         if not str(source_champion_id).isdigit():
             raise ValueError(f"champion id {source_champion_id!r} is not a Riot numeric key")
-        return self._both(f"champion-details/{source_champion_id}.json")
+        both = self._both(f"champion-details/{source_champion_id}.json")
+        if self._single_augments and isinstance(both["all"], dict):
+            try:
+                single = self._get(self._stats_url(f"champion-details/{source_champion_id}-single-augments.json"))
+            except HttpStatusError as exc:
+                if exc.status != 404:
+                    raise
+                single = None
+            both["all"]["singleAugments"] = keep_main_single_augments(single)
+        return both
 
     def fetch_stats_file(self, file: str, bracket: str | None = None) -> object:
         """Any other file of the release, such as item-rankings.json (aramkit_extras)."""

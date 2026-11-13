@@ -539,6 +539,9 @@
     "whoRolesNote": "Şampiyonlar ana sınıflarına göre gruplandı; her rolün {name} ile kazanma oranı, yeterli verisi olan şampiyonlarını sayar. Adı geçenler: rolün en yüksek kazanma oranları.",
     "whoBuildsTitle": "{name} için en iyi şampiyonların eşya dizilimleri",
     "whoBuildsLead": "Her şampiyonun dizilim sayfasındaki ilk ana dizilim; tüm maçlarından, yalnızca {name} alınan maçlardan değil.",
+    "whoBuildsLeadAugment": "Her şampiyonun {name} aldığı maçlarda en çok kullanılan ana dizilim.",
+    "whoBuildsLeadMixed": "Her şampiyonun {name} aldığı maçlarda en çok kullanılan ana dizilim; \"tüm maçlar\" işaretli şampiyon tüm maçlarındaki ilk ana dizilimi gösterir.",
+    "whoBuildsAllGames": "tüm maçlar",
     "whoBuildsFull": "Tüm dizilim",
     "whoMoreLead": "{name} ile güçlü ve zayıf olan daha fazla şampiyonu görmek için Google ile ücretsiz giriş yap.",
     "whoMoreCta": "Daha fazlası için giriş yap",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "Eklentilerine uygun eşyalar",
     "fitsHint": "Aldığın eklentide “Bunu aldım”a dokun; bu şampiyonun onu taşırken en çok kazandığı eşyalar burada görünür.",
     "fitsNone": "Aldığın eklentilerle henüz {min}+ maçı olan eşya yok.",
+    "augmentCore": "Bununla en çok yapılan",
+    "augmentCoreBoots": "Botlar: {boots}",
     "fitsLift": "Bu eklentiyle bu eşya için artış, puan olarak"
   },
   "loadout": {

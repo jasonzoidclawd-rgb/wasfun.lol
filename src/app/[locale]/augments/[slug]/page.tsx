@@ -31,7 +31,8 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
 import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
-import { computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { augmentHeadlineCore, computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
@@ -369,24 +370,30 @@ export default async function AugmentDetailPage({
       if (wanted.has(c.slug)) whoChampions.set(c.slug, { name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null });
     }
   }
-  // The core builds of the champions it is strongest with: each champion's own
-  // headline core (its Plan tab's first), since the provider publishes no items per augment.
+  // The core builds of the champions it is strongest with: the headline core of
+  // their games that held this augment (the provider's per-augment builds, kept
+  // for each champion's most played augments), else the champion's own headline
+  // core (its Plan tab's first), marked as from all its games.
   const whoBuilds: AugmentChampionBuild[] = [];
-  if (who?.available) {
+  if (who?.available && statId) {
     const feed = loadBuildFeed<{ champions?: Record<string, { builds?: FeedBuilds }> }>();
+    const augmentStats = augmentStatsEnabled();
     const cores = who.best.slice(0, BUILDS_SHOWN).flatMap((r) => {
-      const core = headlineCore(computeChampionBuilds(feed?.champions?.[r.slug]?.builds, PICK_MIN_GAMES), PICK_MIN_GAMES);
+      const builds = computeChampionBuilds(feed?.champions?.[r.slug]?.builds, PICK_MIN_GAMES, { augmentStats });
+      const own = augmentHeadlineCore(builds, statId, PICK_MIN_GAMES);
+      const core = own ?? headlineCore(builds, PICK_MIN_GAMES);
       const champion = whoChampions.get(r.slug);
-      return core && champion ? [{ slug: r.slug, champion, core }] : [];
+      return core && champion ? [{ slug: r.slug, champion, core, withAugment: own != null }] : [];
     });
     if (cores.length) {
       const info = resolveBuildItems(cores.flatMap((c) => c.core.items), await readItemsFile<ItemsFile>(), locale);
-      for (const { slug, champion, core } of cores) {
+      for (const { slug, champion, core, withAugment } of cores) {
         const items = core.items.flatMap((id) => (info[id] ? [{ id, ...info[id] }] : []));
-        if (items.length) whoBuilds.push({ slug, champion, items });
+        if (items.length) whoBuilds.push({ slug, champion, items, withAugment });
       }
     }
   }
+  const whoBuildsLead = whoBuilds.length && whoBuilds.every((b) => b.withAugment) ? "whoBuildsLeadAugment" : whoBuilds.some((b) => b.withAugment) ? "whoBuildsLeadMixed" : "whoBuildsLead";
   // Questions and answers from the same numbers the header and "who should take it" show.
   const tq = await getTranslations("faq");
   const faq: FaqItem[] = [];
@@ -428,7 +435,7 @@ export default async function AugmentDetailPage({
         answer: sentences(
           locale,
           ...whoBuilds.map((b) => tq("augmentBuildsRow", { champion: b.champion.name, items: nameList(b.items.map((it) => it.name), locale) })),
-          t("whoBuildsLead", { name: augmentName }),
+          t(whoBuildsLead, { name: augmentName }),
         ),
       });
     }
@@ -691,7 +698,7 @@ export default async function AugmentDetailPage({
               rounds={who.rounds}
               champions={whoChampions}
               roles={<AugmentRoles name={augmentName} baseline={who.baseline} rows={roleRows} champions={whoChampions} />}
-              builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} />}
+              builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} lead={whoBuildsLead} />}
             />
           ) : (
             <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">

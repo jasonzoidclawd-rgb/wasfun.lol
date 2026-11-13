@@ -539,6 +539,9 @@
     "whoRolesNote": "Tướng được nhóm theo lớp chính; tỉ lệ thắng của mỗi vai trò với {name} tính các tướng có đủ dữ liệu. Tướng được nêu: tỉ lệ thắng cao nhất của vai trò đó.",
     "whoBuildsTitle": "Lối lên đồ của tướng hợp với {name}",
     "whoBuildsLead": "Bộ đồ chính đầu tiên trên trang lên đồ của từng tướng, tính trên mọi trận, không chỉ trận có {name}.",
+    "whoBuildsLeadAugment": "Bộ đồ chính được dùng nhiều nhất trong các trận của từng tướng có {name}.",
+    "whoBuildsLeadMixed": "Bộ đồ chính được dùng nhiều nhất trong các trận của từng tướng có {name}; tướng ghi \"mọi trận\" hiển thị bộ đồ chính đầu tiên tính trên mọi trận.",
+    "whoBuildsAllGames": "mọi trận",
     "whoBuildsFull": "Xem đầy đủ",
     "whoMoreLead": "Đăng nhập miễn phí bằng Google để xem thêm các tướng mạnh và yếu với {name}.",
     "whoMoreCta": "Đăng nhập để xem thêm",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "Trang bị hợp Lõi Nâng Cấp của bạn",
     "fitsHint": "Bấm “Đã lấy” ở Lõi Nâng Cấp bạn chọn, các trang bị mà tướng này thắng nhiều nhất khi có lõi đó sẽ hiện ở đây.",
     "fitsNone": "Lõi Nâng Cấp bạn chọn chưa có trang bị nào đủ {min}+ trận.",
+    "augmentCore": "Hay lên nhất khi có nó",
+    "augmentCoreBoots": "Giày: {boots}",
     "fitsLift": "Mức tăng của trang bị này với Lõi Nâng Cấp này, tính bằng điểm"
   },
   "loadout": {

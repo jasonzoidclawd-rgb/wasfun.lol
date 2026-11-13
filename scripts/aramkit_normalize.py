@@ -390,6 +390,65 @@ def _item_fits(cid: str, payload: object, catalog: dict[str, dict], found: dict)
     return {augment: _by_games(rows)[:MAX_FITS_PER_AUGMENT] for augment, rows in fits.items()}
 
 
+# Builds per augment (champion-details/<id>-single-augments.json, attached by the client as
+# `singleAugments`): for the champion's most played augments, the builds of the games that held
+# it, in the champion builds' own layout cut short. Only augments with MIN_AUGMENT_BUILD_GAMES
+# build games count, at most MAX_AUGMENT_BUILDS of them, most games first.
+MIN_AUGMENT_BUILD_GAMES = 2000
+MAX_AUGMENT_BUILDS = 10
+AUGMENT_BUILD_FAMILIES = 2
+AUGMENT_BUILD_CORES = 3
+AUGMENT_BUILD_SLOTS = ("1", "2", "3")
+AUGMENT_BUILD_SLOT_ITEMS = 4
+
+
+def _augment_builds(cid: str, payload: object, catalog: dict[str, dict], found: dict) -> dict | None:
+    """`singleAugments` → {augmentNameId: builds}, each read by `_builds` from the augment's own
+    `builds` + `items` rows (so every share is of the games that held the augment) and cut to
+    its top families, cores (one buy order each, its best two boots and starter) and the first
+    three item slots. An augment our catalog lacks or a Headliner upgrade is dropped; a file that
+    does not read is reported and the champion keeps its builds without these."""
+    single = payload.get("singleAugments") if isinstance(payload, dict) else None
+    if single is None:
+        return None
+    where = f"champion-details/{cid}-single-augments"
+    if not isinstance(single, dict) or not isinstance(single.get("builds"), list):
+        found["augmentBuildsNotRecognised"].append([cid, f"{where}: no builds list"])
+        return None
+    items_by = {str(r.get("augmentId")): r for r in single.get("items") or [] if isinstance(r, dict)}
+    out: dict[str, dict] = {}
+    rows = [r for r in single["builds"] if isinstance(r, dict)]
+    for row in sorted(rows, key=lambda r: -(r.get("sampleCount") if isinstance(r.get("sampleCount"), int) else -1)):
+        roster = str(row.get("augmentId"))
+        augment = (catalog.get(roster) or {}).get("augmentId")
+        games = row.get("sampleCount")
+        if roster in HEADLINER_UPGRADE_IDS or not augment or not isinstance(games, int) or games < MIN_AUGMENT_BUILD_GAMES:
+            continue
+        item_row = items_by.get(roster) or {}
+        local = {"buildsMissing": [], "buildsNotRecognised": []}
+        built = _builds(f"{cid} augment {roster}", {
+            "builds": {BUILD_VARIANT: {k: row.get(k) for k in ("sampleCount", "pickRate", "archetypes")}},
+            "items": {BUILD_VARIANT: {"all": [], "slots": item_row.get("slots") or {}}},
+        }, local)
+        if local["buildsNotRecognised"]:
+            found["augmentBuildsNotRecognised"].extend(local["buildsNotRecognised"])
+            continue
+        if built is None:
+            continue
+        families = []
+        for fam in built["families"][:AUGMENT_BUILD_FAMILIES]:
+            cores = [{**core, "routes": [{**r, "starters": r["starters"][:1], "boots": r["boots"][:2], "later": []}
+                                         for r in core["routes"][:1]]}
+                     for core in fam["cores"][:AUGMENT_BUILD_CORES]]
+            families.append({**fam, "cores": cores})
+        slots = {k: v[:AUGMENT_BUILD_SLOT_ITEMS] for k, v in built["slots"].items() if k in AUGMENT_BUILD_SLOTS}
+        out[augment] = {"variant": BUILD_VARIANT, "games": built["games"], "pickRate": built["pickRate"],
+                        "families": families, "slots": slots}
+        if len(out) == MAX_AUGMENT_BUILDS:
+            break
+    return dict(sorted(out.items(), key=lambda kv: -(kv[1]["games"] or 0)))
+
+
 # Summoner spell pairs, skill max orders and augment pairs per champion (champion-details
 # `summoners`, `skills`, `augmentCombinations`). ARAMKit lists at most a handful of each.
 MAX_LOADOUT_ROWS = 10
@@ -657,6 +716,7 @@ class AramkitNormalizer:
                                   "profileFieldsNotRecognised": [], "highBracketListMissing": found_high,
                                   "buildsMissing": [], "buildsNotRecognised": [],
                                   "itemFitsNotRecognised": [], "itemFitsNotInCatalog": [], "itemFitsEmpty": [],
+                                  "augmentBuildsNotRecognised": [],
                                   "loadoutNotRecognised": [], "augmentPairsNotInCatalog": []}
         champions: list[NormalizedChampion] = []
         for cid in wanted:
@@ -670,6 +730,9 @@ class AramkitNormalizer:
             fits = _item_fits(cid, detail, self.catalog, found) if builds is not None else None
             if fits:
                 builds["itemFits"] = fits
+            per_augment = _augment_builds(cid, detail, self.catalog, found) if builds is not None else None
+            if per_augment:
+                builds["augmentBuilds"] = per_augment
             champions.append(NormalizedChampion(
                 source_champion_id=cid,
                 win_rate_pct=to_pct(row.get("winRate"), SCALE, f"{where} winRate"),  # type: ignore[arg-type]

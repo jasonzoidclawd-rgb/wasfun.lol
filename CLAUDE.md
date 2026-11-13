@@ -67,7 +67,9 @@ so a checked-in snapshot only drifts.
   in `update-data.sh` and reads ARAMKit's public files once per release. Once
   ARAMKit has promoted, ARAMGG is not called and step 18b follows ARAMKit;
   providers are never mixed. Its build feed carries per-pick rows
-  (`augments[].stages`). Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
+  (`augments[].stages`) and, for each champion's most played augments, the builds of
+  games that held them (`builds.augmentBuilds`, read once per release from
+  `champion-details/<id>-single-augments.json`; owner decision 2026-11-13). Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
 - AramHex gap lane (owner decision "Gap filler, ship now", 2026-11-06; an
   owner-accepted CC BY-NC licence risk, not a licence: `scripts/aramhex_contract.py`
   `rights.basis`): `scripts/fetch_aramhex_stats.py` (`WASFUN_ARAMHEX_LANE`) promotes

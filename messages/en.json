@@ -539,6 +539,9 @@
     "whoRolesNote": "Champions grouped by their main class; each role's win rate with {name} counts its champions with enough data. Named champions: the role's highest win rates.",
     "whoBuildsTitle": "Builds for the best {name} champions",
     "whoBuildsLead": "Each champion's top core build (the first on its build page), from all its games, not only games with {name}.",
+    "whoBuildsLeadAugment": "The core build most played in each champion's games with {name}.",
+    "whoBuildsLeadMixed": "The core build most played in each champion's games with {name}; a champion marked \"all games\" shows its top core from all its games.",
+    "whoBuildsAllGames": "all games",
     "whoBuildsFull": "Full build",
     "whoMoreLead": "Sign in free with Google to see more champions {name} is strong and weak with.",
     "whoMoreCta": "Sign in to see more",
@@ -1920,6 +1923,8 @@
     "fitsTitle": "Items for your augments",
     "fitsHint": "Tap “Took this” on the augment you take, and the items this champion did best with while holding it show here.",
     "fitsNone": "No item has {min}+ games with the augments you took yet.",
+    "augmentCore": "Most built with it",
+    "augmentCoreBoots": "Boots: {boots}",
     "fitsLift": "Lift for this item with this augment, in points"
   },
   "loadout": {

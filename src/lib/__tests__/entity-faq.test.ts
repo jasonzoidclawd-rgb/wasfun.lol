@@ -75,8 +75,9 @@ describe("entity FAQ", () => {
     const augment = read("src/app/[locale]/augments/[slug]/page.tsx");
     expect(augment).toMatch(/faq\.unshift\(\{ question: tq\("augmentWorkQ"/);
     expect(augment).toContain('tq("augmentBuildsQ"');
-    // the builds are each champion's own, and the answer says so in the section's words
-    expect(augment).toMatch(/tq\("augmentBuildsRow"[\s\S]{0,400}t\("whoBuildsLead"/);
+    // the answer says whose builds they are (games with the augment, or the champion's own) in the section's words
+    expect(augment).toMatch(/tq\("augmentBuildsRow"[\s\S]{0,400}t\(whoBuildsLead,/);
+    expect(augment).toContain("<AugmentChampionBuilds name={augmentName} rows={whoBuilds} lead={whoBuildsLead} />");
     // "how current are these numbers" still needs a number above it
     expect(augment.indexOf("const faqDate")).toBeLessThan(augment.indexOf("faq.unshift("));
   });

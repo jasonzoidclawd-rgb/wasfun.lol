@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta } from "@/components/ui/broadcast";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
-import { fitsForAugments, type BuildItemInfo, type BuildRow, type ChampionBuilds } from "@/lib/champions/champion-builds";
+import { augmentHeadlineCore, fitsForAugments, type BuildItemInfo, type BuildRow, type ChampionBuilds } from "@/lib/champions/champion-builds";
 import type { Rarity } from "@/lib/score/engine";
 import { BuildItemIcon, BuildItemLink, familyChip, itemName, MostBuiltTag, pct, SUB } from "@/components/champion-plans/build-parts";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
@@ -57,8 +57,14 @@ export function PickItemBuild({
   if (most && !shown.includes(most)) shown.push(most);
   const core = shown[ci] ?? shown[0] ?? null;
   const route = core?.routes[0] ?? null;
-  const hasFits = Object.keys(builds.fits).length > 0;
-  const fits = fitsForAugments(builds, held.map((a) => a.id), minGames, FITS);
+  const hasFits = Object.keys(builds.fits).length > 0 || Object.keys(builds.byAugment).length > 0;
+  const fitRows = fitsForAugments(builds, held.map((a) => a.id), minGames, FITS);
+  // per augment taken: the core most played in games that held it, then the items that fit it
+  const fits = held.flatMap((a) => {
+    const augmentCore = augmentHeadlineCore(builds, a.id, minGames);
+    const rows = fitRows.find((f) => f.augment === a.id)?.rows ?? [];
+    return augmentCore || rows.length ? [{ augment: a.id, augmentCore, rows }] : [];
+  });
 
   const name = (id: string) => itemName(items, id, t("noBoots"));
   const familyName = (key: string) => (t.has(`family.${key}`) ? t(`family.${key}`) : key);
@@ -133,7 +139,7 @@ export function PickItemBuild({
           ) : fits.length === 0 ? (
             <p className="text-[13px] font-medium leading-snug text-[var(--color-text-secondary)]">{t("fitsNone", { min: minGames })}</p>
           ) : (
-            fits.map(({ augment, rows }) => {
+            fits.map(({ augment, augmentCore, rows }) => {
               const a = held.find((h) => h.id === augment)!;
               return (
                 <div key={augment} className="mt-2">
@@ -143,6 +149,34 @@ export function PickItemBuild({
                     </span>
                     <span className="truncate text-[13px] font-bold text-[var(--color-text-primary)]">{a.name}</span>
                   </div>
+                  {augmentCore && (
+                    <div className="border-b border-[var(--color-border-row)] py-1.5">
+                      <div className={`${SUB} mb-1`}>{t("augmentCore")}</div>
+                      <div className="flex items-center gap-x-2">
+                        <span className="flex shrink-0 gap-1">
+                          {(augmentCore.routes[0]?.order ?? augmentCore.items).map((id, i) => (
+                            <BuildItemIcon key={`${id}-${i}`} id={id} items={items} name={name(id)} size={24} />
+                          ))}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--color-text-secondary)]">
+                          {(augmentCore.routes[0]?.order ?? augmentCore.items).map((id, i) => (
+                            <span key={`${id}-${i}`}>
+                              {i > 0 && " → "}
+                              <BuildItemLink id={id} items={items}>
+                                {name(id)}
+                              </BuildItemLink>
+                            </span>
+                          ))}
+                        </span>
+                        <span className="font-display text-[15px] font-bold leading-none tabular text-[var(--color-text-primary)]">{pct(augmentCore.wr)}</span>
+                      </div>
+                      {augmentCore.routes[0]?.boots[0] && (
+                        <div className="mt-1 text-[12px] font-medium text-[var(--color-text-muted)]">
+                          {t("augmentCoreBoots", { boots: name(augmentCore.routes[0].boots[0].item) })}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {rows.map((r) => (
                     <div key={r.item} className="flex items-center gap-x-2 border-b border-[var(--color-border-row)] py-1.5">
                       <BuildItemIcon id={r.item} items={items} name={name(r.item)} size={24} />

@@ -141,6 +141,19 @@ def item_slots(i: int) -> dict:
     return {"filtered": variant, "unfiltered": {**variant, "all": linked}}
 
 
+def single_augments(i: int) -> dict:
+    """The real layout of champion-details/<id>-single-augments.json (Yasuo 16.22, read
+    2026-11-13): one `builds` row and one `items` row per augment the champion took, each in the
+    champion file's own builds/items layout. Here: a mainstream augment, a smaller one that still
+    counts, one under MIN_AUGMENT_BUILD_GAMES, a Headliner upgrade and an augment our catalog lacks."""
+    picked = AUGMENTS[i % 40:(i % 40) + 3]
+    families = item_builds(i)["filtered"]["archetypes"]
+    rows = [(int(picked[0]), 34_591 + i), (int(picked[1]), 2_500), (int(picked[2]), 1_500), (3170, 9_000), (999999, 9_000)]
+    return {"builds": [{"augmentId": a, "sampleCount": g, "pickRate": 0.01, "archetypes": families} for a, g in rows],
+            "items": [{"augmentId": a, "sampleCount": g, "pickRate": 0.01, "all": [],
+                       "slots": item_slots(i)["filtered"]["slots"]} for a, g in rows]}
+
+
 def quarter(doc):
     """A high-bracket copy: every sampleCount a quarter, every win rate a point higher."""
     if isinstance(doc, list):
@@ -167,6 +180,8 @@ class FakeSite:
         self.files[f"{base}/champion-rankings.json"] = json.dumps(champion_rankings()).encode()
         for i, c in enumerate(ROSTER):
             self.files[f"{base}/champion-details/{c['id']}.json"] = json.dumps(champion_detail(str(c["id"]), i)).encode()
+            if i < len(ROSTER) - 1:  # the last champion has no per-augment file (404)
+                self.files[f"{base}/champion-details/{c['id']}-single-augments.json"] = json.dumps(single_augments(i)).encode()
         # the high bracket: the same files over a quarter of the games
         high = f"{DATA_HOST}/{NEW_PATH}/stats/high"
         for name, url in list(self.files.items()):
@@ -356,6 +371,61 @@ class Normalize(unittest.TestCase):
         batch, report = self.batch(add_upgrade)
         self.assertNotIn(CATALOG[upgrade]["augmentId"], batch.champions[0].builds["itemFits"])
         self.assertEqual(report["itemFitsNotInCatalog"][0][1], ["3170", "999999"])  # dropped, not reported
+
+    def test_builds_per_augment_keep_the_mainstream_augments_cut_short(self):
+        batch, report = self.batch()
+        champ = batch.champions[0]
+        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:3]]
+        per = champ.builds["augmentBuilds"]
+        # our augmentNameIds, most games first; under MIN_AUGMENT_BUILD_GAMES, Headliner and unknown left out
+        self.assertEqual(list(per), picked[:2])
+        top = per[picked[0]]
+        self.assertEqual(top["games"], 34_591)
+        self.assertLessEqual(len(top["families"]), 2)
+        for fam in top["families"]:
+            self.assertLessEqual(len(fam["cores"]), 3)
+            for core in fam["cores"]:
+                self.assertEqual(len(core["routes"]), 1)
+                route = core["routes"][0]
+                self.assertLessEqual(len(route["boots"]), 2)
+                self.assertLessEqual(len(route["starters"]), 1)
+                self.assertEqual(route["later"], [])
+        self.assertEqual(top["families"][0]["cores"][0]["items"], ["126697", "6696", "6676"])
+        self.assertEqual(sorted(top["slots"]), ["1", "2", "3"])
+        self.assertTrue(all(len(v) <= 4 for v in top["slots"].values()))
+        self.assertEqual(report["augmentBuildsNotRecognised"], [])
+        # a champion without the file keeps its builds and gets none, without a report
+        last = batch.champions[-1]
+        self.assertTrue(last.builds["families"])
+        self.assertNotIn("augmentBuilds", last.builds)
+
+    def test_the_per_augment_file_is_read_once_per_champion_in_the_main_bracket(self):
+        site = FakeSite()
+        client = client_for(site)
+        client.fetch_version_payload()
+        cid = str(ROSTER[0]["id"])
+        client.fetch_champion_detail_payload(cid)
+        single = [u for u in site.requests if u.endswith("-single-augments.json")]
+        self.assertEqual(single, [f"{DATA_HOST}/{NEW_PATH}/stats/all/champion-details/{cid}-single-augments.json"])
+
+    def test_unreadable_builds_per_augment_are_reported_and_only_they_are_left_out(self):
+        def break_one(glob, index, details):
+            single = details[next(iter(details))]["all"]["singleAugments"]
+            single["builds"][0] = {**single["builds"][0], "archetypes": [{"key": "crit", "sampleCount": 9, "pickRate": 0.1, "winRate": "high"}]}
+        batch, report = self.batch(break_one)
+        self.assertEqual(report["augmentBuildsNotRecognised"][0][0].split()[0], batch.champions[0].source_champion_id)
+        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:3]]
+        self.assertEqual(list(batch.champions[0].builds["augmentBuilds"]), [picked[1]])
+        self.assertIn("augmentBuilds", batch.champions[1].builds)
+
+    def test_the_client_keeps_only_the_most_played_augments(self):
+        from aramkit_client import SINGLE_AUGMENT_KEEP, keep_main_single_augments
+        doc = {"builds": [{"augmentId": n, "sampleCount": n} for n in range(40)],
+               "items": [{"augmentId": n, "sampleCount": n} for n in range(40)]}
+        kept = keep_main_single_augments(doc)
+        self.assertEqual([r["augmentId"] for r in kept["builds"]], list(range(39, 39 - SINGLE_AUGMENT_KEEP, -1)))
+        self.assertEqual(sorted(r["augmentId"] for r in kept["items"]), sorted(r["augmentId"] for r in kept["builds"]))
+        self.assertIsNone(keep_main_single_augments(None))
 
     def test_linked_rows_that_yield_no_fit_are_reported(self):
         def only_unknown(glob, index, details):
