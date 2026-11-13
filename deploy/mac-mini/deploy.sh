@@ -251,6 +251,25 @@ rm -f "$STATE/failed-sha" "$STATE/hold"
 printf '%s deployed %s (%s)\n' "$(date -u +%FT%TZ)" "${head:0:12}" "$id" > "$STATE/last-result"
 log "live: $id"
 
+# The restarted server has loaded no page code yet: the first request for each
+# kind of page pays for that (seconds for a champion page, which is rendered
+# per request), and with several deploys a day that request was usually a
+# visitor's or a crawler's. Ask for one page of each kind here instead. Nothing
+# below can fail the deploy.
+warm_slug() { "$ROOT/node/bin/node" -e 'const d=require(process.argv[1]);console.log((d[process.argv[2]]||[])[0]?.slug||"")' "$rel/public/data/$1.json" "$1" 2>/dev/null || true; }
+warm_champion=$(warm_slug champions)
+warm_augment=$(warm_slug augments)
+warm_started=$(date +%s)
+for locale in "" /zh-TW /ko /fr; do
+  for path in "" /champions /augments /items /tier-list /patch-notes \
+    ${warm_champion:+"/champions/$warm_champion" "/champions/$warm_champion/plan" "/pick/$warm_champion"} \
+    ${warm_augment:+"/augments/$warm_augment"}; do
+    target="$locale$path"
+    curl -s -o /dev/null --max-time 30 -H "Accept-Language: ${locale:+${locale#/},}en" "http://127.0.0.1:$LIVE_PORT${target:-/}" || true
+  done
+done
+log "warmed in $(( $(date +%s) - warm_started ))s"
+
 # Cloudflare keeps static pages for as long as Next.js says (up to a year), so
 # every switch must empty its cache. deploy.env holds a token that can only
 # purge this zone.

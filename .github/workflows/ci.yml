@@ -40,8 +40,13 @@ jobs:
       - name: Run lint
         run: npm run lint
 
+      # This runner is the Mac mini that also serves wasfun.lol. A build at
+      # normal priority (3 workers, several times a day) starved the web
+      # server: cached pages took 2-4 s at the origin while one ran
+      # (measured 2026-11-13). Background QoS keeps the build on the
+      # efficiency cores, as deploy/mac-mini/deploy.sh already does.
       - name: Build web app
-        run: npm run build
+        run: /usr/sbin/taskpolicy -b npm run build
 
       - name: Verify built public disclosure boundary
         run: python3 scripts/verify_public_bundle_boundary.py

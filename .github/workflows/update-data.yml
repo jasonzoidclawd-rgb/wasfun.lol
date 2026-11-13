@@ -90,7 +90,7 @@ jobs:
         run: npm test
 
       - name: Build before publishing data
-        run: npm run build
+        run: /usr/sbin/taskpolicy -b npm run build
 
       # A GITHUB_TOKEN push starts no workflows, so ci.yml and
       # overlay-builds.yml never see the commit below, yet the Mac mini deploy
