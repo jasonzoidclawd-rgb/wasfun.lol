@@ -2034,6 +2034,7 @@
     "augmentOfferedQ": "{name} est proposé avec deux autres augments. Lequel prendre ?",
     "augmentOfferedA": "Ouvrez l'écran de choix gratuit sur {url}, choisissez votre champion et touchez les trois cartes proposées : il indique laquelle prendre, avec une note pour chacune.",
     "updatedQ": "Ces chiffres sont-ils à jour ?",
-    "updatedA": "Ils proviennent de {source} et ont été actualisés le {date}. Nous vérifions les nouvelles données deux fois par jour."
+    "updatedA": "Ils proviennent de {source} et ont été actualisés le {date}. Nous vérifions les nouvelles données deux fois par jour.",
+    "cite": "Vous citez ces chiffres ? Indiquez le patch et ajoutez un lien vers cette page : {url}"
   }
 }

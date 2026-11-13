@@ -2034,6 +2034,7 @@
     "augmentOfferedQ": "{name} salió junto a otros dos aumentos. ¿Cuál debo elegir?",
     "augmentOfferedA": "Abre la pantalla de elección gratuita en {url}, elige tu campeón y toca las tres cartas que te ofrecieron: te dice cuál tomar, con una nota para cada una.",
     "updatedQ": "¿Qué tan actuales son estas cifras?",
-    "updatedA": "Provienen de {source} y se actualizaron por última vez el {date}. Buscamos datos nuevos dos veces al día."
+    "updatedA": "Provienen de {source} y se actualizaron por última vez el {date}. Buscamos datos nuevos dos veces al día.",
+    "cite": "¿Citas estos datos? Indica el parche y enlaza esta página: {url}"
   }
 }
