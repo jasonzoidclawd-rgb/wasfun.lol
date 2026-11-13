@@ -324,19 +324,43 @@ describe("the 4.0 (Journey to Stardom) guide", () => {
 });
 
 describe("the overlay comparison guide", () => {
-  const TOOLS = ["wasfun.app", "OP.GG Desktop", "Blitz", "YOUR.GG", "aramgg", "ARAMKit", "AramHex", "alunhex"];
+  const TOOLS = ["wasfun.app", "OP.GG Desktop", "Blitz", "Hexgate", "YOUR.GG", "aramgg", "ARAMKit", "AramHex", "alunhex"];
   // each tool's line points at the page it was read on
-  const SOURCES = ["/overlay", "https://op.gg/desktop/en/patch-notes", "https://blitz.gg/lol/overlays", "https://github.com/valkia/aramgg_client", "https://aramkit.com/en-US/client", "https://aramhex.com", "https://alunhex.com"];
+  const SOURCES = [
+    "/overlay",
+    "https://op.gg/desktop/en/patch-notes",
+    "https://blitz.gg/lol/overlays",
+    "https://hexgate.app/blog/aram-mayhem-overlay/",
+    "https://github.com/valkia/aramgg_client",
+    "https://aramkit.com/en-US/client",
+    "https://aramhex.com",
+    "https://alunhex.com",
+  ];
+
+  test("is written in every language, and each title names the count and both platforms", () => {
+    expect(Object.keys(aramMayhemOverlayAppsCompared.translations).sort()).toEqual([...routing.locales].sort());
+    for (const [locale, translation] of Object.entries(aramMayhemOverlayAppsCompared.translations)) {
+      expect(translation!.title, locale).toMatch(/9/);
+      expect(translation!.title, locale).toMatch(/Windows.*Mac/);
+    }
+  });
 
   for (const [locale, translation] of Object.entries(aramMayhemOverlayAppsCompared.translations)) {
-    test(`${locale}: names all eight tools, links each source, and claims no numbers about them`, () => {
+    test(`${locale}: names all nine tools, links each source, and claims no numbers about them`, () => {
       for (const tool of TOOLS) expect(translation!.body, tool).toContain(tool);
-      const links = parseGuideBody(translation!.body).flatMap((block) =>
+      const blocks = parseGuideBody(translation!.body);
+      const links = blocks.flatMap((block) =>
         block.kind === "table" ? block.rows.flatMap((row) => row[0].filter((part) => part.kind === "link").map((part) => (part as { href: string }).href)) : [],
       );
       expect(links).toEqual(SOURCES);
+      // the page says whose tool the first row is before the table starts
+      expect(translation!.body.split("##")[0], "disclosure").toContain("wasfun.app");
       // no win rates, user counts or prices: nothing here is a number we measured
       expect(translation!.body).not.toMatch(/\d(?:[.,]\d+)?\s?%|[$€￦]\s?\d/);
+      // nor a count of games (the rendered-HTML lint's rule, scripts/lint_rendered_html.py)
+      expect(translation!.body).not.toMatch(
+        /\d[\d,.]*\s*(?:games?\b|場對局|场对局|場比賽|场比赛|試合|게임|Spiele[n]?\b|parties\b|partidas\b|игр[ыа]?(?![а-яё])|gier\b|gry\b|trận(?!\p{L})|maç(?!\p{L}))/iu,
+      );
       // a comparison, not a verdict on tools whose accuracy we cannot measure
       expect(`${translation!.title} ${translation!.body}`).not.toMatch(/\bbest overlay\b|\bworst\b|最強的工具|最差|최고의 프로그램|최악/i);
     });
