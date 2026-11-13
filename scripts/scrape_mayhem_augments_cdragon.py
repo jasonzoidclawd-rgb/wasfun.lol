@@ -34,7 +34,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from augment_identity_resolver import normalize_identity_key
 from augment_wiki_feed import WIKI_PAGE_URL, extract_wiki_augments, fetch_wiki_html
@@ -51,7 +51,7 @@ from release_manifest import (
     riot_release_manifests,
 )
 from riot_stringtable_hash import stringtable_key_hash
-from safe_http import read_limited_response
+from safe_http import read_url_with_retries
 
 CDRAGON = "https://raw.communitydragon.org/latest"
 ROSTER_URL = f"{CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json"
@@ -97,8 +97,7 @@ _RULES_TEXT = re.compile(r"<[A-Za-z/][^>]*>|@[^@\s]+@")
 def fetch_json(url: str) -> dict | list:
     print(f"  Fetching {url} ...")
     req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=120) as resp:
-        return json.loads(read_limited_response(resp).decode("utf-8", errors="replace"))
+    return json.loads(read_url_with_retries(req, timeout=120).decode("utf-8", errors="replace"))
 
 
 def norm(s: str) -> str:

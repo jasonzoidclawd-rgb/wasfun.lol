@@ -35,7 +35,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from data_paths import INTERNAL_DATA_DIR
 from locale_registry import LOCALIZED
@@ -47,7 +47,7 @@ from patch_event_projection import (
     english_key,
     locale_text_key,
 )
-from safe_http import read_limited_response
+from safe_http import read_url_with_retries
 
 OUTPUT_PATH = INTERNAL_DATA_DIR / "patch-text-locales.json"
 DDRAGON = "https://ddragon.leagueoflegends.com"
@@ -68,8 +68,7 @@ class TransientError(Exception):
 def fetch_json(url: str) -> Any:
     request = Request(url, headers=HEADERS)
     # A client string table is 10 MB or more.
-    with urlopen(request, timeout=180) as response:
-        return json.loads(read_limited_response(response).decode("utf-8", errors="replace"))
+    return json.loads(read_url_with_retries(request, timeout=180).decode("utf-8", errors="replace"))
 
 
 # ---------------------------------------------------------------- item text

@@ -19,7 +19,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from safe_http import read_url_with_retries
 
 from champion_slug_aliases import canonical_champion_slug
 
@@ -47,8 +49,7 @@ def load_json(path: Path) -> Any:
 
 def fetch_json(url: str) -> Any:
     request = Request(url, headers=HEADERS)
-    with urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8", errors="replace"))
+    return json.loads(read_url_with_retries(request, timeout=30).decode("utf-8", errors="replace"))
 
 
 def normalize_slug(value: Any) -> str:
