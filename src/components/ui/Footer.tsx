@@ -3,8 +3,9 @@ import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
 import { providerMessageKey } from "@/lib/data/stats-provider-shared";
 import { Link } from "@/i18n/navigation";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { Logo, NAV_ITEMS } from "@/components/ui/nav-config";
+import { FOOTER_EXPLORE_EXTRA, Logo, NAV_ITEMS } from "@/components/ui/nav-config";
 import { donateHref } from "@/lib/donate/config";
+import { FooterLanguages } from "@/components/ui/FooterLanguages";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -21,7 +22,7 @@ export async function Footer() {
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
     {
       title: t("exploreTitle"),
-      links: [...NAV_ITEMS.map((n) => ({ href: n.href, label: tn(n.key) })), { href: "/guides", label: tn("guides") }],
+      links: [...NAV_ITEMS, ...FOOTER_EXPLORE_EXTRA].map((n) => ({ href: n.href, label: tn(n.key) })),
     },
     {
       title: t("accountTitle"),
@@ -86,6 +87,7 @@ export async function Footer() {
           ))}
         </div>
       </div>
+      <FooterLanguages />
     </footer>
   );
 }

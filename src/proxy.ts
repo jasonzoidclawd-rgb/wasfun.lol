@@ -26,6 +26,34 @@ export function isNonAsciiPath(pathname: string): boolean {
 }
 
 /**
+ * robots.txt, the sitemap index and its section files. Each fetch is written
+ * to the web log as one `crawl-file {json}` line: the files are prebuilt, so
+ * nothing else on this server sees who asked for them, and without that the
+ * only proof that Google read a sitemap is a dashboard
+ * (scripts/crawl_file_log.py summarises the lines).
+ */
+export function isCrawlFile(pathname: string): boolean {
+  return pathname === "/robots.txt" || pathname === "/sitemap.xml" || /^\/sitemaps\/[a-z0-9-]+\.xml$/.test(pathname);
+}
+
+function logCrawlFile(request: NextRequest): void {
+  // Never let the note fail the file: a robots.txt that answers 5xx stops Google crawling the whole site.
+  try {
+    // the one header the proxy in front sets (Cloudflare Tunnel: cf-connecting-ip); absent elsewhere
+    const trusted = process.env.WASFUN_CLIENT_IP_HEADER?.trim();
+    const entry = {
+      at: new Date().toISOString(),
+      path: request.nextUrl.pathname,
+      ip: (trusted && request.headers.get(trusted)?.split(",")[0]?.trim()) || null,
+      ua: request.headers.get("user-agent")?.slice(0, 300) ?? null,
+    };
+    console.log(`crawl-file ${JSON.stringify(entry)}`);
+  } catch {
+    // unlogged, still served
+  }
+}
+
+/**
  * The host the visitor asked for. Self-hosted `next start -H localhost` behind
  * the Cloudflare tunnel builds request.nextUrl on its own listen address
  * (localhost:3300), so only the forwarded or Host header still names
@@ -80,6 +108,12 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(canonicalRedirect.url, canonicalRedirect.permanent ? 308 : 307);
   }
 
+  // These files have no language: the language middleware must not redirect them or set its cookie.
+  if (isCrawlFile(request.nextUrl.pathname)) {
+    logCrawlFile(request);
+    return NextResponse.next({ request });
+  }
+
   // Run intl middleware first to get locale cookies / redirects.
   const intlResponse = request.nextUrl.pathname === AUTH_CALLBACK_PATH
     ? undefined
@@ -122,5 +156,9 @@ export const config = {
     "/((?!api|_next|_vercel|.*\\..*|manifest\\.json|sw\\.js).*)",
     // a dotted path skips the line above; one with an encoded non-ASCII byte still needs the 404
     "/((?!api|_next|_vercel).*%[89a-fA-F][0-9a-fA-F].*)",
+    // dotted, so the page matcher above skips them; see isCrawlFile
+    "/robots.txt",
+    "/sitemap.xml",
+    "/sitemaps/:path*",
   ],
 };

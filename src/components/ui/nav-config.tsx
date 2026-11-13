@@ -19,6 +19,16 @@ export const NAV_ITEMS = [
   { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim", "/overlay", "/feedback"] },
 ] as const;
 
+/**
+ * Footer "Explore" links after the nav's five. The tier-list index sits under
+ * Augments in the nav and so had no link from any page: only its own rarity
+ * pages were linked (from each augment), never the index itself.
+ */
+export const FOOTER_EXPLORE_EXTRA = [
+  { href: "/tier-list", key: "tierList" },
+  { href: "/guides", key: "guides" },
+] as const;
+
 export function isNavActive(pathname: string, match: readonly (string | RegExp)[]): boolean {
   if (PLAN_TAB.test(pathname) && !match.includes(PLAN_TAB)) return false;
   return match.some((m) => (typeof m === "string" ? pathname === m || pathname.startsWith(m + "/") : m.test(pathname)));

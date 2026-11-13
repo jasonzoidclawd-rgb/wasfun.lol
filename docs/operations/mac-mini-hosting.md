@@ -56,6 +56,18 @@ release does not answer, purge Cloudflare, never retry a failed commit.
 Logs: `/opt/wasfun/log/deploy.log`, `/opt/wasfun/log/web.log` (rotated by
 newsyslog), `/opt/wasfun/state/last-result`, `/opt/wasfun/state/build.log`.
 
+Did Google read the sitemap? Every fetch of `/robots.txt`, `/sitemap.xml` and
+`/sitemaps/*.xml` leaves a `crawl-file {json}` line in `web.log` (time, file,
+address, user agent; `src/proxy.ts`). Summarise them, with each Googlebot or
+Bingbot claim checked by reverse and forward DNS:
+
+```bash
+python3 /Users/jason/Desktop/wasfun.lol/scripts/crawl_file_log.py /opt/wasfun/log/web.log
+```
+
+Search Console's "Couldn't fetch" does not say whether Google tried: a
+verified Googlebot line here does, and no line means it never asked.
+
 Force a rebuild of the same commit (after editing `/etc/wasfun/web.env`):
 
 ```bash
