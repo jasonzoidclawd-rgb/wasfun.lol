@@ -323,16 +323,19 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   const feed = deps.feed();
   if (!feed) return Response.json({ error: "no-stats" }, { status: 503, headers: { "Cache-Control": "no-store" } });
   const changes = championChanges(deps.changes?.() ?? null, feed, champion);
-  const rates = computeChampionRates(feed, deps.catalog(), champion, RATES_MIN_GAMES, changes);
+  const catalog = deps.catalog();
+  const rates = computeChampionRates(feed, catalog, champion, RATES_MIN_GAMES, changes);
   if (!rates) return Response.json({ error: "unknown-champion" }, { status: 404, headers });
   const names = deps.buildNames?.();
   const builds: OverlayBuilds | null = names
-    ? computeOverlayBuilds(feed.champions[champion]?.builds, names.items, names.labels, RATES_MIN_GAMES)
+    ? computeOverlayBuilds(feed.champions[champion]?.builds, names.items, names.labels, RATES_MIN_GAMES, (augmentId) =>
+        catalog.find((row) => row.augmentId === augmentId)?.slug,
+      )
     : null;
   const gamePatch = deps.gamePatch?.() ?? null;
   const additions = deps.additions?.();
   if (additions && gamePatch !== null && additions.patch === gamePatch) {
-    rates.live = liveAugments(deps.catalog(), new Set(additions.augmentIds));
+    rates.live = liveAugments(catalog, new Set(additions.augmentIds));
   }
   return Response.json({ ...rates, gamePatch, builds }, { headers });
 }

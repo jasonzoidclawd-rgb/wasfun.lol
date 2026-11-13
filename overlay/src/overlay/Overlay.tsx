@@ -3,7 +3,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { augmentItemNames } from "../model/augmentItems";
 import { comboFor } from "../model/combos";
 import { allNames, displayName } from "../model/names";
-import { cardTier, tierLetter } from "../model/presentation";
+import { keyAugments } from "../model/keyAugments";
+import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
 import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
@@ -118,10 +119,26 @@ export default function Overlay() {
     if (ratesState.status !== "ready") return null;
     return data ? withGradedAugments(ratesState.rates, data.augments) : ratesState.rates;
   }, [ratesState, data]);
+  // The champion's key augments with a build of their own go into the shop
+  // too, one set each, named in the player's language.
+  const augmentSets = useMemo(() => {
+    if (!fetched?.builds) return [];
+    const locale = badgeLocale(navigator.language);
+    const rows = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
+    const live = new Set(fetched.live.map((augment) => augment.slug));
+    return keyAugments(fetched.augments, fetched.builds, live)
+      .filter((augment) => augment.build)
+      .map((augment) => {
+        const row = rows.get(augment.slug);
+        const name = row ? displayName(row, locale) : (fetched.live.find((a) => a.slug === augment.slug)?.names[0] ?? "");
+        return { slug: augment.slug, name };
+      });
+  }, [fetched, data]);
   const itemSets = useItemSetImport(
     inChampSelect,
     pickedSlug ? pickedChampionId : null,
     fetched?.builds ?? null,
+    augmentSets,
   );
   // The champion whose whole build the shop has (its item sets went in). In
   // game the shop's item set is then the build, and the overlay draws no card

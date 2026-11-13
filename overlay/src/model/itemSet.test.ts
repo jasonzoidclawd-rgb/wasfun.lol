@@ -264,3 +264,50 @@ describe("shopChampionAfter", () => {
     expect(shopChampionAfter(answered("written"), null, "milio")).toBe("milio");
   });
 });
+
+describe("buildItemSets with key augments", () => {
+  const withAugments = parseBuilds({
+    ...body,
+    augments: {
+      bees: { ...body.families[1], key: "crit", pr: 100 },
+      "tank-engine": { ...body.families[0], pr: 100 },
+      "not-a-slug!": body.families[0],
+    },
+  }) as OverlayBuilds;
+
+  it("adds one set per augment that has a build, after the play styles, titled with its name", () => {
+    const sets = buildItemSets(withAugments, "zh-TW", [
+      { slug: "bees", name: "小蜜蜂！" },
+      { slug: "no-build", name: "無出裝" },
+      { slug: "tank-engine", name: "坦克引擎" },
+    ]);
+    expect(sets.map((set) => set.title)).toEqual([
+      `${ITEM_SET_PREFIX}: 暴擊`,
+      `${ITEM_SET_PREFIX}: 鬥士`,
+      `${ITEM_SET_PREFIX}: 增幅 · 小蜜蜂！`,
+      `${ITEM_SET_PREFIX}: 增幅 · 坦克引擎`,
+    ]);
+    // The augment's set is its build laid out as a play style's is.
+    expect(sets[2].blocks).toEqual(buildItemSets(withAugments, "zh-TW")[0].blocks);
+  });
+
+  it("keeps the play styles alone without augments, and drops a slug the answer could not hold", () => {
+    expect(Object.keys(withAugments.augments).sort()).toEqual(["bees", "tank-engine"]);
+    expect(buildItemSets(withAugments, "en").map((set) => set.title)).toEqual([
+      `${ITEM_SET_PREFIX}: Crit`,
+      `${ITEM_SET_PREFIX}: Bruiser`,
+    ]);
+  });
+
+  it("writes at most four augment sets, never two with one title, and none for a blank name", () => {
+    const many = Array.from({ length: 6 }, (_, i) => ({ slug: i % 2 ? "bees" : "tank-engine", name: `A${i}` }));
+    const sets = buildItemSets(withAugments, "en", [{ slug: "bees", name: " " }, { slug: "bees", name: "BEES!" }, { slug: "bees", name: "BEES!" }, ...many]);
+    expect(sets.map((set) => set.title).slice(2)).toEqual([
+      `${ITEM_SET_PREFIX}: Augment · BEES!`,
+      `${ITEM_SET_PREFIX}: Augment · A0`,
+      `${ITEM_SET_PREFIX}: Augment · A1`,
+      `${ITEM_SET_PREFIX}: Augment · A2`,
+    ]);
+    expect(sets.length).toBeLessThanOrEqual(8);
+  });
+});

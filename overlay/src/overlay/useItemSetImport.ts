@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { OverlayBuilds } from "../model/builds";
 import {
+  type AugmentSetName,
   buildItemSets,
   importFollowUp,
   importKey,
@@ -12,21 +13,26 @@ import {
 /** Tries per champion in champion select, and the wait between them. */
 export const IMPORT_ATTEMPTS = 6;
 export const IMPORT_RETRY_MS = 3000;
+// One empty list, so leaving `augments` out never changes the sets between renders.
+const NO_AUGMENTS: readonly AugmentSetName[] = [];
 
 /**
  * Puts the champion's build paths into the League client as item sets while
  * `active` (ARAM Mayhem champion select), so the game's shop shows them on its
  * 建議 tab. The app side (item_sets.rs) does the writing and keeps the
  * player's own sets safe; this decides when to ask: once the champion and its
- * builds are known, again if the client was not ready, and not again once the
+ * builds are known (the champion's play styles, then its key augments), again
+ * if the client was not ready, and not again once the
  * sets are in for this champion and these builds.
  */
 export function useItemSetImport(
   active: boolean,
   championId: number | null,
   builds: OverlayBuilds | null,
+  /** The key augments to add a set for, after the play styles (itemSet.ts). */
+  augments: readonly AugmentSetName[] = NO_AUGMENTS,
 ): ItemSetImportState {
-  const sets = useMemo(() => buildItemSets(builds, navigator.language), [builds]);
+  const sets = useMemo(() => buildItemSets(builds, navigator.language, augments), [builds, augments]);
   const [progress, setProgress] = useState<{
     key: string;
     attempt: number;
