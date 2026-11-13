@@ -5,7 +5,8 @@ import { buildFaqJsonLd, type FaqItem } from "@/lib/seo/faq";
 /**
  * The page's live numbers as questions and answers, always open (no
  * collapsed text for readers or crawlers to miss), with the same text as
- * FAQPage JSON-LD. Nothing when there is nothing to answer.
+ * FAQPage JSON-LD. Nothing when there is nothing to answer. Ends with a
+ * request to name the patch and link the page when quoting the numbers.
  */
 export async function EntityFaq({ items, url, locale, className = "" }: { items: FaqItem[]; url: string; locale: string; className?: string }) {
   if (!items.length) return null;
@@ -22,6 +23,8 @@ export async function EntityFaq({ items, url, locale, className = "" }: { items:
           </div>
         ))}
       </dl>
+      {/* a credit with a link is how a page with no backlinks gets cited (hexdata.com.cn does this on every data page) */}
+      <p className="mt-6 text-xs text-[var(--color-text-muted)]">{t("cite", { url })}</p>
     </section>
   );
 }

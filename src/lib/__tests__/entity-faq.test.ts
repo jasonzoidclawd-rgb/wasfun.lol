@@ -39,6 +39,13 @@ describe("entity FAQ", () => {
     expect(bestPickRound([], 50)).toBeNull();
   });
 
+  test("asks anyone who quotes the numbers to name the patch and link the page", () => {
+    const faq = read("src/components/seo/EntityFaq.tsx");
+    expect(faq).toContain('t("cite", { url })');
+    const en = JSON.parse(read("messages/en.json")).faq as Record<string, string>;
+    expect(en.cite).toContain("{url}");
+  });
+
   test("every language has every FAQ string, with the same placeholders as English", () => {
     const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
     const en = JSON.parse(read("messages/en.json")).faq as Record<string, string>;

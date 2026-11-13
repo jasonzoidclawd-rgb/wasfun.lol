@@ -2034,6 +2034,7 @@
     "augmentOfferedQ": "{name} came up next to two other augments. Which should I take?",
     "augmentOfferedA": "Open the free Pick screen at {url}, choose your champion and tap the three cards you were offered: it shows which one to take, with a grade for each card.",
     "updatedQ": "How current are these numbers?",
-    "updatedA": "They come from {source} and were last refreshed on {date}. We check for new data twice a day."
+    "updatedA": "They come from {source} and were last refreshed on {date}. We check for new data twice a day.",
+    "cite": "Quoting these numbers? Please name the patch and link this page: {url}"
   }
 }
