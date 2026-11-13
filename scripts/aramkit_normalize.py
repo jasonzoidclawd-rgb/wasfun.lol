@@ -391,11 +391,34 @@ def _item_fits(cid: str, payload: object, catalog: dict[str, dict], found: dict)
 
 
 # Builds per augment (champion-details/<id>-single-augments.json, attached by the client as
-# `singleAugments`): for the champion's most played augments, the builds of the games that held
-# it, in the champion builds' own layout cut short. Only augments with MIN_AUGMENT_BUILD_GAMES
-# build games count, at most MAX_AUGMENT_BUILDS of them, most games first.
+# `singleAugments`): for the champion's mainstream augments, the builds of the games that held
+# it, in the champion builds' own layout cut short. Mainstream (`mainstream_augments`): its
+# AUGMENT_BUILDS_BY_GAMES most played augments plus its AUGMENT_BUILDS_BY_WIN best by win rate
+# among those with AUGMENT_BUILDS_STRONG_GAMES games (so Yasuo + BEES, 45,734 games at 75.4% on
+# 16.22 but not among his 10 most played, is kept); each needs MIN_AUGMENT_BUILD_GAMES build games.
 MIN_AUGMENT_BUILD_GAMES = 2000
-MAX_AUGMENT_BUILDS = 10
+AUGMENT_BUILDS_BY_GAMES = 8
+AUGMENT_BUILDS_BY_WIN = 6
+AUGMENT_BUILDS_STRONG_GAMES = 5000
+MAX_AUGMENT_BUILDS = AUGMENT_BUILDS_BY_GAMES + AUGMENT_BUILDS_BY_WIN
+
+
+def mainstream_augments(detail: object) -> list[str] | None:
+    """Roster ids of the champion's mainstream augments (see above), from its champion file's
+    `augments.all`; None when that list does not read."""
+    rows = ((detail.get("augments") or {}).get("all") if isinstance(detail, dict) else None)
+    if not isinstance(rows, list):
+        return None
+    good = [r for r in rows if isinstance(r, dict) and isinstance(r.get("sampleCount"), int)
+            and not isinstance(r.get("sampleCount"), bool) and isinstance(r.get("winRate"), (int, float))]
+    by_games = sorted(good, key=lambda r: -r["sampleCount"])[:AUGMENT_BUILDS_BY_GAMES]
+    strong = [r for r in good if r["sampleCount"] >= AUGMENT_BUILDS_STRONG_GAMES]
+    by_win = sorted(strong, key=lambda r: (-r["winRate"], -r["sampleCount"]))[:AUGMENT_BUILDS_BY_WIN]
+    out: list[str] = []
+    for r in by_games + by_win:
+        if str(r.get("id")) not in out:
+            out.append(str(r.get("id")))
+    return out
 AUGMENT_BUILD_FAMILIES = 2
 AUGMENT_BUILD_CORES = 3
 AUGMENT_BUILD_SLOTS = ("1", "2", "3")
@@ -416,6 +439,7 @@ def _augment_builds(cid: str, payload: object, catalog: dict[str, dict], found: 
         found["augmentBuildsNotRecognised"].append([cid, f"{where}: no builds list"])
         return None
     items_by = {str(r.get("augmentId")): r for r in single.get("items") or [] if isinstance(r, dict)}
+    wanted = mainstream_augments(payload)
     out: dict[str, dict] = {}
     rows = [r for r in single["builds"] if isinstance(r, dict)]
     for row in sorted(rows, key=lambda r: -(r.get("sampleCount") if isinstance(r.get("sampleCount"), int) else -1)):
@@ -423,6 +447,8 @@ def _augment_builds(cid: str, payload: object, catalog: dict[str, dict], found: 
         augment = (catalog.get(roster) or {}).get("augmentId")
         games = row.get("sampleCount")
         if roster in HEADLINER_UPGRADE_IDS or not augment or not isinstance(games, int) or games < MIN_AUGMENT_BUILD_GAMES:
+            continue
+        if wanted is not None and roster not in wanted:
             continue
         item_row = items_by.get(roster) or {}
         local = {"buildsMissing": [], "buildsNotRecognised": []}

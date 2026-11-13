@@ -49,7 +49,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from aramgg_client import HttpStatusError, MalformedResponse, TransportError, USER_AGENT
 from aramkit_contract import BRACKET, DATA_HOST, HIGH_BRACKET, SITE_URL
-from aramkit_normalize import data_paths_from_page, newest_data_path
+from aramkit_normalize import data_paths_from_page, mainstream_augments, newest_data_path
 
 
 class AccessDenied(TransportError):
@@ -66,21 +66,25 @@ _open = build_opener(_NoRedirect).open
 VERSION_PAGE = f"{SITE_URL}/en-US"
 
 
-# Per-augment build rows kept per champion: the ones with the most build games. The normalizer
-# keeps fewer (aramkit_normalize.MAX_AUGMENT_BUILDS); this only bounds the raw archive.
+# Per-augment build rows kept per champion when its champion file names no augments: the ones
+# with the most build games. This only bounds the raw archive; the normalizer picks its own.
 SINGLE_AUGMENT_KEEP = 16
 
 
-def keep_main_single_augments(payload: object) -> object:
-    """`{items: [...], builds: [...]}` cut to the SINGLE_AUGMENT_KEEP augments whose `builds` row
-    has the most games (their `items` rows too). Rows are not changed; anything else is
-    returned as it came, for the normalizer to report."""
+def keep_main_single_augments(payload: object, wanted: list[str] | None = None) -> object:
+    """`{items: [...], builds: [...]}` cut to the `wanted` roster ids (the champion's mainstream
+    augments, aramkit_normalize.mainstream_augments), else to the SINGLE_AUGMENT_KEEP whose
+    `builds` row has the most games; their `items` rows too. Rows are not changed; anything
+    else is returned as it came, for the normalizer to report."""
     if not isinstance(payload, dict) or not isinstance(payload.get("builds"), list):
         return payload
     def games(row: object) -> float:
         n = row.get("sampleCount") if isinstance(row, dict) else None
         return n if isinstance(n, (int, float)) and not isinstance(n, bool) else -1
-    builds = sorted(payload["builds"], key=games, reverse=True)[:SINGLE_AUGMENT_KEEP]
+    if wanted is not None:
+        builds = [r for r in payload["builds"] if isinstance(r, dict) and str(r.get("augmentId")) in wanted]
+    else:
+        builds = sorted(payload["builds"], key=games, reverse=True)[:SINGLE_AUGMENT_KEEP]
     kept = {r.get("augmentId") for r in builds if isinstance(r, dict)}
     items = payload.get("items")
     if isinstance(items, list):
@@ -150,7 +154,7 @@ class AramkitHttpClient:
                 if exc.status != 404:
                     raise
                 single = None
-            both["all"]["singleAugments"] = keep_main_single_augments(single)
+            both["all"]["singleAugments"] = keep_main_single_augments(single, mainstream_augments(both["all"]))
         return both
 
     def fetch_stats_file(self, file: str, bracket: str | None = None) -> object:

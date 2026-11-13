@@ -146,7 +146,7 @@ def single_augments(i: int) -> dict:
     2026-11-13): one `builds` row and one `items` row per augment the champion took, each in the
     champion file's own builds/items layout. Here: a mainstream augment, a smaller one that still
     counts, one under MIN_AUGMENT_BUILD_GAMES, a Headliner upgrade and an augment our catalog lacks."""
-    picked = AUGMENTS[i % 40:(i % 40) + 3]
+    picked = AUGMENTS[i % 40:(i % 40) + 12][::-1][:3]  # the champion file's three most played
     families = item_builds(i)["filtered"]["archetypes"]
     rows = [(int(picked[0]), 34_591 + i), (int(picked[1]), 2_500), (int(picked[2]), 1_500), (3170, 9_000), (999999, 9_000)]
     return {"builds": [{"augmentId": a, "sampleCount": g, "pickRate": 0.01, "archetypes": families} for a, g in rows],
@@ -375,7 +375,7 @@ class Normalize(unittest.TestCase):
     def test_builds_per_augment_keep_the_mainstream_augments_cut_short(self):
         batch, report = self.batch()
         champ = batch.champions[0]
-        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:3]]
+        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:12][::-1][:3]]
         per = champ.builds["augmentBuilds"]
         # our augmentNameIds, most games first; under MIN_AUGMENT_BUILD_GAMES, Headliner and unknown left out
         self.assertEqual(list(per), picked[:2])
@@ -414,7 +414,7 @@ class Normalize(unittest.TestCase):
             single["builds"][0] = {**single["builds"][0], "archetypes": [{"key": "crit", "sampleCount": 9, "pickRate": 0.1, "winRate": "high"}]}
         batch, report = self.batch(break_one)
         self.assertEqual(report["augmentBuildsNotRecognised"][0][0].split()[0], batch.champions[0].source_champion_id)
-        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:3]]
+        picked = [CATALOG[r]["augmentId"] for r in AUGMENTS[0:12][::-1][:3]]
         self.assertEqual(list(batch.champions[0].builds["augmentBuilds"]), [picked[1]])
         self.assertIn("augmentBuilds", batch.champions[1].builds)
 
@@ -426,6 +426,19 @@ class Normalize(unittest.TestCase):
         self.assertEqual([r["augmentId"] for r in kept["builds"]], list(range(39, 39 - SINGLE_AUGMENT_KEEP, -1)))
         self.assertEqual(sorted(r["augmentId"] for r in kept["items"]), sorted(r["augmentId"] for r in kept["builds"]))
         self.assertIsNone(keep_main_single_augments(None))
+        self.assertEqual([r["augmentId"] for r in keep_main_single_augments(doc, ["3", "7"])["builds"]], [3, 7])
+
+    def test_mainstream_augments_are_the_most_played_plus_the_strongest(self):
+        from aramkit_normalize import AUGMENT_BUILDS_BY_GAMES, mainstream_augments
+        rows = [{"id": n, "sampleCount": 100_000 - n * 1000, "winRate": 0.5} for n in range(20)]
+        rows.append({"id": 99, "sampleCount": 45_734, "winRate": 0.7539})  # Yasuo + BEES, 16.22
+        rows.append({"id": 98, "sampleCount": 900, "winRate": 0.9})  # too few games to count as strong
+        got = mainstream_augments({"augments": {"all": rows}})
+        self.assertEqual(got[:AUGMENT_BUILDS_BY_GAMES], [str(n) for n in range(AUGMENT_BUILDS_BY_GAMES)])
+        self.assertIn("99", got)
+        self.assertNotIn("98", got)
+        self.assertEqual(len(got), len(set(got)))
+        self.assertIsNone(mainstream_augments({}))
 
     def test_linked_rows_that_yield_no_fit_are_reported(self):
         def only_unknown(glob, index, details):
