@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { getGuide } from "@/lib/guides/catalog";
 import { headlinerText, loadHeadliners, localizeHeadliners } from "@/lib/headliners";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -20,6 +21,8 @@ export default async function HeadlinersPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("headliners");
   const bands = localizeHeadliners(file, locale);
   const intro = headlinerText(file.intro, locale);
+  // the release that brought Headliners: its new and removed augments, in this language
+  const release = getGuide("aram-mayhem-4-0", locale);
   return (
     <section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
       <h1 className="bc-h1 mt-0">{t("title")}</h1>
@@ -48,6 +51,13 @@ export default async function HeadlinersPage({ params }: { params: Promise<{ loc
         ))}
       </ul>
       <p className="mt-6 text-[12px] leading-snug text-[var(--color-text-muted)]">{t("source")}</p>
+      {release && (
+        <p className="mt-4 text-[14px]">
+          <Link href={`/guides/${release.slug}`} className="bc-link">
+            {release.title} →
+          </Link>
+        </p>
+      )}
       <p className="mt-2 text-[13px]">
         <Link href="/pick" className="bc-link">
           {t("openPick")}

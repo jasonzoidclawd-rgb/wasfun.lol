@@ -5,7 +5,8 @@ import path from "node:path";
 // Riot's own words for the mode and for "augment" in each language (CDragon
 // stringtables; MODE_NAMES in src/lib/seo/llms-txt.ts). A visitor reading their
 // own language should meet the client's words, not a mainland, English or
-// made-up stand-in. fr and vi keep "ARAM Mayhem" (no Riot name in use there).
+// made-up stand-in. fr keeps "ARAM Mayhem" in its body copy (no Riot name in
+// use there); vi leads its search titles with Riot VN's "ARAM Hỗn Loạn" below.
 const FORBIDDEN: Record<string, RegExp[]> = {
   "zh-TW": [/大亂鬥/, /增強(?!版)/, /增幅符文/, /增幅(?!裝置)/],
   "zh-CN": [/ARAM ?大乱斗/, /增幅装置/, /增幅条目/],
@@ -33,14 +34,16 @@ const ALLOWED_KEYS = new Set([
   "damageSim.fxAmpTotal",
 ]);
 
-// The words players type into a search box, which are not Riot's: TW players say
-// 大亂鬥 or 海斗 for the mode, mainland players 海斗 (Jason, 2026-10-26; zh-CN
-// guides write "海克斯大乱斗（简称海斗）"). They may appear only in parentheses
-// right after Riot's name, so the official name always leads, and every
-// search-facing title plus the footer line on every page must carry them.
+// The words players type into a search box, which are not Riot's: TW players
+// search 海克斯大亂鬥 (Google's suggestions for it on 2026-11-13: 數據網站, 數據,
+// 排行, 所有增幅, 攻略, 4.0) and shorten it to 海鬥; bare 海斗 suggests an anime
+// character there, so zh-TW no longer carries it. Mainland players say 海斗
+// (zh-CN guides write "海克斯大乱斗（简称海斗）"). They may appear only in
+// parentheses right after Riot's name, so the official name always leads, and
+// every search-facing title plus the footer line on every page must carry them.
 const SEARCH_ALIASES: Record<string, { form: RegExp; keys: string[] }> = {
   "zh-TW": {
-    form: /大混戰（大亂鬥、海斗[^）]*）/g,
+    form: /大混戰（海克斯大亂鬥、海鬥[^）]*）/g,
     keys: [
       "metadata.title",
       "metadata.description",
@@ -52,6 +55,9 @@ const SEARCH_ALIASES: Record<string, { form: RegExp; keys: string[] }> = {
       "augments.metaDetailTitle",
       "augments.metaDetailDescription",
       "items.metaDetailDescription",
+      "tiers.metaIndexTitle",
+      "tiers.metaTitle",
+      "overlay.metaTitle",
       "footer.tagline",
     ],
   },
@@ -97,6 +103,20 @@ for (const [locale, riotName] of Object.entries({
 })) {
   SEARCH_ALIASES[locale] = { form: new RegExp(`${riotName} \\(ARAM Mayhem\\)`, "g"), keys: ENGLISH_ALIAS_KEYS };
 }
+// Riot VN's client and patch notes call the mode "ARAM Hỗn Loạn" (the vi-vn
+// lead of the 26.21 notes in public/data/patch-notes.json), and the pages that
+// rank for Vietnamese searches use it; the English name stays as the alias.
+SEARCH_ALIASES.vi = { form: /ARAM Hỗn Loạn \(ARAM Mayhem\)/g, keys: ENGLISH_ALIAS_KEYS };
+
+// What a player types to find an in-game helper, per language, belongs in the
+// overlay page's search title: it used to say only "wasfun.app for Windows and
+// Mac", which matches no search at all.
+const OVERLAY_TITLE: Record<string, RegExp> = {
+  en: /ARAM Mayhem Overlay/,
+  "zh-TW": /輔助工具/,
+  "zh-CN": /助手/,
+  ko: /칼바람 아수라장 증강 티어 프로그램/,
+};
 
 // The mode's name as each language's search titles spell it. A champion, augment
 // or item page is found by "<name> + mode", and the augment pages, the most
@@ -139,6 +159,16 @@ describe("Riot's mode and augment words", () => {
       expect(offenders).toEqual([]);
     });
   }
+
+  test("every language's overlay page title names the mode", () => {
+    for (const file of readdirSync(path.join(process.cwd(), "messages")).filter((name) => name.endsWith(".json"))) {
+      const locale = file.replace(/\.json$/, "");
+      const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", file), "utf8"));
+      const title: string = messages.overlay?.metaTitle ?? "";
+      expect(title, locale).toMatch(MODE_IN_TITLE[locale]);
+      if (OVERLAY_TITLE[locale]) expect(title, locale).toMatch(OVERLAY_TITLE[locale]);
+    }
+  });
 
   for (const [locale, { form, keys }] of Object.entries(SEARCH_ALIASES)) {
     test(`${locale} titles carry the words players search`, () => {

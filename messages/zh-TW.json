@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "隨機單中：大混戰（大亂鬥、海斗）強度榜：增幅裝置推薦與英雄出裝",
-    "description": "英雄聯盟隨機單中：大混戰（大亂鬥、海斗、ARAM Mayhem）的增幅裝置強度榜、每位英雄各選擇輪的增幅裝置勝率、出裝與版本更新。"
+    "title": "大混戰（海克斯大亂鬥、海鬥）數據網站：增幅裝置排行、英雄出裝攻略",
+    "description": "英雄聯盟隨機單中：大混戰（海克斯大亂鬥、海鬥、ARAM Mayhem）數據網站：所有增幅裝置的強度排行、每位英雄各選擇輪的增幅裝置勝率、出裝攻略與版本更新。"
   },
   "nav": {
     "home": "首頁",
@@ -198,13 +198,13 @@
   "champion": {
     "indexTitle": "英雄",
     "indexSubtitle": "{count} 名英雄 — 點擊查看為該英雄排序的增幅裝置",
-    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）英雄強度榜",
+    "metaTitle": "隨機單中：大混戰（海克斯大亂鬥、海鬥）英雄強度榜",
     "metaDescription": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、選用率與在地化英雄數據。",
     "metaDescriptionNoPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率與在地化英雄數據。",
     "metaDescriptionPartialPickRate": "瀏覽所有隨機單中：大混戰英雄的即時階級、勝率、可取得的選用率與在地化英雄數據。",
-    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）出裝與增幅裝置推薦",
-    "metaDetailDescription": "{name} 在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：增幅裝置評級、鞋子與出裝順序，以及對局用的選擇畫面。",
-    "metaLiveStats": "{name} 在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：{tier} 級，勝率 {wr}，選用率 {pr}。",
+    "metaDetailTitle": "{name} 大混戰（海克斯大亂鬥、海鬥）出裝與增幅裝置推薦",
+    "metaDetailDescription": "{name} 在隨機單中：大混戰（海克斯大亂鬥、海鬥）{patch} 版本：增幅裝置評級、鞋子與出裝順序，以及對局用的選擇畫面。",
+    "metaLiveStats": "{name} 在隨機單中：大混戰（海克斯大亂鬥、海鬥）{patch} 版本：{tier} 級，勝率 {wr}，選用率 {pr}。",
     "metaLiveAugments": "最佳增幅裝置：{augments}。",
     "metaLiveTail": "另有鞋子、出裝順序與對局用的選擇畫面。",
     "augments": "最佳增幅裝置",
@@ -372,11 +372,11 @@
   "augments": {
     "title": "增幅裝置",
     "subtitle": "{count} 個可用增幅裝置 · 版本 {patch}",
-    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）增幅裝置大全：效果與強度",
+    "metaTitle": "大混戰（海克斯大亂鬥、海鬥）所有增幅裝置：效果與強度一覽",
     "metaDescription": "隨機單中：大混戰所有增幅裝置的全英雄勝率與選取率、稀有度、版本變更與已移除的增幅裝置。",
-    "metaDetailTitle": "{name} 大混戰（大亂鬥、海斗）增幅裝置：效果與強度",
-    "metaDetailDescription": "{name} 是隨機單中：大混戰（大亂鬥、海斗）的{rarity}增幅裝置。查看效果脈絡、版本狀態與公開英雄強力組合。",
-    "metaLiveStats": "{name}（{rarity}）在隨機單中：大混戰（大亂鬥、海斗）{patch} 版本：勝率 {wr}，選用率 {pr}。",
+    "metaDetailTitle": "{name} 大混戰（海克斯大亂鬥、海鬥）增幅裝置：效果與強度",
+    "metaDetailDescription": "{name} 是隨機單中：大混戰（海克斯大亂鬥、海鬥）的{rarity}增幅裝置。查看效果脈絡、版本狀態與公開英雄強力組合。",
+    "metaLiveStats": "{name}（{rarity}）在隨機單中：大混戰（海克斯大亂鬥、海鬥）{patch} 版本：勝率 {wr}，選用率 {pr}。",
     "metaLiveStatsShort": "{patch} 版本：勝率 {wr}，選用率 {pr}。",
     "metaLiveTail": "查看效果、適合的英雄與第幾輪拿最好。",
     "search": "搜尋名稱、套組或效果...",
@@ -470,7 +470,7 @@
     "title": "隨機單中：大混戰裝備",
     "subtitle": "大混戰專屬裝備與調整裝備數據",
     "metaDetailTitle": "{name} 隨機單中：大混戰裝備",
-    "metaDetailDescription": "查看 {name} 的裝備屬性、價格、效果、合成路線與隨機單中：大混戰（大亂鬥、海斗）調整。",
+    "metaDetailDescription": "查看 {name} 的裝備屬性、價格、效果、合成路線與隨機單中：大混戰（海克斯大亂鬥、海鬥）調整。",
     "patchSummaryTitle": "版本摘要",
     "patchSummaryBody": "本頁的 {name} 裝備內容反映 {patch} 版本的隨機單中：大混戰公開資料。",
     "tierStarter": "入門",
@@ -1140,7 +1140,7 @@
     "errorRetry": "再試一次"
   },
   "footer": {
-    "tagline": "你的隨機單中：大混戰（大亂鬥、海斗）決策引擎。",
+    "tagline": "你的隨機單中：大混戰（海克斯大亂鬥、海鬥）決策引擎。",
     "exploreTitle": "探索",
     "accountTitle": "帳號",
     "legalTitle": "法律",
@@ -1418,8 +1418,8 @@
     "oddsStep": "第 {from} 輪 → 第 {to} 輪",
     "oddsAfter": "上一輪{rarity}",
     "oddsNote": "資料來自本版本的對戰。輪次依實際選取增幅裝置的順序計算。",
-    "metaIndexTitle": "大混戰（大亂鬥、海斗）增幅裝置強度榜：最強增幅裝置排名",
-    "metaTitle": "大混戰（大亂鬥、海斗）{rarity}增幅裝置強度榜"
+    "metaIndexTitle": "大混戰（海克斯大亂鬥、海鬥）增幅裝置排行：最強增幅裝置強度榜",
+    "metaTitle": "大混戰（海克斯大亂鬥、海鬥）{rarity}增幅裝置強度榜"
   },
   "method": {
     "title": "我們如何評級",
@@ -1487,6 +1487,7 @@
     }
   },
   "overlay": {
+    "metaTitle": "大混戰（海克斯大亂鬥、海鬥）增幅裝置輔助工具：選卡畫面顯示評級（Windows、Mac）",
     "title": "wasfun.app：Windows 與 Mac 版",
     "lead": "在你拿到的每張增幅裝置卡上顯示評級，依你正在玩的英雄計算，並附上勝率與選取率。免費下載。",
     "heroCta": "免費取得",
@@ -1732,7 +1733,7 @@
     "footnoteChampionEmpirical": "勝率與選用率是 {champion} 自身搭配每個增幅裝置的數據，來自 {source}；選擇某一次選取時只顯示該次的數據。少於 {min} 場的列會變暗並排在最後。每條理由比較該增幅裝置在 {champion} 身上與在所有英雄身上的表現。",
     "wrNote_globalCopy": "來源的分英雄增幅裝置 WR 只是整體 WR 的複製值。",
     "wrNote_championSpecific": "{source} 公布各英雄專屬的增幅裝置勝率，但此表只顯示每個增幅裝置在所有英雄合計的數值。",
-    "metaTitle": "{champion} 大混戰（大亂鬥、海斗）攻略：該選的增幅裝置",
+    "metaTitle": "{champion} 大混戰（海克斯大亂鬥、海鬥）攻略：該選的增幅裝置",
     "metaDescription": "列出 {champion} 所有可用增幅裝置，顯示 {champion} 自身的勝率與選用率，包含整體與每一次選取。",
     "unavailable": "攻略目前無法使用。",
     "pickerTitle": "英雄攻略",
@@ -1989,7 +1990,7 @@
   },
   "guides": {
     "title": "攻略文章",
-    "metaTitle": "隨機單中：大混戰（大亂鬥、海斗）攻略文章：增幅裝置、出裝與版本改動",
+    "metaTitle": "隨機單中：大混戰（海克斯大亂鬥、海鬥）攻略文章：增幅裝置、出裝與版本改動",
     "metaDescription": "隨機單中：大混戰的增幅裝置與出裝攻略，依實際對局數據撰寫：各職業拿哪些增幅裝置贏得最多，以及每個版本改了什麼。",
     "lead": "大混戰的增幅裝置與出裝攻略，依我們的對局數據撰寫。文章裡的表格會隨資料更新。",
     "otherLanguage": "這個語言還沒有文章，以下是英文版。",

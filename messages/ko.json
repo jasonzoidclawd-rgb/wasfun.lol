@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "무작위 총력전: 아수라장(칼바람) 증강 티어 리스트와 빌드",
+    "title": "칼바람 아수라장 증강 티어 리스트와 빌드 (무작위 총력전: 아수라장)",
     "description": "리그 오브 레전드 무작위 총력전: 아수라장(칼바람 아수라장, 증바람, ARAM Mayhem)의 증강 티어 리스트, 챔피언별·선택 차례별 증강 승률, 아이템 빌드와 패치 노트."
   },
   "nav": {
@@ -198,7 +198,7 @@
   "champion": {
     "indexTitle": "챔피언",
     "indexSubtitle": "{count}명의 챔피언 — 클릭하여 해당 챔피언에 맞춘 증강 순위 확인",
-    "metaTitle": "무작위 총력전: 아수라장 챔피언 티어 리스트",
+    "metaTitle": "칼바람 아수라장 챔피언 티어 리스트 (무작위 총력전: 아수라장)",
     "metaDescription": "모든 아수라장 챔피언의 실시간 티어, 승률, 선택률, 현지화된 챔피언 스탯을 확인하세요.",
     "metaDescriptionNoPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 현지화된 챔피언 스탯을 확인하세요.",
     "metaDescriptionPartialPickRate": "모든 아수라장 챔피언의 실시간 티어, 승률, 제공되는 범위의 선택률, 현지화된 챔피언 스탯을 확인하세요.",
@@ -372,7 +372,7 @@
   "augments": {
     "title": "증강",
     "subtitle": "{count}개 사용 가능 증강 · 패치 {patch}",
-    "metaTitle": "무작위 총력전: 아수라장 증강 목록",
+    "metaTitle": "칼바람 아수라장 증강 목록 (무작위 총력전: 아수라장)",
     "metaDescription": "아수라장 모든 증강의 전체 챔피언 승률·선택률, 희귀도, 패치 변경, 삭제된 증강.",
     "metaDetailTitle": "{name} 롤 아수라장 증강: 효과와 티어",
     "metaDetailDescription": "{name}은 {rarity} 아수라장 증강입니다. 효과 맥락, 패치 상태, 공개 챔피언 강력 조합을 확인하세요.",
@@ -1418,7 +1418,7 @@
     "oddsStep": "{from}라운드 → {to}라운드",
     "oddsAfter": "이전 {rarity}",
     "oddsNote": "이번 패치 게임 기준입니다. 라운드는 실제로 고른 증강의 순서로 셉니다.",
-    "metaIndexTitle": "아수라장 증강 티어 리스트: 최고의 증강",
+    "metaIndexTitle": "칼바람 아수라장 증강 티어 리스트: 최고의 증강",
     "metaTitle": "아수라장 {rarity} 증강 티어 리스트"
   },
   "method": {
@@ -1487,6 +1487,7 @@
     }
   },
   "overlay": {
+    "metaTitle": "칼바람 아수라장 증강 티어 프로그램: 게임 화면에 증강 등급 표시 (Windows·Mac)",
     "title": "wasfun.app (Windows·Mac)",
     "lead": "제시되는 모든 증강 카드에 지금 플레이하는 챔피언 기준 등급과 승률, 픽률을 표시합니다. 무료로 다운로드할 수 있습니다.",
     "heroCta": "무료로 받기",

@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { GUIDES } from "@/content/guides";
+import { RELEASE_4_0, aramMayhem40 } from "@/content/guides/aram-mayhem-4-0";
+import { aramMayhemOverlayAppsCompared } from "@/content/guides/aram-mayhem-overlay-apps-compared";
 import { routing } from "@/i18n/routing";
 import { getGuide, guideParams, guidesMentioning, listGuides, type Guide } from "@/lib/guides/catalog";
 import { mentionedEntities, parseGuideBody, parseInline } from "@/lib/guides/markdown";
@@ -266,6 +268,101 @@ describe("published guides", () => {
       };
       const en = shape("en");
       for (const locale of Object.keys(guide.translations)) expect(shape(locale), locale).toEqual(en);
+    });
+  }
+});
+
+describe("the 4.0 (Journey to Stardom) guide", () => {
+  const notes = publicJson("patch-notes.json").patches.find((p: { version: string }) => p.version === RELEASE_4_0.patch)?.modeNotes?.mayhem;
+  const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const bySlug = new Map<string, { name: string; rarity: string }>(
+    publicJson("augments.json").augments.map((a: { slug: string; name: string; rarity: string }) => [a.slug, a]),
+  );
+  const names = (slugs: readonly string[]) => slugs.map((slug) => key(bySlug.get(slug)!.name)).sort();
+
+  // Riot's notes leave the scraped window after a few patches; the guide then
+  // stands as the record, so the pin holds only while the notes are present.
+  test.skipIf(!notes)("its lists and release names are Riot's 26.21 notes, word for word", () => {
+    for (const rarity of ["silver", "gold", "prismatic"] as const) {
+      const listed = notes.newAugments.filter((a: { rarity: string }) => a.rarity === rarity).map((a: { name: string }) => key(a.name));
+      expect(names(RELEASE_4_0[rarity]), rarity).toEqual(listed.sort());
+      for (const slug of RELEASE_4_0[rarity]) expect(bySlug.get(slug)!.rarity, slug).toBe(rarity);
+    }
+    expect(names(RELEASE_4_0.removed)).toEqual(notes.removedAugments.map(key).sort());
+    expect(notes.counts).toMatchObject({ headliners: 8, newAugments: 35, removedAugments: 13 });
+    const patchLocale: Record<string, string> = { en: "en", "zh-TW": "zh-tw", ja: "ja-jp", ko: "ko-kr", es: "es-mx", "pt-BR": "pt-br", de: "de-de", fr: "fr-fr", ru: "ru-ru", vi: "vi-vn", pl: "pl-pl" };
+    for (const [locale, name] of Object.entries(RELEASE_4_0.names)) expect(notes.lead[patchLocale[locale]], locale).toContain(name);
+    // no Riot name for the release in these two: the guide must not make one up
+    expect(notes.lead["zh-cn"]).toBeUndefined();
+    expect(notes.lead["tr-tr"]).toBeUndefined();
+  });
+
+  test("is written in every language, each naming the release the way its players search it", () => {
+    expect(Object.keys(aramMayhem40.translations).sort()).toEqual([...routing.locales].sort());
+    const searched: Record<string, RegExp> = {
+      en: /ARAM Mayhem 4\.0 \(Journey to Stardom\)/,
+      "zh-TW": /海鬥4\.0（海克斯大亂鬥4\.0）.*星途璀璨/,
+      "zh-CN": /海斗4\.0（海克斯大乱斗4\.0）/,
+      ja: /スターダムへの道/,
+      ko: /스타덤을 향한 여정/,
+      es: /Camino al Estrellato/,
+      "pt-BR": /Jornada ao Estrelato/,
+      de: /Der Weg zum Ruhm/,
+      fr: /Voyage vers la célébrité/,
+      ru: /Путь к славе/,
+      vi: /ARAM Hỗn Loạn.*Hành Trình Đến Với Danh Vọng/,
+      tr: /ARAM: Şamata \(ARAM Mayhem\) 4\.0/,
+      pl: /Droga do Sławy/,
+    };
+    for (const [locale, translation] of Object.entries(aramMayhem40.translations)) {
+      expect(translation!.title, locale).toMatch(searched[locale]);
+      expect(translation!.title, locale).toContain("4.0");
+      // the guide rule: no win rates in the prose
+      expect(translation!.body, locale).not.toMatch(/\d(?:[.,]\d+)?\s?%/);
+    }
+  });
+});
+
+describe("the overlay comparison guide", () => {
+  const TOOLS = ["wasfun.app", "OP.GG Desktop", "Blitz", "Hexgate", "YOUR.GG", "aramgg", "ARAMKit", "AramHex", "alunhex"];
+  // each tool's line points at the page it was read on
+  const SOURCES = [
+    "/overlay",
+    "https://op.gg/desktop/en/patch-notes",
+    "https://blitz.gg/lol/overlays",
+    "https://hexgate.app/blog/aram-mayhem-overlay/",
+    "https://github.com/valkia/aramgg_client",
+    "https://aramkit.com/en-US/client",
+    "https://aramhex.com",
+    "https://alunhex.com",
+  ];
+
+  test("is written in every language, and each title names the count and both platforms", () => {
+    expect(Object.keys(aramMayhemOverlayAppsCompared.translations).sort()).toEqual([...routing.locales].sort());
+    for (const [locale, translation] of Object.entries(aramMayhemOverlayAppsCompared.translations)) {
+      expect(translation!.title, locale).toMatch(/9/);
+      expect(translation!.title, locale).toMatch(/Windows.*Mac/);
+    }
+  });
+
+  for (const [locale, translation] of Object.entries(aramMayhemOverlayAppsCompared.translations)) {
+    test(`${locale}: names all nine tools, links each source, and claims no numbers about them`, () => {
+      for (const tool of TOOLS) expect(translation!.body, tool).toContain(tool);
+      const blocks = parseGuideBody(translation!.body);
+      const links = blocks.flatMap((block) =>
+        block.kind === "table" ? block.rows.flatMap((row) => row[0].filter((part) => part.kind === "link").map((part) => (part as { href: string }).href)) : [],
+      );
+      expect(links).toEqual(SOURCES);
+      // the page says whose tool the first row is before the table starts
+      expect(translation!.body.split("##")[0], "disclosure").toContain("wasfun.app");
+      // no win rates, user counts or prices: nothing here is a number we measured
+      expect(translation!.body).not.toMatch(/\d(?:[.,]\d+)?\s?%|[$€￦]\s?\d/);
+      // nor a count of games (the rendered-HTML lint's rule, scripts/lint_rendered_html.py)
+      expect(translation!.body).not.toMatch(
+        /\d[\d,.]*\s*(?:games?\b|場對局|场对局|場比賽|场比赛|試合|게임|Spiele[n]?\b|parties\b|partidas\b|игр[ыа]?(?![а-яё])|gier\b|gry\b|trận(?!\p{L})|maç(?!\p{L}))/iu,
+      );
+      // a comparison, not a verdict on tools whose accuracy we cannot measure
+      expect(`${translation!.title} ${translation!.body}`).not.toMatch(/\bbest overlay\b|\bworst\b|最強的工具|最差|최고의 프로그램|최악/i);
     });
   }
 });
