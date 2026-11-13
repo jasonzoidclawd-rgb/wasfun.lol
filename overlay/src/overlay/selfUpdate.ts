@@ -16,7 +16,10 @@ const RETRY_WHEN_BUSY_MS = 30_000;
  * Keeps the app current without a window: checks shortly after launch, every
  * few hours and when the tray asks, and installs once no game is running. The
  * installer restarts the app. Every step is written to the tray's update line
- * (tray.rs), so a check from the tray always answers.
+ * (tray.rs), so a check from the tray always answers. A test build (no
+ * release key) cannot use the updater: its line names the latest release,
+ * and a check asked from the tray installs that release over it
+ * (release_install.rs), again only once no game is running.
  */
 export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
   const [progress, setProgress] = useState<UpdateProgress>({ step: "idle" });
@@ -39,14 +42,37 @@ export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
       if (!cancelled) setProgress(next);
     };
 
-    const run = async () => {
+    const waitForNoGame = async (version: string) => {
+      // Never replace the app under a running game.
+      while (gameRunningRef.current) {
+        show({ step: "waiting", version });
+        await new Promise((resolve) => setTimeout(resolve, RETRY_WHEN_BUSY_MS));
+        if (cancelled) return false;
+      }
+      return true;
+    };
+
+    const run = async (askedFromTray = false) => {
       if (busy) return;
       busy = true;
       try {
         // Store installs are updated by the Microsoft Store; a local build has no release key.
         const source = await invoke<string>("update_source").catch(() => "release");
-        if (source !== "release") {
-          show({ step: source === "store" ? "store" : "local-build" });
+        if (source === "store") {
+          show({ step: "store" });
+          return;
+        }
+        if (source === "local") {
+          const latest = await invoke<{ version: string }>("latest_release").catch(() => null);
+          if (!askedFromTray) {
+            show({ step: "local-build", release: latest?.version ?? null });
+            return;
+          }
+          if (!latest) throw new Error("Could not fetch a valid release JSON from the remote");
+          if (!(await waitForNoGame(latest.version))) return;
+          show({ step: "installing", version: latest.version });
+          // Leaves the app on success; a failure comes back as the error.
+          await invoke("install_release");
           return;
         }
         show({ step: "checking" });
@@ -56,12 +82,7 @@ export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
           return;
         }
         if (cancelled) return;
-        // Never replace the app under a running game.
-        while (gameRunningRef.current) {
-          show({ step: "waiting", version: update.version });
-          await new Promise((resolve) => setTimeout(resolve, RETRY_WHEN_BUSY_MS));
-          if (cancelled) return;
-        }
+        if (!(await waitForNoGame(update.version))) return;
         let total: number | undefined;
         let received = 0;
         let shown: number | null = null;
@@ -90,7 +111,7 @@ export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
     const first = setTimeout(run, FIRST_CHECK_MS);
     const every = setInterval(run, CHECK_EVERY_MS);
     let unlisten: (() => void) | undefined;
-    listen(CHECK_FOR_UPDATES_EVENT, () => void run())
+    listen(CHECK_FOR_UPDATES_EVENT, () => void run(true))
       .then((stop) => {
         if (cancelled) stop();
         else unlisten = stop;

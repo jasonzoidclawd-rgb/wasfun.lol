@@ -3,8 +3,12 @@
 
 export type UpdateProgress =
   | { step: "idle" }
-  /** Built without the release key (on the player's own computer): it cannot install updates. */
-  | { step: "local-build" }
+  /**
+   * Built without the release key (a test build): the updater cannot run, so
+   * "Check for updates" installs the latest release (`release`, when known)
+   * over it instead (release_install.rs).
+   */
+  | { step: "local-build"; release: string | null }
   /** Installed from the Microsoft Store, which updates it. */
   | { step: "store" }
   | { step: "checking" }
@@ -24,7 +28,7 @@ export function updateLine(version: string | null, progress: UpdateProgress): st
     case "idle":
       return running;
     case "local-build":
-      return `${running} (built on this computer) · install a release to get updates`;
+      return `${running} (test build) · Check for updates installs ${progress.release ? `release ${progress.release}` : "the latest release"}`;
     case "store":
       return `${running} · updates come from the Microsoft Store`;
     case "checking":
