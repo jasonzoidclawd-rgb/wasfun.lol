@@ -23,12 +23,15 @@ describe("updateLine", () => {
     expect(updateLine("0.3.0", { step: "installing", version: "0.3.1" })).toBe("Installing 0.3.1…");
   });
 
-  it("says why a check failed, and that a local build cannot update itself", () => {
+  it("says why a check failed, and how a test build gets onto the release", () => {
     expect(updateLine("0.3.0", { step: "failed", reason: "no connection", at })).toBe(
       "Version 0.3.0 · update check failed at 16:05 (no connection)",
     );
-    expect(updateLine(null, { step: "local-build" })).toBe(
-      "This version (built on this computer) · install a release to get updates",
+    expect(updateLine(null, { step: "local-build", release: null })).toBe(
+      "This version (test build) · Check for updates installs the latest release",
+    );
+    expect(updateLine("0.3.0", { step: "local-build", release: "0.3.7" })).toBe(
+      "Version 0.3.0 (test build) · Check for updates installs release 0.3.7",
     );
     expect(updateLine("0.3.3", { step: "store" })).toBe("Version 0.3.3 · updates come from the Microsoft Store");
   });

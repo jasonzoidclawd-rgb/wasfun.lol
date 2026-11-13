@@ -21,6 +21,7 @@ pub mod member;
 pub mod ocr;
 mod overlay_data;
 mod read_cache;
+mod release_install;
 mod sanitize;
 mod screen_recording;
 pub mod settings;
@@ -749,6 +750,8 @@ pub fn run() {
             tray::set_tray_status,
             tray::set_update_status,
             tray::update_source,
+            release_install::latest_release,
+            release_install::install_release,
             setup_window::open_setup_guide,
             setup_window::close_setup_guide,
             setup_window::close_sharing,
