@@ -1,0 +1,28 @@
+{
+  "$comment": "Long-tail searches we changed pages for, so before/after is like for like. Read by scripts/longtail_report.py against Search Console exports. query: the search as typed (matched case-insensitively, null to track the page only). page: the path Search Console should credit. shipped: the day the change reached main (null until merged). evidence: where the search was seen.",
+  "targets": [
+    { "id": "zh-TW-hex-data-site", "locale": "zh-TW", "query": "海克斯大亂鬥 數據網站", "page": "/zh-TW", "shipped": null, "evidence": "Google suggestion for 海克斯大亂鬥, Taiwan, 2026-11-13" },
+    { "id": "zh-TW-hex-data", "locale": "zh-TW", "query": "海克斯大亂鬥 數據", "page": "/zh-TW", "shipped": null, "evidence": "Google suggestion, Taiwan, 2026-11-13" },
+    { "id": "zh-TW-hex-ranking", "locale": "zh-TW", "query": "海克斯大亂鬥 排行", "page": "/zh-TW/tier-list", "shipped": null, "evidence": "Google suggestion, Taiwan, 2026-11-13" },
+    { "id": "zh-TW-hex-all-augments", "locale": "zh-TW", "query": "海克斯大亂鬥 所有增幅", "page": "/zh-TW/augments", "shipped": null, "evidence": "Google suggestion, Taiwan, 2026-11-13" },
+    { "id": "zh-TW-hex-augment", "locale": "zh-TW", "query": "海克斯大亂鬥 增幅", "page": "/zh-TW/augments", "shipped": null, "evidence": "market map baseline 2026-11-13: page one is forums, no data site" },
+    { "id": "zh-TW-hex-guide", "locale": "zh-TW", "query": "海克斯大亂鬥 攻略", "page": "/zh-TW/guides", "shipped": null, "evidence": "Google suggestion, Taiwan, 2026-11-13" },
+    { "id": "zh-TW-hex-4-0", "locale": "zh-TW", "query": "海克斯大亂鬥 4.0", "page": "/zh-TW/guides/aram-mayhem-4-0", "shipped": null, "evidence": "Google suggestion, Taiwan, 2026-11-13; page one had one competitor blog post" },
+    { "id": "zh-TW-haidou-4-0", "locale": "zh-TW", "query": "海鬥4.0", "page": "/zh-TW/guides/aram-mayhem-4-0", "shipped": null, "evidence": "owner 2026-11-13; no statistics site on page one for 海斗4.0" },
+    { "id": "zh-TW-release-name", "locale": "zh-TW", "query": "星途璀璨 大混戰", "page": "/zh-TW/guides/aram-mayhem-4-0", "shipped": null, "evidence": "no statistics site on page one, 2026-11-13" },
+    { "id": "zh-CN-haidou-4-0", "locale": "zh-CN", "query": "海斗4.0", "page": "/zh-CN/guides/aram-mayhem-4-0", "shipped": null, "evidence": "no statistics site on page one, 2026-11-13" },
+    { "id": "en-4-0", "locale": "en", "query": "aram mayhem 4.0", "page": "/guides/aram-mayhem-4-0", "shipped": null, "evidence": "Google suggestion for 'aram mayhem 4', 2026-11-13; page one led by two competitor blog posts" },
+    { "id": "en-4-0-release-date", "locale": "en", "query": "aram mayhem 4.0 release date", "page": "/guides/aram-mayhem-4-0", "shipped": null, "evidence": "Google suggestion, 2026-11-13" },
+    { "id": "en-release-augments", "locale": "en", "query": "journey to stardom augments", "page": "/guides/aram-mayhem-4-0", "shipped": null, "evidence": "page one is Riot, news and reddit, 2026-11-13" },
+    { "id": "en-overlay", "locale": "en", "query": "aram mayhem overlay", "page": "/overlay", "shipped": null, "evidence": "page one led by a reddit thread and a list article, 2026-11-13" },
+    { "id": "en-best-overlay", "locale": "en", "query": "best aram mayhem overlay", "page": "/overlay", "shipped": null, "evidence": "page one is all third-party lists, 2026-11-13" },
+    { "id": "ko-howling-tier", "locale": "ko", "query": "칼바람 아수라장 증강 티어", "page": "/ko/tier-list", "shipped": null, "evidence": "Google suggestion for 칼바람 아수라장, 2026-11-13" },
+    { "id": "ko-howling-augments", "locale": "ko", "query": "칼바람 아수라장 증강", "page": "/ko/augments", "shipped": null, "evidence": "market map baseline 2026-11-13" },
+    { "id": "ko-howling-program", "locale": "ko", "query": "칼바람 아수라장 증강 티어 프로그램", "page": "/ko/overlay", "shipped": null, "evidence": "Google suggestion, 2026-11-13" },
+    { "id": "ko-release-augments", "locale": "ko", "query": "스타덤을 향한 여정 증강", "page": "/ko/guides/aram-mayhem-4-0", "shipped": null, "evidence": "no statistics site on page one, 2026-11-13" },
+    { "id": "de-release", "locale": "de", "query": "aram chaos der weg zum ruhm", "page": "/de/guides/aram-mayhem-4-0", "shipped": null, "evidence": "one statistics site on page one, 2026-11-13" },
+    { "id": "vi-mode-augments", "locale": "vi", "query": "aram hỗn loạn lõi nâng cấp", "page": "/vi/augments", "shipped": null, "evidence": "page one uses Riot VN's name, ours did not, 2026-11-13" },
+    { "id": "control-wod-how", "locale": "en", "query": "how does weapon of destiny work", "page": "/augments/weapon-of-destiny", "shipped": "2026-11-13", "evidence": "control: answered by the augment FAQ (#341), not by this list's changes" },
+    { "id": "control-ko-bracelet", "locale": "ko", "query": "롤 보석팔찌", "page": "/ko/augments/jeweled-bracelet", "shipped": null, "evidence": "control: page left unchanged" }
+  ]
+}
