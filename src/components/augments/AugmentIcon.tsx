@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { assetSrc } from "@/lib/assets/asset-src";
 
 export type AugmentIconRarity = "prismatic" | "gold" | "silver";
 
@@ -59,7 +60,7 @@ export function AugmentIcon({
   retired?: boolean;
   size?: number;
 }) {
-  const list = useMemo(() => (src ? [src, ...iconAlternates(src)] : []), [src]);
+  const list = useMemo(() => (src ? [src, ...iconAlternates(src)].map((u) => assetSrc(u)) : []), [src]);
   const [n, setN] = useState(0);
   const tone = retired ? "retired" : rarity === "prismatic" || rarity === "gold" ? rarity : "silver";
   const b = tone === "prismatic" ? 2.5 : 2;
