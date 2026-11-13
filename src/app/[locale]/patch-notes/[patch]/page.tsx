@@ -7,6 +7,7 @@ import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PatchCard } from "@/components/patch-notes/PatchCard";
 import { formatPatchDate } from "@/lib/patch-notes/chrome";
+import { patchChangeState } from "@/lib/patch-notes/digest";
 import { loadPatchEntityIndex } from "@/lib/patch-notes/load-entity-index";
 import { readPatchNotesFile } from "@/lib/data/read-public-file";
 import {
@@ -76,7 +77,9 @@ export async function generateMetadata({
     subtitle: t("subtitle"),
     patchLabel: (patchVersion) => t("patchLabel", { patch: patchVersion }),
   });
-  return pageMetadata({ locale, path: route, title, description });
+  const metadata = pageMetadata({ locale, path: route, title, description });
+  // No change list could be computed for this patch: the page has nothing to rank for.
+  return patchChangeState(found) === "unavailable" ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 export default async function PatchDetailPage({

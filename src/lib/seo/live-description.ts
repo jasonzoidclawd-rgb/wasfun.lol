@@ -46,6 +46,18 @@ export function sentences(locale: string, ...parts: (string | null | undefined)[
 
 /** Search results cut a description near 160 Latin characters; a CJK character is about two wide. */
 const LEAD_MAX = { spaced: 110, unspaced: 60 };
+const SNIPPET_MAX = { spaced: 160, unspaced: 80 };
+
+/**
+ * A description's closing sentence (what else the page holds) is worth its
+ * place only while the whole thing still fits a search result: past the cut
+ * it is never read, so the numbers stand alone.
+ */
+export function fitTail(locale: string, body: string, tail: string | null | undefined): string {
+  if (!tail) return body;
+  const whole = sentences(locale, body, tail);
+  return whole.length <= (UNSPACED.test(locale) ? SNIPPET_MAX.unspaced : SNIPPET_MAX.spaced) ? whole : body;
+}
 
 /**
  * A text's first sentence, for leading a search description with what the

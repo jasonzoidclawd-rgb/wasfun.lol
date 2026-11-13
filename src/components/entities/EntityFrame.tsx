@@ -49,7 +49,7 @@ export function EntityFrame({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
-          alt=""
+          alt={decorative ? "" : name}
           width={size}
           height={size}
           loading={priority ? "eager" : "lazy"}

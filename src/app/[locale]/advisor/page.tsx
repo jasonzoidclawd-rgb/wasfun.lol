@@ -62,7 +62,8 @@ export async function generateMetadata({
   const route = "/advisor";
   const title = t("title");
   const description = t("description");
-  return pageMetadata({ locale, path: route, title, description });
+  // Member tool behind sign-in (and out of the sitemap): kept out of search like /account.
+  return { ...pageMetadata({ locale, path: route, title, description }), robots: { index: false, follow: true } };
 }
 
 // The Advisor is a member tool: this page ships only the public picker catalog
