@@ -326,6 +326,9 @@ def _builds(cid: str, payload: object, found: dict) -> dict | None:
 # Items bought with each augment, per champion (champion-details `items.unfiltered.all[].augmentSpecific`).
 FITS_VARIANT = "unfiltered"
 MAX_FITS_PER_AUGMENT = 8
+# "Upgrade <item>" augments need the item they upgrade, so their fits restate it (Yasuo 16.22:
+# Upgrade_Ravenous → Ravenous Hydra in 76% of games). A precondition, not a reason to buy: dropped.
+ITEM_UPGRADE_PREFIX = "Upgrade_"
 
 
 def _lift(value: object, where: str) -> float:
@@ -372,6 +375,8 @@ def _item_fits(cid: str, payload: object, catalog: dict[str, dict], found: dict)
                 if roster in HEADLINER_UPGRADE_IDS or not augment:
                     if roster not in unknown:
                         unknown.append(roster)
+                    continue
+                if augment.startswith(ITEM_UPGRADE_PREFIX):
                     continue
                 fits.setdefault(augment, []).append(
                     {"item": item, **_rates(fit, fw), "lift": _lift(fit.get("synergyDelta"), fw)})

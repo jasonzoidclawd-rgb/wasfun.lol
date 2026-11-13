@@ -345,6 +345,18 @@ class Normalize(unittest.TestCase):
         self.assertEqual([r["item"] for r in fits[a]], ["3031", "3006", "3302"])
         self.assertEqual(report["itemFitsEmpty"], [])
 
+    def test_upgrade_augments_do_not_restate_the_item_they_upgrade(self):
+        upgrade = next(rid for rid, card in CATALOG.items() if card["augmentId"].startswith("Upgrade_"))
+
+        def add_upgrade(glob, index, details):
+            for detail in details.values():
+                row = detail["all"]["items"]["unfiltered"]["all"][4]  # Terminus
+                row["augmentSpecific"] = [*row["augmentSpecific"], {"id": int(upgrade), "sampleCount": 3800,
+                                          "pickRate": 0.76, "winRate": 0.5443, "synergyDelta": 0.0079}]
+        batch, report = self.batch(add_upgrade)
+        self.assertNotIn(CATALOG[upgrade]["augmentId"], batch.champions[0].builds["itemFits"])
+        self.assertEqual(report["itemFitsNotInCatalog"][0][1], ["3170", "999999"])  # dropped, not reported
+
     def test_linked_rows_that_yield_no_fit_are_reported(self):
         def only_unknown(glob, index, details):
             for detail in details.values():
