@@ -224,7 +224,8 @@ def _profile(cid: str, payload: object, found: dict) -> tuple[tuple[str, float],
 
 
 # Item builds kept per champion (champion-details `builds` / `items`, the "filtered" variant, which
-# leaves out items granted by augments). Caps keep the feed small; rows past them are the long tail.
+# leaves out items granted by augments and, as read 2026-11-13, every item ARAMKit links to an
+# augment; those are read from "unfiltered" by `_item_fits`). Caps keep the feed small; rows past them are the long tail.
 BUILD_VARIANT = "filtered"
 MAX_BUILD_ROUTES = 2
 MAX_BUILD_STARTERS = 3
@@ -338,24 +339,30 @@ def _item_fits(cid: str, payload: object, catalog: dict[str, dict], found: dict)
     """champion-details `items.unfiltered.all[].augmentSpecific` → for each augment (our
     augmentNameId), the items this champion's players bought while holding it: games, the share of
     the item's games that held the augment, the win rate of those games and ARAMKit's lift (points),
-    most games first. Only items the filtered variant lists count, so an item an augment grants is
-    never offered as a buy. Unreadable rows are reported and the champion keeps its builds without
-    fits; an augment our catalog lacks (or a Headliner upgrade) is reported and dropped."""
+    most games first.
+
+    ARAMKit's filtered variant leaves out every item that carries `augmentSpecific` (read
+    2026-11-13, champions 157/266/22 on 16.22: 5-10 such items each, all of them absent from
+    `filtered`), so filtered membership must not gate fits: it threw every fit away. Items an
+    augment grants (Void Immolation, Ultra Hydra, Golden Spatula) carry no `augmentSpecific` in
+    the same files, so they never become fits.
+    Unreadable rows are reported and the champion keeps its builds without fits; an augment our
+    catalog lacks (or a Headliner upgrade) is reported and dropped; linked rows that still yield no
+    fit are reported as `itemFitsEmpty`."""
     items = (payload.get("items") or {}) if isinstance(payload, dict) else {}
     linked = (items.get(FITS_VARIANT) or {}).get("all")
-    buyable = {str(r.get("id")) for r in ((items.get(BUILD_VARIANT) or {}).get("all") or []) if isinstance(r, dict)}
-    if not isinstance(linked, list) or not buyable:
+    if not isinstance(linked, list):
         return None
     where = f"champion-details/{cid} items.{FITS_VARIANT}"
     fits: dict[str, list[dict]] = {}
     unknown: list[str] = []
+    seen_linked = False
     try:
         for row in linked:
             if not isinstance(row, dict) or not row.get("augmentSpecific"):
                 continue
             item = _item_id(row.get("id"), f"{where} item")
-            if item not in buyable:
-                continue
+            seen_linked = True
             for fit in row["augmentSpecific"]:
                 fw = f"{where} item {item} augment"
                 if not isinstance(fit, dict):
@@ -373,6 +380,8 @@ def _item_fits(cid: str, payload: object, catalog: dict[str, dict], found: dict)
         return None
     if unknown:
         found["itemFitsNotInCatalog"].append([cid, unknown])
+    if seen_linked and not fits:
+        found["itemFitsEmpty"].append(cid)
     return {augment: _by_games(rows)[:MAX_FITS_PER_AUGMENT] for augment, rows in fits.items()}
 
 
@@ -642,7 +651,7 @@ class AramkitNormalizer:
                                   "stageRowsWithoutAllStagesRow": [], "stagesBeyondLastPick": [], "highBracketFileMissing": [],
                                   "profileFieldsNotRecognised": [], "highBracketListMissing": found_high,
                                   "buildsMissing": [], "buildsNotRecognised": [],
-                                  "itemFitsNotRecognised": [], "itemFitsNotInCatalog": [],
+                                  "itemFitsNotRecognised": [], "itemFitsNotInCatalog": [], "itemFitsEmpty": [],
                                   "loadoutNotRecognised": [], "augmentPairsNotInCatalog": []}
         champions: list[NormalizedChampion] = []
         for cid in wanted:

@@ -125,7 +125,9 @@ def item_slots(i: int) -> dict:
     variant = {"sampleCount": 60000, "pickRate": 0.71, "all": every, "slots": slots}
     # The unfiltered variant also lists, per item, the augments its buyers held (the real layout,
     # Nocturne 16.20 read 2026-10-21): augment roster id, games, share of the item's games, win
-    # rate and ARAMKit's lift. Item 9999 stands for one an augment grants (absent from `filtered`).
+    # rate and ARAMKit's lift. Item 9999 stands for one an augment grants: absent from `filtered`
+    # and, as in the real files, without `augmentSpecific`. Item 3302 (Terminus) is the real layout read
+    # 2026-11-13: ARAMKit's `filtered` leaves out every item it links to an augment.
     a, b, c = (int(AUGMENTS[(i + n) % len(AUGMENTS)]) for n in range(3))
 
     def fits(*rows):
@@ -134,7 +136,8 @@ def item_slots(i: int) -> dict:
                                                    (3170, 900, 0.1, 0.55, 0.02), (999999, 800, 0.1, 0.5, 0.01))},
               {**every[1], "augmentSpecific": fits((a, 4000, 0.2, 0.52, 0.01))},
               every[2],
-              {"rank": 4, "id": 9999, **_r(66051, 0.5, 0.52), "augmentSpecific": fits((c, 66051, 0.8784, 0.5219, 0.0311))}]
+              {"rank": 4, "id": 9999, **_r(66051, 0.5, 0.52)},
+              {"rank": 5, "id": 3302, **_r(5000, 0.03, 0.55), "augmentSpecific": fits((a, 1200, 0.24, 0.57, 0.03))}]
     return {"filtered": variant, "unfiltered": {**variant, "all": linked}}
 
 
@@ -317,7 +320,9 @@ class Normalize(unittest.TestCase):
         a, b, c = (CATALOG[AUGMENTS[n]]["augmentId"] for n in range(3))
         # keyed by our augmentNameId, most games first; rates in percent, lift in points
         self.assertEqual(fits[a], [{"item": "3031", "games": 5689, "share": 18.84, "winRate": 59.59, "lift": 7.81},
-                                   {"item": "3006", "games": 4000, "share": 20.0, "winRate": 52.0, "lift": 1.0}])
+                                   {"item": "3006", "games": 4000, "share": 20.0, "winRate": 52.0, "lift": 1.0},
+                                   # absent from `filtered`, as every linked item is in ARAMKit's files
+                                   {"item": "3302", "games": 1200, "share": 24.0, "winRate": 57.0, "lift": 3.0}])
         self.assertEqual(fits[b], [{"item": "3031", "games": 300, "share": 2.0, "winRate": 60.0, "lift": -1.2}])
         # an item an augment grants is not a buy: left out
         self.assertNotIn(c, fits)
@@ -325,6 +330,31 @@ class Normalize(unittest.TestCase):
         cid = champ.source_champion_id
         self.assertIn([cid, ["3170", "999999"]], report["itemFitsNotInCatalog"])
         self.assertNotEqual(batch.champions[0].builds["itemFits"], batch.champions[1].builds["itemFits"])
+        self.assertEqual(report["itemFitsEmpty"], [])
+
+    def test_item_fits_survive_when_filtered_lists_none_of_the_linked_items(self):
+        # ARAMKit 16.22 (read 2026-11-13): no item with augmentSpecific appears in `filtered`.
+        def real_layout(glob, index, details):
+            for detail in details.values():
+                items = detail["all"]["items"]
+                linked = {r["id"] for r in items["unfiltered"]["all"] if r.get("augmentSpecific")}
+                items["filtered"] = {**items["filtered"], "all": [r for r in items["filtered"]["all"] if r["id"] not in linked]}
+        batch, report = self.batch(real_layout)
+        a = CATALOG[AUGMENTS[0]]["augmentId"]
+        fits = batch.champions[0].builds["itemFits"]
+        self.assertEqual([r["item"] for r in fits[a]], ["3031", "3006", "3302"])
+        self.assertEqual(report["itemFitsEmpty"], [])
+
+    def test_linked_rows_that_yield_no_fit_are_reported(self):
+        def only_unknown(glob, index, details):
+            for detail in details.values():
+                items = detail["all"]["items"]
+                first = items["unfiltered"]["all"][0]
+                items["unfiltered"] = {**items["unfiltered"], "all": [
+                    {**first, "augmentSpecific": [f for f in first["augmentSpecific"] if f["id"] in (3170, 999999)]}]}
+        batch, report = self.batch(only_unknown)
+        self.assertTrue(all("itemFits" not in c.builds for c in batch.champions))
+        self.assertEqual(sorted(report["itemFitsEmpty"]), sorted(c.source_champion_id for c in batch.champions))
 
     def test_unreadable_item_fits_are_reported_and_only_they_are_left_out(self):
         def break_one(glob, index, details):
