@@ -16,8 +16,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from time import sleep
 from typing import Any, Callable, Union
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from cdragon_entity_adapters import (
@@ -51,6 +52,11 @@ from scrape_mayhem_augments_cdragon import (
 
 
 HEADERS = {"User-Agent": "wasfunlol/1.0 (CDragon patch pipeline)"}
+# CDragon's Cloudflare edge answers 522/524 while its origin is slow. A lane
+# makes ~350 requests, so a single unretried 522 used to abort the whole lane
+# (cdragon-live is required: the 2026-11-13 06:00 Taipei refresh published
+# nothing). Spaced retries ride that out; a 4xx still fails at once.
+CDRAGON_RETRY_PAUSES_S = (5, 20, 60)
 LATEST_BASELINE_MAX_AGE_HOURS = 36
 FetchJson = Callable[[str], Union[dict[str, Any], list[Any]]]
 
@@ -385,9 +391,21 @@ def _cdragon_base(branch: str) -> str:
 
 
 def _fetch_json(url: str) -> dict[str, Any] | list[Any]:
+    """Fetch and parse `url`, retrying a server error, a dropped connection or
+    a timeout after each pause in CDRAGON_RETRY_PAUSES_S. A 4xx (404 = missing
+    asset, see _is_missing_asset) fails at once."""
     request = Request(url, headers=HEADERS)
-    with urlopen(request, timeout=60) as response:
-        return json.loads(read_limited_response(response).decode("utf-8", errors="replace"))
+    for pause in (*CDRAGON_RETRY_PAUSES_S, None):
+        try:
+            with urlopen(request, timeout=60) as response:
+                return json.loads(read_limited_response(response).decode("utf-8", errors="replace"))
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
+            transient = not isinstance(exc, HTTPError) or exc.code >= 500
+            if not transient or pause is None:
+                raise
+            print(f"  CDragon {url}: {exc}; retrying in {pause}s", file=sys.stderr, flush=True)
+            sleep(pause)
+    raise RuntimeError(f"failed to fetch {url}")
 
 
 def _metadata_version(payload: Any) -> str:
