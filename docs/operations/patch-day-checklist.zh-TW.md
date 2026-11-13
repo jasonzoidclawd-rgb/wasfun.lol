@@ -60,6 +60,10 @@
      `data/internal/augment-stats-feed.json` 在新版本有沒有對局數。有對局 = 已開回來，下一次刷新會自動改成
      在對局中（`signals.provider.releasedWikiDisable`），不必等 LoL Wiki 拿掉「currently disabled」。
      反過來，上一版有對局、新版本整張消失的，就是可能被關掉，對照 Riot 說明與 Wiki。
+   - 站上標示：增幅裝置清單（`/augments`）每一列的「暗改」徽章（`src/lib/augments/pool-shifts.ts`）拿上一版最後一份統計快照
+     和這一版的統計比對，標出開始出現／不再出現在對局中的增幅。Riot 說明沒列的標「暗改」，這一版第一份快照之後才發生的標熱補丁。
+     版本日統計還是上一版時不顯示；這一版統計筆數不到上一版八成時只標「開始出現」。
+     不放在 `/patch-notes`：那一頁只准讀公開資料（`scripts/verify_public_bundle_boundary.py`）。
    - 社群說「某幾張解禁」而檔案看不出來時：記在「本次預備」，標明來源與「檔案無法驗證」，版本日用對局數驗。
 2b. **NEW 標籤解析**：`newAugments` 數量 = Riot 頁面綠色 NEW 的數量；沒有稜彩／黃金
    資訊時，名稱要能對上資料庫並帶出稀有度（`riot_release_manifests` 的名稱比對）。

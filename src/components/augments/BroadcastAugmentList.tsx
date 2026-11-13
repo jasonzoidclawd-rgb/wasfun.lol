@@ -42,6 +42,8 @@ export type AugmentListRow = {
   letter: TierLetter | null;
   outlined: boolean;
   changes: AugmentChange[];
+  /** started or stopped appearing in this patch's games with no word in Riot's notes (lib/augments/pool-shifts) */
+  shift?: { direction: "joined" | "left"; timing: "patch" | "hotfix" } | null;
 };
 
 const TABS = ["all", "prismatic", "gold", "silver", "retired"] as const;
@@ -289,6 +291,13 @@ export function BroadcastAugmentList({
                 <ChangeBadge kind={change.kind}>
                   {change.patch} {tb(`kind.${change.kind}`)}
                 </ChangeBadge>
+              )}
+              {statsOn && r.shift && (
+                <span title={t(r.shift.direction === "joined" ? "shiftJoined" : "shiftLeft", { source })}>
+                  <ChangeBadge kind="hotfix">
+                    {patch} {r.shift.timing === "hotfix" ? tb("kind.hotfix") : t("shiftBadge")}
+                  </ChangeBadge>
+                </span>
               )}
             </span>
             <span className={`mt-[3px] block text-[12.5px] font-medium leading-[1.25] ${statsOn && !retired && r.wr == null ? "text-[var(--color-text-secondary)]" : "text-[var(--color-text-muted)]"}`}>
