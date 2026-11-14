@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
 import {
   ITEM_SET_PREFIX,
+  MAX_ITEM_SETS,
+  TAKEN_MARK,
   buildItemSets,
   describeItemSetImport,
   importFollowUp,
@@ -202,6 +204,8 @@ describe("importFollowUp", () => {
     noSummoner: "stop",
     badRequest: "stop",
     notInChampSelect: "retry",
+    notInGame: "stop",
+    notPlaced: "stop",
     noChampion: "retry",
     clientUnavailable: "retry",
     listUnreadable: "retry",
@@ -309,5 +313,36 @@ describe("buildItemSets with key augments", () => {
       `${ITEM_SET_PREFIX}: Augment · A2`,
     ]);
     expect(sets.length).toBeLessThanOrEqual(8);
+  });
+
+  it("puts the augments taken in game first, marked, latest first, and does not repeat them below", () => {
+    const keys = [
+      { slug: "bees", name: "小蜜蜂！" },
+      { slug: "tank-engine", name: "坦克引擎" },
+    ];
+    const sets = buildItemSets(withAugments, "zh-TW", keys, [
+      { slug: "tank-engine", name: "坦克引擎" },
+      { slug: "no-build", name: "無出裝" },
+    ]);
+    expect(sets.map((set) => set.title)).toEqual([
+      `${ITEM_SET_PREFIX}: ${TAKEN_MARK} 增幅 · 坦克引擎`,
+      `${ITEM_SET_PREFIX}: 暴擊`,
+      `${ITEM_SET_PREFIX}: 鬥士`,
+      `${ITEM_SET_PREFIX}: 增幅 · 小蜜蜂！`,
+    ]);
+    expect(sets[0].blocks).toEqual(buildItemSets(withAugments, "zh-TW", keys)[3].blocks);
+  });
+
+  it("never asks for more sets than the app writes, keeping the taken ones", () => {
+    const many = Array.from({ length: 6 }, (_, i) => ({ slug: i % 2 ? "bees" : "tank-engine", name: `A${i}` }));
+    const sets = buildItemSets(withAugments, "en", many, [
+      { slug: "bees", name: "BEES!" },
+      { slug: "tank-engine", name: "Tank Engine" },
+    ]);
+    expect(sets.length).toBeLessThanOrEqual(MAX_ITEM_SETS);
+    expect(sets.slice(0, 2).map((set) => set.title)).toEqual([
+      `${ITEM_SET_PREFIX}: ${TAKEN_MARK} Augment · BEES!`,
+      `${ITEM_SET_PREFIX}: ${TAKEN_MARK} Augment · Tank Engine`,
+    ]);
   });
 });

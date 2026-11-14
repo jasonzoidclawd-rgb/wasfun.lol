@@ -768,6 +768,7 @@ pub fn run() {
             detection::get_game_detection,
             item_sets_lcu::get_champ_select_champion,
             item_sets_lcu::import_item_sets,
+            item_sets_lcu::switch_item_sets,
             settings::get_settings,
             settings::set_settings,
         ])
