@@ -14,6 +14,7 @@ from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
 from release_manifest import as_manifest_list, manifest_introductions, manifest_latest_additions, patch_key
 from augment_wiki_translations import build_public_wiki_text
+from item_text_locales import build_public_item_text
 from patch_event_projection import (
     build_patch_notes_projection,
     build_preview_projection,
@@ -391,6 +392,15 @@ def export_public_catalog(
         internal_dir / "items.json",
         public_dir / "items.json",
         forbidden_telemetry,
+    )
+    # Riot's item stats and effects in each site language (optional lane
+    # item-text-locales), only while they match the current English text.
+    write_json(
+        public_dir / "item-text.json",
+        build_public_item_text(
+            read_json(internal_dir / "items.json"),
+            read_optional_json(internal_dir / "item-text-locales.json"),
+        ),
     )
     # One explicit projection boundary for patch data.  The browser consumes
     # these bounded presentation files, never internal CDragon snapshots or

@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { aliasMatches, augmentTitleAlias, searchKey, searchMatches, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
-import { aliasesForPage } from "@/lib/aliases/load-aliases";
+import { aliasMatches, augmentTitleAlias, searchKey, searchMatches, shownAliasGroups, shownAliases, titleAlias, type AliasFile, type EntityAlias } from "@/lib/aliases/entity-aliases";
+import { aliasesForPage, loadEntityAliases } from "@/lib/aliases/load-aliases";
 import { routing } from "@/i18n/routing";
+import { withAliases } from "@/lib/seo/page-metadata";
 
 const row = (alias: string, kind: EntityAlias["kind"], show = true): EntityAlias => ({ alias, kind, source: "test", show });
 
@@ -19,6 +20,21 @@ describe("entity alias display rules", () => {
   test("shows the name players say first, English last, and never search-only rows", () => {
     expect(shownAliases(list)).toEqual(["亞索", "劍豪", "疾風劍豪", "Yasuo"]);
     expect(shownAliases(list, 2)).toEqual(["亞索", "劍豪"]);
+  });
+
+  test("the visible line keeps the other region's official name apart, so it never reads as this region's name", () => {
+    expect(shownAliasGroups(list)).toEqual({ names: ["亞索", "劍豪", "Yasuo"], crossRegion: ["疾風劍豪"] });
+    expect(shownAliasGroups(list, 2)).toEqual({ names: ["亞索", "劍豪"], crossRegion: [] });
+    expect(shownAliasGroups(undefined)).toEqual({ names: [], crossRegion: [] });
+    // The Collector: 蒐集者 on the Taiwan client, 收集者 only on Tencent's China client.
+    const collector = loadEntityAliases("zh-TW").items["6676"];
+    expect(shownAliasGroups(collector)).toEqual({ names: ["The Collector"], crossRegion: ["收集者"] });
+    const tc = (key: "alsoCalled" | "alsoCalledCrossRegion", v: { names: string }) =>
+      key === "alsoCalled" ? `又稱：${v.names}` : `國服：${v.names}`;
+    expect(withAliases("蒐集者的屬性。", aliasesForPage("items", "6676", "zh-TW").description, tc)).toBe(
+      "蒐集者的屬性。 又稱：The Collector 國服：收集者",
+    );
+    expect(withAliases("x", { names: [], crossRegion: [] }, tc)).toBe("x");
   });
 
   test("a title carries at most one alias, never an English or epithet stand-in", () => {
@@ -84,7 +100,7 @@ describe("published alias matrix", () => {
       const file = read(code);
       for (const key of Object.keys(file.champions)) {
         const page = aliasesForPage("champions", key, code);
-        expect(page.description.length).toBeLessThanOrEqual(3);
+        expect(page.description.names.length + page.description.crossRegion.length).toBeLessThanOrEqual(3);
         expect(page.alternateNames.length).toBeLessThanOrEqual(8);
       }
     }

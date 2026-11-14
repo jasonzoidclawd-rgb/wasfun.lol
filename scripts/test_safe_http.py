@@ -38,3 +38,36 @@ class SafeHttpTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RetryTruncatedBody(unittest.TestCase):
+    def test_a_truncated_body_is_retried(self):
+        from http.client import IncompleteRead
+        from unittest import mock
+        from urllib.request import Request
+
+        import safe_http
+
+        class Good:
+            headers: dict = {}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        calls = {"n": 0}
+
+        def fake_urlopen(request, timeout):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise IncompleteRead(b"par")
+            return Good()
+
+        with mock.patch.object(safe_http, "urlopen", fake_urlopen), \
+                mock.patch.object(safe_http, "read_limited_response", lambda response, max_bytes: b"ok"), \
+                mock.patch.object(safe_http, "sleep", lambda s: None):
+            body = safe_http.read_url_with_retries(Request("https://example.invalid/x"), timeout=1, pauses=(0,))
+        self.assertEqual(body, b"ok")
+        self.assertEqual(calls["n"], 2)

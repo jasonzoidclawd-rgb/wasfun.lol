@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from time import sleep
 from typing import Any
+from http.client import IncompleteRead
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -58,13 +59,14 @@ def read_url_with_retries(
     max_bytes: int = MAX_RESPONSE_BYTES,
     pauses: tuple[float, ...] = RETRY_PAUSES_S,
 ) -> bytes:
-    """Read `request`'s body, retrying a 5xx, a dropped connection or a timeout
-    after each pause; a 4xx (404 = the asset does not exist) fails at once."""
+    """Read `request`'s body, retrying a 5xx, a dropped connection, a truncated
+    body or a timeout after each pause; a 4xx (404 = the asset does not exist)
+    fails at once."""
     for pause in (*pauses, None):
         try:
             with urlopen(request, timeout=timeout) as response:
                 return read_limited_response(response, max_bytes=max_bytes)
-        except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
+        except (HTTPError, URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
             transient = not isinstance(exc, HTTPError) or exc.code >= 500
             if not transient or pause is None:
                 raise

@@ -743,6 +743,7 @@
     "lastUpdated": "更新日 {date}",
     "methodology": "チャンピオンのティアと勝率は、表示中の統計パッチについて統計ソースが観測したものです（サンプル数は公開されていません）。オーグメントの提供状況と効果は Riot のゲームデータに基づきます。オーグメントの勝率は公開ページでは提供しません。",
     "alsoCalled": "別名：{names}",
+    "alsoCalledCrossRegion": "他地域では：{names}",
     "nameWithAlias": "{name}（{alias}）"
   },
   "advisor": {

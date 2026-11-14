@@ -10,6 +10,7 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import { pct } from "@/components/champion-plans/build-parts";
 import { loadItemUsage } from "@/lib/items/item-usage";
+import { localizedItemText, splitStat } from "@/lib/items/item-text";
 import { itemPerformance, loadAramkitExtras } from "@/lib/stats/aramkit-extras";
 import { ItemPerformance } from "@/components/items/ItemPerformance";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -272,11 +273,19 @@ export default async function ItemDetailPage({
   const useWikiStats  = !isModified && !!(item.wikiStats?.length);
   const hasCleanStats = !!(item.stats && item.stats.trim());
   const { statLines, effectBlocks } = parseDescription(item.description ?? "");
-  const stats = useWikiStats
+  // Riot's own text in the page language, when its numbers match the English
+  // text (scripts/item_text_locales.py); otherwise the English text below.
+  const localText = localizedItemText(item.id, locale);
+  const stats = localText?.stats.length
+    ? localText.stats
+    : useWikiStats
     ? item.wikiStats!
     : hasCleanStats
     ? item.stats!.split(",").map((s) => s.trim())
     : statLines;
+  const localEffects = localText?.effects.length ? localText.effects : null;
+  // English wiki prose: shown on English pages only.
+  const englishPage = locale === "en";
 
   // Deduplicate category labels (SpellBlock and MagicResist both share the same localized label)
   const categoryLabels = [
@@ -343,7 +352,7 @@ export default async function ItemDetailPage({
   const shownAugments = usageAugments.filter((r) => augmentRows.has(r.augmentId));
 
   const chipBase = "font-display inline-flex h-[22px] items-center border px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em]";
-  const showNotes = !!item.wikiNotes?.length && (!isModified || effectBlocks.length > 0);
+  const showNotes = englishPage && !!item.wikiNotes?.length && (!isModified || effectBlocks.length > 0);
 
   return (
     <>
@@ -477,13 +486,15 @@ export default async function ItemDetailPage({
                     meaning the mechanic exists in Mayhem even if numbers differ)
                  For modified items with no effectBlocks, the passive doesn't exist in
                  Mayhem — hiding wikiPassives prevents showing standard-mode-only passives.
+                 On other languages Riot's own text in that language (localEffects) wins.
             ─── */}
-            {effectBlocks.length > 0 && (
+            {(localEffects || effectBlocks.length > 0) && (
               <section data-game-text aria-labelledby="item-effect" className="flex flex-col gap-5">
                 <h2 id="item-effect" className="bc-h2">{t("effect")}</h2>
-                {(item.wikiPassives?.length
-                  ? item.wikiPassives.map((b) => ({ name: b.label, text: b.text }))
-                  : effectBlocks
+                {(localEffects ??
+                  (item.wikiPassives?.length
+                    ? item.wikiPassives.map((b) => ({ name: b.label, text: b.text }))
+                    : effectBlocks)
                 ).map((block, i) => (
                   <div key={i} className="max-w-[68ch] border-l-2 border-[var(--color-neon-primary)] pl-4">
                     {block.name && (
@@ -494,7 +505,7 @@ export default async function ItemDetailPage({
                     {block.text && <p className="mt-2 text-[16px] leading-[1.6] text-[#dcd8e4]">{block.text}</p>}
                   </div>
                 ))}
-                {item.wikiPassives?.length && isModified ? (
+                {!localEffects && item.wikiPassives?.length && isModified ? (
                   <p className="text-[12.5px] text-[var(--color-text-muted)]">⚠ {t("passiveStandardModeNote")}</p>
                 ) : null}
               </section>
@@ -609,13 +620,12 @@ export default async function ItemDetailPage({
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function StatCell({ text }: { text: string }) {
-  // Separate the value (e.g. "45", "12%") from the stat name
-  const match = text.match(/^(\d+(?:\.\d+)?%?)\s+(.+)$/);
-  if (match) {
+  const split = splitStat(text);
+  if (split) {
     return (
       <div className="flex-[1_1_150px] px-4 py-3">
-        <div className="font-display text-[26px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{match[1]}</div>
-        <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{match[2]}</div>
+        <div className="font-display text-[26px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{split.value}</div>
+        <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{split.label}</div>
       </div>
     );
   }

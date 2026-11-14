@@ -248,6 +248,12 @@ step "10b/19 Data Dragon  →  localized champion, ability & item names (enrich)
 # otherwise publish de-localized abilities and items as a merely degraded run.
 run_lane locale-name-enrich required python3 scripts/enrich_locale_names.py
 
+step "10c/19 CommunityDragon  →  item stats & effects in each language"
+# Riot's item text per language, kept only where its numbers match English
+# (scripts/item_text_locales.py). A failed read keeps the previous file and the
+# item pages show the English text.
+run_lane item-text-locales optional python3 scripts/item_text_locales.py
+
 step "11/19 Riot prose  →  patch title/date/canonical metadata only"
 # Structural patch authority: labels the catalog. Required.
 run_lane riot-patch-metadata required python3 scripts/scrape_patch_notes.py
