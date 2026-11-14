@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { localizedItemText } from "@/lib/items/item-text";
+import { localizedItemText, splitStat } from "@/lib/items/item-text";
 
 const root = process.cwd();
 
@@ -17,6 +17,7 @@ describe("item stats and effects in the page language", () => {
     expect(page).toMatch(/localizedItemText\(item\.id, locale\)/);
     expect(page).toMatch(/localText\?\.stats\.length\s*\?\s*localText\.stats/);
     expect(page).toMatch(/localEffects \?\?/);
+    expect(page).toContain("(localEffects || effectBlocks.length > 0) &&");
     expect(page).toMatch(/const showNotes = englishPage &&/);
   });
 
@@ -31,5 +32,22 @@ describe("item stats and effects in the page language", () => {
         expect(Array.isArray(text.effects)).toBe(true);
       }
     }
+  });
+});
+
+describe("a stat line's value and name in any language's order", () => {
+  test.each([
+    ["45 Attack Damage", "45", "Attack Damage"],
+    ["25% 暴擊率", "25%", "暴擊率"],
+    ["10物理致命", "10", "物理致命"],
+    ["攻撃力 50", "50", "攻撃力"],
+    ["%25 Kritik Vuruş İhtimali", "%25", "Kritik Vuruş İhtimali"],
+    ["2,5 Sekunden", "2,5", "Sekunden"],
+  ])("%s", (line, value, label) => {
+    expect(splitStat(line)).toEqual({ value, label });
+  });
+
+  test("a line without a value stays one line", () => {
+    expect(splitStat("Unique passive")).toBeNull();
   });
 });

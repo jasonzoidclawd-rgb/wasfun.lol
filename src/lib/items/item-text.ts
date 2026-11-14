@@ -41,3 +41,17 @@ export function localizedItemText(id: number | undefined, locale: string): ItemT
   const text = loadItemText().items?.[String(id)]?.[suffix];
   return text && (text.stats?.length || text.effects?.length) ? text : null;
 }
+
+/**
+ * The value and the stat name of one stat line, in any language's order:
+ * "45 Attack Damage", "10物理致命" (no space), "攻撃力 50" (value last),
+ * "%25 Kritik" (Turkish percent sign first). Null when the line has no value.
+ */
+export function splitStat(text: string): { value: string; label: string } | null {
+  const value = String.raw`%?\d+(?:[.,]\d+)?%?`;
+  const first = text.match(new RegExp(String.raw`^(${value})\s*(\D.*)$`));
+  if (first) return { value: first[1], label: first[2].trim() };
+  const last = text.match(new RegExp(String.raw`^(\D.*?)\s*(${value})$`));
+  if (last) return { value: last[2], label: last[1].trim() };
+  return null;
+}

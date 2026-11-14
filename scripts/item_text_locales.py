@@ -107,9 +107,16 @@ def parse_item_html(raw: str) -> dict[str, list]:
 
 
 def text_numbers(parsed: dict[str, list]) -> tuple[list[str], list[str]]:
-    """The numbers of the stat lines and of the effects, each as a sorted list."""
+    """The numbers of the stat lines and of the effects, each as a sorted list.
+
+    A bare 1 is left out: English writes "a Prismatic item" where Chinese and
+    Japanese write 1件 / 1つ, so a 1 alone would reject correct text. A 0 stays
+    in: translations print an uncomputed value as 0 ("deals 0 magic damage")
+    where English leaves it out, and that text must fall back to English.
+    """
     effects = " ".join(f"{e['name']} {e['text']}" for e in parsed["effects"])
-    return number_signature(" ".join(parsed["stats"])), number_signature(effects)
+    keep = lambda numbers: [n for n in numbers if n != "1"]  # noqa: E731
+    return keep(number_signature(" ".join(parsed["stats"]))), keep(number_signature(effects))
 
 
 def description_hash(description: str) -> str:

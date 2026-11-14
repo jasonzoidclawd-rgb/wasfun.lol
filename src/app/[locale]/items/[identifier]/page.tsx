@@ -10,7 +10,7 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { Delta } from "@/components/ui/broadcast";
 import { pct } from "@/components/champion-plans/build-parts";
 import { loadItemUsage } from "@/lib/items/item-usage";
-import { localizedItemText } from "@/lib/items/item-text";
+import { localizedItemText, splitStat } from "@/lib/items/item-text";
 import { itemPerformance, loadAramkitExtras } from "@/lib/stats/aramkit-extras";
 import { ItemPerformance } from "@/components/items/ItemPerformance";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
@@ -488,7 +488,7 @@ export default async function ItemDetailPage({
                  Mayhem — hiding wikiPassives prevents showing standard-mode-only passives.
                  On other languages Riot's own text in that language (localEffects) wins.
             ─── */}
-            {effectBlocks.length > 0 && (
+            {(localEffects || effectBlocks.length > 0) && (
               <section data-game-text aria-labelledby="item-effect" className="flex flex-col gap-5">
                 <h2 id="item-effect" className="bc-h2">{t("effect")}</h2>
                 {(localEffects ??
@@ -620,13 +620,12 @@ export default async function ItemDetailPage({
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function StatCell({ text }: { text: string }) {
-  // Separate the value (e.g. "45", "12%") from the stat name
-  const match = text.match(/^(\d+(?:\.\d+)?%?)\s+(.+)$/);
-  if (match) {
+  const split = splitStat(text);
+  if (split) {
     return (
       <div className="flex-[1_1_150px] px-4 py-3">
-        <div className="font-display text-[26px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{match[1]}</div>
-        <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{match[2]}</div>
+        <div className="font-display text-[26px] font-extrabold leading-none text-[var(--color-text-primary)] tabular">{split.value}</div>
+        <div className="mt-1.5 text-[13px] font-medium leading-tight text-[var(--color-text-secondary)]">{split.label}</div>
       </div>
     );
   }

@@ -57,6 +57,14 @@ class Build(unittest.TestCase):
         self.assertEqual(sorted(entry["text"]), ["zh_TW"])
         self.assertEqual(entry["en"], itl.description_hash(ROW["description"]))
 
+    def test_a_counted_one_is_not_a_mismatch_but_an_uncomputed_zero_is(self):
+        en = "<mainText><stats><attention> 50</attention> Health</stats><br><br><passive>Pick</passive><br>Gain a Prismatic item.</mainText>"
+        zh = "<mainText><stats><attention> 50</attention> 生命</stats><br><br><passive>選擇</passive><br>獲得1件稜彩裝備。</mainText>"
+        zero = zh.replace("獲得1件稜彩裝備。", "獲得1件稜彩裝備，造成0魔法傷害。")
+        row = {**ROW, "description": "50 Health"}
+        self.assertIn("zh_TW", itl.build([row], {6676: en}, {"zh_TW": {6676: zh}})["items"]["6676"]["text"])
+        self.assertEqual(itl.build([row], {6676: en}, {"zh_TW": {6676: zero}})["items"], {})
+
     def test_skips_hand_overridden_and_template_text(self):
         overridden = next(iter(itl.MAYHEM_DESCRIPTION_OVERRIDES))
         row = {**ROW, "id": overridden}
