@@ -148,6 +148,16 @@ def load_patch_notes(path: Path = PATCH_NOTES_PATH) -> dict[str, Any]:
     return data
 
 
+def in_sitemap(patch: dict[str, Any]) -> bool:
+    """Same rule as patchNoteRoutes() in src/lib/sitemap/entries.ts.
+
+    A patch with no computed change list (patchChangeState "unavailable" in
+    src/lib/patch-notes/digest.ts) has a noindex page and is left out of the
+    sitemap on purpose.
+    """
+    return patch.get("structuredDiff") == "available" and bool(patch.get("summary"))
+
+
 def build_expected_routes(data: dict[str, Any]) -> ExpectedRoutes:
     patches = [patch for patch in data.get("patches", []) if isinstance(patch, dict)]
     if not patches:
@@ -167,7 +177,7 @@ def build_expected_routes(data: dict[str, Any]) -> ExpectedRoutes:
     detail_paths = [
         localized_path(patch_detail_route(str(patch["version"])), locale)
         for patch in patches
-        if patch.get("version")
+        if patch.get("version") and in_sitemap(patch)
         for locale in SUPPORTED_LOCALES
     ]
     return ExpectedRoutes(

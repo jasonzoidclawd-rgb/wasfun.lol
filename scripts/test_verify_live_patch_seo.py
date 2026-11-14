@@ -29,6 +29,8 @@ def patch_notes_fixture() -> dict:
                 "version": "26.13",
                 "released": "2026-06-23",
                 "title": "League of Legends Patch 26.13 Notes",
+                "structuredDiff": "available",
+                "summary": {"totalChanges": 4},
                 "sections": [
                     {"id": "champions", "title": "Champions", "changes": [{}]},
                     {"id": "augments", "title": "Augments", "changes": [{}]},
@@ -38,9 +40,19 @@ def patch_notes_fixture() -> dict:
                 "version": "26.12",
                 "publishedAt": "2026-06-11T12:00:00Z",
                 "title": "League of Legends Patch 26.12 Notes",
+                "structuredDiff": "available",
+                "summary": {"totalChanges": 0},
                 "sections": [
                     {"id": "items", "title": "Items", "changes": [{}]},
                 ],
+            },
+            {
+                # No computed change list: its page is noindex and the sitemap leaves it out.
+                "version": "26.11",
+                "released": "2026-05-28",
+                "title": "League of Legends Patch 26.11 Notes",
+                "structuredDiff": "unavailable",
+                "sections": [],
             },
         ],
     }
@@ -77,6 +89,17 @@ class VerifyLivePatchSeoTests(unittest.TestCase):
         self.assertIn("/patch-notes/26.13", routes.detail_paths)
         self.assertIn("/ko/patch-notes/26.12", routes.detail_paths)
         self.assertEqual(routes.newest_patch["version"], "26.13")
+
+    def test_a_patch_without_a_change_list_is_not_expected_in_the_sitemap(self):
+        # src/lib/sitemap/entries.ts leaves out a patch whose change state is
+        # "unavailable" (its page is noindex). Expecting it failed every live
+        # run after 2026-11-13 and, because IndexNow runs only after these
+        # checks pass, stopped the daily IndexNow submission.
+        routes = build_expected_routes(patch_notes_fixture())
+
+        self.assertNotIn("/patch-notes/26.11", routes.detail_paths)
+        self.assertNotIn("/ko/patch-notes/26.11", routes.detail_paths)
+        self.assertIn("/ko/patch-notes/26.12", routes.detail_paths)
 
     def test_parse_sitemap_urls_handles_namespaced_xml(self):
         xml = """<?xml version="1.0" encoding="UTF-8"?>
