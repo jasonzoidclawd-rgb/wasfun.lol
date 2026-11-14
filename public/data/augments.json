@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-12T17:57:31.816998+00:00",
+  "scraped_at": "2026-11-14T16:16:41.934152+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -16994,7 +16994,7 @@
       "name_vi": "ONG KÌA!!!",
       "name_tr": "ARILAR!!!",
       "name_pl": "PSZCZOŁY!!!",
-      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at their location (at the time of the hit) over 1.1 seconds, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 140 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 35 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%. The damage dealt by this augment counts as persistent area damage, thus it is able to trigger spell effects.",
+      "wikiDescription": "Hitting an enemy champion with an ability causes you to toss a beehive at them over 1.1 seconds, which upon arrival explodes in a 425 radius to swarm enemy champions hit with bees for 2 seconds (15 – 10 (based on level) second cooldown). While being swarmed, targets are dealt「 75 – 140 (based on level) (+ 150% bonus AD) (+ 70% AP) magic damage 」「 18.75 – 35 (based on level) (+ 37.5% bonus AD) (+ 17.5% AP) magic damage every 0.5 seconds 」over the duration, applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total), and are slowed by 20%. The damage dealt by this augment counts as persistent area damage, thus it is able to trigger spell effects.",
       "wikiRarity": "gold",
       "description_zh_TW": "每隔一段時間，下一次技能命中敵方英雄時，丟出一個會爆炸的蜂巢，緩速敵軍並在一小段時間內造成一定的魔法傷害。 蜜蜂會附加命中效果。",
       "description_zh_CN": "每过一段时间，你的下一个命中敌方英雄的技能会发射一个会爆炸的小蜜蜂巢穴，在一段短时间里造成魔法伤害和减速。 小蜜蜂附带攻击特效。",
@@ -19068,7 +19068,7 @@
       "name_vi": "RISE",
       "name_tr": "YÜKSEL",
       "name_pl": "POWSTAŃ",
-      "wikiDescription": "Your ultimate ability now gains a recast for 5 seconds if an enemy champion dies shortly after being damaged by the spell. This may occur up to 2 times from the ultimate's initial cast, for a total of two recasts. The recast mimics the active effects of the ultimate ability as it was initially cast, but causes it to also deal 25% more damage than the previous cast.",
+      "wikiDescription": "Your ultimate ability now gains a recast for 5 seconds if you kill an enemy champion within 3 seconds of damaging them with the spell. This may occur up to 2 times from the ultimate's initial cast, for a total of two recasts. The recast mimics the active effects of the ultimate ability as it was initially cast, but causes it to also deal 25% more damage than the previous cast.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "施放「{{SpellName}}」擊殺敵方英雄時，可以重施技能。 後續每次重施技能 都會造成額外傷害。",
       "description_zh_CN": "如果你使用【{{SpellName}}】技能击杀了一个敌方英雄，则可以再次施放一次该技能。 后续每次再次施放 都会造成额外伤害。",

@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-12T17:57:33Z",
+ "fetchedAt": "2026-11-14T16:16:43Z",
  "source": "https://game.gtimg.cn/images/lol/act/img/js/kiwi/kiwi_augments.json",
  "augments": [
   {
@@ -1190,6 +1190,11 @@
   {
    "augmentId": "ARAM_Quest_VoidImmolation",
    "name": "艾卡西亚的陷落",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Overextender",
+   "name": "过量延伸者",
    "mode": "KIWI"
   }
  ]
