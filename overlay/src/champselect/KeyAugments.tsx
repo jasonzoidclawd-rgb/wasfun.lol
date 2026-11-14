@@ -52,7 +52,10 @@ export function KeyAugments({
   const labels = localizedKeyAugments(locale);
   return (
     <div className="cs-keys">
-      <h4>{labels.title}</h4>
+      <h4>
+        {labels.title}
+        <span className="cs-keys-note">{labels.note}</span>
+      </h4>
       {lines.map((line) => (
         <div className="cs-key" key={line.slug}>
           <span className="cs-key-name">
@@ -77,7 +80,6 @@ export function KeyAugments({
           <span className="cs-key-pr">{line.pr !== null ? `PR ${formatRate(line.pr)}` : ""}</span>
         </div>
       ))}
-      <p className="cs-note cs-keys-note">{labels.note}</p>
     </div>
   );
 }

@@ -3,8 +3,8 @@
 //! adding their build paths to the client's item sets.
 
 use crate::item_sets::{
-    import_with, local_champion_id, shop_names_for, shop_record, ImportOutcome, ItemSetClient,
-    SetSpec, ShopRecord, ShopSets,
+    import_with, local_champion_id, shop_names_for, shop_record, switch_with, ImportOutcome,
+    ItemSetClient, Placement, SetSpec, ShopRecord, ShopSets,
 };
 use crate::lcu::{self, LeagueClientCredentials};
 use serde_json::Value;
@@ -40,6 +40,10 @@ static IMPORT_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 /// select panel to name. Forgotten when the app restarts; the next champion
 /// select writes (or finds) them again.
 static SHOP_SETS: std::sync::Mutex<Option<ShopSets>> = std::sync::Mutex::new(None);
+
+/// Where the last champion select import put our sets, for an in-game switch
+/// to rewrite. Forgotten when the app restarts (the switch then does nothing).
+static PLACEMENT: std::sync::Mutex<Option<Placement>> = std::sync::Mutex::new(None);
 
 fn note_shop(record: ShopRecord) {
     let Ok(mut shop) = SHOP_SETS.lock() else { return };
@@ -116,7 +120,40 @@ pub async fn import_item_sets(
         return Ok(ImportOutcome::ClientUnavailable);
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
-    let outcome = import_with(&LcuItemSets { credentials: &credentials }, champion_id, &sets).await;
+    let (outcome, placement) = import_with(&LcuItemSets { credentials: &credentials }, champion_id, &sets).await;
+    if let (Some(placement), Ok(mut placed)) = (placement, PLACEMENT.lock()) {
+        *placed = Some(placement);
+    }
     note_shop(shop_record(outcome, champion_id, &sets));
     Ok(outcome)
+}
+
+/// In an ARAM Mayhem game, after the player took an augment: rewrites our
+/// sets for `champion_id` in the list champion select wrote them to, in the
+/// order given (the taken augment's set first). The same one write as
+/// champion select (`/lol-item-sets/.../sets`), our `wasfun.lol: …` sets only,
+/// the player's own sets checked afterwards. Whether the game's shop shows the
+/// new order without a restart is what the first live test tells.
+#[tauri::command]
+pub async fn switch_item_sets(
+    detection: tauri::State<'_, crate::detection::DetectionState>,
+    settings: tauri::State<'_, crate::settings::SettingsState>,
+    champion_id: u32,
+    sets: Vec<SetSpec>,
+) -> Result<ImportOutcome, String> {
+    if !settings.get().import_item_sets {
+        return Ok(ImportOutcome::Disabled);
+    }
+    let latest = detection.latest();
+    if !latest.is_mayhem || latest.phase != lcu::NormalizedGameflowPhase::InProgress {
+        return Ok(ImportOutcome::NotInGame);
+    }
+    let Some(placement) = PLACEMENT.lock().ok().and_then(|placed| *placed) else {
+        return Ok(ImportOutcome::NotPlaced);
+    };
+    let Some(credentials) = lcu::discover_lcu_credentials() else {
+        return Ok(ImportOutcome::ClientUnavailable);
+    };
+    let _one_at_a_time = IMPORT_LOCK.lock().await;
+    Ok(switch_with(&LcuItemSets { credentials: &credentials }, placement, champion_id, &sets).await)
 }

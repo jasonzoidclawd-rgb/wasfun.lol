@@ -140,7 +140,28 @@ pub fn plan_item_sets(
     champion_id: u32,
     map_id: i64,
     specs: &[SetSpec],
+    new_uid: impl FnMut() -> String,
+) -> Result<Value, PlanError> {
+    plan_item_sets_ranked(current, champion_id, map_id, specs, new_uid, Ranks::Keep)
+}
+
+/// How a plan ranks our sets: `Keep` gives a set of ours the `sortrank` it had
+/// under the same title; `InOrder` ranks them as `specs` lists them (an in-game
+/// switch, which puts the taken augment's set first).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Ranks {
+    Keep,
+    InOrder,
+}
+
+/// `plan_item_sets`, choosing how our sets are ranked.
+pub fn plan_item_sets_ranked(
+    current: &Value,
+    champion_id: u32,
+    map_id: i64,
+    specs: &[SetSpec],
     mut new_uid: impl FnMut() -> String,
+    ranks: Ranks,
 ) -> Result<Value, PlanError> {
     check_specs(specs)?;
     let sets = current
@@ -158,9 +179,12 @@ pub fn plan_item_sets(
             .and_then(|set| set.get("uid").and_then(Value::as_str))
             .map(str::to_string)
             .unwrap_or_else(&mut new_uid);
-        let sortrank = before
-            .and_then(|set| set.get("sortrank").and_then(Value::as_i64))
-            .unwrap_or(index as i64);
+        let sortrank = match ranks {
+            Ranks::Keep => before
+                .and_then(|set| set.get("sortrank").and_then(Value::as_i64))
+                .unwrap_or(index as i64),
+            Ranks::InOrder => index as i64,
+        };
         planned.push(set_json(spec, champion_id, map_id, uid, sortrank));
     }
 
@@ -310,6 +334,11 @@ pub enum ImportOutcome {
     /// Switched off in the tray.
     Disabled,
     NotInChampSelect,
+    /// An in-game switch asked outside an ARAM Mayhem game.
+    NotInGame,
+    /// An in-game switch with no champion select write to follow: the overlay
+    /// did not write this champion's sets before the game (or restarted since).
+    NotPlaced,
     NoChampion,
     /// The player is on another champion than the one asked for.
     ChampionChanged,
@@ -329,40 +358,81 @@ pub(crate) trait ItemSetClient {
     async fn write_item_sets(&self, summoner_id: u64, list: &Value) -> Result<(), String>;
 }
 
+/// Where a champion select import put our sets: the local player's list, the
+/// champion and the map. Kept so an in-game switch can rewrite the same list,
+/// since the champion select session is gone once the game starts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Placement {
+    pub champion_id: u32,
+    pub summoner_id: u64,
+    pub map_id: i64,
+}
+
 /// Adds our sets for `champion_id` to the local player's list, and checks the
-/// player's own sets are all still there afterwards.
+/// player's own sets are all still there afterwards. Also says where they
+/// went, when the client named the player.
 pub(crate) async fn import_with(
     client: &impl ItemSetClient,
+    champion_id: u32,
+    specs: &[SetSpec],
+) -> (ImportOutcome, Option<Placement>) {
+    if champion_id == 0 || check_specs(specs).is_err() {
+        return (ImportOutcome::BadRequest, None);
+    }
+    let Ok(session) = client.champ_select_session().await else {
+        return (ImportOutcome::NotInChampSelect, None);
+    };
+    let Some(player) = champ_select_player(&session) else {
+        return (ImportOutcome::NotInChampSelect, None);
+    };
+    if player.champion_id == 0 {
+        return (ImportOutcome::NoChampion, None);
+    }
+    if player.champion_id != champion_id {
+        return (ImportOutcome::ChampionChanged, None);
+    }
+    if player.summoner_id == 0 {
+        return (ImportOutcome::NoSummoner, None);
+    }
+    let map_id = match client.gameflow_session().await {
+        Ok(gameflow) => session_map_id(&gameflow),
+        Err(_) => HOWLING_ABYSS_MAP_ID,
+    };
+    let placement = Placement { champion_id, summoner_id: player.summoner_id, map_id };
+    (write_sets(client, placement, specs, Ranks::Keep).await, Some(placement))
+}
+
+/// In game, after the player took an augment: rewrites our sets for the
+/// champion champion select wrote them for, in `specs` order (the taken
+/// augment's set first), with the same checks on the player's own sets.
+pub(crate) async fn switch_with(
+    client: &impl ItemSetClient,
+    placement: Placement,
     champion_id: u32,
     specs: &[SetSpec],
 ) -> ImportOutcome {
     if champion_id == 0 || check_specs(specs).is_err() {
         return ImportOutcome::BadRequest;
     }
-    let Ok(session) = client.champ_select_session().await else {
-        return ImportOutcome::NotInChampSelect;
-    };
-    let Some(player) = champ_select_player(&session) else {
-        return ImportOutcome::NotInChampSelect;
-    };
-    if player.champion_id == 0 {
-        return ImportOutcome::NoChampion;
+    if placement.champion_id != champion_id {
+        return ImportOutcome::NotPlaced;
     }
-    if player.champion_id != champion_id {
-        return ImportOutcome::ChampionChanged;
-    }
-    if player.summoner_id == 0 {
-        return ImportOutcome::NoSummoner;
-    }
-    let map_id = match client.gameflow_session().await {
-        Ok(gameflow) => session_map_id(&gameflow),
-        Err(_) => HOWLING_ABYSS_MAP_ID,
-    };
+    write_sets(client, placement, specs, Ranks::InOrder).await
+}
 
-    let Ok(current) = client.read_item_sets(player.summoner_id).await else {
+/// Reads the list, writes ours beside the player's, and reads it back: when
+/// one of the player's sets went missing, the original list goes back.
+async fn write_sets(
+    client: &impl ItemSetClient,
+    placement: Placement,
+    specs: &[SetSpec],
+    ranks: Ranks,
+) -> ImportOutcome {
+    let summoner_id = placement.summoner_id;
+    let Ok(current) = client.read_item_sets(summoner_id).await else {
         return ImportOutcome::ListUnreadable;
     };
-    let planned = match plan_item_sets(&current, champion_id, map_id, specs, random_uid) {
+    let planned = match plan_item_sets_ranked(&current, placement.champion_id, placement.map_id, specs, random_uid, ranks) {
         Ok(planned) => planned,
         Err(PlanError::ListUnreadable) => return ImportOutcome::ListUnreadable,
         Err(PlanError::BadSet(_)) => return ImportOutcome::BadRequest,
@@ -370,17 +440,17 @@ pub(crate) async fn import_with(
     if planned == current {
         return ImportOutcome::Unchanged;
     }
-    if client.write_item_sets(player.summoner_id, &planned).await.is_err() {
+    if client.write_item_sets(summoner_id, &planned).await.is_err() {
         return ImportOutcome::WriteFailed;
     }
 
-    match client.read_item_sets(player.summoner_id).await {
+    match client.read_item_sets(summoner_id).await {
         Err(_) => ImportOutcome::Unverified,
         Ok(after) if players_sets_survived(&current, &after) => ImportOutcome::Written,
         Ok(_) => {
             // The client dropped one of the player's sets: give back the list
             // exactly as it was.
-            let _ = client.write_item_sets(player.summoner_id, &current).await;
+            let _ = client.write_item_sets(summoner_id, &current).await;
             ImportOutcome::Restored
         }
     }
@@ -589,6 +659,7 @@ mod tests {
             .build()
             .unwrap()
             .block_on(import_with(client, 901, &[spec("wasfun.lol: Crit")]))
+            .0
     }
 
     #[test]
@@ -696,7 +767,8 @@ mod tests {
         let outcome = tokio::runtime::Builder::new_current_thread()
             .build()
             .unwrap()
-            .block_on(import_with(&client, 901, &[spec("My own build")]));
+            .block_on(import_with(&client, 901, &[spec("My own build")]))
+            .0;
 
         assert_eq!(outcome, ImportOutcome::BadRequest);
         assert!(client.calls().is_empty());
@@ -722,5 +794,59 @@ mod tests {
         assert!(shop_names_for(Some(&record), Some(22)).is_empty());
         assert!(shop_names_for(Some(&record), None).is_empty());
         assert!(shop_names_for(None, Some(901)).is_empty());
+    }
+
+    fn block<T>(future: impl std::future::Future<Output = T>) -> T {
+        tokio::runtime::Builder::new_current_thread().build().unwrap().block_on(future)
+    }
+
+    #[test]
+    fn says_where_the_sets_went_in_champion_select() {
+        let before = list(vec![players_set("a")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(before)]);
+        let (outcome, placement) = block(import_with(&client, 901, &[spec("wasfun.lol: Crit")]));
+        assert_eq!(outcome, ImportOutcome::Written);
+        assert_eq!(placement, Some(Placement { champion_id: 901, summoner_id: 4242, map_id: 12 }));
+    }
+
+    #[test]
+    fn a_switch_in_game_puts_the_taken_augments_set_first_without_champion_select() {
+        let placement = Placement { champion_id: 901, summoner_id: 4242, map_id: 12 };
+        let earlier = json!({ "uid": "u1", "title": "wasfun.lol: Crit", "sortrank": 0, "blocks": [] });
+        let earlier_augment = json!({ "uid": "u2", "title": "wasfun.lol: Augment · Tank Engine", "sortrank": 1, "blocks": [] });
+        let before = list(vec![players_set("a"), earlier, earlier_augment]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(before)]);
+        let specs = [spec("wasfun.lol: ★ Augment · Tank Engine"), spec("wasfun.lol: Crit")];
+
+        assert_eq!(block(switch_with(&client, placement, 901, &specs)), ImportOutcome::Written);
+
+        // No champion select or game session is asked for: the game has them gone.
+        assert_eq!(client.calls(), ["read", "write", "read"]);
+        let written = &client.writes()[0]["itemSets"];
+        assert_eq!(written[0], players_set("a"));
+        assert_eq!(written[1]["title"], "wasfun.lol: ★ Augment · Tank Engine");
+        assert_eq!(written[1]["sortrank"], 0);
+        assert_eq!(written[2]["title"], "wasfun.lol: Crit");
+        assert_eq!(written[2]["uid"], "u1");
+        assert_eq!(written[2]["sortrank"], 1);
+        assert_eq!(written[1]["associatedMaps"], json!([12]));
+    }
+
+    #[test]
+    fn a_switch_writes_only_for_the_champion_champion_select_placed() {
+        let placement = Placement { champion_id: 11, summoner_id: 4242, map_id: 12 };
+        let client = FakeClient::new(vec![Ok(list(vec![]))]);
+        assert_eq!(block(switch_with(&client, placement, 901, &[spec("wasfun.lol: Crit")])), ImportOutcome::NotPlaced);
+        assert_eq!(block(switch_with(&client, placement, 11, &[spec("My own build")])), ImportOutcome::BadRequest);
+        assert!(client.calls().is_empty());
+    }
+
+    #[test]
+    fn a_switch_puts_the_players_list_back_when_a_set_of_theirs_went_missing() {
+        let placement = Placement { champion_id: 901, summoner_id: 4242, map_id: 12 };
+        let before = list(vec![players_set("a"), players_set("b")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(list(vec![players_set("a")]))]);
+        assert_eq!(block(switch_with(&client, placement, 901, &[spec("wasfun.lol: Crit")])), ImportOutcome::Restored);
+        assert_eq!(client.writes()[1], before);
     }
 }

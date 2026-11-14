@@ -125,34 +125,58 @@ export interface AugmentSetName {
   name: string;
 }
 
+/** Marks the set of an augment the player took in this game (useTakenAugments). */
+export const TAKEN_MARK = "★";
+/** The most sets the app writes at once (item_sets.rs MAX_SETS). */
+export const MAX_ITEM_SETS = 8;
+
 /**
  * The item sets for the champion's builds, in the language of `locale`: one
  * per play style, then one per augment in `augments` (in that order) that the
- * builds carry a build for. None without builds.
+ * builds carry a build for. None without builds. In game, `taken` (the
+ * augments the player took, latest first) go before all of them, marked ★, so
+ * the shop's first set is the build of the games that held the latest one.
  */
 export function buildItemSets(
   builds: OverlayBuilds | null,
   locale: string,
   augments: readonly AugmentSetName[] = [],
+  taken: readonly AugmentSetName[] = [],
 ): ItemSetSpec[] {
   if (!builds) return [];
   const byPlay = [...builds.families].sort((a, b) => b.pr - a.pr);
   const played = byPlay.filter((family) => family.pr >= MIN_FAMILY_PICK_RATE);
   const chosen = (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_STYLE_SETS);
-  const sets = chosen.map((family) => familySet(builds, family, locale));
   const prefix = localizedKeyAugments(locale).setPrefix;
-  const titles = new Set(sets.map((set) => set.title));
-  for (const augment of augments) {
-    if (sets.length >= chosen.length + MAX_AUGMENT_SETS) break;
+  const augmentSet = (augment: AugmentSetName, mark: string): ItemSetSpec | null => {
     const family = builds.augments[augment.slug];
     const name = augment.name.trim();
-    if (!family || !name) continue;
-    const title = `${ITEM_SET_PREFIX}: ${prefix} · ${name}`;
-    if (titles.has(title)) continue;
-    titles.add(title);
-    sets.push({ ...familySet(builds, family, locale), title });
+    if (!family || !name) return null;
+    return { ...familySet(builds, family, locale), title: `${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}` };
+  };
+
+  const takenSlugs = new Set<string>();
+  const first: ItemSetSpec[] = [];
+  for (const augment of taken) {
+    if (takenSlugs.has(augment.slug)) continue;
+    const set = augmentSet(augment, `${TAKEN_MARK} `);
+    if (!set) continue;
+    takenSlugs.add(augment.slug);
+    first.push(set);
   }
-  return sets;
+  const sets = chosen.map((family) => familySet(builds, family, locale));
+  const titles = new Set([...first, ...sets].map((set) => set.title));
+  let added = 0;
+  for (const augment of augments) {
+    if (added >= MAX_AUGMENT_SETS) break;
+    if (takenSlugs.has(augment.slug)) continue;
+    const set = augmentSet(augment, "");
+    if (!set || titles.has(set.title)) continue;
+    titles.add(set.title);
+    sets.push(set);
+    added += 1;
+  }
+  return [...first, ...sets].slice(0, MAX_ITEM_SETS);
 }
 
 /** What the app answers when asked to put the sets into the client (item_sets.rs). */
@@ -163,6 +187,10 @@ export type ImportOutcome =
   | "unverified"
   | "disabled"
   | "notInChampSelect"
+  /** An in-game switch outside an ARAM Mayhem game. */
+  | "notInGame"
+  /** An in-game switch with no champion select write to follow. */
+  | "notPlaced"
   | "noChampion"
   | "championChanged"
   | "noSummoner"

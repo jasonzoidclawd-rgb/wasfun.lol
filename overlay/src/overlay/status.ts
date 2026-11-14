@@ -1,5 +1,6 @@
 // Plain-language status for the tray menu and the diagnostics panel. Pure.
 
+import type { ItemSetSwitch } from "./useItemSetSwitch";
 import { describeItemSetImport, type ItemSetImportState } from "../model/itemSet";
 import type { ChampionTiers } from "../model/presentation";
 import { poolIsCurrent } from "../model/reroll";
@@ -235,6 +236,10 @@ export interface DiagnosticsInput extends StatusInput {
   rates: RatesState;
   /** Whether the champion's builds have been put into the game's shop tab. */
   itemSets: ItemSetImportState;
+  /** In game: the last switch of the shop's sets to a taken augment's build (useItemSetSwitch). */
+  itemSetSwitch?: ItemSetSwitch | null;
+  /** In game: the augments read as taken, in pick order (useTakenAugments). */
+  takenAugments?: readonly string[];
   /** How fast the badges followed the button on the last pick. */
   latency: PickLatency | null;
   /** From the badges being decided to the frame that showed them; null until drawn. */
@@ -358,6 +363,10 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
     `item sets: ${describeItemSetImport(input.itemSets)}`,
+    ...(input.takenAugments?.length ? [`augments taken: ${input.takenAugments.join(", ")}`] : []),
+    ...(input.itemSetSwitch
+      ? [`shop switch: ${input.itemSetSwitch.first} (${input.itemSetSwitch.outcome ?? "writing"})`]
+      : []),
     `badge delay: ${
       input.latency
         ? `${input.latency.badgesMs} ms at most after the button (capture ${input.latency.captureMs} ms, reading ${input.latency.ocrMs} ms${

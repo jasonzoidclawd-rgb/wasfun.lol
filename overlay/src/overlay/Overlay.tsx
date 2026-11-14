@@ -54,6 +54,8 @@ import { useChampionEngine } from "./useChampionEngine";
 import { useChampionRates } from "./useChampionRates";
 import { useEarlierCards } from "./useEarlierCards";
 import { useItemSetImport } from "./useItemSetImport";
+import { useItemSetSwitch } from "./useItemSetSwitch";
+import { useTakenAugments } from "./useTakenAugments";
 import { shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
@@ -119,21 +121,25 @@ export default function Overlay() {
     if (ratesState.status !== "ready") return null;
     return data ? withGradedAugments(ratesState.rates, data.augments) : ratesState.rates;
   }, [ratesState, data]);
+  // An augment's name in the player's language, for the title of its set.
+  const augmentSetName = useMemo(() => {
+    const locale = badgeLocale(navigator.language);
+    const rows = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
+    return (slug: string) => {
+      const row = rows.get(slug);
+      const name = row ? displayName(row, locale) : (fetched?.live.find((a) => a.slug === slug)?.names[0] ?? "");
+      return { slug, name };
+    };
+  }, [fetched, data]);
   // The champion's key augments with a build of their own go into the shop
   // too, one set each, named in the player's language.
   const augmentSets = useMemo(() => {
     if (!fetched?.builds) return [];
-    const locale = badgeLocale(navigator.language);
-    const rows = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
     const live = new Set(fetched.live.map((augment) => augment.slug));
     return keyAugments(fetched.augments, fetched.builds, live)
       .filter((augment) => augment.build)
-      .map((augment) => {
-        const row = rows.get(augment.slug);
-        const name = row ? displayName(row, locale) : (fetched.live.find((a) => a.slug === augment.slug)?.names[0] ?? "");
-        return { slug: augment.slug, name };
-      });
-  }, [fetched, data]);
+      .map((augment) => augmentSetName(augment.slug));
+  }, [fetched, augmentSetName]);
   const itemSets = useItemSetImport(
     inChampSelect,
     pickedSlug ? pickedChampionId : null,
@@ -181,6 +187,23 @@ export default function Overlay() {
     scan.pickOpen,
     scan.cards.length > 0,
     live,
+  );
+  // In game: the augments the player took (the card under the pointer when a
+  // screen closed), and the shop's sets rewritten with the latest one's build
+  // first (owner, 2026-11-14: build the switch now, change it if the shop
+  // does not show it).
+  const takenSlugs = useTakenAugments(mayhemLive ? championSlug : null, scan.pickOpen, scan.cards);
+  const taken = useMemo(() => takenSlugs.map(augmentSetName), [takenSlugs, augmentSetName]);
+  const championIdInGame = useMemo(() => {
+    const id = championSlug ? data?.champions.find((champion) => champion.slug === championSlug)?.id : undefined;
+    return id ? Number(id) : null;
+  }, [data, championSlug]);
+  const itemSetSwitch = useItemSetSwitch(
+    mayhemLive && buildInShop,
+    championIdInGame,
+    fetched?.builds ?? null,
+    augmentSets,
+    taken,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
   // The cards of this game's earlier augment screens: what a card can pair with.
@@ -382,6 +405,8 @@ export default function Overlay() {
             paintMs,
             rates: ratesState,
             itemSets,
+            itemSetSwitch,
+            takenAugments: takenSlugs,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

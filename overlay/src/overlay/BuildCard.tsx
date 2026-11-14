@@ -17,11 +17,14 @@ export function BuildCardView({
   icons,
   locale,
   className = "",
+  otherCores = true,
 }: {
   card: BuildCard;
   icons: ReadonlyMap<string, string | null>;
   locale: string;
   className?: string;
+  /** False leaves out the "other cores" rows (the champion select panel, when key augments take the room). */
+  otherCores?: boolean;
 }) {
   const labels = localizedItemSetLabels(locale);
   const nextId = card.next?.id ?? null;
@@ -84,7 +87,7 @@ export function BuildCardView({
           ))}
         </div>
       )}
-      {card.cores.length > 0 && (
+      {otherCores && card.cores.length > 0 && (
         <div className="bc-alt">
           <span className="bc-label">{labels.otherCores}</span>
           {card.cores.map((core, index) => (

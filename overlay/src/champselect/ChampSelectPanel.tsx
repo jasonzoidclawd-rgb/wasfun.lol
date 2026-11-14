@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { buildCard, cardItemIds, type BuildCard } from "../model/buildCard";
 import {
   bestSwapId,
@@ -177,18 +177,28 @@ export function PanelView({
   const labels = localizedChampSelect(locale);
   const best = bestSwapId(rows.bench, NOTABLE_WR_MOVE);
   const portrait = (row: ChampionRow) => ({ row, name: nameOf(row.id), icon: icons.get(row.id) ?? null });
+  const column = useRef<HTMLDivElement>(null);
+  useFitColumn(column);
 
   return (
     <div className="cs-stage">
       <BenchMarks order={benchOrder} rows={rows.bench} best={best} />
       {mates.length > 0 && <MateMarks rows={mates} locale={locale} />}
-      <div className="cs-column">
+      <div className="cs-column" ref={column}>
         {rows.own && (
           <section className="cs-card">
             <h3>{labels.own}</h3>
             <OwnChampion {...portrait(rows.own)} />
             <PlayStyles styles={styles} locale={locale} />
-            {build && <BuildCardView card={build} icons={itemIcons} locale={locale} className="cs-build" />}
+            {build && (
+              <BuildCardView
+                card={build}
+                icons={itemIcons}
+                locale={locale}
+                className="cs-build"
+                otherCores={keys.length === 0}
+              />
+            )}
             {shopSets.length > 0 && (
               <p className="cs-shop">
                 <span className="cs-shop-mark" aria-hidden="true">
@@ -221,6 +231,38 @@ export function PanelView({
       </div>
     </div>
   );
+}
+
+/** The smallest font the column shrinks to; under it the client's smallest window stops reading (owner, 2026-11-07). */
+export const FIT_MIN_FONT_PX = 13;
+
+/**
+ * Shrinks the column's font, and so everything in it (all in em), until it
+ * fits its height, but never under FIT_MIN_FONT_PX. The panel cannot scroll
+ * (it is a click-through window), so without this a long champion card would
+ * cut off the team card below it. Runs after each render, on resize and when
+ * a card's height settles.
+ */
+function useFitColumn(ref: RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      for (let step = 0; step < 4 && size > FIT_MIN_FONT_PX && el.scrollHeight > el.clientHeight + 1; step += 1) {
+        size = Math.max(FIT_MIN_FONT_PX, Math.floor(size * (el.clientHeight / el.scrollHeight) * 10) / 10);
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    if (typeof ResizeObserver === "undefined" || !el.parentElement) return;
+    const observer = new ResizeObserver(fit);
+    // The stage for window resizes; the cards for content that settles after the render (icons loading).
+    observer.observe(el.parentElement);
+    for (const child of Array.from(el.children)) observer.observe(child);
+    return () => observer.disconnect();
+  });
 }
 
 /** "HTTP 429" when the backend gave a status, else a plain "offline". */
