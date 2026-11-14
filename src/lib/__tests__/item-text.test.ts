@@ -1,0 +1,35 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+import { localizedItemText } from "@/lib/items/item-text";
+
+const root = process.cwd();
+
+describe("item stats and effects in the page language", () => {
+  test("English pages and items without checked text keep the English text", () => {
+    expect(localizedItemText(6676, "en")).toBeNull();
+    expect(localizedItemText(undefined, "zh-TW")).toBeNull();
+    expect(localizedItemText(-1, "zh-TW")).toBeNull();
+  });
+
+  test("the item page prefers Riot's text in the page language, and shows English wiki prose on English pages only", () => {
+    const page = readFileSync(path.join(root, "src/app/[locale]/items/[identifier]/page.tsx"), "utf-8");
+    expect(page).toMatch(/localizedItemText\(item\.id, locale\)/);
+    expect(page).toMatch(/localText\?\.stats\.length\s*\?\s*localText\.stats/);
+    expect(page).toMatch(/localEffects \?\?/);
+    expect(page).toMatch(/const showNotes = englishPage &&/);
+  });
+
+  test("the published file, once the lane has run, holds stats and effects per language", () => {
+    const file = path.join(root, "public", "data", "item-text.json");
+    if (!existsSync(file)) return; // written by the next data refresh
+    const doc = JSON.parse(readFileSync(file, "utf-8")) as { items: Record<string, Record<string, { stats: string[]; effects: { name: string; text: string }[] }>> };
+    for (const [id, byLocale] of Object.entries(doc.items)) {
+      expect(id).toMatch(/^\d+$/);
+      for (const text of Object.values(byLocale)) {
+        expect(Array.isArray(text.stats)).toBe(true);
+        expect(Array.isArray(text.effects)).toBe(true);
+      }
+    }
+  });
+});
