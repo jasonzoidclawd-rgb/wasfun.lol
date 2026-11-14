@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { augmentTitleAlias, EMPTY_ALIASES, shownAliases, titleAlias, type AliasEntityKind, type AliasFile } from "@/lib/aliases/entity-aliases";
+import { augmentTitleAlias, EMPTY_ALIASES, shownAliasGroups, shownAliases, titleAlias, type AliasEntityKind, type AliasFile } from "@/lib/aliases/entity-aliases";
 
 // One literal path per language: a computed path would make Vercel's file
 // tracer bundle all of public/data into every route (see read-public-file.ts).
@@ -48,5 +48,5 @@ export function loadEntityAliases(locale: string): AliasFile {
 export function aliasesForPage(kind: AliasEntityKind, key: string, locale: string) {
   const list = loadEntityAliases(locale)[kind][key];
   const title = kind === "augments" ? augmentTitleAlias(list, locale) : titleAlias(list);
-  return { title, description: shownAliases(list, 3), alternateNames: shownAliases(list, 8) };
+  return { title, description: shownAliasGroups(list, 3), alternateNames: shownAliases(list, 8) };
 }

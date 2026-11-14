@@ -68,11 +68,19 @@ export function pageMetadata({ locale, path, title, description, type = "website
   };
 }
 
-/** A meta description followed by the entity's other names ("Also called: …"), when it has any. */
+/**
+ * A meta description followed by the entity's other names ("Also called: …"),
+ * when it has any. The other region's official name carries its own label
+ * (國服：收集者), so a snippet never presents it as this region's name.
+ */
 export function withAliases(
   description: string,
-  names: readonly string[],
-  tc: (key: "alsoCalled", values: { names: string }) => string,
+  aliases: { names: readonly string[]; crossRegion: readonly string[] },
+  tc: (key: "alsoCalled" | "alsoCalledCrossRegion", values: { names: string }) => string,
 ): string {
-  return names.length ? `${description} ${tc("alsoCalled", { names: names.join(" · ") })}` : description;
+  const parts = [
+    ...(aliases.names.length ? [tc("alsoCalled", { names: aliases.names.join(" · ") })] : []),
+    ...(aliases.crossRegion.length ? [tc("alsoCalledCrossRegion", { names: aliases.crossRegion.join(" · ") })] : []),
+  ];
+  return parts.length ? `${description} ${parts.join(" ")}` : description;
 }

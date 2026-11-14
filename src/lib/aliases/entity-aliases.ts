@@ -43,6 +43,21 @@ export function shownAliases(list: readonly EntityAlias[] | undefined, max = 4):
 }
 
 /**
+ * The visible aliases split for the "Also called" line: the other region's
+ * official name (cross-region) gets its own label, because shown as a plain
+ * "also called" it reads as this region's name (The Collector is 蒐集者 on the
+ * Taiwan client; 收集者 is Tencent's). Same rows and cap as `shownAliases`.
+ */
+export function shownAliasGroups(
+  list: readonly EntityAlias[] | undefined,
+  max = 4,
+): { names: string[]; crossRegion: string[] } {
+  const cross = new Set((list ?? []).filter((a) => a.show && a.kind === "cross-region").map((a) => a.alias));
+  const shown = shownAliases(list, max);
+  return { names: shown.filter((n) => !cross.has(n)), crossRegion: shown.filter((n) => cross.has(n)) };
+}
+
+/**
  * At most one alias for a page title: a name players say for this entity
  * (hero name, short form, nickname), never an English or epithet stand-in,
  * so a title gains one search term and never reads as keyword stuffing.
