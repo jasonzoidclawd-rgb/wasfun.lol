@@ -78,6 +78,15 @@ describe("ways in", () => {
     expect(read("src/app/[locale]/tools/page.tsx")).toContain('"data-track-from": "tools"');
   });
 
+  test("on augment pages it sits in the header, under the rates, once", () => {
+    // ChatGPT-User fetches augment pages most (Cloudflare AI Crawl Control, Nov 8-15 2026);
+    // the promo used to sit in the side column, which phones show below the whole effect text.
+    const page = read("src/app/[locale]/augments/[slug]/page.tsx");
+    const promo = '<OverlayPromo from="augment" />';
+    expect(page.split(promo)).toHaveLength(2);
+    expect(page.indexOf(promo)).toBeLessThan(page.indexOf('aria-labelledby="augment-effect"'));
+  });
+
   test("a click is counted with its source, and only a known source", () => {
     vi.stubGlobal("window", { localStorage: { getItem: () => null } });
     vi.stubEnv("NEXT_PUBLIC_CLARITY_PROJECT_ID", "abc123xyz0");
