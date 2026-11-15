@@ -97,5 +97,323 @@
   "status": "needs_test",
   "evidence": [],
   "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6aec39a1-jeweled-crit-stacking",
+  "creator": "erdeng-binggan",
+  "video_id": "6aec39a100000000160121da",
+  "url": "https://www.xiaohongshu.com/explore/6aec39a100000000160121da",
+  "t": "0:11",
+  "claim": "寶石手鍊和寶石手套一起拿時，大招的暴擊傷害是相乘而不是相加（影片：凱特琳出無盡和多米尼克後大招約 2.17 倍，再加寶石手套約 4.12 倍）。",
+  "champion": "caitlyn",
+  "augment": "jeweled-bracelet",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-bracelet wikiDescription",
+    "note": "wiki 寫兩張的暴擊可同時判定、暴傷用加法疊：總倍率 100% + 2 ×（45% + 額外暴傷）；出無盡（+30% 暴傷）算出 2.5 倍，和影片的相乘說法相反"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json JeweledBracelet / ARAM_JeweledGauntlet",
+    "note": "兩張都只有 CritDamage 1.45，看不出疊法。自訂遊戲：凱特琳拿寶石手鍊（再加寶石手套）+ 無盡，對同一目標放大，比對暴擊與未暴擊的傷害數字"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6aeed79c-bees-onhit-x1-6",
+  "creator": "erdeng-binggan",
+  "video_id": "6aeed79c000000001a026e06",
+  "url": "https://www.xiaohongshu.com/explore/6aeed79c000000001a026e06",
+  "t": "0:28",
+  "claim": "小蜜蜂的蜂群在 2 秒內每 0.5 秒以 40% 效果套用攻擊特效，共 4 次，等於攻擊特效傷害 ×1.6；影片以烏迪爾覺醒 Q 的 12% 最大生命物理傷害變成 19.2% 為例。",
+  "champion": "udyr",
+  "augment": "bees",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BEES",
+    "note": "攻擊特效效率 {a21a0bfc} = 0.4；TicksPerSecond 2 × Damage_Duration 2 = 4 次；4 × 40% = 160%"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bees wikiDescription",
+    "note": "applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total)；烏迪爾 Q 的 12% 本身不在我們的 CDragon 檔（英雄技能沒有收錄 DataValues）"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6aeed79c-snowball-triggers-bees",
+  "creator": "erdeng-binggan",
+  "video_id": "6aeed79c000000001a026e06",
+  "url": "https://www.xiaohongshu.com/explore/6aeed79c000000001a026e06",
+  "t": "0:11",
+  "claim": "雪球（標記）命中敵方英雄也會觸發小蜜蜂；烏迪爾先開覺醒 Q 再丟雪球，蜂群和閃電一起打出爆發。",
+  "champion": "udyr",
+  "augment": "bees",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BEES tooltip",
+    "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af0342f-boom-purist-haste",
+  "creator": "erdeng-binggan",
+  "video_id": "6af0342f000000001201d498",
+  "url": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+  "t": "0:18",
+  "claim": "低音轟鳴放技能後下一擊 +200% 攻速，配純粹 - 法師會換成 130 技能急速；再加裝備的 200 急速，影片說技能冷卻少 86%。",
+  "champion": null,
+  "augment": "the-boom-and-the-bass",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster / TheBoomAndTheBass",
+    "note": "Haste_Per_AS 0.65、Calc_Attack_Speed 2.0 → 200 × 0.65 = 130 急速，這段對；330 急速冷卻剩 100/430 = 23.3%，再乘純粹的 10% 冷卻縮減剩約 21%，約少 79%，不是 86%"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af0342f-purist-converts-temp-as",
+  "creator": "erdeng-binggan",
+  "video_id": "6af0342f000000001201d498",
+  "url": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+  "t": "0:46",
+  "claim": "純粹 - 法師會把低音轟鳴那一下的臨時攻速、和沉重王冠的百分比攻速，一起換成技能急速（影片的「居家辦公」組合靠這點）。",
+  "champion": null,
+  "augment": "purist-caster",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster / TheBoomAndTheBass / HeavyIsTheCrown",
+    "note": "純粹卡面說轉換全部攻速；低音轟鳴只寫下一擊「更快」，王冠是總攻速 +%，兩者會不會被換算資料看不出。自訂遊戲：拿純粹 + 低音轟鳴，放技能前後看屬性面板的技能急速；王冠疊層前後同樣比對"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af0342f-crown-vs-deathcap",
+  "creator": "erdeng-binggan",
+  "video_id": "6af0342f000000001201d498",
+  "url": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+  "t": "0:38",
+  "claim": "沉重王冠每層（參與擊殺）讓額外物攻、額外魔攻和總攻速各 +5%；滅世者的死亡之帽是總魔攻 +30%，所以 6 層約等於一頂帽子的倍率。",
+  "champion": null,
+  "augment": "heavy-is-the-crown",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json HeavyIsTheCrown",
+    "note": "StatIncreasePercentPerTakedown 0.05（另有起始 +10%）；每層移速再降 2.5%，最多降 50%，陣亡掉一半層數，影片沒提"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 3089 Rabadon's Deathcap",
+    "note": "Magical Opus：總魔攻 +30%（王冠乘的是額外魔攻）"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af0342f-wod-horizon-focus",
+  "creator": "erdeng-binggan",
+  "video_id": "6af0342f000000001201d498",
+  "url": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+  "t": "0:58",
+  "claim": "命定武器若落在視界專注上，只會升級魔攻和技能急速，因為這件裝只有這兩種屬性。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "可升級屬性含魔攻（20 金/點）與技能急速（50 金/點）"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 4628 Horizon Focus",
+    "note": "屬性只有魔攻與 25 技能急速"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af186b8-wod-hunger-no-tenacity",
+  "creator": "erdeng-binggan",
+  "video_id": "6af186b800000000320229c2",
+  "url": "https://www.xiaohongshu.com/explore/6af186b800000000320229c2",
+  "t": "0:31",
+  "claim": "命定武器不升級韌性，所以放在無盡飢渴上時，每次升級都分給物攻和吸血類屬性。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "可升級屬性清單沒有韌性；全能吸血 40 金/1%"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 2517 Endless Hunger",
+    "note": "65 物攻、5% 全能吸血、20% 韌性；影片說「吸血」，實際是全能吸血"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af186b8-wod-botrk",
+  "creator": "erdeng-binggan",
+  "video_id": "6af186b800000000320229c2",
+  "url": "https://www.xiaohongshu.com/explore/6af186b800000000320229c2",
+  "t": "0:36",
+  "claim": "命定武器放在破敗王者之刃上，物攻、攻速、生命偷取三種屬性都會升級。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "build",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "物攻 33.3 金/點、攻速 25 金/1%、生命偷取 40 金/1% 都在清單"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 3153 Blade of The Ruined King",
+    "note": "40 物攻、25% 攻速、10% 生命偷取"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af186b8-wod-stormsurge-ms",
+  "creator": "erdeng-binggan",
+  "video_id": "6af186b800000000320229c2",
+  "url": "https://www.xiaohongshu.com/explore/6af186b800000000320229c2",
+  "t": "0:48",
+  "claim": "命定武器會升級百分比移速，所以放在風暴狂湧上，法穿加得少，但移速會跟著擊殺一直漲。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "百分比移速 66.6 金/1%、固定法穿 66.6 金/點都在清單"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 4646 Stormsurge",
+    "note": "90 魔攻、15 法穿、6% 移速"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af2cc8a-butterflies-fire-at-7",
+  "creator": "erdeng-binggan",
+  "video_id": "6af2cc8a000000002b038476",
+  "url": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
+  "t": "0:08",
+  "claim": "迷人蝶影：治療或護盾友軍會累積蝴蝶，之後傷害敵方英雄時射出。",
+  "champion": null,
+  "augment": "enchanting-butterflies",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json EnchantingButterflies",
+    "note": "要先集滿 7 隻（{96606d80} = 7）才會在下次傷害時一次全部射出，第 2 隻起只有 75% 傷害（RepeatDamageMod 0.75）；影片講得像每次都射"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af2cc8a-butterflies-hsp-scaling",
+  "creator": "erdeng-binggan",
+  "video_id": "6af2cc8a000000002b038476",
+  "url": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
+  "t": "0:18",
+  "claim": "每隻蝴蝶的傷害含每 1% 治療與護盾強度 +3 點（基礎 50-100 隨等級）；禁忌雕像每個 8%，出兩個 +48、六個 +144。",
+  "champion": null,
+  "augment": "enchanting-butterflies",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json EnchantingButterflies",
+    "note": "SingleFireDamage：50→100、+300 × 治療與護盾強度（Stat 34）、+1% 額外生命、+10% 魔攻"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 3114 Forbidden Idol",
+    "note": "8% 治療與護盾強度"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af2cc8a-wod-dawncore-butterflies",
+  "creator": "erdeng-binggan",
+  "video_id": "6af2cc8a000000002b038476",
+  "url": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
+  "t": "0:58",
+  "claim": "命定武器放在黎明核心上，參與擊殺會加治療與護盾強度，蝴蝶傷害跟著漲。",
+  "champion": null,
+  "augment": "enchanting-butterflies",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "治療與護盾強度 50 金/1% 在可升級清單"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 6621 Dawncore",
+    "note": "有治療與護盾強度屬性"
+   }
+  ],
+  "checked_at": "2026-11-15"
  }
 ]
