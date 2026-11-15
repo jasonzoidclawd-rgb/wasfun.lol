@@ -106,3 +106,72 @@ promote a gutted roster.
 `overall`, `degraded_lanes`, and both clocks. The website reads it via
 `src/lib/data/clocks.ts` to render freshness state, so a degraded run is visible
 to readers instead of only to an unread GitHub issue.
+
+## Statistics providers (moved from CLAUDE.md 2026-11-15)
+
+Order in `statistics-v3` (`scripts/update-data.sh`): ARAMKit, the AramHex gap
+lane, ARAMGG, then the arammayhem.com scrape. Feeds move as a whole; providers
+are never mixed. The live provider is `statistics.augment_stats.provider` in
+`public/data/pipeline-status.json`. Each lane's rights reading
+(`rights.basis` in its contract script) is an owner-accepted risk, not a licence.
+
+- **ARAMKit** (owner decision "Switch now", 2026-10-13;
+  `scripts/fetch_aramkit_stats.py`, `WASFUN_ARAMKIT_LANE`,
+  `scripts/aramkit_contract.py`). Reads ARAMKit's public files once per
+  release. Its patch names are client versions: 16.x is Riot's 26.x (major +
+  10). Once ARAMKit has promoted, ARAMGG is not called. The build feed carries
+  per-pick rows (`augments[].stages`) and, for each champion's most played
+  augments, the builds of games that held them (`builds.augmentBuilds`, from
+  `champion-details/<id>-single-augments.json`; owner decision 2026-11-13).
+  Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
+- **AramHex gap lane** (owner decision "Gap filler, ship now", 2026-11-06; CC
+  BY-NC; `scripts/fetch_aramhex_stats.py`, `WASFUN_ARAMHEX_LANE`,
+  `scripts/aramhex_contract.py`). Promotes AramHex's whole feeds only while
+  ARAMKit has no release for Riot's structural patch (the ARAMKit lane exits
+  4); ARAMKit takes them back once it publishes that patch. AramHex has no item
+  builds, stages or tiers: tiers are cut from its rank
+  (`aramhex_normalize.TIER_SHARES`), and champion pages show no builds
+  meanwhile.
+- **ARAMGG** (developer API, `scripts/fetch_aramgg_stats.py`, lane on since
+  2026-10-07). No raw or bulk ARAMGG data, no API resale through membership.
+  Model C (`scripts/aramgg_present.py`) is offline tooling, not a provider.
+- **arammayhem.com scrape**: the fallback only until a production provider
+  (ARAMKit, AramHex or ARAMGG) has promoted; after that it never replaces their
+  feeds. It still supplies the roster (step 6). It retires after two clean
+  provider patches and the Data Dragon roster/price swap (owner decision 17B).
+
+Step 18b (`scripts/champion_catalog_provider.py`, owner decision 2026-10-07,
+full switch) moves the whole champion catalog (WR, PR, tier 1-5 → S+..C, rank),
+augment `win_rate` and `meta.json` to the promoted provider; grades then use a
+pair-games volume lower bound.
+
+v3 feeds (internal only): `augment-stats-feed.json` (global win and pick rate),
+`champion-build-feed.json` (per-champion rows), `changed-augments.json`,
+`augment-kit-tags.json`, `stats-snapshots/`, gated by
+`scripts/validate_stats_feeds.py`. A provider's per-champion augment win rate is
+the champion's own only when the feed's `semantics["augments[].winRate"].status`
+is `"champion-specific"` (the code gates on it); otherwise it is a copy of the
+global rate and is never presented as the champion's own. Results:
+`docs/research/2026-09-24-statistics-feeds-phase0-results.md`.
+
+## Other lanes worth knowing
+
+- Classification: `flags.lifecycle` is scraper-owned (live NEW/DELETED badges),
+  `kit_tags` classifier-owned. The deterministic fallback keeps no-key CI
+  reproducible; optional Groq/LiteLLM enrichment uses `CLASSIFIER_URL` /
+  `CLASSIFIER_MODEL`. System breakers are a curated list enforced in three
+  places (classifier, update-data step gate, data-integrity test).
+- Patch-notes text per language (`patch-text-locales`, step 13c,
+  `scripts/patch_text_locales.py`): CDragon snapshots are English only, so the
+  lane reads each changed item description from Data Dragon and each changed
+  augment tooltip from CDragon's string tables into
+  `data/internal/patch-text-locales.json`. A language gets a pair only when its
+  numbers match the English change; otherwise the page folds the English text
+  behind a label (`src/lib/patch-notes/locale-text.ts`).
+- Augment wiki text per language: curated
+  `data/augment-wiki-translations/<code>.json`, each entry bound to a hash of
+  the English wiki text and number-checked (`scripts/augment_wiki_translations.py`:
+  `status`, `check-draft`, `import-draft`). The export writes
+  `public/data/augment-wiki-text.json` (not `augments.json`, which the browser's
+  search fetches) with current entries only; a wiki change drops an augment
+  back to Riot's card text until re-translated.

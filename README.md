@@ -125,8 +125,8 @@ match store (`telemetry_matches`, `telemetry_participants`,
 
 Registry: `src/i18n/locales.json` (`routing.locales` in `src/i18n/routing.ts`
 must match it; every string in every `messages/<locale>.json`, parity enforced
-by `i18n-messages.test.ts`). Broader Riot/Data Dragon locale coverage is a gated
-plan (`docs/plans/2026-07-02-full-riot-locale-coverage.md`), not started.
+by `i18n-messages.test.ts`). New languages are not planned (owner decision
+2026-11-15).
 
 ## Layout
 
@@ -148,10 +148,10 @@ wasfun.lol/
 
 ## Docs authority
 
-`CLAUDE.md` (contracts + source-of-truth hierarchy), `AGENTS.md` (agent rules),
-`CO_WORKFLOW.md` (handoff packets), `docs/README.md` (lifecycle index of every
-doc), and the canonical design baseline above. Handoffs, plans and reviews are
-context to verify, not authority.
+`CLAUDE.md` (owner priorities, contracts, source-of-truth hierarchy),
+`AGENTS.md` (agent rules and Codex handoffs), `docs/README.md` (lifecycle index
+of every doc), and the canonical design baseline above. Handoffs, plans and
+reviews are context to verify, not authority.
 
 ## License
 

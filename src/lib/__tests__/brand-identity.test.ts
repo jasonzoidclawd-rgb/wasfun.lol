@@ -13,37 +13,17 @@ const BRAND =
   /mayhem[\s_-]?oracle|大亂鬥神諭|大乱斗神谕|メイヘムオラクル|메이헴\s?오라클/giu;
 const SELF = "src/lib/__tests__/brand-identity.test.ts"; // quotes the old brand by necessity
 
-const HISTORICAL = "dated record (history, research or draft): old name is what was true when written";
-
 export const ALLOWLIST: { path: string; count: number; reason: string }[] = [
   { path: "overlay/src-tauri/tauri.conf.json", count: 1, reason: "identifier com.mayhem-oracle.overlay keys OS app-data (consent/collector state) — permanent compat until a release moves app data" },
   { path: "overlay/README.md", count: 2, reason: "tester upgrade note names the old installer" },
   { path: "CLAUDE.md", count: 1, reason: "'formerly' note in the title" },
-  { path: "prototype/companion.html", count: 1, reason: "superseded prototype; intentional 'formerly' wording" },
-  { path: "prototype/dashboard.html", count: 2, reason: "superseded prototype; intentional 'formerly' wording" },
   // docs/**: historical records and documents about the rename itself
-  { path: "docs/competitive-aram-mayhem-assistant-prd.md", count: 6, reason: HISTORICAL },
   { path: "docs/design/2026-09-27-prototype-baseline-red-team.md", count: 3, reason: "subject matter: naming delta (canonical design contract)" },
-  { path: "docs/handoffs/INTEGRATION-READY.md", count: 2, reason: HISTORICAL },
-  { path: "docs/handoffs/aramgg-client-windows-reference.md", count: 2, reason: HISTORICAL },
-  { path: "docs/handoffs/augment-truth-progress.md", count: 6, reason: HISTORICAL },
-  { path: "docs/handoffs/bigquery-private-calibration-schema.md", count: 1, reason: HISTORICAL },
-  { path: "docs/handoffs/mobile-dashboard-integration-packet.md", count: 3, reason: HISTORICAL },
   { path: "docs/handoffs/overlay-current-state.md", count: 1, reason: "names the retained Tauri identifier com.mayhem-oracle.overlay" },
   { path: "docs/operations/oracle-cloud-setup.zh-TW.md", count: 3, reason: "names the Vercel project mayhem-oracle (its real id) for `vercel link` and the dashboard path during the Oracle move" },
   { path: "docs/operations/mac-mini-hosting.md", count: 1, reason: "names the Vercel project mayhem-oracle (its real id) for `vercel link` when pulling the production env onto the Mac mini" },
-  { path: "docs/mobile-first-companion-addendum-2026-06.md", count: 2, reason: HISTORICAL },
-  { path: "docs/modernization-proposal-2026-06.md", count: 2, reason: HISTORICAL },
-  { path: "docs/patch-26-12-engine-impact.md", count: 1, reason: HISTORICAL },
-  { path: "docs/plans/2026-06-24-sonnet46-max-mobile-dashboard-execution-plan.md", count: 4, reason: HISTORICAL },
   { path: "docs/plans/2026-09-27-brand-migration.md", count: 29, reason: "subject matter: the migration record" },
   { path: "docs/plans/2026-09-27-broadcast-redesign.md", count: 1, reason: "owner decision recording the rename itself" },
-  { path: "docs/plans/patch-26.12-scoring-engine-rebuild-plan-prompt.md", count: 3, reason: HISTORICAL },
-  { path: "docs/plans/riot-api-bigquery-discovery.md", count: 2, reason: HISTORICAL },
-  { path: "docs/plans/windows-client-acceleration-plan.md", count: 1, reason: HISTORICAL },
-  { path: "docs/reviews/2026-07-02-architecture-review.md", count: 1, reason: HISTORICAL },
-  { path: "docs/superpowers/plans/2026-06-13-claude-codex-split-implementation.md", count: 1, reason: HISTORICAL },
-  { path: "docs/superpowers/plans/2026-07-05-p5-geo-seo-static-generation.md", count: 1, reason: HISTORICAL },
 ];
 
 /**
