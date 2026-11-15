@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-14T16:16:41.934152+00:00",
+  "scraped_at": "2026-11-15T01:28:18.047630+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -3455,7 +3455,7 @@
       "name_vi": "Đại Pháp Sư",
       "name_tr": "Baş Büyücü",
       "name_pl": "Arcymag",
-      "wikiDescription": "Whenever you cast an ability, refund the cooldown of another, randomly selected ability by 30% of the casted ability's cooldown.",
+      "wikiDescription": "Whenever you cast an ability, refund the cooldown of another, randomly selected ability by 30% of the casted ability's base cooldown.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的@RefundPercent*100@%。",
       "description_zh_CN": "施放一个技能会返还另一个随机技能的花费，数额相当于@RefundPercent*100@%原技能冷却时间。",

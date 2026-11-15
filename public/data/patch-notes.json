@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
-  "scraped_at": "2026-11-14T16:29:48.048648Z",
+  "scraped_at": "2026-11-15T01:41:38.205360Z",
   "patches": [
     {
       "version": "26.22",
@@ -4091,21 +4091,6 @@
           }
         }
       }
-    },
-    {
-      "version": "26.17",
-      "title": "League of Legends Patch 26.17 Notes",
-      "released": "2026-08-25",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-17-notes",
-      "publishedAt": "2026-08-25T18:00:00.000Z",
-      "authors": [
-        "Riot wroadie",
-        "Riot Cashmiir",
-        "sternest"
-      ],
-      "intro": "In 26.17 we’ve got a small amount of relief for top lane with Nasus and Vayne nerfs, and some followup on last patch to a handful of champions and items. We’re buffing a variety of melee AD carries, like Irelia, Qiyana, Yasuo, and Yone, who’ve been forced to snowball-or-lose for a while instead of having a reliable endgame to scale towards. Xerath continues to overperform in the mid lane in particular, as do Nocturne and Graves in the jungle. Finally, Sundered Sky wasn’t hit quite as hard as we were looking for, and we’re also looking to give Stormrazor a place in some builds again. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
-      "structuredDiff": "unavailable",
-      "sections": []
     }
   ]
 }
