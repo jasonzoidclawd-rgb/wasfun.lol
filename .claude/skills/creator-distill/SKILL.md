@@ -58,6 +58,35 @@ missing lines and simplified Chinese game slang.
 7. `python3 scripts/creator_watch.py check-claims` must pass, then
    `python3 scripts/creator_watch.py done <ids>` for every transcript you finished.
 
+## Xiaohongshu via Chrome (daily scheduled task)
+
+Xiaohongshu shows a login wall to scripts, so the Mac mini watcher skips it. A daily
+scheduled task reads 二等饼干 through the Mini's logged-in Chrome instead (owner
+decision 2026-11-15). Read only: never like, comment, follow, type into the site,
+or touch the login; on a captcha or login wall, stop and report (no bypass).
+
+1. Claude in Chrome: `list_connected_browsers`, select the macOS "Browser 1" (the
+   Mini), `tabs_context_mcp` with createIfEmpty. If no browser is connected, stop and
+   report.
+2. Open `https://www.xiaohongshu.com/user/profile/<profile_id>` (data/creators/sources.json).
+   With `javascript_tool` read `window.__INITIAL_STATE__.user.notes` (Vue refs:
+   `._value` or `._rawValue`; flatten), keep `{id, title, type, likes, xsecToken}` in
+   `sessionStorage` and return only ids, titles and types (tool output blocks query
+   strings, so never return tokens or URLs).
+3. New = video notes not in data/creators/xhs-seen.json whose publish time (first 8 hex
+   digits of the id = Unix seconds) is on or after `since`; oldest first, at most 5 a run.
+   Older ones go into xhs-seen.json as "before-since".
+4. Per note: set `location.href` to `/explore/<id>?xsec_token=<token>&xsec_source=pc_user`
+   from sessionStorage. Mute and pause the `<video>`, read its duration, the note
+   `desc` and the first ~10 comments (`.comment-item .content`). Take one screenshot at
+   scale 0.5 to find the burned-in subtitle band, then for t = 1, 3.5, 6, ... seek
+   (`video.currentTime = t`, wait ~1 s) and `zoom` that band at scale 0.4 (batch these
+   with `browser_batch`). Write the subtitles you read as `{t, text}` lines; that is the
+   transcript (keep it in the session, never in the repo).
+5. Distill each transcript with steps 1-6 above (`creator` = erdeng-binggan,
+   `video_id` = note id, url without the token), then add the id to xhs-seen.json.
+6. Close the tabs you opened.
+
 ## Output
 
 End with a short zh-TW summary for the owner: per video, how many claims and
