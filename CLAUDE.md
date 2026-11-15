@@ -99,8 +99,8 @@ a checked-in snapshot only drifts.
 ## Data and Statistics
 
 - `npm run update-data` runs `scripts/update-data.sh` (lanes and their failure
-  policy: `docs/pipeline/lane-contract.md`). `update-data.yml` runs at 22:00 and
-  10:00 UTC (06:00 / 18:00 Taipei); `patch-watch.yml` starts it early when
+  policy: `docs/pipeline/lane-contract.md`). `update-data.yml` runs once a day at
+  22:00 UTC (06:00 Taipei); `patch-watch.yml` starts it early when
   Riot's notes, CommunityDragon latest or ARAMKit move. The workflow runs the
   full test suite before it pushes, so one failing test silently blocks every
   publish: when data looks stale, check the latest Update Data run first.

@@ -839,7 +839,7 @@ def promote_branch(
             spells, previous_spells, retained,
             source_version=source_version, source_patch_label=source_patch_label, observed_at=now,
         )
-        # rewrite only when a number moved: the file is large and runs are twice a day
+        # rewrite only when a number moved: the file is large and runs are daily
         if (previous_spells or {}).get("champions") != body["champions"]:
             values[path] = body
 

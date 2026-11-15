@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-# Transport: the lane runs twice a day, so three missed days is a real outage.
+# Transport: the lane runs daily, so three missed days is a real outage.
 TRANSPORT_MAX_AGE = timedelta(hours=72)
 # Source: statistics measured more than this long ago are stale, however
 # recently they were fetched.

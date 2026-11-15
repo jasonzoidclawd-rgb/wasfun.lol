@@ -11,8 +11,10 @@ on:
     paths:
       - '.github/workflows/update-data.yml'
   schedule:
+    # Once a day: every publish rebuilds the site and empties the Cloudflare
+    # cache, so Googlebot meets a cold cache after each one. Patch Watch still
+    # starts a refresh early when Riot, CommunityDragon or ARAMKit move.
     - cron: '0 22 * * *'   # 22:00 UTC = 06:00 Taipei
-    - cron: '0 10 * * *'   # second daily refresh (also guards against a dropped schedule event)
   workflow_dispatch:
     inputs:
       reason:

@@ -23,7 +23,7 @@
 | 結構資料換新版（CDragon + Riot 說明） | 版本說明出來後一小時內（patch-watch） | `pipeline-status.json` 的 `structural.patch` 變成新版 |
 | 新增增幅裝置進目錄 | CDragon 上線該增幅裝置之後的下一次刷新 | `augments.json` 出現該 slug，且 `flags.lifecycle_patch` 是新版 |
 | 統計資料（ARAMKit） | ARAMKit 放出新版數據後約 3 小時內 | `statistics.patch` 與 `data_date` 變新；在那之前會是上一版，屬正常。ARAMKit 用客戶端版號：16.23 就是 26.23。ARAMKit 還沒出新版時，AramHex 補位（只在這段期間） |
-| 定時刷新 | UTC 22:00 / 10:00（台北 06:00 / 18:00） | `generated_at` 往前走、`overall` 為 `ok` |
+| 定時刷新 | UTC 22:00（台北 06:00），每天一次 | `generated_at` 往前走、`overall` 為 `ok` |
 | IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 該次 run 摘要的 `### IndexNow`：只送 sitemap `lastmod` 在 26 小時內變過的網址 |
 | PBE 預覽 | 每 6 小時 | 不影響正式目錄 |
 
