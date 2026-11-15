@@ -12,7 +12,7 @@ promoted on any failure), with ARAMKit's transport and normalizer:
 
 A release already promoted (same dataPath, same lane version) is not fetched
 again: files under a dataPath never change, so a refresh reads the page and
-stops. A new dataPath appears about once a day.
+stops. A new dataPath appears every 1-4 days (stats_freshness.PROVIDER_SOURCE_MAX_AGE).
 
 RIGHTS: an owner-accepted terms risk, not a permission or a licence
 (aramkit_contract.ARAMKIT_CONTRACT.rights.basis, owner decision "Switch now",
