@@ -16,3 +16,24 @@ describe("robots.txt", () => {
     expect(disallow.some((path) => path.startsWith("/_next"))).toBe(false);
   });
 });
+
+describe("robots.txt AI crawlers", () => {
+  const rules = [robots().rules].flat();
+  const agentsOf = (rule: (typeof rules)[number]) => [rule.userAgent ?? []].flat();
+  const blockedAgents = rules
+    .filter((rule) => [rule.disallow ?? []].flat().includes("/"))
+    .flatMap(agentsOf)
+    .map((agent) => agent.toLowerCase());
+
+  test("blocks crawlers that only collect model-training data", () => {
+    for (const agent of ["GPTBot", "ClaudeBot", "CCBot", "Bytespider", "Google-Extended", "Applebot-Extended", "meta-externalagent", "Amazonbot"]) {
+      expect(blockedAgents).toContain(agent.toLowerCase());
+    }
+  });
+
+  test("keeps search engines and user-triggered AI fetchers allowed, so answers can still cite and link us", () => {
+    for (const agent of ["Googlebot", "Bingbot", "Applebot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-User", "Claude-SearchBot", "DuckAssistBot", "MistralAI-User", "*"]) {
+      expect(blockedAgents).not.toContain(agent.toLowerCase());
+    }
+  });
+});

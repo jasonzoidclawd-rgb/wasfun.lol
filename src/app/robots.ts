@@ -9,13 +9,44 @@ const PRIVATE_PATHS = ["/account", "/admin"].flatMap((p) => [
 ]);
 
 /**
- * Open to all crawlers — including AI answer engines (GPTBot, ClaudeBot,
- * PerplexityBot, Google-Extended). Being citable by LLMs is a deliberate
- * distribution channel: rivals (blitz/u.gg) bot-wall these; we don't.
- * Member-only and account surfaces are disallowed, and so are the router's
- * `?_rsc=` page-data requests: the HTML already carries each page, and
- * Googlebot spent three of every four crawl requests on these instead
- * (Search Console crawl stats, Oct 22 – Nov 5 2026).
+ * Crawlers that only gather model-training data (owner decision 2026-11-15:
+ * they cost the self-hosted Mini load and bring no visitors). Each is a
+ * robots.txt product token; Google-Extended and Applebot-Extended are opt-out
+ * tokens only (Googlebot and Applebot keep crawling for search). robots.txt
+ * is advisory, so the same crawlers are also blocked at Cloudflare's edge.
+ */
+export const AI_TRAINING_CRAWLERS = [
+  "GPTBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "CCBot",
+  "Bytespider",
+  "Google-Extended",
+  "GoogleOther",
+  "Applebot-Extended",
+  "meta-externalagent",
+  "FacebookBot",
+  "Amazonbot",
+  "cohere-ai",
+  "cohere-training-data-crawler",
+  "Diffbot",
+  "AI2Bot",
+  "Ai2Bot-Dolma",
+  "PanguBot",
+  "Timpibot",
+  "ImagesiftBot",
+  "omgili",
+  "Webzio-Extended",
+] as const;
+
+/**
+ * Everyone else stays open, including the AI fetchers that cite and link
+ * pages in answers (OAI-SearchBot, ChatGPT-User, PerplexityBot,
+ * Perplexity-User, Claude-SearchBot, Claude-User): AI answers are a
+ * deliberate distribution channel. Member-only and account surfaces are
+ * disallowed, and so are the router's `?_rsc=` page-data requests: the HTML
+ * already carries each page, and Googlebot spent three of every four crawl
+ * requests on these instead (Search Console crawl stats, Oct 22 – Nov 5 2026).
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -25,6 +56,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [...PRIVATE_PATHS, "/api/", "/auth/", "/*?_rsc=", "/*&_rsc="],
       },
+      { userAgent: [...AI_TRAINING_CRAWLERS], disallow: "/" },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
