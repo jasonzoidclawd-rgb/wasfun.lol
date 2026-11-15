@@ -50,3 +50,41 @@ export function collectorOffer(
 export function offerConfidence(offer: CollectorOffer): number {
   return offer.filter((slot) => slot !== null).length / 3;
 }
+
+/** A grade table's name in the plain characters the collector accepts. */
+function plainName(parts: (string | null | undefined)[]): string {
+  return parts
+    .map((part) => (part ?? "unknown").replace(/[^A-Za-z0-9._+-]/g, "-"))
+    .join(":")
+    .slice(0, 80);
+}
+
+/**
+ * Which grade table the badges are using: the site's tiers once fetched
+ * (provider, data patch, data date), else the catalog's own (its patch and
+ * when the site's pipeline wrote it).
+ */
+export function tierTableName(
+  site: { provider: string | null; patch: string | null; dataDate: string | null; tiers: unknown } | null,
+  bundled: { patch: string | null; scrapedAt: string | null } | null | undefined,
+): string {
+  return site?.tiers
+    ? plainName([site.provider ?? "site", site.patch, site.dataDate])
+    : plainName(["bundled", bundled?.patch, bundled?.scrapedAt]);
+}
+
+/**
+ * The grade each card's badge showed, lined up with the offer (null where it
+ * showed none, and always on the unread card), with the table's name. This is
+ * what lets the site check its own grades against how games went.
+ */
+export function collectorGrades(
+  offer: CollectorOffer,
+  tierOf: (slug: string) => string | null,
+  tableName: string,
+): { shownTiers: (string | null)[]; tierVersion: string } {
+  return {
+    shownTiers: offer.map((slug) => (slug === null ? null : tierOf(slug))),
+    tierVersion: tableName,
+  };
+}

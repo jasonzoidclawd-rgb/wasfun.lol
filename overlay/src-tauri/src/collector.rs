@@ -137,6 +137,40 @@ struct RecordedPick {
     offers: Vec<Offer>,
     ocr_confidence: f64,
     first_seen_epoch_ms: i64,
+    /// The grades the badges showed on the latest offer, when they showed any.
+    grades: Option<ShownGrades>,
+}
+
+/// The grade letter on each card of one offer (lined up with it, `None` where
+/// no badge showed one) and the name of the grade table they came from.
+#[derive(Clone, Debug, PartialEq)]
+struct ShownGrades {
+    tiers: Vec<Option<String>>,
+    version: String,
+}
+
+const TIER_LETTERS: [&str; 5] = ["S+", "S", "A", "B", "C"];
+
+/// The grades the overlay sent, kept only when they fit the offer: one per
+/// card, a known letter or none, never a letter on the unread card, and a
+/// short plain table name. Anything else is dropped; the offer still counts.
+fn shown_grades(
+    offer: &Offer,
+    tiers: Option<Vec<Option<String>>>,
+    version: Option<String>,
+) -> Option<ShownGrades> {
+    let (tiers, version) = (tiers?, version?);
+    let fits = tiers.len() == offer.len()
+        && tiers.iter().zip(offer).all(|(tier, card)| match tier {
+            None => true,
+            Some(letter) => card.is_some() && TIER_LETTERS.contains(&letter.as_str()),
+        })
+        && !version.is_empty()
+        && version.len() <= 80
+        && version
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "._:+-".contains(c));
+    fits.then_some(ShownGrades { tiers, version })
 }
 
 #[derive(Default)]
@@ -497,6 +531,8 @@ fn rounds_for_game(
                 selected_augment_slug: selected,
                 offset_seconds: ((pick.first_seen_epoch_ms - start_epoch_ms) / 1000) as u32,
                 ocr_confidence: pick.ocr_confidence,
+                shown_tiers: pick.grades.as_ref().map(|grades| grades.tiers.clone()),
+                tier_version: pick.grades.as_ref().map(|grades| grades.version.clone()),
             })
         })
         .collect()
@@ -553,13 +589,17 @@ fn export_game(
 }
 
 /// Adds a confirmed offer to its pick: a new pick for a new screen, a reroll
-/// when the cards changed, nothing when it is the offer already recorded.
+/// when the cards changed, nothing when it is the offer already recorded. The
+/// grades follow the latest offer: a reroll takes the new screen's, and the
+/// same offer seen again takes newer ones (the site's grades arrive after the
+/// bundled ones) but never loses the ones it has.
 fn record_offer(
     picks: &mut Vec<RecordedPick>,
     screen: u8,
     offer: Offer,
     confidence: f64,
     now_ms: i64,
+    grades: Option<ShownGrades>,
 ) {
     picks.retain(|pick| now_ms - pick.first_seen_epoch_ms < SCREEN_RETENTION_MS);
     // A screen number seen again after a long gap is a new game's.
@@ -569,9 +609,14 @@ fn record_offer(
         .find(|pick| pick.screen == screen && now_ms - pick.first_seen_epoch_ms < 15 * 60 * 1000);
     match current {
         Some(pick) => {
-            if pick.offers.last() != Some(&offer) && pick.offers.len() < MAX_SCREENS_PER_PICK {
+            if pick.offers.last() == Some(&offer) {
+                if grades.is_some() {
+                    pick.grades = grades;
+                }
+            } else if pick.offers.len() < MAX_SCREENS_PER_PICK {
                 pick.offers.push(offer);
                 pick.ocr_confidence = pick.ocr_confidence.min(confidence);
+                pick.grades = grades;
             }
         }
         None => picks.push(RecordedPick {
@@ -579,6 +624,7 @@ fn record_offer(
             offers: vec![offer],
             ocr_confidence: confidence,
             first_seen_epoch_ms: now_ms,
+            grades,
         }),
     }
 }
@@ -780,13 +826,16 @@ pub fn set_collector_catalog(
 }
 
 /// One confirmed offer on an augment screen, sent by the overlay as it shows
-/// the badges. Ignored until the player accepts the sharing terms.
+/// the badges, with the grade each badge showed and the grade table's name.
+/// Ignored until the player accepts the sharing terms.
 #[tauri::command]
 pub async fn record_offer_screen(
     state: State<'_, CollectorState>,
     screen: u8,
     augment_slugs: Vec<Option<String>>,
     ocr_confidence: f64,
+    shown_tiers: Option<Vec<Option<String>>>,
+    tier_version: Option<String>,
 ) -> Result<(), String> {
     if !state.accepted() {
         return Ok(());
@@ -797,12 +846,14 @@ pub async fn record_offer_screen(
     if !valid_offer(&augment_slugs) {
         return Err("an offer is three cards with at most one unread".to_string());
     }
+    let grades = shown_grades(&augment_slugs, shown_tiers, tier_version);
     record_offer(
         &mut state.runtime.lock().await.picks,
         screen,
         augment_slugs,
         ocr_confidence.clamp(0.0, 1.0),
         chrono::Utc::now().timestamp_millis(),
+        grades,
     );
     Ok(())
 }
@@ -944,12 +995,14 @@ mod tests {
                 ],
                 ocr_confidence: 0.9,
                 first_seen_epoch_ms: START + 180_000,
+                grades: None,
             },
             RecordedPick {
                 screen: 2,
                 offers: vec![offer(["heavy-hitter", "", "eureka"])],
                 ocr_confidence: 0.8,
                 first_seen_epoch_ms: START + 500_000,
+                grades: None,
             },
             // A screen from another game, an hour later.
             RecordedPick {
@@ -957,6 +1010,7 @@ mod tests {
                 offers: vec![offer(["goliath", "eureka", "dropkick"])],
                 ocr_confidence: 1.0,
                 first_seen_epoch_ms: START + 3_600_000,
+                grades: None,
             },
         ];
 
@@ -1001,6 +1055,7 @@ mod tests {
             offers: vec![offer(["tank-engine", "heavy-hitter", "eureka"])],
             ocr_confidence: 1.0,
             first_seen_epoch_ms: START + 60_000,
+            grades: None,
         }];
 
         let rounds = rounds_for_game(
@@ -1024,15 +1079,84 @@ mod tests {
     #[test]
     fn a_reroll_adds_a_screen_and_a_repeat_adds_nothing() {
         let mut picks = Vec::new();
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START);
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000);
-        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.7, START + 5000);
-        record_offer(&mut picks, 2, offer(["e", "f", "g"]), 1.0, START + 300_000);
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START, None);
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000, None);
+        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.7, START + 5000, None);
+        record_offer(&mut picks, 2, offer(["e", "f", "g"]), 1.0, START + 300_000, None);
 
         assert_eq!(picks.len(), 2);
         assert_eq!(picks[0].offers.len(), 2);
         assert_eq!(picks[0].ocr_confidence, 0.7);
         assert_eq!(picks[0].first_seen_epoch_ms, START);
+    }
+
+    fn grades(tiers: [&str; 3], version: &str) -> Option<ShownGrades> {
+        Some(ShownGrades {
+            tiers: tiers
+                .iter()
+                .map(|tier| (!tier.is_empty()).then(|| tier.to_string()))
+                .collect(),
+            version: version.to_string(),
+        })
+    }
+
+    #[test]
+    fn the_grades_follow_the_latest_offer_and_reach_the_round() {
+        let mut picks = Vec::new();
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START, None);
+        // The site's grades arrive after the first sight of the same offer.
+        let site = grades(["S+", "", "B"], "aramkit:26.22:2026-11-14");
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000, site.clone());
+        // The same offer again without grades keeps the ones it has.
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 2000, None);
+        assert_eq!(picks[0].grades, site);
+        // A reroll takes the new screen's grades.
+        let after = grades(["S+", "A", "B"], "aramkit:26.22:2026-11-14");
+        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.9, START + 5000, after.clone());
+        assert_eq!(picks[0].grades, after);
+
+        let rounds = rounds_for_game(&picks, START, 1265, &["d".to_string()]);
+        assert_eq!(
+            rounds[0].shown_tiers,
+            Some(vec![Some("S+".to_string()), Some("A".to_string()), Some("B".to_string())])
+        );
+        assert_eq!(rounds[0].tier_version.as_deref(), Some("aramkit:26.22:2026-11-14"));
+        let sent = serde_json::to_value(&rounds[0]).unwrap();
+        assert_eq!(sent["shownTiers"], json!(["S+", "A", "B"]));
+        assert_eq!(sent["tierVersion"], json!("aramkit:26.22:2026-11-14"));
+    }
+
+    #[test]
+    fn grades_that_do_not_fit_the_offer_are_dropped() {
+        let read = offer(["a", "", "c"]);
+        let tiers = |list: [Option<&str>; 3]| Some(list.iter().map(|t| t.map(str::to_string)).collect::<Vec<_>>());
+        let version = || Some("aramkit:26.22:2026-11-14".to_string());
+        assert!(shown_grades(&read, tiers([Some("S"), None, Some("C")]), version()).is_some());
+        // A letter on the unread card, an unknown letter, a short list.
+        assert!(shown_grades(&read, tiers([Some("S"), Some("A"), Some("C")]), version()).is_none());
+        assert!(shown_grades(&read, tiers([Some("D"), None, Some("C")]), version()).is_none());
+        assert!(shown_grades(&read, Some(vec![None, None]), version()).is_none());
+        // No grades, no table name, or a table name that is not plain text.
+        assert!(shown_grades(&read, None, version()).is_none());
+        assert!(shown_grades(&read, tiers([None, None, None]), None).is_none());
+        assert!(shown_grades(&read, tiers([None, None, None]), Some("bad name!".to_string())).is_none());
+        assert!(shown_grades(&read, tiers([None, None, None]), Some("x".repeat(81))).is_none());
+        // A round without grades sends neither field.
+        let rounds = rounds_for_game(
+            &[RecordedPick {
+                screen: 1,
+                offers: vec![read.clone()],
+                ocr_confidence: 0.67,
+                first_seen_epoch_ms: START,
+                grades: None,
+            }],
+            START,
+            1265,
+            &[],
+        );
+        let sent = serde_json::to_value(&rounds[0]).unwrap();
+        assert!(sent.get("shownTiers").is_none());
+        assert!(sent.get("tierVersion").is_none());
     }
 
     #[test]

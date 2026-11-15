@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MatchedAugmentCard } from "../augmentSelection";
-import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
+import { collectorCatalog, collectorGrades, collectorOffer, offerConfidence, tierTableName } from "./contribution";
 import type { OverlayData } from "./data";
 
 const card = (slug: string, regionIndex: number) =>
@@ -41,5 +41,33 @@ describe("collectorCatalog", () => {
       champions: { "17": "teemo" },
       augments: { "1353": "tank-engine" },
     });
+  });
+});
+
+describe("collectorGrades", () => {
+  it("lines each badge's grade up with its card, none on the unread card", () => {
+    const tiers: Record<string, string> = { a: "S+", c: "B" };
+    expect(collectorGrades(["a", null, "c"], (slug) => tiers[slug] ?? null, "aramkit:26.22:2026-11-14")).toEqual({
+      shownTiers: ["S+", null, "B"],
+      tierVersion: "aramkit:26.22:2026-11-14",
+    });
+    expect(collectorGrades(["a", "x", "c"], (slug) => tiers[slug] ?? null, "t").shownTiers).toEqual(["S+", null, "B"]);
+  });
+});
+
+describe("tierTableName", () => {
+  it("names the site's table by provider, patch and date once its tiers arrived", () => {
+    expect(tierTableName({ provider: "aramkit", patch: "26.22", dataDate: "2026-11-14", tiers: {} }, null)).toBe(
+      "aramkit:26.22:2026-11-14",
+    );
+  });
+
+  it("names the bundled table until then, in plain characters only", () => {
+    const bundled = { patch: "26.22", scrapedAt: "2026-11-14T10:00:00Z" };
+    expect(tierTableName({ provider: "aramkit", patch: "26.22", dataDate: null, tiers: null }, bundled)).toBe(
+      "bundled:26.22:2026-11-14T10-00-00Z",
+    );
+    expect(tierTableName(null, undefined)).toBe("bundled:unknown:unknown");
+    expect(tierTableName({ provider: null, patch: null, dataDate: null, tiers: {} }, bundled)).toBe("site:unknown:unknown");
   });
 });
