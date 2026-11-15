@@ -1,0 +1,109 @@
+"""Offline checks for the creator watcher and subtitle reader (no network, no OCR)."""
+import json
+import unittest
+from pathlib import Path
+
+import creator_ocr as ocr
+import creator_watch as watch
+
+ROOT = Path(__file__).resolve().parent.parent
+
+FEED = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
+ <entry>
+  <yt:videoId>X2x3WjmCmIs</yt:videoId>
+  <title>当前版本的海斗4.0，必须知道的五个知识点</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=X2x3WjmCmIs"/>
+  <published>2026-11-11T10:00:00+00:00</published>
+ </entry>
+ <entry>
+  <yt:videoId>abcdefghijk</yt:videoId>
+  <title>海斗3.0五套恶心玩法</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/abcdefghijk"/>
+  <published>2026-11-12T10:00:00+00:00</published>
+ </entry>
+</feed>"""
+
+XHS = ('<html><script>window.__INITIAL_STATE__={"user":{"notes":[[{"id":"6af577b90000000009021c63",'
+       '"xsecToken":"TOK","noteCard":{"type":"video","displayTitle":"火箭掉头教程来啦! ","user":undefined}},'
+       '{"id":"bad","noteCard":{"type":"video"}}],[],[]]}}</script></html>')
+
+
+class ListingTests(unittest.TestCase):
+    def test_youtube_feed(self):
+        rows = watch.parse_youtube_feed(FEED)
+        self.assertEqual([r["id"] for r in rows], ["X2x3WjmCmIs", "abcdefghijk"])
+        self.assertTrue(rows[1]["url"].endswith("/shorts/abcdefghijk"))
+
+    def test_xhs_profile_and_time_from_id(self):
+        rows = watch.parse_xhs_profile(XHS)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["title"], "火箭掉头教程来啦!")
+        # note 6ad35287... was read live with time 1792234119000 ms
+        self.assertEqual(watch.xhs_published("6ad35287000000001203fa52"), "2026-10-17T10:48:39Z")
+        self.assertIn("xsec_token=TOK", rows[0]["url"])
+
+    def test_xhs_page_without_state(self):
+        with self.assertRaises(ValueError):
+            watch.parse_xhs_profile("<html>captcha</html>")
+
+    def test_skip_rules(self):
+        since = "2026-11-03T19:00:00Z"
+        up = {"id": "a", "title": "海斗4.1新版本杰斯", "published": "2026-11-14T00:00:00+00:00"}
+        self.assertIsNone(watch.skip_reason(up, since, set()))
+        self.assertEqual(watch.skip_reason(up, since, {"a"}), "seen")
+        self.assertEqual(watch.skip_reason({**up, "published": "2026-10-30T00:00:00Z"}, since, set()), "before-since")
+        for title in ("海斗3.0五套恶心玩法", "26.21版本最强", "大亂鬥 2.5 回顧"):
+            self.assertEqual(watch.skip_reason({**up, "title": title}, since, set()), "older-version-title")
+        for title in ("海斗26.22版本重磅更新", "26.23 前瞻", "海斗4.0命运之武器"):
+            self.assertIsNone(watch.skip_reason({**up, "title": title}, since, set()))
+
+
+class SubtitleTests(unittest.TestCase):
+    def test_pick_subtitle_drops_hud_and_keeps_two_lines(self):
+        frame = [
+            ("但是在途中", 0.9, [0.3, 0.30, 0.4, 0.05]),
+            ("随意让火箭掉头", 0.9, [0.3, 0.24, 0.4, 0.05]),
+            ("1.5万", 0.9, [0.1, 0.10, 0.05, 0.01]),       # HUD: small, no CJK line height
+            ("击杀了敌方英雄", 0.9, [0.6, 0.85, 0.3, 0.03]),  # kill feed: top of screen
+            ("模糊", 0.2, [0.3, 0.2, 0.4, 0.05]),             # low confidence
+        ]
+        self.assertEqual(ocr.pick_subtitle(frame), "但是在途中随意让火箭掉头")
+        self.assertEqual(ocr.pick_subtitle([]), "")
+
+    def test_pick_subtitle_ignores_title_card(self):
+        frame = [("装甲冲击卡池暗改", 0.9, [0.3, 0.45, 0.4, 0.05]),   # title card, higher up
+                 ("第一个装甲冲击卡池暗改", 0.9, [0.3, 0.08, 0.4, 0.05])]
+        self.assertEqual(ocr.pick_subtitle(frame), "第一个装甲冲击卡池暗改")
+
+    def test_dedupe_lines(self):
+        frames = [(0, ""), (1, "骑上一枚火箭"), (2, "骑上一枚火箭"), (3, "骑上一枚火筋"), (4, "就是英雄所朝向的方向"), (5, "")]
+        self.assertEqual(ocr.dedupe_lines(frames),
+                         [{"t": 1, "text": "骑上一枚火箭"}, {"t": 4, "text": "就是英雄所朝向的方向"}])
+
+
+class LedgerTests(unittest.TestCase):
+    def test_checked_in_ledger_is_valid(self):
+        rows = json.loads((ROOT / "data" / "creators" / "claims.json").read_text(encoding="utf-8"))
+        self.assertEqual(watch.validate_claims(rows), [])
+
+    def test_ledger_rules(self):
+        good = {"id": "x", "creator": "fytzjy", "video_id": "v", "t": "0:13", "claim": "c", "kind": "pool",
+                "patch": "26.22", "status": "verified", "checked_at": "2026-11-15",
+                "evidence": [{"source_kind": "aramkit", "ref": "feed"}]}
+        self.assertEqual(watch.validate_claims([good]), [])
+        self.assertTrue(watch.validate_claims([good, good]))                       # duplicate id
+        self.assertTrue(watch.validate_claims([{**good, "evidence": []}]))         # verified without evidence
+        self.assertTrue(watch.validate_claims([{**good, "kind": "winrate"}]))      # win rates are never kept
+        self.assertEqual(watch.validate_claims([{**good, "kind": "winrate", "status": "dropped"}]), [])
+        self.assertTrue(watch.validate_claims([{**good, "t": "13s"}]))
+        self.assertTrue(watch.validate_claims([{**good, "evidence": [{"source_kind": "creator_video", "ref": "v"}]}]))
+
+    def test_sources_config(self):
+        cfg = json.loads((ROOT / "data" / "creators" / "sources.json").read_text(encoding="utf-8"))
+        self.assertEqual({c["platform"] for c in cfg["creators"]}, {"youtube", "xiaohongshu"})
+        self.assertTrue(cfg["since"].startswith("2026-11-03"))
+
+
+if __name__ == "__main__":
+    unittest.main()
