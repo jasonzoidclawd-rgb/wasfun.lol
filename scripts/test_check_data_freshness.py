@@ -384,7 +384,7 @@ class StatisticsVersusLiveGameTests(unittest.TestCase):
 class V3LaneTests(unittest.TestCase):
     """The v3 lane is judged by the provider's observation, not by when we fetched it."""
 
-    def run_main(self, stats: dict, build: dict) -> dict:
+    def run_main(self, stats: dict, build: dict, observed_at: str = "2026-09-10T22:00:00Z") -> dict:
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             Path(d, "augment-stats-feed.json").write_text(json.dumps(stats))
@@ -393,7 +393,7 @@ class V3LaneTests(unittest.TestCase):
                 [sys.executable, str(Path(__file__).with_name("check_data_freshness.py")),
                  "--published-patch", "26.19", "--upstream-patch", "26.19",
                  "--published-structural-patch", "26.19", "--upstream-structural-patch", "26.19",
-                 "--published-observed-at", "2026-09-10T22:00:00Z", "--internal-dir", d,
+                 "--published-observed-at", observed_at, "--internal-dir", d,
                  "--now", "2026-09-11T00:00:00Z", "--json"],
                 capture_output=True, text=True,
             )
@@ -419,6 +419,25 @@ class V3LaneTests(unittest.TestCase):
                                     observationFirstSeenAt="2026-09-08T10:00:00+00:00"), self.feed())
         self.assertEqual(r["status"], "statistics_stale")
         self.assertEqual(r["statistics"]["v3_lane"]["augment-stats-feed"]["source"], "repeating")
+
+    def test_aramkit_between_releases_is_healthy(self):
+        # Run 43697049832 (2026-11-15): ARAMKit's newest release was 67 h old,
+        # within its normal cadence, yet the run failed and opened #359/#360.
+        feed = self.feed(dataVersion="data/16.22-20260908-x", dataDate="2026-09-08",
+                         fetchedAt="2026-09-08T05:00:00+00:00", checkedAt="2026-09-10T22:00:00+00:00",
+                         observationFirstSeenAt="2026-09-08T05:00:00+00:00",
+                         provenance={"provider": "aramkit"})
+        r = self.run_main(feed, feed, observed_at="2026-09-08T05:00:00Z")
+        self.assertEqual(r["statistics"]["v3_problems"], [])
+        self.assertEqual(r["status"], "statistics_source_current")
+        self.assertEqual(r["policy"]["maxObservationAgeHours"], 120)
+
+    def test_aramkit_silent_past_its_bound_is_stale(self):
+        feed = self.feed(dataVersion="data/16.22-20260905-x", dataDate="2026-09-05",
+                         observationFirstSeenAt="2026-09-05T20:00:00+00:00",
+                         provenance={"provider": "aramkit"})
+        r = self.run_main(feed, feed, observed_at="2026-09-05T20:00:00Z")
+        self.assertEqual(r["status"], "statistics_stale")
 
     def test_transport_outage_with_recent_data_is_stale(self):
         r = self.run_main(self.feed(fetchedAt="2026-09-05T00:00:00+00:00"), self.feed())

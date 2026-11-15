@@ -27,6 +27,36 @@ OBSERVATION_MAX_AGE = timedelta(hours=72)
 # stopped updating, even when each response is a 200 with valid data.
 OBSERVATION_MAX_REPEAT = timedelta(hours=48)
 
+# The two source bounds above assume a provider that publishes about daily.
+# A provider with a slower release cadence gets its own bound, sized to its
+# longest observed gap plus a day, so ordinary waiting between releases is not
+# reported as an outage while a provider that has really stopped still trips
+# within days.
+#
+# ARAMKit (provenance.provider "aramkit"): one release (dataPath) every 1-4 days.
+# Releases 2026-10-24, 10-25, 10-27, 10-28, 10-30, 11-02, 11-06, 11-09, 11-12
+# (data/internal/stats-snapshots/): gaps 1,2,1,2,3,4,3,3 days. The 48 h repeat
+# bound opened a "statistics stale" issue in every gap since 11-02 (#271, #289,
+# #317, #336, #359) while the lane was serving ARAMKit's newest release.
+PROVIDER_SOURCE_MAX_AGE: dict[str, timedelta] = {
+    "aramkit": timedelta(hours=120),
+}
+
+
+def provider_of(doc: dict | None) -> str | None:
+    """The feed's statistics provider (`provenance.provider`), or None."""
+    provenance = doc.get("provenance") if isinstance(doc, dict) else None
+    name = provenance.get("provider") if isinstance(provenance, dict) else None
+    return name if isinstance(name, str) and name else None
+
+
+def source_bounds(doc: dict | None) -> tuple[timedelta, timedelta]:
+    """(max observation age, max repeat) for this feed's provider."""
+    bound = PROVIDER_SOURCE_MAX_AGE.get(provider_of(doc) or "")
+    if bound is None:
+        return OBSERVATION_MAX_AGE, OBSERVATION_MAX_REPEAT
+    return max(bound, OBSERVATION_MAX_AGE), max(bound, OBSERVATION_MAX_REPEAT)
+
 
 def parse_time(value: object) -> datetime | None:
     """A timezone-aware ISO-8601 time, or None. Naive times are rejected, not guessed."""
@@ -109,13 +139,14 @@ def assess(doc: dict | None, now: datetime) -> dict:
 
     observed = observed_at(doc)
     first_seen = parse_time(doc.get("observationFirstSeenAt"))
+    max_age, max_repeat = source_bounds(doc)
     if observed is None:
         source = "unknown"
         reasons.append("no provider observation time or date")
-    elif now - observed > OBSERVATION_MAX_AGE:
+    elif now - observed > max_age:
         source = "stale"
         reasons.append(f"statistics observed {now - observed} ago")
-    elif first_seen is not None and now - first_seen > OBSERVATION_MAX_REPEAT:
+    elif first_seen is not None and now - first_seen > max_repeat:
         source = "repeating"
         reasons.append(f"provider has served the same observation since {first_seen.isoformat()}")
     else:
