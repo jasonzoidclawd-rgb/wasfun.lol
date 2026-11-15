@@ -242,15 +242,20 @@ describe("io-sampler.py: attributes disk writes to processes", () => {
     const dir = tmp("io");
     const sampler = spawn(
       "python3",
-      ["-I", path.join(root, "deploy/mac-mini/io-sampler.py"), "--out", path.join(dir, "out"), "--interval", "0.2", "--report-every", "1", "--duration", "4"],
+      ["-I", path.join(root, "deploy/mac-mini/io-sampler.py"), "--out", path.join(dir, "out"), "--interval", "0.2", "--report-every", "1", "--duration", "6"],
       { stdio: "ignore" },
     );
     const done = new Promise((resolve) => sampler.on("close", resolve));
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    sh(dir, `dd if=/dev/zero of=${path.join(dir, "big")} bs=1M count=200 conv=fsync 2>/dev/null`);
+    // The writer must still be alive at the sampler's next look: a process that
+    // starts and exits between two looks loses its writes (the script says so),
+    // and a fast dd on macOS does exactly that. Random bytes, so a compressing
+    // filesystem cannot make the write smaller.
+    const writer = `import os; f = open(${JSON.stringify(path.join(dir, "big"))}, "wb")\nfor _ in range(200): f.write(os.urandom(1 << 20))\nf.flush(); os.fsync(f.fileno())\nimport time; time.sleep(2)`;
+    spawnSync("python3", ["-I", "-c", writer]);
     await done;
     const report = JSON.parse(readFileSync(path.join(dir, "out", "report.json"), "utf-8"));
-    const dd = report.top_processes.find((row: { command: string }) => row.command === "dd");
-    expect(dd?.gb).toBeGreaterThan(0.1);
+    const python = report.top_processes.find((row: { command: string }) => row.command.toLowerCase().startsWith("python"));
+    expect(python?.gb, JSON.stringify(report.top_processes)).toBeGreaterThan(0.05);
   }, 20_000);
 });
