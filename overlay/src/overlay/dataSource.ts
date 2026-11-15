@@ -6,7 +6,7 @@
 // stay as installed: the site does not publish them (they are member-only).
 
 import type { ChampionTiers } from "../model/presentation";
-import type { OverlayAugment, OverlayChampion, OverlayData } from "./data";
+import type { OverlayAugment, OverlayChampion, OverlayData, Withheld } from "./data";
 
 export interface DataVersion {
   /** The game patch the catalog is for, as "26.21". */
@@ -21,6 +21,26 @@ export interface OverlayUpdate {
   augments: OverlayAugment[];
   champions: OverlayChampion[];
   tiers: ChampionTiers;
+  withheld: Withheld;
+}
+
+const NOTHING_WITHHELD: Withheld = { augmentStats: false, teammateScores: false };
+
+function sameWithheld(a: Withheld | undefined, b: Withheld | undefined): boolean {
+  const x = a ?? NOTHING_WITHHELD;
+  const y = b ?? NOTHING_WITHHELD;
+  return x.augmentStats === y.augmentStats && x.teammateScores === y.teammateScores;
+}
+
+/** The data with what the site withholds taken out (tiers and win rates), and the flags kept. */
+function applyWithheld(data: OverlayData, withheld: Withheld): OverlayData {
+  if (!withheld.augmentStats) return { ...data, withheld };
+  return {
+    ...data,
+    augments: data.augments.map((augment) => ({ ...augment, win_rate: null })),
+    tiers: { ...data.tiers, champions: {} },
+    withheld,
+  };
 }
 
 export type DataSource = "bundled" | "cached" | "fresh";
@@ -133,21 +153,26 @@ export function parseOverlayUpdate(raw: unknown): OverlayUpdate | null {
   if (!Array.isArray(augments) || augments.length === 0 || !augments.every(validAugment)) return null;
   if (!Array.isArray(champions) || champions.length === 0 || !champions.every(validChampion)) return null;
   if (!validTiers(tiers)) return null;
+  const flags = isRecord(raw.withheld) ? raw.withheld : {};
   return {
     version,
     augments: augments as OverlayAugment[],
     champions: champions as OverlayChampion[],
     tiers,
+    withheld: { augmentStats: flags.augmentStats === true, teammateScores: flags.teammateScores === true },
   };
 }
 
 function withUpdate(bundled: OverlayData, update: OverlayUpdate): OverlayData {
-  return {
-    ...bundled,
-    augments: update.augments,
-    champions: update.champions,
-    tiers: update.tiers,
-  };
+  return applyWithheld(
+    {
+      ...bundled,
+      augments: update.augments,
+      champions: update.champions,
+      tiers: update.tiers,
+    },
+    update.withheld,
+  );
 }
 
 /**
@@ -166,7 +191,9 @@ export async function loadOverlayData(deps: DataSourceDeps): Promise<LoadedOverl
   if (cached && isNewerVersion(cached.version, bundled.version)) {
     return { data: withUpdate(bundled.data, cached), version: cached.version, source: "cached" };
   }
-  return { data: bundled.data, version: bundled.version, source: "bundled" };
+  // An older download still says what the site withholds: the installer's copy obeys it too.
+  const withheld = cached?.withheld ?? NOTHING_WITHHELD;
+  return { data: applyWithheld(bundled.data, withheld), version: bundled.version, source: "bundled" };
 }
 
 export type RefreshResult =
@@ -186,7 +213,21 @@ export async function refreshOverlayData(
     return { status: "failed" };
   }
   if (!fresh) return { status: "failed" };
-  if (!isNewerVersion(fresh.version, current.version)) return { status: "unchanged" };
+  const newer = isNewerVersion(fresh.version, current.version);
+  const switched = !sameWithheld(fresh.withheld, current.data.withheld);
+  if (!newer && !switched) return { status: "unchanged" };
+  if (!newer) {
+    try {
+      await deps.writeCache(fresh);
+    } catch {
+      // Not saved: this run still obeys it.
+    }
+    // Same data, a switch flipped. Back on with the same version: the download's
+    // tiers are the current ones; on an older download only the flags change.
+    const sameVersion = !isNewerVersion(current.version, fresh.version);
+    const data = sameVersion ? withUpdate(current.data, fresh) : applyWithheld(current.data, fresh.withheld);
+    return { status: "updated", loaded: { ...current, data } };
+  }
   try {
     await deps.writeCache(fresh);
   } catch {

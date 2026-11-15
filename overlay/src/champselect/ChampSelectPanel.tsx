@@ -55,7 +55,8 @@ export default function ChampSelectPanel() {
   const view = useMemo(() => parseChampSelectView(rawView), [rawView]);
   // The players on the player's side with their recent games (teammates.rs);
   // empty with the tray switch off. Read once per player, then from memory.
-  const rawMates = usePolledCommand<unknown>("get_teammate_records", 3000, view !== null);
+  // The site can withhold teammate scores from every installed app (WASFUN_TEAMMATE_SCORES=off).
+  const rawMates = usePolledCommand<unknown>("get_teammate_records", 3000, view !== null && !data?.withheld?.teammateScores);
   const strength = useChampionStrength();
   const catalog = strength.status === "ready" ? strength.catalog : null;
   const roles = strength.status === "ready" ? strength.roles : null;

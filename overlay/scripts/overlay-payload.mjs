@@ -136,6 +136,16 @@ export function augmentStatsEnabled(env = process.env) {
   return raw === undefined || ["on", "1", "true"].includes(raw.trim().toLowerCase());
 }
 
+/**
+ * The teammate score switch (champion select's 0-100 score and label per
+ * teammate). Off unless WASFUN_TEAMMATE_SCORES is unset or on/1/true, so a
+ * mistyped "off" still turns it off.
+ */
+export function teammateScoresEnabled(env = process.env) {
+  const raw = env.WASFUN_TEAMMATE_SCORES;
+  return raw === undefined || ["on", "1", "true"].includes(raw.trim().toLowerCase());
+}
+
 export function championTiers(feed, augments, env = process.env) {
   const empty = { provider: null, patch: null, dataDate: null, champions: {} };
   if (!feed?.champions || !augmentStatsEnabled(env)) return empty;
@@ -190,6 +200,9 @@ export function buildOverlayPayload({ augmentsDoc, championsDoc, feed }, env = p
     }),
     champions: (championsDoc?.champions ?? []).map(compactChampion),
     tiers: championTiers(feed, augments, env),
+    // What installed apps must stop showing, whatever their installer or cache
+    // holds: the version does not change when a switch flips (dataSource.ts).
+    withheld: { augmentStats: !statsOn, teammateScores: !teammateScoresEnabled(env) },
   };
 }
 

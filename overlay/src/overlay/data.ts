@@ -63,6 +63,16 @@ export interface OverlayData {
   poolRules: PoolRules;
   /** ARAMKit's tier per champion and augment, the grade each card shows. */
   tiers: ChampionTiers;
+  /** What the site has told installed apps to stop showing (none when absent). */
+  withheld?: Withheld;
+}
+
+/** Statistics the site withholds from installed apps (WASFUN_AUGMENT_STATS / WASFUN_TEAMMATE_SCORES off). */
+export interface Withheld {
+  /** Augment tiers and win rates. */
+  augmentStats: boolean;
+  /** Champion select's teammate scores. */
+  teammateScores: boolean;
 }
 
 export async function loadJson<T>(path: string): Promise<T> {
