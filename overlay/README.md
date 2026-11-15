@@ -15,8 +15,13 @@ is gone it clears and waits for the next one. On Windows
 League must be in Borderless or Windowed (Exclusive Fullscreen cannot be drawn
 over); on macOS the overlay also sits above Fullscreen. In champion select it
 also adds your champion's ARAMKit builds to the game's own shop, as item sets on
-its 建議 (Recommended) tab: one `wasfun.lol: …` set per build family, written
-through the League client's item-set list. Your own sets are never touched (the
+its 道具組合 (Item Sets) tab: one `wasfun.lol: …` set per play style and one per
+key augment (at most 8, `item_sets.rs`), written through the League client's
+item-set list. In game, when an augment screen closes, the overlay takes the card
+under the pointer as the one picked (the client has no endpoint for it) and
+rewrites the same list with that augment's set first, marked ★
+(`useItemSetSwitch.ts`, `switch_item_sets`); whether the shop shows the new order
+mid-game is not yet seen in a live game. Your own sets are never touched (the
 list is read fresh, only `wasfun.lol: …` sets are replaced, and it is checked
 and put back if anything of yours went missing); the tray item "Add builds to
 the in-game shop" turns it off. The champion select panel names the sets once
@@ -28,15 +33,18 @@ app opens, on demand, the champion select panel (`champselect`), the setup and
 sharing-terms pages (`setup`, `sharing`) and the post-game share card
 (`gamecard`).
 
-On macOS (10.15 or later; a local build, no published installer) the app asks
-once for Screen Recording, which it needs to read window titles and the cards.
-macOS applies the permission after the app is reopened; until then the tray
-says so, and its "Screen Recording settings…" item opens the right pane. The
-bundle is ad-hoc signed (`signingIdentity: "-"`) unless the release has the
-Developer ID secrets (docs/operations/macos-signing.md), and macOS ties an
-ad-hoc grant to that exact build, so every rebuild needs the grant again:
-`tccutil reset ScreenCapture` with the `identifier` from `tauri.conf.json`,
-reopen the app, allow it. The game window is found in the system window list
+On macOS (10.15 or later, Apple silicon; published by Release Overlay beside the
+Windows installer) the app asks once for Screen Recording, which it needs to read
+window titles and the cards. macOS applies the permission after the app is
+reopened; until then the tray says so, and its "Screen Recording settings…" item
+opens the right pane. Release and PR test builds are signed with wasfun's own
+self-signed certificate on the Mac mini (`scripts/mac-sign-app.sh`), so one grant
+lasts across updates; it is not notarized, so a fresh download still needs Open
+Anyway (`docs/operations/macos-signing.md`). A local `npx tauri build` stays
+ad-hoc signed (`signingIdentity: "-"`), and macOS ties an ad-hoc grant to that
+exact build, so every local rebuild needs the grant again: `tccutil reset
+ScreenCapture` with the `identifier` from `tauri.conf.json`, reopen the app,
+allow it. The game window is found in the system window list
 by its title (`game_window/macos.rs`); nothing reads the game process.
 
 Member sign-in is parked: its Rust module still compiles, but nothing calls it.

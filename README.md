@@ -28,14 +28,15 @@ Verification (also the pre-handoff floor): `npm test`, `npx eslint src scripts`,
 Pages live under `src/app/[locale]/`:
 
 - Public: home, `tier-list`, `champions/[slug]` (Overview + plan), `augments`,
-  `items`, `patch-notes`, `pick` (in-game pick screen), `plan` (champion plan
-  picker), `tools`, `method`, `about`, `contact`, `overlay`, legal pages.
-- Member: `advisor` (live, server-gated), `membership` (invite-code entry),
-  `account` (includes device linking).
+  `items`, `headliners`, `patch-notes`, `guides` (with `src/content/guides/`),
+  `pick` (in-game pick screen), `plan` (champion plan picker), `damage-sim`,
+  `tools`, `method`, `about`, `contact`, `feedback`, `overlay`, legal pages.
+- Member: `advisor` (live, server-gated), `account` (invite-code entry, sign-in,
+  device linking; `membership` redirects here).
 - Dark behind flags, off in production: `plans` (Free/Member/VIP; VIP is a
-  placeholder), Stripe checkout/portal, ads, overlay download, member extras
-  (`src/lib/plans/flags.ts`, `src/lib/billing/config.ts`). Don't treat them as
-  available features.
+  placeholder), Stripe checkout/portal, ads (`src/lib/ads/adsense.ts`), the donate
+  button, overlay download, member extras (`src/lib/plans/flags.ts`,
+  `src/lib/billing/config.ts`). Don't treat them as available features.
 
 `/plan` (champion plan picker) is not `/plans` (dark pricing page).
 
@@ -43,15 +44,20 @@ Pages live under `src/app/[locale]/`:
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
 Supabase (auth, entitlements, telemetry receipts) · Stripe (built, flag-off) ·
-Self-hosted Mac mini behind a Cloudflare Tunnel (deploys every `main` push; `deploy/mac-mini/`, `docs/operations/mac-mini-hosting.md`) · GitHub Actions · optional Tauri 2 overlay
-in `overlay/`.
+self-hosted Mac mini behind a Cloudflare Tunnel (a launchd loop deploys `main`
+within about 5 minutes when a web path changed; `deploy/mac-mini/`,
+`docs/operations/mac-mini-hosting.md`) · GitHub Actions on self-hosted runners on
+the same Mini (`docs/operations/mac-ci-runner.md`) · optional Tauri 2 overlay in
+`overlay/`.
 
 ## Generated data pipeline
 
 `npm run update-data` runs `scripts/update-data.sh`. `update-data.yml` is
-scheduled at 22:00 and 10:00 UTC (plus manual dispatch);
-`update-pbe-preview.yml` every 6 h; `freshness-check.yml` reports only. Publish
-workflows run the CI gates themselves before pushing to `main`.
+scheduled at 22:00 and 10:00 UTC (06:00 / 18:00 Taipei, plus manual dispatch),
+and `patch-watch.yml` starts it early when Riot's notes, CommunityDragon or
+ARAMKit move; `update-pbe-preview.yml` every 6 h; `freshness-check.yml` reports
+only. Publish workflows run the CI gates themselves before pushing to `main`, so
+a failing test blocks the publish.
 
 `public/data/` is generated — never hand-edit. Freshness and the current patch
 are read from `public/data/pipeline-status.json` and `public/data/meta.json`,
@@ -96,9 +102,13 @@ enabled. Nothing can currently be purchased.
 The optional Tauri 2 overlay (`overlay/`) is compliance-sensitive: no game
 automation, hidden-information access, or client injection without explicit
 review. Every overlay change is built for Windows and macOS on the Mac
-runner (`overlay-builds.yml`, unsigned, nothing published);
-`release-overlay.yml` signs and publishes the Windows installer, the macOS
-update archive and the updater's `latest.json`.
+runner (`overlay-builds.yml`; Windows cross-compiled with cargo-xwin, macOS
+signed with wasfun's self-signed certificate, PR test builds copied to
+`/Users/Shared/wasfun-test-builds/pr-<n>/`, nothing published). Actions →
+Release Overlay (`release-overlay.yml`) publishes the Windows installer, the
+Microsoft Store package, the macOS update archive and the updater's
+`latest.json` to `wasfun.lol-releases`; merged overlay code reaches players only
+with the next release.
 
 Device auth: the server half is implemented (`/api/device/code|link|token`,
 migration in `supabase/migrations/`); the overlay client is not wired to it
@@ -106,8 +116,10 @@ yet (except `/api/device/register`, an anonymous per-install upload token that t
 collector uses), so the member coach shows unauthenticated.
 
 Telemetry: the overlay collector sends anonymous, de-identified data to
-`/api/telemetry/upload` → R2 + Supabase receipts → nightly BigQuery load
-(`ingest-telemetry.yml`).
+`/api/telemetry/upload` → R2 + Supabase receipts → drained into the Supabase
+match store (`telemetry_matches`, `telemetry_participants`,
+`telemetry_round_choices`; `src/lib/telemetry/drain.ts`) → nightly BigQuery load
+(`ingest-telemetry.yml`, no-op without its secrets).
 
 ## Locales
 

@@ -1,13 +1,16 @@
 # Mac mini CI runner
 
-> Status: **CURRENT OPERATIONAL HANDOFF** (2026-10-14). Verify against `.github/workflows/` before acting.
+> Status: **CURRENT OPERATIONAL HANDOFF** (2026-10-14; Windows line updated 2026-11-15). Verify against `.github/workflows/` before acting.
 
 Owner decision 2026-10-14: the GitHub Actions budget was spent and the
 repository is private, so every Linux job (CI, Update Data, PBE preview,
 freshness, telemetry, live SEO, diagnostics) runs on Jason's Mac mini as a
 self-hosted runner, at no cost. Jobs ask for the labels
-`[self-hosted, macOS, wasfun-ci]`. The Windows overlay jobs still need
-GitHub's `windows-latest` machines and wait for the monthly free minutes.
+`[self-hosted, macOS, wasfun-ci]`. The Windows overlay builds
+run here too: `overlay-builds.yml` and `release-overlay.yml` cross-compile the
+Windows installer with cargo-xwin (one-time runner setup, as `ci`:
+`scripts/setup-overlay-cross-build.sh`). No workflow uses a GitHub-hosted
+machine.
 
 The runner executes every pushed branch and every npm/pip package those jobs
 install, so it runs as a separate standard macOS user, `ci`, that cannot read
@@ -22,7 +25,7 @@ From the owner's own account in Terminal (asks for the Mac password, and for a
 GitHub sign-in if `gh` is not signed in):
 
 ```bash
-cd ~/Desktop/wasfun.lol && git fetch origin claude/ci-mac-runner && git show origin/claude/ci-mac-runner:scripts/setup-mac-runner.sh > /tmp/setup-mac-runner.sh && bash /tmp/setup-mac-runner.sh
+cd ~/Desktop/wasfun.lol && git fetch origin main && git show origin/main:scripts/setup-mac-runner.sh > /tmp/setup-mac-runner.sh && bash /tmp/setup-mac-runner.sh
 ```
 
 `scripts/setup-mac-runner.sh` does every step below and is safe to re-run.
@@ -107,4 +110,5 @@ Actions → Runners.
 
 `sudo launchctl bootout system/lol.wasfun.ci-runner`, remove the runner under
 Settings → Actions → Runners, delete the `ci` user, and point the workflows
-back at `ubuntu-latest`.
+back at `ubuntu-latest`. The overlay builds cannot follow: the Windows
+cross-build and the macOS app need a Mac, and GitHub-hosted minutes are spent.

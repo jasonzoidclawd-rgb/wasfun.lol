@@ -5,7 +5,11 @@
 > (`docs/operations/oracle-cloud.md`); read that for the Cloudflare cache
 > rule, Bot Fight Mode and the app changes, which apply unchanged.
 >
-> Live since 2026-11-08 16:54Z (first deploy in `/opt/wasfun/log/deploy.log`); DNS is on Cloudflare.
+> Live since 2026-11-08 16:54Z (first deploy in `/opt/wasfun/log/deploy.log`); DNS, tunnel,
+> secrets and the Cloudflare cache rule are done (2026-11-11), so the owner steps at the
+> end are a record for a rebuild, not a to-do. Is the live site current? Line 1 of
+> <https://wasfun.lol/.well-known/wasfun-release.txt> is the deployed commit (it should
+> equal `main` once a build finishes), line 3 the host.
 
 ## Why
 
