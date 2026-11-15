@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Watch creators for new uploads and turn each into a timed transcript.
+
+Runs on the Mac mini as the logged-in user (deploy/mac-mini/creator-watch.sh,
+every 3 hours). Creators live in data/creators/sources.json. For each upload
+published after `since` (26.22, owner decision 2026-11-15) that has not been
+seen: download it at <=720p, read its burned-in subtitles (creator_ocr.py),
+save the transcript under $WASFUN_CREATORS_HOME/transcripts/, delete the video
+and queue the transcript. A Claude session then turns the queue into checked
+claims (.claude/skills/creator-distill/SKILL.md) in data/creators/claims.json.
+
+Transcripts are the creators' words and stay on the Mini, never in the repo.
+
+    python3 scripts/creator_watch.py poll [--limit N] [--dry-run]
+    python3 scripts/creator_watch.py pending          # queued transcript paths
+    python3 scripts/creator_watch.py done ID [ID...]  # drop processed items
+    python3 scripts/creator_watch.py check-claims     # validate the claims ledger
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = ROOT / "data" / "creators" / "sources.json"
+CLAIMS = ROOT / "data" / "creators" / "claims.json"
+HOME = Path(os.environ.get("WASFUN_CREATORS_HOME", Path.home() / ".wasfun-creators"))
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+# Titles about an older Mayhem version or an older patch than 26.22 are skipped.
+OLDER_VERSION = re.compile(r"(?:海斗|大乱斗|大亂鬥|乱斗|亂鬥)\s*[123]\.\d|(?<![\d.])(?:16|26)\.(?:1\d|2[01])(?![\d])")
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+YT = "{http://www.youtube.com/xml/schemas/2015}"
+
+CLAIM_KINDS = {"number", "mechanic", "interaction", "build", "setting", "pool", "winrate", "opinion"}
+CLAIM_STATUS = {"verified", "partly", "wrong", "needs_test", "dropped"}
+EVIDENCE_KINDS = {"riot_notes", "riot_game_data", "aramkit", "wiki", "owner_in_game", "custom_game"}
+
+
+# ── listing ────────────────────────────────────────────────────────────────
+
+def fetch(url: str, timeout: int = 30, doh: str = "") -> str:
+    """GET a page. With `doh`, curl resolves the host over DNS-over-HTTPS (the same
+    secure DNS the Mini's Chrome uses), for hosts the local resolver answers wrongly."""
+    if doh:
+        proc = subprocess.run(["curl", "-sSL", "--fail", "--max-time", str(timeout), "--doh-url", doh,
+                               "-A", UA, "-H", "Accept-Language: zh-CN,zh;q=0.9", url],
+                              check=True, capture_output=True, timeout=timeout + 5)
+        return proc.stdout.decode("utf-8", "replace")
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", "replace")
+
+
+def parse_youtube_feed(xml_text: str) -> list[dict]:
+    root = ET.fromstring(xml_text)
+    out = []
+    for entry in root.findall(f"{ATOM}entry"):
+        vid = entry.findtext(f"{YT}videoId") or ""
+        link = entry.find(f"{ATOM}link")
+        out.append({
+            "id": vid,
+            "title": (entry.findtext(f"{ATOM}title") or "").strip(),
+            "published": entry.findtext(f"{ATOM}published") or "",
+            "url": link.get("href") if link is not None else f"https://www.youtube.com/watch?v={vid}",
+        })
+    return out
+
+
+def parse_initial_state(html: str) -> dict:
+    m = re.search(r"window\.__INITIAL_STATE__\s*=\s*(\{.*?\})\s*</script>", html, re.S)
+    if not m:
+        raise ValueError("no __INITIAL_STATE__ in page (logged out, blocked or changed)")
+    return json.loads(re.sub(r"(?<=[:\[,])\s*undefined\b", "null", m.group(1)))
+
+
+def xhs_published(note_id: str) -> str:
+    """Xiaohongshu note ids start with the creation time as 8 hex digits (Unix seconds)."""
+    seconds = int(note_id[:8], 16)
+    return datetime.fromtimestamp(seconds, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_xhs_profile(html: str) -> list[dict]:
+    notes = parse_initial_state(html).get("user", {}).get("notes") or []
+    flat = [n for group in notes for n in (group if isinstance(group, list) else [group])]
+    out = []
+    for item in flat:
+        card = item.get("noteCard") or item.get("note_card") or item
+        nid = card.get("noteId") or item.get("id") or ""
+        token = card.get("xsecToken") or item.get("xsecToken") or ""
+        if not re.fullmatch(r"[0-9a-f]{24}", nid):
+            continue
+        out.append({
+            "id": nid,
+            "title": (card.get("displayTitle") or card.get("display_title") or "").strip(),
+            "published": xhs_published(nid),
+            "type": card.get("type") or "",
+            "url": f"https://www.xiaohongshu.com/explore/{nid}?xsec_token={token}&xsec_source=pc_user",
+        })
+    return out
+
+
+def youtube_channel_id(creator: dict, state: dict) -> str:
+    cid = creator.get("channel_id") or state.setdefault("channel_ids", {}).get(creator["id"], "")
+    if not cid:
+        page = fetch(f"https://www.youtube.com/@{creator['handle']}")
+        m = re.search(r'"externalId":"(UC[\w-]{22})"', page)
+        if not m:
+            raise ValueError(f"no channel id on @{creator['handle']}")
+        cid = state["channel_ids"][creator["id"]] = m.group(1)
+    return cid
+
+
+def list_uploads(creator: dict, state: dict) -> list[dict]:
+    if creator["platform"] == "youtube":
+        cid = youtube_channel_id(creator, state)
+        return parse_youtube_feed(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+    if creator["platform"] == "xiaohongshu":
+        url = f"https://www.xiaohongshu.com/user/profile/{creator['profile_id']}"
+        notes = parse_xhs_profile(fetch(url, doh=creator.get("doh", "")))
+        return [n for n in notes if n["type"] in ("video", "")]
+    raise ValueError(f"unsupported platform {creator['platform']}")
+
+
+def skip_reason(upload: dict, since: str, seen: set[str]) -> str | None:
+    if upload["id"] in seen:
+        return "seen"
+    if upload["published"] and upload["published"][:19] < since[:19]:
+        return "before-since"
+    if OLDER_VERSION.search(upload["title"]):
+        return "older-version-title"
+    return None
+
+
+# ── state ──────────────────────────────────────────────────────────────────
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+# ── download + transcript ──────────────────────────────────────────────────
+
+def yt_dlp() -> list[str]:
+    venv = HOME / "venv" / "bin" / "yt-dlp"
+    return [str(venv)] if venv.exists() else ["yt-dlp"]
+
+
+def download(url: str, out_dir: Path) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmpl = str(out_dir / "%(id)s.%(ext)s")
+    proc = subprocess.run(
+        # YouTube serves separate video/audio at 720p (ffmpeg merges); H.264 first, any codec next
+        yt_dlp() + ["-q", "--no-playlist", "-f", "bv*[height<=720][vcodec^=avc1]+ba/bv*[height<=720]+ba/b[height<=720]/b",
+                    "--merge-output-format", "mp4",
+                    "-o", tmpl, "--print", "after_move:filepath", url],
+        check=True, capture_output=True, text=True, timeout=600)
+    return Path(proc.stdout.strip().splitlines()[-1])
+
+
+def poll(limit: int, dry_run: bool) -> int:
+    sources = load_json(SOURCES, None)
+    state = load_json(HOME / "state.json", {"seen": {}})
+    queue = load_json(HOME / "queue.json", [])
+    since = sources["since"]
+    new = 0
+    for creator in sources["creators"]:
+        seen = set(state["seen"].setdefault(creator["id"], {}))
+        try:
+            uploads = list_uploads(creator, state)
+        except Exception as exc:  # one creator's outage must not stop the other
+            print(f"[{creator['id']}] listing failed: {exc}", file=sys.stderr)
+            continue
+        for up in sorted(uploads, key=lambda u: u["published"]):
+            reason = skip_reason(up, since, seen)
+            if reason == "seen":
+                continue
+            if reason:
+                state["seen"][creator["id"]][up["id"]] = reason
+                continue
+            if new >= limit:
+                break
+            print(f"[{creator['id']}] new {up['id']} {up['published'][:10]} {up['title'][:40]}")
+            if dry_run:
+                new += 1
+                continue
+            try:
+                from creator_ocr import transcribe
+
+                video = download(up["url"], HOME / "videos")
+                lines = transcribe(video)
+                video.unlink(missing_ok=True)
+            except Exception as exc:
+                print(f"[{creator['id']}] {up['id']} failed: {exc}", file=sys.stderr)
+                continue  # not marked seen: retried next run
+            record = {"creator": creator["id"], "creator_name": creator["name"], "platform": creator["platform"],
+                      "id": up["id"], "title": up["title"], "published": up["published"],
+                      "url": up["url"].split("?xsec_token=")[0], "lines": lines}
+            path = HOME / "transcripts" / creator["id"] / f"{up['id']}.json"
+            save_json(path, record)
+            queue.append(str(path))
+            state["seen"][creator["id"]][up["id"]] = "queued"
+            new += 1
+    if not dry_run:
+        save_json(HOME / "state.json", state)
+        save_json(HOME / "queue.json", sorted(set(queue)))
+    print(f"new uploads: {new}; queue: {len(set(queue))}")
+    return 0
+
+
+# ── claims ledger ──────────────────────────────────────────────────────────
+
+def validate_claims(rows: object) -> list[str]:
+    """Errors in data/creators/claims.json; [] when valid."""
+    if not isinstance(rows, list):
+        return ["ledger must be a list"]
+    errors, ids = [], set()
+    for i, row in enumerate(rows):
+        where = f"claim {i}"
+        if not isinstance(row, dict):
+            errors.append(f"{where}: not an object")
+            continue
+        for key in ("id", "creator", "video_id", "t", "claim", "kind", "patch", "status", "checked_at"):
+            if not isinstance(row.get(key), str) or not row[key].strip():
+                errors.append(f"{where}: needs a nonempty {key}")
+        cid = row.get("id", "")
+        if cid in ids:
+            errors.append(f"{where}: duplicate id {cid}")
+        ids.add(cid)
+        if row.get("kind") not in CLAIM_KINDS:
+            errors.append(f"{where}: kind must be one of {sorted(CLAIM_KINDS)}")
+        if row.get("status") not in CLAIM_STATUS:
+            errors.append(f"{where}: status must be one of {sorted(CLAIM_STATUS)}")
+        if row.get("kind") in ("winrate", "opinion") and row.get("status") != "dropped":
+            errors.append(f"{where}: win-rate and opinion claims are always dropped")
+        evidence = row.get("evidence") or []
+        if row.get("status") in ("verified", "partly", "wrong") and not evidence:
+            errors.append(f"{where}: {row.get('status')} needs evidence")
+        for ev in evidence:
+            if not isinstance(ev, dict) or ev.get("source_kind") not in EVIDENCE_KINDS or not ev.get("ref"):
+                errors.append(f"{where}: evidence needs source_kind in {sorted(EVIDENCE_KINDS)} and a ref")
+        try:
+            date.fromisoformat(row.get("checked_at", ""))
+        except ValueError:
+            errors.append(f"{where}: checked_at must be YYYY-MM-DD")
+        if not re.fullmatch(r"\d+:\d{2}", row.get("t", "")):
+            errors.append(f"{where}: t must be m:ss")
+    return errors
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("poll")
+    p.add_argument("--limit", type=int, default=12)
+    p.add_argument("--dry-run", action="store_true")
+    sub.add_parser("pending")
+    d = sub.add_parser("done")
+    d.add_argument("ids", nargs="+")
+    sub.add_parser("check-claims")
+    args = ap.parse_args(argv)
+    if args.cmd == "poll":
+        return poll(args.limit, args.dry_run)
+    if args.cmd == "pending":
+        for path in load_json(HOME / "queue.json", []):
+            print(path)
+        return 0
+    if args.cmd == "done":
+        queue = [p for p in load_json(HOME / "queue.json", []) if Path(p).stem not in set(args.ids)]
+        save_json(HOME / "queue.json", queue)
+        print(f"queue: {len(queue)}")
+        return 0
+    errors = validate_claims(load_json(CLAIMS, []))
+    for err in errors:
+        print(err, file=sys.stderr)
+    print("claims ok" if not errors else f"{len(errors)} problem(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    raise SystemExit(main(sys.argv[1:]))

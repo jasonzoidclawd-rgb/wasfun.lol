@@ -1,0 +1,101 @@
+[
+ {
+  "id": "fytzjy-X2x3WjmCmIs-armored-impact-pool",
+  "creator": "fytzjy",
+  "video_id": "X2x3WjmCmIs",
+  "url": "https://www.youtube.com/watch?v=X2x3WjmCmIs",
+  "t": "0:13",
+  "claim": "26.22 起裝甲衝擊能出現的英雄大幅減少：之前約 80 位，很多戰士拿不到了。",
+  "champion": null,
+  "augment": "armored-impact",
+  "kind": "pool",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/stats-snapshots/2026-11-02 vs 2026-11-12 champion-build-feed",
+    "note": "有裝甲衝擊資料的英雄 26.21 = 80 位，26.22 = 38 位；少 42、多 0（含易大師 11、菲歐拉 114、賈克斯 24、犽宿 157、歐拉夫 2、泰達米爾 23）"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "fytzjy-X2x3WjmCmIs-wod-pen",
+  "creator": "fytzjy",
+  "video_id": "X2x3WjmCmIs",
+  "url": "https://www.youtube.com/watch?v=X2x3WjmCmIs",
+  "t": "0:55",
+  "claim": "命定武器的穿透升級在 26.22 被大砍（影片說幾乎砍半）。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny",
+    "note": "固定物穿 35→20、固定法穿 25→15、物穿% 0.25→0.15、法穿% 0.15→0.09，約 -40%，不是砍半（舊值見 docs/research/mayhem-knowledge-base.zh-TW.md）"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "fytzjy-X2x3WjmCmIs-nmnp-ryze",
+  "creator": "fytzjy",
+  "video_id": "X2x3WjmCmIs",
+  "url": "https://www.youtube.com/watch?v=X2x3WjmCmIs",
+  "t": "2:58",
+  "claim": "瑞茲拿「沒有魔力也沒問題」是負收益：裝備給的法力被轉成 AP，瑞茲被動吃不到這些法力。",
+  "champion": "ryze",
+  "augment": "no-mana-no-problem",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json no-mana-no-problem wikiDescription",
+    "note": "裝備法力全部轉成 AP（每 10 點 0.8 AP）再加 15% AP；機制吻合。是否淨負收益要用瑞茲被動數值算過或實測"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af577b9-get-jinxed-turn",
+  "creator": "erdeng-binggan",
+  "video_id": "6af577b90000000009021c63",
+  "url": "https://www.xiaohongshu.com/explore/6af577b90000000009021c63",
+  "t": "0:20",
+  "claim": "「罪惡快感！」的火箭朝英雄面向前進；用會讓英雄轉身的技能（如俄洛依 Q、E）或跳舞動作，能讓火箭瞬間掉頭。",
+  "champion": "illaoi",
+  "augment": "get-jinxed",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json get-jinxed wikiDescription",
+    "note": "wiki 只寫火箭朝游標慢慢轉向，沒提面向；需自訂遊戲實測"
+   }
+  ],
+  "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6ad35287-keybinds",
+  "creator": "erdeng-binggan",
+  "video_id": "6ad35287000000001203fa52",
+  "url": "https://www.xiaohongshu.com/explore/6ad35287000000001203fa52",
+  "t": "0:00",
+  "claim": "四個客戶端按鍵設定（例如左鍵走 A、技能從最遠距離朝游標方向施放）讓海斗操作更順。",
+  "champion": null,
+  "augment": null,
+  "kind": "setting",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [],
+  "checked_at": "2026-11-15"
+ }
+]

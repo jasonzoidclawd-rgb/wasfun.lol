@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "note": "Creators whose new uploads scripts/creator_watch.py turns into claims to verify. Their videos are leads, never sources: nothing here is published until verified (data/creators/claims.json). since = 26.22 patch notes (Riot, data/internal/patch-metadata.json); older uploads are skipped (owner decision 2026-11-15).",
+  "since": "2026-11-03T19:00:00Z",
+  "creators": [
+    {
+      "id": "erdeng-binggan",
+      "name": "二等饼干",
+      "platform": "xiaohongshu",
+      "profile_id": "67a6cf34000000000a03e688",
+      "focus": "冷門技巧、增幅互動、無限疊層套路、客戶端設定"
+    },
+    {
+      "id": "fytzjy",
+      "name": "防御塔质检员",
+      "platform": "youtube",
+      "handle": "FYTZJY",
+      "channel_id": "",
+      "focus": "版本改動、卡池暗改、增幅出裝；標題常帶勝率，勝率一律不用"
+    }
+  ]
+}
