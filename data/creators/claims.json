@@ -58,6 +58,11 @@
     "source_kind": "wiki",
     "ref": "public/data/augments.json no-mana-no-problem wikiDescription",
     "note": "裝備法力全部轉成 AP（每 10 點 0.8 AP）再加 15% AP；機制吻合。是否淨負收益要用瑞茲被動數值算過或實測"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon-augment-latest.json NoManaNoProblem (Calc_ManaToAP, Calc_APPerMana via scripts/cdragon_formulas.py); ryze.bin RyzePassive",
+    "note": "增幅：每 10 點裝備法力換 0.8 AP。瑞茲被動：每 100 AP 最大法力 +10%（PercentManaIncrease 10 / APAmount 100），另有 0.05 AP 係數。所以是「AP 變法力、額外法力變傷害」，不是影片說的法力變 AP 循環；淨收益要等 champion-spell-numbers.json 有 Q 的額外法力係數後代入算"
    }
   ],
   "checked_at": "2026-11-15"

@@ -13,6 +13,7 @@ from urllib.error import HTTPError
 
 from cdragon_patch_pipeline import (
     _latest_patch_label,
+    champion_spells_payload,
     build_branch_update,
     fetch_branch_entities,
     previous_augment_numbers,
@@ -616,3 +617,41 @@ class ChampionBinContinuityTests(unittest.TestCase):
         with self.assertRaises(SnapshotValidationError) as ctx:
             self._degraded({f"champ{i}" for i in range(1, 41)}, known)
         self.assertIn("acquisition collapse", str(ctx.exception))
+
+
+# ── Champion spell numbers (2026-11-15) ─────────────────────────────────────
+# Passives and spell DataValues go to their own file so damage claims can be
+# computed; they must never enter the diffed champion snapshot.
+
+class ChampionSpellNumbersTests(unittest.TestCase):
+    def test_spell_numbers_are_reported_beside_the_snapshot(self):
+        spell_bin = {
+            "Characters/Annie/CharacterRecords/Root": {
+                **BIN_PAYLOAD["Characters/Annie"],
+                "mCharacterPassiveSpell": "Characters/Annie/Spells/AnniePassive",
+                "spellNames": ["AnnieQ"],
+            },
+            "Characters/Annie/Spells/AnniePassive": {"__type": "SpellObject", "ObjectName": "AnniePassive",
+                                                     "mSpell": {"DataValues": [{"name": "StunDuration", "values": [1.25] * 7}]}},
+            "Characters/Annie/Spells/AnnieQ": {"__type": "SpellObject", "ObjectName": "AnnieQ",
+                                               "mSpell": {"DataValues": [{"name": "Damage", "values": [80.0] * 7}]}},
+        }
+        fetch, _ = make_cdragon_fetcher(prime_count=5, variant_count=3)
+
+        def with_spells(url):
+            return spell_bin if "/characters/" in url else fetch(url)
+
+        report = {}
+        _v, entities, _s = fetch_branch_entities("latest", fetch_json=with_spells, report=report)
+        self.assertEqual(sorted(report["champion_spells"]), ["1", "2", "3", "4", "5"])   # no Jade_* variants
+        annie = report["champion_spells"]["1"]
+        self.assertEqual(annie["slots"], {"P": "AnniePassive", "Q": "AnnieQ"})
+        self.assertEqual(annie["spells"]["AnniePassive"]["values"], {"StunDuration": 1.25})
+        self.assertNotIn("AnniePassive", json.dumps(entities["champion"]))   # never in the diffed snapshot
+
+    def test_unread_bins_keep_their_last_numbers(self):
+        previous = {"champions": {"7": {"slots": {"P": "Old"}}, "8": {"slots": {"P": "Gone"}}}}
+        body = champion_spells_payload({"1": {"slots": {"P": "New"}}}, previous, ["7"],
+                                       source_version="16.22.1", source_patch_label="26.22",
+                                       observed_at="2026-11-15T00:00:00Z")
+        self.assertEqual(sorted(body["champions"]), ["1", "7"])

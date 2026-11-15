@@ -59,7 +59,10 @@ missing lines and simplified Chinese game slang.
    - interaction / setting / anything only play can show: `needs_test`, with a
      one-line test in `evidence[].note` (what to do in a custom game, what to look for).
    - **Damage follows code, so every damage or stat claim is measurable** (owner rule
-     2026-11-15). Compute it: values from CommunityDragon, damage math from
+     2026-11-15). Compute it: values from CommunityDragon
+     (`python3 scripts/cdragon_formulas.py augment <slug>` /
+     `champion <slug> [--slot P|Q|W|E|R]` prints an augment's or a champion's spell
+     numbers, passives included, with `{hash}` names given back), damage math from
      `src/lib/data/damage-calculations.ts` (armor/MR, pen, crit), haste as
      `1 - 100/(100+haste)`. If our files hold the whole formula, the claim ends verified,
      partly or wrong with the computed number in the note, never needs_test. When a piece is

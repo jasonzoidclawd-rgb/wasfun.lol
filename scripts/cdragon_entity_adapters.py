@@ -295,6 +295,82 @@ def extract_base_stats_from_bin(payload: dict[str, Any]) -> dict[str, Any]:
     return stats
 
 
+_TREE_DISPLAY_FIELDS = _FORMULA_DISPLAY_FIELDS - {"__type"}
+
+
+def _calculation_tree(value: Any) -> Any:
+    """A calculation with its part types kept and display-only fields dropped.
+
+    The flattened `formulas` paths lose `__type`, so a Sum and a Product of
+    sub-parts read the same; an evaluator needs the tree.
+    """
+    if isinstance(value, dict):
+        return {key: _calculation_tree(child) for key, child in sorted(value.items())
+                if key not in _TREE_DISPLAY_FIELDS}
+    if isinstance(value, list):
+        return [_calculation_tree(child) for child in value]
+    if isinstance(value, float):
+        return float(f"{value:.6g}")
+    return value
+
+
+def _spell_calculation_trees(row: Any) -> dict[str, Any]:
+    spell = row.get("mSpell") if isinstance(row, dict) else None
+    calculations = spell.get("mSpellCalculations") if isinstance(spell, dict) else None
+    if not isinstance(calculations, dict):
+        return {}
+    return {str(name): _calculation_tree(calculations[name]) for name in sorted(calculations)}
+
+
+def champion_spell_numbers(payload: Any) -> dict[str, Any]:
+    """A champion bin's spell numbers: {"slots": {P, Q, W, E, R: spell}, "spells": {spell: groups}}.
+
+    The champion snapshot keeps only Data Dragon's legacy effect arrays (mostly
+    zeros) and no passive, so damage claims could not be computed. The real
+    numbers sit in the bin: each SpellObject's DataValues and mSpellCalculations,
+    read the same way as augment spells. Every SpellObject with numbers is kept,
+    because a passive's damage often lives in a helper spell; `slots` names the
+    passive (CharacterRecord.mCharacterPassiveSpell) and Q/W/E/R (spellNames).
+    """
+    if not isinstance(payload, dict):
+        return {}
+    spells: dict[str, dict[str, Any]] = {}
+    name_by_key: dict[str, str] = {}
+    for key, row in payload.items():
+        if not isinstance(row, dict) or row.get("__type") != "SpellObject":
+            continue
+        name = str(row.get("ObjectName") or str(key).rsplit("/", 1)[-1])
+        name_by_key[str(key).lower()] = name
+        groups = {g: v for g, v in (("values", _spell_data_values(row)),
+                                    ("calculations", _spell_calculation_trees(row))) if v}
+        if groups and name not in spells:
+            spells[name] = groups
+    record = next((v for v in payload.values()
+                   if isinstance(v, dict) and v.get("__type") == "CharacterRecord"), {})
+    slots: dict[str, str] = {}
+
+    def slot_name(link: Any) -> str | None:
+        if not isinstance(link, str) or not link:
+            return None
+        found = name_by_key.get(link.lower())
+        if found:
+            return found
+        tail = link.rsplit("/", 1)[-1].lower()
+        return next((n for k, n in name_by_key.items() if k.endswith("/" + tail) or n.lower() == tail), None)
+
+    passive = slot_name(record.get("mCharacterPassiveSpell"))
+    if passive:
+        slots["P"] = passive
+    names = record.get("spellNames")
+    for slot, link in zip("QWER", names if isinstance(names, list) else []):
+        found = slot_name(link)
+        if found:
+            slots[slot] = found
+    if not spells:
+        return {}
+    return {"slots": slots, "spells": dict(sorted(spells.items()))}
+
+
 def normalize_champion_entities(
     summary_rows: list[dict[str, Any]],
     details_by_id: dict[str, dict[str, Any]],
