@@ -3,6 +3,7 @@
 # Safe to re-run.
 #
 #   bash deploy/mac-mini/setup-creator-watch.sh            install + load (every 30 minutes)
+#   bash deploy/mac-mini/setup-creator-watch.sh --token     store the Claude Code token for headless runs
 #   bash deploy/mac-mini/setup-creator-watch.sh --uninstall unload the agent (keeps the data)
 #
 # Needs: Homebrew python3 (>=3.10), ffmpeg, deno (yt-dlp's YouTube challenge solver),
@@ -14,6 +15,18 @@ LABEL=lol.wasfun.creators
 PLIST=$HOME/Library/LaunchAgents/$LABEL.plist
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SRC=$(cd "$HERE/../.." && pwd)
+
+if [ "${1:-}" = "--token" ]; then
+  # Run `claude setup-token` first (it opens the browser and prints a token), then paste it here.
+  mkdir -p "$H"; umask 077
+  printf 'Paste the token from `claude setup-token` (input hidden): '
+  read -rs TOKEN; echo
+  [ -n "$TOKEN" ] || { echo "empty token, nothing saved" >&2; exit 1; }
+  printf '%s' "$TOKEN" > "$H/claude-token"; chmod 600 "$H/claude-token"
+  CLAUDE_CODE_OAUTH_TOKEN=$TOKEN claude auth status | grep -Eq 'loggedIn"?: *true' \
+    && echo "saved; Claude Code login works for the watcher" || echo "saved, but claude auth status does not show loggedIn" >&2
+  exit 0
+fi
 
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 if [ "${1:-}" = "--uninstall" ]; then

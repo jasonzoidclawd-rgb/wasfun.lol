@@ -52,15 +52,29 @@ last=$(cat "$H/last-distill" 2>/dev/null || echo 0)
 if [ $(( $(date +%s) - last )) -lt $(( ${DISTILL_EVERY_H:-8} * 3600 )) ]; then
   echo "$(stamp) queued; next distill after the ${DISTILL_EVERY_H:-8}h interval"; exit 0
 fi
-date +%s > "$H/last-distill"
+
+# Claude Code login for non-interactive runs: a long-lived token from `claude setup-token`,
+# kept in $H/claude-token (chmod 600; setup-creator-watch.sh --token stores it)
+if [ -s "$H/claude-token" ]; then
+  CLAUDE_CODE_OAUTH_TOKEN=$(cat "$H/claude-token"); export CLAUDE_CODE_OAUTH_TOKEN
+fi
+if ! claude auth status 2>/dev/null | grep -Eq 'loggedIn"?: *true'; then
+  echo "$(stamp) ERROR: Claude Code is not logged in; run: bash deploy/mac-mini/setup-creator-watch.sh --token"
+  exit 3
+fi
 
 echo "$(stamp) distill $(python3 scripts/creator_watch.py pending | wc -l | tr -d ' ') transcript(s)"
-claude -p "Use the creator-distill skill (.claude/skills/creator-distill/SKILL.md): process every transcript in the creator watcher queue." \
+LOG="$H/log/distill-$(date -u +%Y%m%dT%H%M).md"
+if ! claude -p "Use the creator-distill skill (.claude/skills/creator-distill/SKILL.md): process every transcript in the creator watcher queue." \
   --add-dir "$H/transcripts" \
   --permission-mode acceptEdits \
   --allowedTools "Read,Grep,Glob,Edit,Write,Bash(python3 scripts/creator_watch.py:*),Bash(python3 -c:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(gunzip -c:*)" \
   --max-turns 80 \
-  > "$H/log/distill-$(date -u +%Y%m%dT%H%M).md" 2>&1 || echo "$(stamp) claude run failed (see log)"
+  > "$LOG" 2>&1; then
+  echo "$(stamp) ERROR: distill run failed, transcripts stay queued; see $LOG"
+  exit 4
+fi
+date +%s > "$H/last-distill"
 
 python3 scripts/creator_watch.py check-claims
 if git diff --quiet -- data/creators docs/research/mayhem-knowledge-base.zh-TW.md; then
