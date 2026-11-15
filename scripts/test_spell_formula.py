@@ -107,6 +107,131 @@ class MorePartTests(unittest.TestCase):
         self.assertAlmostEqual(evaluate(spell, "Jax", stats={"stacks": 8})[0], 0.8)
         self.assertEqual(evaluate(spell, "Clamp")[0], 1.0)
 
+    def test_buff_elapsed_is_an_input_fraction(self):
+        # Udyr E {aedeb4cc}, cut from the 26.22 bin: clamp(1 - 2 x elapsed(UdyrEActivation), 0.3, 1).
+        # The wiki's "decays to 30% effectiveness" is the floor this reaches when the buff runs out.
+        udyr = {"calculations": {"{aedeb4cc}": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "ClampSubPartsCalculationPart", "mCeiling": 1.0, "mFloor": 0.30000001192092896, "mSubparts": [
+                {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                    {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                    {"__type": "ProductOfSubPartsCalculationPart",
+                     "mPart1": {"__type": "NumberCalculationPart", "mNumber": -1.0},
+                     "mPart2": {"__type": "PercentageOfBuffNameElapsed", "buffName": "{c295b00e}",
+                                "Coefficient": 2.0}}]}]}]}}}
+        self.assertEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed.{c295b00e}": 0}), (1.0, []))
+        self.assertAlmostEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed.{c295b00e}": 0.25})[0], 0.5)
+        self.assertAlmostEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed": 1})[0], 0.3)
+        self.assertEqual(evaluate(udyr, "{aedeb4cc}"), (None, ["input elapsed.{c295b00e}"]))
+
+    def test_interpolation_curves_from_real_trees(self):
+        # Cut from the 26.22 bins via the adapter. Yasuo passive ShieldValue is flagged: the wiki's
+        # "125+((600-125)/17*(x-1)*(0.7025+0.0175*(x-1)))" at every level. Rek'Sai passive HealAmount
+        # (named part, 0.09 - 0.2 of max health) is the wiki's "9 + (20-9)/17*(x-1)" % at every level.
+        yasuo = {"calculations": {"ShieldValue": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 600.0,
+             "mScaleByStatProgressionMultiplier": True, "mStartValue": 125.0}]}}}
+        reksai = {"values": {"HealPercentStartValue": 0.09, "HealPercentEndValue": 0.2}, "calculations": {
+            "HealAmount": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "StatBySubPartCalculationPart", "mStat": 12, "mSubpart": {
+                    "EndDataValue": "HealPercentEndValue", "StartDataValue": "HealPercentStartValue",
+                    "__type": "{ee18a47b}"}}]}}}
+        for x in range(1, 19):
+            self.assertAlmostEqual(evaluate(yasuo, "ShieldValue", stats={"level": x})[0],
+                                   125 + ((600 - 125) / 17 * (x - 1) * (0.7025 + 0.0175 * (x - 1))))
+            self.assertAlmostEqual(evaluate(reksai, "HealAmount", stats={"level": x, "health": 1000})[0],
+                                   10 * (9 + (20 - 9) / 17 * (x - 1)))
+
+    def test_cooldown_multiplier_is_haste(self):
+        # Taric passive CDR, cut from the 26.22 bin via the adapter: 1 + (1 + CooldownMultiplier x -1). The wiki's Bravado
+        # table reads "1 + ( Haste / ( Haste + 100 ) )" seconds at 0, 10, ... 100 ability haste.
+        taric = {"calculations": {"CDR": {"__type": "GameCalculation",
+            "mFormulaParts": [{"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                    {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                    {"__type": "ProductOfSubPartsCalculationPart",
+                     "mPart1": {"__type": "CooldownMultiplierCalculationPart"},
+                     "mPart2": {"__type": "NumberCalculationPart", "mNumber": -1.0}}]}]}]}}}
+        for haste in range(0, 101, 10):
+            self.assertAlmostEqual(evaluate(taric, "CDR", stats={"ability_haste": haste})[0],
+                                   1 + haste / (haste + 100))
+        self.assertEqual(evaluate(taric, "CDR"), (None, ["input ability_haste"]))
+
+    def test_rare_fields_pinned_by_published_numbers(self):
+        # Cut from the 26.22 Kiwi augment bin. OutputType 2 leaves the number as it is: the wiki's ARAM: Mayhem
+        # augment data gives Don't Change the Channel "50 to 200 (+ 50% AD) (+ 25% AP) (+ 10% bonus health)"
+        # with OutputType on the AD part, and Sap Magic "80 to 300 (+ 5% bonus health)" with it on the only part.
+        channel = {"calculations": {"Calc_Shield": calc(
+            {"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 200.0, "mStartValue": 50.0},
+            {"OutputType": 2, "__type": SC, "mCoefficient": 0.5, "mStat": 2}, {"__type": SC, "mCoefficient": 0.25},
+            {"__type": SC, "mCoefficient": 0.1, "mStat": 12, "mStatFormula": 2})}}
+        self.assertEqual(evaluate(channel, "Calc_Shield", stats={"level": 1, "ad": 100, "ap": 100, "bonus_health": 1000}),
+                         (50.0 + 50 + 25 + 100, []))
+        # Only value 2 on the coefficient part is pinned: Titan's Pulse (named-data-value part) has no wiki number.
+        titan = {"values": {"bHealth_Ratio": 0.03}, "calculations": {"{02cf8f9f}": calc(
+            {"OutputType": 2, "__type": SV, "mDataValue": "bHealth_Ratio", "mStat": 12})}}
+        self.assertEqual(evaluate(titan, "{02cf8f9f}", stats={"health": 2000}),
+                         (None, ["field OutputType on StatByNamedDataValueCalculationPart"]))
+        other = {"calculations": {"X": calc({"OutputType": 1, "__type": SC, "mCoefficient": 0.5, "mStat": 2})}}
+        self.assertEqual(evaluate(other, "X", stats={"ad": 100}), (None, ["OutputType 1"]))
+        # Stat 22 is flat magic penetration: Totentanz Calc_Heal 250 - 1000 + 10 x stat 29 + 10 x stat 22 is the
+        # wiki's A Dance with Death heal "250 to 1000 (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)".
+        dance = {"calculations": {"Calc_Heal": calc(
+            {"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 1000.0, "mStartValue": 250.0},
+            {"__type": SC, "mCoefficient": 10.0, "mStat": 29}, {"__type": SC, "mCoefficient": 10.0, "mStat": 22})}}
+        self.assertEqual(evaluate(dance, "Calc_Heal", stats={"level": 18, "lethality": 10, "flat_magic_penetration": 15}),
+                         (1250.0, []))
+        # Stat 31 is attack range. Sterak's Gage (items bin, 15.20 - 26.22) names its only stat-31 calc ChampRange:
+        # clamp(0.01 x base stat 31, 2, 3), which on every champion record's attackRangeModifiable gives 2 for
+        # all 89 melee ranges (125 - 175) and 3 for every range of 300 and up (Nilah's 225 alone falls between).
+        sterak = {"calculations": {"ChampRange": calc({"__type": "ClampSubPartsCalculationPart", "mCeiling": 3.0, "mFloor": 2.0,
+            "mSubparts": [{"__type": SS, "mStat": 31, "mStatFormula": 1, "mSubpart": {"__type": N, "mNumber": 0.009999999776482582}}]})}}
+        self.assertEqual(evaluate(sterak, "ChampRange", stats={"base_attack_range": 125}), (2.0, []))
+        self.assertEqual(evaluate(sterak, "ChampRange", stats={"base_attack_range": 550}), (3.0, []))
+        # The bonus formula is Urgot's: CastRange 700 + bonus stat 31, wiki "scales with bonus attack range".
+        self.assertEqual(evaluate(STATS, "UrgotPassive.CastRange", stats={"bonus_attack_range": 50}), (750.0, []))
+
+    def test_rank_override_and_conditional_flag(self):
+        # Akali Q MinionDamage (26.22): Damage x BonusDamageToMinions (1.0) with mOverrideSpellLevel 5. Her patch
+        # history: "At rank 5, deals 33.3% bonus damage to minions and monsters", later 25%, now removed (1.0).
+        # At rank 5 every reading of the field gives Damage at rank 5; at other ranks nothing says which applies.
+        akali = {"values": {"BaseDamageNamed": [20.0, 45.0, 70.0, 95.0, 120.0, 145.0, 170.0], "tADRatio": 0.65,
+                            "BonusDamageToMinions": 1.0, "APRatio": 0.6}, "calculations": {
+            "Damage": calc({"__type": NV, "mDataValue": "BaseDamageNamed"}, {"__type": SV, "mDataValue": "tADRatio", "mStat": 2},
+                           {"__type": SV, "mDataValue": "APRatio"}),
+            "MinionDamage": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "Damage", "mMultiplier": {
+                "__type": NV, "mDataValue": "BonusDamageToMinions"}, "mOverrideSpellLevel": 5}}}
+        stats = {"ad": 100, "ap": 100}
+        self.assertAlmostEqual(evaluate(akali, "MinionDamage", rank=5, stats=stats, mode=None)[0], 145 + 65 + 60)  # "45 to 145"
+        self.assertEqual(evaluate(akali, "MinionDamage", rank=1, stats=stats, mode=None),
+                         (None, ["mOverrideSpellLevel 5 at rank 1"]))
+        # Zed passive FinalDamage carries {353099b0} and no default. Its true branch is the wiki's "5 to 10 for 3"
+        # (levels 1, 7, 17) % of the target's maximum health; the false branch still has no number.
+        zed = {"values": {"CurrentHealthThreshold": 0.5, "ShenZedQuestBonus": 0.02}, "calculations": {
+            "FinalDamage": {"DamageType": 1, "__type": "GameCalculationConditional", "mConditionalCalculationRequirements": {
+                "__type": "HasAllSubRequirementsCastRequirement", "mSubRequirements": [
+                    {"__type": "HasBuffCastRequirement", "mBuffName": "{0f6b8c16}", "mInvertResult": True},
+                    {"DataValue": "CurrentHealthThreshold", "__type": "AboveHealthPercentCastRequirement", "mInvertResult": True}]},
+                "mConditionalGameCalculation": "TotalDamage", "{353099b0}": True},
+            "MaxHPDamage": {"__type": "GameCalculationConditional", "mConditionalCalculationRequirements": {
+                "__type": "HasBuffCastRequirement", "mBuffName": "{ecbd8e2e}"}, "mConditionalGameCalculation": "{ad3d785f}",
+                "mDefaultGameCalculation": "{6a1a62e9}"},
+            "TotalDamage": calc({"__type": SS, "mStat": 12, "mSubpart": {"__type": "{f3cbe7b2}", "mSpellCalculationKey": "MaxHPDamage"},
+                                 "{a8cb9c14}": True}),
+            "{6a1a62e9}": calc({"__type": "ByCharLevelBreakpointsCalculationPart", "mBreakpoints": [
+                {"__type": "Breakpoint", "mAdditionalBonusAtThisLevel": 0.025, "mLevel": lv} for lv in (7, 17, 25)],
+                "mLevel1Value": 0.05}),
+            "{ad3d785f}": calc({"__type": "{f3cbe7b2}", "mSpellCalculationKey": "{6a1a62e9}"},
+                               {"__type": NV, "mDataValue": "ShenZedQuestBonus"})}}
+        for level, share in ((1, 0.05), (6, 0.05), (7, 0.075), (16, 0.075), (17, 0.1), (18, 0.1)):
+            self.assertAlmostEqual(evaluate(zed, "FinalDamage", stats={
+                "level": level, "target_health": 1000, "condition.FinalDamage": 1, "condition.MaxHPDamage": 0})[0], 1000 * share)
+        self.assertEqual(evaluate(zed, "FinalDamage", stats={"level": 1, "target_health": 1000, "condition.FinalDamage": 0}),
+                         (None, ["condition.FinalDamage = 0 has no default calculation"]))
+        zed["calculations"]["FinalDamage"]["{353099b0}"] = False  # only the value seen (true) is pinned
+        self.assertEqual(evaluate(zed, "FinalDamage", stats={"level": 1, "target_health": 1000, "condition.FinalDamage": 1,
+                                                              "condition.MaxHPDamage": 0}), (None, ["{353099b0} False"]))
+
 
 # Cut from the live CommunityDragon bins (latest = 26.22, read 2026-11-15) through
 # cdragon_entity_adapters; each expected number is Riot's own (wiki tooltip or a data value).
@@ -185,7 +310,7 @@ MISC = {
     "values": {"Damage": [15.0, 50.0, 85.0, 120.0, 155.0, 190.0, 225.0], "bADRatio": [0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15],
                "BaseHealing": [20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "BonusHealPerFury": [0.05, 0.5, 0.95, 1.4, 1.85, 2.3, 2.75],
                "APRatio": 0.3, "APRatioPerFury": 0.012, "ManaPercentDamagePercent": 0.07, "StartingRadius": 275.0, "PI": 3.14159,
-               "OuterRadiusAreaPerStack": 900.0, "InversePI": 0.31831, "BonusDamageToMinions": 1.0},
+               "OuterRadiusAreaPerStack": 900.0, "InversePI": 0.31831},
     "effects": [[80.0, 80.0, 130.0, 180.0, 230.0, 280.0, 280.0], [1.6, 1.6, 1.7, 1.8, 1.9, 2.0, 2.0]],
     "calculations": {
         "ChoGathW.TotalDamageTooltip": calc({"__type": "EffectValueCalculationPart", "mEffectIndex": 1}, {"__type": SC, "mCoefficient": 0.7}),
@@ -210,9 +335,6 @@ MISC = {
                                         {"__type": "BuffCounterByNamedDataValueCalculationPart", "mBuffName": "{c9372c6b}",
                                          "mDataValue": "OuterRadiusAreaPerStack", "mIconKey": "%i:asolStackIcon%"},
                                         ResultModifier=1, mMultiplier={"__type": NV, "mDataValue": "InversePI"}),
-        "AkaliQ.MinionDamage": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "TotalDamage",
-                                "mMultiplier": {"__type": NV, "mDataValue": "BonusDamageToMinions"}, "mOverrideSpellLevel": 5},
-        "EndlessDecimation.FullDamage": calc({"__type": SC, "mStat": 2, "OutputType": 2, "mCoefficient": 0.6}),
     }}
 ELISE = {  # Elise R reads a data value that lives in another spell of the same bin
     "spells": {"EliseSpiderEInitial": {"values": {"PBonusIncrease": 10.0}}},
@@ -247,9 +369,9 @@ class PinnedByRiotDataTests(unittest.TestCase):
         # UseTargetStats parts never fall back to the caster's own stat
         self.assertEqual(evaluate(STATS, "EkkoW.{79b6144b}", stats={"ap": 100, "missing_health": 1000}),
                          (None, ["input target_missing_health"]))
-        # stat 31: only wiki prose ("scales with bonus attack range"), no number reproduced, so named
-        self.assertEqual(evaluate(STATS, "UrgotPassive.CastRange", stats={"bonus_attack_range": 50}),
-                         (None, ["stat code 31"]))
+        # stat 31 is pinned for the base (Sterak's) and bonus (Urgot's) formulas only; the total is named
+        self.assertEqual(evaluate({"calculations": {"X": calc({"__type": SC, "mCoefficient": 1.0, "mStat": 31})}},
+                                  "X", stats={"attack_range": 125}), (None, ["stat code 31 formula 0"]))
 
     def test_level_parts(self):
         lv = lambda name, level, **s: evaluate(LEVELS, name, stats={"level": level, **s})
@@ -259,10 +381,13 @@ class PinnedByRiotDataTests(unittest.TestCase):
         self.assertEqual([lv("KatarinaP.TotalDamage", n)[0] for n in (1, 18)], [68.1846, 240.015])  # "68 - 240"
         self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 1)[0], 0.2)
         self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 18)[0], 0.4)
-        # between the end points the curve is not pinned (the wiki draws Kayn linear but Gnar's
-        # same part as stat growth, and Akshan's stat-growth flag as linear): named, never guessed
-        self.assertEqual(lv("KaynP.KaynAssBonusDamage", 11), (None, ["level 11 between interpolation end points"]))
-        self.assertEqual(lv("AkshanP.TotalShieldAmount", 11, bonus_ad=0), (None, ["level 11 between interpolation end points"]))
+        # mScaleByStatProgressionMultiplier picks Riot's stat-growth curve: Akshan's flagged shield is the
+        # wiki's "40+(240/17)*(x-1)*(0.7025+0.0175*(x-1))", his unflagged move speed beside it "20 to 75"
+        growth = lambda s, e, n: s + (e - s) / 17 * (n - 1) * (0.7025 + 0.0175 * (n - 1))
+        for n in range(1, 19):
+            self.assertAlmostEqual(lv("AkshanP.TotalShieldAmount", n, bonus_ad=0)[0], growth(40, 280, n))
+        # the named part carries no flag and is linear like the unflagged plain part (Kayn 20% - 40%)
+        self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 11)[0], 0.2 + 0.2 * 10 / 17)
         self.assertEqual(lv("AkshanP.TotalShieldAmount", 18, bonus_ad=0)[0], 280.0)
         # the plain part is linear (Irelia passive 10 - 25% attack speed: wiki 10.88 at level 2)
         self.assertAlmostEqual(lv("IreliaP.SingleStackAS", 2)[0], 10.88, places=2)
@@ -289,12 +414,6 @@ class PinnedByRiotDataTests(unittest.TestCase):
         self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0}), (None, ["input condition.FinalDamage"]))
         self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0, "condition.FinalDamage": 0}),
                          (None, ["condition.FinalDamage = 0 has no default calculation"]))
-
-    def test_unpinned_fields_are_named(self):
-        self.assertEqual(evaluate(MISC, "AkaliQ.MinionDamage", stats={"ad": 100, "ap": 0}),
-                         (None, ["field mOverrideSpellLevel on GameCalculationModified"]))
-        self.assertEqual(evaluate(MISC, "EndlessDecimation.FullDamage", stats={"ad": 100}),
-                         (None, ["field OutputType on StatByCoefficientCalculationPart"]))
 
     def test_external_data_value_reads_the_named_spell(self):
         self.assertEqual(evaluate(ELISE, "Bonus", spells=ELISE["spells"]), (10.0, []))
@@ -333,12 +452,14 @@ GAREN_P = _bin("GarenPassive", {"mSpellCalculations": {"RegenCalc": {
                            "mBreakpoints": [{"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.930233, "mLevel": 7},
                                             {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.465116, "mLevel": 14}]}]}}}}})
 # Sona W has an ARAM override and no Kiwi one; nothing published says whether Mayhem reads it.
-SONA_W = _bin("SonaW", {"DataValues": [{"name": "BaseShield", "values": [5.0, 25.0, 45.0, 65.0, 85.0, 105.0, 125.0]},
-                                       {"name": "ShieldRatio", "values": [0.25] * 7}],
-                        "mSpellCalculations": {"TotalShield": {"__type": "GameCalculation", "mFormulaParts": [
-                            {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseShield"},
-                            {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "ShieldRatio"}]}},
-                        **_override({"ARAM": {"BaseShield": [55.0, 65.0, 75.0, 85.0, 95.0, 105.0, 115.0]}})})
+# Sona W (26.22): base HealRatio 0.3, ARAM row 0.2, no Kiwi row. The wiki's ARAM: Mayhem override table
+# gives Mayhem "Heal AP ratio increased to 30% from 20%": the base value, not the ARAM row.
+SONA_W = _bin("SonaW", {"DataValues": [{"name": "BaseHeal", "values": [15.0, 30.0, 45.0, 60.0, 75.0, 90.0, 105.0]},
+                                       {"name": "HealRatio", "values": [0.3] * 7}],
+                        "mSpellCalculations": {"TotalHeal": {"__type": "GameCalculation", "mFormulaParts": [
+                            {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseHeal"},
+                            {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "HealRatio"}]}},
+                        **_override({"ARAM": {"HealRatio": [0.2] * 7}})})
 # CDragon 16.19 printed the Kiwi key as its hash: Thresh's {bffdf499} (= fnv1a "Kiwi") held 2 souls, the
 # Mayhem notes' "Passive Soul Drop: 2 => 3"; 16.20 names it Kiwi with 3.
 THRESH_1619 = _bin("ThreshPassiveSouls", {"DataValues": [{"name": "SoulsToGainOnPickUp", "values": [1.0] * 7}],
@@ -371,12 +492,11 @@ class ModeOverrideTests(unittest.TestCase):
         self.assertAlmostEqual(base[1], 0.101)
         self.assertEqual(run(garen, "RegenCalc", stats={"level": 1}).from_mode, ["RegenCalc"])
 
-    def test_an_aram_only_override_is_not_assumed_for_mayhem(self):
+    def test_an_aram_only_row_does_not_apply_in_mayhem(self):
         sona = _spell(SONA_W, "SonaW")
-        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}),
-                         (None, ["mode Kiwi: BaseShield has only an ARAM override"]))
-        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}, mode="ARAM"), (65.0, []))
-        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}, mode=None), (25.0, []))
+        self.assertEqual(evaluate(sona, "TotalHeal", stats={"ap": 100}), (60.0, []))  # rank 1: 30 + 30% AP
+        self.assertEqual(run(sona, "TotalHeal", stats={"ap": 100}).from_mode, [])
+        self.assertEqual(evaluate(sona, "TotalHeal", stats={"ap": 100}, mode="ARAM"), (50.0, []))
 
     def test_a_hashed_mode_key_is_the_same_mode(self):
         thresh = _spell(THRESH_1619, "ThreshPassiveSouls")

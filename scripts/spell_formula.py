@@ -13,7 +13,7 @@ know is never guessed: the result is `None` plus the list of what is missing,
 so the claim stays needs_test with that gap named.
 
 Stats are named `<stat>` (total), `base_<stat>` or `bonus_<stat>`, `target_<...>` for a
-target's stat, plus `level`, `stacks[.<buff>]`, `ranged` (1/0) and `condition.<calculation>` (1/0).
+target's stat, plus `level`, `stacks[.<buff>]`, `elapsed[.<buff>]` (0-1), `ranged` (1/0) and `condition.<calculation>` (1/0).
 """
 from __future__ import annotations
 
@@ -53,13 +53,18 @@ STAT_NAMES = {
     14: "current_health_percent",  # Zac Q/W/E HPCost x stat 12 x stat 14 = "8% of current Health": a 0-1 fraction
     15: "missing_health",  # Ekko W (3 + 0.03 AP) x 0.01 x stat 15 = "3% (+3% per 100 AP) of the target's missing health"
     16: "missing_health_percent",  # Olaf W BaseShield + stat 16 x 0.175 x stat 12 = "(+17.5% missing health)"
-    # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0), 22
-    # (Totentanz, DivineDomain; no tooltip names it) and 31 (Urgot's range checks: no tooltip
-    # shows them and no number is reproduced; the wiki only says "scales with bonus attack range").
+    22: "flat_magic_penetration",  # Totentanz 250 - 1000 + 10 x stat 29 + 10 x stat 22 = wiki A Dance with Death
+                                   #   "(+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)"; 16.12 - 16.18
+                                   #   ARAM_DropBear reads stat 22 x FlatPenConversion beside 23 x PercentPenConversion
+    31: "attack_range",  # Sterak's Gage names its only stat-31 calc ChampRange: clamp(0.01 x base stat 31, 2, 3)
+                         #   gives 2 for every melee attackRangeModifiable (125 - 175) and 3 from 300 up. Bonus:
+                         #   Urgot CastRange / TriggerRange / RangeCheck = 700 / 650 / 450 + stat 31, and the wiki
+                         #   says those ranges "scale with bonus attack range".
+    # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0; no other use in any bin).
 }
 STAT_FORMULAS = {0: "", 1: "base_", 2: "bonus_"}
 # Codes whose evidence covers only some mStatFormula values; any other formula is named, not guessed.
-STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}}
+STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}, 22: {0}, 31: {1, 2}}
 # Ability resource by AbilityResourceSlotInfo.arType: Ryze/Ahri records carry arType 0 and spend mana;
 # Tryndamere's carries 4 and his Q reads it next to the data value BonusHealPerFury.
 RESOURCES = {0: "mana", 4: "fury"}
@@ -84,12 +89,17 @@ _STAT = {"mStat", "mStatFormula", "UseTargetStats"}
 FIELDS = {
     "GameCalculation": {"mFormulaParts", "mMultiplier", "ResultModifier", "DamageType"},
     "GameCalculationWithRangedSplit": {"mFormulaParts", "mMultiplier", "mRangedMultiplier", "DamageType"},
-    "GameCalculationModified": {"mModifiedGameCalculation", "mMultiplier", "DamageType"},
+    "GameCalculationModified": {"mModifiedGameCalculation", "mMultiplier", "DamageType", "mOverrideSpellLevel"},
+    # {353099b0} (unnamed) sits only on conditionals without a default (Zed passive, World Atlas line). It leaves
+    # the true branch as it is: Zed's FinalDamage with it is the wiki's "5 to 10% of maximum health".
     "GameCalculationConditional": {"mConditionalGameCalculation", "mDefaultGameCalculation",
-                                   "mConditionalCalculationRequirements", "DamageType"},
+                                   "mConditionalCalculationRequirements", "DamageType", "{353099b0}"},
     "NamedDataValueCalculationPart": {"mDataValue"},
     "NumberCalculationPart": {"mNumber"},
-    "StatByCoefficientCalculationPart": {"mCoefficient"} | _STAT,
+    # OutputType 2 leaves the number as it is: the wiki's ARAM: Mayhem augment data reads each coefficient part
+    # that carries it at face value - Don't Change the Channel "(+ 50% AD)", Endless Decimation "(+ 60% AD)",
+    # Rite of Ascension "(+ 50% bonus AD)", Sap Magic "(+ 5% bonus health)".
+    "StatByCoefficientCalculationPart": {"mCoefficient", "OutputType"} | _STAT,
     "StatByNamedDataValueCalculationPart": {"mDataValue"} | _STAT,
     "StatBySubPartCalculationPart": {"mSubpart"} | _STAT,
     "AbilityResourceByCoefficientCalculationPart": {"mCoefficient", "mStatFormula", "mAbilityResource"},
@@ -109,7 +119,11 @@ FIELDS = {
     "ByCharLevelFormulaCalculationPart": {"values"},
     "ClampSubPartsCalculationPart": {"mSubparts", "mFloor", "mCeiling"},
     "EffectValueCalculationPart": {"mEffectIndex"},
+    "PercentageOfBuffNameElapsed": {"buffName", "Coefficient"},
+    "CooldownMultiplierCalculationPart": set(),
 }
+# Fields accepted only at the value the evidence covers; any other value is named.
+FIELD_VALUES = {"OutputType": {2}, "{353099b0}": {True}}
 
 
 # The game mode whose overrides apply. "Kiwi" is ARAM: Mayhem: kiwi.bin is Mayhem's mode file, and Riot's
@@ -119,9 +133,12 @@ FIELDS = {
 # K'Sante W "45%", Lee Sin "Q2 Damage: 60-180 => 80-240" (ranks 1-5) and Garen's passive "2%-12%" exactly.
 # (Lee Sin's Kiwi W ShieldValue row reads 140-380 at ranks 1-5, not the notes' "80-320": not a pin.)
 ARAM_MAYHEM_MODE_KEY = "Kiwi"
-# Kiwi copies most ARAM rows (49 of 55 spells with both). Whether Mayhem reads an ARAM row that Kiwi
-# lacks is not published, so a name overridden only for ARAM is named as missing in Kiwi mode.
-UNPINNED_FALLBACK = {"Kiwi": "ARAM"}
+# A mode reads only its own rows; a name without one keeps its base value, never another mode's row.
+# Pinned by the wiki's ARAM: Mayhem override table on the 26.22 names that have an ARAM row but no Kiwi
+# row: Sona W "Heal AP ratio ... 30% from 20%" and "Shield AP ratio ... 25%" (base 0.3 and 0.25, ARAM
+# HealRatio 0.2), Karma Soulflare "40 to 220 from 40 to 190" (base QBonusDamage ranks 1-4, ARAM 40-190),
+# Volibear E "14% ... from 11%" (base 0.14, ARAM 0.11). The bins agree: every one of the 55 spells with
+# both rows repeats each ARAM name in its Kiwi row, which no inheriting mode would need.
 
 
 def _mode_entry(modes: Any, mode: str | None) -> dict[str, Any]:
@@ -144,22 +161,16 @@ def _same_name(table: dict[str, Any], name: str) -> str:
     return same[0] if len(same) == 1 else name
 
 
-def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], dict[str, Any], set[Any], set[Any]]:
-    """(values, calculations, (group, name) taken from the override, (group, name) whose mode value is unknown)."""
+def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], dict[str, Any], set[Any]]:
+    """(values, calculations, (group, name) taken from the override)."""
     values, calculations = dict(spell.get("values") or {}), dict(spell.get("calculations") or {})
-    modes = spell.get("modes")
-    chosen, overridden, unknown = _mode_entry(modes, mode), set(), set()
+    chosen, overridden = _mode_entry(spell.get("modes"), mode), set()
     for group, table in (("values", values), ("calculations", calculations)):
         for name, value in (chosen.get(group) or {}).items():
             name = _same_name(table, name)
             table[name] = value
             overridden.add((group, name))
-        fallback = _mode_entry(modes, UNPINNED_FALLBACK.get(mode or ""))
-        for name in fallback.get(group) or {}:
-            name = _same_name(table, name)
-            if (group, name) not in overridden:
-                unknown.add((group, name))
-    return values, calculations, overridden, unknown
+    return values, calculations, overridden
 
 
 def _named(node: dict[str, Any]) -> dict[str, Any]:
@@ -178,12 +189,11 @@ def _named(node: dict[str, Any]) -> dict[str, Any]:
 class Evaluation:
     def __init__(self, calculations: dict[str, Any], values: dict[str, Any], *, rank: int, stats: dict[str, float],
                  effects: list[Any] | None = None, spells: dict[str, Any] | None = None, mode: str | None = None,
-                 overridden: set[Any] | None = None, unknown: set[Any] | None = None):
+                 overridden: set[Any] | None = None):
         self.calculations = calculations
         self.values = values
         self.mode = mode
         self.overridden = overridden or set()
-        self.unknown = unknown or set()
         self.from_mode: list[str] = []
         self.result: float | None = None
         self.rank = rank
@@ -197,18 +207,14 @@ class Evaluation:
         if what not in self.missing:
             self.missing.append(what)
 
-    def _from_mode(self, group: str, name: str, overridden: set[Any], unknown: set[Any], label: str = "") -> bool:
-        """False (and named) when the mode's value is unknown; records a name the override supplied."""
-        if (group, name) in unknown:
-            self._miss(f"mode {self.mode}: {label}{name} has only an {UNPINNED_FALLBACK[self.mode or '']} override")
-            return False
+    def _from_mode(self, group: str, name: str, overridden: set[Any], label: str = "") -> None:
+        """Record a name the override supplied."""
         if (group, name) in overridden and label + name not in self.from_mode:
             self.from_mode.append(label + name)
-        return True
 
     def value(self, name: Any, values: dict[str, Any] | None = None,
-              view: tuple[set[Any], set[Any], str] | None = None) -> float | None:
-        overridden, unknown, label = view or (self.overridden, self.unknown, "")
+              view: tuple[set[Any], str] | None = None) -> float | None:
+        overridden, label = view or (self.overridden, "")
         values = self.values if values is None else values
         if not isinstance(name, str):
             self._miss("data value without a name")
@@ -221,8 +227,7 @@ class Evaluation:
             # (Fiora Q asks for BADRatio, the spell holds bADRatio); only a unique match counts.
             same = [k for k in values if k.lower() == name.lower()]
             name = same[0] if len(same) == 1 else name
-        if not self._from_mode("values", name, overridden, unknown, label):
-            return None
+        self._from_mode("values", name, overridden, label)
         raw = values.get(name)
         if isinstance(raw, list):
             if not raw:
@@ -273,8 +278,7 @@ class Evaluation:
         if tree is None:
             self._miss(f"calculation {name}")
             return None
-        if not self._from_mode("calculations", name, self.overridden, self.unknown):
-            return None
+        self._from_mode("calculations", name, self.overridden)
         if name in self._stack:
             self._miss(f"calculation {name} refers to itself")
             return None
@@ -302,9 +306,10 @@ class Evaluation:
             self._miss(f"part type {kind or '(none)'}")
             return None
         extra = sorted(set(part) - FIELDS[kind] - {"__type"})
+        extra += [f"{f} {part[f]}" for f in FIELD_VALUES if f in part and f not in extra and part[f] not in FIELD_VALUES[f]]
         if extra:
             for field in extra:
-                self._miss(f"field {field} on {kind}")
+                self._miss(f"field {field} on {kind}" if field in part else field)
             return None
         if kind in ("GameCalculation", "GameCalculationWithRangedSplit"):
             parts = self._all(part.get("mFormulaParts"))
@@ -329,6 +334,12 @@ class Evaluation:
                 total = modifier(total)
             return total
         if kind == "GameCalculationModified":
+            # mOverrideSpellLevel: Akali Q MinionDamage 5, her patch history's "At rank 5, deals 33.3% bonus damage
+            # to minions". At that rank every reading is the same number; at another, nothing says which holds.
+            override = part.get("mOverrideSpellLevel")
+            if override is not None and override != self.rank:
+                self._miss(f"mOverrideSpellLevel {override} at rank {self.rank}")
+                return None
             base = self.calculation(str(part.get("mModifiedGameCalculation", "")))
             multiplier = self.part(part["mMultiplier"]) if "mMultiplier" in part else 1.0
             return None if base is None or multiplier is None else base * multiplier
@@ -372,8 +383,8 @@ class Evaluation:
             if len(match) != 1:
                 self._miss(f"spell {source}")
                 return None
-            values, _, overridden, unknown = mode_view(self.spells[match[0]] or {}, self.mode)
-            return self.value(part.get("DataValue"), values, (overridden, unknown, f"{match[0]}."))
+            values, _, overridden = mode_view(self.spells[match[0]] or {}, self.mode)
+            return self.value(part.get("DataValue"), values, (overridden, f"{match[0]}."))
         if kind == "SumOfSubPartsCalculationPart":
             parts = self._all(part.get("mSubparts"))
             return None if parts is None else sum(parts)
@@ -412,16 +423,37 @@ class Evaluation:
             if not 1 <= level <= 18:  # nothing pins the curve outside its end points
                 self._miss(f"level {level} outside interpolation end points")
                 return None
-            # Level 1 = start and 18 = end are pinned (Kayn passive 0.2 - 0.4 = "20% - 40%"). Linear in
-            # between holds for the plain part (Irelia passive 10 - 25: the wiki's 10.88 at level 2); for
-            # the named part and the stat-progression flag the wiki contradicts itself (Gnar's named
-            # 100 - 831 drawn as stat growth, Kayn's linear, Akshan's flagged shield linear), so levels
-            # 2-17 are named as missing.
-            if (kind != "ByCharLevelInterpolationCalculationPart" or part.get("mScaleByStatProgressionMultiplier")) \
-                    and level not in (1, 18):
-                self._miss(f"level {level} between interpolation end points")
-                return None
-            return start + (end - start) * (level - 1) / 17
+            # Level 1 = start and 18 = end (Kayn passive 0.2 - 0.4 = "20% - 40%"). In between,
+            # mScaleByStatProgressionMultiplier picks Riot's stat-growth curve, (L-1)(0.7025 + 0.0175(L-1))
+            # seventeenths of the way, which is 1 at level 18; without it the part is linear. The wiki's
+            # level formulas never cross the flag: all 12 flagged parts with one are the growth curve (Yasuo
+            # passive "125+((600-125)/17*(x-1)*(0.7025+0.0175*(x-1)))", Akshan's shield, Olaf W, Zeri Q,
+            # Rumble, Malzahar, Lillia) and all 41 unflagged ones linear (Orianna passive
+            # "10 + (50-10)/17*(x-1)", Akshan's move speed "20 to 75" beside his flagged shield), and Mega
+            # Gnar's flagged AD/armor/MR are his stat growth exactly (6 + 2.5, 3.5 + 3, 3.5 + 3.5 per level).
+            # The named part has no flag field and reads linear (Rek'Sai "9 + (20-9)/17*(x-1)", Zaahen,
+            # Udyr Q, Nocturne). Its one disagreement is Gnar's named health bonus 100 - 831, which the wiki
+            # draws from Mega Gnar's stat file (100 + 43 per level of stat growth), not from this tooltip part.
+            step = (level - 1) / 17
+            if kind == "ByCharLevelInterpolationCalculationPart" and part.get("mScaleByStatProgressionMultiplier"):
+                step *= 0.7025 + 0.0175 * (level - 1)
+            return start + (end - start) * step
+        if kind == "CooldownMultiplierCalculationPart":
+            # The owner's cooldown factor from ability haste, 100 / (100 + haste): every one of its 17 uses
+            # multiplies a base cooldown (Heimerdinger kit 20 s, Olaf Q's 2.5 s refund, Katarina E's
+            # DataCooldown), and Taric passive's 1 + (1 - M) is the wiki's "1 + ( Haste / ( Haste + 100 ) )"
+            # at every 10 haste from 0 to 100. `ability_haste` is the haste that applies to the spell.
+            haste = self._input("ability_haste")
+            return None if haste is None else 100.0 / (100.0 + haste)
+        if kind == "PercentageOfBuffNameElapsed":
+            # Coefficient x the share of the buff's duration gone, 0 at cast to 1 at expiry. The share is
+            # game state (input `elapsed.<buff>` or `elapsed`); the buff's length lives in its script, not
+            # the bins. The 0-1 range is pinned by Riot's own clamps: Udyr E clamp(1 - 2e, 0.3, 1)
+            # (buff fnv1a "UdyrEActivation") and Rell W clamp(2e, 0.2, 1) ("RellW_MountUp") would sit on a
+            # bound for all but the first instant if it ran to 100, and Udyr's 0.3 floor is the wiki's
+            # "decays to 30% effectiveness".
+            elapsed = self._state("elapsed", str(part.get("buffName") or ""))
+            return None if elapsed is None else float(part.get("Coefficient", 1.0)) * elapsed
         if kind in ("BuffCounterByCoefficientCalculationPart", "BuffCounterByNamedDataValueCalculationPart"):
             stacks = self._stacks(part)
             scale = (float(part.get("mCoefficient", 0.0)) if kind.startswith("BuffCounterByCoefficient")
@@ -465,11 +497,14 @@ class Evaluation:
 
     def _stacks(self, part: dict[str, Any]) -> float | None:
         """A buff's stack count is game state: input `stacks.<buff>` or `stacks`."""
-        buff = str(part.get("mBuffName") or "")
-        for key in (f"stacks.{buff}", "stacks"):
-            if buff and key in self.stats or key == "stacks" and key in self.stats:
+        return self._state("stacks", str(part.get("mBuffName") or ""))
+
+    def _state(self, name: str, buff: str) -> float | None:
+        """Live buff state is an input: `<name>.<buff>`, else `<name>`."""
+        for key in ((f"{name}.{buff}",) if buff else ()) + (name,):
+            if key in self.stats:
                 return float(self.stats[key])
-        self._miss(f"input stacks.{buff}" if buff else "input stacks")
+        self._miss(f"input {name}.{buff}" if buff else f"input {name}")
         return None
 
     def _level(self) -> int | None:
@@ -501,9 +536,9 @@ def run(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, flo
     `spells` (the champion's other spell entries by name) lets a part read another spell's data value.
     `mode` picks the game mode's overrides (default ARAM: Mayhem); None gives the base (Rift) numbers.
     """
-    values, calculations, overridden, unknown = mode_view(spell, mode)
+    values, calculations, overridden = mode_view(spell, mode)
     evaluation = Evaluation(calculations, values, rank=rank, stats=stats or {}, effects=spell.get("effects"),
-                            spells=spells, mode=mode, overridden=overridden, unknown=unknown)
+                            spells=spells, mode=mode, overridden=overridden)
     result = evaluation.calculation(name)
     evaluation.result = result if not evaluation.missing else None
     return evaluation
