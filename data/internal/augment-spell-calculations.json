@@ -1,0 +1,6196 @@
+{
+  "schema_version": 1,
+  "source_version": "16.22.8348910+branch.releases-16-22.content.release",
+  "source_patch_label": "26.22",
+  "observed_at": "2026-11-15T22:13:45.064715Z",
+  "note": "CommunityDragon kiwi.bin: each augment's DataValues and mSpellCalculations trees with __type kept. Evaluated by scripts/spell_formula.py.",
+  "augments": {
+    "ARAM_ADAPt": {
+      "values": {
+        "ConversionRate": 1.66666,
+        "InverseRate": 0.6,
+        "APAmp": 0.15
+      },
+      "calculations": {
+        "APAmpCalcTooltip": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APAmp"
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_AllForYou": {
+      "values": {
+        "HealShieldAmp": 0.3
+      }
+    },
+    "ARAM_ApexInventor": {
+      "values": {
+        "ItemHaste": 100.0,
+        "TooltipCDR": 50.0
+      }
+    },
+    "ARAM_Archmage": {
+      "values": {
+        "RefundPercent": 0.3,
+        "MaxLevel": 1.0
+      }
+    },
+    "ARAM_BacktoBasics": {
+      "values": {
+        "DamageAmp": 0.35,
+        "HealingAmp": 0.35,
+        "ShieldingAmp": 0.35,
+        "Haste": 70.0
+      }
+    },
+    "ARAM_BangBang": {
+      "values": {
+        "SnipeDistance": 600.0,
+        "AOE": [
+          150.0,
+          225.0,
+          337.5,
+          506.25,
+          759.375,
+          1139.06,
+          1708.59
+        ],
+        "MaxDistanceForScaling": 3000.0,
+        "MaxAOEDistanceScaling": 2.0,
+        "MaxDamageDistanceScaling": 2.3,
+        "PerTargetPerCastIDCooldown": 8.0
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 75.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_BigBrain": {
+      "values": {
+        "ShieldBase": 3.0,
+        "APRatio": 3.0,
+        "AP": 1.0
+      },
+      "calculations": {
+        "TotalShield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_BladeWaltz": {
+      "values": {
+        "TotalHits": 8.0
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 30.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.1,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.06
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_BluntForce": {
+      "values": {
+        "ADAmp": 0.2
+      }
+    },
+    "ARAM_BreadAndButter": {
+      "values": {
+        "QAbilityHaste": 100.0,
+        "QReducedAbilityHaste": 100.0
+      }
+    },
+    "ARAM_BreadAndCheese": {
+      "values": {
+        "EAbilityHaste": 100.0
+      }
+    },
+    "ARAM_BreadAndJam": {
+      "values": {
+        "WAbilityHaste": 100.0
+      }
+    },
+    "ARAM_CantTouchThis": {
+      "values": {
+        "Cooldown": 8.0,
+        "InvulnDuration": 2.0
+      }
+    },
+    "ARAM_CelestialBody": {
+      "values": {
+        "Health": 1500.0,
+        "DamageReduction": 0.1
+      }
+    },
+    "ARAM_CircleofDeath": {
+      "values": {
+        "HealToDamageConversion": 0.7,
+        "DamageRange": 1000.0
+      }
+    },
+    "ARAM_ClownCollege": {
+      "values": {
+        "StealthDuration": 3.0,
+        "PseudoCastTime": 0.125,
+        "ExtraAATime": 1.0,
+        "CastRange": 400.0,
+        "FearDuration": 1.0,
+        "FearRadius": 350.0,
+        "FearDamage": 0.25,
+        "EDITDECEIVEFORREALVALUES": 0.0,
+        "BaseDamage": 100.0,
+        "PerUnitCD": 3.0,
+        "Augment_ARAM_ClownCollege_Backstab.PerUnitCD": 3.0,
+        "MonsterCritMod": 2.0,
+        "Augment_ARAM_ClownCollege_Backstab.MonsterCritMod": 2.0,
+        "APRatio": 0.4,
+        "Augment_ARAM_ClownCollege_Backstab.APRatio": 0.4,
+        "CloneMult": 0.75,
+        "Augment_ARAM_ClownCollege_Backstab.CloneMult": 0.75,
+        "ShivSlowAmount": -0.4,
+        "Augment_ARAM_ClownCollege_Backstab.ShivSlowAmount": -0.4,
+        "ShredDuration": 4.0,
+        "Augment_ARAM_ClownCollege_Backstab.ShredDuration": 4.0,
+        "ShivExecuteDamagePercent": 1.5,
+        "Augment_ARAM_ClownCollege_Backstab.ShivExecuteDamagePercent": 1.5,
+        "AttackBonusADRatio": 0.5,
+        "Augment_ARAM_ClownCollege_Backstab.AttackBonusADRatio": 0.5,
+        "Augment_ARAM_ClownCollege_Deceive.BaseDamage": 100.0,
+        "Augment_ARAM_ClownCollege_Deceive.StealthDuration": 3.0,
+        "CDRefund": 2.5,
+        "Augment_ARAM_ClownCollege_Deceive.CDRefund": 2.5,
+        "Augment_ARAM_ClownCollege_Deceive.ExtraAATime": 0.25,
+        "Augment_ARAM_ClownCollege_Deceive.PseudoCastTime": 0.125
+      },
+      "calculations": {
+        "BasicAttackDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 35.0,
+              "mStartValue": 20.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.35
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "QCritDamageMod": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "SumOfSubPartsCalculationPart",
+              "mSubparts": [
+                {
+                  "__type": "NumberCalculationPart",
+                  "mNumber": 1.55
+                },
+                {
+                  "__type": "StatByCoefficientCalculationPart",
+                  "mCoefficient": 1.0,
+                  "mStat": 9,
+                  "mStatFormula": 2
+                }
+              ]
+            }
+          ]
+        },
+        "TotalDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseDamage"
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.5,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.55
+            }
+          ]
+        },
+        "MonsterDamageTooltip": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatBySubPartCalculationPart",
+              "mStat": 2,
+              "mSubpart": {
+                "__type": "SumOfSubPartsCalculationPart",
+                "mSubparts": [
+                  {
+                    "__type": "NamedDataValueCalculationPart",
+                    "mDataValue": "MonsterCritMod"
+                  },
+                  {
+                    "__type": "StatByCoefficientCalculationPart",
+                    "mCoefficient": 1.0,
+                    "mStat": 9,
+                    "mStatFormula": 2
+                  }
+                ]
+              }
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            }
+          ]
+        },
+        "ShivDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 50.0,
+              "mStartValue": 15.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.1
+            }
+          ]
+        },
+        "ShivDamageExecute": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "ShivDamage",
+          "mMultiplier": {
+            "__type": "NamedDataValueCalculationPart",
+            "mDataValue": "ShivExecuteDamagePercent"
+          }
+        },
+        "{3445d362}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.0,
+              "mStat": 9,
+              "mStatFormula": 1
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "AttackBonusADRatio": 0.5,
+            "Augment_ARAM_ClownCollege_Backstab.AttackBonusADRatio": 0.5
+          }
+        }
+      }
+    },
+    "ARAM_CourageoftheColossus": {
+      "values": {
+        "HealthScalar": 0.04,
+        "SpellIDCD": 5.0
+      },
+      "calculations": {
+        "TotalShield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 450.0,
+              "mStartValue": 150.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealthScalar",
+              "mStat": 12
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_CriticalHealing": {
+      "values": {
+        "CritHeal": 0.4,
+        "CritChance": 0.25,
+        "SpellIDCD": 5.0,
+        "CriticalMissleTriggerRange": 550.0
+      }
+    },
+    "ARAM_Cruelty": {
+      "values": {
+        "DelayTime": 1.0,
+        "PerSpellLockout": 6.0,
+        "Radius": 300.0
+      },
+      "calculations": {
+        "TotalDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.4
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.04,
+              "mStat": 12
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Dashing": {
+      "values": {
+        "Haste": 175.0
+      }
+    },
+    "ARAM_DawnbringersResolve": {
+      "values": {
+        "HealthThreshold": 0.5,
+        "HealAmount": 0.35,
+        "Duration": 3.0,
+        "Cooldown": 45.0
+      },
+      "calculations": {
+        "HealCalc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealAmount",
+              "mStat": 12
+            }
+          ],
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.083
+          }
+        }
+      }
+    },
+    "ARAM_Deft": {
+      "values": {
+        "AttackSpeed": 0.6
+      }
+    },
+    "ARAM_DiveBomber": {
+      "values": {
+        "ExplosionRadius": 500.0,
+        "PercentMaxHPDamage": 0.2
+      }
+    },
+    "ARAM_DivineDomain": {
+      "values": {
+        "Soul_Duration": 8.0,
+        "Windup_Duration": 1.25,
+        "Radius": 375.0,
+        "Move_Speed_Duration": 2.0,
+        "Soul_Attack_Range": 400.0,
+        "Kill_Track_Duration": 3.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.2,
+              "mStartValue": 0.1
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.07,
+              "mStat": 4,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0015,
+              "mStat": 29
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.003,
+              "mStat": 22
+            }
+          ]
+        },
+        "Calc_Heal_Max": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "Calc_Heal_Min",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 2.0
+          }
+        },
+        "Calc_Heal_Min": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 75.0
+            },
+            {
+              "OutputType": 2,
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25
+            }
+          ]
+        },
+        "Calc_Move_Speed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_DivineIntervention": {
+      "values": {
+        "BaseCD": 35.0,
+        "InvulnerabilityDuration": 2.5,
+        "Radius": 400.0,
+        "InitalDelay": 15.0,
+        "WarningDelay": 2.5
+      }
+    },
+    "ARAM_DontBlink": {
+      "values": {
+        "BonusDamagePerMSDifference": 0.001
+      }
+    },
+    "ARAM_DoubleTap": {
+      "values": {
+        "MaxLevel": 2.0,
+        "AdditionalOnHitCount": 1.0,
+        "Cooldown": 5.0
+      },
+      "calculations": {
+        "Calc_Crit_Chance": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "AdditionalOnHitCount": [
+              1.0,
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              5.0,
+              6.0
+            ]
+          }
+        }
+      }
+    },
+    "ARAM_DrawYourSword": {
+      "values": {
+        "BonusAD": 0.24,
+        "BonusHP": 0.24,
+        "BonusAS": 0.2,
+        "BonusMS": 0.2,
+        "BonusLifesteal": 0.2,
+        "MeleeAttackRange": 200.0,
+        "MaxStatMod": 1.0,
+        "ExtraStackAttackRangeFloor": 500.0,
+        "ExtraStackAttackRangeCeiling": 650.0
+      }
+    },
+    "ARAM_DualWield": {
+      "values": {
+        "AttackSpeed": 0.1,
+        "AttackReduction": 0.4,
+        "OnHitMod": 0.4,
+        "SecondMissileDelay": 0.15
+      },
+      "calculations": {
+        "{84eb6ffe}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "AttackReduction",
+              "mStat": 2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Earthwake": {
+      "values": {
+        "ExplosionRadius": 300.0,
+        "ExplosionDelayTime": 0.75,
+        "APRatio": 0.6,
+        "BonusADRatio": 1.25,
+        "PerwaveDamageCD": 1.0,
+        "MaxRange": 2000.0,
+        "MinionMod": 0.7
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 250.0,
+              "mStartValue": 90.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "BonusADRatio",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_EmpoweredByTheFaithful": {
+      "values": {
+        "Buff_Duration": 8.0,
+        "Devotion_Threshold": 50.0,
+        "Dot_Cooldown": 1.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 750.0,
+              "mStat": 34
+            }
+          ]
+        },
+        "Calc_Execute_Threshold": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25,
+              "mStat": 34
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_EndlessHunt": {
+      "values": {
+        "BaseVitalDamage": 0.06,
+        "StackDamage": 0.015,
+        "MSDuration": 2.0,
+        "VitalMaxHealthDamage": 0.06,
+        "MS": 0.5,
+        "MissingHealthHeal": 0.05,
+        "Augment_ARAM_EndlessHunt.BaseVitalDamage": 0.06,
+        "Augment_ARAM_EndlessHunt.StackDamage": 0.015,
+        "Augment_ARAM_EndlessHunt.MSDuration": 2.0,
+        "Augment_ARAM_EndlessHunt.VitalMaxHealthDamage": 0.06,
+        "Augment_ARAM_EndlessHunt.MS": 0.5,
+        "Augment_ARAM_EndlessHunt.MissingHealthHeal": 0.05
+      },
+      "calculations": {
+        "MovementSpeed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "MS"
+            }
+          ]
+        },
+        "VitalDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseVitalDamage"
+            },
+            {
+              "__type": "BuffCounterByCoefficientCalculationPart",
+              "mBuffName": "{866a6106}",
+              "mCoefficient": 1.0
+            }
+          ]
+        },
+        "VitalHeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 50.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Erosion": {
+      "values": {
+        "Shred": 0.015,
+        "ShredDuration": 4.0,
+        "MaxStacks": 20.0
+      },
+      "calculations": {
+        "MaxShredTooltipOnly": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "Shred"
+            },
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "MaxStacks"
+            },
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 10.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_EtherealWeapon": {
+      "values": {
+        "Cooldown": 1.5
+      }
+    },
+    "ARAM_Eureka": {
+      "values": {
+        "APToHasteConversion": 0.3
+      },
+      "calculations": {
+        "APToHasteConversionCalc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APToHasteConversion"
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_FeyMagic": {
+      "values": {
+        "WEnemySlow": 60.0,
+        "PolyCooldown": 15.0,
+        "PolyDuration": 2.0,
+        "Cooldown": 8.0,
+        "Augment_ARAM_FeyMagic_Cooldown.Cooldown": 8.0
+      }
+    },
+    "ARAM_Firebrand": {
+      "values": {
+        "PercentMaxHPDamagePer5Seconds": 0.02,
+        "BleedDuration": 5.0
+      }
+    },
+    "ARAM_Firefox": {
+      "values": {
+        "MovementSpeed": 0.25,
+        "MovementSpeedDuration": 2.0,
+        "MinionBonusDamageMultiplier": 2.0,
+        "MinionBonusDamageThreshold": 0.2,
+        "BaseDamage": [
+          20.0,
+          45.0,
+          70.0,
+          95.0,
+          120.0,
+          145.0,
+          170.0
+        ],
+        "RepeatDamageMod": 0.3,
+        "AcquisitionRange": 550.0,
+        "BonusAcquisitionRange": 725.0,
+        "InitialDelay": 0.25,
+        "SecondaryDelay": 0.4,
+        "FlameDuration": 2.5,
+        "OrbitRadius": 150.0,
+        "Cooldown": 7.0,
+        "MaxLevel": 1.0,
+        "Augment_ARAM_Firefox_Spell.MovementSpeed": 0.25,
+        "Augment_ARAM_Firefox_Spell.MovementSpeedDuration": 2.0,
+        "Augment_ARAM_Firefox_Spell.MinionBonusDamageMultiplier": 2.0,
+        "Augment_ARAM_Firefox_Spell.MinionBonusDamageThreshold": 0.2,
+        "Augment_ARAM_Firefox_Spell.BaseDamage": [
+          80.0,
+          105.0,
+          130.0,
+          155.0,
+          180.0,
+          205.0,
+          230.0
+        ],
+        "Augment_ARAM_Firefox_Spell.RepeatDamageMod": 0.3,
+        "Augment_ARAM_Firefox_Spell.AcquisitionRange": 550.0,
+        "Augment_ARAM_Firefox_Spell.BonusAcquisitionRange": 725.0,
+        "Augment_ARAM_Firefox_Spell.InitialDelay": 0.25,
+        "Augment_ARAM_Firefox_Spell.SecondaryDelay": 0.4,
+        "Augment_ARAM_Firefox_Spell.FlameDuration": 2.5,
+        "Augment_ARAM_Firefox_Spell.OrbitRadius": 150.0,
+        "Augment_ARAM_Firefox_Spell.Cooldown": 7.0
+      },
+      "calculations": {
+        "MultiFireDamage": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "SingleFireDamage",
+          "mMultiplier": {
+            "__type": "NamedDataValueCalculationPart",
+            "mDataValue": "RepeatDamageMod"
+          }
+        },
+        "SingleFireDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 160.0,
+              "mStartValue": 35.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MovementSpeed": 0.5,
+            "BaseDamage": [
+              45.0,
+              70.0,
+              95.0,
+              120.0,
+              145.0,
+              170.0,
+              195.0
+            ],
+            "Augment_ARAM_Firefox_Spell.MovementSpeed": 0.5,
+            "Augment_ARAM_Firefox_Spell.BaseDamage": [
+              45.0,
+              70.0,
+              95.0,
+              120.0,
+              145.0,
+              170.0,
+              195.0
+            ]
+          }
+        }
+      }
+    },
+    "ARAM_FirstAidKit": {
+      "values": {
+        "HealShieldAmp": 0.2
+      }
+    },
+    "ARAM_Flashbang": {
+      "values": {
+        "SlowAmount": 0.35,
+        "SlowDuration": 1.25,
+        "Range": 300.0
+      },
+      "calculations": {
+        "ExplosiveDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.6
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.7,
+              "mStat": 2
+            },
+            {
+              "__type": "ByCharLevelBreakpointsCalculationPart",
+              "mInitialBonusPerLevel": 10.0,
+              "mLevel1Value": 70.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Flashy": {
+      "values": {
+        "FlashCooldown": 2.0,
+        "FlashAmmoTooltip": 3.0,
+        "AmmoRechargeTime": 120.0
+      }
+    },
+    "ARAM_FromBeginningToEnd": {
+      "values": {
+        "AugDuration": 3.0,
+        "DamageAmp": 0.1,
+        "OOCTimer": 10.0,
+        "GoldProcBonus": 20.0,
+        "GoldPercentBonus": 0.6,
+        "GoldPercentBonusRanged": 0.42,
+        "GraceWindow": 0.25,
+        "MissileNoiseNumberLimiter": 3.0,
+        "MissileNoiseRangeLimiter": 1500.0,
+        "HarvestThreshold": 0.5,
+        "DHCooldown": 35.0,
+        "BaseDamageLow": 50.0,
+        "BaseDamageHigh": 100.0,
+        "ADRatio": 0.1,
+        "APRatio": 0.05,
+        "DamagePerSoulEssence": 11.0,
+        "CooldownResetValue": 1.0,
+        "ModesCooldownReduction": 1.0,
+        "StartingSoulsPerAugment": 8.0
+      },
+      "calculations": {
+        "ChampRange": {
+          "__type": "GameCalculationConditional",
+          "mConditionalCalculationRequirements": {
+            "__type": "IsRangedCastRequirement"
+          },
+          "mConditionalGameCalculation": "{06387172}",
+          "mDefaultGameCalculation": "{792cf56b}"
+        },
+        "Cooldown": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ProductOfSubPartsCalculationPart",
+              "mPart1": {
+                "__type": "ByCharLevelInterpolationCalculationPart",
+                "mEndValue": 15.0,
+                "mStartValue": 25.0
+              },
+              "mPart2": {
+                "__type": "NamedDataValueCalculationPart",
+                "mDataValue": "ModesCooldownReduction"
+              }
+            }
+          ]
+        },
+        "{06387172}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 2.0
+            }
+          ]
+        },
+        "{792cf56b}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_GetExcited": {
+      "values": {
+        "BuffDuration": 4.0,
+        "ASBuff": 0.15,
+        "MSBuff": 1.0,
+        "MaxLevel": 2.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MSBuff": [
+              0.0,
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              5.0,
+              6.0
+            ],
+            "BuffDuration": 8.0,
+            "ASBuff": [
+              0.0,
+              0.3,
+              0.6,
+              0.9,
+              1.2,
+              1.5,
+              1.8
+            ]
+          }
+        }
+      }
+    },
+    "ARAM_GiantSlayer": {
+      "values": {
+        "SizeMod": 0.25,
+        "MovespeedMod": 0.2,
+        "SmallBonusDamage": 0.1,
+        "MedBonusDamage": 0.15,
+        "LargeBonusDamage": 0.25,
+        "XLargeBonusDamage": 0.3
+      }
+    },
+    "ARAM_Goliath": {
+      "values": {
+        "SizeAmp": 0.5,
+        "HealthAmp": 0.35,
+        "ADAmp": 0.15,
+        "APAmp": 0.15,
+        "AFAmp": 0.15
+      }
+    },
+    "ARAM_Goredrink": {
+      "values": {
+        "Omnivamp": 0.15
+      }
+    },
+    "ARAM_HeavyHitter": {
+      "values": {
+        "HealthPercent": 0.035
+      },
+      "calculations": {
+        "HealthPercentDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealthPercent",
+              "mStat": 12
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Hellbent": {
+      "values": {
+        "Revive_Duration": 4.0,
+        "Cooldown": 90.0,
+        "Buff_Duration": 15.0,
+        "Stacks_Duration": 6.0,
+        "Stacks_Max": 10.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "Calc_AdaptiveForce": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 25.0
+            }
+          ]
+        },
+        "Calc_MoveSpeed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.4,
+              "mStartValue": 0.2
+            }
+          ]
+        },
+        "Calc_Omnivamp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.3,
+              "mStartValue": 0.15
+            }
+          ]
+        },
+        "Calc_Revive_Max_Health": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.75,
+              "mStartValue": 0.35
+            }
+          ]
+        },
+        "{7530a709}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Homeguard": {
+      "values": {
+        "MovementSpeed": 1.0,
+        "Duration": 10.0,
+        "DisableCooldown": 6.0,
+        "DisableDuration": 3.0,
+        "Augment_ARAM_Homeguard_Duration.DisableDuration": 3.0,
+        "Augment_ARAM_Homeguard_Duration.MovementSpeed": 1.0
+      },
+      "calculations": {
+        "{5d09db83}": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "MovementSpeed"
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.75
+          }
+        }
+      }
+    },
+    "ARAM_IceCold": {
+      "values": {
+        "ExtraSlowAmount": 75.0,
+        "SlowDuration": 1.0
+      }
+    },
+    "ARAM_ImTheJuggernaut": {
+      "values": {
+        "Stacks_Max": 7.0,
+        "Stack_Duration": 6.0,
+        "StacksPerHit": 1.0,
+        "MaxLevel": 2.0
+      },
+      "calculations": {
+        "Calc_AF": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 75.0,
+              "mStartValue": 25.0
+            }
+          ]
+        },
+        "Calc_Defenses": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 10.0,
+              "mStartValue": 5.0
+            }
+          ]
+        },
+        "Calc_MS": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.08
+            }
+          ]
+        },
+        "Calc_Size": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.1
+            }
+          ]
+        },
+        "Calc_Tenacity": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.08
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "StacksPerHit": [
+              1.0,
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              5.0,
+              6.0
+            ]
+          }
+        }
+      }
+    },
+    "ARAM_Impassable": {
+      "values": {
+        "SlowZoneDuration": 3.0,
+        "SlowZoneSlowBase": 0.2,
+        "SlowZoneLength": 700.0,
+        "SlowZoneWidth": 80.0,
+        "RayCount": 3.0,
+        "Cooldown": 12.0,
+        "BeamPosIndent": 100.0,
+        "CCCarryOverRatio": 1.0,
+        "DmgReduction": 0.15,
+        "SlowZoneSlowAPRatio": 0.06,
+        "SlowZoneSlowbADRatio": 0.07,
+        "SlowZoneSlowHealShieldRatio": 0.09,
+        "DamageRadius": 350.0,
+        "StartingBaseDamage": 25.0,
+        "MaxBaseDamage": 120.0,
+        "DelayBeforeBurst": 2.5,
+        "ResistInc": 0.0,
+        "HealthRatio": 8.0,
+        "MRRatio": 0.0,
+        "SizeInc": 0.25,
+        "SlowAmount": 0.15,
+        "SlowDuration": 2.5,
+        "FlatResists": 35.0,
+        "FlatResistsMax": 35.0,
+        "DamageRatioAD": 0.0,
+        "DamageRatioAP": 0.0,
+        "BonusResistsMin": 80.0,
+        "BonusResistsMax": 150.0,
+        "PercentBonusResists": 0.8
+      }
+    },
+    "ARAM_InfernalConduit": {
+      "values": {
+        "BleedDuration": 3.0,
+        "FlatCooldownRefundPerTick": 0.08,
+        "ProcCooldown": 1.0
+      },
+      "calculations": {
+        "{d5b286d1}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 20.0,
+              "mStartValue": 2.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.012
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.028,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_InfernoTriggered": {
+      "values": {
+        "Style_Duration": 6.0,
+        "Cooldown": 5.0,
+        "Duration": 2.25,
+        "MinionDamageMod": 0.25
+      },
+      "calculations": {
+        "Calc_Crit_Damage_Per_Shot": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "Calc_Damage_Per_Shot",
+          "mMultiplier": {
+            "__type": "StatByCoefficientCalculationPart",
+            "mCoefficient": 1.0,
+            "mStat": 9
+          }
+        },
+        "Calc_Crit_Threshold": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.3
+            }
+          ]
+        },
+        "Calc_Damage_Per_Shot": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 40.0,
+              "mStartValue": 20.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.4,
+              "mStat": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25
+            }
+          ]
+        },
+        "Calc_Style_MS_Per_Stack": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelBreakpointsCalculationPart",
+              "mBreakpoints": [
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.0025,
+                  "mLevel": 6
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.0025,
+                  "mLevel": 11
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.0025,
+                  "mLevel": 16
+                }
+              ],
+              "mLevel1Value": 0.0425
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_ItsCritical": {
+      "values": {
+        "CritChance": 0.5
+      }
+    },
+    "ARAM_ItsKillingTime": {
+      "values": {
+        "MarkDuration": 5.0,
+        "Cooldown": 8.0,
+        "DamageStorePercentage": 0.4,
+        "VFXHighDamageThreshold": 500.0
+      }
+    },
+    "ARAM_JeweledGauntlet": {
+      "values": {
+        "CritDamage": 1.45,
+        "CritChance": 0.25,
+        "CritConverRatio": 0.00045,
+        "CritDamageTooltip": 45.0
+      },
+      "calculations": {
+        "CritGranted": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "CritChance"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "CritConverRatio"
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Juiced": {
+      "values": {
+        "ManaPercentDamagePercent": 0.07,
+        "MaxLevel": 1.0,
+        "MaxLevelManaSpendThreshold": 300.0,
+        "MaxLevelPerTriggerDamageAmp": 0.1
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "DataValue": "ManaPercentDamagePercent",
+              "__type": "{2b25a73a}"
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.8
+          }
+        },
+        "{89615869}": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "Calc_Damage",
+          "mMultiplier": {
+            "__type": "StatByCoefficientCalculationPart",
+            "mCoefficient": 1.0,
+            "mStat": 9
+          }
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "ManaPercentDamagePercent": 0.09
+          }
+        }
+      }
+    },
+    "ARAM_LegDay": {
+      "values": {
+        "MovementSpeed": 50.0,
+        "SlowResist": 0.5
+      }
+    },
+    "ARAM_LightemUp": {
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 80.0,
+              "mStartValue": 11.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.35,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.19
+            }
+          ]
+        },
+        "TOOLTIPONLYDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 320.0,
+              "mStartValue": 44.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.4,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.76
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_MadScientist": {
+      "values": {
+        "ADAmp": 0.3,
+        "APAmp": 0.3,
+        "HealthAmp": 0.2,
+        "MovespeedAmp": 0.4,
+        "Haste": 70.0,
+        "SizeAmp": 0.4
+      }
+    },
+    "ARAM_MagicMissile": {
+      "values": {
+        "NumberOfMissiles": 3.0,
+        "MaxHealthDamagePerMissile": 0.00334,
+        "Cooldown": 6.0,
+        "MaxRangeThreshold": 1000.0,
+        "MaxHealthDamageTooltip": 1.0
+      }
+    },
+    "ARAM_Marksmage": {
+      "values": {
+        "APRatio": 0.75
+      },
+      "calculations": {
+        "APDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_MasterofDuality": {
+      "values": {
+        "StackDuration": 5.0
+      },
+      "calculations": {
+        "ADGained": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 9.0,
+              "mStartValue": 3.0
+            }
+          ]
+        },
+        "APGained": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 18.0,
+              "mStartValue": 6.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_MindtoMatter": {
+      "values": {
+        "ConvertCap": 99999.0
+      },
+      "calculations": {
+        "ManaToHealthCalc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "AbilityResourceByCoefficientCalculationPart",
+              "mCoefficient": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Minionmancer": {
+      "values": {
+        "MinionSizeIncrease": 0.4,
+        "MinionHealthIncrease": 0.4,
+        "MinionDamageIncrease": 0.4
+      }
+    },
+    "ARAM_Multishot": {
+      "values": {
+        "DamageDeductionRatio": 0.3,
+        "Augment_ARAM_Multishot_Velkoz.DamageDeductionRatio": 0.3
+      }
+    },
+    "ARAM_MysticPunch": {
+      "values": {
+        "CooldownRefund": 1.25,
+        "MinCDR": 0.5
+      }
+    },
+    "ARAM_OkBoomerang": {
+      "values": {
+        "BaseCooldown": 7.0
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 40.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.3,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_OmniSoul": {
+      "values": {
+        "SoulsToAdd": 3.0
+      }
+    },
+    "ARAM_OutlawsGrit": {
+      "values": {
+        "MaxStacks": 5.0,
+        "ResistsPerStack": 12.0,
+        "Refresh": 15.0
+      },
+      "calculations": {
+        "MaxResistTooltipOnly": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ProductOfSubPartsCalculationPart",
+              "mPart1": {
+                "__type": "NamedDataValueCalculationPart",
+                "mDataValue": "ResistsPerStack"
+              },
+              "mPart2": {
+                "__type": "NamedDataValueCalculationPart",
+                "mDataValue": "MaxStacks"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Overflow": {
+      "values": {
+        "InitialAmpPercent": 10.0
+      },
+      "calculations": {
+        "ManaCalc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "InitialAmpPercent"
+            },
+            {
+              "__type": "AbilityResourceByCoefficientCalculationPart",
+              "mCoefficient": 0.005
+            }
+          ],
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.01
+          }
+        }
+      }
+    },
+    "ARAM_PhenomenalEvil": {
+      "values": {
+        "ProcCooldown": 1.0,
+        "StartingAPIfSecondAugment": 40.0,
+        "APPerProc": 1.0,
+        "SpellIDCD": 3.0
+      }
+    },
+    "ARAM_ProteinShake": {
+      "values": {
+        "ConversionRate": 0.35,
+        "InitialHS": 25.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "BonusHSPower": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "InitialHS"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ConversionRate",
+              "mStat": 1,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ConversionRate",
+              "mStat": 6,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "ConversionRate": 0.25,
+            "InitialHS": 25.0
+          }
+        }
+      }
+    },
+    "ARAM_Purist_Caster": {
+      "values": {
+        "Haste_Per_AS": 0.65,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "Calc_CDR": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.1
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Quest_SteelYourHeart": {
+      "values": {
+        "StackThreshold": 300.0,
+        "StackMultiplication": 3.0
+      }
+    },
+    "ARAM_Quickstep": {
+      "values": {
+        "ChargeRange": 350.0
+      }
+    },
+    "ARAM_RabbleRousing": {
+      "values": {
+        "MaxHealthPercentageHeal": 0.015,
+        "BonusPercentMax": 0.5,
+        "BonusPercentMin": 0.0,
+        "bAD": 0.25,
+        "AP": 0.15,
+        "BonusHealthPercentageHeal": 0.05
+      },
+      "calculations": {
+        "HealAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 100.0,
+              "mStartValue": 30.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "BonusHealthPercentageHeal",
+              "mStat": 12,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "AP"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "bAD",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Recursion": {
+      "values": {
+        "AbilityHaste": 60.0
+      }
+    },
+    "ARAM_ScopedWeapons": {
+      "values": {
+        "MeleeRangeIncrease": 75.0,
+        "RangedRangeIncrease": 50.0
+      },
+      "calculations": {
+        "RangeIncrease": {
+          "ResultModifier": 2,
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 75.0
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.667
+          }
+        }
+      }
+    },
+    "ARAM_ScopierWeapons": {
+      "values": {
+        "MeleeRangeIncrease": 150.0,
+        "RangedRangeIncrease": 100.0
+      },
+      "calculations": {
+        "RangeIncrease": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 150.0
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.667
+          }
+        }
+      }
+    },
+    "ARAM_ScopiestWeapons": {
+      "values": {
+        "MeleeRangeIncrease": 250.0,
+        "RangedRangeIncrease": 150.0
+      },
+      "calculations": {
+        "RangeIncrease": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 250.0
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.6
+          }
+        }
+      }
+    },
+    "ARAM_SearingDawn": {
+      "values": {
+        "ProcCooldown": 0.75
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 40.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_ShadowRunner": {
+      "values": {
+        "MSAmount": 300.0,
+        "BuffDuration": 2.0
+      }
+    },
+    "ARAM_ShrinkRay": {
+      "values": {
+        "DamageReduction": 0.15
+      }
+    },
+    "ARAM_SkilledSniper": {
+      "values": {
+        "SnipeDistance": 600.0,
+        "ReducedCooldownPercent": 0.8,
+        "PeriodicReductionAmount": 0.65
+      }
+    },
+    "ARAM_SlapAround": {
+      "values": {
+        "AdaptiveForce": 10.0,
+        "SpellIDCD": 5.0,
+        "PercentOfStacksLost": 0.5
+      }
+    },
+    "ARAM_Snowday": {
+      "values": {
+        "AH": 100.0,
+        "DamageAmp": 1.0
+      }
+    },
+    "ARAM_SonicBoom": {
+      "values": {
+        "Radius": 450.0,
+        "ProcCooldown": 2.0,
+        "SlowAmount": -0.3
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 30.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_SoulSiphon": {
+      "values": {
+        "HealPercentage": 0.12,
+        "CritChance": 0.25
+      }
+    },
+    "ARAM_SpecializedRecursion": {
+      "values": {
+        "AbilityHastePer10CD": 1.0,
+        "AbilityHasteReward": 80.0,
+        "QuestNumerator": [
+          250.0,
+          625.0,
+          1562.5,
+          3906.25,
+          9765.62,
+          24414.1,
+          61035.2
+        ]
+      },
+      "calculations": {
+        "MaxAbilityHasteReward": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 2.0
+            }
+          ],
+          "mMultiplier": {
+            "__type": "NamedDataValueCalculationPart",
+            "mDataValue": "AbilityHasteReward"
+          }
+        }
+      }
+    },
+    "ARAM_SpinToWin": {
+      "values": {
+        "SpinHaste": 30.0
+      },
+      "calculations": {
+        "SpinDamageAmp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.3
+            }
+          ]
+        },
+        "{90a024ae}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_SpiritBomb": {
+      "values": {
+        "Radius": 475.0,
+        "Shield_Duration": 2.0,
+        "VFX_Breakpoint_1": 0.25,
+        "VFX_Breakpoint_2": 0.5,
+        "VFX_Breakpoint_3": 0.75,
+        "Cast_Delay": 1.1
+      },
+      "calculations": {
+        "Calc_Heal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.12
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.00025
+            }
+          ]
+        },
+        "Calc_Shield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.15
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0002
+            }
+          ]
+        },
+        "Stacks_Max": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 3000.0,
+              "mStartValue": 200.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_StackosaurusRex": {
+      "values": {
+        "StackModifier": 1.0
+      }
+    },
+    "ARAM_Stats": {
+      "values": {
+        "AmountOfStatAnvils": 2.0
+      }
+    },
+    "ARAM_StatsOnStats": {
+      "values": {
+        "AmountOfStatAnvils": 3.0
+      }
+    },
+    "ARAM_StatsOnStatsOnStats": {
+      "values": {
+        "AmountOfStatAnvils": 4.0
+      }
+    },
+    "ARAM_StuckInHereWithMe": {
+      "values": {
+        "TauntRadius": 500.0,
+        "TauntDuration": 2.0,
+        "TauntChannelTime": 2.0,
+        "AugmentCooldown": 30.0,
+        "UltimateHaste": 30.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "DamageMitigation": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_SustainingStrike": {
+      "values": {
+        "Lifesteal": 0.3
+      }
+    },
+    "ARAM_SymphonyofWar": {
+      "values": {
+        "MinAdaptivePerStack": 3.0,
+        "MaxAdaptivePerStack": 5.5,
+        "MaxStacks": 12.0,
+        "BuffDuration": 5.0,
+        "TimeUntilNextStackFromSameSpell": 5.0,
+        "HealingPercent": 0.1,
+        "RangedHealingPercent": 0.08,
+        "Duration": 6.0,
+        "RangeBonus": 50.0,
+        "PerCastIDLockout": 10.0,
+        "ASCap": 10.0,
+        "StackCap": 6.0
+      },
+      "calculations": {
+        "ASMelee": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelBreakpointsCalculationPart",
+              "mBreakpoints": [
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 3
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 6
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 9
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 12
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 15
+                }
+              ],
+              "mLevel1Value": 0.13
+            }
+          ]
+        },
+        "ASRanged": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelBreakpointsCalculationPart",
+              "mBreakpoints": [
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 3
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 6
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 9
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 0.01,
+                  "mLevel": 12
+                }
+              ],
+              "mLevel1Value": 0.08
+            }
+          ]
+        },
+        "NoteDamage": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 30.0,
+              "mStartValue": 9.0
+            }
+          ],
+          "mMultiplier": {
+            "__type": "SumOfSubPartsCalculationPart",
+            "mSubparts": [
+              {
+                "__type": "NumberCalculationPart",
+                "mNumber": 1.0
+              },
+              {
+                "__type": "StatByCoefficientCalculationPart",
+                "mCoefficient": 1.0,
+                "mStat": 4,
+                "mStatFormula": 2
+              }
+            ]
+          },
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.8
+          }
+        }
+      }
+    },
+    "ARAM_TankEngine": {
+      "values": {
+        "SizeIncrement": 0.05,
+        "MaxHPIncrement": 0.05,
+        "PercentOfStacksLost": 0.65
+      }
+    },
+    "ARAM_TankItOrLeaveIt": {
+      "values": {
+        "DamageReduction": 0.2,
+        "CritChance": 0.25,
+        "MaxChance": 0.5,
+        "SpellIDCD": 5.0
+      }
+    },
+    "ARAM_TapDancer": {
+      "values": {
+        "MSPerHit": 10.0,
+        "MSToASConversion": 0.001,
+        "MaxStack": 100.0,
+        "StackDuration": 5.0
+      },
+      "calculations": {
+        "MSToASConversionCalc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "MSToASConversion",
+              "mStat": 7
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Terror": {
+      "values": {
+        "FearDurationCDDenominator": 20.0,
+        "FearRange": 450.0,
+        "MaximumFearDuration": 1.75,
+        "BaseCD": 30.0,
+        "Augment_ARAM_Terror_CD.BaseCD": 30.0,
+        "FearDuration": 1.0,
+        "Augment_ARAM_Terror_CD.FearDuration": 1.0
+      }
+    },
+    "ARAM_ThreadtheNeedle": {
+      "values": {
+        "PercentPen": 0.18
+      }
+    },
+    "ARAM_TransmuteChaos": {
+      "values": {
+        "Augment1SilverChance": 30.0,
+        "Augment1GoldChance": 70.0,
+        "Augment2SilverChance": 30.0,
+        "Augment2GoldChance": 70.0,
+        "AugmentsToGrantToolTipOnly": 2.0
+      }
+    },
+    "ARAM_Typhoon": {
+      "values": {
+        "ADRatio": 0.3
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ADRatio",
+              "mStat": 2
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_UltimateRevolution": {
+      "values": {
+        "Cooldown": 75.0,
+        "Augment_ARAM_UltimateRevolution_Cooldown.Cooldown": 90.0
+      }
+    },
+    "ARAM_UltimateUnstoppable": {
+      "values": {
+        "Cooldown": 8.0,
+        "UnstoppableDuration": 3.0
+      }
+    },
+    "ARAM_Upgrade_Collector": {
+      "values": {
+        "UpgradedGoldAmount": 50.0,
+        "ExecutionInc": 0.005,
+        "MaxCount": 15.0,
+        "InstantGoldGain": 250.0,
+        "MaxLevel": 2.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "ExecutionInc": [
+              0.0,
+              0.005,
+              0.01,
+              0.015,
+              0.02,
+              0.025,
+              0.03
+            ],
+            "UpgradedGoldAmount": [
+              200.0,
+              200.0,
+              300.0,
+              500.0,
+              750.0,
+              750.0,
+              750.0
+            ]
+          }
+        }
+      }
+    },
+    "ARAM_Upgrade_IE": {
+      "values": {
+        "BonusCritDMG": 0.1,
+        "CritChanceToDamage": 0.5,
+        "CritChance": 0.0
+      }
+    },
+    "ARAM_Upgrade_Immolate": {
+      "values": {
+        "GoldPerTick": 12.0
+      }
+    },
+    "ARAM_Upgrade_Sheen": {
+      "values": {
+        "DamageMaxHP": 0.04,
+        "HealMaxHP": 0.035
+      }
+    },
+    "ARAM_Upgrade_ZH": {
+      "values": {
+        "UpgradeCD": 45.0,
+        "UpgradeMS": 0.5
+      }
+    },
+    "ARAM_Vulnerability": {
+      "values": {
+        "CritDamage": 1.45,
+        "CritChance": 0.25,
+        "SpellIDCD": 5.0
+      }
+    },
+    "ARAM_WeeWooWeeWoo": {
+      "values": {
+        "VFX_Health_Threshold": 0.5,
+        "MS_Linger_Duration": 2.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "Calc_HS_Amp_Max": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            }
+          ]
+        },
+        "Calc_Move_Speed_Max": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_WindspeakersBlessing": {
+      "calculations": {
+        "Resists": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 60.0,
+              "mStartValue": 30.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_WitchfulThinking": {
+      "values": {
+        "APFlat": 70.0
+      },
+      "calculations": {
+        "AP": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 80.0,
+              "mStartValue": 20.0
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_WithHaste": {
+      "values": {
+        "AbilityHasteToMSConversion": 0.7
+      },
+      "calculations": {
+        "AbilityHasteToMSConversionCalc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "AbilityHasteToMSConversion",
+              "mStat": 11
+            }
+          ]
+        }
+      }
+    },
+    "ARAM_Zealot": {
+      "values": {
+        "ASAPRatio": 0.0005,
+        "CritAPRatio": 0.0005,
+        "MaxLevel": 1.0,
+        "BaseAttackSpd": 0.35,
+        "BaseCritChance": 0.25
+      },
+      "calculations": {
+        "Calc_AS": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseAttackSpd"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ASAPRatio"
+            }
+          ]
+        },
+        "Calc_Crit_Chance": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseCritChance"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "CritAPRatio"
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "BaseAttackSpd": 0.25,
+            "BaseCritChance": 0.125
+          }
+        }
+      }
+    },
+    "ARAM_escAPADe": {
+      "values": {
+        "ConversionRate": 0.6,
+        "InverseRate": 1.66666,
+        "ADAmp": 0.15
+      },
+      "calculations": {
+        "ADAmpCalcTooltip": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ADAmp",
+              "mStat": 2
+            }
+          ]
+        }
+      }
+    },
+    "Ability_SelfAOE_DoubleCast": {
+      "values": {
+        "DelayTime": 0.25,
+        "CloneMissileSpeed": 1000.0,
+        "CloneMoveToDistance": 500.0,
+        "CloneDamageRatio": 1.0,
+        "CloneDuration": 4.0
+      }
+    },
+    "ArcaneAxiom": {
+      "values": {
+        "ResetWindow": 3.0
+      },
+      "calculations": {
+        "UltimateRefund": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.3,
+              "mStartValue": 0.15
+            }
+          ]
+        }
+      }
+    },
+    "ArmoredImpact": {
+      "values": {
+        "ArmorPercent": 2.2,
+        "AOEStartSize": 160.0,
+        "AOEScalePercentPerArmor": 0.005,
+        "Cooldown": 10.0
+      },
+      "calculations": {
+        "ArmorDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ArmorPercent",
+              "mStat": 1,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 125.0,
+              "mStartValue": 25.0
+            }
+          ]
+        }
+      }
+    },
+    "BEES": {
+      "values": {
+        "Damage_Duration": 2.0,
+        "AoE_Radius": 425.0,
+        "TicksPerSecond": 2.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 140.0,
+              "mStartValue": 75.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.5,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.7
+            }
+          ]
+        },
+        "Calc_Slow": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.2
+            }
+          ]
+        },
+        "{4b11fb1c}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 10.0,
+              "mStartValue": 15.0
+            }
+          ]
+        },
+        "{a21a0bfc}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.4
+            }
+          ]
+        }
+      }
+    },
+    "BigShot": {
+      "values": {
+        "KillTrackDuration": 3.0,
+        "VFX_Breakpoint_High": 85.0,
+        "VFX_Breakpoint_Medium": 55.0,
+        "ConversionCritNum": 0.0067
+      },
+      "calculations": {
+        "{4b3b9be0}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "ConversionCritNum"
+            }
+          ]
+        },
+        "{5615d931}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.75
+            }
+          ]
+        },
+        "{cdab7380}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            }
+          ]
+        },
+        "{cf517884}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.01
+            }
+          ]
+        },
+        "{d130a2db}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.35
+            }
+          ]
+        }
+      }
+    },
+    "BiggestSnowballEver": {
+      "values": {
+        "MoveSpeedMod": -0.2,
+        "SlowDuration": 2.0,
+        "KnockUpDuration": 0.75,
+        "Haste": 100.0,
+        "MoveSpeedModTooltip": 0.2,
+        "APRatio": 0.6,
+        "bADRatio": 1.0
+      },
+      "calculations": {
+        "SnowballDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 350.0,
+              "mStartValue": 200.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "BADRatio",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "BlueBarrier": {
+      "values": {
+        "ShieldDuration": 1.5
+      },
+      "calculations": {
+        "ShieldMax": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 800.0,
+              "mStartValue": 300.0
+            }
+          ]
+        },
+        "{fbcf6ee7}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 4.5,
+              "mStartValue": 2.0
+            }
+          ]
+        }
+      }
+    },
+    "Bonk": {
+      "values": {
+        "DamageMultiplier": 0.3,
+        "AoERange": 300.0
+      }
+    },
+    "BouncingBees": {
+      "values": {
+        "BounceDistance": 700.0,
+        "BounceAngle": 140.0,
+        "ADPerMilestone": 30.0,
+        "BounceProcDuration": 10.0,
+        "DamageIncreasePerBounce": 0.0,
+        "BounceAngleIncreasePerBounce": 5.0
+      },
+      "calculations": {
+        "{7a4416b1}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 1.0,
+              "mStartValue": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "BrassBlast": {
+      "values": {
+        "ConeStartRange": 700.0,
+        "MaxChargeTime": 2.5,
+        "ChargeTimeTT": 1.5,
+        "KnockbackDuration": 0.75,
+        "KnockBackDistanceMax": 500.0,
+        "SelfSlowPercent": 0.1,
+        "KnockbackSpeed": 1300.0,
+        "KnockbackHeight": 250.0,
+        "MinChargeTimeTT": 0.25,
+        "Augment_BrassBlast_ChargeUp.ConeStartRange": 700.0,
+        "Augment_BrassBlast_ChargeUp.MaxChargeTime": 2.5,
+        "Augment_BrassBlast_ChargeUp.ChargeTimeTT": 1.5,
+        "Augment_BrassBlast_ChargeUp.KnockbackDuration": 0.75,
+        "Augment_BrassBlast_ChargeUp.KnockBackDistanceMax": 500.0,
+        "Augment_BrassBlast_ChargeUp.SelfSlowPercent": 0.1,
+        "Augment_BrassBlast_ChargeUp.KnockbackSpeed": 1300.0,
+        "Augment_BrassBlast_ChargeUp.KnockbackHeight": 250.0,
+        "Augment_BrassBlast_ChargeUp.MinChargeTimeTT": 0.25
+      },
+      "calculations": {
+        "{24319826}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 140.0,
+              "mStartValue": 120.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.7,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "{3646cf34}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 600.0,
+              "mStartValue": 200.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.8
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.15,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "BurstingTeeth": {
+      "values": {
+        "BurstDurationCheck": 2.5,
+        "PerTargetCooldown": 4.0
+      },
+      "calculations": {
+        "BurstRequirement": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            }
+          ]
+        },
+        "LethalityPerTooth": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "BuffCounterByCoefficientCalculationPart",
+              "mBuffName": "{76180b74}",
+              "mCoefficient": 3.0,
+              "mIconKey": "%i:KiwiAugmentBurstingTeeth%"
+            }
+          ]
+        },
+        "MPenPerTooth": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "BuffCounterByCoefficientCalculationPart",
+              "mBuffName": "{76180b74}",
+              "mCoefficient": 3.0,
+              "mIconKey": "%i:KiwiAugmentBurstingTeeth%"
+            }
+          ]
+        },
+        "{ddb49807}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.1
+            },
+            {
+              "__type": "BuffCounterByCoefficientCalculationPart",
+              "mBuffName": "{76180b74}",
+              "mCoefficient": 0.1,
+              "mIconKey": "%i:KiwiAugmentBurstingTeeth%"
+            }
+          ]
+        }
+      }
+    },
+    "ChainReaction": {
+      "values": {
+        "WallStunDuration": 0.5,
+        "MinKnockUpHeight": 1.23,
+        "MinKnockUpDuration": 0.75,
+        "MaxCooldown": 100.0,
+        "BuffDetectDuration": 1.0,
+        "CollisionRadius": 200.0,
+        "MaxKnockUpDuration": 1.1,
+        "WallCollisionDamage_Min": 150.0,
+        "WallCollisionDamage_Max": 800.0,
+        "EnemyHitDamage_Min": 100.0,
+        "EnemyHitDamage_Max": 400.0,
+        "ChampCollideKnockupDuration": 0.5
+      },
+      "calculations": {
+        "EnemyHitDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "EndDataValue": "EnemyHitDamage_Max",
+              "StartDataValue": "EnemyHitDamage_Min",
+              "__type": "{ee18a47b}"
+            }
+          ]
+        },
+        "WallCollisionDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "EndDataValue": "WallCollisionDamage_Max",
+              "StartDataValue": "WallCollisionDamage_Min",
+              "__type": "{ee18a47b}"
+            }
+          ]
+        },
+        "{166093f6}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 2.5
+            }
+          ]
+        }
+      }
+    },
+    "CrimsonCobalt": {
+      "values": {
+        "Debuff_Duration": 4.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 250.0,
+              "mStartValue": 100.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.7,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.35
+            }
+          ]
+        },
+        "{8a7e6cfb}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.65
+            }
+          ]
+        }
+      }
+    },
+    "CriticalRhythm": {
+      "values": {
+        "ASPerStack": 0.06,
+        "CritChance": 0.25,
+        "MaxStack": 10.0,
+        "BuffDuration": 6.0,
+        "MaxLevel": 2.0,
+        "Cooldown": 4.0,
+        "Augment_CriticalRhythmBuff.ASPerStack": 0.06,
+        "Augment_CriticalRhythmBuff.CritChance": 0.25,
+        "Augment_CriticalRhythmBuff.MaxStack": 10.0,
+        "Augment_CriticalRhythmBuff.BuffDuration": 6.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MaxStack": [
+              0.0,
+              10.0,
+              20.0,
+              30.0,
+              40.0,
+              50.0,
+              60.0
+            ]
+          }
+        }
+      }
+    },
+    "DarkWind": {
+      "values": {
+        "BounceRangeCheck": 500.0,
+        "Heal_APRatio": 0.05,
+        "Heal_bHPRatio": 0.12,
+        "Damage_APRatio": 0.1,
+        "Damage_HPRatio": 0.005,
+        "BonusHealingPercent_Min": 0.15,
+        "BonusHealingPercent_Max": 0.5
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 90.0,
+              "mStartValue": 15.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "Damage_APRatio"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "Damage_HPRatio",
+              "mStat": 12
+            }
+          ]
+        },
+        "Heal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 75.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "Heal_APRatio"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "Heal_bHPRatio",
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "{e5d3c722}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.5,
+              "mStartValue": 0.25
+            }
+          ]
+        }
+      }
+    },
+    "Donation": {
+      "values": {
+        "GoldAmount": 1750.0,
+        "IncFrequency": 10.0,
+        "MaxLevel": 1.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "GoldAmount": 2000.0
+          }
+        }
+      }
+    },
+    "DontChangeTheChannel": {
+      "values": {
+        "Shield_Interval": 1.0
+      },
+      "calculations": {
+        "Calc_Shield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 50.0
+            },
+            {
+              "OutputType": 2,
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5,
+              "mStat": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.1,
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "{78b55a21}": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "Calc_Shield",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 2.0
+          }
+        }
+      }
+    },
+    "DoubleDefense": {
+      "values": {
+        "BonusRatioMax": 0.6,
+        "MinHealthThreshold": 0.3
+      }
+    },
+    "DoubleTime": {
+      "values": {
+        "DamageWindowSeconds": 4.0,
+        "ManaGainCD": 4.0
+      },
+      "calculations": {
+        "ManaGain": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 25.0
+            }
+          ]
+        },
+        "{aa7499cd}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "AbilityResourceByCoefficientCalculationPart",
+              "mCoefficient": 0.1
+            }
+          ]
+        }
+      }
+    },
+    "EmpyreanPromise": {
+      "values": {
+        "ShieldDuration": 3.0,
+        "ShieldRatioAP": 1.0,
+        "ShieldRatioBHealth": 0.1,
+        "DelayMovingTime": 0.25,
+        "HSAmp": 0.15,
+        "MoveSpeed": 4000.0,
+        "DegreesPerSec": 40.0,
+        "Augment_LaserHeal_LaserBeam.DegreesPerSec": 40.0,
+        "BeamWidth": 175.0,
+        "Augment_LaserHeal_LaserBeam.BeamWidth": 175.0,
+        "APRatio": 0.5,
+        "Augment_LaserHeal_LaserBeam.APRatio": 0.5,
+        "HealAPRatio": 0.7,
+        "Augment_LaserHeal_LaserBeam.HealAPRatio": 0.7,
+        "bHealthRatio": 0.25,
+        "Augment_LaserHeal_LaserBeam.bHealthRatio": 0.25,
+        "MoveSpeedMod": 0.2,
+        "Augment_LaserHeal_LaserBeam.MoveSpeedMod": 0.2
+      },
+      "calculations": {
+        "ShieldAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 250.0,
+              "mStartValue": 100.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ShieldRatioAP"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ShieldRatioBHealth",
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "TotalDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            }
+          ]
+        },
+        "TotalHeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 550.0,
+              "mStartValue": 200.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealAPRatio"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "bHealthRatio",
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "EnchantingButterflies": {
+      "values": {
+        "OrbitRadius": 150.0
+      },
+      "calculations": {
+        "MultiFireDamage": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "SingleFireDamage",
+          "mMultiplier": {
+            "__type": "{f3cbe7b2}",
+            "mSpellCalculationKey": "RepeatDamageMod"
+          }
+        },
+        "RepeatDamageMod": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.75
+            }
+          ]
+        },
+        "SingleFireDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 100.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.01,
+              "mStat": 12,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 300.0,
+              "mStat": 34
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.1
+            }
+          ]
+        },
+        "{96606d80}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 7.0
+            }
+          ]
+        },
+        "{f461bf9b}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 10.0
+            }
+          ]
+        }
+      }
+    },
+    "EndlessDecimation": {
+      "values": {
+        "BaseHealPercent": 0.18,
+        "InnerRadiusDamageMod": 0.5,
+        "Cooldown": 8.0,
+        "WindupLength": 1.25,
+        "PreWindupWarningLength": 1.5,
+        "BaseCDRPercent": 0.1
+      },
+      "calculations": {
+        "FullDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 400.0,
+              "mStartValue": 100.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.4
+            },
+            {
+              "OutputType": 2,
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.6,
+              "mStat": 2
+            }
+          ]
+        },
+        "{8bda434b}": {
+          "DamageType": 0,
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "{f3cbe7b2}",
+              "mSpellCalculationKey": "FullDamage"
+            }
+          ],
+          "mMultiplier": {
+            "__type": "NamedDataValueCalculationPart",
+            "mDataValue": "InnerRadiusDamageMod"
+          }
+        }
+      }
+    },
+    "EscapePlan": {
+      "values": {
+        "SizeMod": 0.2,
+        "Duration": 5.0,
+        "MovespeedModEnhanced": 1.5,
+        "Cooldown": 75.0,
+        "HealthThreshold": 0.35,
+        "ShieldRatio": 0.65,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "ShieldAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ShieldRatio",
+              "mStat": 12
+            }
+          ]
+        }
+      }
+    },
+    "FinalForm": {
+      "values": {
+        "MaxHealthShield": 0.5,
+        "OmniVamp": 0.2,
+        "MSBonus": 0.3,
+        "AugDuration": 10.0,
+        "Cooldown": 20.0,
+        "MaxLevel": 2.0,
+        "Augment_FinalForm_Buff.MaxHealthShield": 0.5,
+        "LifeSteal": 0.2,
+        "Augment_FinalForm_Buff.LifeSteal": 0.2,
+        "Augment_FinalForm_Buff.MSBonus": 0.3,
+        "Augment_FinalForm_Buff.AugDuration": 10.0,
+        "Augment_FinalForm_Buff.Cooldown": 20.0
+      },
+      "calculations": {
+        "ShieldAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "MaxHealthShield",
+              "mStat": 12
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MaxHealthShield": [
+              0.3,
+              0.3,
+              0.6,
+              0.6,
+              0.75,
+              0.75,
+              0.75
+            ],
+            "OmniVamp": [
+              0.15,
+              0.15,
+              0.25,
+              0.3,
+              0.2,
+              0.2,
+              0.2
+            ],
+            "AugDuration": 7.5
+          }
+        }
+      }
+    },
+    "FishBait": {
+      "values": {
+        "AOESize": 400.0,
+        "Duration": 3.5,
+        "MoveSpeed": 400.0,
+        "Slow": 0.4,
+        "MaxLevel": 2.0,
+        "MissingHealthPercent": 0.3
+      },
+      "calculations": {
+        "BaseDamageToApply": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 350.0,
+              "mStartValue": 120.0
+            }
+          ]
+        },
+        "MissingHealthPercentDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "MissingHealthPercent"
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MissingHealthPercent": [
+              0.1,
+              0.1,
+              0.25,
+              0.35,
+              0.35,
+              0.35,
+              0.35
+            ]
+          }
+        }
+      }
+    },
+    "Flash2": {
+      "values": {
+        "Cooldown": 60.0,
+        "SummonerHaste": 70.0
+      }
+    },
+    "FlowOfSpirit": {
+      "values": {
+        "Buff_Duration": 4.0
+      },
+      "calculations": {
+        "Calc_Attack_Speed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 1.2,
+              "mStartValue": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "ForgedByTheMaster": {
+      "calculations": {
+        "Calc_Damage_Amp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.45
+            }
+          ]
+        }
+      }
+    },
+    "Fruitify": {
+      "values": {
+        "FruitDuration": 10.0
+      },
+      "calculations": {
+        "{125411f9}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 10.0
+            }
+          ]
+        },
+        "{172c5785}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.06
+            }
+          ]
+        },
+        "{9e48a69e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.06
+            }
+          ]
+        },
+        "{b4540a0e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelBreakpointsCalculationPart",
+              "mBreakpoints": [
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 1.0,
+                  "mLevel": 7
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 1.0,
+                  "mLevel": 11
+                },
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 1.0,
+                  "mLevel": 15
+                }
+              ],
+              "mLevel1Value": 3.0
+            }
+          ]
+        }
+      }
+    },
+    "GetJinxed": {
+      "values": {
+        "AoERadius": 400.0,
+        "TerrainRadius": 50.0,
+        "CollisionRadius": 100.0,
+        "MaxLevel": 1.0,
+        "RideDuration": 15.0,
+        "InitialSpeed": 250.0,
+        "BoosterSpeed1": 750.0,
+        "BoosterSpeed2": 50.0,
+        "BoosterSpeed3": 1400.0,
+        "TurnRateMultiplier1": 5.0,
+        "TurnRateMultiplier2": 3.0,
+        "TurnRateMultiplier3": 1.75,
+        "CastTime": 0.4,
+        "TurnRateMultTime1": 0.8,
+        "TurnRateMultTime2": 2.0,
+        "TurnRateMultTime3": 2.3,
+        "BoosterDelay1": 0.8,
+        "BoosterDelay2": 1.75,
+        "BoosterDelay3": 2.25,
+        "DistanceForMaxDamage": 2000.0,
+        "BaseDamage": 35.0,
+        "Augment_GetJinxed_Riding.BaseDamage": 35.0,
+        "MaxDamage": 350.0,
+        "Augment_GetJinxed_Riding.MaxDamage": 350.0,
+        "PercentDamage": 30.0,
+        "Augment_GetJinxed_Riding.PercentDamage": 30.0,
+        "AoEDamageMult": 0.8,
+        "Augment_GetJinxed_Riding.AoEDamageMult": 0.8,
+        "Augment_GetJinxed_Riding.AoERadius": 400.0,
+        "Augment_GetJinxed_Riding.MaxLevel": 1.0,
+        "Augment_GetJinxed_Missile.BaseDamage": 35.0,
+        "Augment_GetJinxed_Missile.MaxDamage": 350.0,
+        "Augment_GetJinxed_Missile.PercentDamage": 30.0,
+        "Augment_GetJinxed_Missile.AoEDamageMult": 0.8,
+        "Augment_GetJinxed_Missile.AoERadius": 400.0,
+        "Augment_GetJinxed_Missile.MaxLevel": 1.0
+      },
+      "calculations": {
+        "{59587a93}": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "{6f6db7ed}",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 8.0
+          }
+        },
+        "{6f6db7ed}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 80.0,
+              "mStartValue": 20.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.12,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.08
+            }
+          ]
+        },
+        "{dc2002f3}": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "{f233ad4d}",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 8.0
+          }
+        },
+        "{f233ad4d}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.03
+            }
+          ]
+        },
+        "DamageFloor": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseDamage"
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.12,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "DamageMax": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "MaxDamage"
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.2,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "GiftoftheDrowned": {
+      "calculations": {
+        "{18255baa}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 25.0,
+              "mStartValue": 10.0
+            }
+          ]
+        },
+        "{5e8e8820}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 5.0
+            }
+          ]
+        },
+        "{6f2c817a}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 100.0
+            }
+          ]
+        }
+      }
+    },
+    "GlassCannon": {
+      "values": {
+        "TrueDamagePerc": 0.25,
+        "HPReductionPerc": 0.3,
+        "MaxLevel": 3.0,
+        "RangedTrueDamagePercDisplay": [
+          0.15,
+          0.15,
+          0.2,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ]
+      },
+      "calculations": {
+        "TrueDamagePercSplit": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "TrueDamagePerc"
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.6
+          }
+        },
+        "{3fb72b56}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HPReductionPerc",
+              "mStat": 12
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "TrueDamagePerc": [
+              0.25,
+              0.25,
+              0.34,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        }
+      }
+    },
+    "GoldenSnowball": {
+      "values": {
+        "InvulnerabilityDuration": 1.5,
+        "Haste": 100.0,
+        "Augment_GoldenSnowball_InvulnerabilityBuff.InvulnerabilityDuration": 1.0,
+        "Augment_GoldenSnowball_InvulnerabilityBuff.Haste": 100.0
+      }
+    },
+    "Goldrend": {
+      "values": {
+        "MovementSpeedDuration": 1.5,
+        "PercentMovespeedGain": 0.25,
+        "TimerDuration": 30.0,
+        "APRatio": 0.2,
+        "GoldPerProc": 10.0,
+        "TotalLoops": 3.0,
+        "BonusADRatio": 0.4
+      },
+      "calculations": {
+        "ReaperDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "BonusADRatio",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "TotalGoldPerProcTooltip": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "TotalLoops"
+            }
+          ],
+          "mMultiplier": {
+            "__type": "NamedDataValueCalculationPart",
+            "mDataValue": "GoldPerProc"
+          }
+        }
+      }
+    },
+    "GroupHug": {
+      "values": {
+        "TargetToPick": 2.0,
+        "MinRange": 500.0
+      },
+      "calculations": {
+        "{943c869b}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        },
+        "{ab1f92f0}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "GrowthSpurt": {
+      "values": {
+        "BonusHealth": 300.0,
+        "SlowPercent": [
+          15.0,
+          30.0,
+          45.0,
+          60.0,
+          75.0,
+          90.0,
+          105.0
+        ],
+        "BuffDuration": 7.0,
+        "AoERadius": 400.0,
+        "KnockbackDuration": 1.0,
+        "KnockbackDistance": 275.0,
+        "ScaleIncrease": 0.5,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "TotalBonusHealth": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BonusHealth"
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2,
+              "mStat": 12
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MaxLevel": 2.0,
+            "BonusHealth": [
+              250.0,
+              250.0,
+              450.0,
+              600.0,
+              600.0,
+              600.0,
+              600.0
+            ],
+            "BuffDuration": [
+              6.0,
+              6.0,
+              10.0,
+              15.0,
+              15.0,
+              15.0,
+              15.0
+            ]
+          }
+        }
+      }
+    },
+    "HandOfBaron": {
+      "values": {
+        "AFAmp": 0.25
+      }
+    },
+    "HandsOffTheTalent": {
+      "values": {
+        "MaxDistanceProximity": 0.75,
+        "IncreasedDamage": 0.15
+      },
+      "calculations": {
+        "AdditionalDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "IncreasedDamage",
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2
+            }
+          ]
+        },
+        "{935a2142}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "MaxDistanceProximity"
+            }
+          ]
+        },
+        "{b076eb71}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "IncreasedDamage"
+            }
+          ]
+        }
+      }
+    },
+    "HeavyIsTheCrown": {
+      "values": {
+        "StatIncreasePercentPerTakedown": 0.05,
+        "MSDecreasePerTakedown": -0.025,
+        "CrownSizeGrowthPerTakedown": 0.05,
+        "MaxMSDecrease": -0.5,
+        "AHPerTakedown": 8.0,
+        "InitialStatIncrease": 0.1,
+        "InitialMSDecrease": -0.05,
+        "InitialAHIncrease": 10.0,
+        "InitialFlatAD": 10.0,
+        "InitialFlatAP": 25.0,
+        "PercentStackLostOnDeath": 0.5,
+        "CombatSecondsUntilSlow": 1.5,
+        "CombatDuration": 7.0
+      }
+    },
+    "InfiniteRecursion": {
+      "values": {
+        "HastePerStack": 3.0,
+        "StartingHaste": 60.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "CurrentHaste": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "BuffCounterByNamedDataValueCalculationPart",
+              "mBuffName": "{95ab772f}",
+              "mDataValue": "HastePerStack"
+            },
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "StartingHaste"
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "StartingHaste": 20.0,
+            "HastePerStack": 10.0
+          }
+        }
+      }
+    },
+    "ItsGoTime": {
+      "calculations": {
+        "Calc_Move_Speed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.45,
+              "mStartValue": 0.25
+            }
+          ]
+        }
+      }
+    },
+    "JeweledBracelet": {
+      "calculations": {
+        "CritChance": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            }
+          ]
+        },
+        "CritDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.45
+            }
+          ]
+        },
+        "CritDamageTooltip": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 45.0
+            }
+          ]
+        },
+        "{af5cdd21}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.45
+            }
+          ]
+        }
+      }
+    },
+    "KeepGoing": {
+      "values": {
+        "Buff_Duration": 6.0,
+        "Radius": 300.0,
+        "Augment_KeepGoing.Buff_Duration": 6.0,
+        "Augment_KeepGoing.Radius": 300.0
+      },
+      "calculations": {
+        "Calc_Move_Speed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.35,
+              "mStartValue": 0.15
+            }
+          ]
+        }
+      }
+    },
+    "KillSecured": {
+      "values": {
+        "MovementSpeed": 0.6,
+        "HealthThreshold": 0.4,
+        "MaxLevel": 1.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MovementSpeed": 1.0
+          }
+        }
+      }
+    },
+    "KingMe": {
+      "values": {
+        "MasterworkLevel": 13.0,
+        "BaseStatAmp": 0.1,
+        "GameModeInteger": 1.0,
+        "UpgradeTotalGoldValue": 1000.0,
+        "UpgradeADEff": 35.0,
+        "UpgradeAPEff": 20.0,
+        "UpgradeHPEff": 2.66,
+        "UpgradeAREff": 20.0,
+        "UpgradeMREff": 18.0,
+        "UpgradeAHEff": 31.25,
+        "UpgradeASEff": 30.0
+      }
+    },
+    "LichBrain": {
+      "calculations": {
+        "{00cdd620}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 30.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.04,
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "LittleExtraHelp": {
+      "calculations": {
+        "ExtraAttackSpeed": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.75
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.533
+          }
+        },
+        "RangeIncrease": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 150.0
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.667
+          }
+        }
+      }
+    },
+    "LonelyWarrior": {
+      "values": {
+        "ASPerEnemy": 0.15,
+        "ArmorPerEnemy": 10.0,
+        "MRPerEnemy": 10.0,
+        "ProximityRange": 600.0
+      },
+      "calculations": {
+        "{132c7d3b}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "ASPerEnemy"
+            }
+          ]
+        }
+      }
+    },
+    "MercysStrike": {
+      "values": {
+        "AttackRangeInc": 300.0,
+        "HealthPercentBase": 0.025,
+        "HSPercent": 0.2,
+        "ASBonus": 0.75
+      },
+      "calculations": {
+        "MaxHealthDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "HealthPercentBase"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HSPercent",
+              "mStat": 34
+            }
+          ]
+        },
+        "{09458241}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "HealthPercentBase"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HSPercent",
+              "mStat": 34
+            }
+          ]
+        }
+      }
+    },
+    "MightyShield": {
+      "values": {
+        "ShieldDuration": 3.0,
+        "Cooldown": 5.0
+      },
+      "calculations": {
+        "AdaptiveAmp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 100.0,
+              "mStartValue": 40.0
+            }
+          ]
+        }
+      }
+    },
+    "Missile_Split": {
+      "values": {
+        "DelayTime": 0.25,
+        "AHMin": 10.0,
+        "AHMax": 50.0,
+        "RecastDelay": 0.15,
+        "DamageDeductionRatio": 0.3
+      }
+    },
+    "MoshMonster": {
+      "values": {
+        "InitialAOESize": 350.0,
+        "HPIncreasePerTakedownPercent": 0.03,
+        "CountersPerUltKill": 3.0
+      },
+      "calculations": {
+        "SlowAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            }
+          ]
+        },
+        "{1eac1a3b}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 30.0,
+              "mStartValue": 15.0
+            }
+          ]
+        },
+        "{5ec2caa2}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.005
+            }
+          ]
+        },
+        "{70c96c4e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.01
+            }
+          ]
+        },
+        "{b6bcdeac}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 750.0,
+              "mStartValue": 300.0
+            }
+          ]
+        }
+      }
+    },
+    "NatureIsHealing": {
+      "values": {
+        "BrushCooldown": 20.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "FlatHeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 40.0
+            }
+          ]
+        },
+        "MissingHealthHeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.15
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "BrushCooldown": 10.0
+          }
+        }
+      }
+    },
+    "Nightstalking": {
+      "values": {
+        "StealthDuration": 1.5,
+        "TakedownWindow": 3.0,
+        "Cooldown": 10.0,
+        "StealthMoveSpeed": 0.4
+      }
+    },
+    "NoManaNoProblem": {
+      "values": {
+        "APAmp": 0.15
+      },
+      "calculations": {
+        "{8e5ab46a}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 10.0
+            }
+          ]
+        },
+        "{efe39699}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APAmp"
+            }
+          ]
+        },
+        "{f717dc88}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "OminousPact": {
+      "values": {
+        "MaxOmnivamp": 0.2,
+        "MSMod": 0.5,
+        "SpellHealthCost": 0.05,
+        "HealthThresholdTT": 0.3,
+        "MaxLevel": 2.0
+      },
+      "calculations": {
+        "APPerLevel": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 75.0
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "MaxOmnivamp": [
+              0.2,
+              0.2,
+              0.35,
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "MSMod": [
+              0.5,
+              0.5,
+              1.0,
+              1.25,
+              1.25,
+              1.25,
+              1.25
+            ]
+          }
+        }
+      }
+    },
+    "OneHitWonder": {
+      "calculations": {
+        "{0fc39473}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 100.0
+            }
+          ]
+        },
+        "{7d6913d8}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart"
+            }
+          ]
+        },
+        "{8530cf80}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 75.0
+            }
+          ]
+        }
+      }
+    },
+    "Overextender": {
+      "values": {
+        "DamageIncrease": 0.5,
+        "CannonRangeIncrease": 12000.0,
+        "Augment_Overextender.DamageIncrease": 0.5,
+        "Augment_Overextender.CannonRangeIncrease": 12000.0
+      }
+    },
+    "Overkill": {
+      "values": {
+        "MSPerStack": 10.0,
+        "ASPerStack": 0.05,
+        "Augment_Overkill.MSPerStack": 10.0,
+        "Augment_Overkill.ASPerStack": 0.05
+      },
+      "calculations": {
+        "DamagePerStack": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 60.0,
+              "mScalePastDefaultMaxLevel": false,
+              "mStartValue": 20.0
+            }
+          ]
+        }
+      }
+    },
+    "PatOnTheBack": {
+      "values": {
+        "Trigger_Radius": 200.0,
+        "Buff_Duration": 3.0
+      },
+      "calculations": {
+        "Calc_MS": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.3
+            }
+          ]
+        },
+        "Calc_Per_Target_Cooldown": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 9.0
+            }
+          ]
+        },
+        "Calc_Shield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25,
+              "mStat": 7,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "PinCushion": {
+      "values": {
+        "Radius": 400.0,
+        "VFX_Breakpoint_1": 0.25,
+        "VFX_Breakpoint_2": 0.5,
+        "VFX_Breakpoint_3": 0.75,
+        "Cast_Windup": 1.5,
+        "Slow_Duration": 2.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 75.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.25,
+              "mStat": 1,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.25,
+              "mStat": 6,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "Calc_Slow": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.3
+            }
+          ]
+        },
+        "{86966509}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 3900.0,
+              "mStartValue": 400.0
+            }
+          ]
+        }
+      }
+    },
+    "PinballSnowball": {
+      "values": {
+        "AbilityHaste": 50.0,
+        "CDRefundOnBounce": 0.3,
+        "SizeAmp": 0.25,
+        "DamageAmp": 0.2,
+        "CastRangeAmp": 0.1,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "TrueDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 500.0,
+              "mStartValue": 100.0
+            }
+          ]
+        }
+      }
+    },
+    "Poltergeist": {
+      "values": {
+        "Duration": 5.0,
+        "AllyRange": 835.0,
+        "MoveSpeed": 0.3
+      },
+      "calculations": {
+        "BarrierAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 440.0,
+              "mStartValue": 110.0
+            }
+          ]
+        },
+        "HealAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 318.0,
+              "mStartValue": 80.0
+            }
+          ]
+        }
+      }
+    },
+    "PressureCooker": {
+      "values": {
+        "Range": 300.0,
+        "Range2": 500.0,
+        "BurnVamp": 0.05,
+        "BleedDuration": 2.0,
+        "Range3": 600.0
+      },
+      "calculations": {
+        "BleedDamageTooltip": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "{0a242b94}",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        },
+        "BleedDamageTooltip2": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "{0a242b94}",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.666
+          }
+        },
+        "{0a242b94}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.01,
+              "mStat": 12
+            }
+          ]
+        }
+      }
+    },
+    "PromQueen": {
+      "values": {
+        "BaseCD": 35.0,
+        "CharmDuration": 1.5,
+        "Radius": 300.0,
+        "WarningDelay": 2.5,
+        "MoveSpeedPercent": 0.5,
+        "PromQueenDuration": 6.0
+      }
+    },
+    "Quest_Sneakerhead": {
+      "values": {
+        "BGAttacks": 25.0,
+        "BOSSteps": 300.0,
+        "IBOLSpells": 20.0,
+        "MTCCs": 5.0,
+        "SSSDamage": 1500.0,
+        "PSDamageMelee": 200.0,
+        "PSDamageRange": 200.0
+      },
+      "calculations": {
+        "ChampRange": {
+          "__type": "GameCalculationConditional",
+          "mConditionalCalculationRequirements": {
+            "__type": "IsRangedCastRequirement"
+          },
+          "mConditionalGameCalculation": "{06387172}",
+          "mDefaultGameCalculation": "{792cf56b}"
+        },
+        "MeleeItemCalcValue": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "PSDamageMelee"
+            }
+          ]
+        },
+        "RangedItemCalcValue": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "PSDamageRange"
+            }
+          ]
+        },
+        "{06387172}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 2.0
+            }
+          ]
+        },
+        "{792cf56b}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "Quest_UltraHydra": {
+      "calculations": {
+        "Gold": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 500.0
+            }
+          ]
+        },
+        "{dd06bf3e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1200.0
+            }
+          ]
+        }
+      }
+    },
+    "RISE": {
+      "calculations": {
+        "{20d703ce}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 10.0
+            }
+          ]
+        },
+        "{2cba9193}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 5.0
+            }
+          ]
+        },
+        "{741e4f80}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 3.0
+            }
+          ]
+        },
+        "{a4fddd2e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            }
+          ]
+        },
+        "{c3fc475d}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 3.0
+            }
+          ]
+        }
+      }
+    },
+    "Recoil": {
+      "values": {
+        "RecoilDistance": 450.0,
+        "RecoilSpeed": 1500.0,
+        "ArmedTimeout": 4.0,
+        "ShakeDuration": 0.25,
+        "ShakeMagnitude": 45.0
+      },
+      "calculations": {
+        "DamageAmp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            }
+          ]
+        }
+      }
+    },
+    "Salvation": {
+      "values": {
+        "Increment": 2.0,
+        "BaseDamage": 100.0,
+        "KnockbackDistanceMin": 100.0,
+        "KnockbackDistanceMax": 450.0,
+        "KnockbackRange": 600.0,
+        "HealAPRatio": 1.2,
+        "HealHealthRatio": 0.1,
+        "HealRange": 1200.0,
+        "MaxRangeHealPercent": 0.5,
+        "HealthPercentTrigger": 0.5,
+        "AuraCooldown": 90.0
+      },
+      "calculations": {
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 500.0,
+              "mStartValue": 100.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 1.25,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.75
+            }
+          ]
+        },
+        "TotalHeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 550.0,
+              "mStartValue": 200.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 2.0,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealAPRatio"
+            }
+          ]
+        },
+        "{77ad423e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "HealthPercentTrigger"
+            }
+          ],
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 100.0
+          }
+        }
+      }
+    },
+    "SapMagic": {
+      "calculations": {
+        "{21ee825e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 250.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.08,
+              "mStat": 12
+            }
+          ]
+        },
+        "{3b36cb3d}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 20.0
+            }
+          ]
+        },
+        "{6e2963c5}": {
+          "DamageType": 0,
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 80.0
+            },
+            {
+              "OutputType": 2,
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.05,
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "{70f4bc4e}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 3.0
+            }
+          ]
+        }
+      }
+    },
+    "SharkTempest": {
+      "values": {
+        "Range": 300.0,
+        "AttachedAOESize": 425.0,
+        "SlowDuration": 1.5,
+        "AttachedSlowDuration": 3.0,
+        "SlowStrengthTT": 0.4,
+        "SlowStrength": -0.4,
+        "AttachDuration": 3.0
+      },
+      "calculations": {
+        "AttachedDamagePerSecond": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 90.0,
+              "mStartValue": 30.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.25,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.15
+            }
+          ]
+        },
+        "BaseDamageTotal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 100.0
+            }
+          ]
+        }
+      }
+    },
+    "ShrinkEngine": {
+      "values": {
+        "SizeReductionPerStack": 0.04,
+        "MoveSpeedAmpPerStack": 0.01,
+        "MinSize": 20.0,
+        "PercentOfStacksLost": 0.65,
+        "HastePerStack": 8.0,
+        "MaxLevel": 2.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "HastePerStack": [
+              8.0,
+              8.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ],
+            "MoveSpeedAmpPerStack": [
+              0.01,
+              0.01,
+              0.015,
+              0.015,
+              0.015,
+              0.015,
+              0.015
+            ],
+            "PercentOfStacksLost": [
+              0.25,
+              0.25,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "SnapBack": {
+      "values": {
+        "PercentOfCDForRecast": 0.4,
+        "Augment_SnapBack_Recast.PercentOfCDForRecast": 0.4,
+        "CDRefund": 0.1,
+        "Augment_SnapBack_Recast.CDRefund": 0.1,
+        "SnapRange": 375.0,
+        "Augment_SnapBack_Recast.SnapRange": 375.0
+      },
+      "calculations": {
+        "SnapDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2,
+              "mStat": 2
+            },
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 100.0
+            }
+          ]
+        }
+      }
+    },
+    "Snowbomb": {
+      "values": {
+        "AbilityHaste": 100.0,
+        "Augment_Snowbomb.AbilityHaste": 100.0
+      },
+      "calculations": {
+        "DamageAmp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        },
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 275.0,
+              "mStartValue": 100.0
+            },
+            {
+              "OutputType": 2,
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.4,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.2
+            }
+          ]
+        }
+      }
+    },
+    "Sonata": {
+      "values": {
+        "Cooldown": 10.0,
+        "MaxLevel": 1.0,
+        "SelfBaseMovementSpeed": 0.3,
+        "Augment_Sonata_SonaE.SelfBaseMovementSpeed": 0.3,
+        "AllyBaseMovementSpeed": [
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.32
+        ],
+        "Augment_Sonata_SonaE.AllyBaseMovementSpeed": [
+          0.2,
+          0.22,
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.32
+        ],
+        "SelfMovementSpeedDurationMin": 3.0,
+        "Augment_Sonata_SonaE.SelfMovementSpeedDurationMin": 3.0,
+        "SelfMovementSpeedDurationMax": 7.0,
+        "Augment_Sonata_SonaE.SelfMovementSpeedDurationMax": 7.0,
+        "AllyMovementSpeedDuration": 3.0,
+        "Augment_Sonata_SonaE.AllyMovementSpeedDuration": 3.0,
+        "AuraRange": 400.0,
+        "Augment_Sonata_SonaE.AuraRange": 400.0,
+        "AuraDuration": 3.0,
+        "Augment_Sonata_SonaE.AuraDuration": 3.0,
+        "BaseGlobalCD": 0.5,
+        "Augment_Sonata_SonaE.BaseGlobalCD": 0.5,
+        "TempoDuration": 2.0,
+        "Augment_Sonata_SonaE.TempoDuration": 2.0,
+        "BaseHeal": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0,
+          135.0,
+          150.0
+        ],
+        "Augment_Sonata_SonaW.BaseHeal": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0,
+          135.0,
+          150.0
+        ],
+        "Augment_Sonata_SonaW.AuraDuration": 3.0,
+        "Augment_Sonata_SonaW.AuraRange": 400.0,
+        "Augment_Sonata_SonaW.BaseGlobalCD": 0.5,
+        "DiminuendoDuration": 3.0,
+        "Augment_Sonata_SonaW.DiminuendoDuration": 3.0,
+        "HealRange": 1000.0,
+        "Augment_Sonata_SonaW.HealRange": 1000.0,
+        "ShieldDuration": 1.5,
+        "Augment_Sonata_SonaW.ShieldDuration": 1.5,
+        "AccelerandoShieldBreakpoint": [
+          5.0,
+          25.0,
+          45.0,
+          65.0,
+          85.0,
+          105.0,
+          125.0
+        ],
+        "Augment_Sonata_SonaW.AccelerandoShieldBreakpoint": [
+          5.0,
+          25.0,
+          45.0,
+          65.0,
+          85.0,
+          105.0,
+          125.0
+        ],
+        "HealRatio": 0.6,
+        "Augment_Sonata_SonaW.HealRatio": 0.6,
+        "ShieldRatio": 0.4,
+        "Augment_Sonata_SonaW.ShieldRatio": 0.4,
+        "BaseShield": 80.0,
+        "Augment_Sonata_SonaW.BaseShield": 80.0
+      },
+      "calculations": {
+        "TotalAllyMovementSpeed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "AllyBaseMovementSpeed"
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0002
+            }
+          ]
+        },
+        "TotalSelfMovementSpeed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "SelfBaseMovementSpeed"
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0002
+            }
+          ]
+        },
+        "TotalTempoMoveSpeedSlow": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.5
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0004
+            }
+          ]
+        },
+        "TotalDiminuendoWeakenPercent": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.25
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0004
+            }
+          ]
+        },
+        "TotalHeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseHeal"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealRatio"
+            }
+          ]
+        },
+        "TotalShield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseShield"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ShieldRatio"
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "Cooldown": 7.5
+          }
+        },
+        "ARAM": {
+          "values": {
+            "BaseShield": [
+              55.0,
+              65.0,
+              75.0,
+              85.0,
+              95.0,
+              105.0,
+              115.0
+            ],
+            "Augment_Sonata_SonaW.BaseShield": [
+              55.0,
+              65.0,
+              75.0,
+              85.0,
+              95.0,
+              105.0,
+              115.0
+            ],
+            "HealRatio": 0.2,
+            "Augment_Sonata_SonaW.HealRatio": 0.2
+          }
+        }
+      }
+    },
+    "SoulEater": {
+      "values": {
+        "HealthGainPerStack": 30.0,
+        "SpellIDCD": 5.0
+      },
+      "calculations": {
+        "HealthGained": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "BuffCounterByNamedDataValueCalculationPart",
+              "mBuffName": "{14cf4ae0}",
+              "mDataValue": "HealthGainPerStack"
+            }
+          ]
+        },
+        "{37029355}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 300.0
+            }
+          ]
+        },
+        "{b709bd5f}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ProductOfSubPartsCalculationPart",
+              "mPart1": {
+                "__type": "{f3cbe7b2}",
+                "mSpellCalculationKey": "{37029355}"
+              },
+              "mPart2": {
+                "__type": "NumberCalculationPart",
+                "mNumber": 0.05
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Sound_Barrier": {
+      "values": {
+        "BurstDecayDuration": 1.5,
+        "PerTargetCooldown": 1.5,
+        "Augment_Sound_Barrier_Burst.BurstDecayDuration": 1.5,
+        "Augment_Sound_Barrier_Burst.PerTargetCooldown": 1.5
+      },
+      "calculations": {
+        "{999c5311}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.4,
+              "mStartValue": 0.2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5,
+              "mStat": 34
+            }
+          ]
+        }
+      }
+    },
+    "SpecializedEmpowerment": {
+      "values": {
+        "DamageAmpReward": 30.0
+      }
+    },
+    "SpellVolley": {
+      "values": {
+        "FuzzyRange": 150.0,
+        "BonusRadiusAroundPrimaryTarget": 0.5,
+        "Bolt": 2.0,
+        "AHMin": 10.0,
+        "AHMax": 50.0,
+        "ReducedDamageIndex": 0.8,
+        "Augment_SpellVolley_Cooldown.FuzzyRange": 50.0,
+        "Augment_SpellVolley_Cooldown.Bolt": 2.0
+      }
+    },
+    "SquishySlappyGrab": {
+      "values": {
+        "Cooldown": 30.0,
+        "Buff_Duration": 4.0,
+        "Cast_Radius": 450.0,
+        "Radius": 800.0,
+        "Shield_Duration": 2.5,
+        "Stun_Duration": 0.25,
+        "Cast_Delay": 1.5,
+        "Tether_Range": 950.0,
+        "Close_Pull_Range": 450.0,
+        "Long_Pull_Distance": 350.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 150.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.15,
+              "mStat": 12,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "Calc_Shield": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 300.0,
+              "mStartValue": 100.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.7,
+              "mStat": 1,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.7,
+              "mStat": 6,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "StillHere": {
+      "values": {
+        "ASPerMissingPercentHP": 0.02,
+        "AHMissingPercentHP": 2.0,
+        "OmnivampPerMissingPercentHP": 0.0035
+      }
+    },
+    "SurgeField": {
+      "values": {
+        "Buff_Duration": 6.0,
+        "Radius": 300.0,
+        "MissileDamagePercent": 0.2,
+        "ZoneMovementSpeed": 0.4,
+        "ZoneAbilityHaste": 50.0,
+        "MaxLevel": 1.0,
+        "Augment_SurgeField.Buff_Duration": 6.0,
+        "Augment_SurgeField.Radius": 300.0,
+        "Augment_SurgeField.MissileDamagePercent": 0.2,
+        "Augment_SurgeField.ZoneMovementSpeed": 0.4,
+        "Augment_SurgeField.ZoneAbilityHaste": 50.0,
+        "Augment_SurgeField.MaxLevel": 1.0
+      }
+    },
+    "SwiftAndSafe": {
+      "values": {
+        "Cooldown": 5.0,
+        "APPercent": 0.26,
+        "ADPercent": 0.65,
+        "ShieldDuration": 2.0
+      },
+      "calculations": {
+        "ShieldAmount": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 290.0,
+              "mStartValue": 65.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APPercent"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ADPercent",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        }
+      }
+    },
+    "TakeemDownDownDown": {
+      "values": {
+        "Stacks_Max_Minus_One": 4.0,
+        "Stacks_Max": 5.0,
+        "Stack_Duration": 5.0,
+        "Attack_Stacks": 1.0,
+        "Ability_Stacks": 1.0,
+        "Attack_Empower_Duration": 4.0
+      },
+      "calculations": {
+        "{0c0f49f5}": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.17
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        },
+        "{25caecdf}": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "{c75ec8fe}",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.2
+          }
+        },
+        "{c1fb65e1}": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.67
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        },
+        "{c75ec8fe}": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 30.0,
+              "mStartValue": 5.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.35,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.15
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        }
+      }
+    },
+    "Terraind": {
+      "values": {
+        "AHMin": 20.0,
+        "AHMax": 60.0,
+        "MinDamagePerTick": 40.0,
+        "MaxDamagePerTick": 70.0,
+        "APRatio": 0.05,
+        "Augment_Terraind.AHMin": 20.0,
+        "Augment_Terraind.AHMax": 60.0,
+        "Augment_Terraind.MinDamagePerTick": 40.0,
+        "Augment_Terraind.MaxDamagePerTick": 70.0,
+        "Augment_Terraind.APRatio": 0.05
+      },
+      "calculations": {
+        "Calc_TT_Ult_Damage_Amp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 2.0
+            }
+          ]
+        },
+        "TickDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 45.0,
+              "mStartValue": 5.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            }
+          ]
+        },
+        "TickDamageTooltip": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "TickDamage",
+          "mMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 4.0
+          }
+        },
+        "{e152c035}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 3.0
+            }
+          ]
+        }
+      }
+    },
+    "TheBoomAndTheBass": {
+      "values": {
+        "Charge_Duration": 6.0,
+        "Move_Speed_Duration": 2.0,
+        "Max_Counters": 2.0
+      },
+      "calculations": {
+        "Calc_Attack_Speed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 2.0
+            }
+          ]
+        },
+        "Calc_Damage": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 200.0,
+              "mStartValue": 50.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.5,
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.3
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        },
+        "Calc_Move_Speed": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 1.5,
+              "mStartValue": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "ThirdTimesTheHarm": {
+      "values": {
+        "Mark_Duration": 4.0
+      },
+      "calculations": {
+        "Calc_Damage": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.06
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        },
+        "{05d32a8f}": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 10.0
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.5
+          }
+        }
+      }
+    },
+    "TickleMonster": {
+      "values": {
+        "ADMultiplier": 1.75,
+        "CalcASVal": 0.0175
+      },
+      "calculations": {
+        "{71323e7d}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "CalcASVal"
+            }
+          ]
+        },
+        "{8577d32c}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 50.0,
+              "mStartValue": 5.0
+            }
+          ]
+        },
+        "{9f10151d}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 1.0
+            }
+          ]
+        },
+        "{ece391e0}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.3
+            }
+          ]
+        }
+      }
+    },
+    "TitansPulse": {
+      "values": {
+        "AdditionalARMR": 20.0,
+        "SpellIDCD": 5.0,
+        "Health_Inc": 5.0,
+        "Augment_TitansPulse_Counter.Health_Inc": 5.0,
+        "bHealth_Ratio": 0.03,
+        "Augment_TitansPulse_Counter.bHealth_Ratio": 0.03,
+        "Cooldown": 3.0,
+        "Augment_TitansPulse_Counter.Cooldown": 3.0
+      },
+      "calculations": {
+        "ARMR_Inc": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelBreakpointsCalculationPart",
+              "mBreakpoints": [
+                {
+                  "__type": "Breakpoint",
+                  "mAdditionalBonusAtThisLevel": 1.0,
+                  "mLevel": 11
+                }
+              ],
+              "mLevel1Value": 2.0
+            }
+          ]
+        },
+        "{02cf8f9f}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "OutputType": 2,
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "bHealth_Ratio",
+              "mStat": 12
+            }
+          ]
+        }
+      }
+    },
+    "Totentanz": {
+      "values": {
+        "Buff_Duration": 5.0,
+        "Takedown_Window": 3.0,
+        "CastTime": 1.0,
+        "MinHealth": 25.0,
+        "Kill_Empower_Duration": 10.0
+      },
+      "calculations": {
+        "Calc_Heal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 1000.0,
+              "mStartValue": 250.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 10.0,
+              "mStat": 29
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 10.0,
+              "mStat": 22
+            }
+          ]
+        },
+        "{8a7e6cfb}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 20.0
+            }
+          ]
+        }
+      }
+    },
+    "TrustyWeapon": {
+      "values": {
+        "Buff_Duration": 6.0
+      },
+      "calculations": {
+        "Calc_Damage_Amp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.05
+            }
+          ]
+        }
+      }
+    },
+    "Twinfire": {
+      "values": {
+        "ADRatio": 0.07,
+        "CrtiChance": 0.25,
+        "AdditionalMisDivision": 3.0,
+        "APRatio": 0.07,
+        "Cooldown": 5.0,
+        "MaxLevel": 3.0
+      },
+      "calculations": {
+        "AdditionalMis": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "AdditionalMisDivision",
+              "mStat": 8
+            }
+          ]
+        },
+        "Damage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 30.0,
+              "mStartValue": 10.0
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ADRatio",
+              "mStat": 2,
+              "mStatFormula": 2
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "APRatio"
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "AdditionalMisDivision": [
+              2.0,
+              3.0,
+              4.0,
+              5.0,
+              6.0,
+              7.0,
+              8.0
+            ],
+            "CrtiChance": 0.25
+          }
+        }
+      }
+    },
+    "UltimateAwakening": {
+      "values": {
+        "Cooldown": 20.0,
+        "AH": 30.0,
+        "AdditionalHaste": 300.0,
+        "BuffDuration": 15.0
+      }
+    },
+    "UltimateRecursion": {
+      "calculations": {
+        "UltimateHaste": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 50.0
+            }
+          ]
+        }
+      }
+    },
+    "Upgrade_DeathDance": {
+      "values": {
+        "HealPercent": 1.25,
+        "BonusHealPercentTT": 0.25
+      },
+      "calculations": {
+        "Gold": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 250.0
+            }
+          ]
+        },
+        "HealTotal_UpgradeDD": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealPercent",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "HealTotal_UpgradeDD_TT": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "HealPercent",
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ]
+        },
+        "MeleeItemCalcValue": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.4
+            }
+          ]
+        },
+        "RangeItemCalcValue": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.15
+            }
+          ]
+        },
+        "RangeMeleeSplitTT": {
+          "__type": "{e9a3c91d}",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.4
+            }
+          ],
+          "mRangedMultiplier": {
+            "__type": "NumberCalculationPart",
+            "mNumber": 0.375
+          }
+        }
+      }
+    },
+    "Upgrade_Ravenous": {
+      "values": {
+        "Cooldown": 1.0,
+        "Gold": 500.0
+      },
+      "calculations": {
+        "{41353c52}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.2
+            }
+          ]
+        },
+        "{6496b454}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.08
+            }
+          ]
+        }
+      }
+    },
+    "Upgrade_Stormsurge": {
+      "values": {
+        "BlastRadius": 350.0,
+        "PercentHealthBase": 0.1,
+        "PercentHealthPerAP": 0.0002,
+        "SpreadSquallOnBlast": 1.0
+      },
+      "calculations": {
+        "Gold": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 500.0
+            }
+          ]
+        },
+        "PercentHealthDamage": {
+          "DamageType": 1,
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "PercentHealthBase"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "PercentHealthPerAP"
+            }
+          ]
+        }
+      }
+    },
+    "Upgrade_SunderedSky": {
+      "calculations": {
+        "Gold": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 500.0
+            }
+          ]
+        },
+        "MissingHealthRatio": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.09
+            }
+          ]
+        },
+        "PerTargetCooldown": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 5.0
+            }
+          ]
+        }
+      }
+    },
+    "Upgrade_SwordOfBlossom": {
+      "values": {
+        "AttackSpeed": 1.0,
+        "AttackDamageNerf": 0.5,
+        "PercentInc": 2.5,
+        "MaxLevel": 1.0
+      }
+    },
+    "VeilOfWarding": {
+      "values": {
+        "ShieldDuration": 2500.0,
+        "Cooldown": 30.0,
+        "MaxLevel": 2.0
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "Cooldown": [
+              20.0,
+              20.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ]
+          }
+        }
+      }
+    },
+    "WardingWeapon": {
+      "values": {
+        "Buff_Duration": 6.0,
+        "Cooldown": 4.0
+      },
+      "calculations": {
+        "Calc_Resists": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 12.0,
+              "mStartValue": 7.0
+            }
+          ]
+        }
+      }
+    },
+    "WarlockJuicebox": {
+      "values": {
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "Calc_Vamp": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.1
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.00035
+            }
+          ]
+        }
+      }
+    },
+    "WeaponOfDestiny": {
+      "values": {
+        "GoldValue": 200.0,
+        "BaselineGoldAmp": 1000.0,
+        "UpgradeAD": 30.0,
+        "UpgradeAP": 50.0,
+        "UpgradeCritChance": 0.25,
+        "UpgradeCritDamage": 0.06,
+        "UpgradeAS": 0.4,
+        "UpgradeAH": 20.0,
+        "UpgradeHSPower": 0.2,
+        "UpgradeAR": 50.0,
+        "UpgradeMR": 50.0,
+        "UpgradeArmorPenFlat": 20.0,
+        "UpgradeMagicPenFlat": 15.0,
+        "UpgradeArmorPenPercent": 0.15,
+        "UpgradeMagicPenPercent": 0.09,
+        "UpgradeLifesteal": 0.25,
+        "UpgradeOmnivamp": 0.25,
+        "UpgradeMSPercent": 0.15,
+        "UpgradeMana": 1000.0,
+        "UpgradeHealth": 375.0
+      }
+    },
+    "YouSpinMeRightRound": {
+      "values": {
+        "BaseDamage": [
+          0.0,
+          15.0,
+          30.0,
+          45.0,
+          60.0,
+          75.0,
+          90.0
+        ],
+        "ADRatio": 0.15,
+        "TimeToCastE2": 2.0,
+        "AnchorLifetime": 3.0,
+        "MinJumpbackDistance": 250.0,
+        "CritDamageReduction": 0.1,
+        "AttackSpeedCoefficient": 0.3,
+        "EdgeToEdgeCollisionRadius": 50.0,
+        "AttackFrequency": 0.2,
+        "OnHitDamageReduction": 0.25,
+        "ResetCooldownToSet": 0.5,
+        "DistanceShiftTowardsWall": 175.0,
+        "E3LockoutDuration": 0.5,
+        "SpinDuration": 25000.0,
+        "AttackRange": 500.0,
+        "MaxLevel": 1.0
+      },
+      "calculations": {
+        "ASModDamageToDeal": {
+          "__type": "GameCalculationModified",
+          "mModifiedGameCalculation": "DamageToDeal",
+          "mMultiplier": {
+            "__type": "SumOfSubPartsCalculationPart",
+            "mSubparts": [
+              {
+                "__type": "NumberCalculationPart",
+                "mNumber": 1.0
+              },
+              {
+                "__type": "StatByNamedDataValueCalculationPart",
+                "mDataValue": "AttackSpeedCoefficient",
+                "mStat": 4,
+                "mStatFormula": 2
+              }
+            ]
+          }
+        },
+        "DamageToDeal": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NamedDataValueCalculationPart",
+              "mDataValue": "BaseDamage"
+            },
+            {
+              "__type": "StatByNamedDataValueCalculationPart",
+              "mDataValue": "ADRatio",
+              "mStat": 2
+            }
+          ]
+        }
+      },
+      "modes": {
+        "cherry": {
+          "values": {
+            "ADRatio": 0.225,
+            "EdgeToEdgeCollisionRadius": 25.0
+          }
+        }
+      }
+    }
+  }
+}
