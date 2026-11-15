@@ -32,7 +32,12 @@ git fetch -q origin main
 if git ls-remote --exit-code -q origin "refs/heads/$BRANCH" >/dev/null 2>&1; then
   git fetch -q origin "$BRANCH"
   git checkout -q -B "$BRANCH" "origin/$BRANCH"
-  git merge -q --no-edit origin/main
+  if ! git merge -q --no-edit origin/main; then
+    # never leave the clone mid-merge (every later run would fail at checkout); the daily
+    # Xiaohongshu routine resolves ledger conflicts by the skill's "Branch and conflicts" rules
+    git merge --abort || true
+    echo "$(stamp) $BRANCH conflicts with main; waiting for the routine or a person to resolve the PR"; exit 5
+  fi
 else
   git checkout -q -B "$BRANCH" origin/main
 fi
