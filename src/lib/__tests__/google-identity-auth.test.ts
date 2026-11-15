@@ -107,7 +107,7 @@ describe("Google Identity Services auth", () => {
       "src/app/api/auth/signin/route.ts",
       "src/app/[locale]/account/page.tsx",
       "src/app/[locale]/advisor/page.tsx",
-      "src/app/[locale]/champions/[slug]/page.tsx",
+      "src/app/[locale]/champions/[slug]/champion-detail.tsx",
       "src/components/champions/PoolConstructionSection.tsx",
     ];
 
@@ -126,7 +126,7 @@ describe("Google Identity Services auth", () => {
     const files = [
       "src/app/[locale]/account/page.tsx",
       "src/app/[locale]/advisor/page.tsx",
-      "src/app/[locale]/champions/[slug]/page.tsx",
+      "src/app/[locale]/champions/[slug]/champion-detail.tsx",
     ];
     const combined = (
       await Promise.all(files.map((file) => readFile(path.join(process.cwd(), file), "utf-8")))
@@ -139,7 +139,7 @@ describe("Google Identity Services auth", () => {
     expect(combined).toContain('<GoogleSignInButton next={afterSignIn}');
     expect(combined).toContain('typeof next === "string" ? safeNextPath(next) : "/account"');
     expect(combined).toContain('<GoogleSignInButton next="/advisor"');
-    expect(combined).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}');
+    expect(combined).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}/pool` : undefined}');
   });
 
   test("non-default locale account redirects do not duplicate the locale prefix", () => {

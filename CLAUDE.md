@@ -116,8 +116,11 @@ a checked-in snapshot only drifts.
 - Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
   pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).
   Every server surface that returns augment statistics must check it; prove it
-  with `scripts/verify_kill_switch.py --expect off` against a build. On the Mini
-  it lives in `/etc/wasfun/web.env`; then force a rebuild with
+  with `scripts/verify_kill_switch.py --expect off` against a build.
+  `WASFUN_TEAMMATE_SCORES=off` stops the overlay's teammate score lookup;
+  `withheld` in `/api/overlay/data` tells overlays from 0.3.8 on to clear tiers
+  and win rates (augment stats off) or skip teammate scores. On the Mini both
+  live in `/etc/wasfun/web.env`; then force a rebuild with
   `sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`
   (NEXT_PUBLIC values and prerendered pages are baked in at build time).
 - IndexNow: the 23:30 UTC `verify-live-seo.yml` run, after the live checks pass,

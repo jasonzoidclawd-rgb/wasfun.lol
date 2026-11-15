@@ -14,6 +14,7 @@ const update = (patch: string, scrapedAt: string, slug = "tank-engine"): Overlay
   augments: [{ slug, name: slug, rarity: "gold", win_rate: null, icon: "x.png" }],
   champions: [{ slug: "garen", name: "Garen", win_rate: 50, tags: ["Fighter"] }],
   tiers: { provider: "aramkit", patch, dataDate: "2026-11-03", champions: { garen: { [slug]: 2 } } },
+  withheld: { augmentStats: false, teammateScores: false },
 });
 
 const bundled = (patch = "26.21", scrapedAt = "2026-11-03T10:00:00+00:00") => ({
@@ -162,5 +163,70 @@ describe("refreshOverlayData (the download)", () => {
     expect(next.status).toBe("updated");
     if (next.status !== "updated") throw new Error("Expected update");
     expect(next.loaded.source).toBe("fresh");
+  });
+});
+
+/**
+ * The site can withhold statistics from installed apps (a Riot request): with
+ * WASFUN_AUGMENT_STATS=off or WASFUN_TEAMMATE_SCORES=off the download says so.
+ * Before 2026-11-15 the download's version stayed the same, so every app kept
+ * showing its installer's tiers ("unchanged").
+ */
+describe("statistics the site withholds", () => {
+  const withheld = (base: OverlayUpdate, augmentStats: boolean, teammateScores = false): OverlayUpdate => ({
+    ...base,
+    withheld: { augmentStats, teammateScores },
+    tiers: augmentStats ? { ...base.tiers, champions: {} } : base.tiers,
+  });
+  const bundledWithTiers = () => {
+    const b = bundled();
+    return { ...b, data: { ...b.data, augments: [{ ...b.data.augments[0], win_rate: 55 }], tiers: { provider: "aramkit", patch: "26.21", dataDate: null, champions: { garen: { "bundled-aug": 1 } } } } };
+  };
+
+  it("parses the flags, and an update without them withholds nothing", () => {
+    const older: Partial<OverlayUpdate> = update("26.21", "2026-11-03T10:00:00Z");
+    delete older.withheld;
+    expect(parseOverlayUpdate(older)?.withheld).toEqual({ augmentStats: false, teammateScores: false });
+    const parsed = parseOverlayUpdate(withheld(update("26.21", "2026-11-03T10:00:00Z"), true, true));
+    expect(parsed?.withheld).toEqual({ augmentStats: true, teammateScores: true });
+  });
+
+  it("a same-version download that withholds applies at once and is cached", async () => {
+    const d = deps({ loadBundled: async () => bundledWithTiers() });
+    const current = await loadOverlayData(d);
+    expect(current.data.tiers.champions).not.toEqual({});
+    const fresh = withheld(update("26.21", "2026-11-03T10:00:00+00:00"), true, true);
+    const next = await refreshOverlayData(current, { ...d, fetchFresh: async () => fresh });
+    if (next.status !== "updated") throw new Error(`expected update, got ${next.status}`);
+    expect(next.loaded.data.tiers.champions).toEqual({});
+    expect(next.loaded.data.augments.every((augment) => augment.win_rate === null)).toBe(true);
+    expect(next.loaded.data.withheld).toEqual({ augmentStats: true, teammateScores: true });
+    expect(d.written).toEqual([fresh]);
+  });
+
+  it("an older cached download that withholds still strips the installer's tiers at start", async () => {
+    const cached = withheld(update("26.20", "2026-10-20T10:00:00Z"), true);
+    const loaded = await loadOverlayData(deps({ loadBundled: async () => bundledWithTiers(), readCache: async () => cached }));
+    expect(loaded.source).toBe("bundled");
+    expect(loaded.data.tiers.champions).toEqual({});
+    expect(loaded.data.augments[0].win_rate).toBeNull();
+    expect(loaded.data.augments[0].slug).toBe("bundled-aug");
+    expect(loaded.data.withheld?.augmentStats).toBe(true);
+  });
+
+  it("turning the switch back on brings the download's tiers back", async () => {
+    const d = deps({ loadBundled: async () => bundledWithTiers() });
+    const off = await refreshOverlayData(await loadOverlayData(d), { ...d, fetchFresh: async () => withheld(update("26.21", "2026-11-03T10:00:00+00:00"), true) });
+    if (off.status !== "updated") throw new Error("expected update");
+    const on = await refreshOverlayData(off.loaded, { ...d, fetchFresh: async () => update("26.21", "2026-11-03T10:00:00+00:00") });
+    if (on.status !== "updated") throw new Error(`expected update, got ${on.status}`);
+    expect(on.loaded.data.tiers.champions).toEqual({ garen: { "tank-engine": 2 } });
+    expect(on.loaded.data.withheld).toEqual({ augmentStats: false, teammateScores: false });
+  });
+
+  it("the same flags again change nothing", async () => {
+    const d = deps();
+    const current = await loadOverlayData(d);
+    expect(await refreshOverlayData(current, { ...d, fetchFresh: async () => update("26.21", "2026-11-03T10:00:00+00:00") })).toEqual({ status: "unchanged" });
   });
 });

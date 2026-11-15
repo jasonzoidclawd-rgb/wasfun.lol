@@ -6,7 +6,13 @@ import { SITE_URL } from "./lib/site";
 import { readsSession } from "./lib/auth/session-pages";
 import { withDeadline } from "./lib/supabase/deadline";
 
-const intlMiddleware = createIntlMiddleware(routing);
+// Only the bare home page picks a language for a first-time visitor (cookie,
+// then Accept-Language). Every other page is answered by its URL alone and sets
+// no cookie: Cloudflare caches no response that sets one, and a crawler, which
+// sends no Accept-Language, got NEXT_LOCALE on every localized page and so was
+// always answered by the Mac mini (proxy-locale-cache.test.ts).
+const homeIntlMiddleware = createIntlMiddleware(routing);
+const pageIntlMiddleware = createIntlMiddleware({ ...routing, localeDetection: false, localeCookie: false });
 const canonicalSite = new URL(SITE_URL);
 const AUTH_CALLBACK_PATH = "/auth/callback";
 
@@ -117,7 +123,9 @@ export default async function proxy(request: NextRequest) {
   // Run intl middleware first to get locale cookies / redirects.
   const intlResponse = request.nextUrl.pathname === AUTH_CALLBACK_PATH
     ? undefined
-    : intlMiddleware(request);
+    : request.nextUrl.pathname === "/"
+      ? homeIntlMiddleware(request)
+      : pageIntlMiddleware(request);
   const response = intlResponse ?? NextResponse.next({ request });
 
   // Refresh the session only where the server render reads it, and never for

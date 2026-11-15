@@ -78,7 +78,7 @@ sudo touch /srv/wasfun/state/force && sudo systemctl start --no-block wasfun-dep
 
 - SSL/TLS mode **Full (strict)**.
 - Cache Rule "wasfun pages": expression
-  `(http.request.method eq "GET" and not http.request.uri.query contains "_rsc" and not any(http.request.headers["rsc"][*] eq "1") and not any(http.request.headers["next-router-prefetch"][*] eq "1") and (http.request.uri.path in {"/zh-TW" "/zh-CN" "/ja" "/ko" "/es" "/pt-BR" "/de" "/fr" "/ru" "/vi" "/tr" "/pl"} or starts_with(http.request.uri.path, "/zh-TW/") or starts_with(http.request.uri.path, "/zh-CN/") or starts_with(http.request.uri.path, "/ja/") or starts_with(http.request.uri.path, "/ko/") or starts_with(http.request.uri.path, "/es/") or starts_with(http.request.uri.path, "/pt-BR/") or starts_with(http.request.uri.path, "/de/") or starts_with(http.request.uri.path, "/fr/") or starts_with(http.request.uri.path, "/ru/") or starts_with(http.request.uri.path, "/vi/") or starts_with(http.request.uri.path, "/tr/") or starts_with(http.request.uri.path, "/pl/")))`
+  `(http.request.method eq "GET" and not http.request.uri.query contains "_rsc" and not any(http.request.headers["rsc"][*] eq "1") and not any(http.request.headers["next-router-prefetch"][*] eq "1") and http.request.uri.path ne "/" and not starts_with(http.request.uri.path, "/api/"))`
   → Eligible for cache; Edge TTL "Use cache-control header if present, bypass
   cache if not"; Browser TTL "Respect origin". Dynamic and signed-in pages
   answer `private, no-store`, so they are never stored. RSC payloads
@@ -90,11 +90,15 @@ sudo touch /srv/wasfun/state/force && sudo systemctl start --no-block wasfun-dep
   was disabled and the cache purged. After enabling, check that
   `curl -s -o /dev/null -w '%{content_type}\n' https://wasfun.lol/` prints
   `text/html`.
-  Only locale-prefixed paths are cached. Unprefixed English paths (`/`,
-  `/augments`, ...) go to the origin, because next-intl redirects them by the
-  `NEXT_LOCALE` cookie or `Accept-Language` (verified 2026-11-11: a zh-TW
-  browser gets 307 → `/zh-TW/...`); a cached English 200 would skip that
-  redirect. Non-default locales must match `src/i18n/locales.json`.
+  Only the bare home page `/` is left to the origin: it is the one URL that
+  still picks a language for a first-time visitor (cookie, then
+  `Accept-Language`) and redirects. Every other page is answered by its URL
+  alone and sets no cookie (`src/proxy.ts`, `proxy-locale-cache.test.ts`).
+  Until 2026-11-15 every unprefixed English path redirected that way and
+  next-intl set `NEXT_LOCALE` on any page whose language differed from the
+  request's `Accept-Language`; a crawler sends none, so Googlebot got
+  `set-cookie` and a Cloudflare BYPASS on every localized page (measured
+  2026-11-13), and the old rule cached locale-prefixed paths only.
 - **Bot Fight Mode off.** On the free plan it cannot exempt `/api/`, and it
   would challenge the overlay (not a browser). This replaces Vercel's
   "Overlay API" firewall bypass.

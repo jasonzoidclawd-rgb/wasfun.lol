@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { routing } from "@/i18n/routing";
@@ -70,8 +70,15 @@ describe("every localized page builds its metadata through pageMetadata", () => 
   });
 
   for (const file of files) {
-    const source = readFileSync(file, "utf8");
-    if (!/generateMetadata|export const metadata/.test(source)) continue;
+    const own = readFileSync(file, "utf8");
+    if (!/generateMetadata|export const metadata/.test(own)) continue;
+    // a route that shares its page with another (champions/[slug] and its /pool)
+    // builds the metadata in a sibling module
+    const shared = [...own.matchAll(/from "(\.\.?\/[^"]+)"/g)].map((match) => {
+      const base = path.resolve(path.dirname(file), match[1]);
+      return [".tsx", ".ts"].map((ext) => base + ext).find((candidate) => existsSync(candidate));
+    });
+    const source = [own, ...shared.flatMap((candidate) => (candidate ? [readFileSync(candidate, "utf8")] : []))].join("\n");
     test(path.relative(APP_DIR, file), () => {
       expect(source).toMatch(/pageMetadata\(/);
       expect(source).not.toMatch(/openGraph:/);

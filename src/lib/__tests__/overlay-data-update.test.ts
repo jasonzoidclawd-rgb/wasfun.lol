@@ -13,7 +13,7 @@ const INTERNAL = path.join(ROOT, "data", "internal");
 // The data-only update is a public URL. These are the only top-level fields it
 // may carry; combos and pool rules (member-only, see public-data-boundary.test.ts)
 // stay in the installer.
-const ALLOWED_TOP_LEVEL = ["augments", "champions", "tiers", "version"];
+const ALLOWED_TOP_LEVEL = ["augments", "champions", "tiers", "version", "withheld"];
 
 // Keys public/data strips from augments (see public-data-boundary.test.ts)
 // that must not appear in the update either. `rosterId` is the one deliberate
@@ -78,6 +78,15 @@ describe("overlay data-only update payload", () => {
       expect(off.augments.every((a: { win_rate: number | null }) => a.win_rate === null)).toBe(true);
       expect(off.tiers.champions).toEqual({});
     }
+  });
+
+  // An installed app keeps its installer's tiers unless the download says they
+  // are withheld (the version alone does not change when the switch flips).
+  test("tells installed apps what is withheld", () => {
+    expect(loadOverlayPayload(INTERNAL, {}).withheld).toEqual({ augmentStats: false, teammateScores: false });
+    expect(loadOverlayPayload(INTERNAL, { WASFUN_AUGMENT_STATS: "off" }).withheld).toEqual({ augmentStats: true, teammateScores: false });
+    expect(loadOverlayPayload(INTERNAL, { WASFUN_TEAMMATE_SCORES: "off" }).withheld).toEqual({ augmentStats: false, teammateScores: true });
+    expect(loadOverlayPayload(INTERNAL, { WASFUN_TEAMMATE_SCORES: "typo" }).withheld.teammateScores).toBe(true);
   });
 
   test("builds from plain documents without touching the disk", () => {

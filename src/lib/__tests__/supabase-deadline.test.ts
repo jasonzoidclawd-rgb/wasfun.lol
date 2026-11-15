@@ -38,11 +38,11 @@ describe("withDeadline", () => {
 });
 
 describe("only pages that read the session refresh it", () => {
-  test.each(["/account", "/zh-TW/account", "/admin", "/membership", "/ko/membership", "/advisor", "/overlay", "/zh-TW/overlay", "/champions/ahri", "/ja/champions/ahri"])(
+  test.each(["/account", "/zh-TW/account", "/admin", "/membership", "/ko/membership", "/advisor", "/overlay", "/zh-TW/overlay", "/champions/ahri/pool", "/ja/champions/ahri/pool"])(
     "%s reads the session",
     (path) => expect(readsSession(path)).toBe(true),
   );
-  test.each(["/", "/zh-TW", "/champions", "/champions/ahri/plan", "/augments", "/augments/tank-engine", "/tier-list", "/privacy", "/patch-notes/26.19", "/plan"])(
+  test.each(["/", "/zh-TW", "/champions", "/champions/ahri", "/ja/champions/ahri", "/champions/ahri/plan", "/augments", "/augments/tank-engine", "/tier-list", "/privacy", "/patch-notes/26.19", "/plan"])(
     "%s does not",
     (path) => expect(readsSession(path)).toBe(false),
   );
