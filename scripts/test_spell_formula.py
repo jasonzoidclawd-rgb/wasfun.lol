@@ -167,9 +167,13 @@ class MorePartTests(unittest.TestCase):
             {"__type": SC, "mCoefficient": 0.1, "mStat": 12, "mStatFormula": 2})}}
         self.assertEqual(evaluate(channel, "Calc_Shield", stats={"level": 1, "ad": 100, "ap": 100, "bonus_health": 1000}),
                          (50.0 + 50 + 25 + 100, []))
+        # Only value 2 on the coefficient part is pinned: Titan's Pulse (named-data-value part) has no wiki number.
         titan = {"values": {"bHealth_Ratio": 0.03}, "calculations": {"{02cf8f9f}": calc(
             {"OutputType": 2, "__type": SV, "mDataValue": "bHealth_Ratio", "mStat": 12})}}
-        self.assertAlmostEqual(evaluate(titan, "{02cf8f9f}", stats={"health": 2000})[0], 60.0)
+        self.assertEqual(evaluate(titan, "{02cf8f9f}", stats={"health": 2000}),
+                         (None, ["field OutputType on StatByNamedDataValueCalculationPart"]))
+        other = {"calculations": {"X": calc({"OutputType": 1, "__type": SC, "mCoefficient": 0.5, "mStat": 2})}}
+        self.assertEqual(evaluate(other, "X", stats={"ad": 100}), (None, ["OutputType 1"]))
         # Stat 22 is flat magic penetration: Totentanz Calc_Heal 250 - 1000 + 10 x stat 29 + 10 x stat 22 is the
         # wiki's A Dance with Death heal "250 to 1000 (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)".
         dance = {"calculations": {"Calc_Heal": calc(
@@ -177,9 +181,14 @@ class MorePartTests(unittest.TestCase):
             {"__type": SC, "mCoefficient": 10.0, "mStat": 29}, {"__type": SC, "mCoefficient": 10.0, "mStat": 22})}}
         self.assertEqual(evaluate(dance, "Calc_Heal", stats={"level": 18, "lethality": 10, "flat_magic_penetration": 15}),
                          (1250.0, []))
-        # Stat 31 is attack range, bonus only: Urgot's CastRange 700 + bonus stat 31 is Echoing Flames' 700 effect
-        # range, and the wiki: "Shotgun attack range scales with bonus attack range" (W: "Purge's autonomous
-        # attack range scales with bonus attack range", RangeCheck 450 + bonus stat 31).
+        # Stat 31 is attack range. Sterak's Gage (items bin, 15.20 - 26.22) names its only stat-31 calc ChampRange:
+        # clamp(0.01 x base stat 31, 2, 3), which on every champion record's attackRangeModifiable gives 2 for
+        # all 89 melee ranges (125 - 175) and 3 for every range of 300 and up (Nilah's 225 alone falls between).
+        sterak = {"calculations": {"ChampRange": calc({"__type": "ClampSubPartsCalculationPart", "mCeiling": 3.0, "mFloor": 2.0,
+            "mSubparts": [{"__type": SS, "mStat": 31, "mStatFormula": 1, "mSubpart": {"__type": N, "mNumber": 0.009999999776482582}}]})}}
+        self.assertEqual(evaluate(sterak, "ChampRange", stats={"base_attack_range": 125}), (2.0, []))
+        self.assertEqual(evaluate(sterak, "ChampRange", stats={"base_attack_range": 550}), (3.0, []))
+        # The bonus formula is Urgot's: CastRange 700 + bonus stat 31, wiki "scales with bonus attack range".
         self.assertEqual(evaluate(STATS, "UrgotPassive.CastRange", stats={"bonus_attack_range": 50}), (750.0, []))
 
     def test_rank_override_and_conditional_flag(self):
@@ -200,7 +209,9 @@ class MorePartTests(unittest.TestCase):
         # (levels 1, 7, 17) % of the target's maximum health; the false branch still has no number.
         zed = {"values": {"CurrentHealthThreshold": 0.5, "ShenZedQuestBonus": 0.02}, "calculations": {
             "FinalDamage": {"DamageType": 1, "__type": "GameCalculationConditional", "mConditionalCalculationRequirements": {
-                "__type": "AboveHealthPercentCastRequirement", "DataValue": "CurrentHealthThreshold", "mInvertResult": True},
+                "__type": "HasAllSubRequirementsCastRequirement", "mSubRequirements": [
+                    {"__type": "HasBuffCastRequirement", "mBuffName": "{0f6b8c16}", "mInvertResult": True},
+                    {"DataValue": "CurrentHealthThreshold", "__type": "AboveHealthPercentCastRequirement", "mInvertResult": True}]},
                 "mConditionalGameCalculation": "TotalDamage", "{353099b0}": True},
             "MaxHPDamage": {"__type": "GameCalculationConditional", "mConditionalCalculationRequirements": {
                 "__type": "HasBuffCastRequirement", "mBuffName": "{ecbd8e2e}"}, "mConditionalGameCalculation": "{ad3d785f}",
@@ -217,6 +228,9 @@ class MorePartTests(unittest.TestCase):
                 "level": level, "target_health": 1000, "condition.FinalDamage": 1, "condition.MaxHPDamage": 0})[0], 1000 * share)
         self.assertEqual(evaluate(zed, "FinalDamage", stats={"level": 1, "target_health": 1000, "condition.FinalDamage": 0}),
                          (None, ["condition.FinalDamage = 0 has no default calculation"]))
+        zed["calculations"]["FinalDamage"]["{353099b0}"] = False  # only the value seen (true) is pinned
+        self.assertEqual(evaluate(zed, "FinalDamage", stats={"level": 1, "target_health": 1000, "condition.FinalDamage": 1,
+                                                              "condition.MaxHPDamage": 0}), (None, ["{353099b0} False"]))
 
 
 # Cut from the live CommunityDragon bins (latest = 26.22, read 2026-11-15) through
@@ -355,9 +369,9 @@ class PinnedByRiotDataTests(unittest.TestCase):
         # UseTargetStats parts never fall back to the caster's own stat
         self.assertEqual(evaluate(STATS, "EkkoW.{79b6144b}", stats={"ap": 100, "missing_health": 1000}),
                          (None, ["input target_missing_health"]))
-        # stat 31 is pinned for the bonus formula only (Urgot); the base formula (Sterak's ChampRange) is named
-        self.assertEqual(evaluate({"calculations": {"X": calc({"__type": SC, "mCoefficient": 1.0, "mStat": 31, "mStatFormula": 1})}},
-                                  "X", stats={"base_attack_range": 125}), (None, ["stat code 31 formula 1"]))
+        # stat 31 is pinned for the base (Sterak's) and bonus (Urgot's) formulas only; the total is named
+        self.assertEqual(evaluate({"calculations": {"X": calc({"__type": SC, "mCoefficient": 1.0, "mStat": 31})}},
+                                  "X", stats={"attack_range": 125}), (None, ["stat code 31 formula 0"]))
 
     def test_level_parts(self):
         lv = lambda name, level, **s: evaluate(LEVELS, name, stats={"level": level, **s})

@@ -54,14 +54,17 @@ STAT_NAMES = {
     15: "missing_health",  # Ekko W (3 + 0.03 AP) x 0.01 x stat 15 = "3% (+3% per 100 AP) of the target's missing health"
     16: "missing_health_percent",  # Olaf W BaseShield + stat 16 x 0.175 x stat 12 = "(+17.5% missing health)"
     22: "flat_magic_penetration",  # Totentanz 250 - 1000 + 10 x stat 29 + 10 x stat 22 = wiki A Dance with Death
-                                   #   "(+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)"
-    31: "attack_range",  # bonus only: Urgot passive CastRange 700 + stat 31 = Echoing Flames' 700 range, which
-                         #   "scales with bonus attack range" (wiki; W RangeCheck 450 + stat 31 likewise for Purge)
+                                   #   "(+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)"; 16.12 - 16.18
+                                   #   ARAM_DropBear reads stat 22 x FlatPenConversion beside 23 x PercentPenConversion
+    31: "attack_range",  # Sterak's Gage names its only stat-31 calc ChampRange: clamp(0.01 x base stat 31, 2, 3)
+                         #   gives 2 for every melee attackRangeModifiable (125 - 175) and 3 from 300 up. Bonus:
+                         #   Urgot CastRange / TriggerRange / RangeCheck = 700 / 650 / 450 + stat 31, and the wiki
+                         #   says those ranges "scale with bonus attack range".
     # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0; no other use in any bin).
 }
 STAT_FORMULAS = {0: "", 1: "base_", 2: "bonus_"}
 # Codes whose evidence covers only some mStatFormula values; any other formula is named, not guessed.
-STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}, 22: {0}, 31: {2}}
+STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}, 22: {0}, 31: {1, 2}}
 # Ability resource by AbilityResourceSlotInfo.arType: Ryze/Ahri records carry arType 0 and spend mana;
 # Tryndamere's carries 4 and his Q reads it next to the data value BonusHealPerFury.
 RESOURCES = {0: "mana", 4: "fury"}
@@ -81,11 +84,8 @@ HASHED_NAMES = {fnv1a(n): n for n in (
 
 # Fields each part type may carry. Any other field is named as missing: an unread field may change
 # the number. DamageType only tags the damage (Zed passive 1 = magic, Ashe passive 0 = physical, as
-# their tooltips say); mIconKey / mScalingTagKey only pick a tooltip icon. OutputType leaves the number as
-# it is: the wiki's ARAM: Mayhem augment data reads every part that carries it at face value - Don't Change
-# the Channel "(+ 50% AD)", Endless Decimation "(+ 60% AD)", Rite of Ascension "(+ 50% bonus AD)", Sap Magic
-# "(+ 5% bonus health)".
-_STAT = {"mStat", "mStatFormula", "UseTargetStats", "OutputType"}
+# their tooltips say); mIconKey / mScalingTagKey only pick a tooltip icon.
+_STAT = {"mStat", "mStatFormula", "UseTargetStats"}
 FIELDS = {
     "GameCalculation": {"mFormulaParts", "mMultiplier", "ResultModifier", "DamageType"},
     "GameCalculationWithRangedSplit": {"mFormulaParts", "mMultiplier", "mRangedMultiplier", "DamageType"},
@@ -96,7 +96,10 @@ FIELDS = {
                                    "mConditionalCalculationRequirements", "DamageType", "{353099b0}"},
     "NamedDataValueCalculationPart": {"mDataValue"},
     "NumberCalculationPart": {"mNumber"},
-    "StatByCoefficientCalculationPart": {"mCoefficient"} | _STAT,
+    # OutputType 2 leaves the number as it is: the wiki's ARAM: Mayhem augment data reads each coefficient part
+    # that carries it at face value - Don't Change the Channel "(+ 50% AD)", Endless Decimation "(+ 60% AD)",
+    # Rite of Ascension "(+ 50% bonus AD)", Sap Magic "(+ 5% bonus health)".
+    "StatByCoefficientCalculationPart": {"mCoefficient", "OutputType"} | _STAT,
     "StatByNamedDataValueCalculationPart": {"mDataValue"} | _STAT,
     "StatBySubPartCalculationPart": {"mSubpart"} | _STAT,
     "AbilityResourceByCoefficientCalculationPart": {"mCoefficient", "mStatFormula", "mAbilityResource"},
@@ -119,6 +122,8 @@ FIELDS = {
     "PercentageOfBuffNameElapsed": {"buffName", "Coefficient"},
     "CooldownMultiplierCalculationPart": set(),
 }
+# Fields accepted only at the value the evidence covers; any other value is named.
+FIELD_VALUES = {"OutputType": {2}, "{353099b0}": {True}}
 
 
 # The game mode whose overrides apply. "Kiwi" is ARAM: Mayhem: kiwi.bin is Mayhem's mode file, and Riot's
@@ -301,9 +306,10 @@ class Evaluation:
             self._miss(f"part type {kind or '(none)'}")
             return None
         extra = sorted(set(part) - FIELDS[kind] - {"__type"})
+        extra += [f"{f} {part[f]}" for f in FIELD_VALUES if f in part and f not in extra and part[f] not in FIELD_VALUES[f]]
         if extra:
             for field in extra:
-                self._miss(f"field {field} on {kind}")
+                self._miss(f"field {field} on {kind}" if field in part else field)
             return None
         if kind in ("GameCalculation", "GameCalculationWithRangedSplit"):
             parts = self._all(part.get("mFormulaParts"))
