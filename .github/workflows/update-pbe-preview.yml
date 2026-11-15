@@ -34,7 +34,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Node deps
-        run: npm ci
+        run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       - name: Promote validated PBE lineage and bounded public preview
         run: |
@@ -45,7 +45,7 @@ jobs:
         run: |
           python3 scripts/verify_patch_publish.py
           npx vitest run src/lib/__tests__/public-data-boundary.test.ts
-          /usr/sbin/taskpolicy -b npm run build
+          bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" /usr/sbin/taskpolicy -b npm run build
           python3 scripts/verify_public_bundle_boundary.py
 
       # A GITHUB_TOKEN push starts no workflows, so ci.yml and
@@ -80,7 +80,7 @@ jobs:
       - name: Install overlay dependencies
         if: steps.stage.outputs.publish == 'true'
         working-directory: overlay
-        run: npm ci
+        run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       - name: Run tests
         if: steps.stage.outputs.publish == 'true'

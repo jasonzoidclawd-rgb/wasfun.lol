@@ -48,7 +48,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Node deps
-        run: npm ci
+        run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       # opencc converts names between simplified and traditional Chinese for
       # the entity alias matrix (scripts/build_entity_aliases.py).
@@ -90,7 +90,7 @@ jobs:
         run: npm test
 
       - name: Build before publishing data
-        run: /usr/sbin/taskpolicy -b npm run build
+        run: bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" /usr/sbin/taskpolicy -b npm run build
 
       # A GITHUB_TOKEN push starts no workflows, so ci.yml and
       # overlay-builds.yml never see the commit below, yet the Mac mini deploy
@@ -112,7 +112,7 @@ jobs:
       - name: Install overlay dependencies
         if: steps.stage.outputs.publish == 'true'
         working-directory: overlay
-        run: npm ci
+        run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       - name: Run lint
         if: steps.stage.outputs.publish == 'true'

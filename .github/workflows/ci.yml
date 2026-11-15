@@ -20,6 +20,20 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5.0.1
+        with:
+          # Two commits: the base of a pull request's merge commit, or the
+          # previous head of a push, is what the next step diffs against.
+          fetch-depth: 2
+
+      # Docs-, workflow- and script-only changes cannot alter the built site, so
+      # they skip the web build and its two checks (a `next build` writes 4-6 GB
+      # to the Mini's SSD). The deploy loop skips the same changes. The data
+      # publishers never skip: their commit always changes public/data.
+      - name: Detect what changed
+        id: changes
+        env:
+          WASFUN_CI_BEFORE: ${{ github.event.before }}
+        run: bash scripts/ci-changed-paths.sh
 
       - name: Set up Node.js
         uses: actions/setup-node@v5.0.0
@@ -28,11 +42,11 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       - name: Install overlay dependencies
         working-directory: overlay
-        run: npm ci
+        run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       - name: Run tests
         run: npm test
@@ -46,15 +60,19 @@ jobs:
       # (measured 2026-11-13). Background QoS keeps the build on the
       # efficiency cores, as deploy/mac-mini/deploy.sh already does.
       - name: Build web app
-        run: /usr/sbin/taskpolicy -b npm run build
+        if: steps.changes.outputs.web != 'false'
+        run: bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" /usr/sbin/taskpolicy -b npm run build
 
       - name: Verify built public disclosure boundary
+        if: steps.changes.outputs.web != 'false'
         run: python3 scripts/verify_public_bundle_boundary.py
 
       - name: Rendered-HTML lint (no over-precise or over-certain statistics text)
+        if: steps.changes.outputs.web != 'false'
         run: python3 scripts/lint_rendered_html.py
 
       - name: Build overlay
+        if: steps.changes.outputs.overlay != 'false'
         working-directory: overlay
         run: npm run build
 

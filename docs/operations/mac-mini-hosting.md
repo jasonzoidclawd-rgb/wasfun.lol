@@ -83,6 +83,27 @@ Rollback one release: `sudo -u _wasfun bash /opt/wasfun/bin/rollback.sh`
 succeeds). Remove everything: `sudo bash deploy/mac-mini/setup-mac.sh --uninstall`
 and `sudo cloudflared service uninstall`.
 
+SSD wear. Measured 2026-11-15: about 592 GB a day written (7.59 TB in 12.8
+days, SMART 4% used, so roughly 15% a year), about half of it unattributed.
+The builds the Mini runs are the lever it controls:
+
+- `deploy/mac-mini/build-lock.sh` gives `next build` one slot on the Mini. CI,
+  the deploy loop and the data refreshes wait for each other instead of
+  overlapping (overlap meant swap: 138 GB a day). A holder that died is taken
+  over; after an hour of waiting a build runs anyway, as it did before.
+- `scripts/install-deps.sh` replaces `npm ci`: the same lockfile restores
+  `node_modules` from an APFS clone (`cp -c`, nearly no writes) instead of
+  writing 0.57 GB again. Cache: `~/.cache/wasfun/node-modules` for CI,
+  `/opt/wasfun/shared/node-modules-cache` for deploys. `WASFUN_NODE_MODULES_CACHE_OFF=1`
+  forces a plain install.
+- `ci.yml` skips the site build and its two checks when the change touches no
+  web path (`scripts/ci-changed-paths.sh`, a superset of `deploy.sh`'s list,
+  pinned by `mac-mini-build-slot.test.ts`). The data publishers never skip.
+- `deploy/mac-mini/io-sampler.py` (run as root, read-only) writes
+  `/Users/Shared/wasfun-io/report.txt`: SSD writes by user and command plus the
+  exact system counters (swap-outs, SMART). Run it for a day before and after a
+  change to see what moved.
+
 Known limits:
 
 - FileVault on: after a restart nothing runs until someone logs in once.

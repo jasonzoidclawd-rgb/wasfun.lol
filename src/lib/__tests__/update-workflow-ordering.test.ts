@@ -117,8 +117,14 @@ describe("data publishers run normal CI before they push", () => {
     "Keep test builds",
     "Upload test builds",
   ]);
+  // ci.yml's change detection only decides whether CI may skip the site build.
+  // A data publish always changes public/data, so it never skips and has
+  // nothing to detect.
+  const CI_ONLY = new Set(["Detect what changed"]);
   const normalCi = [
-    ...parseJobs(read("ci.yml")).flat(),
+    ...parseJobs(read("ci.yml"))
+      .flat()
+      .filter((step) => !CI_ONLY.has(step.name)),
     // Runs for every push that touches data/internal/**.
     ...parseJobs(read("overlay-builds.yml"))
       .flat()

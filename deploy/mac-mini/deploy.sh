@@ -159,8 +159,14 @@ fi
 started=$(date +%s)
 # --include=dev: NODE_ENV=production would otherwise skip devDependencies,
 # and the build needs them (jiti, typescript, tailwind).
-low npm ci --include=dev --no-audit --no-fund >"$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
-low npm run build >> "$STATE/build.log" 2>&1 || fail "npm run build (see $STATE/build.log)"
+# Restores node_modules from an APFS clone when this lockfile was installed
+# before (scripts/install-deps.sh): a restore writes almost nothing, an install
+# writes 0.57 GB to the SSD.
+export WASFUN_NODE_MODULES_CACHE="$SHARED/node-modules-cache"
+low bash "$rel/scripts/install-deps.sh" --include=dev --no-audit --no-fund >"$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
+# One `next build` at a time on this Mac, shared with CI and the data refreshes
+# (deploy/mac-mini/build-lock.sh): overlapping builds push it into swap.
+low bash "$rel/deploy/mac-mini/build-lock.sh" npm run build >> "$STATE/build.log" 2>&1 || fail "npm run build (see $STATE/build.log)"
 unset NODE_OPTIONS
 log "built in $(( $(date +%s) - started ))s"
 
