@@ -35,7 +35,7 @@ HEADSHOT = {
         "Alias": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "Bonus",
                   "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 2.0}},
         "ByKey": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "{f00dbabe}", "mSpellCalculationKey": "Bonus"}]},
-        "Odd": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "GameCalculationConditional"}]},
+        "Odd": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "SomeUnknownCalculationPart"}]},
     },
 }
 
@@ -55,7 +55,7 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(missing, ["input crit_chance", "input crit_damage"])
         result, missing = evaluate(HEADSHOT, "Odd", stats={"level": 1})
         self.assertIsNone(result)
-        self.assertEqual(missing, ["part type GameCalculationConditional"])
+        self.assertEqual(missing, ["part type SomeUnknownCalculationPart"])
         result, missing = evaluate({"calculations": {"X": {"__type": "StatByCoefficientCalculationPart",
                                                            "mCoefficient": 1, "mStat": 77}}}, "X")
         self.assertEqual(missing, ["stat code 77"])
@@ -66,7 +66,8 @@ class EvaluatorTests(unittest.TestCase):
                                  "AS": {"__type": "StatByCoefficientCalculationPart",
                                         "mCoefficient": -0.4, "mStat": 4}}}
         self.assertEqual(evaluate(calc, "Shield", stats={"bonus_health": 1000}), (100.0, []))
-        self.assertEqual(evaluate(calc, "AS", stats={"attack_speed": 0.5}), (None, ["stat code 4"]))
+        # Kai'Sa E cast time: stat 4 with formula 0 (total); only bonus attack speed is pinned
+        self.assertEqual(evaluate(calc, "AS", stats={"attack_speed": 0.5}), (None, ["stat code 4 formula 0"]))
 
     def test_level_breakpoints_references_and_modified(self):
         for level, expected in ((1, 0.6), (6, 0.6), (7, 0.7), (13, 0.8), (18, 0.8)):
@@ -91,8 +92,6 @@ class MorePartTests(unittest.TestCase):
                 {"__type": "BuffCounterByNamedDataValueCalculationPart", "mBuffName": "Feast", "mDataValue": "PerStack"}]},
             "Jax": {"__type": "GameCalculation", "mFormulaParts": [
                 {"__type": "BuffCounterByCoefficientCalculationPart", "mBuffName": "JaxPassive", "mCoefficient": 0.1}]},
-            "Kat": {"__type": "GameCalculation", "mFormulaParts": [
-                {"__type": "ByCharLevelFormulaCalculationPart", "mValues": [float(v) for v in range(68, 86)]}]},
             "Clamp": {"__type": "GameCalculation", "mFormulaParts": [
                 {"__type": "ClampSubPartsCalculationPart", "mFloor": 0.0, "mCeiling": 1.0,
                  "mSubparts": [{"__type": "NumberCalculationPart", "mNumber": 1.4}]}]},
@@ -100,9 +99,200 @@ class MorePartTests(unittest.TestCase):
         self.assertEqual(evaluate(spell, "Feast", stats={"stacks.Feast": 6}), (30.0, []))
         self.assertEqual(evaluate(spell, "Feast"), (None, ["input stacks.Feast"]))
         self.assertAlmostEqual(evaluate(spell, "Jax", stats={"stacks": 8})[0], 0.8)
-        self.assertEqual(evaluate(spell, "Kat", stats={"level": 11})[0], 78.0)
         self.assertEqual(evaluate(spell, "Clamp")[0], 1.0)
 
+
+# Cut from the live CommunityDragon bins (latest = 26.22, read 2026-11-15) through
+# cdragon_entity_adapters; each expected number is Riot's own (wiki tooltip or a data value).
+N, NV, SC, SV, SS = ("NumberCalculationPart", "NamedDataValueCalculationPart", "StatByCoefficientCalculationPart",
+                     "StatByNamedDataValueCalculationPart", "StatBySubPartCalculationPart")
+GC = "GameCalculation"
+
+
+def calc(*parts, **extra):
+    return {"__type": GC, "mFormulaParts": list(parts), **extra}
+
+
+KATARINA_R = {"calculations": {"ADDamageCalc": calc(
+    {"__type": SS, "mStat": 2, "mStatFormula": 2, "mSubpart": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+        {"__type": "ProductOfSubPartsCalculationPart", "mPart1": {"__type": N, "mNumber": 0.16},
+         "mPart2": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+             {"__type": N, "mNumber": 1.0}, {"__type": SC, "mCoefficient": 3.125, "mStat": 4, "mStatFormula": 2}]}}]}})}}
+KAISA_E = {"effects": [[0.55, 0.55, 0.6, 0.65, 0.7, 0.75, 0.75], 4.0, 1.2, 0.5], "calculations": {
+    "TotalMovespeed": calc({"__type": "ClampSubPartsCalculationPart", "mCeiling": 2.0, "mFloor": 1.0, "mSubparts": [
+        {"__type": SC, "mCoefficient": 1.0, "mStat": 4, "mStatFormula": 2}, {"__type": N, "mNumber": 1.0}]},
+        mMultiplier={"__type": "EffectValueCalculationPart", "mEffectIndex": 1}),
+    "TotalCastTime": calc({"__type": "ClampSubPartsCalculationPart", "mCeiling": None, "mFloor": 0.6, "mSubparts": [
+        {"__type": "EffectValueCalculationPart", "mEffectIndex": 3}, {"__type": SC, "mCoefficient": -0.4, "mStat": 4}]})}}
+STATS = {
+    "values": {"BaseMoveSpeed": 45.0, "Omnivamp": [0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275],
+               "Omnivamp_LifeStealScaling": 0.5, "ShieldPercMissingHP": 0.175,
+               "BaseShield": [-20.0, 10.0, 40.0, 70.0, 100.0, 130.0, 160.0], "HPCost": 0.08,
+               "CloneBasePercentDamage": 0.015, "ClonePercentDamagePerBounty": 0.01, "BaseOnHitDamage": 3.0},
+    "calculations": {
+        "PykeW.MoveSpeed": calc({"__type": NV, "mDataValue": "BaseMoveSpeed"}, {"__type": SC, "mCoefficient": 2.0, "mStat": 29}),
+        "AmbessaR.Calc_Omnivamp": calc({"__type": NV, "mDataValue": "Omnivamp"},
+                                       {"__type": SV, "mDataValue": "Omnivamp_LifeStealScaling", "mStat": 18}),
+        "UrgotPassive.CastRange": calc({"__type": N, "mNumber": 700.0}, {"__type": SC, "mCoefficient": 1.0, "mStat": 31, "mStatFormula": 2}),
+        "OlafW.ShieldCalc": calc({"__type": NV, "mDataValue": "BaseShield"}, {"__type": SS, "mStat": 16, "mSubpart": {
+            "__type": SV, "mDataValue": "ShieldPercMissingHP", "mStat": 12}}),
+        "ZacQ.HealthCostTooltip": calc({"__type": "ProductOfSubPartsCalculationPart", "mPart1": {"__type": NV, "mDataValue": "HPCost"},
+                                        "mPart2": {"__type": "ProductOfSubPartsCalculationPart",
+                                                   "mPart1": {"__type": SC, "mCoefficient": 1.0, "mStat": 12},
+                                                   "mPart2": {"__type": SC, "mCoefficient": 1.0, "mStat": 14}}}),
+        "PercentWolfDamage": calc({"__type": NV, "mDataValue": "CloneBasePercentDamage"}, {
+            "__type": "BuffCounterByNamedDataValueCalculationPart", "mBuffName": "{64290302}",
+            "mDataValue": "ClonePercentDamagePerBounty", "mIconKey": "%i:kindredPassiveIcon%"}),
+        "KindredW.{fe248f68}": {"DamageType": 1, "__type": "GameCalculationModified", "mModifiedGameCalculation": "PercentWolfDamage",
+                                "mMultiplier": {"__type": SS, "mStat": 13, "mSubpart": {"__type": N, "mNumber": 1.0}, "{a8cb9c14}": True}},
+        "MissingHealthPercent": calc({"__type": NV, "mDataValue": "BaseOnHitDamage"}, {"__type": SC, "mCoefficient": 0.03},
+                                     mMultiplier={"__type": N, "mNumber": 0.01}),
+        "EkkoW.{79b6144b}": {"DamageType": 1, "__type": "GameCalculationModified", "mModifiedGameCalculation": "MissingHealthPercent",
+                             "mMultiplier": {"__type": SC, "mCoefficient": 1.0, "mStat": 15, "{a8cb9c14}": True}},
+    }}
+LEVELS = {
+    "values": {"OnHitBaseDamage": 10.0, "OnHitPerLevel": 3.0, "Level1Value": 12.0, "AdditionalBonusAtThisLevel": -2.0,
+               "BonusPerLevelAtAndAfter": 0.0, "KaynAssMinValue": 0.2, "KaynAssMaxValue": 0.4, "ModesBonusMaxTraps": 0.0,
+               "ShieldBADRatio": 0.35},
+    "calculations": {
+        "IreliaP.OnHitBonus": calc({"__type": "{b22609db}", "{91d404a5}": "OnHitBaseDamage", "{b2cd0eb0}": "OnHitPerLevel"},
+                                   {"__type": SC, "mCoefficient": 0.2, "mStat": 2, "mStatFormula": 2}),
+        "GragasP.HealCooldown": calc({"__type": "{4ce08984}", "{91d404a5}": "Level1Value", "{9823b29a}": [
+            {"__type": "{0333530c}", "level": lv, "{ae9b464d}": "AdditionalBonusAtThisLevel",
+             "{b0d8b2ac}": "BonusPerLevelAtAndAfter"} for lv in (6, 11, 16)], "{bbd778a2}": "BonusPerLevelAtAndAfter"}),
+        "KaynP.KaynAssBonusDamage": calc({"EndDataValue": "KaynAssMaxValue", "StartDataValue": "KaynAssMinValue", "__type": "{ee18a47b}"}),
+        "AkshanP.TotalShieldAmount": calc({"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 280.0,
+                                           "mScaleByStatProgressionMultiplier": True, "mStartValue": 40.0},
+                                          {"__type": SV, "mDataValue": "ShieldBADRatio", "mStat": 2, "mStatFormula": 2}),
+        "NidaleeW.MaxTraps": calc({"__type": "ByCharLevelBreakpointsCalculationPart", "mBreakpoints": [
+            {"__type": "Breakpoint", "mAdditionalBonusAtThisLevel": 2.0, "mLevel": lv} for lv in (6, 11, 16)], "mLevel1Value": 4.0},
+            {"__type": NV, "mDataValue": "ModesBonusMaxTraps"}),
+        "IreliaP.SingleStackAS": calc({"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 25.0, "mStartValue": 10.0}),
+        "HweiQE.{a8f705ac}": calc({"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 30.0,
+                                   "mScalePastDefaultMaxLevel": False, "mStartValue": 15.0}),
+        "KatarinaP.TotalDamage": calc({"__type": "ByCharLevelFormulaCalculationPart", "values": [
+            0.0, 68.1846, 72.1385, 76.8615, 82.3538, 88.6154, 95.6462, 103.446, 112.015, 121.354, 131.462, 142.338, 153.985,
+            166.4, 179.585, 193.538, 208.262, 223.754, 240.015, 257.046, 274.846, 293.415, 312.754, 332.862, 353.738, 375.385,
+            397.8, 420.985, 444.938, 469.662, 495.154]}),
+    }}
+MISC = {
+    "values": {"Damage": [15.0, 50.0, 85.0, 120.0, 155.0, 190.0, 225.0], "bADRatio": [0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15],
+               "BaseHealing": [20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "BonusHealPerFury": [0.05, 0.5, 0.95, 1.4, 1.85, 2.3, 2.75],
+               "APRatio": 0.3, "APRatioPerFury": 0.012, "ManaPercentDamagePercent": 0.07, "StartingRadius": 275.0, "PI": 3.14159,
+               "OuterRadiusAreaPerStack": 900.0, "InversePI": 0.31831, "BonusDamageToMinions": 1.0},
+    "effects": [[80.0, 80.0, 130.0, 180.0, 230.0, 280.0, 280.0], [1.6, 1.6, 1.7, 1.8, 1.9, 2.0, 2.0]],
+    "calculations": {
+        "ChoGathW.TotalDamageTooltip": calc({"__type": "EffectValueCalculationPart", "mEffectIndex": 1}, {"__type": SC, "mCoefficient": 0.7}),
+        "FioraQ.BonusPart": calc({"__type": SS, "mStat": 2, "mStatFormula": 2, "mSubpart": {"__type": NV, "mDataValue": "BADRatio"}}),
+        "TotalDamage": calc({"__type": NV, "mDataValue": "Damage"}, {"__type": SC, "mCoefficient": 0.6}),
+        "FinalDamage": {"__type": "GameCalculationConditional", "mConditionalCalculationRequirements": {
+            "__type": "HasBuffCastRequirement", "mBuffName": "{12395d09}"}, "mConditionalGameCalculation": "TotalDamage"},
+        "TryndamereQ.MaximumHeal": calc({"__type": NV, "mDataValue": "BaseHealing"}, {"__type": SV, "mDataValue": "APRatio"},
+                                        {"__type": "ProductOfSubPartsCalculationPart", "mPart1": {
+                                            "__type": "AbilityResourceByCoefficientCalculationPart", "mAbilityResource": 4, "mCoefficient": 1.0},
+                                         "mPart2": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                                             {"__type": NV, "mDataValue": "BonusHealPerFury"}, {"__type": SV, "mDataValue": "APRatioPerFury"}]}}),
+        "Juiced.Calc_Damage": {"__type": "{e9a3c91d}", "mFormulaParts": [{"DataValue": "ManaPercentDamagePercent", "__type": "{2b25a73a}"}],
+                               "mRangedMultiplier": {"__type": N, "mNumber": 0.8}},
+        "Scopier.RangeIncrease": {"__type": "{e9a3c91d}", "mFormulaParts": [{"__type": N, "mNumber": 150.0}],
+                                  "mRangedMultiplier": {"__type": N, "mNumber": 0.667}},
+        "DeathDance.RangeMeleeSplitTT": {"__type": "{e9a3c91d}", "mFormulaParts": [{"__type": N, "mNumber": 0.4}],
+                                         "mRangedMultiplier": {"__type": N, "mNumber": 0.375}},
+        "AurelionSolE.{5dfac189}": calc({"__type": "ProductOfSubPartsCalculationPart", "mPart1": {"__type": NV, "mDataValue": "StartingRadius"},
+                                         "mPart2": {"__type": "ProductOfSubPartsCalculationPart", "mPart1": {
+                                             "__type": NV, "mDataValue": "StartingRadius"}, "mPart2": {"__type": NV, "mDataValue": "PI"}}},
+                                        {"__type": "BuffCounterByNamedDataValueCalculationPart", "mBuffName": "{c9372c6b}",
+                                         "mDataValue": "OuterRadiusAreaPerStack", "mIconKey": "%i:asolStackIcon%"},
+                                        ResultModifier=1, mMultiplier={"__type": NV, "mDataValue": "InversePI"}),
+        "AkaliQ.MinionDamage": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "TotalDamage",
+                                "mMultiplier": {"__type": NV, "mDataValue": "BonusDamageToMinions"}, "mOverrideSpellLevel": 5},
+        "EndlessDecimation.FullDamage": calc({"__type": SC, "mStat": 2, "OutputType": 2, "mCoefficient": 0.6}),
+    }}
+ELISE = {  # Elise R reads a data value that lives in another spell of the same bin
+    "spells": {"EliseSpiderEInitial": {"values": {"PBonusIncrease": 10.0}}},
+    "calculations": {"Bonus": calc({"__type": "{9e9e2e5c}", "DataValue": "PBonusIncrease",
+                                    "SourceObject": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial"})}}
+
+
+class PinnedByRiotDataTests(unittest.TestCase):
+    def test_attack_speed_bonus_is_a_fraction(self):
+        # Katarina R wiki: "16% (+ 50% per 100% bonus attack speed) bonus AD"
+        self.assertAlmostEqual(evaluate(KATARINA_R, "ADDamageCalc", stats={"bonus_ad": 100, "bonus_attack_speed": 1.0})[0], 66.0)
+        # Kai'Sa E wiki: move speed 55% - 110% (rank 1), "0% - 100% based on bonus attack speed"
+        for bonus_as, expected in ((0.0, 0.55), (1.0, 1.1), (1.5, 1.1)):
+            self.assertAlmostEqual(evaluate(KAISA_E, "TotalMovespeed", rank=1, stats={"bonus_attack_speed": bonus_as})[0], expected)
+        # total attack speed (formula 0) is not pinned, and a null ceiling must not crash
+        self.assertEqual(evaluate(KAISA_E, "TotalCastTime", rank=1, stats={"attack_speed": 1.0}),
+                         (None, ["stat code 4 formula 0"]))
+
+    def test_stat_codes_pinned_by_wiki_numbers(self):
+        cases = [
+            ("PykeW.MoveSpeed", 1, {"lethality": 10}, 65.0),          # "45% (+2% per 1 Lethality)"
+            ("AmbessaR.Calc_Omnivamp", 1, {"life_steal": 0.1}, 0.2),  # "15/17.5/20% (+50% life steal)"
+            ("OlafW.ShieldCalc", 1, {"health": 2000, "missing_health_percent": 0.5}, 185.0),  # 10 (+17.5% missing health)
+            ("ZacQ.HealthCostTooltip", 1, {"health": 2000, "current_health_percent": 0.5}, 80.0),  # 8% of current health
+            ("KindredW.{fe248f68}", 1, {"stacks.{64290302}": 2, "target_current_health": 1000}, 35.0),  # 1.5% (+1% per mark)
+            ("EkkoW.{79b6144b}", 1, {"ap": 100, "target_missing_health": 1000}, 60.0),  # 3% (+3% per 100 AP) missing health
+        ]
+        for name, rank, stats, expected in cases:
+            result, missing = evaluate(STATS, name, rank=rank, stats=stats)
+            self.assertEqual(missing, [], name)
+            self.assertAlmostEqual(result, expected, msg=name)
+        # UseTargetStats parts never fall back to the caster's own stat
+        self.assertEqual(evaluate(STATS, "EkkoW.{79b6144b}", stats={"ap": 100, "missing_health": 1000}),
+                         (None, ["input target_missing_health"]))
+        # stat 31: only wiki prose ("scales with bonus attack range"), no number reproduced, so named
+        self.assertEqual(evaluate(STATS, "UrgotPassive.CastRange", stats={"bonus_attack_range": 50}),
+                         (None, ["stat code 31"]))
+
+    def test_level_parts(self):
+        lv = lambda name, level, **s: evaluate(LEVELS, name, stats={"level": level, **s})
+        self.assertEqual([lv("IreliaP.OnHitBonus", n, bonus_ad=0)[0] for n in (1, 2, 18)], [10.0, 13.0, 61.0])  # 10 - 61
+        self.assertEqual([lv("GragasP.HealCooldown", n)[0] for n in (1, 6, 11, 16, 18)], [12.0, 10.0, 8.0, 6.0, 6.0])
+        self.assertEqual([lv("NidaleeW.MaxTraps", n)[0] for n in (1, 6, 11, 16)], [4.0, 6.0, 8.0, 10.0])  # 4/6/8/10
+        self.assertEqual([lv("KatarinaP.TotalDamage", n)[0] for n in (1, 18)], [68.1846, 240.015])  # "68 - 240"
+        self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 1)[0], 0.2)
+        self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 18)[0], 0.4)
+        # between the end points the curve is not pinned (the wiki draws Kayn linear but Gnar's
+        # same part as stat growth, and Akshan's stat-growth flag as linear): named, never guessed
+        self.assertEqual(lv("KaynP.KaynAssBonusDamage", 11), (None, ["level 11 between interpolation end points"]))
+        self.assertEqual(lv("AkshanP.TotalShieldAmount", 11, bonus_ad=0), (None, ["level 11 between interpolation end points"]))
+        self.assertEqual(lv("AkshanP.TotalShieldAmount", 18, bonus_ad=0)[0], 280.0)
+        # the plain part is linear (Irelia passive 10 - 25% attack speed: wiki 10.88 at level 2)
+        self.assertAlmostEqual(lv("IreliaP.SingleStackAS", 2)[0], 10.88, places=2)
+        # past level 18 nothing pins the curve, with or without mScalePastDefaultMaxLevel
+        self.assertEqual(lv("IreliaP.SingleStackAS", 19), (None, ["level 19 outside interpolation end points"]))
+        self.assertEqual(lv("HweiQE.{a8f705ac}", 19), (None, ["level 19 outside interpolation end points"]))
+        self.assertEqual(lv("HweiQE.{a8f705ac}", 18), (30.0, []))
+
+    def test_effects_names_resources_and_ranged_split(self):
+        ev = lambda name, **kw: evaluate(MISC, name, **kw)
+        self.assertEqual(ev("ChoGathW.TotalDamageTooltip", rank=3, stats={"ap": 100}), (250.0, []))  # 180 (+70% AP)
+        self.assertEqual(ev("FioraQ.BonusPart", rank=1, stats={"bonus_ad": 100}), (90.0, []))  # BADRatio = bADRatio rank 1
+        self.assertEqual(ev("TryndamereQ.MaximumHeal", rank=1, stats={"ap": 0, "fury": 100}), (80.0, []))
+        self.assertEqual(ev("TryndamereQ.MaximumHeal", rank=1, stats={"ap": 0, "mana": 100}), (None, ["input fury"]))
+        self.assertAlmostEqual(ev("Scopier.RangeIncrease", stats={"ranged": 1})[0], 100.05)  # RangedRangeIncrease 100
+        self.assertEqual(ev("Scopier.RangeIncrease", stats={"ranged": 0}), (150.0, []))      # MeleeRangeIncrease 150
+        self.assertAlmostEqual(ev("DeathDance.RangeMeleeSplitTT", stats={"ranged": 1})[0], 0.15)
+        self.assertEqual(ev("Scopier.RangeIncrease"), (None, ["input ranged"]))
+        self.assertAlmostEqual(ev("Juiced.Calc_Damage", stats={"ranged": 0, "mana": 1000})[0], 70.0)
+        self.assertAlmostEqual(ev("AurelionSolE.{5dfac189}", stats={"stacks": 0})[0], 275.0, places=2)  # = StartingRadius
+
+    def test_conditions_are_inputs(self):
+        self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0, "condition.FinalDamage": 1}), (50.0, []))
+        self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0}), (None, ["input condition.FinalDamage"]))
+        self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0, "condition.FinalDamage": 0}),
+                         (None, ["condition.FinalDamage = 0 has no default calculation"]))
+
+    def test_unpinned_fields_are_named(self):
+        self.assertEqual(evaluate(MISC, "AkaliQ.MinionDamage", stats={"ad": 100, "ap": 0}),
+                         (None, ["field mOverrideSpellLevel on GameCalculationModified"]))
+        self.assertEqual(evaluate(MISC, "EndlessDecimation.FullDamage", stats={"ad": 100}),
+                         (None, ["field OutputType on StatByCoefficientCalculationPart"]))
+
+    def test_external_data_value_reads_the_named_spell(self):
+        self.assertEqual(evaluate(ELISE, "Bonus", spells=ELISE["spells"]), (10.0, []))
+        self.assertEqual(evaluate(ELISE, "Bonus"), (None, ["spell EliseSpiderEInitial"]))
 
 if __name__ == "__main__":
     unittest.main()
