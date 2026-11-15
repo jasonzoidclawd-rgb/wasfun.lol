@@ -27,6 +27,14 @@ export interface StoreParticipantRow {
   deaths: number;
   assists: number;
   damage_to_champions: number;
+  // Play-style numbers (overlay 0.3.8+); null for older uploads.
+  damage_taken: number | null;
+  damage_self_mitigated: number | null;
+  heals_on_teammates: number | null;
+  damage_shielded_on_teammates: number | null;
+  time_ccing_others: number | null;
+  gold_earned: number | null;
+  champ_level: number | null;
 }
 
 export interface StoreRoundRow {
@@ -39,6 +47,9 @@ export interface StoreRoundRow {
   selected_augment_slug: string | null;
   offset_seconds: number;
   ocr_confidence: number;
+  /** The grade on each card of the last screen, "" where none showed; null when the overlay sent none. */
+  shown_tiers: string[] | null;
+  tier_version: string | null;
 }
 
 export interface StoreRows {
@@ -78,6 +89,13 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         deaths: participant.stats.deaths,
         assists: participant.stats.assists,
         damage_to_champions: participant.stats.damageToChampions,
+        damage_taken: participant.stats.damageTaken ?? null,
+        damage_self_mitigated: participant.stats.damageSelfMitigated ?? null,
+        heals_on_teammates: participant.stats.healsOnTeammates ?? null,
+        damage_shielded_on_teammates: participant.stats.damageShieldedOnTeammates ?? null,
+        time_ccing_others: participant.stats.timeCcingOthers ?? null,
+        gold_earned: participant.stats.goldEarned ?? null,
+        champ_level: participant.stats.champLevel ?? null,
       });
     }
     for (const round of match.contributorRounds ?? []) {
@@ -89,6 +107,8 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         selected_augment_slug: round.selectedAugmentSlug ?? null,
         offset_seconds: round.offsetSeconds,
         ocr_confidence: round.ocrConfidence,
+        shown_tiers: round.shownTiers ? round.shownTiers.map((tier) => tier ?? "") : null,
+        tier_version: round.tierVersion ?? null,
       });
     }
   }

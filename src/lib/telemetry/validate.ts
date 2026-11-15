@@ -1,4 +1,4 @@
-import type { SafeMatchExport } from "../contracts/telemetry";
+import type { SafeMatchExport, TierLetter } from "../contracts/telemetry";
 
 // Server-side re-validation of an uploaded batch. The desktop collector
 // sanitizes before upload, but the server MUST NOT trust that — this rebuilds
@@ -38,6 +38,34 @@ function hasForbiddenKey(value: unknown): boolean {
   return false;
 }
 
+type Stats = SafeMatchExport["participants"][number]["stats"];
+type StyleField = Exclude<keyof Stats, "kills" | "deaths" | "assists" | "damageToChampions">;
+
+// The play-style numbers a newer overlay adds, each with the most a real game
+// can show (lowest, highest). Generous on purpose: a forged number fails the
+// batch, so a true outlier must never reach the ceiling.
+const STYLE_BOUNDS: Record<StyleField, [number, number]> = {
+  damageTaken: [0, 10_000_000],
+  damageSelfMitigated: [0, 10_000_000],
+  healsOnTeammates: [0, 10_000_000],
+  damageShieldedOnTeammates: [0, 10_000_000],
+  timeCcingOthers: [0, 36_000],
+  goldEarned: [0, 500_000],
+  champLevel: [1, 30],
+};
+
+/** The play-style numbers that were sent; undefined when one is not a plausible whole number. */
+function parseStyle(stats: Record<string, unknown>): Partial<Pick<Stats, StyleField>> | undefined {
+  const style: Partial<Pick<Stats, StyleField>> = {};
+  for (const [field, [low, high]] of Object.entries(STYLE_BOUNDS) as Array<[StyleField, [number, number]]>) {
+    const value = stats[field];
+    if (value === undefined) continue;
+    if (typeof value !== "number" || !Number.isInteger(value) || value < low || value > high) return undefined;
+    style[field] = value;
+  }
+  return style;
+}
+
 function parseParticipant(raw: unknown): SafeMatchExport["participants"][number] | null {
   if (!raw || typeof raw !== "object") return null;
   const p = raw as Record<string, unknown>;
@@ -57,6 +85,8 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
   ) {
     return null;
   }
+  const style = parseStyle(stats);
+  if (!style) return null;
   return {
     slot: p.slot,
     team: p.team,
@@ -69,6 +99,7 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
       deaths: stats.deaths as number,
       assists: stats.assists as number,
       damageToChampions: stats.damageToChampions as number,
+      ...style,
     },
   };
 }
@@ -91,6 +122,23 @@ function parseOffer(raw: unknown): Offer | null {
   if (!raw.every((card) => card === null || (typeof card === "string" && card.length > 0))) return null;
   if (raw.filter((card) => card === null).length > 1) return null;
   return raw as Offer;
+}
+
+const TIER_LETTERS = new Set<string>(["S+", "S", "A", "B", "C"]);
+const TIER_VERSION_PATTERN = /^[A-Za-z0-9._:+-]{1,80}$/;
+
+/**
+ * The grade shown on each card, lined up with the offer: a letter or null,
+ * and never a letter on the card that was not read. Undefined when not sent,
+ * null when malformed.
+ */
+function parseShownTiers(raw: unknown, offered: Offer): (TierLetter | null)[] | undefined | null {
+  if (raw === undefined) return undefined;
+  if (!Array.isArray(raw) || raw.length !== offered.length) return null;
+  const valid = raw.every(
+    (tier, index) => tier === null || (typeof tier === "string" && TIER_LETTERS.has(tier) && offered[index] !== null),
+  );
+  return valid ? (raw as (TierLetter | null)[]) : null;
 }
 
 function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatchExport["contributorRounds"] | null {
@@ -126,6 +174,15 @@ function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatc
     }
     const rerolledFrom = rerolled.map(parseOffer);
     if (rerolledFrom.some((screen) => screen === null)) return null;
+    const shownTiers = parseShownTiers(r.shownTiers, offered);
+    if (shownTiers === null) return null;
+    // A grade table's name only makes sense next to the grades it names.
+    if (
+      r.tierVersion !== undefined &&
+      (shownTiers === undefined || typeof r.tierVersion !== "string" || !TIER_VERSION_PATTERN.test(r.tierVersion))
+    ) {
+      return null;
+    }
     seen.add(r.round as number);
     rounds.push({
       round: r.round as ContributorRound["round"],
@@ -136,6 +193,8 @@ function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatc
         : {}),
       offsetSeconds: r.offsetSeconds as number,
       ocrConfidence: r.ocrConfidence as number,
+      ...(shownTiers ? { shownTiers } : {}),
+      ...(typeof r.tierVersion === "string" ? { tierVersion: r.tierVersion } : {}),
     });
   }
   return rounds;

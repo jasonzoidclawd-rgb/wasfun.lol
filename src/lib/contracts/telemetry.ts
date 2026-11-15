@@ -1,3 +1,6 @@
+/** The grade letters the overlay shows (overlay/src/model/presentation.ts). */
+export type TierLetter = "S+" | "S" | "A" | "B" | "C";
+
 export interface SafeMatchExport {
   schemaVersion: 1;
   gameHash: string;
@@ -18,6 +21,17 @@ export interface SafeMatchExport {
       deaths: number;
       assists: number;
       damageToChampions: number;
+      /**
+       * Play-style numbers from the client's game page (overlay 0.3.8+,
+       * sanitize.rs). Absent from older uploads, never invented as zero.
+       */
+      damageTaken?: number;
+      damageSelfMitigated?: number;
+      healsOnTeammates?: number;
+      damageShieldedOnTeammates?: number;
+      timeCcingOthers?: number;
+      goldEarned?: number;
+      champLevel?: number;
     };
   }>;
   /**
@@ -34,6 +48,15 @@ export interface SafeMatchExport {
     /** Seconds from the game's start to the first sight of the screen. */
     offsetSeconds: number;
     ocrConfidence: number;
+    /**
+     * The grade letter the overlay showed on each card of the last screen,
+     * lined up with `offeredAugmentSlugs`; null where it showed none.
+     * Overlay 0.3.8+; with `tierVersion`, it lets the site check its own
+     * grades against how the game went.
+     */
+    shownTiers?: (TierLetter | null)[];
+    /** Which grade table those letters came from, e.g. "aramkit:26.22:2026-11-14" or "bundled:<data version>". */
+    tierVersion?: string;
   }>;
   /** The `slot` of the uploader's row; only alongside `contributorRounds`. */
   contributorSlot?: string;

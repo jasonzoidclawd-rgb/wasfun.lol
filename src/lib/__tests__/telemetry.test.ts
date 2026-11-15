@@ -209,6 +209,86 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 
+  test("keeps the play-style numbers when sent and still accepts uploads without them", () => {
+    const sent = validMatch();
+    const extras = {
+      damageTaken: 31000,
+      damageSelfMitigated: 22000,
+      healsOnTeammates: 9000,
+      damageShieldedOnTeammates: 4000,
+      timeCcingOthers: 41,
+      goldEarned: 15500,
+      champLevel: 18,
+    };
+    sent.participants[0].stats = { ...sent.participants[0].stats, ...extras };
+    const result = parseBatch([sent]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].participants[0].stats).toEqual({
+        kills: 1,
+        deaths: 2,
+        assists: 3,
+        damageToChampions: 1000,
+        ...extras,
+      });
+      // A row without them stays exactly as before: no invented zeros.
+      expect(result.matches[0].participants[1].stats).toEqual({
+        kills: 1,
+        deaths: 2,
+        assists: 3,
+        damageToChampions: 1000,
+      });
+    }
+  });
+
+  test("rejects play-style numbers no real game produces", () => {
+    const bad: Array<Record<string, unknown>> = [
+      { damageTaken: -1 },
+      { goldEarned: "15500" },
+      { healsOnTeammates: 1.5 },
+      { damageSelfMitigated: 50_000_000 },
+      { champLevel: 0 },
+      { champLevel: 31 },
+      { timeCcingOthers: 100_000 },
+    ];
+    for (const extra of bad) {
+      const sent = validMatch();
+      sent.participants[0].stats = { ...sent.participants[0].stats, ...extra } as typeof sent.participants[0]["stats"];
+      expect(parseBatch([sent]).ok, JSON.stringify(extra)).toBe(false);
+    }
+  });
+
+  test("keeps the grade each card showed, lined up with the cards", () => {
+    const round = {
+      round: 1,
+      offeredAugmentSlugs: ["a", null, "c"],
+      selectedAugmentSlug: "a",
+      offsetSeconds: 180,
+      ocrConfidence: 0.67,
+      shownTiers: ["S+", null, "C"],
+      tierVersion: "aramkit:26.22:2026-11-14",
+    };
+    const result = parseBatch([validMatch({ contributorSlot: "s0", contributorRounds: [round] })]);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.matches[0].contributorRounds![0]).toMatchObject({
+        shownTiers: ["S+", null, "C"],
+        tierVersion: "aramkit:26.22:2026-11-14",
+      });
+    }
+    const bad = [
+      { ...round, shownTiers: ["S+", null] },
+      { ...round, shownTiers: ["S+", null, "D"] },
+      { ...round, shownTiers: ["S+", "A", "C"] }, // a grade on the card that was never read
+      { ...round, tierVersion: "x".repeat(81) },
+      { ...round, tierVersion: "bad version!" },
+      { ...round, shownTiers: undefined }, // a version without the grades it names
+    ];
+    for (const entry of bad) {
+      expect(parseBatch([validMatch({ contributorSlot: "s0", contributorRounds: [entry] })]).ok, JSON.stringify(entry)).toBe(false);
+    }
+  });
+
   test("rejects a gameHash that is not a lowercase sha256 hex digest", () => {
     const bad = [
       "x/../../../../other-bucket/a.png#",
