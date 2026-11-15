@@ -333,12 +333,14 @@ GAREN_P = _bin("GarenPassive", {"mSpellCalculations": {"RegenCalc": {
                            "mBreakpoints": [{"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.930233, "mLevel": 7},
                                             {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.465116, "mLevel": 14}]}]}}}}})
 # Sona W has an ARAM override and no Kiwi one; nothing published says whether Mayhem reads it.
-SONA_W = _bin("SonaW", {"DataValues": [{"name": "BaseShield", "values": [5.0, 25.0, 45.0, 65.0, 85.0, 105.0, 125.0]},
-                                       {"name": "ShieldRatio", "values": [0.25] * 7}],
-                        "mSpellCalculations": {"TotalShield": {"__type": "GameCalculation", "mFormulaParts": [
-                            {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseShield"},
-                            {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "ShieldRatio"}]}},
-                        **_override({"ARAM": {"BaseShield": [55.0, 65.0, 75.0, 85.0, 95.0, 105.0, 115.0]}})})
+# Sona W (26.22): base HealRatio 0.3, ARAM row 0.2, no Kiwi row. The wiki's ARAM: Mayhem override table
+# gives Mayhem "Heal AP ratio increased to 30% from 20%": the base value, not the ARAM row.
+SONA_W = _bin("SonaW", {"DataValues": [{"name": "BaseHeal", "values": [15.0, 30.0, 45.0, 60.0, 75.0, 90.0, 105.0]},
+                                       {"name": "HealRatio", "values": [0.3] * 7}],
+                        "mSpellCalculations": {"TotalHeal": {"__type": "GameCalculation", "mFormulaParts": [
+                            {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseHeal"},
+                            {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "HealRatio"}]}},
+                        **_override({"ARAM": {"HealRatio": [0.2] * 7}})})
 # CDragon 16.19 printed the Kiwi key as its hash: Thresh's {bffdf499} (= fnv1a "Kiwi") held 2 souls, the
 # Mayhem notes' "Passive Soul Drop: 2 => 3"; 16.20 names it Kiwi with 3.
 THRESH_1619 = _bin("ThreshPassiveSouls", {"DataValues": [{"name": "SoulsToGainOnPickUp", "values": [1.0] * 7}],
@@ -371,12 +373,11 @@ class ModeOverrideTests(unittest.TestCase):
         self.assertAlmostEqual(base[1], 0.101)
         self.assertEqual(run(garen, "RegenCalc", stats={"level": 1}).from_mode, ["RegenCalc"])
 
-    def test_an_aram_only_override_is_not_assumed_for_mayhem(self):
+    def test_an_aram_only_row_does_not_apply_in_mayhem(self):
         sona = _spell(SONA_W, "SonaW")
-        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}),
-                         (None, ["mode Kiwi: BaseShield has only an ARAM override"]))
-        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}, mode="ARAM"), (65.0, []))
-        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}, mode=None), (25.0, []))
+        self.assertEqual(evaluate(sona, "TotalHeal", stats={"ap": 100}), (60.0, []))  # rank 1: 30 + 30% AP
+        self.assertEqual(run(sona, "TotalHeal", stats={"ap": 100}).from_mode, [])
+        self.assertEqual(evaluate(sona, "TotalHeal", stats={"ap": 100}, mode="ARAM"), (50.0, []))
 
     def test_a_hashed_mode_key_is_the_same_mode(self):
         thresh = _spell(THRESH_1619, "ThreshPassiveSouls")

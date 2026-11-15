@@ -119,9 +119,12 @@ FIELDS = {
 # K'Sante W "45%", Lee Sin "Q2 Damage: 60-180 => 80-240" (ranks 1-5) and Garen's passive "2%-12%" exactly.
 # (Lee Sin's Kiwi W ShieldValue row reads 140-380 at ranks 1-5, not the notes' "80-320": not a pin.)
 ARAM_MAYHEM_MODE_KEY = "Kiwi"
-# Kiwi copies most ARAM rows (49 of 55 spells with both). Whether Mayhem reads an ARAM row that Kiwi
-# lacks is not published, so a name overridden only for ARAM is named as missing in Kiwi mode.
-UNPINNED_FALLBACK = {"Kiwi": "ARAM"}
+# A mode reads only its own rows; a name without one keeps its base value, never another mode's row.
+# Pinned by the wiki's ARAM: Mayhem override table on the 26.22 names that have an ARAM row but no Kiwi
+# row: Sona W "Heal AP ratio ... 30% from 20%" and "Shield AP ratio ... 25%" (base 0.3 and 0.25, ARAM
+# HealRatio 0.2), Karma Soulflare "40 to 220 from 40 to 190" (base QBonusDamage ranks 1-4, ARAM 40-190),
+# Volibear E "14% ... from 11%" (base 0.14, ARAM 0.11). The bins agree: every one of the 55 spells with
+# both rows repeats each ARAM name in its Kiwi row, which no inheriting mode would need.
 
 
 def _mode_entry(modes: Any, mode: str | None) -> dict[str, Any]:
@@ -144,22 +147,16 @@ def _same_name(table: dict[str, Any], name: str) -> str:
     return same[0] if len(same) == 1 else name
 
 
-def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], dict[str, Any], set[Any], set[Any]]:
-    """(values, calculations, (group, name) taken from the override, (group, name) whose mode value is unknown)."""
+def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], dict[str, Any], set[Any]]:
+    """(values, calculations, (group, name) taken from the override)."""
     values, calculations = dict(spell.get("values") or {}), dict(spell.get("calculations") or {})
-    modes = spell.get("modes")
-    chosen, overridden, unknown = _mode_entry(modes, mode), set(), set()
+    chosen, overridden = _mode_entry(spell.get("modes"), mode), set()
     for group, table in (("values", values), ("calculations", calculations)):
         for name, value in (chosen.get(group) or {}).items():
             name = _same_name(table, name)
             table[name] = value
             overridden.add((group, name))
-        fallback = _mode_entry(modes, UNPINNED_FALLBACK.get(mode or ""))
-        for name in fallback.get(group) or {}:
-            name = _same_name(table, name)
-            if (group, name) not in overridden:
-                unknown.add((group, name))
-    return values, calculations, overridden, unknown
+    return values, calculations, overridden
 
 
 def _named(node: dict[str, Any]) -> dict[str, Any]:
@@ -178,12 +175,11 @@ def _named(node: dict[str, Any]) -> dict[str, Any]:
 class Evaluation:
     def __init__(self, calculations: dict[str, Any], values: dict[str, Any], *, rank: int, stats: dict[str, float],
                  effects: list[Any] | None = None, spells: dict[str, Any] | None = None, mode: str | None = None,
-                 overridden: set[Any] | None = None, unknown: set[Any] | None = None):
+                 overridden: set[Any] | None = None):
         self.calculations = calculations
         self.values = values
         self.mode = mode
         self.overridden = overridden or set()
-        self.unknown = unknown or set()
         self.from_mode: list[str] = []
         self.result: float | None = None
         self.rank = rank
@@ -197,18 +193,14 @@ class Evaluation:
         if what not in self.missing:
             self.missing.append(what)
 
-    def _from_mode(self, group: str, name: str, overridden: set[Any], unknown: set[Any], label: str = "") -> bool:
-        """False (and named) when the mode's value is unknown; records a name the override supplied."""
-        if (group, name) in unknown:
-            self._miss(f"mode {self.mode}: {label}{name} has only an {UNPINNED_FALLBACK[self.mode or '']} override")
-            return False
+    def _from_mode(self, group: str, name: str, overridden: set[Any], label: str = "") -> None:
+        """Record a name the override supplied."""
         if (group, name) in overridden and label + name not in self.from_mode:
             self.from_mode.append(label + name)
-        return True
 
     def value(self, name: Any, values: dict[str, Any] | None = None,
-              view: tuple[set[Any], set[Any], str] | None = None) -> float | None:
-        overridden, unknown, label = view or (self.overridden, self.unknown, "")
+              view: tuple[set[Any], str] | None = None) -> float | None:
+        overridden, label = view or (self.overridden, "")
         values = self.values if values is None else values
         if not isinstance(name, str):
             self._miss("data value without a name")
@@ -221,8 +213,7 @@ class Evaluation:
             # (Fiora Q asks for BADRatio, the spell holds bADRatio); only a unique match counts.
             same = [k for k in values if k.lower() == name.lower()]
             name = same[0] if len(same) == 1 else name
-        if not self._from_mode("values", name, overridden, unknown, label):
-            return None
+        self._from_mode("values", name, overridden, label)
         raw = values.get(name)
         if isinstance(raw, list):
             if not raw:
@@ -273,8 +264,7 @@ class Evaluation:
         if tree is None:
             self._miss(f"calculation {name}")
             return None
-        if not self._from_mode("calculations", name, self.overridden, self.unknown):
-            return None
+        self._from_mode("calculations", name, self.overridden)
         if name in self._stack:
             self._miss(f"calculation {name} refers to itself")
             return None
@@ -372,8 +362,8 @@ class Evaluation:
             if len(match) != 1:
                 self._miss(f"spell {source}")
                 return None
-            values, _, overridden, unknown = mode_view(self.spells[match[0]] or {}, self.mode)
-            return self.value(part.get("DataValue"), values, (overridden, unknown, f"{match[0]}."))
+            values, _, overridden = mode_view(self.spells[match[0]] or {}, self.mode)
+            return self.value(part.get("DataValue"), values, (overridden, f"{match[0]}."))
         if kind == "SumOfSubPartsCalculationPart":
             parts = self._all(part.get("mSubparts"))
             return None if parts is None else sum(parts)
@@ -501,9 +491,9 @@ def run(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, flo
     `spells` (the champion's other spell entries by name) lets a part read another spell's data value.
     `mode` picks the game mode's overrides (default ARAM: Mayhem); None gives the base (Rift) numbers.
     """
-    values, calculations, overridden, unknown = mode_view(spell, mode)
+    values, calculations, overridden = mode_view(spell, mode)
     evaluation = Evaluation(calculations, values, rank=rank, stats=stats or {}, effects=spell.get("effects"),
-                            spells=spells, mode=mode, overridden=overridden, unknown=unknown)
+                            spells=spells, mode=mode, overridden=overridden)
     result = evaluation.calculation(name)
     evaluation.result = result if not evaluation.missing else None
     return evaluation
