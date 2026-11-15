@@ -404,16 +404,21 @@ class Evaluation:
             if not 1 <= level <= 18:  # nothing pins the curve outside its end points
                 self._miss(f"level {level} outside interpolation end points")
                 return None
-            # Level 1 = start and 18 = end are pinned (Kayn passive 0.2 - 0.4 = "20% - 40%"). Linear in
-            # between holds for the plain part (Irelia passive 10 - 25: the wiki's 10.88 at level 2); for
-            # the named part and the stat-progression flag the wiki contradicts itself (Gnar's named
-            # 100 - 831 drawn as stat growth, Kayn's linear, Akshan's flagged shield linear), so levels
-            # 2-17 are named as missing.
-            if (kind != "ByCharLevelInterpolationCalculationPart" or part.get("mScaleByStatProgressionMultiplier")) \
-                    and level not in (1, 18):
-                self._miss(f"level {level} between interpolation end points")
-                return None
-            return start + (end - start) * (level - 1) / 17
+            # Level 1 = start and 18 = end (Kayn passive 0.2 - 0.4 = "20% - 40%"). In between,
+            # mScaleByStatProgressionMultiplier picks Riot's stat-growth curve, (L-1)(0.7025 + 0.0175(L-1))
+            # seventeenths of the way, which is 1 at level 18; without it the part is linear. The wiki's
+            # level formulas never cross the flag: all 12 flagged parts with one are the growth curve (Yasuo
+            # passive "125+((600-125)/17*(x-1)*(0.7025+0.0175*(x-1)))", Akshan's shield, Olaf W, Zeri Q,
+            # Rumble, Malzahar, Lillia) and all 41 unflagged ones linear (Orianna passive
+            # "10 + (50-10)/17*(x-1)", Akshan's move speed "20 to 75" beside his flagged shield), and Mega
+            # Gnar's flagged AD/armor/MR are his stat growth exactly (6 + 2.5, 3.5 + 3, 3.5 + 3.5 per level).
+            # The named part has no flag field and reads linear (Rek'Sai "9 + (20-9)/17*(x-1)", Zaahen,
+            # Udyr Q, Nocturne). Its one disagreement is Gnar's named health bonus 100 - 831, which the wiki
+            # draws from Mega Gnar's stat file (100 + 43 per level of stat growth), not from this tooltip part.
+            step = (level - 1) / 17
+            if kind == "ByCharLevelInterpolationCalculationPart" and part.get("mScaleByStatProgressionMultiplier"):
+                step *= 0.7025 + 0.0175 * (level - 1)
+            return start + (end - start) * step
         if kind == "CooldownMultiplierCalculationPart":
             # The owner's cooldown factor from ability haste, 100 / (100 + haste): every one of its 17 uses
             # multiplies a base cooldown (Heimerdinger kit 20 s, Olaf Q's 2.5 s refund, Katarina E's

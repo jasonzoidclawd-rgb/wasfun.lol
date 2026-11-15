@@ -123,6 +123,24 @@ class MorePartTests(unittest.TestCase):
         self.assertAlmostEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed": 1})[0], 0.3)
         self.assertEqual(evaluate(udyr, "{aedeb4cc}"), (None, ["input elapsed.{c295b00e}"]))
 
+    def test_interpolation_curves_from_real_trees(self):
+        # Cut from the 26.22 bins via the adapter. Yasuo passive ShieldValue is flagged: the wiki's
+        # "125+((600-125)/17*(x-1)*(0.7025+0.0175*(x-1)))" at every level. Rek'Sai passive HealAmount
+        # (named part, 0.09 - 0.2 of max health) is the wiki's "9 + (20-9)/17*(x-1)" % at every level.
+        yasuo = {"calculations": {"ShieldValue": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 600.0,
+             "mScaleByStatProgressionMultiplier": True, "mStartValue": 125.0}]}}}
+        reksai = {"values": {"HealPercentStartValue": 0.09, "HealPercentEndValue": 0.2}, "calculations": {
+            "HealAmount": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "StatBySubPartCalculationPart", "mStat": 12, "mSubpart": {
+                    "EndDataValue": "HealPercentEndValue", "StartDataValue": "HealPercentStartValue",
+                    "__type": "{ee18a47b}"}}]}}}
+        for x in range(1, 19):
+            self.assertAlmostEqual(evaluate(yasuo, "ShieldValue", stats={"level": x})[0],
+                                   125 + ((600 - 125) / 17 * (x - 1) * (0.7025 + 0.0175 * (x - 1))))
+            self.assertAlmostEqual(evaluate(reksai, "HealAmount", stats={"level": x, "health": 1000})[0],
+                                   10 * (9 + (20 - 9) / 17 * (x - 1)))
+
     def test_cooldown_multiplier_is_haste(self):
         # Taric passive CDR, cut from the 26.22 bin via the adapter: 1 + (1 + CooldownMultiplier x -1). The wiki's Bravado
         # table reads "1 + ( Haste / ( Haste + 100 ) )" seconds at 0, 10, ... 100 ability haste.
@@ -291,10 +309,13 @@ class PinnedByRiotDataTests(unittest.TestCase):
         self.assertEqual([lv("KatarinaP.TotalDamage", n)[0] for n in (1, 18)], [68.1846, 240.015])  # "68 - 240"
         self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 1)[0], 0.2)
         self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 18)[0], 0.4)
-        # between the end points the curve is not pinned (the wiki draws Kayn linear but Gnar's
-        # same part as stat growth, and Akshan's stat-growth flag as linear): named, never guessed
-        self.assertEqual(lv("KaynP.KaynAssBonusDamage", 11), (None, ["level 11 between interpolation end points"]))
-        self.assertEqual(lv("AkshanP.TotalShieldAmount", 11, bonus_ad=0), (None, ["level 11 between interpolation end points"]))
+        # mScaleByStatProgressionMultiplier picks Riot's stat-growth curve: Akshan's flagged shield is the
+        # wiki's "40+(240/17)*(x-1)*(0.7025+0.0175*(x-1))", his unflagged move speed beside it "20 to 75"
+        growth = lambda s, e, n: s + (e - s) / 17 * (n - 1) * (0.7025 + 0.0175 * (n - 1))
+        for n in range(1, 19):
+            self.assertAlmostEqual(lv("AkshanP.TotalShieldAmount", n, bonus_ad=0)[0], growth(40, 280, n))
+        # the named part carries no flag and is linear like the unflagged plain part (Kayn 20% - 40%)
+        self.assertAlmostEqual(lv("KaynP.KaynAssBonusDamage", 11)[0], 0.2 + 0.2 * 10 / 17)
         self.assertEqual(lv("AkshanP.TotalShieldAmount", 18, bonus_ad=0)[0], 280.0)
         # the plain part is linear (Irelia passive 10 - 25% attack speed: wiki 10.88 at level 2)
         self.assertAlmostEqual(lv("IreliaP.SingleStackAS", 2)[0], 10.88, places=2)
