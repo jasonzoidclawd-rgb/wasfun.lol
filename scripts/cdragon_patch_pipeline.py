@@ -28,6 +28,7 @@ from cdragon_entity_adapters import (
     normalize_champion_entities,
     normalize_item_entities,
     extract_base_stats_from_bin,
+    champion_spell_numbers,
 )
 from cdragon_snapshot_diff import (
     ENTITY_TYPES,
@@ -508,7 +509,12 @@ def fetch_branch_entities(
             raise
         if not isinstance(bin_payload, dict):
             raise SnapshotValidationError(f"malformed champion bin for {raw_id}")
+        spells = champion_spell_numbers(bin_payload)
+        if spells:
+            spell_numbers[str(raw_id)] = spells
         return str(raw_id), detail, extract_base_stats_from_bin(bin_payload), None
+
+    spell_numbers: dict[str, dict[str, Any]] = {}
 
     details: dict[str, dict[str, Any]] = {}
     base_stats: dict[str, dict[str, Any]] = {}
@@ -567,6 +573,10 @@ def fetch_branch_entities(
     }
     if report is not None:
         report["champion_acquisition"] = acquisition
+        report["champion_spells"] = {
+            canonical_id: spell_numbers[canonical_id]
+            for canonical_id in sorted(spell_numbers) if canonical_id in details
+        }
 
     if skipped["derived_variant"] or skipped["missing_character_bin"]:
         print(
@@ -706,6 +716,32 @@ def _latest_patch_label(internal_dir: Path, source_version: str) -> str:
     return str(patch) if isinstance(patch, str) and patch else source_version
 
 
+CHAMPION_SPELLS_FILE = "champion-spell-numbers.json"
+
+
+def champion_spells_payload(
+    spells: dict[str, Any],
+    previous: dict[str, Any] | None,
+    retained: list[str],
+    *,
+    source_version: str,
+    source_patch_label: str,
+    observed_at: str,
+) -> dict[str, Any]:
+    """The champion-spell-numbers.json body; a champion whose bin was not read keeps its last numbers."""
+    carried = {k: v for k, v in ((previous or {}).get("champions") or {}).items() if k in set(retained)}
+    return {
+        "schema_version": 1,
+        "source_version": source_version,
+        "source_patch_label": source_patch_label,
+        "observed_at": observed_at,
+        "note": "CommunityDragon champion bins: every SpellObject's DataValues and "
+                "mSpellCalculations; slots name the passive (P) and Q/W/E/R. Read with "
+                "scripts/cdragon_formulas.py, which also names {hash} keys.",
+        "champions": dict(sorted({**carried, **spells}.items())),
+    }
+
+
 def promote_branch(
     branch: str,
     *,
@@ -771,6 +807,22 @@ def promote_branch(
         }
     update["acquisition"] = acquisition
     update["degraded"] = bool(retained or bootstrapped)
+
+    # Spell numbers (passives included) for computing damage claims. A file of
+    # its own, never part of the diffed champion snapshot, so adding it cannot
+    # surface as a balance change; a champion whose bin was not read keeps its
+    # last observed numbers.
+    spells = report.get("champion_spells")
+    if branch == "latest" and spells:
+        path = internal_dir / CHAMPION_SPELLS_FILE
+        previous_spells = _read_json(path)
+        body = champion_spells_payload(
+            spells, previous_spells, retained,
+            source_version=source_version, source_patch_label=source_patch_label, observed_at=now,
+        )
+        # rewrite only when a number moved: the file is large and runs are twice a day
+        if (previous_spells or {}).get("champions") != body["champions"]:
+            values[path] = body
 
     atomic_write_many(values)
     return update

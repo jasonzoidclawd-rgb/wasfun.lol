@@ -99,6 +99,20 @@ class LedgerTests(unittest.TestCase):
         self.assertTrue(watch.validate_claims([{**good, "t": "13s"}]))
         self.assertTrue(watch.validate_claims([{**good, "evidence": [{"source_kind": "creator_video", "ref": "v"}]}]))
 
+    def test_needs_test_must_be_decidable(self):
+        base = {"id": "x", "creator": "fytzjy", "video_id": "v", "t": "0:13", "claim": "c",
+                "kind": "interaction", "patch": "26.22", "status": "needs_test", "checked_at": "2026-11-15"}
+        self.assertTrue(watch.validate_claims([base]))                                   # no prediction
+        self.assertEqual(watch.validate_claims([{**base, "not_formula": "direction only"}]), [])
+        add = {"hypothesis": "add", "formula": "1 + 2*(0.45+0.30)", "expected": 2.5}
+        mul = {"hypothesis": "mul", "formula": "(1.45+0.30)**2", "expected": 3.0625}
+        ok = {**base, "predictions": [add, mul], "measure": "crit / non-crit R damage"}
+        self.assertEqual(watch.validate_claims([ok]), [])
+        self.assertTrue(watch.validate_claims([{**ok, "predictions": [add]}]))           # one hypothesis
+        self.assertTrue(watch.validate_claims([{**ok, "predictions": [add, {**mul, "expected": 2.5}]}]))
+        self.assertTrue(watch.validate_claims([{**ok, "measure": ""}]))
+        self.assertTrue(watch.validate_claims([{**ok, "predictions": [add, {**mul, "expected": "3"}]}]))
+
     def test_sources_config(self):
         cfg = json.loads((ROOT / "data" / "creators" / "sources.json").read_text(encoding="utf-8"))
         self.assertEqual({c["platform"] for c in cfg["creators"]}, {"youtube", "xiaohongshu"})

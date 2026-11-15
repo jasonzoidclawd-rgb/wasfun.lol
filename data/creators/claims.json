@@ -58,6 +58,11 @@
     "source_kind": "wiki",
     "ref": "public/data/augments.json no-mana-no-problem wikiDescription",
     "note": "裝備法力全部轉成 AP（每 10 點 0.8 AP）再加 15% AP；機制吻合。是否淨負收益要用瑞茲被動數值算過或實測"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon-augment-latest.json NoManaNoProblem (Calc_ManaToAP, Calc_APPerMana via scripts/cdragon_formulas.py); ryze.bin RyzePassive",
+    "note": "增幅：每 10 點裝備法力換 0.8 AP。瑞茲被動：每 100 AP 最大法力 +10%（PercentManaIncrease 10 / APAmount 100），另有 0.05 AP 係數。所以是「AP 變法力、額外法力變傷害」，不是影片說的法力變 AP 循環；淨收益要等 champion-spell-numbers.json 有 Q 的額外法力係數後代入算"
    }
   ],
   "checked_at": "2026-11-15"
@@ -81,7 +86,8 @@
     "note": "wiki 只寫火箭朝游標慢慢轉向，沒提面向；需自訂遊戲實測"
    }
   ],
-  "checked_at": "2026-11-15"
+  "checked_at": "2026-11-15",
+  "not_formula": "火箭有沒有掉頭是方向，不是數值；看重播畫面即可判定"
  },
  {
   "id": "erdeng-6ad35287-keybinds",
@@ -96,7 +102,8 @@
   "patch": "26.22",
   "status": "needs_test",
   "evidence": [],
-  "checked_at": "2026-11-15"
+  "checked_at": "2026-11-15",
+  "not_formula": "客戶端操作設定，沒有可計算的遊戲數值"
  },
  {
   "id": "erdeng-6aec39a1-jeweled-crit-stacking",
@@ -122,7 +129,25 @@
     "note": "兩張都只有 CritDamage 1.45，看不出疊法。自訂遊戲：凱特琳拿寶石手鍊（再加寶石手套）+ 無盡，對同一目標放大，比對暴擊與未暴擊的傷害數字"
    }
   ],
-  "checked_at": "2026-11-15"
+  "checked_at": "2026-11-15",
+  "measure": "凱特琳只出無盡（+30% 暴傷），對同一木樁放大，暴擊傷害 ÷ 未暴擊傷害",
+  "predictions": [
+   {
+    "hypothesis": "只拿寶石手鍊（對照組）",
+    "formula": "1.45 + 0.30",
+    "expected": 1.75
+   },
+   {
+    "hypothesis": "兩張都拿、wiki 的加法（兩次暴擊判定，暴傷相加）",
+    "formula": "1 + 2 × (0.45 + 0.30)",
+    "expected": 2.5
+   },
+   {
+    "hypothesis": "兩張都拿、影片的相乘",
+    "formula": "(1.45 + 0.30) × (1.45 + 0.30)",
+    "expected": 3.0625
+   }
+  ]
  },
  {
   "id": "erdeng-6aeed79c-bees-onhit-x1-6",
@@ -169,7 +194,20 @@
     "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
    }
   ],
-  "checked_at": "2026-11-15"
+  "checked_at": "2026-11-15",
+  "measure": "冷卻好時只用雪球打中英雄，數雪球命中後 2 秒內出現的蜂巢傷害次數",
+  "predictions": [
+   {
+    "hypothesis": "雪球算「命中英雄的技能」",
+    "formula": "蜂巢觸發 1 次",
+    "expected": 1
+   },
+   {
+    "hypothesis": "召喚師技能不算",
+    "formula": "蜂巢觸發 0 次",
+    "expected": 0
+   }
+  ]
  },
  {
   "id": "erdeng-6af0342f-boom-purist-haste",
@@ -211,7 +249,20 @@
     "note": "純粹卡面說轉換全部攻速；低音轟鳴只寫下一擊「更快」，王冠是總攻速 +%，兩者會不會被換算資料看不出。自訂遊戲：拿純粹 + 低音轟鳴，放技能前後看屬性面板的技能急速；王冠疊層前後同樣比對"
    }
   ],
-  "checked_at": "2026-11-15"
+  "checked_at": "2026-11-15",
+  "measure": "拿純粹 - 法師 + 低音轟鳴，放技能前後讀屬性面板的技能急速差",
+  "predictions": [
+   {
+    "hypothesis": "低音轟鳴的臨時攻速也被換算",
+    "formula": "200% 攻速 × Haste_Per_AS 0.65",
+    "expected": 130
+   },
+   {
+    "hypothesis": "只換算常駐攻速",
+    "formula": "臨時攻速不換算",
+    "expected": 0
+   }
+  ]
  },
  {
   "id": "erdeng-6af0342f-crown-vs-deathcap",

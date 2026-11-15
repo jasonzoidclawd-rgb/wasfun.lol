@@ -58,6 +58,24 @@ missing lines and simplified Chinese game slang.
    - mechanic: wiki text and Riot tooltips in public/data/augments.json, abilities.json.
    - interaction / setting / anything only play can show: `needs_test`, with a
      one-line test in `evidence[].note` (what to do in a custom game, what to look for).
+   - **Damage follows code, so every damage or stat claim is measurable** (owner rule
+     2026-11-15). Compute it: values from CommunityDragon
+     (`python3 scripts/cdragon_formulas.py augment <slug>` /
+     `champion <slug> [--slot P|Q|W|E|R]` prints an augment's or a champion's spell
+     numbers, passives included, with `{hash}` names given back), damage math from
+     `src/lib/data/damage-calculations.ts` (armor/MR, pen, crit), haste as
+     `1 - 100/(100+haste)`. If our files hold the whole formula, the claim ends verified,
+     partly or wrong with the computed number in the note, never needs_test. When a piece is
+     missing (how two effects stack, what counts as a trigger, a passive or an unnamed
+     `{hash}` value our files lack), say which piece in the note and give the row
+     `predictions`: two or more hypotheses, each `{hypothesis, formula, expected}` with the
+     number it predicts for the same test, plus `measure` (the number to read in the custom
+     game: a damage ratio, a stat panel value, a count). Pick test inputs where the
+     hypotheses predict different numbers. Only a claim with no number at all (a direction,
+     a key binding) takes `not_formula` instead. `check-claims` enforces this.
+   - A measured result settles a rule, not one claim: write it to the knowledge base
+     §8 已確認 as a rule ("暴傷加法疊", "召喚師技能不算技能命中") and later claims that depend on
+     it are computed from it (`source_kind` custom_game, `ref` = that V row), no new test.
    - verified = our evidence says the same; partly = right direction, wrong detail
      (say which); wrong = our evidence contradicts it.
    Evidence `source_kind` is one of riot_notes, riot_game_data, aramkit, wiki,

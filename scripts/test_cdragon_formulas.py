@@ -1,0 +1,54 @@
+"""Offline checks for champion spell numbers and {hash} naming (no network)."""
+import unittest
+
+import cdragon_formulas as cf
+from cdragon_entity_adapters import champion_spell_numbers
+
+RYZE_BIN = {
+    "Characters/Ryze/CharacterRecords/Root": {
+        "__type": "CharacterRecord",
+        "mCharacterPassiveSpell": "Characters/Ryze/Spells/RyzePassiveAbility/RyzePassive",
+        "spellNames": ["RyzeQWrapper", "RyzeW", "RyzeE", "RyzeR"],
+    },
+    "Characters/Ryze/Spells/RyzePassiveAbility/RyzePassive": {
+        "__type": "SpellObject", "ObjectName": "RyzePassive", "mSpell": {
+            "DataValues": [{"name": "BonusManaDamage", "values": [0.030000001192092896] * 7},
+                           {"name": "APToMana", "values": [0.1] * 7}],
+            "mSpellCalculations": {"{6ab2c0c4}": {"__type": "GameCalculation", "mDisplayAsPercent": True,
+                                                  "mFormulaParts": [{"mDataValue": "BonusManaDamage"}]}},
+        }},
+    "Characters/Ryze/Spells/RyzeQWrapper": {"__type": "SpellObject", "ObjectName": "RyzeQWrapper", "mSpell": {
+        "DataValues": [{"name": "QBaseDamage", "values": [70.0, 90.0, 110.0, 130.0, 150.0, 170.0, 190.0]}]}},
+    "Characters/Ryze/Spells/RyzeW": {"__type": "SpellObject", "ObjectName": "RyzeW", "mSpell": {}},
+    "Characters/Ryze/Spells/Helper": {"__type": "SpellObject", "ObjectName": "RyzeHelper", "mSpell": {
+        "DataValues": [{"name": "Radius", "values": [300.0] * 7}]}},
+}
+
+
+class SpellNumberTests(unittest.TestCase):
+    def test_passive_and_slots_come_from_the_character_record(self):
+        out = champion_spell_numbers(RYZE_BIN)
+        self.assertEqual(out["slots"], {"P": "RyzePassive", "Q": "RyzeQWrapper", "W": "RyzeW"})
+        self.assertEqual(out["spells"]["RyzePassive"]["values"], {"BonusManaDamage": 0.03, "APToMana": 0.1})
+        self.assertEqual(out["spells"]["RyzeQWrapper"]["values"]["QBaseDamage"][0], 70.0)
+        calc = out["spells"]["RyzePassive"]["calculations"]["{6ab2c0c4}"]
+        self.assertEqual(calc, {"__type": "GameCalculation", "mFormulaParts": [{"mDataValue": "BonusManaDamage"}]})
+        self.assertIn("RyzeHelper", out["spells"])          # helper spells kept: passives live there too
+        self.assertNotIn("RyzeW", out["spells"])            # no numbers, nothing kept
+        self.assertEqual(champion_spell_numbers({"x": {"__type": "CharacterRecord"}}), {})
+
+
+class HashNameTests(unittest.TestCase):
+    def test_fnv1a_matches_communitydragon(self):
+        # names read back from the 26.22 snapshot: tooltip @Calc_ManaToAP@ = {8e5ab46a}
+        self.assertEqual(cf.fnv1a("Calc_ManaToAP"), "8e5ab46a")
+        self.assertEqual(cf.fnv1a("MaxButterfly"), "96606d80")
+
+    def test_name_hashes_renames_only_matches(self):
+        groups = {"formulas": {"{8e5ab46a}.0.Number": 10.0, "{deadbeef}.0.Number": 1.0}}
+        named = cf.name_hashes(groups, cf.tokens_of("(@Calc_ManaToAP@ Mana)"))
+        self.assertEqual(named["formulas"], {"Calc_ManaToAP.0.Number": 10.0, "{deadbeef}.0.Number": 1.0})
+
+
+if __name__ == "__main__":
+    unittest.main()
