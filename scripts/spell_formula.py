@@ -118,7 +118,7 @@ FIELDS = {
 # (Kiwi 0.67, ARAM 0.5), Garen "W Passive Stacks: 0.4 => 0.75" (Kiwi 0.75, ARAM 0.4); and Kiwi rows give
 # K'Sante W "45%", Lee Sin "Q2 Damage: 60-180 => 80-240" (ranks 1-5) and Garen's passive "2%-12%" exactly.
 # (Lee Sin's Kiwi W ShieldValue row reads 140-380 at ranks 1-5, not the notes' "80-320": not a pin.)
-MAYHEM_MODE = "Kiwi"
+ARAM_MAYHEM_MODE_KEY = "Kiwi"
 # Kiwi copies most ARAM rows (49 of 55 spells with both). Whether Mayhem reads an ARAM row that Kiwi
 # lacks is not published, so a name overridden only for ARAM is named as missing in Kiwi mode.
 UNPINNED_FALLBACK = {"Kiwi": "ARAM"}
@@ -495,7 +495,7 @@ class Evaluation:
 
 
 def run(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, float] | None = None,
-        spells: dict[str, Any] | None = None, mode: str | None = MAYHEM_MODE) -> Evaluation:
+        spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> Evaluation:
     """Evaluate one calculation; the result is `.result`, gaps `.missing`, override names `.from_mode`.
 
     `spells` (the champion's other spell entries by name) lets a part read another spell's data value.
@@ -510,7 +510,7 @@ def run(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, flo
 
 
 def evaluate(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, float] | None = None,
-             spells: dict[str, Any] | None = None, mode: str | None = MAYHEM_MODE) -> tuple[float | None, list[str]]:
+             spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> tuple[float | None, list[str]]:
     """(number, missing) for one calculation of a spell entry {"values", "calculations", "effects", "modes"}."""
     evaluation = run(spell, name, rank=rank, stats=stats, spells=spells, mode=mode)
     return evaluation.result, evaluation.missing
@@ -555,8 +555,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("rest", nargs="*", help="champion: SLOT [CALC]; augment: [CALC]")
     parser.add_argument("--rank", type=int, default=1, help="ability rank (index into rank lists)")
     parser.add_argument("--stat", action="append", default=[], metavar="NAME=VALUE")
-    parser.add_argument("--mode", default=MAYHEM_MODE,
-                        help=f"game mode override to apply (default {MAYHEM_MODE} = ARAM Mayhem); 'base' = Summoner's Rift")
+    parser.add_argument("--mode", default=ARAM_MAYHEM_MODE_KEY,
+                        help=f"game mode override to apply (default {ARAM_MAYHEM_MODE_KEY} = ARAM Mayhem); 'base' = Summoner's Rift")
     args = parser.parse_args(argv)
     mode = None if args.mode.lower() in ("base", "none") else args.mode
     slot = args.rest[0] if args.kind == "champion" and args.rest else None
