@@ -1,7 +1,13 @@
 """Offline checks for the spell formula evaluator (trees shaped like CommunityDragon's)."""
+import contextlib
+import io
+import json
 import unittest
+from unittest import mock
 
-from spell_formula import evaluate
+from cdragon_entity_adapters import champion_spell_numbers
+import spell_formula
+from spell_formula import evaluate, run
 
 # Caitlyn R as read from caitlyn.bin on 2026-11-15 (Mac mini): base + 100% bonus AD, times
 # 1 + 0.3 x crit chance x (crit damage - 1)
@@ -293,6 +299,110 @@ class PinnedByRiotDataTests(unittest.TestCase):
     def test_external_data_value_reads_the_named_spell(self):
         self.assertEqual(evaluate(ELISE, "Bonus", spells=ELISE["spells"]), (10.0, []))
         self.assertEqual(evaluate(ELISE, "Bonus"), (None, ["spell EliseSpiderEInitial"]))
+
+
+def _override(mode_rows):
+    return {"DataValuesModeOverride": {m: {"SpellDataValues": [{"name": n, "values": v, "__type": "SpellDataValue"}
+                                                             for n, v in rows.items()], "__type": "SpellDataValueVector"}
+                                       for m, rows in mode_rows.items()}}
+
+
+def _bin(name, spell):
+    return {f"Characters/X/Spells/{name}": {"__type": "SpellObject", "ObjectName": name, "mSpell": spell}}
+
+
+# 26.22 champion bins, cut down to the spell (values in full). Riot's ARAM: Mayhem 26.20 notes give the
+# Mayhem numbers: Lee Sin "Q2 Damage: 60-180 => 80-240", Garen "Passive Regen: 1.5%-10.1% => 2%-12%".
+LEE_Q = _bin("LeeSinQOne", {"DataValues": [{"name": "Q2BaseDamage", "values": [30.0, 60.0, 90.0, 120.0, 150.0, 180.0, 210.0]},
+                                           {"name": "Q2ADRatio", "values": [0.9] * 7}],
+                            "mSpellCalculations": {"RecastDamage": {"__type": "GameCalculation", "mFormulaParts": [
+                                {"__type": "NamedDataValueCalculationPart", "mDataValue": "Q2BaseDamage"},
+                                {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "Q2ADRatio", "mStat": 2,
+                                 "mStatFormula": 2}]}},
+                            **_override({"Kiwi": {"Q2BaseDamage": [80.0, 80.0, 120.0, 160.0, 200.0, 240.0, 280.0]},
+                                         "cherry": {"Q2BaseDamage": [1.0] * 7}})})
+GAREN_P = _bin("GarenPassive", {"mSpellCalculations": {"RegenCalc": {
+    "__type": "GameCalculation", "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 0.01},
+    "mFormulaParts": [{"__type": "ByCharLevelBreakpointsCalculationPart", "mLevel1Value": 1.5, "mInitialBonusPerLevel": 0.2,
+                       "mBreakpoints": [{"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.8, "mLevel": 7},
+                                        {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.4, "mLevel": 14}]}]}},
+    "{66185ec4}": {"Kiwi": {"__type": "{4acf67d2}", "Calculations": {"RegenCalc": {
+        "__type": "GameCalculation", "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 0.01},
+        "mFormulaParts": [{"__type": "ByCharLevelBreakpointsCalculationPart", "mLevel1Value": 2.0,
+                           "mInitialBonusPerLevel": 0.232558,
+                           "mBreakpoints": [{"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.930233, "mLevel": 7},
+                                            {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 0.465116, "mLevel": 14}]}]}}}}})
+# Sona W has an ARAM override and no Kiwi one; nothing published says whether Mayhem reads it.
+SONA_W = _bin("SonaW", {"DataValues": [{"name": "BaseShield", "values": [5.0, 25.0, 45.0, 65.0, 85.0, 105.0, 125.0]},
+                                       {"name": "ShieldRatio", "values": [0.25] * 7}],
+                        "mSpellCalculations": {"TotalShield": {"__type": "GameCalculation", "mFormulaParts": [
+                            {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseShield"},
+                            {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "ShieldRatio"}]}},
+                        **_override({"ARAM": {"BaseShield": [55.0, 65.0, 75.0, 85.0, 95.0, 105.0, 115.0]}})})
+# CDragon 16.19 printed the Kiwi key as its hash: Thresh's {bffdf499} (= fnv1a "Kiwi") held 2 souls, the
+# Mayhem notes' "Passive Soul Drop: 2 => 3"; 16.20 names it Kiwi with 3.
+THRESH_1619 = _bin("ThreshPassiveSouls", {"DataValues": [{"name": "SoulsToGainOnPickUp", "values": [1.0] * 7}],
+                                          "mSpellCalculations": {"Souls": {"__type": "GameCalculation", "mFormulaParts": [
+                                              {"__type": "NamedDataValueCalculationPart", "mDataValue": "SoulsToGainOnPickUp"}]}},
+                                          **_override({"ARAM": {"SoulsToGainOnPickUp": [2.0] * 7},
+                                                       "{bffdf499}": {"SoulsToGainOnPickUp": [2.0] * 7}})})
+
+
+def _spell(payload, name):
+    return champion_spell_numbers(payload)["spells"][name]
+
+
+class ModeOverrideTests(unittest.TestCase):
+    def test_mayhem_reads_the_kiwi_override(self):
+        lee, stats = _spell(LEE_Q, "LeeSinQOne"), {"bonus_ad": 0}
+        self.assertEqual([evaluate(lee, "RecastDamage", rank=r, stats=stats)[0] for r in (1, 5)], [80.0, 240.0])
+        self.assertEqual([evaluate(lee, "RecastDamage", rank=r, stats=stats, mode=None)[0] for r in (1, 5)],
+                         [60.0, 180.0])  # Summoner's Rift
+        self.assertEqual(run(lee, "RecastDamage", stats=stats).from_mode, ["Q2BaseDamage"])
+        self.assertEqual(run(lee, "RecastDamage", stats=stats, mode=None).from_mode, [])
+
+    def test_calculation_overrides_replace_the_tree(self):
+        garen = _spell(GAREN_P, "GarenPassive")
+        regen = [evaluate(garen, "RegenCalc", stats={"level": n})[0] for n in (1, 18)]
+        self.assertAlmostEqual(regen[0], 0.02)
+        self.assertAlmostEqual(regen[1], 0.12, places=5)
+        base = [evaluate(garen, "RegenCalc", stats={"level": n}, mode=None)[0] for n in (1, 18)]
+        self.assertAlmostEqual(base[0], 0.015)
+        self.assertAlmostEqual(base[1], 0.101)
+        self.assertEqual(run(garen, "RegenCalc", stats={"level": 1}).from_mode, ["RegenCalc"])
+
+    def test_an_aram_only_override_is_not_assumed_for_mayhem(self):
+        sona = _spell(SONA_W, "SonaW")
+        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}),
+                         (None, ["mode Kiwi: BaseShield has only an ARAM override"]))
+        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}, mode="ARAM"), (65.0, []))
+        self.assertEqual(evaluate(sona, "TotalShield", stats={"ap": 0}, mode=None), (25.0, []))
+
+    def test_a_hashed_mode_key_is_the_same_mode(self):
+        thresh = _spell(THRESH_1619, "ThreshPassiveSouls")
+        self.assertEqual(evaluate(thresh, "Souls"), (2.0, []))
+        self.assertEqual(evaluate(thresh, "Souls", mode=None), (1.0, []))
+
+
+class ModeCliTests(unittest.TestCase):
+    def _cli(self, *extra):
+        lee = _spell(LEE_Q, "LeeSinQOne")
+        out = io.StringIO()
+        with mock.patch.object(spell_formula, "load_spell", return_value=(lee, {"LeeSinQOne": lee})), \
+                contextlib.redirect_stdout(out):
+            code = spell_formula.main(["champion", "leesin", "Q", "RecastDamage", "--rank", "5",
+                                       "--stat", "bonus_ad=0", *extra])
+        return code, json.loads(out.getvalue())
+
+    def test_cli_defaults_to_mayhem_and_names_override_values(self):
+        code, report = self._cli()
+        self.assertEqual((code, report["mode"], report["result"], report["from_mode"]),
+                         (0, "Kiwi", 240.0, ["Q2BaseDamage"]))
+
+    def test_cli_base_mode_reads_summoners_rift_values(self):
+        code, report = self._cli("--mode", "base")
+        self.assertEqual((code, report["mode"], report["result"], report["from_mode"]), (0, None, 180.0, []))
+
 
 if __name__ == "__main__":
     unittest.main()

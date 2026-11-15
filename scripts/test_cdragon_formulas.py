@@ -57,6 +57,22 @@ class SpellNumberTests(unittest.TestCase):
         self.assertEqual(spells["FeralScream"]["effects"], [[80.0, 80.0, 130.0, 180.0, 230.0, 280.0, 280.0], 1.6, None])
 
 
+    def test_mode_overrides_are_kept_by_mode(self):
+        row = {"__type": "SpellObject", "ObjectName": "LeeSinWOne", "mSpell": {
+            "DataValues": [{"name": "ShieldValue", "values": [15.0, 60.0, 105.0, 150.0, 195.0, 240.0, 285.0]}],
+            "mSpellCalculations": {"ShieldAmount": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "NamedDataValueCalculationPart", "mDataValue": "ShieldValue"}]}},
+            "DataValuesModeOverride": {"Kiwi": {"__type": "SpellDataValueVector", "SpellDataValues": [
+                {"__type": "SpellDataValue", "name": "ShieldValue", "values": [80.0, 140.0, 200.0, 260.0, 320.0, 380.0, 440.0]}]}},
+            "{66185ec4}": {"ARAM": {"__type": "{4acf67d2}", "Calculations": {"ShieldAmount": {
+                "__type": "GameCalculation", "mDisplayAsPercent": True, "mFormulaParts": []}}}}}}
+        spell = champion_spell_numbers({"Characters/LeeSin/Spells/LeeSinWOne": row})["spells"]["LeeSinWOne"]
+        self.assertEqual(spell["modes"], {
+            "Kiwi": {"values": {"ShieldValue": [80.0, 140.0, 200.0, 260.0, 320.0, 380.0, 440.0]}},
+            "ARAM": {"calculations": {"ShieldAmount": {"__type": "GameCalculation", "mFormulaParts": []}}}})
+        self.assertEqual(spell["values"], {"ShieldValue": [15.0, 60.0, 105.0, 150.0, 195.0, 240.0, 285.0]})
+
+
 class AugmentTreeTests(unittest.TestCase):
     def test_trees_keep_types_and_additional_spell_values(self):
         kiwi = {
