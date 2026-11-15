@@ -40,7 +40,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "pick" });
   const name = localizedName(c, locale);
   const route = `/pick/${slug}`;
-  return pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
+  // A tool, not a search answer: 2,249 of these drew no impressions, so they stay
+  // out of the index and the crawl goes to the augment pages (pick-champion-noindex.test.ts).
+  return {
+    ...pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) }),
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function PickPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

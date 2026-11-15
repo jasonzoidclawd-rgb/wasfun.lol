@@ -174,7 +174,7 @@ async function taggedEntries(): Promise<{ routePath: string; entry: MetadataRout
     // indexed only while there is something to download (overlay/page.tsx)
     ...(overlayDownloadEnabled() ? ["/overlay"] : []),
     ...slugs.map((slug) => `/champions/${slug}`),
-    ...slugs.map((slug) => `/pick/${slug}`),
+    // no /pick/<champion>: those pages are noindex (pick/[slug]/page.tsx)
     ...slugs.map((slug) => `/champions/${slug}/plan`),
     ...augmentIds.map((slug) => `/augments/${slug}`),
     ...itemIds.map((identifier) => `/items/${identifier}`),
