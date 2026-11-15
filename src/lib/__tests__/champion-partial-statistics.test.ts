@@ -11,7 +11,7 @@ import { computeOracleScore } from "@/lib/scoring/oracle-score";
  * augment ranking on every champion.
  */
 // The page computes the ranking; its Broadcast header renders the statistics.
-const SOURCE = ["src/app/[locale]/champions/[slug]/page.tsx", "src/components/champions/ChampionHeader.tsx"]
+const SOURCE = ["src/app/[locale]/champions/[slug]/champion-detail.tsx", "src/components/champions/ChampionHeader.tsx"]
   .map((f) => readFileSync(path.join(process.cwd(), f), "utf8"))
   .join("\n");
 

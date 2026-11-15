@@ -67,7 +67,7 @@ describe("entity FAQ", () => {
   // only this site does is rank the three cards they were offered. The FAQ names
   // that tool and its address, so an answer that quotes it gives a reason to visit.
   test("champion and augment FAQs point to the Pick screen by its address", () => {
-    const champion = read("src/app/[locale]/champions/[slug]/page.tsx");
+    const champion = read("src/app/[locale]/champions/[slug]/champion-detail.tsx");
     expect(champion).toContain('tq("championPickQ"');
     expect(champion).toMatch(/tq\("championPickA", \{ url: localizedUrl\(`\/pick\/\$\{champ\.slug\}`/);
     const augment = read("src/app/[locale]/augments/[slug]/page.tsx");
@@ -96,14 +96,14 @@ describe("entity FAQ", () => {
     const augment = read("src/app/[locale]/augments/[slug]/page.tsx");
     expect(augment).toMatch(/faq\.unshift\(\{ question: tq\("augmentWorkQ"[^\n]*answer: effectAnswer, gameText: true \}\)/);
     expect(augment.match(/gameText: true/g)).toHaveLength(1);
-    expect(read("src/app/[locale]/champions/[slug]/page.tsx")).not.toContain("gameText: true");
+    expect(read("src/app/[locale]/champions/[slug]/champion-detail.tsx")).not.toContain("gameText: true");
     expect(read("src/components/seo/EntityFaq.tsx")).toContain("data-game-text={item.gameText}");
     const data = buildFaqJsonLd([{ question: "How does Twin Fire work?", answer: "1 per 33.33% critical strike chance.", gameText: true }], "https://wasfun.lol/augments/twin-fire", "en");
     expect(data.mainEntity).toEqual([{ "@type": "Question", name: "How does Twin Fire work?", acceptedAnswer: { "@type": "Answer", text: "1 per 33.33% critical strike chance." } }]);
   });
 
   test("champion and augment pages render the FAQ before related guides", () => {
-    for (const file of ["src/app/[locale]/champions/[slug]/page.tsx", "src/app/[locale]/augments/[slug]/page.tsx"]) {
+    for (const file of ["src/app/[locale]/champions/[slug]/champion-detail.tsx", "src/app/[locale]/augments/[slug]/page.tsx"]) {
       const source = read(file);
       expect(source).toContain("<EntityFaq");
       expect(source.indexOf("<EntityFaq")).toBeLessThan(source.indexOf("<RelatedGuides"));

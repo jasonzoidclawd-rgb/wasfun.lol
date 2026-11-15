@@ -212,7 +212,7 @@ describe("public data boundary", () => {
     const picks = readFileSync(path.join(ROOT, "src/lib/augments/pick-stages.ts"), "utf-8");
     expect(picks).toContain('if (!augmentStatsEnabled()) return { available: false, reason: "kill-switch" };');
 
-    const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/page.tsx"), "utf-8");
+    const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/champion-detail.tsx"), "utf-8");
     expect(page).toContain("loadChampionStatsDetail(slug)");
     expect(page).toContain("loadPickStages(slug)");
   });

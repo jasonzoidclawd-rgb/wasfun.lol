@@ -147,7 +147,7 @@ describe("champion detail structured data", () => {
 
   test("champion detail page wires JsonLd and buildChampionDetailJsonLd into the route", () => {
     const source = readFileSync(
-      path.join(ROOT, "src/app/[locale]/champions/[slug]/page.tsx"),
+      path.join(ROOT, "src/app/[locale]/champions/[slug]/champion-detail.tsx"),
       "utf-8",
     );
 

@@ -56,11 +56,18 @@ vi.mock("@/i18n/navigation", () => ({
   getPathname: () => "/",
 }));
 
-async function renderChampionPage(slug: string) {
-  const { default: ChampionPage } = await import(
-    "@/app/[locale]/champions/[slug]/page"
-  );
+async function renderChampionPage(slug: string, route: "page" | "pool" = "page") {
+  const { default: ChampionPage } = route === "pool"
+    ? await import("@/app/[locale]/champions/[slug]/pool/page")
+    : await import("@/app/[locale]/champions/[slug]/page");
   return ChampionPage({ params: Promise.resolve({ locale: "en", slug }) });
+}
+
+/** The routes wrap the shared page in <ClientMessages>: render that child too. */
+async function renderChampionDetail(slug: string, route: "page" | "pool" = "page") {
+  const element = (await renderChampionPage(slug, route)) as { props: { children: { type: (props: unknown) => unknown; props: unknown } } };
+  const child = element.props.children;
+  return child.type(child.props);
 }
 
 function isNotFoundError(error: unknown): boolean {
@@ -82,18 +89,21 @@ describe("champion detail resolves existence before request-scoped work", () => 
     vi.unstubAllEnvs();
   });
 
-  test("an unknown slug triggers notFound() without any entitlement read", async () => {
-    await expect(renderChampionPage("zzz-not-real")).rejects.toSatisfy(
+  test.each(["page", "pool"] as const)("an unknown slug triggers notFound() without any entitlement read (%s)", async (route) => {
+    await expect(renderChampionDetail("zzz-not-real", route)).rejects.toSatisfy(
       isNotFoundError,
     );
 
     expect(entitlementCalls).not.toHaveBeenCalled();
   });
 
-  test("a known slug still renders and still consults the entitlement gate", async () => {
-    const element = await renderChampionPage(knownSlug);
+  // The public page is static (champions-static.test.ts): it never reads the
+  // session; the member view at /pool still consults the gate.
+  test("a known slug renders; only the member view consults the entitlement gate", async () => {
+    expect(await renderChampionDetail(knownSlug)).toBeTruthy();
+    expect(entitlementCalls).not.toHaveBeenCalled();
 
-    expect(element).toBeTruthy();
+    expect(await renderChampionDetail(knownSlug, "pool")).toBeTruthy();
     expect(entitlementCalls).toHaveBeenCalledTimes(1);
   });
 });

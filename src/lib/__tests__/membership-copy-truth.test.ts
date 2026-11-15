@@ -13,7 +13,7 @@ function readMessages(locale: string): Record<string, Record<string, string>> {
 
 function readChampionDetailPage(): string {
   return readFileSync(
-    path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"),
+    path.join(process.cwd(), "src/app/[locale]/champions/[slug]/champion-detail.tsx"),
     "utf-8",
   );
 }

@@ -34,7 +34,7 @@ describe("ability rows", () => {
 });
 
 describe("champion page below the Overview", () => {
-  const page = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf8");
+  const page = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/champion-detail.tsx"), "utf8");
   test("uses the Broadcast sections, not the legacy cards", () => {
     expect(page).toContain("<ChampionAbilities");
     expect(page).not.toContain("glass-card");
@@ -106,7 +106,7 @@ describe("Mayhem balance", () => {
   });
 
   test("the page shows the strip and feeds the ability notes", () => {
-    const page = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/page.tsx"), "utf8");
+    const page = readFileSync(path.join(process.cwd(), "src/app/[locale]/champions/[slug]/champion-detail.tsx"), "utf8");
     expect(page).toContain("<ChampionModeBalance");
     expect(page).toContain("mayhemChanges={abilityChangesByKey(modeBalance, abilityProfile.abilities)}");
   });

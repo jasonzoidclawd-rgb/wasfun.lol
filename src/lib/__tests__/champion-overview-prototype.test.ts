@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
 
 describe("champion overview prototype convergence", () => {
-  const page = read("src/app/[locale]/champions/[slug]/page.tsx");
+  const page = read("src/app/[locale]/champions/[slug]/champion-detail.tsx");
   const overview = read("src/components/champions/ChampionOverview.tsx");
   const header = read("src/components/champions/ChampionHeader.tsx");
 
@@ -31,7 +31,7 @@ describe("champion overview prototype convergence", () => {
     expect(page).not.toContain("<summary");
     expect(page).not.toContain("MembershipGate");
     expect(page).toContain("gated={!isMember}");
-    expect(page).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}` : undefined}');
+    expect(page).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}/pool` : undefined}');
     expect(page).not.toContain("twistedfate");
   });
 

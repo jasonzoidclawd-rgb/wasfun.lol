@@ -346,7 +346,7 @@ describe("free champion data contract", () => {
   test("no champion slug is hardcoded in the shared champion/plan surface", () => {
     const slugs = champions.map((c) => c.slug).filter((s) => s.length > 5);
     const files = [
-      "src/app/[locale]/champions/[slug]/page.tsx",
+      "src/app/[locale]/champions/[slug]/champion-detail.tsx",
       "src/app/[locale]/champions/[slug]/plan/page.tsx",
       "src/components/champions/ChampionOverview.tsx",
       "src/components/champion-plans/PlanView.tsx",

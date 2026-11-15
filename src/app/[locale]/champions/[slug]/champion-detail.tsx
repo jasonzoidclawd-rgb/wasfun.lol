@@ -1,4 +1,3 @@
-import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
@@ -179,6 +178,7 @@ function championFaq(
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+/** Wrapped by each route in <ClientMessages scope="champion">. */
 export async function ChampionDetail({
   locale,
   slug,
@@ -508,7 +508,7 @@ export async function ChampionDetail({
   });
 
   return (
-    <ClientMessages scope="champion"><div>
+    <div>
       <JsonLd data={championJsonLd} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
@@ -619,7 +619,7 @@ export async function ChampionDetail({
 
       <RelatedGuides about="champion" slug={slug} locale={locale} className="mt-12 max-w-[720px]" />
       </div>
-    </div></ClientMessages>
+    </div>
   );
 }
 
