@@ -587,6 +587,7 @@ export default async function AugmentDetailPage({
                 {stat && statsDate && <>{clocks.structuralPatch && " · "}{tb("statsUpdated", { date: statsDate })}</>}
               </StatsFreshLine>
               {stat && <p className="text-[12.5px] font-medium text-[var(--color-text-muted)] md:text-right">{tl("acrossAll")}</p>}
+              {live && <OverlayPromo from="augment" />}
             </div>
           </div>
         </section>
@@ -677,7 +678,6 @@ export default async function AugmentDetailPage({
                   <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
                     {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
                   </Link>
-                  <div><OverlayPromo from="augment" /></div>
                 </>
               ) : (
                 <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{unseen ? tt("detailUnseen", { source: getStatsProvider().name }) : noData ? tt("detailNoData") : stats ? tt("detailUngraded") : tt("unavailable")}</p>
