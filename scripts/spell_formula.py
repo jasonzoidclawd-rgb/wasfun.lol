@@ -13,7 +13,7 @@ know is never guessed: the result is `None` plus the list of what is missing,
 so the claim stays needs_test with that gap named.
 
 Stats are named `<stat>` (total), `base_<stat>` or `bonus_<stat>`, `target_<...>` for a
-target's stat, plus `level`, `stacks[.<buff>]`, `ranged` (1/0) and `condition.<calculation>` (1/0).
+target's stat, plus `level`, `stacks[.<buff>]`, `elapsed[.<buff>]` (0-1), `ranged` (1/0) and `condition.<calculation>` (1/0).
 """
 from __future__ import annotations
 
@@ -109,6 +109,7 @@ FIELDS = {
     "ByCharLevelFormulaCalculationPart": {"values"},
     "ClampSubPartsCalculationPart": {"mSubparts", "mFloor", "mCeiling"},
     "EffectValueCalculationPart": {"mEffectIndex"},
+    "PercentageOfBuffNameElapsed": {"buffName", "Coefficient"},
 }
 
 
@@ -412,6 +413,15 @@ class Evaluation:
                 self._miss(f"level {level} between interpolation end points")
                 return None
             return start + (end - start) * (level - 1) / 17
+        if kind == "PercentageOfBuffNameElapsed":
+            # Coefficient x the share of the buff's duration gone, 0 at cast to 1 at expiry. The share is
+            # game state (input `elapsed.<buff>` or `elapsed`); the buff's length lives in its script, not
+            # the bins. The 0-1 range is pinned by Riot's own clamps: Udyr E clamp(1 - 2e, 0.3, 1)
+            # (buff fnv1a "UdyrEActivation") and Rell W clamp(2e, 0.2, 1) ("RellW_MountUp") would sit on a
+            # bound for all but the first instant if it ran to 100, and Udyr's 0.3 floor is the wiki's
+            # "decays to 30% effectiveness".
+            elapsed = self._state("elapsed", str(part.get("buffName") or ""))
+            return None if elapsed is None else float(part.get("Coefficient", 1.0)) * elapsed
         if kind in ("BuffCounterByCoefficientCalculationPart", "BuffCounterByNamedDataValueCalculationPart"):
             stacks = self._stacks(part)
             scale = (float(part.get("mCoefficient", 0.0)) if kind.startswith("BuffCounterByCoefficient")
@@ -455,11 +465,14 @@ class Evaluation:
 
     def _stacks(self, part: dict[str, Any]) -> float | None:
         """A buff's stack count is game state: input `stacks.<buff>` or `stacks`."""
-        buff = str(part.get("mBuffName") or "")
-        for key in (f"stacks.{buff}", "stacks"):
-            if buff and key in self.stats or key == "stacks" and key in self.stats:
+        return self._state("stacks", str(part.get("mBuffName") or ""))
+
+    def _state(self, name: str, buff: str) -> float | None:
+        """Live buff state is an input: `<name>.<buff>`, else `<name>`."""
+        for key in ((f"{name}.{buff}",) if buff else ()) + (name,):
+            if key in self.stats:
                 return float(self.stats[key])
-        self._miss(f"input stacks.{buff}" if buff else "input stacks")
+        self._miss(f"input {name}.{buff}" if buff else f"input {name}")
         return None
 
     def _level(self) -> int | None:

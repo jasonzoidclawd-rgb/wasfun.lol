@@ -107,6 +107,22 @@ class MorePartTests(unittest.TestCase):
         self.assertAlmostEqual(evaluate(spell, "Jax", stats={"stacks": 8})[0], 0.8)
         self.assertEqual(evaluate(spell, "Clamp")[0], 1.0)
 
+    def test_buff_elapsed_is_an_input_fraction(self):
+        # Udyr E {aedeb4cc}, cut from the 26.22 bin: clamp(1 - 2 x elapsed(UdyrEActivation), 0.3, 1).
+        # The wiki's "decays to 30% effectiveness" is the floor this reaches when the buff runs out.
+        udyr = {"calculations": {"{aedeb4cc}": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "ClampSubPartsCalculationPart", "mCeiling": 1.0, "mFloor": 0.30000001192092896, "mSubparts": [
+                {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                    {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                    {"__type": "ProductOfSubPartsCalculationPart",
+                     "mPart1": {"__type": "NumberCalculationPart", "mNumber": -1.0},
+                     "mPart2": {"__type": "PercentageOfBuffNameElapsed", "buffName": "{c295b00e}",
+                                "Coefficient": 2.0}}]}]}]}}}
+        self.assertEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed.{c295b00e}": 0}), (1.0, []))
+        self.assertAlmostEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed.{c295b00e}": 0.25})[0], 0.5)
+        self.assertAlmostEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed": 1})[0], 0.3)
+        self.assertEqual(evaluate(udyr, "{aedeb4cc}"), (None, ["input elapsed.{c295b00e}"]))
+
 
 # Cut from the live CommunityDragon bins (latest = 26.22, read 2026-11-15) through
 # cdragon_entity_adapters; each expected number is Riot's own (wiki tooltip or a data value).
