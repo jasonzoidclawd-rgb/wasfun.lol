@@ -22,8 +22,9 @@
 |---|---|---|
 | 結構資料換新版（CDragon + Riot 說明） | 版本說明出來後一小時內（patch-watch） | `pipeline-status.json` 的 `structural.patch` 變成新版 |
 | 新增增幅裝置進目錄 | CDragon 上線該增幅裝置之後的下一次刷新 | `augments.json` 出現該 slug，且 `flags.lifecycle_patch` 是新版 |
-| 統計資料（ARAMKit） | ARAMKit 放出新版數據後約 3 小時內 | `statistics.patch` 與 `data_date` 變新；在那之前會是上一版，屬正常 |
-| 定時刷新 | UTC 22:00 / 10:00 | `generated_at` 往前走、`overall` 為 `ok` |
+| 統計資料（ARAMKit） | ARAMKit 放出新版數據後約 3 小時內 | `statistics.patch` 與 `data_date` 變新；在那之前會是上一版，屬正常。ARAMKit 用客戶端版號：16.23 就是 26.23。ARAMKit 還沒出新版時，AramHex 補位（只在這段期間） |
+| 定時刷新 | UTC 22:00 / 10:00（台北 06:00 / 18:00） | `generated_at` 往前走、`overall` 為 `ok` |
+| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 該次 run 摘要的 `### IndexNow`：只送 sitemap `lastmod` 在 26 小時內變過的網址 |
 | PBE 預覽 | 每 6 小時 | 不影響正式目錄 |
 
 沒有自動發生的情況先看：CDragon 是否已含新增幅裝置（沒有就是外部來源還沒出，等）、
@@ -87,7 +88,7 @@
     `deploy/mac-mini/deploy.sh` 會清整個 zone。看 `/opt/wasfun/log/deploy.log` 這次部署有
     `Cloudflare cache purged`；寫的是 `WARNING ... not purged`／`purge failed` 就代表訪客還會看到舊頁，
     先修 `/etc/wasfun/deploy.env` 的權杖再強制重建（`sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`）。
-11. **索引**：IndexNow／sitemap 有送出新的指南與增幅裝置頁。
+11. **索引**：新的指南與增幅裝置頁在 sitemap 裡，並出現在版本日隔天 07:30（台北）那次 IndexNow 送出的清單（`scripts/indexnow_submit.py`；Bing 等引擎用，Google 只看 sitemap）。
 12. **統計開關**：`WASFUN_AUGMENT_STATS` 沒被誤開關；統計還是舊版時，頁面不要宣稱是新版數據。
 
 ## E. 常見卡關對照

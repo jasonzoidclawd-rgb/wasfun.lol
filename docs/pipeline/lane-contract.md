@@ -24,7 +24,7 @@ patch" number:
 | Clock | Authority | Cadence | Lane |
 |---|---|---|---|
 | structural | Riot patch notes → CommunityDragon | per patch / hotfix | `riot-patch-metadata`, `cdragon-live` |
-| statistics | arammayhem.com | daily, lags the live game | `statistics` |
+| statistics | the promoted provider (ARAMKit first; `statistics.augment_stats.provider` in `pipeline-status.json`) | per provider release, lags the live game | `statistics-v3`, then step 18b |
 
 Statistics trailing the structural clock by a patch is the **normal** steady
 state, not an error. `check_data_freshness.py` reports it as
@@ -39,7 +39,7 @@ Riot's live patch — exits non-zero.
 | augment-identity (3) | base catalog, wiki, tencent, statistics | `augment-identity-map.json` + reports | catalog | required | all-or-nothing |
 | augment-wiki-feed (4) | LoL Wiki | `augment-wiki-feed.json` + reports | catalog | **optional** — one availability signal among several; a wiki outage keeps the committed feed (2026-11-10) | all-or-nothing |
 | tencent-feed (5) | Tencent notes | `augment-tencent-feed.json` | catalog | required | all-or-nothing |
-| **statistics (6)** | arammayhem.com | `champions.json` (tier/WR/PR), `augment-winrate-feed.json`, `combos.json`, `meta.json` | statistics | **optional** — different clock | previous snapshot retained on failure |
+| **statistics (6)** | arammayhem.com | roster, legacy `champions.json` (tier/WR/PR), `augment-winrate-feed.json`, `combos.json`, `meta.json` | statistics | **optional** — different clock | previous snapshot retained on failure |
 | base-stats (7) | Data Dragon | champion identities, base stats | catalog | required | all-or-nothing |
 | cdragon-entities (8) | CDragon | `abilities.json`, `items.json` | catalog | required | all-or-nothing |
 | ability-stats-enrich (9) | CDragon ability stats | `abilities.json` (enrich) | enrichment | **optional** | previous values retained |
@@ -53,6 +53,8 @@ Riot's live patch — exits non-zero.
 | classify (16–17) | assembled catalog | `kit_tags`, breaker gate | catalog | required (already `--allow-partial` internally) | all-or-nothing |
 | pool-rules (17b) | catalog + events | `pool-rules.json` | catalog | required | all-or-nothing |
 | combos (17c) | catalog | `combos.json` | catalog | required | all-or-nothing |
+| **statistics-v3 (18)** | ARAMKit, else AramHex (only while ARAMKit lacks Riot's structural patch), else ARAMGG, else the arammayhem scrape (only before any provider promoted) | `augment-stats-feed.json`, `champion-build-feed.json`, `changed-augments.json`, `augment-kit-tags.json`, `stats-snapshots/` | statistics | **optional** — every file restored on any failure; whole feeds, providers never mixed | all-or-nothing |
+| champion catalog (18b) | the promoted feeds | `champions.json` (WR/PR/tier/rank), augment `win_rate`, `meta.json` | statistics | no-op on arammayhem feeds | follows the provider as a whole |
 | status (18) | lane results | `pipeline-status.json` | — | always runs | — |
 | export (19) | internal catalog | `public/data/*` | publish | required | all-or-nothing |
 | roster-coverage (20) | Data Dragon | gate only | publish | required | — |
