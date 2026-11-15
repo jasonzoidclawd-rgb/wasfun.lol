@@ -53,13 +53,15 @@ STAT_NAMES = {
     14: "current_health_percent",  # Zac Q/W/E HPCost x stat 12 x stat 14 = "8% of current Health": a 0-1 fraction
     15: "missing_health",  # Ekko W (3 + 0.03 AP) x 0.01 x stat 15 = "3% (+3% per 100 AP) of the target's missing health"
     16: "missing_health_percent",  # Olaf W BaseShield + stat 16 x 0.175 x stat 12 = "(+17.5% missing health)"
-    # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0), 22
-    # (Totentanz, DivineDomain; no tooltip names it) and 31 (Urgot's range checks: no tooltip
-    # shows them and no number is reproduced; the wiki only says "scales with bonus attack range").
+    22: "flat_magic_penetration",  # Totentanz 250 - 1000 + 10 x stat 29 + 10 x stat 22 = wiki A Dance with Death
+                                   #   "(+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)"
+    31: "attack_range",  # bonus only: Urgot passive CastRange 700 + stat 31 = Echoing Flames' 700 range, which
+                         #   "scales with bonus attack range" (wiki; W RangeCheck 450 + stat 31 likewise for Purge)
+    # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0; no other use in any bin).
 }
 STAT_FORMULAS = {0: "", 1: "base_", 2: "bonus_"}
 # Codes whose evidence covers only some mStatFormula values; any other formula is named, not guessed.
-STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}}
+STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}, 22: {0}, 31: {2}}
 # Ability resource by AbilityResourceSlotInfo.arType: Ryze/Ahri records carry arType 0 and spend mana;
 # Tryndamere's carries 4 and his Q reads it next to the data value BonusHealPerFury.
 RESOURCES = {0: "mana", 4: "fury"}
@@ -79,14 +81,19 @@ HASHED_NAMES = {fnv1a(n): n for n in (
 
 # Fields each part type may carry. Any other field is named as missing: an unread field may change
 # the number. DamageType only tags the damage (Zed passive 1 = magic, Ashe passive 0 = physical, as
-# their tooltips say); mIconKey / mScalingTagKey only pick a tooltip icon.
-_STAT = {"mStat", "mStatFormula", "UseTargetStats"}
+# their tooltips say); mIconKey / mScalingTagKey only pick a tooltip icon. OutputType leaves the number as
+# it is: the wiki's ARAM: Mayhem augment data reads every part that carries it at face value - Don't Change
+# the Channel "(+ 50% AD)", Endless Decimation "(+ 60% AD)", Rite of Ascension "(+ 50% bonus AD)", Sap Magic
+# "(+ 5% bonus health)".
+_STAT = {"mStat", "mStatFormula", "UseTargetStats", "OutputType"}
 FIELDS = {
     "GameCalculation": {"mFormulaParts", "mMultiplier", "ResultModifier", "DamageType"},
     "GameCalculationWithRangedSplit": {"mFormulaParts", "mMultiplier", "mRangedMultiplier", "DamageType"},
-    "GameCalculationModified": {"mModifiedGameCalculation", "mMultiplier", "DamageType"},
+    "GameCalculationModified": {"mModifiedGameCalculation", "mMultiplier", "DamageType", "mOverrideSpellLevel"},
+    # {353099b0} (unnamed) sits only on conditionals without a default (Zed passive, World Atlas line). It leaves
+    # the true branch as it is: Zed's FinalDamage with it is the wiki's "5 to 10% of maximum health".
     "GameCalculationConditional": {"mConditionalGameCalculation", "mDefaultGameCalculation",
-                                   "mConditionalCalculationRequirements", "DamageType"},
+                                   "mConditionalCalculationRequirements", "DamageType", "{353099b0}"},
     "NamedDataValueCalculationPart": {"mDataValue"},
     "NumberCalculationPart": {"mNumber"},
     "StatByCoefficientCalculationPart": {"mCoefficient"} | _STAT,
@@ -321,6 +328,12 @@ class Evaluation:
                 total = modifier(total)
             return total
         if kind == "GameCalculationModified":
+            # mOverrideSpellLevel: Akali Q MinionDamage 5, her patch history's "At rank 5, deals 33.3% bonus damage
+            # to minions". At that rank every reading is the same number; at another, nothing says which holds.
+            override = part.get("mOverrideSpellLevel")
+            if override is not None and override != self.rank:
+                self._miss(f"mOverrideSpellLevel {override} at rank {self.rank}")
+                return None
             base = self.calculation(str(part.get("mModifiedGameCalculation", "")))
             multiplier = self.part(part["mMultiplier"]) if "mMultiplier" in part else 1.0
             return None if base is None or multiplier is None else base * multiplier
