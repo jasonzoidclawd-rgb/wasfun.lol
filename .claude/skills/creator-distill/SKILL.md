@@ -9,6 +9,22 @@ Creators are **leads, never sources**. A claim reaches the site only after our o
 evidence backs it. Their words, footage and win rates never do. (Owner decisions
 2026-11-15; guide rules in docs/research/mayhem-knowledge-base.zh-TW.md.)
 
+## Branch and conflicts
+
+All runs (the Mac mini watcher and the daily Xiaohongshu task) share branch
+`claude/creator-leads` and one draft PR. Before editing anything:
+`git fetch origin main claude/creator-leads`; if the branch exists, check it out and
+`git merge --no-edit origin/main`, else start it from `origin/main`. Merge main first so
+the next free V number in §8 is current.
+
+If that merge conflicts, resolve it, never by dropping rows:
+- `data/creators/claims.json`: union of both sides by `id` (main's row wins on the same id).
+- `data/creators/xhs-seen.json`: union of `seen` (a `claims` value beats `before-since`).
+- §8 待驗清單 in the knowledge base: keep every main row as is; renumber this branch's
+  creator-lead rows to the next free V numbers and update any `V..` they are cited by
+  in claims.json `evidence[].note`.
+Then run the tests and `check-claims`, commit the merge, and push (never force-push).
+
 ## Input
 
 `python3 scripts/creator_watch.py pending` lists transcript files (outside the repo).
