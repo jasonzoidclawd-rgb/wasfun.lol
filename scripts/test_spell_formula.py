@@ -123,6 +123,22 @@ class MorePartTests(unittest.TestCase):
         self.assertAlmostEqual(evaluate(udyr, "{aedeb4cc}", stats={"elapsed": 1})[0], 0.3)
         self.assertEqual(evaluate(udyr, "{aedeb4cc}"), (None, ["input elapsed.{c295b00e}"]))
 
+    def test_cooldown_multiplier_is_haste(self):
+        # Taric passive CDR, cut from the 26.22 bin via the adapter: 1 + (1 + CooldownMultiplier x -1). The wiki's Bravado
+        # table reads "1 + ( Haste / ( Haste + 100 ) )" seconds at 0, 10, ... 100 ability haste.
+        taric = {"calculations": {"CDR": {"__type": "GameCalculation",
+            "mFormulaParts": [{"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                    {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                    {"__type": "ProductOfSubPartsCalculationPart",
+                     "mPart1": {"__type": "CooldownMultiplierCalculationPart"},
+                     "mPart2": {"__type": "NumberCalculationPart", "mNumber": -1.0}}]}]}]}}}
+        for haste in range(0, 101, 10):
+            self.assertAlmostEqual(evaluate(taric, "CDR", stats={"ability_haste": haste})[0],
+                                   1 + haste / (haste + 100))
+        self.assertEqual(evaluate(taric, "CDR"), (None, ["input ability_haste"]))
+
 
 # Cut from the live CommunityDragon bins (latest = 26.22, read 2026-11-15) through
 # cdragon_entity_adapters; each expected number is Riot's own (wiki tooltip or a data value).

@@ -110,6 +110,7 @@ FIELDS = {
     "ClampSubPartsCalculationPart": {"mSubparts", "mFloor", "mCeiling"},
     "EffectValueCalculationPart": {"mEffectIndex"},
     "PercentageOfBuffNameElapsed": {"buffName", "Coefficient"},
+    "CooldownMultiplierCalculationPart": set(),
 }
 
 
@@ -413,6 +414,13 @@ class Evaluation:
                 self._miss(f"level {level} between interpolation end points")
                 return None
             return start + (end - start) * (level - 1) / 17
+        if kind == "CooldownMultiplierCalculationPart":
+            # The owner's cooldown factor from ability haste, 100 / (100 + haste): every one of its 17 uses
+            # multiplies a base cooldown (Heimerdinger kit 20 s, Olaf Q's 2.5 s refund, Katarina E's
+            # DataCooldown), and Taric passive's 1 + (1 - M) is the wiki's "1 + ( Haste / ( Haste + 100 ) )"
+            # at every 10 haste from 0 to 100. `ability_haste` is the haste that applies to the spell.
+            haste = self._input("ability_haste")
+            return None if haste is None else 100.0 / (100.0 + haste)
         if kind == "PercentageOfBuffNameElapsed":
             # Coefficient x the share of the buff's duration gone, 0 at cast to 1 at expiry. The share is
             # game state (input `elapsed.<buff>` or `elapsed`); the buff's length lives in its script, not
