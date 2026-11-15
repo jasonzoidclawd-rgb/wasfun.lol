@@ -60,6 +60,14 @@ class EvaluatorTests(unittest.TestCase):
                                                            "mCoefficient": 1, "mStat": 77}}}, "X")
         self.assertEqual(missing, ["stat code 77"])
 
+    def test_stat_codes_pinned_by_riot_names(self):
+        calc = {"calculations": {"Shield": {"__type": "StatByCoefficientCalculationPart",
+                                            "mCoefficient": 0.1, "mStat": 12, "mStatFormula": 2},
+                                 "AS": {"__type": "StatByCoefficientCalculationPart",
+                                        "mCoefficient": -0.4, "mStat": 4}}}
+        self.assertEqual(evaluate(calc, "Shield", stats={"bonus_health": 1000}), (100.0, []))
+        self.assertEqual(evaluate(calc, "AS", stats={"attack_speed": 0.5}), (None, ["stat code 4"]))
+
     def test_level_breakpoints_references_and_modified(self):
         for level, expected in ((1, 0.6), (6, 0.6), (7, 0.7), (13, 0.8), (18, 0.8)):
             self.assertAlmostEqual(evaluate(HEADSHOT, "Bonus", stats={"level": level})[0], expected)

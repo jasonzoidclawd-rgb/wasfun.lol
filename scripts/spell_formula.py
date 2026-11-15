@@ -35,6 +35,15 @@ STAT_NAMES = {
     8: "crit_chance",   # Caitlyn Headshot and R: k x stat 8 x (stat 9 - 1); only chance x (multiplier - 1)
     9: "crit_damage",   #   makes sense (the swap goes negative), so 8 = chance, 9 = crit damage multiplier
     34: "heal_shield_power",  # Enchanting Butterflies: +300 per 100% heal and shield power (tooltip)
+    14: "current_health",  # Zac Q/W/E health cost, coefficient 1.0: "of current Health" (tooltip)
+    # Below, Riot's own data-value name on the coefficient pins the stat (26.22 bins):
+    12: "health",       # Vladimir SanguinePool, DrMundoE BonusHealthRatio (formula 2); Urgot EShieldBonusHealthRatio
+    1: "armor",         # Rammus passive ArmorRatio; Taric W ArmorBonusPercentage
+    6: "magic_resist",  # Rammus passive MagicResistRatio; Galio W MRRatio
+    7: "move_speed",    # Janna Tailwind MSBonusMagicDamage
+    11: "ability_haste",  # ARAM_WithHaste AbilityHasteToMSConversion
+    # 4 is attack speed (Kai'Sa E: "scales down with Attack Speed") but its unit
+    # (0.5 or 50 for +50%) is not pinned, so it stays unmapped.
 }
 STAT_FORMULAS = {0: "", 1: "base_", 2: "bonus_"}
 
