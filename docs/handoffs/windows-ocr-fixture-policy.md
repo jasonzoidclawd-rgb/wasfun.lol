@@ -1,7 +1,7 @@
 # Windows OCR Fixture Policy
 
 Date: 2026-07-01
-Scope: M2 from `docs/plans/windows-client-acceleration-plan.md`.
+Scope: overlay OCR fixtures (written for M2 of the 2026-07 Windows client plan, since deleted; still the rule for fixtures in git).
 
 ## Fixture Boundary
 

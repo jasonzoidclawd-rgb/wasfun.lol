@@ -58,7 +58,7 @@ and the "Oracle" feature vocabulary.
 | a. Root npm package | `package.json` / `package-lock.json` name `mayhem-oracle` → `wasfun` |
 | b. Overlay npm package | `overlay/package.json` / lockfile `mayhem-oracle-overlay` → `wasfun-overlay` |
 | c. `overlay/README.md` | Title → wasfun.lol (`MAYHEM_API_BASE` kept) |
-| d. `prototype/companion.html`, `prototype/dashboard.html` | Title and header comment → "wasfun.lol (formerly Mayhem Oracle) — … (superseded June 2026 prototype)"; the "formerly" wording is intentional and allowlisted |
+| d. `prototype/companion.html`, `prototype/dashboard.html` | Title and header comment → "wasfun.lol (formerly Mayhem Oracle) — … (superseded June 2026 prototype)"; the "formerly" wording was intentional (both files deleted 2026-11-15) |
 | e. `auth-routes.test.ts` | Fixture host → `https://wasfun.lol` |
 | f. `overlay/src/components/CoachPanel.tsx` | Visible heading "Oracle Coach" → "Coach" |
 | g. `src/app/api/v1/route.ts` | "oracle scores" → "fit scores" |
