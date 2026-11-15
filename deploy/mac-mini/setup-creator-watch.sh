@@ -2,7 +2,7 @@
 # Install / update the creator watcher on the Mac mini, as the logged-in user (no sudo).
 # Safe to re-run.
 #
-#   bash deploy/mac-mini/setup-creator-watch.sh            install + load (every 3 hours)
+#   bash deploy/mac-mini/setup-creator-watch.sh            install + load (every 30 minutes)
 #   bash deploy/mac-mini/setup-creator-watch.sh --uninstall unload the agent (keeps the data)
 #
 # Needs: Homebrew python3 (>=3.10), ffmpeg, deno (yt-dlp's YouTube challenge solver),
@@ -42,7 +42,7 @@ cat > "$PLIST" <<EOF
   <array><string>/bin/bash</string><string>$H/bin/creator-watch.sh</string></array>
   <key>EnvironmentVariables</key>
   <dict><key>WASFUN_CREATORS_HOME</key><string>$H</string></dict>
-  <key>StartInterval</key><integer>10800</integer>
+  <key>StartInterval</key><integer>1800</integer>
   <key>RunAtLoad</key><false/>
   <key>ProcessType</key><string>Background</string>
   <key>LowPriorityIO</key><true/>

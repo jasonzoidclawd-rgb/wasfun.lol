@@ -2,7 +2,7 @@
 """Watch creators for new uploads and turn each into a timed transcript.
 
 Runs on the Mac mini as the logged-in user (deploy/mac-mini/creator-watch.sh,
-every 3 hours). Creators live in data/creators/sources.json. For each upload
+every 30 minutes). Creators live in data/creators/sources.json. For each upload
 published after `since` (26.22, owner decision 2026-11-15) that has not been
 seen: download it at <=720p, read its burned-in subtitles (creator_ocr.py),
 save the transcript under $WASFUN_CREATORS_HOME/transcripts/, delete the video

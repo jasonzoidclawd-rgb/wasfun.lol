@@ -1,9 +1,10 @@
 #!/bin/bash
-# Creator watcher, one run (launchd agent lol.wasfun.creators, every 3 hours, as the
+# Creator watcher, one run (launchd agent lol.wasfun.creators, every 30 minutes, as the
 # logged-in user so Claude Code's login works). setup-creator-watch.sh copies this file to
 # $WASFUN_CREATORS_HOME/bin (the run switches branches in the clone, so it must not run from there).
 #
-#  1. poll: new uploads since 26.22 -> burned-in subtitles -> transcripts (no LLM, $0)
+#  1. poll: new uploads since 26.22 -> burned-in subtitles -> transcripts (no LLM, $0).
+#     Every 30 min because YouTube's RSS holds only the newest 15 and the channel posts ~11/day.
 #  2. if anything is queued and the last distill was >= DISTILL_EVERY_H hours ago (default 8,
 #     so about three LLM runs a day however many Shorts land): one headless Claude Code run
 #     with the creator-distill skill turns the queue into checked claims

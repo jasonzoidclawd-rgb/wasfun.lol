@@ -49,9 +49,17 @@ def pick_subtitle(annotations: list[tuple[str, float, list[float]]]) -> str:
     if not lines:
         return ""
     tallest = max(h for _, _, h in lines)
-    kept = [(t, y) for t, y, h in lines if h >= tallest * 0.75]
-    kept.sort(key=lambda item: -item[1])  # higher y = higher on screen
-    return "".join(t for t, _ in kept)
+    big = sorted((ln for ln in lines if ln[2] >= tallest * 0.75), key=lambda ln: ln[1])  # bottom first
+    # the subtitle block is the lowest big line plus lines stacked directly above it;
+    # a section title card elsewhere on screen is the same size but not adjacent
+    block = [big[0]]
+    for ln in big[1:]:
+        below = block[-1]
+        if ln[1] - (below[1] + below[2]) <= below[2] * 0.6:
+            block.append(ln)
+        else:
+            break
+    return "".join(t for t, _, _ in reversed(block))  # read top to bottom
 
 
 def dedupe_lines(frames: list[tuple[float, str]]) -> list[dict]:
@@ -92,7 +100,7 @@ def extract_frames(video: Path, out_dir: Path, fps: float = 1.0) -> list[Path]:
 def ocr_frame(path: Path) -> list[tuple[str, float, list[float]]]:
     from ocrmac import ocrmac  # type: ignore  # macOS only
 
-    result = ocrmac.OCR(str(path), language_preference=["zh-Hans", "zh-Hant", "en-US"],
+    result = ocrmac.OCR(str(path), language_preference=["zh-Hans", "en-US"],
                         recognition_level="accurate").recognize()
     return [(text, float(conf), list(box)) for text, conf, box in result]
 

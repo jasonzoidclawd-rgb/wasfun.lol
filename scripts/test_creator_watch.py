@@ -71,6 +71,11 @@ class SubtitleTests(unittest.TestCase):
         self.assertEqual(ocr.pick_subtitle(frame), "但是在途中随意让火箭掉头")
         self.assertEqual(ocr.pick_subtitle([]), "")
 
+    def test_pick_subtitle_ignores_title_card(self):
+        frame = [("装甲冲击卡池暗改", 0.9, [0.3, 0.45, 0.4, 0.05]),   # title card, higher up
+                 ("第一个装甲冲击卡池暗改", 0.9, [0.3, 0.08, 0.4, 0.05])]
+        self.assertEqual(ocr.pick_subtitle(frame), "第一个装甲冲击卡池暗改")
+
     def test_dedupe_lines(self):
         frames = [(0, ""), (1, "骑上一枚火箭"), (2, "骑上一枚火箭"), (3, "骑上一枚火筋"), (4, "就是英雄所朝向的方向"), (5, "")]
         self.assertEqual(ocr.dedupe_lines(frames),
