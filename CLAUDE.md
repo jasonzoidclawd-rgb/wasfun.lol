@@ -233,7 +233,9 @@ folds the English text behind a label (`src/lib/patch-notes/locale-text.ts`).
 Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
 pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).
 Every server surface that returns augment statistics must check it; prove it
-with `scripts/verify_kill_switch.py --expect off` against a build. On the Mac
+with `scripts/verify_kill_switch.py --expect off` against a build. `WASFUN_TEAMMATE_SCORES=off` (same env file) stops the overlay's
+teammate score lookup; `withheld` in `/api/overlay/data` tells overlays from
+0.3.8 on to clear tiers and win rates (augment stats off) or skip teammate scores. On the Mac
 mini the variable lives in `/etc/wasfun/web.env`; after editing it, force a
 rebuild with `sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`
 (NEXT_PUBLIC values and prerendered pages are baked in at build time).
