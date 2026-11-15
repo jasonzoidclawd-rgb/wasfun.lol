@@ -9,6 +9,12 @@ export interface R2Storage {
   get(key: string): Promise<string | null>;
 }
 
+// A write is tried this many times while the store answers 5xx or 429. The
+// overlay keeps a refused batch and sends it again later, so a few quick
+// tries are enough and the upload is not held open for long.
+const PUT_ATTEMPTS = 3;
+const PUT_RETRY_MS = 150;
+
 interface R2Config {
   accountId: string;
   accessKeyId: string;
@@ -48,13 +54,20 @@ export function createR2Storage(): R2Storage {
 
   return {
     async put(key, body, contentType = "application/json") {
-      const response = await client.fetch(`${endpoint}/${key}`, {
-        method: "PUT",
-        body,
-        headers: { "content-type": contentType },
-      });
-      if (!response.ok) {
-        throw new Error(`R2 put failed: ${response.status} ${await response.text()}`);
+      const url = `${endpoint}/${key}`;
+      for (let attempt = 1; ; attempt++) {
+        // Sign, then send the body itself next to the URL. aws4fetch's own
+        // fetch hands over a Request; inside a route handler Next's patched
+        // fetch rebuilds that Request from its body stream, whose length is
+        // unknown, so the PUT left chunked with no Content-Length and R2
+        // answered some of them 411. Each try is signed afresh.
+        const signed = await client.sign(url, { method: "PUT", body, headers: { "content-type": contentType } });
+        const response = await fetch(signed.url, { method: "PUT", headers: signed.headers, body });
+        if (response.ok) return;
+        const failure = `R2 put failed: ${response.status} ${await response.text()}`;
+        const unavailable = response.status >= 500 || response.status === 429;
+        if (!unavailable || attempt === PUT_ATTEMPTS) throw new Error(failure);
+        await new Promise((resolve) => setTimeout(resolve, PUT_RETRY_MS * attempt));
       }
     },
     async get(key) {

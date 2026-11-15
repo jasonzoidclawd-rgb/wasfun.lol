@@ -53,6 +53,23 @@ pub struct SafeStats {
     pub deaths: u64,
     pub assists: u64,
     pub damage_to_champions: u64,
+    /// Play-style numbers, copied only when the client's game page has them
+    /// (a missing one is unknown, never zero). ARAMKit has these only as
+    /// champion averages; per augment they exist only in our uploads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub damage_taken: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub damage_self_mitigated: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heals_on_teammates: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub damage_shielded_on_teammates: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_ccing_others: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gold_earned: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub champ_level: Option<u64>,
 }
 
 /// One augment screen the contributor saw, as the overlay read it. Only the
@@ -77,6 +94,14 @@ pub struct ContributorRound {
     /// Seconds from the game's start to the first sight of this screen.
     pub offset_seconds: u32,
     pub ocr_confidence: f64,
+    /// The grade letter the overlay showed on each card of the last screen,
+    /// lined up with `offered_augment_slugs`; `null` where it showed none.
+    /// With `tier_version`, it lets the site check its own grades.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shown_tiers: Option<Vec<Option<String>>>,
+    /// Which grade table those letters came from.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tier_version: Option<String>,
 }
 
 /// What turns the client's numeric ids into the site's slugs: champion id to
@@ -247,6 +272,13 @@ fn sanitize_participant(
             deaths: u64_field(stats, "deaths"),
             assists: u64_field(stats, "assists"),
             damage_to_champions: u64_field(stats, "totalDamageDealtToChampions"),
+            damage_taken: optional_u64(stats, "totalDamageTaken"),
+            damage_self_mitigated: optional_u64(stats, "damageSelfMitigated"),
+            heals_on_teammates: optional_u64(stats, "totalHealsOnTeammates"),
+            damage_shielded_on_teammates: optional_u64(stats, "totalDamageShieldedOnTeammates"),
+            time_ccing_others: optional_u64(stats, "timeCCingOthers"),
+            gold_earned: optional_u64(stats, "goldEarned"),
+            champ_level: optional_u64(stats, "champLevel").filter(|level| *level > 0),
         },
     })
 }
@@ -281,6 +313,11 @@ fn u64_field(value: &serde_json::Value, field: &str) -> u64 {
         .get(field)
         .and_then(serde_json::Value::as_u64)
         .unwrap_or(0)
+}
+
+/// A whole number the game page may or may not carry.
+fn optional_u64(value: &serde_json::Value, field: &str) -> Option<u64> {
+    value.get(field).and_then(serde_json::Value::as_u64)
 }
 
 fn random_slot() -> String {
@@ -376,10 +413,46 @@ mod tests {
                     "kills": 6,
                     "deaths": 9,
                     "assists": 13,
-                    "damageToChampions": 21111
+                    "damageToChampions": 21111,
+                    "goldEarned": 15000
                 }
             })
         );
+    }
+
+    #[test]
+    fn play_style_numbers_are_copied_when_the_game_page_has_them() {
+        let mut raw = mayhem_match();
+        let stats = &mut raw["participants"][1]["stats"];
+        stats["totalDamageTaken"] = json!(31000);
+        stats["damageSelfMitigated"] = json!(22000);
+        stats["totalHealsOnTeammates"] = json!(9000);
+        stats["totalDamageShieldedOnTeammates"] = json!(4000);
+        stats["timeCCingOthers"] = json!(41);
+        stats["goldEarned"] = json!(15500);
+        stats["champLevel"] = json!(18);
+        let safe = sanitize_match(&raw, &catalog(), MatchSource::Snowball, None).unwrap();
+        let row = serde_json::to_value(&safe.participants[1].stats).unwrap();
+        assert_eq!(
+            row,
+            json!({
+                "kills": row["kills"],
+                "deaths": row["deaths"],
+                "assists": row["assists"],
+                "damageToChampions": row["damageToChampions"],
+                "damageTaken": 31000,
+                "damageSelfMitigated": 22000,
+                "healsOnTeammates": 9000,
+                "damageShieldedOnTeammates": 4000,
+                "timeCcingOthers": 41,
+                "goldEarned": 15500,
+                "champLevel": 18
+            })
+        );
+        // A row without them sends none: no invented zeros.
+        let bare = serde_json::to_value(&safe.participants[2].stats).unwrap();
+        assert!(bare.get("damageTaken").is_none());
+        assert!(bare.get("champLevel").is_none());
     }
 
     #[test]

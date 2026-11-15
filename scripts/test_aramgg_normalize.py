@@ -101,6 +101,30 @@ class Freshness(unittest.TestCase):
                     "dataVersion": "v7", "observationFirstSeenAt": (NOW - timedelta(hours=60)).isoformat()}, NOW)
         self.assertEqual(v["source"], "repeating")
 
+    def test_aramkit_between_releases_is_fresh(self):
+        # ARAMKit publishes every 1-4 days (snapshots 2026-10-24..11-12). The
+        # 2026-11-15 false alarm: release 11-12 still the newest 67 h later.
+        doc = {"fetchedAt": (NOW - timedelta(hours=68)).isoformat(), "checkedAt": NOW.isoformat(),
+               "dataDate": (NOW - timedelta(days=3)).strftime("%Y-%m-%d"), "dataVersion": "data/16.22-x",
+               "observationFirstSeenAt": (NOW - timedelta(hours=84)).isoformat(),
+               "provenance": {"provider": "aramkit"}}
+        self.assertEqual(assess(doc, NOW)["source"], "fresh")
+
+    def test_aramkit_silent_past_its_longest_gap_is_still_caught(self):
+        doc = {"fetchedAt": NOW.isoformat(), "dataDate": (NOW - timedelta(days=4)).strftime("%Y-%m-%d"),
+               "dataVersion": "data/16.22-x", "observationFirstSeenAt": (NOW - timedelta(hours=121)).isoformat(),
+               "provenance": {"provider": "aramkit"}}
+        self.assertEqual(assess(doc, NOW)["source"], "repeating")
+        doc = {"fetchedAt": NOW.isoformat(), "dataDate": (NOW - timedelta(days=6)).strftime("%Y-%m-%d"),
+               "provenance": {"provider": "aramkit"}}
+        self.assertEqual(assess(doc, NOW)["source"], "stale")
+
+    def test_daily_providers_keep_the_48h_repeat_bound(self):
+        v = assess({"fetchedAt": NOW.isoformat(), "observedAt": (NOW - timedelta(hours=10)).isoformat(),
+                    "dataVersion": "v7", "observationFirstSeenAt": (NOW - timedelta(hours=60)).isoformat(),
+                    "provenance": {"provider": "aramgg"}}, NOW)
+        self.assertEqual(v["source"], "repeating")
+
     def test_transport_failure_ages_the_transport_not_the_data(self):
         v = assess({"fetchedAt": (NOW - timedelta(days=4)).isoformat(), "observedAt": (NOW - timedelta(hours=5)).isoformat()}, NOW)
         self.assertEqual((v["transport"], v["source"]), ("stale", "fresh"))

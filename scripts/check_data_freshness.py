@@ -151,6 +151,7 @@ def overall_status(
     stats_patch_lag: int | None = None,
     stats_age_hours: float | None = None,
     stats_structural_lag: int | None = None,
+    max_age_hours: float = STATISTICS_MAX_OBSERVATION_AGE_HOURS,
 ) -> str:
     """Classify both clocks under the bounded policy.
 
@@ -172,7 +173,7 @@ def overall_status(
     # An unmeasurable observation age cannot be asserted healthy.
     if stats_age_hours is None:
         return "unknown"
-    if stats_age_hours > STATISTICS_MAX_OBSERVATION_AGE_HOURS:
+    if stats_age_hours > max_age_hours:
         return "statistics_stale"
 
     # Nor can an unmeasurable distance from the live game.
@@ -281,8 +282,13 @@ def main() -> None:
     age_hours = observation_age_hours(observed_at, now)
     # v3 lane: transport (fetchedAt) and source (the provider's observation) are
     # judged separately; a fetch that succeeds but returns old data is not fresh.
+    feeds = load_v3_feeds(args.internal_dir)
     v3 = {name: stats_freshness.assess(doc, now or datetime.now(timezone.utc))
-          for name, doc in load_v3_feeds(args.internal_dir).items()}
+          for name, doc in feeds.items()}
+    # The published statistics are the augment feed's; a slow-release provider
+    # (stats_freshness.PROVIDER_SOURCE_MAX_AGE) widens the age bound to its cadence.
+    max_age_hours = int(stats_freshness.source_bounds(feeds.get("augment-stats-feed"))[0].total_seconds() // 3600)
+    max_age_hours = max(max_age_hours, STATISTICS_MAX_OBSERVATION_AGE_HOURS)
     lag = patch_lag(published_statistics, upstream_statistics)
     # Statistics vs structural truth: the one number both gates and reports.
     cross_lane_delta = patch_lag(published_statistics, published_structural)
@@ -295,6 +301,7 @@ def main() -> None:
         stats_patch_lag=lag,
         stats_age_hours=age_hours,
         stats_structural_lag=cross_lane_delta,
+        max_age_hours=max_age_hours,
     )
 
     v3_problems = [
@@ -333,7 +340,7 @@ def main() -> None:
         },
         "policy": {
             "maxPatchLag": STATISTICS_MAX_PATCH_LAG,
-            "maxObservationAgeHours": STATISTICS_MAX_OBSERVATION_AGE_HOURS,
+            "maxObservationAgeHours": max_age_hours,
         },
         "structural": {
             "published_patch": published_structural,

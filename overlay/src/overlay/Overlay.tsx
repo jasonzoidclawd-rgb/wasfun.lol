@@ -13,7 +13,7 @@ import { BuildCardView } from "./BuildCard";
 import { buildCard, cardItemIds } from "../model/buildCard";
 import { useBuildCardVisible } from "./useBuildCardVisible";
 import { useItemIcons } from "./useItemIcons";
-import { collectorCatalog, collectorOffer, offerConfidence } from "./contribution";
+import { collectorCatalog, collectorGrades, collectorOffer, offerConfidence, tierTableName } from "./contribution";
 import {
   knownAugmentNames,
   makeChampionIdResolver,
@@ -215,19 +215,10 @@ export default function Overlay() {
   );
 
   // Game sharing (collector.rs): the lists that turn the client's numbers into
-  // slugs, then every augment screen read, rerolls included. The collector
-  // drops the screens unless the player shares games.
+  // slugs; the augment screens are sent further down, with their grades.
   useEffect(() => {
     if (data) invoke("set_collector_catalog", { ...collectorCatalog(data) }).catch(() => {});
   }, [data]);
-  const offer = pick ? collectorOffer(scan.cards, scan.unknownRegion) : null;
-  const offerScreen =
-    offer && pick
-      ? JSON.stringify({ screen: pick.screen, augmentSlugs: offer, ocrConfidence: offerConfidence(offer) })
-      : null;
-  useEffect(() => {
-    if (offerScreen) invoke("record_offer_screen", JSON.parse(offerScreen)).catch(() => {});
-  }, [offerScreen]);
 
   const updateProgress = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
   const update: UpdateState =
@@ -329,6 +320,23 @@ export default function Overlay() {
     fetched?.tiers
       ? tierLetter(fetched.tiers[slug])
       : cardTier(data?.tiers ?? null, championSlug, slug);
+
+  // Every augment screen read, rerolls included, with the grade each badge
+  // showed, for game sharing (collector.rs drops them unless the player
+  // shares games). The grades let the site check them against results.
+  const offer = pick ? collectorOffer(scan.cards, scan.unknownRegion) : null;
+  const offerScreen =
+    offer && pick
+      ? JSON.stringify({
+          screen: pick.screen,
+          augmentSlugs: offer,
+          ocrConfidence: offerConfidence(offer),
+          ...collectorGrades(offer, tierOf, tierTableName(fetched, loaded?.version)),
+        })
+      : null;
+  useEffect(() => {
+    if (offerScreen) invoke("record_offer_screen", JSON.parse(offerScreen)).catch(() => {});
+  }, [offerScreen]);
 
   return (
     <div className="overlay-root">
