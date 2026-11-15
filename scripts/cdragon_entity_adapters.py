@@ -157,6 +157,41 @@ def augment_numbers(kiwi_bin: Any) -> dict[str, dict[str, dict[str, Any]]]:
     return out
 
 
+def augment_calculation_trees(kiwi_bin: Any) -> dict[str, dict[str, Any]]:
+    """AugmentNameId → {"values": DataValues, "calculations": whole trees}, for computing claims.
+
+    The same spells as augment_numbers (RootSpell, then AdditionalSpells keyed
+    `<spell>.<name>`), but each mSpellCalculations entry is kept as a tree with
+    `__type`, which the flattened `formulas` drop. Never part of the diffed
+    snapshot: it is written to its own file.
+    """
+    if not isinstance(kiwi_bin, dict):
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    for row in kiwi_bin.values():
+        if not isinstance(row, dict) or row.get("__type") != "AugmentData":
+            continue
+        name_id = row.get("AugmentNameId")
+        if not isinstance(name_id, str) or not name_id or name_id in out:
+            continue
+        root = kiwi_bin.get(row.get("RootSpell")) if isinstance(row.get("RootSpell"), str) else None
+        values: dict[str, Any] = dict(_spell_data_values(root))
+        trees: dict[str, Any] = dict(_spell_calculation_trees(root))
+        extra = row.get("AdditionalSpells")
+        for link in extra if isinstance(extra, list) else []:
+            spell_row = kiwi_bin.get(link) if isinstance(link, str) else None
+            label = str((spell_row or {}).get("ObjectName") or str(link).rsplit("/", 1)[-1])
+            for name, value in _spell_data_values(spell_row).items():
+                values.setdefault(name, value)
+                values.setdefault(f"{label}.{name}", value)
+            for name, tree in _spell_calculation_trees(spell_row).items():
+                trees.setdefault(name, tree)
+        groups = {g: v for g, v in (("values", values), ("calculations", trees)) if v}
+        if groups:
+            out[name_id] = groups
+    return dict(sorted(out.items()))
+
+
 def normalize_augment_entities(
     rows: list[dict[str, Any]],
     numbers: dict[str, dict[str, dict[str, Any]]] | None = None,

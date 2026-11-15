@@ -29,6 +29,7 @@ from cdragon_entity_adapters import (
     normalize_item_entities,
     extract_base_stats_from_bin,
     champion_spell_numbers,
+    augment_calculation_trees,
 )
 from cdragon_snapshot_diff import (
     ENTITY_TYPES,
@@ -651,7 +652,10 @@ def _augment_numbers(
     """
     carried = False
     try:
-        numbers = augment_numbers(fetch_json(f"{base}/game/maps/modespecificdata/kiwi.bin.json"))
+        kiwi_bin = fetch_json(f"{base}/game/maps/modespecificdata/kiwi.bin.json")
+        numbers = augment_numbers(kiwi_bin)
+        if report is not None and numbers:
+            report["augment_calculations"] = augment_calculation_trees(kiwi_bin)
         if not numbers:
             raise ValueError("no AugmentData numbers in kiwi.bin")
     except (OSError, ValueError, KeyError) as exc:
@@ -717,6 +721,7 @@ def _latest_patch_label(internal_dir: Path, source_version: str) -> str:
 
 
 CHAMPION_SPELLS_FILE = "champion-spell-numbers.json"
+AUGMENT_CALCULATIONS_FILE = "augment-spell-calculations.json"
 
 
 def champion_spells_payload(
@@ -812,6 +817,20 @@ def promote_branch(
     # its own, never part of the diffed champion snapshot, so adding it cannot
     # surface as a balance change; a champion whose bin was not read keeps its
     # last observed numbers.
+    calculations = report.get("augment_calculations")
+    if branch == "latest" and calculations:
+        path = internal_dir / AUGMENT_CALCULATIONS_FILE
+        if ((_read_json(path) or {}).get("augments")) != calculations:
+            values[path] = {
+                "schema_version": 1,
+                "source_version": source_version,
+                "source_patch_label": source_patch_label,
+                "observed_at": now,
+                "note": "CommunityDragon kiwi.bin: each augment's DataValues and mSpellCalculations "
+                        "trees with __type kept. Evaluated by scripts/spell_formula.py.",
+                "augments": calculations,
+            }
+
     spells = report.get("champion_spells")
     if branch == "latest" and spells:
         path = internal_dir / CHAMPION_SPELLS_FILE

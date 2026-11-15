@@ -2,7 +2,7 @@
 import unittest
 
 import cdragon_formulas as cf
-from cdragon_entity_adapters import champion_spell_numbers
+from cdragon_entity_adapters import augment_calculation_trees, champion_spell_numbers
 
 RYZE_BIN = {
     "Characters/Ryze/CharacterRecords/Root": {
@@ -36,6 +36,25 @@ class SpellNumberTests(unittest.TestCase):
         self.assertIn("RyzeHelper", out["spells"])          # helper spells kept: passives live there too
         self.assertNotIn("RyzeW", out["spells"])            # no numbers, nothing kept
         self.assertEqual(champion_spell_numbers({"x": {"__type": "CharacterRecord"}}), {})
+
+
+class AugmentTreeTests(unittest.TestCase):
+    def test_trees_keep_types_and_additional_spell_values(self):
+        kiwi = {
+            "aug": {"__type": "AugmentData", "AugmentNameId": "NoManaNoProblem", "RootSpell": "root",
+                    "AdditionalSpells": ["extra"]},
+            "root": {"__type": "SpellObject", "mSpell": {
+                "DataValues": [{"name": "APAmp", "values": [0.15] * 7}],
+                "mSpellCalculations": {"Calc_ManaToAP": {"__type": "GameCalculation", "mPrecision": 1,
+                                                         "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 10.0}]}}}},
+            "extra": {"__type": "SpellObject", "ObjectName": "Buff", "mSpell": {
+                "DataValues": [{"name": "Stacks", "values": [3.0] * 7}]}},
+        }
+        out = augment_calculation_trees(kiwi)["NoManaNoProblem"]
+        self.assertEqual(out["calculations"]["Calc_ManaToAP"],
+                         {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 10.0}]})
+        self.assertEqual(out["values"], {"APAmp": 0.15, "Stacks": 3.0, "Buff.Stacks": 3.0})
+        self.assertEqual(augment_calculation_trees(None), {})
 
 
 class HashNameTests(unittest.TestCase):
