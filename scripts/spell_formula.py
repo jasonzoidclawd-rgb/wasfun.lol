@@ -12,12 +12,14 @@ calculation's `__type`. A part type, stat code or name the evaluator does not
 know is never guessed: the result is `None` plus the list of what is missing,
 so the claim stays needs_test with that gap named.
 
-Stats are named `<stat>` (total), `base_<stat>` or `bonus_<stat>`, plus `level`.
+Stats are named `<stat>` (total), `base_<stat>` or `bonus_<stat>`, `target_<...>` for a
+target's stat, plus `level`, `stacks[.<buff>]`, `ranged` (1/0) and `condition.<calculation>` (1/0).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -35,25 +37,159 @@ STAT_NAMES = {
     8: "crit_chance",   # Caitlyn Headshot and R: k x stat 8 x (stat 9 - 1); only chance x (multiplier - 1)
     9: "crit_damage",   #   makes sense (the swap goes negative), so 8 = chance, 9 = crit damage multiplier
     34: "heal_shield_power",  # Enchanting Butterflies: +300 per 100% heal and shield power (tooltip)
-    14: "current_health",  # Zac Q/W/E health cost, coefficient 1.0: "of current Health" (tooltip)
     # Below, Riot's own data-value name on the coefficient pins the stat (26.22 bins):
     12: "health",       # Vladimir SanguinePool, DrMundoE BonusHealthRatio (formula 2); Urgot EShieldBonusHealthRatio
     1: "armor",         # Rammus passive ArmorRatio; Taric W ArmorBonusPercentage
     6: "magic_resist",  # Rammus passive MagicResistRatio; Galio W MRRatio
     7: "move_speed",    # Janna Tailwind MSBonusMagicDamage
     11: "ability_haste",  # ARAM_WithHaste AbilityHasteToMSConversion
-    # 4 is attack speed (Kai'Sa E: "scales down with Attack Speed") but its unit
-    # (0.5 or 50 for +50%) is not pinned, so it stays unmapped.
+    # Below, a wiki number reproduced exactly from the 26.22 tree:
+    4: "attack_speed",  # bonus only (STAT_FORMULAS_PINNED), a fraction: 1.0 = +100%. Katarina R
+                        #   0.16 x (1 + 3.125 x stat 4) bonus AD = "16% (+50% per 100% bonus attack speed)";
+                        #   Kai'Sa E clamp(1 + stat 4, 1, 2) x 55% = "55% - 110%, 0% - 100% bonus attack speed"
+    29: "lethality",    # Pyke W 45 + 2.0 x stat 29 = "45% (+2% per 1 Lethality)"; passive 0.002 = "+0.2% per 1"
+    18: "life_steal",   # Ambessa R Omnivamp + 0.5 x stat 18 = "15/17.5/20% (+50% life steal)"; a fraction
+    13: "current_health",  # Kindred W (1.5% + 1% per mark) x stat 13 = "of target's current health"
+    14: "current_health_percent",  # Zac Q/W/E HPCost x stat 12 x stat 14 = "8% of current Health": a 0-1 fraction
+    15: "missing_health",  # Ekko W (3 + 0.03 AP) x 0.01 x stat 15 = "3% (+3% per 100 AP) of the target's missing health"
+    16: "missing_health_percent",  # Olaf W BaseShield + stat 16 x 0.175 x stat 12 = "(+17.5% missing health)"
+    # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0), 22
+    # (Totentanz, DivineDomain; no tooltip names it) and 31 (Urgot's range checks: no tooltip
+    # shows them and no number is reproduced; the wiki only says "scales with bonus attack range").
 }
 STAT_FORMULAS = {0: "", 1: "base_", 2: "bonus_"}
+# Codes whose evidence covers only some mStatFormula values; any other formula is named, not guessed.
+STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}}
+# Ability resource by AbilityResourceSlotInfo.arType: Ryze/Ahri records carry arType 0 and spend mana;
+# Tryndamere's carries 4 and his Q reads it next to the data value BonusHealPerFury.
+RESOURCES = {0: "mana", 4: "fury"}
+# ResultModifier on a GameCalculation. 1 = square root: Aurelion Sol E/R radius
+# sqrt((StartingRadius x StartingRadius x PI + stacks x area) x InversePI) gives back StartingRadius
+# (275) at 0 stacks, and no other operation does.
+RESULT_MODIFIERS = {1: math.sqrt}
+
+# Riot types and fields CommunityDragon has no name for, by fnv1a of the lowercased name
+# (each name hashes to the {xxxxxxxx} the 26.22 bins carry; the meaning is pinned where it is used).
+HASHED_NAMES = {fnv1a(n): n for n in (
+    "UseTargetStats", "GameCalculationWithRangedSplit", "AbilityResourceByNamedDataValueCalculationPart",
+    "ExternalNamedDataValueCalculationPart", "ByCharLevelNamedDataValuesCalculationPart",
+    "ByCharLevelNamedDataValuesInterpolationCalculationPart", "ByCharLevelNamedDataValueBreakpointsCalculationPart",
+    "NamedDataValueBreakpoint", "Level1DataValue", "BonusPerLevelDataValue", "InitialBonusPerLevelDataValue",
+    "DataValueBreakpoints", "AdditionalBonusAtThisLevelDataValue", "BonusPerLevelAtAndAfterDataValue")}
+
+# Fields each part type may carry. Any other field is named as missing: an unread field may change
+# the number. DamageType only tags the damage (Zed passive 1 = magic, Ashe passive 0 = physical, as
+# their tooltips say); mIconKey / mScalingTagKey only pick a tooltip icon.
+_STAT = {"mStat", "mStatFormula", "UseTargetStats"}
+FIELDS = {
+    "GameCalculation": {"mFormulaParts", "mMultiplier", "ResultModifier", "DamageType"},
+    "GameCalculationWithRangedSplit": {"mFormulaParts", "mMultiplier", "mRangedMultiplier", "DamageType"},
+    "GameCalculationModified": {"mModifiedGameCalculation", "mMultiplier", "DamageType"},
+    "GameCalculationConditional": {"mConditionalGameCalculation", "mDefaultGameCalculation",
+                                   "mConditionalCalculationRequirements", "DamageType"},
+    "NamedDataValueCalculationPart": {"mDataValue"},
+    "NumberCalculationPart": {"mNumber"},
+    "StatByCoefficientCalculationPart": {"mCoefficient"} | _STAT,
+    "StatByNamedDataValueCalculationPart": {"mDataValue"} | _STAT,
+    "StatBySubPartCalculationPart": {"mSubpart"} | _STAT,
+    "AbilityResourceByCoefficientCalculationPart": {"mCoefficient", "mStatFormula", "mAbilityResource"},
+    "AbilityResourceByNamedDataValueCalculationPart": {"DataValue"},
+    "ExternalNamedDataValueCalculationPart": {"DataValue", "SourceObject"},
+    "SumOfSubPartsCalculationPart": {"mSubparts"},
+    "ProductOfSubPartsCalculationPart": {"mPart1", "mPart2"},
+    "ByCharLevelBreakpointsCalculationPart": {"mLevel1Value", "mInitialBonusPerLevel", "mBreakpoints"},
+    "ByCharLevelNamedDataValueBreakpointsCalculationPart": {"Level1DataValue", "InitialBonusPerLevelDataValue",
+                                                            "DataValueBreakpoints"},
+    "ByCharLevelInterpolationCalculationPart": {"mStartValue", "mEndValue", "mScaleByStatProgressionMultiplier",
+                                                "mScalePastDefaultMaxLevel"},
+    "ByCharLevelNamedDataValuesInterpolationCalculationPart": {"StartDataValue", "EndDataValue"},
+    "ByCharLevelNamedDataValuesCalculationPart": {"Level1DataValue", "BonusPerLevelDataValue"},
+    "BuffCounterByCoefficientCalculationPart": {"mBuffName", "mCoefficient", "mIconKey", "mScalingTagKey"},
+    "BuffCounterByNamedDataValueCalculationPart": {"mBuffName", "mDataValue", "mIconKey", "mScalingTagKey"},
+    "ByCharLevelFormulaCalculationPart": {"values"},
+    "ClampSubPartsCalculationPart": {"mSubparts", "mFloor", "mCeiling"},
+    "EffectValueCalculationPart": {"mEffectIndex"},
+}
+
+
+# The game mode whose overrides apply. "Kiwi" is ARAM: Mayhem: kiwi.bin is Mayhem's mode file, and Riot's
+# Mayhem 26.20 notes are the Kiwi rows, never the ARAM ones where the two differ - Thresh "Passive Soul
+# Drop: 2 => 3" (16.19 Kiwi 2, 16.20 Kiwi 3, ARAM 2, Rift 1), Bard "Meep Ability Power Ratio: 50% => 67%"
+# (Kiwi 0.67, ARAM 0.5), Garen "W Passive Stacks: 0.4 => 0.75" (Kiwi 0.75, ARAM 0.4); and Kiwi rows give
+# K'Sante W "45%", Lee Sin "Q2 Damage: 60-180 => 80-240" (ranks 1-5) and Garen's passive "2%-12%" exactly.
+# (Lee Sin's Kiwi W ShieldValue row reads 140-380 at ranks 1-5, not the notes' "80-320": not a pin.)
+ARAM_MAYHEM_MODE_KEY = "Kiwi"
+# Kiwi copies most ARAM rows (49 of 55 spells with both). Whether Mayhem reads an ARAM row that Kiwi
+# lacks is not published, so a name overridden only for ARAM is named as missing in Kiwi mode.
+UNPINNED_FALLBACK = {"Kiwi": "ARAM"}
+
+
+def _mode_entry(modes: Any, mode: str | None) -> dict[str, Any]:
+    """The override block for `mode`, by name or by its fnv1a hash (case never matters)."""
+    if not mode or not isinstance(modes, dict):
+        return {}
+    want = fnv1a(mode)
+    for key, entry in modes.items():
+        match = HASH.fullmatch(str(key))
+        if (match.group(1) if match else fnv1a(str(key))) == want and isinstance(entry, dict):
+            return entry
+    return {}
+
+
+def _same_name(table: dict[str, Any], name: str) -> str:
+    """`name` as `table` spells it (Riot looks names up case-insensitively), or `name` itself."""
+    if name in table:
+        return name
+    same = [k for k in table if k.lower() == name.lower()]
+    return same[0] if len(same) == 1 else name
+
+
+def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], dict[str, Any], set[Any], set[Any]]:
+    """(values, calculations, (group, name) taken from the override, (group, name) whose mode value is unknown)."""
+    values, calculations = dict(spell.get("values") or {}), dict(spell.get("calculations") or {})
+    modes = spell.get("modes")
+    chosen, overridden, unknown = _mode_entry(modes, mode), set(), set()
+    for group, table in (("values", values), ("calculations", calculations)):
+        for name, value in (chosen.get(group) or {}).items():
+            name = _same_name(table, name)
+            table[name] = value
+            overridden.add((group, name))
+        fallback = _mode_entry(modes, UNPINNED_FALLBACK.get(mode or ""))
+        for name in fallback.get(group) or {}:
+            name = _same_name(table, name)
+            if (group, name) not in overridden:
+                unknown.add((group, name))
+    return values, calculations, overridden, unknown
+
+
+def _named(node: dict[str, Any]) -> dict[str, Any]:
+    """The node with hashed field names and its hashed `__type` spelled out where known."""
+    out = {}
+    for key, value in node.items():
+        match = HASH.fullmatch(key)
+        key = HASHED_NAMES.get(match.group(1), key) if match else key
+        if key == "__type" and isinstance(value, str):
+            match = HASH.fullmatch(value)
+            value = HASHED_NAMES.get(match.group(1), value) if match else value
+        out[key] = value
+    return out
 
 
 class Evaluation:
-    def __init__(self, calculations: dict[str, Any], values: dict[str, Any], *, rank: int, stats: dict[str, float]):
+    def __init__(self, calculations: dict[str, Any], values: dict[str, Any], *, rank: int, stats: dict[str, float],
+                 effects: list[Any] | None = None, spells: dict[str, Any] | None = None, mode: str | None = None,
+                 overridden: set[Any] | None = None, unknown: set[Any] | None = None):
         self.calculations = calculations
         self.values = values
+        self.mode = mode
+        self.overridden = overridden or set()
+        self.unknown = unknown or set()
+        self.from_mode: list[str] = []
+        self.result: float | None = None
         self.rank = rank
         self.stats = stats
+        self.effects = effects or []
+        self.spells = spells or {}
         self.missing: list[str] = []
         self._stack: list[str] = []
 
@@ -61,14 +197,33 @@ class Evaluation:
         if what not in self.missing:
             self.missing.append(what)
 
-    def value(self, name: Any) -> float | None:
+    def _from_mode(self, group: str, name: str, overridden: set[Any], unknown: set[Any], label: str = "") -> bool:
+        """False (and named) when the mode's value is unknown; records a name the override supplied."""
+        if (group, name) in unknown:
+            self._miss(f"mode {self.mode}: {label}{name} has only an {UNPINNED_FALLBACK[self.mode or '']} override")
+            return False
+        if (group, name) in overridden and label + name not in self.from_mode:
+            self.from_mode.append(label + name)
+        return True
+
+    def value(self, name: Any, values: dict[str, Any] | None = None,
+              view: tuple[set[Any], set[Any], str] | None = None) -> float | None:
+        overridden, unknown, label = view or (self.overridden, self.unknown, "")
+        values = self.values if values is None else values
         if not isinstance(name, str):
             self._miss("data value without a name")
             return None
-        if name not in self.values:
+        if name not in values:
             match = HASH.fullmatch(name)
-            name = next((k for k in self.values if match and fnv1a(k) == match.group(1)), name)
-        raw = self.values.get(name)
+            name = next((k for k in values if match and fnv1a(k) == match.group(1)), name)
+        if name not in values:
+            # Riot looks names up by fnv1a of the lowercased name, so case never matters
+            # (Fiora Q asks for BADRatio, the spell holds bADRatio); only a unique match counts.
+            same = [k for k in values if k.lower() == name.lower()]
+            name = same[0] if len(same) == 1 else name
+        if not self._from_mode("values", name, overridden, unknown, label):
+            return None
+        raw = values.get(name)
         if isinstance(raw, list):
             if not raw:
                 self._miss(f"data value {name}")
@@ -79,22 +234,35 @@ class Evaluation:
         self._miss(f"data value {name}")
         return None
 
-    def stat(self, part: dict[str, Any], resource: bool = False) -> float | None:
-        code = part.get("mStat", 0)
-        formula = part.get("mStatFormula", 0)
-        name = "mana" if resource else STAT_NAMES.get(code)
-        prefix = STAT_FORMULAS.get(formula)
-        if name is None:
-            self._miss(f"stat code {code}")
-            return None
-        if prefix is None:
-            self._miss(f"stat formula {formula}")
-            return None
-        key = prefix + name
+    def _input(self, key: str) -> float | None:
         if key not in self.stats:
             self._miss(f"input {key}")
             return None
         return float(self.stats[key])
+
+    def stat(self, part: dict[str, Any]) -> float | None:
+        code = part.get("mStat", 0)
+        formula = part.get("mStatFormula", 0)
+        name = STAT_NAMES.get(code)
+        prefix = STAT_FORMULAS.get(formula)
+        if name is None:
+            self._miss(f"stat code {code}")
+            return None
+        if prefix is None or formula not in STAT_FORMULAS_PINNED.get(code, STAT_FORMULAS):
+            self._miss(f"stat code {code} formula {formula}" if prefix is not None else f"stat formula {formula}")
+            return None
+        # UseTargetStats: the stat is read from the target (Kindred W, Ekko W: "of target's ... health")
+        target = "target_" if part.get("UseTargetStats") is True else ""
+        return self._input(target + prefix + name)
+
+    def resource(self, part: dict[str, Any]) -> float | None:
+        kind = part.get("mAbilityResource", 0)
+        name = RESOURCES.get(kind)
+        prefix = STAT_FORMULAS.get(part.get("mStatFormula", 0))
+        if name is None or prefix is None:
+            self._miss(f"ability resource {kind}" if name is None else f"stat formula {part.get('mStatFormula')}")
+            return None
+        return self._input(prefix + name)
 
     def calculation(self, name: str) -> float | None:
         tree = self.calculations.get(name)
@@ -104,6 +272,8 @@ class Evaluation:
             tree = self.calculations.get(name)
         if tree is None:
             self._miss(f"calculation {name}")
+            return None
+        if not self._from_mode("calculations", name, self.overridden, self.unknown):
             return None
         if name in self._stack:
             self._miss(f"calculation {name} refers to itself")
@@ -124,22 +294,56 @@ class Evaluation:
         if not isinstance(part, dict):
             self._miss("malformed part")
             return None
-        kind = part.get("__type", "")
         if "mSpellCalculationKey" in part:
             return self.calculation(str(part["mSpellCalculationKey"]))
-        if kind == "GameCalculation":
+        part = _named(part)
+        kind = part.get("__type", "")
+        if kind not in FIELDS:
+            self._miss(f"part type {kind or '(none)'}")
+            return None
+        extra = sorted(set(part) - FIELDS[kind] - {"__type"})
+        if extra:
+            for field in extra:
+                self._miss(f"field {field} on {kind}")
+            return None
+        if kind in ("GameCalculation", "GameCalculationWithRangedSplit"):
             parts = self._all(part.get("mFormulaParts"))
-            if parts is None:
+            multiplier = self.part(part["mMultiplier"]) if "mMultiplier" in part else 1.0
+            if kind == "GameCalculationWithRangedSplit":
+                # Ranged champions get the sum x mRangedMultiplier, melee the sum. Pinned exactly by
+                # Riot's own value pairs: ARAM_ScopiestWeapons 250 x 0.6 = RangedRangeIncrease 150
+                # (melee 250 = MeleeRangeIncrease); Upgrade_DeathDance 0.4 x 0.375 = RangeItemCalcValue 0.15.
+                ranged = self._input("ranged")
+                split = self.part(part.get("mRangedMultiplier"))
+                if ranged is None or split is None:
+                    return None
+                multiplier = None if multiplier is None else multiplier * (split if ranged else 1.0)
+            if parts is None or multiplier is None:
                 return None
-            total = sum(parts)
-            if "mMultiplier" in part:
-                multiplier = self.part(part["mMultiplier"])
-                return None if multiplier is None else total * multiplier
+            total = sum(parts) * multiplier
+            if "ResultModifier" in part:
+                modifier = RESULT_MODIFIERS.get(part["ResultModifier"])
+                if modifier is None:
+                    self._miss(f"ResultModifier {part['ResultModifier']}")
+                    return None
+                total = modifier(total)
             return total
         if kind == "GameCalculationModified":
             base = self.calculation(str(part.get("mModifiedGameCalculation", "")))
             multiplier = self.part(part["mMultiplier"]) if "mMultiplier" in part else 1.0
             return None if base is None or multiplier is None else base * multiplier
+        if kind == "GameCalculationConditional":
+            # Whether the requirement holds (a buff, a health threshold, ranged) is game state:
+            # input condition.<calculation> = 1 or 0, never assumed.
+            key = f"condition.{self._stack[-1] if self._stack else ''}"
+            condition = self._input(key)
+            if condition is None:
+                return None
+            branch = part.get("mConditionalGameCalculation" if condition else "mDefaultGameCalculation")
+            if branch is None:
+                self._miss(f"{key} = 0 has no default calculation")
+                return None
+            return self.calculation(str(branch))
         if kind == "NamedDataValueCalculationPart":
             return self.value(part.get("mDataValue"))
         if kind == "NumberCalculationPart":
@@ -154,8 +358,22 @@ class Evaluation:
             sub, stat = self.part(part.get("mSubpart")), self.stat(part)
             return None if sub is None or stat is None else sub * stat
         if kind == "AbilityResourceByCoefficientCalculationPart":
-            stat = self.stat(part, resource=True)
+            stat = self.resource(part)
             return None if stat is None else float(part.get("mCoefficient", 0.0)) * stat
+        if kind == "AbilityResourceByNamedDataValueCalculationPart":
+            # Same as the coefficient form with a data value (ARAM_Juiced ManaPercentDamagePercent x mana).
+            value, stat = self.value(part.get("DataValue")), self.resource(part)
+            return None if value is None or stat is None else value * stat
+        if kind == "ExternalNamedDataValueCalculationPart":
+            # A data value of another spell in the same bin, named by its path (Elise R reads
+            # .../EliseSpiderEAbility/EliseSpiderEInitial's PBonusIncrease).
+            source = str(part.get("SourceObject") or "").rsplit("/", 1)[-1]
+            match = [k for k in self.spells if k.lower() == source.lower()]
+            if len(match) != 1:
+                self._miss(f"spell {source}")
+                return None
+            values, _, overridden, unknown = mode_view(self.spells[match[0]] or {}, self.mode)
+            return self.value(part.get("DataValue"), values, (overridden, unknown, f"{match[0]}."))
         if kind == "SumOfSubPartsCalculationPart":
             parts = self._all(part.get("mSubparts"))
             return None if parts is None else sum(parts)
@@ -163,12 +381,46 @@ class Evaluation:
             a, b = self.part(part.get("mPart1")), self.part(part.get("mPart2"))
             return None if a is None or b is None else a * b
         if kind == "ByCharLevelBreakpointsCalculationPart":
-            return self._breakpoints(part)
-        if kind == "ByCharLevelInterpolationCalculationPart":
-            level = self._level()
-            if level is None:
+            return self._breakpoints(part.get("mLevel1Value", 0.0), part.get("mInitialBonusPerLevel", 0.0), [
+                (bp.get("mLevel", 0), bp.get("mAdditionalBonusAtThisLevel", 0.0), bp.get("mBonusPerLevelAtAndAfter"))
+                for bp in part.get("mBreakpoints") or [] if isinstance(bp, dict)])
+        if kind == "ByCharLevelNamedDataValueBreakpointsCalculationPart":
+            # The breakpoint part with data values for numbers. Gragas Happy Hour 12, -2 at 6/11/16 =
+            # "12 / 10 / 8 / 6 (based on level)"; Akali passive 30% +10% at 6/11/16 = "30/40/50/60%".
+            named = [_named(bp) for bp in part.get("DataValueBreakpoints") or [] if isinstance(bp, dict)]
+            get = lambda n: self.value(n) if n is not None else 0.0  # noqa: E731
+            points = [(bp.get("level", 0), get(bp.get("AdditionalBonusAtThisLevelDataValue")),
+                       get(bp.get("BonusPerLevelAtAndAfterDataValue"))) for bp in named]
+            first, per_level = get(part.get("Level1DataValue")), get(part.get("InitialBonusPerLevelDataValue"))
+            if first is None or per_level is None or any(None in bp[1:] for bp in points):
                 return None
-            start, end = float(part.get("mStartValue", 0.0)), float(part.get("mEndValue", 0.0))
+            return self._breakpoints(first, per_level, points)
+        if kind == "ByCharLevelNamedDataValuesCalculationPart":
+            # Level 1 value + per level x (level - 1): Irelia passive 10 + 3/level = wiki "10 - 61",
+            # 13 at level 2.
+            level = self._level()
+            first, per_level = self.value(part.get("Level1DataValue")), self.value(part.get("BonusPerLevelDataValue"))
+            return None if None in (level, first, per_level) else first + per_level * (level - 1)
+        if kind in ("ByCharLevelInterpolationCalculationPart", "ByCharLevelNamedDataValuesInterpolationCalculationPart"):
+            level = self._level()
+            if kind == "ByCharLevelInterpolationCalculationPart":
+                start, end = float(part.get("mStartValue", 0.0)), float(part.get("mEndValue", 0.0))
+            else:
+                start, end = self.value(part.get("StartDataValue")), self.value(part.get("EndDataValue"))
+            if None in (level, start, end):
+                return None
+            if not 1 <= level <= 18:  # nothing pins the curve outside its end points
+                self._miss(f"level {level} outside interpolation end points")
+                return None
+            # Level 1 = start and 18 = end are pinned (Kayn passive 0.2 - 0.4 = "20% - 40%"). Linear in
+            # between holds for the plain part (Irelia passive 10 - 25: the wiki's 10.88 at level 2); for
+            # the named part and the stat-progression flag the wiki contradicts itself (Gnar's named
+            # 100 - 831 drawn as stat growth, Kayn's linear, Akshan's flagged shield linear), so levels
+            # 2-17 are named as missing.
+            if (kind != "ByCharLevelInterpolationCalculationPart" or part.get("mScaleByStatProgressionMultiplier")) \
+                    and level not in (1, 18):
+                self._miss(f"level {level} between interpolation end points")
+                return None
             return start + (end - start) * (level - 1) / 17
         if kind in ("BuffCounterByCoefficientCalculationPart", "BuffCounterByNamedDataValueCalculationPart"):
             stacks = self._stacks(part)
@@ -176,24 +428,39 @@ class Evaluation:
                      else self.value(part.get("mDataValue")))
             return None if stacks is None or scale is None else scale * stacks
         if kind == "ByCharLevelFormulaCalculationPart":
-            level, table = self._level(), part.get("mValues")
+            # `values` is indexed by level (values[0] is level 0): Katarina passive values[1] 68.18 and
+            # values[18] 240.02 = wiki "68 - 240 (based on level)".
+            level, table = self._level(), part.get("values")
             if level is None:
                 return None
-            if not isinstance(table, list) or not table:
-                self._miss("per-level table without mValues")
+            if not isinstance(table, list) or not 0 <= level < len(table):
+                self._miss(f"level {level} outside the per-level table")
                 return None
-            return float(table[min(max(level, 1), len(table)) - 1])
+            return float(table[level])
         if kind == "ClampSubPartsCalculationPart":
             parts = self._all(part.get("mSubparts"))
             if parts is None:
                 return None
             total = sum(parts)
-            if "mFloor" in part:
-                total = max(total, float(part["mFloor"]))
-            if "mCeiling" in part:
-                total = min(total, float(part["mCeiling"]))
+            for field, bound in (("mFloor", max), ("mCeiling", min)):
+                if field in part:
+                    if part[field] is None:  # the bin itself holds null (Kai'Sa E, Kalista passive)
+                        self._miss(f"{field} null")
+                        return None
+                    total = bound(total, float(part[field]))
             return total
-        self._miss(f"part type {kind or '(none)'}")
+        if kind == "EffectValueCalculationPart":
+            # mEffectIndex is 1-based into mEffectAmount: Cho'Gath W index 1 = 80/130/180/230/280 (+70% AP);
+            # Kai'Sa E index 1 = 55-75% move speed, index 3 = the 1.2 s cast time (wiki).
+            index = part.get("mEffectIndex")
+            raw = self.effects[index - 1] if isinstance(index, int) and 0 < index <= len(self.effects) else None
+            if isinstance(raw, list) and raw:
+                return float(raw[min(self.rank, len(raw) - 1)])
+            if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+                return float(raw)
+            self._miss(f"effect value {index}")
+            return None
+        self._miss(f"part type {kind}")
         return None
 
     def _stacks(self, part: dict[str, Any]) -> float | None:
@@ -211,30 +478,42 @@ class Evaluation:
             return None
         return int(self.stats["level"])
 
-    def _breakpoints(self, part: dict[str, Any]) -> float | None:
+    def _breakpoints(self, first: Any, per_level: Any, points: list[tuple[Any, Any, Any]]) -> float | None:
+        """Level 1 value, + per level, + each breakpoint's bonus at its level (which may reset per level)."""
         level = self._level()
         if level is None:
             return None
-        points = sorted((bp for bp in part.get("mBreakpoints") or [] if isinstance(bp, dict)),
-                        key=lambda bp: bp.get("mLevel", 0))
-        value = float(part.get("mLevel1Value", 0.0))
-        per_level = float(part.get("mInitialBonusPerLevel", 0.0))
+        value, per_level = float(first), float(per_level)
         for current in range(2, level + 1):
-            for bp in points:
-                if bp.get("mLevel") == current:
-                    value += float(bp.get("mAdditionalBonusAtThisLevel", 0.0))
-                    if "mBonusPerLevelAtAndAfter" in bp:
-                        per_level = float(bp["mBonusPerLevelAtAndAfter"])
+            for at, bonus, new_per_level in points:
+                if at == current:
+                    value += float(bonus or 0.0)
+                    if new_per_level is not None:
+                        per_level = float(new_per_level)
             value += per_level
         return value
 
 
-def evaluate(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, float] | None = None
-             ) -> tuple[float | None, list[str]]:
-    """(number, missing) for one calculation of a spell entry {"values", "calculations"}."""
-    run = Evaluation(spell.get("calculations") or {}, spell.get("values") or {}, rank=rank, stats=stats or {})
-    result = run.calculation(name)
-    return (result if not run.missing else None), run.missing
+def run(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, float] | None = None,
+        spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> Evaluation:
+    """Evaluate one calculation; the result is `.result`, gaps `.missing`, override names `.from_mode`.
+
+    `spells` (the champion's other spell entries by name) lets a part read another spell's data value.
+    `mode` picks the game mode's overrides (default ARAM: Mayhem); None gives the base (Rift) numbers.
+    """
+    values, calculations, overridden, unknown = mode_view(spell, mode)
+    evaluation = Evaluation(calculations, values, rank=rank, stats=stats or {}, effects=spell.get("effects"),
+                            spells=spells, mode=mode, overridden=overridden, unknown=unknown)
+    result = evaluation.calculation(name)
+    evaluation.result = result if not evaluation.missing else None
+    return evaluation
+
+
+def evaluate(spell: dict[str, Any], name: str, *, rank: int = 1, stats: dict[str, float] | None = None,
+             spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> tuple[float | None, list[str]]:
+    """(number, missing) for one calculation of a spell entry {"values", "calculations", "effects", "modes"}."""
+    evaluation = run(spell, name, rank=rank, stats=stats, spells=spells, mode=mode)
+    return evaluation.result, evaluation.missing
 
 
 def _read(path: Path) -> Any:
@@ -244,7 +523,8 @@ def _read(path: Path) -> Any:
         return None
 
 
-def load_spell(kind: str, query: str, slot: str | None) -> dict[str, Any]:
+def load_spell(kind: str, query: str, slot: str | None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(the spell entry, the other spells it may read data values from)."""
     if kind == "augment":
         data = (_read(INTERNAL / "augment-spell-calculations.json") or {}).get("augments") or {}
         snapshot = _read(INTERNAL / "cdragon-augment-latest.json") or {}
@@ -253,7 +533,7 @@ def load_spell(kind: str, query: str, slot: str | None) -> dict[str, Any]:
         key = next((k for k in data if k.lower() == q), ids.get(q))
         if key not in data:
             raise SystemExit(f"no calculations for augment {query!r} (augment-spell-calculations.json)")
-        return data[key]
+        return data[key], {}
     data = _read(INTERNAL / "champion-spell-numbers.json") or {}
     snapshot = _read(INTERNAL / "cdragon-champion-latest.json") or {}
     q = query.lower().replace("-", "").replace(" ", "")
@@ -265,7 +545,7 @@ def load_spell(kind: str, query: str, slot: str | None) -> dict[str, Any]:
     name = (entry.get("slots") or {}).get(slot or "", "")
     if name not in (entry.get("spells") or {}):
         raise SystemExit(f"{query} has no slot {slot}; slots: {entry.get('slots')}")
-    return entry["spells"][name]
+    return entry["spells"][name], entry["spells"]
 
 
 def main(argv: list[str]) -> int:
@@ -275,10 +555,13 @@ def main(argv: list[str]) -> int:
     parser.add_argument("rest", nargs="*", help="champion: SLOT [CALC]; augment: [CALC]")
     parser.add_argument("--rank", type=int, default=1, help="ability rank (index into rank lists)")
     parser.add_argument("--stat", action="append", default=[], metavar="NAME=VALUE")
+    parser.add_argument("--mode", default=ARAM_MAYHEM_MODE_KEY,
+                        help=f"game mode override to apply (default {ARAM_MAYHEM_MODE_KEY} = ARAM Mayhem); 'base' = Summoner's Rift")
     args = parser.parse_args(argv)
+    mode = None if args.mode.lower() in ("base", "none") else args.mode
     slot = args.rest[0] if args.kind == "champion" and args.rest else None
     calc = (args.rest[1:] if args.kind == "champion" else args.rest)[:1]
-    spell = load_spell(args.kind, args.query, slot)
+    spell, spells = load_spell(args.kind, args.query, slot)
     if not calc:
         print(json.dumps({"calculations": sorted(spell.get("calculations") or {}),
                           "values": spell.get("values") or {}}, ensure_ascii=False, indent=1))
@@ -287,10 +570,11 @@ def main(argv: list[str]) -> int:
     for item in args.stat:
         key, _, value = item.partition("=")
         stats[key.strip()] = float(value)
-    result, missing = evaluate(spell, calc[0], rank=args.rank, stats=stats)
-    print(json.dumps({"calculation": calc[0], "rank": args.rank, "stats": stats,
-                      "result": result, "missing": missing}, ensure_ascii=False, indent=1))
-    return 0 if result is not None else 2
+    ev = run(spell, calc[0], rank=args.rank, stats=stats, spells=spells, mode=mode)
+    print(json.dumps({"calculation": calc[0], "rank": args.rank, "mode": mode, "stats": stats,
+                      "result": ev.result, "missing": ev.missing, "from_mode": ev.from_mode},
+                     ensure_ascii=False, indent=1))
+    return 0 if ev.result is not None else 2
 
 
 if __name__ == "__main__":

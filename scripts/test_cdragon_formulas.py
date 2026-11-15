@@ -2,7 +2,7 @@
 import unittest
 
 import cdragon_formulas as cf
-from cdragon_entity_adapters import augment_calculation_trees, champion_spell_numbers
+from cdragon_entity_adapters import augment_calculation_trees, augment_numbers, champion_spell_numbers
 
 RYZE_BIN = {
     "Characters/Ryze/CharacterRecords/Root": {
@@ -37,6 +37,41 @@ class SpellNumberTests(unittest.TestCase):
         self.assertNotIn("RyzeW", out["spells"])            # no numbers, nothing kept
         self.assertEqual(champion_spell_numbers({"x": {"__type": "CharacterRecord"}}), {})
 
+    def test_valueless_data_values_and_effect_amounts_are_kept_for_computing(self):
+        # Cut from nidalee.bin (Bushwhack) and chogath.bin (FeralScream), 26.22. A SpellDataValue
+        # with no `values` is Riot's default, 0: Nidalee MaxTraps = 4 (+2 at 6/11/16) + ModesBonusMaxTraps
+        # reproduces the wiki's "4 / 6 / 8 / 10 (based on level)" only with 0.
+        payload = {
+            "Characters/Nidalee/Spells/Bushwhack": {"__type": "SpellObject", "ObjectName": "Bushwhack", "mSpell": {
+                "DataValues": [{"name": "ModesBonusMaxTraps", "__type": "SpellDataValue"},
+                               {"name": "TrapDuration", "values": [120.0] * 7, "__type": "SpellDataValue"}]}},
+            "Characters/Chogath/Spells/FeralScream": {"__type": "SpellObject", "ObjectName": "FeralScream", "mSpell": {
+                "mEffectAmount": [{"value": [80.0, 80.0, 130.0, 180.0, 230.0, 280.0, 280.0], "__type": "SpellEffectAmount"},
+                                  {"value": [1.600000023841858] * 7, "__type": "SpellEffectAmount"},
+                                  {"__type": "SpellEffectAmount"}],
+                "mSpellCalculations": {"TotalDamageTooltip": {"__type": "GameCalculation", "mFormulaParts": [
+                    {"__type": "EffectValueCalculationPart", "mEffectIndex": 1}]}}}},
+        }
+        spells = champion_spell_numbers(payload)["spells"]
+        self.assertEqual(spells["Bushwhack"]["values"], {"ModesBonusMaxTraps": 0.0, "TrapDuration": 120.0})
+        self.assertEqual(spells["FeralScream"]["effects"], [[80.0, 80.0, 130.0, 180.0, 230.0, 280.0, 280.0], 1.6, None])
+
+
+    def test_mode_overrides_are_kept_by_mode(self):
+        row = {"__type": "SpellObject", "ObjectName": "LeeSinWOne", "mSpell": {
+            "DataValues": [{"name": "ShieldValue", "values": [15.0, 60.0, 105.0, 150.0, 195.0, 240.0, 285.0]}],
+            "mSpellCalculations": {"ShieldAmount": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "NamedDataValueCalculationPart", "mDataValue": "ShieldValue"}]}},
+            "DataValuesModeOverride": {"Kiwi": {"__type": "SpellDataValueVector", "SpellDataValues": [
+                {"__type": "SpellDataValue", "name": "ShieldValue", "values": [80.0, 140.0, 200.0, 260.0, 320.0, 380.0, 440.0]}]}},
+            "{66185ec4}": {"ARAM": {"__type": "{4acf67d2}", "Calculations": {"ShieldAmount": {
+                "__type": "GameCalculation", "mDisplayAsPercent": True, "mFormulaParts": []}}}}}}
+        spell = champion_spell_numbers({"Characters/LeeSin/Spells/LeeSinWOne": row})["spells"]["LeeSinWOne"]
+        self.assertEqual(spell["modes"], {
+            "Kiwi": {"values": {"ShieldValue": [80.0, 140.0, 200.0, 260.0, 320.0, 380.0, 440.0]}},
+            "ARAM": {"calculations": {"ShieldAmount": {"__type": "GameCalculation", "mFormulaParts": []}}}})
+        self.assertEqual(spell["values"], {"ShieldValue": [15.0, 60.0, 105.0, 150.0, 195.0, 240.0, 285.0]})
+
 
 class AugmentTreeTests(unittest.TestCase):
     def test_trees_keep_types_and_additional_spell_values(self):
@@ -55,6 +90,13 @@ class AugmentTreeTests(unittest.TestCase):
                          {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 10.0}]})
         self.assertEqual(out["values"], {"APAmp": 0.15, "Stacks": 3.0, "Buff.Stacks": 3.0})
         self.assertEqual(augment_calculation_trees(None), {})
+
+    def test_valueless_data_values_stay_out_of_the_published_numbers(self):
+        kiwi = {"aug": {"__type": "AugmentData", "AugmentNameId": "A", "RootSpell": "root"},
+                "root": {"__type": "SpellObject", "mSpell": {"DataValues": [
+                    {"name": "Empty", "__type": "SpellDataValue"}, {"name": "Amp", "values": [0.1] * 7}]}}}
+        self.assertEqual(augment_numbers(kiwi)["A"]["values"], {"Amp": 0.1})            # snapshot unchanged
+        self.assertEqual(augment_calculation_trees(kiwi)["A"]["values"], {"Empty": 0.0, "Amp": 0.1})
 
 
 class HashNameTests(unittest.TestCase):

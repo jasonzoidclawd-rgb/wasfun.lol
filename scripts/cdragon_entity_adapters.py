@@ -51,17 +51,70 @@ def _data_value(values: Any) -> float | list[float] | None:
     return rounded[0] if len(set(rounded)) == 1 else rounded
 
 
-def _spell_data_values(row: Any) -> dict[str, float | list[float]]:
+def _spell_data_values(row: Any, *, empty_as_zero: bool = False) -> dict[str, float | list[float]]:
+    """A spell's DataValues by name.
+
+    `empty_as_zero` (computation only, never the published snapshot): a
+    SpellDataValue the bin writes with no `values` holds Riot's default, 0.
+    Pinned by Nidalee Bushwhack (26.22): MaxTraps = 4 (+2 at levels 6/11/16)
+    + ModesBonusMaxTraps gives the wiki's "4 / 6 / 8 / 10 (based on level)"
+    only with 0, and Gragas Happy Hour's "12 / 10 / 8 / 6" needs its empty
+    BonusPerLevelAtAndAfter to be 0.
+    """
     spell = row.get("mSpell") if isinstance(row, dict) else None
-    entries = spell.get("DataValues") if isinstance(spell, dict) else None
+    return _data_value_entries(spell.get("DataValues") if isinstance(spell, dict) else None,
+                               empty_as_zero=empty_as_zero)
+
+
+def _data_value_entries(entries: Any, *, empty_as_zero: bool = False) -> dict[str, float | list[float]]:
     out: dict[str, float | list[float]] = {}
     for entry in entries if isinstance(entries, list) else []:
         if not isinstance(entry, dict) or not isinstance(entry.get("name"), str) or not entry["name"]:
             continue
         value = _data_value(entry.get("values"))
+        if value is None and empty_as_zero and "values" not in entry:
+            value = 0.0
         if value is not None:
             out[entry["name"]] = value
     return out
+
+
+# Per-game-mode replacements, keyed by mode ("Kiwi" = ARAM: Mayhem, "ARAM", "cherry", ...; CDragon
+# may print a key as its fnv1a hash, e.g. 16.19's {bffdf499} = Kiwi). The calculation override's own
+# name is hashed in the 26.22 bins: {66185ec4} = fnv1a("SpellCalculationsModeOverride").
+_CALCULATION_MODE_OVERRIDE = ("SpellCalculationsModeOverride", "{66185ec4}")
+
+
+def _mode_overrides(row: Any) -> dict[str, dict[str, Any]]:
+    """{mode: {"values": ..., "calculations": ...}} from DataValuesModeOverride and
+    SpellCalculationsModeOverride; computing only, never the published snapshot."""
+    spell = row.get("mSpell") if isinstance(row, dict) else None
+    if not isinstance(spell, dict):
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    values = spell.get("DataValuesModeOverride")
+    for mode, vector in (values.items() if isinstance(values, dict) else []):
+        found = _data_value_entries((vector or {}).get("SpellDataValues") if isinstance(vector, dict) else None,
+                                    empty_as_zero=True)
+        if found:
+            out.setdefault(str(mode), {})["values"] = found
+    calcs = next((spell[k] for k in _CALCULATION_MODE_OVERRIDE if isinstance(spell.get(k), dict)), {})
+    for mode, vector in calcs.items():
+        trees = (vector or {}).get("Calculations") if isinstance(vector, dict) else None
+        if isinstance(trees, dict) and trees:
+            out.setdefault(str(mode), {})["calculations"] = {
+                str(name): _calculation_tree(trees[name]) for name in sorted(trees)}
+    return out
+
+
+def _spell_effects(row: Any) -> list[float | list[float] | None]:
+    """A spell's legacy mEffectAmount rows, in order (EffectValueCalculationPart's
+    mEffectIndex is 1-based into them). A row without `value` stays None."""
+    spell = row.get("mSpell") if isinstance(row, dict) else None
+    rows = spell.get("mEffectAmount") if isinstance(spell, dict) else None
+    effects = [_data_value(r.get("value")) if isinstance(r, dict) else None
+               for r in (rows if isinstance(rows, list) else [])]
+    return effects if any(e is not None for e in effects) else []
 
 
 # Calculation fields that only steer how a tooltip prints a number.
@@ -175,18 +228,27 @@ def augment_calculation_trees(kiwi_bin: Any) -> dict[str, dict[str, Any]]:
         if not isinstance(name_id, str) or not name_id or name_id in out:
             continue
         root = kiwi_bin.get(row.get("RootSpell")) if isinstance(row.get("RootSpell"), str) else None
-        values: dict[str, Any] = dict(_spell_data_values(root))
+        values: dict[str, Any] = dict(_spell_data_values(root, empty_as_zero=True))
         trees: dict[str, Any] = dict(_spell_calculation_trees(root))
+        modes: dict[str, dict[str, Any]] = _mode_overrides(root)
         extra = row.get("AdditionalSpells")
         for link in extra if isinstance(extra, list) else []:
             spell_row = kiwi_bin.get(link) if isinstance(link, str) else None
             label = str((spell_row or {}).get("ObjectName") or str(link).rsplit("/", 1)[-1])
-            for name, value in _spell_data_values(spell_row).items():
+            for name, value in _spell_data_values(spell_row, empty_as_zero=True).items():
                 values.setdefault(name, value)
                 values.setdefault(f"{label}.{name}", value)
             for name, tree in _spell_calculation_trees(spell_row).items():
                 trees.setdefault(name, tree)
-        groups = {g: v for g, v in (("values", values), ("calculations", trees)) if v}
+            for mode, parts in _mode_overrides(spell_row).items():  # same names as the values above
+                for group, found in parts.items():
+                    target = modes.setdefault(mode, {}).setdefault(group, {})
+                    for name, value in found.items():
+                        target.setdefault(name, value)
+                        if group == "values":
+                            target.setdefault(f"{label}.{name}", value)
+        groups = {g: v for g, v in (("values", values), ("calculations", trees),
+                                    ("effects", _spell_effects(root)), ("modes", modes)) if v}
         if groups:
             out[name_id] = groups
     return dict(sorted(out.items()))
@@ -376,8 +438,12 @@ def champion_spell_numbers(payload: Any) -> dict[str, Any]:
             continue
         name = str(row.get("ObjectName") or str(key).rsplit("/", 1)[-1])
         name_by_key[str(key).lower()] = name
-        groups = {g: v for g, v in (("values", _spell_data_values(row)),
-                                    ("calculations", _spell_calculation_trees(row))) if v}
+        groups = {g: v for g, v in (("values", _spell_data_values(row, empty_as_zero=True)),
+                                    ("calculations", _spell_calculation_trees(row)),
+                                    ("effects", _spell_effects(row)),
+                                    ("modes", _mode_overrides(row))) if v}
+        if "calculations" not in groups:
+            groups.pop("effects", None)  # only a calculation's EffectValue part reads them
         if groups and name not in spells:
             spells[name] = groups
     record = next((v for v in payload.values()
