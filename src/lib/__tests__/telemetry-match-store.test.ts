@@ -57,8 +57,65 @@ describe("toStoreRows", () => {
       deaths: 2,
       assists: 3,
       damage_to_champions: 1000,
+      // An overlay older than 0.3.8 sends none of the play-style numbers.
+      damage_taken: null,
+      damage_self_mitigated: null,
+      heals_on_teammates: null,
+      damage_shielded_on_teammates: null,
+      time_ccing_others: null,
+      gold_earned: null,
+      champ_level: null,
     });
     expect(rows.rounds).toEqual([]);
+  });
+
+  test("keeps the play-style numbers a newer overlay sends", () => {
+    const sent = match();
+    sent.participants[0].stats = {
+      ...sent.participants[0].stats,
+      damageTaken: 31000,
+      damageSelfMitigated: 22000,
+      healsOnTeammates: 9000,
+      damageShieldedOnTeammates: 4000,
+      timeCcingOthers: 41,
+      goldEarned: 15500,
+      champLevel: 18,
+    };
+    expect(toStoreRows([sent], BATCH_ID).participants[0]).toMatchObject({
+      damage_taken: 31000,
+      damage_self_mitigated: 22000,
+      heals_on_teammates: 9000,
+      damage_shielded_on_teammates: 4000,
+      time_ccing_others: 41,
+      gold_earned: 15500,
+      champ_level: 18,
+    });
+  });
+
+  test("keeps the grade each card showed and which grade table it came from", () => {
+    const rows = toStoreRows(
+      [
+        match({
+          contributorSlot: "s0",
+          contributorRounds: [
+            {
+              round: 1,
+              offeredAugmentSlugs: ["bees", null, "rise"],
+              selectedAugmentSlug: "bees",
+              offsetSeconds: 12,
+              ocrConfidence: 0.67,
+              shownTiers: ["S+", null, "B"],
+              tierVersion: "aramkit:26.22:2026-11-14",
+            },
+          ],
+        }),
+      ],
+      BATCH_ID,
+    );
+    expect(rows.rounds[0]).toMatchObject({
+      shown_tiers: ["S+", "", "B"],
+      tier_version: "aramkit:26.22:2026-11-14",
+    });
   });
 
   test("keeps every augment screen, with rerolls and the unread card", () => {
@@ -91,6 +148,8 @@ describe("toStoreRows", () => {
         selected_augment_slug: "bees",
         offset_seconds: 12,
         ocr_confidence: 0.91,
+        shown_tiers: null,
+        tier_version: null,
       },
       {
         game_hash: GAME_HASH,
@@ -100,6 +159,8 @@ describe("toStoreRows", () => {
         selected_augment_slug: null,
         offset_seconds: 300,
         ocr_confidence: 0.4,
+        shown_tiers: null,
+        tier_version: null,
       },
     ]);
   });
@@ -207,5 +268,38 @@ describe("match store migration", () => {
 
   test("no identity column", () => {
     expect(sql).not.toMatch(/puuid|riot_id|summoner|device_id|user_id|contributor_id/i);
+  });
+});
+
+describe("play-style and shown-grade migration", () => {
+  const sql = readFileSync(
+    path.join(process.cwd(), "supabase", "migrations", "20261115_telemetry_play_style_and_grades.sql"),
+    "utf-8",
+  );
+
+  test("adds every column the rows carry, nullable so older uploads still fit", () => {
+    const columns = [
+      "damage_taken",
+      "damage_self_mitigated",
+      "heals_on_teammates",
+      "damage_shielded_on_teammates",
+      "time_ccing_others",
+      "gold_earned",
+      "champ_level",
+      "shown_tiers",
+      "tier_version",
+    ];
+    for (const column of columns) {
+      expect(sql).toMatch(new RegExp(`add column if not exists ${column} [a-z\\[\\]]+(,|;)`));
+    }
+    expect(sql).not.toMatch(/add column[^,;]*not null/i);
+  });
+
+  test("the offers view counts rerolled-away cards once per pick and stays service-role only", () => {
+    expect(sql).toMatch(/create or replace view public\.telemetry_augment_offers\s+with \(security_invoker = true\)/);
+    expect(sql).toContain("rerolled_from");
+    expect(sql).toMatch(/revoke all on public\.telemetry_augment_offers from anon, authenticated/);
+    expect(sql).not.toMatch(/create policy/i);
+    expect(sql).not.toMatch(/puuid|riot_id|summoner|device_id|user_id/i);
   });
 });
