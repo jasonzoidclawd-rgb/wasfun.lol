@@ -264,6 +264,32 @@ def validate_claims(rows: object) -> list[str]:
             errors.append(f"{where}: checked_at must be YYYY-MM-DD")
         if not re.fullmatch(r"\d+:\d{2}", row.get("t", "")):
             errors.append(f"{where}: t must be m:ss")
+        errors.extend(f"{where}: {e}" for e in _prediction_errors(row))
+    return errors
+
+
+def _prediction_errors(row: dict) -> list[str]:
+    """A test must be decidable before it is run (owner rule 2026-11-15: damage follows code, so
+    every number is measurable). needs_test rows carry >= 2 competing hypotheses, each with the
+    formula and the number it predicts for the same test, or say in not_formula why no number
+    decides them (a direction, a key binding)."""
+    preds = row.get("predictions")
+    if preds is None:
+        if row.get("status") == "needs_test" and not str(row.get("not_formula") or "").strip():
+            return ["needs_test needs predictions (>= 2 hypotheses with expected numbers) or not_formula"]
+        return []
+    if not isinstance(preds, list) or len(preds) < 2:
+        return ["predictions needs at least 2 hypotheses"]
+    errors = []
+    for p in preds:
+        if not (isinstance(p, dict) and str(p.get("hypothesis") or "").strip()
+                and str(p.get("formula") or "").strip()
+                and isinstance(p.get("expected"), (int, float)) and not isinstance(p.get("expected"), bool)):
+            errors.append("each prediction needs hypothesis, formula and a numeric expected")
+    if not errors and len({round(float(p["expected"]), 4) for p in preds}) < len(preds):
+        errors.append("predictions must expect different numbers, or the test cannot tell them apart")
+    if not str(row.get("measure") or "").strip():
+        errors.append("predictions need measure: what number to read in the test")
     return errors
 
 
