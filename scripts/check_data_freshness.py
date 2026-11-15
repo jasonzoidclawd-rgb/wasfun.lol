@@ -41,8 +41,8 @@ INTERNAL_DIR = ROOT / "data" / "internal"
 # the provider stopped following the game.
 STATISTICS_MAX_PATCH_LAG = 1
 #
-# Observation age: `update-data` is scheduled twice daily (22:00 and 10:00 UTC),
-# so a healthy system re-observes at least every 24h. 72h allows three
+# Observation age: `update-data` is scheduled once daily (22:00 UTC), so a
+# healthy system re-observes at least every 24h. 72h allows three
 # consecutive days of total acquisition failure — enough to ride out a weekend
 # upstream outage — while still catching real decay in days rather than months.
 # The 2026-07-12 → 2026-09-10 outage was 59 days and must trip this immediately.

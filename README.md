@@ -53,7 +53,7 @@ the same Mini (`docs/operations/mac-ci-runner.md`) · optional Tauri 2 overlay i
 ## Generated data pipeline
 
 `npm run update-data` runs `scripts/update-data.sh`. `update-data.yml` is
-scheduled at 22:00 and 10:00 UTC (06:00 / 18:00 Taipei, plus manual dispatch),
+scheduled once a day at 22:00 UTC (06:00 Taipei, plus manual dispatch),
 and `patch-watch.yml` starts it early when Riot's notes, CommunityDragon or
 ARAMKit move; `update-pbe-preview.yml` every 6 h; `freshness-check.yml` reports
 only. Publish workflows run the CI gates themselves before pushing to `main`, so
