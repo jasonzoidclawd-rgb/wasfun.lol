@@ -7,8 +7,6 @@ import { badgeLocale, type BadgeLocale } from "./presentation";
 export interface KeyAugmentLabels {
   /** Heads the champion's top build by play style. */
   styles: string;
-  /** Before the augments whose games built a play style, with their win rates. */
-  augments: string;
   /** Where the numbers come from. */
   note: string;
   /** Before an augment's name in the title of its shop item set. */
@@ -18,80 +16,67 @@ export interface KeyAugmentLabels {
 const LABELS: Record<BadgeLocale, KeyAugmentLabels> = {
   en: {
     styles: "Top builds by play style",
-    augments: "Augments (WR)",
-    note: "Most built core per style · augments whose games built it, most taken first · green: best win rate",
+    note: "Most built core per style, then the augments that lead to it with their win rate · green: best win rate",
     setPrefix: "Augment",
   },
   "zh-TW": {
     styles: "各玩法熱門出裝",
-    augments: "增幅（勝率）",
-    note: "每種玩法最多人出的核心・帶入此玩法的增幅，依選取率・綠色：勝率最高",
+    note: "每種玩法最多人出的核心，下方為帶入此玩法的增幅與勝率・綠色：勝率最高",
     setPrefix: "增幅",
   },
   "zh-CN": {
     styles: "各玩法热门出装",
-    augments: "强化（胜率）",
-    note: "每种玩法最多人出的核心・带入此玩法的强化，按选取率・绿色：胜率最高",
+    note: "每种玩法最多人出的核心，下方为带入此玩法的强化与胜率・绿色：胜率最高",
     setPrefix: "强化",
   },
   ja: {
     styles: "プレイスタイル別の人気ビルド",
-    augments: "オーグメント（勝率）",
-    note: "スタイルごとの最多コア・そのビルドになったオーグメント（採用率順）・緑：最高勝率",
+    note: "スタイルごとの最多コア、その下にそのビルドになったオーグメントと勝率・緑：最高勝率",
     setPrefix: "オーグメント",
   },
   ko: {
     styles: "플레이 스타일별 인기 빌드",
-    augments: "증강 (승률)",
-    note: "스타일별 최다 코어 · 그 빌드로 이어진 증강, 선택률순 · 초록: 최고 승률",
+    note: "스타일별 최다 코어, 아래는 그 빌드로 이어진 증강과 승률 · 초록: 최고 승률",
     setPrefix: "증강",
   },
   es: {
     styles: "Mejores builds por estilo",
-    augments: "Aumentos (% vic.)",
-    note: "Núcleo más construido por estilo · aumentos cuyas partidas lo construyeron, por elección · verde: mejor % de victorias",
+    note: "Núcleo más construido por estilo y debajo los aumentos que llevan a él, con su % de victorias · verde: el mejor",
     setPrefix: "Aumento",
   },
   "pt-BR": {
     styles: "Melhores builds por estilo",
-    augments: "Aprimoramentos (% vit.)",
-    note: "Núcleo mais montado por estilo · aprimoramentos cujas partidas o montaram, por escolha · verde: maior taxa de vitória",
+    note: "Núcleo mais montado por estilo e abaixo os aprimoramentos que levam a ele, com a taxa de vitória · verde: a maior",
     setPrefix: "Aprimoramento",
   },
   de: {
     styles: "Top-Builds nach Spielstil",
-    augments: "Augmentierungen (Siegrate)",
-    note: "Häufigster Kern je Stil · Augmentierungen, deren Spiele ihn bauten, nach Wahlrate · grün: höchste Siegrate",
+    note: "Häufigster Kern je Stil, darunter die Augmentierungen, die zu ihm führen, mit Siegrate · grün: höchste",
     setPrefix: "Augmentierung",
   },
   fr: {
     styles: "Meilleurs builds par style",
-    augments: "Augments (% vict.)",
-    note: "Cœur le plus construit par style · augments dont les parties l'ont construit, par choix · vert : meilleur taux de victoire",
+    note: "Cœur le plus construit par style, puis les augments qui y mènent avec leur taux de victoire · vert : le meilleur",
     setPrefix: "Augment",
   },
   ru: {
     styles: "Лучшие сборки по стилю",
-    augments: "Аугментации (винрейт)",
-    note: "Самое частое ядро для стиля · аугментации, с которыми его собирали, по частоте · зелёным: лучший винрейт",
+    note: "Самое частое ядро для стиля, ниже аугментации, ведущие к нему, с винрейтом · зелёным: лучший",
     setPrefix: "Аугментация",
   },
   vi: {
     styles: "Trang bị hàng đầu theo lối chơi",
-    augments: "Lõi Nâng Cấp (tỉ lệ thắng)",
-    note: "Bộ trang bị chính phổ biến nhất mỗi lối chơi · Lõi Nâng Cấp dẫn tới lối chơi đó, theo tỉ lệ chọn · xanh: tỉ lệ thắng cao nhất",
+    note: "Bộ trang bị chính phổ biến nhất mỗi lối chơi, bên dưới là Lõi Nâng Cấp dẫn tới nó kèm tỉ lệ thắng · xanh: cao nhất",
     setPrefix: "Lõi",
   },
   tr: {
     styles: "Tarza göre en iyi yapılar",
-    augments: "Eklentiler (kazanma oranı)",
-    note: "Her tarzın en çok kurulan çekirdeği · o yapıya götüren eklentiler, seçilme sırasıyla · yeşil: en yüksek kazanma oranı",
+    note: "Her tarzın en çok kurulan çekirdeği, altında ona götüren eklentiler ve kazanma oranları · yeşil: en yüksek",
     setPrefix: "Eklenti",
   },
   pl: {
     styles: "Najlepsze buildy według stylu",
-    augments: "Ulepszenia (% wygranych)",
-    note: "Najczęstszy rdzeń każdego stylu · ulepszenia, z którymi go budowano, wg wyboru · zielone: najwyższy % wygranych",
+    note: "Najczęstszy rdzeń każdego stylu, pod nim ulepszenia, które do niego prowadzą, z % wygranych · zielone: najwyższy",
     setPrefix: "Ulepszenie",
   },
 };

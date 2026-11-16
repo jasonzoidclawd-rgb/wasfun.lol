@@ -110,7 +110,6 @@ describe("PanelView", () => {
     expect(markup).toContain("52.1% WR");
     // The augments that build the style, after its core, with the champion's win rate with each.
     expect(markup.indexOf("三相之力")).toBeLessThan(markup.indexOf("重擊者"));
-    expect(markup).toContain("增幅（勝率）");
     expect(markup).toMatch(/<span class="cs-key-aug played">重擊者 <span class="cs-style-pr">51.3%<\/span>/);
     // The best of the rest by win rate is marked (green).
     expect(markup).toContain('<span class="cs-key-aug best">坦克引擎');

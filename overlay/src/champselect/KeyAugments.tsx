@@ -61,7 +61,9 @@ export function StyleBuilds({
           <span className="cs-key-wr">{line.coreWr !== null ? `${formatRate(line.coreWr)} WR` : ""}</span>
           {line.augments.length > 0 && (
             <p className="cs-key-augs">
-              <span className="cs-styles-label">{labels.augments}</span>
+              <span className="cs-key-augs-mark" aria-hidden="true">
+                ↳{" "}
+              </span>
               {line.augments.map((augment, index) => (
                 <Fragment key={augment.slug}>
                   {index > 0 && <span className="cs-styles-sep"> · </span>}

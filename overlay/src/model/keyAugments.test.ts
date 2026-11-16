@@ -130,7 +130,6 @@ describe("styleBuilds", () => {
         augments: [
           { slug: "heavy-hitter", wr: 51, pr: 9.7, why: "played" },
           { slug: "deft", wr: 49, pr: 8, why: "played" },
-          { slug: "slow-cook", wr: 50, pr: 5, why: "played" },
           // The best of the rest by win rate, among augments taken in 1%+ of games.
           { slug: "bees", wr: 61.2, pr: 1.6, why: "best" },
         ],

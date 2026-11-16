@@ -365,11 +365,6 @@
 }
 
 /* A play style's labels and shares (KeyAugments.tsx). */
-.cs-styles-label {
-  margin-right: 0.5em;
-  color: #c8aa6e;
-  font-weight: 700;
-}
 .cs-style-pr {
   color: #9ca3af;
 }
@@ -415,6 +410,9 @@
   margin-bottom: 0.2em;
   font-size: 0.9em;
   color: #e5e7eb;
+}
+.cs-key-augs-mark {
+  color: #c8aa6e;
 }
 .cs-key-aug.best {
   color: #86efac;

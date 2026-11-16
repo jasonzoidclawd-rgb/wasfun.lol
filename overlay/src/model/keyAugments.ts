@@ -87,7 +87,7 @@ export function playStyles(builds: OverlayBuilds | null, locale: ItemLocale): Pl
 }
 
 /** The most taken augments listed under one play style, before its best by win rate. */
-export const STYLE_AUGMENTS = 3;
+export const STYLE_AUGMENTS = 2;
 
 /** An augment listed under a play style: one whose games built that style. */
 export interface StyleAugment {
