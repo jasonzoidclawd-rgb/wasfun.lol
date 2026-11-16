@@ -17,12 +17,15 @@ describe("Mayhem item catalog", () => {
     expect(catalog.items.every((i) => isMayhemItemId(i.id))).toBe(true);
   });
 
-  it("shows the ARAM variant with current art, not the old-style 77xxxx row", () => {
+  it("shows the base item Mayhem sells, not another mode's 22xxxx or old-style 77xxxx copy", () => {
+    // Mayhem's build feed and the overlay's uploads record 3031 / 3089, never 223031 / 223089.
     const ie = byName("Infinity Edge");
-    expect(ie?.id).toBe(223031);
+    expect(ie?.id).toBe(3031);
     expect(ie?.cost).toBe(3500);
-    expect(ie?.mayhemTag).toBe("modified");
     expect(ie?.icon).toContain("3031_marksman_t3_infinityedge.png");
+    expect(byName("Rabadon's Deathcap")?.id).toBe(3089);
+    expect(byName("Void Immolation")?.id).toBe(223069); // no base row: Mayhem's own item
+    expect(byName("Void Immolation")?.mayhemTag).toBe("exclusive");
     expect(catalog.items.some((i) => /project_jade|\/77\d{4}_/.test(i.icon))).toBe(false);
   });
 
@@ -51,7 +54,8 @@ describe("Mayhem item catalog", () => {
 
   it("points another mode's copy at the Mayhem item of the same name", () => {
     const jade = data.items.find((i) => i.id === 773031)!;
-    expect(mayhemCounterpart(data, jade)?.id).toBe(223031);
+    expect(mayhemCounterpart(data, jade)?.id).toBe(3031);
+    expect(mayhemCounterpart(data, data.items.find((i) => i.id === 223089)!)?.id).toBe(3089);
     expect(mayhemCounterpart(data, byName("Infinity Edge")!)).toBeNull();
   });
 

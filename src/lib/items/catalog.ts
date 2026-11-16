@@ -2,14 +2,18 @@
  * The ARAM Mayhem item catalog, shared by /items, the item pages and the
  * damage calculator.
  *
- * CommunityDragon's item list holds every mode's items. Mayhem uses the base
- * items (ids below 100 000) and the ARAM variants (220 000-229 999, the base
- * id + 220 000). The other id ranges belong to other modes: 32xxxx, 44xxxx
- * (Arena), 66xxxx, 77xxxx and so on. The 77xxxx rows in particular carry
- * old-style art and old stats (Infinity Edge at 3800 gold), and because they
- * have the highest ids they used to win the "keep the highest id" dedup, so
- * /items showed legacy icons and numbers. Every item the Mayhem build feed
- * records sits in the two Mayhem ranges (item-catalog.test.ts checks this).
+ * CommunityDragon's item list holds every mode's items. Mayhem sells the base
+ * items (ids below 100 000) and, for the few items that exist only there, a
+ * 22xxxx row (Void Immolation 223069, Ultra Hydra 226668). A 22xxxx copy of a
+ * base item is another mode's (it sits in ArenaLegendaryItems, Rabadon's
+ * 223089 has 65 AP to the base 130): the Mayhem build feed records 3089 1 857
+ * times and 223089 never, and the overlay's own uploads (Nov 15, 2026) the
+ * same for every base/22xxxx pair. Mayhem's own numbers for a base item come
+ * from its Kiwi mode override (public/data/game-tooltips). The other id ranges
+ * belong to other modes: 32xxxx, 44xxxx (Arena), 66xxxx, 77xxxx and so on;
+ * the 77xxxx rows carry old-style art and old stats (Infinity Edge at 3800
+ * gold). Every item the build feed records sits in the two ranges
+ * (item-catalog.test.ts checks this).
  */
 import type { Item } from "@/lib/types";
 
@@ -64,13 +68,19 @@ function isOtherModeItem(item: Item): boolean {
   return false;
 }
 
+/** Base rows win over 22xxxx rows of the same name; within a range the highest id wins. */
+function preferred(item: Item, prev: Item): boolean {
+  const base = (i: Item) => (i.id ?? 0) < 100_000;
+  if (base(item) !== base(prev)) return base(item);
+  return (item.id ?? 0) > (prev.id ?? 0);
+}
+
 /**
- * The items on sale in Mayhem, one row per name: the ARAM variant when there
- * is one (tagged "modified"), else the base item. Mayhem-exclusive items are
- * listed separately in `exclusive`, so a same-name catalog row is dropped.
+ * The items on sale in Mayhem, one row per name: the base item, or the 22xxxx
+ * row (tagged "exclusive") when no base item has that name. Mayhem-exclusive
+ * items are listed separately in `exclusive`, so a same-name catalog row is dropped.
  */
 export function mayhemCatalog(data: ItemsFile): { exclusive: Item[]; items: Item[] } {
-  const ids = new Set(data.items.map((i) => i.id));
   const exclusiveNames = new Set(data.mayhemExclusive.map((i) => i.name.toLowerCase()));
   const best = new Map<string, Item>();
   for (const item of data.items) {
@@ -78,18 +88,19 @@ export function mayhemCatalog(data: ItemsFile): { exclusive: Item[]; items: Item
     const key = item.name.toLowerCase();
     if (exclusiveNames.has(key)) continue;
     const prev = best.get(key);
-    if (!prev || (item.id ?? 0) > (prev.id ?? 0)) best.set(key, item);
+    if (!prev || preferred(item, prev)) best.set(key, item);
   }
   const items = [...best.values()].map((i): Item => {
     if (i.mayhemTag || (i.id ?? 0) < 200_000) return i;
-    return { ...i, mayhemTag: ids.has((i.id ?? 0) - 220_000) ? "modified" : "exclusive" };
+    return { ...i, mayhemTag: "exclusive" };
   });
   return { exclusive: data.mayhemExclusive, items };
 }
 
 /**
  * The Mayhem row an item row stands for (same name), so a link to another
- * mode's copy (patch notes link 77xxxx rows) lands on the Mayhem item. A
+ * mode's copy (patch notes link 77xxxx rows, the 22xxxx copy of a base item)
+ * lands on the Mayhem item. A
  * Mayhem-exclusive item wins over its base and ARAM-variant rows too: the
  * build feed records Stormrazor as 3095 (Summoner's Rift, 3 200 gold), while
  * Mayhem sells its own 3 000-gold Stormrazor.
@@ -99,8 +110,8 @@ export function mayhemCounterpart(data: ItemsFile, item: Item): Item | null {
   const key = item.name.toLowerCase();
   const exclusive = data.mayhemExclusive.find((i) => i.name.toLowerCase() === key);
   if (exclusive) return exclusive;
-  if (isMayhemItemId(item.id)) return null;
-  return mayhemCatalog(data).items.find((i) => i.name.toLowerCase() === key) ?? null;
+  const shown = mayhemCatalog(data).items.find((i) => i.name.toLowerCase() === key);
+  return shown && shown.id !== item.id ? shown : null;
 }
 
 /** The URL identifier for an item: slug for Mayhem-exclusive items, numeric id otherwise. */
