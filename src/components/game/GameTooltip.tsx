@@ -25,12 +25,14 @@ const TAG_COLORS: Record<string, string> = {
 const MUTED = new Set(["rules", "flavortext", "postscriptleft", "postscriptright"]);
 const BOLD = new Set(["passive", "active", "spellpassive", "spellactive", "recast", "evolve", "keywordmajor", "attention"]);
 
-function num(value: number, locale: string): string {
+// A percent shows at most one decimal (the site-wide rendered-HTML rule: no "56.98%"); other numbers two.
+function num(value: number, locale: string, max = 2): string {
   const digits = Number.isInteger(value) ? 0 : Number.isInteger(Math.round(value * 1000) / 100) ? 1 : 2;
-  return formatDecimal(value, digits, locale);
+  return formatDecimal(value, Math.min(digits, max), locale);
 }
 
-const ranked = (values: number[], locale: string, suffix = "") => values.map((v) => num(v, locale) + suffix).join(" / ");
+const ranked = (values: number[], locale: string, suffix = "") =>
+  values.map((v) => num(v, locale, suffix === "%" ? 1 : 2) + suffix).join(" / ");
 
 export function useTooltipFormat() {
   const t = useTranslations("gameTooltip");
@@ -44,11 +46,19 @@ export function useTooltipFormat() {
   };
   const ratioText = (r: TooltipRatio, pct: boolean) => {
     const fraction = /attack_speed|crit_chance|crit_damage|life_steal|_percent$/.test(r.s);
-    const scale = r.u === "per" || fraction ? 1 : 100;
-    const amount = r.lv
-      ? `${num(r.lv[0] * scale, locale)}–${num(r.lv[1] * scale, locale)}`
-      : ranked((r.c ?? []).map((c) => c * scale), locale);
     const percent = r.u === "pct" && !fraction ? "%" : pct ? "%" : "";
+    const coefs = r.lv ?? r.c ?? [];
+    // Under 1% per point (Gwen's 0.036% AP) reads as an amount per 100 points of the stat.
+    const perHundredPoints =
+      percent && !fraction && r.u === "pct" && coefs.every((c) => Math.abs(c * (pct ? 1 : 100)) < 1);
+    // A percent value's coefficients are already in percent points (game_tooltips.py scales them with it).
+    const unit = r.u === "per" || fraction || pct ? 1 : 100;
+    const scale = perHundredPoints ? unit * 100 : unit;
+    const max = percent ? 1 : 2;
+    const amount = r.lv
+      ? `${num(r.lv[0] * scale, locale, max)}–${num(r.lv[1] * scale, locale, max)}`
+      : (r.c ?? []).map((c) => num(c * scale, locale, max)).join(" / ");
+    if (perHundredPoints) return t("perHundredPoints", { amount: `+${amount}${percent}`, stat: statLabel(r.s) });
     if (r.u === "per") return `+${amount}${percent} ${statLabel(r.s)}`;
     if (fraction) return t("perHundred", { amount: `+${amount}${percent}`, stat: statLabel(r.s) });
     return `+${amount}${percent} ${statLabel(r.s)}`;
@@ -59,9 +69,9 @@ export function useTooltipFormat() {
     if (v.split) return t("split", { melee: valueText(v.split[0]), ranged: valueText(v.split[1]) });
     const pct = v.pct ? "%" : "";
     const flat = v.st
-      ? `${v.st.map(([, x]) => num(x, locale) + pct).join(" / ")} ${t("atLevels", { levels: v.st.map(([lv]) => lv).join(" / ") })}`
+      ? `${v.st.map(([, x]) => num(x, locale, pct ? 1 : 2) + pct).join(" / ")} ${t("atLevels", { levels: v.st.map(([lv]) => lv).join(" / ") })}`
       : v.lv
-      ? `${num(v.lv[0], locale)}${pct}–${num(v.lv[1], locale)}${pct} ${t("byLevel")}`
+      ? `${num(v.lv[0], locale, pct ? 1 : 2)}${pct}–${num(v.lv[1], locale, pct ? 1 : 2)}${pct} ${t("byLevel")}`
       : v.b
         ? ranked(v.b, locale, pct)
         : "";
@@ -72,7 +82,7 @@ export function useTooltipFormat() {
   return { t, locale, valueText, ratioText, statLabel };
 }
 
-function Value({ value }: { value: TooltipValue }) {
+function Value({ value, percentAfter = false }: { value: TooltipValue; percentAfter?: boolean }) {
   const { t, locale, ratioText } = useTooltipFormat();
   if (value.gap)
     return (
@@ -93,19 +103,21 @@ function Value({ value }: { value: TooltipValue }) {
       </>
     );
   const pct = value.pct ? "%" : "";
+  // `@Ratio*100@%`: the template's own "%" follows the number
+  const max = value.pct || percentAfter ? 1 : 2;
   const flat = value.st ? (
     <>
-      {value.st.map(([, x]) => num(x, locale) + pct).join(" / ")}{" "}
+      {value.st.map(([, x]) => num(x, locale, max) + pct).join(" / ")}{" "}
       <span className="text-[var(--color-text-muted)]">{t("atLevels", { levels: value.st.map(([lv]) => lv).join(" / ") })}</span>
     </>
   ) : value.lv ? (
     <>
-      {num(value.lv[0], locale)}
-      {pct}–{num(value.lv[1], locale)}
+      {num(value.lv[0], locale, max)}
+      {pct}–{num(value.lv[1], locale, max)}
       {pct} <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span>
     </>
   ) : value.b && !(value.b.length === 1 && value.b[0] === 0 && value.r?.length) ? (
-    ranked(value.b, locale, pct)
+    value.b.map((v) => num(v, locale, max) + pct).join(" / ")
   ) : null;
   return (
     <span className="font-semibold">
@@ -132,7 +144,10 @@ function Nodes({ nodes }: { nodes: TooltipNode[] }): ReactNode {
   return nodes.map((node, i) => {
     if (node.kind === "text") return node.text;
     if (node.kind === "br") return <br key={i} />;
-    if (node.kind === "value") return <Value key={i} value={node.value} />;
+    if (node.kind === "value") {
+      const next = nodes[i + 1];
+      return <Value key={i} value={node.value} percentAfter={next?.kind === "text" && next.text.startsWith("%")} />;
+    }
     if (node.kind === "icon") {
       const url = inlineIconUrl(node.name);
       // eslint-disable-next-line @next/next/no-img-element -- Riot's inline text icon

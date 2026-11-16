@@ -233,8 +233,11 @@ class Spell:
     """One tooltip owner: an evaluator entry plus its display hints."""
 
     def __init__(self, entry: dict[str, Any], *, ranks: list[int], display: dict[str, dict[str, Any]] | None = None,
-                 spells: dict[str, Any] | None = None, extra: dict[str, list[float]] | None = None):
+                 spells: dict[str, Any] | None = None, extra: dict[str, list[float]] | None = None,
+                 other_display: dict[str, dict[str, dict[str, Any]]] | None = None):
         self.entry = entry
+        # display hints of the champion's other spells, for `@spell.GwenP:PassiveMaxQTooltip@`
+        self.other_display = {k.lower(): {n.lower(): h for n, h in v.items()} for k, v in (other_display or {}).items()}
         self.ranks = ranks
         self.display = {k.lower(): v for k, v in (display or {}).items()}
         self.spells = spells or {}
@@ -249,14 +252,14 @@ class Spell:
         return values[found] if found is not None else None
 
     def slot(self, name: str, multiplier: float | None) -> dict[str, Any]:
-        entry, spells = self.entry, self.spells
+        entry, spells, other = self.entry, self.spells, None
         name = re.sub(r"\.0$", "", name)  # `@AttackSpeedPerStack.0@`: the first (only) entry
         if name.lower().startswith("spell.") and ":" in name:
             other, _, name = name[6:].partition(":")
             same = [k for k in spells if k.lower() == other.lower()]
             if len(same) != 1:
                 raise Gap(f"spell {other}")
-            entry = spells[same[0]]
+            entry, other = spells[same[0]], same[0]
         if name.lower() in RUNTIME:
             return {"live": RUNTIME[name.lower()]}
         calcs = dict(entry.get("calculations") or {})
@@ -265,7 +268,7 @@ class Spell:
         found = _find(calcs, name)
         if found is not None:
             spec = probe_calculation(entry, found, self.ranks, spells=spells)
-            hint = self.display.get(name.lower(), {}) if entry is self.entry else {}
+            hint = (self.display if other is None else self.other_display.get(other.lower(), {})).get(name.lower(), {})
             if hint.get("mDisplayAsPercent"):
                 spec = _scale(spec, 100.0)
                 if "split" in spec:
@@ -404,10 +407,23 @@ def render(template: str, spell: Spell, table: dict[str, str], gaps: list[str]) 
 
 
 def _display_hints(calculations: Any) -> dict[str, dict[str, Any]]:
+    """mDisplayAsPercent / mPrecision per calculation. A GameCalculationModified without its own
+    flag shows like the calculation it scales: Gwen's PercentHealth1000Cuts = 0.01 x {540bce84}
+    (a percent) is the wiki's "1% (+0.6% per 100 AP)", PassiveMaxQTooltip (x 0.06) its 6%."""
+    table = calculations if isinstance(calculations, dict) else {}
     out = {}
-    for name, calc in (calculations.items() if isinstance(calculations, dict) else []):
-        if isinstance(calc, dict):
-            out[str(name)] = {k: calc[k] for k in ("mDisplayAsPercent", "mPrecision") if k in calc}
+    for start, calc in table.items():
+        name, seen = start, set()
+        hint: dict[str, Any] = {}
+        while isinstance(calc, dict) and str(name) not in seen:
+            seen.add(str(name))
+            hint = {**{k: calc[k] for k in ("mDisplayAsPercent", "mPrecision") if k in calc}, **hint}
+            if "mDisplayAsPercent" in hint or calc.get("__type") != "GameCalculationModified":
+                break
+            name = calc.get("mModifiedGameCalculation")
+            found = _find(table, name) if isinstance(name, str) else None
+            calc = table.get(found) if found is not None else None
+        out[str(start)] = hint
     return out
 
 
@@ -437,6 +453,7 @@ def spell_owners(spell_objects: dict[str, Any], record: dict[str, Any]) -> dict[
     for path, row in spell_objects.items():
         name = str(row.get("ObjectName") or path.rsplit("/", 1)[-1])
         by_name.setdefault(name, row)
+    displays = {name: _display_hints((row.get("mSpell") or {}).get("mSpellCalculations")) for name, row in by_name.items()}
     out = {}
     for slot, name in (numbers.get("slots") or {}).items():
         row = by_name.get(name) or {}
@@ -460,7 +477,8 @@ def spell_owners(spell_objects: dict[str, Any], record: dict[str, Any]) -> dict[
                 extra[f"Effect{i + 1}Amount"] = row_["value"]
         out[slot] = {
             "spell": Spell(spells.get(name) or {}, ranks=ranks,
-                           display=_display_hints(spell.get("mSpellCalculations")), spells=spells, extra=extra),
+                           display=_display_hints(spell.get("mSpellCalculations")), spells=spells, extra=extra,
+                           other_display=displays),
             "keys": tooltip.get("mLocKeys") or {},
             "levelUp": [e for e in level_up.get("Elements") or [] if isinstance(e, dict)],
         }

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import unittest
 
-from game_tooltips import Gap, Spell, item_owners, item_sections, probe_calculation, render
+from game_tooltips import Gap, Spell, _display_hints, item_owners, item_sections, probe_calculation, render
 
 # Sterak's Gage 3053, trimmed from items.cdtb.bin (26.22): Rift Lifeline 90 s, Kiwi 60 s and a 70% shield.
 STERAKS = {"Items/3053": {
@@ -87,6 +87,20 @@ class ProbeTests(unittest.TestCase):
                 {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "Ratio"}]}}}
         spec = Spell(entry, ranks=[1, 2, 3, 4, 5]).slot("Damage", None)
         self.assertEqual(spec, {"b": [100.0, 145.0, 190.0, 235.0, 280.0], "r": [{"s": "ap", "c": [0.7], "u": "pct"}]})
+
+    def test_a_modified_calculation_shows_as_percent_like_its_base(self):
+        # Gwen P 26.22: PercentHealth1000Cuts = 0.01 x {540bce84} (1 + 0.6% AP, mDisplayAsPercent) = wiki 1% (+0.6% per 100 AP)
+        calcs = {
+            "{540bce84}": {"__type": "GameCalculation", "mDisplayAsPercent": True, "mFormulaParts": [
+                {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                {"__type": "StatByCoefficientCalculationPart", "mCoefficient": 0.006}]},
+            "PercentHealth1000Cuts": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "{540bce84}",
+                                      "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 0.01}}}
+        self.assertEqual(_display_hints(calcs)["PercentHealth1000Cuts"], {"mDisplayAsPercent": True})
+        trees = {k: {f: v for f, v in c.items() if f != "mDisplayAsPercent"} for k, c in calcs.items()}  # as the adapter keeps them
+        spell = Spell({"calculations": trees}, ranks=[1], display=_display_hints(calcs))
+        self.assertEqual(spell.slot("PercentHealth1000Cuts", None),
+                         {"b": [1.0], "r": [{"s": "ap", "c": [0.006], "u": "pct"}], "pct": True})
 
     def test_a_state_condition_is_a_gap(self):
         entry = {"calculations": {"C": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "C"}}}
