@@ -66,9 +66,22 @@ function fold(ids: string[]): ItemSetBlock["items"] {
   return items;
 }
 
-/** A block of the items in order. */
+/**
+ * The shop's item-set tab drew every row about 45 px left of its edge in both
+ * Mayhem games played on 2026-11-16 (the first two words of a heading and the
+ * first item of every row cut off; the starter row, which holds no hidden
+ * second id, too). So each heading starts with two wide spaces that take the
+ * cut, and each block starts with a spare copy of its own first item that
+ * does. When the list is whole, the heading is indented and that item shows
+ * twice.
+ */
+export const HEADING_PAD = "\u3000\u3000";
+
+/** A block of the items in order, led by the spare that the shop's cut takes. */
 function block(type: string, ids: string[]): ItemSetBlock {
-  return { type, items: fold(ids) };
+  const items = fold(ids);
+  const spare = items[0] ? [{ id: items[0].id, count: 1 }] : [];
+  return { type: `${HEADING_PAD}${type}`, items: [...spare, ...items] };
 }
 
 /** The first core, best first, that has `pick` data: the core a block's data comes from. */
