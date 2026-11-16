@@ -466,5 +466,364 @@
    }
   ],
   "checked_at": "2026-11-15"
+ },
+ {
+  "id": "erdeng-6af41f51-bouncing-bees-bounce",
+  "creator": "erdeng-binggan",
+  "video_id": "6af41f51000000002b0024e2",
+  "url": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+  "t": "0:08",
+  "claim": "彈跳蜜蜂：放完技能後，下一次普攻會從目標彈一隻蜜蜂到最近的敵方英雄，傷害是那次普攻的 50%–100%（隨等級）。",
+  "champion": "ezreal",
+  "augment": "bouncing-bees",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "放技能後強化下一次普攻，從主目標彈到 700 範圍內最近的敵方英雄，50%–100%（依等級）原傷害"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af41f51-bouncing-bees-quest",
+  "creator": "erdeng-binggan",
+  "video_id": "6af41f51000000002b0024e2",
+  "url": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+  "t": "0:16",
+  "claim": "彈跳蜜蜂是任務型：把蜜蜂彈到敵方英雄累積一定次數後，每完成一階給額外物攻，並讓強化普攻多彈一次。",
+  "champion": "ezreal",
+  "augment": "bouncing-bees",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "三階任務，每階給額外物攻 + 多一次彈跳（鏈式從新目標再彈）；影片卡面的「30 次」與每階物攻數字我們的檔案沒有（cdragon-augment-latest.json 無此卡），沒驗"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af41f51-bouncing-bees-11x",
+  "creator": "erdeng-binggan",
+  "video_id": "6af41f51000000002b0024e2",
+  "url": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+  "t": "0:21",
+  "claim": "彈跳蜜蜂任務做滿後，一下強化普攻約等於 11 倍傷害。",
+  "champion": "ezreal",
+  "augment": "bouncing-bees",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害"
+   }
+  ],
+  "checked_at": "2026-11-16",
+  "measure": "同一次強化普攻造成的總傷害（主目標 + 所有蜜蜂）÷ 一般普攻傷害",
+  "predictions": [
+   {
+    "hypothesis": "wiki：基礎 1 次 + 三階各 +1，共 4 次彈跳，每次 100%",
+    "formula": "1 + 4 × 1.0",
+    "expected": 5
+   },
+   {
+    "hypothesis": "影片：總共約 11 倍",
+    "formula": "1 + 10 × 1.0（每階不只 +1 次）",
+    "expected": 11
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6af41f51-ezreal-q-bees",
+  "creator": "erdeng-binggan",
+  "video_id": "6af41f51000000002b0024e2",
+  "url": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+  "t": "0:26",
+  "claim": "伊澤瑞爾 Q 會帶攻擊特效，所以 Q 打中敵人也能觸發彈跳蜜蜂。",
+  "champion": "ezreal",
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "卡面只說「下一次普攻」被強化；Q 帶攻擊特效但不是普攻，會不會消耗強化資料看不出。自訂遊戲：拿彈跳蜜蜂，放 W 後不普攻，只用 Q 打中前排，看有沒有蜜蜂彈到後排"
+   }
+  ],
+  "checked_at": "2026-11-16",
+  "measure": "強化狀態下一發 Q 命中英雄後，蜜蜂彈出的次數",
+  "predictions": [
+   {
+    "hypothesis": "Q 算觸發（攻擊特效技能等同普攻）",
+    "formula": "1 次彈跳",
+    "expected": 1
+   },
+   {
+    "hypothesis": "只有真正的普攻會觸發",
+    "formula": "0 次彈跳",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6af41f51-bouncing-bees-turret",
+  "creator": "erdeng-binggan",
+  "video_id": "6af41f51000000002b0024e2",
+  "url": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+  "t": "0:36",
+  "claim": "打防禦塔的強化普攻也會把蜜蜂彈到旁邊的敵方英雄。",
+  "champion": "ezreal",
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "卡面寫「從主目標」彈到 700 範圍內最近的敵方英雄，沒說主目標可不可以是塔。自訂遊戲：放技能後普攻敵方塔，塔下 700 內站一個敵方機器人，看有沒有蜜蜂"
+   }
+  ],
+  "checked_at": "2026-11-16",
+  "measure": "強化普攻打塔時蜜蜂彈到英雄的次數",
+  "predictions": [
+   {
+    "hypothesis": "塔可以當主目標",
+    "formula": "1 次彈跳",
+    "expected": 1
+   },
+   {
+    "hypothesis": "只有單位或英雄當主目標才彈",
+    "formula": "0 次彈跳",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6af6bec0-archmage-refund",
+  "creator": "erdeng-binggan",
+  "video_id": "6af6bec00000000026027d6b",
+  "url": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+  "t": "0:16",
+  "claim": "大法師：每放一個技能，隨機另一個技能的冷卻會減少「剛放那招基礎冷卻」的 30%。",
+  "champion": "ashe",
+  "augment": "archmage",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent",
+    "note": "RefundPercent 0.3"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json archmage wikiDescription",
+    "note": "退還隨機另一招 30% 的已施放技能基礎冷卻；例：艾希 E 3 級基礎 70 秒，每放一次給別招減 21 秒"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af6bec0-ashe-e3-archmage-loop",
+  "creator": "erdeng-binggan",
+  "video_id": "6af6bec00000000026027d6b",
+  "url": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+  "t": "0:23",
+  "claim": "艾希拿大法師後，E 升到 3 級就能在泉水附近一直放技能（居家辦公）。",
+  "champion": "ashe",
+  "augment": "archmage",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json AsheSpiritOfTheHawk BaseCooldown",
+    "note": "E 是充能技能，充能冷卻 90/80/70/60/50；E 3 級每放一次給別招減 0.3×70 = 21 秒。能不能循環要看大法師減的是 E 的充能計時還是別的，資料看不出。自訂遊戲：艾希 E 3 級、拿大法師，泉水裡輪流放 E、W、R，數 60 秒內 R 放了幾次"
+   }
+  ],
+  "checked_at": "2026-11-16",
+  "not_formula": "「能一直放」是有或沒有的行為描述，影片沒給可算的數字；21 秒退還已算出，循環與否取決於大法師是否作用在 E 的充能計時"
+ },
+ {
+  "id": "erdeng-6af6bec0-mandate-sell-loss",
+  "creator": "erdeng-binggan",
+  "video_id": "6af6bec00000000026027d6b",
+  "url": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+  "t": "0:38",
+  "claim": "帝王命令賣掉只虧 720 金。",
+  "champion": "ashe",
+  "augment": null,
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 4005 cost",
+    "note": "2400 金 × 30%（賣價 70%）= 720；70% 回收是遊戲通用規則，我們檔案沒有另外存"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af6bec0-ashe-ad-winrate",
+  "creator": "erdeng-binggan",
+  "video_id": "6af6bec00000000026027d6b",
+  "url": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+  "t": "0:36",
+  "claim": "艾希沒拿到大法師就轉物理出裝，勝率高約 10 個百分點。",
+  "champion": "ashe",
+  "augment": "archmage",
+  "kind": "winrate",
+  "patch": "26.22",
+  "status": "dropped",
+  "evidence": [],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af96b01-wod-slot-order",
+  "creator": "erdeng-binggan",
+  "video_id": "6af96b01000000002b0056ad",
+  "url": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+  "t": "0:28",
+  "claim": "命定武器會從裝備欄 1 到 6 找第一件合格傳說裝；想綁特定裝備，可以先不選增幅，買好後把那件放到第 1 格再選。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "依欄位 1–6 掃描，給第一件合格傳說裝；影片的「預約購買」是國服官方小助手功能，沒驗"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af96b01-wod-tear-transfer",
+  "creator": "erdeng-binggan",
+  "video_id": "6af96b01000000002b0056ad",
+  "url": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+  "t": "0:38",
+  "claim": "命定武器可以先綁在魔切等眼淚裝上，眼淚裝升級變形時，命定會轉到第 1 格那件真正想綁的裝備。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3004 Manamune / 3042 Muramana",
+    "note": "魔切 360 最大魔力時變成魔劍（不同 id）；wiki 只寫烏莉特法帽完成時命定會轉到第一件合格傳說裝，變形是否同樣重新掃描沒寫。自訂遊戲：魔切在第 3 格、另一件傳說裝在第 1 格，魔切變形後拿一次擊殺，看哪件屬性升級"
+   }
+  ],
+  "checked_at": "2026-11-16",
+  "measure": "魔切變形後第一次參與擊殺，第 1 格那件裝備的命定升級次數",
+  "predictions": [
+   {
+    "hypothesis": "變形會重新掃描欄位，命定轉到第 1 格",
+    "formula": "第 1 格裝備升級 1 次",
+    "expected": 1
+   },
+   {
+    "hypothesis": "命定留在魔劍上",
+    "formula": "第 1 格裝備升級 0 次",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6af96b01-wod-ultra-hydra",
+  "creator": "erdeng-binggan",
+  "video_id": "6af96b01000000002b0056ad",
+  "url": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+  "t": "0:48",
+  "claim": "終極九頭蛇（任務獎勵）也能成為命定武器。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "Ultra Hydra 與 Void Immolation 不是傳說裝但可以拿到命定"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af96b01-wod-witchcap",
+  "creator": "erdeng-binggan",
+  "video_id": "6af96b01000000002b0056ad",
+  "url": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+  "t": "0:51",
+  "claim": "烏莉特的法帽任務完成後，原本的命定武器會不見，下一件傳說裝自動變成命定武器。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "命定在滅世帽或中婭時，任務完成不轉到烏莉特法帽；已累積的升級次數保留，轉到第一件合格傳說裝，沒有就給下一件買的"
+   }
+  ],
+  "checked_at": "2026-11-16"
+ },
+ {
+  "id": "erdeng-6af96b01-wod-fated-ashes-6s",
+  "creator": "erdeng-binggan",
+  "video_id": "6af96b01000000002b0056ad",
+  "url": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+  "t": "0:58",
+  "claim": "命定武器要在傷害敵人後 3 秒內對方死亡才升級；帶命定灰燼（3 秒灼燒）能把窗口拉長到 6 秒。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny tooltip; cdragon-item-latest.json 2508 Fated Ashes",
+    "note": "3 秒窗口已由卡面確認；灼燒 3 秒內持續造成傷害。缺的是持續傷害的每一跳會不會重算 3 秒。自訂遊戲：帶命定灰燼，用技能打一次敵方機器人後不再出手，讓隊友機器人在第 5 秒擊殺，看命定有沒有升級"
+   }
+  ],
+  "checked_at": "2026-11-16",
+  "measure": "技能命中後第 5 秒才擊殺時，命定武器的升級次數",
+  "predictions": [
+   {
+    "hypothesis": "灼燒每一跳都算傷害，窗口 = 灼燒 3 秒 + 3 秒",
+    "formula": "5 秒 < 3 + 3 → 升級",
+    "expected": 1
+   },
+   {
+    "hypothesis": "只看直接命中，窗口仍 3 秒",
+    "formula": "5 秒 > 3 → 不升級",
+    "expected": 0
+   }
+  ]
  }
 ]
