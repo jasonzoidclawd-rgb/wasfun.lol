@@ -32,6 +32,8 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedUrl } from "@/lib/site";
 import { pageMetadata, withAliases } from "@/lib/seo/page-metadata";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
+import { itemTooltip } from "@/lib/game-tooltips/data";
+import { GameTooltip, TooltipText } from "@/components/game/GameTooltip";
 
 // Raw Riot API category identifier → translation key in items namespace.
 const CATEGORY_LABEL_KEY: Record<string, string> = {
@@ -284,6 +286,9 @@ export default async function ItemDetailPage({
     ? item.stats!.split(",").map((s) => s.trim())
     : statLines;
   const localEffects = localText?.effects.length ? localText.effects : null;
+  // Riot's in-game text with Mayhem's own numbers (scripts/game_tooltips.py): wins over both above.
+  const tooltip = itemTooltip(item.id, locale);
+  const tgt = await getTranslations("gameTooltip");
   // English wiki prose: shown on English pages only.
   const englishPage = locale === "en";
 
@@ -433,14 +438,19 @@ export default async function ItemDetailPage({
         <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
             {/* ─── Stats ─── */}
-            {stats.length > 0 && (
+            {stats.length > 0 ? (
               <section data-game-text aria-labelledby="item-stats" className="flex flex-col gap-4">
                 <h2 id="item-stats" className="bc-h2">{t("stats")}</h2>
                 <div className="bc-stats">
                   {stats.map((s, i) => <StatCell key={i} text={s} />)}
                 </div>
               </section>
-            )}
+            ) : tooltip?.stats?.length ? (
+              <section data-game-text aria-labelledby="item-stats" className="flex flex-col gap-4">
+                <h2 id="item-stats" className="bc-h2">{t("stats")}</h2>
+                <p className="text-[16px] leading-[1.8] text-[#dcd8e4]"><TooltipText parts={tooltip.stats} /></p>
+              </section>
+            ) : null}
 
             {perf && <ItemPerformance name={itemName} perf={perf} minGames={PICK_MIN_GAMES} />}
 
@@ -488,7 +498,18 @@ export default async function ItemDetailPage({
                  Mayhem — hiding wikiPassives prevents showing standard-mode-only passives.
                  On other languages Riot's own text in that language (localEffects) wins.
             ─── */}
-            {(localEffects || effectBlocks.length > 0) && (
+            {tooltip?.text?.length ? (
+              <section aria-labelledby="item-effect" className="flex flex-col gap-3">
+                <h2 id="item-effect" className="bc-h2">{t("effect")}</h2>
+                <GameTooltip
+                  entry={{ text: tooltip.text, gaps: tooltip.gaps }}
+                  className="max-w-[68ch] border-l-2 border-[var(--color-neon-primary)] pl-4 text-[16px] text-[#dcd8e4]"
+                />
+                {clocks?.structuralPatch && (
+                  <p className="text-[12.5px] text-[var(--color-text-muted)]">{tgt("source", { patch: clocks.structuralPatch })}</p>
+                )}
+              </section>
+            ) : (localEffects || effectBlocks.length > 0) && (
               <section data-game-text aria-labelledby="item-effect" className="flex flex-col gap-5">
                 <h2 id="item-effect" className="bc-h2">{t("effect")}</h2>
                 {(localEffects ??

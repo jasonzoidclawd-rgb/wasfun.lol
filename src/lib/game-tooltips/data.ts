@@ -1,0 +1,99 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+/**
+ * Riot's in-game tooltip text with the ARAM: Mayhem numbers filled in, one
+ * file per language (public/data/game-tooltips/<locale>.json, written by
+ * scripts/game_tooltips.py from CommunityDragon on every data refresh).
+ *
+ * An entry's text is a list of Riot markup strings and value objects; the
+ * page formats each number in its own language and draws the stat icons
+ * (src/components/game/GameTooltip.tsx).
+ */
+export type TooltipRatio = {
+  /** The stat read: "ap", "bonus_ad", "target_health", "stacks.<buff>"… */
+  s: string;
+  /** Coefficient per point of the stat (per 1.0 for fraction stats), one per rank or one for all. */
+  c?: number[];
+  /** Coefficient at champion level 1 and 18, when it scales with level instead of rank. */
+  lv?: number[];
+  /** "pct": shown as a percent of the stat; "per": a flat amount per stack. */
+  u: "pct" | "per";
+};
+
+export type TooltipValue = {
+  /** Slot name in Riot's template. */
+  n?: string;
+  /** Flat part per rank (one entry when equal at every rank). */
+  b?: number[];
+  /** Flat part at champion level 1 and 18. */
+  lv?: number[];
+  /** Flat part that jumps at a few levels: [level, value] from level 1 on. */
+  st?: [number, number][];
+  /** Shown as a percent. */
+  pct?: boolean;
+  r?: TooltipRatio[];
+  /** Melee and ranged numbers differ: [melee, ranged]. */
+  split?: TooltipValue[];
+  /** Why the number cannot be computed from the data. */
+  gap?: string;
+  /** Filled in by the game itself (the ability an upgrade augment picked, a key binding). */
+  live?: "spellName" | "spellKey" | "resource";
+};
+
+export type TooltipPart = string | TooltipValue;
+
+export type TooltipEntry = {
+  text: TooltipPart[];
+  below?: TooltipPart[];
+  levelUp?: { label: string; value: TooltipValue }[];
+  gaps?: number;
+};
+
+/** An item: its stat lines (with Riot's stat icons) and its passives and actives. */
+export type ItemTooltip = {
+  stats?: TooltipPart[];
+  text?: TooltipPart[];
+  gaps?: number;
+};
+
+type TooltipFile = {
+  augments?: Record<string, TooltipEntry>;
+  spells?: Record<string, Record<string, TooltipEntry>>;
+  items?: Record<string, ItemTooltip>;
+};
+
+const cache = new Map<string, TooltipFile>();
+
+function load(locale: string): TooltipFile {
+  const production = process.env.NODE_ENV === "production";
+  const hit = production ? cache.get(locale) : undefined;
+  if (hit) return hit;
+  let file: TooltipFile;
+  try {
+    // literal directory for the file tracer
+    file = JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "game-tooltips", `${locale}.json`), "utf-8"));
+  } catch {
+    file = {};
+  }
+  if (production) cache.set(locale, file);
+  return file;
+}
+
+/** An augment's tooltip by its Riot id (`ARAM_TankEngine`), or null. */
+export function augmentTooltip(augmentId: string, locale: string): TooltipEntry | null {
+  return load(locale).augments?.[augmentId] ?? null;
+}
+
+/** A champion's skill tooltips by slot (P, Q, W, E, R), keyed by CommunityDragon bin name (`twistedfate`). */
+export function championTooltips(binKey: string, locale: string): Record<string, TooltipEntry> {
+  return load(locale).spells?.[binKey] ?? {};
+}
+
+/** An item's tooltip by its numeric id, with Mayhem's own numbers (the Kiwi override), or null. */
+export function itemTooltip(itemId: number | null | undefined, locale: string): ItemTooltip | null {
+  return itemId == null ? null : load(locale).items?.[String(itemId)] ?? null;
+}
+
+/** CommunityDragon's bin key for a champion id or alias: lower case, letters and digits only. */
+export const championBinKey = (alias: string) => alias.toLowerCase().replace(/[^a-z0-9]/g, "");
