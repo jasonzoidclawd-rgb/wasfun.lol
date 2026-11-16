@@ -12,14 +12,15 @@ export interface StyleBuildLine {
   core: { id: string; name: string }[];
   /** That core's win rate, percent; null without one. */
   coreWr: number | null;
-  /** The most taken augments whose games built this style, with the champion's win rate with each. */
-  augments: { slug: string; name: string; wr: number }[];
+  /** The augments whose games built this style, most taken then the best by win rate, with the champion's win rate with each. */
+  augments: { slug: string; name: string; wr: number; why: "played" | "best" }[];
 }
 
 /**
  * The champion's top build by play style: each style with its share of the
  * champion's games, its most built core and that core's win rate, then the
- * most taken augments whose games built that style. Single augments, never pairs.
+ * most taken augments whose games built that style and the best of the rest by
+ * win rate (green). Single augments, never pairs.
  */
 export function StyleBuilds({
   lines,
@@ -64,7 +65,7 @@ export function StyleBuilds({
               {line.augments.map((augment, index) => (
                 <Fragment key={augment.slug}>
                   {index > 0 && <span className="cs-styles-sep"> · </span>}
-                  <span className="cs-key-aug">
+                  <span className={`cs-key-aug ${augment.why}`}>
                     {augment.name} <span className="cs-style-pr">{formatRate(augment.wr)}</span>
                   </span>
                 </Fragment>

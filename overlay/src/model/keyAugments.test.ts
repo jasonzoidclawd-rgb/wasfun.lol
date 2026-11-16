@@ -97,6 +97,7 @@ describe("styleBuilds", () => {
       deft: augmentBuild("bruiser"),
       "slow-cook": augmentBuild("bruiser"),
       bees: augmentBuild("bruiser"),
+      "rare-win": augmentBuild("bruiser"),
       bonk: augmentBuild("crit"),
       "not-this-patch": augmentBuild("tank"),
     },
@@ -109,6 +110,7 @@ describe("styleBuilds", () => {
     deft: rate(49, 8),
     "slow-cook": rate(50, 5),
     bees: rate(61.2, 1.6),
+    "rare-win": rate(75, 0.5),
     bonk: rate(60, 20),
     "no-build": rate(58, 30),
     "no-pick-rate": rate(80, null),
@@ -126,9 +128,11 @@ describe("styleBuilds", () => {
         core: ["3078", "3053", "3065"],
         coreWr: 52,
         augments: [
-          { slug: "heavy-hitter", wr: 51, pr: 9.7 },
-          { slug: "deft", wr: 49, pr: 8 },
-          { slug: "slow-cook", wr: 50, pr: 5 },
+          { slug: "heavy-hitter", wr: 51, pr: 9.7, why: "played" },
+          { slug: "deft", wr: 49, pr: 8, why: "played" },
+          { slug: "slow-cook", wr: 50, pr: 5, why: "played" },
+          // The best of the rest by win rate, among augments taken in 1%+ of games.
+          { slug: "bees", wr: 61.2, pr: 1.6, why: "best" },
         ],
       },
       {
@@ -139,17 +143,18 @@ describe("styleBuilds", () => {
         core: ["3075", "3068", "3065"],
         coreWr: 53,
         augments: [
-          { slug: "tank-engine", wr: 54.3, pr: 12.4 },
-          { slug: "goliath", wr: 56, pr: 3 },
+          { slug: "tank-engine", wr: 54.3, pr: 12.4, why: "played" },
+          { slug: "goliath", wr: 56, pr: 3, why: "played" },
         ],
       },
     ]);
   });
 
-  it(`lists at most ${STYLE_AUGMENTS} augments a style, never one off this patch or without a build, and no style under 5%`, () => {
+  it(`lists at most ${STYLE_AUGMENTS} most taken and one best a style, never one off this patch, without a build or under 1%, and no style under 5%`, () => {
     const rows = styleBuilds(augments, styled, "en", live);
     const slugs = rows.flatMap((row) => row.augments.map((augment) => augment.slug));
-    expect(rows.every((row) => row.augments.length <= STYLE_AUGMENTS)).toBe(true);
+    expect(rows.every((row) => row.augments.length <= STYLE_AUGMENTS + 1)).toBe(true);
+    expect(slugs).not.toContain("rare-win");
     expect(slugs).not.toContain("not-this-patch");
     expect(slugs).not.toContain("no-build");
     // Crit is 3% of games: not a listed style, so bonk (built as crit) is left out.

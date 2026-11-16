@@ -416,6 +416,9 @@
   font-size: 0.9em;
   color: #e5e7eb;
 }
+.cs-key-aug.best {
+  color: #86efac;
+}
 .cs-keys-note {
   margin-left: 0.6em;
   font-size: 0.72em;

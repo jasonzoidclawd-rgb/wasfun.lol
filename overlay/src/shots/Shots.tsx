@@ -114,11 +114,11 @@ function Panel() {
           core,
           coreWr: 51.2,
           augments: [
-            { slug: "a", name: keys[0], wr: 54.3 },
-            { slug: "b", name: keys[1], wr: 52.8 },
+            { slug: "a", name: keys[0], wr: 54.3, why: "played" },
+            { slug: "b", name: keys[1], wr: 52.8, why: "played" },
           ],
         },
-        { key: "crit", name: styles[1], pr: 30.1, core, coreWr: 50.3, augments: [{ slug: "c", name: keys[2], wr: 61.2 }] },
+        { key: "crit", name: styles[1], pr: 30.1, core, coreWr: 50.3, augments: [{ slug: "c", name: keys[2], wr: 61.2, why: "best" }] },
       ]}
       icons={new Map()}
       nameOf={(id) => PANEL_NAMES[lang][id] ?? String(id)}

@@ -99,7 +99,7 @@ export default function ChampSelectPanel() {
       pr: style.pr,
       core: style.core.map((id) => ({ id, name: itemName(id) })),
       coreWr: style.coreWr,
-      augments: style.augments.map((augment) => ({ slug: augment.slug, name: augmentName(augment.slug), wr: augment.wr })),
+      augments: style.augments.map((augment) => ({ ...augment, name: augmentName(augment.slug) })),
     }));
   }, [rates, builds, augmentBySlug, locale]);
   const itemIcons = useItemIcons([...(build ? cardItemIds(build) : []), ...styles.flatMap((style) => style.core.map((item) => item.id))]);
