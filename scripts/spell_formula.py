@@ -347,6 +347,9 @@ class Evaluation:
             # Whether the requirement holds (a buff, a health threshold, ranged) is game state:
             # input condition.<calculation> = 1 or 0, never assumed.
             key = f"condition.{self._stack[-1] if self._stack else ''}"
+            requirement = part.get("mConditionalCalculationRequirements")
+            if isinstance(requirement, dict) and requirement.get("__type") == "IsRangedCastRequirement":
+                key = "ranged"  # Sterak's and Sheen-line items: the ranged-champion branch is the `ranged` input
             condition = self._input(key)
             if condition is None:
                 return None
@@ -392,8 +395,11 @@ class Evaluation:
             a, b = self.part(part.get("mPart1")), self.part(part.get("mPart2"))
             return None if a is None or b is None else a * b
         if kind == "ByCharLevelBreakpointsCalculationPart":
+            # A breakpoint without mBonusPerLevelAtAndAfter sets the per-level bonus to Riot's default 0, as the
+            # data-value variant below does: Camille Q's lone {mLevel: 17} stops 40% + 4%/level at the wiki's 100%
+            # (it would reach 108% at 18 otherwise), and 9 more 26.22 spells carry such field-less breakpoints.
             return self._breakpoints(part.get("mLevel1Value", 0.0), part.get("mInitialBonusPerLevel", 0.0), [
-                (bp.get("mLevel", 0), bp.get("mAdditionalBonusAtThisLevel", 0.0), bp.get("mBonusPerLevelAtAndAfter"))
+                (bp.get("mLevel", 0), bp.get("mAdditionalBonusAtThisLevel", 0.0), bp.get("mBonusPerLevelAtAndAfter", 0.0))
                 for bp in part.get("mBreakpoints") or [] if isinstance(bp, dict)])
         if kind == "ByCharLevelNamedDataValueBreakpointsCalculationPart":
             # The breakpoint part with data values for numbers. Gragas Happy Hour 12, -2 at 6/11/16 =

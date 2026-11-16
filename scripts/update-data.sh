@@ -279,6 +279,19 @@ step "13c/19 Data Dragon + CommunityDragon  →  patch-note text in each languag
 # A failed read keeps the previous file and the page shows the English text.
 run_lane patch-text-locales optional python3 scripts/patch_text_locales.py
 
+step "13d/19 CommunityDragon bins + string tables  →  in-game tooltips with Mayhem numbers"
+# Riot's own tooltip text in every language with each number computed from the
+# Kiwi (Mayhem) data. A failed fetch keeps the previous files.
+run_game_tooltips() {
+  local raw code=0
+  raw="$(mktemp -d)"
+  python3 scripts/tooltip_raw_dump.py "$raw" --all-strings \
+    && python3 scripts/game_tooltips.py --raw "$raw" --report data/internal/game-tooltips-report.json || code=$?
+  rm -rf "$raw"
+  return "$code"
+}
+run_lane game-tooltips optional run_game_tooltips
+
 step "14/19 patch-note removed augment tombstones  →  augment resolver input"
 python3 scripts/apply_removed_augment_tombstones.py
 

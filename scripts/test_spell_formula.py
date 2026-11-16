@@ -75,6 +75,14 @@ class EvaluatorTests(unittest.TestCase):
         # Kai'Sa E cast time: stat 4 with formula 0 (total); only bonus attack speed is pinned
         self.assertEqual(evaluate(calc, "AS", stats={"attack_speed": 0.5}), (None, ["stat code 4 formula 0"]))
 
+    def test_a_fieldless_breakpoint_stops_the_per_level_bonus(self):
+        # Camille Q 26.22: 40% + 4% per level with a bare {mLevel: 17} = the wiki's "40% - 100% (based on level)"
+        camille = {"calculations": {"Conversion": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "ByCharLevelBreakpointsCalculationPart", "mLevel1Value": 0.4, "mInitialBonusPerLevel": 0.04,
+             "mBreakpoints": [{"__type": "Breakpoint", "mLevel": 17}]}]}}}
+        for level, expected in ((1, 0.4), (16, 1.0), (17, 1.0), (18, 1.0)):
+            self.assertAlmostEqual(evaluate(camille, "Conversion", stats={"level": level})[0], expected)
+
     def test_level_breakpoints_references_and_modified(self):
         for level, expected in ((1, 0.6), (6, 0.6), (7, 0.7), (13, 0.8), (18, 0.8)):
             self.assertAlmostEqual(evaluate(HEADSHOT, "Bonus", stats={"level": level})[0], expected)
@@ -414,6 +422,18 @@ class PinnedByRiotDataTests(unittest.TestCase):
         self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0}), (None, ["input condition.FinalDamage"]))
         self.assertEqual(evaluate(MISC, "FinalDamage", rank=1, stats={"ap": 0, "condition.FinalDamage": 0}),
                          (None, ["condition.FinalDamage = 0 has no default calculation"]))
+
+    def test_a_ranged_cast_requirement_is_the_ranged_input(self):
+        # Sterak's Gage / Iceborn Gauntlet 26.22: GameCalculationConditional with IsRangedCastRequirement
+        item = {"calculations": {
+            "Melee": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 10}]},
+            "Ranged": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 6}]},
+            "Split": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "Melee",
+                      "mConditionalGameCalculation": "Ranged",
+                      "mConditionalCalculationRequirements": {"__type": "IsRangedCastRequirement"}}}}
+        self.assertEqual(evaluate(item, "Split"), (None, ["input ranged"]))
+        self.assertEqual(evaluate(item, "Split", stats={"ranged": 0}), (10.0, []))
+        self.assertEqual(evaluate(item, "Split", stats={"ranged": 1}), (6.0, []))
 
     def test_external_data_value_reads_the_named_spell(self):
         self.assertEqual(evaluate(ELISE, "Bonus", spells=ELISE["spells"]), (10.0, []))

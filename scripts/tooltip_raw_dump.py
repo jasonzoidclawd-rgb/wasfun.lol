@@ -14,6 +14,8 @@ Writes, under OUT_DIR:
   manifest.json            source version, counts, misses
 
 Needs raw.communitydragon.org, which the cloud container cannot reach: run it on the Mac mini.
+The data refresh (update-data.sh step 13d) runs it with --all-strings into a temporary folder
+and feeds scripts/game_tooltips.py.
 Reads nothing from the repo except the locale registry.
 """
 from __future__ import annotations
@@ -79,6 +81,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("out")
     parser.add_argument("--branch", default="latest")
     parser.add_argument("--champions", default="", help="comma list of bin keys (default: all)")
+    parser.add_argument("--all-strings", action="store_true",
+                        help="write every language's whole stringtable (quest states and labels sit under hashed keys)")
     args = parser.parse_args(argv)
     out = Path(args.out)
     for sub in ("spells", "bins", "strings"):
@@ -137,7 +141,7 @@ def main(argv: list[str]) -> int:
             manifest["misses"][f"stringtable:{locale}"] = str(exc)
             continue
         table = table.get("entries", table) if isinstance(table, dict) else {}
-        if locale in FULL_LOCALES:
+        if locale in FULL_LOCALES or args.all_strings:
             (out / "strings" / f"{locale}.full.json").write_text(json.dumps(table, ensure_ascii=False))
         picked: dict[str, str] = {}
         pending = set(referenced)

@@ -1,0 +1,98 @@
+"""scripts/game_tooltips.py: Riot's tooltip templates filled with the Mayhem (Kiwi) numbers."""
+from __future__ import annotations
+
+import unittest
+
+from game_tooltips import Gap, Spell, item_owners, item_sections, probe_calculation, render
+
+# Sterak's Gage 3053, trimmed from items.cdtb.bin (26.22): Rift Lifeline 90 s, Kiwi 60 s and a 70% shield.
+STERAKS = {"Items/3053": {
+    "__type": "ItemData", "itemID": 3053, "mFlatHPPoolMod": 400.0, "mPercentTenacityItemMod": 0.2,
+    "mDataValues": [{"mName": "LowHealthThreshold", "mValue": 0.3}, {"mName": "BaseShieldRatio", "mValue": 0.6},
+                    {"mName": "ADtoAD", "mValue": 0.5}, {"mName": "Cooldown", "mValue": 90.0},
+                    {"mName": "TenacityAmount"}],
+    "DataValuesModeOverride": {
+        "ARAM": {"DataValues": [{"mName": "Cooldown", "mValue": 75.0}]},
+        "Kiwi": {"DataValues": [{"mName": "BaseShieldRatio", "mValue": 0.7}, {"mName": "Cooldown", "mValue": 60.0}]}},
+    "mItemCalculations": {
+        "ShieldSize": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "StatByNamedDataValueCalculationPart", "mStat": 12, "mStatFormula": 2,
+             "mDataValue": "BaseShieldRatio"}]},
+        "BonusAD": {"__type": "GameCalculation", "mFormulaParts": [
+            {"__type": "StatByNamedDataValueCalculationPart", "mStat": 2, "mStatFormula": 1, "mDataValue": "ADtoAD"}]}},
+    "mItemDataClient": {"mDescription": "GeneratedTip_Item_3053_Description"}},
+    "Items/223053": {"__type": "ItemData", "itemID": 223053, "mDataValues": []},
+    "Items/443053": {"__type": "ItemData", "itemID": 443053, "mDataValues": []}}
+
+TEMPLATE = ("<section></section><section><attention>%i:scaleHealth% @FlatHPPoolMod@</attention> Health<br>"
+            "<attention>%i:scaleTenacity% @PercentTenacityItemMod*100@%</attention> Tenacity</section><section>"
+            "<passive>Lifeline</passive> {{ Item_Cooldown }}<br>Below @LowHealthThreshold*100@% gain a "
+            "<shield>@ShieldSize@ Shield</shield> and <scaleAD>@BonusAD@ bonus Attack Damage</scaleAD>."
+            "</section><section><flavorText></flavorText></section>")
+TABLE = {"item_cooldown": "%i:cooldown% (@Cooldown@s)"}
+
+
+def values(parts):
+    return {p["n"]: {k: v for k, v in p.items() if k != "n"} for p in parts if isinstance(p, dict)}
+
+
+class ItemTests(unittest.TestCase):
+    def setUp(self):
+        self.owners = item_owners(STERAKS)
+
+    def test_only_base_and_22xxxx_items_and_riots_description_key(self):
+        self.assertEqual(sorted(self.owners), [3053, 223053])
+        self.assertEqual(self.owners[3053][0], "GeneratedTip_Item_3053_Description")
+
+    def test_sections_split_stats_from_passives(self):
+        stats, effects = item_sections(TEMPLATE)
+        self.assertTrue(stats.startswith("<attention>%i:scaleHealth%"))
+        self.assertTrue(effects.startswith("<passive>Lifeline</passive>"))
+        self.assertNotIn("flavorText", effects)
+
+    def test_mayhem_numbers_fill_the_template(self):
+        spell = self.owners[3053][1]
+        stats, effects = item_sections(TEMPLATE)
+        gaps: list[str] = []
+        got = {**values(render(stats, spell, TABLE, gaps)), **values(render(effects, spell, TABLE, gaps))}
+        self.assertEqual(gaps, [])
+        self.assertEqual(got["FlatHPPoolMod"], {"b": [400.0]})
+        self.assertEqual(got["PercentTenacityItemMod"], {"b": [20.0]})
+        self.assertEqual(got["Cooldown"], {"b": [60.0]})  # Kiwi, not Rift 90 or ARAM 75
+        self.assertEqual(got["LowHealthThreshold"], {"b": [30.0]})
+        self.assertEqual(got["ShieldSize"], {"b": [0.0], "r": [{"s": "bonus_health", "c": [0.7], "u": "pct"}]})
+        self.assertEqual(got["BonusAD"], {"b": [0.0], "r": [{"s": "base_ad", "c": [0.5], "u": "pct"}]})
+
+    def test_an_unknown_slot_is_a_gap_never_a_number(self):
+        gaps: list[str] = []
+        parts = render("Deals @Nothing@ damage.", self.owners[3053][1], TABLE, gaps)
+        self.assertEqual(values(parts)["Nothing"], {"gap": "no value Nothing"})
+        self.assertEqual(gaps, ["Nothing: no value Nothing"])
+
+
+class ProbeTests(unittest.TestCase):
+    def test_a_ranged_branch_becomes_a_melee_ranged_split(self):
+        entry = {"calculations": {
+            "Melee": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 10}]},
+            "Ranged": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 6}]},
+            "Split": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "Melee",
+                      "mConditionalGameCalculation": "Ranged",
+                      "mConditionalCalculationRequirements": {"__type": "IsRangedCastRequirement"}}}}
+        self.assertEqual(probe_calculation(entry, "Split", [1]), {"split": [{"b": [10.0]}, {"b": [6.0]}]})
+
+    def test_a_rank_ladder_and_an_ap_ratio(self):
+        entry = {"values": {"Base": [0, 100, 145, 190, 235, 280, 0], "Ratio": 0.7}, "calculations": {
+            "Damage": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "NamedDataValueCalculationPart", "mDataValue": "Base"},
+                {"__type": "StatByNamedDataValueCalculationPart", "mDataValue": "Ratio"}]}}}
+        spec = Spell(entry, ranks=[1, 2, 3, 4, 5]).slot("Damage", None)
+        self.assertEqual(spec, {"b": [100.0, 145.0, 190.0, 235.0, 280.0], "r": [{"s": "ap", "c": [0.7], "u": "pct"}]})
+
+    def test_a_state_condition_is_a_gap(self):
+        entry = {"calculations": {"C": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "C"}}}
+        with self.assertRaises(Gap):
+            probe_calculation(entry, "C", [1])
+
+
+if __name__ == "__main__":
+    unittest.main()

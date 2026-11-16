@@ -168,6 +168,16 @@ global rate and is never presented as the champion's own. Results:
   `data/internal/patch-text-locales.json`. A language gets a pair only when its
   numbers match the English change; otherwise the page folds the English text
   behind a label (`src/lib/patch-notes/locale-text.ts`).
+- In-game tooltips (`game-tooltips`, step 13d, optional): `scripts/tooltip_raw_dump.py`
+  reads every champion bin, kiwi.bin and all 13 string tables into a temporary
+  folder; `scripts/game_tooltips.py` fills each `@slot@` of Riot's own
+  augment and skill tooltip text from the Kiwi (Mayhem) values and formulas
+  through `scripts/spell_formula.py`, and writes
+  `public/data/game-tooltips/<locale>.json` plus the gap list
+  `data/internal/game-tooltips-report.json`. A number that is not a fixed base
+  plus linear ratios is written as a gap with its reason, never guessed.
+  `scripts/tooltip_crosscheck.py` samples entries for independent hand checks
+  and diffs them against the generator.
 - Augment wiki text per language: curated
   `data/augment-wiki-translations/<code>.json`, each entry bound to a hash of
   the English wiki text and number-checked (`scripts/augment_wiki_translations.py`:

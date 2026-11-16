@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Cross-check scripts/game_tooltips.py against independent hand computations.
+
+    python3 scripts/tooltip_crosscheck.py batch --raw DIR --out BATCH.json [--augments 30 --spells 30 --items 0 --seed 1]
+    python3 scripts/tooltip_crosscheck.py compare --generated DIR BATCH.json ANSWER_A.json ANSWER_B.json
+
+`batch` writes one self-contained task per sampled entry: the English and
+zh-TW template, and the raw bin objects the numbers come from (never the
+generator's output). Each checker (a separate agent that sees neither the
+generator nor the other checker) answers every `@slot@` with
+
+  {"base": [per rank] | "level": [at 1, at 18], "ratios": [{"stat": s, "coef": [per rank] | "level": [..]}],
+   "percent": bool}   or   {"cannot": reason}
+
+`compare` lines up generator, A and B per slot and prints every slot where
+any two disagree, so each disagreement is settled against the raw data.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from game_tooltips import SLOT, expand, is_mayhem_item_id, lookup  # noqa: E402
+
+SPELL_KEYS = ("DataValues", "DataValuesModeOverride", "mSpellCalculations", "SpellCalculationsModeOverride",
+              "mEffectAmount", "cooldownTime", "mana", "castRange", "mAmmoRechargeTime", "mMaxAmmo")
+
+
+def _strings(raw: Path, locale: str) -> dict[str, str]:
+    for name in (f"{locale}.full.json", f"{locale}.json"):
+        path = raw / "strings" / name
+        if path.exists():
+            return json.loads(path.read_text())
+    return {}
+
+
+def _slim(spell_row: dict[str, Any]) -> dict[str, Any]:
+    spell = spell_row.get("mSpell") or {}
+    tooltip = ((spell.get("mClientData") or {}).get("mTooltipData") or {})
+    out = {k: spell[k] for k in SPELL_KEYS if k in spell}
+    level_up = (tooltip.get("mLists") or {}).get("LevelUp")
+    if level_up:
+        out["LevelUp"] = level_up
+    return out
+
+
+def _item_tasks(raw: Path, n_items: int, rng: random.Random, en: dict[str, str], tw: dict[str, str]) -> dict[str, Any]:
+    """Items with a Kiwi (Mayhem) override first, then others, each with its raw ItemData fields."""
+    items = json.loads((raw / "items.cdtb.bin.json").read_text())
+    rows = []
+    for row in items.values():
+        if not isinstance(row, dict) or row.get("__type") != "ItemData" or not isinstance(row.get("itemID"), int):
+            continue
+        if not is_mayhem_item_id(row["itemID"]):
+            continue
+        key = str((row.get("mItemDataClient") or {}).get("mDescription") or "")
+        if key and SLOT.search(lookup(en, key) or ""):
+            rows.append((key, row))
+    rows.sort(key=lambda r: r[1]["itemID"])
+    kiwi = [r for r in rows if "Kiwi" in (r[1].get("DataValuesModeOverride") or {})]
+    rest = [r for r in rows if r not in kiwi]
+    picked = rng.sample(kiwi, min(len(kiwi), n_items // 2))
+    picked += rng.sample(rest, min(len(rest), n_items - len(picked)))
+    tasks = {}
+    for key, row in picked:
+        raw_row = {k: v for k, v in row.items() if k in ("mDataValues", "DataValuesModeOverride", "mItemCalculations",
+                                                         "mEffectAmount") or (isinstance(v, (int, float)) and k != "itemID")}
+        tasks[f"item:{row['itemID']}"] = {
+            "kind": "item", "ranks": [1], "mode": "Kiwi (ARAM: Mayhem): use DataValuesModeOverride.Kiwi on top of mDataValues",
+            "template_en": expand(lookup(en, key) or "", en), "template_zh_TW": expand(lookup(tw, key) or "", tw),
+            "item": raw_row}
+    return tasks
+
+
+def batch(raw: Path, n_augments: int, n_spells: int, seed: int, n_items: int = 0) -> dict[str, Any]:
+    rng = random.Random(seed)
+    en, tw = _strings(raw, "en_us"), _strings(raw, "zh_tw")
+    kiwi = json.loads((raw / "kiwi.bin.json").read_text())
+    tasks: dict[str, Any] = {}
+    rows = sorted((r for r in kiwi.values() if isinstance(r, dict) and r.get("__type") == "AugmentData"
+                   and lookup(en, str(r.get("AugmentTooltipTra") or ""))), key=lambda r: r["AugmentNameId"])
+    for row in rng.sample(rows, min(n_augments, len(rows))):
+        template = expand(lookup(en, row["AugmentTooltipTra"]) or "", en)
+        if not SLOT.search(template):
+            continue
+        spells = {}
+        for link in [row.get("RootSpell"), *(row.get("AdditionalSpells") or [])]:
+            if isinstance(link, str) and isinstance(kiwi.get(link), dict):
+                spells[link.rsplit("/", 1)[-1]] = _slim(kiwi[link])
+        tasks[f"augment:{row['AugmentNameId']}"] = {
+            "kind": "augment", "ranks": [1],
+            "template_en": template, "template_zh_TW": expand(lookup(tw, row["AugmentTooltipTra"]) or "", tw),
+            "spells": spells, "root": str(row.get("RootSpell", "")).rsplit("/", 1)[-1]}
+    champions = sorted(p for p in (raw / "spells").glob("*.json") if not p.name.endswith(".record.json"))
+    picked = 0
+    for path in rng.sample(champions, len(champions)):
+        if picked >= n_spells:
+            break
+        objects = json.loads(path.read_text())
+        record = json.loads(path.with_name(f"{path.stem}.record.json").read_text())
+        names = next(iter(record.values()), {}).get("spellNames") or []
+        candidates = []
+        for slot, link in zip("QWER", names):
+            row = next((o for p, o in objects.items() if p.rsplit("/", 1)[-1].lower() == str(link).rsplit("/", 1)[-1].lower()), None)
+            keys = (((row or {}).get("mSpell") or {}).get("mClientData") or {}).get("mTooltipData", {}).get("mLocKeys", {})
+            if row and keys.get("keyTooltip") and SLOT.search(lookup(en, keys["keyTooltip"]) or ""):
+                candidates.append((slot, row, keys))
+        if not candidates:
+            continue
+        slot, row, keys = rng.choice(candidates)
+        template = expand(lookup(en, keys["keyTooltip"]) or "", en)
+        wanted = {m.lower() for m in re.findall(r"@spell\.([A-Za-z0-9_]+):", template, flags=re.I)}
+        others = {p.rsplit("/", 1)[-1]: _slim(o) for p, o in objects.items() if p.rsplit("/", 1)[-1].lower() in wanted}
+        level_up = (((row["mSpell"].get("mClientData") or {}).get("mTooltipData") or {}).get("mLists") or {}).get("LevelUp") or {}
+        count = int(level_up.get("levelCount") or (3 if slot == "R" else 5))
+        tasks[f"spell:{path.stem}.{slot}"] = {
+            "kind": "spell", "ranks": list(range(1, count + 1)),
+            "template_en": expand(lookup(en, keys["keyTooltip"]) or "", en),
+            "template_zh_TW": expand(lookup(tw, keys["keyTooltip"]) or "", tw),
+            "spells": {path_tail: spell for path_tail, spell in [(str(row.get("mScriptName") or "spell"), _slim(row))]},
+            "root": str(row.get("mScriptName") or "spell"),
+            "other_spells": others}
+        picked += 1
+    if n_items:
+        tasks.update(_item_tasks(raw, n_items, rng, en, tw))
+    return {"tasks": tasks}
+
+
+def _generated(directory: Path) -> dict[str, dict[str, Any]]:
+    doc = json.loads((directory / "en.json").read_text())
+    out: dict[str, dict[str, Any]] = {}
+    for name_id, entry in doc["augments"].items():
+        out[f"augment:{name_id}"] = entry
+    for champ, slots in doc["spells"].items():
+        for slot, entry in slots.items():
+            out[f"spell:{champ}.{slot}"] = entry
+    for item_id, entry in (doc.get("items") or {}).items():
+        out[f"item:{item_id}"] = {"text": (entry.get("stats") or []) + (entry.get("text") or [])}
+    return out
+
+
+def _norm(spec: Any) -> Any:
+    """Generator value object → checker answer shape."""
+    if not isinstance(spec, dict) or "gap" in spec or "live" in spec:
+        return {"cannot": (spec or {}).get("gap") or (spec or {}).get("live") or "?"}
+    if "split" in spec:
+        return {"split": [_norm(p) for p in spec["split"]]}
+    # The generator stores a percent display ×100 ("25" for 0.25); checkers answer the raw fraction.
+    if spec.get("pct"):
+        spec = {**spec, **{k: [v / 100 for v in spec[k]] for k in ("b", "lv") if k in spec},
+                "r": [{**r, **{k: [v / 100 for v in r[k]] for k in ("c", "lv") if k in r}} for r in spec.get("r", [])]}
+    out: dict[str, Any] = {"percent": bool(spec.get("pct"))}
+    if "b" in spec:
+        out["base"] = spec["b"]
+    if "lv" in spec:
+        out["level"] = spec["lv"]
+    if "st" in spec:
+        out["steps"] = spec["st"]
+    out["ratios"] = [{"stat": r["s"], **({"level": r["lv"]} if "lv" in r else {"coef": r["c"]})} for r in spec.get("r", [])]
+    return out
+
+
+def _numbers_equal(a: Any, b: Any) -> bool:
+    if isinstance(a, list) != isinstance(b, list):
+        a, b = (a if isinstance(a, list) else [a]), (b if isinstance(b, list) else [b])
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) == 1 and len(b) > 1:
+            a = a * len(b)
+        if len(b) == 1 and len(a) > 1:
+            b = b * len(a)
+        return len(a) == len(b) and all(_numbers_equal(x, y) for x, y in zip(a, b))
+    try:
+        return abs(float(a) - float(b)) <= 0.011 * max(1.0, abs(float(a)))
+    except (TypeError, ValueError):
+        return a == b
+
+
+def same(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    if "cannot" in a or "cannot" in b:
+        return "cannot" in a and "cannot" in b
+    if "split" in a or "split" in b:
+        return "split" in a and "split" in b and all(same(x, y) for x, y in zip(a["split"], b["split"]))
+    for key in ("base", "level"):
+        if (key in a) != (key in b) or (key in a and not _numbers_equal(a[key], b[key])):
+            return False
+    ra = sorted(a.get("ratios") or [], key=lambda r: r.get("stat", ""))
+    rb = sorted(b.get("ratios") or [], key=lambda r: r.get("stat", ""))
+    if [r.get("stat") for r in ra] != [r.get("stat") for r in rb]:
+        return False
+    for x, y in zip(ra, rb):
+        for key in ("coef", "level"):
+            if (key in x) != (key in y) or (key in x and not _numbers_equal(x[key], y[key])):
+                return False
+    return True
+
+
+def compare(generated_dir: Path, batch_file: Path, answers: list[Path]) -> dict[str, Any]:
+    tasks = json.loads(batch_file.read_text())["tasks"]
+    generated = _generated(generated_dir)
+    checkers = [json.loads(p.read_text()) for p in answers]
+    rows, agree = [], 0
+    for task_id, task in tasks.items():
+        entry = generated.get(task_id) or {}
+        values = [p for p in entry.get("text", []) if isinstance(p, dict)]
+        names = [m.group(1) for m in SLOT.finditer(task["template_en"])]
+        gen_by_name = {v["n"]: _norm(v) for v in reversed(values) if "n" in v}
+        for name in dict.fromkeys(names):
+            if name.lower().startswith("f") and name[1:2].isdigit():
+                continue
+            answers_ = [next((v for k, v in (c.get(task_id) or {}).items() if k.split("*")[0] == name), None)
+                        for c in checkers]
+            gen = gen_by_name.get(name, {"cannot": "line dropped (live counter)"})
+            got = [gen, *[a if isinstance(a, dict) else {"cannot": "no answer"} for a in answers_]]
+            if all(same(got[0], other) for other in got[1:]) and all(same(got[1], o) for o in got[2:]):
+                agree += 1
+                continue
+            rows.append({"task": task_id, "slot": name, "generator": got[0],
+                         **{f"checker_{chr(65 + i)}": g for i, g in enumerate(got[1:])}})
+    return {"slots_agreeing": agree, "disagreements": rows}
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("batch")
+    b.add_argument("--raw", required=True, type=Path)
+    b.add_argument("--out", required=True, type=Path)
+    b.add_argument("--augments", type=int, default=30)
+    b.add_argument("--spells", type=int, default=30)
+    b.add_argument("--items", type=int, default=0)
+    b.add_argument("--seed", type=int, default=1)
+    c = sub.add_parser("compare")
+    c.add_argument("--generated", required=True, type=Path)
+    c.add_argument("batch", type=Path)
+    c.add_argument("answers", nargs="+", type=Path)
+    args = parser.parse_args(argv)
+    if args.cmd == "batch":
+        args.out.write_text(json.dumps(batch(args.raw, args.augments, args.spells, args.seed, args.items), ensure_ascii=False, indent=1))
+        print(f"{len(json.loads(args.out.read_text())['tasks'])} tasks → {args.out}")
+        return 0
+    result = compare(args.generated, args.batch, args.answers)
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
