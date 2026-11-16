@@ -11,7 +11,7 @@ import {
   type PanelRows,
   type TeamStrength,
 } from "../model/champSelect";
-import { keyAugments, keyCore, playStyles, type PlayStyle } from "../model/keyAugments";
+import { styleBuilds } from "../model/keyAugments";
 import { nameLocale } from "../model/itemSet";
 import { displayName } from "../model/names";
 import {
@@ -34,7 +34,7 @@ import { TeamRoles } from "./TeamRoles";
 import { parseTeammateRecords, teammateRows, type TeammateRow } from "../model/teammates";
 import { localizedTeammates } from "../model/teammateLabels";
 import { BenchMarks, MateMarks } from "./ClientMarks";
-import { KeyAugments, PlayStyles, type KeyAugmentLine } from "./KeyAugments";
+import { StyleBuilds, type StyleBuildLine } from "./KeyAugments";
 import "../overlay/overlay.css";
 import "./champselect.css";
 
@@ -81,30 +81,28 @@ export default function ChampSelectPanel() {
   );
   const augmentBySlug = useMemo(() => new Map((data?.augments ?? []).map((augment) => [augment.slug, augment])), [data]);
   const builds = rates.status === "ready" ? rates.rates.builds : null;
-  const styles = useMemo(() => playStyles(builds, nameLocale(navigator.language)), [builds]);
-  const keys: KeyAugmentLine[] = useMemo(() => {
+  const styles: StyleBuildLine[] = useMemo(() => {
     if (rates.status !== "ready") return [];
     const { augments, live } = rates.rates;
+    const language = nameLocale(navigator.language);
     const itemName = (id: string) => {
       const names = builds?.items[id]?.names;
-      return names?.[nameLocale(navigator.language)] ?? names?.en ?? id;
+      return names?.[language] ?? names?.en ?? id;
     };
-    return keyAugments(augments, builds, new Set(live.map((augment) => augment.slug))).map((augment) => {
-      const row = augmentBySlug.get(augment.slug);
-      const name = row
-        ? displayName(row, locale)
-        : (live.find((a) => a.slug === augment.slug)?.names[0] ?? augment.slug);
-      return {
-        slug: augment.slug,
-        name,
-        wr: augment.wr,
-        pr: augment.pr,
-        why: augment.why,
-        core: keyCore(augment).map((id) => ({ id, name: itemName(id) })),
-      };
-    });
+    const augmentName = (slug: string) => {
+      const row = augmentBySlug.get(slug);
+      return row ? displayName(row, locale) : (live.find((a) => a.slug === slug)?.names[0] ?? slug);
+    };
+    return styleBuilds(augments, builds, language, new Set(live.map((augment) => augment.slug))).map((style) => ({
+      key: style.key,
+      name: style.name,
+      pr: style.pr,
+      core: style.core.map((id) => ({ id, name: itemName(id) })),
+      coreWr: style.coreWr,
+      augments: style.augments.map((augment) => ({ slug: augment.slug, name: augmentName(augment.slug), wr: augment.wr })),
+    }));
   }, [rates, builds, augmentBySlug, locale]);
-  const itemIcons = useItemIcons([...(build ? cardItemIds(build) : []), ...keys.flatMap((key) => key.core.map((item) => item.id))]);
+  const itemIcons = useItemIcons([...(build ? cardItemIds(build) : []), ...styles.flatMap((style) => style.core.map((item) => item.id))]);
 
   if (!view) return <div className="cs-stage" />;
   return (
@@ -119,7 +117,6 @@ export default function ChampSelectPanel() {
       build={build}
       shopSets={view.shopSets}
       styles={styles}
-      keys={keys}
       icons={icons}
       itemIcons={itemIcons}
       nameOf={nameOf}
@@ -143,10 +140,8 @@ export interface PanelViewProps {
   build: BuildCard | null;
   /** The build sets the overlay put into the game's shop for this champion (none: not written). */
   shopSets?: string[];
-  /** The champion's play styles, most played first (none: no line). */
-  styles?: PlayStyle[];
-  /** The champion's key augments with the core of the games that held each (none: no section). */
-  keys?: KeyAugmentLine[];
+  /** The champion's top build by play style, most played first, with the augments that build each (none: no section). */
+  styles?: StyleBuildLine[];
   icons: ReadonlyMap<number, string | null>;
   /** The build's item icons by item id (none: plain tiles). */
   itemIcons?: ReadonlyMap<string, string | null>;
@@ -168,7 +163,6 @@ export function PanelView({
   build,
   shopSets = [],
   styles = [],
-  keys = [],
   icons,
   itemIcons = new Map(),
   nameOf,
@@ -190,14 +184,13 @@ export function PanelView({
           <section className="cs-card">
             <h3>{labels.own}</h3>
             <OwnChampion {...portrait(rows.own)} />
-            <PlayStyles styles={styles} locale={locale} />
             {build && (
               <BuildCardView
                 card={build}
                 icons={itemIcons}
                 locale={locale}
                 className="cs-build"
-                otherCores={keys.length === 0}
+                otherCores={styles.length === 0}
               />
             )}
             {shopSets.length > 0 && (
@@ -208,7 +201,7 @@ export function PanelView({
                 {labels.inShop}: {shopSets.join(" · ")}
               </p>
             )}
-            <KeyAugments lines={keys} icons={itemIcons} locale={locale} />
+            <StyleBuilds lines={styles} icons={itemIcons} locale={locale} />
           </section>
         )}
         {team.length > 0 && (

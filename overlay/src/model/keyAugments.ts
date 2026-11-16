@@ -1,8 +1,9 @@
-// What the champion select panel shows about how the player's champion is
-// played (ChampSelectPanel.tsx): its play styles (ARAMKit's build families
-// with their share of the champion's games) and its key augments, each with
-// the build of the games that held it, which also go into the game's shop as
-// one item set per augment (itemSet.ts). Pure.
+// How the player's champion is played: its play styles (ARAMKit's build
+// families with their share of the champion's games), which the champion
+// select panel lists with each style's top build and the augments that build
+// it (styleBuilds, ChampSelectPanel.tsx), and its key augments, each with the
+// build of the games that held it, which go into the game's shop as one item
+// set per augment (itemSet.ts). Pure.
 //
 // Single augments only: a champion's win rate with one augment is measured on
 // every game that held it, while a two-augment pair's only counts games long
@@ -85,11 +86,57 @@ export function playStyles(builds: OverlayBuilds | null, locale: ItemLocale): Pl
   }));
 }
 
+/** The most augments listed under one play style. */
+export const STYLE_AUGMENTS = 3;
+
+/** An augment listed under a play style: one whose games built that style. */
+export interface StyleAugment {
+  slug: string;
+  /** The champion's own win rate with the augment, percent. */
+  wr: number;
+  /** How often the champion takes it, percent. */
+  pr: number;
+}
+
+/** A play style with its top build and the augments that lead into it. */
+export interface StyleBuild extends PlayStyle {
+  /** The style's most built core, in buy order; empty when it has none. */
+  core: string[];
+  /** That core's win rate, percent; null without one. */
+  coreWr: number | null;
+  /** The most taken augments whose games built this style (their own build's family), most taken first. */
+  augments: StyleAugment[];
+}
+
 /**
- * The three items a key augment's build opens on, in buy order: its first core
- * (best first, as the build card and the shop's item set list them); empty
- * without a build.
+ * The champion's top build by play style (owner, 2026-11-16: "top builds by
+ * play style based on augment"): each play style (playStyles) with its most
+ * built core, and the STYLE_AUGMENTS most taken augments whose own build
+ * (the games that held them) is that style. Only augments in `live` when it
+ * is given. An augment whose build is a style not listed is left out.
  */
-export function keyCore(augment: KeyAugment): string[] {
-  return augment.build?.cores[0]?.order ?? [];
+export function styleBuilds(
+  augments: Readonly<Record<string, AugmentRate>>,
+  builds: OverlayBuilds | null,
+  locale: ItemLocale,
+  live: ReadonlySet<string> | null = null,
+): StyleBuild[] {
+  if (!builds) return [];
+  const families = new Map(builds.families.map((family) => [family.key, family]));
+  const taken = Object.entries(augments)
+    .filter(([slug, rate]) => rate.pr !== null && (!live || live.size === 0 || live.has(slug)))
+    .sort(([, a], [, b]) => (b.pr as number) - (a.pr as number) || b.wr - a.wr);
+  return playStyles(builds, locale).map((style) => {
+    const cores = families.get(style.key)?.cores ?? [];
+    const core = cores.find((entry) => entry.mostPlayed) ?? cores[0] ?? null;
+    return {
+      ...style,
+      core: core?.order ?? [],
+      coreWr: core?.wr ?? null,
+      augments: taken
+        .filter(([slug]) => builds.augments[slug]?.key === style.key)
+        .slice(0, STYLE_AUGMENTS)
+        .map(([slug, rate]) => ({ slug, wr: rate.wr, pr: rate.pr as number })),
+    };
+  });
 }
