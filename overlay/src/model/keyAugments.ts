@@ -1,8 +1,9 @@
-// What the champion select panel shows about how the player's champion is
-// played (ChampSelectPanel.tsx): its play styles (ARAMKit's build families
-// with their share of the champion's games) and its key augments, each with
-// the build of the games that held it, which also go into the game's shop as
-// one item set per augment (itemSet.ts). Pure.
+// How the player's champion is played: its play styles (ARAMKit's build
+// families with their share of the champion's games), which the champion
+// select panel lists with each style's top build and the augments that build
+// it (styleBuilds, ChampSelectPanel.tsx), and its key augments, each with the
+// build of the games that held it, which go into the game's shop as one item
+// set per augment (itemSet.ts). Pure.
 //
 // Single augments only: a champion's win rate with one augment is measured on
 // every game that held it, while a two-augment pair's only counts games long
@@ -85,11 +86,72 @@ export function playStyles(builds: OverlayBuilds | null, locale: ItemLocale): Pl
   }));
 }
 
+/** The most taken augments listed under one play style, before its best by win rate. */
+export const STYLE_AUGMENTS = 2;
+
+/** An augment listed under a play style: one whose games built that style. */
+export interface StyleAugment {
+  slug: string;
+  /** The champion's own win rate with the augment, percent. */
+  wr: number;
+  /** How often the champion takes it, percent. */
+  pr: number;
+  /** Listed as one of the most taken, or as the best by win rate after them. */
+  why: "played" | "best";
+}
+
+/** A play style with its top build and the augments that lead into it. */
+export interface StyleBuild extends PlayStyle {
+  /** The style's most built core, in buy order; empty when it has none. */
+  core: string[];
+  /** That core's win rate, percent; null without one. */
+  coreWr: number | null;
+  /** The augments whose games built this style (their own build's family): the most taken, then the best by win rate. */
+  augments: StyleAugment[];
+}
+
 /**
- * The three items a key augment's build opens on, in buy order: its first core
- * (best first, as the build card and the shop's item set list them); empty
- * without a build.
+ * The champion's top build by play style (owner, 2026-11-16: "top builds by
+ * play style based on augment"): each play style (playStyles) with its most
+ * built core, the STYLE_AUGMENTS most taken augments whose own build (the
+ * games that held them) is that style, then the best of the rest by win
+ * rate. Only augments taken in at least KEY_MIN_PICK_RATE percent of the
+ * champion's games, and only those in `live` when it is given. An augment
+ * whose build is a style not listed is left out.
  */
-export function keyCore(augment: KeyAugment): string[] {
-  return augment.build?.cores[0]?.order ?? [];
+export function styleBuilds(
+  augments: Readonly<Record<string, AugmentRate>>,
+  builds: OverlayBuilds | null,
+  locale: ItemLocale,
+  live: ReadonlySet<string> | null = null,
+): StyleBuild[] {
+  if (!builds) return [];
+  const families = new Map(builds.families.map((family) => [family.key, family]));
+  const rows = Object.entries(augments)
+    .filter(([, rate]) => rate.pr !== null && rate.pr >= KEY_MIN_PICK_RATE)
+    .filter(([slug]) => !live || live.size === 0 || live.has(slug));
+  const row = (why: StyleAugment["why"]) => ([slug, rate]: [string, AugmentRate]): StyleAugment => ({
+    slug,
+    wr: rate.wr,
+    pr: rate.pr as number,
+    why,
+  });
+  return playStyles(builds, locale).map((style) => {
+    const cores = families.get(style.key)?.cores ?? [];
+    const core = cores.find((entry) => entry.mostPlayed) ?? cores[0] ?? null;
+    const own = rows.filter(([slug]) => builds.augments[slug]?.key === style.key);
+    const played = [...own]
+      .sort(([, a], [, b]) => (b.pr as number) - (a.pr as number) || b.wr - a.wr)
+      .slice(0, STYLE_AUGMENTS);
+    const best = own
+      .filter((entry) => !played.includes(entry))
+      .sort(([, a], [, b]) => b.wr - a.wr || (b.pr as number) - (a.pr as number))
+      .slice(0, 1);
+    return {
+      ...style,
+      core: core?.order ?? [],
+      coreWr: core?.wr ?? null,
+      augments: [...played.map(row("played")), ...best.map(row("best"))],
+    };
+  });
 }

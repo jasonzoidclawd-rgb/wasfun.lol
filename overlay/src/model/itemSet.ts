@@ -6,10 +6,11 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * The champion's ARAMKit builds as item sets for the game's own shop (the
  * 建議 tab): one set per build family, laid out as the starting items, the
  * boots, each core route in buy order and the items bought after the core.
- * Each item is written under both ids it can be sold under (the base item and
- * its 22xxxx copy): the shop hides an id it does not sell, so the player sees
- * the one their game has. A custom ARAM room sold only the base ids
- * (2026-11-07, 0.3.5), and a set of copies alone came out nearly empty.
+ * Each item is written under its base id only. CommunityDragon marks every
+ * 22xxxx copy `displayInItemSets: false`, and the shop hid them all in both a
+ * custom room (2026-11-07, 0.3.5) and Mayhem games, which show base prices;
+ * written beside the base ids, the hidden copies only coincided with blocks
+ * cut off on the left (2026-11-07, 2026-11-16).
  *
  * After them, one set per key augment (keyAugments.ts) that has a build of its
  * own, titled with the augment's name: the build of the games that held it, in
@@ -30,7 +31,6 @@ export const ITEM_SET_PREFIX = "wasfun.lol";
 /** A family played less than this share of the time is left out (unless none reaches it). */
 const MIN_FAMILY_PICK_RATE = 5;
 const MAX_BOOTS = 3;
-// Six, as each is written under two ids: 12 items, the most a block may hold.
 const MAX_LATER = 6;
 // What the app's side of the client accepts (item_sets.rs): sets per champion
 // (play styles, then augments), and with start, boots and later the blocks of
@@ -50,16 +50,6 @@ export interface ItemSetSpec {
   blocks: ItemSetBlock[];
 }
 
-/**
- * The ids the item can be sold under, base first: its base id and, where it
- * has one, its 22xxxx copy. Items the list does not know keep their id.
- */
-export function shopItemIds(builds: OverlayBuilds, id: string): string[] {
-  const ids = builds.items[id]?.ids ?? [];
-  const copy = ids.find((alias) => alias >= 220_000 && alias <= 229_999);
-  return copy === undefined ? [id] : [id, String(copy)];
-}
-
 export function nameLocale(locale: string): ItemLocale {
   const code = badgeLocale(locale);
   return code === "zh-TW" || code === "zh-CN" || code === "ja" || code === "ko" ? code : "en";
@@ -76,9 +66,9 @@ function fold(ids: string[]): ItemSetBlock["items"] {
   return items;
 }
 
-/** A block of the items in order, each under every id it is sold under. */
-function block(type: string, ids: string[][]): ItemSetBlock {
-  return { type, items: fold(ids.flat()) };
+/** A block of the items in order. */
+function block(type: string, ids: string[]): ItemSetBlock {
+  return { type, items: fold(ids) };
 }
 
 /** The first core, best first, that has `pick` data: the core a block's data comes from. */
@@ -90,29 +80,28 @@ function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T
   return [];
 }
 
-function familySet(builds: OverlayBuilds, family: BuildFamily, locale: string): ItemSetSpec {
+function familySet(family: BuildFamily, locale: string): ItemSetSpec {
   const labels = localizedItemSetLabels(locale);
-  const id = (item: string) => shopItemIds(builds, item);
   const blocks: ItemSetBlock[] = [];
 
   const starter = fromFirstCore(family.cores, (core) => core.starters)[0];
-  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr)} WR`, starter.items.map(id)));
+  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr)} WR`, starter.items));
 
   const boots = fromFirstCore(family.cores, (core) => core.boots.filter((row) => row.item !== "0"));
   if (boots.length) {
-    blocks.push(block(labels.boots, boots.slice(0, MAX_BOOTS).map((row) => id(row.item))));
+    blocks.push(block(labels.boots, boots.slice(0, MAX_BOOTS).map((row) => row.item)));
   }
 
   family.cores.slice(0, MAX_CORES).forEach((core, index) => {
     const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
-    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`, core.order.map(id)));
+    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`, core.order));
   });
 
   // Items already in a core block above are not offered again as later buys.
   const inCores = new Set(family.cores.slice(0, MAX_CORES).flatMap((core) => core.order));
   const later = fromFirstCore(family.cores, (core) => core.later).filter((row) => !inCores.has(row.item));
   if (later.length) {
-    blocks.push(block(labels.later, later.slice(0, MAX_LATER).map((row) => id(row.item))));
+    blocks.push(block(labels.later, later.slice(0, MAX_LATER).map((row) => row.item)));
   }
 
   const name = family.names[nameLocale(locale)] ?? family.names.en ?? family.key;
@@ -152,7 +141,7 @@ export function buildItemSets(
     const family = builds.augments[augment.slug];
     const name = augment.name.trim();
     if (!family || !name) return null;
-    return { ...familySet(builds, family, locale), title: `${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}` };
+    return { ...familySet(family, locale), title: `${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}` };
   };
 
   const takenSlugs = new Set<string>();
@@ -164,7 +153,7 @@ export function buildItemSets(
     takenSlugs.add(augment.slug);
     first.push(set);
   }
-  const sets = chosen.map((family) => familySet(builds, family, locale));
+  const sets = chosen.map((family) => familySet(family, locale));
   const titles = new Set([...first, ...sets].map((set) => set.title));
   let added = 0;
   for (const augment of augments) {

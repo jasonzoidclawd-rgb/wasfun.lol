@@ -8,7 +8,6 @@ import {
   describeItemSetImport,
   importFollowUp,
   importKey,
-  shopItemIds,
   shopChampionAfter,
   type ImportOutcome,
 } from "./itemSet";
@@ -71,18 +70,6 @@ const body = {
 };
 const builds = parseBuilds(body) as OverlayBuilds;
 
-describe("shopItemIds", () => {
-  it("is the base id and the 22xxxx copy when the item has one, base first", () => {
-    expect(shopItemIds(builds, "3031")).toEqual(["3031", "223031"]);
-    expect(shopItemIds(builds, "3161")).toEqual(["3161"]);
-    expect(shopItemIds(builds, "2003")).toEqual(["2003"]);
-  });
-
-  it("keeps an id the item list does not know", () => {
-    expect(shopItemIds(builds, "9999")).toEqual(["9999"]);
-  });
-});
-
 describe("buildItemSets", () => {
   const sets = buildItemSets(builds, "en-US");
 
@@ -102,12 +89,12 @@ describe("buildItemSets", () => {
     ]);
   });
 
-  it("writes each item under its base id and its 22xxxx copy, and folds repeats into a count", () => {
+  it("writes each item under its base id only (the shop hides 22xxxx copies), and folds repeats into a count", () => {
     const [start, boots, core1, core2, later] = sets[0].blocks;
     const rest = (block: { items: { id: string; count: number }[] }) => block.items;
     expect(rest(start)).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
-    expect(rest(core1).map((item) => item.id)).toEqual(["3508", "223508", "3031", "223031", "3036", "223036"]);
-    expect(rest(core2).map((item) => item.id)).toEqual(["3508", "223508", "3161", "3031", "223031"]);
+    expect(rest(core1).map((item) => item.id)).toEqual(["3508", "3031", "3036"]);
+    expect(rest(core2).map((item) => item.id)).toEqual(["3508", "3161", "3031"]);
     // 3036 is already in the first core, so it is not offered again as a later buy.
     expect(rest(later).map((item) => item.id)).toEqual(["3146", "6696"]);
     expect(rest(boots).map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
@@ -143,15 +130,17 @@ describe("buildItemSets", () => {
     expect(buildItemSets(rare, "en-US").map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Hybrid`]);
   });
 
-  it("keeps every block within the 12 items the app accepts, however many later items have copies", () => {
+  it("never writes a 22xxxx copy, and keeps every block within the 12 items the app accepts", () => {
     const ids = ["3001", "3002", "3003", "3004", "3005", "3006", "3007", "3009"];
     const many = parseBuilds({
       families: [{ ...body.families[1], cores: [{ ...body.families[1].cores[0], later: ids.map((id) => row(id, 55, 5)) }] }],
       items: Object.fromEntries(ids.map((id) => [id, { names: names(id), cost: 3000, ids: [Number(id), 220000 + Number(id)] }])),
     }) as OverlayBuilds;
     const blocks = buildItemSets(many, "en-US")[0].blocks;
+    const written = blocks.flatMap((block) => block.items.map((item) => Number(item.id)));
+    expect(written.some((id) => id >= 220_000 && id <= 229_999)).toBe(false);
     expect(Math.max(...blocks.map((block) => block.items.length))).toBeLessThanOrEqual(12);
-    expect(blocks.at(-1)!.items).toHaveLength(12);
+    expect(blocks.at(-1)!.items.map((item) => item.id)).toEqual(ids.slice(0, 6));
   });
 
   it("is empty without builds", () => {

@@ -364,28 +364,18 @@
   color: #fcd34d;
 }
 
-/* The champion's play styles: its build families with their share of its games. */
-.cs-styles {
-  margin-top: 0.35em;
-  font-size: 0.8em;
-  color: #e5e7eb;
-}
-.cs-styles-label {
-  margin-right: 0.5em;
-  color: #c8aa6e;
-  font-weight: 700;
-}
+/* A play style's labels and shares (KeyAugments.tsx). */
 .cs-style-pr {
   color: #9ca3af;
 }
 
-/* Key augments: name and why, the core of the games that held it, win rate, pick rate. */
+/* Top build by play style: name and share, its most built core, that core's win rate; then its augments. */
 .cs-keys {
   margin-top: 0.5em;
   padding-top: 0.5em;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: grid;
-  grid-template-columns: 1fr max-content max-content max-content;
+  grid-template-columns: 1fr max-content max-content;
   column-gap: 0.6em;
   row-gap: 0.15em;
   align-items: center;
@@ -403,20 +393,6 @@
 .cs-key {
   display: contents;
 }
-.cs-key-why {
-  display: inline-block;
-  white-space: nowrap;
-  margin-left: 0.45em;
-  padding: 0 0.35em;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-  font-size: 0.82em;
-  color: #9ca3af;
-}
-.cs-key-why.best {
-  border-color: rgba(134, 239, 172, 0.5);
-  color: #86efac;
-}
 .cs-key-core {
   display: flex;
   gap: 0.2em;
@@ -429,9 +405,17 @@
   font-weight: 600;
   color: #e5e7eb;
 }
-.cs-key-pr {
+.cs-key-augs {
+  grid-column: 1 / -1;
+  margin-bottom: 0.2em;
   font-size: 0.9em;
-  color: #9ca3af;
+  color: #e5e7eb;
+}
+.cs-key-augs-mark {
+  color: #c8aa6e;
+}
+.cs-key-aug.best {
+  color: #86efac;
 }
 .cs-keys-note {
   margin-left: 0.6em;

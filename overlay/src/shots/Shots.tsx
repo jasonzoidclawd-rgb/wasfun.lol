@@ -107,13 +107,18 @@ function Panel() {
       own={24}
       build={null}
       styles={[
-        { key: "bruiser", name: styles[0], pr: 62.4, wr: 51.2 },
-        { key: "crit", name: styles[1], pr: 30.1, wr: 50.3 },
-      ]}
-      keys={[
-        { slug: "a", name: keys[0], wr: 54.3, pr: 12.4, why: "played", core },
-        { slug: "b", name: keys[1], wr: 52.8, pr: 9.7, why: "played", core },
-        { slug: "c", name: keys[2], wr: 61.2, pr: 1.6, why: "best", core },
+        {
+          key: "bruiser",
+          name: styles[0],
+          pr: 62.4,
+          core,
+          coreWr: 51.2,
+          augments: [
+            { slug: "a", name: keys[0], wr: 54.3, why: "played" },
+            { slug: "b", name: keys[1], wr: 52.8, why: "played" },
+          ],
+        },
+        { key: "crit", name: styles[1], pr: 30.1, core, coreWr: 50.3, augments: [{ slug: "c", name: keys[2], wr: 61.2, why: "best" }] },
       ]}
       icons={new Map()}
       nameOf={(id) => PANEL_NAMES[lang][id] ?? String(id)}
