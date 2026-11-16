@@ -1,0 +1,56 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { inlineIconUrl, parseTooltip, statIconUrl } from "@/lib/game-tooltips/markup";
+import type { ItemTooltip, TooltipEntry, TooltipValue } from "@/lib/game-tooltips/data";
+import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
+import locales from "@/i18n/locales.json";
+
+type TooltipFile = {
+  augments: Record<string, TooltipEntry>;
+  spells: Record<string, Record<string, TooltipEntry>>;
+  items: Record<string, ItemTooltip>;
+};
+const read = (file: string) => JSON.parse(readFileSync(path.join(process.cwd(), file), "utf-8"));
+const tooltips = (code: string) => read(`public/data/game-tooltips/${code}.json`) as TooltipFile;
+const slot = (parts: (string | TooltipValue)[] | undefined, name: string) =>
+  (parts ?? []).find((p): p is TooltipValue => typeof p !== "string" && p.n === name);
+
+describe("tooltip markup", () => {
+  it("maps tags, icons and values to nodes and never passes HTML through", () => {
+    const nodes = parseTooltip(["<passive>Lifeline</passive> %i:cooldown% (", { b: [60], n: "Cooldown" }, "s)<br><img src=x>"]);
+    expect(nodes[0]).toMatchObject({ kind: "tag", tag: "passive", children: [{ kind: "text", text: "Lifeline" }] });
+    expect(nodes).toContainEqual({ kind: "icon", name: "cooldown" });
+    expect(nodes).toContainEqual({ kind: "value", value: { b: [60], n: "Cooldown" } });
+    expect(nodes).toContainEqual({ kind: "br" });
+    expect(JSON.stringify(nodes)).not.toContain("src=x>");
+  });
+
+  it("points icons at Riot's texticons", () => {
+    expect(inlineIconUrl("scaleHealth")).toMatch(/statsicon\/scalehealth\.png$/);
+    expect(inlineIconUrl("activeEffect")).toMatch(/gameplay\/activeeffect\.png$/);
+    expect(inlineIconUrl("noSuchIcon")).toBeNull();
+    expect(statIconUrl("bonus_ad")).toMatch(/statsicon\/scalead\.png$/);
+  });
+});
+
+describe("generated tooltips (public/data/game-tooltips)", () => {
+  it("has a file for every language", () => {
+    for (const { code } of locales.locales) expect(Object.keys(tooltips(code).augments).length, code).toBeGreaterThan(200);
+  });
+
+  it("fills items with Mayhem's own numbers", () => {
+    // Sterak's Gage, 26.22: Lifeline 90 s on Summoner's Rift, 60 s in the Kiwi override.
+    const steraks = tooltips("en").items["3053"];
+    expect(slot(steraks.text, "Cooldown")?.b).toEqual([60]);
+    expect(slot(steraks.stats, "FlatHPPoolMod")?.b).toEqual([400]);
+    expect(slot(tooltips("zh-TW").items["3053"].text, "Cooldown")?.b).toEqual([60]);
+  });
+
+  it("covers every item the Mayhem shop lists", () => {
+    const { items } = mayhemCatalog(read("public/data/items.json") as ItemsFile);
+    const file = tooltips("en").items;
+    const missing = items.filter((i) => i.id != null && !file[String(i.id)]).map((i) => i.id);
+    expect(missing.length, String(missing)).toBeLessThanOrEqual(items.length * 0.05);
+  });
+});

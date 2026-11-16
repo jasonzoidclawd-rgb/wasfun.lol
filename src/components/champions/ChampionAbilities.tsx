@@ -4,6 +4,8 @@ import { abilityView, stripIconSlots, type AbilityLadder, type AbilityView } fro
 import type { BalanceAbilityChange } from "@/lib/champions/mode-balance";
 import type { AbilityProfile } from "@/lib/types";
 import { MayhemChangeList } from "./ChampionModeBalance";
+import { championTooltips } from "@/lib/game-tooltips/data";
+import { GameTooltip } from "@/components/game/GameTooltip";
 
 const CC_TYPES = new Set([
   "slow", "stun", "immobilize", "knockup", "root", "ground", "fear", "charm", "suppress", "taunt", "silence",
@@ -89,6 +91,7 @@ export async function ChampionAbilities({
   const td = await getTranslations("champDetail");
   const tb = await getTranslations("bc");
   const tm = await getTranslations("champDetail.balance");
+  const tooltips = championTooltips(championSlug, locale);
 
   const damageTypeLabel: Record<string, string> = {
     magic: t("magicDamage"),
@@ -148,6 +151,9 @@ export async function ChampionAbilities({
 
       <ol className="mt-6 border-t border-[var(--color-border-hover)]">
         {profile.abilities.map((ability) => {
+          // Riot's own tooltip with the Mayhem numbers (scripts/game_tooltips.py) replaces the
+          // summary and the rank ladder, whose numbers are Summoner's Rift values.
+          const tooltip = tooltips[ability.key === "passive" ? "P" : ability.key] ?? null;
           const name = localizedName(ability, locale);
           // A real translation when one exists; English falls back to the wiki text.
           const localized = localizedDescription(ability, locale);
@@ -211,9 +217,13 @@ export async function ChampionAbilities({
                     ))}
                   </div>
                 )}
-                <p data-game-text className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">
-                  {description}
-                </p>
+                {tooltip ? (
+                  <GameTooltip entry={tooltip} className="mt-3 max-w-[68ch] text-[15px] text-[var(--color-text-secondary)]" />
+                ) : (
+                  <p data-game-text className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">
+                    {description}
+                  </p>
+                )}
                 {mayhemChanges[ability.key] && (
                   <div className="mt-3 max-w-[68ch] border-l-2 border-[var(--color-neon-primary)] pl-3">
                     <div className="font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-neon-primary)]">
@@ -224,7 +234,7 @@ export async function ChampionAbilities({
                 )}
               </div>
 
-              {(showLadder || view.ratios.length > 0 || view.range) && (
+              {!tooltip && (showLadder || view.ratios.length > 0 || view.range) && (
                 <div data-game-text className="col-span-2 min-w-0 md:col-span-1 md:col-start-3">
                   {showLadder && (
                     <dl

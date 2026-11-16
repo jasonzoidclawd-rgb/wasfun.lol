@@ -61,6 +61,8 @@ import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
 import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { getStatsProvider } from "@/lib/data/stats-provider";
+import { augmentTooltip } from "@/lib/game-tooltips/data";
+import { GameTooltip } from "@/components/game/GameTooltip";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -398,6 +400,9 @@ export default async function AugmentDetailPage({
   const whoBuildsLead = whoBuilds.length && whoBuilds.every((b) => b.withAugment) ? "whoBuildsLeadAugment" : whoBuilds.some((b) => b.withAugment) ? "whoBuildsLeadMixed" : "whoBuildsLead";
   // Questions and answers from the same numbers the header and "who should take it" show.
   const tq = await getTranslations("faq");
+  const tgt = await getTranslations("gameTooltip");
+  // Riot's own tooltip with the Mayhem numbers filled in (scripts/game_tooltips.py)
+  const tooltip = augment.augmentId ? augmentTooltip(augment.augmentId, locale) : null;
   const faq: FaqItem[] = [];
   if (stats?.patch && stat && !stat.thin && stat.wr != null && stat.pr != null) {
     faq.push({
@@ -599,32 +604,51 @@ export default async function AugmentDetailPage({
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
-              {wikiTranslation && wikiParts ? (
+              {tooltip && (
                 <>
+                  <GameTooltip entry={tooltip} className="mt-4 max-w-[68ch] text-[17px] text-[#dcd8e4]" />
+                  {clocks.structuralPatch && (
+                    <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{tgt("source", { patch: clocks.structuralPatch })}</p>
+                  )}
+                </>
+              )}
+              {tooltip ? (
+                (wikiParts || description) && (
+                  <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
+                    <summary data-track="augment_wiki_text_open" className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
+                      {tgt("wikiFallback")}
+                    </summary>
+                    <p data-game-text className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
+                      {wikiParts ? <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} /> : <GameText text={description} />}
+                    </p>
+                  </details>
+                )
+              ) : wikiTranslation && wikiParts ? (
+                  <>
+                    <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
+                      <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
+                    </p>
+                    <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
+                  </>
+                ) : locale === "en" && wikiParts && description === augment.wikiDescription ? (
                   <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
                     <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
                   </p>
-                  <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
-                </>
-              ) : locale === "en" && wikiParts && description === augment.wikiDescription ? (
-                <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
-                  <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
-                </p>
-              ) : description ? (
-                <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
-                  <GameText text={description} />
-                </p>
-              ) : locale !== "en" && augment.wikiDescription ? (
-                <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
-                  {t("detailNoLocalText")}
-                </p>
-              ) : (
-                // no text in any language (orbitallaser in English, 26.21): never a bare heading
-                <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
-                  {t("detailNoText")}
-                </p>
-              )}
-              {locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
+                ) : description ? (
+                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
+                    <GameText text={description} />
+                  </p>
+                ) : locale !== "en" && augment.wikiDescription ? (
+                  <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
+                    {t("detailNoLocalText")}
+                  </p>
+                ) : (
+                  // no text in any language (orbitallaser in English, 26.21): never a bare heading
+                  <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">
+                    {t("detailNoText")}
+                  </p>
+                )}
+              {!tooltip && locale !== "en" && augment.wikiDescription && augment.wikiDescription !== description && (
                 <details className="mt-4 max-w-[68ch] border border-[var(--color-border-default)] bg-[var(--color-bg-card)]">
                   <summary data-track="augment_wiki_text_open" className="bc-label flex min-h-11 cursor-pointer items-center px-3.5">
                     {hasUnfilledValues(description, gameTextKeywords) ? t("detailWikiNumbers") : t("detailWikiFull")}
