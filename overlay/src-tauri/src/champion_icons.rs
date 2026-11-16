@@ -1,7 +1,7 @@
 //! Champion portraits for the champion select panel and item icons for the
 //! build card, read from the League client's own game data
-//! (`/lol-game-data/assets/v1/champion-icons/<id>.png` and
-//! `/lol-game-data/assets/v1/items/<id>.png`): the same square icons the
+//! (`/lol-game-data/assets/v1/champion-icons/<id>.png`; an item's icon is the
+//! path the client's own `/lol-game-data/assets/v1/items.json` gives it): the same square icons the
 //! client draws, always the client's patch, and no download from anywhere
 //! else. Read-only, one request per icon, kept for the life of the app.
 
@@ -18,6 +18,9 @@ const PNG_SIGNATURE: [u8; 8] = [0x89, b'P', b'N', b'G', b'\r', b'\n', 0x1a, b'\n
 static ICONS: LazyLock<Mutex<HashMap<u32, String>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 static ITEM_ICONS: LazyLock<Mutex<HashMap<u32, String>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
+/// Item id to the icon path the client's own item list gives it, read once.
+static ITEM_ICON_PATHS: LazyLock<Mutex<Option<HashMap<u32, String>>>> =
+    LazyLock::new(|| Mutex::new(None));
 
 /// `champion_id` is a number, so nothing else can be put in the path.
 pub(crate) fn champion_icon_path(champion_id: u32) -> String {
@@ -28,6 +31,35 @@ pub(crate) fn champion_icon_path(champion_id: u32) -> String {
 /// copy's id included); a number, so nothing else can be put in the path.
 pub(crate) fn item_icon_path(item_id: u32) -> String {
     format!("/lol-game-data/assets/v1/items/{item_id}.png")
+}
+
+/// The client's list of every item, with the icon path each one is drawn from.
+const ITEM_LIST_PATH: &str = "/lol-game-data/assets/v1/items.json";
+
+/// An icon path taken from the client's item list is used only when it stays
+/// under the client's own asset folder and is made of plain path characters.
+fn is_safe_asset_path(path: &str) -> bool {
+    path.starts_with("/lol-game-data/assets/")
+        && !path.contains("..")
+        && path
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '/' | '_' | '-' | '.'))
+}
+
+/// `[{"id": 3006, "iconPath": "/lol-game-data/assets/ASSETS/Items/Icons2D/..png"}, ..]`
+/// to id -> path; entries without a usable id or path are left out.
+pub(crate) fn parse_item_icon_paths(json: &[u8]) -> HashMap<u32, String> {
+    let Ok(serde_json::Value::Array(rows)) = serde_json::from_slice::<serde_json::Value>(json)
+    else {
+        return HashMap::new();
+    };
+    rows.iter()
+        .filter_map(|row| {
+            let id = u32::try_from(row.get("id")?.as_u64()?).ok()?;
+            let path = row.get("iconPath")?.as_str()?;
+            is_safe_asset_path(path).then(|| (id, path.to_string()))
+        })
+        .collect()
 }
 
 /// The icon as a `data:` URL (the panel's CSP takes no other image source);
@@ -88,6 +120,24 @@ pub async fn get_champion_icon(champion_id: u32) -> Result<Option<String>, Strin
     Ok(Some(icon))
 }
 
+/// The client's item list, read once per app run (a failed read is asked again).
+async fn item_icon_paths(
+    credentials: &LeagueClientCredentials,
+) -> Result<HashMap<u32, String>, String> {
+    if let Some(paths) = ITEM_ICON_PATHS
+        .lock()
+        .map_err(|error| error.to_string())?
+        .as_ref()
+    {
+        return Ok(paths.clone());
+    }
+    let paths = parse_item_icon_paths(&fetch_icon(credentials, ITEM_LIST_PATH).await?);
+    if !paths.is_empty() {
+        *ITEM_ICON_PATHS.lock().map_err(|error| error.to_string())? = Some(paths.clone());
+    }
+    Ok(paths)
+}
+
 /// One item's shop icon for the build card; None when the client is not
 /// running or has no icon for it, and the card then draws a plain tile.
 #[tauri::command]
@@ -105,8 +155,16 @@ pub async fn get_item_icon(item_id: u32) -> Result<Option<String>, String> {
     let Some(credentials) = lcu::discover_lcu_credentials() else {
         return Ok(None);
     };
-    let Some(icon) = icon_data_url(&fetch_icon(&credentials, &item_icon_path(item_id)).await?)
-    else {
+    let known_path = item_icon_paths(&credentials).await?.get(&item_id).cloned();
+    // The list names the path; the plain id path is the fallback for an id it lacks.
+    let path = known_path.unwrap_or_else(|| item_icon_path(item_id));
+    let bytes = match fetch_icon(&credentials, &path).await {
+        Ok(bytes) => bytes,
+        // The client answered that it has no such icon: remember that, draw a tile.
+        Err(error) if error.contains("404") => return Ok(None),
+        Err(error) => return Err(error),
+    };
+    let Some(icon) = icon_data_url(&bytes) else {
         return Ok(None);
     };
     ITEM_ICONS
@@ -130,6 +188,28 @@ mod tests {
             item_icon_path(223153),
             "/lol-game-data/assets/v1/items/223153.png"
         );
+    }
+
+    #[test]
+    fn reads_icon_paths_from_the_client_item_list() {
+        let list = br#"[
+            {"id": 3006, "iconPath": "/lol-game-data/assets/ASSETS/Items/Icons2D/3006_Berserkers_Greaves.png"},
+            {"id": 223153, "iconPath": "/lol-game-data/assets/ASSETS/Items/Icons2D/3153_Mayhem.png"},
+            {"id": 1, "iconPath": ""},
+            {"id": 2},
+            {"id": 3, "iconPath": "/etc/passwd"},
+            {"id": 4, "iconPath": "/lol-game-data/assets/../../etc/passwd"},
+            {"id": 5, "iconPath": "/lol-game-data/assets/a b.png"},
+            {"iconPath": "/lol-game-data/assets/x.png"}
+        ]"#;
+        let paths = parse_item_icon_paths(list);
+        assert_eq!(paths.len(), 2);
+        assert_eq!(
+            paths[&3006],
+            "/lol-game-data/assets/ASSETS/Items/Icons2D/3006_Berserkers_Greaves.png"
+        );
+        assert!(paths.contains_key(&223153));
+        assert!(parse_item_icon_paths(b"<html>").is_empty());
     }
 
     #[test]
