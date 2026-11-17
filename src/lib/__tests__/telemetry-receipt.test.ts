@@ -9,9 +9,13 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 const results: Record<string, { data?: unknown; error: { message: string } | null }> = {};
 
 function table(name: string) {
+  const read = results[`${name}.select`] ?? { data: [], error: null };
   const chain = {
     insert: () => chain,
     select: () => chain,
+    eq: () => chain,
+    gte: async () => read,
+    in: async () => read,
     single: async () => results[`${name}.insert`],
     upsert: async () => results[`${name}.upsert`],
   };
@@ -44,5 +48,19 @@ describe("recordBatch", () => {
   test("throws when the dedupe write fails", async () => {
     results["ingested_games.upsert"] = { error: { message: "conflict storm" } };
     await expect(createTelemetryDeps().recordBatch(meta)).rejects.toThrow(/ingested_games write failed: conflict storm/);
+  });
+});
+
+describe("upload lookups", () => {
+  test("the daily-cap read throws instead of counting zero", async () => {
+    results["telemetry_batches.select"] = { data: null, error: { message: "timeout" } };
+    await expect(createTelemetryDeps().gamesInLastDay("d1")).rejects.toThrow(/telemetry_batches read failed: timeout/);
+    delete results["telemetry_batches.select"];
+  });
+
+  test("the dedupe read throws instead of reporting nothing seen", async () => {
+    results["ingested_games.select"] = { data: null, error: { message: "timeout" } };
+    await expect(createTelemetryDeps().knownGameHashes(["g1"])).rejects.toThrow(/ingested_games read failed: timeout/);
+    delete results["ingested_games.select"];
   });
 });

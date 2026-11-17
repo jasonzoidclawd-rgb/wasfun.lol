@@ -45,20 +45,24 @@ export function createTelemetryDeps(): TelemetryDeps {
     gamesInLastDay: async (deviceId) => {
       const service = createServiceClient();
       const since = new Date(Date.now() - 24 * 3600_000).toISOString();
-      const { data } = await service
+      const { data, error } = await service
         .from("telemetry_batches")
         .select("game_count")
         .eq("device_id", deviceId)
         .gte("created_at", since);
+      // A failed read is not "no games today": the daily cap would not apply.
+      if (error) throw new Error(`telemetry_batches read failed: ${error.message}`);
       return (data ?? []).reduce((sum, row) => sum + ((row.game_count as number) ?? 0), 0);
     },
 
     knownGameHashes: async (gameHashes) => {
       const service = createServiceClient();
-      const { data } = await service
+      const { data, error } = await service
         .from("ingested_games")
         .select("game_hash")
         .in("game_hash", gameHashes);
+      // A failed read is not "none seen": every match would be stored again.
+      if (error) throw new Error(`ingested_games read failed: ${error.message}`);
       return new Set((data ?? []).map((row) => row.game_hash as string));
     },
 
