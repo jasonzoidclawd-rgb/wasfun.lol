@@ -37,11 +37,11 @@ HEADSHOT = {
     "calculations": {
         "Bonus": {"__type": "GameCalculation", "mFormulaParts": [
             {"__type": "ByCharLevelBreakpointsCalculationPart", "mLevel1Value": 0.6,
-             "mBreakpoints": [{"mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1},
-                              {"mLevel": 13, "mAdditionalBonusAtThisLevel": 0.1}]}]},
+             "mBreakpoints": [{"__type": "Breakpoint", "mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1},
+                              {"__type": "Breakpoint", "mLevel": 13, "mAdditionalBonusAtThisLevel": 0.1}]}]},
         "Alias": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "Bonus",
                   "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 2.0}},
-        "ByKey": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "{f00dbabe}", "mSpellCalculationKey": "Bonus"}]},
+        "ByKey": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "{f3cbe7b2}", "mSpellCalculationKey": "Bonus"}]},
         "Odd": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "SomeUnknownCalculationPart"}]},
     },
 }
@@ -665,6 +665,42 @@ class SameNameTests(unittest.TestCase):
                                  "A": calc({"__type": N, "mNumber": 1.0}), "B": calc({"__type": N, "mNumber": 2.0})}}
         for key in ("condition.Pick", "condition.pick", f"condition.{{{spell_formula.fnv1a('Pick')}}}"):
             self.assertEqual(evaluate(pick, "Pick", stats={key: 0}), (2.0, []), key)
+
+
+class GuardTests(unittest.TestCase):
+    """Reference nodes and breakpoint records pass the same unknown-type / unknown-field guard as any part."""
+
+    def _with(self, part):
+        return {**HEADSHOT, "calculations": {**HEADSHOT["calculations"], "X": calc(part)}}
+
+    def test_only_the_real_reference_shape_is_followed(self):
+        # All 22 reference nodes in the 26.22 snapshot are {f3cbe7b2} with mSpellCalculationKey alone.
+        self.assertAlmostEqual(evaluate(self._with({"__type": "{f3cbe7b2}", "mSpellCalculationKey": "Bonus"}), "X",
+                                        stats={"level": 7})[0], 0.7)
+        cases = [({"__type": "{f00dbabe}", "mSpellCalculationKey": "Bonus"}, "part type {f00dbabe}"),
+                 ({"__type": N, "mNumber": 5.0, "mSpellCalculationKey": "Bonus"},
+                  "field mSpellCalculationKey on NumberCalculationPart"),
+                 ({"__type": "{f3cbe7b2}", "mSpellCalculationKey": "Bonus", "mMultiplier": {"__type": N, "mNumber": 2.0}},
+                  "field mMultiplier on {f3cbe7b2}"),
+                 ({"mSpellCalculationKey": "Bonus"}, "part type (none)")]
+        for part, miss in cases:
+            self.assertEqual(evaluate(self._with(part), "X", stats={"level": 7}), (None, [miss]), miss)
+
+    def test_breakpoint_records_are_field_checked(self):
+        bp = "ByCharLevelBreakpointsCalculationPart"
+        cases = [([{"__type": "Breakpoint", "mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1, "mFoo": 1}],
+                  "field mFoo on Breakpoint"),
+                 ([{"mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1}], "breakpoint type (none) on " + bp),
+                 ([7], "malformed breakpoint on " + bp)]
+        for points, miss in cases:
+            tree = {"__type": bp, "mLevel1Value": 0.6, "mBreakpoints": points}
+            self.assertEqual(evaluate(self._with(tree), "X", stats={"level": 9}), (None, [miss]), miss)
+        self.assertEqual(evaluate(self._with({"__type": bp, "mLevel1Value": 0.6, "mBreakpoints": {}}), "X",
+                                  stats={"level": 9}), (None, ["mBreakpoints not a list on " + bp]))
+        named = {"values": {"One": 1.0}, "calculations": {"X": calc({
+            "__type": "ByCharLevelNamedDataValueBreakpointsCalculationPart", "Level1DataValue": "One",
+            "DataValueBreakpoints": [{"__type": "NamedDataValueBreakpoint", "level": 3, "{12345678}": "One"}]})}}
+        self.assertEqual(evaluate(named, "X", stats={"level": 5}), (None, ["field {12345678} on NamedDataValueBreakpoint"]))
 
 
 if __name__ == "__main__":

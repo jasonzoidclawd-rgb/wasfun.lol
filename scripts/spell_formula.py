@@ -123,6 +123,14 @@ FIELDS = {
     "EffectValueCalculationPart": {"mEffectIndex"},
     "PercentageOfBuffNameElapsed": {"buffName", "Coefficient"},
     "CooldownMultiplierCalculationPart": set(),
+    # A reference to another calculation of the spell. The type has no known name; all 22 such nodes in the
+    # 26.22 snapshot carry mSpellCalculationKey alone, so only that shape is followed.
+    "{f3cbe7b2}": {"mSpellCalculationKey"},
+}
+# Fields each breakpoint record type may carry (26.22: 589 Breakpoint, 11 NamedDataValueBreakpoint records).
+BREAKPOINT_FIELDS = {
+    "Breakpoint": {"mLevel", "mAdditionalBonusAtThisLevel", "mBonusPerLevelAtAndAfter"},
+    "NamedDataValueBreakpoint": {"level", "AdditionalBonusAtThisLevelDataValue", "BonusPerLevelAtAndAfterDataValue"},
 }
 # Fields accepted only at the value the evidence covers; any other value is named.
 FIELD_VALUES = {"OutputType": {2}, "{353099b0}": {True}}
@@ -323,8 +331,6 @@ class Evaluation:
         if not isinstance(part, dict):
             self._miss("malformed part")
             return None
-        if "mSpellCalculationKey" in part:
-            return self.calculation(str(part["mSpellCalculationKey"]))
         part = _named(part)
         kind = part.get("__type", "")
         if kind not in FIELDS:
@@ -336,6 +342,12 @@ class Evaluation:
             for field in extra:
                 self._miss(f"field {field} on {kind}" if field in part else field)
             return None
+        if kind == "{f3cbe7b2}":
+            key = part.get("mSpellCalculationKey")
+            if not isinstance(key, str):
+                self._miss(f"no mSpellCalculationKey on {kind}")
+                return None
+            return self.calculation(key)
         if kind in ("GameCalculation", "GameCalculationWithRangedSplit"):
             parts = self._all(part, "mFormulaParts")
             multiplier = self.part(part["mMultiplier"]) if "mMultiplier" in part else 1.0
@@ -427,7 +439,9 @@ class Evaluation:
             # (it would reach 108% at 18 otherwise), and 9 more 26.22 spells carry such field-less breakpoints.
             # A breakpoint without mLevel (Yone W MinimumDamageMinions, the only one in 26.22) is named: nothing
             # says whether its rate starts at level 1, at 2, or never.
-            points = [bp for bp in part.get("mBreakpoints") or [] if isinstance(bp, dict)]
+            points = self._breakpoint_records(part, "mBreakpoints", kind, "Breakpoint")
+            if points is None:
+                return None
             if any("mLevel" not in bp for bp in points):
                 self._miss(f"breakpoint without a level on {kind}")
                 return None
@@ -437,7 +451,9 @@ class Evaluation:
         if kind == "ByCharLevelNamedDataValueBreakpointsCalculationPart":
             # The breakpoint part with data values for numbers. Gragas Happy Hour 12, -2 at 6/11/16 =
             # "12 / 10 / 8 / 6 (based on level)"; Akali passive 30% +10% at 6/11/16 = "30/40/50/60%".
-            named = [_named(bp) for bp in part.get("DataValueBreakpoints") or [] if isinstance(bp, dict)]
+            named = self._breakpoint_records(part, "DataValueBreakpoints", kind, "NamedDataValueBreakpoint")
+            if named is None:
+                return None
             if any("level" not in bp for bp in named):
                 self._miss(f"breakpoint without a level on {kind}")
                 return None
@@ -537,6 +553,29 @@ class Evaluation:
             return None
         self._miss(f"part type {kind}")
         return None
+
+    def _breakpoint_records(self, part: dict[str, Any], field: str, kind: str, record: str) -> list[dict[str, Any]] | None:
+        """The part's breakpoint records, each of type `record` with only its known fields; anything else is named."""
+        raw = part.get(field, [])
+        if not isinstance(raw, list):
+            self._miss(f"{field} not a list on {kind}")
+            return None
+        records = []
+        for bp in raw:
+            if not isinstance(bp, dict):
+                self._miss(f"malformed breakpoint on {kind}")
+                return None
+            bp = _named(bp)
+            if bp.get("__type") != record:
+                self._miss(f"breakpoint type {bp.get('__type') or '(none)'} on {kind}")
+                return None
+            extra = sorted(set(bp) - BREAKPOINT_FIELDS[record] - {"__type"})
+            for name in extra:
+                self._miss(f"field {name} on {record}")
+            if extra:
+                return None
+            records.append(bp)
+        return records
 
     def _given(self, part: dict[str, Any], field: str) -> float | None:
         """A number field the part must carry: no default is pinned, so an absent one is named."""
