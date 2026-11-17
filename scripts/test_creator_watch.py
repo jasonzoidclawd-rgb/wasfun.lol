@@ -99,6 +99,21 @@ class LedgerTests(unittest.TestCase):
         self.assertTrue(watch.validate_claims([{**good, "t": "13s"}]))
         self.assertTrue(watch.validate_claims([{**good, "evidence": [{"source_kind": "creator_video", "ref": "v"}]}]))
 
+    def test_status_labels_follow_claims_rule(self):
+        """Owner rule 2026-11-17: only a game measurement is "verified"; our files or the wiki
+        saying the same is "unverified", Riot's notes saying the same is "official"."""
+        base = {"id": "x", "creator": "fytzjy", "video_id": "v", "t": "0:13", "claim": "c", "kind": "number",
+                "patch": "26.22", "checked_at": "2026-11-17"}
+        files = [{"source_kind": "riot_game_data", "ref": "cdragon"}, {"source_kind": "wiki", "ref": "w"}]
+        self.assertTrue(watch.validate_claims([{**base, "status": "verified", "evidence": files}]))
+        self.assertEqual(watch.validate_claims([{**base, "status": "unverified", "evidence": files}]), [])
+        self.assertTrue(watch.validate_claims([{**base, "status": "unverified", "evidence": []}]))
+        measured = files + [{"source_kind": "custom_game", "ref": "V31"}]
+        self.assertEqual(watch.validate_claims([{**base, "status": "verified", "evidence": measured}]), [])
+        self.assertTrue(watch.validate_claims([{**base, "status": "official", "evidence": files}]))
+        notes = [{"source_kind": "riot_notes", "ref": "26.20 notes"}]
+        self.assertEqual(watch.validate_claims([{**base, "status": "official", "evidence": notes}]), [])
+
     def test_needs_test_must_be_decidable(self):
         base = {"id": "x", "creator": "fytzjy", "video_id": "v", "t": "0:13", "claim": "c",
                 "kind": "interaction", "patch": "26.22", "status": "needs_test", "checked_at": "2026-11-15"}
