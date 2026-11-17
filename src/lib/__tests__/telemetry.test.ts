@@ -451,6 +451,33 @@ describe("telemetry upload handler", () => {
     }
   });
 
+  test("answers 503 when the receipt is not saved, so the overlay keeps the batch", async () => {
+    // Stored in R2 but without a receipt, a batch is never processed: an
+    // "accepted" answer would make the overlay delete its only other copy.
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const request = new Request("http://test.local", {
+        method: "POST",
+        headers: { authorization: "Bearer good-token" },
+        body: JSON.stringify([validMatch()]),
+      });
+      const response = await handleTelemetryUpload(
+        request,
+        deps({
+          recordBatch: async () => {
+            throw new Error("telemetry_batches insert failed: timeout");
+          },
+        }),
+      );
+      expect(response.status).toBe(503);
+      expect(response.headers.get("Retry-After")).toBe("3600");
+      expect(await response.json()).toEqual({ error: "storage-unavailable" });
+      expect(log).toHaveBeenCalledTimes(1);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   test("a device lookup that failed is 503, not an invalid token", async () => {
     const request = new Request("http://test.local", {
       method: "POST",

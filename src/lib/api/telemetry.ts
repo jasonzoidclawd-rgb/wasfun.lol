@@ -228,12 +228,21 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
       console.error(`telemetry: object store put failed: ${status ?? (message.slice(0, 80) || "unknown")}`);
       return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
     }
-    await deps.recordBatch({
-      deviceId: device.deviceId,
-      userId: device.userId,
-      r2Key,
-      gameHashes: fresh.map((match) => match.gameHash),
-    });
+    try {
+      await deps.recordBatch({
+        deviceId: device.deviceId,
+        userId: device.userId,
+        r2Key,
+        gameHashes: fresh.map((match) => match.gameHash),
+      });
+    } catch (error) {
+      // Stored but not findable: the overlay keeps the batch and sends it again.
+      // A receipt-less R2 object is never read; a resent batch whose earlier
+      // receipt did save is harmless: the match store skips known game hashes.
+      const message = error instanceof Error ? error.message : "";
+      console.error(`telemetry: receipt write failed: ${message.slice(0, 80) || "unknown"}`);
+      return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
+    }
   }
 
   return json({ accepted: fresh.length, duplicates }, 200);
