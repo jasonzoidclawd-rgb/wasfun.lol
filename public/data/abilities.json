@@ -230,7 +230,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
           "description": "Twisted Fate predicts the fortunes of his foes, revealing all enemy champions and enabling the use of Gate, which teleports Twisted Fate to any target location in 1.5 seconds.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               170,
               140,
@@ -299,7 +298,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
           "description": "Yasuo's Critical Strike Chance is increased. Additionally, Yasuo builds toward a shield whenever he is moving. The shield triggers when he takes damage from a champion or monster.",
           "stats": {
-            "apRatio": 0.65,
             "damageType": "magic",
             "shield": true
           },
@@ -341,7 +339,7 @@
               95,
               120
             ],
-            "adRatio": 1,
+            "totalAdRatio": 1,
             "cooldown": [
               4,
               4,
@@ -507,7 +505,7 @@
               650,
               800
             ],
-            "totalAdRatio": 1.5,
+            "adRatio": 1.5,
             "cooldown": [
               70,
               50,
@@ -799,7 +797,6 @@
               550,
               700
             ],
-            "apRatio": 0.001,
             "manaCost": [
               100
             ],
@@ -1007,6 +1004,8 @@
               51,
               65
             ],
+            "apRatio": 0.3,
+            "adRatio": 0.05,
             "range": 680,
             "tags": [
               "Trait_DamageAbility",
@@ -1056,7 +1055,7 @@
               510,
               620
             ],
-            "apRatio": 0.5,
+            "apRatio": 0.4,
             "cooldown": [
               0.25,
               0.25,
@@ -1131,7 +1130,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
           "description": "Every few consecutive basic attack, Master Yi strikes twice.",
           "stats": {
-            "totalAdRatio": 0.5,
             "damageType": "physical",
             "isOnHit": true
           },
@@ -1173,6 +1171,7 @@
               80,
               100
             ],
+            "totalAdRatio": 0.7,
             "cooldown": [
               20,
               19.5,
@@ -1397,7 +1396,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yone/hud/icons2d/yonepassive.png",
           "description": "Yone deals magic damage with every second Attack. In addition, his critical strike chance is increased.",
           "stats": {
-            "apRatio": 0.65,
             "damageType": "magic"
           },
           "name_zh_TW": "獵人之道",
@@ -1438,7 +1436,7 @@
               100,
               125
             ],
-            "apRatio": 1,
+            "totalAdRatio": 1.05,
             "cooldown": [
               4,
               4,
@@ -1557,7 +1555,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yone/hud/icons2d/yonee.png",
           "description": "Yone's spirit leaves his body behind, gaining Move Speed. When this ability ends, Yone's spirit is forced back to his body and he repeats a portion of the damage he dealt as a spirit.",
           "stats": {
-            "totalAdRatio": 0.25,
             "cooldown": [
               22,
               19,
@@ -1839,7 +1836,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lucian/hud/icons2d/lucian_e.png",
           "description": "Lucian quickly dashes a short distance. Lightslinger attacks reduce Relentless Pursuit's cooldown.",
           "stats": {
-            "apRatio": 0.6,
             "cooldown": [
               16,
               15.5,
@@ -1900,6 +1896,8 @@
               60,
               75
             ],
+            "apRatio": 0.15,
+            "totalAdRatio": 0.25,
             "cooldown": [
               110,
               100,
@@ -2199,7 +2197,7 @@
               475
             ],
             "apRatio": 1.1,
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               120,
               110,
@@ -2369,6 +2367,7 @@
               57,
               70
             ],
+            "apRatio": 0.2,
             "cooldown": [
               12,
               12,
@@ -2655,7 +2654,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ekko/hud/icons2d/ekko_w.png",
           "description": "Ekko's basic attacks deal bonus magic damage to low health enemies. He can cast Parallel Convergence to split the timeline, creating an anomaly after a few seconds that slows enemies caught inside. If Ekko enters the anomaly, he gains shielding and stuns enemies by suspending them in time.",
           "stats": {
-            "apRatio": 0.03,
+            "apRatio": 1.5,
             "cooldown": [
               22,
               20,
@@ -2859,7 +2858,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ryze/hud/icons2d/ryze_p.png",
           "description": "Ryze's spells deal extra damage based on his Bonus Mana, and he gains a percentage increase to his maximum Mana based on his Ability Power.",
           "stats": {
-            "apRatio": 0.05,
             "range": 625,
             "damageType": "magic",
             "isAoe": true
@@ -3084,7 +3082,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ryze/hud/icons2d/ryze_r.png",
           "description": "Passively, Overload deals even more damage against targets with Flux.On cast, Ryze creates a portal to a nearby location. After a few seconds, allies standing near the portal are teleported to the target location.",
           "stats": {
-            "apRatio": 0.6,
             "cooldown": [
               180,
               160,
@@ -3148,7 +3145,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
           "description": "Hitting a champion or monster with a skill will deal additional max Health damage over time.",
           "stats": {
-            "apRatio": 0.013,
             "damageType": "magic",
             "tags": [
               "PositiveEffect_Boon"
@@ -3485,7 +3481,7 @@
               120
             ],
             "apRatio": 0.35,
-            "adRatio": 1,
+            "totalAdRatio": 1,
             "cooldown": [
               7,
               6,
@@ -3925,7 +3921,7 @@
               725,
               875
             ],
-            "totalAdRatio": 1.5,
+            "adRatio": 1.5,
             "cooldown": [
               100,
               80,
@@ -4203,7 +4199,7 @@
               500,
               600
             ],
-            "totalAdRatio": 1.2,
+            "adRatio": 1.2,
             "cooldown": [
               120,
               100,
@@ -4601,7 +4597,7 @@
               70,
               90
             ],
-            "adRatio": 1.15,
+            "totalAdRatio": 1.15,
             "cooldown": [
               3.5,
               3.5,
@@ -4867,7 +4863,7 @@
               100,
               110
             ],
-            "apRatio": 0.9,
+            "adRatio": 0.9,
             "cooldown": [
               13,
               11.25,
@@ -5036,7 +5032,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/fiora/hud/icons2d/fiora_r.png",
           "description": "Fiora reveals all four Vitals on an enemy champion and gains Move Speed while near them. If Fiora hits all four Vitals or if the target dies after she has hit at least one, Fiora and her allies in the area are healed over the next few seconds.",
           "stats": {
-            "totalAdRatio": 0.7,
+            "adRatio": 0.7,
             "cooldown": [
               110,
               90,
@@ -5408,7 +5404,7 @@
               165,
               195
             ],
-            "adRatio": 0.85,
+            "adRatio": 0.95,
             "cooldown": [
               7,
               6.5,
@@ -5468,7 +5464,7 @@
               220,
               265
             ],
-            "totalAdRatio": 1.1,
+            "adRatio": 1.1,
             "cooldown": [
               13,
               12,
@@ -5523,7 +5519,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
           "description": "Kayn can walk through terrain.",
           "stats": {
-            "totalAdRatio": 0.45,
+            "adRatio": 0.45,
             "cooldown": [
               21,
               19,
@@ -5579,7 +5575,7 @@
               450,
               550
             ],
-            "totalAdRatio": 1.5,
+            "adRatio": 1.5,
             "cooldown": [
               120,
               100,
@@ -5687,7 +5683,7 @@
               180
             ],
             "apRatio": 0.5,
-            "totalAdRatio": 0.6,
+            "adRatio": 0.6,
             "cooldown": [
               12,
               11,
@@ -5870,7 +5866,7 @@
               600
             ],
             "apRatio": 0.7,
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               160,
               120,
@@ -5938,7 +5934,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
           "description": "Every third basic spell will cast twice from Seraphine. Additionally, casting spells near allies grants her bonus magic damage and range on her next basic attack.",
           "stats": {
-            "apRatio": 0.04,
             "range": 800,
             "damageType": "magic",
             "isOnHit": true
@@ -5981,6 +5976,7 @@
               135,
               160
             ],
+            "apRatio": 0.4,
             "cooldown": [
               8,
               7.5,
@@ -6268,6 +6264,7 @@
               185,
               230
             ],
+            "totalAdRatio": 1.25,
             "cooldown": [
               10,
               9,
@@ -6456,7 +6453,6 @@
               825,
               1000
             ],
-            "adRatio": 1,
             "cooldown": [
               90,
               90,
@@ -6523,8 +6519,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
           "description": "Volibear's Attacks and abilities grant Attack Speed, and eventually cause his Attacks to deal bonus magic damage to nearby enemies.",
           "stats": {
-            "apRatio": 0.45,
-            "totalAdRatio": 0.2,
             "damageType": "magic"
           },
           "name_zh_TW": "無情風暴",
@@ -6756,7 +6750,8 @@
               900,
               1100
             ],
-            "totalAdRatio": 2.5,
+            "apRatio": 1.25,
+            "adRatio": 2.5,
             "cooldown": [
               160,
               135,
@@ -7231,7 +7226,6 @@
               85,
               100
             ],
-            "apRatio": 0.01,
             "range": 750,
             "damageType": "true",
             "tags": [
@@ -7278,7 +7272,7 @@
               155,
               190
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               20,
               18,
@@ -7435,7 +7429,7 @@
               185,
               225
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               8,
               7.5,
@@ -7778,7 +7772,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/draven/hud/icons2d/draven_bloodrage.png",
           "description": "Draven gains increased Move Speed and Attack Speed. The Move Speed bonus decreases rapidly over its duration. Catching a Spinning Axe will refresh the cooldown of Blood Rush.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               12,
               12,
@@ -7840,7 +7833,7 @@
               180,
               215
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               18,
               17,
@@ -7906,6 +7899,7 @@
               500,
               600
             ],
+            "adRatio": 1.1,
             "cooldown": [
               100,
               90,
@@ -8262,7 +8256,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
           "description": "After killing 9 minions or monsters, Ahri heals.After taking down an enemy champion, Ahri heals for a greater amount.",
           "stats": {
-            "apRatio": 0.3,
             "damageType": "magic",
             "heal": true
           },
@@ -8490,6 +8483,7 @@
               225,
               275
             ],
+            "apRatio": 0.35,
             "cooldown": [
               140,
               120,
@@ -8874,7 +8868,6 @@
               65,
               80
             ],
-            "apRatio": 0.3,
             "cooldown": [
               12,
               12,
@@ -9118,7 +9111,6 @@
               90,
               100
             ],
-            "adRatio": 1.3,
             "cooldown": [
               5.5,
               5,
@@ -9247,6 +9239,7 @@
               25,
               30
             ],
+            "totalAdRatio": 0.3,
             "cooldown": [
               24,
               22,
@@ -9375,7 +9368,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/fizz/hud/icons2d/fizz_p.png",
           "description": "Fizz can move through units and takes a flat amount of reduced damage from all sources",
           "stats": {
-            "apRatio": 0.01,
             "manaCost": [
               40
             ],
@@ -9421,7 +9413,7 @@
               55,
               70
             ],
-            "totalAdRatio": 1,
+            "apRatio": 0.55,
             "cooldown": [
               8,
               7.5,
@@ -9481,6 +9473,7 @@
               75,
               90
             ],
+            "apRatio": 0.25,
             "cooldown": [
               7,
               6,
@@ -9861,6 +9854,7 @@
               210,
               250
             ],
+            "apRatio": 0.7,
             "cooldown": [
               12,
               11.5,
@@ -10035,7 +10029,7 @@
               18,
               20
             ],
-            "adRatio": 1.05,
+            "totalAdRatio": 1.05,
             "cooldown": [
               4,
               3.25,
@@ -10154,6 +10148,7 @@
               16,
               18
             ],
+            "totalAdRatio": 0.12,
             "cooldown": [
               24,
               21,
@@ -10210,7 +10205,7 @@
               8,
               10
             ],
-            "apRatio": 1.5,
+            "adRatio": 0.03,
             "cooldown": [
               1,
               1,
@@ -10309,7 +10304,7 @@
               144
             ],
             "apRatio": 0.6,
-            "adRatio": 0.44,
+            "totalAdRatio": 0.44,
             "cooldown": [
               7,
               6.5,
@@ -10504,7 +10499,7 @@
               256,
               320
             ],
-            "adRatio": 0.25,
+            "totalAdRatio": 0.25,
             "cooldown": [
               120,
               105,
@@ -11035,6 +11030,8 @@
               125,
               150
             ],
+            "apRatio": 0.2,
+            "hpRatio": 0.05,
             "cooldown": [
               18,
               17,
@@ -11521,6 +11518,7 @@
               100,
               120
             ],
+            "adRatio": 0.6,
             "cooldown": [
               14,
               13,
@@ -11582,7 +11580,7 @@
               125,
               150
             ],
-            "totalAdRatio": 1.5,
+            "adRatio": 0.5,
             "cooldown": [
               18,
               17,
@@ -11771,8 +11769,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/viego/hud/icons2d/viego_passive.png",
           "description": "Enemies who fall before Viego become wraiths. By attacking a wraith, Viego temporarily seizes control of the dead enemy's body, healing for a percentage of his target's max health and gaining access to their basic abilities and items. He replaces their Ultimate with a free cast of his own.",
           "stats": {
-            "apRatio": 0.02,
-            "totalAdRatio": 0.025,
             "damageType": "physical",
             "tags": [
               "Trait_Immune",
@@ -11818,7 +11814,6 @@
               70,
               85
             ],
-            "adRatio": 0.7,
             "cooldown": [
               5,
               4.5,
@@ -11978,7 +11973,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/viego/hud/icons2d/viego_r.png",
           "description": "Viego teleports to a nearby location and executes an enemy champion on arrival, piercing their heart and causing a destructive shockwave around them that knocks away their allies.",
           "stats": {
-            "adRatio": 1.2,
+            "adRatio": 0.05,
             "cooldown": [
               120,
               100,
@@ -12088,7 +12083,7 @@
               22,
               26
             ],
-            "apRatio": 0.35,
+            "apRatio": 0.05,
             "cooldown": [
               6.5,
               5.75,
@@ -12320,8 +12315,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sylas/hud/icons2d/sylasp.png",
           "description": "After casting a spell, Sylas stores a charge of Petricite Burst. Sylas's basic attacks will expend a charge and whirl his energized chains around him dealing bonus magic damage to enemies hit. While Sylas has a charge of Petricite Burst, he gains attack speed.",
           "stats": {
-            "apRatio": 0.3,
-            "totalAdRatio": 1.3,
             "range": 300,
             "damageType": "magic",
             "isAoe": true,
@@ -12612,7 +12605,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/darius/hud/icons2d/darius_icon_hemorrhage.png",
           "description": "Darius' attacks and damaging abilities cause enemies to bleed for physical damage over 5 seconds, stacking up to 5 times. Darius enrages and gains massive Attack Damage when his target reaches max stacks.",
           "stats": {
-            "totalAdRatio": 0.3,
             "damageType": "physical",
             "isDot": true
           },
@@ -12654,6 +12646,7 @@
               140,
               170
             ],
+            "totalAdRatio": 1,
             "cooldown": [
               9,
               8,
@@ -12710,6 +12703,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
           "description": "Darius's next attack strikes an enemy's crucial artery. As they bleed out, their Move Speed is slowed.",
           "stats": {
+            "totalAdRatio": 1.4,
             "cooldown": [
               5,
               5,
@@ -12764,7 +12758,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
           "description": "Darius hones his axe, passively causing his physical damage to ignore a percentage of his target's Armor. When activated, Darius sweeps up his enemies with his axe's hook and pulls them to him.",
           "stats": {
-            "apRatio": 0.6,
             "cooldown": [
               26,
               23.5,
@@ -12830,7 +12823,7 @@
               500,
               625
             ],
-            "totalAdRatio": 0.75,
+            "adRatio": 0.75,
             "cooldown": [
               120,
               100,
@@ -12997,7 +12990,7 @@
               60,
               70
             ],
-            "apRatio": 0.35,
+            "apRatio": 0.2,
             "cooldown": [
               10,
               9.5,
@@ -13061,7 +13054,6 @@
               200
             ],
             "apRatio": 0.6,
-            "adRatio": 0.4,
             "cooldown": [
               7,
               7,
@@ -13499,7 +13491,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kaisa/hud/icons2d/kaisa_passive.png",
           "description": "Kai'Sa's basic attacks stack Plasma, dealing increasing bonus magic damage. Allies' immobilizing effects help stack Plasma. Additionally, Kai'Sa's item purchases upgrade her basic spells to have more powerful properties.",
           "stats": {
-            "apRatio": 0.12,
             "damageType": "magic",
             "isOnHit": true
           },
@@ -13542,7 +13533,7 @@
               100
             ],
             "apRatio": 0.2,
-            "adRatio": 0.55,
+            "adRatio": 0.65,
             "cooldown": [
               10,
               9,
@@ -13659,7 +13650,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
           "description": "Kai'Sa briefly increases her Move Speed, then increases her Attack Speed.Living Weapon: Supercharge is upgraded to briefly grant Invisibility.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               16,
               14.5,
@@ -14074,8 +14064,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/galio/hud/icons2d/galio_passive.png",
           "description": "Every few seconds, Galio's next basic attack deals bonus magic damage in an area.",
           "stats": {
-            "apRatio": 0.4,
-            "totalAdRatio": 1,
             "damageType": "magic",
             "isAoe": true,
             "isOnHit": true
@@ -14181,7 +14169,7 @@
               150,
               180
             ],
-            "apRatio": 0.3,
+            "apRatio": 0.9,
             "cooldown": [
               18,
               17,
@@ -14383,7 +14371,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/hwei/hud/icons2d/hweipassive.png",
           "description": "Hwei primes enemy champions he damages with his abilities for his signature finishing touch.Hitting an enemy with a second damaging spell completes his signature, leaving it beneath them. The signature detonates after a short delay, dealing magic damage to all enemies in range.",
           "stats": {
-            "apRatio": 0.35,
             "damageType": "magic"
           },
           "name_zh_TW": "筆仙真跡",
@@ -14480,7 +14467,7 @@
               50,
               60
             ],
-            "apRatio": 0.03,
+            "apRatio": 0.15,
             "cooldown": [
               18,
               17.5,
@@ -14878,7 +14865,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/monkeyking/hud/icons2d/monkeykingcyclone.png",
           "description": "Wukong's extends his staff and spins it around repeatedly, gaining Move Speed.Enemies struck take damage and are knocked up.",
           "stats": {
-            "apRatio": 1.1,
             "cooldown": [
               130,
               110,
@@ -14951,7 +14937,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
           "description": "Every few seconds, Gangplank's melee strike will set his opponent on fire.",
           "stats": {
-            "adRatio": 1,
             "damageType": "physical",
             "isDot": true
           },
@@ -14993,7 +14978,7 @@
               100,
               130
             ],
-            "adRatio": 1,
+            "totalAdRatio": 1,
             "cooldown": [
               4.5,
               4.5,
@@ -15107,7 +15092,6 @@
               135,
               155
             ],
-            "apRatio": 0.4,
             "range": 1000,
             "ccType": "slow",
             "damageType": "magic",
@@ -15324,7 +15308,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zed/hud/icons2d/zedw.png",
           "description": "Passive: Zed gains energy whenever he and his shadows strike an enemy with the same ability. Energy can only be gained once per cast ability.Active: Zed's shadow dashes forward, remaining in place for a few seconds. Reactivating Living Shadow will cause Zed to switch positions with this shadow.",
           "stats": {
-            "apRatio": 0.9,
             "cooldown": [
               20,
               19,
@@ -15742,7 +15725,7 @@
               375,
               450
             ],
-            "apRatio": 0.15,
+            "apRatio": 0.8,
             "cooldown": [
               90,
               75,
@@ -15913,7 +15896,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zilean/hud/icons2d/zilean_w.png",
           "description": "Zilean can prepare himself for future confrontations, reducing the cooldowns of his other basic abilities.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               14,
               12,
@@ -15962,7 +15944,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zilean/hud/icons2d/zilean_e.png",
           "description": "Zilean bends time around any unit, decreasing an enemy's Move Speed or increasing an ally's Move Speed for a short time.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               15,
               15,
@@ -16011,7 +15992,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zilean/hud/icons2d/zilean_r.png",
           "description": "Zilean places a protective time rune on an allied champion, teleporting the champion back in time if they take lethal damage.",
           "stats": {
-            "apRatio": 2,
+            "apRatio": 2.5,
             "cooldown": [
               120,
               90,
@@ -16077,7 +16058,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yunara/hud/icons2d/yunara_passive.png",
           "description": "Yunara's Critical Strikes deal bonus magic damage.",
           "stats": {
-            "apRatio": 0.001,
             "damageType": "magic"
           },
           "name_zh_TW": "淨土之誓",
@@ -16383,7 +16363,7 @@
               190
             ],
             "apRatio": 0.5,
-            "totalAdRatio": 1.15,
+            "adRatio": 1.15,
             "cooldown": [
               11,
               10.25,
@@ -16438,7 +16418,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/pantheon/hud/icons2d/pantheon_w1.png",
           "description": "Pantheon dashes to a target, damaging and stunning them.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               13,
               12,
@@ -16500,7 +16479,7 @@
               205,
               255
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1.5,
             "cooldown": [
               22,
               21,
@@ -16672,7 +16651,7 @@
               50,
               60
             ],
-            "apRatio": 0.1,
+            "apRatio": 0.425,
             "manaCost": [
               13
             ],
@@ -16953,6 +16932,7 @@
               60,
               75
             ],
+            "adRatio": 0.2,
             "cooldown": [
               10,
               9,
@@ -17017,7 +16997,7 @@
               100,
               120
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               16,
               15,
@@ -17079,7 +17059,7 @@
               100,
               120
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               10,
               9.5,
@@ -17210,7 +17190,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/katarina/hud/icons2d/katarina_passive.png",
           "description": "Whenever an enemy champion dies that Katarina has damaged recently, her remaining ability cooldowns are dramatically reduced.If Katarina picks up a Dagger, she uses it to slash through all nearby enemies, dealing magic damage.",
           "stats": {
-            "adRatio": 0.6,
             "range": 340,
             "damageType": "magic",
             "isAoe": true
@@ -17352,7 +17331,7 @@
               60
             ],
             "apRatio": 0.25,
-            "adRatio": 0.4,
+            "totalAdRatio": 0.4,
             "cooldown": [
               12,
               11,
@@ -17509,7 +17488,7 @@
               75,
               90
             ],
-            "adRatio": 0.4,
+            "totalAdRatio": 0.4,
             "cooldown": [
               10,
               9,
@@ -17702,7 +17681,7 @@
               600,
               750
             ],
-            "totalAdRatio": 0.4,
+            "adRatio": 0.4,
             "cooldown": [
               140,
               100,
@@ -17777,7 +17756,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
           "description": "Every spell Rumble casts gives him Heat. When he reaches 50% Heat he reaches Danger Zone, granting all his basic abilities bonus effects. When he reaches 100% Heat, he starts Overheating, gaining bonus Attack Speed and granting his basic attacks bonus damage, but making him unable to cast spells for a few seconds.",
           "stats": {
-            "apRatio": 0.25,
             "damageType": "magic",
             "isOnHit": true
           },
@@ -17985,7 +17963,7 @@
               360,
               440
             ],
-            "apRatio": 0.5,
+            "apRatio": 0.4,
             "cooldown": [
               130,
               105,
@@ -18051,7 +18029,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sona/hud/icons2d/sona_passive_charged.png",
           "description": "Accelerando: Sona gains non-Ultimate ability haste permanently for her basic abilities as she uses her abilities well, up to a cap. Beyond that cap, further successful uses reduce her ultimate's remaining cooldown instead.Power Chord: Every few spell casts, Sona's next attack will deal bonus magic damage in addition to an additional effect based on what basic Ability Sona last activated.",
           "stats": {
-            "apRatio": 0.2,
             "damageType": "magic",
             "isOnHit": true
           },
@@ -18149,6 +18126,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sona/hud/icons2d/sona_w.png",
           "description": "Sona plays the Aria of Perseverance, sending out protective melodies, healing Sona and a nearby wounded ally. Sona gains a temporary aura that grants allies tagged by the zone a temporary shield.",
           "stats": {
+            "apRatio": 0.3,
             "manaCost": [
               80,
               85,
@@ -18323,7 +18301,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nautilus/hud/icons2d/nautilus_staggeringblow.png",
           "description": "Nautilus' first Attack against a target deals increased physical damage and roots them briefly.",
           "stats": {
-            "totalAdRatio": 1,
             "ccType": "root",
             "damageType": "physical",
             "tags": [
@@ -19138,6 +19115,7 @@
               450,
               550
             ],
+            "apRatio": 1.1,
             "cooldown": [
               120,
               100,
@@ -19242,6 +19220,8 @@
               25,
               30
             ],
+            "apRatio": 0.3,
+            "totalAdRatio": 1.1,
             "cooldown": [
               10,
               9,
@@ -19473,7 +19453,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
           "description": "Shaco's basic attacks and Two-Shiv Poison deal additional damage when striking from behind.",
           "stats": {
-            "apRatio": 0.4,
             "damageType": "magic",
             "isDot": true,
             "isOnHit": true
@@ -19516,7 +19495,7 @@
               55,
               65
             ],
-            "adRatio": 0.6,
+            "adRatio": 0.85,
             "cooldown": [
               13,
               12.5,
@@ -19576,7 +19555,7 @@
               70,
               85
             ],
-            "apRatio": 0.12,
+            "apRatio": 0.18,
             "cooldown": [
               15,
               15,
@@ -19644,7 +19623,7 @@
               170
             ],
             "apRatio": 0.6,
-            "adRatio": 0.8,
+            "adRatio": 1,
             "cooldown": [
               8,
               8,
@@ -19921,7 +19900,7 @@
               140,
               170
             ],
-            "apRatio": 0.12,
+            "apRatio": 0.6,
             "cooldown": [
               12,
               12,
@@ -20043,7 +20022,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
           "description": "Vel'Koz's abilities apply Organic Deconstruction to enemies on hit. If 3 stacks are accumulated, the enemy will take a burst of true damage.",
           "stats": {
-            "apRatio": 0.65,
             "damageType": "true",
             "isOnHit": true
           },
@@ -20510,7 +20488,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/veigar/hud/icons2d/veigareventhorizon.png",
           "description": "Veigar twists the edges of space, creating a cage that Stuns enemies that pass through.",
           "stats": {
-            "apRatio": 0.2,
             "cooldown": [
               20,
               18.5,
@@ -20676,7 +20653,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/shen/hud/icons2d/shen_q.png",
           "description": "Shen recalls his spirit blade to attack with it, dealing damage based on the target's max health. The attacks are greatly empowered if it collides with an enemy champion, and all collided enemies are slowed while running away from Shen.",
           "stats": {
-            "apRatio": 1.5,
             "cooldown": [
               8,
               7.25,
@@ -20785,6 +20761,7 @@
               135,
               160
             ],
+            "hpRatio": 0.11,
             "cooldown": [
               18,
               16,
@@ -20840,6 +20817,7 @@
           "description": "Shen shields target allied champion from incoming damage, and soon after teleports to their location.",
           "stats": {
             "apRatio": 1.35,
+            "hpRatio": 0.15,
             "cooldown": [
               200,
               180,
@@ -21223,7 +21201,7 @@
               105,
               130
             ],
-            "totalAdRatio": 0.75,
+            "adRatio": 0.75,
             "cooldown": [
               8,
               7,
@@ -21347,7 +21325,7 @@
               100,
               120
             ],
-            "totalAdRatio": 0.6,
+            "adRatio": 0.6,
             "cooldown": [
               14,
               13,
@@ -21411,7 +21389,7 @@
               500,
               600
             ],
-            "totalAdRatio": 0.9,
+            "adRatio": 0.9,
             "cooldown": [
               140,
               120,
@@ -21515,7 +21493,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jinx/hud/icons2d/jinx_q1.png",
           "description": "Jinx modifies her basic attacks by swapping between Pow-Pow, her minigun and Fishbones, her rocket launcher. Attacks with Pow-Pow grant Attack Speed, while attacks with Fishbones deal area of effect damage, gain increased range, but drain Mana and attack slower.",
           "stats": {
-            "adRatio": 1.1,
             "cooldown": [
               0.8999999761581421,
               0.8999999761581421,
@@ -21578,7 +21555,7 @@
               160,
               210
             ],
-            "adRatio": 1.4,
+            "totalAdRatio": 1.4,
             "cooldown": [
               8,
               7,
@@ -21707,7 +21684,7 @@
               65,
               80
             ],
-            "totalAdRatio": 0.12,
+            "adRatio": 0.12,
             "cooldown": [
               85,
               65,
@@ -22120,6 +22097,7 @@
               200,
               250
             ],
+            "adRatio": 0.9,
             "cooldown": [
               16,
               15,
@@ -22186,6 +22164,8 @@
               22,
               28
             ],
+            "apRatio": 0.3,
+            "adRatio": 0.2,
             "cooldown": [
               40,
               40,
@@ -22407,8 +22387,7 @@
               125,
               160
             ],
-            "adRatio": 0.05,
-            "totalAdRatio": 1,
+            "totalAdRatio": 0.1,
             "cooldown": [
               0.25,
               0.25,
@@ -22526,7 +22505,7 @@
               190,
               235
             ],
-            "adRatio": 0.8,
+            "adRatio": 1,
             "cooldown": [
               0.25,
               0.25,
@@ -22577,7 +22556,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rengar/hud/icons2d/rengar_r.png",
           "description": "Rengar's predatory instincts take over, Camouflaging him and revealing the nearest enemy champion in a large radius around him. During Thrill of the Hunt, Rengar gains Move Speed and he can leap to the tracked enemy without being in brush, reducing their armor.",
           "stats": {
-            "totalAdRatio": 1,
             "cooldown": [
               100,
               90,
@@ -22729,7 +22707,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/karthus/hud/icons2d/karthus_w.png",
           "description": "Karthus creates a passable screen of leeching energy. Any enemy units that walk through the screen have their Move Speed and Magic Resist reduced for a period.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               15,
               15,
@@ -22955,7 +22932,7 @@
               210,
               260
             ],
-            "totalAdRatio": 1.35,
+            "adRatio": 1.35,
             "cooldown": [
               16,
               14,
@@ -23063,7 +23040,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
           "description": "Hammer Stance: Deals magic damage to an enemy and knocks them back a short distance.Cannon Stance: Deploys an Acceleration Gate increasing the Move Speed of all allied champions who pass through it. If Shock Blast is fired through the gate the missile speed, range, and damage will increase.",
           "stats": {
-            "totalAdRatio": 1,
             "cooldown": [
               20,
               18,
@@ -23119,7 +23095,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
           "description": "Hammer Stance: Transforms the Mercury Hammer into the Mercury Cannon gaining new abilities and increased range. The first attack in this form reduces the target's Armor and Magic Resist.Cannon Stance: Transforms the Mercury Cannon into the Mercury Hammer gaining new abilities and increasing Armor and Magic Resist. The first attack in this form deals additional magic damage.",
           "stats": {
-            "adRatio": 0.3,
             "cooldown": [
               6,
               6,
@@ -23221,7 +23196,7 @@
               120
             ],
             "apRatio": 0.4,
-            "adRatio": 1.3,
+            "totalAdRatio": 1.3,
             "cooldown": [
               5.5,
               5.25,
@@ -23286,7 +23261,7 @@
               300
             ],
             "apRatio": 0.9,
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               8,
               8,
@@ -23345,7 +23320,7 @@
               280
             ],
             "apRatio": 0.75,
-            "totalAdRatio": 0.6,
+            "adRatio": 0.6,
             "cooldown": [
               26,
               23,
@@ -23407,7 +23382,7 @@
               1150
             ],
             "apRatio": 1.1,
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               120,
               105,
@@ -23770,7 +23745,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zyra/hud/icons2d/zyrap.png",
           "description": "Seeds spawn around Zyra periodically, becoming faster with level. Zyra can cast Deadly Spines or Grasping Roots near seeds to grow plants, who fight for Zyra.",
           "stats": {
-            "apRatio": 0.7,
             "cooldown": [
               8,
               8,
@@ -23877,7 +23851,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zyra/hud/icons2d/zyraw.png",
           "description": "Zyra plants a seed, lasting up to 60 seconds. Deadly Spines and Grasping Roots cast near seeds will turn them into plants who fight for Zyra. Zyra can store multiple seeds at once, and killing enemies reduces Rampant Growth's recharge time.",
           "stats": {
-            "apRatio": 0.25,
             "range": 850,
             "damageType": "magic",
             "tags": [
@@ -24096,7 +24069,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ashe/hud/icons2d/ashe_q.png",
           "description": "Ashe builds up Focus by attacking. At maximum Focus, Ashe can cast Ranger's Focus to consume all stacks of Focus, temporarily increasing her Attack Speed and transforming her basic attack into a powerful flurry attack for the duration.",
           "stats": {
-            "apRatio": 0.25,
             "manaCost": [
               30
             ],
@@ -24205,7 +24177,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ashe/hud/icons2d/ashe_e.png",
           "description": "Ashe sends her Hawk Spirit on a scouting mission anywhere on the map.",
           "stats": {
-            "apRatio": 0.75,
             "cooldown": [
               5,
               5,
@@ -24326,7 +24297,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/talon/hud/icons2d/talonp.png",
           "description": "Talon's spells Wound champions and large monsters, stacking up to 3 times. When Talon attacks a champion with 3 stacks of Wound, they bleed for heavy damage over time.",
           "stats": {
-            "adRatio": 2.1,
             "damageType": "physical",
             "isDot": true,
             "isAoe": true
@@ -24369,6 +24339,7 @@
               125,
               145
             ],
+            "adRatio": 1.15,
             "cooldown": [
               8,
               7.5,
@@ -24428,7 +24399,7 @@
               80,
               90
             ],
-            "adRatio": 0.4,
+            "adRatio": 0.5,
             "cooldown": [
               9,
               8.5,
@@ -24488,7 +24459,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/talon/hud/icons2d/talone.png",
           "description": "Talon vaults over any terrain or structure, up to a max distance. This ability has a low cooldown, but puts the used terrain on a long cooldown.",
           "stats": {
-            "apRatio": 0.4,
             "range": 725,
             "damageType": "magic",
             "tags": [
@@ -24535,7 +24505,7 @@
               225,
               270
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               100,
               80,
@@ -24765,7 +24735,7 @@
               185,
               220
             ],
-            "apRatio": 0.7,
+            "apRatio": 0.75,
             "cooldown": [
               21,
               20,
@@ -24897,7 +24867,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/twitch/hud/icons2d/twitch_passive.png",
           "description": "Twitch's basic attacks infect the target %i:OnHit% On-Hit, dealing true damage each second.",
           "stats": {
-            "apRatio": 0.03,
             "damageType": "true",
             "isOnHit": true
           },
@@ -25039,7 +25008,6 @@
               50,
               60
             ],
-            "adRatio": 0.35,
             "cooldown": [
               12,
               11,
@@ -25318,6 +25286,7 @@
               90
             ],
             "apRatio": 0.35,
+            "hpRatio": 0.015,
             "cooldown": [
               13,
               11,
@@ -25667,6 +25636,7 @@
               1000
             ],
             "apRatio": 0.5,
+            "hpRatio": 0.1,
             "cooldown": [
               80,
               70,
@@ -25958,7 +25928,7 @@
               140,
               160
             ],
-            "apRatio": 1.83,
+            "apRatio": 0.35,
             "cooldown": [
               100,
               85,
@@ -26068,6 +26038,7 @@
               160,
               195
             ],
+            "apRatio": 0.5,
             "cooldown": [
               14,
               14,
@@ -26361,7 +26332,7 @@
               210,
               250
             ],
-            "totalAdRatio": 1.45,
+            "adRatio": 1.45,
             "cooldown": [
               10,
               9,
@@ -26422,7 +26393,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
           "description": "Jarvan IV calls upon the ancient kings of Demacia to shield him from harm and slow surrounding enemies.",
           "stats": {
-            "totalAdRatio": 0.7,
+            "adRatio": 0.7,
             "cooldown": [
               9,
               9,
@@ -26542,7 +26513,7 @@
               575,
               700
             ],
-            "totalAdRatio": 1.8,
+            "adRatio": 1.8,
             "cooldown": [
               120,
               105,
@@ -26611,7 +26582,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/mel/hud/icons2d/mel_passive.png",
           "description": "Whenever Mel uses an ability, she gains three bonus projectiles (up to nine maximum) on her next attack.When Mel deals damage through an ability or attack, she applies Overwhelm, which can stack infinitely. If the enemy is hit by Mel with enough Overwhelm damage, the stacks are consumed to execute the target.",
           "stats": {
-            "apRatio": 0.04,
             "damageType": "magic",
             "isOnHit": true
           },
@@ -26653,6 +26623,7 @@
               20,
               25
             ],
+            "apRatio": 0.08,
             "cooldown": [
               10,
               9,
@@ -26716,7 +26687,7 @@
               50,
               55
             ],
-            "apRatio": 0.5,
+            "apRatio": 0.1,
             "cooldown": [
               38,
               35,
@@ -26846,7 +26817,7 @@
               350,
               425
             ],
-            "apRatio": 0.007,
+            "apRatio": 0.3,
             "cooldown": [
               120,
               100,
@@ -27011,6 +26982,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yuumi/hud/icons2d/yuumiw.png",
           "description": "Yuumi dashes to a target ally, becoming untargetable from everything except turrets. While on her Best Friend, she gains Heal & Shield Power and grants her Ally On-Hit healing.",
           "stats": {
+            "apRatio": 0.03,
             "tags": [
               "PositiveEffect_MoveBlock",
               "Trait_RecastOrReplaceSpell",
@@ -27179,7 +27151,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/khazix/hud/icons2d/khazix_p.png",
           "description": "Nearby enemies that are Isolated from their allies are marked. Kha'Zix's abilities have interactions with Isolated targets.When Kha'Zix is not visible to the enemy team, he gains Unseen Threat, causing his next basic attack against an enemy champion to deal bonus magic damage and slow them for a few seconds.",
           "stats": {
-            "adRatio": 0.5,
             "ccType": "slow",
             "ccDuration": 2,
             "damageType": "magic",
@@ -27224,7 +27195,7 @@
               155,
               180
             ],
-            "apRatio": 1.05,
+            "adRatio": 1.05,
             "cooldown": [
               4,
               4,
@@ -27283,7 +27254,7 @@
               165,
               195
             ],
-            "apRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               9,
               9,
@@ -27351,7 +27322,7 @@
               170,
               205
             ],
-            "totalAdRatio": 0.4,
+            "adRatio": 0.4,
             "cooldown": [
               20,
               18,
@@ -27810,6 +27781,7 @@
           "description": "Heals nearby allied champions based on charges stored. Bravado-empowered attacks grant a charge of Starlight's Touch.",
           "stats": {
             "apRatio": 0.15,
+            "hpRatio": 0.01,
             "cooldown": [
               3,
               3,
@@ -27862,7 +27834,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taric/hud/icons2d/taric_w.png",
           "description": "Passively increase the Armor of Taric and any allied champion with Bastion.Actively shields an ally and grants them Bastion for as long as they remain near Taric. Taric's spells also cast off the ally with Bastion.",
           "stats": {
-            "apRatio": 0.3,
             "cooldown": [
               15,
               15,
@@ -27922,7 +27893,6 @@
               250
             ],
             "apRatio": 0.5,
-            "adRatio": 0.5,
             "cooldown": [
               16,
               15,
@@ -28038,7 +28008,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/senna/hud/icons2d/senna_passive.png",
           "description": "When units die near Senna, their souls are periodically trapped by the Black Mist. Senna can attack these souls to free them, absorbing the Mist that held them in death. Mist fuels her Relic Cannon's power with increased Attack Damage, Attack Range, and Critical Strike Chance. Attacks from Senna's Relic Cannon take longer to fire, deal bonus damage, and briefly grant her a portion of her target's Move Speed.",
           "stats": {
-            "totalAdRatio": 0.2,
             "damageType": "physical"
           },
           "name_zh_TW": "赦罪",
@@ -28149,7 +28118,7 @@
               190,
               230
             ],
-            "totalAdRatio": 0.9,
+            "adRatio": 0.9,
             "cooldown": [
               11,
               11,
@@ -28210,7 +28179,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/senna/hud/icons2d/senna_e.png",
           "description": "Senna draws the Mist she has stored in her weapon into a storm around her, embracing darkness and becoming a wraith within. Allies who enter the area are camouflaged and also appear as wraiths as the Mist shrouds them. Wraiths gain increased Move Speed, are unselectable, and hide their identities.",
           "stats": {
-            "apRatio": 0.001,
             "cooldown": [
               26,
               24.5,
@@ -28268,7 +28236,7 @@
               850
             ],
             "apRatio": 0.7,
-            "totalAdRatio": 1.15,
+            "adRatio": 1.15,
             "cooldown": [
               140,
               120,
@@ -28443,7 +28411,6 @@
               160,
               200
             ],
-            "apRatio": 0.05,
             "cooldown": [
               13,
               12,
@@ -28566,8 +28533,8 @@
               80,
               105
             ],
-            "apRatio": 0.3,
-            "adRatio": 0.5,
+            "apRatio": 0.4,
+            "totalAdRatio": 0.75,
             "cooldown": [
               3,
               3,
@@ -28629,7 +28596,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ziggs/hud/icons2d/ziggspassiveready.png",
           "description": "Periodically, Ziggs' next basic attack deals bonus magic damage. This cooldown is reduced whenever Ziggs uses an ability.",
           "stats": {
-            "apRatio": 0.5,
             "cooldown": [
               12,
               12,
@@ -28983,7 +28949,8 @@
               24,
               30
             ],
-            "adRatio": 0.001,
+            "adRatio": 0.2,
+            "hpRatio": 0.01,
             "cooldown": [
               6,
               6,
@@ -29036,7 +29003,7 @@
           "description": "Udyr gains a shield and his next two attacks heal him. Recast: Gain an even bigger shield and heal based on max health over the next couple seconds.",
           "stats": {
             "apRatio": 0.4,
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "hpRatio": 0.02,
             "cooldown": [
               6,
@@ -29089,7 +29056,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/udyr/hud/icons2d/udyr_e.png",
           "description": "Udyr gains movement speed and his first attack against each target will Stun them. Recast: Gain even more movement speed and immunity to immobilizing effects for a couple seconds.",
           "stats": {
-            "totalAdRatio": 0.001,
+            "adRatio": 0.001,
             "cooldown": [
               6,
               6,
@@ -29149,6 +29116,7 @@
               68,
               84
             ],
+            "apRatio": 0.35,
             "cooldown": [
               6,
               6,
@@ -29436,7 +29404,7 @@
               425
             ],
             "apRatio": 1,
-            "totalAdRatio": 0.7,
+            "adRatio": 0.7,
             "cooldown": [
               100,
               100,
@@ -29505,7 +29473,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
           "description": "Lux's damaging spells charge the target with energy for a few seconds. Lux's next attack ignites the energy, dealing bonus magic damage (depending on Lux's level) to the target.",
           "stats": {
-            "apRatio": 0.35,
             "damageType": "magic",
             "isAoe": true,
             "isOnHit": true
@@ -29940,8 +29907,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/blitzcrank/hud/icons2d/blitzcranke.png",
           "description": "Blitzcrank charges up their fist to make the next attack deal double damage and pop their target up in the air.",
           "stats": {
-            "apRatio": 0.25,
-            "totalAdRatio": 2,
             "cooldown": [
               7,
               6.5,
@@ -30005,7 +29970,7 @@
               200,
               250
             ],
-            "apRatio": 1,
+            "apRatio": 0.3,
             "cooldown": [
               60,
               40,
@@ -30517,7 +30482,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
           "description": "Passively, Aatrox heals when damaging enemy champions. On activation, he dashes in a direction.",
           "stats": {
-            "hpRatio": 0.013,
             "cooldown": [
               9,
               8,
@@ -30624,7 +30588,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nocturne/hud/icons2d/nocturne_umbrablades.png",
           "description": "Every few seconds, Nocturne's next attack strikes surrounding enemies for bonus physical damage and heals himself. Nocturne's basic attacks reduce this cooldown.",
           "stats": {
-            "adRatio": 1.2,
             "cooldown": [
               12,
               12,
@@ -30674,7 +30637,7 @@
               185,
               225
             ],
-            "totalAdRatio": 0.85,
+            "adRatio": 0.85,
             "cooldown": [
               8,
               8,
@@ -30733,7 +30696,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nocturne/hud/icons2d/nocturne_shroudofdarkness.png",
           "description": "Nocturne empowers his blades, passively gaining Attack Speed. Activating Shroud of Darkness allows Nocturne to fade into the shadows, creating a magical barrier which blocks a single enemy ability and doubles his passive Attack Speed if successful.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               20,
               18,
@@ -30854,7 +30816,7 @@
               525,
               650
             ],
-            "totalAdRatio": 1.2,
+            "adRatio": 1.2,
             "cooldown": [
               140,
               115,
@@ -31144,7 +31106,7 @@
               750,
               950
             ],
-            "totalAdRatio": 2,
+            "adRatio": 2,
             "cooldown": [
               110,
               85,
@@ -31303,7 +31265,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kogmaw/hud/icons2d/kogmaw_bioarcanebarrage.png",
           "description": "Kog'Maw's attacks gain range and deal a percent of the target's maximum health as magic damage %i:OnHit% On-Hit.",
           "stats": {
-            "apRatio": 0.015,
             "cooldown": [
               17,
               17,
@@ -31430,7 +31391,7 @@
               260
             ],
             "apRatio": 0.35,
-            "totalAdRatio": 0.75,
+            "adRatio": 0.75,
             "cooldown": [
               2,
               1.5,
@@ -31539,7 +31500,6 @@
               30,
               40
             ],
-            "adRatio": 1,
             "cooldown": [
               4,
               4,
@@ -31656,7 +31616,7 @@
               90,
               100
             ],
-            "totalAdRatio": 0.2,
+            "adRatio": 0.2,
             "cooldown": [
               0.5,
               0.5,
@@ -31717,7 +31677,7 @@
               425,
               525
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               110,
               95,
@@ -31831,7 +31791,7 @@
               90,
               105
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               10,
               9.5,
@@ -31943,7 +31903,6 @@
               95,
               110
             ],
-            "apRatio": 0.6,
             "cooldown": [
               12,
               11,
@@ -32004,7 +31963,7 @@
               500,
               600
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               140,
               120,
@@ -32232,7 +32191,7 @@
               155,
               185
             ],
-            "adRatio": 0.03,
+            "apRatio": 0.5,
             "cooldown": [
               9,
               8,
@@ -32290,6 +32249,7 @@
               500,
               600
             ],
+            "apRatio": 0.8,
             "cooldown": [
               150,
               125,
@@ -32358,7 +32318,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/aphelios/hud/icons2d/apheliosp.png",
           "description": "Aphelios wields 5 Lunari Weapons made by his sister Alune. He has access to two at a time: one main-hand and one off-hand. Each weapon has a unique Basic Attack and Ability. Attacks and abilities consume a weapon's ammo. When out of ammo, Aphelios discards the weapon and Alune summons the next of the 5.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               2,
               2,
@@ -32541,7 +32500,8 @@
               275,
               325
             ],
-            "apRatio": 0.45,
+            "apRatio": 1,
+            "adRatio": 0.2,
             "cooldown": [
               120,
               110,
@@ -32607,7 +32567,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/briar/hud/icons2d/briarp.png",
           "description": "Briar's attacks and abilities apply a stacking bleed that heals her for a portion of the damage it deals. Perpetually hungry, she gains increased healing based on her missing Health, but lacks innate Health Regeneration.",
           "stats": {
-            "totalAdRatio": 0.1,
             "damageType": "physical",
             "isDot": true,
             "heal": true
@@ -32651,7 +32610,7 @@
               160
             ],
             "apRatio": 0.6,
-            "totalAdRatio": 0.8,
+            "adRatio": 0.8,
             "cooldown": [
               13,
               12,
@@ -32778,7 +32737,7 @@
               220
             ],
             "apRatio": 1,
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               16,
               16,
@@ -32905,7 +32864,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/pyke/hud/icons2d/pykepassive.png",
           "description": "When Pyke is hidden from enemies, he regenerates damage that he has recently taken from champions. Pyke also cannot gain extra Maximum Health from any source, and instead gains Bonus AD.",
           "stats": {
-            "adRatio": 8,
             "damageType": "physical",
             "heal": true
           },
@@ -33008,7 +32966,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/pyke/hud/icons2d/pykew.png",
           "description": "Pyke enters Camouflage and gains significant Move Speed that decays over time.",
           "stats": {
-            "apRatio": 2,
             "cooldown": [
               14,
               13,
@@ -33064,7 +33021,7 @@
               250,
               300
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               15,
               14,
@@ -33120,7 +33077,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/pyke/hud/icons2d/pyker.png",
           "description": "Pyke blinks to and executes low health enemies, allowing him to cast this spell again and granting additional gold to an ally who assists.",
           "stats": {
-            "totalAdRatio": 0.8,
             "cooldown": [
               100,
               85,
@@ -33184,7 +33140,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
           "description": "Mordekaiser gains a powerful damage aura and Move Speed after landing 3 attacks or spells against champions or monsters.",
           "stats": {
-            "apRatio": 0.3,
             "damageType": "magic",
             "isDot": true,
             "isAoe": true
@@ -33227,8 +33182,6 @@
               185,
               220
             ],
-            "apRatio": 0.7,
-            "adRatio": 1.2,
             "cooldown": [
               8,
               7,
@@ -33440,7 +33393,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/orianna/hud/icons2d/oriannap.png",
           "description": "Orianna's Attacks deal additional magic damage. This damage increases the more Orianna Attacks the same target.",
           "stats": {
-            "apRatio": 0.15,
             "damageType": "magic"
           },
           "name_zh_TW": "魔法發條",
@@ -33830,7 +33782,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/renata/hud/icons2d/renata_w.png",
           "description": "Renata buffs an allied champion to fight harder, delaying their death and potentially saving them if they get a takedown.",
           "stats": {
-            "apRatio": 0.01,
             "cooldown": [
               28,
               27,
@@ -34057,7 +34008,7 @@
               15,
               20
             ],
-            "adRatio": 1.1,
+            "totalAdRatio": 1.1,
             "cooldown": [
               6,
               5,
@@ -34119,7 +34070,7 @@
               65,
               80
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               30,
               28,
@@ -34177,7 +34128,7 @@
               80,
               90
             ],
-            "totalAdRatio": 0.2,
+            "adRatio": 0.2,
             "cooldown": [
               20,
               18,
@@ -34236,7 +34187,7 @@
               80,
               100
             ],
-            "adRatio": 0.3,
+            "totalAdRatio": 0.3,
             "cooldown": [
               5,
               5,
@@ -34297,7 +34248,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
           "description": "Vex periodically becomes empowered, causing her next basic Ability to fear enemies and interrupt dashes. Whenever a nearby enemy dashes, Vex applies a mark that can be consumed for bonus damage that also reduces the cooldown of her empowered state.",
           "stats": {
-            "apRatio": 0.25,
             "range": 1600,
             "ccType": "fear",
             "damageType": "magic",
@@ -34934,7 +34884,7 @@
               107.5,
               125
             ],
-            "apRatio": 0.45,
+            "apRatio": 0.5,
             "cooldown": [
               7,
               6,
@@ -34993,7 +34943,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
           "description": "Taliyah causes an area of ground to erupt and throws enemies within it in a direction of her choosing.",
           "stats": {
-            "apRatio": 0.4,
             "cooldown": [
               14,
               12.5,
@@ -35220,7 +35169,7 @@
               120,
               150
             ],
-            "adRatio": 1.5,
+            "totalAdRatio": 1.5,
             "cooldown": [
               8,
               8,
@@ -35272,7 +35221,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/garen/hud/icons2d/garen_w.png",
           "description": "Garen passively increases his Armor and Magic Resist by killing enemies. He may also activate this ability to give him a shield and tenacity for a brief moment followed by a lesser amount of damage reduction for a longer duration.",
           "stats": {
-            "hpRatio": 0.18,
+            "hpRatio": 0.2,
             "cooldown": [
               22,
               19.5,
@@ -35326,7 +35275,7 @@
               13,
               16
             ],
-            "adRatio": 0.4,
+            "totalAdRatio": 0.4,
             "cooldown": [
               9,
               8.25,
@@ -35622,6 +35571,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/karma/hud/icons2d/karma_e1.png",
           "description": "Karma summons a protective shield that absorbs incoming damage and increases the Move Speed of the protected ally.Mantra Bonus: Energy radiates out from her target, strengthening the initial shield and applying Inspire to nearby allied champions.",
           "stats": {
+            "apRatio": 0.6,
             "cooldown": [
               10,
               9.5,
@@ -35746,8 +35696,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/warwick/hud/icons2d/warwickp.png",
           "description": "Warwick's basic attacks deal bonus magic damage. If Warwick is below 50% health, he heals the same amount. If Warwick is below 25% health, this healing triples.",
           "stats": {
-            "apRatio": 0.1,
-            "adRatio": 0.15,
             "damageType": "magic",
             "isOnHit": true,
             "heal": true
@@ -35783,8 +35731,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/warwick/hud/icons2d/warwickq.png",
           "description": "Warwick lunges forward and bites his target, dealing damage based on their maximum health and healing for damage dealt.",
           "stats": {
-            "apRatio": 1,
-            "adRatio": 1.2,
             "cooldown": [
               8,
               7.5,
@@ -35950,7 +35896,7 @@
               700,
               875
             ],
-            "totalAdRatio": 1.67,
+            "adRatio": 1.67,
             "cooldown": [
               110,
               90,
@@ -36252,7 +36198,7 @@
               0,
               0
             ],
-            "apRatio": 0.8,
+            "apRatio": 0.4,
             "cooldown": [
               120,
               105,
@@ -36426,7 +36372,7 @@
               155,
               185
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               11,
               10,
@@ -36477,7 +36423,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
           "description": "Riven steps forward a short distance and blocks incoming damage.",
           "stats": {
-            "totalAdRatio": 1.1,
+            "adRatio": 1.1,
             "cooldown": [
               10,
               9,
@@ -36534,7 +36480,7 @@
               250,
               300
             ],
-            "totalAdRatio": 0.55,
+            "adRatio": 0.55,
             "cooldown": [
               120,
               90,
@@ -36818,7 +36764,7 @@
               450,
               550
             ],
-            "apRatio": 0.45,
+            "apRatio": 0.5,
             "cooldown": [
               140,
               110,
@@ -37040,7 +36986,7 @@
               45
             ],
             "apRatio": 0.65,
-            "adRatio": 0.7,
+            "totalAdRatio": 0.7,
             "manaCost": [
               30
             ],
@@ -37248,6 +37194,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/milio/hud/icons2d/milio_w.png",
           "description": "Create an empowering zone that heals allies and increases attack range to those inside. The zone follows the ally nearest to the cast point.",
           "stats": {
+            "apRatio": 0.15,
             "cooldown": [
               29,
               27,
@@ -37591,7 +37538,6 @@
               215,
               260
             ],
-            "apRatio": 0.4,
             "cooldown": [
               14,
               13.5,
@@ -37827,7 +37773,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sivir/hud/icons2d/sivir_w.png",
           "description": "Sivir's next few basic attacks gain additional attack speed and bounce to nearby targets, dealing reduced damage while bouncing.",
           "stats": {
-            "apRatio": 1,
+            "totalAdRatio": 0.4,
             "cooldown": [
               12,
               12,
@@ -37883,6 +37829,7 @@
           "description": "Creates a magical barrier that blocks a single enemy ability cast on Sivir. She receives health and a burst of movement speed if a spell is blocked.",
           "stats": {
             "apRatio": 0.5,
+            "totalAdRatio": 0.6,
             "cooldown": [
               24,
               22.5,
@@ -37994,7 +37941,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
           "description": "When an enemy champion dies near Lissandra they become a Frozen Thrall. Frozen Thralls slow nearby enemies and then, after a delay, shatter from the intense cold, dealing magic damage to nearby targets.",
           "stats": {
-            "apRatio": 0.5,
             "ccType": "slow",
             "damageType": "magic"
           },
@@ -38681,6 +38627,7 @@
               135,
               160
             ],
+            "adRatio": 0.6,
             "cooldown": [
               15,
               14,
@@ -38873,7 +38820,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nami/hud/icons2d/namipassive.png",
           "description": "When Nami's Abilities hit allied champions they gain Move Speed for a short duration.",
           "stats": {
-            "apRatio": 0.25,
             "damageType": "magic"
           },
           "name_zh_TW": "疾速波濤",
@@ -39205,8 +39151,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/illaoi/hud/icons2d/illaoi_q.png",
           "description": "Increases the damage dealt by Tentacles. When activated, Illaoi smashes down a Tentacle that deals physical damage.",
           "stats": {
-            "apRatio": 0.4,
-            "totalAdRatio": 1.1,
             "cooldown": [
               10,
               9,
@@ -39269,7 +39213,6 @@
               50,
               60
             ],
-            "adRatio": 0.035,
             "cooldown": [
               4,
               4,
@@ -39322,6 +39265,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/illaoi/hud/icons2d/illaoi_e.png",
           "description": "Illaoi rips the spirit from a foe's body, forcing it to stand before her. Spirits echo a percentage of the damage they take to the original target. If killed, or if the target gets too far from the spirit, the target will become a Vessel and begin spawning Tentacles.",
           "stats": {
+            "totalAdRatio": 0.001,
             "cooldown": [
               16,
               15,
@@ -39382,7 +39326,7 @@
               450,
               550
             ],
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               120,
               95,
@@ -39490,7 +39434,8 @@
               140,
               170
             ],
-            "adRatio": 0.3,
+            "apRatio": 0.7,
+            "adRatio": 0.25,
             "cooldown": [
               4,
               3.5,
@@ -39764,7 +39709,7 @@
               105,
               130
             ],
-            "totalAdRatio": 0.6,
+            "adRatio": 0.6,
             "cooldown": [
               11,
               10,
@@ -39824,7 +39769,6 @@
               50,
               60
             ],
-            "totalAdRatio": 0.02,
             "cooldown": [
               13,
               12,
@@ -39878,7 +39822,7 @@
               110,
               135
             ],
-            "totalAdRatio": 0.55,
+            "adRatio": 0.55,
             "cooldown": [
               13,
               12,
@@ -39930,7 +39874,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kled/hud/icons2d/kled_r.png",
           "description": "Kled and Skaarl charge to a location, leaving a speed-granting trail behind them and gaining a shield. Skaarl locks onto and rams the first enemy champion encountered.",
           "stats": {
-            "totalAdRatio": 3,
+            "adRatio": 0.03,
             "cooldown": [
               140,
               125,
@@ -39999,7 +39943,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/locke/hud/icons2d/locke_passive.png",
           "description": "Locke's attacks deal additional magic damage On-Hit, increased based on enemy missing Health.",
           "stats": {
-            "apRatio": 0.1,
             "damageType": "magic",
             "isOnHit": true
           },
@@ -40100,6 +40043,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/locke/hud/icons2d/locke_w.png",
           "description": "Locke ignites his soul, gaining Attack Speed and Move Speed, and dealing damage to himself. At the end of the duration, Locke will heal back a portion of the damage he takes during the effect.",
           "stats": {
+            "apRatio": 1,
             "cooldown": [
               20,
               18,
@@ -40281,8 +40225,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/qiyana/hud/icons2d/qiyana_passive.png",
           "description": "Qiyana's first basic attack or ability against each enemy deals bonus damage.",
           "stats": {
-            "apRatio": 0.3,
-            "adRatio": 0.25,
             "ccDuration": 0.5,
             "damageType": "physical",
             "isDot": true,
@@ -40326,7 +40268,7 @@
               160,
               190
             ],
-            "totalAdRatio": 0.9,
+            "adRatio": 0.9,
             "cooldown": [
               7,
               7,
@@ -40391,7 +40333,7 @@
               32,
               40
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               7,
               7,
@@ -40517,7 +40459,7 @@
               400,
               500
             ],
-            "totalAdRatio": 1.25,
+            "adRatio": 1.25,
             "cooldown": [
               120,
               120,
@@ -40587,7 +40529,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/diana/hud/icons2d/diana_passive_lunarblade.png",
           "description": "Every third strike cleaves nearby enemies for an additional magic damage. After casting a spell, Diana gains Attack Speed for 5 seconds.",
           "stats": {
-            "apRatio": 0.5,
             "cooldown": [
               28,
               24,
@@ -40995,7 +40936,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vi/hud/icons2d/viw.png",
           "description": "Vi's punches break her opponent's Armor, dealing bonus damage and granting her Attack Speed.",
           "stats": {
-            "adRatio": 0.035,
             "range": 750,
             "damageType": "physical",
             "tags": [
@@ -41046,7 +40986,7 @@
               90
             ],
             "apRatio": 1,
-            "adRatio": 1.1,
+            "totalAdRatio": 1.1,
             "cooldown": [
               1,
               1,
@@ -41339,7 +41279,6 @@
               155,
               190
             ],
-            "apRatio": 6,
             "hpRatio": 0.06,
             "cooldown": [
               22,
@@ -41401,7 +41340,7 @@
               600
             ],
             "apRatio": 1,
-            "totalAdRatio": 0.5,
+            "adRatio": 0.5,
             "cooldown": [
               90,
               60,
@@ -41503,7 +41442,7 @@
               220,
               270
             ],
-            "totalAdRatio": 1,
+            "adRatio": 1,
             "cooldown": [
               9,
               9,
@@ -41732,7 +41671,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zoe/hud/icons2d/zoe_p.png",
           "description": "Zoe's next basic attack after casting a spell deals bonus magic damage.",
           "stats": {
-            "apRatio": 0.2,
             "damageType": "magic",
             "isOnHit": true
           },
@@ -41774,7 +41712,6 @@
               140,
               170
             ],
-            "apRatio": 0.6,
             "cooldown": [
               8.5,
               8,
@@ -41840,7 +41777,7 @@
               135,
               165
             ],
-            "apRatio": 0.1,
+            "apRatio": 0.3,
             "cooldown": [
               0.25,
               0.25,
@@ -41952,7 +41889,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zoe/hud/icons2d/zoe_r.png",
           "description": "Blink to a nearby position for 1 second. Then blink back.",
           "stats": {
-            "apRatio": 0.6,
             "cooldown": [
               11,
               8,
@@ -42184,6 +42120,7 @@
               150
             ],
             "adRatio": 1.2,
+            "hpRatio": 0.06,
             "cooldown": [
               22,
               21,
@@ -42408,6 +42345,7 @@
               100,
               130
             ],
+            "totalAdRatio": 1.5,
             "cooldown": [
               16,
               14,
@@ -42527,7 +42465,7 @@
               420
             ],
             "apRatio": 0.1,
-            "totalAdRatio": 0.1,
+            "adRatio": 0.1,
             "cooldown": [
               120,
               100,
@@ -42686,7 +42624,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/urgot/hud/icons2d/urgot_w.png",
           "description": "Urgot slows himself while he unloads his weapon on nearby enemies. Prioritizes enemy champions Urgot has recently struck with other abilities and triggers Echoing Flames.",
           "stats": {
-            "adRatio": 0.2,
+            "totalAdRatio": 0.2,
             "cooldown": [
               12,
               9,
@@ -42750,8 +42688,7 @@
               180,
               210
             ],
-            "adRatio": 1.35,
-            "hpRatio": 0.135,
+            "adRatio": 1,
             "cooldown": [
               16,
               15.5,
@@ -42935,7 +42872,7 @@
               115,
               140
             ],
-            "totalAdRatio": 0.75,
+            "adRatio": 0.75,
             "cooldown": [
               9,
               9,
@@ -42997,6 +42934,7 @@
               45
             ],
             "apRatio": 0.2,
+            "adRatio": 0.2,
             "cooldown": [
               18,
               17,
@@ -43057,7 +42995,6 @@
               170,
               200
             ],
-            "adRatio": 1,
             "cooldown": [
               14,
               12.5,
@@ -43105,7 +43042,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kindred/hud/icons2d/kindred_r.png",
           "description": "Lamb grants all living things inside a zone a respite from death. Until the effect ends, nothing can die. At the end, units are healed.",
           "stats": {
-            "apRatio": 0.22,
             "cooldown": [
               160,
               140,
@@ -43214,7 +43150,6 @@
               130,
               160
             ],
-            "apRatio": 0.9,
             "cooldown": [
               6,
               6,
@@ -43332,7 +43267,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/elise/hud/icons2d/elisehumane.png",
           "description": "Human Form: Stuns the first enemy unit hit and reveals them if they are not stealthed.Spider Form: Elise and her Spiderlings ascend into the air and then descend upon target enemy. After descending on an enemy target, Elise's bonus damage and healing from Spider Queen is increased.",
           "stats": {
-            "apRatio": 0.7,
             "cooldown": [
               12,
               11.5,
@@ -43459,7 +43393,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/azir/hud/icons2d/azir_passive.png",
           "description": "Azir can summon the Disc of the Sun from the ruins of allied or enemy turrets.",
           "stats": {
-            "apRatio": 0.4,
             "cooldown": [
               90,
               90,
@@ -43571,7 +43504,6 @@
               95,
               110
             ],
-            "apRatio": 0.35,
             "cooldown": [
               1.5,
               1.5,
@@ -43634,6 +43566,7 @@
               190,
               230
             ],
+            "apRatio": 0.6,
             "cooldown": [
               22,
               20.5,
@@ -43807,7 +43740,6 @@
               210,
               255
             ],
-            "apRatio": 0.025,
             "hpRatio": 0.025,
             "cooldown": [
               8,
@@ -43867,7 +43799,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_w.png",
           "description": "Braum leaps to a target allied champion or minion. On arrival, Braum and the ally gain Armor and Magic Resist for a few seconds.",
           "stats": {
-            "apRatio": 0.2,
             "cooldown": [
               12,
               11,
@@ -43918,7 +43849,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_e.png",
           "description": "Braum raises his shield in a direction for several seconds, intercepting all projectiles causing them to hit him and be destroyed. He negates the damage of the first attack completely and reduces the damage of all subsequent attacks from this direction.",
           "stats": {
-            "apRatio": 0.6,
             "cooldown": [
               16,
               14,
@@ -44049,7 +43979,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/naafiri/hud/icons2d/icons_naafiri_p.png",
           "description": "Naafiri spawns packmates that attack the targets of her attacks and abilities.",
           "stats": {
-            "adRatio": 0.04,
             "ccDuration": 2,
             "damageType": "physical"
           },
@@ -44151,7 +44080,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/naafiri/hud/icons2d/icons_naafiri_r.png",
           "description": "Naafiri becomes Untargetable and empowers her pack, spawning additional packmates and gaining increased Move Speed and Attack Damage.",
           "stats": {
-            "adRatio": 0.22,
             "cooldown": [
               26,
               24,
@@ -44590,8 +44518,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/hud/icons2d/akali_p.png",
           "description": "Dealing spell damage to a champion creates a ring of energy around them. Exiting that ring empowers Akali's next Attack with bonus range and damage.",
           "stats": {
-            "apRatio": 0.55,
-            "adRatio": 0.6,
             "damageType": "physical",
             "isOnHit": true
           },
@@ -44633,8 +44559,8 @@
               120,
               145
             ],
-            "apRatio": 0.6,
-            "adRatio": 0.65,
+            "apRatio": 0.7,
+            "totalAdRatio": 0.65,
             "cooldown": [
               1.5,
               1.5,
@@ -44692,7 +44618,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/hud/icons2d/akali_w.png",
           "description": "Akali drops a cover of smoke and briefly gains Move Speed. While inside the shroud, Akali becomes invisible and unable to be selected by enemy spells and attacks. Attacking or using abilities will briefly reveal her.",
           "stats": {
-            "apRatio": 1.2,
             "cooldown": [
               20,
               19,
@@ -44746,8 +44671,6 @@
               280,
               350
             ],
-            "apRatio": 1.1,
-            "totalAdRatio": 1,
             "cooldown": [
               16,
               14.5,
@@ -44809,7 +44732,7 @@
               440,
               550
             ],
-            "apRatio": 0.3,
+            "apRatio": 0.4,
             "adRatio": 0.5,
             "cooldown": [
               120,
@@ -44921,7 +44844,7 @@
               34,
               38
             ],
-            "adRatio": 1.02,
+            "totalAdRatio": 1.02,
             "range": 700,
             "ccDuration": 0.25,
             "damageType": "physical",
@@ -44972,7 +44895,7 @@
               190
             ],
             "apRatio": 0.5,
-            "adRatio": 1,
+            "totalAdRatio": 1,
             "cooldown": [
               12,
               11,
@@ -45040,7 +44963,6 @@
               28,
               30
             ],
-            "apRatio": 0.6,
             "cooldown": [
               24,
               22.5,
@@ -45103,7 +45025,8 @@
               450,
               550
             ],
-            "apRatio": 0.15,
+            "apRatio": 1.1,
+            "adRatio": 0.6,
             "cooldown": [
               80,
               75,
@@ -45168,7 +45091,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lulu/hud/icons2d/lulu_pixfaeriecompanion.png",
           "description": "Pix fires magical bolts of energy whenever the champion he's following attacks another enemy unit. These bolts are homing, but can be intercepted by other units.",
           "stats": {
-            "apRatio": 0.05,
             "damageType": "magic"
           },
           "name_zh_TW": "皮克斯，守護妖精",
@@ -45269,7 +45191,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lulu/hud/icons2d/lulu_whimsy.png",
           "description": "If cast on an ally, grants them Attack Speed and Move Speed for a short time. If cast on an enemy, turns them into an adorable critter that can't attack or cast spells.",
           "stats": {
-            "apRatio": 0.001,
             "cooldown": [
               18,
               18,
@@ -45748,7 +45669,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/quinn/hud/icons2d/quinn_passive.png",
           "description": "Valor, Quinn's Demacian eagle, periodically marks enemies with Harrier. Quinn's first basic attack against Harrier targets will deal bonus physical damage.",
           "stats": {
-            "adRatio": 0.4,
             "damageType": "physical",
             "isAoe": true,
             "isOnHit": true
@@ -45849,7 +45769,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/quinn/hud/icons2d/quinn_w.png",
           "description": "Passively grants Quinn Attack Speed and Move Speed after she attacks a Harrier target. Activate to have Valor reveal a large area nearby.",
           "stats": {
-            "apRatio": 0.9,
             "cooldown": [
               50,
               45,
@@ -45903,7 +45822,7 @@
               115,
               140
             ],
-            "totalAdRatio": 0.2,
+            "adRatio": 0.2,
             "cooldown": [
               12,
               11,
@@ -46188,7 +46107,6 @@
               32,
               40
             ],
-            "adRatio": 0.25,
             "cooldown": [
               18,
               16.5,
@@ -46311,7 +46229,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nunu/hud/icons2d/nunupassive.png",
           "description": "Nunu increases the attack speed and Move Speed of Willump and a nearby ally, and causes Willump's basic attacks to damage enemies around the target.",
           "stats": {
-            "adRatio": 0.3,
             "cooldown": [
               20,
               20,
@@ -46425,7 +46342,7 @@
               315,
               360
             ],
-            "apRatio": 1.5,
+            "apRatio": 2,
             "cooldown": [
               14,
               14,
@@ -46564,8 +46481,7 @@
               1800,
               2150
             ],
-            "apRatio": 1.5,
-            "hpRatio": 0.3,
+            "apRatio": 3,
             "cooldown": [
               110,
               100,
@@ -46634,7 +46550,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rakan/hud/icons2d/rakan_p.png",
           "description": "Rakan periodically gains a shield.",
           "stats": {
-            "apRatio": 0.95,
             "damageType": "magic",
             "shield": true
           },
@@ -46963,7 +46878,6 @@
               160,
               190
             ],
-            "adRatio": 0.4,
             "cooldown": [
               3.5,
               3.5,
@@ -47029,7 +46943,6 @@
               135,
               165
             ],
-            "apRatio": 0.7,
             "cooldown": [
               14,
               13,
@@ -47095,7 +47008,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
           "description": "K'Sante dashes and gains a shield. If targeting an ally, K'Sante dashes to the ally with increased range and both gain a shield.When All Out, cooldown is reduced and speed is increased.",
           "stats": {
-            "hpRatio": 0.135,
+            "hpRatio": 0.15,
             "cooldown": [
               10,
               9.5,
@@ -47158,6 +47071,7 @@
               185,
               220
             ],
+            "hpRatio": 0.05,
             "cooldown": [
               120,
               100,
@@ -47397,6 +47311,7 @@
               95,
               120
             ],
+            "apRatio": 0.45,
             "cooldown": [
               0.75,
               0.75,
@@ -47633,6 +47548,7 @@
               75
             ],
             "apRatio": 0.35,
+            "adRatio": 0.8,
             "cooldown": [
               13,
               11.25,
@@ -48367,7 +48283,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/bard/hud/icons2d/bard_passive.png",
           "description": "Meeps: Bard attracts lesser spirits that assist with his basic attacks to deal extra magic damage. When Bard has collected enough  Chimes, his meeps will also deal damage in an area and slow enemies hit.Chimes: Ancient chimes randomly appear for Bard to collect. These grant experience, restore mana, and provide out of combat Move Speed.",
           "stats": {
-            "apRatio": 0.4,
             "ccType": "slow",
             "ccDuration": 1,
             "damageType": "magic",
@@ -48464,7 +48379,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/bard/hud/icons2d/bard_w.png",
           "description": "Reveals a Health shrine which powers up over a short time, disappearing after healing and speeding up the first ally that touches it.",
           "stats": {
-            "apRatio": 0.4,
+            "apRatio": 0.6,
             "manaCost": [
               70
             ],
@@ -48510,7 +48425,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/bard/hud/icons2d/bard_e.png",
           "description": "Bard opens a portal in nearby terrain. Allies and enemies alike can take a one-way trip through that terrain by moving into the portal.",
           "stats": {
-            "apRatio": 0.4,
             "cooldown": [
               22,
               20.5,
@@ -48734,7 +48648,6 @@
               70,
               80
             ],
-            "apRatio": 0.03,
             "cooldown": [
               5,
               5,
@@ -48913,7 +48826,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
           "description": "When out of combat, Evelynn enters Demon Shade. Demon Shade heals Evelynn when she is low on health and grants Camouflage after level 6.",
           "stats": {
-            "apRatio": 2.5,
             "damageType": "magic",
             "heal": true
           },
@@ -49076,7 +48988,6 @@
               150,
               180
             ],
-            "apRatio": 0.015,
             "cooldown": [
               8,
               8,
@@ -49200,9 +49111,7 @@
           "name": "Shepherd of Souls",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yorick/hud/icons2d/yorick_p.png",
           "description": "The Cursed Horde: Yorick can summon Mist Walkers to swarm and attack nearby enemies.",
-          "stats": {
-            "hpRatio": 0.15
-          },
+          "stats": {},
           "name_zh_TW": "亡魂牧人",
           "description_zh_TW": "被詛咒的亡魂： 約瑞科可以召喚霧行者使他們蜂擁並攻擊附近的敵人。",
           "name_zh_CN": "牧魂人",
@@ -49241,6 +49150,7 @@
               90,
               110
             ],
+            "totalAdRatio": 0.3,
             "cooldown": [
               6,
               5.5,
@@ -49339,7 +49249,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yorick/hud/icons2d/yorick_e.png",
           "description": "Yorick throws a globule of Black Mist that reduces armor, damages, slows and marks enemies. Summoned units gain move speed when moving towards marked targets.",
           "stats": {
-            "apRatio": 1,
             "cooldown": [
               12,
               11,
@@ -49394,7 +49303,7 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yorick/hud/icons2d/yorick_r.png",
           "description": "Yorick summons the Maiden of the Mist that causes Yorick's attacks against the Maiden's target to deal bonus damage. The Maiden will also automatically raise Walkers from dead enemies.",
           "stats": {
-            "hpRatio": 0.6,
+            "adRatio": 0.3,
             "cooldown": [
               160,
               130,

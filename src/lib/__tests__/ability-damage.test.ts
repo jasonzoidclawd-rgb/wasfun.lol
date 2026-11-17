@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isFlatDamageRow, levelUpDamage, type BinSpell } from "../../../scripts/ability-damage";
+import { isFlatDamageRow, levelUpDamage, levelUpNumbers, type BinSpell } from "../../../scripts/ability-damage";
 
 // Trimmed from the 26.22 champion bins (CommunityDragon). Each spell keeps its
 // LevelUp list and the DataValues it names; everything else is left out.
@@ -85,5 +85,60 @@ describe("levelUpDamage (abilities.json stats.baseDamage)", () => {
       "Spell_ListType_AttackDamageBonus BonusAD"]) {
       expect(isFlatDamageRow(label), label).toBe(false);
     }
+  });
+});
+
+describe("levelUpNumbers ratios (abilities.json stats.*Ratio)", () => {
+  const flat = (v: number) => [v, v, v, v, v, v, v];
+
+  it("takes the ratio from the calculation whose base is the damage row, in the same unit", () => {
+    // Fiddlesticks R 26.22: 150/250/350 (+50% AP) per second; the tick is x0.25, the total x5.
+    const r = spell({ DamagePerSecond: [50, 150, 250, 350, 450, 550, 650], APRatio: flat(0.5), Duration: flat(5) },
+      [{ type: "DamagePerSecond", nameOverride: "Spell_ListType_DamagePerSecond" }, { type: "Cooldown" }],
+      { mSpellCalculations: {
+        DamageDone: { __type: "GameCalculation", mMultiplier: { __type: "NumberCalculationPart", mNumber: 0.25 }, mFormulaParts: [
+          { __type: "NamedDataValueCalculationPart", mDataValue: "DamagePerSecond" },
+          { __type: "StatByNamedDataValueCalculationPart", mDataValue: "APRatio" }] },
+        TotalDamage: { __type: "GameCalculationModified", mModifiedGameCalculation: "PerSecond",
+          mMultiplier: { __type: "NamedDataValueCalculationPart", mDataValue: "Duration" } },
+        PerSecond: { __type: "GameCalculation", mFormulaParts: [
+          { __type: "NamedDataValueCalculationPart", mDataValue: "DamagePerSecond" },
+          { __type: "StatByNamedDataValueCalculationPart", mDataValue: "APRatio" }] } } });
+    expect(levelUpNumbers(r).ratios).toEqual({ apRatio: 0.5 });
+  });
+
+  it("reads total and bonus AD from mStatFormula, and scales a per-hit ratio by the row", () => {
+    // Renekton W: two hits of 5-65 (+75% AD), Riot's row shows the pair.
+    const w = spell({ BaseDamagePerHit: [-10, 5, 20, 35, 50, 65, 80], TotalADPerHit: flat(0.75) },
+      [{ type: "BaseDamagePerHit", nameOverride: "Spell_ListType_Damage", multiplier: 2 }],
+      { mSpellCalculations: { HitDamage: { __type: "GameCalculation", mFormulaParts: [
+        { __type: "NamedDataValueCalculationPart", mDataValue: "BaseDamagePerHit" },
+        { __type: "StatByNamedDataValueCalculationPart", mDataValue: "TotalADPerHit", mStat: 2 }] } } });
+    expect(levelUpNumbers(w).ratios).toEqual({ totalAdRatio: 1.5 });
+    const bonus = spell({ Base: [0, 100, 150, 200, 250, 300, 350] }, [{ type: "Damage", nameOverride: "Spell_ListType_Damage" }],
+      { mSpellCalculations: { Damage: { __type: "GameCalculation", mFormulaParts: [
+        { __type: "NamedDataValueCalculationPart", mDataValue: "Base" },
+        { __type: "StatByCoefficientCalculationPart", mStat: 2, mStatFormula: 2, mCoefficient: 1.2 },
+        { __type: "AbilityResourceByCoefficientCalculationPart", mCoefficient: 0.03 }] } } });
+    expect(levelUpNumbers(bonus)).toEqual({ baseDamage: [100, 150, 200, 250, 300], ratios: { adRatio: 1.2 } }); // mana ratio left out
+  });
+
+  it("finds a ratio-only hit through Riot's ratio row (Darius W)", () => {
+    const w = spell({ ADRatio: [1.5, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65] },
+      [{ type: "ADRatio", nameOverride: "Spell_ListType_TotalADScalar", multiplier: 100 }],
+      { mSpellCalculations: { EmpoweredAttackDamage: { __type: "GameCalculation", mFormulaParts: [
+        { __type: "StatByNamedDataValueCalculationPart", mDataValue: "ADRatio", mStat: 2 }] } } });
+    expect(levelUpNumbers(w)).toEqual({ ratios: { totalAdRatio: 1.4 } });
+  });
+
+  it("gives a shield its own ratio and a spell with no level-up list none", () => {
+    const shield = spell({ ShieldBase: [0, 60, 85, 110, 135, 160, 185], ShieldAP: flat(0.4) },
+      [{ type: "ShieldBase", nameOverride: "Spell_ListType_ShieldAmount" }],
+      { mSpellCalculations: { Shield: { __type: "GameCalculation", mFormulaParts: [
+        { __type: "NamedDataValueCalculationPart", mDataValue: "ShieldBase" },
+        { __type: "StatByNamedDataValueCalculationPart", mDataValue: "ShieldAP" }] } } });
+    expect(levelUpNumbers(shield)).toEqual({ ratios: { apRatio: 0.4 } });
+    // Zilean E's old apRatio 1 was a top-level mCoefficient on a slow.
+    expect(levelUpNumbers({ ...spell({}, []), mSpellCalculations: {} })).toEqual({ ratios: {} });
   });
 });

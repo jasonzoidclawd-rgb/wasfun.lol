@@ -1,5 +1,5 @@
 /**
- * An ability's flat damage by rank, read from Riot's own level-up list.
+ * An ability's flat damage by rank and its stat ratios, read from Riot's own level-up list.
  *
  * The in-game tooltip ends with a "level up" list that names what each rank
  * raises (`Spell_ListType_Damage`, `Spell_ListType_DamagePerSecond`, ...) and
@@ -17,6 +17,12 @@ export interface BinCalcPart {
   mNumber?: number;
   mEffectIndex?: number;
   mSubparts?: BinCalcPart[];
+  mSubpart?: BinCalcPart;
+  mPart1?: BinCalcPart;
+  mPart2?: BinCalcPart;
+  mCoefficient?: number;
+  mStat?: number;
+  mStatFormula?: number;
 }
 
 export interface BinCalculation {
@@ -77,9 +83,31 @@ export function isFlatDamageRow(label: string): boolean {
   return !w.some((x, i) => x === "attack" && w[i + 1] === "damage");
 }
 
+export type AbilityRatios = { apRatio?: number; adRatio?: number; totalAdRatio?: number; hpRatio?: number };
+type RatioKey = keyof AbilityRatios;
+
+/**
+ * mStat / mStatFormula → ratio field, as scripts/spell_formula.py pins them: no
+ * mStat is AP; 2 is attack damage (formula 0 total, 2 bonus); 12 is health
+ * (formula 0 maximum, 2 bonus). Base AD and every other stat stay out.
+ */
+function ratioKey(part: BinCalcPart): RatioKey | undefined {
+  const formula = part.mStatFormula ?? 0;
+  switch (part.mStat ?? 0) {
+    case 0: return "apRatio";
+    case 2: return formula === 0 ? "totalAdRatio" : formula === 2 ? "adRatio" : undefined;
+    case 12: return formula === 0 || formula === 2 ? "hpRatio" : undefined;
+    default: return undefined;
+  }
+}
+
+const SKIP_ROWS = new Set(["cooldown", "cost", "castrange", "ammorechargetime"]);
+
 class Resolver {
   private values = new Map<string, number[]>();
-  private calcs = new Map<string, BinCalculation>();
+  readonly calcs = new Map<string, BinCalculation>();
+  /** While matching a calculation to a level-up row, stacks (BuffCounter parts) count as zero. */
+  private zeroStacks = false;
 
   constructor(private spell: BinSpell) {
     for (const dv of spell.DataValues ?? []) if (dv.name) this.values.set(dv.name.toLowerCase(), dv.values ?? []);
@@ -140,41 +168,178 @@ class Resolver {
       case "StatByCoefficientCalculationPart":
       case "StatByNamedDataValueCalculationPart":
       case "StatBySubPartCalculationPart":
+      case "AbilityResourceByCoefficientCalculationPart": // a mana ratio (Ryze): no base
         return zeros();
       default:
+        if (this.zeroStacks && part.__type?.startsWith("BuffCounter")) return zeros();
         throw new Unresolved(String(part.__type)); // level-scaled, products, buff counters: no guess
     }
   }
+
+  /** A calculation's base at ranks 1-5, for matching it to a level-up row (stacks at zero). */
+  matchBase(calc: BinCalculation): string | undefined {
+    this.zeroStacks = true;
+    try {
+      return key(this.calculation(calc, 0).slice(1, 6));
+    } catch (error) {
+      if (error instanceof Unresolved) return undefined;
+      throw error;
+    } finally {
+      this.zeroStacks = false;
+    }
+  }
+
+  /** A DataValue by rank, or nothing when the spell has none by that name. */
+  private value(name: string | undefined): number[] {
+    const found = this.values.get(String(name).toLowerCase());
+    return found?.length ? pad(found) : [];
+  }
+
+  /** Rank-1 value of a coefficient's subpart (Darius Q: TotalADRatio x 0.01). */
+  private number(part: BinCalcPart): number {
+    switch (part.__type) {
+      case "NumberCalculationPart":
+        return part.mNumber ?? 0;
+      case "NamedDataValueCalculationPart":
+        return this.base(part.mDataValue ?? "")[1];
+      case "ProductOfSubPartsCalculationPart":
+        if (!part.mPart1 || !part.mPart2) throw new Unresolved("product");
+        return this.number(part.mPart1) * this.number(part.mPart2);
+      case "SumOfSubPartsCalculationPart":
+        return (part.mSubparts ?? []).reduce((sum, sub) => sum + this.number(sub), 0);
+      default:
+        throw new Unresolved(String(part.__type));
+    }
+  }
+
+  /** Rank-1 stat ratios of a calculation, scaled by its multipliers. */
+  ratios(calc: BinCalculation, scale = 1, depth = 0): AbilityRatios {
+    if (depth > 6) throw new Unresolved("deep");
+    const k = scale * (calc.mMultiplier ? this.number(calc.mMultiplier) : 1);
+    if (calc.__type === "GameCalculationModified") {
+      const inner = this.calcs.get(String(calc.mModifiedGameCalculation).toLowerCase());
+      if (!inner) throw new Unresolved("modified");
+      return this.ratios(inner, k, depth + 1);
+    }
+    if (calc.__type !== "GameCalculation") throw new Unresolved(String(calc.__type));
+    const out: AbilityRatios = {};
+    const walk = (part: BinCalcPart) => {
+      const field = part.__type?.startsWith("StatBy") ? ratioKey(part) : undefined;
+      let coefficient = 0;
+      if (part.__type === "StatByCoefficientCalculationPart") coefficient = part.mCoefficient ?? 0;
+      else if (part.__type === "StatByNamedDataValueCalculationPart" && field) coefficient = this.value(part.mDataValue)[1] ?? 0;
+      else if (part.__type === "StatBySubPartCalculationPart" && field && part.mSubpart) coefficient = this.number(part.mSubpart);
+      else if (part.__type === "SumOfSubPartsCalculationPart") (part.mSubparts ?? []).forEach(walk);
+      if (field && coefficient) out[field] = (out[field] ?? 0) + coefficient * k;
+    };
+    (calc.mFormulaParts ?? []).forEach(walk);
+    return out;
+  }
 }
+
+const key = (values: number[]) => values.map((v) => round(v)).join(",");
 
 const zeros = () => new Array<number>(RANKS).fill(0);
 const pad = (row: number[]) => Array.from({ length: RANKS }, (_, i) => Number(row[Math.min(i, row.length - 1)]) || 0);
 const add = (a: number[], b: number[]) => a.map((v, i) => v + b[i]);
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
-/**
- * Flat damage for ranks 1-5 (the feed's five-entry convention; the champion page
- * trims an ultimate to its real ranks), or undefined when Riot's level-up list
- * names no flat damage or its value cannot be read without guessing.
- */
-export function levelUpDamage(spell: BinSpell | undefined): number[] | undefined {
-  const rows = spell?.mClientData?.mTooltipData?.mLists?.LevelUp?.Elements ?? [];
-  const resolver = spell ? new Resolver(spell) : null;
+type Row = { type?: string; typeIndex?: number; nameOverride?: string; multiplier?: number };
+
+const rowName = (row: Row) => String(row.type).replace("%d", String(row.typeIndex ?? ""));
+
+/** The first flat-damage level-up row with its ranks 1-5, or null when the value can't be read. */
+function damageRow(resolver: Resolver, rows: Row[]): { row: Row; values: number[]; raw: number[] } | null | undefined {
   for (const row of rows) {
-    if (!row.type || !resolver) continue;
-    const label = `${row.nameOverride ?? `Spell_ListType_${row.type}`} ${row.type}`;
-    if (!isFlatDamageRow(label)) continue;
+    if (!row.type) continue;
+    if (!isFlatDamageRow(`${row.nameOverride ?? `Spell_ListType_${row.type}`} ${row.type}`)) continue;
     if (row.multiplier === 100) continue; // shown as a percent
-    const name = row.type.replace("%d", String(row.typeIndex ?? ""));
-    let ranks: number[];
+    let raw: number[];
     try {
-      ranks = resolver.base(name);
+      raw = resolver.base(rowName(row)).slice(1, 6);
     } catch (error) {
-      if (error instanceof Unresolved) return undefined;
+      if (error instanceof Unresolved) return null;
       throw error;
     }
-    const values = ranks.slice(1, 6).map((v) => round(v * (row.multiplier ?? 1)));
-    if (values.some((v) => v > 0)) return values;
+    const values = raw.map((v) => round(v * (row.multiplier ?? 1)));
+    if (values.some((v) => v > 0)) return { row, values, raw };
   }
   return undefined;
+}
+
+/**
+ * The calculation behind the ability's main number, with the scale its ratios
+ * take: the calculation whose base is the damage row's value (Fiddlesticks R's
+ * damage per second, not the 0.25 s tick or the 5 s total); for a hit with no
+ * flat damage, the one that reads Riot's ratio row (Darius W "Total AD Ratio");
+ * otherwise the one behind the first row that scales (a shield, a heal).
+ */
+function mainCalculation(resolver: Resolver, rows: Row[], damage: ReturnType<typeof damageRow>):
+  { calc: BinCalculation; scale: number } | undefined {
+  const calcs = [...resolver.calcs.values()];
+  if (damage === null) return undefined;
+  if (damage) {
+    const multiplier = damage.row.multiplier ?? 1;
+    const exact = key(damage.values);
+    const perHit = key(damage.raw);
+    const hit = calcs.find((c) => resolver.matchBase(c) === exact);
+    if (hit) return { calc: hit, scale: 1 };
+    const each = multiplier !== 1 ? calcs.find((c) => resolver.matchBase(c) === perHit) : undefined;
+    return each ? { calc: each, scale: multiplier } : undefined;
+  }
+  for (const row of rows) {
+    if (!row.type || !words(`${row.nameOverride ?? ""} ${row.type}`).some((w) => w === "ratio" || w === "scalar")) continue;
+    const calc = calcs.find((c) => {
+      const text = JSON.stringify(c);
+      return text.includes(`"mDataValue":"${row.type}"`) && text.includes('"StatBy');
+    });
+    if (calc) return { calc, scale: 1 };
+  }
+  for (const row of rows) {
+    if (!row.type || SKIP_ROWS.has(rowName(row).toLowerCase())) continue;
+    const own = resolver.calcs.get(rowName(row).toLowerCase());
+    if (own) return { calc: own, scale: 1 };
+    let raw: number[];
+    try {
+      raw = resolver.base(rowName(row)).slice(1, 6);
+    } catch (error) {
+      if (error instanceof Unresolved) continue;
+      throw error;
+    }
+    if (!raw.some((v) => v)) continue;
+    const want = key(raw);
+    const calc = calcs.find((c) => resolver.matchBase(c) === want && JSON.stringify(c).includes('"StatBy'));
+    if (calc) return { calc, scale: 1 };
+  }
+  return undefined;
+}
+
+export type LevelUpNumbers = { baseDamage?: number[]; ratios: AbilityRatios };
+
+/**
+ * Flat damage for ranks 1-5 (the feed's five-entry convention; the champion page
+ * trims an ultimate to its real ranks) and the rank-1 stat ratios of the same
+ * calculation. A number Riot's level-up list doesn't give, or that can't be read
+ * without guessing, is left out.
+ */
+export function levelUpNumbers(spell: BinSpell | undefined): LevelUpNumbers {
+  const rows: Row[] = spell?.mClientData?.mTooltipData?.mLists?.LevelUp?.Elements ?? [];
+  if (!spell) return { ratios: {} };
+  const resolver = new Resolver(spell);
+  const damage = damageRow(resolver, rows);
+  const main = mainCalculation(resolver, rows, damage);
+  let ratios: AbilityRatios = {};
+  if (main) {
+    try {
+      ratios = Object.fromEntries(Object.entries(resolver.ratios(main.calc, main.scale))
+        .map(([field, v]) => [field, round(v)]).filter(([, v]) => v)) as AbilityRatios;
+    } catch (error) {
+      if (!(error instanceof Unresolved)) throw error;
+    }
+  }
+  return { ...(damage ? { baseDamage: damage.values } : {}), ratios };
+}
+
+export function levelUpDamage(spell: BinSpell | undefined): number[] | undefined {
+  return levelUpNumbers(spell).baseDamage;
 }
