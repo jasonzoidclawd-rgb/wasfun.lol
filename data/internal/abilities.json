@@ -183,11 +183,11 @@
           "description": "Every 4 attacks, Twisted Fate deals bonus damage. In addition, his Attack Speed is increased.",
           "stats": {
             "baseDamage": [
-              4,
-              4,
-              4,
-              4,
-              4
+              65,
+              90,
+              115,
+              140,
+              165
             ],
             "apRatio": 0.4,
             "adRatio": 0.2,
@@ -230,13 +230,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
           "description": "Twisted Fate predicts the fortunes of his foes, revealing all enemy champions and enabling the use of Gate, which teleports Twisted Fate to any target location in 1.5 seconds.",
           "stats": {
-            "baseDamage": [
-              6,
-              8,
-              10,
-              0,
-              0
-            ],
             "apRatio": 1,
             "cooldown": [
               170,
@@ -406,13 +399,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
           "description": "Creates a moving wall that blocks all enemy projectiles for 4 seconds.",
           "stats": {
-            "baseDamage": [
-              15,
-              20,
-              25,
-              30,
-              35
-            ],
             "cooldown": [
               25,
               23,
@@ -1015,11 +1001,11 @@
           "description": "Each of Teemo's attacks will poison the target %i:OnHit% On-Hit, dealing damage on impact and each second after for 4 seconds.",
           "stats": {
             "baseDamage": [
-              6,
-              12,
-              18,
-              24,
-              30
+              9,
+              23,
+              37,
+              51,
+              65
             ],
             "range": 680,
             "tags": [
@@ -1064,11 +1050,11 @@
           "description": "Teemo throws an explosive poisonous trap using one of the mushrooms stored in his pack. If an enemy steps on the trap, it will release a poisonous cloud, slowing enemies and damaging them over time. If Teemo throws a mushroom onto another mushroom it will bounce, gaining additional range.",
           "stats": {
             "baseDamage": [
-              200,
-              325,
-              450,
-              575,
-              700
+              180,
+              290,
+              400,
+              510,
+              620
             ],
             "apRatio": 0.5,
             "cooldown": [
@@ -1853,13 +1839,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lucian/hud/icons2d/lucian_e.png",
           "description": "Lucian quickly dashes a short distance. Lightslinger attacks reduce Relentless Pursuit's cooldown.",
           "stats": {
-            "baseDamage": [
-              1,
-              1,
-              1,
-              1,
-              1
-            ],
             "apRatio": 0.6,
             "cooldown": [
               16,
@@ -2324,6 +2303,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/morgana/hud/icons2d/fallenangel_darkbinding.png",
           "description": "Morgana binds an enemy in place with dark magic, forcing them to feel the pain they've caused and dealing magic damage.",
           "stats": {
+            "baseDamage": [
+              80,
+              135,
+              190,
+              245,
+              300
+            ],
             "apRatio": 0.9,
             "manaCost": [
               50,
@@ -2493,6 +2479,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/morgana/hud/icons2d/fallenangel_purgatory.png",
           "description": "Morgana unleashes the full force of her Celestial power as she unbinds her wings and hovers above the ground. She lashes chains of dark pain onto nearby enemy champions, gaining Move Speed. The chains slow and deal initial damage and, after a delay, stun those who are unable to break them.",
           "stats": {
+            "baseDamage": [
+              200,
+              275,
+              350,
+              425,
+              500
+            ],
             "apRatio": 0.8,
             "cooldown": [
               120,
@@ -2562,13 +2555,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ekko/hud/icons2d/ekko_p.png",
           "description": "Every third attack or damaging spell on the same target deals bonus magic damage, and grants Ekko a burst of speed if the target is a champion.",
           "stats": {
-            "baseDamage": [
-              2.700000047683716,
-              2.700000047683716,
-              2.700000047683716,
-              2.700000047683716,
-              2.700000047683716
-            ],
             "damageType": "magic"
           },
           "name_zh_TW": "共振驅動-Z",
@@ -2603,11 +2589,11 @@
           "description": "Ekko throws a temporal grenade that expands into a time-distortion field upon hitting an enemy champion, slowing and damaging anyone caught inside. After a delay, the grenade rewinds back to Ekko, dealing damage on its return.",
           "stats": {
             "baseDamage": [
-              70,
-              85,
-              100,
-              115,
-              130
+              80,
+              95,
+              110,
+              125,
+              140
             ],
             "apRatio": 0.3,
             "cooldown": [
@@ -2669,13 +2655,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ekko/hud/icons2d/ekko_w.png",
           "description": "Ekko's basic attacks deal bonus magic damage to low health enemies. He can cast Parallel Convergence to split the timeline, creating an anomaly after a few seconds that slows enemies caught inside. If Ekko enters the anomaly, he gains shielding and stuns enemies by suspending them in time.",
           "stats": {
-            "baseDamage": [
-              3,
-              3,
-              3,
-              3,
-              3
-            ],
             "apRatio": 0.03,
             "cooldown": [
               22,
@@ -2803,6 +2782,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ekko/hud/icons2d/ekko_r.png",
           "description": "Ekko shatters his timeline, becoming untargetable and rewinding to a more favorable point in time. He returns to whenever he was a few seconds ago, and heals for a percentage of the damage received in that duration. Enemies near his arrival zone take massive damage.",
           "stats": {
+            "baseDamage": [
+              200,
+              350,
+              500,
+              650,
+              800
+            ],
             "apRatio": 1.75,
             "cooldown": [
               110,
@@ -2873,13 +2859,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ryze/hud/icons2d/ryze_p.png",
           "description": "Ryze's spells deal extra damage based on his Bonus Mana, and he gains a percentage increase to his maximum Mana based on his Ability Power.",
           "stats": {
-            "baseDamage": [
-              10,
-              20,
-              30,
-              40,
-              50
-            ],
             "apRatio": 0.05,
             "range": 625,
             "damageType": "magic",
@@ -3105,13 +3084,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ryze/hud/icons2d/ryze_r.png",
           "description": "Passively, Overload deals even more damage against targets with Flux.On cast, Ryze creates a portal to a nearby location. After a few seconds, allies standing near the portal are teleported to the target location.",
           "stats": {
-            "baseDamage": [
-              6,
-              6,
-              6,
-              6,
-              6
-            ],
             "apRatio": 0.6,
             "cooldown": [
               180,
@@ -3214,6 +3186,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
           "description": "Passively, Lillia gains stacking Move Speed when hitting enemies with spells. She can activate this to deal magic damage to nearby enemies, dealing extra true damage on the edge.",
           "stats": {
+            "baseDamage": [
+              35,
+              45,
+              55,
+              65,
+              75
+            ],
             "apRatio": 0.35,
             "cooldown": [
               6,
@@ -3265,6 +3244,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
           "description": "Lillia deals damage in a nearby area, dealing heavy damage in the center.",
           "stats": {
+            "baseDamage": [
+              80,
+              100,
+              120,
+              140,
+              160
+            ],
             "apRatio": 0.35,
             "cooldown": [
               14,
@@ -3318,6 +3304,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
           "description": "Lillia hurls a seed that damages and slows those it lands on. If it doesn't hit anything, it will continue rolling until it hits a wall or target.",
           "stats": {
+            "baseDamage": [
+              60,
+              85,
+              110,
+              135,
+              160
+            ],
             "apRatio": 0.5,
             "cooldown": [
               12,
@@ -3373,6 +3366,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
           "description": "Lillia causes all enemies with Dream Dust on them to become Drowsy before falling asleep. Those enemies will take extra damage on being forcibly woken up.",
           "stats": {
+            "baseDamage": [
+              100,
+              150,
+              200,
+              250,
+              300
+            ],
             "apRatio": 0.4,
             "cooldown": [
               150,
@@ -3647,13 +3647,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/missfortune/hud/icons2d/missfortune_r.png",
           "description": "Miss Fortune channels a barrage of bullets into a cone in front of her, dealing large amounts of damage to enemies. Each wave of Bullet Time can critically strike",
           "stats": {
-            "baseDamage": [
-              20,
-              30,
-              40,
-              50,
-              60
-            ],
             "cooldown": [
               120,
               110,
@@ -3875,13 +3868,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/graves/hud/icons2d/gravese.png",
           "description": "Graves dashes forward gaining an Armor and Magic Resist boost for several seconds. If Graves dashes towards an enemy champion, gain two stacks of True Grit instead. Hitting enemies with basic attacks lowers the cooldown of this skill and refreshes the resistance boost.",
           "stats": {
-            "baseDamage": [
-              30,
-              40,
-              50,
-              60,
-              70
-            ],
             "cooldown": [
               16,
               15,
@@ -4312,6 +4298,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
           "description": "Aurelion Sol channels his dragon breath for a few seconds, damaging the first enemy hit and splashing reduced damage onto nearby enemies. Each second the breath is channeled directly at an enemy will deal bonus damage, which is improved by the amount of Stardust that's been collected. This ability collects Stardust if the target is a champion.",
           "stats": {
+            "baseDamage": [
+              45,
+              60,
+              75,
+              90,
+              105
+            ],
             "apRatio": 0.55,
             "cooldown": [
               3,
@@ -4601,6 +4594,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/trundle/hud/icons2d/trundle_q.png",
           "description": "Trundle bites his opponent, dealing damage, briefly slowing and sapping some of their Attack Damage.",
           "stats": {
+            "baseDamage": [
+              10,
+              30,
+              50,
+              70,
+              90
+            ],
             "adRatio": 1.15,
             "cooldown": [
               3.5,
@@ -4705,13 +4705,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/trundle/hud/icons2d/trundle_e.png",
           "description": "Trundle creates an ice pillar at target location, becoming impassable terrain and slowing all nearby enemy units.",
           "stats": {
-            "baseDamage": [
-              6,
-              6,
-              6,
-              6,
-              6
-            ],
             "cooldown": [
               21,
               19.5,
@@ -4867,6 +4860,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/fiora/hud/icons2d/fiora_q.png",
           "description": "Fiora lunges in a direction and stabs a nearby enemy, dealing physical damage and applying on-hit effects.",
           "stats": {
+            "baseDamage": [
+              70,
+              80,
+              90,
+              100,
+              110
+            ],
             "apRatio": 0.9,
             "cooldown": [
               13,
@@ -5136,6 +5136,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
           "description": "Dr. Mundo throws an infected bonesaw, dealing damage to the first enemy hit based on their current health and slowing them.",
           "stats": {
+            "baseDamage": [
+              80,
+              130,
+              180,
+              230,
+              280
+            ],
             "cooldown": [
               4,
               4,
@@ -5189,11 +5196,11 @@
           "description": "Dr. Mundo electrocutes himself, dealing persistent damage to nearby enemies and storing a portion of damage he takes. At the end of the duration or on Recast, Dr. Mundo deals a burst of damage to nearby enemies. If the burst hit an enemy, he heals a percentage of the stored damage.",
           "stats": {
             "baseDamage": [
-              20,
-              35,
-              50,
-              65,
-              80
+              5,
+              8.75,
+              12.5,
+              16.25,
+              20
             ],
             "cooldown": [
               17,
@@ -5361,13 +5368,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
           "description": "Kayn wields an ancient weapon and fights Rhaast, the darkin within it, for control. Either the Darkin will triumph, or Kayn will master Rhaast and become the Shadow Assassin.Darkin: Heal for a percentage of spell damage dealt to champions.Shadow Assassin: For the first few seconds in combat with enemy champions, deal bonus damage.",
           "stats": {
-            "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
-            ],
             "heal": true
           },
           "name_zh_TW": "冥血罪鐮",
@@ -5402,11 +5402,11 @@
           "description": "Kayn dashes, then slashes. Both deal damage.",
           "stats": {
             "baseDamage": [
-              6,
-              6,
-              6,
-              6,
-              6
+              75,
+              105,
+              135,
+              165,
+              195
             ],
             "adRatio": 0.85,
             "cooldown": [
@@ -5523,13 +5523,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
           "description": "Kayn can walk through terrain.",
           "stats": {
-            "baseDamage": [
-              40,
-              40,
-              40,
-              40,
-              40
-            ],
             "totalAdRatio": 0.45,
             "cooldown": [
               21,
@@ -5686,6 +5679,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kayle/hud/icons2d/kayle_q.png",
           "description": "Kayle conjures a portal, summoning a celestial sword that pierces through enemies, slowing, damaging, and reducing the resistances of all hit.",
           "stats": {
+            "baseDamage": [
+              60,
+              90,
+              120,
+              150,
+              180
+            ],
             "apRatio": 0.5,
             "totalAdRatio": 0.6,
             "cooldown": [
@@ -5803,6 +5803,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kayle/hud/icons2d/kayle_e.png",
           "description": "Passive: Kayle's celestial sword, Virtue, deals bonus magic damage to enemies she attacks.Active: Kayle's next attack smites her target with celestial fire, dealing bonus damage proportionate to their missing health.",
           "stats": {
+            "baseDamage": [
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
             "apRatio": 0.2,
             "adRatio": 0.1,
             "cooldown": [
@@ -5855,6 +5862,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kayle/hud/icons2d/kayle_r.png",
           "description": "Kayle makes an ally invulnerable and calls upon former Aspects of Justice to purify the area around her target with a holy rain of swords.",
           "stats": {
+            "baseDamage": [
+              200,
+              300,
+              400,
+              500,
+              600
+            ],
             "apRatio": 0.7,
             "totalAdRatio": 1,
             "cooldown": [
@@ -6374,11 +6388,11 @@
           "description": "Caitlyn fires a heavy net to slow her target. The recoil knocks Caitlyn back.",
           "stats": {
             "baseDamage": [
-              1,
-              1,
-              1,
-              1,
-              1
+              80,
+              130,
+              180,
+              230,
+              280
             ],
             "apRatio": 0.8,
             "cooldown": [
@@ -6736,11 +6750,11 @@
           "description": "Volibear leaps to a target location, Slowing and damaging enemies beneath him while gaining bonus Health.  Enemy towers near his landing location become temporarily disabled.",
           "stats": {
             "baseDamage": [
-              75,
-              115,
-              155,
-              0,
-              0
+              300,
+              500,
+              700,
+              900,
+              1100
             ],
             "totalAdRatio": 2.5,
             "cooldown": [
@@ -7210,6 +7224,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_w.png",
           "description": "Vayne tips her bolts with a rare metal, toxic to evil things. The third consecutive attack or ability against the same target deals a percentage of the target's max health as bonus true damage.",
           "stats": {
+            "baseDamage": [
+              40,
+              55,
+              70,
+              85,
+              100
+            ],
             "apRatio": 0.01,
             "range": 750,
             "damageType": "true",
@@ -7250,6 +7271,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_e.png",
           "description": "Vayne draws a heavy crossbow from her back, and fires a huge bolt at her target, knocking them back and dealing damage. If they collide with terrain, they are impaled, dealing bonus damage and stunning them.",
           "stats": {
+            "baseDamage": [
+              50,
+              85,
+              120,
+              155,
+              190
+            ],
             "totalAdRatio": 0.5,
             "cooldown": [
               20,
@@ -7400,6 +7428,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jax/hud/icons2d/jaxq.png",
           "description": "Jax leaps toward a unit. If they are an enemy, he strikes them with his weapon.",
           "stats": {
+            "baseDamage": [
+              65,
+              105,
+              145,
+              185,
+              225
+            ],
             "totalAdRatio": 1,
             "cooldown": [
               8,
@@ -7452,6 +7487,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jax/hud/icons2d/jaxw.png",
           "description": "Jax charges his weapon with energy, causing his next attack to deal additional damage.",
           "stats": {
+            "baseDamage": [
+              50,
+              85,
+              120,
+              155,
+              190
+            ],
             "apRatio": 0.6,
             "cooldown": [
               7,
@@ -7736,13 +7778,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/draven/hud/icons2d/draven_bloodrage.png",
           "description": "Draven gains increased Move Speed and Attack Speed. The Move Speed bonus decreases rapidly over its duration. Catching a Spinning Axe will refresh the cooldown of Blood Rush.",
           "stats": {
-            "baseDamage": [
-              50,
-              55,
-              60,
-              65,
-              70
-            ],
             "apRatio": 1,
             "cooldown": [
               12,
@@ -8029,13 +8064,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/thresh/hud/icons2d/thresh_w.png",
           "description": "Thresh throws out a lantern that shields nearby allied Champions from damage. Allies can click the lantern to dash to Thresh.",
           "stats": {
-            "baseDamage": [
-              1,
-              1,
-              1,
-              1,
-              1
-            ],
             "cooldown": [
               21,
               20,
@@ -8162,11 +8190,11 @@
           "description": "A prison of walls that slow and deal damage if broken.",
           "stats": {
             "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
+              200,
+              350,
+              500,
+              650,
+              800
             ],
             "apRatio": 1,
             "cooldown": [
@@ -8561,11 +8589,11 @@
           "description": "Viktor blasts an enemy unit with magic damage, which grants him a shield and empowers his next basic attack.Augment: Siphon Power's shield is increased by 60% and Viktor gains bonus move speed after casting the Ability.",
           "stats": {
             "baseDamage": [
-              2.5,
-              2.5,
-              2.5,
-              2.5,
-              2.5
+              60,
+              75,
+              90,
+              105,
+              120
             ],
             "apRatio": 0.4,
             "cooldown": [
@@ -8839,6 +8867,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
           "description": "Tryndamere thrives on the thrills of combat, increasing his Attack Damage as he is more and more wounded. He can cast Bloodlust to consume his Fury and heal himself.",
           "stats": {
+            "baseDamage": [
+              20,
+              35,
+              50,
+              65,
+              80
+            ],
             "apRatio": 0.3,
             "cooldown": [
               12,
@@ -8927,6 +8962,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
           "description": "Tryndamere slices toward a target unit, dealing damage to enemies in his path.",
           "stats": {
+            "baseDamage": [
+              80,
+              120,
+              160,
+              200,
+              240
+            ],
             "apRatio": 0.8,
             "adRatio": 1,
             "cooldown": [
@@ -8980,13 +9022,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
           "description": "Tryndamere's lust for battle becomes so strong that he is unable to die, no matter how wounded he becomes.",
           "stats": {
-            "baseDamage": [
-              50,
-              75,
-              100,
-              100,
-              100
-            ],
             "cooldown": [
               120,
               100,
@@ -9340,13 +9375,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/fizz/hud/icons2d/fizz_p.png",
           "description": "Fizz can move through units and takes a flat amount of reduced damage from all sources",
           "stats": {
-            "baseDamage": [
-              30,
-              45,
-              60,
-              75,
-              90
-            ],
             "apRatio": 0.01,
             "manaCost": [
               40
@@ -9584,6 +9612,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/fizz/hud/icons2d/fizz_r.png",
           "description": "Fizz tosses a fish in a direction that attaches to any champion that touches it, slowing the target. After a short delay, a shark erupts from the ground, knocking up the target and knocking any nearby enemies aside. All enemies hit are dealt magic damage and slowed.",
           "stats": {
+            "baseDamage": [
+              180,
+              300,
+              420,
+              540,
+              660
+            ],
             "apRatio": 0.6,
             "cooldown": [
               120,
@@ -9819,6 +9854,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/swain/hud/icons2d/swain_e.png",
           "description": "Swain launches a wave of demonic power forward. It then returns to Swain and roots enemies it hits. Swain can then choose to pull all rooted champions closer. This ability has a shorter cooldown during Demonic Ascension.",
           "stats": {
+            "baseDamage": [
+              90,
+              130,
+              170,
+              210,
+              250
+            ],
             "cooldown": [
               12,
               11.5,
@@ -9876,6 +9918,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/swain/hud/icons2d/swain_r.png",
           "description": "Swain transforms into a demon and drains health from nearby enemy champions, minions, and neutral monsters. Swain can cast Demonflare to decimate and slow nearby enemies with a nova of soulfire. This form is indefinite as long as Swain drains enemy champions.",
           "stats": {
+            "baseDamage": [
+              15,
+              25,
+              35,
+              45,
+              55
+            ],
             "apRatio": 0.04,
             "cooldown": [
               120,
@@ -9979,6 +10028,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/belveth/hud/icons2d/bv_q_1.png",
           "description": "Bel'Veth dashes in a chosen direction and damages all enemies she passes through.",
           "stats": {
+            "baseDamage": [
+              12,
+              14,
+              16,
+              18,
+              20
+            ],
             "adRatio": 1.05,
             "cooldown": [
               4,
@@ -10091,6 +10147,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/belveth/hud/icons2d/belvethe.png",
           "description": "Bel'Veth roots herself in place, channeling a storm of slashes around her that targets the lowest-health enemy and grants her lifesteal and damage reduction.",
           "stats": {
+            "baseDamage": [
+              10,
+              12,
+              14,
+              16,
+              18
+            ],
             "cooldown": [
               24,
               21,
@@ -10141,11 +10204,11 @@
           "description": "Bel'Veth consumes Void coral remnants, transforming into her true form and increasing her max health, attack range, and attack speed. Consuming the Void coral remnants of a Void epic monster will grant her the power to summon Void remora.",
           "stats": {
             "baseDamage": [
-              150,
-              200,
-              250,
-              300,
-              350
+              2,
+              4,
+              6,
+              8,
+              10
             ],
             "apRatio": 1.5,
             "cooldown": [
@@ -10434,6 +10497,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jhin/hud/icons2d/jhin_r.png",
           "description": "Jhin channels, transforming Whisper into a shoulder-mounted mega-cannon. It is able to fire 4 super shots at extreme range that pierce through minions and monsters, but stop on the first champion impacted. Whisper cripples enemies hit, which slows them and deals execute damage. The 4th shot is perfectly crafted, epically powerful, and guaranteed to critically strike.",
           "stats": {
+            "baseDamage": [
+              64,
+              128,
+              192,
+              256,
+              320
+            ],
             "adRatio": 0.25,
             "cooldown": [
               120,
@@ -10592,6 +10662,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/hecarim/hud/icons2d/hecarim_spiritofdread.png",
           "description": "Hecarim gains Armor and Magic Resist. Hecarim deals magic damage to nearby enemies, and gains Health equal to a percentage of any damage those enemies suffer.",
           "stats": {
+            "baseDamage": [
+              80,
+              120,
+              160,
+              200,
+              240
+            ],
             "apRatio": 0.8,
             "cooldown": [
               14,
@@ -11206,11 +11283,11 @@
           "description": "Alistar rams a target with his head, dealing damage and knocking the target back.",
           "stats": {
             "baseDamage": [
-              700,
-              700,
-              700,
-              700,
-              700
+              55,
+              110,
+              165,
+              220,
+              275
             ],
             "apRatio": 1,
             "cooldown": [
@@ -11437,6 +11514,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
           "description": "Ambessa sweeps her twin drakehounds in a semicircle in front of her, dealing bonus damage to enemies hit by the blades. Striking an enemy will transform the next cast of this ability for a short period of time, causing her to slam her twin drakehounds down in a line in front of her, dealing bonus damage to the first enemy hit.",
           "stats": {
+            "baseDamage": [
+              40,
+              60,
+              80,
+              100,
+              120
+            ],
             "cooldown": [
               14,
               13,
@@ -11553,6 +11637,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
           "description": "Ambessa whips her twin drakehounds around herself, damaging and slowing nearby enemies. Initiating Drakehound's Step from this ability causes her to strike a second time at the end of its dash.",
           "stats": {
+            "baseDamage": [
+              40,
+              60,
+              80,
+              100,
+              120
+            ],
             "adRatio": 0.5,
             "cooldown": [
               13,
@@ -11606,6 +11697,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
           "description": "Ambessa blinks to the farthest enemy champion in a line of her choosing and suppresses them upon her arrival. She then slams the enemy into the ground where they take damage and are stunned.",
           "stats": {
+            "baseDamage": [
+              150,
+              250,
+              350,
+              450,
+              550
+            ],
             "adRatio": 0.8,
             "cooldown": [
               130,
@@ -11713,6 +11811,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/viego/hud/icons2d/viego_q.png",
           "description": "Viego's spectral blade passively deals bonus percent current Health damage On-Hit and strikes twice vs. enemies he recently hit with an Ability, stealing Health.Viego can activate this Ability to thrust his zweihander forward, impaling enemies in front of him.",
           "stats": {
+            "baseDamage": [
+              25,
+              40,
+              55,
+              70,
+              85
+            ],
             "adRatio": 0.7,
             "cooldown": [
               5,
@@ -11767,6 +11872,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/viego/hud/icons2d/viego_w.png",
           "description": "Viego charges up before dashing forward, releasing a ball of concentrated Black Mist that stuns the first enemy hit.",
           "stats": {
+            "baseDamage": [
+              80,
+              135,
+              190,
+              245,
+              300
+            ],
             "apRatio": 1,
             "cooldown": [
               8,
@@ -12078,13 +12190,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/gwen/hud/icons2d/gwen_e.png",
           "description": "Gwen dashes a short distance then gains Attack Speed, attack range, and magic damage On-Hit for a few seconds. If she hits an enemy during that time, this Ability's cooldown is partially refunded.",
           "stats": {
-            "baseDamage": [
-              15,
-              15,
-              15,
-              15,
-              15
-            ],
             "cooldown": [
               13,
               12.5,
@@ -12313,6 +12418,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sylas/hud/icons2d/sylasw.png",
           "description": "Sylas lunges at an enemy with magical force dealing damage and healing himself against enemy champions.",
           "stats": {
+            "baseDamage": [
+              75,
+              110,
+              145,
+              180,
+              215
+            ],
             "apRatio": 0.6,
             "cooldown": [
               12,
@@ -12371,6 +12483,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sylas/hud/icons2d/sylase.png",
           "description": "Sylas dashes to a location. Sylas can recast the ability to throw his chains out, pulling himself to an enemy he hits.",
           "stats": {
+            "baseDamage": [
+              80,
+              130,
+              180,
+              230,
+              280
+            ],
             "apRatio": 0.8,
             "cooldown": [
               13,
@@ -12591,13 +12710,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
           "description": "Darius's next attack strikes an enemy's crucial artery. As they bleed out, their Move Speed is slowed.",
           "stats": {
-            "baseDamage": [
-              90,
-              90,
-              90,
-              90,
-              90
-            ],
             "cooldown": [
               5,
               5,
@@ -12652,13 +12764,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
           "description": "Darius hones his axe, passively causing his physical damage to ignore a percentage of his target's Armor. When activated, Darius sweeps up his enemies with his axe's hook and pulls them to him.",
           "stats": {
-            "baseDamage": [
-              20,
-              25,
-              30,
-              35,
-              40
-            ],
             "apRatio": 0.6,
             "cooldown": [
               26,
@@ -13318,11 +13423,11 @@
           "description": "Malzahar channels the essence of the Void to suppress an enemy champion over a zone of damaging negative energy.",
           "stats": {
             "baseDamage": [
-              5,
-              5,
-              5,
-              5,
-              5
+              125,
+              200,
+              275,
+              350,
+              425
             ],
             "apRatio": 0.8,
             "cooldown": [
@@ -13554,13 +13659,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
           "description": "Kai'Sa briefly increases her Move Speed, then increases her Attack Speed.Living Weapon: Supercharge is upgraded to briefly grant Invisibility.",
           "stats": {
-            "baseDamage": [
-              0.550000011920929,
-              0.6000000238418579,
-              0.6499999761581421,
-              0.699999988079071,
-              0.75
-            ],
             "apRatio": 1,
             "cooldown": [
               16,
@@ -13680,13 +13778,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/brand/hud/icons2d/brandp.png",
           "description": "Brand's spells light his targets ablaze, dealing damage over 4 seconds, stacking up to 3 times. If Brand kills an enemy while it is ablaze he regains mana. When Blaze reaches max stacks on a Champion or large monster, it becomes unstable. It detonates in 2 seconds, applying spell effects and dealing massive damage in an area around the victim.",
           "stats": {
-            "baseDamage": [
-              20,
-              25,
-              30,
-              35,
-              40
-            ],
             "isDot": true,
             "isAoe": true
           },
@@ -14084,11 +14175,11 @@
           "description": "Galio charges a defensive stance, moving slowly. Upon releasing the charge, Galio will taunt and damage nearby enemies.",
           "stats": {
             "baseDamage": [
-              20,
-              30,
-              40,
-              50,
-              60
+              60,
+              90,
+              120,
+              150,
+              180
             ],
             "apRatio": 0.3,
             "cooldown": [
@@ -14956,13 +15047,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
           "description": "Eats citrus to cure crowd control effects and restore Health.",
           "stats": {
-            "baseDamage": [
-              45,
-              70,
-              95,
-              120,
-              145
-            ],
             "apRatio": 0.9,
             "cooldown": [
               22,
@@ -15017,11 +15101,11 @@
           "description": "Gangplank uncovers a powder keg at target location. If he attacks it, it explodes, spreading the attack's damage to enemies in the area, slowing them.",
           "stats": {
             "baseDamage": [
-              3,
-              3,
-              4,
-              4,
-              5
+              75,
+              95,
+              115,
+              135,
+              155
             ],
             "apRatio": 0.4,
             "range": 1000,
@@ -15069,11 +15153,11 @@
           "description": "Gangplank signals his ship to bombard an area, slowing and damaging enemies.",
           "stats": {
             "baseDamage": [
-              120,
-              210,
-              300,
-              390,
-              480
+              40,
+              70,
+              100,
+              130,
+              160
             ],
             "apRatio": 0.1,
             "cooldown": [
@@ -15240,13 +15324,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zed/hud/icons2d/zedw.png",
           "description": "Passive: Zed gains energy whenever he and his shadows strike an enemy with the same ability. Energy can only be gained once per cast ability.Active: Zed's shadow dashes forward, remaining in place for a few seconds. Reactivating Living Shadow will cause Zed to switch positions with this shadow.",
           "stats": {
-            "baseDamage": [
-              5.25,
-              5.25,
-              5.25,
-              5.25,
-              5.25
-            ],
             "apRatio": 0.9,
             "cooldown": [
               20,
@@ -15659,11 +15736,11 @@
           "description": "Leona calls down a beam of solar energy, dealing damage to enemies in an area. Enemies in the center of the area are stunned, while enemies on the outside are slowed.",
           "stats": {
             "baseDamage": [
-              30,
-              40,
-              50,
-              60,
-              70
+              150,
+              225,
+              300,
+              375,
+              450
             ],
             "apRatio": 0.15,
             "cooldown": [
@@ -15836,13 +15913,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zilean/hud/icons2d/zilean_w.png",
           "description": "Zilean can prepare himself for future confrontations, reducing the cooldowns of his other basic abilities.",
           "stats": {
-            "baseDamage": [
-              20,
-              30,
-              40,
-              50,
-              60
-            ],
             "apRatio": 1,
             "cooldown": [
               14,
@@ -15892,13 +15962,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zilean/hud/icons2d/zilean_e.png",
           "description": "Zilean bends time around any unit, decreasing an enemy's Move Speed or increasing an ally's Move Speed for a short time.",
           "stats": {
-            "baseDamage": [
-              2.5,
-              2.5,
-              2.5,
-              2.5,
-              2.5
-            ],
             "apRatio": 1,
             "cooldown": [
               15,
@@ -16048,6 +16111,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yunara/hud/icons2d/yunara_q.png",
           "description": "Yunara gains Attack Speed, bonus damage On-Hit, and her Attacks spread to nearby enemies.",
           "stats": {
+            "baseDamage": [
+              3,
+              8,
+              13,
+              18,
+              23
+            ],
             "apRatio": 0.2,
             "manaCost": [
               30
@@ -16097,6 +16167,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yunara/hud/icons2d/yunara_w.png",
           "description": "Yunara fires a spinning prayer bead that deals damage and slows enemies. While in her Transcendent State she instead fires off a laser that deals damage and slows enemies.",
           "stats": {
+            "baseDamage": [
+              55,
+              95,
+              135,
+              175,
+              215
+            ],
             "apRatio": 0.5,
             "adRatio": 0.85,
             "manaCost": [
@@ -16194,6 +16271,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yunara/hud/icons2d/yunara_r.png",
           "description": "Yunara enters a Transcendent State that upgrades her basic Abilities.",
           "stats": {
+            "baseDamage": [
+              160,
+              320,
+              480,
+              640,
+              800
+            ],
             "apRatio": 0.75,
             "adRatio": 1.2,
             "cooldown": [
@@ -16292,11 +16376,11 @@
           "description": "Pantheon either thrusts his spear or throws his spear in the chosen direction.",
           "stats": {
             "baseDamage": [
-              155,
-              230,
-              305,
-              380,
-              455
+              70,
+              100,
+              130,
+              160,
+              190
             ],
             "apRatio": 0.5,
             "totalAdRatio": 1.15,
@@ -16988,6 +17072,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zaahen/hud/icons2d/zaahene.png",
           "description": "Zaahen dashes to a location and slices around himself.",
           "stats": {
+            "baseDamage": [
+              40,
+              60,
+              80,
+              100,
+              120
+            ],
             "totalAdRatio": 0.5,
             "cooldown": [
               10,
@@ -17041,6 +17132,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zaahen/hud/icons2d/zaahenr.png",
           "description": "Zaahen rises then stabs downward, damaging enemies and healing for a portion of the damage dealt.",
           "stats": {
+            "baseDamage": [
+              250,
+              400,
+              550,
+              700,
+              850
+            ],
             "adRatio": 2,
             "cooldown": [
               110,
@@ -17206,13 +17304,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/katarina/hud/icons2d/katarina_w.png",
           "description": "Katarina gains a burst of Move Speed, tossing a Dagger into the air directly above herself.",
           "stats": {
-            "baseDamage": [
-              1.25,
-              1.25,
-              1.25,
-              1.25,
-              1.25
-            ],
             "cooldown": [
               15,
               14,
@@ -17309,6 +17400,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/katarina/hud/icons2d/katarina_r.png",
           "description": "Katarina becomes a flurry of blades, dealing massive magic damage while she channels to the 3 nearest enemy champions.",
           "stats": {
+            "baseDamage": [
+              25,
+              37.5,
+              50,
+              62.5,
+              75
+            ],
             "apRatio": 0.19,
             "cooldown": [
               75,
@@ -17405,11 +17503,11 @@
           "description": "Sion charges a powerful swing in an area in front of himself that will deal damage to enemies when released. If he charges for enough time, enemies hit by the swing will also be knocked up and stunned.",
           "stats": {
             "baseDamage": [
-              2.5,
-              2.5,
-              2.5,
-              2.5,
-              2.5
+              30,
+              45,
+              60,
+              75,
+              90
             ],
             "adRatio": 0.4,
             "cooldown": [
@@ -17597,6 +17695,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sion/hud/icons2d/sion_r1.png",
           "description": "Sion charges in a direction, ramping up speed over time. He can steer his charge slightly with the mouse cursor location. When he collides with an enemy he deals damage and knocks them up based on the distance he has charged.",
           "stats": {
+            "baseDamage": [
+              150,
+              300,
+              450,
+              600,
+              750
+            ],
             "totalAdRatio": 0.4,
             "cooldown": [
               140,
@@ -17766,13 +17871,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
           "description": "Rumble pulls up a shield, protecting him from damage and granting him a quick burst of speed. While in Danger Zone, the shield strength and speed bonus is increased.",
           "stats": {
-            "baseDamage": [
-              60,
-              90,
-              120,
-              150,
-              180
-            ],
             "apRatio": 0.3,
             "hpRatio": 0.04,
             "cooldown": [
@@ -18325,6 +18423,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nautilus/hud/icons2d/nautilus_wrath.png",
           "description": "Nautilus gains a temporary Shield.  While it persists, his Attacks deal damage over time to his target and surrounding enemies.",
           "stats": {
+            "baseDamage": [
+              30,
+              40,
+              50,
+              60,
+              70
+            ],
             "apRatio": 0.4,
             "cooldown": [
               12,
@@ -18382,6 +18487,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nautilus/hud/icons2d/nautilus_rippleeffect.png",
           "description": "Nautilus creates three exploding waves around himself. Each explosion damages and slows enemies.",
           "stats": {
+            "baseDamage": [
+              55,
+              90,
+              125,
+              160,
+              195
+            ],
             "apRatio": 0.5,
             "cooldown": [
               7,
@@ -18440,6 +18552,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nautilus/hud/icons2d/nautilus_grandline.png",
           "description": "Nautilus fires a shockwave into the earth that chases an opponent. This shockwave rips up the earth above it, knocking enemies into the air. When it reaches the opponent, the shockwave erupts, knocking his target into the air and stunning them.",
           "stats": {
+            "baseDamage": [
+              150,
+              275,
+              400,
+              525,
+              650
+            ],
             "apRatio": 0.8,
             "cooldown": [
               120,
@@ -18543,11 +18662,11 @@
           "description": "Syndra conjures a Dark Sphere dealing magic damage. The sphere remains and can be manipulated by her other powers.",
           "stats": {
             "baseDamage": [
-              90,
-              125,
-              160,
-              195,
-              230
+              100,
+              145,
+              190,
+              235,
+              280
             ],
             "apRatio": 0.7,
             "cooldown": [
@@ -18736,6 +18855,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/syndra/hud/icons2d/syndra_r1.png",
           "description": "Syndra bombards an enemy Champion with all of her Dark Spheres.",
           "stats": {
+            "baseDamage": [
+              80,
+              120,
+              160,
+              200,
+              240
+            ],
             "apRatio": 0.2,
             "cooldown": [
               120,
@@ -18898,11 +19024,11 @@
           "description": "Mounted: Rell Dismounts, crashing down in her armor, Knocking enemies up and gaining a large Shield. While dismounted, she gains Armor, Magic Resist, Attack Speed, and Attack Range, but is Slowed.Dismounted: Rell forms her Mount, gaining a burst of speed and Knocking Up the next enemy she attacks.",
           "stats": {
             "baseDamage": [
-              10,
-              25,
-              40,
-              55,
-              70
+              60,
+              90,
+              120,
+              150,
+              180
             ],
             "apRatio": 0.6,
             "manaCost": [
@@ -19006,11 +19132,11 @@
           "description": "Rell explodes in a magnetic fury, violently Pulling nearby enemies toward herself. Then Rell constantly Drags nearby enemies toward herself for a short while, dealing magic damage over time.",
           "stats": {
             "baseDamage": [
-              75,
-              125,
-              175,
-              225,
-              275
+              150,
+              250,
+              350,
+              450,
+              550
             ],
             "cooldown": [
               120,
@@ -19444,11 +19570,11 @@
           "description": "Shaco creates a hidden animated Jack-in-the-Box. When triggered, it will fear and attack nearby enemies.",
           "stats": {
             "baseDamage": [
-              10,
-              15,
-              20,
               25,
-              30
+              40,
+              55,
+              70,
+              85
             ],
             "apRatio": 0.12,
             "cooldown": [
@@ -19572,11 +19698,11 @@
           "description": "Shaco creates an illusion of himself near him, which can attack nearby enemies (Deals reduced damage to turrets).  Upon death, it explodes, spawning three mini Jack in the Boxes and dealing damage to nearby enemies.",
           "stats": {
             "baseDamage": [
-              25,
-              50,
-              75,
-              100,
-              125
+              150,
+              225,
+              300,
+              375,
+              450
             ],
             "apRatio": 0.7,
             "cooldown": [
@@ -19683,6 +19809,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nasus/hud/icons2d/nasus_q.png",
           "description": "Nasus strikes his foe, dealing damage and increasing the power of his future Siphoning Strikes if he slays his target.",
           "stats": {
+            "baseDamage": [
+              30,
+              50,
+              70,
+              90,
+              110
+            ],
             "totalAdRatio": 1,
             "cooldown": [
               7.5,
@@ -19782,11 +19915,11 @@
           "description": "Nasus unleashes a spirit flame at a location, dealing damage and reducing the Armor of enemies who stand on it.",
           "stats": {
             "baseDamage": [
-              10,
-              16,
-              22,
-              28,
-              34
+              50,
+              80,
+              110,
+              140,
+              170
             ],
             "apRatio": 0.12,
             "cooldown": [
@@ -20377,13 +20510,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/veigar/hud/icons2d/veigareventhorizon.png",
           "description": "Veigar twists the edges of space, creating a cage that Stuns enemies that pass through.",
           "stats": {
-            "baseDamage": [
-              1.5,
-              1.75,
-              2,
-              2.25,
-              2.5
-            ],
             "apRatio": 0.2,
             "cooldown": [
               20,
@@ -20550,13 +20676,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/shen/hud/icons2d/shen_q.png",
           "description": "Shen recalls his spirit blade to attack with it, dealing damage based on the target's max health. The attacks are greatly empowered if it collides with an enemy champion, and all collided enemies are slowed while running away from Shen.",
           "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ],
             "apRatio": 1.5,
             "cooldown": [
               8,
@@ -20613,13 +20732,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/shen/hud/icons2d/shen_w.png",
           "description": "Attacks that would hit Shen or his allies near his spirit blade are blocked.",
           "stats": {
-            "baseDamage": [
-              1.75,
-              1.75,
-              1.75,
-              1.75,
-              1.75
-            ],
             "cooldown": [
               16,
               14.5,
@@ -20790,13 +20902,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/aurora/hud/icons2d/aurorapassive.png",
           "description": "Aurora's spells and attacks exorcise spirits from the enemies she damages. Exorcised spirits follow Aurora around and heal her.",
           "stats": {
-            "baseDamage": [
-              0.009999999776482582,
-              0.009999999776482582,
-              0.009999999776482582,
-              0.009999999776482582,
-              0.009999999776482582
-            ],
             "heal": true
           },
           "name_zh_TW": "精靈附體",
@@ -21177,11 +21282,11 @@
           "description": "Poppy passively gains Armor and Magic Resist. This bonus increases when she is low on Health. Poppy can activate Steadfast Presence to gain Move Speed and stop enemy dashes around her. If a dash is stopped, the enemy is slowed and grounded.",
           "stats": {
             "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
+              70,
+              110,
+              150,
+              190,
+              230
             ],
             "apRatio": 0.7,
             "cooldown": [
@@ -21466,6 +21571,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jinx/hud/icons2d/jinx_w.png",
           "description": "Jinx uses Zapper, her shock pistol, to fire a blast that deals damage to the first enemy hit, slowing and revealing it.",
           "stats": {
+            "baseDamage": [
+              10,
+              60,
+              110,
+              160,
+              210
+            ],
             "adRatio": 1.4,
             "cooldown": [
               8,
@@ -21525,6 +21637,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jinx/hud/icons2d/jinx_e.png",
           "description": "Jinx throws out a line of snare grenades that explode after 5 seconds, lighting enemies on fire. Flame Chompers will bite enemy champions who walk over them, rooting them in place.",
           "stats": {
+            "baseDamage": [
+              90,
+              140,
+              190,
+              240,
+              290
+            ],
             "apRatio": 1,
             "cooldown": [
               24,
@@ -21885,11 +22004,11 @@
           "description": "Xerath immobilizes himself and gains numerous long-range barrages.",
           "stats": {
             "baseDamage": [
-              20,
-              25,
-              30,
-              35,
-              40
+              170,
+              220,
+              270,
+              320,
+              370
             ],
             "apRatio": 0.45,
             "cooldown": [
@@ -22060,6 +22179,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/varus/hud/icons2d/varusw.png",
           "description": "Passive: Varus' basic attacks deal bonus magic damage and apply Blight. Varus' other abilities detonate Blight, dealing magic damage based on the target's maximum Health. Active: Varus empowers his next Piercing Arrow.",
           "stats": {
+            "baseDamage": [
+              4,
+              10,
+              16,
+              22,
+              28
+            ],
             "cooldown": [
               40,
               40,
@@ -22603,13 +22729,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/karthus/hud/icons2d/karthus_w.png",
           "description": "Karthus creates a passable screen of leeching energy. Any enemy units that walk through the screen have their Move Speed and Magic Resist reduced for a period.",
           "stats": {
-            "baseDamage": [
-              25,
-              25,
-              25,
-              25,
-              25
-            ],
             "apRatio": 1,
             "cooldown": [
               15,
@@ -23353,13 +23472,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/irelia/hud/icons2d/irelia_passive.png",
           "description": "When Irelia strikes enemies with spells she gains stacking bonus Attack Speed. At maximum stacks she also gains bonus damage on hit.",
           "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ],
             "isOnHit": true
           },
           "name_zh_TW": "愛歐尼亞狂熱",
@@ -23454,6 +23566,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/irelia/hud/icons2d/irelia_w.png",
           "description": "Irelia charges a strike that deals more damage as she charges. She takes reduced physical damage during the charge.",
           "stats": {
+            "baseDamage": [
+              10,
+              20,
+              30,
+              40,
+              50
+            ],
             "apRatio": 0.5,
             "totalAdRatio": 0.4,
             "cooldown": [
@@ -23651,13 +23770,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zyra/hud/icons2d/zyrap.png",
           "description": "Seeds spawn around Zyra periodically, becoming faster with level. Zyra can cast Deadly Spines or Grasping Roots near seeds to grow plants, who fight for Zyra.",
           "stats": {
-            "baseDamage": [
-              50,
-              50,
-              50,
-              50,
-              50
-            ],
             "apRatio": 0.7,
             "cooldown": [
               8,
@@ -23765,13 +23877,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zyra/hud/icons2d/zyraw.png",
           "description": "Zyra plants a seed, lasting up to 60 seconds. Deadly Spines and Grasping Roots cast near seeds will turn them into plants who fight for Zyra. Zyra can store multiple seeds at once, and killing enemies reduces Rampant Growth's recharge time.",
           "stats": {
-            "baseDamage": [
-              0.3499999940395355,
-              0.3499999940395355,
-              0.3499999940395355,
-              0.3499999940395355,
-              0.3499999940395355
-            ],
             "apRatio": 0.25,
             "range": 850,
             "damageType": "magic",
@@ -23991,13 +24096,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ashe/hud/icons2d/ashe_q.png",
           "description": "Ashe builds up Focus by attacking. At maximum Focus, Ashe can cast Ranger's Focus to consume all stacks of Focus, temporarily increasing her Attack Speed and transforming her basic attack into a powerful flurry attack for the duration.",
           "stats": {
-            "baseDamage": [
-              4,
-              4,
-              4,
-              4,
-              4
-            ],
             "apRatio": 0.25,
             "manaCost": [
               30
@@ -24107,13 +24205,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ashe/hud/icons2d/ashe_e.png",
           "description": "Ashe sends her Hawk Spirit on a scouting mission anywhere on the map.",
           "stats": {
-            "baseDamage": [
-              3,
-              3,
-              3,
-              3,
-              3
-            ],
             "apRatio": 0.75,
             "cooldown": [
               5,
@@ -24235,13 +24326,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/talon/hud/icons2d/talonp.png",
           "description": "Talon's spells Wound champions and large monsters, stacking up to 3 times. When Talon attacks a champion with 3 stacks of Wound, they bleed for heavy damage over time.",
           "stats": {
-            "baseDamage": [
-              80,
-              135,
-              190,
-              245,
-              300
-            ],
             "adRatio": 2.1,
             "damageType": "physical",
             "isDot": true,
@@ -24404,13 +24488,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/talon/hud/icons2d/talone.png",
           "description": "Talon vaults over any terrain or structure, up to a max distance. This ability has a low cooldown, but puts the used terrain on a long cooldown.",
           "stats": {
-            "baseDamage": [
-              625,
-              625,
-              625,
-              625,
-              625
-            ],
             "apRatio": 0.4,
             "range": 725,
             "damageType": "magic",
@@ -24682,11 +24759,11 @@
           "description": "Kassadin draws energy from spells cast in his vicinity. Upon charging up, Kassadin can use Force Pulse to damage and slow enemies in a cone in front of him.",
           "stats": {
             "baseDamage": [
-              70,
-              100,
-              130,
-              160,
-              190
+              80,
+              115,
+              150,
+              185,
+              220
             ],
             "apRatio": 0.7,
             "cooldown": [
@@ -24855,13 +24932,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/twitch/hud/icons2d/twitch_q.png",
           "description": "Twitch becomes Camouflaged for a short duration and gains Move Speed. When leaving Camouflage, Twitch gains Attack Speed for a short duration.When an enemy champion with Deadly Venom dies, Ambush's cooldown is reset.",
           "stats": {
-            "baseDamage": [
-              3,
-              3,
-              3,
-              3,
-              3
-            ],
             "cooldown": [
               16,
               16,
@@ -25092,15 +25162,7 @@
           "name": "Crimson Pact",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vladimir/hud/icons2d/vladimirp.png",
           "description": "Every 30 points of bonus Health gives Vladimir 1 Ability Power and every 1 point of Ability Power gives Vladimir 1.6 bonus Health (does not stack with itself).",
-          "stats": {
-            "baseDamage": [
-              30,
-              30,
-              30,
-              30,
-              30
-            ]
-          },
+          "stats": {},
           "name_zh_TW": "血色契約",
           "description_zh_TW": "每 30 點額外生命會增加弗拉迪米爾 1 點魔法攻擊，每 1 點魔法攻擊會增加弗拉迪米爾 1.6 點額外生命。（該效果不會迴圈累加）。",
           "name_zh_CN": "血色契约",
@@ -25377,15 +25439,7 @@
           "name": "Carnivore",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
           "description": "Whenever Cho'Gath kills a unit, he recovers Health and Mana. The values restored increase with Cho'Gath's level.",
-          "stats": {
-            "baseDamage": [
-              16,
-              16,
-              16,
-              16,
-              16
-            ]
-          },
+          "stats": {},
           "name_zh_TW": "肉食者",
           "description_zh_TW": "每當科加斯殺死一個單位，他將回復生命與魔力。當科加斯升級時，恢復量會跟著增加。",
           "name_zh_CN": "肉食者",
@@ -25606,11 +25660,11 @@
           "description": "Devours an enemy unit, dealing a high amount of true damage. If the target is killed, Cho'Gath grows, gaining maximum Health.",
           "stats": {
             "baseDamage": [
-              1200,
-              1200,
-              1200,
-              1200,
-              1200
+              300,
+              475,
+              650,
+              825,
+              1000
             ],
             "apRatio": 0.5,
             "cooldown": [
@@ -25677,15 +25731,7 @@
           "name": "Hextech Affinity",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
           "description": "Gain Move Speed while near allied towers and turrets deployed by Heimerdinger.",
-          "stats": {
-            "baseDamage": [
-              0.20000000298023224,
-              0.20000000298023224,
-              0.20000000298023224,
-              0.20000000298023224,
-              0.20000000298023224
-            ]
-          },
+          "stats": {},
           "name_zh_TW": "海克斯親合性",
           "description_zh_TW": "漢默丁格在友方防禦塔及炮臺附近時獲得額外跑速。",
           "name_zh_CN": "海克斯科技亲和",
@@ -26015,6 +26061,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/janna/hud/icons2d/jannaq.png",
           "description": "By creating a localized change in pressure and temperature, Janna is able to create a small storm that grows in size with time. She can activate the spell again to release the storm. On release this storm will fly towards the direction it was cast in, dealing damage and knocking away any enemies in its path.",
           "stats": {
+            "baseDamage": [
+              55,
+              90,
+              125,
+              160,
+              195
+            ],
             "cooldown": [
               14,
               14,
@@ -26194,13 +26247,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/janna/hud/icons2d/jannar.png",
           "description": "Janna surrounds herself in a magical storm, throwing enemies back. After the storm has settled, soothing winds heal nearby allies while the ability is active.",
           "stats": {
-            "baseDamage": [
-              300,
-              450,
-              600,
-              0,
-              0
-            ],
             "apRatio": 0.5,
             "cooldown": [
               130,
@@ -26376,13 +26422,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
           "description": "Jarvan IV calls upon the ancient kings of Demacia to shield him from harm and slow surrounding enemies.",
           "stats": {
-            "baseDamage": [
-              60,
-              80,
-              100,
-              120,
-              140
-            ],
             "totalAdRatio": 0.7,
             "cooldown": [
               9,
@@ -26436,11 +26475,11 @@
           "description": "Jarvan IV carries the pride of Demacia, passively granting him bonus Attack Speed. Activating Demacian Standard allows Jarvan IV to place a Demacian flag that deals magic damage on impact and grants Attack Speed to nearby allied champions.",
           "stats": {
             "baseDamage": [
-              10,
-              13,
-              16,
-              19,
-              22
+              80,
+              120,
+              160,
+              200,
+              240
             ],
             "apRatio": 0.8,
             "cooldown": [
@@ -26608,11 +26647,11 @@
           "description": "Mel unleashes a volley of projectiles that deal magic damage. Hitting an enemy champion reduces this ability's cooldown.",
           "stats": {
             "baseDamage": [
-              60,
-              60,
-              60,
-              60,
-              60
+              5,
+              10,
+              15,
+              20,
+              25
             ],
             "cooldown": [
               10,
@@ -26801,11 +26840,11 @@
           "description": "Mel strikes all enemies marked with Overwhelm regardless of their distance from her, dealing additional damage for each stack of Overwhelm.Ranks of Golden Eclipse increase Overwhelm's damage.",
           "stats": {
             "baseDamage": [
-              3,
-              4,
-              5,
-              6,
-              7
+              125,
+              200,
+              275,
+              350,
+              425
             ],
             "apRatio": 0.007,
             "cooldown": [
@@ -26905,6 +26944,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/yuumi/hud/icons2d/yuumiq.png",
           "description": "Yuumi fires a missile, dealing damage and slowing first target hit. It deals bonus damage and an enchanced slow if it takes at least 1.35 seconds to get to its target. While on her Best Friend, the slow is always enhanced and grants bonus On-Hit damage to her ally.While Attached, the missile can be controlled with your cursor for a brief period.",
           "stats": {
+            "baseDamage": [
+              60,
+              95,
+              130,
+              165,
+              200
+            ],
             "apRatio": 0.2,
             "cooldown": [
               6.5,
@@ -27527,11 +27573,11 @@
           "description": "Gragas samples his latest brew for 1 second. After finishing, he becomes boisterous and belligerent, dealing magic damage to all nearby enemies on his next basic attack and reducing damage received.",
           "stats": {
             "baseDamage": [
-              10,
-              14,
-              18,
-              22,
-              26
+              20,
+              50,
+              80,
+              110,
+              140
             ],
             "apRatio": 0.7,
             "cooldown": [
@@ -27729,13 +27775,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taric/hud/icons2d/taric_passive.png",
           "description": "Spellcasts empower Taric's next 2 basic attacks to deal bonus magic damage, reduce his spell cooldowns, and attack in quick succession.",
           "stats": {
-            "baseDamage": [
-              1,
-              1,
-              1,
-              1,
-              1
-            ],
             "damageType": "magic",
             "isOnHit": true
           },
@@ -27770,13 +27809,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taric/hud/icons2d/taric_q.png",
           "description": "Heals nearby allied champions based on charges stored. Bravado-empowered attacks grant a charge of Starlight's Touch.",
           "stats": {
-            "baseDamage": [
-              25,
-              25,
-              25,
-              25,
-              25
-            ],
             "apRatio": 0.15,
             "cooldown": [
               3,
@@ -27830,13 +27862,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taric/hud/icons2d/taric_w.png",
           "description": "Passively increase the Armor of Taric and any allied champion with Bastion.Actively shields an ally and grants them Bastion for as long as they remain near Taric. Taric's spells also cast off the ally with Bastion.",
           "stats": {
-            "baseDamage": [
-              7,
-              8,
-              9,
-              10,
-              11
-            ],
             "apRatio": 0.3,
             "cooldown": [
               15,
@@ -28235,6 +28260,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/senna/hud/icons2d/senna_r.png",
           "description": "Senna calls upon the relic stones of fallen Sentinels, splitting her relic cannon into a holy array of shadow and light. She then fires a global beam that shields allies from harm, while damaging enemies caught in the center.",
           "stats": {
+            "baseDamage": [
+              250,
+              400,
+              550,
+              700,
+              850
+            ],
             "apRatio": 0.7,
             "totalAdRatio": 1.15,
             "cooldown": [
@@ -28405,11 +28437,11 @@
           "description": "In human form, Nidalee lays a trap for unwary opponents that, when sprung, damages and reveals its target. As a cougar, she jumps in a direction, dealing damage in an area where she lands.",
           "stats": {
             "baseDamage": [
-              10,
-              20,
-              30,
               40,
-              50
+              80,
+              120,
+              160,
+              200
             ],
             "apRatio": 0.05,
             "cooldown": [
@@ -28597,13 +28629,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ziggs/hud/icons2d/ziggspassiveready.png",
           "description": "Periodically, Ziggs' next basic attack deals bonus magic damage. This cooldown is reduced whenever Ziggs uses an ability.",
           "stats": {
-            "baseDamage": [
-              80,
-              125,
-              170,
-              215,
-              260
-            ],
             "apRatio": 0.5,
             "cooldown": [
               12,
@@ -28777,11 +28802,11 @@
           "description": "Ziggs scatters proximity mines that detonate on enemy contact, dealing magic damage and slowing. Successive mine detonations on the same target deal reduced damage.",
           "stats": {
             "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
+              30,
+              70,
+              110,
+              150,
+              190
             ],
             "apRatio": 0.25,
             "cooldown": [
@@ -29572,13 +29597,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lux/hud/icons2d/luxprismawrap.png",
           "description": "Lux throws her wand and bends the light around any friendly target it touches, protecting them from enemy damage.",
           "stats": {
-            "baseDamage": [
-              2,
-              4,
-              6,
-              8,
-              10
-            ],
             "apRatio": 0.4,
             "cooldown": [
               12,
@@ -29704,6 +29722,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
           "description": "After gathering energy, Lux fires a beam of light that deals damage to all targets in the area. In addition, triggers Lux's passive ability and refreshes the Illumination debuff duration.",
           "stats": {
+            "baseDamage": [
+              300,
+              400,
+              500,
+              600,
+              700
+            ],
             "apRatio": 1.2,
             "cooldown": [
               60,
@@ -29771,13 +29796,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/blitzcrank/hud/icons2d/blitzcrankp.png",
           "description": "Blitzcrank gains a shield based on their mana when dropping to low health.",
           "stats": {
-            "baseDamage": [
-              0.3499999940395355,
-              0.3499999940395355,
-              0.3499999940395355,
-              0.3499999940395355,
-              0.3499999940395355
-            ],
             "shield": true
           },
           "name_zh_TW": "法力屏障",
@@ -30715,13 +30733,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nocturne/hud/icons2d/nocturne_shroudofdarkness.png",
           "description": "Nocturne empowers his blades, passively gaining Attack Speed. Activating Shroud of Darkness allows Nocturne to fade into the shadows, creating a magical barrier which blocks a single enemy ability and doubles his passive Attack Speed if successful.",
           "stats": {
-            "baseDamage": [
-              30,
-              35,
-              40,
-              45,
-              50
-            ],
             "apRatio": 1,
             "cooldown": [
               20,
@@ -31063,6 +31074,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/leesin/hud/icons2d/leesine1.png",
           "description": "Tempest: Lee Sin smashes the ground, sending out a shockwave that deals magic damage and reveals enemy units hit. If Tempest hits an enemy, Lee Sin can cast cripple.Cripple: Lee Sin cripples nearby enemies damaged by Tempest, reducing their Move Speed. Move Speed recovers gradually over the duration.",
           "stats": {
+            "baseDamage": [
+              35,
+              60,
+              85,
+              110,
+              135
+            ],
             "totalAdRatio": 0.9,
             "cooldown": [
               8,
@@ -31404,6 +31422,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kogmaw/hud/icons2d/kogmaw_livingartillery.png",
           "description": "Kog'Maw fires an artillery shell at a great distance dealing magic damage (increased significantly on low health enemies) and revealing non-stealthed targets. Additionally, multiple Living Artilleries in a short period of time cause them to cost additional Mana.",
           "stats": {
+            "baseDamage": [
+              100,
+              140,
+              180,
+              220,
+              260
+            ],
             "apRatio": 0.35,
             "totalAdRatio": 0.75,
             "cooldown": [
@@ -31685,6 +31710,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nilah/hud/icons2d/nilahr.png",
           "description": "Twirling her whip-blade in joyful exuberance, Nilah deals damage to enemies around her before pulling them closer with her weapon.",
           "stats": {
+            "baseDamage": [
+              125,
+              225,
+              325,
+              425,
+              525
+            ],
             "totalAdRatio": 1,
             "cooldown": [
               110,
@@ -31757,13 +31789,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/xayah/hud/icons2d/xayahpassive.png",
           "description": "After using an ability, Xayah's next basic attacks will hit all targets along their path and leave a Feather.",
           "stats": {
-            "baseDamage": [
-              6,
-              6,
-              6,
-              6,
-              6
-            ],
             "range": 1000,
             "isOnHit": true,
             "longRange": true
@@ -31856,13 +31881,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/xayah/hud/icons2d/xayahw.png",
           "description": "Xayah creates a storm of blades that increase her Attack Speed and damage while also granting her Move Speed if she attacks a champion.",
           "stats": {
-            "baseDamage": [
-              35,
-              40,
-              45,
-              50,
-              55
-            ],
             "cooldown": [
               18,
               17,
@@ -32152,13 +32170,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/amumu/hud/icons2d/amumu_w.png",
           "description": "Overcome by anguish, nearby enemies lose a percentage of their maximum Health each second and have their Curses refreshed.",
           "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ],
             "apRatio": 0.005,
             "cooldown": [
               1,
@@ -32272,6 +32283,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/amumu/hud/icons2d/amumu_r.png",
           "description": "Amumu entangles surrounding enemy units in bandages, applying his Curse, damaging and stunning them.",
           "stats": {
+            "baseDamage": [
+              200,
+              300,
+              400,
+              500,
+              600
+            ],
             "cooldown": [
               150,
               125,
@@ -32686,6 +32704,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/briar/hud/icons2d/briarw.png",
           "description": "Briar leaps forward and shatters her pillory, entering a Blood Frenzy that causes her to relentlessly pursue the nearest enemy (prioritizing champions). While frenzied, she gains increased Attack Speed and Move Speed, and her attacks deal damage in an area around her target.Briar can reactivate this ability while frenzied to take a CHOMP out of her target on her next attack, dealing additional damage based on their missing Health, and healing Briar based on the damage she deals.",
           "stats": {
+            "baseDamage": [
+              5,
+              20,
+              35,
+              50,
+              65
+            ],
             "totalAdRatio": 1.05,
             "cooldown": [
               14,
@@ -32880,13 +32905,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/pyke/hud/icons2d/pykepassive.png",
           "description": "When Pyke is hidden from enemies, he regenerates damage that he has recently taken from champions. Pyke also cannot gain extra Maximum Health from any source, and instead gains Bonus AD.",
           "stats": {
-            "baseDamage": [
-              14,
-              14,
-              14,
-              14,
-              14
-            ],
             "adRatio": 8,
             "damageType": "physical",
             "heal": true
@@ -32990,13 +33008,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/pyke/hud/icons2d/pykew.png",
           "description": "Pyke enters Camouflage and gains significant Move Speed that decays over time.",
           "stats": {
-            "baseDamage": [
-              45,
-              45,
-              45,
-              45,
-              45
-            ],
             "apRatio": 2,
             "cooldown": [
               14,
@@ -33313,6 +33324,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
           "description": "Mordekaiser pulls all enemies in an area.",
           "stats": {
+            "baseDamage": [
+              60,
+              80,
+              100,
+              120,
+              140
+            ],
             "apRatio": 0.45,
             "cooldown": [
               18,
@@ -33643,6 +33661,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/orianna/hud/icons2d/oriannar.png",
           "description": "Orianna commands her Ball to unleash a shockwave, dealing magic damage and launching nearby enemies towards the Ball after a short delay.",
           "stats": {
+            "baseDamage": [
+              225,
+              350,
+              475,
+              600,
+              725
+            ],
             "apRatio": 1.1,
             "cooldown": [
               110,
@@ -33741,6 +33766,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/renata/hud/icons2d/renata_q.png",
           "description": "Renata sends out a missile rooting the first enemy hit, and can recast the ability to throw the unit in a direction.",
           "stats": {
+            "baseDamage": [
+              80,
+              125,
+              170,
+              215,
+              260
+            ],
             "apRatio": 0.8,
             "cooldown": [
               16,
@@ -33848,6 +33880,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/renata/hud/icons2d/renata_e.png",
           "description": "Renata sends out a pair of chemtech missiles, shielding allies and damaging and slowing enemies hit.",
           "stats": {
+            "baseDamage": [
+              65,
+              95,
+              125,
+              155,
+              185
+            ],
             "apRatio": 0.55,
             "cooldown": [
               14,
@@ -34563,15 +34602,7 @@
           "name": "Friend of the Forest",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ivern/hud/icons2d/ivernp.png",
           "description": "Ivern cannot attack or be attacked by non-epic monsters. Ivern can create magical groves on jungle camps which grow over time. When the grove is fully grown, Ivern may free the monsters to receive gold and experience.",
-          "stats": {
-            "baseDamage": [
-              120,
-              120,
-              120,
-              120,
-              120
-            ]
-          },
+          "stats": {},
           "name_zh_TW": "森林之友",
           "description_zh_TW": "埃爾文無法攻擊非史詩野怪，也無法被非史詩野怪攻擊。埃爾文可以在野怪營地創造神奇的小花圈，小花圈可以持續生長。當小花圈完全長大時，埃爾文就可以還野怪自由，來獲得金錢與經驗。",
           "name_zh_CN": "森林之友",
@@ -34962,13 +34993,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
           "description": "Taliyah causes an area of ground to erupt and throws enemies within it in a direction of her choosing.",
           "stats": {
-            "baseDamage": [
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5
-            ],
             "apRatio": 0.4,
             "cooldown": [
               14,
@@ -35090,13 +35114,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
           "description": "Taliyah creates a very long wall and then surfs it.",
           "stats": {
-            "baseDamage": [
-              4,
-              4,
-              4,
-              4,
-              4
-            ],
             "cooldown": [
               180,
               150,
@@ -35659,6 +35676,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/karma/hud/icons2d/karma_r.png",
           "description": "Karma empowers her next ability to do an additional effect. Mantra is available at level 1 and does not require a skill point.",
           "stats": {
+            "baseDamage": [
+              40,
+              100,
+              160,
+              220,
+              280
+            ],
             "apRatio": 0.3,
             "cooldown": [
               40,
@@ -36453,13 +36477,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
           "description": "Riven steps forward a short distance and blocks incoming damage.",
           "stats": {
-            "baseDamage": [
-              70,
-              95,
-              120,
-              145,
-              170
-            ],
             "totalAdRatio": 1.1,
             "cooldown": [
               10,
@@ -36514,8 +36531,8 @@
               100,
               150,
               200,
-              200,
-              200
+              250,
+              300
             ],
             "totalAdRatio": 0.55,
             "cooldown": [
@@ -36663,6 +36680,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/fiddlesticks/hud/icons2d/fiddlesticksw.png",
           "description": "Fiddlesticks drains health from nearby enemies, dealing bonus execute damage at the end of the duration.",
           "stats": {
+            "baseDamage": [
+              60,
+              90,
+              120,
+              150,
+              180
+            ],
             "apRatio": 0.45,
             "cooldown": [
               10,
@@ -36788,11 +36812,11 @@
           "description": "A murder of crows flock wildly around Fiddlesticks, dealing damage per second to all enemy units in the area.",
           "stats": {
             "baseDamage": [
-              125,
-              225,
-              325,
-              0,
-              0
+              150,
+              250,
+              350,
+              450,
+              550
             ],
             "apRatio": 0.45,
             "cooldown": [
@@ -36963,13 +36987,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kalista/hud/icons2d/kalista_w.png",
           "description": "Gain bonus damage when Kalista and her Oathsworn strike the same target. Activate to send a soul to scout out the path, revealing the area in front of it.",
           "stats": {
-            "baseDamage": [
-              80,
-              80,
-              80,
-              80,
-              80
-            ],
             "cooldown": [
               30,
               30,
@@ -37070,13 +37087,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kalista/hud/icons2d/kalista_r.png",
           "description": "Kalista teleports the Oathsworn ally to herself. They gain the ability to dash toward a position, knocking enemy champions back.",
           "stats": {
-            "baseDamage": [
-              1,
-              1.5,
-              2,
-              0,
-              0
-            ],
             "cooldown": [
               160,
               140,
@@ -37140,13 +37150,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/milio/hud/icons2d/milio_p.png",
           "description": "Milio's abilities enchant allies on touch, making their next damage deal a burst of extra damage and burn the target.",
           "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ],
             "tags": [
               "PositiveEffect_Boon"
             ],
@@ -37183,6 +37186,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/milio/hud/icons2d/milio_q.png",
           "description": "Kick a ball that knocks back an enemy. The ball launches upward on hit and falls toward the enemy, damaging and slowing enemies in the area upon impact.",
           "stats": {
+            "baseDamage": [
+              80,
+              140,
+              200,
+              260,
+              320
+            ],
             "apRatio": 1.2,
             "manaCost": [
               50,
@@ -37419,13 +37429,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ornn/hud/icons2d/ornnp.png",
           "description": "Ornn gains an additional bonus Armor and Magic Resist from all sources.Ornn can spend gold to forge non-consumable items anywhere.Additionally, he can create masterwork items for himself and for his allies.",
           "stats": {
-            "baseDamage": [
-              0.75,
-              0.75,
-              0.75,
-              0.75,
-              0.75
-            ],
             "isAoe": true
           },
           "name_zh_TW": "活火爐",
@@ -37522,11 +37525,11 @@
           "description": "Ornn advances, breathing fire. Enemies hit by the final gout of flame become Brittle.",
           "stats": {
             "baseDamage": [
-              100,
-              150,
-              200,
-              250,
-              300
+              80,
+              130,
+              180,
+              230,
+              280
             ],
             "cooldown": [
               12,
@@ -37879,13 +37882,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/sivir/hud/icons2d/sivir_e.png",
           "description": "Creates a magical barrier that blocks a single enemy ability cast on Sivir. She receives health and a burst of movement speed if a spell is blocked.",
           "stats": {
-            "baseDamage": [
-              1.5,
-              1.5,
-              1.5,
-              1.5,
-              1.5
-            ],
             "apRatio": 0.5,
             "cooldown": [
               24,
@@ -38034,11 +38030,11 @@
           "description": "Throws a spear of ice that shatters when it hits an enemy, dealing magic damage and slowing Move Speed. Shards pass through the target, dealing the same damage to other enemies hit.",
           "stats": {
             "baseDamage": [
-              1.5,
-              1.5,
-              1.5,
-              1.5,
-              1.5
+              80,
+              115,
+              150,
+              185,
+              220
             ],
             "apRatio": 0.75,
             "cooldown": [
@@ -38516,6 +38512,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/annie/hud/icons2d/annie_r1.png",
           "description": "Annie wills her bear Tibbers to life, dealing damage to units in the area. Tibbers can attack and also burns enemies that stand near him.",
           "stats": {
+            "baseDamage": [
+              150,
+              275,
+              400,
+              525,
+              650
+            ],
             "apRatio": 0.75,
             "cooldown": [
               130,
@@ -39260,11 +39263,11 @@
           "description": "Illaoi leaps to her target, dealing physical damage and causing nearby Tentacles to also swing at the target.",
           "stats": {
             "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
+              20,
+              30,
+              40,
+              50,
+              60
             ],
             "adRatio": 0.035,
             "cooldown": [
@@ -39319,13 +39322,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/illaoi/hud/icons2d/illaoi_e.png",
           "description": "Illaoi rips the spirit from a foe's body, forcing it to stand before her. Spirits echo a percentage of the damage they take to the original target. If killed, or if the target gets too far from the spirit, the target will become a Vessel and begin spawning Tentacles.",
           "stats": {
-            "baseDamage": [
-              0.25,
-              0.30000001192092896,
-              0.3499999940395355,
-              0.4000000059604645,
-              0.44999998807907104
-            ],
             "cooldown": [
               16,
               15,
@@ -39454,13 +39450,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/reksai/hud/icons2d/reksai_passive.png",
           "description": "Rek'Sai generates Fury by Attacking and hitting with basic Abilities. She consumes this Fury while Burrowed to restore health.",
           "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ],
             "heal": true
           },
           "name_zh_TW": "憤怒沙蟲",
@@ -39495,11 +39484,11 @@
           "description": "Rek'Sai's next 3 basic attacks deal bonus Physical Damage to nearby enemies.While Burrowed, Rek'Sai launches a burst of void-charged earth that damages and reveals enemies hit.",
           "stats": {
             "baseDamage": [
-              5,
-              10,
-              15,
-              20,
-              25
+              50,
+              80,
+              110,
+              140,
+              170
             ],
             "adRatio": 0.3,
             "cooldown": [
@@ -39769,11 +39758,11 @@
           "description": "Kled throws a bear trap that damages and hooks an enemy champion. If shackled for a short duration, the target takes additional physical damage and is yanked toward Kled.When dismounted, this ability is replaced by Pocket Pistol, a ranged gun blast that knocks back Kled and restores courage.",
           "stats": {
             "baseDamage": [
-              35,
-              50,
-              65,
+              30,
+              55,
               80,
-              95
+              105,
+              130
             ],
             "totalAdRatio": 0.6,
             "cooldown": [
@@ -40111,13 +40100,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/locke/hud/icons2d/locke_w.png",
           "description": "Locke ignites his soul, gaining Attack Speed and Move Speed, and dealing damage to himself. At the end of the duration, Locke will heal back a portion of the damage he takes during the effect.",
           "stats": {
-            "baseDamage": [
-              40,
-              60,
-              80,
-              100,
-              120
-            ],
             "cooldown": [
               20,
               18,
@@ -40707,11 +40689,11 @@
           "description": "Diana creates three orbiting spheres that detonate on contact with enemies to deal damage in an area. She also gains a temporary shield that absorbs damage. If her third sphere detonates, the shield gains additional strength.",
           "stats": {
             "baseDamage": [
-              5,
-              5,
-              5,
-              5,
-              5
+              20,
+              32,
+              44,
+              56,
+              68
             ],
             "apRatio": 0.18,
             "cooldown": [
@@ -40834,11 +40816,11 @@
           "description": "Diana reveals and draws in all nearby enemies and slows them.If Diana pulls in one or more enemy champions, the moonlight crashes down onto her after a short delay, dealing magic damage in an area around her, increased for each target beyond the first pulled.",
           "stats": {
             "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
+              200,
+              300,
+              400,
+              500,
+              600
             ],
             "apRatio": 0.6,
             "cooldown": [
@@ -40940,11 +40922,11 @@
           "description": "Vi charges her gauntlets and unleashes a vault shattering punch, carrying her forward. Enemies she hits are knocked back and receive a stack of Denting Blows.",
           "stats": {
             "baseDamage": [
-              15,
-              15,
-              15,
-              15,
-              15
+              40,
+              60,
+              80,
+              100,
+              120
             ],
             "adRatio": 0.6,
             "cooldown": [
@@ -41350,6 +41332,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/gnar/hud/icons2d/gnar_e.png",
           "description": "Gnar leaps to a location and bounces off the head of any unit he lands on, traveling further.Mega Gnar is too large to bounce and instead lands with earth-shattering force, dealing damage in an area around him.",
           "stats": {
+            "baseDamage": [
+              50,
+              85,
+              120,
+              155,
+              190
+            ],
             "apRatio": 6,
             "hpRatio": 0.06,
             "cooldown": [
@@ -41743,13 +41732,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zoe/hud/icons2d/zoe_p.png",
           "description": "Zoe's next basic attack after casting a spell deals bonus magic damage.",
           "stats": {
-            "baseDamage": [
-              20,
-              20,
-              20,
-              20,
-              20
-            ],
             "apRatio": 0.2,
             "damageType": "magic",
             "isOnHit": true
@@ -41852,11 +41834,11 @@
           "description": "Zoe can pick up the remnants of enemy summoner spell and active item casts and cast them once herself. Whenever she casts a summoner spell, she gains 3 missiles that fire at the nearest target.",
           "stats": {
             "baseDamage": [
-              15,
-              25,
-              35,
               45,
-              55
+              75,
+              105,
+              135,
+              165
             ],
             "apRatio": 0.1,
             "cooldown": [
@@ -41970,13 +41952,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zoe/hud/icons2d/zoe_r.png",
           "description": "Blink to a nearby position for 1 second. Then blink back.",
           "stats": {
-            "baseDamage": [
-              1.5,
-              2,
-              2.5,
-              3,
-              3.5
-            ],
             "apRatio": 0.6,
             "cooldown": [
               11,
@@ -42427,11 +42402,11 @@
           "description": "Renekton slashes his target twice, dealing moderate physical damage and stuns them for 0.75 seconds. If Renekton has more than 50 Fury, he slashes his target three times, destroying damage shields on the target, dealing high physical damage, and stunning them for 1.5 seconds.",
           "stats": {
             "baseDamage": [
-              5,
-              20,
-              35,
-              50,
-              65
+              10,
+              40,
+              70,
+              100,
+              130
             ],
             "cooldown": [
               16,
@@ -42544,6 +42519,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/renekton/hud/icons2d/renekton_r.png",
           "description": "Renekton transforms into the Tyrant form, gaining bonus Health and dealing damage to enemies around him. While in this form, Renekton gains Fury periodically.",
           "stats": {
+            "baseDamage": [
+              60,
+              150,
+              240,
+              330,
+              420
+            ],
             "apRatio": 0.1,
             "totalAdRatio": 0.1,
             "cooldown": [
@@ -42704,13 +42686,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/urgot/hud/icons2d/urgot_w.png",
           "description": "Urgot slows himself while he unloads his weapon on nearby enemies. Prioritizes enemy champions Urgot has recently struck with other abilities and triggers Echoing Flames.",
           "stats": {
-            "baseDamage": [
-              12,
-              12,
-              12,
-              12,
-              12
-            ],
             "adRatio": 0.2,
             "cooldown": [
               12,
@@ -42920,13 +42895,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kindred/hud/icons2d/kindred_passive.png",
           "description": "Kindred can mark targets to Hunt. Successfully completing a Hunt permanently empowers Kindred's basic abilities. Every 4 hunts completed also increases Kindred's basic attack range.",
           "stats": {
-            "baseDamage": [
-              4,
-              4,
-              4,
-              4,
-              4
-            ],
             "isOnHit": true
           },
           "name_zh_TW": "鏡爪印記",
@@ -43022,11 +42990,11 @@
           "description": "Wolf enrages and attacks enemies around him.  Lamb passively gains stacks by moving and attacking. When fully charged, Lamb's next attack restores health.",
           "stats": {
             "baseDamage": [
-              0.014999999664723873,
-              0.014999999664723873,
-              0.014999999664723873,
-              0.014999999664723873,
-              0.014999999664723873
+              25,
+              30,
+              35,
+              40,
+              45
             ],
             "apRatio": 0.2,
             "cooldown": [
@@ -43137,13 +43105,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/kindred/hud/icons2d/kindred_r.png",
           "description": "Lamb grants all living things inside a zone a respite from death. Until the effect ends, nothing can die. At the end, units are healed.",
           "stats": {
-            "baseDamage": [
-              225,
-              300,
-              375,
-              400,
-              400
-            ],
             "apRatio": 0.22,
             "cooldown": [
               160,
@@ -43371,13 +43332,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/elise/hud/icons2d/elisehumane.png",
           "description": "Human Form: Stuns the first enemy unit hit and reveals them if they are not stealthed.Spider Form: Elise and her Spiderlings ascend into the air and then descend upon target enemy. After descending on an enemy target, Elise's bonus damage and healing from Spider Queen is increased.",
           "stats": {
-            "baseDamage": [
-              12,
-              11.5,
-              11,
-              10.5,
-              10
-            ],
             "apRatio": 0.7,
             "cooldown": [
               12,
@@ -43437,11 +43391,11 @@
           "description": "Transforms into a menacing spider, reducing her attack range in exchange for Move Speed, new abilities, and a Spiderling swarm that will attack her foes.",
           "stats": {
             "baseDamage": [
-              10,
-              20,
-              30,
-              40,
-              50
+              14,
+              24,
+              34,
+              44,
+              54
             ],
             "apRatio": 0.15,
             "cooldown": [
@@ -43913,13 +43867,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_w.png",
           "description": "Braum leaps to a target allied champion or minion. On arrival, Braum and the ally gain Armor and Magic Resist for a few seconds.",
           "stats": {
-            "baseDamage": [
-              3,
-              3,
-              3,
-              3,
-              3
-            ],
             "apRatio": 0.2,
             "cooldown": [
               12,
@@ -43971,13 +43918,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_e.png",
           "description": "Braum raises his shield in a direction for several seconds, intercepting all projectiles causing them to hit him and be destroyed. He negates the damage of the first attack completely and reduces the damage of all subsequent attacks from this direction.",
           "stats": {
-            "baseDamage": [
-              3,
-              3.25,
-              3.5,
-              3.75,
-              4
-            ],
             "apRatio": 0.6,
             "cooldown": [
               16,
@@ -44650,13 +44590,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/hud/icons2d/akali_p.png",
           "description": "Dealing spell damage to a champion creates a ring of energy around them. Exiting that ring empowers Akali's next Attack with bonus range and damage.",
           "stats": {
-            "baseDamage": [
-              0.8999999761581421,
-              0.8999999761581421,
-              0.8999999761581421,
-              0.8999999761581421,
-              0.8999999761581421
-            ],
             "apRatio": 0.55,
             "adRatio": 0.6,
             "damageType": "physical",
@@ -44759,13 +44692,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/hud/icons2d/akali_w.png",
           "description": "Akali drops a cover of smoke and briefly gains Move Speed. While inside the shroud, Akali becomes invisible and unable to be selected by enemy spells and attacks. Attacking or using abilities will briefly reveal her.",
           "stats": {
-            "baseDamage": [
-              140,
-              140,
-              140,
-              140,
-              140
-            ],
             "apRatio": 1.2,
             "cooldown": [
               20,
@@ -45038,6 +44964,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zeri/hud/icons2d/zeriw.png",
           "description": "Zeri fires an electric pulse that slows and damages the first enemy hit. If the pulse hits a wall it expands into a long range laser.",
           "stats": {
+            "baseDamage": [
+              30,
+              70,
+              110,
+              150,
+              190
+            ],
             "apRatio": 0.5,
             "adRatio": 1,
             "cooldown": [
@@ -45100,6 +45033,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zeri/hud/icons2d/zerie.png",
           "description": "Zeri dashes a short distance and energizes Burst Fire to pierce through enemies. She will vault and grind over any terrain she touches.",
           "stats": {
+            "baseDamage": [
+              22,
+              24,
+              26,
+              28,
+              30
+            ],
             "apRatio": 0.6,
             "cooldown": [
               24,
@@ -45156,6 +45096,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/zeri/hud/icons2d/zerir.png",
           "description": "Zeri discharges a nova of electricity and overcharges herself, gaining increased damage and stacking Move Speed that refreshes and gets stronger every time she hits an enemy champion. While overcharged, Burst fire becomes a faster triple shot that chains lightning between enemies.",
           "stats": {
+            "baseDamage": [
+              150,
+              250,
+              350,
+              450,
+              550
+            ],
             "apRatio": 0.15,
             "cooldown": [
               80,
@@ -45322,13 +45269,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lulu/hud/icons2d/lulu_whimsy.png",
           "description": "If cast on an ally, grants them Attack Speed and Move Speed for a short time. If cast on an enemy, turns them into an adorable critter that can't attack or cast spells.",
           "stats": {
-            "baseDamage": [
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25
-            ],
             "apRatio": 0.001,
             "cooldown": [
               18,
@@ -45547,6 +45487,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/neeko/hud/icons2d/neeko_q.png",
           "description": "Neeko throws a seed dealing magic damage. The seed blooms again on hitting champions or killing units.",
           "stats": {
+            "baseDamage": [
+              60,
+              110,
+              160,
+              210,
+              260
+            ],
             "apRatio": 0.6,
             "cooldown": [
               9,
@@ -45604,6 +45551,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/neeko/hud/icons2d/neeko_w.png",
           "description": "Neeko passively deals bonus magic damage every third attack, briefly increasing her move speed. Neeko can activate to send a clone in a direction and recast to change the direction of the clone.",
           "stats": {
+            "baseDamage": [
+              30,
+              65,
+              100,
+              135,
+              170
+            ],
             "apRatio": 0.6,
             "cooldown": [
               16,
@@ -45653,6 +45607,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/neeko/hud/icons2d/neeko_e.png",
           "description": "Neeko slings a tangle that damages and roots everything it passes through. If the tangle kills an enemy or passes through a champion, it becomes larger, faster, and roots for longer.",
           "stats": {
+            "baseDamage": [
+              80,
+              115,
+              150,
+              185,
+              220
+            ],
             "apRatio": 0.65,
             "cooldown": [
               12,
@@ -45712,6 +45673,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/neeko/hud/icons2d/neeko_r.png",
           "description": "After a short preparation, Neeko leaps into the air, knocking up all nearby enemies. Upon landing, nearby enemies are damaged and stunned. The preparation is hidden if Neeko is disguised.",
           "stats": {
+            "baseDamage": [
+              150,
+              350,
+              550,
+              750,
+              950
+            ],
             "apRatio": 1.2,
             "cooldown": [
               120,
@@ -45881,13 +45849,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/quinn/hud/icons2d/quinn_w.png",
           "description": "Passively grants Quinn Attack Speed and Move Speed after she attacks a Harrier target. Activate to have Valor reveal a large area nearby.",
           "stats": {
-            "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
-            ],
             "apRatio": 0.9,
             "cooldown": [
               50,
@@ -46279,6 +46240,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akshan/hud/icons2d/akshan_r.png",
           "description": "Akshan locks onto an enemy champion and starts storing bullets. When released, he fires all stored bullets, dealing damage based on missing health to the first champion, minion, or structure hit.",
           "stats": {
+            "baseDamage": [
+              25,
+              35,
+              45,
+              55,
+              65
+            ],
             "cooldown": [
               100,
               85,
@@ -46393,6 +46361,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/nunu/hud/icons2d/nunuq.png",
           "description": "Willump takes a bite out of a minion, monster, or enemy champion, dealing damage and healing himself.",
           "stats": {
+            "baseDamage": [
+              60,
+              100,
+              140,
+              180,
+              220
+            ],
             "apRatio": 0.65,
             "hpRatio": 0.05,
             "cooldown": [
@@ -46825,13 +46800,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rakan/hud/icons2d/rakan_e.png",
           "description": "Flies to an allied champion granting them a shield. Can be re-cast for free for a short duration.",
           "stats": {
-            "baseDamage": [
-              5,
-              5,
-              5,
-              5,
-              5
-            ],
             "apRatio": 0.7,
             "manaCost": [
               40,
@@ -46988,6 +46956,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
           "description": "K'Sante strikes, damaging and slowing enemies in a short line.On hit, grants a stack of Ntofo Strikes. At 2 stacks, K'Sante fires a shockwave that pulls enemies in.When All Out, cooldown is reduced.",
           "stats": {
+            "baseDamage": [
+              70,
+              100,
+              130,
+              160,
+              190
+            ],
             "adRatio": 0.4,
             "cooldown": [
               3.5,
@@ -47415,6 +47390,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/cassiopeia/hud/icons2d/cassiopeia_e.png",
           "description": "Cassiopeia lets loose an attack that deals increased damage to Poisoned targets and heals her for a percentage of the damage dealt. If the target dies from this attack, Cassiopeia regains Mana.",
           "stats": {
+            "baseDamage": [
+              20,
+              45,
+              70,
+              95,
+              120
+            ],
             "cooldown": [
               0.75,
               0.75,
@@ -47826,15 +47808,7 @@
           "name": "Spiked Shell",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rammus/hud/icons2d/armordillo_scavengearmor.png",
           "description": "Rammus gains bonus Attack Damage scaling with his Armor and Magic Resistance.",
-          "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ]
-          },
+          "stats": {},
           "name_zh_TW": "錐刺甲殼",
           "description_zh_TW": "拉姆斯的物攻會隨著物防與魔防提升而增加。",
           "name_zh_CN": "锥刺甲壳",
@@ -48028,6 +48002,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/rammus/hud/icons2d/armordillo_recklesscharge.png",
           "description": "Rammus hops into the air and slams down at a target area, dealing magic damage and slowing enemies. If cast while Rammus is in Powerball, Rammus knocks up enemies near the center as well.",
           "stats": {
+            "baseDamage": [
+              150,
+              250,
+              350,
+              450,
+              550
+            ],
             "apRatio": 0.6,
             "cooldown": [
               120,
@@ -48201,13 +48182,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/anivia/hud/icons2d/anivia_w.png",
           "description": "Anivia condenses the moisture in the air into an impassable wall of ice to block all movement. The wall only lasts a short duration before it melts.",
           "stats": {
-            "baseDamage": [
-              5,
-              5,
-              5,
-              5,
-              5
-            ],
             "cooldown": [
               17,
               17,
@@ -48313,6 +48287,13 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/anivia/hud/icons2d/anivia_r.png",
           "description": "Anivia summons a driving rain of ice and hail to damage her enemies and slow their advance.",
           "stats": {
+            "baseDamage": [
+              30,
+              45,
+              60,
+              75,
+              90
+            ],
             "apRatio": 0.125,
             "cooldown": [
               4,
@@ -48386,13 +48367,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/bard/hud/icons2d/bard_passive.png",
           "description": "Meeps: Bard attracts lesser spirits that assist with his basic attacks to deal extra magic damage. When Bard has collected enough  Chimes, his meeps will also deal damage in an area and slow enemies hit.Chimes: Ancient chimes randomly appear for Bard to collect. These grant experience, restore mana, and provide out of combat Move Speed.",
           "stats": {
-            "baseDamage": [
-              30,
-              30,
-              30,
-              30,
-              30
-            ],
             "apRatio": 0.4,
             "ccType": "slow",
             "ccDuration": 1,
@@ -48490,13 +48464,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/bard/hud/icons2d/bard_w.png",
           "description": "Reveals a Health shrine which powers up over a short time, disappearing after healing and speeding up the first ally that touches it.",
           "stats": {
-            "baseDamage": [
-              3,
-              3,
-              3,
-              3,
-              3
-            ],
             "apRatio": 0.4,
             "manaCost": [
               70
@@ -48543,13 +48510,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/bard/hud/icons2d/bard_e.png",
           "description": "Bard opens a portal in nearby terrain. Allies and enemies alike can take a one-way trip through that terrain by moving into the portal.",
           "stats": {
-            "baseDamage": [
-              10,
-              10,
-              10,
-              10,
-              10
-            ],
             "apRatio": 0.4,
             "cooldown": [
               22,
@@ -48989,11 +48949,11 @@
           "description": "Evelynn strikes out with her Lasher, dealing damage to the first unit hit. Then, Evelynn can shoot a line of spikes at nearby foes a few times.",
           "stats": {
             "baseDamage": [
+              25,
               30,
               35,
               40,
-              45,
-              50
+              45
             ],
             "apRatio": 0.25,
             "cooldown": [
@@ -49052,13 +49012,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
           "description": "Evelynn curses her target, causing her next attack or spell after a delay to charm her target and reduce their magic resist.",
           "stats": {
-            "baseDamage": [
-              2,
-              2,
-              2,
-              2,
-              2
-            ],
             "apRatio": 0.6,
             "cooldown": [
               15,

@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
+import { levelUpDamage, type BinSpell } from "./ability-damage";
 
 const DATA_DIR = resolve(__dirname, "..", process.env.MAYHEM_DATA_DIR ?? "data/internal");
 const ABILITIES_PATH = join(DATA_DIR, "abilities.json");
@@ -218,24 +219,6 @@ function extractRatios(
 
 function round(n: number): number {
   return Math.round(n * 1000) / 1000;
-}
-
-function extractBaseDamage(spell: SpellData["mSpell"]): number[] | undefined {
-  if (!spell) return undefined;
-
-  // Look in DataValues for BaseDamage / SpellBaseDamage
-  const dv = (spell.DataValues ?? []).find((d) =>
-    /base.*damage|spell.*base.*damage/i.test(d.name),
-  );
-  if (dv?.values) return dedup(dv.values);
-
-  // Fallback: first mEffectAmount with values
-  const eff = (spell.mEffectAmount ?? []).find(
-    (e) => e.value && e.value.some((v) => v > 0),
-  );
-  if (eff?.value) return dedup(eff.value);
-
-  return undefined;
 }
 
 function detectCC(
@@ -476,8 +459,8 @@ async function main() {
       const desc = ddDescs[i] || existingAbility.description || "";
 
       if (spell) {
-        // Base damage
-        const baseDmg = extractBaseDamage(spell);
+        // Flat damage by rank from Riot's level-up list (scripts/ability-damage.ts)
+        const baseDmg = levelUpDamage(spell as BinSpell);
         if (baseDmg && baseDmg.some((v) => v > 0)) stats.baseDamage = baseDmg;
 
         // Ratios
