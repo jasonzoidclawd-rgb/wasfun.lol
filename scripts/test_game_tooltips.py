@@ -1,9 +1,12 @@
 """scripts/game_tooltips.py: Riot's tooltip templates filled with the Mayhem (Kiwi) numbers."""
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from game_tooltips import Gap, Spell, _display_hints, item_owners, item_sections, probe_calculation, render
+from game_tooltips import Gap, build, Spell, _display_hints, item_owners, item_sections, probe_calculation, render
 
 # Sterak's Gage 3053, trimmed from items.cdtb.bin (26.22): Rift Lifeline 90 s, Kiwi 60 s and a 70% shield.
 STERAKS = {"Items/3053": {
@@ -107,6 +110,18 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaises(Gap):
             probe_calculation(entry, "C", [1])
 
+
+
+class MissingStringsTest(unittest.TestCase):
+    def test_a_missing_stringtable_stops_the_build_instead_of_writing_an_empty_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            (raw / "kiwi.bin.json").write_text("{}")
+            (raw / "strings").mkdir()
+            (raw / "strings" / "en_us.json").write_text(json.dumps({"entries": {}}))
+            with self.assertRaises(SystemExit) as stop:
+                build(raw)
+            self.assertIn("stringtable", str(stop.exception))
 
 if __name__ == "__main__":
     unittest.main()

@@ -565,7 +565,10 @@ def build(raw: Path, *, champions: list[str] | None = None) -> tuple[dict[str, A
     for loc in LOCALES:
         path = raw / "strings" / f"{loc['cdragon']}.full.json"
         path = path if path.exists() else raw / "strings" / f"{loc['cdragon']}.json"
-        tables[loc["code"]] = json.loads(path.read_text()) if path.exists() else {}
+        if not path.exists():
+            # An empty table would publish an empty file over the good one.
+            raise SystemExit(f"game_tooltips: no {loc['cdragon']} stringtable in {raw / 'strings'}")
+        tables[loc["code"]] = json.loads(path.read_text())
     champ_files = sorted(p for p in (raw / "spells").glob("*.json") if not p.name.endswith(".record.json"))
     if champions:
         champ_files = [p for p in champ_files if p.stem in champions]
