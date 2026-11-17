@@ -244,6 +244,21 @@ class TrafficReportTests(unittest.TestCase):
         body = tr.render(tr.build_report({}, NOW, fake_fetch()), {})
         self.assertIn("尚未設定 `BING_WEBMASTER_API_KEY`", body)
 
+    def test_bing_site_without_scheme_still_matches(self):
+        self.assertEqual(tr.bing_site([{"Url": "wasfun.lol", "IsVerified": True}]), "wasfun.lol")
+        self.assertIsNone(tr.bing_site([{"Url": "https://wasfun.lol/", "IsVerified": False}]))
+
+    def test_bing_missing_site_error_lists_what_the_key_sees(self):
+        other = {**BING, "GetUserSites": {"d": [
+            {"Url": "https://example.com/", "IsVerified": True},
+            {"Url": "https://wasfun.lol/", "IsVerified": False},
+        ]}}
+        error = tr.collect_bing("k", NOW.date(), bing_fetch(other))["error"]
+        self.assertIn("https://example.com/", error)
+        self.assertIn("https://wasfun.lol/（未驗證）", error)
+        empty = {**BING, "GetUserSites": {"d": []}}
+        self.assertIn("沒有任何網站", tr.collect_bing("k", NOW.date(), bing_fetch(empty))["error"])
+
     def test_previous_state_tolerates_garbage(self):
         self.assertEqual(tr.load_previous_state(None), {})
         self.assertEqual(tr.load_previous_state("no marker"), {})
