@@ -13,7 +13,10 @@ export function formatPatchDate(value: string | null | undefined, locale: string
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
+  // A bare "2026-11-03" is a calendar day, parsed as UTC midnight: format it in
+  // UTC so a build in a zone west of UTC does not show the day before.
+  const timeZone = /^\d{4}-\d{2}-\d{2}$/.test(value) ? "UTC" : undefined;
+  return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone }).format(date);
 }
 
 export function buildPatchHeroChrome(
