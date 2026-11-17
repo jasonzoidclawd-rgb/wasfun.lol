@@ -105,11 +105,21 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual((render.ease(-1), render.ease(0.5), render.ease(2)), (0.0, 0.5, 1.0))
 
     def test_checked_in_storyboards_pass_the_ledger(self):
+        # Checked against the patch of the claims they cite, not the live one: a
+        # new game patch makes every board stale for rendering (render.check
+        # still refuses it), and must not fail the Update Data run that
+        # publishes that patch (run 44196475261, 26.23, 2026-11-17).
+        claims = json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8"))
+        written_for = max((claim["patch"] for claim in claims), key=lambda p: tuple(map(int, p.split("."))))
         boards = sorted((ROOT / "data/shorts/boards").glob("*.json"))
         self.assertTrue(boards)
         for path in boards:
             with self.subTest(path.name):
-                self.assertEqual(render.check(json.loads(path.read_text(encoding="utf-8"))), [])
+                self.assertEqual(render.check(json.loads(path.read_text(encoding="utf-8")), current=written_for), [])
+
+    def test_a_board_is_stale_once_the_game_patch_moves_past_its_claims(self):
+        board = json.loads(sorted((ROOT / "data/shorts/boards").glob("*.json"))[0].read_text(encoding="utf-8"))
+        self.assertTrue(any("stale claim" in error for error in render.check(board, current="99.1")))
 
 
 if __name__ == "__main__":
