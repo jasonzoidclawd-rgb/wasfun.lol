@@ -648,6 +648,24 @@ class SameNameTests(unittest.TestCase):
         self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats),
                          (None, ["override names Q2BaseDamage twice: q2basedamage, {ac1126c6}"]))
 
+    def test_calculation_names_and_buff_inputs_ignore_case_and_hashing(self):
+        lee, stats = _spell(LEE_Q, "LeeSinQOne"), {"bonus_ad": 0}
+        for name in ("recastdamage", "{75fcff8e}"):
+            self.assertEqual(evaluate(lee, name, rank=1, stats=stats), (80.0, []), name)
+        udyr = {"calculations": {"E": calc({"__type": "PercentageOfBuffNameElapsed", "buffName": "{c295b00e}",
+                                            "Coefficient": 2.0})}}
+        for key in ("elapsed.{c295b00e}", "elapsed.UdyrEActivation", "elapsed.udyreactivation"):
+            self.assertEqual(evaluate(udyr, "E", stats={key: 0.25}), (0.5, []), key)
+        self.assertEqual(evaluate(udyr, "E", stats={"elapsed.UdyrEActivation": 0.25, "elapsed.{c295b00e}": 0.5}),
+                         (None, ["input elapsed.{c295b00e} given twice: elapsed.UdyrEActivation, elapsed.{c295b00e}"]))
+        self.assertEqual(evaluate(KSANTE_Q, "{9c9367bc}", stats={"stacks.{6244221a}": 10, "stacks.{E3B83F84}": 20}),
+                         (30.0, []))
+        pick = {"calculations": {"Pick": {"__type": "GameCalculationConditional", "mConditionalGameCalculation": "A",
+                                          "mDefaultGameCalculation": "B"},
+                                 "A": calc({"__type": N, "mNumber": 1.0}), "B": calc({"__type": N, "mNumber": 2.0})}}
+        for key in ("condition.Pick", "condition.pick", f"condition.{{{spell_formula.fnv1a('Pick')}}}"):
+            self.assertEqual(evaluate(pick, "Pick", stats={key: 0}), (2.0, []), key)
+
 
 if __name__ == "__main__":
     unittest.main()

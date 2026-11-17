@@ -371,11 +371,13 @@ class Evaluation:
         if kind == "GameCalculationConditional":
             # Whether the requirement holds (a buff, a health threshold, ranged) is game state:
             # input condition.<calculation> = 1 or 0, never assumed.
-            key = f"condition.{self._stack[-1] if self._stack else ''}"
             requirement = part.get("mConditionalCalculationRequirements")
             if isinstance(requirement, dict) and requirement.get("__type") == "IsRangedCastRequirement":
                 key = "ranged"  # Sterak's and Sheen-line items: the ranged-champion branch is the `ranged` input
-            condition = self._input(key)
+                condition = self._input(key)
+            else:  # the calculation by name or hash, as any name
+                key = f"condition.{self._stack[-1]}"
+                condition = self._state("condition", self._stack[-1], bare=False)
             if condition is None:
                 return None
             branch = part.get("mConditionalGameCalculation" if condition else "mDefaultGameCalculation")
@@ -546,16 +548,26 @@ class Evaluation:
     def _stacks(self, part: dict[str, Any]) -> float | None:
         """A buff's stack count is game state: input `stacks.<buff>` or `stacks` (which run() allows for one buff)."""
         buff = str(part.get("mBuffName") or "")
-        if buff and f"stacks.{buff}" not in self.stats and "stacks" in self.stats:
+        if buff and not self._input_keys("stacks", buff) and "stacks" in self.stats:
             match = HASH.fullmatch(buff)
             self.generic_stacks.setdefault(match.group(1) if match else fnv1a(buff), buff)
         return self._state("stacks", buff)
 
-    def _state(self, name: str, buff: str) -> float | None:
-        """Live buff state is an input: `<name>.<buff>`, else `<name>`."""
-        for key in ((f"{name}.{buff}",) if buff else ()) + (name,):
-            if key in self.stats:
-                return float(self.stats[key])
+    def _input_keys(self, name: str, item: str) -> list[str]:
+        """The inputs `<name>.<item>` given, with the item by name or hash in any case (one name to Riot)."""
+        prefix = f"{name}."
+        return sorted(k for k in self.stats if k.startswith(prefix) and _key(k[len(prefix):]) == _key(item))
+
+    def _state(self, name: str, buff: str, bare: bool = True) -> float | None:
+        """Live state is an input: `<name>.<buff>`, else (when `bare`) `<name>`."""
+        keys = self._input_keys(name, buff) if buff else []
+        if len(keys) > 1:
+            self._miss(f"input {name}.{buff} given twice: {', '.join(keys)}")
+            return None
+        if keys:
+            return float(self.stats[keys[0]])
+        if bare and name in self.stats:
+            return float(self.stats[name])
         self._miss(f"input {name}.{buff}" if buff else f"input {name}")
         return None
 
