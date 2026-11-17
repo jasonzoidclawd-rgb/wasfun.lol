@@ -143,6 +143,43 @@ describe("levelUpNumbers ratios (abilities.json stats.*Ratio)", () => {
     expect(levelUpNumbers(w)).toEqual({ ratios: { totalAdRatio: 1.4 } });
   });
 
+  it("takes the calculation Riot's row means when several share its base", () => {
+    // Pantheon Q: the row is TapDamage; the hold (thrown) spear has the same base and an AP ratio.
+    const q = spell({ HoldDamage: [40, 70, 100, 130, 160, 190, 220], TapDamage: [40, 70, 100, 130, 160, 190, 220] },
+      [{ type: "TapDamage", nameOverride: "Spell_PantheonQWrapper_MeleeDamage" }],
+      { mSpellCalculations: {
+        HoldDamageCalc: { __type: "GameCalculation", mFormulaParts: [
+          { __type: "NamedDataValueCalculationPart", mDataValue: "HoldDamage" },
+          { __type: "StatByCoefficientCalculationPart", mStat: 2, mStatFormula: 2, mCoefficient: 1.15 },
+          { __type: "StatByCoefficientCalculationPart", mCoefficient: 0.5 }] },
+        TapDamageCalc: { __type: "GameCalculation", mFormulaParts: [
+          { __type: "NamedDataValueCalculationPart", mDataValue: "TapDamage" },
+          { __type: "StatByCoefficientCalculationPart", mStat: 2, mStatFormula: 2, mCoefficient: 1.15 }] } } });
+    expect(levelUpNumbers(q).ratios).toEqual({ adRatio: 1.15 });
+    // Qiyana W: both read BaseDamage; the row's label is "On-Hit Damage".
+    const w = spell({ BaseDamage: [0, 8, 16, 24, 32, 40, 48], OnHitAPRatio: flat(0.45), OnHitADRatio: flat(0.2) },
+      [{ type: "BaseDamage", nameOverride: "Spell_ListType_OnHitDamage" }],
+      { mSpellCalculations: {
+        CleaveDamage: { __type: "GameCalculation", mFormulaParts: [
+          { __type: "NamedDataValueCalculationPart", mDataValue: "BaseDamage" },
+          { __type: "StatByCoefficientCalculationPart", mStat: 2, mStatFormula: 2, mCoefficient: 1 }] },
+        OnHitDamage: { __type: "GameCalculation", mFormulaParts: [
+          { __type: "NamedDataValueCalculationPart", mDataValue: "BaseDamage" },
+          { __type: "StatByNamedDataValueCalculationPart", mDataValue: "OnHitAPRatio" },
+          { __type: "StatByNamedDataValueCalculationPart", mDataValue: "OnHitADRatio", mStat: 2, mStatFormula: 2 }] } } });
+    expect(levelUpNumbers(w).ratios).toEqual({ apRatio: 0.45, adRatio: 0.2 });
+  });
+
+  it("gives no ratio for a row shown as a percent", () => {
+    // Illaoi E: 25-45% of damage echoes (+8% per 100 AD); the feed had totalAdRatio 0.001.
+    const e = spell({ BaseDamageTransferPercent: [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5] },
+      [{ type: "EchoPercent", nameOverride: "Spell_ListType_IllaoiDamageEcho", multiplier: 100 }],
+      { mSpellCalculations: { EchoPercent: { __type: "GameCalculation", mFormulaParts: [
+        { __type: "NamedDataValueCalculationPart", mDataValue: "BaseDamageTransferPercent" },
+        { __type: "StatByCoefficientCalculationPart", mStat: 2, mCoefficient: 0.0008 }] } } });
+    expect(levelUpNumbers(e)).toEqual({ ratios: {} });
+  });
+
   it("gives a shield its own ratio and a spell with no level-up list none", () => {
     const shield = spell({ ShieldBase: [0, 60, 85, 110, 135, 160, 185], ShieldAP: flat(0.4) },
       [{ type: "ShieldBase", nameOverride: "Spell_ListType_ShieldAmount" }],
