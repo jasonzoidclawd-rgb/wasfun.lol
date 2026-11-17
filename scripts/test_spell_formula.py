@@ -440,6 +440,16 @@ class PinnedByRiotDataTests(unittest.TestCase):
         self.assertEqual(evaluate(ELISE, "Bonus", spells=ELISE["spells"]), (10.0, []))
         self.assertEqual(evaluate(ELISE, "Bonus"), (None, ["spell EliseSpiderEInitial"]))
 
+    def test_another_spells_rank_list_is_named(self):
+        # Elise R's real source, 26.22: PBonusIncrease 0.25 - 1.15 by rank. Which rank R reads (its own, Spider E's,
+        # or the human E's) is not in the bins and has not been measured in game, so no rank is picked.
+        spells = {"EliseSpiderEInitial": {"values": {"PBonusIncrease": [0.25, 0.4, 0.55, 0.7, 0.85, 1.0, 1.15]}}}
+        for rank in (1, 3):
+            self.assertEqual(evaluate(ELISE, "Bonus", rank=rank, spells=spells),
+                             (None, ["rank of another spell's data value EliseSpiderEInitial.PBonusIncrease"]))
+        same = {"EliseSpiderEInitial": {"values": {"PBonusIncrease": [0.5] * 7}}}  # every rank one number
+        self.assertEqual(evaluate(ELISE, "Bonus", rank=2, spells=same), (0.5, []))
+
 
 def _override(mode_rows):
     return {"DataValuesModeOverride": {m: {"SpellDataValues": [{"name": n, "values": v, "__type": "SpellDataValue"}

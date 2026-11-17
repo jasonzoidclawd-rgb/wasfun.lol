@@ -419,14 +419,20 @@ class Evaluation:
             return None if value is None or stat is None else value * stat
         if kind == "ExternalNamedDataValueCalculationPart":
             # A data value of another spell in the same bin, named by its path (Elise R reads
-            # .../EliseSpiderEAbility/EliseSpiderEInitial's PBonusIncrease).
+            # .../EliseSpiderEAbility/EliseSpiderEInitial's PBonusIncrease). Which rank of the other spell is
+            # read (the caller's, or that spell's own) is not in the bins, so a value that changes by rank is named.
             source = str(part.get("SourceObject") or "").rsplit("/", 1)[-1]
             match = [k for k in self.spells if k.lower() == source.lower()]
             if len(match) != 1:
                 self._miss(f"spell {source}")
                 return None
             values, _, overridden = mode_view(self.spells[match[0]] or {}, self.mode)
-            return self.value(part.get("DataValue"), values, (overridden, f"{match[0]}."))
+            name = part.get("DataValue")
+            raw = values.get(_same_name(values, name)) if isinstance(name, str) else None
+            if isinstance(raw, list) and len(set(raw)) > 1:
+                self._miss(f"rank of another spell's data value {match[0]}.{_same_name(values, name)}")
+                return None
+            return self.value(name, values, (overridden, f"{match[0]}."))
         if kind == "SumOfSubPartsCalculationPart":
             parts = self._all(part, "mSubparts")
             return None if parts is None else sum(parts)
