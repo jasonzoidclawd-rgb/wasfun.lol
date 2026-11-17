@@ -632,5 +632,22 @@ class NoGuessTests(unittest.TestCase):
             self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats, mode=mode), (80.0, []), mode)
 
 
+class SameNameTests(unittest.TestCase):
+    """Riot looks every name up by fnv1a of the lowercased name: a hash, a name and its case are one name."""
+
+    def test_an_override_spelled_as_a_hash_replaces_the_named_base(self):
+        lee, stats = _spell(LEE_Q, "LeeSinQOne"), {"bonus_ad": 0}
+        lee["modes"]["Kiwi"]["values"] = {"{ac1126c6}": lee["modes"]["Kiwi"]["values"]["Q2BaseDamage"]}  # fnv1a
+        self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats), (80.0, []))
+        self.assertEqual(run(lee, "RecastDamage", stats=stats).from_mode, ["Q2BaseDamage"])
+        hashed_base = _spell(LEE_Q, "LeeSinQOne")
+        hashed_base["values"]["{ac1126c6}"] = hashed_base["values"].pop("Q2BaseDamage")
+        self.assertEqual(evaluate(hashed_base, "RecastDamage", rank=1, stats=stats), (80.0, []))
+        self.assertEqual(evaluate(hashed_base, "RecastDamage", rank=1, stats=stats, mode=None), (60.0, []))
+        lee["modes"]["Kiwi"]["values"]["q2basedamage"] = [0.0] * 7  # two rows for one name: which one is a guess
+        self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats),
+                         (None, ["override names Q2BaseDamage twice: q2basedamage, {ac1126c6}"]))
+
+
 if __name__ == "__main__":
     unittest.main()

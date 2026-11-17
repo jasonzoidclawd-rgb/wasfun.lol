@@ -156,12 +156,25 @@ def _mode_entry(modes: Any, mode: str | None) -> dict[str, Any]:
     return {}
 
 
+def _key(name: str) -> str:
+    """The id Riot looks a name up by: fnv1a of the lowercased name, or the {xxxxxxxx} hash itself."""
+    given = HASH.fullmatch(name.lower())
+    return given.group(1) if given else fnv1a(name)
+
+
 def _same_name(table: dict[str, Any], name: str) -> str:
-    """`name` as `table` spells it (Riot looks names up case-insensitively), or `name` itself."""
+    """`name` as `table` spells it (a hash, a name and its case are one name), or `name` itself.
+
+    Only a unique match counts (Fiora Q asks for BADRatio, the spell holds bADRatio).
+    """
     if name in table:
         return name
-    same = [k for k in table if k.lower() == name.lower()]
+    same = [k for k in table if _key(str(k)) == _key(name)]
     return same[0] if len(same) == 1 else name
+
+
+class _Twice(tuple):
+    """An override that names one base name in two spellings: which row the game reads is not pinned."""
 
 
 def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], dict[str, Any], set[Any]]:
@@ -169,9 +182,12 @@ def mode_view(spell: dict[str, Any], mode: str | None) -> tuple[dict[str, Any], 
     values, calculations = dict(spell.get("values") or {}), dict(spell.get("calculations") or {})
     chosen, overridden = _mode_entry(spell.get("modes"), mode), set()
     for group, table in (("values", values), ("calculations", calculations)):
-        for name, value in (chosen.get(group) or {}).items():
-            name = _same_name(table, name)
-            table[name] = value
+        rows = chosen.get(group) or {}
+        spellings: dict[str, list[str]] = {}
+        for name in rows:
+            spellings.setdefault(_same_name(table, name), []).append(name)
+        for name, given in spellings.items():
+            table[name] = rows[given[0]] if len(given) == 1 else _Twice(sorted(given))
             overridden.add((group, name))
     return values, calculations, overridden
 
@@ -223,16 +239,12 @@ class Evaluation:
         if not isinstance(name, str):
             self._miss("data value without a name")
             return None
-        if name not in values:
-            match = HASH.fullmatch(name)
-            name = next((k for k in values if match and fnv1a(k) == match.group(1)), name)
-        if name not in values:
-            # Riot looks names up by fnv1a of the lowercased name, so case never matters
-            # (Fiora Q asks for BADRatio, the spell holds bADRatio); only a unique match counts.
-            same = [k for k in values if k.lower() == name.lower()]
-            name = same[0] if len(same) == 1 else name
+        name = _same_name(values, name)
         self._from_mode("values", name, overridden, label)
         raw = values.get(name)
+        if isinstance(raw, _Twice):
+            self._miss(f"override names {name} twice: {', '.join(raw)}")
+            return None
         if isinstance(raw, list):
             return self._ranked(raw, f"data value {name}")
         if isinstance(raw, (int, float)) and not isinstance(raw, bool):
@@ -281,15 +293,15 @@ class Evaluation:
         return self._input(prefix + name)
 
     def calculation(self, name: str) -> float | None:
+        name = _same_name(self.calculations, name)
         tree = self.calculations.get(name)
-        if tree is None:
-            match = HASH.fullmatch(name)
-            name = next((k for k in self.calculations if match and fnv1a(k) == match.group(1)), name)
-            tree = self.calculations.get(name)
         if tree is None:
             self._miss(f"calculation {name}")
             return None
         self._from_mode("calculations", name, self.overridden)
+        if isinstance(tree, _Twice):
+            self._miss(f"override names {name} twice: {', '.join(tree)}")
+            return None
         if name in self._stack:
             self._miss(f"calculation {name} refers to itself")
             return None
@@ -656,6 +668,8 @@ def main(argv: list[str]) -> int:
     spell, spells = load_spell(args.kind, args.query, slot)
     if not calc:
         values, calculations, _ = mode_view(spell, mode)
+        values = {k: f"? override names it twice: {', '.join(v)}" if isinstance(v, _Twice) else v
+                  for k, v in values.items()}
         print(json.dumps({"mode": mode, "calculations": sorted(calculations), "values": values},
                          ensure_ascii=False, indent=1))
         return 0
