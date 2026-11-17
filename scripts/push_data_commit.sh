@@ -12,6 +12,11 @@
 # - a `keep-theirs` path that the branch also changed keeps the branch's copy
 #   (the other data publisher owns it);
 # - everything else is the branch's.
+# Any other file that both this run and the branch changed, to different
+# contents, stops the publish: the branch fixed that output (and maybe its
+# generator) after this run started, so this run's copy is the older one.
+# The next run regenerates it on the new head. A publisher that owns every
+# file it stages (the PBE preview) sets DATA_OVERLAP=ours to keep its copy.
 # Then it pushes again, up to 4 tries. Never a force push.
 #
 # Publishing this data onto code merged after the run's checks is the same
@@ -42,6 +47,20 @@ while ! git push origin "HEAD:refs/heads/$branch"; do
   git fetch -q origin "$branch"
   upstream="$(git rev-parse FETCH_HEAD)"
   theirs="$(git diff --name-only --no-renames "$base" "$upstream")"
+  overlap=""
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    printf '%s\n' "$theirs" | grep -Fxq -- "$f" || continue
+    printf '%s\n' "$keep_theirs" | grep -Fxq -- "$f" && continue
+    [ "$(git rev-parse -q --verify "$ours:$f" || true)" = "$(git rev-parse -q --verify "$upstream:$f" || true)" ] && continue
+    overlap="$overlap $f"
+  done <<EOF_OVERLAP
+$changed
+EOF_OVERLAP
+  if [ -n "$overlap" ] && [ "${DATA_OVERLAP:-stop}" != "ours" ]; then
+    echo "::error::$branch changed files this run also generated, to different contents:$overlap. Not publishing this run's older copies; the next run regenerates them on the new head."
+    exit 1
+  fi
   git reset -q --hard "$upstream"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
