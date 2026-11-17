@@ -183,13 +183,14 @@ class MorePartTests(unittest.TestCase):
                          (None, ["field OutputType on StatByNamedDataValueCalculationPart"]))
         other = {"calculations": {"X": calc({"OutputType": 1, "__type": SC, "mCoefficient": 0.5, "mStat": 2})}}
         self.assertEqual(evaluate(other, "X", stats={"ad": 100}), (None, ["OutputType 1"]))
-        # Stat 22 is flat magic penetration: Totentanz Calc_Heal 250 - 1000 + 10 x stat 29 + 10 x stat 22 is the
-        # wiki's A Dance with Death heal "250 to 1000 (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)".
+        # Stat 22 is not pinned: Totentanz Calc_Heal 250 - 1000 + 10 x stat 29 + 10 x stat 22 matches the wiki's
+        # A Dance with Death "(+ 10 per 1 flat magic penetration)", but the wiki may have read the same bin, and
+        # no one has measured it in game. It stays a named gap until then.
         dance = {"calculations": {"Calc_Heal": calc(
             {"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 1000.0, "mStartValue": 250.0},
             {"__type": SC, "mCoefficient": 10.0, "mStat": 29}, {"__type": SC, "mCoefficient": 10.0, "mStat": 22})}}
         self.assertEqual(evaluate(dance, "Calc_Heal", stats={"level": 18, "lethality": 10, "flat_magic_penetration": 15}),
-                         (1250.0, []))
+                         (None, ["stat code 22"]))
         # Stat 31 is attack range. Sterak's Gage (items bin, 15.20 - 26.22) names its only stat-31 calc ChampRange:
         # clamp(0.01 x base stat 31, 2, 3), which on every champion record's attackRangeModifiable gives 2 for
         # all 89 melee ranges (125 - 175) and 3 for every range of 300 and up (Nilah's 225 alone falls between).

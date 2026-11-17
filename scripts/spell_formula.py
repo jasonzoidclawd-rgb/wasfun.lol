@@ -55,18 +55,18 @@ STAT_NAMES = {
     14: "current_health_percent",  # Zac Q/W/E HPCost x stat 12 x stat 14 = "8% of current Health": a 0-1 fraction
     15: "missing_health",  # Ekko W (3 + 0.03 AP) x 0.01 x stat 15 = "3% (+3% per 100 AP) of the target's missing health"
     16: "missing_health_percent",  # Olaf W BaseShield + stat 16 x 0.175 x stat 12 = "(+17.5% missing health)"
-    22: "flat_magic_penetration",  # Totentanz 250 - 1000 + 10 x stat 29 + 10 x stat 22 = wiki A Dance with Death
-                                   #   "(+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)"; 16.12 - 16.18
-                                   #   ARAM_DropBear reads stat 22 x FlatPenConversion beside 23 x PercentPenConversion
     31: "attack_range",  # Sterak's Gage names its only stat-31 calc ChampRange: clamp(0.01 x base stat 31, 2, 3)
                          #   gives 2 for every melee attackRangeModifiable (125 - 175) and 3 from 300 up. Bonus:
                          #   Urgot CastRange / TriggerRange / RangeCheck = 700 / 650 / 450 + stat 31, and the wiki
                          #   says those ranges "scale with bonus attack range".
     # Not pinned: 10 (Jhin E recharge x (1 + stat 10) matches the wiki only at 0; no other use in any bin).
+    # 22 likely flat magic penetration (Totentanz 250 - 1000 + 10 x stat 29 + 10 x stat 22 = wiki A Dance with
+    #   Death "(+ 10 per 1 flat magic penetration)"; 16.12 - 16.18 ARAM_DropBear stat 22 x FlatPenConversion),
+    #   but the wiki may read the same bin and nothing has been measured in game.
 }
 STAT_FORMULAS = {0: "", 1: "base_", 2: "bonus_"}
 # Codes whose evidence covers only some mStatFormula values; any other formula is named, not guessed.
-STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}, 22: {0}, 31: {1, 2}}
+STAT_FORMULAS_PINNED = {4: {2}, 29: {0}, 18: {0}, 13: {0}, 14: {0}, 15: {0}, 16: {0}, 31: {1, 2}}
 # Ability resource by AbilityResourceSlotInfo.arType: Ryze/Ahri records carry arType 0 and spend mana;
 # Tryndamere's carries 4 and his Q reads it next to the data value BonusHealPerFury.
 RESOURCES = {0: "mana", 4: "fury"}
