@@ -21,6 +21,8 @@ import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { augmentStatsEnabled, stripAugmentStats } from "@/lib/stats/kill-switch";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { formatDecimal } from "@/lib/i18n/format-decimal";
+import { itemTooltip } from "@/lib/game-tooltips/data";
+import { itemStatLines as tooltipStatLines } from "@/lib/game-tooltips/markup";
 
 // ─── Data loaders ─────────────────────────────────────────────────────────────
 
@@ -128,6 +130,11 @@ function descriptionStatLines(description: string): string[] {
  */
 function itemStatLines(item: Item): string[] {
   if (item.slug && typeof item.stats === "string") return item.stats.split(/,\s*/).filter(Boolean);
+  // Riot's Mayhem tooltip first: the one-line description loses a stat that
+  // runs into the active's text ("18 Lethality Active - …").
+  const tooltip = itemTooltip(item.id, "en")?.stats;
+  const fromTooltip = tooltip ? tooltipStatLines(tooltip) : null;
+  if (fromTooltip?.length) return fromTooltip;
   const id = item.id ?? 0;
   const isModified = id >= 200_000 && id < 900_000;
   return !isModified && item.wikiStats?.length ? item.wikiStats : descriptionStatLines(item.description ?? "");
@@ -188,9 +195,6 @@ export default async function DamageSimPage({
   const rows: Row[] = [];
 
   for (const item of allItems) {
-    const id = item.id ?? 0;
-    if (id > 0 && id < 200_000 && !item.slug) continue;
-
     const statsSource = itemStatLines(item);
 
     const parsed = parseItemStats(statsSource);
@@ -234,9 +238,6 @@ export default async function DamageSimPage({
   const apRows: APRow[] = [];
 
   for (const item of allItems) {
-    const id = item.id ?? 0;
-    if (id > 0 && id < 200_000 && !item.slug) continue;
-
     const statsSource = itemStatLines(item);
 
     const parsed = parseItemStats(statsSource);
@@ -272,7 +273,6 @@ export default async function DamageSimPage({
     // exclusives have no Riot id: the calculator keys them by a negative one
     const id = item.slug && item.id == null ? --exclusiveId : (item.id ?? 0);
     if (id === 0) continue;
-    if (id > 0 && id < 200_000 && !item.slug) continue;
     if (calcSeen.has(item.name)) continue;
     calcSeen.add(item.name);
 

@@ -107,3 +107,23 @@ export function inlineIconUrl(name: string): string | null {
   const folder = INLINE_ICONS[key];
   return folder ? `${ICON_ROOT}/${folder}/${key}.png` : null;
 }
+
+/**
+ * An item's stat lines as plain English text ("18 Lethality"), one per `<br>`,
+ * from Riot's Mayhem tooltip. Null when a number is not a single flat value,
+ * so the caller reports the gap instead of reading a wrong one.
+ */
+export function itemStatLines(stats: TooltipPart[]): string[] | null {
+  const lines: TooltipNode[][] = [[]];
+  for (const node of parseTooltip(stats)) {
+    if (node.kind === "br") lines.push([]);
+    else lines[lines.length - 1].push(node);
+  }
+  let exact = true;
+  const flat = (value: TooltipValue) => {
+    if (value.b?.length !== 1 || value.r || value.lv || value.st || value.split || value.gap) exact = false;
+    return String(value.b?.[0] ?? "");
+  };
+  const out = lines.map((line) => plainTooltip(line, flat)).filter(Boolean);
+  return exact ? out : null;
+}
