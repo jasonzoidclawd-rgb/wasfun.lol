@@ -159,6 +159,25 @@ describe("ci-changed-paths.sh: skip the site build only when it cannot change", 
     const ours = sh(root, `bash ${changedScript} --print-web-paths`).stdout.trim().split("\n");
     expect(deployPaths.filter((p) => !ours.includes(p))).toEqual([]);
   });
+
+  test("the deploy loop rebuilds when a file the site imports from outside src/ changes", () => {
+    // /api/overlay/data is built from overlay/scripts/overlay-payload.mjs: a
+    // change there alone must still rebuild the site, or it keeps serving the
+    // old payload while recording the new commit as deployed.
+    const deploy = readFileSync(path.join(root, "deploy/mac-mini/deploy.sh"), "utf-8");
+    const deployPaths = (/WEB_PATHS=\(([^)]*)\)/.exec(deploy)?.[1] ?? "").split(/\s+/).filter(Boolean);
+    const covered = (file: string) => deployPaths.some((p) => file === p || file.startsWith(`${p}/`));
+    const outside = sh(root, `git ls-files src | grep -E '\\.(ts|tsx|mjs)$' | grep -v __tests__ | grep -v '\\.test\\.'`)
+      .stdout.trim().split("\n")
+      .flatMap((file) => {
+        const text = readFileSync(path.join(root, file), "utf-8");
+        return [...text.matchAll(/^import[^"']*["'](\.\.\/[^"']+)["']/gm)]
+          .map((m) => path.relative(root, path.resolve(path.dirname(path.join(root, file)), m[1])))
+          .filter((target) => !target.startsWith("src/"));
+      });
+    expect(outside).toContain("overlay/scripts/overlay-payload.mjs");
+    expect(outside.filter((target) => !covered(target))).toEqual([]);
+  });
 });
 
 describe("install-deps.sh: node_modules from a clone, not a reinstall", () => {

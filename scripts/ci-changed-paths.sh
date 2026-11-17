@@ -19,6 +19,7 @@ WEB_PATHS=(
   src public messages data/internal package.json package-lock.json next.config.ts
   tsconfig.json tsconfig.build.json postcss.config.mjs eslint.config.mjs .env.production
   scripts/fetch-icons.mjs scripts/build-overlay-changes.ts
+  overlay/scripts/overlay-payload.mjs scripts/bigquery/private-calibration-schema.json
   scripts/verify_public_bundle_boundary.py scripts/lint_rendered_html.py
   scripts/ci-changed-paths.sh scripts/install-deps.sh
   deploy/mac-mini/deploy.sh deploy/mac-mini/build-lock.sh
