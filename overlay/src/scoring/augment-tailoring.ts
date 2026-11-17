@@ -298,10 +298,12 @@ export function isInAugmentPool(
 
   // ── Auto-attack augments on pure mages ──
   // If champion is a pure caster (magic damage, high AP, no on-hit, no AD),
-  // exclude basic-attack-focused augments
+  // exclude basic-attack-focused augments. 1.0 is set on the kit's real ratios
+  // (scripts/ability-damage.ts, 26.22): the mages sit at 1.2 (Taliyah, Karthus)
+  // and up; the old 1.5 was tuned on ratios inflated by guessed values.
   if (AUTO_ATTACK_FOCUSED.has(slug)) {
     const isPureCaster = champion.damageType === "magic"
-      && champion.totalApRatio >= 1.5
+      && champion.totalApRatio >= 1.0
       && champion.totalAdRatio < 0.3
       && !champion.hasOnHit;
     if (isPureCaster) return false;
