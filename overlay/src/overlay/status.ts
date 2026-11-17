@@ -8,6 +8,7 @@ import { OWN_WORK_BUDGET_MS, ownWorkMs, type PickLatency } from "./offer";
 import { describeDataVersion, type DataSource, type DataVersion } from "./dataSource";
 import type { PickOnScreen } from "./pickCount";
 import type { RatesState } from "./useChampionRates";
+import { describeIcons, type IconStatus } from "./clientIcons";
 import {
   isMayhemInProgress,
   isPlaying,
@@ -252,7 +253,12 @@ export interface DiagnosticsInput extends StatusInput {
     lookMs: number;
   } | null;
   scanning: boolean;
+  /** In game: what became of the build card's item icons (clientIcons.ts iconStatus). */
+  itemIcons?: IconStatus | null;
 }
+
+/** The ids the game reports the player's items under, so a card that ticks too few can be checked against them. */
+const itemIds = (live: LivePlayerData) => (live.items.length ? ` (${live.items.map((item) => item.id).join(", ")})` : "");
 
 const yesNo = (value: boolean) => (value ? "yes" : "no");
 
@@ -350,7 +356,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }, queue ${detection?.queue_id ?? "none"}${queueRecord(detection)}`,
     `card reading: ${cardReadingLine(input)}`,
     `player: ${
-      live ? `${live.champion} level ${live.level}, ${live.items.length} items, ${live.gold} gold` : "no live data"
+      live ? `${live.champion} level ${live.level}, ${live.items.length} items${itemIds(live)}, ${live.gold} gold` : "no live data"
     }${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
@@ -363,6 +369,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
     `item sets: ${describeItemSetImport(input.itemSets)}`,
+    ...(input.itemIcons ? [`item icons: ${describeIcons(input.itemIcons)}`] : []),
     ...(input.takenAugments?.length ? [`augments taken: ${input.takenAugments.join(", ")}`] : []),
     ...(input.itemSetSwitch
       ? [`shop switch: ${input.itemSetSwitch.first} (${input.itemSetSwitch.outcome ?? "writing"})`]
