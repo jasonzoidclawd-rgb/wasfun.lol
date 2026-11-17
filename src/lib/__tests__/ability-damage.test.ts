@@ -7,9 +7,10 @@ const spell = (
   values: Record<string, number[]>,
   rows: NonNullable<NonNullable<NonNullable<NonNullable<BinSpell["mClientData"]>["mTooltipData"]>["mLists"]>["LevelUp"]>["Elements"],
   extra: Partial<BinSpell> = {},
+  levelCount?: number,
 ): BinSpell => ({
   DataValues: Object.entries(values).map(([name, v]) => ({ name, values: v })),
-  mClientData: { mTooltipData: { mLists: { LevelUp: { Elements: rows } } } },
+  mClientData: { mTooltipData: { mLists: { LevelUp: { Elements: rows, ...(levelCount ? { levelCount } : {}) } } } },
   ...extra,
 });
 
@@ -19,8 +20,19 @@ describe("levelUpDamage (abilities.json stats.baseDamage)", () => {
       { DamagePerSecond: [50, 150, 250, 350, 450, 550, 650] },
       [{ type: "DamagePerSecond", typeIndex: 1, nameOverride: "Spell_ListType_DamagePerSecond" }, { type: "Cooldown" }],
       { mEffectAmount: [{ value: [125, 125, 225, 325, 0, 0, 0] }] },
+      3,
     );
-    expect(levelUpDamage(r)?.slice(0, 3)).toEqual([150, 250, 350]);
+    expect(levelUpDamage(r)).toEqual([150, 250, 350]);
+  });
+
+  it("ends the ladder at the spell's last real rank", () => {
+    // An ultimate's DataValues carry ranks the game never reaches (Fiddlesticks R
+    // 450, 550): Riot's level-up list says how many ranks the spell has.
+    const row = [{ type: "Damage", nameOverride: "Spell_ListType_Damage" }];
+    expect(levelUpDamage(spell({ Damage: [0, 40, 100, 160, 220, 280, 340] }, row, {}, 4))).toEqual([40, 100, 160, 220]); // Karma R
+    expect(levelUpDamage(spell({ Damage: [0, 20, 36, 52, 68, 84, 100] }, row, {}, 6))).toEqual([20, 36, 52, 68, 84, 100]); // Udyr R
+    // No declared count: the five ranks of a basic ability.
+    expect(levelUpDamage(spell({ Damage: [0, 20, 36, 52, 68, 84, 100] }, row))).toEqual([20, 36, 52, 68, 84]);
   });
 
   it("gives no damage for a ratio, a duration, a slow or a percent echo", () => {
