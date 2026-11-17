@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import math
 import unittest
 from unittest import mock
 
@@ -36,11 +37,11 @@ HEADSHOT = {
     "calculations": {
         "Bonus": {"__type": "GameCalculation", "mFormulaParts": [
             {"__type": "ByCharLevelBreakpointsCalculationPart", "mLevel1Value": 0.6,
-             "mBreakpoints": [{"mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1},
-                              {"mLevel": 13, "mAdditionalBonusAtThisLevel": 0.1}]}]},
+             "mBreakpoints": [{"__type": "Breakpoint", "mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1},
+                              {"__type": "Breakpoint", "mLevel": 13, "mAdditionalBonusAtThisLevel": 0.1}]}]},
         "Alias": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "Bonus",
                   "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 2.0}},
-        "ByKey": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "{f00dbabe}", "mSpellCalculationKey": "Bonus"}]},
+        "ByKey": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "{f3cbe7b2}", "mSpellCalculationKey": "Bonus"}]},
         "Odd": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "SomeUnknownCalculationPart"}]},
     },
 }
@@ -182,13 +183,14 @@ class MorePartTests(unittest.TestCase):
                          (None, ["field OutputType on StatByNamedDataValueCalculationPart"]))
         other = {"calculations": {"X": calc({"OutputType": 1, "__type": SC, "mCoefficient": 0.5, "mStat": 2})}}
         self.assertEqual(evaluate(other, "X", stats={"ad": 100}), (None, ["OutputType 1"]))
-        # Stat 22 is flat magic penetration: Totentanz Calc_Heal 250 - 1000 + 10 x stat 29 + 10 x stat 22 is the
-        # wiki's A Dance with Death heal "250 to 1000 (+ 10 per 1 lethality) (+ 10 per 1 flat magic penetration)".
+        # Stat 22 is not pinned: Totentanz Calc_Heal 250 - 1000 + 10 x stat 29 + 10 x stat 22 matches the wiki's
+        # A Dance with Death "(+ 10 per 1 flat magic penetration)", but the wiki may have read the same bin, and
+        # no one has measured it in game. It stays a named gap until then.
         dance = {"calculations": {"Calc_Heal": calc(
             {"__type": "ByCharLevelInterpolationCalculationPart", "mEndValue": 1000.0, "mStartValue": 250.0},
             {"__type": SC, "mCoefficient": 10.0, "mStat": 29}, {"__type": SC, "mCoefficient": 10.0, "mStat": 22})}}
         self.assertEqual(evaluate(dance, "Calc_Heal", stats={"level": 18, "lethality": 10, "flat_magic_penetration": 15}),
-                         (1250.0, []))
+                         (None, ["stat code 22"]))
         # Stat 31 is attack range. Sterak's Gage (items bin, 15.20 - 26.22) names its only stat-31 calc ChampRange:
         # clamp(0.01 x base stat 31, 2, 3), which on every champion record's attackRangeModifiable gives 2 for
         # all 89 melee ranges (125 - 175) and 3 for every range of 300 and up (Nilah's 225 alone falls between).
@@ -439,6 +441,16 @@ class PinnedByRiotDataTests(unittest.TestCase):
         self.assertEqual(evaluate(ELISE, "Bonus", spells=ELISE["spells"]), (10.0, []))
         self.assertEqual(evaluate(ELISE, "Bonus"), (None, ["spell EliseSpiderEInitial"]))
 
+    def test_another_spells_rank_list_is_named(self):
+        # Elise R's real source, 26.22: PBonusIncrease 0.25 - 1.15 by rank. Which rank R reads (its own, Spider E's,
+        # or the human E's) is not in the bins and has not been measured in game, so no rank is picked.
+        spells = {"EliseSpiderEInitial": {"values": {"PBonusIncrease": [0.25, 0.4, 0.55, 0.7, 0.85, 1.0, 1.15]}}}
+        for rank in (1, 3):
+            self.assertEqual(evaluate(ELISE, "Bonus", rank=rank, spells=spells),
+                             (None, ["rank of another spell's data value EliseSpiderEInitial.PBonusIncrease"]))
+        same = {"EliseSpiderEInitial": {"values": {"PBonusIncrease": [0.5] * 7}}}  # every rank one number
+        self.assertEqual(evaluate(ELISE, "Bonus", rank=2, spells=same), (0.5, []))
+
 
 def _override(mode_rows):
     return {"DataValuesModeOverride": {m: {"SpellDataValues": [{"name": n, "values": v, "__type": "SpellDataValue"}
@@ -542,6 +554,164 @@ class ModeCliTests(unittest.TestCase):
     def test_cli_base_mode_reads_summoners_rift_values(self):
         code, report = self._cli("--mode", "base")
         self.assertEqual((code, report["mode"], report["result"], report["from_mode"]), (0, None, 180.0, []))
+
+    def test_cli_listing_shows_the_requested_mode(self):
+        lee = _spell(LEE_Q, "LeeSinQOne")
+
+        def listing(*extra):
+            out = io.StringIO()
+            with mock.patch.object(spell_formula, "load_spell", return_value=(lee, {"LeeSinQOne": lee})), \
+                    contextlib.redirect_stdout(out):
+                spell_formula.main(["champion", "leesin", "Q", *extra])
+            return json.loads(out.getvalue())["values"]["Q2BaseDamage"]
+
+        self.assertEqual(listing()[1], 80.0)                    # Kiwi row
+        self.assertEqual(listing("--mode", "base")[1], 60.0)    # Summoner's Rift
+        self.assertEqual(listing("--mode", "cherry"), 1.0)      # the same value at every rank is one number
+
+
+# Cut from the 26.22 bins (champion-spell-numbers.json). Yone W's first breakpoint has no mLevel: the only one
+# in the snapshot, and nothing says which level it starts at.
+YONE_W = {"calculations": {"MinimumDamageMinions": calc({"__type": "ByCharLevelBreakpointsCalculationPart", "mBreakpoints": [
+    {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 10.0},
+    {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 20.0, "mLevel": 9},
+    {"__type": "Breakpoint", "mBonusPerLevelAtAndAfter": 40.0, "mLevel": 14}], "mLevel1Value": 30.0})}}
+# K'Sante Q {9c9367bc}: one part per resist buff counter.
+KSANTE_Q = {"calculations": {"{9c9367bc}": calc(
+    {"__type": "BuffCounterByCoefficientCalculationPart", "mBuffName": "{6244221a}", "mCoefficient": 1.0, "mIconKey": "%i:scaleArmor%"},
+    {"__type": "BuffCounterByCoefficientCalculationPart", "mBuffName": "{e3b83f84}", "mCoefficient": 1.0, "mIconKey": "%i:scaleMR%"})}}
+
+
+class NoGuessTests(unittest.TestCase):
+    """What nothing pins is named as missing, and a bad input is an error, never a number."""
+
+    def test_a_breakpoint_without_a_level_is_named(self):
+        for level in (1, 8, 18):
+            self.assertEqual(evaluate(YONE_W, "MinimumDamageMinions", stats={"level": level}),
+                             (None, ["breakpoint without a level on ByCharLevelBreakpointsCalculationPart"]))
+        named = {"values": {"One": 1.0}, "calculations": {"X": calc({
+            "__type": "ByCharLevelNamedDataValueBreakpointsCalculationPart", "Level1DataValue": "One",
+            "DataValueBreakpoints": [{"__type": "NamedDataValueBreakpoint", "BonusPerLevelAtAndAfterDataValue": "One"}]})}}
+        self.assertEqual(evaluate(named, "X", stats={"level": 5}),
+                         (None, ["breakpoint without a level on ByCharLevelNamedDataValueBreakpointsCalculationPart"]))
+
+    def test_unpinned_defaults_are_named(self):
+        cases = [
+            (calc(mFormulaParts={"__type": N, "mNumber": 1.0}), {}, "mFormulaParts not a list on GameCalculation"),
+            (calc({"__type": "SumOfSubPartsCalculationPart", "mSubparts": None}), {},
+             "mSubparts not a list on SumOfSubPartsCalculationPart"),
+            (calc({"__type": SC, "mStat": 2}), {"ad": 100}, "no mCoefficient on StatByCoefficientCalculationPart"),
+            (calc({"__type": "AbilityResourceByCoefficientCalculationPart", "mAbilityResource": 0}), {"mana": 100},
+             "no mCoefficient on AbilityResourceByCoefficientCalculationPart"),
+            (calc({"__type": "BuffCounterByCoefficientCalculationPart", "mBuffName": "B"}), {"stacks.B": 3},
+             "no mCoefficient on BuffCounterByCoefficientCalculationPart"),
+            (calc({"__type": "PercentageOfBuffNameElapsed", "buffName": "B"}), {"elapsed.B": 0.5},
+             "no Coefficient on PercentageOfBuffNameElapsed"),
+        ]
+        for tree, stats, miss in cases:
+            self.assertEqual(evaluate({"calculations": {"X": tree}}, "X", stats=stats), (None, [miss]), miss)
+
+    def test_a_rank_past_the_list_is_named(self):
+        stats = {"bonus_ad": 0, "crit_chance": 0, "crit_damage": 1}
+        self.assertEqual(evaluate(CAITLYN_R, "RTotalDamage", rank=6, stats=stats)[0], 1175.0)
+        self.assertEqual(evaluate(CAITLYN_R, "RTotalDamage", rank=7, stats=stats),
+                         (None, ["rank 7 past data value RBaseDamage (7 entries)"]))
+        self.assertEqual(evaluate(KAISA_E, "TotalMovespeed", rank=9, stats={"bonus_attack_speed": 0}),
+                         (None, ["rank 9 past effect value 1 (7 entries)"]))
+
+    def test_bad_inputs_are_errors(self):
+        stats = {"bonus_ad": 0, "crit_chance": 0, "crit_damage": 1}
+        for rank in (-1, 1.5, True):
+            with self.assertRaises(ValueError, msg=repr(rank)):
+                evaluate(CAITLYN_R, "RTotalDamage", rank=rank, stats=stats)
+        for bad in ({"bonus_ad": math.nan}, {"bonus_ad": math.inf}, {"level": 9.9}, {"ability_haste": -100},
+                    {"ability_haste": -150}):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                evaluate(CAITLYN_R, "RTotalDamage", rank=1, stats={**stats, **bad})
+        self.assertEqual(evaluate(HEADSHOT, "Bonus", stats={"level": 7.0}), (0.7, []))  # a whole float is a level
+
+    def test_generic_stacks_never_fill_two_buffs(self):
+        self.assertEqual(evaluate(KSANTE_Q, "{9c9367bc}", stats={"stacks": 100}),
+                         (None, ["input stacks fills buffs {6244221a}, {e3b83f84}: give stacks.<buff>"]))
+        self.assertEqual(evaluate(KSANTE_Q, "{9c9367bc}", stats={"stacks.{6244221a}": 10, "stacks.{e3b83f84}": 20}),
+                         (30.0, []))
+        self.assertEqual(evaluate(KSANTE_Q, "{9c9367bc}", stats={"stacks.{6244221a}": 10, "stacks": 5}), (15.0, []))
+
+    def test_a_mode_given_as_its_hash_is_that_mode(self):
+        lee, stats = _spell(LEE_Q, "LeeSinQOne"), {"bonus_ad": 0}
+        for mode in ("{bffdf499}", "{BFFDF499}"):  # fnv1a("Kiwi")
+            self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats, mode=mode), (80.0, []), mode)
+
+
+class SameNameTests(unittest.TestCase):
+    """Riot looks every name up by fnv1a of the lowercased name: a hash, a name and its case are one name."""
+
+    def test_an_override_spelled_as_a_hash_replaces_the_named_base(self):
+        lee, stats = _spell(LEE_Q, "LeeSinQOne"), {"bonus_ad": 0}
+        lee["modes"]["Kiwi"]["values"] = {"{ac1126c6}": lee["modes"]["Kiwi"]["values"]["Q2BaseDamage"]}  # fnv1a
+        self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats), (80.0, []))
+        self.assertEqual(run(lee, "RecastDamage", stats=stats).from_mode, ["Q2BaseDamage"])
+        hashed_base = _spell(LEE_Q, "LeeSinQOne")
+        hashed_base["values"]["{ac1126c6}"] = hashed_base["values"].pop("Q2BaseDamage")
+        self.assertEqual(evaluate(hashed_base, "RecastDamage", rank=1, stats=stats), (80.0, []))
+        self.assertEqual(evaluate(hashed_base, "RecastDamage", rank=1, stats=stats, mode=None), (60.0, []))
+        lee["modes"]["Kiwi"]["values"]["q2basedamage"] = [0.0] * 7  # two rows for one name: which one is a guess
+        self.assertEqual(evaluate(lee, "RecastDamage", rank=1, stats=stats),
+                         (None, ["override names Q2BaseDamage twice: q2basedamage, {ac1126c6}"]))
+
+    def test_calculation_names_and_buff_inputs_ignore_case_and_hashing(self):
+        lee, stats = _spell(LEE_Q, "LeeSinQOne"), {"bonus_ad": 0}
+        for name in ("recastdamage", "{75fcff8e}"):
+            self.assertEqual(evaluate(lee, name, rank=1, stats=stats), (80.0, []), name)
+        udyr = {"calculations": {"E": calc({"__type": "PercentageOfBuffNameElapsed", "buffName": "{c295b00e}",
+                                            "Coefficient": 2.0})}}
+        for key in ("elapsed.{c295b00e}", "elapsed.UdyrEActivation", "elapsed.udyreactivation"):
+            self.assertEqual(evaluate(udyr, "E", stats={key: 0.25}), (0.5, []), key)
+        self.assertEqual(evaluate(udyr, "E", stats={"elapsed.UdyrEActivation": 0.25, "elapsed.{c295b00e}": 0.5}),
+                         (None, ["input elapsed.{c295b00e} given twice: elapsed.UdyrEActivation, elapsed.{c295b00e}"]))
+        self.assertEqual(evaluate(KSANTE_Q, "{9c9367bc}", stats={"stacks.{6244221a}": 10, "stacks.{E3B83F84}": 20}),
+                         (30.0, []))
+        pick = {"calculations": {"Pick": {"__type": "GameCalculationConditional", "mConditionalGameCalculation": "A",
+                                          "mDefaultGameCalculation": "B"},
+                                 "A": calc({"__type": N, "mNumber": 1.0}), "B": calc({"__type": N, "mNumber": 2.0})}}
+        for key in ("condition.Pick", "condition.pick", f"condition.{{{spell_formula.fnv1a('Pick')}}}"):
+            self.assertEqual(evaluate(pick, "Pick", stats={key: 0}), (2.0, []), key)
+
+
+class GuardTests(unittest.TestCase):
+    """Reference nodes and breakpoint records pass the same unknown-type / unknown-field guard as any part."""
+
+    def _with(self, part):
+        return {**HEADSHOT, "calculations": {**HEADSHOT["calculations"], "X": calc(part)}}
+
+    def test_only_the_real_reference_shape_is_followed(self):
+        # All 22 reference nodes in the 26.22 snapshot are {f3cbe7b2} with mSpellCalculationKey alone.
+        self.assertAlmostEqual(evaluate(self._with({"__type": "{f3cbe7b2}", "mSpellCalculationKey": "Bonus"}), "X",
+                                        stats={"level": 7})[0], 0.7)
+        cases = [({"__type": "{f00dbabe}", "mSpellCalculationKey": "Bonus"}, "part type {f00dbabe}"),
+                 ({"__type": N, "mNumber": 5.0, "mSpellCalculationKey": "Bonus"},
+                  "field mSpellCalculationKey on NumberCalculationPart"),
+                 ({"__type": "{f3cbe7b2}", "mSpellCalculationKey": "Bonus", "mMultiplier": {"__type": N, "mNumber": 2.0}},
+                  "field mMultiplier on {f3cbe7b2}"),
+                 ({"mSpellCalculationKey": "Bonus"}, "part type (none)")]
+        for part, miss in cases:
+            self.assertEqual(evaluate(self._with(part), "X", stats={"level": 7}), (None, [miss]), miss)
+
+    def test_breakpoint_records_are_field_checked(self):
+        bp = "ByCharLevelBreakpointsCalculationPart"
+        cases = [([{"__type": "Breakpoint", "mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1, "mFoo": 1}],
+                  "field mFoo on Breakpoint"),
+                 ([{"mLevel": 7, "mAdditionalBonusAtThisLevel": 0.1}], "breakpoint type (none) on " + bp),
+                 ([7], "malformed breakpoint on " + bp)]
+        for points, miss in cases:
+            tree = {"__type": bp, "mLevel1Value": 0.6, "mBreakpoints": points}
+            self.assertEqual(evaluate(self._with(tree), "X", stats={"level": 9}), (None, [miss]), miss)
+        self.assertEqual(evaluate(self._with({"__type": bp, "mLevel1Value": 0.6, "mBreakpoints": {}}), "X",
+                                  stats={"level": 9}), (None, ["mBreakpoints not a list on " + bp]))
+        named = {"values": {"One": 1.0}, "calculations": {"X": calc({
+            "__type": "ByCharLevelNamedDataValueBreakpointsCalculationPart", "Level1DataValue": "One",
+            "DataValueBreakpoints": [{"__type": "NamedDataValueBreakpoint", "level": 3, "{12345678}": "One"}]})}}
+        self.assertEqual(evaluate(named, "X", stats={"level": 5}), (None, ["field {12345678} on NamedDataValueBreakpoint"]))
 
 
 if __name__ == "__main__":

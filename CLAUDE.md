@@ -96,6 +96,18 @@ a checked-in snapshot only drifts.
 - Agent rules (ladder, localization, pipeline, review gates, Codex handoffs):
   `AGENTS.md`.
 
+### Claims about correctness (owner rule 2026-11-17)
+
+1. Every percentage, count or "done" says what was counted and how it was
+   checked. Output coverage (a number came out) is not correctness.
+2. Label each computed game number as one of: measured in game, two
+   independent implementations agree, matched an official source (Riot notes),
+   unverified (ours only). Only "measured in game" is "verified".
+3. Tests written on the same assumptions as the code are not verification.
+4. When a piece is unknown, report a gap; never fill a default.
+5. Every number the site or overlay shows traces to its source. When one error
+   is found, sweep its whole class before calling it fixed.
+
 ## Data and Statistics
 
 - `npm run update-data` runs `scripts/update-data.sh` (lanes and their failure
