@@ -298,11 +298,12 @@ export default async function AugmentDetailPage({
     alternateNames: aliasesForPage("augments", augment.slug, locale).alternateNames,
     homeUrl: localizedUrl("/", locale as Locale),
     name: augmentName,
-    // The wiki text in the page's language, else the client's own description;
-    // never English prose on another locale.
+    // The wiki text in the page's language, else the client's own description
+    // when no number in it is left for the client to fill; never English prose
+    // on another locale, never a raw "@BaseMinionAdd@".
     description:
       (locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale)) ||
-      nativeDescription(augment, locale) ||
+      augmentEffectAnswer(augment, locale, gameTextKeywords) ||
       t("metaDetailDescription", {
         name: augmentName,
         rarity: rarityLabel[augment.rarity],
