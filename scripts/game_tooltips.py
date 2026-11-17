@@ -553,6 +553,19 @@ def item_sections(template: str) -> tuple[str, str]:
     return "", "<br><br>".join(parts)
 
 
+def level_up_label(element: dict[str, Any], table: dict[str, str]) -> str | None:
+    """A level-up row's label: its nameOverride, else Riot's own list label
+    (Spell_ListType_Cooldown = 冷卻時間). The resource name in "@AbilityResourceName@
+    Cost" is live, so the label keeps "Cost". None when Riot has neither: the row
+    is left out rather than labelled with the internal type (26.22: AmmoRechargeTime,
+    BaseCost and CastRange have no Spell_ListType_ entry)."""
+    label = (lookup(table, element.get("nameOverride") or "")
+             or lookup(table, f"Spell_ListType_{element.get('type')}"))
+    if not label:
+        return None
+    return re.sub(r"<[^>]+>|@AbilityResourceName@", "", expand(label, table)).strip() or None
+
+
 # --------------------------------------------------------------------------- build
 
 
@@ -607,11 +620,10 @@ def build(raw: Path, *, champions: list[str] | None = None) -> tuple[dict[str, A
                     entry["below"] = render(below_text, owner["spell"], table, gaps)
                 level_up = []
                 for element in owner["levelUp"]:
-                    # nameOverride, else Riot's own list label (Spell_ListType_Cooldown = 冷卻時間); the
-                    # resource name in "@AbilityResourceName@ Cost" is live, so the label keeps "Cost".
-                    label = (lookup(table, element.get("nameOverride") or "")
-                             or lookup(table, f"Spell_ListType_{element.get('type')}") or str(element.get("type")))
-                    label = re.sub(r"<[^>]+>|@AbilityResourceName@", "", expand(label, table)).strip()
+                    label = level_up_label(element, table)
+                    if label is None:
+                        gaps.append(f"levelUp {element.get('type')}: Riot's stringtable has no label for it")
+                        continue
                     kind = str(element.get("type"))
                     if "%d" in kind:  # `Effect%dAmount` with typeIndex 4 = Effect4Amount
                         kind = kind.replace("%d", str(element.get("typeIndex", "")))
