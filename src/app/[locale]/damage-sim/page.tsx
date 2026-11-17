@@ -351,7 +351,6 @@ export default async function DamageSimPage({
             <FormulaLine label={t("example")} formula="20% + 20% = 1.20 × 1.20 = 1.44×" note={t("noteNot140")} />
             <div className="mt-1 space-y-1 text-xs text-[var(--color-text-muted)]">
               <p><span className="text-amber-300">{augmentName("giant-slayer", "Giant Slayer")}</span> — {t("giantSlayerAmp")}</p>
-              <p><span className="text-amber-300">{augmentName("infernal-might", "Infernal Might")}</span> — {t("infernalMightAmp")}</p>
             </div>
           </FormulaCard>
 
