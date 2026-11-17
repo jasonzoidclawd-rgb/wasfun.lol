@@ -825,5 +825,164 @@
     "expected": 0
    }
   ]
+ },
+ {
+  "id": "erdeng-6afab21c-double-time-mana",
+  "creator": "erdeng-binggan",
+  "video_id": "6afab21c000000002b0043da",
+  "url": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+  "t": "0:06",
+  "claim": "雙招連擊：4 秒內用兩個不同技能傷害同一名敵方英雄，第二招多打 10% 最大魔力的魔法傷害，並永久增加 25 最大魔力（每個目標 4 秒冷卻），沒有上限。",
+  "champion": "ryze",
+  "augment": "double-time",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json DoubleTime (DamageWindowSeconds 4, ManaGainCD 4, ManaGain 25, PercentOfManaDamage 0.1)",
+    "note": "對過 Riot 遊戲資料：4 秒窗口、+25 最大魔力、同目標 4 秒冷卻、10% 最大魔力傷害；卡面沒有疊加上限"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json double-time wikiDescription",
+    "note": "wiki 寫法相同（permanently increase maximum mana by 25）"
+   }
+  ],
+  "checked_at": "2026-11-17"
+ },
+ {
+  "id": "erdeng-6afab21c-ryze-passive-mana",
+  "creator": "erdeng-binggan",
+  "video_id": "6afab21c000000002b0043da",
+  "url": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+  "t": "0:11",
+  "claim": "雷茲被動：技能依「額外魔力」多打傷害，且法術強度越高，最大魔力的百分比加成越高，所以法強和魔力互相放大。",
+  "champion": "ryze",
+  "augment": null,
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json profiles.ryze passive description (Riot 技能說明)",
+    "note": "Riot 說明：傷害依額外魔力、最大魔力依法強按百分比提高；影片說「法力值越高傷害越高」，精確地說是額外魔力"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json ryze RyzePassive (PercentManaIncrease 10, APAmount 100)",
+    "note": "數值像是「每 100 法強 +10% 最大魔力」，但我們的檔案沒有把法強接上這個百分比的算式，乘在總魔力還是額外魔力也不知道：缺口，見 erdeng-6afab21c-ryze-mana-loop / V33"
+   }
+  ],
+  "checked_at": "2026-11-17"
+ },
+ {
+  "id": "erdeng-6afab21c-mind-to-matter-health",
+  "creator": "erdeng-binggan",
+  "video_id": "6afab21c000000002b0043da",
+  "url": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+  "t": "0:18",
+  "claim": "因心成體：獲得等於最大魔力 50% 的生命（上限 99,999），魔力一直長，生命就跟著長。",
+  "champion": "ryze",
+  "augment": "mind-to-matter",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_MindtoMatter (ManaToHealthCalc coefficient 0.5, ConvertCap 99999)",
+    "note": "對過 Riot 遊戲資料：係數 0.5、上限 99,999；我們的扁平檔沒寫是最大魔力還是額外魔力"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json mind-to-matter wikiDescription",
+    "note": "wiki：50% maximum mana，上限 99,999 bonus health"
+   }
+  ],
+  "checked_at": "2026-11-17"
+ },
+ {
+  "id": "erdeng-6afab21c-riftmaker-health-ap",
+  "creator": "erdeng-binggan",
+  "video_id": "6afab21c000000002b0043da",
+  "url": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+  "t": "0:23",
+  "claim": "峽谷製造者（虛空注入）把 2% 額外生命轉成法術強度。",
+  "champion": "ryze",
+  "augment": null,
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 4633 Riftmaker description (Void Infusion)",
+    "note": "對過 Riot 遊戲資料：Gain 2% of your bonus Health as Ability Power；3100 金，和影片裝備欄第 6 件價格一致"
+   }
+  ],
+  "checked_at": "2026-11-17"
+ },
+ {
+  "id": "erdeng-6afab21c-lich-brain-health-ap",
+  "creator": "erdeng-binggan",
+  "video_id": "6afab21c000000002b0043da",
+  "url": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+  "t": "0:38",
+  "claim": "巫妖思維給 30 + 4% 額外生命的法術強度，和峽谷製造者一樣是「生命轉法強」，在雷茲的循環裡多加一條。",
+  "champion": "ryze",
+  "augment": "lich-brain",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json LichBrain Calc_AP (30 + 0.04 × stat 12, StatFormula 2)",
+    "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的"
+   }
+  ],
+  "checked_at": "2026-11-17"
+ },
+ {
+  "id": "erdeng-6afab21c-ryze-mana-loop",
+  "creator": "erdeng-binggan",
+  "video_id": "6afab21c000000002b0043da",
+  "url": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+  "t": "0:28",
+  "claim": "雷茲拿雙招連擊 + 因心成體 + 峽谷製造者，形成「法強→魔力→生命→法強」的循環，後期可以有幾千法強。",
+  "champion": "ryze",
+  "augment": "double-time",
+  "kind": "interaction",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon DoubleTime / ARAM_MindtoMatter / 4633 Riftmaker / LichBrain / RyzePassive",
+    "note": "每一環都有 Riot 數值，缺的只有雷茲被動「法強→最大魔力」的算式。若為 H1（每 100 法強 +10% 總最大魔力），每多 1 法強多 0.001 × M 魔力（M = 被動前的最大魔力），經因心成體 0.5 與峽谷製造者 0.02 回到 0.00001 × M 法強；M = 5,000 時循環增益 0.05，加巫妖思維與滅世（×1.3）也只有 0.195。增益 < 1 時循環會收斂成有限的放大（約 ×1/(1−增益)），不是無限成長；要到 M ≈ 25,600（兩條轉換 + 滅世）才會失控；裝備欄若有大天使之杖（1% 額外魔力轉法強），增益再多約 0.00001 × M，同一量級。所以「幾千法強」主要靠雙招連擊每次 +25 魔力無上限地疊，循環只是放大器（我們的算式，未驗證）。自訂遊戲或訓練模式量雷茲被動即可定下這一環"
+   }
+  ],
+  "checked_at": "2026-11-17",
+  "measure": "1 級雷茲（基礎魔力 300）買藍水晶（+300 魔力）、無用大棒（65 法強）與爆裂魔杖（45 法強），共 110 法強，讀面板最大魔力",
+  "predictions": [
+   {
+    "hypothesis": "H1：每 100 法強 +10% 總最大魔力，線性",
+    "formula": "(300 + 300) × (1 + 0.10 × 110 / 100)",
+    "expected": 666
+   },
+   {
+    "hypothesis": "H2：百分比只乘在額外魔力",
+    "formula": "300 + 300 × (1 + 0.10 × 110 / 100)",
+    "expected": 633
+   },
+   {
+    "hypothesis": "H3：每滿 100 法強才跳一級",
+    "formula": "(300 + 300) × (1 + 0.10 × 1)",
+    "expected": 660
+   }
+  ]
  }
 ]
