@@ -53,6 +53,23 @@ describe("detectAugmentMechanics", () => {
 });
 
 describe("analyzeInteractions", () => {
+  test("judges a sealed ultimate by its last real rank, not a fifth rank it doesn't have", () => {
+    const withUlt = (baseDamage: number[]): AbilityProfile => ({
+      ...casterProfile,
+      abilities: casterProfile.abilities.map((a) => (a.key === "R" ? { ...a, stats: { ...a.stats, apRatio: 0.1, baseDamage } } : a)),
+    });
+    const sealed = { slug: "sealed", name: "Sealed", description: "Your ultimate is sealed." };
+    const signal = (baseDamage: number[]) => analyzeInteractions(
+      { slug: "caster", name: "Caster", baseStats, abilityProfile: withUlt(baseDamage) }, [sealed],
+    ).find((i) => i.mechanic === "ULT_SEALED");
+
+    // Three ranks ending at 350: real damage, and the reason quotes 350.
+    expect(signal([150, 250, 350])).toMatchObject({ strength: 3 });
+    expect(signal([150, 250, 350])?.reason).toContain("350 base");
+    // Gwen R ends at 70: below the bar (the padded feed's fifth entry said 110).
+    expect(signal([30, 50, 70])).toMatchObject({ strength: 2 });
+  });
+
   test("keeps the stronger trap when an augment has both synergy and trap signals", () => {
     const interactions = analyzeInteractions(
       { slug: "caster", name: "Caster", baseStats, abilityProfile: casterProfile },

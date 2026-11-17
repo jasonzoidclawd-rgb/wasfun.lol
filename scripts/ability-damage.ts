@@ -50,6 +50,8 @@ export interface BinSpell {
     mTooltipData?: {
       mLists?: {
         LevelUp?: {
+          /** How many ranks the spell has (3 for most ultimates, 6 for Udyr). */
+          levelCount?: number;
           Elements?: Array<{ type?: string; typeIndex?: number; nameOverride?: string; multiplier?: number }>;
         };
       };
@@ -248,21 +250,27 @@ type Row = { type?: string; typeIndex?: number; nameOverride?: string; multiplie
 
 const rowName = (row: Row) => String(row.type).replace("%d", String(row.typeIndex ?? ""));
 
-/** The first flat-damage level-up row with its ranks 1-5, or null when the value can't be read. */
-function damageRow(resolver: Resolver, rows: Row[]): { row: Row; values: number[]; raw: number[] } | null | undefined {
+/**
+ * The first flat-damage level-up row, or null when the value can't be read:
+ * `values` and `raw` are ranks 1-5 (what calculations are matched on), `ladder`
+ * every rank the data carries.
+ */
+function damageRow(resolver: Resolver, rows: Row[]): { row: Row; values: number[]; raw: number[]; ladder: number[] } | null | undefined {
   for (const row of rows) {
     if (!row.type) continue;
     if (!isFlatDamageRow(`${row.nameOverride ?? `Spell_ListType_${row.type}`} ${row.type}`)) continue;
     if (row.multiplier === 100) continue; // shown as a percent
-    let raw: number[];
+    let all: number[];
     try {
-      raw = resolver.base(rowName(row)).slice(1, 6);
+      all = resolver.base(rowName(row)).slice(1);
     } catch (error) {
       if (error instanceof Unresolved) return null;
       throw error;
     }
-    const values = raw.map((v) => round(v * (row.multiplier ?? 1)));
-    if (values.some((v) => v > 0)) return { row, values, raw };
+    const raw = all.slice(0, 5);
+    const ladder = all.map((v) => round(v * (row.multiplier ?? 1)));
+    const values = ladder.slice(0, 5);
+    if (values.some((v) => v > 0)) return { row, values, raw, ladder };
   }
   return undefined;
 }
@@ -317,14 +325,16 @@ function mainCalculation(resolver: Resolver, rows: Row[], damage: ReturnType<typ
 export type LevelUpNumbers = { baseDamage?: number[]; ratios: AbilityRatios };
 
 /**
- * Flat damage for ranks 1-5 (the feed's five-entry convention; the champion page
- * trims an ultimate to its real ranks) and the rank-1 stat ratios of the same
- * calculation. A number Riot's level-up list doesn't give, or that can't be read
- * without guessing, is left out.
+ * Flat damage for each rank the spell really has (Riot's levelCount: 3 for most
+ * ultimates, so the last entry is the final rank; five when the list doesn't
+ * say) and the rank-1 stat ratios of the same calculation. A number Riot's
+ * level-up list doesn't give, or that can't be read without guessing, is left out.
  */
 export function levelUpNumbers(spell: BinSpell | undefined): LevelUpNumbers {
-  const rows: Row[] = spell?.mClientData?.mTooltipData?.mLists?.LevelUp?.Elements ?? [];
+  const levelUp = spell?.mClientData?.mTooltipData?.mLists?.LevelUp;
+  const rows: Row[] = levelUp?.Elements ?? [];
   if (!spell) return { ratios: {} };
+  const ranks = Math.min(Math.max(Math.trunc(levelUp?.levelCount ?? 5), 1), 6);
   const resolver = new Resolver(spell);
   const damage = damageRow(resolver, rows);
   const main = mainCalculation(resolver, rows, damage);
@@ -337,7 +347,7 @@ export function levelUpNumbers(spell: BinSpell | undefined): LevelUpNumbers {
       if (!(error instanceof Unresolved)) throw error;
     }
   }
-  return { ...(damage ? { baseDamage: damage.values } : {}), ratios };
+  return { ...(damage ? { baseDamage: damage.ladder.slice(0, ranks) } : {}), ratios };
 }
 
 export function levelUpDamage(spell: BinSpell | undefined): number[] | undefined {
