@@ -45,8 +45,7 @@ export default async function ItemsPage({
   if (!data) {
     return (
       <ClientMessages><div className="py-20 text-center text-[var(--color-text-muted)]">
-        <p className="mb-2 text-lg">Items data not yet generated.</p>
-        <p className="text-sm">Run <code className="rounded bg-[var(--color-bg-card)] px-1.5 py-0.5 text-xs">npm run update-data</code> to generate it.</p>
+        <p className="text-lg">{t("noResults")}</p>
       </div></ClientMessages>
     );
   }

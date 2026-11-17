@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { routing } from "@/i18n/routing";
 
@@ -146,5 +146,13 @@ describe("i18n messages", () => {
       expect(text, `${locale}:augList.metaThin`).toEqual(expect.any(String));
       expect(text, `${locale}:augList.metaThin`).not.toMatch(/\d|\{[^}]*\}/);
     }
+  });
+
+  test("no locale page shows a developer command or an English data-missing sentence", () => {
+    // The items list showed "Items data not yet generated. Run npm run update-data" in all 13 languages.
+    const root = path.join(process.cwd(), "src", "app", "[locale]");
+    const pages = (readdirSync(root, { recursive: true }) as string[]).filter((file) => /\.tsx$/.test(file));
+    const offenders = pages.filter((file) => /npm run|not yet generated/i.test(readFileSync(path.join(root, file), "utf-8")));
+    expect(offenders).toEqual([]);
   });
 });
