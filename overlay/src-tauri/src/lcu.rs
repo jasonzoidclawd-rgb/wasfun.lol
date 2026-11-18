@@ -302,6 +302,11 @@ pub(crate) fn normalize_gameflow_phase(raw_phase: Option<&str>) -> GameflowState
     }
 }
 
+/// How long a read from the League client or the Live Client may take. A
+/// client that accepts the connection and never answers (hung, or shutting
+/// down) otherwise holds the detection loop, which awaits each read, forever.
+pub(crate) const LOCAL_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
+
 pub(crate) fn is_allowed_gameflow_path(path: &str) -> bool {
     READONLY_GAMEFLOW_PATHS.contains(&path)
 }
@@ -330,6 +335,7 @@ pub(crate) async fn get_allowed_lcu_json(
 
     reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
+        .timeout(LOCAL_READ_TIMEOUT)
         .build()
         .map_err(|error| error.to_string())?
         .get(format!("https://127.0.0.1:{}{}", credentials.port, path))
@@ -890,6 +896,31 @@ mod tests {
             ]
         );
         assert_eq!(READONLY_GAMEFLOW_PATHS.len(), 3);
+    }
+
+    #[test]
+    fn a_client_that_never_answers_gives_an_error_not_a_hang() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        // Accepts the connection, then never writes a byte.
+        let _held = std::thread::spawn(move || {
+            let (stream, _) = listener.accept().unwrap();
+            std::thread::sleep(std::time::Duration::from_secs(30));
+            drop(stream);
+        });
+        let credentials = LeagueClientCredentials { port, auth_token: "x".to_string() };
+        let outcome = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap()
+            .block_on(async {
+                tokio::time::timeout(
+                    LOCAL_READ_TIMEOUT + std::time::Duration::from_secs(5),
+                    get_allowed_lcu_json(&credentials, "/lol-gameflow/v1/gameflow-phase"),
+                )
+                .await
+            });
+        assert!(matches!(outcome, Ok(Err(_))), "the read must fail on its own: {outcome:?}");
     }
 
     /// Compliance pin: the one thing the overlay writes to the client is the
