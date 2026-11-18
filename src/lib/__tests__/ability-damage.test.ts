@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isFlatDamageRow, levelUpDamage, levelUpNumbers, type BinSpell } from "../../../scripts/ability-damage";
+import { isFlatDamageRow, levelUpDamage, levelUpNumbers, spellObject, type BinSpell } from "../../../scripts/ability-damage";
 
 // Trimmed from the 26.22 champion bins (CommunityDragon). Each spell keeps its
 // LevelUp list and the DataValues it names; everything else is left out.
@@ -189,5 +189,19 @@ describe("levelUpNumbers ratios (abilities.json stats.*Ratio)", () => {
     expect(levelUpNumbers(shield)).toEqual({ ratios: { apRatio: 0.4 } });
     // Zilean E's old apRatio 1 was a top-level mCoefficient on a slow.
     expect(levelUpNumbers({ ...spell({}, []), mSpellCalculations: {} })).toEqual({ ratios: {} });
+  });
+});
+
+describe("spellObject (which bin object a slot's spell is)", () => {
+  it("finds a spell whose record name differs from its path in letter case", () => {
+    // Naafiri 26.22: the R slot's record name is "NaafiriWAbility/Naafiriw"; the feed had no numbers for her R.
+    const bin = {
+      "Characters/Naafiri/Spells/NaafiriWAbility/NaafiriWRecast": { id: "recast" },
+      "Characters/Naafiri/Spells/NaafiriWAbility/NaafiriW": { id: "hounds-pursuit" },
+      "Characters/Naafiri/Spells/NaafiriRAbility/NaafiriR": { id: "call-of-the-pack" },
+    };
+    expect(spellObject(bin, "NaafiriWAbility/Naafiriw")).toEqual({ id: "hounds-pursuit" });
+    expect(spellObject(bin, "NaafiriRAbility/NaafiriR")).toEqual({ id: "call-of-the-pack" });
+    expect(spellObject(bin, "NaafiriEAbility/NaafiriE")).toBeUndefined();
   });
 });
