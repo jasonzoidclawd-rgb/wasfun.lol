@@ -61,8 +61,15 @@ def release(version: object) -> dict:
         raise BatchValidationError(f"AramHex latest.json: schema_version {version.get('schema_version')!r} is not 1")
     if version.get("mode") != MODE:
         raise BatchValidationError(f"AramHex latest.json: mode {version.get('mode')!r} is not {MODE!r}")
-    if version.get("release_status") != "approved":
-        raise BatchValidationError(f"AramHex latest.json: release_status {version.get('release_status')!r}")
+    # AramHex dropped release_status from data-v14 (2026-11-08) and added a closed `window`. A field that is
+    # present must still say "approved"; an absent one is accepted only with a window that ends at the cut-off.
+    if "release_status" in version:
+        if version["release_status"] != "approved":
+            raise BatchValidationError(f"AramHex latest.json: release_status {version['release_status']!r}")
+    else:
+        window = version.get("window")
+        if not isinstance(window, dict) or window.get("end_exclusive") != version.get("snapshot_at"):
+            raise BatchValidationError("AramHex latest.json: no release_status and no window ending at snapshot_at")
     seq = version.get("seq")
     if isinstance(seq, bool) or not isinstance(seq, int) or seq < 1:
         raise BatchValidationError(f"AramHex latest.json: seq {seq!r} is not a positive integer")

@@ -93,7 +93,7 @@ ARAMHEX_CONTRACT = AramggApiContract(
     endpoints=(
         AramggEndpointContract("version", path=f"/{REPO}/main/latest.json", method="GET",
                                credits_per_request=0, max_page_size=0, pagination="none",
-                               response_schema_reference="{seq, patch, mode, path, release_status, snapshot_at, matches, files}"),
+                               response_schema_reference="{seq, patch, mode, path, release_status (absent since data-v14), window, snapshot_at, matches, files}"),
         AramggEndpointContract("global-augment-stats",
                                path=f"/{REPO}/data-v{{seq}}/{{path}}/augments.json + hero_augments.json",
                                method="GET", credits_per_request=0, max_page_size=0, pagination="none",

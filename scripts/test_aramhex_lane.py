@@ -101,6 +101,15 @@ class Release(unittest.TestCase):
             with self.subTest(over=over), self.assertRaises(BatchValidationError):
                 release(latest({}, **over))
 
+    def test_release_without_release_status_needs_a_window_ending_at_the_cut_off(self):
+        # data-v14..v19 on 2026-11-08..17: no release_status, a closed window instead
+        cut = "2026-11-06T12:02:35+08:00"
+        bare = {k: v for k, v in latest({}).items() if k != "release_status"}
+        self.assertEqual(release({**bare, "window": {"end_exclusive": cut}})["dataVersion"], "aramhex/16.22-normal-seq13")
+        for bad in (bare, {**bare, "window": {"end_exclusive": "2026-11-05T00:00:00+08:00"}}, {**bare, "window": None}):
+            with self.subTest(bad=bad), self.assertRaises(BatchValidationError):
+                release(bad)
+
     def test_tiers_follow_rank_at_fixed_shares(self):
         tiers = tiers_by_rank([str(i) for i in range(100)])
         self.assertEqual([sum(1 for t in tiers.values() if t == k) for k in range(1, 6)], [10, 21, 37, 26, 6])
