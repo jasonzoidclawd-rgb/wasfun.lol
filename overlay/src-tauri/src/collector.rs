@@ -773,8 +773,10 @@ async fn read_pending_games(
         };
         let detail = match client.game(&game_id).await {
             Ok(detail) => detail,
+            // Not put back first: a game that never reads would block every
+            // game behind it. It is not marked sent, so the next history read
+            // (once this round's games are done) offers it again.
             Err(error) => {
-                runtime.pending.push_front(game_id);
                 failure = Some(error);
                 break;
             }
@@ -1275,8 +1277,42 @@ mod tests {
         assert_eq!(result, Err("client gone".to_string()));
         assert!(state.read(|settings| settings.sent_games.contains(&game_hash("1"))));
         assert_eq!(state.queue.queued_count(), 1);
-        // The game that failed is read again next tick.
-        assert_eq!(runtime.pending, VecDeque::from(["2".to_string()]));
+        // The game that failed leaves this round; the next history read offers it again.
+        assert!(runtime.pending.is_empty());
+        assert!(!state.read(|settings| settings.sent_games.contains(&game_hash("2"))));
+    }
+
+    #[test]
+    fn a_game_that_never_reads_does_not_block_the_games_behind_it() {
+        struct FirstGameNeverReads;
+        impl GameReads for FirstGameNeverReads {
+            async fn game(&self, game_id: &str) -> Result<serde_json::Value, String> {
+                if game_id == "1" { Err("404 Not Found".to_string()) } else { Ok(detail()) }
+            }
+            async fn in_game(&self) -> Result<bool, String> {
+                Ok(false)
+            }
+        }
+        let temp = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        let mut runtime = CollectorRuntime::default();
+        runtime.pending = VecDeque::from(["1".to_string(), "2".to_string()]);
+        let tokio = tokio::runtime::Builder::new_current_thread().build().unwrap();
+
+        for _ in 0..2 {
+            let _ = tokio.block_on(read_pending_games(
+                &state,
+                &FirstGameNeverReads,
+                &mut runtime,
+                &catalog(),
+                "forbidden-puuid-1",
+            ));
+        }
+
+        assert!(state.read(|settings| settings.sent_games.contains(&game_hash("2"))));
+        assert_eq!(state.queue.queued_count(), 1);
+        // The unreadable game is not marked sent: the next history read offers it again.
+        assert!(!state.read(|settings| settings.sent_games.contains(&game_hash("1"))));
     }
 
     #[test]
