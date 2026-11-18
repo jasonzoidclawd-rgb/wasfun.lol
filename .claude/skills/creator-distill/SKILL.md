@@ -81,9 +81,9 @@ missing lines and simplified Chinese game slang.
      §8 已確認 as a rule ("暴傷加法疊", "召喚師技能不算技能命中") and later claims that depend on
      it are computed from it (`source_kind` custom_game, `ref` = that V row), no new test.
    - Status labels follow CLAUDE.md "Claims about correctness" (owner rule 2026-11-17):
-     verified = measured in the game (custom_game / owner_in_game evidence; a pool claim may rest
-     on recorded games, aramkit); official = Riot's notes say the same (riot_notes); unverified =
-     only our files or the wiki say the same; partly = right direction, wrong detail (say which);
+     verified = measured in the game (custom_game / owner_in_game evidence only); official = Riot's
+     notes say the same (riot_notes); unverified = only our files, the wiki or third-party statistics
+     (aramkit play counts, also for pool claims) say the same; partly = right direction, wrong detail (say which);
      wrong = our evidence contradicts it. Our own computation agreeing is never "verified".
    Evidence `source_kind` is one of riot_notes, riot_game_data, aramkit, wiki,
    owner_in_game, custom_game, and `ref` names the file/field you read.
