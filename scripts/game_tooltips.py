@@ -168,13 +168,28 @@ def probe_linear(spell: dict[str, Any], name: str, ranks: list[int], *, fixed: d
     # input that only matters once another is non-zero (crit damage x a damage calculation).
     moved = {k: (1.0 if k in FRACTION_INPUTS or k.startswith(("stacks", "elapsed")) else 100.0)
              for k in inputs if k != "level" and k not in fixed}
-    if len(moved) > 1:
-        for lv in levels:
-            for i, r in enumerate(ranks):
-                together = f(r, lv, **moved) - base[lv][i]
-                alone = sum((f(r, lv, **{k: s}) - base[lv][i]) for k, s in moved.items())
-                if not _close(together, alone):
-                    raise Gap("ratios interact")
+    # Checked at one and at two steps: at one step crit damage sits at 1, where a
+    # "crit chance x (crit damage - 1)" term is 0 and the moves look additive (Viego R, Caitlyn P).
+    # A state input (ranged, a condition) can change nothing alone and still scale a ratio: an
+    # "80% AD, halved for ranged" cleave with no flat part. That is the state's doing, not two
+    # ratios interacting, so it is named as such and a ranged one becomes a melee / ranged split.
+    state = [k for k in moved if k.startswith(STATE_PREFIXES)]
+    stats_moved = {k: s for k, s in moved.items() if k not in state}
+    for key in state:
+        for scale in (1.0, 2.0):
+            for lv in levels:
+                for r in ranks:
+                    rest = {k: s * scale for k, s in stats_moved.items()}
+                    if not _close(f(r, lv, **rest, **{key: moved[key]}), f(r, lv, **rest)):
+                        raise Gap(f"depends on {key}")
+    if len(stats_moved) > 1:
+        for scale in (1.0, 2.0):
+            for lv in levels:
+                for i, r in enumerate(ranks):
+                    together = f(r, lv, **{k: s * scale for k, s in stats_moved.items()}) - base[lv][i]
+                    alone = sum((f(r, lv, **{k: s * scale}) - base[lv][i]) for k, s in stats_moved.items())
+                    if not _close(together, alone):
+                        raise Gap("ratios interact")
     out: dict[str, Any] = {}
     if len(levels) > 1 and not all(_close(a, b) for a, b in zip(base[1], base[18])):
         if len(set(round(v, 6) for v in base[1])) > 1:
@@ -253,7 +268,9 @@ class Spell:
 
     def slot(self, name: str, multiplier: float | None) -> dict[str, Any]:
         entry, spells, other = self.entry, self.spells, None
-        name = re.sub(r"\.0$", "", name)  # `@AttackSpeedPerStack.0@`: the first (only) entry
+        # `@AttackSpeedPerStack.0@`, `@ShieldDuration.1@`, `@GraceWindow.2@`: the suffix is how many
+        # decimals Riot prints, not part of the name (26.23: .0, .1, .2 and .01 occur).
+        name = re.sub(r"\.\d+$", "", name)
         if name.lower().startswith("spell.") and ":" in name:
             other, _, name = name[6:].partition(":")
             same = [k for k in spells if k.lower() == other.lower()]
@@ -277,8 +294,13 @@ class Spell:
                     spec["pct"] = True
         else:
             raw = self._value(entry, name)
-            if raw is None and name.lower() in self.extra:
+            if raw is None and other is None and name.lower() in self.extra:
                 raw = self.extra[name.lower()]
+            effect = re.fullmatch(r"effect(\d+)amount", name.lower())
+            if raw is None and other is not None and effect:
+                # `@spell.KaisaQ:Effect6Amount@`: that spell's own legacy effect row
+                rows = entry.get("effects") or []
+                raw = rows[int(effect.group(1)) - 1] if 0 < int(effect.group(1)) <= len(rows) else None
             if raw is None:
                 raise Gap(f"no value {name}")
             if isinstance(raw, list):
@@ -446,6 +468,23 @@ def augment_owners(kiwi_bin: dict[str, Any]) -> dict[str, tuple[str, Spell]]:
     return out
 
 
+# Mayhem's own cooldown and ammo recharge lists, read like the Rift ones they replace (26.23: Ashe W
+# 18/17/16/15/14 where the Rift has 18/14.5/11/7.5/4; 32 spells carry one). The bins print both field
+# names as fnv1a hashes.
+MODE_LISTS = {"cooldownTime": ("cooldownTimeModeOverride", "{f9c2333e}"),
+              "mAmmoRechargeTime": ("AmmoRechargeTimeModeOverride", "{b08bc498}")}
+
+
+def mayhem_list(spell: dict[str, Any], field: str) -> list[Any] | None:
+    for key in MODE_LISTS.get(field, ()):
+        block = spell.get(key)
+        for mode, row in (block.items() if isinstance(block, dict) else []):
+            if ((str(mode).lower() == ARAM_MAYHEM_MODE_KEY.lower() or mode == "{bffdf499}")
+                    and isinstance(row, dict) and isinstance(row.get("value"), list) and row["value"]):
+                return row["value"]
+    return None
+
+
 def spell_owners(spell_objects: dict[str, Any], record: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Slot (P/Q/W/E/R) → {"spell": Spell, "keys": mLocKeys, "levelUp": [...]}, for one champion."""
     payload = {**spell_objects, **record}
@@ -471,8 +510,9 @@ def spell_owners(spell_objects: dict[str, Any], record: dict[str, Any]) -> dict[
         # (Annie Q 60/65/70/75/80), so it is shifted to the same indexing.
         for field, label in (("cooldownTime", "Cooldown"), ("castRange", "CastRange"),
                              ("mAmmoRechargeTime", "AmmoRechargeTime"), ("mMaxAmmo", "MaxAmmo")):
-            if isinstance(spell.get(field), list) and spell[field]:
-                extra[label] = [float(v) for v in spell[field]]
+            values = mayhem_list(spell, field) or spell.get(field)
+            if isinstance(values, list) and values:
+                extra[label] = [float(v) for v in values]
         if isinstance(spell.get("mana"), list) and spell["mana"]:
             extra["Cost"] = extra["BaseCost"] = spell["mana"][:1] + spell["mana"]
         for i, row_ in enumerate(spell.get("mEffectAmount") or []):
@@ -537,6 +577,11 @@ def item_owners(items_bin: dict[str, Any]) -> dict[int, tuple[str, Spell]]:
         for i, value in enumerate(row.get("mEffectAmount") or []):
             if isinstance(value, (int, float)):
                 extra[f"Effect{i + 1}Amount"] = _clean(float(value))
+        # The same list feeds a calculation's EffectValue part (jungle companions' burn = effect 1 + ratios).
+        effects = [float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+                   for v in row.get("mEffectAmount") or []]
+        if effects:
+            entry["effects"] = effects
         client = row.get("mItemDataClient") or {}
         key = str(client.get("mDescription") or f"GeneratedTip_Item_{item_id}_Description")
         out[item_id] = (key, Spell(entry, ranks=[1], display=_display_hints(calcs), extra=extra))

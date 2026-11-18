@@ -3,6 +3,8 @@
 
     python3 scripts/tooltip_crosscheck.py batch --raw DIR --out BATCH.json [--augments 30 --spells 30 --items 0 --seed 1]
     python3 scripts/tooltip_crosscheck.py compare --generated DIR BATCH.json ANSWER_A.json ANSWER_B.json
+    python3 scripts/tooltip_crosscheck.py champions --raw DIR --out DIR   (one BATCH per champion: every slot,
+                                                                           the line below it and its level-up rows)
 
 `batch` writes one self-contained task per sampled entry: the English and
 zh-TW template, and the raw bin objects the numbers come from (never the
@@ -11,6 +13,9 @@ generator nor the other checker) answers every `@slot@` with
 
   {"base": [per rank] | "level": [at 1, at 18], "ratios": [{"stat": s, "coef": [per rank] | "level": [..]}],
    "percent": bool}   or   {"cannot": reason}
+
+`champions` covers every skill instead of a sample; `scripts/tooltip_crosscheck.brief.md` is the
+checker's whole instruction for it (one checker per champion folder).
 
 `compare` lines up generator, A and B per slot and prints every slot where
 any two disagree, so each disagreement is settled against the raw data.
@@ -26,10 +31,16 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from game_tooltips import SLOT, expand, is_mayhem_item_id, lookup  # noqa: E402
+from game_tooltips import SLOT, expand, is_mayhem_item_id, level_up_label, lookup  # noqa: E402
+from cdragon_entity_adapters import champion_spell_numbers  # noqa: E402
 
 SPELL_KEYS = ("DataValues", "DataValuesModeOverride", "mSpellCalculations", "SpellCalculationsModeOverride",
-              "mEffectAmount", "cooldownTime", "mana", "castRange", "mAmmoRechargeTime", "mMaxAmmo")
+              "mEffectAmount", "cooldownTime", "cooldownTimeModeOverride", "mana", "castRange", "mAmmoRechargeTime",
+              "AmmoRechargeTimeModeOverride", "mMaxAmmo")
+# Per-mode fields the bins print as fnv1a hashes. A checker that is not handed them computes the
+# Rift's number and "agrees" with a generator that also missed them (26.23: 24 Mayhem cooldowns).
+HASHED_KEYS = {"{66185ec4}": "SpellCalculationsModeOverride", "{f9c2333e}": "cooldownTimeModeOverride",
+               "{b08bc498}": "AmmoRechargeTimeModeOverride"}
 
 
 def _strings(raw: Path, locale: str) -> dict[str, str]:
@@ -43,6 +54,7 @@ def _strings(raw: Path, locale: str) -> dict[str, str]:
 def _slim(spell_row: dict[str, Any]) -> dict[str, Any]:
     spell = spell_row.get("mSpell") or {}
     tooltip = ((spell.get("mClientData") or {}).get("mTooltipData") or {})
+    spell = {HASHED_KEYS.get(k, k): v for k, v in spell.items()}
     out = {k: spell[k] for k in SPELL_KEYS if k in spell}
     level_up = (tooltip.get("mLists") or {}).get("LevelUp")
     if level_up:
@@ -132,6 +144,56 @@ def batch(raw: Path, n_augments: int, n_spells: int, seed: int, n_items: int = 0
     return {"tasks": tasks}
 
 
+def champion_batch(objects: dict[str, Any], record: dict[str, Any], champion: str, en: dict[str, str]) -> dict[str, Any]:
+    """Every tooltip of one champion (P/Q/W/E/R) as tasks: the main text, the line
+    Riot shows below it, and the level-up rows the page lists (those with a label),
+    with the raw spell each reads. Which spell fills a slot is the generator's
+    reading of the champion record; every number is left to the checker."""
+    payload = {**objects, **record}
+    slots = champion_spell_numbers({k: {"__type": "SpellObject", **v} if "mSpell" in v else v
+                                    for k, v in payload.items()}).get("slots") or {}
+    by_name: dict[str, Any] = {}
+    for path, row in objects.items():
+        by_name.setdefault(str(row.get("ObjectName") or path.rsplit("/", 1)[-1]), row)
+    tasks: dict[str, Any] = {}
+    for slot, name in slots.items():
+        row = by_name.get(name) or {}
+        tooltip = (((row.get("mSpell") or {}).get("mClientData") or {}).get("mTooltipData") or {})
+        keys = tooltip.get("mLocKeys") or {}
+        template = lookup(en, keys.get("keyTooltip") or "") if keys.get("keyTooltip") else None
+        if not template:
+            continue
+        template = expand(template, en)
+        below = lookup(en, keys.get("keyTooltipExtendedBelowLine") or "") if keys.get("keyTooltipExtendedBelowLine") else None
+        below = expand(below, en) if below else ""
+        level_up = (tooltip.get("mLists") or {}).get("LevelUp") or {}
+        rows = [{"label": level_up_label(e, en), **{k: v for k, v in e.items() if k in ("type", "typeIndex", "multiplier")}}
+                for e in level_up.get("Elements") or [] if isinstance(e, dict) and level_up_label(e, en) is not None]
+        count = int(level_up.get("levelCount") or (1 if slot == "P" else 3 if slot == "R" else 5))
+        wanted = {m.lower() for m in re.findall(r"@spell\.([A-Za-z0-9_]+):", template + below, flags=re.I)}
+        others = {p.rsplit("/", 1)[-1]: _slim(o) for p, o in objects.items() if p.rsplit("/", 1)[-1].lower() in wanted}
+        tasks[f"spell:{champion}.{slot}"] = {
+            "kind": "spell", "ranks": [1] if slot == "P" else list(range(1, count + 1)),
+            "template_en": template, "template_below_en": below, "level_up": rows,
+            "spells": {name: {k: v for k, v in _slim(row).items() if k != "LevelUp"}}, "root": name,
+            "other_spells": others}
+    return {"tasks": tasks}
+
+
+def champion_batches(raw: Path, out: Path) -> dict[str, int]:
+    en = _strings(raw, "en_us")
+    counts = {}
+    for path in sorted(p for p in (raw / "spells").glob("*.json") if not p.name.endswith(".record.json")):
+        record_path = path.with_name(f"{path.stem}.record.json")
+        record = json.loads(record_path.read_text()) if record_path.exists() else {}
+        doc = champion_batch(json.loads(path.read_text()), record, path.stem, en)
+        folder = out / path.stem
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "batch.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1))
+        counts[path.stem] = len(doc["tasks"])
+    return counts
+
+
 def _generated(directory: Path) -> dict[str, dict[str, Any]]:
     doc = json.loads((directory / "en.json").read_text())
     out: dict[str, dict[str, Any]] = {}
@@ -154,6 +216,7 @@ def _norm(spec: Any) -> Any:
     # The generator stores a percent display ×100 ("25" for 0.25); checkers answer the raw fraction.
     if spec.get("pct"):
         spec = {**spec, **{k: [v / 100 for v in spec[k]] for k in ("b", "lv") if k in spec},
+                **({"st": [[level, v / 100] for level, v in spec["st"]]} if "st" in spec else {}),
                 "r": [{**r, **{k: [v / 100 for v in r[k]] for k in ("c", "lv") if k in r}} for r in spec.get("r", [])]}
     out: dict[str, Any] = {"percent": bool(spec.get("pct"))}
     if "b" in spec:
@@ -186,7 +249,7 @@ def same(a: dict[str, Any], b: dict[str, Any]) -> bool:
         return "cannot" in a and "cannot" in b
     if "split" in a or "split" in b:
         return "split" in a and "split" in b and all(same(x, y) for x, y in zip(a["split"], b["split"]))
-    for key in ("base", "level"):
+    for key in ("base", "level", "steps"):
         if (key in a) != (key in b) or (key in a and not _numbers_equal(a[key], b[key])):
             return False
     ra = sorted(a.get("ratios") or [], key=lambda r: r.get("stat", ""))
@@ -204,25 +267,31 @@ def compare(generated_dir: Path, batch_file: Path, answers: list[Path]) -> dict[
     tasks = json.loads(batch_file.read_text())["tasks"]
     generated = _generated(generated_dir)
     checkers = [json.loads(p.read_text()) for p in answers]
-    rows, agree = [], 0
+    rows, agree, keys = [], 0, []
     for task_id, task in tasks.items():
         entry = generated.get(task_id) or {}
-        values = [p for p in entry.get("text", []) if isinstance(p, dict)]
-        names = [m.group(1) for m in SLOT.finditer(task["template_en"])]
+        values = [p for p in entry.get("text", []) + entry.get("below", []) if isinstance(p, dict)]
+        names = [m.group(1) for m in SLOT.finditer(task["template_en"] + task.get("template_below_en", ""))]
         gen_by_name = {v["n"]: _norm(v) for v in reversed(values) if "n" in v}
+        gen_rows = entry.get("levelUp") or []
+        for i in range(len(task.get("level_up") or [])):
+            name = f"levelup:{i}"
+            names.append(name)
+            gen_by_name[name] = _norm(gen_rows[i]["value"]) if i < len(gen_rows) else {"cannot": "row missing"}
         for name in dict.fromkeys(names):
             if name.lower().startswith("f") and name[1:2].isdigit():
                 continue
-            answers_ = [next((v for k, v in (c.get(task_id) or {}).items() if k.split("*")[0] == name), None)
+            answers_ = [next((v for k, v in (c.get(task_id) or {}).items() if k.split("*")[0].lower() == name.lower()), None)
                         for c in checkers]
             gen = gen_by_name.get(name, {"cannot": "line dropped (live counter)"})
             got = [gen, *[a if isinstance(a, dict) else {"cannot": "no answer"} for a in answers_]]
+            keys.append([task_id, name, "cannot" if "cannot" in gen else "number"])
             if all(same(got[0], other) for other in got[1:]) and all(same(got[1], o) for o in got[2:]):
                 agree += 1
                 continue
             rows.append({"task": task_id, "slot": name, "generator": got[0],
                          **{f"checker_{chr(65 + i)}": g for i, g in enumerate(got[1:])}})
-    return {"slots_agreeing": agree, "disagreements": rows}
+    return {"slots_agreeing": agree, "disagreements": rows, "keys": keys}
 
 
 def main(argv: list[str]) -> int:
@@ -235,6 +304,9 @@ def main(argv: list[str]) -> int:
     b.add_argument("--spells", type=int, default=30)
     b.add_argument("--items", type=int, default=0)
     b.add_argument("--seed", type=int, default=1)
+    a = sub.add_parser("champions")
+    a.add_argument("--raw", required=True, type=Path)
+    a.add_argument("--out", required=True, type=Path)
     c = sub.add_parser("compare")
     c.add_argument("--generated", required=True, type=Path)
     c.add_argument("batch", type=Path)
@@ -243,6 +315,10 @@ def main(argv: list[str]) -> int:
     if args.cmd == "batch":
         args.out.write_text(json.dumps(batch(args.raw, args.augments, args.spells, args.seed, args.items), ensure_ascii=False, indent=1))
         print(f"{len(json.loads(args.out.read_text())['tasks'])} tasks → {args.out}")
+        return 0
+    if args.cmd == "champions":
+        counts = champion_batches(args.raw, args.out)
+        print(f"{sum(counts.values())} tasks for {len(counts)} champions → {args.out}")
         return 0
     result = compare(args.generated, args.batch, args.answers)
     print(json.dumps(result, ensure_ascii=False, indent=1))

@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from game_tooltips import Gap, build, level_up_label, Spell, _display_hints, item_owners, item_sections, probe_calculation, render
+from game_tooltips import (Gap, build, level_up_label, Spell, _display_hints, item_owners, item_sections,
+                           probe_calculation, render, spell_owners)
 
 # Sterak's Gage 3053, trimmed from items.cdtb.bin (26.22): Rift Lifeline 90 s, Kiwi 60 s and a 70% shield.
 STERAKS = {"Items/3053": {
@@ -66,6 +67,19 @@ class ItemTests(unittest.TestCase):
         self.assertEqual(got["ShieldSize"], {"b": [0.0], "r": [{"s": "bonus_health", "c": [0.7], "u": "pct"}]})
         self.assertEqual(got["BonusAD"], {"b": [0.0], "r": [{"s": "base_ad", "c": [0.5], "u": "pct"}]})
 
+    def test_an_effect_value_part_reads_the_items_effect_amounts(self):
+        # Jungle companion 1035 (26.23): TotalBurnDamage = effect 1 (60) + 30% AP; `@Effect3Amount@` = 5 s.
+        owners = item_owners({"Items/1035": {
+            "__type": "ItemData", "itemID": 1035, "mEffectAmount": [60.0, 25.0, 5.0],
+            "mItemCalculations": {"TotalBurnDamage": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "EffectValueCalculationPart", "mEffectIndex": 1},
+                {"__type": "StatByCoefficientCalculationPart", "mCoefficient": 0.3}]}}}})
+        gaps: list[str] = []
+        got = values(render("Burns for @TotalBurnDamage@ over @Effect3Amount@ seconds.", owners[1035][1], TABLE, gaps))
+        self.assertEqual(gaps, [])
+        self.assertEqual(got["TotalBurnDamage"], {"b": [60.0], "r": [{"s": "ap", "c": [0.3], "u": "pct"}]})
+        self.assertEqual(got["Effect3Amount"], {"b": [5.0]})
+
     def test_an_unknown_slot_is_a_gap_never_a_number(self):
         gaps: list[str] = []
         parts = render("Deals @Nothing@ damage.", self.owners[3053][1], TABLE, gaps)
@@ -113,11 +127,90 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(spell.slot("PercentHealth1000Cuts", None),
                          {"b": [1.0], "r": [{"s": "ap", "c": [0.006], "u": "pct"}], "pct": True})
 
+    def test_a_crit_term_that_vanishes_at_crit_damage_one_is_still_a_gap(self):
+        # Viego R 26.23: 1.2 AD x (1 + crit chance x (crit damage - 1)). Moving every input to 1 step
+        # lands on crit damage 1, where the crit term is 0 and the moves look additive.
+        entry = {"calculations": {"Damage": {"__type": "GameCalculation", "mFormulaParts": [{
+            "__type": "ProductOfSubPartsCalculationPart",
+            "mPart1": {"__type": "StatByCoefficientCalculationPart", "mStat": 2, "mCoefficient": 1.2},
+            "mPart2": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                {"__type": "ProductOfSubPartsCalculationPart",
+                 "mPart1": {"__type": "StatByCoefficientCalculationPart", "mStat": 8, "mCoefficient": 1.0},
+                 "mPart2": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                     {"__type": "StatByCoefficientCalculationPart", "mStat": 9, "mCoefficient": 1.0},
+                     {"__type": "NumberCalculationPart", "mNumber": -1.0}]}}]}}]}}}
+        with self.assertRaises(Gap):
+            probe_calculation(entry, "Damage", [1])
+
+    def test_a_ranged_multiplier_on_a_pure_ratio_is_a_split_not_a_gap(self):
+        # Ravenous-line cleave 226668 (26.23): 80% AD, ranged x0.5, no flat part. Moving `ranged`
+        # alone changes nothing, so the split only shows once AD is moved with it.
+        entry = {"calculations": {"Cleave": {"__type": "{e9a3c91d}", "mFormulaParts": [
+            {"__type": "StatByCoefficientCalculationPart", "mStat": 2, "mCoefficient": 0.8}],
+            "mRangedMultiplier": {"__type": "NumberCalculationPart", "mNumber": 0.5}}}}
+        self.assertEqual(probe_calculation(entry, "Cleave", [1]), {"split": [
+            {"b": [0.0], "r": [{"s": "ad", "c": [0.8], "u": "pct"}]},
+            {"b": [0.0], "r": [{"s": "ad", "c": [0.4], "u": "pct"}]}]})
+
     def test_a_state_condition_is_a_gap(self):
         entry = {"calculations": {"C": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "C"}}}
         with self.assertRaises(Gap):
             probe_calculation(entry, "C", [1])
 
+
+
+class MayhemSpellFieldTests(unittest.TestCase):
+    """Mayhem's own cooldown and ammo recharge sit in two fields the bins print as hashes."""
+
+    RECORD = {"Characters/Ashe/CharacterRecords/Root": {"__type": "CharacterRecord", "spellNames": ["Volley", "BardW"]}}
+
+    def owners(self, cooldown_key: str, ammo_key: str):
+        # Ashe W 26.23: Rift 18/14.5/11/7.5/4, Mayhem 18/17/16/15/14. Bard W: Rift recharge 18, Mayhem 10.
+        objects = {
+            "Characters/Ashe/Spells/VolleyAbility/Volley": {"mSpell": {
+                "DataValues": [{"name": "Arrows", "values": [7.0] * 7}],
+                "cooldownTime": [18.0, 18.0, 14.5, 11.0, 7.5, 4.0, 4.0],
+                cooldown_key: {"cherry": {"value": [9.0] * 7}, "Kiwi": {"value": [18.0, 18.0, 17.0, 16.0, 15.0, 14.0, 14.0]}}}},
+            "Characters/Ashe/Spells/BardWAbility/BardW": {"mSpell": {
+                "DataValues": [{"name": "Shrines", "values": [3.0] * 7}],
+                "cooldownTime": [0.0] * 7, "mAmmoRechargeTime": [18.0] * 7,
+                ammo_key: {"Kiwi": {"value": [10.0] * 7}}}}}
+        return spell_owners(objects, self.RECORD)
+
+    def test_the_mayhem_cooldown_replaces_the_rift_one(self):
+        for cooldown_key, ammo_key in (("{f9c2333e}", "{b08bc498}"), ("cooldownTimeModeOverride", "AmmoRechargeTimeModeOverride")):
+            owners = self.owners(cooldown_key, ammo_key)
+            self.assertEqual(owners["Q"]["spell"].slot("Cooldown", None), {"b": [18.0, 17.0, 16.0, 15.0, 14.0]})
+            self.assertEqual(owners["W"]["spell"].slot("AmmoRechargeTime", None), {"b": [10.0]})
+
+    def test_another_modes_cooldown_is_not_mayhems(self):
+        objects = {"Characters/Ashe/Spells/VolleyAbility/Volley": {"mSpell": {
+            "DataValues": [{"name": "Arrows", "values": [7.0] * 7}],
+            "cooldownTime": [18.0, 18.0, 14.5, 11.0, 7.5, 4.0, 4.0], "{f9c2333e}": {"cherry": {"value": [9.0] * 7}}}}}
+        self.assertEqual(spell_owners(objects, self.RECORD)["Q"]["spell"].slot("Cooldown", None),
+                         {"b": [18.0, 14.5, 11.0, 7.5, 4.0]})
+
+
+class SlotSuffixTest(unittest.TestCase):
+    def test_a_decimals_suffix_reads_the_value_it_names(self):
+        # `@ShieldDuration.1@` (Rumble W), `@GraceWindow.2@`: the suffix is how many decimals Riot prints.
+        spell = Spell({"values": {"ShieldDuration": [1.5] * 7, "Reduction": [0.33333] * 7}}, ranks=[1, 2, 3, 4, 5])
+        self.assertEqual(spell.slot("ShieldDuration.1", None), {"b": [1.5]})
+        self.assertEqual(spell.slot("Reduction.0", 100.0), {"b": [33.333]})
+
+
+class OtherSpellEffectTest(unittest.TestCase):
+    def test_another_spells_effect_amount_is_read_from_that_spell(self):
+        # Kai'Sa P 26.23: "@spell.KaisaQ:Effect6Amount@" = the 100 bonus AD that evolves Q.
+        spells = {"KaisaQ": {"calculations": {"C": {"__type": "GameCalculation", "mFormulaParts": []}},
+                             "effects": [None, None, None, None, None, [100.0] * 7]}}
+        spell = Spell({}, ranks=[1], spells=spells)
+        self.assertEqual(spell.slot("spell.KaisaQ:Effect6Amount", None), {"b": [100.0]})
+        with self.assertRaises(Gap):
+            spell.slot("spell.KaisaQ:Effect7Amount", None)
+        with self.assertRaises(Gap):
+            spell.slot("spell.KaisaQ:Effect1Amount", None)
 
 
 class MissingStringsTest(unittest.TestCase):

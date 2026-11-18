@@ -12,7 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
-import { levelUpNumbers, spellObject, type BinSpell } from "./ability-damage";
+import { levelUpNumbers, mayhemCooldown, spellObject, type BinSpell } from "./ability-damage";
 
 const DATA_DIR = resolve(__dirname, "..", process.env.MAYHEM_DATA_DIR ?? "data/internal");
 const ABILITIES_PATH = join(DATA_DIR, "abilities.json");
@@ -474,8 +474,9 @@ async function main() {
         if ((ratios.hpRatio ?? 0) > 0) stats.hpRatio = ratios.hpRatio;
 
         // Cooldown
-        if (spell.cooldownTime) {
-          const cd = dedup(spell.cooldownTime).filter((v) => v > 0);
+        const cooldownTime = mayhemCooldown(spell as BinSpell);
+        if (cooldownTime) {
+          const cd = dedup(cooldownTime).filter((v) => v > 0);
           if (cd.length > 0) stats.cooldown = cd;
         }
 

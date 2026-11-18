@@ -398,11 +398,11 @@
           "description": "Creates a moving wall that blocks all enemy projectiles for 4 seconds.",
           "stats": {
             "cooldown": [
+              27,
               25,
               23,
               21,
-              19,
-              17
+              19
             ],
             "range": 400,
             "tags": [
@@ -3293,11 +3293,11 @@
             ],
             "apRatio": 0.5,
             "cooldown": [
-              12,
-              12,
-              12,
-              12,
-              12
+              18,
+              17,
+              16,
+              15,
+              14
             ],
             "manaCost": [
               70
@@ -4064,10 +4064,10 @@
             ],
             "cooldown": [
               18,
-              16.5,
+              17,
+              16,
               15,
-              13.5,
-              12
+              14
             ],
             "damageType": "true",
             "tags": [
@@ -4402,11 +4402,11 @@
             ],
             "apRatio": 0.12,
             "cooldown": [
-              12,
-              12,
-              12,
-              12,
-              12
+              14,
+              14,
+              14,
+              14,
+              14
             ],
             "manaCost": [
               90
@@ -8832,11 +8832,11 @@
           "description": "Thresh throws out a lantern that shields nearby allied Champions from damage. Allies can click the lantern to dash to Thresh.",
           "stats": {
             "cooldown": [
-              21,
-              20,
               19,
               18,
-              17
+              17,
+              16,
+              15
             ],
             "manaCost": [
               50,
@@ -10380,11 +10380,11 @@
             ],
             "adRatio": 0.5,
             "cooldown": [
-              20,
-              19,
-              18,
-              17,
-              16
+              16,
+              15,
+              14,
+              13,
+              12
             ],
             "manaCost": [
               60
@@ -11719,11 +11719,11 @@
             ],
             "apRatio": 0.5,
             "cooldown": [
+              8,
+              7.5,
               7,
               6.5,
-              6,
-              5.5,
-              5
+              6
             ],
             "manaCost": [
               40
@@ -14398,11 +14398,11 @@
           "description": "Wukong becomes Invisible and dashes in a direction, leaving behind a clone that will attack nearby enemies.",
           "stats": {
             "cooldown": [
-              22,
-              21,
               20,
               19,
-              18
+              18,
+              17,
+              16
             ],
             "manaCost": [
               60,
@@ -14519,11 +14519,11 @@
           "description": "Wukong's extends his staff and spins it around repeatedly, gaining Move Speed.Enemies struck take damage and are knocked up.",
           "stats": {
             "cooldown": [
-              130,
-              110,
-              90,
-              90,
-              90
+              140,
+              120,
+              100,
+              100,
+              100
             ],
             "manaCost": [
               100
@@ -16058,11 +16058,11 @@
           "description": "Zilean can prepare himself for future confrontations, reducing the cooldowns of his other basic abilities.",
           "stats": {
             "cooldown": [
-              14,
-              12,
-              10,
-              8,
-              6
+              13,
+              11,
+              9,
+              7,
+              5
             ],
             "manaCost": [
               35
@@ -16106,11 +16106,11 @@
           "description": "Zilean bends time around any unit, decreasing an enemy's Move Speed or increasing an ally's Move Speed for a short time.",
           "stats": {
             "cooldown": [
-              15,
-              15,
-              15,
-              15,
-              15
+              13,
+              13,
+              13,
+              13,
+              13
             ],
             "manaCost": [
               50
@@ -17488,7 +17488,14 @@
             "isAoe": true,
             "heal": true,
             "shield": true,
-            "longRange": true
+            "longRange": true,
+            "cooldown": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ]
           },
           "name_zh_TW": "堅毅詠嘆調",
           "description_zh_TW": "索娜彈奏起堅毅詠嘆調，奏出守護的旋律，治療索娜以及周圍受傷的友軍。索娜將暫時獲得靈氣，讓靈氣周圍的友軍短暫獲得護盾。",
@@ -18312,11 +18319,11 @@
             ],
             "apRatio": 0.65,
             "cooldown": [
-              12,
               11,
               10,
               9,
-              8
+              8,
+              7
             ],
             "manaCost": [
               60,
@@ -19093,11 +19100,11 @@
             ],
             "adRatio": 0.85,
             "cooldown": [
-              13,
-              12.5,
               12,
-              11.5,
-              11
+              11,
+              10,
+              9,
+              8
             ],
             "manaCost": [
               40
@@ -20382,11 +20389,11 @@
           "description": "Veigar twists the edges of space, creating a cage that Stuns enemies that pass through.",
           "stats": {
             "cooldown": [
+              23,
+              21.5,
               20,
               18.5,
-              17,
-              15.5,
-              14
+              17
             ],
             "manaCost": [
               70,
@@ -22438,11 +22445,11 @@
           "description": "Rengar's predatory instincts take over, Camouflaging him and revealing the nearest enemy champion in a large radius around him. During Thrill of the Hunt, Rengar gains Move Speed and he can leap to the tracked enemy without being in brush, reducing their armor.",
           "stats": {
             "cooldown": [
-              100,
               90,
               80,
-              80,
-              80
+              70,
+              70,
+              70
             ],
             "range": 2500,
             "damageType": "physical",
@@ -24118,8 +24125,8 @@
             ],
             "adRatio": 1,
             "cooldown": [
-              100,
               80,
+              70,
               60,
               60,
               60
@@ -24269,10 +24276,10 @@
             "adRatio": 1,
             "cooldown": [
               18,
-              14.5,
-              11,
-              7.5,
-              4
+              17,
+              16,
+              15,
+              14
             ],
             "manaCost": [
               75,
@@ -26254,11 +26261,11 @@
             ],
             "apRatio": 0.1,
             "cooldown": [
-              38,
-              35,
-              33,
-              29,
-              26
+              45,
+              44,
+              43,
+              42,
+              41
             ],
             "manaCost": [
               80,
@@ -26758,11 +26765,11 @@
             ],
             "apRatio": 0.5,
             "cooldown": [
-              14,
-              14,
-              14,
-              14,
-              14
+              16,
+              16,
+              16,
+              16,
+              16
             ],
             "manaCost": [
               90,
@@ -29259,11 +29266,11 @@
             ],
             "apRatio": 1.2,
             "cooldown": [
+              80,
+              70,
               60,
-              50,
-              40,
-              40,
-              40
+              60,
+              60
             ],
             "manaCost": [
               100
@@ -34987,10 +34994,10 @@
           "description": "Warwick lunges forward and bites his target, dealing damage based on their maximum health and healing for damage dealt.",
           "stats": {
             "cooldown": [
-              8,
-              7.5,
-              7,
-              6.5,
+              6,
+              6,
+              6,
+              6,
               6
             ],
             "manaCost": [
@@ -35312,10 +35319,10 @@
           "stats": {
             "hpRatio": 0.2,
             "cooldown": [
-              22,
-              19.5,
-              17,
-              14.5,
+              18,
+              16.5,
+              15,
+              13.5,
               12
             ],
             "tags": [
@@ -37527,11 +37534,11 @@
             "apRatio": 0.6,
             "adRatio": 0.7,
             "cooldown": [
-              10,
-              9.5,
-              9,
-              8.5,
-              8
+              14,
+              13,
+              12,
+              11,
+              10
             ],
             "manaCost": [
               55,
@@ -41911,11 +41918,11 @@
             "adRatio": 1.2,
             "hpRatio": 0.06,
             "cooldown": [
-              22,
-              21,
-              20,
-              19,
-              18
+              18,
+              17,
+              16,
+              15,
+              14
             ],
             "manaCost": [
               50,
@@ -44773,11 +44780,11 @@
               30
             ],
             "cooldown": [
-              24,
-              22.5,
-              21,
-              19.5,
-              18
+              20,
+              19,
+              18,
+              17,
+              16
             ],
             "manaCost": [
               90,
@@ -46149,10 +46156,10 @@
               205
             ],
             "cooldown": [
-              14,
-              13,
-              12,
-              11,
+              10,
+              10,
+              10,
+              10,
               10
             ],
             "manaCost": [
@@ -48832,11 +48839,11 @@
             ],
             "apRatio": 0.75,
             "cooldown": [
-              120,
               100,
               80,
-              70,
-              80
+              60,
+              60,
+              60
             ],
             "manaCost": [
               100
