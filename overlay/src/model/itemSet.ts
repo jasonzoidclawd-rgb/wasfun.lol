@@ -186,6 +186,8 @@ export type ImportOutcome =
   | "written"
   | "unchanged"
   | "restored"
+  /** A set of the player's went missing and putting their list back was refused. */
+  | "restoreFailed"
   | "unverified"
   | "disabled"
   | "notInChampSelect"
@@ -273,6 +275,8 @@ export function describeItemSetImport(state: ItemSetImportState): string {
           return `${plural(state.sets)} written, not checked`;
         case "restored":
           return "the client dropped one of your sets, your list was put back";
+        case "restoreFailed":
+          return "the client dropped one of your sets and refused to take your list back";
         case "disabled":
           return "off in the tray";
         default:

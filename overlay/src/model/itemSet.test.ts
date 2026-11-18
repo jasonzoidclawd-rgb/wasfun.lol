@@ -211,6 +211,7 @@ describe("importFollowUp", () => {
     unverified: "done",
     disabled: "done",
     restored: "stop",
+    restoreFailed: "stop",
     championChanged: "stop",
     noSummoner: "stop",
     badRequest: "stop",
@@ -253,6 +254,7 @@ describe("describeItemSetImport", () => {
     expect(describeItemSetImport({ step: "answered", outcome: "written", sets: 2 })).toBe("2 sets written");
     expect(describeItemSetImport({ step: "answered", outcome: "unchanged", sets: 1 })).toBe("1 set already there");
     expect(describeItemSetImport({ step: "answered", outcome: "restored", sets: 2 })).toContain("put back");
+    expect(describeItemSetImport({ step: "answered", outcome: "restoreFailed", sets: 2 })).toContain("refused");
     expect(describeItemSetImport({ step: "answered", outcome: "disabled", sets: 2 })).toBe("off in the tray");
     expect(describeItemSetImport({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe("listUnreadable");
   });
