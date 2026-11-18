@@ -42,7 +42,7 @@ export function StyleBuilds({
       {lines.map((line) => (
         <div className="cs-key" key={line.key}>
           <span className="cs-key-name">
-            {line.name} <span className="cs-style-pr">{formatRate(line.pr)}</span>
+            {line.name} <span className="cs-style-pr">{formatRate(line.pr, locale)}</span>
           </span>
           <span className="cs-key-core">
             {line.core.map((item, index) => {
@@ -58,7 +58,7 @@ export function StyleBuilds({
               );
             })}
           </span>
-          <span className="cs-key-wr">{line.coreWr !== null ? `${formatRate(line.coreWr)} WR` : ""}</span>
+          <span className="cs-key-wr">{line.coreWr !== null ? `${formatRate(line.coreWr, locale)} WR` : ""}</span>
           {line.augments.length > 0 && (
             <p className="cs-key-augs">
               <span className="cs-key-augs-mark" aria-hidden="true">
@@ -68,7 +68,7 @@ export function StyleBuilds({
                 <Fragment key={augment.slug}>
                   {index > 0 && <span className="cs-styles-sep"> · </span>}
                   <span className={`cs-key-aug ${augment.why}`}>
-                    {augment.name} <span className="cs-style-pr">{formatRate(augment.wr)}</span>
+                    {augment.name} <span className="cs-style-pr">{formatRate(augment.wr, locale)}</span>
                   </span>
                 </Fragment>
               ))}

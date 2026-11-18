@@ -291,8 +291,8 @@ function OwnChampion(props: PortraitProps) {
       <div className="cs-hero-text">
         <span className="cs-name">{props.name}</span>
         <span className="cs-hero-rates">
-          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr)}</span>}
-          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr)}</span>}
+          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr, navigator.language)}</span>}
+          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr, navigator.language)}</span>}
         </span>
       </div>
     </div>
@@ -331,7 +331,7 @@ function TeamCard({
         <h3>{title}</h3>
         {sum && (
           <div className="cs-team-line">
-            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            <span className="cs-team-wr">{formatRate(sum.average, locale)}</span>
             {change(sum.edge)}
             <span className="cs-note">{note}</span>
           </div>
@@ -352,7 +352,7 @@ function TeamCard({
         </div>
         {sum && (
           <div className="cs-team-sum">
-            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            <span className="cs-team-wr">{formatRate(sum.average, locale)}</span>
             <Change direction={directionOf(sum.edge)} points={sum.edge} quiet={Math.abs(sum.edge) < NOTABLE_WR_MOVE} className="cs-gap" />
           </div>
         )}
