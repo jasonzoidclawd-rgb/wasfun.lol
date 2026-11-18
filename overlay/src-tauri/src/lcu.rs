@@ -580,12 +580,14 @@ fn parse_local_auth_url(contents: &str) -> Option<LeagueClientCredentials> {
         let Some((auth_token, rest)) = candidate.split_once("@127.0.0.1:") else {
             continue;
         };
-        let port = rest
+        let Ok(port) = rest
             .chars()
             .take_while(|character| character.is_ascii_digit())
             .collect::<String>()
             .parse()
-            .ok()?;
+        else {
+            continue;
+        };
         if auth_token.is_empty() {
             continue;
         }
@@ -657,6 +659,17 @@ mod tests {
     fn parses_log_fallback_credentials() {
         let credentials = parse_log_credentials(
             "connecting to https://riot:log-token@127.0.0.1:52222/ with local auth",
+        )
+        .unwrap();
+
+        assert_eq!(credentials.port, 52222);
+        assert_eq!(credentials.auth_token, "log-token");
+    }
+
+    #[test]
+    fn a_log_line_without_a_port_does_not_hide_a_later_one() {
+        let credentials = parse_log_credentials(
+            "redacted https://riot:old@127.0.0.1:<port>/\nconnecting to https://riot:log-token@127.0.0.1:52222/",
         )
         .unwrap();
 
