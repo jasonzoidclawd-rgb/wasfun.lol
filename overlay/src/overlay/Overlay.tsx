@@ -12,7 +12,8 @@ import { Badge, type BadgeCombo, type BadgeSwap } from "./Badge";
 import { BuildCardView } from "./BuildCard";
 import { buildCard, cardItemIds } from "../model/buildCard";
 import { useBuildCardVisible } from "./useBuildCardVisible";
-import { useItemIcons } from "./useItemIcons";
+import { itemIconCache, useItemIcons } from "./useItemIcons";
+import { iconStatus } from "./clientIcons";
 import { collectorCatalog, collectorGrades, collectorOffer, offerConfidence, tierTableName } from "./contribution";
 import {
   knownAugmentNames,
@@ -415,6 +416,7 @@ export default function Overlay() {
             itemSets,
             itemSetSwitch,
             takenAugments: takenSlugs,
+            itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
             lastFrame: scan.lastFrame,
             scanning,
           }).join("\n")}

@@ -24,7 +24,7 @@ const CDRAGON_BASE =
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface AbilityStats {
-  baseDamage?: number[]; // per rank [rank1..rank5]
+  baseDamage?: number[]; // one entry per real rank (3 for most ultimates)
   apRatio?: number;
   adRatio?: number; // bonus AD ratio
   totalAdRatio?: number;
