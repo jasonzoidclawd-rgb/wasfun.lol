@@ -17,8 +17,9 @@ export function createDecisionDeps(): DecisionApiDeps {
     requireEntitlement: () => requireActiveEntitlement(),
     loadData: (championSlug) => loadInternalDecisionData(championSlug),
     recordSession: async (record) => {
-      // Insert with the user's own client; RLS allows self-inserts only.
-      const client = await createClient();
+      // Server-only write, after requireEntitlement: accounts have no insert
+      // policy (20261119_decision_writes_server_only.sql).
+      const client = createServiceClient();
       await client.from("decision_sessions").insert({
         user_id: record.userId,
         model_version: record.modelVersion,
