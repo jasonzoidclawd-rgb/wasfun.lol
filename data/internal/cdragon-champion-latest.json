@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.22.8348910+branch.releases-16-22.content.release",
-  "source_patch_label": "26.22",
-  "observed_at": "2026-11-17T04:31:21.334940Z",
+  "source_version": "16.23.8396405+branch.releases-16-23.content.release",
+  "source_patch_label": "26.23",
+  "observed_at": "2026-11-18T10:31:54.605089Z",
   "source_url": "",
   "entities": [
     {
@@ -14138,21 +14138,21 @@
             },
             "cooldown": "@Cooldown@s %i:cooldown%",
             "cooldown_coefficients": [
-              15.0,
-              15.0,
-              15.0,
-              15.0,
+              17.0,
+              16.5,
+              16.0,
+              15.5,
               15.0,
               15.0
             ],
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
-              50.0,
-              50.0,
-              50.0,
-              50.0,
-              50.0,
-              50.0
+              60.0,
+              60.0,
+              60.0,
+              60.0,
+              60.0,
+              60.0
             ],
             "effect_amounts": {
               "Effect10Amount": [
@@ -21214,7 +21214,7 @@
                 0.0,
                 450.0,
                 700.0,
-                925.0,
+                950.0,
                 0.0,
                 0.0,
                 0.0
@@ -38685,7 +38685,7 @@
           "armorPerLevel": 5.0,
           "attackDamage": 56.0,
           "attackDamagePerLevel": 3.5,
-          "attackRange": 525.0,
+          "attackRange": 550.0,
           "attackSpeed": 0.625,
           "attackSpeedPerLevel": 5.0,
           "attackSpeedRatio": 0.6940000057220459,
@@ -84068,11 +84068,11 @@
             "cost": "@Cost@ @AbilityResourceName@",
             "cost_coefficients": [
               45.0,
-              50.0,
-              55.0,
-              60.0,
-              65.0,
-              70.0
+              45.0,
+              45.0,
+              45.0,
+              45.0,
+              45.0
             ],
             "effect_amounts": {
               "Effect10Amount": [

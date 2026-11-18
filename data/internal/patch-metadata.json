@@ -1,9 +1,52 @@
 {
   "schema_version": 1,
   "source": "Riot Games prose metadata only",
-  "patch": "26.22",
-  "scraped_at": "2026-11-03T19:00:00.000Z",
+  "patch": "26.23",
+  "scraped_at": "2026-11-17T19:00:00.000Z",
   "patches": [
+    {
+      "version": "26.23",
+      "articleTitle": "League of Legends Patch 26.23 Notes",
+      "publishedAt": "2026-11-17T19:00:00.000Z",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "DJ Sona music fixes, some deliciously delectable skins, and the Winter Rift is back?! You must be on Santa Braum's nice list this year (we certainly are not). Welcome to Patch 26.23! Team Voice is coming to NA and OCE for tests, so give it a try if you want and let us know how it's performing. In gameplay changes land, we've got a bunch of changes to help out some champions who've been kept in some level of pro prison throughout the year. For Mayhem we have four new headliners joining the stage, we're giving turrets some experimental protection, and we have some boots to tanks, who have been struggling in the current set, alongside some balance changes, of course. Arena is also getting some light balance changes this patch. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [
+            "Prismatic Anvil",
+            "Bonus Experience"
+          ],
+          "newAugments": [],
+          "removedAugments": [],
+          "counts": {
+            "headliners": 2,
+            "newAugments": 0,
+            "removedAugments": 0,
+            "newByRarity": {}
+          },
+          "lead": {
+            "en": "We're back with more content and balance changes for ARAM Mayhem! Four new Headliners are hitting the stage, bringing new ways to play.",
+            "zh-tw": "我們帶著更多內容和隨機單中大混戰的平衡改動回來了！四位全新主秀英雄即將登場，並帶來全新玩法。",
+            "ja-jp": "ランダムミッド メイヘムに、さらなるコンテンツとバランス調整が実装されます！4種類の新たなヘッドライナーが舞台に上がり、新たなプレイスタイルをもたらします。",
+            "ko-kr": "무작위 총력전: 아수라장의 새로운 콘텐츠와 밸런스 변경을 가지고 다시 찾아왔습니다! 4명의 신규 헤드라이너가 무대에 오르며 새로운 플레이 방식을 선보입니다.",
+            "es-mx": "¡Volvimos con más contenido y cambios de balance para ARAM: Caos! Cuatro nuevos Artistas Principales suben al escenario y traen nuevas formas de jugar.",
+            "pt-br": "Estamos de volta com mais conteúdo e balanceamentos para o ARAM: Desordem! Quatro novos Headliners estão subindo ao palco, trazendo novas formas de jogar.",
+            "de-de": "Wir sind zurück mit neuen Inhalten und Balance-Änderungen für „ARAM: Chaos“! Vier neue Headliner betreten die Bühne und bringen neue Spielweisen mit sich.",
+            "fr-fr": "Nous sommes de retour avec de nouveaux contenus et des ajustements d'équilibrage pour l'ARAM du chaos ! Quatre nouvelles têtes d'affiche montent sur scène, offrant de nouvelles façons de jouer.",
+            "ru-ru": "В \"ARAM: Хаос\" вас ждут нововведения и балансные правки! На сцену выйдет четыре новых хэдлайнера, меняющие ход игры.",
+            "vi-vn": "Chúng tôi đã trở lại với thêm nội dung và thay đổi cân bằng cho ARAM Hỗn Loạn! Bốn Nghệ Sĩ Chính mới sắp bước lên sân khấu, mang đến những cách chơi mới.",
+            "tr-tr": "ARAM: Şamata için daha fazla içerik ve denge değişikliğiyle geri döndük! Dört yeni Assolist sahneye çıkarak yeni oynanış tarzlarını beraberinde getiriyor.",
+            "pl-pl": "ARAM: Chaos powraca z nową zawartością i zmianami wyważenia! Na scenę wkraczają cztery nowe gwiazdy wieczoru, a wraz z nimi nowe sposoby rozgrywki."
+          }
+        }
+      }
+    },
     {
       "version": "26.22",
       "articleTitle": "League of Legends Patch 26.22 Notes",
@@ -325,55 +368,6 @@
         "sternest"
       ],
       "intro": "We're soon coming up on the Worlds patch (which is the patch after this one), so our first round of pro-focused Summoner's Rift changes are coming up here. We've identified some potential fringe picks for the tournament that could also provide some normal play variety without becoming disruptive with a nudge up in power, and knocking some individual meta outliers as well (and also Nasus). Systemically, the top lane role quest has been quite successful at freeing up top laners to skip Teleport, so we think increasing their map influence through that spell (both if you take it from the start of game or just through the quest) is a fair place to give the role some power. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !"
-    },
-    {
-      "version": "26.18",
-      "articleTitle": "League of Legends Patch 26.18 Notes",
-      "publishedAt": "2026-09-09T18:00:00.000Z",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-18-notes",
-      "authors": [
-        "Riot wroadie",
-        "Riot Cashmiir",
-        "sternest"
-      ],
-      "intro": "The Beacon of Hope has officially been inducted into the Hall of Legends. Congratulations, Caps! This week's patch kicks off our event that honors the most decorated player in European League of Legends history. The Hall of Legends battle pass will take you on a journey through his storied career, and features new cosmetics plus brand new skins co-developed by Caps himself. We can't wait to celebrate such a humble, confident, and resilient competitor with you all. This patch also features changes to Summoner's Rift balance, with some targeted nerfs on overperforming pro supports like Nautilus and Bard, as well as some taps to Seraphine bot and Zeri. A round of buffs is in order for Viego, Zaahen, Master Yi, Ekko, and Kassadin. Finally, Cassiopeia has slithered her way into an adjustment to help reduce her pro skew. Classic will be having a big old Demacian reunion this week as Fiora, Galio, Poppy, Shyvana, and Xin Zhao join the fray in addition to a host of balance changes and the results of our first Council vote! For all you Mayhem heads out there, we're making sure that the Augment choices you receive make more sense for the champion you're playing, as we continue to improve the Augment pools. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
-      "modeNotes": {
-        "mayhem": {
-          "source": "riot-notes",
-          "headliners": [],
-          "newAugments": [
-            {
-              "name": "Clown College",
-              "rarity": null
-            },
-            {
-              "name": "Ultra Hydra",
-              "rarity": null
-            }
-          ],
-          "removedAugments": [],
-          "counts": {
-            "headliners": 0,
-            "newAugments": 2,
-            "removedAugments": 0,
-            "newByRarity": {}
-          },
-          "lead": {
-            "en": "Hello Mayhemers! In this patch, we're making more behind-the-scenes adjustments to Augment offerings.",
-            "zh-tw": "哈囉，隨機單中的狂熱玩家！在這個版本中，我們將進一步調整增幅裝置。",
-            "ja-jp": "メイヘムプレイヤーの皆さん、こんにちは！今回のパッチでは、オーグメントの提示内容について、さらなる内部調整を行います。",
-            "ko-kr": "안녕하세요, 아수라장 플레이어 여러분! 이번 패치에서는 증강 선택지 등장 방식이 내부적으로 추가 조정됩니다.",
-            "es-mx": "¡Hola, amantes del caos! En esta versión, haremos más ajustes internos a las ofertas de Aumentos.",
-            "pt-br": "Fala, galerinha da Desordem! Nesta atualização, estamos fazendo mais ajustes nos bastidores das opções de Aprimoramentos.",
-            "de-de": "Hallo, Chaosstifter! In diesem Patch nehmen wir hinter den Kulissen weitere Anpassungen an den Augmentierungsangeboten vor.",
-            "fr-fr": "Bonjour, fanatiques du chaos ! Dans ce patch, nous apportons davantage de modifications en coulisses aux propositions d'optimisations.",
-            "ru-ru": "Привет, любители \"ARAM: Хаос\"! В этом обновлении мы внесем ряд закулисных изменений, которые коснутся аугментаций.",
-            "vi-vn": "Xin chào các chiến binh Hỗn Loạn! Trong bản cập nhật này, chúng tôi sẽ tiếp tục thực hiện một số điều chỉnh hậu trường đối với cách các Nâng Cấp được đề xuất.",
-            "tr-tr": "Selamlar şamatacılar! Bu yamada eklenti seçenekleri için arka planda daha fazla düzenleme yapıyoruz.",
-            "pl-pl": "Witajcie, miłośnicy Chaosu! W tym patchu wprowadzamy kolejne zakulisowe poprawki do oferty ulepszeń."
-          }
-        }
-      }
     }
   ]
 }

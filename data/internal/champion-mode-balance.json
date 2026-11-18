@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "fetched_at": "2026-11-17T04:17:39Z",
+  "fetched_at": "2026-11-18T10:18:32Z",
   "source": {
     "name": "League of Legends Wiki",
     "license": "CC BY-SA 3.0",
     "aram": {
       "title": "Module:ChampionData/data",
-      "revision": 4092926
+      "revision": 4095247
     },
     "mayhem": {
       "title": "ARAM: Mayhem",
       "section": "List of mode overrides",
-      "revision": 4094560
+      "revision": 4095457
     }
   },
   "champions": {
@@ -215,10 +215,12 @@
       },
       "mayhem": {
         "dmg_dealt": 0.95,
-        "dmg_taken": 1.1,
+        "dmg_taken": 1.05,
         "ability_haste": -10.0
       },
-      "overridden": [],
+      "overridden": [
+        "dmg_taken"
+      ],
       "abilities": []
     },
     "briar": {
@@ -320,10 +322,11 @@
       },
       "mayhem": {
         "dmg_dealt": 1.05,
-        "tenacity": 1.2
+        "tenacity": 1.1
       },
       "overridden": [
-        "dmg_dealt"
+        "dmg_dealt",
+        "tenacity"
       ],
       "abilities": []
     },
@@ -486,10 +489,12 @@
         "dmg_dealt": 1.02
       },
       "mayhem": {
-        "dmg_dealt": 1.0
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.05
       },
       "overridden": [
-        "dmg_dealt"
+        "dmg_dealt",
+        "dmg_taken"
       ],
       "abilities": []
     },
@@ -613,10 +618,13 @@
         "dmg_taken": 0.97
       },
       "mayhem": {
-        "dmg_dealt": 1.05,
-        "dmg_taken": 0.97
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
       },
-      "overridden": [],
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
       "abilities": []
     },
     "jayce": {
@@ -671,8 +679,7 @@
     },
     "kalista": {
       "aram": {
-        "dmg_dealt": 1.1,
-        "dmg_taken": 0.9
+        "dmg_dealt": 1.05
       },
       "mayhem": {
         "dmg_dealt": 1.05,
@@ -1018,9 +1025,11 @@
       "mayhem": {
         "dmg_dealt": 0.9,
         "dmg_taken": 1.1,
-        "shielding": 0.9
+        "shielding": 1.0
       },
-      "overridden": [],
+      "overridden": [
+        "shielding"
+      ],
       "abilities": []
     },
     "malzahar": {
@@ -1540,10 +1549,13 @@
         "dmg_taken": 1.05
       },
       "mayhem": {
-        "dmg_dealt": 0.93,
-        "dmg_taken": 1.05
+        "dmg_dealt": 0.95,
+        "dmg_taken": 1.0
       },
-      "overridden": [],
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
       "abilities": []
     },
     "skarner": {
@@ -2012,10 +2024,13 @@
       },
       "mayhem": {
         "total_as": 1.025,
-        "dmg_dealt": 1.05,
-        "dmg_taken": 0.97
+        "dmg_dealt": 1.0,
+        "dmg_taken": 1.0
       },
-      "overridden": [],
+      "overridden": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
       "abilities": []
     },
     "zaahen": {
@@ -2025,7 +2040,7 @@
       },
       "mayhem": {
         "dmg_dealt": 1.0,
-        "dmg_taken": 1.0
+        "dmg_taken": 1.05
       },
       "overridden": [
         "dmg_dealt",
@@ -2081,11 +2096,12 @@
       },
       "mayhem": {
         "dmg_dealt": 0.9,
-        "dmg_taken": 1.2,
+        "dmg_taken": 1.1,
         "ability_haste": -20.0
       },
       "overridden": [
-        "dmg_dealt"
+        "dmg_dealt",
+        "dmg_taken"
       ],
       "abilities": [
         {

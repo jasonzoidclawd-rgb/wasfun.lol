@@ -5,7 +5,7 @@
   "lane": "preview",
   "source_version": "16.24.8394663+branch.main.content.beta",
   "source_patch_label": "pbe-cycle-16.24.8394663+branch.main.content.beta",
-  "observed_at": "2026-11-18T00:20:25.892541Z",
+  "observed_at": "2026-11-18T10:32:08.200860Z",
   "source_url": "",
   "entities": [
     {
@@ -6795,31 +6795,6 @@
     {
       "fields": {
         "formulas": {
-          "{07edcbdc}.0.DataValue": "BonusArmorPercent",
-          "{fbde9d2d}.0.DataValue": "FlatArmor"
-        },
-        "name": "Fortified",
-        "pool": {
-          "enabled": true,
-          "listed": true
-        },
-        "rarity": "silver",
-        "tooltip": "",
-        "values": {
-          "BonusArmorPercent": 0.25,
-          "FlatArmor": 20.0
-        }
-      },
-      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_small.png",
-      "id": "Fortified",
-      "names": {
-        "en": "Fortified"
-      },
-      "slug": "fortified"
-    },
-    {
-      "fields": {
-        "formulas": {
           "{125411f9}.0.Number": 10.0,
           "{172c5785}.0.Number": 0.06,
           "{9e48a69e}.0.Number": 0.06,
@@ -7887,31 +7862,6 @@
     {
       "fields": {
         "formulas": {
-          "{18c8b391}.0.DataValue": "FlatMR",
-          "{c9cf0174}.0.DataValue": "BonusMRPercent"
-        },
-        "name": "Mystic Guard",
-        "pool": {
-          "enabled": true,
-          "listed": true
-        },
-        "rarity": "silver",
-        "tooltip": "",
-        "values": {
-          "BonusMRPercent": 0.25,
-          "FlatMR": 20.0
-        }
-      },
-      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_small.png",
-      "id": "MysticGuard",
-      "names": {
-        "en": "Mystic Guard"
-      },
-      "slug": "mystic-guard"
-    },
-    {
-      "fields": {
-        "formulas": {
           "FlatHeal.0.EndValue": 300.0,
           "FlatHeal.0.StartValue": 40.0,
           "MissingHealthHeal.0.Number": 0.15
@@ -8891,37 +8841,6 @@
         "zh-TW": "刺刺"
       },
       "slug": "stabby-stabby"
-    },
-    {
-      "fields": {
-        "formulas": {
-          "{0b1d572f}.0.DataValue": "EmpoweredTenacity",
-          "{3bd7755a}.0.DataValue": "PassiveTenacity",
-          "{51b63618}.0.DataValue": "PassiveResistPercent",
-          "{8bf19183}.0.DataValue": "EmpoweredResistPercent",
-          "{bb59a6d3}.0.DataValue": "EmpoweredHealthPercent"
-        },
-        "name": "Steadfaster Presence",
-        "pool": {
-          "enabled": true,
-          "listed": true
-        },
-        "rarity": "gold",
-        "tooltip": "",
-        "values": {
-          "EmpoweredHealthPercent": 0.4,
-          "EmpoweredResistPercent": 0.32,
-          "EmpoweredTenacity": 0.4,
-          "PassiveResistPercent": 0.16,
-          "PassiveTenacity": 0.2
-        }
-      },
-      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png",
-      "id": "SteadfastPresence",
-      "names": {
-        "en": "Steadfaster Presence"
-      },
-      "slug": "steadfast-presence"
     },
     {
       "fields": {

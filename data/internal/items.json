@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-17T04:19:09.485740+00:00",
+  "scraped_at": "2026-11-18T10:19:54.688793+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -7557,7 +7557,7 @@
         "Active",
         "NonbootsMovement"
       ],
-      "description": "600 Health 80 Adaptive ForceIgnore the next time you are Immobilized, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 20% max Health. Enemies stepping on the cannister destroy it.",
+      "description": "600 Health 80 Adaptive ForceIgnore the next time you are Immobilized, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores 16% max Health. Enemies stepping on the cannister destroy it.",
       "wikiPassives": [
         {
           "label": "Unique - Supercharged:",
@@ -11357,7 +11357,7 @@
         "ArmorPenetration",
         "AbilityHaste"
       ],
-      "description": "60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic PenetrationGiant SlayerDeal up to 15% bonus damage against champions with greater max Health than you.Max damage increase reached when Health difference is greater than 3000.",
+      "description": "60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration 500% Base Mana RegenGiant SlayerDeal up to 15% bonus damage against champions with greater max Health than you.Max damage increase reached when Health difference is greater than 3000.",
       "wikiPassives": [],
       "wikiNotes": [],
       "recipe": [],
@@ -19616,7 +19616,7 @@
       "id": 2138,
       "name": "Elixir of Iron",
       "cost": 500,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2138_class_elixirofiron.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/autoatlas/smallicons/2138_elixirofiron_64px.milkshake_items_2026.png",
       "categories": [
         "Health",
         "Consumable",
@@ -19645,7 +19645,7 @@
       "id": 2139,
       "name": "Elixir of Sorcery",
       "cost": 500,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2139_class_t1_elixirofsorcery.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/autoatlas/smallicons/2139_elixirofsorcery_64px.milkshake_items_2026.png",
       "categories": [
         "Consumable",
         "ManaRegen",
@@ -19673,7 +19673,7 @@
       "id": 2140,
       "name": "Elixir of Wrath",
       "cost": 500,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2140_class_t0_elixirofwrath.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/autoatlas/smallicons/2140_elixirofwrath_64px.milkshake_items_2026.png",
       "categories": [
         "Consumable",
         "Damage",
@@ -21511,7 +21511,7 @@
       "id": 2031,
       "name": "Refillable Potion",
       "cost": 150,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2031_class_t1_refillablepotion.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/autoatlas/smallicons/2031_refillablepotion_64px.milkshake_items_2026.png",
       "categories": [
         "HealthRegen",
         "Consumable",
@@ -21640,7 +21640,7 @@
       "id": 2003,
       "name": "Health Potion",
       "cost": 50,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2003_class_t1_healthpotion.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/autoatlas/smallicons/2003_healthpotion_64px.milkshake_items_2026.png",
       "categories": [
         "HealthRegen",
         "Consumable",
@@ -21669,7 +21669,7 @@
       "id": 772003,
       "name": "Health Potion",
       "cost": 35,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2003_class_t1_healthpotion.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/772003_health_potion.png",
       "categories": [
         "HealthRegen",
         "Consumable",
@@ -21734,7 +21734,7 @@
       "id": 773521,
       "name": "Health Potion",
       "cost": 35,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2003_class_t1_healthpotion.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/772003_health_potion.png",
       "categories": [
         "HealthRegen",
         "Consumable",

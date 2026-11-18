@@ -46418,7 +46418,8 @@
           "60 魔法攻擊",
           "5% 跑速",
           "22% 物理穿透",
-          "30% 魔法穿透"
+          "30% 魔法穿透",
+          "500% 基礎魔力回復"
         ],
         "effects": [
           {
@@ -46432,7 +46433,8 @@
           "60法术强度",
           "5%移动速度",
           "22%护甲穿透",
-          "30%法术穿透"
+          "30%法术穿透",
+          "500%基础法力回复"
         ],
         "effects": [
           {
@@ -46446,7 +46448,8 @@
           "魔力 60",
           "移動速度 5%",
           "物理防御貫通 22%",
-          "魔法防御貫通 30%"
+          "魔法防御貫通 30%",
+          "基本マナ自動回復 500%"
         ],
         "effects": [
           {
@@ -46460,7 +46463,8 @@
           "주문력 60",
           "이동 속도 5%",
           "방어구 관통력 22%",
-          "마법 관통력 30%"
+          "마법 관통력 30%",
+          "기본 마나 재생 500%"
         ],
         "effects": [
           {
@@ -46474,7 +46478,8 @@
           "60 de Poder de Habilidad",
           "5% de Velocidad de Movimiento",
           "22% de Penetración de Armadura",
-          "30% Penetración de Magia"
+          "30% Penetración de Magia",
+          "500% de Regen. de Maná Básica"
         ],
         "effects": [
           {
@@ -46488,7 +46493,8 @@
           "60 de Poder de Habilidade",
           "5% de Velocidade de Movimento",
           "22% de Penetração de Armadura",
-          "30% de Penetração Mágica"
+          "30% de Penetração Mágica",
+          "500% de Regeneração de Mana base"
         ],
         "effects": [
           {
@@ -46502,7 +46508,8 @@
           "60 Fähigkeitsstärke",
           "5 % Lauftempo",
           "22 % Rüstungsdurchdringung",
-          "30 % Magiedurchdringung"
+          "30 % Magiedurchdringung",
+          "500 % Grundwert für Manaregeneration"
         ],
         "effects": [
           {
@@ -46516,7 +46523,8 @@
           "+60 puissance",
           "+5% de vitesse de déplacement",
           "+22% de pénétration d'armure",
-          "+30% de pénétration magique"
+          "+30% de pénétration magique",
+          "+500% de régénération de base du mana"
         ],
         "effects": [
           {
@@ -46530,7 +46538,8 @@
           "60 силы умений",
           "5% скорости передвижения",
           "22% пробивания брони",
-          "30% магического пробивания"
+          "30% магического пробивания",
+          "500% базового восстановления маны"
         ],
         "effects": [
           {
@@ -46544,7 +46553,8 @@
           "60 Sức Mạnh Phép Thuật",
           "5% Tốc Độ Di Chuyển",
           "22% Xuyên Giáp",
-          "30% Xuyên Kháng Phép"
+          "30% Xuyên Kháng Phép",
+          "500% Hồi Năng Lượng Cơ Bản"
         ],
         "effects": [
           {
@@ -46558,7 +46568,8 @@
           "60 Yetenek Gücü",
           "%5 Hareket Hızı",
           "%22 Zırh Delme",
-          "%30 Büyü Nüfuzu"
+          "%30 Büyü Nüfuzu",
+          "%500 Taban Mana Yenilenmesi"
         ],
         "effects": [
           {
@@ -46572,7 +46583,8 @@
           "60 pkt. mocy umiejętności",
           "5% prędkości ruchu",
           "22% przebicia pancerza",
-          "30% przebicia odporności na magię"
+          "30% przebicia odporności na magię",
+          "500% podstawowej regeneracji many"
         ],
         "effects": [
           {
@@ -73311,7 +73323,7 @@
         "effects": [
           {
             "name": "",
-            "text": "Kıyım: Bekleme süresinde %10 azalma. Yıkıcı Vuruş: 10 Zırh Deşme"
+            "text": "Kıyım: Bekleme Süresinde %10 Azalma Yıkıcı Vuruş: 10 Zırh Deşme"
           }
         ]
       },

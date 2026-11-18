@@ -1,8 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-17T04:33:24.247628Z",
-  "overall": "ok",
-  "degraded_lanes": [],
+  "generated_at": "2026-11-18T10:34:20.811233Z",
+  "overall": "degraded",
+  "degraded_lanes": [
+    "aramhex"
+  ],
   "structural_lane": {
     "status": "ok",
     "carriedForward": 0,
@@ -10,7 +12,7 @@
     "bootstrappedWithoutBaseStats": []
   },
   "structural": {
-    "patch": "26.22",
+    "patch": "26.23",
     "source": "riot_patch_notes"
   },
   "statistics": {

@@ -4,10 +4,10 @@
   "discoveredVia": "https://apps.game.qq.com/cmc/zmMcnTargetContentList?r0=jsonp&page=1&num=40&target=24&source=web_pc",
   "note": "Section-aware corroboration: Mayhem added/adjusted => live; removed/disabled sections => non-current; unrelated prose is ignored. Keys the current page does not name keep their last signal (see each row's patch).",
   "counts": {
-    "keys": 320,
+    "keys": 324,
     "matchedOnCurrentPage": 0,
     "live": 89,
-    "no_signal": 182,
+    "no_signal": 186,
     "removed": 49
   },
   "augments": {
@@ -869,6 +869,11 @@
       "matchedSections": {}
     },
     "ARAM_SlapAround": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "ARAM_SlimeTime": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
@@ -1741,6 +1746,11 @@
       "patch": "26.12",
       "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
+    "Fortified": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
     "Fruitify": {
       "tencent_status": "live",
       "matchedNames": [
@@ -2038,6 +2048,11 @@
       },
       "patch": "26.21",
       "source": "https://lol.qq.com/gicp/news/410/37099805.html"
+    },
+    "MysticGuard": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
     },
     "NatureIsHealing": {
       "tencent_status": "live",
@@ -2396,6 +2411,11 @@
       "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "StabbyStabby": {
+      "tencent_status": null,
+      "matchedNames": [],
+      "matchedSections": {}
+    },
+    "SteadfastPresence": {
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}

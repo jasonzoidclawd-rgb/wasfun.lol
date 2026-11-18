@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "source_version": "16.22.8348910+branch.releases-16-22.content.release",
-  "source_patch_label": "26.22",
-  "observed_at": "2026-11-15T22:13:45.064715Z",
+  "source_version": "16.23.8396405+branch.releases-16-23.content.release",
+  "source_patch_label": "26.23",
+  "observed_at": "2026-11-18T10:31:54.605089Z",
   "note": "CommunityDragon champion bins: every SpellObject's DataValues and mSpellCalculations; slots name the passive (P) and Q/W/E/R. Read with scripts/cdragon_formulas.py, which also names {hash} keys.",
   "champions": {
     "1": {
@@ -189,22 +189,22 @@
               775.0
             ],
             "AuraDamage": [
-              4.0,
-              8.0,
-              12.0,
-              16.0,
+              5.0,
+              10.0,
+              15.0,
               20.0,
-              24.0,
-              28.0
+              25.0,
+              30.0,
+              35.0
             ],
             "TibbersAttackDamage": [
-              15.0,
+              10.0,
               30.0,
-              45.0,
-              60.0,
-              75.0,
+              50.0,
+              70.0,
               90.0,
-              105.0
+              110.0,
+              130.0
             ],
             "TibbersAttackSpeedDecay": -0.1,
             "TibbersAttackAPRatio": 0.1,
@@ -282,21 +282,21 @@
                     "mBreakpoints": [
                       {
                         "__type": "Breakpoint",
-                        "mBonusPerLevelAtAndAfter": 50.0,
+                        "mBonusPerLevelAtAndAfter": 75.0,
                         "mLevel": 7
                       },
                       {
                         "__type": "Breakpoint",
-                        "mBonusPerLevelAtAndAfter": 250.0,
+                        "mBonusPerLevelAtAndAfter": 275.0,
                         "mLevel": 11
                       },
                       {
                         "__type": "Breakpoint",
-                        "mBonusPerLevelAtAndAfter": 300.0,
+                        "mBonusPerLevelAtAndAfter": 350.0,
                         "mLevel": 16
                       }
                     ],
-                    "mLevel1Value": 1150.0
+                    "mLevel1Value": 1275.0
                   },
                   "mPart2": {
                     "__type": "NamedDataValueCalculationPart",
@@ -306,6 +306,12 @@
                 {
                   "__type": "StatByCoefficientCalculationPart",
                   "mCoefficient": 0.5
+                },
+                {
+                  "__type": "StatByCoefficientCalculationPart",
+                  "mCoefficient": 1.5,
+                  "mStat": 12,
+                  "mStatFormula": 2
                 }
               ]
             },
@@ -347,15 +353,6 @@
                   100.0,
                   125.0,
                   150.0
-                ],
-                "AuraDamage": [
-                  10.0,
-                  15.0,
-                  20.0,
-                  25.0,
-                  30.0,
-                  35.0,
-                  40.0
                 ],
                 "TibbersModeSpecificHPMod": 0.5
               }
@@ -3949,7 +3946,7 @@
               160.0,
               185.0
             ],
-            "AttackDamageRatio": 0.7,
+            "AttackDamageRatio": 0.6,
             "BonusCritDamageRatio": 1.0,
             "BasicAttackCDR": 1.0,
             "AlphaStrikeBounces": 4.0,
@@ -6944,7 +6941,7 @@
           "modes": {
             "cherry": {
               "values": {
-                "DoubleHitBonus": 0.75
+                "DoubleHitBonus": 1.25
               }
             }
           }
@@ -12495,8 +12492,8 @@
             "cherry": {
               "values": {
                 "SlayerBaseMaxHPDamage": 3.0,
-                "SlayerMaxHPPer100BAD": 2.5,
-                "SlayerMaxHPPer100BADTOOLTIPONLY": 0.025
+                "SlayerMaxHPPer100BAD": 1.5,
+                "SlayerMaxHPPer100BADTOOLTIPONLY": 0.015
               }
             },
             "ARAM": {
@@ -13967,6 +13964,13 @@
                 "mNumber": 1.75
               }
             }
+          },
+          "modes": {
+            "cherry": {
+              "values": {
+                "APRatio": 0.5
+              }
+            }
           }
         },
         "SeraphineR": {
@@ -14501,7 +14505,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 1.4,
+                  "mCoefficient": 1.5,
                   "mStat": 2
                 }
               ]
@@ -14750,7 +14754,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 1.4,
+                  "mCoefficient": 1.5,
                   "mStat": 2
                 }
               ]
@@ -14764,7 +14768,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 1.25,
+                  "mCoefficient": 1.35,
                   "mStat": 2
                 }
               ]
@@ -16230,7 +16234,7 @@
               0.0,
               450.0,
               700.0,
-              925.0,
+              950.0,
               0.0,
               0.0,
               0.0
@@ -18136,7 +18140,7 @@
           "modes": {
             "cherry": {
               "values": {
-                "APRatio": 0.8
+                "APRatio": 1.2
               }
             }
           }
@@ -19609,6 +19613,10 @@
                       "mCoefficient": 0.005,
                       "mStat": 2,
                       "mStatFormula": 2
+                    },
+                    {
+                      "__type": "StatByCoefficientCalculationPart",
+                      "mCoefficient": 0.01
                     }
                   ]
                 }
@@ -19794,6 +19802,29 @@
             "cherry": {
               "values": {
                 "AlreadyStunnedDamageAmp": 0.25
+              },
+              "calculations": {
+                "StunDuration": {
+                  "__type": "GameCalculation",
+                  "mFormulaParts": [
+                    {
+                      "__type": "ByCharLevelBreakpointsCalculationPart",
+                      "mBreakpoints": [
+                        {
+                          "__type": "Breakpoint",
+                          "mAdditionalBonusAtThisLevel": 0.25,
+                          "mLevel": 7
+                        },
+                        {
+                          "__type": "Breakpoint",
+                          "mAdditionalBonusAtThisLevel": 0.25,
+                          "mLevel": 13
+                        }
+                      ],
+                      "mLevel1Value": 1.0
+                    }
+                  ]
+                }
               }
             }
           }
@@ -27862,13 +27893,13 @@
           "values": {
             "ADRatio": 1.1,
             "BaseDamage": [
-              -10.0,
+              -15.0,
               10.0,
-              30.0,
-              50.0,
-              70.0,
-              90.0,
-              110.0
+              35.0,
+              60.0,
+              85.0,
+              110.0,
+              135.0
             ],
             "UnnamedEffectAmount0": 0.0,
             "BonusRange": 50.0,
@@ -29022,25 +29053,6 @@
           "modes": {
             "cherry": {
               "values": {
-                "BaseDamage": [
-                  30.0,
-                  65.0,
-                  100.0,
-                  135.0,
-                  170.0,
-                  205.0,
-                  240.0
-                ],
-                "BaseHeal": [
-                  40.0,
-                  70.0,
-                  100.0,
-                  130.0,
-                  160.0,
-                  190.0,
-                  220.0
-                ],
-                "DamageAPRatio": 0.65,
                 "HealAPRatio": 0.3
               }
             }
@@ -29324,7 +29336,7 @@
               110.0,
               125.0
             ],
-            "OnHitMultiplier": 0.5,
+            "OnHitMultiplier": 0.67,
             "SoldierDuration": 10.0,
             "URFManaCost": 0.0,
             "SubsequentDamageMod": 25.0,
@@ -29401,6 +29413,37 @@
                   140.0
                 ],
                 "APRatio": 0.6
+              },
+              "calculations": {
+                "TotalDamage": {
+                  "__type": "GameCalculation",
+                  "mFormulaParts": [
+                    {
+                      "__type": "NamedDataValueCalculationPart",
+                      "mDataValue": "BaseDamage"
+                    },
+                    {
+                      "__type": "ByCharLevelBreakpointsCalculationPart",
+                      "mBreakpoints": [
+                        {
+                          "__type": "Breakpoint",
+                          "mBonusPerLevelAtAndAfter": 8.0,
+                          "mLevel": 10
+                        }
+                      ]
+                    },
+                    {
+                      "__type": "StatByNamedDataValueCalculationPart",
+                      "mDataValue": "APRatio"
+                    },
+                    {
+                      "__type": "StatByCoefficientCalculationPart",
+                      "mCoefficient": 0.3,
+                      "mStat": 2,
+                      "mStatFormula": 2
+                    }
+                  ]
+                }
               }
             }
           }
@@ -30655,13 +30698,13 @@
               210.0
             ],
             "PassiveShieldHealthRatio": [
-              0.06,
-              0.075,
-              0.09,
-              0.105,
-              0.12,
-              0.135,
-              0.15
+              0.05,
+              0.08,
+              0.11,
+              0.14,
+              0.17,
+              0.2,
+              0.23
             ],
             "MRRatio": 0.0008,
             "PhysicalDRPercent": 0.5,
@@ -31196,15 +31239,6 @@
           "modes": {
             "cherry": {
               "values": {
-                "RHealthPerStack": [
-                  50.0,
-                  100.0,
-                  150.0,
-                  200.0,
-                  250.0,
-                  300.0,
-                  350.0
-                ],
                 "RBaseDamage": [
                   150.0,
                   300.0,
@@ -34899,6 +34933,11 @@
                   105.0,
                   115.0
                 ],
+                "HealRatio": 0.2
+              }
+            },
+            "cherry": {
+              "values": {
                 "HealRatio": 0.2
               }
             }
@@ -39877,15 +39916,15 @@
         "BardQ": {
           "values": {
             "BaseDamage": [
-              40.0,
+              35.0,
               80.0,
-              120.0,
-              160.0,
-              200.0,
-              240.0,
-              280.0
+              125.0,
+              170.0,
+              215.0,
+              260.0,
+              305.0
             ],
-            "APRatio": 0.8,
+            "APRatio": 1.0,
             "SlowAmountPercentage": 60.0,
             "SlowDuration": [
               0.8,
@@ -51020,13 +51059,13 @@
             "cherry": {
               "values": {
                 "MaxHealthRatio": [
+                  0.0,
+                  0.03,
                   0.035,
                   0.04,
                   0.045,
                   0.05,
-                  0.055,
-                  0.06,
-                  0.065
+                  0.0
                 ]
               }
             }
@@ -51921,7 +51960,7 @@
             "MarkDuration": 3.5,
             "CooldownRefund": 0.3,
             "ManaRefund": 1.0,
-            "APRatio": 0.4
+            "APRatio": 0.35
           },
           "calculations": {
             "BonusMinionDamage": {
@@ -57011,7 +57050,15 @@
             null,
             null,
             null
-          ]
+          ],
+          "modes": {
+            "cherry": {
+              "values": {
+                "HPforAP": 50.0,
+                "APRatioBonusHP": 1.3
+              }
+            }
+          }
         },
         "VladimirE": {
           "values": {
@@ -58014,16 +58061,16 @@
             ],
             "BaseDamageInitial": 60.0,
             "BaseDamageSubsequent": [
-              0.0,
-              5.0,
-              10.0,
-              15.0,
-              20.0,
-              25.0,
-              30.0
+              1.0,
+              6.0,
+              11.0,
+              16.0,
+              21.0,
+              26.0,
+              31.0
             ],
             "APRatioInitial": 0.25,
-            "APRatioSubsuquent": 0.08,
+            "APRatioSubsuquent": 0.09,
             "Radius": 200.0,
             "PostCastTime": 0.5
           },
@@ -58249,22 +58296,22 @@
             "BuffDuration": 2.0,
             "Radius": 400.0,
             "BaseShield": [
-              20.0,
+              10.0,
               50.0,
-              80.0,
-              110.0,
-              140.0,
+              90.0,
+              130.0,
               170.0,
-              200.0
+              210.0,
+              250.0
             ],
             "BaseDamageInitial": [
-              30.0,
+              25.0,
               35.0,
-              40.0,
               45.0,
-              50.0,
               55.0,
-              60.0
+              65.0,
+              75.0,
+              85.0
             ],
             "BaseDamageSubsequent": [
               0.0,
@@ -59348,17 +59395,17 @@
         "EzrealR": {
           "values": {
             "BaseDamage": [
-              150.0,
+              100.0,
               350.0,
-              550.0,
-              750.0,
-              950.0,
-              1150.0,
-              1350.0
+              600.0,
+              850.0,
+              1100.0,
+              1350.0,
+              1600.0
             ],
             "DamageReductionPerHit": 0.1,
             "MinimumDamagePercent": 0.3,
-            "RAPRatio": 1.1,
+            "RAPRatio": 1.2,
             "BaseDamageMinionMonster": [
               75.0,
               150.0,
@@ -59379,7 +59426,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 1.0,
+                  "mCoefficient": 1.1,
                   "mStat": 2,
                   "mStatFormula": 2
                 },
@@ -59450,7 +59497,7 @@
             ],
             "ManaReturn": 60.0,
             "DetonationTimeout": 4.0,
-            "APRatio": 0.9
+            "APRatio": 1.0
           },
           "calculations": {
             "Damage": {
@@ -59462,7 +59509,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 1.0,
+                  "mCoefficient": 1.15,
                   "mStat": 2,
                   "mStatFormula": 2
                 },
@@ -59909,7 +59956,7 @@
             "YorickGhoulDamageReductionVsTowers": 0.5,
             "YorickGhoulLeashRange": 1600.0,
             "YorickGhoulSpawnDelay": 1.0,
-            "CherryGhoulHPMod": 0.7,
+            "CherryGhoulHPMod": 0.8,
             "GhoulADRatio": 0.2,
             "GraveDuration": 300.0,
             "MinionMoveBonus": 40.0,
@@ -60026,11 +60073,6 @@
             }
           },
           "modes": {
-            "cherry": {
-              "values": {
-                "GhoulADRatio": 0.15
-              }
-            },
             "SWIFTPLAY": {
               "values": {
                 "YorickGhoulDamageReductionVsTowers": 0.3
@@ -65210,13 +65252,13 @@
         "KSanteW": {
           "values": {
             "BaseDamage": [
-              15.0,
+              5.0,
               45.0,
-              75.0,
-              105.0,
-              135.0,
+              85.0,
+              125.0,
               165.0,
-              195.0
+              205.0,
+              245.0
             ],
             "MaxHealthDamage": 0.08,
             "MaxHealthDamageResistRatio": 0.0002,
@@ -65237,7 +65279,7 @@
             "HexflashBugfixLockout": 0.35,
             "MinChargeTime": 0.4,
             "RDamageIncreaseMin": 0.1,
-            "RDamageIncreaseMax": 0.8,
+            "RDamageIncreaseMax": 0.75,
             "MinimumMinionDamage": [
               30.0,
               80.0,

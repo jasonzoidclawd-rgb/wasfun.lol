@@ -6,8 +6,8 @@
   "counts": {
     "sourceRows": 222,
     "matchedAugmentIds": 222,
-    "baseCatalogAugmentIds": 316,
-    "missingWinRateAugmentIds": 94
+    "baseCatalogAugmentIds": 320,
+    "missingWinRateAugmentIds": 98
   },
   "win_rates": {
     "ARAM_DrawYourSword": 57.41,
@@ -261,6 +261,7 @@
     "ARAM_Repulsor",
     "ARAM_RestlessRestoration",
     "ARAM_SelfDestruct",
+    "ARAM_SlimeTime",
     "ARAM_SlowAndSteady",
     "ARAM_SlowCooker",
     "ARAM_SpeedDemon",
@@ -295,6 +296,7 @@
     "Equilibrium",
     "FishBait",
     "ForgedByTheMaster",
+    "Fortified",
     "FullyAutomated",
     "FutureSightHeartsteel",
     "Gash",
@@ -303,6 +305,7 @@
     "HatOnAHat",
     "KeepGoing",
     "LaserHeal",
+    "MysticGuard",
     "NatureIsHealing",
     "PatOnTheBack",
     "PoroCharge_Active",
@@ -317,6 +320,7 @@
     "Snowbomb",
     "SquishySlappyGrab",
     "StabbyStabby",
+    "SteadfastPresence",
     "SurgeField",
     "TrainOfTheDead",
     "Upgrade_DeathFireGrasp",

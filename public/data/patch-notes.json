@@ -1,12 +1,800 @@
 {
   "schema_version": 3,
-  "patch": "26.22",
+  "patch": "26.23",
   "source": "CommunityDragon snapshot diffs",
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
-  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
-  "scraped_at": "2026-11-17T04:31:21.334940Z",
+  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+  "scraped_at": "2026-11-18T10:31:54.605089Z",
   "patches": [
+    {
+      "version": "26.23",
+      "title": "League of Legends Patch 26.23 Notes",
+      "released": "2026-11-17",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+      "publishedAt": "2026-11-17T19:00:00.000Z",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "DJ Sona music fixes, some deliciously delectable skins, and the Winter Rift is back?! You must be on Santa Braum's nice list this year (we certainly are not). Welcome to Patch 26.23! Team Voice is coming to NA and OCE for tests, so give it a try if you want and let us know how it's performing. In gameplay changes land, we've got a bunch of changes to help out some champions who've been kept in some level of pro prison throughout the year. For Mayhem we have four new headliners joining the stage, we're giving turrets some experimental protection, and we have some boots to tanks, who have been struggling in the current set, alongside some balance changes, of course. Arena is also getting some light balance changes this patch. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "structuredDiff": "available",
+      "sections": [
+        {
+          "id": "augments",
+          "title": "Augments",
+          "changes": [
+            {
+              "subject": {
+                "en": "FireFox",
+                "zh-tw": "火狐",
+                "zh-cn": "火狐",
+                "ja-jp": "ファイヤーフォックス",
+                "ko-kr": "불여우",
+                "es-mx": "Fuego Zorruno",
+                "pt-br": "Fogo de Raposa",
+                "de-de": "FeuerFuchs",
+                "fr-fr": "Lucioles",
+                "ru-ru": "Огненная лисица",
+                "vi-vn": "Lửa Hồ Ly",
+                "tr-tr": "Ateş Tilkisi",
+                "pl-pl": "Ognisty Lis"
+              },
+              "text": {
+                "en": "formulas.SingleFireDamage.0.EndValue: 160.0 → 200.0; formulas.SingleFireDamage.0.StartValue: 35.0 → 45.0; formulas.SingleFireDamage.1.Coefficient: 0.25 → 0.4"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "firefox",
+                  "name": "FireFox",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "火狐",
+                    "zh-cn": "火狐",
+                    "ja-jp": "ファイヤーフォックス",
+                    "ko-kr": "불여우",
+                    "es-mx": "Fuego Zorruno",
+                    "pt-br": "Fogo de Raposa",
+                    "de-de": "FeuerFuchs",
+                    "fr-fr": "Lucioles",
+                    "ru-ru": "Огненная лисица",
+                    "vi-vn": "Lửa Hồ Ly",
+                    "tr-tr": "Ateş Tilkisi",
+                    "pl-pl": "Ognisty Lis"
+                  },
+                  "href": "/augments/firefox"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "formulas.SingleFireDamage.0.EndValue",
+                  "before": "160.0",
+                  "after": "200.0"
+                },
+                {
+                  "label": "formulas.SingleFireDamage.0.StartValue",
+                  "before": "35.0",
+                  "after": "45.0"
+                },
+                {
+                  "label": "formulas.SingleFireDamage.1.Coefficient",
+                  "before": "0.25",
+                  "after": "0.4"
+                }
+              ],
+              "labels": [
+                "formulas.SingleFireDamage.0.EndValue",
+                "formulas.SingleFireDamage.0.StartValue",
+                "formulas.SingleFireDamage.1.Coefficient"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Group Hug",
+                "zh-tw": "大家來抱抱",
+                "zh-cn": "一起抱抱",
+                "ja-jp": "みんなでハグ",
+                "ko-kr": "단체 포옹",
+                "es-mx": "Abrazo Grupal",
+                "pt-br": "Abraço em Grupo",
+                "de-de": "Gruppenumarmung",
+                "fr-fr": "Câlin collectif",
+                "ru-ru": "Групповые обнимашки",
+                "vi-vn": "Ôm Tập Thể",
+                "tr-tr": "Grup Kucaklaşması",
+                "pl-pl": "Grupowy Przytulas"
+              },
+              "text": {
+                "en": "values.MinRange: 500.0 → 600.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "group-hug",
+                  "name": "Group Hug",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "大家來抱抱",
+                    "zh-cn": "一起抱抱",
+                    "ja-jp": "みんなでハグ",
+                    "ko-kr": "단체 포옹",
+                    "es-mx": "Abrazo Grupal",
+                    "pt-br": "Abraço em Grupo",
+                    "de-de": "Gruppenumarmung",
+                    "fr-fr": "Câlin collectif",
+                    "ru-ru": "Групповые обнимашки",
+                    "vi-vn": "Ôm Tập Thể",
+                    "tr-tr": "Grup Kucaklaşması",
+                    "pl-pl": "Grupowy Przytulas"
+                  },
+                  "href": "/augments/group-hug"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "values.MinRange",
+                  "before": "500.0",
+                  "after": "600.0"
+                }
+              ],
+              "labels": [
+                "values.MinRange"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "No Mana, No Problem",
+                "zh-tw": "沒有魔力也沒問題",
+                "zh-cn": "没法力，没问题",
+                "ja-jp": "マナなんていらない",
+                "ko-kr": "마나 없음, 상관없음",
+                "es-mx": "Sin Maná, Sin Problemas",
+                "pt-br": "Sem Mana, sem Problema",
+                "de-de": "Kein Mana, kein Problem",
+                "fr-fr": "Pas de mana, pas de problème",
+                "ru-ru": "Нет маны – нет проблем",
+                "vi-vn": "Hết Năng Lượng, Không Vấn Đề",
+                "tr-tr": "Mana Yoksa Problem Yok",
+                "pl-pl": "Brak Many To Nie Problem"
+              },
+              "text": {
+                "en": "formulas.{f717dc88}.0.Number: 0.8 → 1.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "no-mana-no-problem",
+                  "name": "No Mana, No Problem",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "沒有魔力也沒問題",
+                    "zh-cn": "没法力，没问题",
+                    "ja-jp": "マナなんていらない",
+                    "ko-kr": "마나 없음, 상관없음",
+                    "es-mx": "Sin Maná, Sin Problemas",
+                    "pt-br": "Sem Mana, sem Problema",
+                    "de-de": "Kein Mana, kein Problem",
+                    "fr-fr": "Pas de mana, pas de problème",
+                    "ru-ru": "Нет маны – нет проблем",
+                    "vi-vn": "Hết Năng Lượng, Không Vấn Đề",
+                    "tr-tr": "Mana Yoksa Problem Yok",
+                    "pl-pl": "Brak Many To Nie Problem"
+                  },
+                  "href": "/augments/no-mana-no-problem"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "formulas.{f717dc88}.0.Number",
+                  "before": "0.8",
+                  "after": "1.0"
+                }
+              ],
+              "labels": [
+                "formulas.{f717dc88}.0.Number"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Salvation",
+                "zh-tw": "救贖",
+                "zh-cn": "拯救",
+                "ja-jp": "救済の足音",
+                "ko-kr": "구원",
+                "es-mx": "Salvación",
+                "pt-br": "Salvação",
+                "de-de": "Erlösung",
+                "fr-fr": "Expiation",
+                "ru-ru": "Спасение",
+                "vi-vn": "Cứu Rỗi",
+                "tr-tr": "Kurtuluş",
+                "pl-pl": "Zbawienie"
+              },
+              "text": {
+                "en": "values.AuraCooldown: 90.0 → 70.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "salvation",
+                  "name": "Salvation",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "救贖",
+                    "zh-cn": "拯救",
+                    "ja-jp": "救済の足音",
+                    "ko-kr": "구원",
+                    "es-mx": "Salvación",
+                    "pt-br": "Salvação",
+                    "de-de": "Erlösung",
+                    "fr-fr": "Expiation",
+                    "ru-ru": "Спасение",
+                    "vi-vn": "Cứu Rỗi",
+                    "tr-tr": "Kurtuluş",
+                    "pl-pl": "Zbawienie"
+                  },
+                  "href": "/augments/salvation"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "values.AuraCooldown",
+                  "before": "90.0",
+                  "after": "70.0"
+                }
+              ],
+              "labels": [
+                "values.AuraCooldown"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "The Boom and the Bass",
+                "zh-tw": "轟鳴低音",
+                "zh-cn": "鼓声暴起 低音轰鸣",
+                "ja-jp": "ブーム＆ベース",
+                "ko-kr": "붐 앤 베이스",
+                "es-mx": "Que Truene la Bocina",
+                "pt-br": "O Boom e o Grave",
+                "de-de": "Der Wumms und der Bass",
+                "fr-fr": "Ça va faire boum",
+                "ru-ru": "Бум и бас",
+                "vi-vn": "Nốt Trầm Bùng Nổ",
+                "tr-tr": "Güm ve Bas",
+                "pl-pl": "Bum i Bas"
+              },
+              "text": {
+                "en": "formulas.Calc_Damage.0.EndValue: 200.0 → 175.0; formulas.Calc_Damage.1.Coefficient: 0.5 → 0.4; formulas.Calc_Damage.2.Coefficient: 0.3 → 0.25"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "the-boom-and-the-bass",
+                  "name": "The Boom and the Bass",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "轟鳴低音",
+                    "zh-cn": "鼓声暴起 低音轰鸣",
+                    "ja-jp": "ブーム＆ベース",
+                    "ko-kr": "붐 앤 베이스",
+                    "es-mx": "Que Truene la Bocina",
+                    "pt-br": "O Boom e o Grave",
+                    "de-de": "Der Wumms und der Bass",
+                    "fr-fr": "Ça va faire boum",
+                    "ru-ru": "Бум и бас",
+                    "vi-vn": "Nốt Trầm Bùng Nổ",
+                    "tr-tr": "Güm ve Bas",
+                    "pl-pl": "Bum i Bas"
+                  },
+                  "href": "/augments/the-boom-and-the-bass"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "formulas.Calc_Damage.0.EndValue",
+                  "before": "200.0",
+                  "after": "175.0"
+                },
+                {
+                  "label": "formulas.Calc_Damage.1.Coefficient",
+                  "before": "0.5",
+                  "after": "0.4"
+                },
+                {
+                  "label": "formulas.Calc_Damage.2.Coefficient",
+                  "before": "0.3",
+                  "after": "0.25"
+                }
+              ],
+              "labels": [
+                "formulas.Calc_Damage.0.EndValue",
+                "formulas.Calc_Damage.1.Coefficient",
+                "formulas.Calc_Damage.2.Coefficient"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "champions",
+          "title": "Champions",
+          "changes": [
+            {
+              "subject": {
+                "en": "Azir",
+                "zh-tw": "阿祈爾",
+                "zh-cn": "沙漠皇帝",
+                "ja-jp": "アジール",
+                "ko-kr": "아지르",
+                "es-mx": "Azir",
+                "pt-br": "Azir",
+                "de-de": "Azir",
+                "fr-fr": "Azir",
+                "ru-ru": "Азир",
+                "vi-vn": "Azir",
+                "tr-tr": "Azir",
+                "pl-pl": "Azir"
+              },
+              "text": {
+                "en": "base_stats.attackRange: 525.0 → 550.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "azir",
+                  "name": "Azir",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "阿祈爾",
+                    "zh-cn": "沙漠皇帝",
+                    "ja-jp": "アジール",
+                    "ko-kr": "아지르",
+                    "es-mx": "Azir",
+                    "pt-br": "Azir",
+                    "de-de": "Azir",
+                    "fr-fr": "Azir",
+                    "ru-ru": "Азир",
+                    "vi-vn": "Azir",
+                    "tr-tr": "Azir",
+                    "pl-pl": "Azir"
+                  },
+                  "href": "/champions/azir"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackRange",
+                  "before": "525.0",
+                  "after": "550.0"
+                }
+              ],
+              "labels": [
+                "base_stats.attackRange"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "K'Sante",
+                "zh-tw": "卡桑帝",
+                "zh-cn": "纳祖芒荣耀",
+                "ja-jp": "カ・サンテ",
+                "ko-kr": "크산테",
+                "es-mx": "K'Sante",
+                "pt-br": "K'Sante",
+                "de-de": "K'Sante",
+                "fr-fr": "K'Santé",
+                "ru-ru": "К'Санте",
+                "vi-vn": "K'Sante",
+                "tr-tr": "K'Sante",
+                "pl-pl": "K'Sante"
+              },
+              "text": {
+                "en": "abilities.W.cost_coefficients: [45.0, 50.0, 55.0, 60.0, 65.0, 70.0] → [45.0, 45.0, 45.0, 45.0, 45.0, 45.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "ksante",
+                  "name": "K'Sante",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "卡桑帝",
+                    "zh-cn": "纳祖芒荣耀",
+                    "ja-jp": "カ・サンテ",
+                    "ko-kr": "크산테",
+                    "es-mx": "K'Sante",
+                    "pt-br": "K'Sante",
+                    "de-de": "K'Sante",
+                    "fr-fr": "K'Santé",
+                    "ru-ru": "К'Санте",
+                    "vi-vn": "K'Sante",
+                    "tr-tr": "K'Sante",
+                    "pl-pl": "K'Sante"
+                  },
+                  "href": "/champions/ksante"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.W.cost_coefficients",
+                  "before": "[45.0, 50.0, 55.0, 60.0, 65.0, 70.0]",
+                  "after": "[45.0, 45.0, 45.0, 45.0, 45.0, 45.0]"
+                }
+              ],
+              "labels": [
+                "abilities.W.cost_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Syndra",
+                "zh-tw": "星朵拉",
+                "zh-cn": "暗黑元首",
+                "ja-jp": "シンドラ",
+                "ko-kr": "신드라",
+                "es-mx": "Syndra",
+                "pt-br": "Syndra",
+                "de-de": "Syndra",
+                "fr-fr": "Syndra",
+                "ru-ru": "Синдра",
+                "vi-vn": "Syndra",
+                "tr-tr": "Syndra",
+                "pl-pl": "Syndra"
+              },
+              "text": {
+                "en": "abilities.E.cooldown_coefficients: [15.0, 15.0, 15.0, 15.0, 15.0, 15.0] → [17.0, 16.5, 16.0, 15.5, 15.0, 15.0]; abilities.E.cost_coefficients: [50.0, 50.0, 50.0, 50.0, 50.0, 50.0] → [60.0, 60.0, 60.0, 60.0, 60.0, 60.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "syndra",
+                  "name": "Syndra",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "星朵拉",
+                    "zh-cn": "暗黑元首",
+                    "ja-jp": "シンドラ",
+                    "ko-kr": "신드라",
+                    "es-mx": "Syndra",
+                    "pt-br": "Syndra",
+                    "de-de": "Syndra",
+                    "fr-fr": "Syndra",
+                    "ru-ru": "Синдра",
+                    "vi-vn": "Syndra",
+                    "tr-tr": "Syndra",
+                    "pl-pl": "Syndra"
+                  },
+                  "href": "/champions/syndra"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.E.cooldown_coefficients",
+                  "before": "[15.0, 15.0, 15.0, 15.0, 15.0, 15.0]",
+                  "after": "[17.0, 16.5, 16.0, 15.5, 15.0, 15.0]"
+                },
+                {
+                  "label": "abilities.E.cost_coefficients",
+                  "before": "[50.0, 50.0, 50.0, 50.0, 50.0, 50.0]",
+                  "after": "[60.0, 60.0, 60.0, 60.0, 60.0, 60.0]"
+                }
+              ],
+              "labels": [
+                "abilities.E.cooldown_coefficients",
+                "abilities.E.cost_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Vel'Koz",
+                "zh-tw": "威寇茲",
+                "zh-cn": "虚空之眼",
+                "ja-jp": "ヴェル＝コズ",
+                "ko-kr": "벨코즈",
+                "es-mx": "Vel'Koz",
+                "pt-br": "Vel'Koz",
+                "de-de": "Vel'Koz",
+                "fr-fr": "Vel'Koz",
+                "ru-ru": "Вел'Коз",
+                "vi-vn": "Vel'Koz",
+                "tr-tr": "Vel'Koz",
+                "pl-pl": "Vel'Koz"
+              },
+              "text": {
+                "en": "abilities.R.effect_amounts.Effect1Amount: [0.0, 450.0, 700.0, 925.0, 0.0, 0.0, 0.0] → [0.0, 450.0, 700.0, 950.0, 0.0, 0.0, 0.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "velkoz",
+                  "name": "Vel'Koz",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "威寇茲",
+                    "zh-cn": "虚空之眼",
+                    "ja-jp": "ヴェル＝コズ",
+                    "ko-kr": "벨코즈",
+                    "es-mx": "Vel'Koz",
+                    "pt-br": "Vel'Koz",
+                    "de-de": "Vel'Koz",
+                    "fr-fr": "Vel'Koz",
+                    "ru-ru": "Вел'Коз",
+                    "vi-vn": "Vel'Koz",
+                    "tr-tr": "Vel'Koz",
+                    "pl-pl": "Vel'Koz"
+                  },
+                  "href": "/champions/velkoz"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.R.effect_amounts.Effect1Amount",
+                  "before": "[0.0, 450.0, 700.0, 925.0, 0.0, 0.0, 0.0]",
+                  "after": "[0.0, 450.0, 700.0, 950.0, 0.0, 0.0, 0.0]"
+                }
+              ],
+              "labels": [
+                "abilities.R.effect_amounts.Effect1Amount"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "new_items",
+          "title": "New Items",
+          "changes": [
+            {
+              "subject": {
+                "en": "Perplexity",
+                "zh-tw": "困惑",
+                "zh-cn": "困惑",
+                "ja-jp": "混乱",
+                "ko-kr": "당혹",
+                "es-mx": "Perplejidad",
+                "pt-br": "Perplexidade",
+                "de-de": "Verwirrung",
+                "fr-fr": "Perplexité",
+                "ru-ru": "Замешательство",
+                "vi-vn": "Cầu Xuyên Phá",
+                "tr-tr": "Çetrefil",
+                "pl-pl": "Konsternacja"
+              },
+              "text": {
+                "en": "description: 60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000. → 60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration 500% Base Mana Regen Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-11-18T10:31:54.605089Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "perplexity",
+                  "name": "Perplexity",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "困惑",
+                    "zh-cn": "困惑",
+                    "ja-jp": "混乱",
+                    "ko-kr": "당혹",
+                    "es-mx": "Perplejidad",
+                    "pt-br": "Perplexidade",
+                    "de-de": "Verwirrung",
+                    "fr-fr": "Perplexité",
+                    "ru-ru": "Замешательство",
+                    "vi-vn": "Cầu Xuyên Phá",
+                    "tr-tr": "Çetrefil",
+                    "pl-pl": "Konsternacja"
+                  },
+                  "href": "/items/4015"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000.",
+                  "after": "60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration 500% Base Mana Regen Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000.",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "60 Fähigkeitsstärke 5 % Lauftempo 22 % Rüstungsdurchdringung 30 % Magiedurchdringung Riesenschlächter Du fügst Champions mit höherem maximalen Leben als du bis zu 15 % zusätzlichen Schaden zu. Die maximale Schadenserhöhung ist erreicht, wenn der Lebensunterschied mehr als 3000 beträgt.",
+                      "after": "60 Fähigkeitsstärke 5 % Lauftempo 22 % Rüstungsdurchdringung 30 % Magiedurchdringung 500 % Grundwert für Manaregeneration Riesenschlächter Du fügst Champions mit höherem maximalen Leben als du bis zu 15 % zusätzlichen Schaden zu. Die maximale Schadenserhöhung ist erreicht, wenn der Lebensunterschied mehr als 3000 beträgt."
+                    },
+                    "es-mx": {
+                      "before": "60 de Poder de Habilidad 5% de Velocidad de Movimiento 22% de Penetración de Armadura 30% Penetración de Magia Verdugo de Gigantes Inflige hasta un 15% de daño adicional contra campeones que tengan más vida máxima que tú. El aumento máximo de daño se alcanza cuando la diferencia de vida es mayor a 3000.",
+                      "after": "60 de Poder de Habilidad 5% de Velocidad de Movimiento 22% de Penetración de Armadura 30% Penetración de Magia 500% de Regen. de Maná Básica Verdugo de Gigantes Inflige hasta un 15% de daño adicional contra campeones que tengan más vida máxima que tú. El aumento máximo de daño se alcanza cuando la diferencia de vida es mayor a 3000."
+                    },
+                    "fr-fr": {
+                      "before": "+60 puissance +5% de vitesse de déplacement +22% de pénétration d'armure +30% de pénétration magique Tueur de géants Vous infligez jusqu'à 15% de dégâts bonus aux champions qui ont plus de PV max que vous. Les dégâts bonus max sont atteints quand la différence de PV est supérieure à 3000.",
+                      "after": "+60 puissance +5% de vitesse de déplacement +22% de pénétration d'armure +30% de pénétration magique +500% de régénération de base du mana Tueur de géants Vous infligez jusqu'à 15% de dégâts bonus aux champions qui ont plus de PV max que vous. Les dégâts bonus max sont atteints quand la différence de PV est supérieure à 3000."
+                    },
+                    "ja-jp": {
+                      "before": "魔力 60 移動速度 5% 物理防御貫通 22% 魔法防御貫通 30% ジャイアント スレイヤー 自身より最大体力の多いチャンピオンに対し、その差に応じて最大15%の追加ダメージを与える。 「ジャイアント スレイヤー」は相手と自分の体力の差が3000より大きい場合に最大のダメージを与える。",
+                      "after": "魔力 60 移動速度 5% 物理防御貫通 22% 魔法防御貫通 30% 基本マナ自動回復 500% ジャイアント スレイヤー 自身より最大体力の多いチャンピオンに対し、その差に応じて最大15%の追加ダメージを与える。 「ジャイアント スレイヤー」は相手と自分の体力の差が3000より大きい場合に最大のダメージを与える。"
+                    },
+                    "ko-kr": {
+                      "before": "주문력 60 이동 속도 5% 방어구 관통력 22% 마법 관통력 30% 거인 학살자 자신보다 최대 체력이 높은 적 챔피언에게 최대 15%의 추가 피해를 입힙니다. 체력 차이가 3000 이상일 때 추가 피해량이 최대가 됩니다.",
+                      "after": "주문력 60 이동 속도 5% 방어구 관통력 22% 마법 관통력 30% 기본 마나 재생 500% 거인 학살자 자신보다 최대 체력이 높은 적 챔피언에게 최대 15%의 추가 피해를 입힙니다. 체력 차이가 3000 이상일 때 추가 피해량이 최대가 됩니다."
+                    },
+                    "pl-pl": {
+                      "before": "60 pkt. mocy umiejętności 5% prędkości ruchu 22% przebicia pancerza 30% przebicia odporności na magię Pogromca Olbrzymów Zadajesz do 15% dodatkowych obrażeń bohaterom, którzy mają więcej maksymalnego zdrowia od ciebie. Zwiększenie obrażeń osiąga najwyższą wartość, gdy różnica w maksymalnym zdrowiu jest większa niż 3000 pkt.",
+                      "after": "60 pkt. mocy umiejętności 5% prędkości ruchu 22% przebicia pancerza 30% przebicia odporności na magię 500% podstawowej regeneracji many Pogromca Olbrzymów Zadajesz do 15% dodatkowych obrażeń bohaterom, którzy mają więcej maksymalnego zdrowia od ciebie. Zwiększenie obrażeń osiąga najwyższą wartość, gdy różnica w maksymalnym zdrowiu jest większa niż 3000 pkt."
+                    },
+                    "pt-br": {
+                      "before": "60 de Poder de Habilidade 5% de Velocidade de Movimento 22% de Penetração de Armadura 30% de Penetração Mágica Mata-Gigantes Causa até 15% de dano adicional a Campeões com Vida máxima maior que a sua. Aumento máximo de dano com diferença de Vida maior que 3000.",
+                      "after": "60 de Poder de Habilidade 5% de Velocidade de Movimento 22% de Penetração de Armadura 30% de Penetração Mágica 500% de Regeneração de Mana base Mata-Gigantes Causa até 15% de dano adicional a Campeões com Vida máxima maior que a sua. Aumento máximo de dano com diferença de Vida maior que 3000."
+                    },
+                    "ru-ru": {
+                      "before": "60 силы умений 5% скорости передвижения 22% пробивания брони 30% магического пробивания Убийца великанов Вы наносите до 15% дополнительного урона чемпионам, максимальный запас здоровья которых превышает ваш. Максимальный урон наносится, когда разница в здоровье превышает 3000.",
+                      "after": "60 силы умений 5% скорости передвижения 22% пробивания брони 30% магического пробивания 500% базового восстановления маны Убийца великанов Вы наносите до 15% дополнительного урона чемпионам, максимальный запас здоровья которых превышает ваш. Максимальный урон наносится, когда разница в здоровье превышает 3000."
+                    },
+                    "tr-tr": {
+                      "before": "60 Yetenek Gücü %5 Hareket Hızı %22 Zırh Delme %30 Büyü Nüfuzu Dev Katili Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir. Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır.",
+                      "after": "60 Yetenek Gücü %5 Hareket Hızı %22 Zırh Delme %30 Büyü Nüfuzu %500 Taban Mana Yenilenmesi Dev Katili Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir. Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır."
+                    },
+                    "vi-vn": {
+                      "before": "60 Sức Mạnh Phép Thuật 5% Tốc Độ Di Chuyển 22% Xuyên Giáp 30% Xuyên Kháng Phép Diệt Khổng Lồ Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân. Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000.",
+                      "after": "60 Sức Mạnh Phép Thuật 5% Tốc Độ Di Chuyển 22% Xuyên Giáp 30% Xuyên Kháng Phép 500% Hồi Năng Lượng Cơ Bản Diệt Khổng Lồ Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân. Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000."
+                    },
+                    "zh-cn": {
+                      "before": "60 法术强度 5% 移动速度 22% 护甲穿透 30% 法术穿透 巨人杀手 对最大生命值高于你的敌方英雄至多造成15%额外伤害。 当最大生命值差异大于3000时，即可达到最大伤害值提升。",
+                      "after": "60 法术强度 5% 移动速度 22% 护甲穿透 30% 法术穿透 500% 基础法力回复 巨人杀手 对最大生命值高于你的敌方英雄至多造成15%额外伤害。 当最大生命值差异大于3000时，即可达到最大伤害值提升。"
+                    },
+                    "zh-tw": {
+                      "before": "60 魔法攻擊 5% 跑速 22% 物理穿透 30% 魔法穿透 巨人殺手 敵方英雄最大生命超過你時，最多額外造成15%傷害。 當生命差距達到3000時，傷害加成會達到最大值。",
+                      "after": "60 魔法攻擊 5% 跑速 22% 物理穿透 30% 魔法穿透 500% 基礎魔力回復 巨人殺手 敵方英雄最大生命超過你時，最多額外造成15%傷害。 當生命差距達到3000時，傷害加成會達到最大值。"
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        }
+      ],
+      "modeNotes": {
+        "mayhem": {
+          "source": "riot-notes",
+          "headliners": [
+            "Prismatic Anvil",
+            "Bonus Experience"
+          ],
+          "newAugments": [],
+          "removedAugments": [],
+          "counts": {
+            "headliners": 2,
+            "newAugments": 0,
+            "removedAugments": 0,
+            "newByRarity": {}
+          },
+          "lead": {
+            "en": "We're back with more content and balance changes for ARAM Mayhem! Four new Headliners are hitting the stage, bringing new ways to play.",
+            "zh-tw": "我們帶著更多內容和隨機單中大混戰的平衡改動回來了！四位全新主秀英雄即將登場，並帶來全新玩法。",
+            "ja-jp": "ランダムミッド メイヘムに、さらなるコンテンツとバランス調整が実装されます！4種類の新たなヘッドライナーが舞台に上がり、新たなプレイスタイルをもたらします。",
+            "ko-kr": "무작위 총력전: 아수라장의 새로운 콘텐츠와 밸런스 변경을 가지고 다시 찾아왔습니다! 4명의 신규 헤드라이너가 무대에 오르며 새로운 플레이 방식을 선보입니다.",
+            "es-mx": "¡Volvimos con más contenido y cambios de balance para ARAM: Caos! Cuatro nuevos Artistas Principales suben al escenario y traen nuevas formas de jugar.",
+            "pt-br": "Estamos de volta com mais conteúdo e balanceamentos para o ARAM: Desordem! Quatro novos Headliners estão subindo ao palco, trazendo novas formas de jogar.",
+            "de-de": "Wir sind zurück mit neuen Inhalten und Balance-Änderungen für „ARAM: Chaos“! Vier neue Headliner betreten die Bühne und bringen neue Spielweisen mit sich.",
+            "fr-fr": "Nous sommes de retour avec de nouveaux contenus et des ajustements d'équilibrage pour l'ARAM du chaos ! Quatre nouvelles têtes d'affiche montent sur scène, offrant de nouvelles façons de jouer.",
+            "ru-ru": "В \"ARAM: Хаос\" вас ждут нововведения и балансные правки! На сцену выйдет четыре новых хэдлайнера, меняющие ход игры.",
+            "vi-vn": "Chúng tôi đã trở lại với thêm nội dung và thay đổi cân bằng cho ARAM Hỗn Loạn! Bốn Nghệ Sĩ Chính mới sắp bước lên sân khấu, mang đến những cách chơi mới.",
+            "tr-tr": "ARAM: Şamata için daha fazla içerik ve denge değişikliğiyle geri döndük! Dört yeni Assolist sahneye çıkarak yeni oynanış tarzlarını beraberinde getiriyor.",
+            "pl-pl": "ARAM: Chaos powraca z nową zawartością i zmianami wyważenia! Na scenę wkraczają cztery nowe gwiazdy wieczoru, a wraz z nimi nowe sposoby rozgrywki."
+          }
+        }
+      },
+      "summary": {
+        "totalChanges": 10,
+        "byKind": {
+          "changed": 10
+        },
+        "byEntityType": {
+          "augment": 5,
+          "champion": 4,
+          "item": 1
+        },
+        "byLabel": {},
+        "damageRelevant": 0
+      }
+    },
     {
       "version": "26.22",
       "title": "League of Legends Patch 26.22 Notes",
@@ -4038,58 +4826,6 @@
         },
         "byLabel": {},
         "damageRelevant": 0
-      }
-    },
-    {
-      "version": "26.18",
-      "title": "League of Legends Patch 26.18 Notes",
-      "released": "2026-09-09",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-18-notes",
-      "publishedAt": "2026-09-09T18:00:00.000Z",
-      "authors": [
-        "Riot wroadie",
-        "Riot Cashmiir",
-        "sternest"
-      ],
-      "intro": "The Beacon of Hope has officially been inducted into the Hall of Legends. Congratulations, Caps! This week's patch kicks off our event that honors the most decorated player in European League of Legends history. The Hall of Legends battle pass will take you on a journey through his storied career, and features new cosmetics plus brand new skins co-developed by Caps himself. We can't wait to celebrate such a humble, confident, and resilient competitor with you all. This patch also features changes to Summoner's Rift balance, with some targeted nerfs on overperforming pro supports like Nautilus and Bard, as well as some taps to Seraphine bot and Zeri. A round of buffs is in order for Viego, Zaahen, Master Yi, Ekko, and Kassadin. Finally, Cassiopeia has slithered her way into an adjustment to help reduce her pro skew. Classic will be having a big old Demacian reunion this week as Fiora, Galio, Poppy, Shyvana, and Xin Zhao join the fray in addition to a host of balance changes and the results of our first Council vote! For all you Mayhem heads out there, we're making sure that the Augment choices you receive make more sense for the champion you're playing, as we continue to improve the Augment pools. Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
-      "structuredDiff": "unavailable",
-      "sections": [],
-      "modeNotes": {
-        "mayhem": {
-          "source": "riot-notes",
-          "headliners": [],
-          "newAugments": [
-            {
-              "name": "Clown College",
-              "rarity": null
-            },
-            {
-              "name": "Ultra Hydra",
-              "rarity": null
-            }
-          ],
-          "removedAugments": [],
-          "counts": {
-            "headliners": 0,
-            "newAugments": 2,
-            "removedAugments": 0,
-            "newByRarity": {}
-          },
-          "lead": {
-            "en": "Hello Mayhemers! In this patch, we're making more behind-the-scenes adjustments to Augment offerings.",
-            "zh-tw": "哈囉，隨機單中的狂熱玩家！在這個版本中，我們將進一步調整增幅裝置。",
-            "ja-jp": "メイヘムプレイヤーの皆さん、こんにちは！今回のパッチでは、オーグメントの提示内容について、さらなる内部調整を行います。",
-            "ko-kr": "안녕하세요, 아수라장 플레이어 여러분! 이번 패치에서는 증강 선택지 등장 방식이 내부적으로 추가 조정됩니다.",
-            "es-mx": "¡Hola, amantes del caos! En esta versión, haremos más ajustes internos a las ofertas de Aumentos.",
-            "pt-br": "Fala, galerinha da Desordem! Nesta atualização, estamos fazendo mais ajustes nos bastidores das opções de Aprimoramentos.",
-            "de-de": "Hallo, Chaosstifter! In diesem Patch nehmen wir hinter den Kulissen weitere Anpassungen an den Augmentierungsangeboten vor.",
-            "fr-fr": "Bonjour, fanatiques du chaos ! Dans ce patch, nous apportons davantage de modifications en coulisses aux propositions d'optimisations.",
-            "ru-ru": "Привет, любители \"ARAM: Хаос\"! В этом обновлении мы внесем ряд закулисных изменений, которые коснутся аугментаций.",
-            "vi-vn": "Xin chào các chiến binh Hỗn Loạn! Trong bản cập nhật này, chúng tôi sẽ tiếp tục thực hiện một số điều chỉnh hậu trường đối với cách các Nâng Cấp được đề xuất.",
-            "tr-tr": "Selamlar şamatacılar! Bu yamada eklenti seçenekleri için arka planda daha fazla düzenleme yapıyoruz.",
-            "pl-pl": "Witajcie, miłośnicy Chaosu! W tym patchu wprowadzamy kolejne zakulisowe poprawki do oferty ulepszeń."
-          }
-        }
       }
     }
   ]

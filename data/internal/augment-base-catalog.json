@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-11-17T04:17:28.439483+00:00",
+  "generated_at": "2026-11-18T10:18:22.219734+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -65,24 +65,24 @@
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 314,
-    "richEndpointMatches": 118,
+    "augments": 318,
+    "richEndpointMatches": 119,
     "definitionPlaceholders": 1,
-    "withIconLarge": 118,
-    "withIconSmall": 314,
-    "withRosterSmallIcon": 314,
-    "withDataValues": 118,
-    "withCalculations": 44,
-    "withTooltip": 284,
-    "withAllLocaleEffectText": 311,
-    "withAllLocaleNames": 314,
+    "withIconLarge": 119,
+    "withIconSmall": 318,
+    "withRosterSmallIcon": 318,
+    "withDataValues": 119,
+    "withCalculations": 45,
+    "withTooltip": 285,
+    "withAllLocaleEffectText": 315,
+    "withAllLocaleNames": 318,
     "kiwiDefinitionTokens": 308,
     "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 0,
+    "wikiCorroboratedRows": 1,
     "manifestListedRows": 0,
-    "kiwiPoolRows": 24
+    "kiwiPoolRows": 27
   },
   "reports": {
     "kiwiDefinitions": {
@@ -1402,25 +1402,28 @@
     },
     "kiwiPool": {
       "available": true,
-      "size": 240,
+      "size": 241,
       "admitted": [
         "ARAM_BangBang",
+        "ARAM_SlimeTime",
         "ARAM_SpecializedRecursion",
         "ARAM_SustainingStrike",
         "BouncingBees",
         "DontChangeTheChannel",
         "ForgedByTheMaster",
+        "Fortified",
         "ItsGoTime",
         "KeepGoing",
+        "MysticGuard",
         "OneHitWonder",
         "Overkill",
-        "PatOnTheBack",
         "PinCushion",
         "Quest_UltraHydra",
         "RISE",
         "Recoil",
         "SpecializedEmpowerment",
         "SquishySlappyGrab",
+        "SteadfastPresence",
         "Terraind",
         "TrustyWeapon",
         "Upgrade_DeathDance",
@@ -1494,11 +1497,13 @@
         "Quest_Sneakerhead",
         "ReEnergize",
         "RedEnvelopes",
+        "SharkTempest",
         "SkipTheBasics",
         "SnapBack",
         "SnowballRoulette",
         "SnowballUpgrade",
         "StabbyStabby",
+        "SurgeField",
         "TrainOfTheDead",
         "Upgrade_DeathFireGrasp",
         "Upgrade_InnervatingLocket",
@@ -1512,7 +1517,13 @@
       ]
     },
     "wikiMembership": {
-      "admitted": [],
+      "admitted": [
+        {
+          "augmentNameId": "PatOnTheBack",
+          "rosterId": 2137,
+          "wikiName": "Pat On The Back"
+        }
+      ],
       "ambiguous": [],
       "rarityMismatch": [],
       "noRegistryRow": [
@@ -30126,6 +30137,279 @@
       }
     },
     {
+      "augmentId": "ARAM_SlimeTime",
+      "slug": "slime-time",
+      "cdragon": {
+        "rosterId": 3262,
+        "augmentNameId": "ARAM_SlimeTime",
+        "arenaApiName": "SlimeTime",
+        "stringtableTokens": [
+          "slimetime"
+        ],
+        "kiwi": {
+          "present": true,
+          "tokens": [],
+          "keys": [],
+          "kinds": [],
+          "pool": true
+        },
+        "membership": {
+          "source": "kiwi_pool"
+        }
+      },
+      "name": "Slime Time",
+      "names": {
+        "en": "Slime Time",
+        "zh_tw": "史萊姆時間",
+        "zh_cn": "史莱姆时间",
+        "ja": "スライムタイム",
+        "ko": "점액 천지",
+        "es": "Hora del Slime",
+        "pt_br": "Hora da Geleca",
+        "de": "Auf den Schleim gegangen",
+        "fr": "Bavure",
+        "ru": "Берегись, слизь!",
+        "vi": "Nổ Nhớt",
+        "tr": "Balçık Vakti",
+        "pl": "Godzina Śluzu"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "assets/ux/cherry/augments/icons/slimetime_large.png",
+        "small": "assets/ux/cherry/augments/icons/slimetime_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlimeTime_small.png"
+      },
+      "effectText": {
+        "desc": "Every few seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
+        "tooltip": "Every @Cooldown@ seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing>, while enemies destroy the blob."
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "Every few seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
+          "tooltip": "Every @Cooldown@ seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing>, while enemies destroy the blob."
+        },
+        "zh_tw": {
+          "desc": "每隔數秒，<keywordMajor>自動施放</keywordMajor>爆炸史萊姆，對鄰近敵軍造成<magicDamage>魔法傷害</magicDamage>。<br><br>若命中英雄，則在附近生成1坨黏液，踏過黏液可<healing>回復生命</healing>。",
+          "tooltip": "每@Cooldown@秒<keywordMajor>自動施放</keywordMajor>爆炸史萊姆，對鄰近敵軍造成<magicDamage>@BaseDamage@加上@PercentDamage@最大生命的魔法傷害</magicDamage>。若命中英雄，則在附近生成1坨黏液。走過黏液會回復<healing>@BlobHeal@生命</healing>，敵軍走過則會破壞黏液。"
+        },
+        "zh_cn": {
+          "desc": "每几秒，<keywordMajor>自动施放</keywordMajor>来自你身体的一团粘液，对附近的敌人们造成<magicDamage>魔法伤害</magicDamage>。 <br><br>如果你命中了一个英雄，则会分泌出一个液团，走到液团上会<healing>治疗</healing>你。",
+          "tooltip": "每@Cooldown@秒，<keywordMajor>自动施放</keywordMajor>来自你身体的一团粘液，对附近的敌人们造成<magicDamage>@BaseDamage@外加@PercentDamage@最大生命值的魔法伤害</magicDamage>。如果你命中了一个英雄，则会分泌出一个液团。走到液团上会回复<healing>@BlobHeal@生命值</healing>，而敌人可以摧毁该液团。"
+        },
+        "ja": {
+          "desc": "数秒ごとに自身の体から爆発スライムを<keywordMajor>自動発動</keywordMajor>し、近くの敵に<magicDamage>魔法ダメージ</magicDamage>を与える。<br><br>チャンピオンに当たるとスライムが1体放たれ、その上を歩くと体力が<healing>回復</healing>する。",
+          "tooltip": "@Cooldown@秒ごとに自身の体から爆発スライムを<keywordMajor>自動発動</keywordMajor>し、近くの敵に<magicDamage>@BaseDamage@+最大体力の@PercentDamage@の魔法ダメージ</magicDamage>を与える。チャンピオンに当たると近くにスライムが1体放たれる。スライムの上を歩いた場合、味方は体力が<healing>@BlobHeal@回復</healing>し、敵はスライムを破壊できる。"
+        },
+        "ko": {
+          "desc": "몇 초마다 <keywordMajor>자동 사용</keywordMajor>으로 몸에서 점액을 터뜨려 주변 적에게 <magicDamage>마법 피해</magicDamage>를 입힙니다. <br><br>챔피언에게 적중 시, 밟으면 <healing>체력이 회복</healing>되는 방울을 분비합니다.",
+          "tooltip": "@Cooldown@초마다 <keywordMajor>자동 사용</keywordMajor>으로 몸에서 점액을 터뜨려 주변 적에게 <magicDamage>@BaseDamage@+최대 체력의 @PercentDamage@에 해당하는 마법 피해</magicDamage>를 입힙니다. 챔피언에게 적중 시 주변에 방울을 분비합니다. 방울을 밟으면 <healing>체력을 @BlobHeal@</healing> 회복하고 적은 방울을 파괴합니다."
+        },
+        "es": {
+          "desc": "Cada pocos seg, <keywordMajor>autolanzas</keywordMajor> una baba explosiva de tu cuerpo que inflige <magicDamage>daño mágico</magicDamage> a los enemigos cercanos. <br><br>Si impactas a un campeón, sueltas una masa que te <healing>cura</healing> al caminar sobre ella.",
+          "tooltip": "Cada @Cooldown@ seg <keywordMajor>lanzas automáticamente</keywordMajor> slime explosivo de tu cuerpo, el cual inflige <magicDamage>@BaseDamage@ más @PercentDamage@ de tu Vida Máxima como daño mágico</magicDamage> a los enemigos cercanos. Si impactas a un campeón, sueltas una bola de slime cerca. Desplazarte sobre la bola de slime restaura <healing>@BlobHeal@ de Vida</healing>. Si los enemigos la pisan, la destruyen."
+        },
+        "pt_br": {
+          "desc": "De poucos em poucos segundos, <keywordMajor>conjura automaticamente</keywordMajor> uma explosão de gosma do seu corpo, causando <magicDamage>Dano Mágico</magicDamage> a inimigos próximos. <br><br>Se atingir um Campeão, expelirá uma gosma que <healing>cura</healing> ao passar por cima dela.",
+          "tooltip": "A cada @Cooldown@s, <keywordMajor>conjura automaticamente</keywordMajor> uma explosão de gosma do seu corpo, causando <magicDamage>@BaseDamage@ mais @PercentDamage@ da Vida máxima como Dano Mágico</magicDamage> a inimigos próximos. Se atingir um Campeão, expelirá uma gosma nos arredores. Passar sobre a gosma restaurará <healing>@BlobHeal@ de Vida</healing>, e inimigos que pisarem nela a destruirão."
+        },
+        "de": {
+          "desc": "Alle paar Sekunden feuerst du <keywordMajor>automatisch</keywordMajor> einen Schleimschuss ab, der Gegnern in der Nähe <magicDamage>magischen Schaden</magicDamage> zufügt. <br><br>Triffst du einen Champion, erzeugst du einen Glibber in der Nähe, der dich <healing>heilt</healing>, wenn du ihn aufsammelst.",
+          "tooltip": "Alle @Cooldown@&nbsp;Sekunden feuerst du <keywordMajor>automatisch</keywordMajor> einen Schleimschuss ab. Er verursacht <magicDamage>@BaseDamage@ plus @PercentDamage@ des maximalen Lebens als magischen Schaden</magicDamage> an Gegnern in der Nähe. Triffst du einen Champion, erzeugst du einen Glibber in der Nähe. Wenn du dich über den Glibber bewegst, stellst du <healing>@BlobHeal@&nbsp;Leben</healing> wieder her. Gegner können ihn auf diese Weise zerstören."
+        },
+        "fr": {
+          "desc": "Périodiquement, vous projetez <keywordMajor>automatiquement</keywordMajor> de la bave, infligeant des <magicDamage>dégâts magiques</magicDamage> aux ennemis proches. <br><br>Si vous touchez un champion, vous invoquez un blob qui vous <healing>rend des PV</healing> quand vous marchez dessus.",
+          "tooltip": "Toutes les @Cooldown@ sec, vous projetez <keywordMajor>automatiquement</keywordMajor> de la bave, infligeant des <magicDamage>dégâts magiques équivalents à @BaseDamage@ + @PercentDamage@% des PV max</magicDamage> aux ennemis proches. Si vous touchez un champion, vous invoquez un blob à proximité. Marcher sur le blob rend <healing>@BlobHeal@ PV</healing>, mais les ennemis qui marchent dessus le détruisent."
+        },
+        "ru": {
+          "desc": "<keywordMajor>Автоматически:</keywordMajor> раз в несколько секунд вы выпускаете волну слизи, наносящую <magicDamage>маг. урон</magicDamage> ближайшим врагам.<br><br>Если слизь поражает чемпиона, появляется капля, <healing>лечащая</healing> вас при подборе.",
+          "tooltip": "<keywordMajor>Автоматически:</keywordMajor> раз в @Cooldown@ сек. вы выпускаете волну слизи, которая наносит ближайшим врагам <magicDamage>магический урон в размере @BaseDamage@ плюс @PercentDamage@ от максимального запаса здоровья</magicDamage>. Если вы задеваете чемпиона, рядом с вами появляется капля. Подобрав каплю, вы или союзник восстанавливаете <healing>@BlobHeal@ здоровья</healing>, а от прикосновения врага она уничтожается."
+        },
+        "vi": {
+          "desc": "Sau mỗi vài giây, <keywordMajor>Tự Động Thi Triển</keywordMajor> một vụ nổ nhớt ra xung quanh, gây <magicDamage>sát thương phép</magicDamage> lên những kẻ địch ở gần. <br><br>Nếu bạn đánh trúng một tướng, tạo ra một vũng nhớt có khả năng <healing>hồi máu</healing> cho bạn khi bước qua.",
+          "tooltip": "Sau mỗi @Cooldown@ giây, <keywordMajor>Tự Động Thi Triển</keywordMajor> một vụ nổ nhớt ra xung quanh, gây <magicDamage>sát thương phép bằng @BaseDamage@ + @PercentDamage@ Máu tối đa</magicDamage> lên những kẻ địch ở gần. Nếu bạn đánh trúng một tướng, tạo ra một vũng nhớt ở gần đó. Đi vào vũng nhớt sẽ hồi lại <healing>@BlobHeal@ Máu</healing>, còn kẻ địch đi vào sẽ phá hủy nó."
+        },
+        "tr": {
+          "desc": "Her birkaç saniyede bir bedeninden <keywordMajor>otomatik olarak</keywordMajor> balçık fışkırır ve yakındaki rakiplere <magicDamage>büyü hasarı</magicDamage> verir. <br><br>Bir şampiyona isabet ettirirsen üstüne basıldığında <healing>iyileştiren</healing> bir pelte oluşturur.",
+          "tooltip": "Her @Cooldown@ saniyede bir bedeninden <keywordMajor>otomatik olarak</keywordMajor> balçık fışkırır ve yakındaki rakiplere <magicDamage>@BaseDamage@ artı azami canın @PercentDamage@ kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Bir şampiyona isabet ettirirsen yakınlarda bir pelte oluşturursun. Peltenin üstünden geçmek <healing>@BlobHeal@ Can</healing> yeniler. Bir rakip peltenin üstünden geçerse onu yok eder."
+        },
+        "pl": {
+          "desc": "Co kilka sekund z twojego ciała <keywordMajor>automatycznie</keywordMajor> wybucha śluz, zadając pobliskim wrogom <magicDamage>obrażenia magiczne</magicDamage>.<br><br>Jeśli trafisz bohatera, wydzielasz w pobliżu kapkę, która <healing>leczy</healing> cię, gdy po niej przejdziesz.",
+          "tooltip": "Co @Cooldown@ sek. z twojego ciała <keywordMajor>automatycznie</keywordMajor> wybucha śluz, zadając pobliskim wrogom <magicDamage>obrażenia magiczne równe @BaseDamage@ pkt. plus @PercentDamage@ maksymalnego zdrowia</magicDamage>. Jeśli trafisz bohatera, wydzielasz w pobliżu kapkę. Przejście po kapce regeneruje <healing>@BlobHeal@ zdrowia</healing>. Przejście wroga niszczy kapkę."
+        }
+      },
+      "dataValues": {
+        "Cooldown": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "MaxLevel": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "Radius": [
+          450.0,
+          450.0,
+          450.0,
+          450.0,
+          450.0,
+          450.0,
+          450.0
+        ],
+        "SlimeSpawns": [
+          1.0,
+          1.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "calculations": {
+        "BaseDamage": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 80.0,
+              "mStartValue": 40.0
+            }
+          ]
+        },
+        "BlobHeal": {
+          "__type": "GameCalculation",
+          "mDisplayAsPercent": true,
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.05999999865889549,
+              "mStartValue": 0.029999999329447746
+            }
+          ]
+        },
+        "PercentDamage": {
+          "__type": "GameCalculation",
+          "mDisplayAsPercent": true,
+          "mFormulaParts": [
+            {
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 0.07000000029802322,
+              "mStartValue": 0.029999999329447746
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0001500000071246177
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.0001500000071246177,
+              "mStat": 2,
+              "mStatFormula": 2
+            }
+          ],
+          "mPrecision": 2
+        }
+      },
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:stringtable:cherry_slimetime_name",
+        "names": {
+          "en": "cdragon:stringtable:cherry_slimetime_name",
+          "zh_tw": "cdragon:stringtable:cherry_slimetime_name",
+          "zh_cn": "cdragon:stringtable:cherry_slimetime_name",
+          "ja": "cdragon:stringtable:cherry_slimetime_name",
+          "ko": "cdragon:stringtable:cherry_slimetime_name",
+          "es": "cdragon:stringtable:cherry_slimetime_name",
+          "pt_br": "cdragon:stringtable:cherry_slimetime_name",
+          "de": "cdragon:stringtable:cherry_slimetime_name",
+          "fr": "cdragon:stringtable:cherry_slimetime_name",
+          "ru": "cdragon:stringtable:cherry_slimetime_name",
+          "vi": "cdragon:stringtable:cherry_slimetime_name",
+          "tr": "cdragon:stringtable:cherry_slimetime_name",
+          "pl": "cdragon:stringtable:cherry_slimetime_name"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "cdragon:arena:en_us.iconLarge",
+          "small": "cdragon:arena:en_us.iconSmall",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "cdragon:arena:en_us.desc",
+          "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "zh_tw": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "zh_cn": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "ja": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "ko": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "es": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "pt_br": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "de": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "fr": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "ru": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "vi": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "tr": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          },
+          "pl": {
+            "desc": "cdragon:stringtable:cherry_slimetime_summary",
+            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          }
+        },
+        "dataValues": "cdragon:arena:en_us.dataValues",
+        "calculations": "cdragon:arena:en_us.calculations",
+        "membership": "cdragon:kiwi.bin.AugmentList"
+      }
+    },
+    {
       "augmentId": "ARAM_SlowAndSteady",
       "slug": "slow-and-steady",
       "cdragon": {
@@ -49295,6 +49579,198 @@
       }
     },
     {
+      "augmentId": "Fortified",
+      "slug": "fortified",
+      "cdragon": {
+        "rosterId": 3265,
+        "augmentNameId": "Fortified",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "fortified"
+        ],
+        "kiwi": {
+          "present": true,
+          "tokens": [],
+          "keys": [],
+          "kinds": [],
+          "pool": true
+        },
+        "membership": {
+          "source": "kiwi_pool"
+        }
+      },
+      "name": "Fortified",
+      "names": {
+        "en": "Fortified",
+        "zh_tw": "全面強化",
+        "zh_cn": "坚不可破",
+        "ja": "要塞化",
+        "ko": "요새화",
+        "es": "Fortificación",
+        "pt_br": "Fortalecido",
+        "de": "Gestärkt",
+        "fr": "Fortification",
+        "ru": "Укрепление",
+        "vi": "Kiên Cố",
+        "tr": "Tahkimli",
+        "pl": "Umocnienie"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/Fortified_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "增加%i:scaleArmor% <scaleArmor>@Calc_FlatArmor@物防</scaleArmor>，接著將額外<scaleArmor>物防</scaleArmor>提高@Calc_BonusArmorPercent@。",
+          "tooltip": "增加%i:scaleArmor% <scaleArmor>@Calc_FlatArmor@物防</scaleArmor>，接著將額外<scaleArmor>物防</scaleArmor>提高@Calc_BonusArmorPercent@。<br><br><rules>增加的額外<scaleArmor>物防</scaleArmor>：@f1@</rules>"
+        },
+        "zh_cn": {
+          "desc": "获得%i:scaleArmor%<scaleArmor>@Calc_FlatArmor@护甲</scaleArmor>，随后你的额外<scaleArmor>护甲</scaleArmor>提升@Calc_BonusArmorPercent@。",
+          "tooltip": "获得%i:scaleArmor%<scaleArmor>@Calc_FlatArmor@护甲</scaleArmor>，随后你的额外<scaleArmor>护甲</scaleArmor>提升@Calc_BonusArmorPercent@。<br><br><rules>已获得的额外<scaleArmor>护甲</scaleArmor>：@f1@</rules>"
+        },
+        "ja": {
+          "desc": "%i:scaleArmor%<scaleArmor>物理防御が@Calc_FlatArmor@</scaleArmor>増加し、その後増加<scaleArmor>物理防御</scaleArmor>が@Calc_BonusArmorPercent@増加する。",
+          "tooltip": "%i:scaleArmor%<scaleArmor>物理防御が@Calc_FlatArmor@</scaleArmor>増加し、その後増加<scaleArmor>物理防御</scaleArmor>が@Calc_BonusArmorPercent@増加する。<br><br><rules>増加<scaleArmor>物理防御</scaleArmor>獲得量: @f1@</rules>"
+        },
+        "ko": {
+          "desc": "<scaleArmor>@Calc_FlatArmor@의 방어력</scaleArmor>%i:scaleArmor%을 얻고, 추가 <scaleArmor>방어력</scaleArmor>이 @Calc_BonusArmorPercent@ 증가합니다.",
+          "tooltip": "<scaleArmor>@Calc_FlatArmor@의 방어력</scaleArmor>%i:scaleArmor%을 얻고, 추가 <scaleArmor>방어력</scaleArmor>이 @Calc_BonusArmorPercent@ 증가합니다.<br><br><rules>획득한 추가 <scaleArmor>방어력</scaleArmor>: @f1@</rules>"
+        },
+        "es": {
+          "desc": "Obtienes %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ de Armadura</scaleArmor>. Luego, tu <scaleArmor>Armadura</scaleArmor> adicional aumenta en @Calc_BonusArmorPercent@.",
+          "tooltip": "Obtienes %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ de Armadura</scaleArmor>. Luego, tu <scaleArmor>Armadura</scaleArmor> adicional aumenta en @Calc_BonusArmorPercent@.<br><br><rules><scaleArmor>Armadura</scaleArmor> adicional obtenida: @f1@</rules>"
+        },
+        "pt_br": {
+          "desc": "Recebe %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ de Armadura</scaleArmor>, depois recebe @Calc_BonusArmorPercent@ de <scaleArmor>Armadura adicional</scaleArmor>.",
+          "tooltip": "Recebe %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ de Armadura</scaleArmor>, depois recebe <scaleArmor>@Calc_BonusArmorPercent@ de Armadura adicional</scaleArmor>.<br><br><rules><scaleArmor>Armadura</scaleArmor> adicional recebida: @f1@</rules>"
+        },
+        "de": {
+          "desc": "Du erhältst %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Rüstung</scaleArmor> und erhöhst dann deine zusätzliche <scaleArmor>Rüstung</scaleArmor> um @Calc_BonusArmorPercent@.",
+          "tooltip": "Du erhältst %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Rüstung</scaleArmor> und erhöhst dann deine zusätzliche <scaleArmor>Rüstung</scaleArmor> um @Calc_BonusArmorPercent@.<br><br><rules>Zusätzliche <scaleArmor>Rüstung</scaleArmor> erhalten: @f1@</rules>"
+        },
+        "fr": {
+          "desc": "Vous gagnez %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ armure</scaleArmor>, puis votre bonus d'<scaleArmor>armure</scaleArmor> augmente de @Calc_BonusArmorPercent@.",
+          "tooltip": "Vous gagnez %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ armure</scaleArmor>, puis votre bonus d'<scaleArmor>armure</scaleArmor> augmente de @Calc_BonusArmorPercent@.<br><br><rules><scaleArmor>Armure</scaleArmor> bonus gagnée : @f1@.</rules>"
+        },
+        "ru": {
+          "desc": "Вы получаете <scaleArmor>@Calc_FlatArmor@ брони</scaleArmor> %i:scaleArmor% и повышаете свою доп. <scaleArmor>броню</scaleArmor> на @Calc_BonusArmorPercent@.",
+          "tooltip": "Вы получаете <scaleArmor>@Calc_FlatArmor@ брони</scaleArmor> %i:scaleArmor% и повышаете свою доп. <scaleArmor>броню</scaleArmor> на @Calc_BonusArmorPercent@.<br><br><rules>Доп. <scaleArmor>брони</scaleArmor> получено: @f1@</rules>"
+        },
+        "vi": {
+          "desc": "Nhận %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Giáp</scaleArmor>, sau đó tăng <scaleArmor>Giáp</scaleArmor> cộng thêm của bạn thêm @Calc_BonusArmorPercent@.",
+          "tooltip": "Nhận %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Giáp</scaleArmor>, sau đó tăng <scaleArmor>Giáp</scaleArmor> cộng thêm của bạn thêm @Calc_BonusArmorPercent@.<br><br><rules><scaleArmor>Giáp</scaleArmor> cộng thêm nhận được: @f1@</rules>"
+        },
+        "tr": {
+          "desc": "%i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Zırh</scaleArmor> kazanırsın, ardından ilave <scaleArmor>zırhın</scaleArmor> @Calc_BonusArmorPercent@ artar.",
+          "tooltip": "%i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Zırh</scaleArmor> kazanırsın, ardından ilave <scaleArmor>zırhın</scaleArmor> @Calc_BonusArmorPercent@ artar.<br><br><rules>Kazanılan İlave <scaleArmor>Zırh</scaleArmor>: @f1@</rules>"
+        },
+        "pl": {
+          "desc": "Zyskujesz %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ pkt. pancerza</scaleArmor>, a następnie zwiększasz dodatkowy <scaleArmor>pancerz</scaleArmor> o @Calc_BonusArmorPercent@.",
+          "tooltip": "Zyskujesz %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ pkt. pancerza</scaleArmor>, a następnie zwiększasz dodatkowy <scaleArmor>pancerz</scaleArmor> o @Calc_BonusArmorPercent@.<br><br><rules>Zyskany dodatkowy <scaleArmor>pancerz</scaleArmor>: @f1@ pkt.</rules>"
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "zh_cn": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "ja": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "ko": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "es": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "pt_br": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "de": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "fr": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "ru": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "vi": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "tr": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          },
+          "pl": {
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "cdragon:kiwi.bin.AugmentList"
+      }
+    },
+    {
       "augmentId": "Fruitify",
       "slug": "fruitify",
       "cdragon": {
@@ -50170,7 +50646,7 @@
           "tooltip": "Un des sorts d'invocateur est remplacé par <spellName>Super roquette de la mort</spellName>.<br><br><spellName>Super roquette de la mort</spellName> : {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>« Roh, allez. Qu'est-ce qui pourrait mal se passer ? » — Jinx, Gâchette folle</flavorText></rules>"
         },
         "ru": {
-          "desc": "Ваше заклинание призывателя заменяется заклинанием <spellName>Встречайте Джинкс!</spellName><br><br><spellName>Встречайте Джинкс!</spellName>: вы летите на ракете; та взрывается после поражения враж. чемпиона, строения или стены. Враги в области поражения получают <physicalDamage>физ. урон</physicalDamage>.",
+          "desc": "Ваше заклинание призывателя заменяется заклинанием <spellName>Встречайте Джинкс!</spellName><br><spellName>Встречайте Джинкс!</spellName>: вы летите на ракете; та взрывается после поражения враж. чемпиона, строения или стены. Враги в области поражения получают <physicalDamage>физ. урон</physicalDamage>.",
           "tooltip": "Ваше заклинание призывателя заменяется заклинанием <spellName>Встречайте Джинкс!</spellName><br><br><spellName>Встречайте Джинкс!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>''Ой, да ладно! Что такого может случиться?'' (Джинкс, Безбашенная хулиганка)</flavorText></rules>"
         },
         "vi": {
@@ -55589,6 +56065,198 @@
       }
     },
     {
+      "augmentId": "MysticGuard",
+      "slug": "mystic-guard",
+      "cdragon": {
+        "rosterId": 3264,
+        "augmentNameId": "MysticGuard",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "mysticguard"
+        ],
+        "kiwi": {
+          "present": true,
+          "tokens": [],
+          "keys": [],
+          "kinds": [],
+          "pool": true
+        },
+        "membership": {
+          "source": "kiwi_pool"
+        }
+      },
+      "name": "Mystic Guard",
+      "names": {
+        "en": "Mystic Guard",
+        "zh_tw": "祕術衛士",
+        "zh_cn": "秘术卫士",
+        "ja": "ミスティックガード",
+        "ko": "신비한 방호",
+        "es": "Guardia Mística",
+        "pt_br": "Guarda Mística",
+        "de": "Mystischer Wächter",
+        "fr": "Garde mystique",
+        "ru": "Мистическая защита",
+        "vi": "Giáp Trụ Bí Ẩn",
+        "tr": "Mistik Muhafız",
+        "pl": "Mistyczny Strażnik"
+      },
+      "rarity": "silver",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/MysticGuard_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "增加%i:scaleMR% <scaleMR>@Calc_FlatMR@魔防</scaleMR>，接著將額外<scaleMR>魔防</scaleMR>提高@Calc_BonusMRPercent@。",
+          "tooltip": "增加%i:scaleMR% <scaleMR>@Calc_FlatMR@魔防</scaleMR>，接著將額外<scaleMR>魔防</scaleMR>提高@Calc_BonusMRPercent@。<br><br><rules>增加的額外<scaleMR>魔防</scaleMR>：@f1@</rules>"
+        },
+        "zh_cn": {
+          "desc": "获得%i:scaleMR%<scaleMR>@Calc_FlatMR@魔法抗性</scaleMR>，随后你的额外<scaleMR>魔法抗性</scaleMR>提升@Calc_BonusMRPercent@。",
+          "tooltip": "获得%i:scaleMR%<scaleMR>@Calc_FlatMR@魔法抗性</scaleMR>，随后你的额外<scaleMR>魔法抗性</scaleMR>提升@Calc_BonusMRPercent@。<br><br><rules>已获得的额外<scaleMR>魔法抗性</scaleMR>：@f1@</rules>"
+        },
+        "ja": {
+          "desc": "%i:scaleMR%<scaleMR>魔法防御が@Calc_FlatMR@</scaleMR>増加し、その後増加<scaleMR>魔法防御</scaleMR>が@Calc_BonusMRPercent@増加する。",
+          "tooltip": "%i:scaleMR%<scaleMR>魔法防御が@Calc_FlatMR@</scaleMR>増加し、その後増加<scaleMR>魔法防御</scaleMR>が@Calc_BonusMRPercent@増加する。<br><br><rules>増加<scaleMR>魔法防御</scaleMR>獲得量: @f1@</rules>"
+        },
+        "ko": {
+          "desc": "<scaleMR>@Calc_FlatMR@의 마법 저항력</scaleMR>%i:scaleMR%을 얻고, 추가 <scaleMR>마법 저항력</scaleMR>이 @Calc_BonusMRPercent@ 증가합니다.",
+          "tooltip": "<scaleMR>@Calc_FlatMR@의 마법 저항력</scaleMR>%i:scaleMR%을 얻고, 추가 <scaleMR>마법 저항력</scaleMR>이 @Calc_BonusMRPercent@ 증가합니다. <br><br><rules>획득한 추가 <scaleMR>마법 저항력</scaleMR>: @f1@</rules>"
+        },
+        "es": {
+          "desc": "Obtienes %i:scaleMR% <scaleMR>@Calc_FlatMR@ de Resistencia Mágica</scaleMR>. Luego, tu Resistencia <scaleMR>Mágica</scaleMR> adicional aumenta en @Calc_BonusMRPercent@.",
+          "tooltip": "Obtienes %i:scaleMR% <scaleMR>@Calc_FlatMR@ de Resistencia Mágica</scaleMR>. Luego, tu Resistencia <scaleMR>Mágica</scaleMR> adicional aumenta en @Calc_BonusMRPercent@. <br><br><rules><scaleMR>Resistencia Mágica</scaleMR> adicional obtenida: @f1@</rules>"
+        },
+        "pt_br": {
+          "desc": "Recebe %i:scaleMR%<scaleMR>@Calc_FlatMR@ de Resistência Mágica</scaleMR>, depois recebe @Calc_BonusMRPercent@ de <scaleMR>Resistência Mágica adicional</scaleMR>.",
+          "tooltip": "Recebe %i:scaleMR%<scaleMR>@Calc_FlatMR@ de Resistência Mágica</scaleMR>, depois recebe @Calc_BonusMRPercent@ de <scaleMR>Resistência Mágica adicional</scaleMR>.<br><br><rules><scaleMR>Resistência Mágica</scaleMR> adicional recebida: @f1@</rules>"
+        },
+        "de": {
+          "desc": "Du erhältst %i:scaleMR% <scaleMR>@Calc_FlatMR@ Magieresistenz</scaleMR> und erhöhst dann deine zusätzliche <scaleMR>Magieresistenz</scaleMR> um @Calc_BonusMRPercent@.",
+          "tooltip": "Du erhältst %i:scaleMR% <scaleMR>@Calc_FlatMR@ Magieresistenz</scaleMR> und erhöhst dann deine zusätzliche <scaleMR>Magieresistenz</scaleMR> um @Calc_BonusMRPercent@. <br><br><rules>Zusätzliche <scaleMR>Magieresistenz</scaleMR> erhalten: @f1@</rules>"
+        },
+        "fr": {
+          "desc": "Vous gagnez %i:scaleMR% <scaleMR>@Calc_FlatMR@ résistance magique</scaleMR>, puis votre bonus de <scaleMR>résistance magique</scaleMR> augmente de @Calc_BonusMRPercent@.",
+          "tooltip": "Vous gagnez %i:scaleMR% <scaleMR>@Calc_FlatMR@ résistance magique</scaleMR>, puis votre bonus de <scaleMR>résistance magique</scaleMR> augmente de @Calc_BonusMRPercent@. <br><br><rules><scaleMR>Résistance magique</scaleMR> bonus gagnée : @f1@.</rules>"
+        },
+        "ru": {
+          "desc": "Вы получаете <scaleMR>@Calc_FlatMR@ сопр. магии</scaleMR> %i:scaleMR% и повышаете свое доп. <scaleMR>сопр. магии</scaleMR> на @Calc_BonusMRPercent@.",
+          "tooltip": "Вы получаете <scaleMR>@Calc_FlatMR@ сопр. магии</scaleMR> %i:scaleMR% и повышаете свое доп. <scaleMR>сопр. магии</scaleMR> на @Calc_BonusMRPercent@.<br><br><rules>Доп. <scaleMR>сопр. магии</scaleMR> получено: @f1@</rules>"
+        },
+        "vi": {
+          "desc": "Nhận %i:scaleMR% <scaleMR>@Calc_FlatMR@ Kháng Phép</scaleMR>, sau đó tăng <scaleMR>Kháng Phép</scaleMR> cộng thêm của bạn thêm @Calc_BonusMRPercent@.",
+          "tooltip": "Nhận %i:scaleMR% <scaleMR>@Calc_FlatMR@ Kháng Phép</scaleMR>, sau đó tăng <scaleMR>Kháng Phép</scaleMR> cộng thêm của bạn thêm @Calc_BonusMRPercent@. <br><br><rules><scaleMR>Kháng Phép</scaleMR> cộng thêm nhận được: @f1@</rules>"
+        },
+        "tr": {
+          "desc": "%i:scaleMR% <scaleMR>@Calc_FlatMR@ Büyü Direnci</scaleMR> kazanırsın, ardından ilave <scaleMR>büyü direncin</scaleMR> @Calc_BonusMRPercent@ artar.",
+          "tooltip": "%i:scaleMR% <scaleMR>@Calc_FlatMR@ Büyü Direnci</scaleMR> kazanırsın, ardından ilave <scaleMR>büyü direncin</scaleMR> @Calc_BonusMRPercent@ artar.<br><br><rules>Kazanılan İlave <scaleMR>Büyü Direnci</scaleMR>: @f1@</rules>"
+        },
+        "pl": {
+          "desc": "Zyskujesz %i:scaleMR% <scaleMR>@Calc_FlatMR@ pkt. odporności na magię</scaleMR>, a następnie zwiększasz swoją dodatkową <scaleMR>odporność na magię</scaleMR> o @Calc_BonusMRPercent@.",
+          "tooltip": "Zyskujesz %i:scaleMR% <scaleMR>@Calc_FlatMR@ pkt. odporności na magię</scaleMR>, a następnie zwiększasz swoją dodatkową <scaleMR>odporność na magię</scaleMR> o @Calc_BonusMRPercent@.<br><br><rules>Zyskana dodatkowa <scaleMR>odporność na magię</scaleMR>: @f1@ pkt.</rules>"
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "zh_cn": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "ja": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "ko": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "es": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "pt_br": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "de": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "fr": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "ru": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "vi": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "tr": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          },
+          "pl": {
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "cdragon:kiwi.bin.AugmentList"
+      }
+    },
+    {
       "augmentId": "NatureIsHealing",
       "slug": "nature-is-healing",
       "cdragon": {
@@ -57164,14 +57832,14 @@
           "patontheback"
         ],
         "kiwi": {
-          "present": true,
+          "present": false,
           "tokens": [],
           "keys": [],
-          "kinds": [],
-          "pool": true
+          "kinds": []
         },
         "membership": {
-          "source": "kiwi_pool"
+          "source": "lol_wiki",
+          "wikiName": "Pat On The Back"
         }
       },
       "name": "Pat On The Back",
@@ -57342,7 +58010,7 @@
         },
         "dataValues": "",
         "calculations": "",
-        "membership": "cdragon:kiwi.bin.AugmentList"
+        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
       }
     },
     {
@@ -59013,7 +59681,7 @@
         },
         "pl": {
           "desc": "Jeśli użyjesz {{SpellName}}, aby zabić wrogiego bohatera, możesz <recast>użyć tej umiejętności ponownie</recast>.<br>Każde kolejne <recast>ponowne użycie</recast><br>zadaje dodatkowe obrażenia.",
-          "tooltip": "Jeśli użyjesz {{SpellName}}, aby zabić wrogiego bohatera, możesz <recast>użyć tej umiejętności ponownie</recast> w ciągu @Calc_RecastWindow@ sek. Każde kolejne <recast>ponowne użycie</recast> zadaje dodatkowe obrażenia.<br><br><rules>Możesz <recast>użyć umiejętności ponownie</recast> do dwóch razy, za każdym razem zadając o @Calc_RecastDamageMod@ pkt. więcej obrażeń niż ostatnim razem. <br><br><flavorText>Niech cię zapamiętają.</flavorText></rules>"
+          "tooltip": "Jeśli użyjesz {{SpellName}}, aby zabić wrogiego bohatera, możesz <recast>użyć tej umiejętności ponownie</recast> w ciągu @Calc_RecastWindow@ sek. Każde kolejne <recast>ponowne użycie</recast> zadaje dodatkowe obrażenia.<br><br><rules>Możesz <recast>użyć umiejętności ponownie</recast> do dwóch razy, za każdym razem zadając o @Calc_RecastDamageMod@ więcej obrażeń niż ostatnim razem. <br><br><flavorText>Niech cię zapamiętają.</flavorText></rules>"
         }
       },
       "dataValues": {},
@@ -60112,7 +60780,7 @@
             "summary",
             "tooltip"
           ],
-          "pool": true
+          "pool": false
         }
       },
       "name": "Shark Tempest",
@@ -62841,6 +63509,199 @@
       }
     },
     {
+      "augmentId": "SteadfastPresence",
+      "slug": "steadfast-presence",
+      "cdragon": {
+        "rosterId": 3263,
+        "augmentNameId": "SteadfastPresence",
+        "arenaApiName": null,
+        "stringtableTokens": [
+          "steadfastpresence",
+          "steadfasterpresence"
+        ],
+        "kiwi": {
+          "present": true,
+          "tokens": [],
+          "keys": [],
+          "kinds": [],
+          "pool": true
+        },
+        "membership": {
+          "source": "kiwi_pool"
+        }
+      },
+      "name": "Steadfaster Presence",
+      "names": {
+        "en": "Steadfaster Presence",
+        "zh_tw": "亦加堅定",
+        "zh_cn": "超坚定风采",
+        "ja": "ステッドファスター",
+        "ko": "더욱 굳건한 태세",
+        "es": "Presencia Inalterable",
+        "pt_br": "Presença Inabalável",
+        "de": "Unerschütterlichere Präsenz",
+        "fr": "Présence vraiment immuable",
+        "ru": "Неколебимейшая мощь",
+        "vi": "Càng Không Thể Lay Chuyển",
+        "tr": "Daha Sağlam Duruş",
+        "pl": "Niewzruszona Postawa"
+      },
+      "rarity": "gold",
+      "icon": {
+        "large": "",
+        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png",
+        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/SteadfastPresence_small.png"
+      },
+      "effectText": {
+        "desc": "",
+        "tooltip": ""
+      },
+      "effectTextByLocale": {
+        "en": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "zh_tw": {
+          "desc": "增加額外<scaleArmor>%i:scaleArmor%物防</scaleArmor>、<scaleMR>%i:scaleMR%魔防</scaleMR>和<scaleTenacity>%i:scaleTenacity%韌性</scaleTenacity>。你的生命低於<scaleHealth>@EmpoweredHealthPercentTooltip@最大生命</scaleHealth>時，加成會提升。<br><br>",
+          "tooltip": "獲得%i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@韌性</scaleTenacity>。額外<scaleArmor>物防</scaleArmor>與<scaleMR>魔防</scaleMR>增加@PassiveResistPercentTooltip@。<br><br>生命低於<scaleHealth>@EmpoweredHealthPercentTooltip@最大生命</scaleHealth>時，加成提升為@EmpoweredResistPercentTooltip@<scaleArmor>物防</scaleArmor>、<scaleMR>魔防</scaleMR>和%i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@韌性</scaleTenacity>。<br>"
+        },
+        "zh_cn": {
+          "desc": "获得额外<scaleArmor>%i:scaleArmor%护甲</scaleArmor>、<scaleMR>%i:scaleMR%魔法抗性</scaleMR>和<scaleTenacity>%i:scaleTenacity%韧性</scaleTenacity>。当你低于<scaleHealth>@EmpoweredHealthPercentTooltip@最大生命值</scaleHealth>时，该加成会提升。<br><br>",
+          "tooltip": "获得%i:scaleTenacity%<scaleTenacity>@PassiveTenacityTooltip@韧性</scaleTenacity>。额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>提升@PassiveResistPercentTooltip@。<br><br>当低于<scaleHealth>@EmpoweredHealthPercentTooltip@最大生命值</scaleHealth>时，提升至@EmpoweredResistPercentTooltip@<scaleArmor>护甲</scaleArmor>、<scaleMR>魔法抗性</scaleMR>和%i:scaleTenacity%<scaleTenacity>@EmpoweredTenacityTooltip@韧性</scaleTenacity>。<br>"
+        },
+        "ja": {
+          "desc": "<scaleArmor>%i:scaleArmor%物理防御</scaleArmor>、<scaleMR>%i:scaleMR%魔法防御</scaleMR>、<scaleTenacity>%i:scaleTenacity%行動妨害耐性</scaleTenacity>が増加する。このボーナスは体力が<scaleHealth>最大体力の@EmpoweredHealthPercentTooltip@</scaleHealth>未満になると増加する。<br><br>",
+          "tooltip": "%i:scaleTenacity%<scaleTenacity>行動妨害耐性が@PassiveTenacityTooltip@</scaleTenacity>増加する。増加<scaleArmor>物理防御</scaleArmor>と増加<scaleMR>魔法防御</scaleMR>が@PassiveResistPercentTooltip@増加する。<br><br>体力が<scaleHealth>最大体力の@EmpoweredHealthPercentTooltip@</scaleHealth>未満の間は、<scaleArmor>物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>が@EmpoweredResistPercentTooltip@、%i:scaleTenacity%<scaleTenacity>行動妨害耐性が@EmpoweredTenacityTooltip@</scaleTenacity>に増加する。<br>"
+        },
+        "ko": {
+          "desc": "추가 <scaleArmor>방어력%i:scaleArmor%</scaleArmor>, <scaleMR>마법 저항력%i:scaleMR%</scaleMR>, <scaleTenacity>강인함%i:scaleTenacity%</scaleTenacity>을 얻습니다. 이 추가 효과는 체력이 <scaleHealth>최대 체력의 @EmpoweredHealthPercentTooltip@</scaleHealth> 아래일 때 증가합니다.<br><br>",
+          "tooltip": "<scaleTenacity>@PassiveTenacityTooltip@의 강인함</scaleTenacity>%i:scaleTenacity%을 얻습니다. 추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>이 @PassiveResistPercentTooltip@ 증가합니다. <br><br>체력이 <scaleHealth>최대 체력의 @EmpoweredHealthPercentTooltip@</scaleHealth> 아래일 때 @EmpoweredResistPercentTooltip@의 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>과 <scaleTenacity>@EmpoweredTenacityTooltip@의 강인함</scaleTenacity>%i:scaleTenacity%으로 증가합니다.<br>"
+        },
+        "es": {
+          "desc": "Obtienes <scaleArmor>%i:scaleArmor%Armadura</scaleArmor>, <scaleMR> %i:scaleMR%Resistencia Mágica</scaleMR> y <scaleTenacity>%i:scaleTenacity%Tenacidad</scaleTenacity> adicionales.  Esta bonificación aumenta cuando tienes menos de un <scaleHealth>@EmpoweredHealthPercentTooltip@ de Vida Máxima</scaleHealth>.<br><br>",
+          "tooltip": "Obtienes %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ de Tenacidad</scaleTenacity>. Incrementa tu <scaleArmor>Armadura</scaleArmor> y <scaleMR>Resistencia Mágica</scaleMR> adicionales en @PassiveResistPercentTooltip@. <br><br>Aumenta a un @EmpoweredResistPercentTooltip@ de <scaleArmor>Armadura</scaleArmor>, <scaleMR>Resistencia Mágica</scaleMR> y %i:scaleTenacity%<scaleTenacity>@EmpoweredTenacityTooltip@ Tenacidad</scaleTenacity> al tener menos de un <scaleHealth>@EmpoweredHealthPercentTooltip@ de Vida Máxima</scaleHealth>.<br>"
+        },
+        "pt_br": {
+          "desc": "Recebe <scaleArmor>%i:scaleArmor% Armadura</scaleArmor>, <scaleMR>%i:scaleMR% Resistência Mágica</scaleMR> e <scaleTenacity>%i:scaleTenacity% Tenacidade</scaleTenacity> adicionais. Esses bônus aumentarão quando você estiver com menos de <scaleHealth>@EmpoweredHealthPercentTooltip@ de Vida máxima</scaleHealth>.<br><br>",
+          "tooltip": "Recebe %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@  de Tenacidade</scaleTenacity>. Aumenta sua <scaleArmor>Armadura</scaleArmor> e sua <scaleMR>Resistência Mágica</scaleMR> adicionais em @PassiveResistPercentTooltip@.  <br><br>Esses valores aumentarão para @EmpoweredResistPercentTooltip@ de <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> e %i:scaleTenacity%<scaleTenacity>@EmpoweredTenacityTooltip@ de Tenacidade</scaleTenacity> enquanto estiver com menos de <scaleHealth>@EmpoweredHealthPercentTooltip@ da Vida máxima</scaleHealth>.<br>"
+        },
+        "de": {
+          "desc": "Du erhältst <scaleArmor>%i:scaleArmor% zusätzliche Rüstung</scaleArmor>, <scaleMR> %i:scaleMR% Magieresistenz</scaleMR> und <scaleTenacity>%i:scaleTenacity%Zähigkeit</scaleTenacity>. Dieser Bonus erhöht sich, wenn du unter <scaleHealth>@EmpoweredHealthPercentTooltip@ deines maximalen Lebens</scaleHealth> fällst.<br><br>",
+          "tooltip": "Du erhältst %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ Zähigkeit</scaleTenacity>. Erhöht die <scaleArmor>zusätzliche Rüstung</scaleArmor> und <scaleMR>Magieresistenz</scaleMR> um @PassiveResistPercentTooltip@. <br><br>Erhöht sich auf @EmpoweredResistPercentTooltip@ <scaleArmor>Rüstung</scaleArmor>, <scaleMR>Magieresistenz</scaleMR> und %i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ Zähigkeit</scaleTenacity>, wenn du unter <scaleHealth>@EmpoweredHealthPercentTooltip@ deines maximalen Lebens</scaleHealth> fällst.<br>"
+        },
+        "fr": {
+          "desc": "Vous gagnez <scaleArmor>%i:scaleArmor% armure</scaleArmor>, <scaleMR> %i:scaleMR% résistance magique</scaleMR> et <scaleTenacity>%i:scaleTenacity% ténacité</scaleTenacity> bonus. Ce bonus augmente lorsque vous avez moins de <scaleHealth>@EmpoweredHealthPercentTooltip@ de vos PV max</scaleHealth>.<br><br>",
+          "tooltip": "Vous gagnez %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ ténacité</scaleTenacity>. Augmente votre <scaleArmor>armure</scaleArmor> et <scaleMR>résistance magique</scaleMR> bonus de @PassiveResistPercentTooltip@. <br><br>Bonus augmenté à @EmpoweredResistPercentTooltip@ <scaleArmor>armure</scaleArmor>, <scaleMR>résistance magique</scaleMR> et %i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ ténacité</scaleTenacity> lorsque vous avez moins de <scaleHealth>@EmpoweredHealthPercentTooltip@ de vos PV max</scaleHealth>.<br>"
+        },
+        "ru": {
+          "desc": "Вы получаете доп. <scaleArmor>броню %i:scaleArmor%</scaleArmor>, <scaleMR>сопр. магии %i:scaleMR%</scaleMR> и <scaleTenacity>стойкость %i:scaleTenacity%</scaleTenacity>. Этот бонус растет, когда у вас менее <scaleHealth>@EmpoweredHealthPercentTooltip@ от макс. здоровья</scaleHealth>.<br><br>",
+          "tooltip": "Вы получаете <scaleTenacity>@PassiveTenacityTooltip@ стойкости</scaleTenacity> %i:scaleTenacity% и повышаете свои <scaleArmor>броню</scaleArmor> и <scaleMR>сопр. магии</scaleMR> на @PassiveResistPercentTooltip@.<br><br>Этот бонус растет до @EmpoweredResistPercentTooltip@ <scaleArmor>брони</scaleArmor>, <scaleMR>сопр. магии</scaleMR> и <scaleTenacity>@EmpoweredTenacityTooltip@ стойкости</scaleTenacity> %i:scaleTenacity%, когда у вас менее <scaleHealth>@EmpoweredHealthPercentTooltip@ от макс. здоровья</scaleHealth>.<br>"
+        },
+        "vi": {
+          "desc": "Nhận <scaleArmor>%i:scaleArmor% Giáp</scaleArmor>, <scaleMR> %i:scaleMR% Kháng Phép</scaleMR> và <scaleTenacity>%i:scaleTenacity%Kháng Hiệu Ứng</scaleTenacity> cộng thêm. Hiệu ứng thưởng này được tăng thêm khi bạn còn dưới <scaleHealth>@EmpoweredHealthPercentTooltip@ Máu tối đa</scaleHealth>.<br><br>",
+          "tooltip": "Nhận %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ Kháng Hiệu Ứng</scaleTenacity>. Tăng <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> cộng thêm của bạn thêm @PassiveResistPercentTooltip@. <br><br>Tăng lên thành @EmpoweredResistPercentTooltip@ <scaleArmor>Giáp</scaleArmor>, <scaleMR>Kháng Phép</scaleMR> và %i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ Kháng Hiệu Ứng</scaleTenacity> khi còn dưới <scaleHealth>@EmpoweredHealthPercentTooltip@ Máu tối đa </scaleHealth>.<br>"
+        },
+        "tr": {
+          "desc": "İlave <scaleArmor>%i:scaleArmor% zırh</scaleArmor>, <scaleMR>%i:scaleMR% büyü direnci</scaleMR> ve <scaleTenacity>%i:scaleTenacity% sıvışma</scaleTenacity> sağlar. <scaleHealth>Azami canın @EmpoweredHealthPercentTooltip@</scaleHealth> değerinin altına düştüğünde bu ilave artar.<br><br>",
+          "tooltip": "%i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ Sıvışma</scaleTenacity> kazanırsın. İlave <scaleArmor>zırh</scaleArmor> ve <scaleMR>büyü direncin</scaleMR> @PassiveResistPercentTooltip@ artar.<br><br><scaleHealth>Azami canın @EmpoweredHealthPercentTooltip@</scaleHealth> değerinin altındayken bu etki güçlenerek @EmpoweredResistPercentTooltip@ <scaleArmor>Zırh</scaleArmor> ile <scaleMR>Büyü Direnci</scaleMR> ve %i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ Sıvışma</scaleTenacity> sağlar.<br>"
+        },
+        "pl": {
+          "desc": "Zyskujesz dodatkowo <scaleArmor>%i:scaleArmor% pancerza</scaleArmor>, <scaleMR>%i:scaleMR% odporności na magię</scaleMR> i <scaleTenacity>%i:scaleTenacity% nieustępliwości</scaleTenacity>. Ta premia jest większa, gdy masz mniej niż <scaleHealth>@EmpoweredHealthPercentTooltip@ maksymalnego zdrowia</scaleHealth>.<br><br>",
+          "tooltip": "Zyskujesz %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ nieustępliwości</scaleTenacity>. Zwiększasz swój dodatkowy <scaleArmor>pancerz</scaleArmor> i <scaleMR>odporność na magię</scaleMR> o @PassiveResistPercentTooltip@.<br><br>Zwiększa się do @EmpoweredResistPercentTooltip@ <scaleArmor>pancerza</scaleArmor>, <scaleMR>odporności na magię</scaleMR> i%i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ pkt. nieustępliwości</scaleTenacity>, gdy postać ma mniej niż <scaleHealth>@EmpoweredHealthPercentTooltip@ maksymalnego zdrowia</scaleHealth>.<br>"
+        }
+      },
+      "dataValues": {},
+      "calculations": {},
+      "definitionPlaceholder": false,
+      "provenance": {
+        "definition": "cdragon",
+        "augmentId": "cdragon:cherry-augments.augmentNameId",
+        "name": "cdragon:cherry-augments.nameTRA",
+        "names": {
+          "en": "cdragon:cherry-augments.nameTRA",
+          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
+          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
+          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
+          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
+          "es": "cdragon:cherry-augments:es_mx.nameTRA",
+          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
+          "de": "cdragon:cherry-augments:de_de.nameTRA",
+          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
+          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
+          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
+          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
+          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
+        },
+        "rarity": "cdragon:cherry-augments.rarity",
+        "icon": {
+          "large": "",
+          "small": "cdragon:cherry-augments.augmentSmallIconPath",
+          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
+        },
+        "effectText": {
+          "desc": "",
+          "tooltip": ""
+        },
+        "effectTextByLocale": {
+          "en": {
+            "desc": "",
+            "tooltip": ""
+          },
+          "zh_tw": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "zh_cn": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "ja": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "ko": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "es": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "pt_br": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "de": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "fr": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "ru": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "vi": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "tr": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          },
+          "pl": {
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
+          }
+        },
+        "dataValues": "",
+        "calculations": "",
+        "membership": "cdragon:kiwi.bin.AugmentList"
+      }
+    },
+    {
       "augmentId": "StillHere",
       "slug": "still-here",
       "cdragon": {
@@ -63057,7 +63918,7 @@
           "kinds": [
             "name"
           ],
-          "pool": true
+          "pool": false
         }
       },
       "name": "Surge Field",

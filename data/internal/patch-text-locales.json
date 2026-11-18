@@ -718,10 +718,91 @@
     },
     {
       "entity_type": "item",
+      "canonical_id": "4015",
+      "field": "description",
+      "base_patch": "16.22",
+      "target_patch": "16.23",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>60</attention> 魔法攻擊<br><attention>5%</attention> 跑速<br><attention>22%</attention> 物理穿透<br><attention>30%</attention> 魔法穿透</stats><br><br><passive>巨人殺手</passive><br>敵方英雄最大生命超過你時，最多額外造成15%傷害。<br><br><rules>當生命差距達到3000時，傷害加成會達到最大值。</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention> 魔法攻擊<br><attention>5%</attention> 跑速<br><attention>22%</attention> 物理穿透<br><attention>30%</attention> 魔法穿透<br><attention>500%</attention> 基礎魔力回復</stats><br><br><passive>巨人殺手</passive><br>敵方英雄最大生命超過你時，最多額外造成15%傷害。<br><br><rules>當生命差距達到3000時，傷害加成會達到最大值。</rules></mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>60</attention>法术强度<br><attention>5%</attention>移动速度<br><attention>22%</attention>护甲穿透<br><attention>30%</attention>法术穿透</stats><br><br><passive>巨人杀手</passive><br>对最大生命值高于你的敌方英雄至多造成15%额外伤害。<br><br><rules>当最大生命值差异大于3000时，即可达到最大伤害值提升。</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention>法术强度<br><attention>5%</attention>移动速度<br><attention>22%</attention>护甲穿透<br><attention>30%</attention>法术穿透<br><attention>500%</attention>基础法力回复</stats><br><br><passive>巨人杀手</passive><br>对最大生命值高于你的敌方英雄至多造成15%额外伤害。<br><br><rules>当最大生命值差异大于3000时，即可达到最大伤害值提升。</rules></mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>魔力<attention>60</attention><br>移動速度<attention>5%</attention><br>物理防御貫通<attention>22%</attention><br>魔法防御貫通<attention>30%</attention></stats><br><br><passive>ジャイアント スレイヤー</passive><br>自身より最大体力の多いチャンピオンに対し、その差に応じて最大15%の追加ダメージを与える。<br><br><rules>「ジャイアント スレイヤー」は相手と自分の体力の差が3000より大きい場合に最大のダメージを与える。</rules></mainText>",
+          "after": "<mainText><stats>魔力<attention>60</attention><br>移動速度<attention>5%</attention><br>物理防御貫通<attention>22%</attention><br>魔法防御貫通<attention>30%</attention><br>基本マナ自動回復<attention>500%</attention></stats><br><br><passive>ジャイアント スレイヤー</passive><br>自身より最大体力の多いチャンピオンに対し、その差に応じて最大15%の追加ダメージを与える。<br><br><rules>「ジャイアント スレイヤー」は相手と自分の体力の差が3000より大きい場合に最大のダメージを与える。</rules></mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>주문력 <attention>60</attention><br>이동 속도 <attention>5%</attention><br>방어구 관통력 <attention>22%</attention><br>마법 관통력 <attention>30%</attention></stats><br><br><passive>거인 학살자</passive><br>자신보다 최대 체력이 높은 적 챔피언에게 최대 15%의 추가 피해를 입힙니다.<br><br><rules>체력 차이가 3000 이상일 때 추가 피해량이 최대가 됩니다.</rules></mainText>",
+          "after": "<mainText><stats>주문력 <attention>60</attention><br>이동 속도 <attention>5%</attention><br>방어구 관통력 <attention>22%</attention><br>마법 관통력 <attention>30%</attention><br>기본 마나 재생 <attention>500%</attention></stats><br><br><passive>거인 학살자</passive><br>자신보다 최대 체력이 높은 적 챔피언에게 최대 15%의 추가 피해를 입힙니다.<br><br><rules>체력 차이가 3000 이상일 때 추가 피해량이 최대가 됩니다.</rules></mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>60</attention> de Poder de Habilidad<br><attention>5%</attention> de Velocidad de Movimiento<br><attention>22%</attention> de Penetración de Armadura<br><attention>30%</attention> Penetración de Magia</stats><br><br><passive>Verdugo de Gigantes</passive><br>Inflige hasta un 15% de daño adicional contra campeones que tengan más vida máxima que tú.<br><br><rules>El aumento máximo de daño se alcanza cuando la diferencia de vida es mayor a 3000.</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention> de Poder de Habilidad<br><attention>5%</attention> de Velocidad de Movimiento<br><attention>22%</attention> de Penetración de Armadura<br><attention>30%</attention> Penetración de Magia<br><attention>500%</attention> de Regen. de Maná Básica</stats><br><br><passive>Verdugo de Gigantes</passive><br>Inflige hasta un 15% de daño adicional contra campeones que tengan más vida máxima que tú.<br><br><rules>El aumento máximo de daño se alcanza cuando la diferencia de vida es mayor a 3000.</rules></mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>60</attention> de Poder de Habilidade<br><attention>5%</attention> de Velocidade de Movimento<br><attention>22%</attention> de Penetração de Armadura<br><attention>30%</attention> de Penetração Mágica</stats><br><br><passive>Mata-Gigantes</passive><br>Causa até 15% de dano adicional a Campeões com Vida máxima maior que a sua.<br><br><rules>Aumento máximo de dano com diferença de Vida maior que 3000.</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention> de Poder de Habilidade<br><attention>5%</attention> de Velocidade de Movimento<br><attention>22%</attention> de Penetração de Armadura<br><attention>30%</attention> de Penetração Mágica<br><attention>500%</attention> de Regeneração de Mana base</stats><br><br><passive>Mata-Gigantes</passive><br>Causa até 15% de dano adicional a Campeões com Vida máxima maior que a sua.<br><br><rules>Aumento máximo de dano com diferença de Vida maior que 3000.</rules></mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>60</attention>&nbsp;Fähigkeitsstärke<br><attention>5&nbsp;%</attention> Lauftempo<br><attention>22&nbsp;%</attention> Rüstungsdurchdringung<br><attention>30&nbsp;%</attention> Magiedurchdringung</stats><br><br><passive>Riesenschlächter</passive><br>Du fügst Champions mit höherem maximalen Leben als du bis zu 15&nbsp;% zusätzlichen Schaden zu.<br><br><rules>Die maximale Schadenserhöhung ist erreicht, wenn der Lebensunterschied mehr als 3000 beträgt.</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention>&nbsp;Fähigkeitsstärke<br><attention>5&nbsp;%</attention> Lauftempo<br><attention>22&nbsp;%</attention> Rüstungsdurchdringung<br><attention>30&nbsp;%</attention> Magiedurchdringung<br><attention>500&nbsp;%</attention> Grundwert für Manaregeneration</stats><br><br><passive>Riesenschlächter</passive><br>Du fügst Champions mit höherem maximalen Leben als du bis zu 15&nbsp;% zusätzlichen Schaden zu.<br><br><rules>Die maximale Schadenserhöhung ist erreicht, wenn der Lebensunterschied mehr als 3000 beträgt.</rules></mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+60</attention> puissance<br><attention>+5%</attention> de vitesse de déplacement<br><attention>+22%</attention> de pénétration d'armure<br><attention>+30%</attention> de pénétration magique</stats><br><br><passive>Tueur de géants</passive><br>Vous infligez jusqu'à 15% de dégâts bonus aux champions qui ont plus de PV max que vous.<br><br><rules>Les dégâts bonus max sont atteints quand la différence de PV est supérieure à 3000.</rules></mainText>",
+          "after": "<mainText><stats><attention>+60</attention> puissance<br><attention>+5%</attention> de vitesse de déplacement<br><attention>+22%</attention> de pénétration d'armure<br><attention>+30%</attention> de pénétration magique<br><attention>+500%</attention> de régénération de base du mana</stats><br><br><passive>Tueur de géants</passive><br>Vous infligez jusqu'à 15% de dégâts bonus aux champions qui ont plus de PV max que vous.<br><br><rules>Les dégâts bonus max sont atteints quand la différence de PV est supérieure à 3000.</rules></mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>60</attention> силы умений<br><attention>5%</attention> скорости передвижения<br><attention>22%</attention> пробивания брони<br><attention>30%</attention> магического пробивания</stats><br><br><passive>Убийца великанов</passive><br>Вы наносите до 15% дополнительного урона чемпионам, максимальный запас здоровья которых превышает ваш.<br><br><rules>Максимальный урон наносится, когда разница в здоровье превышает 3000.</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention> силы умений<br><attention>5%</attention> скорости передвижения<br><attention>22%</attention> пробивания брони<br><attention>30%</attention> магического пробивания<br><attention>500%</attention> базового восстановления маны</stats><br><br><passive>Убийца великанов</passive><br>Вы наносите до 15% дополнительного урона чемпионам, максимальный запас здоровья которых превышает ваш.<br><br><rules>Максимальный урон наносится, когда разница в здоровье превышает 3000.</rules></mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>60</attention> Sức Mạnh Phép Thuật<br><attention>5%</attention> Tốc Độ Di Chuyển<br><attention>22%</attention> Xuyên Giáp<br><attention>30%</attention> Xuyên Kháng Phép</stats><br><br><passive>Diệt Khổng Lồ</passive><br>Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân.<br><br><rules>Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000.</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention> Sức Mạnh Phép Thuật<br><attention>5%</attention> Tốc Độ Di Chuyển<br><attention>22%</attention> Xuyên Giáp<br><attention>30%</attention> Xuyên Kháng Phép<br><attention>500%</attention> Hồi Năng Lượng Cơ Bản</stats><br><br><passive>Diệt Khổng Lồ</passive><br>Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân.<br><br><rules>Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000.</rules></mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>60</attention> Yetenek Gücü<br><attention>%5</attention> Hareket Hızı<br><attention>%22</attention> Zırh Delme<br><attention>%30</attention> Büyü Nüfuzu</stats><br><br><passive>Dev Katili</passive><br>Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir.<br><br><rules>Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır.</rules></mainText>",
+          "after": "<mainText><stats><attention>60</attention> Yetenek Gücü<br><attention>%5</attention> Hareket Hızı<br><attention>%22</attention> Zırh Delme<br><attention>%30</attention> Büyü Nüfuzu<br><attention>%500</attention> Taban Mana Yenilenmesi</stats><br><br><passive>Dev Katili</passive><br>Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir.<br><br><rules>Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır.</rules></mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>60 pkt.</attention> mocy umiejętności<br><attention>5%</attention> prędkości ruchu<br><attention>22%</attention> przebicia pancerza<br><attention>30%</attention> przebicia odporności na magię</stats><br><br><passive>Pogromca Olbrzymów</passive><br>Zadajesz do 15% dodatkowych obrażeń bohaterom, którzy mają więcej maksymalnego zdrowia od ciebie.<br><br><rules>Zwiększenie obrażeń osiąga najwyższą wartość, gdy różnica w maksymalnym zdrowiu jest większa niż 3000 pkt.</rules></mainText>",
+          "after": "<mainText><stats><attention>60 pkt.</attention> mocy umiejętności<br><attention>5%</attention> prędkości ruchu<br><attention>22%</attention> przebicia pancerza<br><attention>30%</attention> przebicia odporności na magię<br><attention>500%</attention> podstawowej regeneracji many</stats><br><br><passive>Pogromca Olbrzymów</passive><br>Zadajesz do 15% dodatkowych obrażeń bohaterom, którzy mają więcej maksymalnego zdrowia od ciebie.<br><br><rules>Zwiększenie obrażeń osiąga najwyższą wartość, gdy różnica w maksymalnym zdrowiu jest większa niż 3000 pkt.</rules></mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
       "canonical_id": "443079",
       "field": "description",
       "base_patch": "16.20",
       "target_patch": "16.21",
+      "complete": true,
+      "text": {},
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "zh-cn": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "numbers differ from the English change",
+        "pt-br": "numbers differ from the English change",
+        "de-de": "numbers differ from the English change",
+        "fr-fr": "numbers differ from the English change",
+        "ru-ru": "numbers differ from the English change",
+        "vi-vn": "numbers differ from the English change",
+        "tr-tr": "numbers differ from the English change",
+        "pl-pl": "numbers differ from the English change"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "443079",
+      "field": "description",
+      "base_patch": "16.22",
+      "target_patch": "16.23",
       "complete": true,
       "text": {},
       "dropped": {
@@ -1174,49 +1255,6 @@
     }
   ],
   "names": {
-    "augment": {
-      "Fortified": {
-        "zh-tw": "全面強化",
-        "zh-cn": "坚不可破",
-        "ja-jp": "要塞化",
-        "ko-kr": "요새화",
-        "es-mx": "Fortificación",
-        "pt-br": "Fortalecido",
-        "de-de": "Gestärkt",
-        "fr-fr": "Fortification",
-        "ru-ru": "Укрепление",
-        "vi-vn": "Kiên Cố",
-        "tr-tr": "Tahkimli",
-        "pl-pl": "Umocnienie"
-      },
-      "MysticGuard": {
-        "zh-tw": "祕術衛士",
-        "zh-cn": "秘术卫士",
-        "ja-jp": "ミスティックガード",
-        "ko-kr": "신비한 방호",
-        "es-mx": "Guardia Mística",
-        "pt-br": "Guarda Mística",
-        "de-de": "Mystischer Wächter",
-        "fr-fr": "Garde mystique",
-        "ru-ru": "Мистическая защита",
-        "vi-vn": "Giáp Trụ Bí Ẩn",
-        "tr-tr": "Mistik Muhafız",
-        "pl-pl": "Mistyczny Strażnik"
-      },
-      "SteadfastPresence": {
-        "zh-tw": "亦加堅定",
-        "zh-cn": "超坚定风采",
-        "ja-jp": "ステッドファスター",
-        "ko-kr": "더욱 굳건한 태세",
-        "es-mx": "Presencia Inalterable",
-        "pt-br": "Presença Inabalável",
-        "de-de": "Unerschütterlichere Präsenz",
-        "fr-fr": "Présence vraiment immuable",
-        "ru-ru": "Неколебимейшая мощь",
-        "vi-vn": "Càng Không Thể Lay Chuyển",
-        "tr-tr": "Daha Sağlam Duruş",
-        "pl-pl": "Niewzruszona Postawa"
-      }
-    }
+    "augment": {}
   }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "latest",
-  "fetchedAt": "2026-11-17T04:32:01Z",
+  "fetchedAt": "2026-11-18T10:32:42Z",
   "source": "cdragon:latest:lol.stringtable",
   "intro": {
     "en": "Sing alongside a unique Headliner every match, unleashing game-wide bonuses and effects.",
@@ -491,17 +491,17 @@
         "pl": "Relikty Zdrowia są wzmocnione!"
       },
       "details": {
-        "en": "The Health Relic Aura restores an additional 20% missing Health and grants 25% bonus Move Speed that decays over 6 seconds.",
-        "zh-TW": "補包光環會額外回復20%已損失生命，並賦予25%額外跑速，效果在6秒內逐漸衰減。",
+        "en": "The Health Relic Aura restoresan additional 20% missing Health and grants 25% bonus Move Speed that decays over 6 seconds.",
+        "zh-TW": "補包光環會額外回復20%已損失生命，並賦予25%額外跑速，效果會在6秒內逐漸衰減。",
         "zh-CN": "治疗圣物光环会额外回复20%已损失生命值，并提供在6秒里持续衰减的25%移动速度加成。",
         "ja": "生命の遺宝のオーラが、減少体力の20%を追加で回復し、6秒かけて減衰する25%の増加移動速度を付与する。",
         "ko": "체력의 유물 오라가 잃은 체력의 20%만큼 추가로 체력을 회복시키고 6초에 걸쳐 점차 원래대로 돌아오는 추가 이동 속도를 25% 부여합니다.",
         "es": "El Aura de la Reliquia de Vida cura un 20% de Vida faltante adicional y otorga un 25% de Velocidad de Movimiento adicional que decae a lo largo de 6 seg.",
         "pt-BR": "A Aura da Relíquia de Vida restaura 20% a mais da Vida perdida e concede 25% de Velocidade de Movimento adicional que decai ao longo de 6s.",
         "de": "Die Aura der Lebensrelikte stellt zusätzlich 20 % des fehlenden Lebens wieder her und gewährt 25 % zusätzliches Lauftempo, das über 6 Sekunden abfällt.",
-        "fr": "Le halo de la relique de soins soigne 20% de PV manquants bonus et octroie 25% de vitesse de déplacement bonus, qui diminue en 6 sec.",
-        "ru": "Аура исцеляющей реликвии дополнительно восстанавливает 20% от недост. здоровья и дает 25% доп. скорости передвижения (ослабевает за 6 сек.).",
-        "vi": "Hào Quang Cổ Vật Hồi Phục hồi thêm 20% Máu đã mất và cho 25% Tốc Độ Di Chuyển cộng thêm, giảm dần trong 6 giây.",
+        "fr": "Le halo de la relique de soins soigne 20% de PV manquants supplémentaires et octroie 25% de vitesse de déplacement bonus, qui diminue en 6 sec.",
+        "ru": "Аура исцеляющей реликвии дополнительно восстанавливает 20% от недост. здоровья и дает 25% доп. скорости передвижения (ослабевает в течение 6 сек.).",
+        "vi": "Hào Quang Cổ Vật Hồi Phục hồi thêm 20% Máu đã mất và ban 25% Tốc Độ Di Chuyển cộng thêm, giảm dần trong 6 giây.",
         "tr": "Can Yadigârı haresi eksik canın %20'sini daha iyileştirir ve 6 saniye içinde azalacak şekilde %25 İlave Hareket Hızı kazandırır.",
         "pl": "Aura Reliktu Zdrowia przywraca dodatkowe 20% brakującego zdrowia i zapewnia 25% premii do prędkości ruchu, która zanika w ciągu 6 sekund."
       },
@@ -567,7 +567,7 @@
         "ja": "The Bee Band",
         "ko": "꿀벌 유랑단",
         "es": "La Abeja de Van Gogh",
-        "pt-BR": "Kid Abelhuda",
+        "pt-BR": "Kid Abelhudos",
         "de": "Bienenbande",
         "fr": "Les abeilles du Swing",
         "ru": "Группа ''Пчелы''",

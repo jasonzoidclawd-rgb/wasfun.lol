@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.22.8348910+branch.releases-16-22.content.release",
-  "source_patch_label": "26.22",
-  "observed_at": "2026-11-17T04:31:21.334940Z",
+  "source_version": "16.23.8396405+branch.releases-16-23.content.release",
+  "source_patch_label": "26.23",
+  "observed_at": "2026-11-18T10:31:54.605089Z",
   "source_url": "",
   "entities": [
     {
@@ -1581,9 +1581,9 @@
           "Augment_ARAM_Firefox_Spell.SingleFireDamage.2.StatFormula": 2.0,
           "MultiFireDamage.ModifiedGameCalculation": "SingleFireDamage",
           "MultiFireDamage.Multiplier.DataValue": "RepeatDamageMod",
-          "SingleFireDamage.0.EndValue": 160.0,
-          "SingleFireDamage.0.StartValue": 35.0,
-          "SingleFireDamage.1.Coefficient": 0.25,
+          "SingleFireDamage.0.EndValue": 200.0,
+          "SingleFireDamage.0.StartValue": 45.0,
+          "SingleFireDamage.1.Coefficient": 0.4,
           "SingleFireDamage.2.Coefficient": 0.25,
           "SingleFireDamage.2.Stat": 2.0,
           "SingleFireDamage.2.StatFormula": 2.0
@@ -7181,7 +7181,7 @@
         "rarity": "prismatic",
         "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> an allied champion with {{SpellName}} casts that spell again on @TargetToPick@ other nearby allied champions.<br><br><rules>Heals and Shields are @Efficiency_Heal@ effective.<br><flavorText>The power of friendship!</flavorText></rules>",
         "values": {
-          "MinRange": 500.0,
+          "MinRange": 600.0,
           "TargetToPick": 2.0
         }
       },
@@ -7935,7 +7935,7 @@
         "formulas": {
           "{8e5ab46a}.0.Number": 10.0,
           "{efe39699}.0.DataValue": "APAmp",
-          "{f717dc88}.0.Number": 0.8
+          "{f717dc88}.0.Number": 1.0
         },
         "name": "No Mana, No Problem",
         "pool": {
@@ -8339,7 +8339,7 @@
         "rarity": "gold",
         "tooltip": "Taking damage that would reduce your Health below <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> releases a shockwave which deals <magicDamage>@Damage@ magic damage</magicDamage> and <Status>Knocks Back</Status> enemy champions while <healing>restoring @TotalHeal@ health to all allied champions</healing> hit.",
         "values": {
-          "AuraCooldown": 90.0,
+          "AuraCooldown": 70.0,
           "BaseDamage": 100.0,
           "HealAPRatio": 1.2,
           "HealHealthRatio": 0.1,
@@ -8415,32 +8415,12 @@
     },
     {
       "fields": {
-        "formulas": {
-          "AttachedDamagePerSecond.0.EndValue": 90.0,
-          "AttachedDamagePerSecond.0.StartValue": 30.0,
-          "AttachedDamagePerSecond.1.Coefficient": 0.25,
-          "AttachedDamagePerSecond.1.Stat": 2.0,
-          "AttachedDamagePerSecond.1.StatFormula": 2.0,
-          "AttachedDamagePerSecond.2.Coefficient": 0.15,
-          "BaseDamageTotal.0.EndValue": 200.0,
-          "BaseDamageTotal.0.StartValue": 100.0
-        },
         "name": "Shark Tempest",
         "pool": {
-          "enabled": true,
-          "listed": true
+          "listed": false
         },
         "rarity": "gold",
-        "tooltip": "<keyword>Sharks</keyword> circle your Snowball, <status>slowing</status> and dealing <magicDamage>@BaseDamageTotal@ magic damage</magicDamage> to enemies they pass through. If your Snowball hits a Champion, the Sharks attach to them and create a <keyword>Shark Tempest</keyword>, which deals <magicDamage>@AttachedDamagePerSecond@ magic damage</magicDamage> per second and <status>Slows nearby enemies by @SlowStrengthTT*100@% for @AttachedSlowDuration@ seconds</status>.",
-        "values": {
-          "AttachDuration": 3.0,
-          "AttachedAOESize": 425.0,
-          "AttachedSlowDuration": 3.0,
-          "Range": 300.0,
-          "SlowDuration": 1.5,
-          "SlowStrength": -0.4,
-          "SlowStrengthTT": 0.4
-        }
+        "tooltip": "<keyword>Sharks</keyword> circle your Snowball, <status>slowing</status> and dealing <magicDamage>@BaseDamageTotal@ magic damage</magicDamage> to enemies they pass through. If your Snowball hits a Champion, the Sharks attach to them and create a <keyword>Shark Tempest</keyword>, which deals <magicDamage>@AttachedDamagePerSecond@ magic damage</magicDamage> per second and <status>Slows nearby enemies by @SlowStrengthTT*100@% for @AttachedSlowDuration@ seconds</status>."
       },
       "id": "SharkTempest",
       "names": {
@@ -8899,19 +8879,10 @@
       "fields": {
         "name": "Surge Field",
         "pool": {
-          "enabled": true,
-          "listed": true
+          "listed": false
         },
         "rarity": "prismatic",
-        "tooltip": "",
-        "values": {
-          "Buff_Duration": 6.0,
-          "MaxLevel": 1.0,
-          "MissileDamagePercent": 0.2,
-          "Radius": 300.0,
-          "ZoneAbilityHaste": 50.0,
-          "ZoneMovementSpeed": 0.4
-        }
+        "tooltip": ""
       },
       "id": "SurgeField",
       "names": {
@@ -9028,12 +8999,12 @@
       "fields": {
         "formulas": {
           "Calc_Attack_Speed.0.Number": 2.0,
-          "Calc_Damage.0.EndValue": 200.0,
+          "Calc_Damage.0.EndValue": 175.0,
           "Calc_Damage.0.StartValue": 50.0,
-          "Calc_Damage.1.Coefficient": 0.5,
+          "Calc_Damage.1.Coefficient": 0.4,
           "Calc_Damage.1.Stat": 2.0,
           "Calc_Damage.1.StatFormula": 2.0,
-          "Calc_Damage.2.Coefficient": 0.3,
+          "Calc_Damage.2.Coefficient": 0.25,
           "Calc_Damage.RangedMultiplier.Number": 0.5,
           "Calc_Move_Speed.0.EndValue": 1.5,
           "Calc_Move_Speed.0.StartValue": 0.75

@@ -686,6 +686,12 @@
    "reviewed": true,
    "textHash": "76fd4f313133"
   },
+  "ARAM_SlimeTime": {
+   "profile": "ap",
+   "derived": "ap",
+   "reviewed": false,
+   "textHash": "2c5d472cd190"
+  },
   "ARAM_SlowCooker": {
    "profile": "tank",
    "derived": "ap",
@@ -1249,6 +1255,12 @@
    "reviewed": false,
    "textHash": "adc83b19e793"
   },
+  "Fortified": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
+  },
   "Fruitify": {
    "profile": "tank",
    "derived": "tank",
@@ -1478,6 +1490,12 @@
     "reviewed": false,
     "textHash": "adc83b19e793"
    }
+  },
+  "MysticGuard": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "NatureIsHealing": {
    "profile": "neutral",
@@ -1709,6 +1727,12 @@
    "derived": "neutral",
    "reviewed": true,
    "textHash": "ebb97a5ef37f"
+  },
+  "SteadfastPresence": {
+   "profile": "neutral",
+   "derived": "neutral",
+   "reviewed": false,
+   "textHash": "adc83b19e793"
   },
   "StillHere": {
    "profile": "ad",

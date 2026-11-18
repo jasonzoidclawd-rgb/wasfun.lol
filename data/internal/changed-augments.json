@@ -322,6 +322,143 @@
      "evidence": "patch-notes:balance"
     }
    ]
+  },
+  "26.23": {
+   "patch": "26.23",
+   "parsedAt": "2026-11-18T10:34:12.154325+00:00",
+   "status": "provisional",
+   "policyWhileProvisional": "treat every augment as changed",
+   "sources": {
+    "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+    "patchNotesPublishedAt": "2026-11-17T19:00:00.000Z",
+    "patchNotesMayhemSection": true,
+    "cdragonDiffEvents": 7
+   },
+   "changed": [
+    {
+     "augmentId": "ARAM_ADAPt",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_CircleofDeath",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Dashing",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Firefox",
+     "evidence": [
+      "patch-notes:bugfix",
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "ARAM_OkBoomerang",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_SkilledSniper",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ArcaneAxiom",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "BouncingBees",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "FinalForm",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "GlassCannon",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "GroupHug",
+     "evidence": [
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "Missile_Split",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "NoManaNoProblem",
+     "evidence": [
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "Salvation",
+     "evidence": [
+      "patch-notes:balance",
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "SharkTempest",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "SurgeField",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "TheBoomAndTheBass",
+     "evidence": [
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "Totentanz",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "WeaponOfDestiny",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    }
+   ],
+   "unmatchedNames": [
+    {
+     "augmentId": null,
+     "name": "Boom and the Bass",
+     "evidence": "patch-notes:balance"
+    }
+   ]
   }
  }
 }

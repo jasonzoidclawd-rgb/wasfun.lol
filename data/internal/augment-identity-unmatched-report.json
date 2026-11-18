@@ -1,13 +1,38 @@
 {
   "identity_key": "CDragon augmentNameId",
   "counts": {
-    "cdragon": 0,
+    "cdragon": 4,
     "internal_augments": 6,
     "wiki": 5,
     "arammayhem_win_rate": 0
   },
   "sources": {
-    "cdragon": [],
+    "cdragon": [
+      {
+        "augmentNameId": "ARAM_SlimeTime",
+        "name": "Slime Time",
+        "slug": "slime-time",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "Fortified",
+        "name": "Fortified",
+        "slug": "fortified",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "MysticGuard",
+        "name": "Mystic Guard",
+        "slug": "mystic-guard",
+        "rarity": "silver"
+      },
+      {
+        "augmentNameId": "SteadfastPresence",
+        "name": "Steadfaster Presence",
+        "slug": "steadfast-presence",
+        "rarity": "gold"
+      }
+    ],
     "internal_augments": [
       {
         "sourceKey": "high-roller",

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "latest",
   "lane": "live",
-  "current_open_cycle": "26.22",
-  "observed_at": "2026-11-17T04:31:21.334940Z",
+  "current_open_cycle": "26.23",
+  "observed_at": "2026-11-18T10:31:54.605089Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -365,6 +365,30 @@
       "base_version": "16.22.8348910+branch.releases-16-22.content.release",
       "target_branch": "latest",
       "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+    },
+    {
+      "entity_type": "augment",
+      "source_patch_label": "26.23",
+      "base_branch": "latest",
+      "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+      "target_branch": "latest",
+      "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.23",
+      "base_branch": "latest",
+      "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+      "target_branch": "latest",
+      "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+    },
+    {
+      "entity_type": "item",
+      "source_patch_label": "26.23",
+      "base_branch": "latest",
+      "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+      "target_branch": "latest",
+      "target_version": "16.23.8396405+branch.releases-16-23.content.release"
     }
   ],
   "events": [
@@ -14807,6 +14831,559 @@
         "base_version": "16.21.8342754+branch.releases-16-21.content.release",
         "target_branch": "latest",
         "target_version": "16.22.8348910+branch.releases-16-22.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_Firefox",
+      "slug": "firefox",
+      "names": {
+        "de": "FeuerFuchs",
+        "en": "FireFox",
+        "es": "Fuego Zorruno",
+        "fr": "Lucioles",
+        "ja": "ファイヤーフォックス",
+        "ko": "불여우",
+        "pl": "Ognisty Lis",
+        "pt-BR": "Fogo de Raposa",
+        "ru": "Огненная лисица",
+        "tr": "Ateş Tilkisi",
+        "vi": "Lửa Hồ Ly",
+        "zh-CN": "火狐",
+        "zh-TW": "火狐"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.SingleFireDamage.0.EndValue",
+        "formulas.SingleFireDamage.0.StartValue",
+        "formulas.SingleFireDamage.1.Coefficient"
+      ],
+      "before": {
+        "formulas.SingleFireDamage.0.EndValue": 160.0,
+        "formulas.SingleFireDamage.0.StartValue": 35.0,
+        "formulas.SingleFireDamage.1.Coefficient": 0.25
+      },
+      "after": {
+        "formulas.SingleFireDamage.0.EndValue": 200.0,
+        "formulas.SingleFireDamage.0.StartValue": 45.0,
+        "formulas.SingleFireDamage.1.Coefficient": 0.4
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "GroupHug",
+      "slug": "group-hug",
+      "names": {
+        "de": "Gruppenumarmung",
+        "en": "Group Hug",
+        "es": "Abrazo Grupal",
+        "fr": "Câlin collectif",
+        "ja": "みんなでハグ",
+        "ko": "단체 포옹",
+        "pl": "Grupowy Przytulas",
+        "pt-BR": "Abraço em Grupo",
+        "ru": "Групповые обнимашки",
+        "tr": "Grup Kucaklaşması",
+        "vi": "Ôm Tập Thể",
+        "zh-CN": "一起抱抱",
+        "zh-TW": "大家來抱抱"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "values.MinRange"
+      ],
+      "before": {
+        "values.MinRange": 500.0
+      },
+      "after": {
+        "values.MinRange": 600.0
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "NoManaNoProblem",
+      "slug": "no-mana-no-problem",
+      "names": {
+        "de": "Kein Mana, kein Problem",
+        "en": "No Mana, No Problem",
+        "es": "Sin Maná, Sin Problemas",
+        "fr": "Pas de mana, pas de problème",
+        "ja": "マナなんていらない",
+        "ko": "마나 없음, 상관없음",
+        "pl": "Brak Many To Nie Problem",
+        "pt-BR": "Sem Mana, sem Problema",
+        "ru": "Нет маны – нет проблем",
+        "tr": "Mana Yoksa Problem Yok",
+        "vi": "Hết Năng Lượng, Không Vấn Đề",
+        "zh-CN": "没法力，没问题",
+        "zh-TW": "沒有魔力也沒問題"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.{f717dc88}.0.Number"
+      ],
+      "before": {
+        "formulas.{f717dc88}.0.Number": 0.8
+      },
+      "after": {
+        "formulas.{f717dc88}.0.Number": 1.0
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "Salvation",
+      "slug": "salvation",
+      "names": {
+        "de": "Erlösung",
+        "en": "Salvation",
+        "es": "Salvación",
+        "fr": "Expiation",
+        "ja": "救済の足音",
+        "ko": "구원",
+        "pl": "Zbawienie",
+        "pt-BR": "Salvação",
+        "ru": "Спасение",
+        "tr": "Kurtuluş",
+        "vi": "Cứu Rỗi",
+        "zh-CN": "拯救",
+        "zh-TW": "救贖"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "values.AuraCooldown"
+      ],
+      "before": {
+        "values.AuraCooldown": 90.0
+      },
+      "after": {
+        "values.AuraCooldown": 70.0
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SharkTempest",
+      "slug": "shark-tempest",
+      "names": {
+        "de": "Haisturm",
+        "en": "Shark Tempest",
+        "es": "Tormentiburón",
+        "fr": "Tempête de requins",
+        "ja": "シャークテンペスト",
+        "ko": "상어 폭풍",
+        "pl": "Nawałnica Rekinów",
+        "pt-BR": "Tempestade de Tubarões",
+        "ru": "Акулья буря",
+        "tr": "Köpekbalığı Fırtınası",
+        "vi": "Bão Cá Mập",
+        "zh-CN": "鲨鱼暴风",
+        "zh-TW": "鯊魚風暴"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "pool.enabled",
+        "pool.listed"
+      ],
+      "before": {
+        "pool.enabled": true,
+        "pool.listed": true
+      },
+      "after": {
+        "pool.enabled": null,
+        "pool.listed": false
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "SurgeField",
+      "slug": "surge-field",
+      "names": {
+        "de": "Wogenfeld",
+        "en": "Surge Field",
+        "es": "Campo de Sobrecarga",
+        "fr": "Champ de surcharge",
+        "ja": "サージフィールド",
+        "ko": "방출 역장",
+        "pl": "Pole Przypływu",
+        "pt-BR": "Campo de Impulso",
+        "ru": "Разрядное поле",
+        "tr": "Akım Bölgesi",
+        "vi": "Trường Năng Lượng",
+        "zh-CN": "电涌力场",
+        "zh-TW": "高能量場域"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "pool.enabled",
+        "pool.listed"
+      ],
+      "before": {
+        "pool.enabled": true,
+        "pool.listed": true
+      },
+      "after": {
+        "pool.enabled": null,
+        "pool.listed": false
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "TheBoomAndTheBass",
+      "slug": "the-boom-and-the-bass",
+      "names": {
+        "de": "Der Wumms und der Bass",
+        "en": "The Boom and the Bass",
+        "es": "Que Truene la Bocina",
+        "fr": "Ça va faire boum",
+        "ja": "ブーム＆ベース",
+        "ko": "붐 앤 베이스",
+        "pl": "Bum i Bas",
+        "pt-BR": "O Boom e o Grave",
+        "ru": "Бум и бас",
+        "tr": "Güm ve Bas",
+        "vi": "Nốt Trầm Bùng Nổ",
+        "zh-CN": "鼓声暴起 低音轰鸣",
+        "zh-TW": "轟鳴低音"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.Calc_Damage.0.EndValue",
+        "formulas.Calc_Damage.1.Coefficient",
+        "formulas.Calc_Damage.2.Coefficient"
+      ],
+      "before": {
+        "formulas.Calc_Damage.0.EndValue": 200.0,
+        "formulas.Calc_Damage.1.Coefficient": 0.5,
+        "formulas.Calc_Damage.2.Coefficient": 0.3
+      },
+      "after": {
+        "formulas.Calc_Damage.0.EndValue": 175.0,
+        "formulas.Calc_Damage.1.Coefficient": 0.4,
+        "formulas.Calc_Damage.2.Coefficient": 0.25
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "268",
+      "slug": "azir",
+      "names": {
+        "en": "Azir"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackRange"
+      ],
+      "before": {
+        "base_stats.attackRange": 525.0
+      },
+      "after": {
+        "base_stats.attackRange": 550.0
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "897",
+      "slug": "ksante",
+      "names": {
+        "en": "K'Sante"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.cost_coefficients"
+      ],
+      "before": {
+        "abilities.W.cost_coefficients": [
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0
+        ]
+      },
+      "after": {
+        "abilities.W.cost_coefficients": [
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ]
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "134",
+      "slug": "syndra",
+      "names": {
+        "en": "Syndra"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.cooldown_coefficients",
+        "abilities.E.cost_coefficients"
+      ],
+      "before": {
+        "abilities.E.cooldown_coefficients": [
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "abilities.E.cost_coefficients": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ]
+      },
+      "after": {
+        "abilities.E.cooldown_coefficients": [
+          17.0,
+          16.5,
+          16.0,
+          15.5,
+          15.0,
+          15.0
+        ],
+        "abilities.E.cost_coefficients": [
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0
+        ]
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "161",
+      "slug": "velkoz",
+      "names": {
+        "en": "Vel'Koz"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.effect_amounts.Effect1Amount"
+      ],
+      "before": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          925.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "after": {
+        "abilities.R.effect_amounts.Effect1Amount": [
+          0.0,
+          450.0,
+          700.0,
+          950.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "4015",
+      "slug": "perplexity",
+      "names": {
+        "en": "Perplexity"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "443079",
+      "slug": "turbo-chemtank",
+      "names": {
+        "en": "Turbo Chemtank"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>20% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
+      },
+      "detected_at": "2026-11-18T10:31:54.605089Z",
+      "source_patch_label": "26.23",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "target_branch": "latest",
+        "target_version": "16.23.8396405+branch.releases-16-23.content.release"
       }
     }
   ]
