@@ -89,9 +89,11 @@ class LedgerTests(unittest.TestCase):
 
     def test_ledger_rules(self):
         good = {"id": "x", "creator": "fytzjy", "video_id": "v", "t": "0:13", "claim": "c", "kind": "pool",
-                "patch": "26.22", "status": "verified", "checked_at": "2026-11-15",
+                "patch": "26.22", "status": "unverified", "checked_at": "2026-11-15",
                 "evidence": [{"source_kind": "aramkit", "ref": "feed"}]}
         self.assertEqual(watch.validate_claims([good]), [])
+        # third-party statistics are not our game measurement, even for who can roll what
+        self.assertTrue(watch.validate_claims([{**good, "status": "verified"}]))
         self.assertTrue(watch.validate_claims([good, good]))                       # duplicate id
         self.assertTrue(watch.validate_claims([{**good, "evidence": []}]))         # verified without evidence
         self.assertTrue(watch.validate_claims([{**good, "kind": "winrate"}]))      # win rates are never kept
