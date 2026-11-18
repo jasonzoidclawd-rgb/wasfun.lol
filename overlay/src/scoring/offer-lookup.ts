@@ -229,11 +229,25 @@ export function matchAugmentName(
   const exact = lookup.get(cleaned);
   if (exact) return exact;
 
+  // A clipped or padded title can hold one name and sit inside another (巨人殺 holds
+  // 巨人 and sits in 巨人殺手): take the name closest in length, and on a tie between
+  // two augments leave it to the edit-distance checks below.
+  let nearest: PoolAugment | null = null;
+  let nearestGap = Infinity;
+  let tied = false;
   for (const [name, augment] of lookup) {
     if (cleaned.length >= 2 && name.length >= 2 && (cleaned.includes(name) || name.includes(cleaned))) {
-      return augment;
+      const gap = Math.abs(name.length - cleaned.length);
+      if (gap < nearestGap) {
+        nearest = augment;
+        nearestGap = gap;
+        tied = false;
+      } else if (gap === nearestGap && nearest?.slug !== augment.slug) {
+        tied = true;
+      }
     }
   }
+  if (nearest && !tied) return nearest;
 
   const cjkTitleMatch = matchCjkTextWindow(cleaned, lookup);
   if (cjkTitleMatch) return cjkTitleMatch;
