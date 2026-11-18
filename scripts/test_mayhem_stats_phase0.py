@@ -40,6 +40,11 @@ CATALOG = {
         {"augmentId": "BurstingTeeth", "name": "Tooth Fairy", "slug": "tooth-fairy", "rarity": "gold"},
         {"augmentId": "KingMe", "name": "King Me", "slug": "king-me", "rarity": "prismatic"},
         {"augmentId": "ARAM_Overloaded", "name": "Overloaded", "slug": "overloaded", "rarity": "prismatic"},
+        {"augmentId": "TheBoomAndTheBass", "name": "The Boom and the Bass", "slug": "the-boom-and-the-bass", "rarity": "gold"},
+        {"augmentId": "ARAM_Firefox", "name": "FireFox", "slug": "firefox", "rarity": "gold"},
+        {"augmentId": "Salvation", "name": "Salvation", "slug": "salvation", "rarity": "prismatic"},
+        {"augmentId": "BouncingBees", "name": "Bouncing Bees", "slug": "bouncing-bees", "rarity": "prismatic"},
+        {"augmentId": "RISE", "name": "RISE!", "slug": "rise", "rarity": "prismatic"},
     ]
 }
 
@@ -180,6 +185,26 @@ class ChangedAugmentTests(unittest.TestCase):
         # is Tooth Fairy's codename. King Me's bullet names other augments after it.
         self.assertTrue({"ARAM_SkilledSniper", "BurstingTeeth", "KingMe"} <= bugfix)
         self.assertNotIn("ARAM_Overloaded", bugfix)
+
+    def test_riot_may_drop_a_leading_the_from_an_augment_name(self):
+        # 26.23: Riot's heading says "Boom and the Bass"; the augment is "The Boom and the Bass".
+        # Unmatched, it read as an augment Riot never listed while its numbers were in the notes.
+        found = parse_mayhem_section(fixture("patch-notes-26.23-mayhem.html"), self.tokens)
+        balance = {f["augmentId"] for f in found if f["evidence"] == "patch-notes:balance"}
+        self.assertEqual(balance, {"TheBoomAndTheBass", "BouncingBees", "Salvation"})
+
+    def test_a_heading_matches_a_short_augment_name_exactly(self):
+        # 26.22: "RISE!" and "BEES!!!" normalize to four letters, below the substring
+        # minimum, and stayed unmatched; a heading is the whole name, so it is safe.
+        page = '<h2 id="patch-aram-mayhem">ARAM: Mayhem</h2><h4>Augments</h4><p><strong>RISE!</strong></p><ul><li>x</li></ul>'
+        found = parse_mayhem_section(page, self.tokens)
+        self.assertEqual([f["augmentId"] for f in found], ["RISE"])
+
+    def test_the_entry_keeps_riots_own_line_for_each_augment(self):
+        entry = build_patch_entry("26.23", fixture("patch-notes-26.23-mayhem.html"), "u", CATALOG, {"events": []})
+        self.assertEqual(entry["unmatchedNames"], [])
+        self.assertEqual(entry["riotLines"]["ARAM_Firefox"], ["Fixed a bug where Fire Fox has incorrect damage tooltips."])
+        self.assertEqual(entry["riotLines"]["Salvation"], ["Cooldown: 90s ⇒ 70s"])
 
     def test_an_entry_stays_provisional_until_both_signals_can_have_landed(self):
         from datetime import datetime, timezone
