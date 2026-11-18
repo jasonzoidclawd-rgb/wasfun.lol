@@ -67,8 +67,9 @@ missing lines and simplified Chinese game slang.
      --stat bonus_ad=100 ...` turns a calculation into its number, or names the part
      type, stat code or input it lacks), damage math from
      `src/lib/data/damage-calculations.ts` (armor/MR, pen, crit), haste as
-     `1 - 100/(100+haste)`. If our files hold the whole formula, the claim ends verified,
-     partly or wrong with the computed number in the note, never needs_test. When a piece is
+     `1 - 100/(100+haste)`. If our files hold the whole formula, the claim ends unverified
+     (our files say the same), partly or wrong with the computed number in the note, never
+     needs_test. When a piece is
      missing (how two effects stack, what counts as a trigger, a passive or an unnamed
      `{hash}` value our files lack), say which piece in the note and give the row
      `predictions`: two or more hypotheses, each `{hypothesis, formula, expected}` with the
@@ -79,8 +80,11 @@ missing lines and simplified Chinese game slang.
    - A measured result settles a rule, not one claim: write it to the knowledge base
      §8 已確認 as a rule ("暴傷加法疊", "召喚師技能不算技能命中") and later claims that depend on
      it are computed from it (`source_kind` custom_game, `ref` = that V row), no new test.
-   - verified = our evidence says the same; partly = right direction, wrong detail
-     (say which); wrong = our evidence contradicts it.
+   - Status labels follow CLAUDE.md "Claims about correctness" (owner rule 2026-11-17):
+     verified = measured in the game (custom_game / owner_in_game evidence; a pool claim may rest
+     on recorded games, aramkit); official = Riot's notes say the same (riot_notes); unverified =
+     only our files or the wiki say the same; partly = right direction, wrong detail (say which);
+     wrong = our evidence contradicts it. Our own computation agreeing is never "verified".
    Evidence `source_kind` is one of riot_notes, riot_game_data, aramkit, wiki,
    owner_in_game, custom_game, and `ref` names the file/field you read.
    Never use the creator's video as evidence.

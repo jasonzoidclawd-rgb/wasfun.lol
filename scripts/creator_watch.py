@@ -43,7 +43,11 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 YT = "{http://www.youtube.com/xml/schemas/2015}"
 
 CLAIM_KINDS = {"number", "mechanic", "interaction", "build", "setting", "pool", "winrate", "opinion"}
-CLAIM_STATUS = {"verified", "partly", "wrong", "needs_test", "dropped"}
+CLAIM_STATUS = {"verified", "official", "unverified", "partly", "wrong", "needs_test", "dropped"}
+# Owner rule 2026-11-17 (CLAUDE.md "Claims about correctness"): "verified" only when the game itself
+# was measured (a pool claim may also rest on recorded real games); Riot's notes saying the same is
+# "official"; our files or the wiki saying the same is "unverified" (ours only).
+MEASURED_EVIDENCE = {"custom_game", "owner_in_game"}
 EVIDENCE_KINDS = {"riot_notes", "riot_game_data", "aramkit", "wiki", "owner_in_game", "custom_game"}
 
 
@@ -253,8 +257,16 @@ def validate_claims(rows: object) -> list[str]:
         if row.get("kind") in ("winrate", "opinion") and row.get("status") != "dropped":
             errors.append(f"{where}: win-rate and opinion claims are always dropped")
         evidence = row.get("evidence") or []
-        if row.get("status") in ("verified", "partly", "wrong") and not evidence:
-            errors.append(f"{where}: {row.get('status')} needs evidence")
+        status = row.get("status")
+        if status in ("verified", "official", "unverified", "partly", "wrong") and not evidence:
+            errors.append(f"{where}: {status} needs evidence")
+        kinds = {ev.get("source_kind") for ev in evidence if isinstance(ev, dict)}
+        measured = MEASURED_EVIDENCE | ({"aramkit"} if row.get("kind") == "pool" else set())
+        if status == "verified" and evidence and not kinds & measured:
+            errors.append(f"{where}: verified needs an in-game measurement ({sorted(measured)}); "
+                          "files or wiki agreeing is unverified, Riot's notes agreeing is official")
+        if status == "official" and evidence and "riot_notes" not in kinds:
+            errors.append(f"{where}: official needs riot_notes evidence")
         for ev in evidence:
             if not isinstance(ev, dict) or ev.get("source_kind") not in EVIDENCE_KINDS or not ev.get("ref"):
                 errors.append(f"{where}: evidence needs source_kind in {sorted(EVIDENCE_KINDS)} and a ref")
