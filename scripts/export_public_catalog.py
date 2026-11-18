@@ -15,6 +15,7 @@ from locale_registry import DESCRIPTION_FIELD_BY_KEY
 from release_manifest import as_manifest_list, manifest_introductions, manifest_latest_additions, patch_key
 from augment_wiki_translations import build_public_wiki_text
 from item_text_locales import build_public_item_text
+from intel_undocumented import riot_status_index
 from patch_event_projection import (
     build_patch_notes_projection,
     build_preview_projection,
@@ -421,6 +422,7 @@ def export_public_catalog(
             catalog=catalog,
             locale_text=locale_text,
             augment_introductions=build_augment_introductions(internal_dir),
+            riot_notes=riot_status_index(read_optional_json(internal_dir / "undocumented-changes.json")),
         ),
     )
     pbe_archive = read_json(internal_dir / "pbe-preview.json")

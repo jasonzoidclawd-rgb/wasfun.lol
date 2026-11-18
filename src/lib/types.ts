@@ -199,6 +199,12 @@ export interface PatchChange {
   isHotfix?: boolean;
   /** A reconciled PBE preview whose target values now exist in latest. */
   landedFromPbe?: boolean;
+  /**
+   * What Riot's ARAM: Mayhem section said about this augment file change
+   * (scripts/intel_undocumented.py): "not-listed" = named nowhere, "bugfix" = named
+   * only in a bug fix. Absent when the article was not read or Riot described it.
+   */
+  riotNotes?: "not-listed" | "bugfix";
   kind: ChangeKind;
   targets?: PatchEntityRef[];
   relatedEntities?: PatchEntityRef[];

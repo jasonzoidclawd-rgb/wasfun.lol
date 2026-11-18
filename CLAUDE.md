@@ -140,6 +140,12 @@ a checked-in snapshot only drifts.
   live in `/etc/wasfun/web.env`; then force a rebuild with
   `sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`
   (NEXT_PUBLIC values and prerendered pages are baked in at build time).
+- Intel (stage 2 + 3 of the 2026-11-18 intel pipeline): the `intel` lane writes
+  `data/internal/undocumented-changes.json` (augment file changes joined with what
+  Riot's Mayhem section said; labels the patch page "Riot 公告沒寫") and
+  `data/internal/intel-ledger.json` (creator claims + knowledge base §8 + those
+  changes, one of the four labels each, derived from sources, never by hand).
+  `python3 scripts/intel_ledger.py report` prints the counts and the in-game test queue.
 - IndexNow: the 23:30 UTC `verify-live-seo.yml` run, after the live checks pass,
   sends only sitemap URLs whose `lastmod` moved (`scripts/indexnow_submit.py`;
   repository variable `WASFUN_INDEXNOW=off` stops it).
