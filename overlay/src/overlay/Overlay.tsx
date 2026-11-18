@@ -297,7 +297,7 @@ export default function Overlay() {
 
   // An augment's name as the game shows it, for the partner a badge names.
   const augmentName = useMemo(() => {
-    const language = gameLanguage ?? navigator.language;
+    const language = gameLanguage ?? badgeLocale(navigator.language);
     const bundled = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
     const fromSite = new Map((fetched?.live ?? []).map((augment) => [augment.slug, augment.names[0]]));
     return (slug: string) => {
