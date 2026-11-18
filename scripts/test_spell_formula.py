@@ -67,6 +67,11 @@ class EvaluatorTests(unittest.TestCase):
                                                            "mCoefficient": 1, "mStat": 77}}}, "X")
         self.assertEqual(missing, ["stat code 77"])
 
+    def test_a_null_coefficient_is_named_not_a_crash(self):
+        calc = {"calculations": {"X": {"__type": "StatByCoefficientCalculationPart",
+                                       "mCoefficient": None, "mStat": 12, "mStatFormula": 2}}}
+        self.assertEqual(evaluate(calc, "X", stats={"bonus_health": 1000}), (None, ["mCoefficient null"]))
+
     def test_stat_codes_pinned_by_riot_names(self):
         calc = {"calculations": {"Shield": {"__type": "StatByCoefficientCalculationPart",
                                             "mCoefficient": 0.1, "mStat": 12, "mStatFormula": 2},

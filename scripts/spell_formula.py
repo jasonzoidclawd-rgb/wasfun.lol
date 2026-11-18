@@ -588,6 +588,9 @@ class Evaluation:
         if field not in part:
             self._miss(f"no {field} on {part.get('__type')}")
             return None
+        if part[field] is None:
+            self._miss(f"{field} null")
+            return None
         return float(part[field])
 
     def _stacks(self, part: dict[str, Any]) -> float | None:
