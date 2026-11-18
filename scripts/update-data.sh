@@ -532,6 +532,19 @@ run_aramkit_extras() {
 }
 run_lane aramkit-extras optional run_aramkit_extras
 
+# Intel (owner request 2026-11-18): what the game files changed that Riot's notes did
+# not say (scripts/intel_undocumented.py → undocumented-changes.json), then one claim
+# ledger over it, the creator claims and the knowledge base §8 (intel_ledger.py →
+# intel-ledger.json). changed_augments.py runs here too so a patch-day refresh reads
+# Riot's Mayhem section even when no statistics release came with it; its failure
+# (the article unreachable) keeps the previous entry. Optional: on failure the
+# previous files stay, and the patch page shows no "not in Riot's notes" labels.
+run_intel() {
+  python3 scripts/changed_augments.py || echo "⚠ changed_augments failed; using the previous entry" >&2
+  python3 scripts/intel_undocumented.py && python3 scripts/intel_ledger.py
+}
+run_lane intel optional run_intel
+
 step "18b/19 champion catalog  ←  the promoted statistics provider"
 # Owner decision 2026-10-07 (full switch): once ARAMGG's (or, since 2026-10-13,
 # ARAMKit's) feeds are promoted the champion catalog and meta.json follow them as

@@ -47,23 +47,43 @@ SETTLE_DAYS = 3
 MIN_TOKEN = 5  # shorter tokens match too much prose
 
 
+def bare_token(token: str) -> str:
+    """A normalized name without a leading "the": Riot's 26.23 notes head The Boom
+    and the Bass as "Boom and the Bass"."""
+    return token[3:] if token.startswith("the") and len(token) - 3 >= MIN_TOKEN else token
+
+
 def _text(fragment: str) -> str:
-    return re.sub(r"\s+", " ", html_module.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+    text = re.sub(r"\s+", " ", html_module.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+    return re.sub(r" ([:,.;])", r"\1", text)
 
 
-def catalog_tokens(catalog: dict) -> list[tuple[str, str]]:
+class Tokens(list):
+    """(normalized token, augmentId) pairs, longest first, for finding a name in prose
+    (tokens of at least MIN_TOKEN letters), plus `exact`: every name however short,
+    for a heading that is the whole name ("RISE!", "BEES!!!")."""
+
+    exact: dict[str, str]
+
+
+def catalog_tokens(catalog: dict) -> Tokens:
     """(normalized token, augmentId) for every catalog augment: display names and
     the CDragon codename, which patch notes sometimes use (e.g. Bursting Teeth)."""
     out: dict[str, str] = {}
+    exact: dict[str, str] = {}
     for aug in catalog.get("augments", []):
         augment_id = aug.get("augmentId")
         if not augment_id:
             continue
         for value in (aug.get("name"), aug.get("displayName"), augment_id.removeprefix("ARAM_")):
             token = norm(value)
+            if token:
+                exact.setdefault(bare_token(token), augment_id)
             if len(token) >= MIN_TOKEN:
                 out.setdefault(token, augment_id)
-    return sorted(out.items(), key=lambda kv: -len(kv[0]))
+    tokens = Tokens(sorted(out.items(), key=lambda kv: -len(kv[0])))
+    tokens.exact = exact
+    return tokens
 
 
 def _first_augment(text: str, tokens: list[tuple[str, str]]) -> tuple[str, str] | None:
@@ -91,13 +111,20 @@ def parse_mayhem_section(article_html: str, tokens: list[tuple[str, str]]) -> li
             for li in re.findall(r"<li[^>]*>(.*?)</li>", part, re.S):
                 hit = _first_augment(_text(li), tokens)
                 if hit:
-                    found.append({"augmentId": hit[0], "evidence": "patch-notes:bugfix", "text": _text(li)[:160]})
+                    found.append({"augmentId": hit[0], "evidence": "patch-notes:bugfix", "text": _text(li)[:240]})
         elif title.lower().startswith("augment"):
             # Each changed augment is a bold paragraph; bold list items are field names.
-            for name in re.findall(r"<p[^>]*>\s*<strong>(.*?)</strong>\s*</p>", part, re.S):
-                name = _text(name)
-                hit = next((aid for tok, aid in tokens if tok == norm(name)), None)
-                found.append({"augmentId": hit, "name": name, "evidence": "patch-notes:balance"})
+            blocks = re.split(r"(?=<p[^>]*>\s*<strong>)", part)
+            for block in blocks:
+                bold = re.match(r"<p[^>]*>\s*<strong>(.*?)</strong>\s*</p>", block, re.S)
+                if not bold:
+                    continue
+                name = _text(bold.group(1))
+                wanted = bare_token(norm(name))
+                hit = next((aid for tok, aid in tokens if bare_token(tok) == wanted), None) \
+                    or getattr(tokens, "exact", {}).get(wanted)
+                lines = [_text(li)[:240] for li in re.findall(r"<li[^>]*>(.*?)</li>", block, re.S)]
+                found.append({"augmentId": hit, "name": name, "evidence": "patch-notes:balance", "lines": lines})
     return found
 
 
@@ -120,9 +147,14 @@ def build_patch_entry(patch: str, article_html: str | None, source_url: str | No
     diffs = cdragon_changes(patch_events, patch)
     by_id: dict[str, dict] = {}
     unknown = []
+    riot_lines: dict[str, list[str]] = {}
+    for rec in notes:
+        if rec.get("augmentId"):
+            lines = rec.get("lines") if rec["evidence"] == "patch-notes:balance" else [rec.get("text", "")]
+            riot_lines.setdefault(rec["augmentId"], []).extend(line for line in lines or [] if line)
     for rec in notes + diffs:
         if not rec.get("augmentId"):
-            unknown.append(rec)
+            unknown.append({k: v for k, v in rec.items() if k != "lines"})
             continue
         entry = by_id.setdefault(rec["augmentId"], {"augmentId": rec["augmentId"], "evidence": []})
         if rec["evidence"] not in entry["evidence"]:
@@ -146,6 +178,9 @@ def build_patch_entry(patch: str, article_html: str | None, source_url: str | No
         },
         "changed": sorted(by_id.values(), key=lambda e: e["augmentId"]),
         "unmatchedNames": unknown,
+        # Riot's own words per augment (balance lines, or the bugfix bullet), so a
+        # reader can see what the notes said beside what the game files changed.
+        "riotLines": dict(sorted(riot_lines.items())),
     }
 
 

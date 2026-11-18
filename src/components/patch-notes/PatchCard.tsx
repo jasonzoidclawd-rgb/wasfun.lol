@@ -228,6 +228,11 @@ async function ChangeRow({
           {change.landedFromPbe ? (
             <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">{t("landedFromPbe")}</span>
           ) : null}
+          {change.riotNotes ? (
+            <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">
+              {t(change.riotNotes === "bugfix" ? "riotBugfixOnly" : "riotNotListed")}
+            </span>
+          ) : null}
           {change.detail ? (
             <span className="text-[13px] text-[var(--color-text-muted)]">{change.detail}</span>
           ) : null}

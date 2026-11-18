@@ -54,6 +54,7 @@ Riot's live patch — exits non-zero.
 | pool-rules (17b) | catalog + events | `pool-rules.json` | catalog | required | all-or-nothing |
 | combos (17c) | catalog | `combos.json` | catalog | required | all-or-nothing |
 | **statistics-v3 (18)** | ARAMKit, else AramHex (only while ARAMKit lacks Riot's structural patch), else ARAMGG, else the arammayhem scrape (only before any provider promoted) | `augment-stats-feed.json`, `champion-build-feed.json`, `changed-augments.json`, `augment-kit-tags.json`, `stats-snapshots/` | statistics | **optional** — every file restored on any failure; whole feeds, providers never mixed | all-or-nothing |
+| intel (18a) | `patch-events.json`, Riot's Mayhem section (`changed_augments.py`), `patch-metadata.json`, `data/creators/claims.json`, knowledge base §8 | `undocumented-changes.json` (file changes Riot's notes left out), `intel-ledger.json` (every claim with source, first seen, patch, one of the four verification labels) | intel | **optional** — previous files stay; the patch page then shows no "not in Riot's notes" labels | all-or-nothing per file |
 | champion catalog (18b) | the promoted feeds | `champions.json` (WR/PR/tier/rank), augment `win_rate`, `meta.json` | statistics | no-op on arammayhem feeds | follows the provider as a whole |
 | status (18) | lane results | `pipeline-status.json` | — | always runs | — |
 | export (19) | internal catalog | `public/data/*` | publish | required | all-or-nothing |

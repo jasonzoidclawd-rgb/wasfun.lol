@@ -300,6 +300,7 @@ def _event_to_change(
     known: dict[str, set[str]],
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
     locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
+    riot_notes: dict[tuple[str, str], str] | None = None,
 ) -> dict[str, Any]:
     entity_type = str(event.get("entity_type") or "unknown")
     names = _locale_names(event.get("names", {}), _catalog_entry(catalog, event))
@@ -313,7 +314,7 @@ def _event_to_change(
     }
     if href:
         target["href"] = href
-    return {
+    change: dict[str, Any] = {
         "subject": {key: value for key, value in names.items() if value},
         "text": {"en": _change_text(event)},
         "kind": _kind(event),
@@ -329,6 +330,15 @@ def _event_to_change(
         "labels": list(event.get("fields_changed", [])),
         "impact": {"damageRelevant": False, "modelSignals": [], "engineRefs": []},
     }
+    # What Riot's article said about this file change (intel_undocumented.py): only
+    # "not-listed" (the Mayhem section names it nowhere) and "bugfix" (named only in a
+    # bug fix) are labelled; an unread article or an unmatched name gives no label.
+    said = (riot_notes or {}).get((
+        str(event.get("source_patch_label") or ""), str(event.get("slug") or ""), str(event.get("change_kind") or ""),
+    ))
+    if entity_type == "augment" and said in ("not-listed", "bugfix"):
+        change["riotNotes"] = said
+    return change
 
 
 def _metric(
@@ -664,6 +674,7 @@ def _apply_structural_evidence(
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
     locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
     augment_introductions: dict[str, str] | None = None,
+    riot_notes: dict[tuple[str, str, str], str] | None = None,
 ) -> dict[str, Any]:
     """Attach sections and a summary to a card, but only with the evidence.
 
@@ -689,7 +700,7 @@ def _apply_structural_evidence(
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
         section = SECTION_BY_ENTITY.get(event.get("entity_type"), "general")
-        groups.setdefault(section, []).append(_event_to_change(event, known, catalog, locale_text))
+        groups.setdefault(section, []).append(_event_to_change(event, known, catalog, locale_text, riot_notes))
     card["structuredDiff"] = "available"
     card["sections"] = [
         {"id": section, "title": section.replace("_", " ").title(), "changes": changes}
@@ -762,6 +773,7 @@ def build_patch_notes_projection(
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
     locale_text: dict[str, Any] | None = None,
     augment_introductions: dict[str, str] | None = None,
+    riot_notes: dict[tuple[str, str, str], str] | None = None,
 ) -> dict[str, Any]:
     """Build legacy-compatible cards solely from current CDragon live events.
 
@@ -772,7 +784,9 @@ def build_patch_notes_projection(
     name for; `locale_text` is the parsed `patch-text-locales.json`, the same
     change's text in each language. `augment_introductions` ({CommunityDragon
     id: patch}, the release manifest's additions) keeps an augment off a later
-    patch's "added" list.
+    patch's "added" list. `riot_notes` ({(patch, augment slug, change kind):
+    "not-listed" | "bugfix"}, `intel_undocumented.riot_status_index`) labels the
+    augment changes Riot's Mayhem section did not describe.
     """
     text_index = locale_text_index(locale_text)
     patch_events = patch_events or {}
@@ -803,7 +817,7 @@ def build_patch_notes_projection(
     })
     _apply_structural_evidence(
         current, patch_events, current_cycle, landed_preview_keys, known,
-        frozenset(live_augments or ()), catalog, text_index, augment_introductions,
+        frozenset(live_augments or ()), catalog, text_index, augment_introductions, riot_notes,
     )
     # A patch does not become unmeasured by scrolling off the top. The archive
     # keeps every comparison and event under its own patch label, so a patch
@@ -819,6 +833,7 @@ def build_patch_notes_projection(
             catalog=catalog,
             locale_text=text_index,
             augment_introductions=augment_introductions,
+            riot_notes=riot_notes,
         )
         for entry in metadata.get("patches", [])
         if entry.get("version") != current_cycle

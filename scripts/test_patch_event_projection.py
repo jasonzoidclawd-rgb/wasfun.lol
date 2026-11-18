@@ -1527,3 +1527,24 @@ class PoolStateIsInternalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RiotNotesLabelTests(unittest.TestCase):
+    """26.23: Group Hug's minimum range moved 500 → 600 in the game files and Riot's
+    Mayhem section never names it; Fire Fox's damage formula moved under a bug fix
+    about tooltips. The page says so beside the numbers, and only then."""
+
+    def change(self, slug, kind="numeric", entity="augment", index=None):
+        from patch_event_projection import _event_to_change
+        event = {"entity_type": entity, "canonical_id": slug, "slug": slug, "names": {"en": slug},
+                 "change_kind": kind, "source_patch_label": "26.23", "fields_changed": [], "before": {}, "after": {}}
+        return _event_to_change(event, {"augment": set()}, riot_notes=index)
+
+    def test_labels_follow_the_cross_check(self):
+        index = {("26.23", "group-hug", "numeric"): "not-listed", ("26.23", "firefox", "numeric"): "bugfix"}
+        self.assertEqual(self.change("group-hug", index=index)["riotNotes"], "not-listed")
+        self.assertEqual(self.change("firefox", index=index)["riotNotes"], "bugfix")
+        self.assertNotIn("riotNotes", self.change("salvation", index=index))
+        self.assertNotIn("riotNotes", self.change("group-hug", kind="text", index=index))
+        self.assertNotIn("riotNotes", self.change("group-hug", entity="item", index=index))
+        self.assertNotIn("riotNotes", self.change("group-hug"))
