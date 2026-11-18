@@ -284,7 +284,10 @@ class Spell:
             if isinstance(raw, list):
                 if not raw:
                     raise Gap(f"empty value {name}")
-                spec = {"b": _ranked([float(raw[min(r, len(raw) - 1)]) for r in self.ranks])}
+                if max(self.ranks) >= len(raw):
+                    # A rank past the list is named, never filled with the last value.
+                    raise Gap(f"rank {max(self.ranks)} past value {name}")
+                spec = {"b": _ranked([float(raw[r]) for r in self.ranks])}
             else:
                 spec = {"b": [_clean(float(raw))]}
         if multiplier is not None:
