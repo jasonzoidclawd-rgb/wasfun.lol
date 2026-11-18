@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { parseBatch } from "../telemetry/validate";
+import { gameIdKey, storedGameHash } from "../telemetry/game-id";
 import { attemptsLimited, checkRateLimit, clientAddress } from "./rate-limit";
 import { readJsonWithLimit, readTextWithLimit } from "./request-body";
 
@@ -22,6 +23,8 @@ export interface TelemetryDeps {
   }): Promise<{ deviceToken: string }>;
   /** Games this device had accepted in the last 24 hours. */
   gamesInLastDay(deviceId: string): Promise<number>;
+  /** The secret game ids are stored under (game-id.ts); null when unset. Defaults to the environment. */
+  gameIdKey?(): string | null;
   /** Game hashes already ingested (for idempotent dedupe). */
   knownGameHashes(gameHashes: string[]): Promise<Set<string>>;
   /** Persist the compressed safe batch to object storage (R2). */
@@ -177,6 +180,8 @@ function unwrapEnvelope(raw: unknown): unknown {
   return raw;
 }
 
+let warnedUnkeyed = false;
+
 export async function handleTelemetryUpload(request: Request, deps: TelemetryDeps): Promise<Response> {
   const auth = request.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
@@ -201,6 +206,15 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
     // Identity leakage is a hard 422 (the collector should never send it).
     const status = parsed.error === "identity field present" ? 422 : 400;
     return json({ error: parsed.error }, status);
+  }
+
+  // Re-key before anything is looked up or stored (game-id.ts).
+  const key = deps.gameIdKey ? deps.gameIdKey() : gameIdKey();
+  if (key) {
+    parsed.matches = parsed.matches.map((match) => ({ ...match, gameHash: storedGameHash(match.gameHash, key) }));
+  } else if (!warnedUnkeyed) {
+    warnedUnkeyed = true;
+    console.warn("telemetry: TELEMETRY_GAME_ID_KEY is not set; game ids are stored as the client's unkeyed digest");
   }
 
   const incomingHashes = parsed.matches.map((match) => match.gameHash);
