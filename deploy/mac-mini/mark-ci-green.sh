@@ -6,9 +6,9 @@
 #                                 committed on top of <sha>'s parent
 #
 # deploy/mac-mini/deploy.sh builds main only when its head is green: a file named
-# after the commit, or a data commit (<sha>.data) whose parent is green. The CI
-# runners and the deploy run as different users (ci, _wasfun) on the same Mac,
-# so the files live in a world-writable, sticky directory both can read.
+# after the commit, or a data commit (<sha>.data) whose parent is green. Only the
+# CI runners (user ci) write records; the deploy (user _wasfun) only reads them,
+# and it trusts none while other users can write the directory (mode 0755 here).
 # WASFUN_CI_GREEN_DIR moves it (tests).
 set -euo pipefail
 
@@ -19,12 +19,12 @@ case "$sha" in *[!0-9a-f]* | "") echo "mark-ci-green: not a commit id: $sha" >&2
 
 dir=${WASFUN_CI_GREEN_DIR:-/Users/Shared/wasfun-ci-green}
 mkdir -p "$dir"
-chmod 1777 "$dir" 2>/dev/null || true
+chmod 0755 "$dir"
 case "$kind" in
   full) touch "$dir/$sha" ;;
   data) touch "$dir/$sha.data" ;;
   *) echo "mark-ci-green: kind is full or data, not $kind" >&2; exit 2 ;;
 esac
 echo "mark-ci-green: $sha ($kind) recorded in $dir"
-# Old records only grow the directory; each user can remove its own.
+# Old records only grow the directory.
 find "$dir" -type f -mtime +30 -delete 2>/dev/null || true

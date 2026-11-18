@@ -5,6 +5,11 @@ on:
     - cron: '0 2 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
 jobs:
   freshness:
     runs-on: [self-hosted, macOS, wasfun-ci]

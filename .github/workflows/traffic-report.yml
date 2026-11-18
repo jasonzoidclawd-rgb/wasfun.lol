@@ -15,6 +15,10 @@ concurrency:
   group: traffic-report
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   report:
     runs-on: [self-hosted, macOS, wasfun-ci]

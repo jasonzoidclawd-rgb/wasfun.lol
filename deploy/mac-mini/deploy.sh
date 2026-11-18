@@ -122,6 +122,8 @@ fi
 CI_GREEN=${WASFUN_CI_GREEN_DIR:-/Users/Shared/wasfun-ci-green}
 ci_green() {
   local c=$1 n=0
+  # A directory other accounts can write proves nothing (mark-ci-green.sh).
+  [ -d "$CI_GREEN" ] && [ -z "$(find "$CI_GREEN" -maxdepth 0 -perm -0002 2>/dev/null)" ] || return 1
   while [ "$n" -lt 50 ]; do
     [ -e "$CI_GREEN/$c" ] && return 0
     [ -e "$CI_GREEN/$c.data" ] || return 1
