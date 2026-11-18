@@ -389,9 +389,10 @@ function ChampionPanel({
           {label}
         </span>
         <div className="flex items-center gap-2 text-[10px] text-[var(--color-text-muted)]">
-          <span>{t("levelAbbr")}</span>
+          <span aria-hidden="true">{t("levelAbbr")}</span>
           <input
             type="range"
+            aria-label={t("levelAbbr")}
             min={1}
             max={18}
             value={level}
@@ -439,6 +440,7 @@ function ChampionPanel({
                   }
                 }}
                 placeholder={t("selectChampionPlaceholder")}
+                aria-label={t("selectChampionPlaceholder")}
                 className="w-full px-2 py-1 rounded border border-[var(--color-border-default)] bg-[var(--color-bg-card)] text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)]"
               />
               {open && (
@@ -599,6 +601,9 @@ function ItemSlot({
   return (
     <div className="relative" ref={ref}>
       <button
+        type="button"
+        aria-label={t("addItem")}
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="flex items-center justify-center w-9 h-9 rounded-lg border border-dashed border-[var(--color-border-default)] text-[var(--color-text-muted)] hover:border-[var(--color-neon-primary)] hover:text-[var(--color-neon-primary)] transition-colors"
       >
@@ -612,6 +617,7 @@ function ItemSlot({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("searchItemPlaceholder")}
+            aria-label={t("searchItemPlaceholder")}
             className="w-full px-2 py-1.5 border-b border-[var(--color-border-default)] bg-transparent text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] outline-none"
           />
           {filtered.map((it) => (
