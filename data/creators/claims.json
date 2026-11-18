@@ -1256,5 +1256,100 @@
    }
   ],
   "checked_at": "2026-11-16"
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "e3cpL_FY_Ac",
+  "url": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+  "augment": "weapon-of-destiny",
+  "patch": "26.22",
+  "checked_at": "2026-11-18",
+  "id": "xianyanbao-e3cpL_FY_Ac-wod-slot-one",
+  "t": "0:29",
+  "claim": "先不選命定武器、買好第二件傳說裝並把它放到第 1 格，再選命定武器，綁定的會是第 1 格那件，不是先買的那件。",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+    "note": "wiki 寫拿到增幅時從第 1 格掃到第 6 格，綁第一件符合的傳說裝，和影片一致；Riot 說明只寫「第一件傳說道具」，沒講格子順序"
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "e3cpL_FY_Ac",
+  "url": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+  "augment": "weapon-of-destiny",
+  "patch": "26.22",
+  "checked_at": "2026-11-18",
+  "id": "xianyanbao-e3cpL_FY_Ac-assistant-autobuy",
+  "t": "0:17",
+  "claim": "增幅先不選時，死亡時可用遊戲內的「智能工具」預約下一件裝備，它會自動幫你買。",
+  "kind": "setting",
+  "status": "needs_test",
+  "evidence": [],
+  "not_formula": "有沒有這個功能是用戶端設定，不是數值。影片畫面是國服用戶端的助手面板（裝備推薦／英雄技巧），Riot 伺服器可能沒有；台服死亡時看有沒有同樣的預購"
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "e3cpL_FY_Ac",
+  "url": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+  "augment": "weapon-of-destiny",
+  "patch": "26.22",
+  "checked_at": "2026-11-18",
+  "id": "xianyanbao-e3cpL_FY_Ac-wod-tear-transfer",
+  "t": "0:50",
+  "claim": "第一件出眼淚裝時命定武器先綁眼淚裝；眼淚裝疊滿變形後，命定武器會改綁到下一件傳說裝。",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V29",
+    "note": "同 V29（二等饼干也講過）：wiki 只寫烏莉特法帽的轉移規則，沒寫眼淚裝；照 V29 的自訂遊戲測"
+   }
+  ],
+  "not_formula": "看升級落在哪一格，不是數值"
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "e3cpL_FY_Ac",
+  "url": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+  "augment": "weapon-of-destiny",
+  "patch": "26.22",
+  "checked_at": "2026-11-18",
+  "id": "xianyanbao-e3cpL_FY_Ac-fated-ashes-window",
+  "t": "1:08",
+  "champion": "darius",
+  "claim": "命定灰燼（900 金）的灼燒會延長命定武器的 3 秒判定，等於有 6 秒能蹭參與擊殺；AP、AD 英雄（如達瑞斯）都能用技能觸發。",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny tooltip",
+    "note": "Riot 說明：過去 3 秒內受過你傷害的英雄死亡時升級"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 2508 Fated Ashes",
+    "note": "900 金、30 AP；傷害型技能在 3 秒內造成 15 額外魔法傷害，和影片一致。缺的一塊：灼燒的每一跳算不算「你造成的傷害」而刷新 3 秒，見 V34"
+   }
+  ],
+  "measure": "自訂大混戰：帶命定武器和命定灰燼，用技能打一個敵方機器人一下後停手，讓隊友機器人在 4–5 秒後擊殺它，看命定武器升級數有沒有 +1",
+  "predictions": [
+   {
+    "hypothesis": "灼燒每跳都算你的傷害，判定延到最後一跳後 3 秒",
+    "formula": "最後一跳約在命中後 3 秒，判定到約 6 秒",
+    "expected": 1
+   },
+   {
+    "hypothesis": "只有技能命中那一下算",
+    "formula": "判定只到命中後 3 秒",
+    "expected": 0
+   }
+  ]
  }
 ]
