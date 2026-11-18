@@ -882,9 +882,10 @@ mod tests {
         assert!(!unknown.live_capture_allowed);
     }
 
-    /// Compliance pin: apart from the item-set list pinned below, the overlay
-    /// reads these three read-only LCU paths and nothing else. Any change here
-    /// is a Riot-compliance review, not a refactor.
+    /// Compliance pin: the overlay reads these three read-only LCU paths, plus
+    /// the item-set list pinned below and the collector's reads of the player's
+    /// own history (`collector.rs` `CLIENT_READS`, pinned there), and nothing
+    /// else. Any change here is a Riot-compliance review, not a refactor.
     #[test]
     fn readonly_lcu_path_list_is_unchanged() {
         assert_eq!(
