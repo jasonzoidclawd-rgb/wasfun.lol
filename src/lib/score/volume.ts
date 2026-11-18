@@ -109,6 +109,7 @@ export function dayPairRates(histories: HistoryRow[][], patchStarts: Record<stri
     const t2 = (day(to) - s) / DAY_MS;
     if (!(t1 > 0) || !(t2 > t1)) continue;
     const K = median(ratios) / CHI2_1_MEDIAN; // = (1/t1 − 1/t2) / R
+    if (!(K > 0)) continue; // most win rates unmoved: no noise estimate, not infinite games
     out.push({ patch, from, to, champions: ratios.length, gamesPerDay: (1 / t1 - 1 / t2) / K });
   }
   return out.sort((a, b) => a.from.localeCompare(b.from));
