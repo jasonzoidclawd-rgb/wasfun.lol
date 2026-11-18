@@ -74,6 +74,30 @@ async function itemIdentifiers(): Promise<string[]> {
   }
 }
 
+/**
+ * When the current structural patch's game text was first published
+ * (pipeline-status.json `structural.published_at`, scripts/structural_clock.py).
+ * Patch day changes every page's text while the statistics clock stays put.
+ */
+async function structuralLastModified(): Promise<Date | null> {
+  try {
+    const file = path.join(process.cwd(), "public", "data", "pipeline-status.json");
+    const data = JSON.parse(await readFile(file, "utf-8")) as { structural?: { published_at?: string } };
+    const value = data.structural?.published_at;
+    const date = value ? new Date(value) : null;
+    return date && !Number.isNaN(date.getTime()) ? date : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The later of two dates; null only when both are unknown. */
+export function latestDate(a: Date | null, b: Date | null): Date | null {
+  if (!a) return b;
+  if (!b) return a;
+  return a.getTime() >= b.getTime() ? a : b;
+}
+
 async function publicMetaLastModified(): Promise<Date | null> {
   try {
     const file = path.join(process.cwd(), "public", "data", "meta.json");
@@ -158,7 +182,8 @@ async function taggedEntries(): Promise<{ routePath: string; entry: MetadataRout
     augmentIds,
     itemIds,
     patchRoutes,
-    publicDataLastModified,
+    statisticsLastModified,
+    structuralPublishedAt,
     patchNoteLastModified,
   ] = await Promise.all([
     championSlugs(),
@@ -166,8 +191,12 @@ async function taggedEntries(): Promise<{ routePath: string; entry: MetadataRout
     itemIdentifiers(),
     patchNoteRoutes(),
     publicMetaLastModified(),
+    structuralLastModified(),
     patchNotesLastModified(),
   ]);
+  // A data page changes when its numbers move (statistics) or its game text
+  // moves to a new patch (structural): it is dated by whichever came last.
+  const publicDataLastModified = latestDate(statisticsLastModified, structuralPublishedAt);
 
   const paths: string[] = [
     ...STATIC_PATHS,
