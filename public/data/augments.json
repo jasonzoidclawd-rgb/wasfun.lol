@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-18T10:18:22.219734+00:00",
+  "scraped_at": "2026-11-18T10:58:06.509282+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -16616,10 +16616,7 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active",
-        "lifecycle_patch": "26.18",
-        "lifecycle_event": "added",
-        "lifecycle_provenance": "riot_patch_notes"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {

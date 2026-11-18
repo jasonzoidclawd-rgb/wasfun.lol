@@ -4,30 +4,6 @@
   "manifests": [
     {
       "schemaVersion": 1,
-      "patch": "26.18",
-      "source": "riot-notes",
-      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-18-notes",
-      "cdragonDiffNeedsSecondSource": true,
-      "undo": {
-        "providerMinGames": 1000
-      },
-      "additions": {
-        "listedAt": "2026-09-09",
-        "corroborationWindowDays": 14,
-        "rows": [
-          {
-            "augmentId": "Quest_UltraHydra",
-            "rosterId": 2141,
-            "name": "Ultra Hydra",
-            "rarity": "prismatic",
-            "listedName": "Ultra Hydra"
-          }
-        ]
-      },
-      "removals": []
-    },
-    {
-      "schemaVersion": 1,
       "patch": "26.21",
       "source": "riot-notes",
       "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
@@ -386,18 +362,6 @@
             "ARAM_FanTheHammer",
             "FanTheHammer"
           ]
-        }
-      ]
-    },
-    "26.18": {
-      "additions": 1,
-      "removals": 0,
-      "unmatched": [
-        {
-          "kind": "added",
-          "name": "Clown College",
-          "rarity": null,
-          "registryRows": 2
         }
       ]
     }

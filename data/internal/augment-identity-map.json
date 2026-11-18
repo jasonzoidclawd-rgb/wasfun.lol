@@ -3,10 +3,10 @@
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
     "cdragon": 318,
-    "mapped_augmentIds": 314,
+    "mapped_augmentIds": 318,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 314,
+      "internal_augments": 318,
       "wiki": 239,
       "arammayhem_win_rate": 222
     }
@@ -5218,6 +5218,33 @@
       }
     },
     {
+      "augmentId": "ARAM_SlimeTime",
+      "cdragon": {
+        "augmentNameId": "ARAM_SlimeTime",
+        "name": "Slime Time",
+        "slug": "slime-time",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "slime-time",
+            "name": "Slime Time",
+            "match": {
+              "method": "normalized",
+              "token": "slimetime"
+            },
+            "slug": "slime-time",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "ARAM_SlowAndSteady",
       "cdragon": {
         "augmentNameId": "ARAM_SlowAndSteady",
@@ -9001,6 +9028,33 @@
       }
     },
     {
+      "augmentId": "Fortified",
+      "cdragon": {
+        "augmentNameId": "Fortified",
+        "name": "Fortified",
+        "slug": "fortified",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "fortified",
+            "name": "Fortified",
+            "match": {
+              "method": "normalized",
+              "token": "fortified"
+            },
+            "slug": "fortified",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
       "augmentId": "Fruitify",
       "cdragon": {
         "augmentNameId": "Fruitify",
@@ -10376,6 +10430,33 @@
             "win_rate": 49.22
           }
         ]
+      }
+    },
+    {
+      "augmentId": "MysticGuard",
+      "cdragon": {
+        "augmentNameId": "MysticGuard",
+        "name": "Mystic Guard",
+        "slug": "mystic-guard",
+        "rarity": "silver"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "mystic-guard",
+            "name": "Mystic Guard",
+            "match": {
+              "method": "normalized",
+              "token": "mysticguard"
+            },
+            "slug": "mystic-guard",
+            "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
       }
     },
     {
@@ -11922,6 +12003,33 @@
             },
             "slug": "stabby-stabby",
             "rarity": "silver",
+            "lifecycle": "active",
+            "hasWikiDescription": false
+          }
+        ],
+        "wiki": [],
+        "arammayhem_win_rate": []
+      }
+    },
+    {
+      "augmentId": "SteadfastPresence",
+      "cdragon": {
+        "augmentNameId": "SteadfastPresence",
+        "name": "Steadfaster Presence",
+        "slug": "steadfast-presence",
+        "rarity": "gold"
+      },
+      "sources": {
+        "internal_augments": [
+          {
+            "sourceKey": "steadfaster-presence",
+            "name": "Steadfaster Presence",
+            "match": {
+              "method": "normalized",
+              "token": "steadfasterpresence"
+            },
+            "slug": "steadfaster-presence",
+            "rarity": "gold",
             "lifecycle": "active",
             "hasWikiDescription": false
           }
