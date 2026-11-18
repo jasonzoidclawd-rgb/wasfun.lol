@@ -21,6 +21,12 @@ static ITEM_ICONS: LazyLock<Mutex<HashMap<u32, String>>> =
 /// Item id to the icon path the client's own item list gives it, read once.
 static ITEM_ICON_PATHS: LazyLock<Mutex<Option<HashMap<u32, String>>>> =
     LazyLock::new(|| Mutex::new(None));
+/// Held while the item list is read, so a card's dozen icons wait for one read
+/// instead of each downloading the whole list at once.
+static ITEM_LIST_READ: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+/// Not an answer about an icon: the client could not be reached, so the panel asks again.
+const CLIENT_UNREACHABLE: &str = "the League client is not reachable";
 
 /// `champion_id` is a number, so nothing else can be put in the path.
 pub(crate) fn champion_icon_path(champion_id: u32) -> String {
@@ -91,8 +97,9 @@ async fn fetch_icon(credentials: &LeagueClientCredentials, path: &str) -> Result
     Ok(bytes.to_vec())
 }
 
-/// One champion's portrait for the panel; None when the client is not running
-/// or has no icon for it, and the panel then draws a plain tile.
+/// One champion's portrait for the panel; None when the client answered that
+/// it has no icon for it (the panel draws a plain tile for good). An Err (the
+/// client not reachable, no answer in time) is not an answer: the panel asks again.
 #[tauri::command]
 pub async fn get_champion_icon(champion_id: u32) -> Result<Option<String>, String> {
     if champion_id == 0 {
@@ -106,7 +113,7 @@ pub async fn get_champion_icon(champion_id: u32) -> Result<Option<String>, Strin
         return Ok(Some(icon.clone()));
     }
     let Some(credentials) = lcu::discover_lcu_credentials() else {
-        return Ok(None);
+        return Err(CLIENT_UNREACHABLE.to_string());
     };
     let Some(icon) =
         icon_data_url(&fetch_icon(&credentials, &champion_icon_path(champion_id)).await?)
@@ -131,6 +138,15 @@ async fn item_icon_paths(
     {
         return Ok(paths.clone());
     }
+    let _reading = ITEM_LIST_READ.lock().await;
+    // Another icon's ask may have read the list while this one waited.
+    if let Some(paths) = ITEM_ICON_PATHS
+        .lock()
+        .map_err(|error| error.to_string())?
+        .as_ref()
+    {
+        return Ok(paths.clone());
+    }
     let paths = parse_item_icon_paths(&fetch_icon(credentials, ITEM_LIST_PATH).await?);
     if !paths.is_empty() {
         *ITEM_ICON_PATHS.lock().map_err(|error| error.to_string())? = Some(paths.clone());
@@ -138,8 +154,9 @@ async fn item_icon_paths(
     Ok(paths)
 }
 
-/// One item's shop icon for the build card; None when the client is not
-/// running or has no icon for it, and the card then draws a plain tile.
+/// One item's shop icon for the build card; None when the client answered that
+/// it has no icon for it (the card draws a plain tile for good). An Err (the
+/// client not reachable, no answer in time) is not an answer: the card asks again.
 #[tauri::command]
 pub async fn get_item_icon(item_id: u32) -> Result<Option<String>, String> {
     if item_id == 0 {
@@ -153,11 +170,19 @@ pub async fn get_item_icon(item_id: u32) -> Result<Option<String>, String> {
         return Ok(Some(icon.clone()));
     }
     let Some(credentials) = lcu::discover_lcu_credentials() else {
-        return Ok(None);
+        return Err(CLIENT_UNREACHABLE.to_string());
     };
-    let known_path = item_icon_paths(&credentials).await?.get(&item_id).cloned();
+    let listed = match item_icon_paths(&credentials).await {
+        Ok(paths) => paths,
+        // A client without the list: the plain id path below is still tried.
+        Err(error) if error.contains("404") => HashMap::new(),
+        Err(error) => return Err(error),
+    };
     // The list names the path; the plain id path is the fallback for an id it lacks.
-    let path = known_path.unwrap_or_else(|| item_icon_path(item_id));
+    let path = listed
+        .get(&item_id)
+        .cloned()
+        .unwrap_or_else(|| item_icon_path(item_id));
     let bytes = match fetch_icon(&credentials, &path).await {
         Ok(bytes) => bytes,
         // The client answered that it has no such icon: remember that, draw a tile.

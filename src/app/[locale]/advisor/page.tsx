@@ -162,6 +162,7 @@ export default async function AdvisorPage({
           stanceReroll: t("advStanceReroll"),
           stanceGolden: t("advStanceGolden"),
           needOffers: t("advNeedOffers"),
+          requestFailed: t("advRequestFailed"),
           signIn: t("advSignIn"),
           gradeLabels,
           codeLabels: Object.fromEntries(ADVISOR_CODES.map((code) => [code, t(`advCode.${advisorCodeKey(code)}`)])),

@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-16T01:31:04.898328+00:00",
+  "scraped_at": "2026-11-17T04:17:28.439483+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -2600,7 +2600,7 @@
       "name_vi": "Mũ Phù Thủy Wooglet",
       "name_tr": "Wooglet'in Cadı Şapkası",
       "name_pl": "Wiedźmi Kapelusz Woogleta",
-      "wikiDescription": "Gain a Needlessly Large Rod. Quest: Obtain Rabadon's Deathcap and Zhonya's Hourglass. Reward: Upon completing your Quest, convert the items you obtained for the quest into Wooglet's Witchcap. Wooglet's Witchcap Stasis cooldown changed to 60 seconds.",
+      "wikiDescription": "Gain a Needlessly Large Rod. Quest: Obtain Rabadon's Deathcap and Zhonya's Hourglass. Reward: Upon completing your Quest, convert the items you obtained for the quest into Wooglet's Witchcap. Wooglet's Witchcap Stasis cooldown changed to 60 seconds. Wooglet's Witchcap cannot be upgraded by King Me.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "立刻獲得巨型魔棒。 條件：擁有死亡之帽和中婭沙漏。 獎勵：獲得烏莉特的法帽。",
       "description_zh_CN": "立刻：获得无用大棒。 需求：持有灭世者的死亡之帽和中娅沙漏。 奖励:获得沃格勒特的巫师帽。",
@@ -5574,7 +5574,7 @@
       "name_vi": "Lên Làm Vua",
       "name_tr": "Kral Benim",
       "name_pl": "Królowanie",
-      "wikiDescription": "Upon entering the enemy team's gate or Catapult for the first time, either of which are located near their spawn, you become Kinged, causing you to gain one random Prismatic-tier augment and the first eligible Legendary item in your inventory to be upgraded with improved stats. The gold value of all upgradeable stats on the item is increased by exactly 1000. King Me scans each item slot in the champion's inventory (from slots 1-6) for an eligible Legendary item, upgrading the first eligible item that is found.",
+      "wikiDescription": "Upon entering the enemy team's gate or Catapult for the first time, either of which are located near their spawn, you become Kinged, causing you to gain one random Prismatic-tier augment and the first eligible Legendary item in your inventory to be upgraded with improved stats. The gold value of all upgradeable stats on the item is increased by exactly 1000. King Me scans each item slot in the champion's inventory (from slots 1-6) for an eligible Legendary item, upgrading the first eligible item that is found. King Me cannot upgrade Wooglet's Witchcap.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "首次攜帶傳說道具乘坐敵方傳送門後，你將加冕為王、升級道具，並獲得一件隨機稜鏡增幅裝置。",
       "description_zh_CN": "当你第一次携带一件传说级装备并乘坐敌人的传送门时，你会加冕为王，升级你的装备并获得一个随机棱彩阶强化符文。",

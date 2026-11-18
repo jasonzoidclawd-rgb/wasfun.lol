@@ -68,7 +68,7 @@ export async function ChampionPickStages({
                             {a.name}
                           </span>
                           <span className="block text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
-                            {t("pickStagesGames", { games: k(r.games) })}
+                            {t("pickStagesGames", { games: k(r.games, locale) })}
                             {r.pr != null && ` · ${t("pickStagesPr", { pr: formatDecimal(r.pr, 1, locale) })}`}
                           </span>
                         </span>

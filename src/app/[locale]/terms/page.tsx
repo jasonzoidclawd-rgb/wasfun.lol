@@ -29,8 +29,8 @@ export default async function TermsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("terms");
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
-    new Date(LEGAL_LAST_UPDATED),
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(LEGAL_LAST_UPDATED), // a calendar day: UTC, or a build west of UTC shows the day before
   );
 
   return (

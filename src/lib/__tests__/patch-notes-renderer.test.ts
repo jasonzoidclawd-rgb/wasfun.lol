@@ -156,5 +156,14 @@ describe("patch-notes localized hero chrome", () => {
   test("date formatting uses locale-aware medium dates and preserves raw invalid text", () => {
     expect(formatPatchDate("2026-06-25T12:00:00Z", "en")).toMatch(/Jun|June/);
     expect(formatPatchDate("Released someday", "zh-TW")).toBe("Released someday");
+    // A calendar day stays that day wherever the build runs.
+    const zone = process.env.TZ;
+    try {
+      process.env.TZ = "America/Los_Angeles";
+      expect(formatPatchDate("2026-11-03", "en")).toBe("Nov 3, 2026");
+    } finally {
+      if (zone === undefined) delete process.env.TZ;
+      else process.env.TZ = zone;
+    }
   });
 });

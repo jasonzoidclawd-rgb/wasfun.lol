@@ -40,6 +40,10 @@ jobs:
             echo "Telemetry secrets not configured — skipping (no-op)."
             exit 0
           fi
-          printf '%s' "$GOOGLE_APPLICATION_CREDENTIALS_JSON" > /tmp/gcp-sa.json
-          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-sa.json
+          # A private file of this job's, removed when the step ends: the runner
+          # is shared by every later job, pull requests included.
+          keyfile="$(mktemp "${RUNNER_TEMP:-/tmp}/gcp-sa.XXXXXX")"
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$GOOGLE_APPLICATION_CREDENTIALS_JSON" > "$keyfile"
+          export GOOGLE_APPLICATION_CREDENTIALS="$keyfile"
           npx tsx scripts/telemetry/load_bigquery.ts

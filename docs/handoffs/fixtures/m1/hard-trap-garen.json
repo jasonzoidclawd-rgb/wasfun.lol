@@ -33,7 +33,7 @@
         "mercys-strike"
       ]
     },
-    "poolSize": 46,
+    "poolSize": 47,
     "candidates": [
       {
         "augmentSlug": "transmute-prismatic",
@@ -41,8 +41,8 @@
         "score": 92.481,
         "percentile": 0,
         "probability": {
-          "initialThree": 0.065,
-          "withNormalRerolls": 0.087
+          "initialThree": 0.064,
+          "withNormalRerolls": 0.085
         },
         "warnings": [],
         "reasons": [
@@ -60,12 +60,12 @@
       },
       {
         "augmentSlug": "mercys-strike",
-        "grade": "hot",
-        "score": 79.11,
-        "percentile": 0.024,
+        "grade": "strong",
+        "score": 73.11,
+        "percentile": 0.143,
         "probability": {
-          "initialThree": 0.065,
-          "withNormalRerolls": 0.087
+          "initialThree": 0.064,
+          "withNormalRerolls": 0.085
         },
         "warnings": [],
         "reasons": [
@@ -76,7 +76,7 @@
         "confidence": "medium",
         "breakdown": {
           "reliability": 52.592,
-          "synergy": 15,
+          "synergy": 9,
           "novelty": 0,
           "penalties": 0,
           "roundValue": 1

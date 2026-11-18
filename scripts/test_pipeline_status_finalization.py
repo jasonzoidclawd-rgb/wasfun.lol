@@ -108,3 +108,39 @@ class AugmentStatsProvenanceTests(unittest.TestCase):
 
     def test_missing_feed_records_nothing_rather_than_a_guess(self):
         self.assertEqual(self.status_for(None), {"provider": None, "patch": None, "data_date": None})
+
+
+class StructuralLaneDegradationTests(unittest.TestCase):
+    """A champion published without base stats is a gap, whether it was carried forward or never observed."""
+
+    def status_for(self, degraded: dict) -> dict:
+        text = SCRIPT.read_text(encoding="utf-8")
+        function = re.search(r"write_pipeline_status\(\) \{.*?\nPY\n\}\n", text, re.S).group(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            (data_dir / "cdragon-champion-latest.json").write_text(
+                json.dumps({"degraded": degraded}), encoding="utf-8"
+            )
+            env = {**os.environ, "MAYHEM_DATA_DIR": str(data_dir)}
+            result = subprocess.run(
+                ["bash", "-c", "set -euo pipefail; DEGRADED_LANES=()\n" + function + "\nwrite_pipeline_status ok"],
+                cwd=tmp, env=env, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads((data_dir / "pipeline-status.json").read_text())
+
+    def test_bootstrapped_without_base_stats_degrades_the_lane(self):
+        status = self.status_for({"base_stats_retained": [], "bootstrapped_without_base_stats": ["950"]})
+        self.assertEqual(status["structural_lane"]["status"], "degraded")
+        self.assertIn("cdragon-live", status["degraded_lanes"])
+        self.assertEqual(status["overall"], "degraded")
+
+    def test_carried_forward_base_stats_degrade_the_lane(self):
+        status = self.status_for({"base_stats_retained": ["40"], "bootstrapped_without_base_stats": []})
+        self.assertEqual(status["structural_lane"]["status"], "degraded")
+        self.assertEqual(status["overall"], "degraded")
+
+    def test_fully_observed_roster_is_ok(self):
+        status = self.status_for({})
+        self.assertEqual(status["structural_lane"]["status"], "ok")
+        self.assertEqual(status["overall"], "ok")

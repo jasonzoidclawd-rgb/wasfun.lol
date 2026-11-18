@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
+import { levelUpNumbers, type BinSpell } from "./ability-damage";
 
 const DATA_DIR = resolve(__dirname, "..", process.env.MAYHEM_DATA_DIR ?? "data/internal");
 const ABILITIES_PATH = join(DATA_DIR, "abilities.json");
@@ -23,7 +24,7 @@ const CDRAGON_BASE =
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface AbilityStats {
-  baseDamage?: number[]; // per rank [rank1..rank5]
+  baseDamage?: number[]; // one entry per real rank (3 for most ultimates)
   apRatio?: number;
   adRatio?: number; // bonus AD ratio
   totalAdRatio?: number;
@@ -134,6 +135,8 @@ function uniqueCosts(arr: number[]): number[] {
   return vals;
 }
 
+// Only detectDamageType's last resort (no "magic/physical damage" in the text)
+// still reads this name-based guess; stats.*Ratio come from levelUpNumbers.
 function extractRatios(
   spell: SpellData["mSpell"],
 ): { apRatio: number; adRatio: number; totalAdRatio: number; hpRatio: number } {
@@ -218,24 +221,6 @@ function extractRatios(
 
 function round(n: number): number {
   return Math.round(n * 1000) / 1000;
-}
-
-function extractBaseDamage(spell: SpellData["mSpell"]): number[] | undefined {
-  if (!spell) return undefined;
-
-  // Look in DataValues for BaseDamage / SpellBaseDamage
-  const dv = (spell.DataValues ?? []).find((d) =>
-    /base.*damage|spell.*base.*damage/i.test(d.name),
-  );
-  if (dv?.values) return dedup(dv.values);
-
-  // Fallback: first mEffectAmount with values
-  const eff = (spell.mEffectAmount ?? []).find(
-    (e) => e.value && e.value.some((v) => v > 0),
-  );
-  if (eff?.value) return dedup(eff.value);
-
-  return undefined;
 }
 
 function detectCC(
@@ -476,16 +461,15 @@ async function main() {
       const desc = ddDescs[i] || existingAbility.description || "";
 
       if (spell) {
-        // Base damage
-        const baseDmg = extractBaseDamage(spell);
-        if (baseDmg && baseDmg.some((v) => v > 0)) stats.baseDamage = baseDmg;
-
-        // Ratios
-        const ratios = extractRatios(spell);
-        if (ratios.apRatio > 0) stats.apRatio = ratios.apRatio;
-        if (ratios.adRatio > 0) stats.adRatio = ratios.adRatio;
-        if (ratios.totalAdRatio > 0) stats.totalAdRatio = ratios.totalAdRatio;
-        if (ratios.hpRatio > 0) stats.hpRatio = ratios.hpRatio;
+        // Flat damage by rank and the same calculation's ratios, from Riot's
+        // level-up list (scripts/ability-damage.ts)
+        const numbers = levelUpNumbers(spell as BinSpell);
+        if (numbers.baseDamage) stats.baseDamage = numbers.baseDamage;
+        const ratios = numbers.ratios;
+        if ((ratios.apRatio ?? 0) > 0) stats.apRatio = ratios.apRatio;
+        if ((ratios.adRatio ?? 0) > 0) stats.adRatio = ratios.adRatio;
+        if ((ratios.totalAdRatio ?? 0) > 0) stats.totalAdRatio = ratios.totalAdRatio;
+        if ((ratios.hpRatio ?? 0) > 0) stats.hpRatio = ratios.hpRatio;
 
         // Cooldown
         if (spell.cooldownTime) {

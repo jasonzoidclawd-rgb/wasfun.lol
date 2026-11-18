@@ -76,6 +76,26 @@ def lookup(table: dict[str, str], key: str) -> tuple[str, str] | None:
     return (hashed, table[hashed]) if hashed in table else None
 
 
+# What scripts/game_tooltips.py rebuilds every language from. Missing any of
+# them, it would still write all 13 files, silently without that champion's
+# spells, the items or a whole language: the dump fails instead, and the data
+# refresh keeps the previous files.
+REQUIRED_FILES = ("kiwi.bin.json", "items.cdtb.bin.json")
+
+
+def required_misses(manifest: dict[str, Any]) -> list[str]:
+    """The inputs game_tooltips.py needs that this dump could not fetch.
+
+    A champion whose bin answered 404 (-1) has no bin to read; one that failed
+    any other way after the retries (-2) is a gap.
+    """
+    misses = [f"champion:{key}" for key, count in sorted((manifest.get("champions") or {}).items()) if count == -2]
+    found = manifest.get("misses") or {}
+    misses += [name for name in REQUIRED_FILES if name in found]
+    misses += sorted(name for name in found if name.startswith("stringtable:"))
+    return misses
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("out")
@@ -165,6 +185,10 @@ def main(argv: list[str]) -> int:
     manifest["referenced_strings"] = len(referenced)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     print(json.dumps({k: v for k, v in manifest.items() if k != "champions"}, ensure_ascii=False)[:2000])
+    missing = required_misses(manifest)
+    if missing:
+        print(f"tooltip dump incomplete, not building tooltips: {', '.join(missing)}", file=sys.stderr)
+        return 1
     return 0
 
 

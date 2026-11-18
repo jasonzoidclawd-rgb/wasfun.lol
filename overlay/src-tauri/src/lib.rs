@@ -65,6 +65,7 @@ async fn get_game_hash() -> Option<String> {
     );
     let session: serde_json::Value = reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
+        .timeout(lcu::LOCAL_READ_TIMEOUT)
         .build()
         .ok()?
         .get(url)
@@ -91,6 +92,7 @@ async fn get_game_hash() -> Option<String> {
 async fn get_live_player_data() -> Option<LivePlayerData> {
     let client = reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
+        .timeout(lcu::LOCAL_READ_TIMEOUT)
         .build()
         .ok()?;
     let read = |path: &str| {

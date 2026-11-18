@@ -183,6 +183,9 @@ describe("statusLine", () => {
     expect(line({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe(
       "Champion select · builds not added yet (listUnreadable)",
     );
+    expect(line({ step: "answered", outcome: "restoreFailed", sets: 2 })).toBe(
+      "Champion select · the client dropped one of your item sets and refused to take your list back",
+    );
   });
 
   it("stays idle in other game modes", () => {
@@ -313,7 +316,7 @@ describe("diagnosticLines", () => {
     const lines = diagnosticLines(input);
     expect(lines[0]).toContain("1920x1080 px");
     expect(lines.join("\n")).toContain("screen mode: borderless");
-    expect(lines.join("\n")).toContain("Garen level 7, 1 items, 850 gold (garen)");
+    expect(lines.join("\n")).toContain("Garen level 7, 1 items (3078), 850 gold (garen)");
     expect(lines.join("\n")).toContain("pick screen: up, scanning yes, augment pick 2");
     expect(lines.join("\n")).toContain("grades: aramkit 26.20 (2026-10-17), 2 augments for garen");
     expect(lines.join("\n")).toContain("rates: aramkit 26.20 (2026-10-17), 1 augments, 1 live names, no moves, reroll off (game 26.21), no builds");
@@ -409,6 +412,14 @@ describe("diagnosticLines", () => {
       "card reading: ready (game language it_IT, not supported, installed: it-IT)",
     );
     expect(text(null)).toMatch(/card reading: ready$/m);
+  });
+
+  it("says what became of the build card's item icons", () => {
+    expect(diagnosticLines(input).join("\n")).not.toContain("item icons:");
+    const icons = { wanted: 14, drawn: 11, without: 1, waiting: 2, lastError: "the League client is not reachable" };
+    expect(diagnosticLines({ ...input, itemIcons: icons }).join("\n")).toContain(
+      "item icons: 11 of 14 drawn, 1 the client has none for, 2 waiting (last error: the League client is not reachable)",
+    );
   });
 
   it("says what became of the item sets", () => {

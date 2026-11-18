@@ -153,12 +153,10 @@ export function buildPoolProfile(
 // ── Hard pool exclusions ────────────────────────────────────────────
 // Augments that should NEVER be offered to incompatible champions.
 
-/** Augments that only appear for ranged champions. */
+/** Augments that only appear for ranged champions. The Scoped Weapons line is
+ * not here: its text has a melee value ("75 / 50") and melee champions take it. */
 const RANGED_ONLY = new Set([
   "draw-your-sword",      // "Become melee" — only for ranged
-  "scopiest-weapons",     // +250 attack range — meaningless for melee
-  "scopier-weapons",      // +200 attack range
-  "scoped-weapons",       // +75 attack range
 ]);
 
 /** Augments whose core mechanic requires mana as a resource. */
@@ -166,7 +164,6 @@ const MANA_REQUIRED = new Set([
   "juiced",               // consumes % max mana per attack
   "mind-to-matter",       // bonus HP = 50% max mana
   "overflow",             // doubles mana costs for bonus damage
-  "ominous-pact",         // abilities cost health + scale with mana
 ]);
 
 /** Augments that require hard CC (immobilize/ground) to function. */
@@ -298,10 +295,12 @@ export function isInAugmentPool(
 
   // ── Auto-attack augments on pure mages ──
   // If champion is a pure caster (magic damage, high AP, no on-hit, no AD),
-  // exclude basic-attack-focused augments
+  // exclude basic-attack-focused augments. 1.0 is set on the kit's real ratios
+  // (scripts/ability-damage.ts, 26.22): the mages sit at 1.2 (Taliyah, Karthus)
+  // and up; the old 1.5 was tuned on ratios inflated by guessed values.
   if (AUTO_ATTACK_FOCUSED.has(slug)) {
     const isPureCaster = champion.damageType === "magic"
-      && champion.totalApRatio >= 1.5
+      && champion.totalApRatio >= 1.0
       && champion.totalAdRatio < 0.3
       && !champion.hasOnHit;
     if (isPureCaster) return false;

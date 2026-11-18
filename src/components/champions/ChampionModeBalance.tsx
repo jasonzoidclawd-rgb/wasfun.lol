@@ -74,11 +74,11 @@ export async function ChampionModeBalance({
               <div key={row.key} className="min-w-[118px] flex-1 border-l border-[var(--color-border-row)] px-4 py-4 sm:flex-none sm:px-5">
                 <dt className="bc-label whitespace-nowrap">{t(`key.${row.key}`)}</dt>
                 <dd className={`mt-2 font-display text-[30px] font-extrabold leading-none tabular ${TONE[row.tone]}`}>
-                  {formatDelta(row.delta, row.unit)}
+                  {formatDelta(row.delta, row.unit, locale)}
                 </dd>
                 {row.aramDelta !== null && (
                   <dd className="mt-1.5 text-[12.5px] leading-none text-[var(--color-text-muted)]">
-                    {t("aram", { value: formatDelta(row.aramDelta, row.unit) })}
+                    {t("aram", { value: formatDelta(row.aramDelta, row.unit, locale) })}
                   </dd>
                 )}
               </div>

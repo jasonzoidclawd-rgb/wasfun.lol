@@ -62,6 +62,8 @@ export interface AdvisorCopy {
   stanceReroll: string;
   stanceGolden: string;
   needOffers: string;
+  /** Shown for any failed request: the server's reasons are English tokens. */
+  requestFailed: string;
   signIn: string;
   gradeLabels: Record<DecisionGrade, string>;
   /** engine reason/warning code → translated label; an unknown code is not shown */
@@ -170,7 +172,7 @@ export function AdvisorMemberClient({
     } else if (response.status === 401 || response.status === 403) {
       setState("locked");
     } else {
-      setError(response.error);
+      setError(copy.requestFailed);
       setState("error");
     }
   }

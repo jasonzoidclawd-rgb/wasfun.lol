@@ -206,7 +206,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                       <span className="bc-name block">{a.name}</span>
                       {own && games !== null && (
                         <span className="block text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
-                          {tc("pickStagesGames", { games: k(games) })}
+                          {tc("pickStagesGames", { games: k(games, locale) })}
                         </span>
                       )}
                       {/* A metered row simply has no rationale. The one locked

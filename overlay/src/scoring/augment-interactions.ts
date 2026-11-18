@@ -534,17 +534,19 @@ const RULES: InteractionRule[] = [
       const ult = kit.ultStats;
       if (!ult) return { strength: 2, abilities: ["R"], reason: `Seals ultimate permanently — losing R's utility is a major loss` };
       const ultRatio = (ult.apRatio ?? 0) + (ult.adRatio ?? 0) + (ult.totalAdRatio ?? 0);
-      const hasDmg = (ult.baseDamage?.[4] ?? 0) > 100 || ultRatio > 0.3;
+      // The feed ends an ultimate's ladder at its last real rank (three for most).
+      const ultBase = ult.baseDamage?.[ult.baseDamage.length - 1];
+      const hasDmg = (ultBase ?? 0) > 100 || ultRatio > 0.3;
       const hasCC = !!ult.ccType;
       if (hasDmg && hasCC) return {
         strength: 3,
         abilities: ["R"],
-        reason: `R has ${ult.baseDamage?.[4] ?? "?"} base + ${fmt(ultRatio)} ratio AND ${ult.ccType} — devastating loss`,
+        reason: `R has ${ultBase ?? "?"} base + ${fmt(ultRatio)} ratio AND ${ult.ccType} — devastating loss`,
       };
       if (hasDmg) return {
         strength: 3,
         abilities: ["R"],
-        reason: `R deals ${ult.baseDamage?.[4] ?? "?"} base + ${fmt(ultRatio)} scaling — sealing it removes major damage`,
+        reason: `R deals ${ultBase ?? "?"} base + ${fmt(ultRatio)} scaling — sealing it removes major damage`,
       };
       return {
         strength: 2,

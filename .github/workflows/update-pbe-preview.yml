@@ -123,6 +123,9 @@ jobs:
 
       - name: Commit and push PBE preview when it changed
         if: steps.stage.outputs.publish == 'true'
+        env:
+          # This run owns every file it stages: its copy wins over main's.
+          DATA_OVERLAP: ours
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

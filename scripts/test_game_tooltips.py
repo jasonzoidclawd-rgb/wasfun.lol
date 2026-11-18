@@ -1,9 +1,12 @@
 """scripts/game_tooltips.py: Riot's tooltip templates filled with the Mayhem (Kiwi) numbers."""
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from game_tooltips import Gap, Spell, _display_hints, item_owners, item_sections, probe_calculation, render
+from game_tooltips import Gap, build, level_up_label, Spell, _display_hints, item_owners, item_sections, probe_calculation, render
 
 # Sterak's Gage 3053, trimmed from items.cdtb.bin (26.22): Rift Lifeline 90 s, Kiwi 60 s and a 70% shield.
 STERAKS = {"Items/3053": {
@@ -106,6 +109,36 @@ class ProbeTests(unittest.TestCase):
         entry = {"calculations": {"C": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "C"}}}
         with self.assertRaises(Gap):
             probe_calculation(entry, "C", [1])
+
+
+
+class MissingStringsTest(unittest.TestCase):
+    def test_a_missing_stringtable_stops_the_build_instead_of_writing_an_empty_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            (raw / "kiwi.bin.json").write_text("{}")
+            (raw / "strings").mkdir()
+            (raw / "strings" / "en_us.json").write_text(json.dumps({"entries": {}}))
+            with self.assertRaises(SystemExit) as stop:
+                build(raw)
+            self.assertIn("stringtable", str(stop.exception))
+
+class LevelUpLabelTest(unittest.TestCase):
+    # en_us stringtable read 2026-11-18: Spell_ListType_Cooldown and _RechargeTime exist;
+    # _AmmoRechargeTime, _BaseCost and _CastRange do not, and 12 spells in all 13 languages
+    # showed those internal names as their level-up labels.
+    table = {"Spell_ListType_Cooldown": "Cooldown", "Spell_ListType_Cost": "@AbilityResourceName@ Cost",
+             "Spell_Override_X": "Recharge"}
+
+    def test_riot_list_label(self):
+        self.assertEqual(level_up_label({"type": "Cooldown"}, self.table), "Cooldown")
+        self.assertEqual(level_up_label({"type": "Cost"}, self.table), "Cost")
+
+    def test_name_override_wins(self):
+        self.assertEqual(level_up_label({"type": "AmmoRechargeTime", "nameOverride": "Spell_Override_X"}, self.table), "Recharge")
+
+    def test_no_label_is_a_gap_not_the_internal_type(self):
+        self.assertIsNone(level_up_label({"type": "AmmoRechargeTime"}, self.table))
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ export function BuildCardView({
         <span className="bc-title">
           {labels.build} · {card.family}
         </span>
-        <span className="bc-wr">{formatRate(card.wr)} WR</span>
+        <span className="bc-wr">{formatRate(card.wr, locale)} WR</span>
         {card.mostPlayed && <span className="bc-most">{labels.mostBuilt}</span>}
       </div>
       <div className="bc-core">
@@ -81,7 +81,7 @@ export function BuildCardView({
               <span className="bc-row">
                 {items.map((item, index) => tile(item, `${item.id}-${index}`, "small"))}
                 <span className="bc-row-names">{items.map((item) => item.name).join(" · ")}</span>
-                {wr !== null && <span className="bc-row-wr">{formatRate(wr)}</span>}
+                {wr !== null && <span className="bc-row-wr">{formatRate(wr, locale)}</span>}
               </span>
             </Fragment>
           ))}
@@ -94,7 +94,7 @@ export function BuildCardView({
             <span className="bc-row" key={`alt-${index}`}>
               {core.items.map((item, i) => tile(item, `alt-${index}-${item.id}-${i}`, "small"))}
               <span className="bc-row-names">{core.items.map((item) => item.name).join(" › ")}</span>
-              <span className="bc-row-wr">{formatRate(core.wr)}</span>
+              <span className="bc-row-wr">{formatRate(core.wr, locale)}</span>
               {core.mostPlayed && <span className="bc-most">{labels.mostBuilt}</span>}
             </span>
           ))}

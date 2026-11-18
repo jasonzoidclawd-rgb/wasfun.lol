@@ -321,7 +321,7 @@ export interface PatchNotesData {
 // ─── Champion ability profile (from CommunityDragon) ───
 
 export interface AbilityStats {
-  baseDamage?: number[];     // per rank [rank1..rank5]
+  baseDamage?: number[];     // one entry per real rank (3 for most ultimates)
   apRatio?: number;          // AP scaling coefficient
   adRatio?: number;          // bonus AD scaling
   totalAdRatio?: number;     // total AD scaling

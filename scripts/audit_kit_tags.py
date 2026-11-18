@@ -36,8 +36,8 @@ MANALESS = {
 }
 ENERGY = {"akali","kennen","leesin","shen","zed"}
 
-RANGED_ONLY      = {"draw-your-sword","scopiest-weapons","scopier-weapons","scoped-weapons"}
-MANA_REQUIRED    = {"juiced","mind-to-matter","overflow","ominous-pact"}
+RANGED_ONLY      = {"draw-your-sword"}
+MANA_REQUIRED    = {"juiced","mind-to-matter","overflow"}
 CC_REQUIRED      = {"cruelty","courage-of-the-colossus","soul-eater","slap-around","guilty-pleasure","adamant","tormentor"}
 DASH_REQUIRED    = {"shadow-runner","swift-and-safe","outlaws-grit","dashing"}
 SPIN_REQUIRED    = {"spin-to-win"}

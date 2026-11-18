@@ -1,6 +1,6 @@
 import { boxStyle, benchSlot, teamMark } from "../model/clientLayout";
 import type { ChampionRow } from "../model/champSelect";
-import { TIER_CLASS } from "../model/presentation";
+import { formatOneDecimal, TIER_CLASS } from "../model/presentation";
 import { NOTABLE_WR_MOVE, directionOf } from "../model/swap";
 import { localizedTeammates } from "../model/teammateLabels";
 import type { TeammateRow } from "../model/teammates";
@@ -67,7 +67,7 @@ export function MateMarks({ rows, locale }: { rows: readonly TeammateRow[]; loca
         const detail = score
           ? [
               score.share ? labels.share(score.share.player, score.share.champion) : null,
-              labels.kda(score.kda.toFixed(1)),
+              labels.kda(formatOneDecimal(score.kda, locale)),
               score.build !== null ? labels.builds[score.build] : null,
             ]
               .filter((part): part is string => part !== null)
@@ -80,7 +80,7 @@ export function MateMarks({ rows, locale }: { rows: readonly TeammateRow[]; loca
                 {label !== null && <span className={`cs-mate-rank r${label}`}>{labels.ranks[label]}</span>}
                 {score ? (
                   <>
-                    <span className="cs-mate-score">{labels.score(score.score.toFixed(1), score.games)}</span>
+                    <span className="cs-mate-score">{labels.score(formatOneDecimal(score.score, locale), score.games)}</span>
                     <span className="cs-mate-dots" aria-hidden="true">
                       {score.recent.map((win, at) => (
                         <span key={at} className={win ? "w" : "l"} />

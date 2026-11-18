@@ -67,16 +67,49 @@ def _libproc():
     return lib
 
 
+RUNTIMES = {"python", "python3", "node", "npm", "bash", "sh", "zsh", "ruby", "perl", "tar", "cp", "rsync"}
+
+
+def describe(name: str, args: str) -> str:
+    """The command name, plus what a runtime was asked to run ("python3 update_x.py"),
+    so one busy `python3` is not every script the Mini runs. Only a file name, never
+    a path or an argument value."""
+    if name.lower() not in RUNTIMES:
+        return name
+    tokens = args.split()[1:]
+    for index, token in enumerate(tokens):
+        if token in ("-c", "-e"):
+            return f"{name} {token}"  # inline code: never record it
+        if token == "-m" and index + 1 < len(tokens):
+            return f"{name} -m {tokens[index + 1].split('.')[0][:40]}"
+        if token.startswith("-"):
+            continue
+        base = os.path.basename(token)
+        if re.fullmatch(r"[\w.+-]{1,60}", base) and not base.isdigit():
+            return f"{name} {base}"
+    return name
+
+
 def process_list() -> list[tuple[int, str, str]]:
     """(pid, user, command name) for every process."""
     out = subprocess.run(
         ["ps", "-axo", "pid=,user=,comm="], capture_output=True, text=True, check=False
     ).stdout
+    argv = subprocess.run(
+        ["ps", "-axo", "pid=,args="], capture_output=True, text=True, check=False
+    ).stdout
+    args_of: dict[int, str] = {}
+    for line in argv.splitlines():
+        parts = line.split(None, 1)
+        if len(parts) == 2 and parts[0].isdigit():
+            args_of[int(parts[0])] = parts[1]
     rows = []
     for line in out.splitlines():
         parts = line.split(None, 2)
         if len(parts) == 3 and parts[0].isdigit():
-            rows.append((int(parts[0]), parts[1], os.path.basename(parts[2].strip())))
+            pid = int(parts[0])
+            name = os.path.basename(parts[2].strip())
+            rows.append((pid, parts[1], describe(name, args_of.get(pid, ""))))
     return rows
 
 

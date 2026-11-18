@@ -5,6 +5,7 @@ import {
   pickWinRate,
   poolIsCurrent,
   rerollBeatsBest,
+  withheldRates,
   type AugmentRate,
   type ChampionRates,
 } from "./reroll";
@@ -250,5 +251,28 @@ describe("pick rates and the win rate's change", () => {
     expect(pickPickRate(rate, 2)).toEqual({ pr: 30.1, pick: null });
     expect(pickPickRate(rate, null)).toEqual({ pr: 30.1, pick: null });
     expect(pickPickRate(rates.augments["plain-row"], 1)).toBeNull();
+  });
+});
+
+describe("withheldRates", () => {
+  const answer = {
+    provider: "aramkit", patch: "26.22", dataDate: "2026-11-17", gamePatch: "26.22", changeSince: null,
+    augments: { "tank-engine": { rarity: "gold" } as AugmentRate },
+    tiers: { "tank-engine": 2 }, pool: { "tank-engine": 2 },
+    live: [{ slug: "tank-engine", rarity: "gold", names: ["Tank Engine"] }],
+    builds: null, pairs: [{} as ChampionRates["pairs"][number]],
+  } satisfies ChampionRates;
+
+  it("takes the rates, tiers, reroll pool and pairs out of an answer fetched before the switch", () => {
+    const off = withheldRates(answer, true);
+    expect(off.augments).toEqual({});
+    expect(off.tiers).toBeNull();
+    expect(off.pool).toBeNull();
+    expect(off.pairs).toEqual([]);
+    expect(off.live).toBe(answer.live);
+  });
+
+  it("leaves the answer alone while the site sends statistics", () => {
+    expect(withheldRates(answer, false)).toBe(answer);
   });
 });

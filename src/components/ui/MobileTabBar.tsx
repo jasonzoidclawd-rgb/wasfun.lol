@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, Link } from "@/i18n/navigation";
 import { PLAN_TAB, isNavActive } from "@/components/ui/nav-config";
@@ -36,6 +36,15 @@ export function MobileTabBar() {
   const signedOut = !hint?.signedIn && serverSignedIn === false;
   // A page that lives in the More sheet lights the More tab, so the bar never shows nothing selected.
   const inMore = MORE_LINKS.some((item) => isNavActive(pathname, [item.href]));
+  // Escape closes the sheet, as it does any dialog.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMoreOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [moreOpen]);
 
   const isActive = (href: string, match: readonly (string | RegExp)[]) =>
     href === "/" ? pathname === "/" : isNavActive(pathname, match);
@@ -59,6 +68,7 @@ export function MobileTabBar() {
             className="fixed inset-0 z-50 bg-[rgba(5,4,9,0.6)] md:hidden"
           />
           <div
+            id="mobile-more-sheet"
             role="dialog"
             aria-label={t("more")}
             className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-[51] border-t border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-4 pb-3 pt-1.5 md:hidden"
@@ -97,7 +107,7 @@ export function MobileTabBar() {
             </Link>
           );
         })}
-        <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)} className={tabClass(moreOpen || inMore)}>
+        <button type="button" aria-expanded={moreOpen} aria-controls="mobile-more-sheet" onClick={() => setMoreOpen((v) => !v)} className={tabClass(moreOpen || inMore)}>
           {dot(moreOpen || inMore)}
           {t("more")}
         </button>

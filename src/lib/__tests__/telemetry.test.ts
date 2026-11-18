@@ -451,6 +451,59 @@ describe("telemetry upload handler", () => {
     }
   });
 
+  test.each([
+    ["dedupe", { knownGameHashes: async () => { throw new Error("ingested_games read failed: timeout"); } }],
+    ["daily cap", { gamesInLastDay: async () => { throw new Error("telemetry_batches read failed: timeout"); } }],
+  ] as const)("answers 503 and stores nothing when the %s lookup fails", async (_name, failing) => {
+    // A failed read is neither "nothing seen" nor "no games today".
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const puts: string[] = [];
+    try {
+      const anonymous = { resolveDeviceToken: async () => ({ deviceId: "d1", userId: null }) };
+      const request = new Request("http://test.local", {
+        method: "POST",
+        headers: { authorization: "Bearer good-token" },
+        body: JSON.stringify([validMatch()]),
+      });
+      const response = await handleTelemetryUpload(
+        request,
+        deps({ ...anonymous, ...failing, putBatch: async (key) => { puts.push(key); } }),
+      );
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({ error: "storage-unavailable" });
+      expect(puts).toEqual([]);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  test("answers 503 when the receipt is not saved, so the overlay keeps the batch", async () => {
+    // Stored in R2 but without a receipt, a batch is never processed: an
+    // "accepted" answer would make the overlay delete its only other copy.
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const request = new Request("http://test.local", {
+        method: "POST",
+        headers: { authorization: "Bearer good-token" },
+        body: JSON.stringify([validMatch()]),
+      });
+      const response = await handleTelemetryUpload(
+        request,
+        deps({
+          recordBatch: async () => {
+            throw new Error("telemetry_batches insert failed: timeout");
+          },
+        }),
+      );
+      expect(response.status).toBe(503);
+      expect(response.headers.get("Retry-After")).toBe("3600");
+      expect(await response.json()).toEqual({ error: "storage-unavailable" });
+      expect(log).toHaveBeenCalledTimes(1);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   test("a device lookup that failed is 503, not an invalid token", async () => {
     const request = new Request("http://test.local", {
       method: "POST",

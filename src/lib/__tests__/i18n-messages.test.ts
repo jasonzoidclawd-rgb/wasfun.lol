@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { routing } from "@/i18n/routing";
 
@@ -146,5 +146,30 @@ describe("i18n messages", () => {
       expect(text, `${locale}:augList.metaThin`).toEqual(expect.any(String));
       expect(text, `${locale}:augList.metaThin`).not.toMatch(/\d|\{[^}]*\}/);
     }
+  });
+
+  test("no locale page shows a developer command or an English data-missing sentence", () => {
+    // The items list showed "Items data not yet generated. Run npm run update-data" in all 13 languages.
+    const root = path.join(process.cwd(), "src", "app", "[locale]");
+    const pages = (readdirSync(root, { recursive: true }) as string[]).filter((file) => /\.tsx$/.test(file));
+    const offenders = pages.filter((file) => /npm run|not yet generated/i.test(readFileSync(path.join(root, file), "utf-8")));
+    expect(offenders).toEqual([]);
+  });
+
+  test("no rendered number is written with toFixed, which puts a point in every language", () => {
+    // Champion pages showed "+2.5%", patch notes "0.35" and game counts "8.3k" on /de and /fr.
+    const notShown: Record<string, string> = {
+      "src/components/champions/ChampionsIndex.tsx": "no page renders it",
+      "src/lib/seo/champion-detail.ts": "JSON-LD values, read by machines",
+      "src/lib/scoring/augment-interactions.ts": "English reasons only tests read",
+      "src/lib/riot/augment-slots.ts": "pipeline diagnostics",
+    };
+    const offenders = ["src/app", "src/components", "src/lib"].flatMap((dir) =>
+      (readdirSync(path.join(process.cwd(), dir), { recursive: true }) as string[])
+        .map((file) => path.join(dir, file))
+        .filter((file) => /\.tsx?$/.test(file) && !/__tests__|\.test\.ts$/.test(file) && !(file in notShown))
+        .filter((file) => /\.toFixed\(/.test(readFileSync(path.join(process.cwd(), file), "utf-8"))),
+    );
+    expect(offenders).toEqual([]);
   });
 });

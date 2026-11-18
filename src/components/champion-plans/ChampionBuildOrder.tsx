@@ -84,7 +84,7 @@ export function ChampionBuildOrder({
           {t("title", { champion })}
         </h2>
         <span className="font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-          {builds.games != null ? t("meta", { games: k(builds.games), source }) : source}
+          {builds.games != null ? t("meta", { games: k(builds.games, locale), source }) : source}
         </span>
       </div>
 
@@ -128,7 +128,7 @@ export function ChampionBuildOrder({
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-semibold text-[var(--color-text-primary)]">{c.items.map(name).join(" · ")}</span>
                       <span className="flex flex-wrap items-center gap-x-2 text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">
-                        {tc("pickStagesGames", { games: k(c.games) })}
+                        {tc("pickStagesGames", { games: k(c.games, locale) })}
                         {c.mostBuilt && <MostBuiltTag>{t("mostBuilt")}</MostBuiltTag>}
                       </span>
                     </span>
@@ -141,7 +141,7 @@ export function ChampionBuildOrder({
                 <div className="min-w-0 border border-[var(--color-border-row)] bg-[var(--color-bg-card)] p-4">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className={SUB}>{t("route")}</span>
-                    <span className="text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">{tc("pickStagesGames", { games: k(route.games) })}</span>
+                    <span className="text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">{tc("pickStagesGames", { games: k(route.games, locale) })}</span>
                   </div>
                   <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
                     {route.order.map((id, i) => (

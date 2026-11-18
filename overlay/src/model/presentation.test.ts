@@ -3,6 +3,8 @@ import {
   badgeLocale,
   cardTier,
   formatChance,
+  formatOneDecimal,
+  formatRate,
   localizedPending,
   localizedPickRateLabel,
   localizedChampSelect,
@@ -133,14 +135,34 @@ describe("formatChance", () => {
   it("keeps a small chance from reading as zero", () => {
     // Smolder's silver pool: one better card among 30 is 3.3%, which a whole number turned into "3%",
     // and anything under half a percent into "0%"
-    expect(formatChance(1 / 30)).toBe("3.3%");
-    expect(formatChance(0.004)).toBe("0.4%");
-    expect(formatChance(0.25)).toBe("25.0%");
-    expect(formatChance(0.5)).toBe("50.0%");
+    expect(formatChance(1 / 30, "en")).toBe("3.3%");
+    expect(formatChance(0.004, "en")).toBe("0.4%");
+    expect(formatChance(0.25, "en")).toBe("25.0%");
+    expect(formatChance(0.5, "en")).toBe("50.0%");
+  });
+
+  it("writes the decimal the player's language writes", () => {
+    expect(formatChance(1 / 30, "de")).toBe("3,3%");
   });
 
   it("says plain 0% only when nothing can beat the best card", () => {
-    expect(formatChance(0)).toBe("0%");
-    expect(formatChance(1)).toBe("100%");
+    expect(formatChance(0, "en")).toBe("0%");
+    expect(formatChance(1, "en")).toBe("100%");
+  });
+});
+
+describe("formatRate", () => {
+  // The overlay wrote "54.3%" in every language; German, French, Polish, Russian,
+  // Turkish, Vietnamese, Spanish and Brazilian Portuguese write a decimal comma.
+  it("uses the player's decimal mark", () => {
+    expect(formatRate(54.25, "en-US")).toBe("54.3%");
+    expect(formatRate(54.25, "de-DE")).toBe("54,3%");
+    expect(formatRate(54.25, "fr")).toBe("54,3 %");
+    expect(formatRate(54, "zh-TW")).toBe("54.0%");
+  });
+
+  it("never groups thousands and keeps one decimal for scores and points", () => {
+    expect(formatOneDecimal(1234.56, "de")).toBe("1234,6");
+    expect(formatOneDecimal(3, "en")).toBe("3.0");
   });
 });

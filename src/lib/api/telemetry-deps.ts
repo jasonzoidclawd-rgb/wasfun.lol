@@ -45,20 +45,24 @@ export function createTelemetryDeps(): TelemetryDeps {
     gamesInLastDay: async (deviceId) => {
       const service = createServiceClient();
       const since = new Date(Date.now() - 24 * 3600_000).toISOString();
-      const { data } = await service
+      const { data, error } = await service
         .from("telemetry_batches")
         .select("game_count")
         .eq("device_id", deviceId)
         .gte("created_at", since);
+      // A failed read is not "no games today": the daily cap would not apply.
+      if (error) throw new Error(`telemetry_batches read failed: ${error.message}`);
       return (data ?? []).reduce((sum, row) => sum + ((row.game_count as number) ?? 0), 0);
     },
 
     knownGameHashes: async (gameHashes) => {
       const service = createServiceClient();
-      const { data } = await service
+      const { data, error } = await service
         .from("ingested_games")
         .select("game_hash")
         .in("game_hash", gameHashes);
+      // A failed read is not "none seen": every match would be stored again.
+      if (error) throw new Error(`ingested_games read failed: ${error.message}`);
       return new Set((data ?? []).map((row) => row.game_hash as string));
     },
 
@@ -68,7 +72,9 @@ export function createTelemetryDeps(): TelemetryDeps {
 
     recordBatch: async ({ deviceId, userId, r2Key, gameHashes }) => {
       const service = createServiceClient();
-      const { data: batch } = await service
+      // Without this receipt the stored batch is never processed: a failed
+      // write throws, the upload answers 503, and the overlay keeps its copy.
+      const { data: batch, error } = await service
         .from("telemetry_batches")
         .insert({
           device_id: deviceId,
@@ -79,9 +85,9 @@ export function createTelemetryDeps(): TelemetryDeps {
         })
         .select("id")
         .single();
-      if (!batch) return;
+      if (error || !batch) throw new Error(`telemetry_batches insert failed: ${error?.message ?? "no row returned"}`);
       // Idempotent dedupe rows; ignore conflicts from a racing duplicate upload.
-      await service.from("ingested_games").upsert(
+      const { error: dedupeError } = await service.from("ingested_games").upsert(
         gameHashes.map((hash) => ({
           game_hash: hash,
           batch_id: batch.id,
@@ -89,6 +95,7 @@ export function createTelemetryDeps(): TelemetryDeps {
         })),
         { onConflict: "game_hash", ignoreDuplicates: true },
       );
+      if (dedupeError) throw new Error(`ingested_games write failed: ${dedupeError.message}`);
     },
 
     createDeviceCode: async (platform) => {

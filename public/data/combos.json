@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-16T01:31:14.289825+00:00",
+  "scraped_at": "2026-11-17T04:17:37.426862+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -35,17 +35,17 @@
     },
     {
       "champion": "akali",
-      "augment": "From Downtown",
+      "augment": "Master of Duality",
       "tier": "S"
     },
     {
       "champion": "akali",
-      "augment": "Infernal Conduit",
+      "augment": "Searing Dawn",
       "tier": "S"
     },
     {
       "champion": "akali",
-      "augment": "Jeweled Gauntlet",
+      "augment": "Take'em Down Down Down",
       "tier": "S"
     },
     {
@@ -80,17 +80,17 @@
     },
     {
       "champion": "amumu",
+      "augment": "Back To Basics",
+      "tier": "S"
+    },
+    {
+      "champion": "amumu",
       "augment": "Biggest Snowball Ever",
       "tier": "S"
     },
     {
       "champion": "amumu",
-      "augment": "Mad Scientist",
-      "tier": "S"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Master of Duality",
+      "augment": "Bread And Butter",
       "tier": "S"
     },
     {
@@ -210,32 +210,17 @@
     },
     {
       "champion": "belveth",
-      "augment": "Bolstered",
-      "tier": "S"
-    },
-    {
-      "champion": "belveth",
       "augment": "Chain Reaction",
       "tier": "S"
     },
     {
       "champion": "belveth",
-      "augment": "From Downtown",
+      "augment": "Group Hug",
       "tier": "S"
     },
     {
-      "champion": "blitzcrank",
-      "augment": "From Downtown",
-      "tier": "S"
-    },
-    {
-      "champion": "blitzcrank",
-      "augment": "Jeweled Gauntlet",
-      "tier": "S"
-    },
-    {
-      "champion": "blitzcrank",
-      "augment": "Multishot",
+      "champion": "belveth",
+      "augment": "Master of Duality",
       "tier": "S"
     },
     {
@@ -455,12 +440,12 @@
     },
     {
       "champion": "fiddlesticks",
-      "augment": "Firebrand",
+      "augment": "Group Hug",
       "tier": "S"
     },
     {
       "champion": "fiddlesticks",
-      "augment": "Group Hug",
+      "augment": "Infernal Conduit",
       "tier": "S"
     },
     {
@@ -481,6 +466,11 @@
     {
       "champion": "fizz",
       "augment": "Chain Reaction",
+      "tier": "S"
+    },
+    {
+      "champion": "fizz",
+      "augment": "Jeweled Gauntlet",
       "tier": "S"
     },
     {
@@ -1110,11 +1100,6 @@
     },
     {
       "champion": "monkeyking",
-      "augment": "Jeweled Gauntlet",
-      "tier": "S"
-    },
-    {
-      "champion": "monkeyking",
       "augment": "Vulnerability",
       "tier": "S"
     },
@@ -1130,7 +1115,7 @@
     },
     {
       "champion": "mordekaiser",
-      "augment": "Mercy's Strike",
+      "augment": "Ravenous Bind",
       "tier": "S"
     },
     {
@@ -1254,21 +1239,6 @@
       "tier": "S"
     },
     {
-      "champion": "nocturne",
-      "augment": "From Downtown",
-      "tier": "S"
-    },
-    {
-      "champion": "nocturne",
-      "augment": "Multishot",
-      "tier": "S"
-    },
-    {
-      "champion": "nocturne",
-      "augment": "Spell Split",
-      "tier": "S"
-    },
-    {
       "champion": "nunu",
       "augment": "Bolstered",
       "tier": "S"
@@ -1335,7 +1305,7 @@
     },
     {
       "champion": "pantheon",
-      "augment": "Jeweled Gauntlet",
+      "augment": "Mercy's Strike",
       "tier": "S"
     },
     {
@@ -1355,17 +1325,7 @@
     },
     {
       "champion": "pyke",
-      "augment": "Jeweled Gauntlet",
-      "tier": "S"
-    },
-    {
-      "champion": "pyke",
-      "augment": "Multishot",
-      "tier": "S"
-    },
-    {
-      "champion": "pyke",
-      "augment": "Spell Split",
+      "augment": "Vulnerability",
       "tier": "S"
     },
     {
@@ -1376,16 +1336,6 @@
     {
       "champion": "quinn",
       "augment": "Chain Reaction",
-      "tier": "S"
-    },
-    {
-      "champion": "quinn",
-      "augment": "Jeweled Gauntlet",
-      "tier": "S"
-    },
-    {
-      "champion": "quinn",
-      "augment": "Vulnerability",
       "tier": "S"
     },
     {
@@ -1611,11 +1561,6 @@
     {
       "champion": "shaco",
       "augment": "Big Shot",
-      "tier": "S"
-    },
-    {
-      "champion": "shen",
-      "augment": "Jeweled Gauntlet",
       "tier": "S"
     },
     {
@@ -1895,7 +1840,7 @@
     },
     {
       "champion": "tryndamere",
-      "augment": "Jeweled Gauntlet",
+      "augment": "Mercy's Strike",
       "tier": "S"
     },
     {
@@ -1920,17 +1865,17 @@
     },
     {
       "champion": "udyr",
+      "augment": "Back To Basics",
+      "tier": "S"
+    },
+    {
+      "champion": "udyr",
+      "augment": "Biggest Snowball Ever",
+      "tier": "S"
+    },
+    {
+      "champion": "udyr",
       "augment": "Bolstered",
-      "tier": "S"
-    },
-    {
-      "champion": "udyr",
-      "augment": "Group Hug",
-      "tier": "S"
-    },
-    {
-      "champion": "udyr",
-      "augment": "Ravenous Bind",
       "tier": "S"
     },
     {

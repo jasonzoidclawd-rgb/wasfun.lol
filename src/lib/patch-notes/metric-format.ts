@@ -1,3 +1,4 @@
+import { formatUpTo } from "@/lib/i18n/format-decimal";
 import { formatPbeValue } from "./pbe";
 
 /**
@@ -127,10 +128,10 @@ export function parseMetricValue(raw: unknown): MetricValue {
   return text ? { type: "text", value: text } : { type: "empty" };
 }
 
-/** 3.0 → "3", 0.30000000000000004 → "0.3"; Riot prints values the same way. */
-export function formatNumber(value: number): string {
+/** 3.0 → "3", 0.30000000000000004 → "0.3" ("0,3" in German); Riot prints values the same way. */
+export function formatNumber(value: number, locale: string): string {
   if (!Number.isFinite(value)) return String(value);
-  return String(Number(value.toFixed(4)));
+  return formatUpTo(value, 4, locale);
 }
 
 export interface TextDiffPart {
@@ -216,10 +217,10 @@ export interface RankDiff {
 }
 
 /** Per-rank comparison for equal-length numeric arrays (cooldowns, costs). */
-export function diffRanks(before: number[], after: number[]): RankDiff | null {
+export function diffRanks(before: number[], after: number[], locale: string): RankDiff | null {
   if (before.length !== after.length || before.length === 0) return null;
-  const b = before.map(formatNumber);
-  const a = after.map(formatNumber);
+  const b = before.map((value) => formatNumber(value, locale));
+  const a = after.map((value) => formatNumber(value, locale));
   // "16/16/16/16/16" collapses to one value, as Riot writes flat values.
   const flat = (values: string[]) => values.every((value) => value === values[0]);
   if (flat(b) && flat(a)) {

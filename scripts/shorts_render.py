@@ -212,13 +212,16 @@ def check_lines(board: dict) -> list[str]:
     return [line for line in lines if line]
 
 
-def check(board: dict) -> list[str]:
+def check(board: dict, current: str | None = None) -> list[str]:
+    """The ledger check before a render; `current` defaults to the live game patch."""
     import shorts_ledger as ledger
 
     claims = ledger.validate_ledger(json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8")))
-    status = json.loads((ROOT / "public/data/pipeline-status.json").read_text(encoding="utf-8"))
+    if current is None:
+        status = json.loads((ROOT / "public/data/pipeline-status.json").read_text(encoding="utf-8"))
+        current = status["structural"]["patch"]
     banned = ledger.load_banned(ROOT / "docs/shorts/voice.zh-TW.md")
-    return ledger.check_script("\n".join(check_lines(board)), claims, status["structural"]["patch"], banned)
+    return ledger.check_script("\n".join(check_lines(board)), claims, current, banned)
 
 
 def fetch(ref: str, cache: Path, base: Path) -> Path:

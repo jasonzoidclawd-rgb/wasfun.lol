@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -92,10 +93,10 @@ export function balanceRows(entry: ChampionModeBalance): BalanceRow[] {
 }
 
 /** "+5%", "−15", "0%": a true minus sign, no decimals unless needed. */
-export function formatDelta(delta: number, unit: "%" | ""): string {
+export function formatDelta(delta: number, unit: "%" | "", locale: string): string {
   const abs = Math.abs(delta);
   const sign = delta > 0 ? "+" : delta < 0 ? "−" : "";
-  return `${sign}${Number.isInteger(abs) ? abs : abs.toFixed(1)}${unit}`;
+  return `${sign}${Number.isInteger(abs) ? abs : formatDecimal(abs, 1, locale)}${unit}`;
 }
 
 const KEY_REFS: Record<string, string> = { I: "passive", P: "passive", Q: "Q", W: "W", E: "E", R: "R" };

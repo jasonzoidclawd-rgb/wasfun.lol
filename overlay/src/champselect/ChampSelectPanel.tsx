@@ -26,6 +26,7 @@ import { BuildCardView } from "../overlay/BuildCard";
 import { makeChampionIdResolver } from "../overlay/engine";
 import { useOverlayData, usePolledCommand } from "../overlay/hooks";
 import { useChampionRates } from "../overlay/useChampionRates";
+import { withheldRates } from "../model/reroll";
 import { useItemIcons } from "../overlay/useItemIcons";
 import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
@@ -83,7 +84,7 @@ export default function ChampSelectPanel() {
   const builds = rates.status === "ready" ? rates.rates.builds : null;
   const styles: StyleBuildLine[] = useMemo(() => {
     if (rates.status !== "ready") return [];
-    const { augments, live } = rates.rates;
+    const { augments, live } = withheldRates(rates.rates, data?.withheld?.augmentStats === true);
     const language = nameLocale(navigator.language);
     const itemName = (id: string) => {
       const names = builds?.items[id]?.names;
@@ -101,7 +102,7 @@ export default function ChampSelectPanel() {
       coreWr: style.coreWr,
       augments: style.augments.map((augment) => ({ ...augment, name: augmentName(augment.slug) })),
     }));
-  }, [rates, builds, augmentBySlug, locale]);
+  }, [rates, builds, augmentBySlug, locale, data]);
   const itemIcons = useItemIcons([...(build ? cardItemIds(build) : []), ...styles.flatMap((style) => style.core.map((item) => item.id))]);
 
   if (!view) return <div className="cs-stage" />;
@@ -290,8 +291,8 @@ function OwnChampion(props: PortraitProps) {
       <div className="cs-hero-text">
         <span className="cs-name">{props.name}</span>
         <span className="cs-hero-rates">
-          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr)}</span>}
-          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr)}</span>}
+          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr, navigator.language)}</span>}
+          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr, navigator.language)}</span>}
         </span>
       </div>
     </div>
@@ -330,7 +331,7 @@ function TeamCard({
         <h3>{title}</h3>
         {sum && (
           <div className="cs-team-line">
-            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            <span className="cs-team-wr">{formatRate(sum.average, locale)}</span>
             {change(sum.edge)}
             <span className="cs-note">{note}</span>
           </div>
@@ -351,7 +352,7 @@ function TeamCard({
         </div>
         {sum && (
           <div className="cs-team-sum">
-            <span className="cs-team-wr">{formatRate(sum.average)}</span>
+            <span className="cs-team-wr">{formatRate(sum.average, locale)}</span>
             <Change direction={directionOf(sum.edge)} points={sum.edge} quiet={Math.abs(sum.edge) < NOTABLE_WR_MOVE} className="cs-gap" />
           </div>
         )}

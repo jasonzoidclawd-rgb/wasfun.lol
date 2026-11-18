@@ -308,12 +308,24 @@ def bing_rows(payload: Any) -> list[dict[str, Any]]:
     return [row for row in rows or [] if isinstance(row, dict)]
 
 
+def bing_host(url: Any) -> str | None:
+    """Host of a Bing site URL; Bing may list a site without its scheme."""
+    text = str(url or "").strip()
+    return urllib.parse.urlparse(text if "://" in text else "https://" + text).hostname
+
+
+def bing_sites_seen(sites: list[dict[str, Any]]) -> str:
+    """The sites a key's account holds, for the error line (URLs are not secret)."""
+    seen = [str(row.get("Url") or "") + ("" if row.get("IsVerified", True) else "（未驗證）") for row in sites]
+    return "、".join(seen[:5]) if seen else "沒有任何網站"
+
+
 def bing_site(sites: list[dict[str, Any]]) -> str | None:
     """The verified wasfun.lol property, whichever host it was added under."""
     candidates = [
         str(row.get("Url") or "")
         for row in sites
-        if row.get("IsVerified", True) and urllib.parse.urlparse(str(row.get("Url") or "")).hostname in ("wasfun.lol", "www.wasfun.lol")
+        if row.get("IsVerified", True) and bing_host(row.get("Url")) in ("wasfun.lol", "www.wasfun.lol")
     ]
     # Prefer the apex, the site's canonical origin (src/lib/site.ts).
     candidates.sort(key=lambda url: "www." in url)
@@ -345,9 +357,10 @@ def collect_bing(api_key: str | None, today: date, fetch: Fetch = http_json) -> 
         return bing_rows(fetch(BING_API + method + "?" + urllib.parse.urlencode(params), {}))
 
     try:
-        site = bing_site(call("GetUserSites"))
+        sites = call("GetUserSites")
+        site = bing_site(sites)
         if not site:
-            return {"status": "error", "error": "這把金鑰的帳號裡找不到已驗證的 wasfun.lol 網站"}
+            return {"status": "error", "error": f"這把金鑰的帳號裡找不到已驗證的 wasfun.lol 網站（看到：{bing_sites_seen(sites)}）"}
         traffic = call("GetRankAndTrafficStats", site)
         queries = call("GetQueryStats", site)
         pages = call("GetPageStats", site)

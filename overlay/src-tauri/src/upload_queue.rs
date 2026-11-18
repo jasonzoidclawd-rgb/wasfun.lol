@@ -164,7 +164,9 @@ impl UploadQueue {
             return Ok(RetryMetadata::default());
         }
         let bytes = std::fs::read(path).map_err(|error| error.to_string())?;
-        serde_json::from_slice(&bytes).map_err(|error| error.to_string())
+        // The file only times the next attempt: one cut short by a crash means
+        // try now, not never.
+        Ok(serde_json::from_slice(&bytes).unwrap_or_default())
     }
 
     fn write_retry_metadata(
@@ -390,5 +392,21 @@ mod tests {
             serde_json::from_slice(&std::fs::read(metadata_path(&batch_path)).unwrap()).unwrap();
         assert_eq!(meta["attempts"], 27);
         assert_eq!(meta["lastError"], "network: timed out");
+    }
+
+    #[test]
+    fn a_batch_with_unreadable_retry_metadata_is_sent_again_not_stuck() {
+        let temp = tempfile::tempdir().unwrap();
+        let queue = UploadQueue::new(temp.path().to_path_buf()).unwrap();
+        let batch_path = temp.path().join("batch-1-00000000.json.gz");
+        std::fs::write(&batch_path, b"").unwrap();
+        // A write cut short by a crash.
+        std::fs::write(metadata_path(&batch_path), br#"{"attempts":3,"nextAtt"#).unwrap();
+
+        assert_eq!(queue.due_batches(5).unwrap(), vec![batch_path.clone()]);
+        queue.mark_failure(&batch_path, 10, "network: timed out").unwrap();
+        let meta: Value =
+            serde_json::from_slice(&std::fs::read(metadata_path(&batch_path)).unwrap()).unwrap();
+        assert_eq!(meta["attempts"], 1);
     }
 }

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,14 +32,14 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
 
 
 def _numeric_win_rate(value: Any) -> float | None:
+    """A finite number, else None (counted as a row without a win rate)."""
     if isinstance(value, bool):
         return None
-    if isinstance(value, (int, float)):
-        return float(value)
     try:
-        return float(str(value).rstrip("%"))
+        parsed = float(value) if isinstance(value, (int, float)) else float(str(value).rstrip("%"))
     except (TypeError, ValueError):
         return None
+    return parsed if math.isfinite(parsed) else None
 
 
 def _identity_lookup(identity_map: dict[str, Any]) -> dict[str, str]:

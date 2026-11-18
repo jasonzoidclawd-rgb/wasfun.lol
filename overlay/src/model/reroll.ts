@@ -118,6 +118,17 @@ export interface ChampionRates {
   pairs: AugmentPair[];
 }
 
+/**
+ * The answer with its augment statistics taken out when the site withholds them
+ * (WASFUN_AUGMENT_STATS off). Rates are fetched once per champion, so an answer
+ * from before the switch would otherwise keep its win rates and tiers on the
+ * cards for the rest of the game. Names and item builds stay.
+ */
+export function withheldRates(rates: ChampionRates, augmentStatsWithheld: boolean): ChampionRates {
+  if (!augmentStatsWithheld) return rates;
+  return { ...rates, augments: {}, tiers: null, pool: null, pairs: [] };
+}
+
 const RARITIES = new Set(["silver", "gold", "prismatic"]);
 const isRate = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
