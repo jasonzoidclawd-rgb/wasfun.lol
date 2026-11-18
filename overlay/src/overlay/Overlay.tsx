@@ -5,7 +5,7 @@ import { comboFor } from "../model/combos";
 import { allNames, displayName } from "../model/names";
 import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
-import { poolIsCurrent, rerollBeatsBest } from "../model/reroll";
+import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
 import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
 import { Badge, type BadgeCombo, type BadgeSwap } from "./Badge";
@@ -120,7 +120,8 @@ export default function Overlay() {
   // ARAMKit grades that the catalog wrongly lists as removed.
   const fetched = useMemo(() => {
     if (ratesState.status !== "ready") return null;
-    return data ? withGradedAugments(ratesState.rates, data.augments) : ratesState.rates;
+    const rates = data ? withGradedAugments(ratesState.rates, data.augments) : ratesState.rates;
+    return withheldRates(rates, data?.withheld?.augmentStats === true);
   }, [ratesState, data]);
   // An augment's name in the player's language, for the title of its set.
   const augmentSetName = useMemo(() => {
