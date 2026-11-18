@@ -183,6 +183,9 @@ describe("statusLine", () => {
     expect(line({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe(
       "Champion select · builds not added yet (listUnreadable)",
     );
+    expect(line({ step: "answered", outcome: "restoreFailed", sets: 2 })).toBe(
+      "Champion select · the client dropped one of your item sets and refused to take your list back",
+    );
   });
 
   it("stays idle in other game modes", () => {

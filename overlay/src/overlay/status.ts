@@ -104,6 +104,8 @@ function champSelectLine(state: ItemSetImportState): string {
           return `${prefix}${builds(state.sets)} ${state.sets === 1 ? "is" : "are"} in the shop's Recommended tab`;
         case "disabled":
           return `${prefix}builds for the shop are off in the tray`;
+        case "restoreFailed":
+          return `${prefix}the client dropped one of your item sets and refused to take your list back`;
         default:
           return `${prefix}builds not added yet (${state.outcome})`;
       }
