@@ -736,35 +736,89 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
             .collect();
     }
 
+    read_pending_games(state, &client, &mut runtime, &catalog, &puuid).await
+}
+
+/// The two reads the history loop makes of the client.
+trait GameReads {
+    async fn game(&self, game_id: &str) -> Result<serde_json::Value, String>;
+    async fn in_game(&self) -> Result<bool, String>;
+}
+
+impl GameReads for LcuClient {
+    async fn game(&self, game_id: &str) -> Result<serde_json::Value, String> {
+        LcuClient::game(self, game_id).await
+    }
+
+    async fn in_game(&self) -> Result<bool, String> {
+        LcuClient::in_game(self).await
+    }
+}
+
+/// Reads and queues up to `GAMES_PER_TICK` pending games. A game counts as
+/// sent once it is reserved, so the reserved ones are queued even when a later
+/// read fails; the failure is returned after.
+async fn read_pending_games(
+    state: &CollectorState,
+    client: &impl GameReads,
+    runtime: &mut CollectorRuntime,
+    catalog: &MatchCatalog,
+    puuid: &str,
+) -> Result<(), String> {
     let mut exports = Vec::new();
+    let mut failure = None;
     for _ in 0..GAMES_PER_TICK {
         let Some(game_id) = runtime.pending.pop_front() else {
             break;
         };
-        let detail = client.game(&game_id).await?;
+        let detail = match client.game(&game_id).await {
+            Ok(detail) => detail,
+            Err(error) => {
+                runtime.pending.push_front(game_id);
+                failure = Some(error);
+                break;
+            }
+        };
         // The player started a game meanwhile: stop reading the client.
-        if client.in_game().await? {
-            runtime.pending.push_front(game_id);
-            break;
+        match client.in_game().await {
+            Ok(false) => {}
+            Ok(true) => {
+                runtime.pending.push_front(game_id);
+                break;
+            }
+            Err(error) => {
+                runtime.pending.push_front(game_id);
+                failure = Some(error);
+                break;
+            }
         }
-        state.remember_last_game(last_game_of(&detail, &catalog, &puuid, &game_id));
+        state.remember_last_game(last_game_of(&detail, catalog, puuid, &game_id));
         let hash = game_hash(&game_id);
-        match export_game(&detail, &catalog, &puuid, &runtime.picks) {
-            Ok(export) => {
-                if !state.reserve_export(&hash)? {
+        match export_game(&detail, catalog, puuid, &runtime.picks) {
+            Ok(export) => match state.reserve_export(&hash) {
+                Ok(true) => exports.push(export),
+                Ok(false) => {
                     runtime.pending.clear();
                     break;
                 }
-                exports.push(export);
-            }
+                Err(error) => {
+                    failure = Some(error);
+                    break;
+                }
+            },
             // A game that is not usable (remake, wrong shape) is not read again.
-            Err(_) => state.update(|settings| settings.remember_sent(hash))?,
+            Err(_) => {
+                if let Err(error) = state.update(|settings| settings.remember_sent(hash)) {
+                    failure = Some(error);
+                    break;
+                }
+            }
         }
     }
     if !exports.is_empty() {
         state.queue.enqueue_batch(&exports)?;
     }
-    Ok(())
+    failure.map_or(Ok(()), Err)
 }
 
 /// Runs the collector every `TICK_INTERVAL` for the life of the app, and
@@ -1187,6 +1241,42 @@ mod tests {
         let settings: CollectorSettings = serde_json::from_str(old).unwrap();
         assert!(!settings.accepted());
         assert_eq!(settings.sent_games, VecDeque::from(["abc".to_string()]));
+    }
+
+    #[test]
+    fn a_read_that_fails_after_a_game_was_reserved_still_queues_that_game() {
+        struct SecondReadFails(std::sync::Mutex<usize>);
+        impl GameReads for SecondReadFails {
+            async fn game(&self, _game_id: &str) -> Result<serde_json::Value, String> {
+                let mut reads = self.0.lock().unwrap();
+                *reads += 1;
+                if *reads == 1 { Ok(detail()) } else { Err("client gone".to_string()) }
+            }
+            async fn in_game(&self) -> Result<bool, String> {
+                Ok(false)
+            }
+        }
+        let temp = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        let mut runtime = CollectorRuntime::default();
+        runtime.pending = VecDeque::from(["1".to_string(), "2".to_string()]);
+
+        let result = tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap()
+            .block_on(read_pending_games(
+                &state,
+                &SecondReadFails(std::sync::Mutex::new(0)),
+                &mut runtime,
+                &catalog(),
+                "forbidden-puuid-1",
+            ));
+
+        assert_eq!(result, Err("client gone".to_string()));
+        assert!(state.read(|settings| settings.sent_games.contains(&game_hash("1"))));
+        assert_eq!(state.queue.queued_count(), 1);
+        // The game that failed is read again next tick.
+        assert_eq!(runtime.pending, VecDeque::from(["2".to_string()]));
     }
 
     #[test]
