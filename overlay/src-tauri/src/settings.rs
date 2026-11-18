@@ -54,7 +54,18 @@ pub fn save_settings(path: &Path, settings: &Settings) -> Result<(), String> {
         std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
     }
     let content = serde_json::to_string_pretty(settings).map_err(|error| error.to_string())?;
-    std::fs::write(path, content).map_err(|error| error.to_string())
+    write_whole(path, content.as_bytes())
+}
+
+/// Writes a sibling temp file and renames it over `path`, so a crash or a
+/// full disk mid-write leaves the old file whole. A torn settings file reads
+/// as the defaults, which would turn back on a switch the player turned off.
+pub fn write_whole(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(".tmp");
+    let tmp = PathBuf::from(tmp);
+    std::fs::write(&tmp, bytes).map_err(|error| error.to_string())?;
+    std::fs::rename(&tmp, path).map_err(|error| error.to_string())
 }
 
 pub struct SettingsState {
@@ -157,6 +168,18 @@ mod tests {
         assert!(settings.show_popup_on_detection);
         assert!(settings.auto_check_updates);
         assert!(settings.import_item_sets);
+    }
+
+    #[test]
+    fn a_failed_save_leaves_the_old_settings_whole() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join(SETTINGS_FILE_NAME);
+        let off = Settings { import_item_sets: false, ..Settings::default() };
+        save_settings(&path, &off).unwrap();
+        // The temp file cannot be written: the save fails before touching settings.json.
+        std::fs::create_dir(folder.path().join(format!("{SETTINGS_FILE_NAME}.tmp"))).unwrap();
+        assert!(save_settings(&path, &Settings::default()).is_err());
+        assert_eq!(load_settings(&path), off);
     }
 
     #[test]

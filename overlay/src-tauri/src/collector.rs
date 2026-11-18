@@ -288,7 +288,7 @@ impl CollectorState {
         settings.refresh_day();
         let result = update(&mut settings);
         let bytes = serde_json::to_vec(&*settings).map_err(|error| error.to_string())?;
-        std::fs::write(&self.settings_path, bytes).map_err(|error| error.to_string())?;
+        crate::settings::write_whole(&self.settings_path, &bytes)?;
         Ok(result)
     }
 
