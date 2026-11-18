@@ -61,7 +61,9 @@ class LedgerTests(unittest.TestCase):
 
     def test_the_label_follows_the_owner_rule(self):
         labels = {i: r["label"] for i, r in self.by_id.items()}
-        self.assertEqual(labels["creator:c-pool"], "in_game")        # recorded games, a pool claim
+        # ARAMKit play counts are third-party statistics, not our measurement in game
+        self.assertEqual(labels["creator:c-pool"], "unverified")
+        self.assertIn("aramkit", {x["kind"] for x in self.by_id["creator:c-pool"]["sources"]})
         self.assertEqual(labels["creator:c-number"], "official")     # Riot's game files say otherwise
         self.assertEqual(labels["creator:c-ours"], "unverified")     # our own computation agreeing
         self.assertEqual(labels["creator:c-trick"], "unverified")
@@ -107,6 +109,10 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(L.validate(doc), [])
         self.assertTrue(any(r["id"].startswith("kb:V") for r in doc["rows"]), "§8 rows were not read")
         self.assertEqual(sum(1 for r in doc["rows"] if r["id"].startswith("creator:")), len(claims))
+        # every in_game row rests on a measurement we made in the client, never on statistics
+        for row in doc["rows"]:
+            if row["label"] == "in_game":
+                self.assertTrue({x["kind"] for x in row["sources"]} & L.IN_GAME_SOURCES, row["id"])
 
 
 if __name__ == "__main__":

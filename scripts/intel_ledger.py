@@ -12,8 +12,9 @@ and writes `data/internal/intel-ledger.json`. Every row records where it came fr
 when we first saw it, the patch, and ONE of the four verification labels of the
 owner rule 2026-11-17 (CLAUDE.md "Claims about correctness"):
 
-    in_game              measured in game (a custom game, the owner's game, or for a
-                         pool claim, recorded games in the provider's statistics)
+    in_game              measured by us in the game client (a custom game, the
+                         owner's own game). Third-party statistics (ARAMKit play
+                         counts) never count: they stay unverified, the evidence noted
     two_implementations  two independent implementations agree (e.g. an Astra blind
                          recompute); no source produces it yet
     official             matched Riot's notes or Riot's raw game files
@@ -75,7 +76,7 @@ IN_GAME_GAP = "遊戲內實際效果未實測（檔案裡的數字不一定是�
 
 def _label(sources: list[dict], kind: str | None = None) -> str:
     kinds = {s.get("kind") for s in sources}
-    if kinds & IN_GAME_SOURCES or (kind == "pool" and "aramkit" in kinds):
+    if kinds & IN_GAME_SOURCES:
         return "in_game"
     if "two_implementations" in kinds:
         return "two_implementations"
@@ -91,7 +92,8 @@ def creator_rows(claims: list[dict]) -> list[dict]:
     for c in claims:
         evidence = [e for e in c.get("evidence") or [] if isinstance(e, dict)]
         status = c.get("status")
-        # a "verified" pool claim rests on recorded games (creator_watch.validate_claims)
+        # creator_watch accepts ARAMKit play counts as "verified" for a pool claim; here
+        # they are third-party statistics, so the row stays unverified with them as evidence
         checks = [{"kind": e.get("source_kind"), "ref": e.get("ref", ""), "note": e.get("note", "")}
                   for e in evidence if e.get("source_kind")]
         if status in ("unverified", "needs_test", "dropped"):
