@@ -1,4 +1,5 @@
 import type { AbilityEntry } from "@/lib/types";
+import { formatUpTo } from "@/lib/i18n/format-decimal";
 
 // Ultimates that rank up four times because the champion learns them at level 1.
 const FOUR_RANK_ULTS = new Set(["elise", "jayce", "karma", "nidalee"]);
@@ -40,6 +41,9 @@ export type AbilityView = {
 };
 
 const clean = (n: number) => Math.round(n * 100) / 100;
+
+/** A ladder value or CC duration as the reader writes it: 0.75 is "0,75" in German. */
+export const abilityNumber = (n: number, locale: string) => formatUpTo(n, 2, locale);
 
 export function abilityView(championSlug: string, ability: AbilityEntry): AbilityView {
   const s = ability.stats ?? {};

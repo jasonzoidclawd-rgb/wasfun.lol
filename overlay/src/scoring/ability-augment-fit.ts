@@ -63,9 +63,11 @@ const QUEST_FIT_RULES: Record<string, FitRule> = {
   "from-downtown": { needsAll: ["longRange", "projectile"] },
 };
 
-/** Tooltip fallback for ability augments without a curated rule. */
+/** Tooltip fallback for ability augments without a curated rule. Riot states
+ * the requirement as "abilities that …"; the rest of the text is the effect
+ * ("empowering the ability's cast to heal you" requires no heal). */
 function inferRule(description: string): FitRule {
-  const d = description.toLowerCase();
+  const d = /abilities that ([^,.]*)/.exec(description.toLowerCase())?.[1] ?? "";
   if (/knock(?:ed|s)?[- ]?(?:back|up)|airborne/.test(d)) {
     return { needsAny: ["knockback", "knockup"] };
   }

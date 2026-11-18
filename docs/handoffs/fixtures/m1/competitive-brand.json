@@ -33,7 +33,7 @@
         "magic-missile"
       ]
     },
-    "poolSize": 49,
+    "poolSize": 52,
     "candidates": [
       {
         "augmentSlug": "from-downtown",
@@ -41,8 +41,8 @@
         "score": 82.001,
         "percentile": 0,
         "probability": {
-          "initialThree": 0.061,
-          "withNormalRerolls": 0.082
+          "initialThree": 0.058,
+          "withNormalRerolls": 0.077
         },
         "warnings": [],
         "reasons": [
@@ -63,10 +63,10 @@
         "augmentSlug": "transmute-prismatic",
         "grade": "hot",
         "score": 80.481,
-        "percentile": 0.022,
+        "percentile": 0.021,
         "probability": {
-          "initialThree": 0.061,
-          "withNormalRerolls": 0.082
+          "initialThree": 0.058,
+          "withNormalRerolls": 0.077
         },
         "warnings": [],
         "reasons": [
@@ -85,10 +85,10 @@
         "augmentSlug": "magic-missile",
         "grade": "hot",
         "score": 80.205,
-        "percentile": 0.044,
+        "percentile": 0.043,
         "probability": {
-          "initialThree": 0.061,
-          "withNormalRerolls": 0.082
+          "initialThree": 0.058,
+          "withNormalRerolls": 0.077
         },
         "warnings": [],
         "reasons": [

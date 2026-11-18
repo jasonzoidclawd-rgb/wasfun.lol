@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import inspect
+import json
 import unittest
 
 import scrape_arammayhem
@@ -125,6 +126,19 @@ class AugmentWinRateFeedTests(unittest.TestCase):
         self.assertEqual(rows[0]["win_rate"], 55.96)
         self.assertEqual(rows[0]["extraction"], "structural")
         assert_no_definition_fields(self, rows)
+
+    def test_win_rate_feed_counts_nan_and_infinite_rates_as_missing(self):
+        from augment_winrate_feed import build_arammayhem_win_rate_feed
+
+        mapping = lambda key, aid: {"augmentId": aid, "sources": {"arammayhem_win_rate": [{"sourceKey": key, "slug": key}]}}
+        feed = build_arammayhem_win_rate_feed(
+            rows=[{"sourceKey": "a", "win_rate": "nan"}, {"sourceKey": "b", "win_rate": "inf%"}, {"sourceKey": "c", "win_rate": float("nan")}],
+            identity_map={"mappings": [mapping("a", "A"), mapping("b", "B"), mapping("c", "C")]},
+            generated_at="2026-11-18T00:00:00+00:00",
+        )
+
+        self.assertEqual(feed["win_rates"], {})
+        json.dumps(feed, allow_nan=False)
 
     def test_win_rate_feed_resolves_to_cdragon_ids_and_reports_unmatched_rows(self):
         from augment_winrate_feed import build_arammayhem_win_rate_feed

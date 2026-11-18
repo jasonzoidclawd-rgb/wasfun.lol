@@ -12,6 +12,7 @@ import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
 import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { shortMonthDay } from "@/lib/i18n/short-date";
+import { formatUpTo } from "@/lib/i18n/format-decimal";
 import { buildComboTierLookup, resolveChampionCombos } from "@/lib/data/combo-lookup";
 import { readChampionsFile } from "@/lib/data/read-public-file";
 import type { Locale } from "@/i18n/routing";
@@ -445,7 +446,7 @@ export async function ChampionDetail({
         { label: baseStatsCopy.rows.magicResist, value: champ.baseStats.baseMR },
       ]
         .filter((row): row is { label: string; value: number } => typeof row.value === "number")
-        .map((row) => ({ label: row.label, value: String(row.value) }))
+        .map((row) => ({ label: row.label, value: formatUpTo(row.value, 3, locale) }))
     : [];
 
   // The standalone prototype's "Synergy augments" are the public curated

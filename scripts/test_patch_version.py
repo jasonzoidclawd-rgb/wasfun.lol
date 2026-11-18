@@ -63,9 +63,16 @@ class PatchVersion(unittest.TestCase):
             " cmp: [comparePatch('26.19','26.19.1'), comparePatch('26.19.9','26.20'), comparePatch('26.24','27.1')],"
             " same: [sameRelease('26.19','26.19.1'), sameRelease('26.19','26.20')]}));"
         )
-        out = subprocess.run(["npx", "--no-install", "tsx", "-e", script], cwd=ROOT, capture_output=True, text=True, timeout=120)
-        if out.returncode != 0:
-            self.skipTest(f"tsx unavailable: {out.stderr[:200]}")
+        # Node runs the TypeScript itself (type stripping, Node 22.6+). tsx is no
+        # dependency, so the old `npx --no-install tsx` always failed and every
+        # failure was a skip: the check never ran. A failing TS side now fails.
+        script = script.replace("'./src/lib/patch'", "'./src/lib/patch.ts'")
+        try:
+            out = subprocess.run(["node", "--experimental-strip-types", "--input-type=module", "-e", script],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=120)
+        except FileNotFoundError:
+            self.skipTest("node is not installed")
+        self.assertEqual(out.returncode, 0, out.stderr[-500:])
         ts = json.loads(out.stdout.strip().splitlines()[-1])
         py = [list(parse_patch(c)) if is_patch(c) else None for c in CASES]
         self.assertEqual(ts["parse"], py)

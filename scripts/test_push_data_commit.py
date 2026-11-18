@@ -53,8 +53,10 @@ class PushDataCommitTest(unittest.TestCase):
         os.remove(self.runner / "public/data/gone.json")
         git(self.runner, "add", "-A", "public/data")
 
-    def publish(self, *keep):
+    def publish(self, *keep, overlap=None):
         env = {**os.environ, "GITHUB_REF_NAME": "main"}
+        if overlap:
+            env["DATA_OVERLAP"] = overlap
         return subprocess.run(
             ["bash", str(SCRIPT), "data: auto-update", *keep],
             cwd=self.runner, env=env, capture_output=True, text=True,
@@ -98,6 +100,30 @@ class PushDataCommitTest(unittest.TestCase):
         result = self.publish("public/data/pbe-preview.json")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.remote_file("public/data/pbe-preview.json"), "pbe-from-refresh")
+
+    def test_refuses_to_overwrite_an_output_the_branch_changed_meanwhile(self):
+        # A PR fixes an exporter and commits its corrected output while the run works.
+        self.stage_run()
+        write(self.other, "src/app.ts", "fixed exporter\n")
+        write(self.other, "public/data/augments.json", "corrected\n")
+        git(self.other, "commit", "-q", "-am", "fix exporter and its output")
+        git(self.other, "push", "-q", "origin", "main")
+
+        result = self.publish("public/data/pbe-preview.json")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("public/data/augments.json", result.stdout)
+        self.assertEqual(self.remote_file("public/data/augments.json"), "corrected")
+        self.assertEqual(git(self.remote, "log", "-1", "--format=%s", "main"), "fix exporter and its output")
+
+    def test_an_owning_publisher_keeps_its_copy_on_overlap(self):
+        self.stage_run()
+        write(self.other, "public/data/augments.json", "daily copy\n")
+        git(self.other, "commit", "-q", "-am", "daily run")
+        git(self.other, "push", "-q", "origin", "main")
+
+        result = self.publish(overlap="ours")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.remote_file("public/data/augments.json"), "fresh")
 
     def test_stops_quietly_when_main_already_holds_the_data(self):
         self.stage_run()

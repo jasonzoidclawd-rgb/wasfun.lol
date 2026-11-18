@@ -152,7 +152,7 @@ export function ChampionAugmentTable({
                   <span className="min-w-0">
                     <span className="block truncate font-display text-[15px] font-bold uppercase leading-[1.1] text-[var(--color-text-primary)]">{a.name}</span>
                     <span className="block truncate text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
-                      {t("pickStagesGames", { games: k(games) })}
+                      {t("pickStagesGames", { games: k(games, locale) })}
                       {r.picks.length > 0 && ` · ${t("augTablePicks", { picks: r.picks.join(", ") })}`}
                     </span>
                   </span>

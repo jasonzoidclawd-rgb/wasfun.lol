@@ -94,7 +94,9 @@ champion_snapshot = read("cdragon-champion-latest.json")
 snapshot_degraded = champion_snapshot.get("degraded") or {}
 carried = snapshot_degraded.get("base_stats_retained") or []
 bootstrapped = snapshot_degraded.get("bootstrapped_without_base_stats") or []
-if carried and "cdragon-live" not in degraded:
+# A champion bootstrapped without base stats shows none at all: also a gap.
+missing_base_stats = bool(carried or bootstrapped)
+if missing_base_stats and "cdragon-live" not in degraded:
     degraded = [*degraded, "cdragon-live"]
 
 status = {
@@ -103,7 +105,7 @@ status = {
     "overall": os.environ["PIPELINE_OVERALL"],
     "degraded_lanes": degraded,
     "structural_lane": {
-        "status": "degraded" if carried else "ok",
+        "status": "degraded" if missing_base_stats else "ok",
         "carriedForward": len(carried),
         "missingCurrentObservation": carried,
         "bootstrappedWithoutBaseStats": bootstrapped,

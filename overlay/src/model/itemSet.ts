@@ -98,7 +98,7 @@ function familySet(family: BuildFamily, locale: string): ItemSetSpec {
   const blocks: ItemSetBlock[] = [];
 
   const starter = fromFirstCore(family.cores, (core) => core.starters)[0];
-  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr)} WR`, starter.items));
+  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr, locale)} WR`, starter.items));
 
   const boots = fromFirstCore(family.cores, (core) => core.boots.filter((row) => row.item !== "0"));
   if (boots.length) {
@@ -107,7 +107,7 @@ function familySet(family: BuildFamily, locale: string): ItemSetSpec {
 
   family.cores.slice(0, MAX_CORES).forEach((core, index) => {
     const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
-    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr)} WR${marker}`, core.order));
+    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr, locale)} WR${marker}`, core.order));
   });
 
   // Items already in a core block above are not offered again as later buys.
@@ -186,6 +186,8 @@ export type ImportOutcome =
   | "written"
   | "unchanged"
   | "restored"
+  /** A set of the player's went missing and putting their list back was refused. */
+  | "restoreFailed"
   | "unverified"
   | "disabled"
   | "notInChampSelect"
@@ -273,6 +275,8 @@ export function describeItemSetImport(state: ItemSetImportState): string {
           return `${plural(state.sets)} written, not checked`;
         case "restored":
           return "the client dropped one of your sets, your list was put back";
+        case "restoreFailed":
+          return "the client dropped one of your sets and refused to take your list back";
         case "disabled":
           return "off in the tray";
         default:

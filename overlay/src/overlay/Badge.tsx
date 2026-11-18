@@ -1,6 +1,7 @@
 import {
   TIER_CLASS,
   formatChance,
+  formatOneDecimal,
   formatRate,
   localizedItemsLabel,
   localizedPairLabels,
@@ -45,7 +46,7 @@ export function Change({
   return (
     <span className={`chg ${direction}${quiet ? " quiet" : ""} ${className}`}>
       <span className="glyph" aria-hidden="true" />
-      {points !== null && <span className="points">{Math.abs(points).toFixed(1)}</span>}
+      {points !== null && <span className="points">{formatOneDecimal(Math.abs(points), navigator.language)}</span>}
     </span>
   );
 }
@@ -143,7 +144,7 @@ export function Badge({
           {shown && (
             <span className="stat">
               <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
-              {formatRate(shown.wr)}
+              {formatRate(shown.wr, navigator.language)}
               {wrMove !== null && (
                 <Change
                   direction={directionOf(wrMove)}
@@ -157,7 +158,7 @@ export function Badge({
           {shown && shownPr && (
             <span className="stat pr">
               <span className="stat-label">{localizedPickRateLabel(navigator.language, shownPr.pick)}</span>{" "}
-              {formatRate(shownPr.pr)}
+              {formatRate(shownPr.pr, navigator.language)}
               {prMove !== null && (
                 <Change
                   direction={directionOf(prMove)}
@@ -191,7 +192,7 @@ export function Badge({
           {shown && reroll && (
             <span className="stat reroll">
               <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
-              {formatChance(reroll.up)}
+              {formatChance(reroll.up, navigator.language)}
             </span>
           )}
         </div>

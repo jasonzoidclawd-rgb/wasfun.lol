@@ -58,6 +58,9 @@ export function Tooltip({
       className="relative"
       onMouseEnter={openTooltip}
       onMouseLeave={() => setOpen(false)}
+      // A keyboard user reaches the text the same way, by focusing the link inside.
+      onFocus={openTooltip}
+      onBlur={() => setOpen(false)}
     >
       {children}
       {open && (

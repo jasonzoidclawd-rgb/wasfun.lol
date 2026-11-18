@@ -29,8 +29,24 @@ CDRAGON_ICON_TEMPLATE = (
 )
 
 # DDragon broke attackdamageperlevel in v16.5.1 (returns 0 for all champions).
-# Use v16.4.1 for AD growth, latest version for everything else.
-AD_GROWTH_FALLBACK_VERSION = "16.4.1"
+# AD per level then comes from CommunityDragon's champion bins, written by the
+# previous run's cdragon-live lane; every other base stat matches them.
+CDRAGON_CHAMPIONS = INTERNAL_DATA_DIR / "cdragon-champion-latest.json"
+
+
+def ad_growth_by_champion_id(snapshot: dict) -> dict[str, float]:
+    """AD per level by Riot champion id, from the CDragon champion snapshot.
+
+    A bin leaves out a value equal to its default, so base stats without
+    attackDamagePerLevel mean 0 (Senna). A champion with no base stats at all is
+    left out: its growth is unknown.
+    """
+    table: dict[str, float] = {}
+    for row in snapshot.get("entities") or []:
+        stats = (row.get("fields") or {}).get("base_stats") or {}
+        if stats and row.get("id") is not None:
+            table[str(row["id"])] = round(float(stats.get("attackDamagePerLevel", 0.0)), 4)
+    return table
 
 # DDragon stat keys → our field names
 STAT_MAP = {
@@ -82,13 +98,11 @@ def main():
         for info in champ_data.values()
     )
     ad_growth_data: dict[str, float] = {}
+    ad_growth_unknown: list[str] = []
     if ad_growth_broken:
-        print(f"  ⚠ adGrowth is 0 for all champions in {version}, using fallback {AD_GROWTH_FALLBACK_VERSION}")
-        fb_url = f"https://ddragon.leagueoflegends.com/cdn/{AD_GROWTH_FALLBACK_VERSION}/data/en_US/champion.json"
-        fb_data = fetch_json(fb_url)["data"]
-        for key, info in fb_data.items():
-            ad_growth_data[info["name"].lower()] = info["stats"].get("attackdamageperlevel", 0)
-            ad_growth_data[key.lower()] = info["stats"].get("attackdamageperlevel", 0)
+        print(f"  ⚠ adGrowth is 0 for all champions in {version}, using CommunityDragon champion bins")
+        snapshot = json.loads(CDRAGON_CHAMPIONS.read_text("utf-8")) if CDRAGON_CHAMPIONS.exists() else {}
+        ad_growth_data = ad_growth_by_champion_id(snapshot)
 
     # Build lookup: lowercase name/key → {"id": canonical Riot id, "stats": {...}}
     #
@@ -106,10 +120,14 @@ def main():
         for dd_key, our_key in STAT_MAP.items():
             if dd_key in raw_stats:
                 mapped[our_key] = raw_stats[dd_key]
-        # Fix adGrowth from fallback if broken
+        # Fix adGrowth from the CDragon bins if broken; unknown stays out, never 0.
         if ad_growth_broken:
-            fallback = ad_growth_data.get(name.lower(), ad_growth_data.get(key.lower(), 0))
-            mapped["adGrowth"] = fallback
+            mapped.pop("adGrowth", None)
+            growth = ad_growth_data.get(str(info.get("key") or ""))
+            if growth is None:
+                ad_growth_unknown.append(name)
+            else:
+                mapped["adGrowth"] = growth
         # asGrowth is given as percent (e.g. 2.0 = 2%), keep as-is for clarity
         entry = {
             "id": str(info.get("key") or ""),
@@ -204,6 +222,8 @@ def main():
     print(f"Role tags present:     {tagged}/{len(champions)}")
     if unmatched:
         print(f"Unmatched: {unmatched}")
+    if ad_growth_unknown:
+        print(f"::warning::AD per level unknown (no CommunityDragon bin stats yet): {sorted(set(ad_growth_unknown))}")
 
     # 4. Write back
     OUT.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

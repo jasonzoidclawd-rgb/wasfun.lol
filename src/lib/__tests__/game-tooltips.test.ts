@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { inlineIconUrl, parseTooltip, statIconUrl } from "@/lib/game-tooltips/markup";
+import { inlineIconUrl, itemStatLines, parseTooltip, statIconUrl } from "@/lib/game-tooltips/markup";
 import type { ItemTooltip, TooltipEntry, TooltipValue } from "@/lib/game-tooltips/data";
 import { mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import locales from "@/i18n/locales.json";
@@ -52,5 +52,25 @@ describe("generated tooltips (public/data/game-tooltips)", () => {
     const file = tooltips("en").items;
     const missing = items.filter((i) => i.id != null && !file[String(i.id)]).map((i) => i.id);
     expect(missing.length, String(missing)).toBeLessThanOrEqual(items.length * 0.05);
+  });
+});
+
+describe("itemStatLines", () => {
+  // Sword of the Divine (3131) as the Nov 18, 2026 file has it: its one-line
+  // description ends "18 Lethality Active - Divine Blessing…", which the
+  // calculator read as no lethality at all.
+  const swordOfTheDivine: ItemTooltip["stats"] = [
+    "<attention>%i:scaleAD% ", { b: [30], n: "FlatPhysicalDamageMod" }, "</attention> Attack Damage<br><attention>%i:scaleAS% ",
+    { b: [25], n: "PercentAttackSpeedMod" }, "%</attention> Attack Speed<br><attention>%i:scaleAPen% ",
+    { b: [18], n: "PhysicalLethality" }, "</attention> Lethality",
+  ];
+
+  it("reads one stat line per <br>, numbers from the data", () => {
+    expect(itemStatLines(swordOfTheDivine!)).toEqual(["30 Attack Damage", "25% Attack Speed", "18 Lethality"]);
+  });
+
+  it("returns null when a number is not one flat value", () => {
+    expect(itemStatLines(["<attention>", { b: [10, 20], n: "X" }, "</attention> Armor"])).toBeNull();
+    expect(itemStatLines(["<attention>", { n: "X", gap: "unknown" }, "</attention> Armor"])).toBeNull();
   });
 });

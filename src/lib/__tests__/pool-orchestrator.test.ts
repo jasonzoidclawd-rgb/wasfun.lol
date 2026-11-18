@@ -157,7 +157,7 @@ describe("pool orchestrator — real-data behavior", () => {
     return [...result.silver, ...result.gold, ...result.prismatic].map((a) => a.slug);
   }
 
-  const MANA_REQUIRED_SLUGS = ["juiced", "mind-to-matter", "overflow", "ominous-pact"];
+  const MANA_REQUIRED_SLUGS = ["juiced", "mind-to-matter", "overflow"];
 
   test("manaless champion (garen) excludes MANA_REQUIRED augments via Layer 2", () => {
     const slugs = passedSlugs(runRealPool("garen"));

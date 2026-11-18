@@ -26,8 +26,8 @@ export default async function PrivacyPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("privacy");
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
-    new Date(LEGAL_LAST_UPDATED),
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(LEGAL_LAST_UPDATED), // a calendar day: UTC, or a build west of UTC shows the day before
   );
 
   return (

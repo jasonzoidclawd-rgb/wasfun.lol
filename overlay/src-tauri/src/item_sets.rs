@@ -329,6 +329,9 @@ pub enum ImportOutcome {
     /// A set of the player's went missing in the write; their original list was
     /// put back and nothing of ours is in it.
     Restored,
+    /// A set of the player's went missing in the write, and putting their
+    /// original list back was refused: their list is not as it was.
+    RestoreFailed,
     /// Written, but the list could not be read again to check it.
     Unverified,
     /// Switched off in the tray.
@@ -450,8 +453,10 @@ async fn write_sets(
         Ok(_) => {
             // The client dropped one of the player's sets: give back the list
             // exactly as it was.
-            let _ = client.write_item_sets(summoner_id, &current).await;
-            ImportOutcome::Restored
+            match client.write_item_sets(summoner_id, &current).await {
+                Ok(()) => ImportOutcome::Restored,
+                Err(_) => ImportOutcome::RestoreFailed,
+            }
         }
     }
 }
@@ -705,6 +710,31 @@ mod tests {
         let writes = client.writes();
         assert_eq!(writes.len(), 2);
         assert_eq!(writes[1], before);
+    }
+
+    #[test]
+    fn says_so_when_putting_the_players_list_back_fails() {
+        struct RestoreRefused(FakeClient);
+        impl ItemSetClient for RestoreRefused {
+            async fn champ_select_session(&self) -> Result<Value, String> { self.0.champ_select_session().await }
+            async fn gameflow_session(&self) -> Result<Value, String> { self.0.gameflow_session().await }
+            async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String> { self.0.read_item_sets(summoner_id).await }
+            async fn write_item_sets(&self, summoner_id: u64, list: &Value) -> Result<(), String> {
+                self.0.write_item_sets(summoner_id, list).await?;
+                if self.0.writes().len() > 1 { Err("refused".to_string()) } else { Ok(()) }
+            }
+        }
+        let before = list(vec![players_set("a"), players_set("b")]);
+        let client = RestoreRefused(FakeClient::new(vec![Ok(before.clone()), Ok(list(vec![players_set("a")]))]));
+
+        let outcome = tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap()
+            .block_on(import_with(&client, 901, &[spec("wasfun.lol: Crit")]))
+            .0;
+
+        assert_eq!(outcome, ImportOutcome::RestoreFailed);
+        assert_eq!(client.0.writes()[1], before);
     }
 
     #[test]

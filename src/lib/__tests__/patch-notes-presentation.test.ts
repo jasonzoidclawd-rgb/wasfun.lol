@@ -57,19 +57,22 @@ describe("patch metric values", () => {
   });
 
   test("numbers print the way Riot writes them", () => {
-    expect(formatNumber(3)).toBe("3");
-    expect(formatNumber(3.5)).toBe("3.5");
-    expect(formatNumber(0.1 + 0.2)).toBe("0.3");
+    expect(formatNumber(3, "en")).toBe("3");
+    expect(formatNumber(3.5, "en")).toBe("3.5");
+    expect(formatNumber(0.1 + 0.2, "en")).toBe("0.3");
+    expect(formatNumber(0.35, "de")).toBe("0,35");
+    expect(formatNumber(1250, "de")).toBe("1250");
   });
 
   test("rank arrays mark only the ranks that changed and collapse flat values", () => {
-    expect(diffRanks([24, 22, 20, 18, 16, 14], [24, 22, 20, 18, 16, 16])).toEqual({
+    expect(diffRanks([24, 22, 20, 18, 16, 14], [24, 22, 20, 18, 16, 16], "en")).toEqual({
       before: ["24", "22", "20", "18", "16", "14"],
       after: ["24", "22", "20", "18", "16", "16"],
       changed: [false, false, false, false, false, true],
     });
-    expect(diffRanks([8, 8, 8], [7, 7, 7])).toEqual({ before: ["8"], after: ["7"], changed: [true] });
-    expect(diffRanks([1, 2], [1, 2, 3])).toBeNull();
+    expect(diffRanks([8, 8, 8], [7, 7, 7], "en")).toEqual({ before: ["8"], after: ["7"], changed: [true] });
+    expect(diffRanks([1, 2], [1, 2, 3], "en")).toBeNull();
+    expect(diffRanks([0.3, 0.4], [0.3, 0.45], "fr")).toEqual({ before: ["0,3", "0,4"], after: ["0,3", "0,45"], changed: [false, true] });
   });
 
   test("tags report what was added and removed", () => {

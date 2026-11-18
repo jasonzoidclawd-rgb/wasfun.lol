@@ -237,7 +237,7 @@ async function ChangeRow({
           <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-[minmax(120px,190px)_minmax(0,1fr)]">
             {metrics.map((metric) => {
               const shown = pickMetricText(metric, chain);
-              const diff = <MetricValueDiff before={shown.before} after={shown.after} />;
+              const diff = <MetricValueDiff locale={locale} before={shown.before} after={shown.after} />;
               return (
                 <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
                   <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">

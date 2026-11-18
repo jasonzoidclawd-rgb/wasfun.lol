@@ -69,4 +69,13 @@ describe("augment detail structured data", () => {
     expect(source).toContain("<JsonLd data={augmentJsonLd} />");
     expect(source).toContain("rarity: rarityLabel[augment.rarity]");
   });
+
+  // Live 2026-11-18: /augments/upgrade-zzrot-portal described itself in JSON-LD
+  // as "spawns @BaseMinionAdd@ additional minion" (no wiki text, raw card text).
+  test("the JSON-LD description takes the card text only through the unfilled-slot guard", () => {
+    const source = readFileSync(path.join(process.cwd(), "src/app/[locale]/augments/[slug]/page.tsx"), "utf8");
+    const jsonLdCall = source.slice(source.indexOf("buildAugmentDetailJsonLd(augment"), source.indexOf("const patchSummary"));
+    expect(jsonLdCall).not.toContain("nativeDescription(");
+    expect(jsonLdCall).toContain("augmentEffectAnswer(augment, locale, gameTextKeywords)");
+  });
 });

@@ -156,10 +156,9 @@ fn install(dir: &Path, bytes: &[u8]) -> Result<(), String> {
             .prefix(".wasfun.lol-old-")
             .tempdir_in("/Applications")
             .map_err(|e| format!("cannot write to /Applications: {e}"))?;
-        std::fs::rename(target, aside.path().join("wasfun.lol.app"))
-            .map_err(|e| format!("could not move the old app aside: {e}"))?;
-        run("/usr/bin/ditto", &[unpacked.as_os_str(), target.as_os_str()])?;
-        drop(aside);
+        swap_app(target, aside, || {
+            run("/usr/bin/ditto", &[unpacked.as_os_str(), target.as_os_str()])
+        })?;
     } else {
         run("/usr/bin/ditto", &[unpacked.as_os_str(), target.as_os_str()])?;
     }
@@ -172,6 +171,30 @@ fn install(dir: &Path, bytes: &[u8]) -> Result<(), String> {
         .args(["-c", "sleep 1; /usr/bin/open -a /Applications/wasfun.lol.app"])
         .spawn()
         .map_err(|e| format!("could not schedule the relaunch: {e}"))?;
+    Ok(())
+}
+
+/// Moves the app at `target` into `aside`, then puts the new one in place with
+/// `copy`. When the copy fails, its partial result is removed and the old app
+/// goes back, so a failed update never leaves the computer without the app;
+/// `aside` (and the old app in it) is deleted only once the copy succeeded.
+#[cfg(any(target_os = "macos", test))]
+fn swap_app(
+    target: &Path,
+    aside: tempfile::TempDir,
+    copy: impl FnOnce() -> Result<(), String>,
+) -> Result<(), String> {
+    let old = aside.path().join("wasfun.lol.app");
+    std::fs::rename(target, &old).map_err(|e| format!("could not move the old app aside: {e}"))?;
+    if let Err(e) = copy() {
+        let _ = std::fs::remove_dir_all(target);
+        if let Err(back) = std::fs::rename(&old, target) {
+            let kept = aside.keep();
+            return Err(format!("{e}; the old app could not be put back ({back}) and is in {}", kept.display()));
+        }
+        return Err(e);
+    }
+    drop(aside);
     Ok(())
 }
 
@@ -206,6 +229,46 @@ mod tests {
                 "darwin-aarch64": { "signature": "y", "url": "https://github.com/o/r/releases/download/overlay-v0.3.7/wasfun.lol_0.3.7_aarch64.app.tar.gz" }
             }
         })
+    }
+
+    fn app_at(dir: &Path, marker: &str) -> std::path::PathBuf {
+        let app = dir.join("wasfun.lol.app");
+        std::fs::create_dir_all(app.join("Contents")).unwrap();
+        std::fs::write(app.join("Contents/marker"), marker).unwrap();
+        app
+    }
+
+    #[test]
+    fn a_failed_copy_puts_the_old_app_back() {
+        let apps = tempfile::tempdir().unwrap();
+        let target = app_at(apps.path(), "old");
+        let aside = tempfile::Builder::new().prefix(".old-").tempdir_in(apps.path()).unwrap();
+        let aside_path = aside.path().to_path_buf();
+        let err = swap_app(&target, aside, || {
+            std::fs::create_dir_all(target.join("Contents")).unwrap();
+            std::fs::write(target.join("Contents/partial"), "half").unwrap();
+            Err("ditto failed: disk full".to_string())
+        })
+        .unwrap_err();
+        assert_eq!(err, "ditto failed: disk full");
+        assert_eq!(std::fs::read_to_string(target.join("Contents/marker")).unwrap(), "old");
+        assert!(!target.join("Contents/partial").exists());
+        assert!(!aside_path.exists());
+    }
+
+    #[test]
+    fn a_finished_copy_removes_the_old_app() {
+        let apps = tempfile::tempdir().unwrap();
+        let target = app_at(apps.path(), "old");
+        let aside = tempfile::Builder::new().prefix(".old-").tempdir_in(apps.path()).unwrap();
+        let aside_path = aside.path().to_path_buf();
+        swap_app(&target, aside, || {
+            app_at(apps.path(), "new");
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(std::fs::read_to_string(target.join("Contents/marker")).unwrap(), "new");
+        assert!(!aside_path.exists());
     }
 
     #[test]

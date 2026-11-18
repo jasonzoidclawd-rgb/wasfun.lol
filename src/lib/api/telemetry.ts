@@ -204,16 +204,23 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
   }
 
   const incomingHashes = parsed.matches.map((match) => match.gameHash);
-  const seen = await deps.knownGameHashes(incomingHashes);
-  const fresh = parsed.matches.filter((match) => !seen.has(match.gameHash));
-  const duplicates = parsed.matches.length - fresh.length;
-
-  if (fresh.length > 0 && device.userId === null) {
-    const today = await deps.gamesInLastDay(device.deviceId);
-    if (today + fresh.length > ANONYMOUS_DAILY_GAMES) {
-      return json({ error: "daily game limit reached" }, 429);
+  let fresh: typeof parsed.matches;
+  try {
+    const seen = await deps.knownGameHashes(incomingHashes);
+    fresh = parsed.matches.filter((match) => !seen.has(match.gameHash));
+    if (fresh.length > 0 && device.userId === null) {
+      const today = await deps.gamesInLastDay(device.deviceId);
+      if (today + fresh.length > ANONYMOUS_DAILY_GAMES) {
+        return json({ error: "daily game limit reached" }, 429);
+      }
     }
+  } catch (error) {
+    // Dedupe or the daily cap could not be checked: the overlay keeps the batch.
+    const message = error instanceof Error ? error.message : "";
+    console.error(`telemetry: lookup failed: ${message.slice(0, 80) || "unknown"}`);
+    return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
   }
+  const duplicates = parsed.matches.length - fresh.length;
 
   if (fresh.length > 0) {
     // Keyed by device, so one install's uploads can be found and removed.
@@ -228,12 +235,21 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
       console.error(`telemetry: object store put failed: ${status ?? (message.slice(0, 80) || "unknown")}`);
       return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
     }
-    await deps.recordBatch({
-      deviceId: device.deviceId,
-      userId: device.userId,
-      r2Key,
-      gameHashes: fresh.map((match) => match.gameHash),
-    });
+    try {
+      await deps.recordBatch({
+        deviceId: device.deviceId,
+        userId: device.userId,
+        r2Key,
+        gameHashes: fresh.map((match) => match.gameHash),
+      });
+    } catch (error) {
+      // Stored but not findable: the overlay keeps the batch and sends it again.
+      // A receipt-less R2 object is never read; a resent batch whose earlier
+      // receipt did save is harmless: the match store skips known game hashes.
+      const message = error instanceof Error ? error.message : "";
+      console.error(`telemetry: receipt write failed: ${message.slice(0, 80) || "unknown"}`);
+      return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
+    }
   }
 
   return json({ accepted: fresh.length, duplicates }, 200);

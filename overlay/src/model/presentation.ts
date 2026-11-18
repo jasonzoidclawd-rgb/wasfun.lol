@@ -652,8 +652,23 @@ export function localizedPairLabels(locale: string): { title: string; mostPlayed
   return PAIR_LABELS[badgeLocale(locale)];
 }
 
-/** 54.25 → "54.3%". */
-export const formatRate = (value: number) => `${value.toFixed(1)}%`;
+/**
+ * One decimal in the player's number style, never grouped: 3.0 in English,
+ * 3,0 in German. `toFixed` wrote a point in every language.
+ */
+export function formatOneDecimal(value: number, locale: string): string {
+  try {
+    return new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false }).format(value);
+  } catch {
+    return value.toFixed(1);
+  }
+}
+
+/** 54.25 → "54.3%" in English, "54,3%" in German, "54,3 %" in French. */
+export function formatRate(value: number, locale: string): string {
+  const number = formatOneDecimal(value, locale);
+  return /^fr\b/.test(locale) ? `${number} %` : `${number}%`;
+}
 
 /** Whole gold in the player's number format (1,234 / 1 234 / 1.234). */
 export function formatGold(value: number, locale: string): string {
@@ -670,5 +685,5 @@ export function formatGold(value: number, locale: string): string {
  * steps of one card in the pool (1 of 30 is 3.3%), so a whole number read 3.3% as "3%" and a rarer one as "0%".
  * Only a chance of exactly 0 or 1 (nothing can beat the best card, or everything does) is plain.
  */
-export const formatChance = (chance: number) =>
-  chance === 0 ? "0%" : chance === 1 ? "100%" : `${(chance * 100).toFixed(1)}%`;
+export const formatChance = (chance: number, locale: string) =>
+  chance === 0 ? "0%" : chance === 1 ? "100%" : formatRate(chance * 100, locale);

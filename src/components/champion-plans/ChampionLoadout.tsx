@@ -64,7 +64,7 @@ export function ChampionLoadout({
       <span className="min-w-0">
         <span className="block text-[14px] font-semibold leading-tight text-[var(--color-text-primary)] [overflow-wrap:anywhere]">{label}</span>
         <span className="flex flex-wrap items-center gap-x-2 text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">
-          {tc("pickStagesGames", { games: k(r.games) })}
+          {tc("pickStagesGames", { games: k(r.games, locale) })}
           {r.mostPlayed && (
             <span className="inline-block whitespace-nowrap border border-[var(--color-border-hover)] px-1.5 py-0.5 font-display text-[10px] font-bold uppercase leading-none tracking-[.08em] text-[var(--color-text-secondary)]">
               {t("mostPlayed")}

@@ -85,7 +85,7 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
                 </span>
                 <span className="text-right font-display text-[19px] font-extrabold leading-none tabular">{formatDecimal(c.wr, 1, locale)}<span className="text-xs text-[var(--color-text-muted)]">%</span></span>
                 <span className="bc-delta up"><span className="g" aria-hidden="true">▲</span>{formatDecimal(c.lift, 1, locale)}</span>
-                <span className="text-right font-display text-[13.5px] font-semibold leading-none text-[var(--color-text-secondary)] tabular">{k(c.games)}</span>
+                <span className="text-right font-display text-[13.5px] font-semibold leading-none text-[var(--color-text-secondary)] tabular">{k(c.games, locale)}</span>
               </Link>
             ))}
             <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("synNote", { name, wr: wrText })}</p>
@@ -109,7 +109,7 @@ export function SynergyPanel({ augmentId, name, wr }: { augmentId: string; name:
                     </span>
                     <span className="text-right font-display text-[19px] font-extrabold">{formatDecimal(c.wr, 1, locale)}%</span>
                     <span className="font-display text-sm font-bold text-[var(--color-wr-high)]">▲ {formatDecimal(c.lift, 1, locale)}</span>
-                    <span className="text-right font-display text-[13.5px] font-semibold text-[var(--color-text-secondary)]">{k(c.games)}</span>
+                    <span className="text-right font-display text-[13.5px] font-semibold text-[var(--color-text-secondary)]">{k(c.games, locale)}</span>
                   </div>
                 ))}
               </div>

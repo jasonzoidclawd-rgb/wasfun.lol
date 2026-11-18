@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { abilityView, rankCount, stripIconSlots } from "@/lib/champions/ability-view";
+import { abilityNumber, abilityView, rankCount, stripIconSlots } from "@/lib/champions/ability-view";
 import { abilityChangesByKey, abilityKeyFor, balanceRows, formatDelta, type ModeBalanceFile } from "@/lib/champions/mode-balance";
 import type { AbilityEntry } from "@/lib/types";
 
@@ -20,6 +20,13 @@ describe("ability rows", () => {
       { key: "cooldown", values: [0.25], seconds: true },
     ]);
     expect(view.ranks).toBe(3);
+  });
+
+  test("ability numbers use the reader's decimal mark", () => {
+    expect(abilityNumber(0.75, "de")).toBe("0,75");
+    expect(abilityNumber(5.5, "fr")).toBe("5,5");
+    expect(abilityNumber(0.25, "en")).toBe("0.25");
+    expect(abilityNumber(1100, "de")).toBe("1100");
   });
 
   test("drops self-cast token ranges and keeps ratios as percentages", () => {
@@ -80,9 +87,10 @@ describe("Mayhem balance", () => {
   test("less damage taken is a buff; neutral keys without an override are hidden", () => {
     const rows = balanceRows({ aram: { dmg_taken: 1.1 }, mayhem: { dmg_taken: 0.95, healing: 1 }, overridden: ["dmg_taken"], abilities: [] });
     expect(rows).toEqual([{ key: "dmg_taken", delta: -5, aramDelta: 10, tone: "buff", unit: "%" }]);
-    expect(formatDelta(-5, "%")).toBe("−5%");
-    expect(formatDelta(2.5, "%")).toBe("+2.5%");
-    expect(formatDelta(-15, "")).toBe("−15");
+    expect(formatDelta(-5, "%", "en")).toBe("−5%");
+    expect(formatDelta(2.5, "%", "en")).toBe("+2.5%");
+    expect(formatDelta(2.5, "%", "de")).toBe("+2,5%");
+    expect(formatDelta(-15, "", "en")).toBe("−15");
   });
 
   test("ability changes attach to the ability they name", () => {

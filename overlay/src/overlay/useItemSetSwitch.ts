@@ -37,7 +37,13 @@ export function useItemSetSwitch(
     [builds, augments, withBuild],
   );
   const [state, setState] = useState<{ key: string; outcome: ImportOutcome | null } | null>(null);
+  // Forgotten when the game ends: champion select writes the list again, so
+  // the same champion and augment next game must switch again (as useItemSetImport).
   const done = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!active) done.current = null;
+  }, [active]);
 
   useEffect(() => {
     if (!active || championId === null || sets.length === 0) return;

@@ -49,6 +49,24 @@ describe("matchAugmentName", () => {
     expect(matchAugmentName("Iron Sxin", tied)).toBeNull();
   });
 
+  it("reads a clipped or padded title as the closest name, not the first name inside it", () => {
+    // Every live name with one character clipped or added, run through this matcher on 2026-11-18:
+    // 299 of 9108 reads came back as another augment (巨人殺 as Goliath, Zielfernroh as Scopier Weapons).
+    const nested = lookupOf([
+      ["goliath", "Goliath", "巨人"],
+      ["giant-slayer", "Giant Slayer", "巨人殺手"],
+      ["scoped-weapons", "Zielfernrohr"],
+      ["scopier-weapons", "Verbessertes Zielfernrohr"],
+      ["tank-engine", "Lokomotif"],
+      ["shrink-engine", "Ters Lokomotif"],
+    ]);
+    expect(matchAugmentName("巨人殺", nested)?.slug).toBe("giant-slayer");
+    expect(matchAugmentName("巨人殺手 稜鏡", nested)?.slug).toBe("giant-slayer");
+    expect(matchAugmentName("Zielfernroh", nested)?.slug).toBe("scoped-weapons");
+    expect(matchAugmentName("Ters Lokomotifl", nested)?.slug).toBe("shrink-engine");
+    expect(matchAugmentName("巨人", nested)?.slug).toBe("goliath");
+  });
+
   it("still corrects a small Latin misread", () => {
     expect(matchAugmentName("Virtuous Cyc1e", lookup)?.slug).toBe("virtuous-cycle");
   });
