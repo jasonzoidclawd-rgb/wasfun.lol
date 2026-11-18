@@ -177,10 +177,10 @@ function PreviewRow({
           <dd className="mt-0.5 break-words">
             {isTextMetric(field) && !readsEnglish ? (
               <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
-                <MetricValueDiff before={event.before[field]} after={event.after[field]} />
+                <MetricValueDiff locale={locale} before={event.before[field]} after={event.after[field]} />
               </EnglishOnly>
             ) : (
-              <MetricValueDiff before={event.before[field]} after={event.after[field]} />
+              <MetricValueDiff locale={locale} before={event.before[field]} after={event.after[field]} />
             )}
           </dd>
         </div>
@@ -225,10 +225,10 @@ function PreviewRow({
         ) : kind === "added" && typeof event.after.tooltip === "string" && event.after.tooltip ? (
           <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-secondary)]">
             {readsEnglish ? (
-              <MetricValueDiff before="" after={event.after.tooltip} />
+              <MetricValueDiff locale={locale} before="" after={event.after.tooltip} />
             ) : (
               <EnglishOnly label={t("showEnglishText")} locale={locale}>
-                <MetricValueDiff before="" after={event.after.tooltip} />
+                <MetricValueDiff locale={locale} before="" after={event.after.tooltip} />
               </EnglishOnly>
             )}
           </p>

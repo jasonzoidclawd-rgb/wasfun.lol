@@ -80,9 +80,10 @@ describe("Mayhem balance", () => {
   test("less damage taken is a buff; neutral keys without an override are hidden", () => {
     const rows = balanceRows({ aram: { dmg_taken: 1.1 }, mayhem: { dmg_taken: 0.95, healing: 1 }, overridden: ["dmg_taken"], abilities: [] });
     expect(rows).toEqual([{ key: "dmg_taken", delta: -5, aramDelta: 10, tone: "buff", unit: "%" }]);
-    expect(formatDelta(-5, "%")).toBe("−5%");
-    expect(formatDelta(2.5, "%")).toBe("+2.5%");
-    expect(formatDelta(-15, "")).toBe("−15");
+    expect(formatDelta(-5, "%", "en")).toBe("−5%");
+    expect(formatDelta(2.5, "%", "en")).toBe("+2.5%");
+    expect(formatDelta(2.5, "%", "de")).toBe("+2,5%");
+    expect(formatDelta(-15, "", "en")).toBe("−15");
   });
 
   test("ability changes attach to the ability they name", () => {

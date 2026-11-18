@@ -29,22 +29,22 @@ const ARROW = (
  * with the changed ranks lit, tag lists as +added / −removed, and text as a
  * redline (struck removals, highlighted additions).
  */
-export function MetricValueDiff({ before, after }: { before: unknown; after: unknown }) {
+export function MetricValueDiff({ before, after, locale }: { before: unknown; after: unknown; locale: string }) {
   const a = parseMetricValue(before);
   const b = parseMetricValue(after);
 
   if (a.type === "number" && b.type === "number") {
     return (
       <span className="font-display tabular text-[16px] font-bold">
-        <span className="text-[var(--color-text-muted)]">{formatNumber(a.value)}</span>
+        <span className="text-[var(--color-text-muted)]">{formatNumber(a.value, locale)}</span>
         {ARROW}
-        <span className="text-[var(--color-text-primary)]">{formatNumber(b.value)}</span>
+        <span className="text-[var(--color-text-primary)]">{formatNumber(b.value, locale)}</span>
       </span>
     );
   }
 
   if (a.type === "numbers" && b.type === "numbers") {
-    const ranks = diffRanks(a.values, b.values);
+    const ranks = diffRanks(a.values, b.values, locale);
     if (ranks) {
       return (
         <span className="font-display tabular text-[16px] font-bold">
@@ -81,8 +81,8 @@ export function MetricValueDiff({ before, after }: { before: unknown; after: unk
     );
   }
 
-  const beforeText = a.type === "text" ? a.value : a.type === "empty" ? "" : valueText(a);
-  const afterText = b.type === "text" ? b.value : b.type === "empty" ? "" : valueText(b);
+  const beforeText = a.type === "text" ? a.value : a.type === "empty" ? "" : valueText(a, locale);
+  const afterText = b.type === "text" ? b.value : b.type === "empty" ? "" : valueText(b, locale);
   const parts = diffText(beforeText, afterText);
   // A rewrite (no shared text kept) reads better as old above new than inline.
   const rewrite = parts.length === 2 && parts[0].op === "removed" && parts[1].op === "added";
@@ -105,12 +105,12 @@ export function MetricValueDiff({ before, after }: { before: unknown; after: unk
   );
 }
 
-function valueText(value: ReturnType<typeof parseMetricValue>): string {
+function valueText(value: ReturnType<typeof parseMetricValue>, locale: string): string {
   switch (value.type) {
     case "number":
-      return formatNumber(value.value);
+      return formatNumber(value.value, locale);
     case "numbers":
-      return value.values.map(formatNumber).join("/");
+      return value.values.map((number) => formatNumber(number, locale)).join("/");
     case "tags":
       return value.values.join(", ");
     case "text":
