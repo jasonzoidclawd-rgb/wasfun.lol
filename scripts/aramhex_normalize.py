@@ -254,9 +254,11 @@ class AramhexNormalizer:
                 found["loadoutNotRecognised"].append([cid, f"spell pair {pair!r}"])
                 continue
             games, wins = _outcome(row, f"hero_spells.json {cid} {pair}")
+            if games > champion_games:
+                raise BatchValidationError(f"hero_spells.json {cid} {pair}: more games than the champion played")
             if games:
                 rows.append({"spells": [{"id": int(match.group(1))}, {"id": int(match.group(2))}],
-                             "sampleCount": games, "winRate": wins / games, "pickRate": min(1.0, games / champion_games)})
+                             "sampleCount": games, "winRate": wins / games, "pickRate": games / champion_games})
         return rows
 
     # ── the batch ──────────────────────────────────────────────────────────

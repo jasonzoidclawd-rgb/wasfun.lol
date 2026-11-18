@@ -91,6 +91,14 @@ class ProbeTests(unittest.TestCase):
         spec = Spell(entry, ranks=[1, 2, 3, 4, 5]).slot("Damage", None)
         self.assertEqual(spec, {"b": [100.0, 145.0, 190.0, 235.0, 280.0], "r": [{"s": "ap", "c": [0.7], "u": "pct"}]})
 
+    def test_a_rank_past_a_value_list_is_a_gap_not_its_last_value(self):
+        # Ranks 1-5 read indexes 1-5; a 4-entry list has no rank 4 or 5 value to show.
+        spell = Spell({"values": {"Short": [0, 10, 20, 30]}}, ranks=[1, 2, 3, 4, 5])
+        with self.assertRaises(Gap):
+            spell.slot("Short", None)
+        self.assertEqual(Spell({"values": {"Short": [0, 10, 20, 30]}}, ranks=[1, 2, 3]).slot("Short", None),
+                         {"b": [10.0, 20.0, 30.0]})
+
     def test_a_modified_calculation_shows_as_percent_like_its_base(self):
         # Gwen P 26.22: PercentHealth1000Cuts = 0.01 x {540bce84} (1 + 0.6% AP, mDisplayAsPercent) = wiki 1% (+0.6% per 100 AP)
         calcs = {

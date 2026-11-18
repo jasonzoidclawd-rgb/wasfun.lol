@@ -54,7 +54,8 @@ def slugify(value: str) -> str:
 
 def cdragon_live_slugs() -> set[str]:
     if not CDRAGON_SNAPSHOT_PATH.exists():
-        return set()
+        # No snapshot means the live check cannot run, not that nothing is live.
+        raise SystemExit(f"missing {CDRAGON_SNAPSHOT_PATH.name}: cannot tell which tombstoned augments are live")
     snapshot = read_json(CDRAGON_SNAPSHOT_PATH)
     return {
         augment["slug"]
@@ -78,9 +79,9 @@ def removed_snapshot_event_slugs() -> set[str]:
 
 def main() -> None:
     data = read_json(AUGMENTS_PATH)
-    augments = data.get("augments", [])
+    augments = data.setdefault("augments", [])
     by_slug = {augment.get("slug"): augment for augment in augments}
-    live_slugs = cdragon_live_slugs()
+    live_slugs = cdragon_live_slugs() if REMOVED_TOMBSTONES else set()
     removed_slugs = removed_snapshot_event_slugs()
 
     renamed = 0

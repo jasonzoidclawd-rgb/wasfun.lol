@@ -167,6 +167,11 @@ class Normalize(unittest.TestCase):
         self.assertEqual({c.source_tier for c in batch.champions}, {1, 2, 3, 4, 5})
         self.assertEqual([s["spells"] for s in champion.loadout["summoners"]], [["4", "32"], ["4", "6"]])
 
+    def test_a_spell_pair_with_more_games_than_the_champion_fails_like_an_augment_pair(self):
+        # A pick rate above 100% is an inconsistent count: named, never shown as 100%.
+        with self.assertRaises(BatchValidationError):
+            AramhexNormalizer._summoner_rows("1", {"4+32": {"games": 120, "wins": 60}}, 100, {"loadoutNotRecognised": []})
+
     def test_each_champions_pairs_carry_a_tier_cut_from_their_own_order(self):
         # AramHex has no pair tier; the champion pages' tier letters and the overlay's tiers need one
         _, batch, _ = self.batch()

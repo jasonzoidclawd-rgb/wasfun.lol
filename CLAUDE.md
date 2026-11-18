@@ -95,6 +95,11 @@ a checked-in snapshot only drifts.
   `docs/README.md` (`docs-lifecycle.test.ts`).
 - Agent rules (ladder, localization, pipeline, review gates, Codex handoffs):
   `AGENTS.md`.
+- Do it now (owner rule 2026-11-18): a step that is needed and that nothing
+  blocks gets done in the same session, not listed as a follow-up or left for
+  a later run. Only an owner decision, an outside limit (quota, a running
+  job) or a step that needs approval (production change outside the normal
+  pipeline, deletion, secrets, money) may wait; say which one it is.
 
 ### Claims about correctness (owner rule 2026-11-17)
 
