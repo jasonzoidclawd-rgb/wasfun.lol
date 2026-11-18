@@ -38,7 +38,7 @@ function repo() {
   const green = (sha: string) =>
     sh(`CI_GREEN="$WASFUN_CI_GREEN_DIR"\n${ciGreen}\nci_green ${sha}`).status === 0;
   const record = (sha: string, kind = "full") => sh(`bash ${mark} ${sha} ${kind}`);
-  return { commit, green, record };
+  return { commit, green, record, sh };
 }
 
 describe("Mac mini deploy waits for green CI", () => {
@@ -62,6 +62,20 @@ describe("Mac mini deploy waits for green CI", () => {
     const second = r.commit("data2");
     r.record(second, "data");
     expect(r.green(second)).toBe(true);
+  });
+
+  test("records in a directory other users can write are not trusted", () => {
+    // PR jobs and every other account on the Mini could forge a record in a
+    // world-writable directory; only the ci user (and root) may write it.
+    const r = repo();
+    const a = r.commit("a");
+    expect(r.record(a).status).toBe(0);
+    const dir = r.sh('printf %s "$WASFUN_CI_GREEN_DIR"').stdout;
+    expect(r.sh(`[ -n "$(find "${dir}" -maxdepth 0 -perm -0002)" ]`).status).not.toBe(0);
+    r.sh(`chmod 1777 "${dir}"`);
+    expect(r.green(a)).toBe(false);
+    expect(r.record(a).status).toBe(0); // the next record takes the directory back
+    expect(r.green(a)).toBe(true);
   });
 
   test("the marker refuses anything but a full commit id", () => {
@@ -88,5 +102,8 @@ describe("Mac mini deploy waits for green CI", () => {
     expect(job).toContain("needs: [test-and-lint, python-pipeline-tests]");
     expect(job).toContain("github.event_name == 'push' && github.ref == 'refs/heads/main'");
     expect(job).toContain('mark-ci-green.sh "$GITHUB_SHA"');
+    // paused pipelines' tests show on every change but hold back no deploy
+    expect(ci).toContain("  paused-pipeline-tests:");
+    expect(job).not.toContain("paused-pipeline-tests");
   });
 });
