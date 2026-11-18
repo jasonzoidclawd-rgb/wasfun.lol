@@ -95,7 +95,12 @@ export function createTelemetryDeps(): TelemetryDeps {
         })),
         { onConflict: "game_hash", ignoreDuplicates: true },
       );
-      if (dedupeError) throw new Error(`ingested_games write failed: ${dedupeError.message}`);
+      if (dedupeError) {
+        // The overlay retries the 503 with the same games; a receipt left here
+        // would count them twice toward the device's daily cap.
+        await service.from("telemetry_batches").delete().eq("id", batch.id);
+        throw new Error(`ingested_games write failed: ${dedupeError.message}`);
+      }
     },
 
     createDeviceCode: async (platform) => {

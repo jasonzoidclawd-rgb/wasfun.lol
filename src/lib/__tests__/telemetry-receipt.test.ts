@@ -7,10 +7,17 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
  * normally with nothing recorded.
  */
 const results: Record<string, { data?: unknown; error: { message: string } | null }> = {};
+const deleted: Array<[string, string, unknown]> = [];
 
 function table(name: string) {
   const read = results[`${name}.select`] ?? { data: [], error: null };
   const chain = {
+    delete: () => ({
+      eq: async (column: string, value: unknown) => {
+        deleted.push([name, column, value]);
+        return { error: null };
+      },
+    }),
     insert: () => chain,
     select: () => chain,
     eq: () => chain,
@@ -34,6 +41,7 @@ describe("recordBatch", () => {
   beforeEach(() => {
     results["telemetry_batches.insert"] = { data: { id: "b1" }, error: null };
     results["ingested_games.upsert"] = { error: null };
+    deleted.length = 0;
   });
 
   test("records the receipt and the dedupe rows", async () => {
@@ -48,6 +56,19 @@ describe("recordBatch", () => {
   test("throws when the dedupe write fails", async () => {
     results["ingested_games.upsert"] = { error: { message: "conflict storm" } };
     await expect(createTelemetryDeps().recordBatch(meta)).rejects.toThrow(/ingested_games write failed: conflict storm/);
+  });
+
+  // The overlay retries a 503 with the same games: a receipt left behind would
+  // count them twice toward the device's daily cap (gamesInLastDay sums them).
+  test("a failed dedupe write removes the receipt it just inserted", async () => {
+    results["ingested_games.upsert"] = { error: { message: "conflict storm" } };
+    await expect(createTelemetryDeps().recordBatch(meta)).rejects.toThrow(/ingested_games write failed/);
+    expect(deleted).toEqual([["telemetry_batches", "id", "b1"]]);
+  });
+
+  test("a successful upload removes nothing", async () => {
+    await createTelemetryDeps().recordBatch(meta);
+    expect(deleted).toEqual([]);
   });
 });
 
