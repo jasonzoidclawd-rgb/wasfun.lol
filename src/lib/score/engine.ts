@@ -180,6 +180,9 @@ export function takersBaseline(feeds: Feeds, rarity: Rarity, unlistedFraction: n
 export function augmentPosteriors(feeds: Feeds, rarity: Rarity, opts: EngineOptions): AugmentPosterior[] {
   const rows = feeds.augmentRows.filter((r) => r.rarity === rarity && r.availability === "live" && r.pickRate > 0);
   if (rows.length < 2) return [];
+  // The takers baseline weights champions by pick rate; with none it is 0/0 and
+  // every letter would be graded from NaN. That is a gap, so no grades.
+  if (TAKERS_ADJUSTMENT && !Object.values(feeds.champions).some((c) => (c.pickRate ?? 0) > 0)) return [];
   // The takers shift at the central assumptions and at the corners of its
   // plausible envelope: unlisted share from 0 to the mass cap (UNLISTED_ENVELOPE) × the per-champion
   // total ×0.5–×1.5 (the unit hypothesis). CLOSE is fitted on sampling noise
