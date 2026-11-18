@@ -6,16 +6,26 @@
 //! - The app does nothing until the player accepts the sharing terms, shown at
 //!   launch; declining quits. `CONSENT_VERSION` asks again when what is sent
 //!   changes. There is no pause: sharing stops by uninstalling.
-//! - Reads only the signed-in player's own history and those games' details,
-//!   with GETs (`CLIENT_READS`), and never while a game or champion select runs.
+//! - Reads match-history pages and game pages only, with GETs
+//!   (`CLIENT_READS`), and never while a game or champion select runs.
 //! - The game pages the champion select teammate table reads (`teammates.rs`)
 //!   are queued here too, in the same de-identified form as `snowball` games
 //!   without contributor rounds, at most `TEAMMATE_DAILY_LIMIT` a day (owner
 //!   decision 2026-11-07, "照著Ａ做都能順便收集數據").
 //! - Each augment screen the overlay read in the game rides along as a
 //!   contributor round: the cards on offer, rerolls, and the card taken.
-//! - At most `DAILY_EXPORT_LIMIT` own games and `TEAMMATE_DAILY_LIMIT`
-//!   teammates' games a day; a game is sent once.
+//! - The wide lane (owner decision 2026-11-18, "B. 再往外一層", an
+//!   owner-accepted Riot developer-policy risk like the teammate table's):
+//!   while the client is idle and the player's own games are all sent, the
+//!   collector reads the history of the players in those games and, one step
+//!   further, of the players in the games it finds there (`WIDE_DEPTH`). Only
+//!   Mayhem games on the newest patch it has seen are read and sent, as
+//!   `snowball` games, at most `WIDE_DAILY_LIMIT` a day. Player ids are held
+//!   in memory to know whose history to read next; they are never written to
+//!   disk and never sent.
+//! - At most `DAILY_EXPORT_LIMIT` own games, `TEAMMATE_DAILY_LIMIT`
+//!   teammates' games and `WIDE_DAILY_LIMIT` wide-lane games a day; a game is
+//!   sent once.
 
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
@@ -37,19 +47,35 @@ use crate::upload_queue::UploadQueue;
 pub const DAILY_EXPORT_LIMIT: u16 = 40;
 /// Teammates' games (`teammates.rs`) sent a day at most, on top of the
 /// player's own: about four champion selects' worth. The server's
-/// `ANONYMOUS_DAILY_GAMES` is the sum of the two.
+/// `ANONYMOUS_DAILY_GAMES` is the sum of the three limits.
 pub const TEAMMATE_DAILY_LIMIT: u16 = 160;
+/// Teammate game pages held for the wide lane between two ticks.
+const DETAIL_SEEDS_KEPT: usize = 80;
+/// Wide-lane games sent a day at most (owner decision 2026-11-18).
+pub const WIDE_DAILY_LIMIT: u16 = 800;
+/// Steps out from the player's own games: 1 is the players in those games, 2
+/// the players in the games read from them.
+const WIDE_DEPTH: u8 = 2;
+/// Wide-lane game pages read per tick, one after another. The client asks
+/// Riot's servers for each, so this stays low.
+const WIDE_GAMES_PER_TICK: usize = 8;
+/// Players waiting to have their history read; more are dropped.
+const WIDE_FRONTIER_KEPT: usize = 400;
+/// Players remembered as queued or read this session, so nobody is read twice.
+const WIDE_PLAYERS_KEPT: usize = 5000;
 /// Bump when the export gains a field, so players are asked again. 2: the
 /// terms became required (1 was the opt-in ask). 3: the terms say the
 /// champion select panel reads teammates' recent games and shares those games
-/// in the same anonymous form (`teammates.rs`, 2026-11-07).
-pub const CONSENT_VERSION: u8 = 3;
+/// in the same anonymous form (`teammates.rs`, 2026-11-07). 4: the terms say
+/// the app also reads and shares other players' recent games (the wide lane,
+/// 2026-11-18) and name the new daily cap.
+pub const CONSENT_VERSION: u8 = 4;
 /// How often the collector looks at the client while it is allowed to.
 pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
 /// Games read per tick, so a first look at 20 games spreads over minutes.
 const GAMES_PER_TICK: usize = 3;
-/// Game hashes remembered as sent: a day's own and teammates' games, several times over.
-const SENT_GAMES_KEPT: usize = 1000;
+/// Game hashes remembered as sent: a day's own, teammates' and wide-lane games, several times over.
+const SENT_GAMES_KEPT: usize = 4000;
 /// Augment screens a game can hold (four picks plus Headliner extras).
 pub const MAX_SCREENS: u8 = 6;
 /// Screens recorded per pick: the first one plus rerolls.
@@ -89,6 +115,7 @@ struct CollectorSettings {
     export_date: String,
     exported_today: u16,
     teammate_exported_today: u16,
+    wide_exported_today: u16,
     sent_games: VecDeque<String>,
     /// The anonymous upload key wasfun.lol issued this install.
     device_token: Option<String>,
@@ -101,6 +128,7 @@ impl CollectorSettings {
             self.export_date = today;
             self.exported_today = 0;
             self.teammate_exported_today = 0;
+            self.wide_exported_today = 0;
         }
     }
 
@@ -179,6 +207,80 @@ struct CollectorRuntime {
     picks: Vec<RecordedPick>,
     /// Games from the history still to read, newest first.
     pending: VecDeque<String>,
+    wide: WideRuntime,
+}
+
+/// The wide lane's state, in memory only: it starts empty with each launch.
+#[derive(Default)]
+struct WideRuntime {
+    /// The player's newest game was read once this session to find players.
+    seeded: bool,
+    /// Players whose history is still to read, with their step from the player.
+    frontier: VecDeque<(String, u8)>,
+    /// Players queued or read this session.
+    players: HashSet<String>,
+    /// Games of the history being worked through, with that player's step.
+    pending: VecDeque<(String, u8)>,
+    /// The newest patch seen on any Mayhem game, as (major, minor).
+    newest_patch: Option<(u32, u32)>,
+}
+
+/// A game's patch as numbers, for telling the newest patch from older ones.
+fn patch_pair(game: &serde_json::Value) -> Option<(u32, u32)> {
+    let patch = crate::sanitize::patch_from_version(game.get("gameVersion")?.as_str()?)?;
+    let (major, minor) = patch.split_once('.')?;
+    Some((major.parse().ok()?, minor.parse().ok()?))
+}
+
+/// The PUUIDs of the people in a game page (bots have none worth reading).
+fn players_of(detail: &serde_json::Value) -> Vec<String> {
+    detail
+        .get("participantIdentities")
+        .and_then(serde_json::Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|identity| {
+            identity
+                .pointer("/player/puuid")
+                .or_else(|| identity.get("puuid"))
+                .and_then(serde_json::Value::as_str)
+        })
+        .filter(|puuid| puuid.chars().any(|c| c != '0' && c != '-'))
+        .map(str::to_string)
+        .collect()
+}
+
+impl WideRuntime {
+    /// Notes a game's patch; returns whether the game is on the newest patch
+    /// seen so far. A game without a readable version counts as not current.
+    fn is_current(&mut self, game: &serde_json::Value) -> bool {
+        let Some(patch) = patch_pair(game) else {
+            return false;
+        };
+        if self.newest_patch.map_or(true, |newest| patch > newest) {
+            self.newest_patch = Some(patch);
+        }
+        self.newest_patch == Some(patch)
+    }
+
+    /// Queues the players of a game page `depth` steps out, each once a
+    /// session, while there is room and the step is within `WIDE_DEPTH`.
+    fn add_players(&mut self, detail: &serde_json::Value, depth: u8) {
+        if depth > WIDE_DEPTH {
+            return;
+        }
+        if self.players.len() > WIDE_PLAYERS_KEPT {
+            self.players.clear();
+        }
+        for puuid in players_of(detail) {
+            if self.frontier.len() >= WIDE_FRONTIER_KEPT {
+                break;
+            }
+            if self.players.insert(puuid.clone()) {
+                self.frontier.push_back((puuid, depth));
+            }
+        }
+    }
 }
 
 /// The player's most recent finished Mayhem game, for the "Share this game"
@@ -201,6 +303,9 @@ pub struct CollectorState {
     catalog: Mutex<Option<MatchCatalog>>,
     runtime: tokio::sync::Mutex<CollectorRuntime>,
     queue: UploadQueue,
+    /// Game pages the teammate table read, kept until the next tick takes
+    /// their players into the wide lane.
+    wide_seeds: Mutex<Vec<serde_json::Value>>,
     last_error: Mutex<Option<String>>,
     /// The released version (the release build overrides tauri.conf.json's
     /// version, not Cargo.toml's, so CARGO_PKG_VERSION stays at 0.3.0).
@@ -224,6 +329,7 @@ impl CollectorState {
             catalog: Mutex::new(None),
             runtime: tokio::sync::Mutex::new(CollectorRuntime::default()),
             queue,
+            wide_seeds: Mutex::new(Vec::new()),
             last_error: Mutex::new(None),
             app_version: env!("CARGO_PKG_VERSION").to_string(),
         })
@@ -348,6 +454,13 @@ impl CollectorState {
                         break;
                     }
                     exports.push(export);
+                    if let Ok(mut seeds) = self.wide_seeds.lock() {
+                        if seeds.len() < DETAIL_SEEDS_KEPT {
+                            seeds.push(serde_json::json!({
+                                "participantIdentities": page.get("participantIdentities"),
+                            }));
+                        }
+                    }
                 }
                 Err(_) => self.update(|settings| settings.remember_sent(hash))?,
             }
@@ -367,6 +480,25 @@ impl CollectorState {
             settings.teammate_exported_today += 1;
             settings.remember_sent(hash.to_string());
             true
+        })
+    }
+
+    /// Takes one of today's wide-lane exports, or says the day's limit is reached.
+    fn reserve_wide_export(&self, hash: &str) -> Result<bool, String> {
+        self.update(|settings| {
+            if settings.wide_exported_today >= WIDE_DAILY_LIMIT {
+                return false;
+            }
+            settings.wide_exported_today += 1;
+            settings.remember_sent(hash.to_string());
+            true
+        })
+    }
+
+    /// Whether today's wide-lane limit still has room.
+    fn wide_room_left(&self) -> bool {
+        self.read(|settings| {
+            settings.export_date != today() || settings.wide_exported_today < WIDE_DAILY_LIMIT
         })
     }
 
@@ -727,25 +859,54 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
             puuid
         }
     };
+    runtime.wide.players.insert(puuid.clone());
+    let mut newest_own = None;
     if runtime.pending.is_empty() {
         let sent =
             state.read(|settings| settings.sent_games.iter().cloned().collect::<HashSet<_>>());
-        runtime.pending = mayhem_game_ids(&client.history(&puuid).await?)
+        let own = mayhem_game_ids(&client.history(&puuid).await?);
+        newest_own = own.first().cloned();
+        runtime.pending = own
             .into_iter()
             .filter(|game_id| !sent.contains(&game_hash(game_id)))
             .collect();
     }
 
-    read_pending_games(state, &client, &mut runtime, &catalog, &puuid).await
+    read_pending_games(state, &client, &mut runtime, &catalog, &puuid).await?;
+    if !runtime.pending.is_empty() {
+        return Ok(()); // the player's own games come first
+    }
+    if let Ok(mut seeds) = state.wide_seeds.lock() {
+        for page in seeds.drain(..) {
+            runtime.wide.add_players(&page, WIDE_DEPTH);
+        }
+    }
+    if !runtime.wide.seeded {
+        // Own games sent on an earlier day are not read again above, so the
+        // newest one is read once a session for the players in it.
+        // Marked first: a page that will not read is not asked for every tick.
+        runtime.wide.seeded = true;
+        if let Some(game_id) = newest_own {
+            let detail = client.game(&game_id).await?;
+            runtime.wide.is_current(&detail);
+            runtime.wide.add_players(&detail, 1);
+        }
+    }
+    read_wide_games(state, &client, &mut runtime.wide, &catalog).await
 }
 
-/// The two reads the history loop makes of the client.
+/// The reads the history loops make of the client.
 trait GameReads {
+    async fn history(&self, puuid: &str) -> Result<serde_json::Value, String>;
     async fn game(&self, game_id: &str) -> Result<serde_json::Value, String>;
     async fn in_game(&self) -> Result<bool, String>;
 }
 
 impl GameReads for LcuClient {
+    async fn history(&self, puuid: &str) -> Result<serde_json::Value, String> {
+        LcuClient::history(self, puuid).await
+    }
+
     async fn game(&self, game_id: &str) -> Result<serde_json::Value, String> {
         LcuClient::game(self, game_id).await
     }
@@ -795,6 +956,8 @@ async fn read_pending_games(
             }
         }
         state.remember_last_game(last_game_of(&detail, catalog, puuid, &game_id));
+        runtime.wide.is_current(&detail);
+        runtime.wide.add_players(&detail, 1);
         let hash = game_hash(&game_id);
         match export_game(&detail, catalog, puuid, &runtime.picks) {
             Ok(export) => match state.reserve_export(&hash) {
@@ -814,6 +977,122 @@ async fn read_pending_games(
                     failure = Some(error);
                     break;
                 }
+            }
+        }
+    }
+    if !exports.is_empty() {
+        state.queue.enqueue_batch(&exports)?;
+    }
+    failure.map_or(Ok(()), Err)
+}
+
+/// The Mayhem games of another player's history page that are on the newest
+/// patch seen, newest first. A row whose patch cannot be read is kept: its
+/// game page decides.
+fn current_patch_game_ids(history: &serde_json::Value, wide: &mut WideRuntime) -> Vec<String> {
+    let rows = history
+        .pointer("/games/games")
+        .or_else(|| history.get("games"))
+        .and_then(serde_json::Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let mayhem = rows.iter().filter(|game| is_mayhem_game(game)).collect::<Vec<_>>();
+    // Every row is noted first, so one newer game makes the rest of the page old.
+    for game in &mayhem {
+        wide.is_current(game);
+    }
+    mayhem
+        .into_iter()
+        .filter(|game| patch_pair(game).map_or(true, |patch| Some(patch) == wide.newest_patch))
+        .filter_map(|game| game.get("gameId").and_then(crate::sanitize::value_as_string))
+        .collect()
+}
+
+/// One step of the wide lane: when no history is being worked through, reads
+/// the next waiting player's history; then reads and queues up to
+/// `WIDE_GAMES_PER_TICK` of its newest-patch games and queues the players in
+/// them. Stops the moment the player starts a game. Reserved games are queued
+/// even when a later read fails; the failure is returned after.
+async fn read_wide_games(
+    state: &CollectorState,
+    client: &impl GameReads,
+    wide: &mut WideRuntime,
+    catalog: &MatchCatalog,
+) -> Result<(), String> {
+    if !state.wide_room_left() {
+        wide.pending.clear();
+        return Ok(());
+    }
+    if wide.pending.is_empty() {
+        let Some((player, depth)) = wide.frontier.pop_front() else {
+            return Ok(());
+        };
+        // A history the client will not give (private, throttled) drops that player.
+        let history = client.history(&player).await?;
+        if client.in_game().await? {
+            return Ok(());
+        }
+        let sent =
+            state.read(|settings| settings.sent_games.iter().cloned().collect::<HashSet<_>>());
+        wide.pending = current_patch_game_ids(&history, wide)
+            .into_iter()
+            .filter(|game_id| !sent.contains(&game_hash(game_id)))
+            .map(|game_id| (game_id, depth))
+            .collect();
+    }
+
+    let mut exports = Vec::new();
+    let mut failure = None;
+    for _ in 0..WIDE_GAMES_PER_TICK {
+        let Some((game_id, depth)) = wide.pending.pop_front() else {
+            break;
+        };
+        let hash = game_hash(&game_id);
+        if state.read(|settings| settings.sent_games.contains(&hash)) {
+            continue;
+        }
+        let detail = match client.game(&game_id).await {
+            Ok(detail) => detail,
+            Err(error) => {
+                failure = Some(error);
+                break;
+            }
+        };
+        match client.in_game().await {
+            Ok(false) => {}
+            Ok(true) => {
+                wide.pending.push_front((game_id, depth));
+                break;
+            }
+            Err(error) => {
+                wide.pending.push_front((game_id, depth));
+                failure = Some(error);
+                break;
+            }
+        }
+        let export = if wide.is_current(&detail) {
+            sanitize_match(&detail, catalog, MatchSource::Snowball, None).ok()
+        } else {
+            None
+        };
+        let reserved = match export {
+            Some(export) => state.reserve_wide_export(&hash).map(|room| room.then_some(export)),
+            // An older patch, a remake or a wrong shape: not read again.
+            None => state.update(|settings| settings.remember_sent(hash)).map(|_| None),
+        };
+        match reserved {
+            Ok(Some(export)) => {
+                exports.push(export);
+                wide.add_players(&detail, depth + 1);
+            }
+            Ok(None) if !state.wide_room_left() => {
+                wide.pending.clear();
+                break;
+            }
+            Ok(None) => {}
+            Err(error) => {
+                failure = Some(error);
+                break;
             }
         }
     }
@@ -979,7 +1258,7 @@ mod tests {
     }
 
     #[test]
-    fn the_collector_only_reads_the_players_own_history_and_games() {
+    fn the_collector_reads_only_history_pages_and_game_pages() {
         assert_eq!(
             CLIENT_READS,
             [
@@ -1249,6 +1528,9 @@ mod tests {
     fn a_read_that_fails_after_a_game_was_reserved_still_queues_that_game() {
         struct SecondReadFails(std::sync::Mutex<usize>);
         impl GameReads for SecondReadFails {
+            async fn history(&self, _puuid: &str) -> Result<serde_json::Value, String> {
+                Err("not read".to_string())
+            }
             async fn game(&self, _game_id: &str) -> Result<serde_json::Value, String> {
                 let mut reads = self.0.lock().unwrap();
                 *reads += 1;
@@ -1286,6 +1568,9 @@ mod tests {
     fn a_game_that_never_reads_does_not_block_the_games_behind_it() {
         struct FirstGameNeverReads;
         impl GameReads for FirstGameNeverReads {
+            async fn history(&self, _puuid: &str) -> Result<serde_json::Value, String> {
+                Err("not read".to_string())
+            }
             async fn game(&self, game_id: &str) -> Result<serde_json::Value, String> {
                 if game_id == "1" { Err("404 Not Found".to_string()) } else { Ok(detail()) }
             }
@@ -1382,6 +1667,188 @@ mod tests {
         assert!(!state.reserve_teammate_export("one-more").unwrap());
         // The player's own games still have theirs.
         assert!(state.reserve_export("own").unwrap());
+    }
+
+    /// A client with one history page per player and the fixture game under
+    /// any id, on the patch the id's first digits name ("1622-7" is 16.22).
+    struct WideClient {
+        in_game_after: usize,
+        reads: std::sync::Mutex<Vec<String>>,
+    }
+
+    impl WideClient {
+        fn new() -> Self {
+            Self { in_game_after: usize::MAX, reads: std::sync::Mutex::new(Vec::new()) }
+        }
+
+        fn page(game_id: &str) -> serde_json::Value {
+            let mut page = detail();
+            let (major, minor) = game_id.split_at(2);
+            page["gameVersion"] = format!("{major}.{}.1.1", &minor[..2]).into();
+            page["gameId"] = game_id.into();
+            page
+        }
+    }
+
+    impl GameReads for WideClient {
+        async fn history(&self, puuid: &str) -> Result<serde_json::Value, String> {
+            self.reads.lock().unwrap().push(format!("history {puuid}"));
+            if puuid == "private" {
+                return Err("403 Forbidden".to_string());
+            }
+            let rows = ["1623-1", "1622-2", "1623-3"]
+                .map(|id| {
+                    let page = Self::page(&format!("{id}-{puuid}"));
+                    serde_json::json!({
+                        "gameId": page["gameId"], "queueId": page["queueId"],
+                        "gameMode": page["gameMode"], "gameVersion": page["gameVersion"],
+                    })
+                });
+            Ok(serde_json::json!({ "games": { "games": rows } }))
+        }
+
+        async fn game(&self, game_id: &str) -> Result<serde_json::Value, String> {
+            self.reads.lock().unwrap().push(format!("game {game_id}"));
+            Ok(Self::page(game_id))
+        }
+
+        async fn in_game(&self) -> Result<bool, String> {
+            Ok(self.reads.lock().unwrap().len() >= self.in_game_after)
+        }
+    }
+
+    fn wide_state() -> (tempfile::TempDir, CollectorState) {
+        let temp = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(temp.path().to_path_buf()).unwrap();
+        (temp, state)
+    }
+
+    fn run<T>(future: impl std::future::Future<Output = T>) -> T {
+        tokio::runtime::Builder::new_current_thread().build().unwrap().block_on(future)
+    }
+
+    fn queued_text(directory: &std::path::Path) -> String {
+        use std::io::Read;
+        std::fs::read_dir(directory.join("telemetry-queue"))
+            .unwrap()
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| path.to_string_lossy().ends_with(".json.gz"))
+            .map(|path| {
+                let mut text = String::new();
+                flate2::read::GzDecoder::new(std::fs::File::open(path).unwrap())
+                    .read_to_string(&mut text)
+                    .unwrap();
+                text
+            })
+            .collect()
+    }
+
+    #[test]
+    fn the_wide_lane_sends_only_newest_patch_games_without_anyones_identity() {
+        let (temp, state) = wide_state();
+        let client = WideClient::new();
+        let mut wide = WideRuntime::default();
+        wide.frontier.push_back(("seed".to_string(), 1));
+
+        run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
+
+        // The history, then the two 16.23 games; the 16.22 game page is never asked for.
+        assert_eq!(
+            *client.reads.lock().unwrap(),
+            ["history seed", "game 1623-1-seed", "game 1623-3-seed"]
+        );
+        assert_eq!(wide.newest_patch, Some((26, 23)));
+        assert_eq!(state.read(|settings| settings.wide_exported_today), 2);
+        let batch = queued_text(temp.path());
+        assert_eq!(batch.matches("\"source\":\"snowball\"").count(), 2);
+        assert!(batch.contains("\"patch\":\"26.23\""));
+        for forbidden in ["forbidden-puuid", "Forbidden Riot", "Forbidden Summoner", "991240001", "seed"] {
+            assert!(!batch.contains(forbidden), "{forbidden}");
+        }
+        // The players of those games wait one step further out, each once.
+        let waiting = wide.frontier.iter().cloned().collect::<Vec<_>>();
+        assert_eq!(waiting.len(), players_of(&detail()).len());
+        assert!(waiting.iter().all(|(_, depth)| *depth == 2));
+    }
+
+    #[test]
+    fn the_wide_lane_stops_two_steps_out_and_reads_nobody_twice() {
+        let (_temp, state) = wide_state();
+        let client = WideClient::new();
+        let mut wide = WideRuntime::default();
+        wide.frontier.push_back(("far".to_string(), WIDE_DEPTH));
+
+        run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
+
+        // Games two steps out are sent, but their players are not queued.
+        assert_eq!(state.read(|settings| settings.wide_exported_today), 2);
+        assert!(wide.frontier.is_empty());
+
+        wide.add_players(&detail(), 1);
+        let once = wide.frontier.len();
+        wide.add_players(&detail(), 1);
+        assert_eq!(wide.frontier.len(), once);
+    }
+
+    #[test]
+    fn the_wide_lane_stops_reading_when_the_player_starts_a_game() {
+        let (_temp, state) = wide_state();
+        let mut client = WideClient::new();
+        client.in_game_after = 2; // after the history and the first game page
+        let mut wide = WideRuntime::default();
+        wide.frontier.push_back(("seed".to_string(), 1));
+
+        run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
+
+        assert_eq!(*client.reads.lock().unwrap(), ["history seed", "game 1623-1-seed"]);
+        // The page read as the game started is kept for later, not sent.
+        assert_eq!(state.read(|settings| settings.wide_exported_today), 0);
+        assert_eq!(wide.pending.len(), 2);
+    }
+
+    #[test]
+    fn a_private_history_drops_that_player_and_the_lane_goes_on() {
+        let (_temp, state) = wide_state();
+        let client = WideClient::new();
+        let mut wide = WideRuntime::default();
+        wide.frontier.push_back(("private".to_string(), 1));
+        wide.frontier.push_back(("next".to_string(), 2));
+
+        assert!(run(read_wide_games(&state, &client, &mut wide, &catalog())).is_err());
+        run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
+
+        assert_eq!(state.read(|settings| settings.wide_exported_today), 2);
+    }
+
+    #[test]
+    fn the_wide_lane_has_its_own_daily_limit_and_reads_nothing_past_it() {
+        let (_temp, state) = wide_state();
+        for index in 0..WIDE_DAILY_LIMIT {
+            assert!(state.reserve_wide_export(&format!("wide-{index}")).unwrap());
+        }
+        assert!(!state.reserve_wide_export("one-more").unwrap());
+        // The other two limits are untouched.
+        assert!(state.reserve_export("own").unwrap());
+        assert!(state.reserve_teammate_export("mate").unwrap());
+
+        let client = WideClient::new();
+        let mut wide = WideRuntime::default();
+        wide.frontier.push_back(("seed".to_string(), 1));
+        run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
+        assert!(client.reads.lock().unwrap().is_empty());
+    }
+
+    #[test]
+    fn games_the_teammate_table_read_seed_the_wide_lane_with_ids_only() {
+        let (_temp, state) = wide_state();
+        state.accept().unwrap();
+        *state.catalog.lock().unwrap() = Some(catalog());
+        assert_eq!(state.queue_teammate_games(&[detail()], Some("me")).unwrap(), 1);
+        let seeds = state.wide_seeds.lock().unwrap();
+        assert_eq!(seeds.len(), 1);
+        assert_eq!(seeds[0].as_object().unwrap().len(), 1);
+        assert_eq!(players_of(&seeds[0]), players_of(&detail()));
     }
 
     #[test]
