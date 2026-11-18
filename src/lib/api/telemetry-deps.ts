@@ -98,8 +98,10 @@ export function createTelemetryDeps(): TelemetryDeps {
       if (dedupeError) {
         // The overlay retries the 503 with the same games; a receipt left here
         // would count them twice toward the device's daily cap.
-        await service.from("telemetry_batches").delete().eq("id", batch.id);
-        throw new Error(`ingested_games write failed: ${dedupeError.message}`);
+        // Best effort: when Supabase is struggling the delete can fail too.
+        const { error: rollbackError } = await service.from("telemetry_batches").delete().eq("id", batch.id);
+        const left = rollbackError ? `; receipt ${batch.id} left in place: ${rollbackError.message}` : "";
+        throw new Error(`ingested_games write failed: ${dedupeError.message}${left}`);
       }
     },
 

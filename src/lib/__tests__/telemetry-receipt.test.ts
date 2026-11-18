@@ -15,7 +15,7 @@ function table(name: string) {
     delete: () => ({
       eq: async (column: string, value: unknown) => {
         deleted.push([name, column, value]);
-        return { error: null };
+        return results[`${name}.delete`] ?? { error: null };
       },
     }),
     insert: () => chain,
@@ -64,6 +64,15 @@ describe("recordBatch", () => {
     results["ingested_games.upsert"] = { error: { message: "conflict storm" } };
     await expect(createTelemetryDeps().recordBatch(meta)).rejects.toThrow(/ingested_games write failed/);
     expect(deleted).toEqual([["telemetry_batches", "id", "b1"]]);
+  });
+
+  test("a receipt that could not be removed is named in the error", async () => {
+    results["ingested_games.upsert"] = { error: { message: "conflict storm" } };
+    results["telemetry_batches.delete"] = { error: { message: "timeout" } };
+    await expect(createTelemetryDeps().recordBatch(meta)).rejects.toThrow(
+      /ingested_games write failed: conflict storm; receipt b1 left in place: timeout/,
+    );
+    delete results["telemetry_batches.delete"];
   });
 
   test("a successful upload removes nothing", async () => {
