@@ -984,5 +984,157 @@
     "expected": 660
    }
   ]
+ },
+ {
+  "id": "erdeng-6afc07a9-turret-plating",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:08",
+  "claim": "26.23 起，大混戰的外塔與二塔（兵營塔）加上鍍層，每座塔的血條分成三段。",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Systems / Turret Plating",
+    "note": "Riot：外塔與兵營塔有鍍層，血條分三段，每打掉一段給附近隊伍分 100 金。另外所有大混戰防禦塔改為 120 護甲 / 120 魔抗，且不再隨時間降低抗性（影片沒提）。"
+   }
+  ],
+  "checked_at": "2026-11-18"
+ },
+ {
+  "id": "erdeng-6afc07a9-plating-bulwark",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:16",
+  "claim": "26.23 打掉一段鍍層後，防禦塔會在 20 秒內雙抗大增。",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Systems / Turret Plating",
+    "note": "方向對：Riot 寫打掉鍍層後塔得到 Bulwark 增益。細節不同：雙抗是「每個附近英雄 60-80」，不是固定值，人越多塔越硬。持續秒數 Riot 公告沒寫，我們的資料也沒有（防禦塔不在 cdragon 快照內），20 秒未驗證。"
+   }
+  ],
+  "checked_at": "2026-11-18"
+ },
+ {
+  "id": "erdeng-6afc07a9-fortified",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:24",
+  "claim": "26.23 新坦克增幅「全面強化」（簡中 坚不可破）：先給 20 護甲，再把額外護甲提高 25%。",
+  "augment": "fortified",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-pbe.json（pbe-cycle-16.24.8394663，observed 2026-11-18T00:20Z；首次出現於 pbe-cycle-16.23，2026-11-11） Fortified values",
+    "note": "FlatArmor 20、BonusArmorPercent 0.25，銀色。"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Fortified",
+    "note": "Riot 公告文字同數值。"
+   }
+  ],
+  "checked_at": "2026-11-18"
+ },
+ {
+  "id": "erdeng-6afc07a9-mystic-guard",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:24",
+  "claim": "26.23 新坦克增幅「祕術衛士」：先給 20 魔抗，再把額外魔抗提高 25%。",
+  "augment": "mystic-guard",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-pbe.json（pbe-cycle-16.24.8394663，observed 2026-11-18T00:20Z；首次出現於 pbe-cycle-16.23，2026-11-11） MysticGuard values",
+    "note": "FlatMR 20、BonusMRPercent 0.25，銀色。"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Mystic Guard",
+    "note": "Riot 公告文字同數值。"
+   }
+  ],
+  "checked_at": "2026-11-18"
+ },
+ {
+  "id": "erdeng-6afc07a9-steadfaster-presence",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:24",
+  "claim": "26.23 新坦克增幅「亦加堅定」：給 16% 額外雙抗與 20% 韌性，強化後變 32% 雙抗與 40% 韌性。",
+  "augment": "steadfast-presence",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "verified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-pbe.json（pbe-cycle-16.24.8394663，observed 2026-11-18T00:20Z；首次出現於 pbe-cycle-16.23，2026-11-11） SteadfastPresence values",
+    "note": "PassiveResistPercent 0.16、PassiveTenacity 0.2、EmpoweredResistPercent 0.32、EmpoweredTenacity 0.4、EmpoweredHealthPercent 0.4，金色。強化條件 = 生命低於 40%（Riot 公告），影片沒說條件。名稱：英文 Steadfaster Presence，PBE 簡中「超坚定风采」、繁中「亦加堅定」，和現有的「果斷」(stay-resolute) 不是同一個。"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Steadfaster presence",
+    "note": "Riot：給額外護甲、魔抗與韌性，生命低於 40% 時加成提高。"
+   }
+  ],
+  "checked_at": "2026-11-18"
+ },
+ {
+  "id": "erdeng-6afc07a9-slime-time-numbers",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:24",
+  "claim": "26.23 新坦克增幅「Slime Time」每 6 秒自動噴一團黏液，造成按最大生命計算的魔法傷害。",
+  "kind": "number",
+  "patch": "26.22",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Slime Time",
+    "note": "Riot 證實機制：每隔幾秒自動噴黏液對附近敵人造成魔法傷害，命中英雄會留下踩到能補血的黏團。缺口：Riot 公告沒寫秒數與傷害比例；我們的 cdragon PBE 快照（16.24，2026-11-18）與 live（26.22）都沒有 Slime Time 這一列，augments.json 也沒有。6 秒與最大生命比例都未驗證。"
+   }
+  ],
+  "not_formula": "不是遊戲內測試題：等 26.23 的 CommunityDragon 資料進來後用 python3 scripts/cdragon_formulas.py augment <slug> 讀冷卻與傷害比例即可定案；在那之前是資料缺口，不填數字。",
+  "checked_at": "2026-11-18"
+ },
+ {
+  "id": "erdeng-6afc07a9-arcade-revive",
+  "creator": "erdeng-binggan",
+  "video_id": "6afc07a900000000260241bc",
+  "url": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+  "t": "0:28",
+  "claim": "26.23 新增四個大混戰活動加成（影片叫「城邦」），其中一個靠助攻就能復活。",
+  "kind": "mechanic",
+  "patch": "26.22",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Headliners / NEW Arcade",
+    "note": "方向對：26.23 新增四個 Headliner（Arcade、Debonair、La Ilusion、Maestro），Arcade 能復活。細節不同：每次參與擊殺（擊殺或助攻）拿 1 枚代幣，死亡時要花 4 枚才能復活，不是一次助攻就復活。"
+   }
+  ],
+  "checked_at": "2026-11-18"
  }
 ]
