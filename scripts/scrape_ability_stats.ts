@@ -12,7 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
-import { levelUpNumbers, type BinSpell } from "./ability-damage";
+import { levelUpNumbers, spellObject, type BinSpell } from "./ability-damage";
 
 const DATA_DIR = resolve(__dirname, "..", process.env.MAYHEM_DATA_DIR ?? "data/internal");
 const ABILITIES_PATH = join(DATA_DIR, "abilities.json");
@@ -449,6 +449,8 @@ async function main() {
             }
           }
         }
+        // Still nothing: the record's name and the object's path differ in letter case.
+        if (!spellData) spellData = (spellObject(bin, spellName) as SpellData | undefined) ?? null;
       }
 
       const spell = spellData?.mSpell;

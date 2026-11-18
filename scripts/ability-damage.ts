@@ -334,6 +334,22 @@ function mainCalculation(resolver: Resolver, rows: Row[], damage: ReturnType<typ
   return undefined;
 }
 
+/**
+ * A slot's spell object in a champion bin, by the record's spell name
+ * ("BrandQAbility/BrandQ"). The name can differ from the object's path in letter
+ * case (Naafiri's R slot is "NaafiriWAbility/Naafiriw"): the exact path wins.
+ */
+export function spellObject<T>(bin: Record<string, T>, spellName: string): T | undefined {
+  const exact = `/Spells/${spellName}`;
+  const loose = exact.toLowerCase();
+  let fallback: T | undefined;
+  for (const [path, value] of Object.entries(bin)) {
+    if (path.endsWith(exact)) return value;
+    if (fallback === undefined && path.toLowerCase().endsWith(loose)) fallback = value;
+  }
+  return fallback;
+}
+
 export type LevelUpNumbers = { baseDamage?: number[]; ratios: AbilityRatios };
 
 /**
