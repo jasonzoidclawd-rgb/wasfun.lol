@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
-import { abilityView, stripIconSlots, type AbilityLadder, type AbilityView } from "@/lib/champions/ability-view";
+import { abilityNumber, abilityView, stripIconSlots, type AbilityLadder, type AbilityView } from "@/lib/champions/ability-view";
 import type { BalanceAbilityChange } from "@/lib/champions/mode-balance";
 import type { AbilityProfile } from "@/lib/types";
 import { MayhemChangeList } from "./ChampionModeBalance";
@@ -18,7 +18,6 @@ const DAMAGE_TONE: Record<string, string> = {
   mixed: "text-[#c896ff]",
 };
 
-const num = (n: number) => (Number.isInteger(n) ? String(n) : String(n));
 
 function Ladder({
   ladder,
@@ -26,13 +25,16 @@ function Ladder({
   levelScaled,
   label,
   seconds,
+  locale,
 }: {
   ladder: AbilityLadder;
   ranks: number;
   levelScaled: boolean;
   label: string;
   seconds: (value: string) => string;
+  locale: string;
 }) {
+  const num = (v: number) => abilityNumber(v, locale);
   const fmt = (v: number) => (ladder.seconds ? seconds(num(v)) : num(v));
   const strong = ladder.key === "damage";
   return (
@@ -209,7 +211,7 @@ export async function ChampionAbilities({
                     {view.cc && CC_TYPES.has(view.cc.type) && (
                       <span className="text-[#f5c451]">
                         {td(`cc.${view.cc.type}`)}
-                        {view.cc.seconds ? ` ${seconds(num(view.cc.seconds))}` : ""}
+                        {view.cc.seconds ? ` ${seconds(abilityNumber(view.cc.seconds, locale))}` : ""}
                       </span>
                     )}
                     {view.flags.map((f) => (
@@ -257,6 +259,7 @@ export async function ChampionAbilities({
                           levelScaled={view.levelScaled}
                           label={td(`ladder.${ladder.key}`)}
                           seconds={seconds}
+                          locale={locale}
                         />
                       ))}
                     </dl>
