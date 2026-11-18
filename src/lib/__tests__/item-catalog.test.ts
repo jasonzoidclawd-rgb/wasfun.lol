@@ -21,7 +21,11 @@ describe("Mayhem item catalog", () => {
     // Mayhem's build feed and the overlay's uploads record 3031 / 3089, never 223031 / 223089.
     const ie = byName("Infinity Edge");
     expect(ie?.id).toBe(3031);
-    expect(ie?.cost).toBe(3500);
+    // the base row's price, as Riot's item data states it (not a pinned patch value)
+    const raw = (read("data/internal/cdragon-item-latest.json") as { entities: { id: string; fields: { cost: number } }[] })
+      .entities.find((e) => e.id === "3031")!.fields.cost;
+    expect(raw).toBeGreaterThan(0);
+    expect(ie?.cost).toBe(raw);
     expect(ie?.icon).toContain("3031_marksman_t3_infinityedge.png");
     expect(byName("Rabadon's Deathcap")?.id).toBe(3089);
     expect(byName("Void Immolation")?.id).toBe(223069); // no base row: Mayhem's own item
