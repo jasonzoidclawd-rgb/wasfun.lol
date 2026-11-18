@@ -15448,7 +15448,6 @@
               160,
               190
             ],
-            "apRatio": 0.5,
             "adRatio": 1.15,
             "cooldown": [
               11,
@@ -28909,7 +28908,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/udyr/hud/icons2d/udyr_e.png",
           "description": "Udyr gains movement speed and his first attack against each target will Stun them. Recast: Gain even more movement speed and immunity to immobilizing effects for a couple seconds.",
           "stats": {
-            "adRatio": 0.001,
             "cooldown": [
               6,
               6,
@@ -39070,7 +39068,6 @@
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/illaoi/hud/icons2d/illaoi_e.png",
           "description": "Illaoi rips the spirit from a foe's body, forcing it to stand before her. Spirits echo a percentage of the damage they take to the original target. If killed, or if the target gets too far from the spirit, the target will become a Vessel and begin spawning Tentacles.",
           "stats": {
-            "totalAdRatio": 0.001,
             "cooldown": [
               16,
               15,
@@ -40430,7 +40427,8 @@
               32,
               40
             ],
-            "adRatio": 1,
+            "apRatio": 0.45,
+            "adRatio": 0.2,
             "cooldown": [
               7,
               7,

@@ -288,11 +288,20 @@ function mainCalculation(resolver: Resolver, rows: Row[], damage: ReturnType<typ
   if (damage === null) return undefined;
   if (damage) {
     const multiplier = damage.row.multiplier ?? 1;
-    const exact = key(damage.values);
-    const perHit = key(damage.raw);
-    const hit = calcs.find((c) => resolver.matchBase(c) === exact);
+    // Several calculations can share the row's base (Pantheon Q's tap and hold,
+    // Qiyana W's on-hit and cleave). Riot's row says which one it means: the one
+    // that reads the row's own value, then the one its label names.
+    const reads = `"mdatavalue":"${rowName(damage.row).toLowerCase()}"`;
+    const label = String(damage.row.nameOverride ?? "").split("_").pop()!.toLowerCase();
+    const pick = (want: string) => {
+      const matches = [...resolver.calcs].filter(([, c]) => resolver.matchBase(c) === want);
+      const own = matches.filter(([, c]) => JSON.stringify(c).toLowerCase().includes(reads));
+      const pool = own.length ? own : matches;
+      return (pool.find(([name]) => name === label) ?? pool[0])?.[1];
+    };
+    const hit = pick(key(damage.values));
     if (hit) return { calc: hit, scale: 1 };
-    const each = multiplier !== 1 ? calcs.find((c) => resolver.matchBase(c) === perHit) : undefined;
+    const each = multiplier !== 1 ? pick(key(damage.raw)) : undefined;
     return each ? { calc: each, scale: multiplier } : undefined;
   }
   for (const row of rows) {
@@ -305,6 +314,9 @@ function mainCalculation(resolver: Resolver, rows: Row[], damage: ReturnType<typ
   }
   for (const row of rows) {
     if (!row.type || SKIP_ROWS.has(rowName(row).toLowerCase())) continue;
+    // A row shown as a percent (Illaoi E's echo, Udyr E's move speed) scales in
+    // percent per stat point, which is not an amount-per-stat ratio.
+    if (row.multiplier === 100) continue;
     const own = resolver.calcs.get(rowName(row).toLowerCase());
     if (own) return { calc: own, scale: 1 };
     let raw: number[];
