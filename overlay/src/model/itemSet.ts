@@ -6,11 +6,14 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * The champion's ARAMKit builds as item sets for the game's own shop (the
  * 建議 tab): one set per build family, laid out as the starting items, the
  * boots, each core route in buy order and the items bought after the core.
- * Each item is written under its base id only. CommunityDragon marks every
- * 22xxxx copy `displayInItemSets: false`, and the shop hid them all in both a
- * custom room (2026-11-07, 0.3.5) and Mayhem games, which show base prices;
- * written beside the base ids, the hidden copies only coincided with blocks
- * cut off on the left (2026-11-07, 2026-11-16).
+ * Each item is written under its base id only; the shop hides the
+ * 22xxxx copies (`displayInItemSets: false` in CommunityDragon).
+ * Riot's Item Sets tab sometimes renders ALL custom blocks with a leftward
+ * offset (also for hand-made sets). The app cannot control that viewport.
+ * Resize the shop from its bottom-right corner, or change Shop Scale and
+ * reselect the set, to make the game reflow it. Never compensate by adding
+ * fake first items or heading whitespace: they display twice when the shop
+ * renders normally and still leave a clipped icon sliver when offset.
  *
  * After them, one set per key augment (keyAugments.ts) that has a build of its
  * own, titled with the augment's name: the build of the games that held it, in
@@ -18,11 +21,9 @@ import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation"
  * client has no endpoint for it), so the shop lists them all and the player
  * opens the one for the card they took.
  *
- * Blocks are written plainly, first item first. One game (2026-11-07,
- * Caitlyn) showed the shop's list shifted about 30 px left and cut at its
- * edge; the next game (same build, same 1920×1080) showed it whole, so the
- * cut is the shop's state at that moment, not its layout, and padding every
- * block with a spare item only showed the spare twice.
+ * Blocks are written plainly, first item first, regardless of the
+ * game's transient shop offset (observed across multiple games since
+ * 2026-11-07).
  */
 
 /** Names every set this overlay writes, so it only ever touches its own. */
@@ -66,22 +67,9 @@ function fold(ids: string[]): ItemSetBlock["items"] {
   return items;
 }
 
-/**
- * The shop's item-set tab drew every row about 45 px left of its edge in both
- * Mayhem games played on 2026-11-16 (the first two words of a heading and the
- * first item of every row cut off; the starter row, which holds no hidden
- * second id, too). So each heading starts with two wide spaces that take the
- * cut, and each block starts with a spare copy of its own first item that
- * does. When the list is whole, the heading is indented and that item shows
- * twice.
- */
-export const HEADING_PAD = "\u3000\u3000";
-
-/** A block of the items in order, led by the spare that the shop's cut takes. */
+/** A block of actual items in purchase order, with no visual placeholders. */
 function block(type: string, ids: string[]): ItemSetBlock {
-  const items = fold(ids);
-  const spare = items[0] ? [{ id: items[0].id, count: 1 }] : [];
-  return { type: `${HEADING_PAD}${type}`, items: [...spare, ...items] };
+  return { type, items: fold(ids) };
 }
 
 /** The first core, best first, that has `pick` data: the core a block's data comes from. */
