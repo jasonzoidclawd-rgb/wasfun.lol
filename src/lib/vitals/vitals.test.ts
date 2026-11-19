@@ -93,3 +93,14 @@ describe("traffic source coverage", () => {
     expect(report.series.bingImpressions.get("2026-11-20")?.value).toBe(4);
   });
 });
+
+it("keeps intraday traffic outside the daily series and ignores non-runner comments", () => {
+  const user = { login: "github-actions[bot]", type: "Bot" };
+  const at = "2026-11-20T02:15:00Z";
+  const body = '<!-- traffic-vitals-reading ' + JSON.stringify({ at, clarity: { sessions: 4,
+    visitors: 2, bots: 0, pages: [], referrers: [], devices: [], countries: [] }, google: null, bing: null, bingStatus: "property" }) + ' -->';
+  const history = readReports([{ user, body }, { user: { login: "other", type: "User" }, body: body.replace(at, "2026-11-21T03:00:00Z") }]);
+  expect(history.traffic?.clarity?.sessions).toBe(4);
+  expect(history.traffic?.at).toBe(at);
+  expect(history.series.sessions.size).toBe(0);
+});

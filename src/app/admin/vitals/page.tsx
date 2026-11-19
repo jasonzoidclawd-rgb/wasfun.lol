@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { canViewVitals } from "@/lib/vitals/access";
 import { loadVitals } from "@/lib/vitals/server";
 import type { Metric, ReportRow } from "@/lib/vitals/reports";
+import { RefreshVitals } from "./RefreshVitals";
+import type { RevenueReading } from "@/lib/vitals/revenue";
 import { copy } from "./copy";
 import styles from "./vitals.module.css";
 
@@ -108,13 +110,19 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
     </main>;
   }
   if (error || !canViewVitals(data.user, owner)) notFound();
-  const [{ range }, { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured }] = await Promise.all([
-    searchParams,
-    loadVitals(),
-  ]);
-  const selected = range === "7" || range === "90" ? range : "30";
+  const { range } = await searchParams;
+  const days = range === "7" ? 7 : range === "90" ? 90 : 30;
+  const selected = String(days);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue } = await loadVitals(days);
   const last = history?.latest;
+  const traffic = history?.traffic;
   const detail = last?.breakdowns;
+  const clarity = traffic?.clarity ?? detail;
+  const googleQueries = traffic?.google?.queries ?? detail?.googleQueries ?? [];
+  const googleCountries = traffic?.google?.countries ?? detail?.googleCountries ?? [];
+  const bing = traffic?.bing;
+  const revenueValue = (reading: RevenueReading) => reading.status === "ok" ? reading.value :
+    reading.status === "not-connected" ? copy.notConnected : copy.unavailable;
   const reportDay = last ? new Date(Date.parse(last.at) + 8 * 3600_000).toISOString().slice(0, 10) : null;
   const cutoff = reportDay ? Date.parse(reportDay) - (Number(selected) - 1) * dayMs : 0;
   const points = (key: keyof NonNullable<typeof history>["series"]) =>
@@ -131,7 +139,8 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
     </div></header>
     <main className={styles.main}>
       <div className={styles.heading}>
-        <div><h1>{copy.title}</h1><p>{last ? copy.snapshot(timestamp.format(new Date(last.at))) : copy.noReport}</p></div>
+        <div><h1>{copy.title}</h1><p>{copy.activityChecked(timestamp.format(new Date(activity.at)))} · <RefreshVitals /></p>
+          <p>{last ? copy.snapshot(timestamp.format(new Date(last.at))) : copy.noReport}</p></div>
         <nav className={styles.range} aria-label={copy.dateRange}>
           {["7", "30", "90"].map((days) => <a key={days} href={`${path}?range=${days}`}
             aria-current={days === selected ? "page" : undefined}>{copy.days(days)}</a>)}
@@ -147,47 +156,50 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <Chart title={copy.clicks} note={copy.clicksNote} points={points("clicks")} accent="violet" />
         </div>
         <dl className={styles.inlineMetrics}>
-          <div><dt>{copy.visitors}</dt><dd>{show(points("visitors").at(-1)?.value)}</dd></div>
-          <div><dt>{copy.bots}</dt><dd>{show(points("bots").at(-1)?.value)}</dd></div>
-          <div><dt>{copy.impressions}</dt><dd>{show(points("impressions").at(-1)?.value)}</dd></div>
-          <div><dt>{copy.accounts}</dt><dd>{show(last?.accounts)}</dd></div>
-          <div><dt>{copy.newAccounts}</dt><dd>{show(last?.newAccounts)}</dd></div>
-          <div><dt>{copy.signedIn}</dt><dd>{show(last?.signedIn)}</dd></div>
+          {traffic?.clarity && <div><dt>{copy.recentSessions}</dt><dd>{show(traffic.clarity.sessions)}</dd></div>}
+          {traffic?.google && <div><dt>{copy.latestSearch(traffic.google.day, traffic.google.provisional)}</dt><dd>{show(traffic.google.clicks)}</dd></div>}
+          <div><dt>{copy.visitors}</dt><dd>{show(traffic?.clarity?.visitors ?? points("visitors").at(-1)?.value)}</dd></div>
+          <div><dt>{copy.bots}</dt><dd>{show(traffic?.clarity?.bots ?? points("bots").at(-1)?.value)}</dd></div>
+          <div><dt>{copy.impressions}</dt><dd>{show(traffic?.google?.impressions ?? points("impressions").at(-1)?.value)}</dd></div>
+          <div><dt>{copy.accounts}</dt><dd>{show(activity.accounts)}</dd></div>
+          <div><dt>{copy.newAccounts}</dt><dd>{show(activity.newAccounts)}</dd></div>
+          <div><dt>{copy.signedIn}</dt><dd>{show(activity.signedIn)}</dd></div>
         </dl>
-        {detail && (detail.referrers.length || detail.countries.length || detail.pages.length || detail.devices.length) ? (
+        {clarity && (clarity.referrers.length || clarity.countries.length || clarity.pages.length || clarity.devices.length) ? (
           <details className={styles.releaseDetails} open>
-            <summary>{copy.trafficBreakdown}</summary>
+            <summary>{copy.trafficBreakdown}{traffic?.clarity ? " · " + timestamp.format(new Date(traffic.at)) : ""}</summary>
             <div className={styles.pair}>
-              <Breakdown title={copy.referrers} rows={detail.referrers} unit="Sessions" />
-              <Breakdown title={copy.pages} rows={detail.pages} unit="Sessions" />
-              <Breakdown title={copy.countries} rows={detail.countries} unit="Sessions" />
-              <Breakdown title={copy.devices} rows={detail.devices} unit="Sessions" />
+              <Breakdown title={copy.referrers} rows={clarity.referrers} unit="Sessions" />
+              <Breakdown title={copy.pages} rows={clarity.pages} unit="Sessions" />
+              <Breakdown title={copy.countries} rows={clarity.countries} unit="Sessions" />
+              <Breakdown title={copy.devices} rows={clarity.devices} unit="Sessions" />
             </div>
           </details>
         ) : null}
-        {detail && (detail.googleQueries.length || detail.googleCountries.length) ? (
+        {(googleQueries.length || googleCountries.length) ? (
           <details className={styles.releaseDetails}>
-            <summary>{copy.searchBreakdown}</summary>
+            <summary>{copy.searchBreakdown}{traffic?.google ? " · " + traffic.google.day : ""}</summary>
             <div className={styles.pair}>
-              <Breakdown title={copy.searchQueries} rows={detail.googleQueries} unit="Impressions" />
-              <Breakdown title={copy.countries} rows={detail.googleCountries} unit="Impressions" />
+              <Breakdown title={copy.searchQueries} rows={googleQueries} unit="Impressions" />
+              <Breakdown title={copy.countries} rows={googleCountries} unit="Impressions" />
             </div>
           </details>
         ) : null}
         <details className={styles.releaseDetails} open>
           <summary>{copy.bing}</summary>
-          {!last?.bingReported ? <p>{copy.bingStatus[detail?.bingStatus ?? "unavailable"]}</p> : null}
-          {detail?.bingDay ? <p>Latest provider data · {detail.bingDay}</p> : null}
+          {!(traffic ? bing : last?.bingReported) ? <p>{copy.bingStatus[traffic?.bingStatus ?? detail?.bingStatus ?? "unavailable"]}</p> : null}
+          {(bing?.day ?? detail?.bingDay) ? <p>Latest provider data · {bing?.day ?? detail?.bingDay}</p> : null}
+          {bing && <p>{copy.bingNote} · {show(bing.clicks)} clicks · {show(bing.impressions)} impressions</p>}
           {points("bingClicks").length || points("bingImpressions").length ? <div className={styles.pair}>
             <Chart title={copy.bingClicks} note={copy.bingNote} points={points("bingClicks")} accent="jade" />
             <Chart title={copy.bingImpressions} note={copy.bingNote} points={points("bingImpressions")} accent="violet" />
           </div> : null}
-          {detail && (detail.bingQueries.length || detail.bingPages.length) ? (
+          {(bing || detail) && ((bing?.queries ?? detail?.bingQueries)?.length || (bing?.pages ?? detail?.bingPages)?.length) ? (
             <details className={styles.releaseDetails}>
               <summary>{copy.bingBreakdown}</summary>
               <div className={styles.pair}>
-                <Breakdown title={copy.searchQueries} rows={detail.bingQueries} unit="Impressions / clicks" />
-                <Breakdown title={copy.pages} rows={detail.bingPages} unit="Impressions / clicks" />
+                <Breakdown title={copy.searchQueries} rows={bing?.queries ?? detail?.bingQueries ?? []} unit="Impressions / clicks" />
+                <Breakdown title={copy.pages} rows={bing?.pages ?? detail?.bingPages ?? []} unit="Impressions / clicks" />
               </div>
             </details>
           ) : null}
@@ -199,20 +211,21 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <dl className={styles.stats}>
             <Stat name={copy.installers} value={installerTotal} />
             <Stat name={copy.updates} value={updates} accent="violet" />
-            <Stat name={copy.uploaders} value={last?.uploaders ?? null} />
+            <Stat name={copy.uploaders} value={activity.uploaders ?? null} />
           </dl>
           <Chart title={copy.games} note={copy.gamesNote} points={points("games")} accent="violet" bars />
         </div>
         <dl className={styles.inlineMetrics}>
-          <div><dt>{copy.anon}</dt><dd>{show(last?.anonymous)}</dd></div>
-          <div><dt>{copy.linked}</dt><dd>{show(last?.linked)}</dd></div>
-          <div><dt>{copy.newAnon}</dt><dd>{show(last?.newAnonymous)}</dd></div>
-          <div><dt>{copy.newLinked}</dt><dd>{show(last?.newLinked)}</dd></div>
-          <div><dt>{copy.dayUploaders}</dt><dd>{show(last?.uploaders24h)}</dd></div>
-          <div><dt>{copy.weekGames}</dt><dd>{show(last?.games7d)}{last?.capped ? "+" : ""}</dd></div>
-          <div><dt>{copy.gradedGames}</dt><dd>{show(last?.gradedGames)}</dd></div>
-          <div><dt>{copy.gradedDevices}</dt><dd>{show(last?.gradedDevices)}</dd></div>
-          <div><dt>{copy.repeatDevices}</dt><dd>{show(last?.repeatDevices)}</dd></div>
+          <div><dt>{copy.anon}</dt><dd>{show(activity.anonymous)}</dd></div>
+          <div><dt>{copy.linked}</dt><dd>{show(activity.linked)}</dd></div>
+          <div><dt>{copy.newAnon}</dt><dd>{show(activity.newAnonymous)}</dd></div>
+          <div><dt>{copy.newLinked}</dt><dd>{show(activity.newLinked)}</dd></div>
+          <div><dt>{copy.dayUploaders}</dt><dd>{show(activity.uploaders24h)}</dd></div>
+          <div><dt>{copy.dayGames}</dt><dd>{show(activity.games24h)}</dd></div>
+          <div><dt>{copy.weekGames}</dt><dd>{show(activity.games7d)}</dd></div>
+          <div><dt>{copy.gradedGames}</dt><dd>{show(activity.gradedGames)}</dd></div>
+          <div><dt>{copy.gradedDevices}</dt><dd>{show(activity.gradedDevices)}</dd></div>
+          <div><dt>{copy.repeatDevices}</dt><dd>{show(activity.repeatDevices)}</dd></div>
         </dl>
         <details className={styles.releaseDetails}>
           <summary>{copy.downloadsTrend}</summary>
@@ -236,9 +249,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <h2>{copy.revenue}</h2>
           <dl className={styles.rows}>
             <div><dt>{copy.adDelivery}</dt><dd>{adsConfigured ? copy.enabled : copy.disabled}</dd></div>
-            <div><dt>{copy.adRevenue}</dt><dd>{copy.noRevenue}</dd></div>
-            <div><dt>{copy.paidRevenue}</dt><dd>{copy.noRevenue}</dd></div>
-            <div><dt>{copy.subscriptions}</dt><dd>{show(activeSubscriptions)}</dd></div>
+            <div><dt>{copy.adRevenue} · {selected}d</dt><dd>{revenueValue(revenue.adsense)}</dd></div>
+            <div><dt>{copy.paidRevenue} · {selected}d</dt><dd>{revenueValue(revenue.stripe)}</dd></div>
+            <div><dt>{copy.subscriptions}</dt><dd>{activeSubscriptions === null ? copy.billingRecordsMissing : show(activeSubscriptions)}</dd></div>
             <div><dt>{copy.checkout}</dt><dd>{checkout ? copy.enabled : copy.disabled}</dd></div>
           </dl>
         </section>

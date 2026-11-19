@@ -35,17 +35,18 @@ import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 TAIPEI = timezone(timedelta(hours=8))
 STATE_MARKER = "traffic-report-state"
 STATE_RE = re.compile(r"<!--\s*" + STATE_MARKER + r"\s+(\{.*?\})\s*-->", re.S)
 
 CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
-# Clarity allows 10 export requests per project per day; the report spends 3
-# and leaves the rest for manual runs. The first live run showed that
+# Each scheduled reading uses 4 of the 10 Clarity requests allowed per project
+# per day. The daily and midday runs together use 8. The first live run showed that
 # "Country/Region" is not accepted as a dimension (the API silently answers
 # with one overall row), so the request says "Country".
-CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source")
+CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source", "Device")
 CLARITY_REQUEST_NAME = {"Country/Region": "Country"}
 RELEASES_REPO = "jasonzoidclawd-rgb/wasfun.lol-releases"
 GSC_SITE_DEFAULT = "sc-domain:wasfun.lol"
@@ -294,7 +295,7 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
 # ── Search Console (optional) ────────────────────────────────────────────────
 
 
-def collect_search_console(credentials_json: str | None, site: str, today: date) -> dict[str, Any]:
+def collect_search_console(credentials_json: str | None, site: str, today: date, *, latest: bool = False) -> dict[str, Any]:
     if not credentials_json:
         return {"status": "missing_secret"}
     day = today - timedelta(days=GSC_LAG_DAYS)
@@ -312,21 +313,37 @@ def collect_search_console(credentials_json: str | None, site: str, today: date)
             f"{urllib.parse.quote(site, safe='')}/searchAnalytics/query"
         )
 
-        def query(dimensions: list[str]) -> list[dict[str, Any]]:
-            body = {"startDate": day.isoformat(), "endDate": day.isoformat(), "dimensions": dimensions, "rowLimit": TOP_N}
+        def query(body: dict[str, Any]) -> dict[str, Any]:
             response = session.post(endpoint, json=body, timeout=60)
             response.raise_for_status()
-            return response.json().get("rows", [])
+            return response.json()
 
-        totals = query([])
-        countries = query(["country"])
-        queries = query(["query"])
+        provisional = False
+        if latest:
+            # Search Console groups dates in Pacific time. Request fresh data for
+            # the latest reported day, without replacing any finalized daily totals.
+            dates = query({"startDate": (today - timedelta(days=6)).isoformat(), "endDate": today.isoformat(),
+                           "dimensions": ["date"], "dataState": "all", "rowLimit": 7})
+            reported = dates.get("rows") or []
+            if not reported:
+                return {"status": "no_data"}
+            total = max(reported, key=lambda r: r["keys"][0])
+            day = date.fromisoformat(total["keys"][0])
+            first_incomplete = (dates.get("metadata") or {}).get("first_incomplete_date")
+            provisional = bool(first_incomplete and day.isoformat() >= first_incomplete)
+        params = {"startDate": day.isoformat(), "endDate": day.isoformat(), "rowLimit": TOP_N,
+                  "dataState": "all" if latest else "final"}
+        if not latest:
+            totals = query({**params, "dimensions": []}).get("rows") or []
+            total = totals[0] if totals else {}
+        countries = query({**params, "dimensions": ["country"]}).get("rows") or []
+        queries = query({**params, "dimensions": ["query"]}).get("rows") or []
     except Exception as exc:  # noqa: BLE001
         return {"status": "error", "error": describe_error(exc), "day": day.isoformat()}
-    total = totals[0] if totals else {}
     return {
         "status": "ok",
         "day": day.isoformat(),
+        "provisional": provisional,
         "clicks": int(total.get("clicks", 0)),
         "impressions": int(total.get("impressions", 0)),
         "countries": [{"key": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"])} for r in countries],
@@ -492,6 +509,7 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
             ("Country/Region", "國家／地區", lambda r: f"{r['key']} {r['sessions']}"),
             ("URL", "熱門頁面", lambda r: f"`{short_url(r['key'])}` {r['sessions']}"),
             ("Source", "來源", lambda r: f"{r['key']} {r['sessions']}"),
+            ("Device", "裝置", lambda r: f"{r['key']} {r['sessions']}"),
         )
         for dimension, title, label in sections:
             data = visits["breakdowns"].get(dimension, {})
@@ -627,18 +645,64 @@ def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json) -
     }
 
 
+def vitals_reading(now: datetime, clarity: dict, google: dict, bing: dict) -> str:
+    # Only aggregate values enter this private issue. Omit error details (URLs
+    # from provider exceptions can contain credentials) and page query strings.
+    def rows(items: list[dict], metric: str, *, pages: bool = False) -> list[dict]:
+        result = []
+        for item in items[:TOP_N]:
+            label = urllib.parse.urlsplit(item["key"]).path or "/" if pages else item["key"]
+            row = {"label": label[:256], "value": item[metric]}
+            if "clicks" in item:
+                row["clicks"] = item["clicks"]
+            result.append(row)
+        return result
+
+    state: dict[str, Any] = {"at": now.isoformat(timespec="seconds"), "clarity": None, "google": None,
+                             "bing": None, "bingStatus": "unavailable"}
+    if clarity.get("status") == "ok":
+        state["clarity"] = {"sessions": clarity["sessions"], "visitors": clarity["users"], "bots": clarity["bots"]}
+        for dimension, key in (("Country/Region", "countries"), ("URL", "pages"), ("Source", "referrers"), ("Device", "devices")):
+            items = clarity["breakdowns"].get(dimension, {}).get("rows") or []
+            state["clarity"][key] = rows(items, "sessions", pages=key == "pages")
+    if google.get("status") == "ok":
+        state["google"] = {k: google[k] for k in ("day", "provisional", "clicks", "impressions")}
+        state["google"].update({k: rows(google[k], "impressions") for k in ("countries", "queries")})
+    if bing.get("status") == "ok" and bing["latest_day"]:
+        state["bing"] = {"day": bing["latest_day"], "clicks": bing["clicks_7d"], "impressions": bing["impressions_7d"],
+                         "pages": rows(bing["pages"], "impressions", pages=True), "queries": rows(bing["queries"], "impressions")}
+    elif bing.get("status") == "missing_secret":
+        state["bingStatus"] = "unconfigured"
+    elif bing.get("status") == "error":
+        state["bingStatus"] = "property" if "找不到已驗證的 wasfun.lol" in bing.get("error", "") else "error"
+    payload = json.dumps(state, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e")
+    return f"<!-- traffic-vitals-reading {payload} -->"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--previous", help="file holding the previous report comment (for day-over-day changes)")
     parser.add_argument("--out", required=True, help="where to write the markdown report")
+    parser.add_argument("--vitals-only", action="store_true", help="refresh dashboard traffic without adding a daily history point")
     args = parser.parse_args(argv)
 
     previous_body = None
     if args.previous and os.path.exists(args.previous):
         with open(args.previous, encoding="utf-8") as handle:
             previous_body = handle.read()
-    report = build_report(dict(os.environ), datetime.now(timezone.utc))
-    body = render(report, load_previous_state(previous_body))
+    now = datetime.now(timezone.utc)
+    env = dict(os.environ)
+    if args.vitals_only:
+        clarity = collect_clarity(env.get("CLARITY_API_TOKEN"))
+        bing = collect_bing(env.get("BING_WEBMASTER_API_KEY"), now.date())
+        body = f"管理儀表板流量更新 · {fmt_time(now)}\n"
+    else:
+        report = build_report(env, now)
+        clarity, bing = report["clarity"], report["bing"]
+        body = render(report, load_previous_state(previous_body))
+    google = collect_search_console(env.get("GSC_SERVICE_ACCOUNT_JSON"), env.get("GSC_SITE") or GSC_SITE_DEFAULT,
+                                    now.astimezone(ZoneInfo("America/Los_Angeles")).date(), latest=True)
+    body += "\n" + vitals_reading(now, clarity, google, bing) + "\n"
     with open(args.out, "w", encoding="utf-8") as handle:
         handle.write(body)
     print(body)

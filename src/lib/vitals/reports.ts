@@ -57,6 +57,32 @@ export function readBreakdowns(body: string) {
   };
 }
 
+type Reading = {
+  at: string;
+  clarity: { sessions: number; visitors: number; bots: number; countries: ReportRow[]; pages: ReportRow[]; referrers: ReportRow[]; devices: ReportRow[] } | null;
+  google: { day: string; provisional: boolean; clicks: number; impressions: number; countries: ReportRow[]; queries: ReportRow[] } | null;
+  bing: { day: string; clicks: number; impressions: number; pages: ReportRow[]; queries: ReportRow[] } | null;
+  bingStatus: ReturnType<typeof readBreakdowns>["bingStatus"];
+};
+
+function latestReading(comments: Comment[]): Reading | null {
+  let latest: Reading | null = null;
+  for (const { body, user } of comments) {
+    if (user?.login !== "github-actions[bot]" || user.type !== "Bot") continue;
+    const marker = body?.match(/<!-- traffic-vitals-reading (.+) -->/)?.[1];
+    if (!marker) continue;
+    try {
+      const item: Reading = JSON.parse(marker);
+      if (!Number.isFinite(Date.parse(item.at)) || (latest && Date.parse(latest.at) >= Date.parse(item.at))) continue;
+      const sources = [item.clarity, item.google, item.bing];
+      if (sources.some(source => source && Object.values(source).some(value =>
+        Array.isArray(value) && !value.every(row => row && typeof row.label === "string" && count(row.value) !== null)))) continue;
+      latest = item;
+    } catch { /* Keep the last valid report. */ }
+  }
+  return latest;
+}
+
 export function readReports(comments: Comment[]) {
   const series = Object.fromEntries(
     seriesKeys.map((key) => [key, new Map<string, Metric>()]),
@@ -125,5 +151,5 @@ export function readReports(comments: Comment[]) {
       repeatDevices: count(a?.badges_7d?.repeat_devices),
     };
   }
-  return { series, latest };
+  return { series, latest, traffic: latestReading(comments) };
 }

@@ -21,6 +21,7 @@ def clarity_payload(dimension, rows):
 
 
 CLARITY = {
+    "Device": [("PC", 50, 10, 27)],
     "Country/Region": [("Germany", 30, 4, 20), ("Taiwan", 12, 0, 2), ("United States", 8, 6, 5)],
     "URL": [("https://www.wasfun.lol/de/augments/%E2%9C%A8", 9, 0, 6), ("https://www.wasfun.lol/", 20, 3, 15)],
     "Source": [("google", 25, 0, 18), ("direct", 25, 10, 9)],
@@ -140,11 +141,11 @@ def bing_fetch(answers=BING):
 
 
 class TrafficReportTests(unittest.TestCase):
-    def test_clarity_totals_sum_country_rows_and_spend_three_requests(self):
+    def test_clarity_totals_sum_country_rows_and_spend_four_requests(self):
         fetch = fake_fetch()
         result = tr.collect_clarity("clarity-token", fetch)
         self.assertEqual((result["sessions"], result["bots"], result["users"]), (50, 10, 27))
-        self.assertEqual(len(fetch.calls), 3)
+        self.assertEqual(len(fetch.calls), 4)
         self.assertTrue(all(h["Authorization"] == "Bearer clarity-token" for _, h in fetch.calls))
         self.assertEqual(result["breakdowns"]["URL"]["rows"][0]["key"], "https://www.wasfun.lol/")
 

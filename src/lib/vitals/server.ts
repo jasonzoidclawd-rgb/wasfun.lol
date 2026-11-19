@@ -1,4 +1,6 @@
 import { readFile } from "node:fs/promises";
+import { readLiveActivity } from "./activity";
+import { loadRevenue } from "./revenue";
 import { readReports } from "./reports";
 import { adUnitId, adsensePublisherId } from "@/lib/ads/adsense";
 import { checkoutEnabled } from "@/lib/billing/config";
@@ -19,6 +21,15 @@ async function github<T>(url: string, token?: string): Promise<T> {
 
 async function reports() {
   const token = process.env.WASFUN_VITALS_GITHUB_TOKEN?.trim() || process.env.FEEDBACK_GITHUB_TOKEN?.trim();
+  // The self-hosted report job publishes a private, atomic copy after each
+  // collection. The web process needs no GitHub credential to read it.
+  try {
+    const data = JSON.parse(await readFile("/opt/wasfun/shared/vitals/reports.json", "utf8"));
+    const history = readReports(data);
+    if (history.latest) return history;
+  } catch {
+    // Other deployments can read the same reports with an Issues read token.
+  }
   if (!token) return null;
   const recent = new Date(Date.now() - 120 * 86400_000).toISOString();
   const url = `${reportsUrl}?per_page=100&since=${encodeURIComponent(recent)}`;
@@ -55,15 +66,17 @@ async function readPipeline() {
   return JSON.parse(await readFile("public/data/pipeline-status.json", "utf8")) as Pipeline;
 }
 
-export async function loadVitals() {
-  const [history, downloads, pipeline, deployment, activeSubscriptions] = await Promise.all([
+export async function loadVitals(days: 7 | 30 | 90) {
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
     readFile("public/.well-known/wasfun-release.txt", "utf8").then((value) => value.trim().split("\n")).catch(() => null),
     subscriptions().catch(() => null),
+    readLiveActivity(),
+    loadRevenue(days),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, checkout: checkoutEnabled(), adsConfigured };
 }
