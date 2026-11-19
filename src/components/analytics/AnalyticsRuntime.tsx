@@ -148,6 +148,10 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
       if (!path) return;
       if (detailFromPath(window.location.pathname)?.kind === "augment") {
         track("augment_internal_link", { to: path.split("/")[1] || "home" });
+        const guide = anchor.closest<HTMLElement>("[data-augment-guide]");
+        if (guide && /^\/champions\/[a-z0-9-]+\/plan$/.test(path)) {
+          track("augment_plan_click", { source_augment: guide.dataset.augmentGuide });
+        }
       }
       // /companion now redirects to /pick; the overlay CTA is the overlay download
       if (path.startsWith("/api/downloads/overlay")) {

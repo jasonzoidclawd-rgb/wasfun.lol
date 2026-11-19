@@ -412,6 +412,11 @@ export default async function AugmentDetailPage({
       answer: t("metaLiveStats", { name: augmentName, rarity: rarityLabel[augment.rarity], patch: stats.patch, wr: percent(stat.wr, locale), pr: percent(stat.pr, locale) }),
     });
   }
+  const bestPlans = who?.available ? who.best.slice(0, 3).flatMap((row) => {
+    const champion = whoChampions.get(row.slug);
+    return champion ? [{ ...row, name: champion.name }] : [];
+  }) : [];
+  let pickAdvice: string | null = null;
   if (who?.available) {
     const named = (rows: typeof who.best) =>
       rows.slice(0, 3).flatMap((r) => {
@@ -432,9 +437,10 @@ export default async function AugmentDetailPage({
     }
     const round = bestPickRound(who.rounds, who.baseline);
     if (round) {
+      pickAdvice = t("whoRoundsBest", { name: augmentName, pick: round.pick, wr: formatDecimal(round.wr!, 1, locale), delta: formatDecimal(round.wr! - who.baseline, 1, locale) });
       faq.push({
         question: tq("augmentPickQ", { name: augmentName }),
-        answer: t("whoRoundsBest", { name: augmentName, pick: round.pick, wr: formatDecimal(round.wr!, 1, locale), delta: formatDecimal(round.wr! - who.baseline, 1, locale) }),
+        answer: pickAdvice,
       });
     }
     // what its strongest champions build, said with the section's own caveat: the builds are theirs, not the augment's
@@ -485,7 +491,7 @@ export default async function AugmentDetailPage({
   return (
     <ClientMessages scope="augment"><>
       <JsonLd data={augmentJsonLd} />
-      <div className="pb-[72px]">
+      <div className="pb-[72px]" data-augment-guide={augment.slug}>
         {/* ─── Header (Broadcast): chrome rarity icon, name, kit, the stat box ─── */}
         <section className="pt-6">
           <div className="flex items-center justify-between gap-4">
@@ -601,6 +607,25 @@ export default async function AugmentDetailPage({
 
         <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
+            {(pickAdvice || bestPlans.length > 0) && (
+              <section aria-labelledby="augment-pick-advice" className="max-w-[68ch]">
+                <h2 id="augment-pick-advice" className="bc-h2">
+                  {bestPlans.length ? t("whoTitle", { name: augmentName }) : tq("augmentPickQ", { name: augmentName })}
+                </h2>
+                {pickAdvice && <p className="mt-3 text-[var(--color-text-secondary)]">{pickAdvice}</p>}
+                {bestPlans.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                    {bestPlans.map((row) => (
+                      <li key={row.slug}>
+                        <Link href={`/champions/${row.slug}/plan`} prefetch={false} className="inline-flex min-h-11 items-center text-[var(--color-neon-primary)] underline underline-offset-4">
+                          {tChamp("overviewOpenPlan", { champion: row.name })}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
             {guide && <AugmentGuide name={augmentName} points={guide} />}
 
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
