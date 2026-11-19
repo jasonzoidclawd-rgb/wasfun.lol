@@ -337,3 +337,5 @@ else
     [ "$old" = "$current" ] || rm -rf "$old"
   done
 fi
+# The release kept for rollback does not need its page cache.
+bash "$rel/deploy/mac-mini/clear-route-cache.sh" "$RELEASES" "$current" || log "WARNING: could not clear old page caches"
