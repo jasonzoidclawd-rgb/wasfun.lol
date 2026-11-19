@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseBuilds, type OverlayBuilds } from "./builds";
 import {
-  HEADING_PAD,
   ITEM_SET_PREFIX,
   MAX_ITEM_SETS,
   TAKEN_MARK,
@@ -12,17 +11,6 @@ import {
   shopChampionAfter,
   type ImportOutcome,
 } from "./itemSet";
-
-/** The sets as written, with the cut-taking padding (HEADING_PAD and each block's spare first item) taken off. */
-const unpad = (sets: ReturnType<typeof buildItemSets>) =>
-  sets.map((set) => ({
-    ...set,
-    blocks: set.blocks.map((block) => ({
-      type: block.type.startsWith(HEADING_PAD) ? block.type.slice(HEADING_PAD.length) : block.type,
-      items: block.items.slice(1),
-    })),
-  }));
-const plainSets = (...args: Parameters<typeof buildItemSets>) => unpad(buildItemSets(...args));
 
 const names = (en: string, zh?: string) => (zh ? { en, "zh-TW": zh } : { en });
 const row = (item: string, wr: number, pr: number) => ({ item, wr, pr });
@@ -83,17 +71,22 @@ const body = {
 const builds = parseBuilds(body) as OverlayBuilds;
 
 describe("buildItemSets", () => {
-  it("pads for the shop's left cut: a spare copy of each block's first item and a wide-space heading", () => {
-    const raw = buildItemSets(parseBuilds(body), "en");
-    for (const block of raw.flatMap((set) => set.blocks)) {
-      expect(block.type.startsWith(HEADING_PAD)).toBe(true);
-      expect(block.items[0].id).toBe(block.items[1].id);
-      expect(block.items[0].count).toBe(1);
+  it("writes only actual items and unpadded headings, never sacrificial first icons", () => {
+    const sets = buildItemSets(parseBuilds(body), "en");
+    for (const block of sets.flatMap((set) => set.blocks)) {
+      expect(block.type).toBe(block.type.trim());
       expect(block.items.length).toBeLessThanOrEqual(12);
+      expect(new Set(block.items.map((item) => item.id)).size).toBe(block.items.length);
     }
+    expect(sets[0].blocks[0].items).toEqual([
+      { id: "2003", count: 2 },
+      { id: "3057", count: 1 },
+    ]);
+    expect(sets[0].blocks[1].items[0]).toEqual({ id: "3008", count: 1 });
+    expect(sets[0].blocks[2].items[0]).toEqual({ id: "3508", count: 1 });
   });
 
-  const sets = plainSets(builds, "en-US");
+  const sets = buildItemSets(builds, "en-US");
 
   it("makes one set per family played at least 5% of the time, most played first", () => {
     expect(sets.map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Crit`, `${ITEM_SET_PREFIX}: Bruiser`]);
@@ -136,7 +129,7 @@ describe("buildItemSets", () => {
   });
 
   it("speaks the client's language", () => {
-    const zh = plainSets(builds, "zh-TW");
+    const zh = buildItemSets(builds, "zh-TW");
     expect(zh[0].title).toBe(`${ITEM_SET_PREFIX}: 暴擊`);
     expect(headings(zh[0])).toEqual([
       "開局 · 53.4% WR",
@@ -149,7 +142,7 @@ describe("buildItemSets", () => {
 
   it("falls back to the most played family when none reaches 5%", () => {
     const rare = parseBuilds({ ...body, families: [body.families[2]] }) as OverlayBuilds;
-    expect(plainSets(rare, "en-US").map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Hybrid`]);
+    expect(buildItemSets(rare, "en-US").map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Hybrid`]);
   });
 
   it("never writes a 22xxxx copy, and keeps every block within the 12 items the app accepts", () => {
@@ -158,7 +151,7 @@ describe("buildItemSets", () => {
       families: [{ ...body.families[1], cores: [{ ...body.families[1].cores[0], later: ids.map((id) => row(id, 55, 5)) }] }],
       items: Object.fromEntries(ids.map((id) => [id, { names: names(id), cost: 3000, ids: [Number(id), 220000 + Number(id)] }])),
     }) as OverlayBuilds;
-    const blocks = plainSets(many, "en-US")[0].blocks;
+    const blocks = buildItemSets(many, "en-US")[0].blocks;
     const written = blocks.flatMap((block) => block.items.map((item) => Number(item.id)));
     expect(written.some((id) => id >= 220_000 && id <= 229_999)).toBe(false);
     expect(Math.max(...blocks.map((block) => block.items.length))).toBeLessThanOrEqual(12);
@@ -166,7 +159,7 @@ describe("buildItemSets", () => {
   });
 
   it("is empty without builds", () => {
-    expect(plainSets(null, "en-US")).toEqual([]);
+    expect(buildItemSets(null, "en-US")).toEqual([]);
   });
 });
 
@@ -192,14 +185,14 @@ describe("buildItemSets limits", () => {
       ...body,
       families: ["a", "b", "c", "d", "e", "f"].map((key, index) => family(key, 40 - index * 5)),
     }) as OverlayBuilds;
-    expect(plainSets(many, "en-US").map((set) => set.title)).toEqual(
+    expect(buildItemSets(many, "en-US").map((set) => set.title)).toEqual(
       ["a", "b", "c", "d"].map((key) => `${ITEM_SET_PREFIX}: ${key}`),
     );
   });
 
   it("keeps the blocks of a set within what the client takes", () => {
     const deep = parseBuilds({ ...body, families: [family("deep", 60, 15)] }) as OverlayBuilds;
-    const [set] = plainSets(deep, "en-US");
+    const [set] = buildItemSets(deep, "en-US");
     expect(set.blocks).toHaveLength(6);
   });
 });
@@ -236,12 +229,12 @@ describe("importFollowUp", () => {
 });
 
 describe("importKey", () => {
-  const sets = plainSets(builds, "en-US");
+  const sets = buildItemSets(builds, "en-US");
 
   it("is the same for the same champion and sets, and differs for either changing", () => {
-    expect(importKey(901, sets)).toBe(importKey(901, plainSets(builds, "en-US")));
+    expect(importKey(901, sets)).toBe(importKey(901, buildItemSets(builds, "en-US")));
     expect(importKey(902, sets)).not.toBe(importKey(901, sets));
-    expect(importKey(901, sets)).not.toBe(importKey(901, plainSets(builds, "zh-TW")));
+    expect(importKey(901, sets)).not.toBe(importKey(901, buildItemSets(builds, "zh-TW")));
   });
 });
 
@@ -293,7 +286,7 @@ describe("buildItemSets with key augments", () => {
   }) as OverlayBuilds;
 
   it("adds one set per augment that has a build, after the play styles, titled with its name", () => {
-    const sets = plainSets(withAugments, "zh-TW", [
+    const sets = buildItemSets(withAugments, "zh-TW", [
       { slug: "bees", name: "小蜜蜂！" },
       { slug: "no-build", name: "無出裝" },
       { slug: "tank-engine", name: "坦克引擎" },
@@ -305,12 +298,12 @@ describe("buildItemSets with key augments", () => {
       `${ITEM_SET_PREFIX}: 增幅 · 坦克引擎`,
     ]);
     // The augment's set is its build laid out as a play style's is.
-    expect(sets[2].blocks).toEqual(plainSets(withAugments, "zh-TW")[0].blocks);
+    expect(sets[2].blocks).toEqual(buildItemSets(withAugments, "zh-TW")[0].blocks);
   });
 
   it("keeps the play styles alone without augments, and drops a slug the answer could not hold", () => {
     expect(Object.keys(withAugments.augments).sort()).toEqual(["bees", "tank-engine"]);
-    expect(plainSets(withAugments, "en").map((set) => set.title)).toEqual([
+    expect(buildItemSets(withAugments, "en").map((set) => set.title)).toEqual([
       `${ITEM_SET_PREFIX}: Crit`,
       `${ITEM_SET_PREFIX}: Bruiser`,
     ]);
@@ -318,7 +311,7 @@ describe("buildItemSets with key augments", () => {
 
   it("writes at most four augment sets, never two with one title, and none for a blank name", () => {
     const many = Array.from({ length: 6 }, (_, i) => ({ slug: i % 2 ? "bees" : "tank-engine", name: `A${i}` }));
-    const sets = plainSets(withAugments, "en", [{ slug: "bees", name: " " }, { slug: "bees", name: "BEES!" }, { slug: "bees", name: "BEES!" }, ...many]);
+    const sets = buildItemSets(withAugments, "en", [{ slug: "bees", name: " " }, { slug: "bees", name: "BEES!" }, { slug: "bees", name: "BEES!" }, ...many]);
     expect(sets.map((set) => set.title).slice(2)).toEqual([
       `${ITEM_SET_PREFIX}: Augment · BEES!`,
       `${ITEM_SET_PREFIX}: Augment · A0`,
@@ -333,7 +326,7 @@ describe("buildItemSets with key augments", () => {
       { slug: "bees", name: "小蜜蜂！" },
       { slug: "tank-engine", name: "坦克引擎" },
     ];
-    const sets = plainSets(withAugments, "zh-TW", keys, [
+    const sets = buildItemSets(withAugments, "zh-TW", keys, [
       { slug: "tank-engine", name: "坦克引擎" },
       { slug: "no-build", name: "無出裝" },
     ]);
@@ -343,12 +336,12 @@ describe("buildItemSets with key augments", () => {
       `${ITEM_SET_PREFIX}: 鬥士`,
       `${ITEM_SET_PREFIX}: 增幅 · 小蜜蜂！`,
     ]);
-    expect(sets[0].blocks).toEqual(plainSets(withAugments, "zh-TW", keys)[3].blocks);
+    expect(sets[0].blocks).toEqual(buildItemSets(withAugments, "zh-TW", keys)[3].blocks);
   });
 
   it("never asks for more sets than the app writes, keeping the taken ones", () => {
     const many = Array.from({ length: 6 }, (_, i) => ({ slug: i % 2 ? "bees" : "tank-engine", name: `A${i}` }));
-    const sets = plainSets(withAugments, "en", many, [
+    const sets = buildItemSets(withAugments, "en", many, [
       { slug: "bees", name: "BEES!" },
       { slug: "tank-engine", name: "Tank Engine" },
     ]);
