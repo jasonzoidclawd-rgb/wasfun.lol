@@ -57,7 +57,7 @@ BING_DATE_RE = re.compile(r"/Date\((-?\d+)")
 # Bing keeps query and page rows in weekly buckets; the report reads the newest
 # two weeks so a bucket that just closed is never the only one shown.
 BING_RECENT_DAYS = 14
-GAMES_ROW_LIMIT = 1000
+REPORT_PAGE_SIZE = 500
 
 Fetch = Callable[[str, dict[str, str]], Any]
 
@@ -209,6 +209,17 @@ def parse_time(value: Any) -> datetime | None:
         return None
 
 
+def report_rows(url: str, headers: dict[str, str], fetch: Fetch):
+    """Page an ordered PostgREST result. All activity queries have a fixed cutoff."""
+    offset = 0
+    while True:
+        page = fetch(f"{url}&limit={REPORT_PAGE_SIZE}&offset={offset}", headers)
+        yield from page
+        if len(page) < REPORT_PAGE_SIZE:
+            return
+        offset += len(page)
+
+
 def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fetch = http_json) -> dict[str, Any]:
     if not url or not key:
         return {"status": "missing_secret"}
@@ -218,13 +229,23 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
     try:
         payload = fetch(f"{base}/auth/v1/admin/users?page=1&per_page=1000", headers)
         users = payload.get("users", []) if isinstance(payload, dict) else payload
-        devices = fetch(f"{base}/rest/v1/devices?select=kind,linked_at,last_seen_at", headers)
-        # PostgREST answers at most 1000 rows; the 7-day window is flagged when it hits that.
-        games = fetch(
-            f"{base}/rest/v1/ingested_games?select=ingested_at&limit={GAMES_ROW_LIMIT}"
-            f"&ingested_at=gte.{urllib.parse.quote((now - timedelta(days=7)).isoformat(), safe='')}",
-            headers,
+        devices = list(report_rows(f"{base}/rest/v1/devices?select=id,kind,linked_at&order=id", headers, fetch))
+        start = urllib.parse.quote((now - timedelta(days=7)).isoformat(), safe="")
+        end = urllib.parse.quote(now.isoformat(), safe="")
+        games = list(report_rows(
+            f"{base}/rest/v1/ingested_games?select=ingested_at&order=ingested_at,game_hash"
+            f"&ingested_at=gte.{start}&ingested_at=lt.{end}", headers, fetch,
+        ))
+        receipts = report_rows(
+            f"{base}/rest/v1/telemetry_batches?select=device_id,created_at&order=created_at,id"
+            f"&created_at=gte.{start}&created_at=lt.{end}", headers, fetch,
         )
+        uploaders = set()
+        daily_uploaders = set()
+        for receipt in receipts:
+            uploaders.add(receipt["device_id"])
+            if parse_time(receipt["created_at"]) >= since:
+                daily_uploaders.add(receipt["device_id"])
     except Exception as exc:  # noqa: BLE001
         return {"status": "error", "error": describe_error(exc)}
 
@@ -232,6 +253,26 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
         return sum(1 for row in rows if (parse_time(row.get(field)) or datetime.min.replace(tzinfo=timezone.utc)) >= since)
 
     anonymous = [d for d in devices if d.get("kind") == "anonymous"]
+    # Count games with a non-empty recorded grade, once per device and game.
+    # The ingestion clock also covers delayed uploads; it is not a play-day clock.
+    try:
+        rounds = report_rows(
+            f"{base}/rest/v1/telemetry_round_choices?select=game_hash,shown_tiers,"
+            "telemetry_matches!inner(telemetry_batches!inner(device_id))"
+            "&shown_tiers=not.is.null&order=game_hash,round"
+            f"&telemetry_matches.ingested_at=gte.{start}&telemetry_matches.ingested_at=lt.{end}",
+            headers, fetch,
+        )
+        grades_by_device: dict[str, set[str]] = {}
+        for row in rounds:
+            if any(row["shown_tiers"]):
+                device = row["telemetry_matches"]["telemetry_batches"]["device_id"]
+                grades_by_device.setdefault(device, set()).add(row["game_hash"])
+        badges = {"devices": len(grades_by_device),
+                  "games": sum(map(len, grades_by_device.values())),
+                  "repeat_devices": sum(len(games_seen) >= 2 for games_seen in grades_by_device.values())}
+    except Exception as exc:  # Grade records may be unavailable on older deployments.
+        badges = {"error": describe_error(exc)}
     return {
         "status": "ok",
         "users": len(users),
@@ -239,13 +280,14 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
         "signed_in": recent(users, "last_sign_in_at"),
         "devices": len(devices) - len(anonymous),
         "new_devices": recent([d for d in devices if d.get("kind") != "anonymous"], "linked_at"),
-        "active_devices": recent([d for d in devices if d.get("kind") != "anonymous"], "last_seen_at"),
+        "uploading_linked_devices_24h": sum(d["id"] in daily_uploaders for d in devices if d.get("kind") != "anonymous"),
         "anonymous_devices": len(anonymous),
         "new_anonymous_devices": recent(anonymous, "linked_at"),
-        "active_anonymous_devices": recent(anonymous, "last_seen_at"),
+        "uploading_anonymous_devices_24h": sum(d["id"] in daily_uploaders for d in anonymous),
         "games": recent(games, "ingested_at"),
         "games_7d": len(games),
-        "games_7d_capped": len(games) >= GAMES_ROW_LIMIT,
+        "uploaders_7d": len(uploaders),
+        "badges_7d": badges,
     }
 
 
@@ -475,7 +517,7 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
         lines.append(
             f"- 自動更新檢查 {downloads['update_checks']} 次"
             + (f"，比上次報告多 {new_checks}" if new_checks is not None else "")
-            + "（有在開疊加程式的粗略訊號）"
+            + "（更新清單請求次數，同一台裝置可重複請求）"
         )
         by_release = "、".join(f"{r['tag'].removeprefix('overlay-')} {r['installers']}" for r in downloads["releases"][:4])
         if by_release:
@@ -492,17 +534,23 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
         lines.append(f"- 帳號共 {accounts['users']} 個，過去 24 小時新增 {accounts['new_users']}、登入 {accounts['signed_in']}")
         lines.append(
             f"- 疊加程式匿名安裝（對局分享）共 {accounts['anonymous_devices']} 個，"
-            f"新增 {accounts['new_anonymous_devices']}、過去 24 小時有連線 {accounts['active_anonymous_devices']}"
+            f"新增 {accounts['new_anonymous_devices']}、過去 24 小時有上傳 {accounts['uploading_anonymous_devices_24h']}"
         )
         lines.append(
             f"- 上傳對局：過去 24 小時 {accounts['games']} 場，過去 7 天 {accounts['games_7d']}"
-            + ("+" if accounts["games_7d_capped"] else "")
-            + " 場"
+            + f" 場，共 {accounts['uploaders_7d']} 台裝置有上傳"
         )
         lines.append(
             f"- 登入帳號綁定的裝置共 {accounts['devices']} 台，新綁定 {accounts['new_devices']}、"
-            f"過去 24 小時有連線 {accounts['active_devices']}"
+            f"過去 24 小時有上傳 {accounts['uploading_linked_devices_24h']}"
         )
+        badges = accounts["badges_7d"]
+        if "error" in badges:
+            lines.append(f"- 遊戲內評級紀錄無法讀取：{badges['error']}")
+        else:
+            lines.append(f"- 近 7 天入庫的對局中，{badges['devices']} 台裝置留有評級紀錄，"
+                         f"共 {badges['games']} 場，其中 {badges['repeat_devices']} 台至少兩場。"
+                         "依入庫時間統計，僅涵蓋有分享且成功記錄評級的對局。")
     lines.append("")
 
     search = report["search_console"]
@@ -555,6 +603,10 @@ def state_of(report: dict[str, Any]) -> dict[str, Any]:
         state["clarity"] = {k: report["clarity"][k] for k in ("sessions", "bots", "users")}
     if report["downloads"].get("status") == "ok":
         state["downloads"] = {k: report["downloads"][k] for k in ("installers", "update_checks")}
+    if report["accounts"].get("status") == "ok":
+        state["overlay_activity"] = {k: report["accounts"][k] for k in (
+            "games", "games_7d", "uploaders_7d", "uploading_linked_devices_24h", "uploading_anonymous_devices_24h", "badges_7d"
+        )}
     if report["search_console"].get("status") == "ok":
         state["search_console"] = {k: report["search_console"][k] for k in ("day", "clicks", "impressions")}
     if (report.get("bing") or {}).get("status") == "ok":

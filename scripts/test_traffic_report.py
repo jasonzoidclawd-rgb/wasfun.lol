@@ -66,10 +66,20 @@ def fake_fetch(fail=()):
             return USERS
         if "/rest/v1/devices" in url:
             return [
-                {"kind": "member", "linked_at": "2026-08-28T07:07:23Z", "last_seen_at": "2026-10-29T10:00:00Z"},
-                {"kind": "anonymous", "linked_at": "2026-10-29T08:00:00Z", "last_seen_at": "2026-10-29T11:00:00Z"},
-                {"kind": "anonymous", "linked_at": "2026-10-20T08:00:00Z", "last_seen_at": "2026-10-21T11:00:00Z"},
+                {"id": "m", "kind": "member", "linked_at": "2026-08-28T07:07:23Z", "last_seen_at": "2026-10-29T10:00:00Z"},
+                {"id": "a", "kind": "anonymous", "linked_at": "2026-10-29T08:00:00Z", "last_seen_at": "2026-10-29T11:00:00Z"},
+                {"id": "b", "kind": "anonymous", "linked_at": "2026-10-20T08:00:00Z", "last_seen_at": "2026-10-21T11:00:00Z"},
             ]
+        if "/rest/v1/telemetry_batches" in url:
+            return [{"device_id": device, "created_at": when} for device, when in [
+                ("b", "2026-10-29T08:00:00Z"), ("b", "2026-10-29T09:00:00Z"),
+                ("m", "2026-10-29T09:00:00Z"), ("a", "2026-10-25T09:00:00Z"),
+            ]]
+        if "/rest/v1/telemetry_round_choices" in url:
+            return [{"game_hash": game, "shown_tiers": tiers,
+                     "telemetry_matches": {"telemetry_batches": {"device_id": device}}}
+                    for game, tiers, device in [("1", ["A"], "a"), ("1", ["B"], "a"),
+                                                ("2", ["S"], "a"), ("3", [""], "b")]]
         if "/rest/v1/ingested_games" in url:
             return [{"ingested_at": "2026-10-29T12:00:00Z"}, {"ingested_at": "2026-10-25T12:00:00Z"}]
         raise AssertionError(url)
@@ -179,11 +189,26 @@ class TrafficReportTests(unittest.TestCase):
         self.assertEqual(result["users"], 2)
         self.assertEqual(result["new_users"], 1)
         self.assertEqual(result["signed_in"], 2)
-        self.assertEqual((result["devices"], result["new_devices"], result["active_devices"]), (1, 0, 1))
+        self.assertEqual((result["devices"], result["new_devices"], result["uploading_linked_devices_24h"]), (1, 0, 1))
         self.assertEqual(
-            (result["anonymous_devices"], result["new_anonymous_devices"], result["active_anonymous_devices"]), (2, 1, 1)
+            (result["anonymous_devices"], result["new_anonymous_devices"], result["uploading_anonymous_devices_24h"]), (2, 1, 1)
         )
-        self.assertEqual((result["games"], result["games_7d"], result["games_7d_capped"]), (1, 2, False))
+        self.assertEqual((result["games"], result["games_7d"], result["uploaders_7d"]), (1, 2, 3))
+
+        self.assertEqual(result["badges_7d"], {"devices": 1, "games": 2, "repeat_devices": 1})
+
+    def test_day_count_includes_rows_after_the_server_limit(self):
+        default = fake_fetch()
+
+        def fetch(url, headers):
+            if "/rest/v1/ingested_games" in url:
+                offset = int(url.split("offset=")[1])
+                dates = ["2026-10-25T12:00:00Z"] * 1000 + ["2026-10-29T12:00:00Z"]
+                return [{"ingested_at": date} for date in dates[offset:offset + tr.REPORT_PAGE_SIZE]]
+            return default(url, headers)
+
+        report = tr.collect_accounts("https://example.supabase.co", "k", NOW, fetch)
+        self.assertEqual((report["games"], report["games_7d"]), (1, 1001))
 
     def test_games_query_encodes_the_timestamp_offset(self):
         # A raw "+00:00" reaches PostgREST as a space and is refused with HTTP 400.
@@ -205,7 +230,7 @@ class TrafficReportTests(unittest.TestCase):
         second = tr.render(tr.build_report(ENV, NOW, fake_fetch()), state)
         self.assertIn("工作階段 50（前一天 30，+20，+67%），另有被 Clarity 判定為機器人的 10", second)
         self.assertIn("安裝檔 5 次，比上次報告多 2", second)
-        self.assertIn("匿名安裝（對局分享）共 2 個，新增 1、過去 24 小時有連線 1", second)
+        self.assertIn("匿名安裝（對局分享）共 2 個，新增 1、過去 24 小時有上傳 1", second)
         self.assertIn("過去 24 小時 1 場，過去 7 天 2 場", second)
         self.assertIn("`/de/augments/✨` 9", second)
         self.assertIn("10/30 00:07 台北（16:07Z）", second)

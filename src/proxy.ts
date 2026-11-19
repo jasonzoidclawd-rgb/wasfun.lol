@@ -15,6 +15,7 @@ const homeIntlMiddleware = createIntlMiddleware(routing);
 const pageIntlMiddleware = createIntlMiddleware({ ...routing, localeDetection: false, localeCookie: false });
 const canonicalSite = new URL(SITE_URL);
 const AUTH_CALLBACK_PATH = "/auth/callback";
+const VITALS_PATH = "/admin/vitals";
 
 /**
  * Every route is an ASCII slug, so a path with other characters (a link
@@ -121,12 +122,18 @@ export default async function proxy(request: NextRequest) {
   }
 
   // Run intl middleware first to get locale cookies / redirects.
-  const intlResponse = request.nextUrl.pathname === AUTH_CALLBACK_PATH
+  const privateVitals = request.nextUrl.pathname === VITALS_PATH;
+  const intlResponse = privateVitals || request.nextUrl.pathname === AUTH_CALLBACK_PATH
     ? undefined
     : request.nextUrl.pathname === "/"
       ? homeIntlMiddleware(request)
       : pageIntlMiddleware(request);
   const response = intlResponse ?? NextResponse.next({ request });
+
+  if (privateVitals) {
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
 
   // Refresh the session only where the server render reads it, and never for
   // longer than the auth deadline (a paused Supabase otherwise holds the page
