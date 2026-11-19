@@ -64,3 +64,7 @@
   .sections a { padding-inline: 8px; }
   .chart, .panel { padding-inline: 12px; }
 }
+@media (max-width: 540px) {
+  .chart figcaption span { display: block; }
+  .chart svg text { font-size: 17px; }
+}
