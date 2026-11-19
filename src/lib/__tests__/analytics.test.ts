@@ -116,6 +116,7 @@ describe("analytics gate (Microsoft Clarity)", () => {
       "augment_wiki_text_open",
       "augment_wiki_link",
       "augment_internal_link",
+      "augment_plan_click",
       "overlay_promo_click",
     ]);
   });

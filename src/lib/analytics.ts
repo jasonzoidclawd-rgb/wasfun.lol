@@ -15,6 +15,7 @@ export const ANALYTICS_EVENTS = [
   "augment_wiki_text_open",
   "augment_wiki_link",
   "augment_internal_link",
+  "augment_plan_click",
   // A link to /overlay from another page, tagged with that page (`from`).
   "overlay_promo_click",
 ] as const;
@@ -89,6 +90,11 @@ function normalizeProperties(
     return typeof slug === "string" && /^[a-z0-9][a-z0-9-]*$/.test(slug)
       ? { slug }
       : undefined;
+  }
+
+  if (event === "augment_plan_click") {
+    const slug = properties.source_augment;
+    return typeof slug === "string" && /^[a-z0-9][a-z0-9-]*$/.test(slug) ? { source_augment: slug } : undefined;
   }
 
   if (event === "augment_internal_link") {
