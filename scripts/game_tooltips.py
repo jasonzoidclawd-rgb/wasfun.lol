@@ -25,6 +25,9 @@ entry's `text` is a list of strings (Riot markup) and value objects:
   {"b": [per rank], "lv": [level 1, level 18], "pct": bool,
    "r": [{"s": stat, "c": [per rank], "u": "pct"|"per"}], "gap": reason}
 
+or {"x": tree} when the inputs multiply each other: {"mul": [...]} / {"add": [...]}
+of such values (probe_tree).
+
 The page formats the numbers (each language's decimal mark) and draws Riot's
 stat icons. Reads the raw dump of scripts/tooltip_raw_dump.py.
 """
