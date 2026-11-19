@@ -261,9 +261,8 @@ def validate_claims(rows: object) -> list[str]:
         if status in ("verified", "official", "unverified", "partly", "wrong") and not evidence:
             errors.append(f"{where}: {status} needs evidence")
         kinds = {ev.get("source_kind") for ev in evidence if isinstance(ev, dict)}
-        measured = MEASURED_EVIDENCE | ({"aramkit"} if row.get("kind") == "pool" else set())
-        if status == "verified" and evidence and not kinds & measured:
-            errors.append(f"{where}: verified needs an in-game measurement ({sorted(measured)}); "
+        if status == "verified" and evidence and not kinds & MEASURED_EVIDENCE:
+            errors.append(f"{where}: verified needs an in-game measurement ({sorted(MEASURED_EVIDENCE)}); "
                           "files or wiki agreeing is unverified, Riot's notes agreeing is official")
         if status == "official" and evidence and "riot_notes" not in kinds:
             errors.append(f"{where}: official needs riot_notes evidence")
