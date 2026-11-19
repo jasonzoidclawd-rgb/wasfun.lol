@@ -51,7 +51,7 @@ function Chart({ title, note, points, accent, bars = false }: {
           const prev = points[index - 1];
           return (
             <g key={point.day}>
-              <title>{dateFormat.format(new Date(point.day))} — {number.format(point.value)}{point.capped ? "+" : ""}</title>
+              <title>{[dateFormat.format(new Date(point.day)), number.format(point.value) + (point.capped ? "+" : "")].join(" · ")}</title>
               {bars ? <rect x={x(point.day) - barWidth / 2} y={y(point.value)} width={barWidth}
                 height={Math.max(1, 116 - y(point.value))} rx="2" opacity={point.capped ? .38 : .9} /> : <>
                 {prev && Date.parse(point.day) - Date.parse(prev.day) === dayMs ?
