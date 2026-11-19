@@ -43,6 +43,20 @@ HASHED_KEYS = {"{66185ec4}": "SpellCalculationsModeOverride", "{f9c2333e}": "coo
                "{b08bc498}": "AmmoRechargeTimeModeOverride"}
 
 
+def all_states(table: dict[str, str]) -> Any:
+    """expand()'s `select` for a task template: every string a `{{ Key_@Name@ }}` selector can
+    stand for, each labelled with the value that picks it (0 to 3). The checker computes the
+    numbers of every state; which state Mayhem shows is the generator's reading and is not
+    handed over."""
+    def select(prefix: str, name: str, suffix: str) -> str | None:
+        found = [(n, lookup(table, f"{prefix}{n}{suffix}")) for n in range(4)]
+        found = [(n, text) for n, text in found if text is not None]
+        if not found:
+            return None
+        return "".join(f"[[{name.rsplit(':', 1)[-1]} = {n}]] {expand(text, table, 1, select)} " for n, text in found)
+    return select
+
+
 def _strings(raw: Path, locale: str) -> dict[str, str]:
     for name in (f"{locale}.full.json", f"{locale}.json"):
         path = raw / "strings" / name
@@ -85,7 +99,7 @@ def _item_tasks(raw: Path, n_items: int, rng: random.Random, en: dict[str, str],
                                                          "mEffectAmount") or (isinstance(v, (int, float)) and k != "itemID")}
         tasks[f"item:{row['itemID']}"] = {
             "kind": "item", "ranks": [1], "mode": "Kiwi (ARAM: Mayhem): use DataValuesModeOverride.Kiwi on top of mDataValues",
-            "template_en": expand(lookup(en, key) or "", en), "template_zh_TW": expand(lookup(tw, key) or "", tw),
+            "template_en": expand(lookup(en, key) or "", en, 0, all_states(en)), "template_zh_TW": expand(lookup(tw, key) or "", tw, 0, all_states(tw)),
             "item": raw_row}
     return tasks
 
@@ -98,7 +112,7 @@ def batch(raw: Path, n_augments: int, n_spells: int, seed: int, n_items: int = 0
     rows = sorted((r for r in kiwi.values() if isinstance(r, dict) and r.get("__type") == "AugmentData"
                    and lookup(en, str(r.get("AugmentTooltipTra") or ""))), key=lambda r: r["AugmentNameId"])
     for row in rng.sample(rows, min(n_augments, len(rows))):
-        template = expand(lookup(en, row["AugmentTooltipTra"]) or "", en)
+        template = expand(lookup(en, row["AugmentTooltipTra"]) or "", en, 0, all_states(en))
         if not SLOT.search(template):
             continue
         spells = {}
@@ -107,7 +121,7 @@ def batch(raw: Path, n_augments: int, n_spells: int, seed: int, n_items: int = 0
                 spells[link.rsplit("/", 1)[-1]] = _slim(kiwi[link])
         tasks[f"augment:{row['AugmentNameId']}"] = {
             "kind": "augment", "ranks": [1],
-            "template_en": template, "template_zh_TW": expand(lookup(tw, row["AugmentTooltipTra"]) or "", tw),
+            "template_en": template, "template_zh_TW": expand(lookup(tw, row["AugmentTooltipTra"]) or "", tw, 0, all_states(tw)),
             "spells": spells, "root": str(row.get("RootSpell", "")).rsplit("/", 1)[-1]}
     champions = sorted(p for p in (raw / "spells").glob("*.json") if not p.name.endswith(".record.json"))
     picked = 0
@@ -126,15 +140,15 @@ def batch(raw: Path, n_augments: int, n_spells: int, seed: int, n_items: int = 0
         if not candidates:
             continue
         slot, row, keys = rng.choice(candidates)
-        template = expand(lookup(en, keys["keyTooltip"]) or "", en)
+        template = expand(lookup(en, keys["keyTooltip"]) or "", en, 0, all_states(en))
         wanted = {m.lower() for m in re.findall(r"@spell\.([A-Za-z0-9_]+):", template, flags=re.I)}
         others = {p.rsplit("/", 1)[-1]: _slim(o) for p, o in objects.items() if p.rsplit("/", 1)[-1].lower() in wanted}
         level_up = (((row["mSpell"].get("mClientData") or {}).get("mTooltipData") or {}).get("mLists") or {}).get("LevelUp") or {}
         count = int(level_up.get("levelCount") or (3 if slot == "R" else 5))
         tasks[f"spell:{path.stem}.{slot}"] = {
             "kind": "spell", "ranks": list(range(1, count + 1)),
-            "template_en": expand(lookup(en, keys["keyTooltip"]) or "", en),
-            "template_zh_TW": expand(lookup(tw, keys["keyTooltip"]) or "", tw),
+            "template_en": expand(lookup(en, keys["keyTooltip"]) or "", en, 0, all_states(en)),
+            "template_zh_TW": expand(lookup(tw, keys["keyTooltip"]) or "", tw, 0, all_states(tw)),
             "spells": {path_tail: spell for path_tail, spell in [(str(row.get("mScriptName") or "spell"), _slim(row))]},
             "root": str(row.get("mScriptName") or "spell"),
             "other_spells": others}
@@ -163,9 +177,9 @@ def champion_batch(objects: dict[str, Any], record: dict[str, Any], champion: st
         template = lookup(en, keys.get("keyTooltip") or "") if keys.get("keyTooltip") else None
         if not template:
             continue
-        template = expand(template, en)
+        template = expand(template, en, 0, all_states(en))
         below = lookup(en, keys.get("keyTooltipExtendedBelowLine") or "") if keys.get("keyTooltipExtendedBelowLine") else None
-        below = expand(below, en) if below else ""
+        below = expand(below, en, 0, all_states(en)) if below else ""
         level_up = (tooltip.get("mLists") or {}).get("LevelUp") or {}
         rows = [{"label": level_up_label(e, en), **{k: v for k, v in e.items() if k in ("type", "typeIndex", "multiplier")}}
                 for e in level_up.get("Elements") or [] if isinstance(e, dict) and level_up_label(e, en) is not None]
@@ -214,8 +228,8 @@ def _norm(spec: Any) -> Any:
     if "split" in spec:
         return {"split": [_norm(p) for p in spec["split"]]}
     # The generator stores a percent display ×100 ("25" for 0.25); checkers answer the raw fraction.
-    if spec.get("pct"):
-        spec = {**spec, **{k: [v / 100 for v in spec[k]] for k in ("b", "lv") if k in spec},
+    if spec.get("pct") and not spec.get("sign"):
+        spec = {**spec, **{k: [v / 100 for v in spec[k]] for k in ("b", "lv", "lva") if k in spec},
                 **({"st": [[level, v / 100] for level, v in spec["st"]]} if "st" in spec else {}),
                 "r": [{**r, **{k: [v / 100 for v in r[k]] for k in ("c", "lv") if k in r}} for r in spec.get("r", [])]}
     out: dict[str, Any] = {"percent": bool(spec.get("pct"))}
@@ -223,9 +237,27 @@ def _norm(spec: Any) -> Any:
         out["base"] = spec["b"]
     if "lv" in spec:
         out["level"] = spec["lv"]
+    if "lva" in spec:
+        out["level_added"] = spec["lva"]
     if "st" in spec:
         out["steps"] = spec["st"]
     out["ratios"] = [{"stat": r["s"], **({"level": r["lv"]} if "lv" in r else {"coef": r["c"]})} for r in spec.get("r", [])]
+    return out
+
+
+def _by_name(values: list[dict[str, Any]]) -> dict[str, Any]:
+    """Generator values by slot name; a melee / ranged pair made from two slots
+    ("MeleeItemCalcValue|RangedItemCalcValue") answers for each of its slots."""
+    out: dict[str, Any] = {}
+    for value in reversed(values):
+        name = value.get("n")
+        if not name:
+            continue
+        if "|" in name and "split" in value:
+            for half_name, half in zip(name.split("|"), value["split"]):
+                out[half_name] = _norm(half)
+        else:
+            out[name] = _norm(value)
     return out
 
 
@@ -249,7 +281,17 @@ def same(a: dict[str, Any], b: dict[str, Any]) -> bool:
         return "cannot" in a and "cannot" in b
     if "split" in a or "split" in b:
         return "split" in a and "split" in b and all(same(x, y) for x, y in zip(a["split"], b["split"]))
-    for key in ("base", "level", "steps"):
+    for ranged, stepped in ((a, b), (b, a)):
+        if "level" in ranged and "steps" in stepped and "level" not in stepped and "steps" not in ranged:
+            # "3.5 - 11 (based on level)" against the list of jumps: the range prints the first and the
+            # last value, so those two must match (and the first jump must be level 1).
+            first, last = stepped["steps"][0], stepped["steps"][-1]
+            if not (first[0] == 1 and last[0] <= 18 and _numbers_equal(ranged["level"], [first[1], last[1]])):
+                return False
+            a = {k: v for k, v in a.items() if k not in ("level", "steps")}
+            b = {k: v for k, v in b.items() if k not in ("level", "steps")}
+            break
+    for key in ("base", "level", "steps", "level_added"):
         if (key in a) != (key in b) or (key in a and not _numbers_equal(a[key], b[key])):
             return False
     ra = sorted(a.get("ratios") or [], key=lambda r: r.get("stat", ""))
@@ -272,7 +314,8 @@ def compare(generated_dir: Path, batch_file: Path, answers: list[Path]) -> dict[
         entry = generated.get(task_id) or {}
         values = [p for p in entry.get("text", []) + entry.get("below", []) if isinstance(p, dict)]
         names = [m.group(1) for m in SLOT.finditer(task["template_en"] + task.get("template_below_en", ""))]
-        gen_by_name = {v["n"]: _norm(v) for v in reversed(values) if "n" in v}
+        gen_by_name = _by_name(values)
+        states = "[[" in task["template_en"] + task.get("template_below_en", "")
         gen_rows = entry.get("levelUp") or []
         for i in range(len(task.get("level_up") or [])):
             name = f"levelup:{i}"
@@ -281,6 +324,8 @@ def compare(generated_dir: Path, batch_file: Path, answers: list[Path]) -> dict[
         for name in dict.fromkeys(names):
             if name.lower().startswith("f") and name[1:2].isdigit():
                 continue
+            if states and name not in gen_by_name:
+                continue  # a slot of a state Mayhem does not show (Arena's text, the other range)
             answers_ = [next((v for k, v in (c.get(task_id) or {}).items() if k.split("*")[0].lower() == name.lower()), None)
                         for c in checkers]
             gen = gen_by_name.get(name, {"cannot": "line dropped (live counter)"})

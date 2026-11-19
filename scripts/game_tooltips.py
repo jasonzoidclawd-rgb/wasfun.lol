@@ -50,6 +50,16 @@ LOCALES = json.loads((ROOT / "src" / "i18n" / "locales.json").read_text())["loca
 SLOT = re.compile(r"@([A-Za-z0-9_.:{}]+?)(?:\*(-?[0-9.]+))?@")
 KEYWORD = re.compile(r"\{\{\s*([A-Za-z0-9_]+)(@f\d+@)?\s*\}\}")
 LIVE = re.compile(r"^@f\d+(?:\.\d+)?@$")
+# `{{ Spell_KhazixE_Tooltip_@IsEvolved@ }}`, `{{ Item_Range_Mod_@ChampRange@_Dynamic }}`: a value picks the string.
+SELECTOR = re.compile(r"\{\{\s*([A-Za-z0-9_]*)@([A-Za-z0-9_.:]+)@([A-Za-z0-9_]*)\s*\}\}")
+# A percent sign Riot's text prints after a melee / ranged pair: shown as a percent, but the number
+# is already in percent points (`sign` tells it from mDisplayAsPercent, whose value was scaled x100).
+PERCENT_SIGN = {"pct": True, "sign": True}
+# What render reads: a selector nothing resolved, the `@pair:MeleeValue*100%|RangedValue*100%@`
+# Spell.select makes for a melee / ranged selector, or a plain slot.
+TOKEN = re.compile(r"\{\{\s*[A-Za-z0-9_]*@(?P<selector>[A-Za-z0-9_.:]+)@[A-Za-z0-9_]*\s*\}\}"
+                   r"|@pair:(?P<melee>[^@|]+)\|(?P<ranged>[^@|]+)@"
+                   r"|@(?P<name>[A-Za-z0-9_.:{}]+?)(?:\*(?P<mult>-?[0-9.]+))?@")
 # Slots the client fills from the game itself (the ability an upgrade augment picked, its key).
 RUNTIME = {"spellname": "spellName", "spellkeybind": "spellKey", "hotkey": "spellKey",
            "abilityresourcename": "resource"}
@@ -87,16 +97,21 @@ def _close(a: float, b: float) -> bool:
     return abs(a - b) <= EPS * max(1.0, abs(a), abs(b))
 
 
-def probe_calculation(spell: dict[str, Any], name: str, ranks: list[int], *,
+def probe_calculation(spell: dict[str, Any], name: str, ranks: list[int], *, fixed: dict[str, float] | None = None,
                       spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> dict[str, Any]:
     """probe_linear, or {"split": [melee, ranged]} when the number differs for ranged champions."""
+    fixed = fixed or {}
     try:
-        return probe_linear(spell, name, ranks, spells=spells, mode=mode)
+        return probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed=fixed)
     except Gap as gap:
-        if "ranged" not in str(gap):
+        if str(gap) == "ability_haste is not linear" and "ability_haste" not in fixed:
+            # 100 / (100 + haste) times a cooldown (Ashe E's charge, Olaf Q's refund): shown at 0
+            # haste, as every cooldown on the page is.
+            return probe_calculation(spell, name, ranks, fixed={**fixed, "ability_haste": 0.0}, spells=spells, mode=mode)
+        if "ranged" not in str(gap) or "ranged" in fixed:
             raise
-    melee = probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed={"ranged": 0.0})
-    ranged = probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed={"ranged": 1.0})
+    melee = probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed={**fixed, "ranged": 0.0})
+    ranged = probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed={**fixed, "ranged": 1.0})
     return melee if melee == ranged else {"split": [melee, ranged]}
 
 
@@ -192,15 +207,23 @@ def probe_linear(spell: dict[str, Any], name: str, ranks: list[int], *, fixed: d
                         raise Gap("ratios interact")
     out: dict[str, Any] = {}
     if len(levels) > 1 and not all(_close(a, b) for a, b in zip(base[1], base[18])):
-        if len(set(round(v, 6) for v in base[1])) > 1:
-            raise Gap("base changes with both rank and level")
-        curve = [f(ranks[0], lv) for lv in range(1, 19)]
-        changes = [lv for lv in range(2, 19) if not _close(curve[lv - 1], curve[lv - 2])]
-        if len(changes) <= 4:
-            # a few jumps ("4 / 6 / 8 / 10 at levels 1 / 6 / 11 / 16"), not a smooth range
-            out["st"] = [[1, _clean(curve[0])]] + [[lv, _clean(curve[lv - 1])] for lv in changes]
+        if any(len(set(round(v, 6) for v in base[lv])) > 1 for lv in levels):
+            # A rank ladder plus a level ladder (Azir W, Mordekaiser Q): levels must add the same
+            # amount at every rank, at every level. A product of the two is not printable as either.
+            added = [f(ranks[0], lv) - base[1][0] for lv in range(1, 19)]
+            for i, r in enumerate(ranks[1:], 1):
+                if not all(_close(f(r, lv) - base[1][i], added[lv - 1]) for lv in range(1, 19)):
+                    raise Gap("base changes with both rank and level")
+            out["b"] = _ranked(base[1])
+            out["lva"] = [0.0, _clean(added[17])]
         else:
-            out["lv"] = [_clean(curve[0]), _clean(curve[17])]
+            curve = [f(ranks[0], lv) for lv in range(1, 19)]
+            changes = [lv for lv in range(2, 19) if not _close(curve[lv - 1], curve[lv - 2])]
+            if len(changes) <= 4:
+                # a few jumps ("4 / 6 / 8 / 10 at levels 1 / 6 / 11 / 16"), not a smooth range
+                out["st"] = [[1, _clean(curve[0])]] + [[lv, _clean(curve[lv - 1])] for lv in changes]
+            else:
+                out["lv"] = [_clean(curve[0]), _clean(curve[17])]
     else:
         out["b"] = _ranked(base[1])
     if ratios:
@@ -232,7 +255,7 @@ def _ranked(values: list[float]) -> list[float]:
 
 def _scale(spec: dict[str, Any], factor: float) -> dict[str, Any]:
     out = dict(spec)
-    for key in ("b", "lv"):
+    for key in ("b", "lv", "lva"):
         if key in out:
             out[key] = [_clean(v * factor) for v in out[key]]
     if "r" in out:
@@ -266,7 +289,7 @@ class Spell:
         found = _find(values, name)
         return values[found] if found is not None else None
 
-    def slot(self, name: str, multiplier: float | None) -> dict[str, Any]:
+    def slot(self, name: str, multiplier: float | None, *, fixed: dict[str, float] | None = None) -> dict[str, Any]:
         entry, spells, other = self.entry, self.spells, None
         # `@AttackSpeedPerStack.0@`, `@ShieldDuration.1@`, `@GraceWindow.2@`: the suffix is how many
         # decimals Riot prints, not part of the name (26.23: .0, .1, .2 and .01 occur).
@@ -284,7 +307,7 @@ class Spell:
             calcs.update((block or {}).get("calculations") or {})
         found = _find(calcs, name)
         if found is not None:
-            spec = probe_calculation(entry, found, self.ranks, spells=spells)
+            spec = probe_calculation(entry, found, self.ranks, spells=spells, fixed=fixed)
             hint = (self.display if other is None else self.other_display.get(other.lower(), {})).get(name.lower(), {})
             if hint.get("mDisplayAsPercent"):
                 spec = _scale(spec, 100.0)
@@ -301,6 +324,10 @@ class Spell:
                 # `@spell.KaisaQ:Effect6Amount@`: that spell's own legacy effect row
                 rows = entry.get("effects") or []
                 raw = rows[int(effect.group(1)) - 1] if 0 < int(effect.group(1)) <= len(rows) else None
+            if raw is None and other is None:
+                pair = self._melee_ranged(name, calcs, fixed)
+                if pair is not None:
+                    return _scale(pair, multiplier) if multiplier is not None else pair
             if raw is None:
                 raise Gap(f"no value {name}")
             if isinstance(raw, list):
@@ -316,25 +343,106 @@ class Spell:
             spec = _scale(spec, multiplier)
         return spec
 
+    def _melee_ranged(self, name: str, calcs: dict[str, Any], fixed: dict[str, float] | None) -> dict[str, Any] | None:
+        """A slot Riot's data never defines, read from the melee and ranged numbers beside it.
+
+        Item templates name slots the client fills itself (26.23: `@BonusAS@`,
+        `@LethalityBonusModMeleeRangedSplit@`, `@MeleeRangedSplit@`). Two spellings are
+        exact enough to read: values `<name>Melee` + `<name>Ranged` (the name without its
+        `MeleeRangedSplit` ending), or, for a `...MeleeRangedSplit` slot, the item's one
+        generic MeleeItemCalcValue / RangedItemCalcValue pair. Anything else stays a gap.
+        """
+        stem = name[:-len("MeleeRangedSplit")] if name.lower().endswith("meleerangedsplit") else name
+        sides = None
+        if stem and self._value(self.entry, f"{stem}Melee") is not None and self._value(self.entry, f"{stem}Ranged") is not None:
+            sides = [self.slot(f"{stem}Melee", None, fixed=fixed), self.slot(f"{stem}Ranged", None, fixed=fixed)]
+        elif stem != name:
+            generic = [k for k in calcs if re.fullmatch(r"(melee|ranged)itemcalcvalue[a-z]?", k.lower())]
+            if sorted(k.lower() for k in generic) == ["meleeitemcalcvalue", "rangeditemcalcvalue"]:
+                sides = [self.slot("MeleeItemCalcValue", None, fixed=fixed), self.slot("RangedItemCalcValue", None, fixed=fixed)]
+        if sides is None or any("split" in side for side in sides):
+            return None
+        return sides[0] if sides[0] == sides[1] else {"split": sides}
+
+    def select(self, prefix: str, name: str, suffix: str, table: dict[str, str]) -> str | None:
+        """The text `{{ <prefix>@<name>@<suffix> }}` stands for, or None when it cannot be told.
+
+        The value of `name` is the missing piece of the key. Three kinds occur (26.23):
+        a plain number (GameModeInteger: 1, and 2 only in Arena) picks one string; a buff
+        condition (Kha'Zix IsEvolved, Karma IsEmpowered) gives the string without the buff,
+        then the one with it, as Riot's own extended tooltips do; a ranged condition
+        (items' ChampRange: 1 melee, 2 ranged) gives one melee / ranged pair, since both of
+        Riot's strings print the same two numbers and only light a different half.
+        """
+        def whole(spec: dict[str, Any]) -> int | None:
+            ok = set(spec) == {"b"} and len(spec["b"]) == 1 and float(spec["b"][0]).is_integer()
+            return int(spec["b"][0]) if ok else None
+
+        def text(spec: dict[str, Any]) -> str | None:
+            number = whole(spec)
+            found = None if number is None else lookup(table, f"{prefix}{number}{suffix}")
+            return None if found is None else expand(found, table, 1, lambda *key: self.select(*key, table))
+
+        try:
+            spec = self.slot(name, None)
+        except Gap as gap:
+            state = re.search(r"condition\.\S+", str(gap))
+            if not state:
+                return None
+            try:
+                plain, changed = (text(self.slot(name, None, fixed={state.group(0): on})) for on in (0.0, 1.0))
+            except Gap:
+                return None
+            if plain is None:
+                return None
+            return plain if changed is None or changed == plain else f"{plain}<br><br>{changed}"
+        if "split" not in spec:
+            return text(spec)
+        melee, ranged = (text(part) for part in spec["split"])
+        if melee is None or ranged is None:
+            return None
+        sides = []
+        for branch in (melee, ranged):
+            refs = [f"{m.group(1)}{'*' + m.group(2) if m.group(2) else ''}{'%' if branch[m.end():m.end() + 1] == '%' else ''}"
+                    for m in SLOT.finditer(branch)]
+            rest = re.sub(r"<[^<>]*>|%i:[A-Za-z0-9_]+%", "", SLOT.sub("", branch))
+            if not re.fullmatch(r"[\s()|%]*", rest):
+                return None  # words of its own: not just the two numbers
+            sides.append(refs)
+        if len(sides[0]) == 2 and sides[0] == sides[1]:
+            pair = sides[0]
+        elif len(sides[0]) == 1 and len(sides[1]) == 1:
+            pair = [sides[0][0], sides[1][0]]
+        else:
+            return None
+        return f"@pair:{pair[0]}|{pair[1]}@"
+
 
 # --------------------------------------------------------------------------- text
 
 
-def expand(text: str, table: dict[str, str], depth: int = 0) -> str:
-    """Inline `{{ Key }}` references; `{{ Key@fN@ }}` (a quest's state) becomes states 0 then 1."""
-    if depth > 4:
+def expand(text: str, table: dict[str, str], depth: int = 0, select: Any = None) -> str:
+    """Inline `{{ Key }}` references; `{{ Key@fN@ }}` (a quest's state) becomes states 0 then 1.
+    `select(prefix, name, suffix)` resolves a `{{ Key_@Name@ }}` selector (Spell.select)."""
+    if depth > 6:
         return text
+
+    def choose(match: re.Match[str]) -> str:
+        if select is None or LIVE.match(f"@{match.group(2)}@"):
+            return match.group(0)
+        chosen = select(match.group(1), match.group(2), match.group(3))
+        return match.group(0) if chosen is None else chosen
 
     def sub(match: re.Match[str]) -> str:
         key, state = match.group(1), match.group(2)
         if state:
             parts = [lookup(table, f"{key}{n}") for n in (0, 1)]
-            parts = [expand(p, table, depth + 1) for p in parts if p]
+            parts = [expand(p, table, depth + 1, select) for p in parts if p]
             return "<br><br>".join(parts) if parts else match.group(0)
         found = lookup(table, key)
-        return expand(found, table, depth + 1) if found is not None else match.group(0)
+        return expand(found, table, depth + 1, select) if found is not None else match.group(0)
 
-    return KEYWORD.sub(sub, text)
+    return KEYWORD.sub(sub, SELECTOR.sub(choose, text))
 
 
 def drop_live_lines(text: str) -> str:
@@ -404,23 +512,46 @@ def drop_counter_lines(parts: list[Any]) -> list[Any]:
 
 def render(template: str, spell: Spell, table: dict[str, str], gaps: list[str]) -> list[Any]:
     """Template → list of markup strings and value objects."""
-    text = drop_live_lines(expand(template, table))
+    text = drop_live_lines(expand(template, table, 0, lambda *key: spell.select(*key, table)))
     out: list[Any] = []
     cursor = 0
-    for match in SLOT.finditer(text):
+
+    def side(ref: str) -> dict[str, Any]:
+        percent, ref = ref.endswith("%"), ref.rstrip("%")
+        spec = spell.slot(ref.partition("*")[0], float(ref.partition("*")[2]) if "*" in ref else None)
+        if "split" in spec:
+            raise Gap("a melee / ranged value inside a melee / ranged pair")
+        return {**spec, **PERCENT_SIGN} if percent and "r" not in spec else spec
+
+    for match in TOKEN.finditer(text):
         if match.start() > cursor:
             out.append(text[cursor:match.start()])
-        name, mult = match.group(1), match.group(2)
+        name, mult = match.group("name"), match.group("mult")
         try:
-            if LIVE.match(f"@{name}@"):
+            if match.group("selector"):
+                name = match.group("selector")
+                raise Gap("Riot's stringtable has no text for this state")
+            if match.group("melee"):
+                name = "|".join(ref.rstrip("%").partition("*")[0] for ref in (match.group("melee"), match.group("ranged")))
+                out.append({"split": [side(match.group("melee")), side(match.group("ranged"))], "n": name})
+            elif LIVE.match(f"@{name}@"):
                 raise Gap("live in-game counter")
-            out.append({**spell.slot(name, float(mult) if mult else None), "n": name})
+            else:
+                out.append({**spell.slot(name, float(mult) if mult else None), "n": name})
         except Gap as gap:
             gaps.append(f"{name}: {gap}")
             out.append({"gap": str(gap), "n": name})
         cursor = match.end()
     if cursor < len(text):
         out.append(text[cursor:])
+    for i, part in enumerate(out[:-1]):
+        # "@Melee|Ranged@% Move Speed": the percent sign belongs to both halves, not to "ranged".
+        after = out[i + 1]
+        if (isinstance(part, dict) and "split" in part and isinstance(after, str) and after.startswith("%")
+                and not after.startswith("%i:") and not any("r" in half for half in part["split"])):
+            part["split"] = [{**half, **PERCENT_SIGN} for half in part["split"]]
+            out[i + 1] = after[1:]
+    out = [piece for piece in out if piece != ""]
     out = drop_counter_lines(out)
     leftover = [piece for piece in out if isinstance(piece, str) and KEYWORD.search(piece)]
     for piece in leftover:
@@ -692,7 +823,7 @@ def build(raw: Path, *, champions: list[str] | None = None) -> tuple[dict[str, A
             template = lookup(table, key)
             if not template:
                 continue
-            template = expand(template, table)
+            template = expand(template, table, 0, lambda *key, spell=spell, table=table: spell.select(*key, table))
             cooldown = lookup(table, "Item_Cooldown")
             if cooldown and cooldown in template:
                 try:

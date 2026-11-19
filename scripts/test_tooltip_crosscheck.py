@@ -1,6 +1,7 @@
 import unittest
 
-from tooltip_crosscheck import _norm, champion_batch, same
+from tooltip_crosscheck import _by_name, _norm, all_states, champion_batch, same
+from game_tooltips import expand
 
 SPELL = {
     "mSpell": {
@@ -47,6 +48,43 @@ class SameTest(unittest.TestCase):
 
     def test_a_percent_step_value_is_read_back_as_its_fraction(self):
         self.assertEqual(_norm({"st": [[1, 55.0], [6, 60.0]], "pct": True, "n": "X"})["steps"], [[1, 0.55], [6, 0.6]])
+
+    def test_a_level_range_and_per_level_steps_agree_when_both_ends_match(self):
+        # Jax P 26.23: the generator prints "3.5 - 11 (based on level)" for a value with six jumps (more
+        # than four jumps is shown as a range); a checker lists the jumps. The two printed numbers
+        # are the first and the last step, so that is what must match.
+        level = {"level": [3.5, 11.0], "ratios": [], "percent": False}
+        steps = {"steps": [[1, 3.5], [4, 5.0], [7, 6.5], [10, 8.0], [13, 9.5], [16, 11.0]], "ratios": [], "percent": False}
+        self.assertTrue(same(level, steps))
+        self.assertTrue(same(steps, level))
+        self.assertFalse(same(level, {**steps, "steps": steps["steps"][:-1] + [[16, 12.0]]}))
+        self.assertFalse(same(level, {"steps": [[2, 3.5], [16, 11.0]], "ratios": [], "percent": False}))
+
+    def test_a_rank_ladder_plus_levels_is_compared_on_both(self):
+        gen = _norm({"b": [50.0, 65.0], "lva": [0.0, 72.0], "n": "X"})
+        self.assertEqual(gen["level_added"], [0.0, 72.0])
+        self.assertTrue(same(gen, {"base": [50, 65], "level_added": [0, 72], "ratios": []}))
+        self.assertFalse(same(gen, {"base": [50, 65], "level_added": [0, 70], "ratios": []}))
+        self.assertFalse(same(gen, {"base": [50, 65], "ratios": []}))
+
+    def test_a_percent_sign_from_the_text_is_not_divided_back(self):
+        self.assertEqual(_norm({"b": [9.0], "pct": True, "sign": True})["base"], [9.0])
+        self.assertEqual(_norm({"b": [9.0], "pct": True})["base"], [0.09])
+
+
+class SelectorTaskTest(unittest.TestCase):
+    def test_a_selector_hands_the_checker_every_state_riot_has_text_for(self):
+        table = {"E_0": "Leaps for @Damage@.", "E_1": "Evolved: resets on @Kills@ kill."}
+        text = expand("{{E_@IsEvolved@}}", table, 0, all_states(table))
+        self.assertEqual(text, "[[IsEvolved = 0]] Leaps for @Damage@. [[IsEvolved = 1]] Evolved: resets on @Kills@ kill. ")
+
+    def test_a_melee_ranged_pair_is_compared_half_by_half(self):
+        values = [{"split": [{"b": [9.0], "pct": True}, {"b": [6.0], "pct": True}], "n": "MeleeItemCalcValue|RangedItemCalcValue"},
+                  {"b": [15.0], "n": "Cooldown"}]
+        by_name = _by_name(values)
+        self.assertEqual(by_name["MeleeItemCalcValue"]["base"], [0.09])
+        self.assertEqual(by_name["RangedItemCalcValue"]["base"], [0.06])
+        self.assertEqual(by_name["Cooldown"]["base"], [15.0])
 
 
 if __name__ == "__main__":

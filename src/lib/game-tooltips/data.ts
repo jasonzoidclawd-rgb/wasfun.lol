@@ -28,10 +28,14 @@ export type TooltipValue = {
   b?: number[];
   /** Flat part at champion level 1 and 18. */
   lv?: number[];
+  /** Added on top of `b` by champion level: [at level 1 (always 0), at level 18]. */
+  lva?: number[];
   /** Flat part that jumps at a few levels: [level, value] from level 1 on. */
   st?: [number, number][];
   /** Shown as a percent. */
   pct?: boolean;
+  /** The percent sign is Riot's text after a melee / ranged pair, not mDisplayAsPercent (same display). */
+  sign?: boolean;
   r?: TooltipRatio[];
   /** Melee and ranged numbers differ: [melee, ranged]. */
   split?: TooltipValue[];

@@ -34,6 +34,10 @@ function num(value: number, locale: string, max = 2): string {
 const ranked = (values: number[], locale: string, suffix = "") =>
   values.map((v) => num(v, locale, suffix === "%" ? 1 : 2) + suffix).join(" / ");
 
+/** " + 0–72 (based on level)": what champion levels add on top of the rank ladder (Azir W). */
+const levelAdded = (v: TooltipValue, locale: string, pct: string, byLevel: string) =>
+  v.lva ? ` + ${num(v.lva[0], locale, pct ? 1 : 2)}${pct}–${num(v.lva[1], locale, pct ? 1 : 2)}${pct} ${byLevel}` : "";
+
 export function useTooltipFormat() {
   const t = useTranslations("gameTooltip");
   const locale = useLocale();
@@ -73,7 +77,7 @@ export function useTooltipFormat() {
       : v.lv
       ? `${num(v.lv[0], locale, pct ? 1 : 2)}${pct}–${num(v.lv[1], locale, pct ? 1 : 2)}${pct} ${t("byLevel")}`
       : v.b
-        ? ranked(v.b, locale, pct)
+        ? ranked(v.b, locale, pct) + levelAdded(v, locale, pct, t("byLevel"))
         : "";
     const ratios = (v.r ?? []).map((r) => ratioText(r, Boolean(v.pct)));
     if (!ratios.length) return flat;
@@ -114,6 +118,12 @@ function Value({ value, percentAfter = false }: { value: TooltipValue; percentAf
     <>
       {num(value.lv[0], locale, max)}
       {pct}–{num(value.lv[1], locale, max)}
+      {pct} <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span>
+    </>
+  ) : value.b && value.lva ? (
+    <>
+      {value.b.map((v) => num(v, locale, max) + pct).join(" / ")} + {num(value.lva[0], locale, max)}
+      {pct}–{num(value.lva[1], locale, max)}
       {pct} <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span>
     </>
   ) : value.b && !(value.b.length === 1 && value.b[0] === 0 && value.r?.length) ? (

@@ -80,6 +80,28 @@ class ItemTests(unittest.TestCase):
         self.assertEqual(got["TotalBurnDamage"], {"b": [60.0], "r": [{"s": "ap", "c": [0.3], "u": "pct"}]})
         self.assertEqual(got["Effect3Amount"], {"b": [5.0]})
 
+    def test_a_split_slot_riot_never_defines_reads_its_melee_and_ranged_values(self):
+        # 26.23: `@BonusAS@` (Experimental Hexplate 3073) and `@LethalityBonusModMeleeRangedSplit@`
+        # (Voltaic Cyclosword 6699) name nothing in the item; the numbers sit beside them as
+        # <name>Melee / <name>Ranged. Hexdrinker 3155's `@MeleeRangedSplit@` has only the generic
+        # MeleeItemCalcValue / RangedItemCalcValue pair that `{{ Item_Melee_Ranged_Split }}` reads.
+        spell = Spell({"values": {"BonusASMelee": 50.0, "BonusASRanged": 25.0, "BonusMSMelee": 20.0, "BonusMSRanged": 20.0,
+                                  "LethalityBonusModMelee": 15.0, "LethalityBonusModRanged": 12.0,
+                                  "ShieldShred": 50.0, "ShieldShredRange": 35.0}}, ranks=[1])
+        self.assertEqual(spell.slot("BonusAS", None), {"split": [{"b": [50.0]}, {"b": [25.0]}]})
+        self.assertEqual(spell.slot("BonusMS", None), {"b": [20.0]})
+        self.assertEqual(spell.slot("LethalityBonusModMeleeRangedSplit", None), {"split": [{"b": [15.0]}, {"b": [12.0]}]})
+        with self.assertRaises(Gap):  # ShieldShred / ShieldShredRange is a different spelling: not guessed
+            spell.slot("ShieldShredMeleeRangedSplit", None)
+        number = lambda n: {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": n}]}
+        hexdrinker = Spell({"calculations": {"MeleeItemCalcValue": number(110.0), "RangedItemCalcValue": number(82.5)}}, ranks=[1])
+        self.assertEqual(hexdrinker.slot("MeleeRangedSplit", None), {"split": [{"b": [110.0]}, {"b": [82.5]}]})
+        self.assertEqual(hexdrinker.slot("SlowAmountMeleeRangedSplit", None), {"split": [{"b": [110.0]}, {"b": [82.5]}]})
+        two_pairs = Spell({"calculations": {"MeleeItemCalcValue": number(1.0), "RangedItemCalcValue": number(2.0),
+                                            "MeleeItemCalcValueB": number(3.0), "RangedItemCalcValueB": number(4.0)}}, ranks=[1])
+        with self.assertRaises(Gap):  # two generic pairs: nothing says which one the slot means
+            two_pairs.slot("SlowAmountMeleeRangedSplit", None)
+
     def test_an_unknown_slot_is_a_gap_never_a_number(self):
         gaps: list[str] = []
         parts = render("Deals @Nothing@ damage.", self.owners[3053][1], TABLE, gaps)
@@ -153,11 +175,118 @@ class ProbeTests(unittest.TestCase):
             {"b": [0.0], "r": [{"s": "ad", "c": [0.8], "u": "pct"}]},
             {"b": [0.0], "r": [{"s": "ad", "c": [0.4], "u": "pct"}]}]})
 
+    def test_a_cooldown_scaled_by_ability_haste_is_shown_at_no_haste(self):
+        # Ashe E 26.23: ChargeCooldown = (100 / (100 + ability haste)) x BaseCooldown. Every cooldown
+        # on the page is the one at 0 haste, so this one is too.
+        entry = {"values": {"BaseCooldown": [90.0, 90.0, 80.0, 70.0, 60.0, 50.0, 50.0]}, "calculations": {"ChargeCooldown": {
+            "__type": "GameCalculation", "mFormulaParts": [{"__type": "ProductOfSubPartsCalculationPart",
+                "mPart1": {"__type": "CooldownMultiplierCalculationPart"},
+                "mPart2": {"__type": "NamedDataValueCalculationPart", "mDataValue": "BaseCooldown"}}]}}}
+        self.assertEqual(probe_calculation(entry, "ChargeCooldown", [1, 2, 3, 4, 5]), {"b": [90.0, 80.0, 70.0, 60.0, 50.0]})
+
+    def test_a_rank_ladder_plus_a_level_ladder_keeps_both(self):
+        # Azir W: soldier damage = a per-level table + a per-rank base. The two add, so the value is
+        # the rank ladder at level 1 plus what levels add by 18; a product of the two stays a gap.
+        level = {"__type": "ByCharLevelInterpolationCalculationPart", "mStartValue": 0.0, "mEndValue": 85.0}
+        rank = {"__type": "NamedDataValueCalculationPart", "mDataValue": "Base"}
+        entry = {"values": {"Base": [50.0, 50.0, 67.0, 84.0, 101.0, 118.0, 118.0]}, "calculations": {
+            "Sum": {"__type": "GameCalculation", "mFormulaParts": [level, rank]},
+            "Product": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "ProductOfSubPartsCalculationPart", "mPart1": level, "mPart2": rank}]}}}
+        self.assertEqual(probe_calculation(entry, "Sum", [1, 2, 3, 4, 5]),
+                         {"b": [50.0, 67.0, 84.0, 101.0, 118.0], "lva": [0.0, 85.0]})
+        with self.assertRaises(Gap):
+            probe_calculation(entry, "Product", [1, 2, 3, 4, 5])
+
     def test_a_state_condition_is_a_gap(self):
         entry = {"calculations": {"C": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "C"}}}
         with self.assertRaises(Gap):
             probe_calculation(entry, "C", [1])
 
+
+
+class SelectorTests(unittest.TestCase):
+    """`{{ Key_@Name@ }}`: the value of Name picks which string is shown. 26.23 showed the raw
+    `{{...}}` on 13 skills (Kha'Zix, Karma, six game-mode passives) and 27 items."""
+
+    NUMBER = {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 1.0}]}
+
+    def test_a_game_mode_number_picks_mayhems_string(self):
+        # Twisted Fate P: GameModeInteger is 1, and 2 only in Arena (cherry).
+        table = {"T_1": "Rolls his dice.", "T_2": "Arena text."}
+        spell = Spell({"values": {"GameModeInteger": [1.0] * 7},
+                       "modes": {"cherry": {"values": {"GameModeInteger": [2.0] * 7}}}}, ranks=[1])
+        gaps: list[str] = []
+        self.assertEqual(render("{{ T_@GameModeInteger@ }}", spell, table, gaps), ["Rolls his dice."])
+        self.assertEqual(gaps, [])
+
+    def test_a_buff_condition_shows_the_plain_then_the_changed_text(self):
+        # Kha'Zix E: IsEvolved is 1 with the evolve buff, else 0. Riot's own extended tooltip is
+        # `{{Spell_KhazixE_Tooltip_0}}<br><br>{{Spell_KhazixE_Tooltip_1}}`.
+        zero = {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 0.0}]}
+        entry = {"values": {"Damage": [65.0] * 7}, "calculations": {
+            "IsEvolved": {"__type": "GameCalculationConditional",
+                          "mConditionalCalculationRequirements": {"__type": "HasBuffCastRequirement", "mBuffName": "x"},
+                          "mConditionalGameCalculation": "One", "mDefaultGameCalculation": "Zero"},
+            "One": self.NUMBER, "Zero": zero}}
+        table = {"E_0": "Leaps for @Damage@.", "E_1": "Evolved: leaps further."}
+        gaps: list[str] = []
+        out = render("{{E_@IsEvolved@}}", Spell(entry, ranks=[1]), table, gaps)
+        self.assertEqual(out, ["Leaps for ", {"b": [65.0], "n": "Damage"}, ".<br><br>Evolved: leaps further."])
+        self.assertEqual(gaps, [])
+
+    def test_another_spells_condition_is_read_from_that_spell(self):
+        # Karma W: `{{Spell_KarmaW_Tooltip_@spell.KarmaQ:IsEmpowered@}}`.
+        zero = {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 0.0}]}
+        spells = {"KarmaQ": {"calculations": {
+            "IsEmpowered": {"__type": "GameCalculationConditional",
+                            "mConditionalCalculationRequirements": {"__type": "HasBuffCastRequirement", "mBuffName": "x"},
+                            "mConditionalGameCalculation": "One", "mDefaultGameCalculation": "Zero"},
+            "One": self.NUMBER, "Zero": zero}}}
+        table = {"W_0": "Tethers.", "W_1": "Mantra: heals."}
+        gaps: list[str] = []
+        out = render("{{W_@spell.KarmaQ:IsEmpowered@}}", Spell({}, ranks=[1], spells=spells), table, gaps)
+        self.assertEqual(out, ["Tethers.<br><br>Mantra: heals."])
+
+    RANGE = {"calculations": {
+        "ChampRange": {"__type": "GameCalculationConditional",
+                       "mConditionalCalculationRequirements": {"__type": "IsRangedCastRequirement"},
+                       "mConditionalGameCalculation": "Two", "mDefaultGameCalculation": "One"},
+        "One": NUMBER,
+        "Two": {"__type": "GameCalculation", "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 2.0}]}},
+        "values": {"MeleeValue": 0.09, "RangedValue": 0.06}}
+    RANGE_TABLE = {
+        "Item_Melee_Ranged_Split": "{{ Item_Range_Mod_@ChampRange@ }}",
+        "Item_Range_Mod_1": "{{ Item_Range_Type_Melee }}", "Item_Range_Mod_2": "{{ Item_Range_Type_Ranged }}",
+        "Item_Range_Type_Melee": "(%i:meleeActive%@MeleeValue*100@% | %i:rangedInactive%<if0is0>@RangedValue*100@%</if0is0>)",
+        "Item_Range_Type_Ranged": "(%i:meleeInactive%<if0is0>@MeleeValue*100@%</if0is0> | %i:rangedActive%@RangedValue*100@%)",
+        "Item_Range_Mod_1_Dynamic": "%i:meleeActive%@MeleeValue*100@%", "Item_Range_Mod_2_Dynamic": "%i:rangedActive%@RangedValue*100@%"}
+
+    def test_a_melee_ranged_selector_is_one_split_value(self):
+        # Blade of the Ruined King 3153: 9% melee, 6% ranged. Riot's two strings show the same pair
+        # with a different half lit; a page with no champion shows the pair once.
+        split = {"split": [{"b": [9.0], "pct": True, "sign": True}, {"b": [6.0], "pct": True, "sign": True}],
+                 "n": "MeleeValue|RangedValue"}
+        for template in ("Deals {{ Item_Melee_Ranged_Split }} of current Health.",
+                         "Deals {{ Item_Range_Mod_@ChampRange@_Dynamic }} of current Health."):
+            gaps: list[str] = []
+            out = render(template, Spell(self.RANGE, ranks=[1]), self.RANGE_TABLE, gaps)
+            self.assertEqual(out, ["Deals ", split, " of current Health."], template)
+            self.assertEqual(gaps, [])
+
+    def test_a_percent_sign_after_a_pair_belongs_to_both_halves(self):
+        # Youmuu's 3142: "@MeleeItemCalcValueB@ | @RangedItemCalcValueB@" then "% Move Speed" read "30 ranged% Move Speed".
+        table = {**self.RANGE_TABLE, "Item_Range_Mod_1_Dynamic": "%i:meleeActive%@MeleeValue*100@",
+                 "Item_Range_Mod_2_Dynamic": "%i:rangedActive%@RangedValue*100@"}
+        out = render("Gain {{ Item_Range_Mod_@ChampRange@_Dynamic }}% Move Speed %i:x%", Spell(self.RANGE, ranks=[1]), table, [])
+        self.assertEqual(out, ["Gain ", {"split": [{"b": [9.0], "pct": True, "sign": True}, {"b": [6.0], "pct": True, "sign": True}],
+                                         "n": "MeleeValue|RangedValue"}, " Move Speed %i:x%"])
+
+    def test_a_selector_riot_has_no_string_for_is_a_gap(self):
+        spell = Spell({"values": {"GameModeInteger": [1.0] * 7}}, ranks=[1])
+        gaps: list[str] = []
+        render("{{ T_@GameModeInteger@ }}", spell, {"T_2": "Arena text."}, gaps)
+        self.assertTrue(gaps)
 
 
 class MayhemSpellFieldTests(unittest.TestCase):
