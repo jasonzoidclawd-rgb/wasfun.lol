@@ -333,7 +333,19 @@ describe("diagnosticLines", () => {
       );
     });
 
-    it("stays quiet when the champion is known or there is no live data", () => {
+    it("says when the locked-in champion stands in for names the catalog does not know", () => {
+    const lines = diagnosticLines({
+      ...input,
+      live: { champion: "Name", raw_champion: "game_character_displayname_Name", champion_names: ["Name"], level: 3, is_dead: false, game_time: 81, game_mode: "KIWI", gold: 0, items: [] },
+      championSlug: "seraphine",
+      championFromPick: true,
+    });
+    expect(lines).toContain(
+      'champion not recognised: the game sent "game_character_displayname_Name" (tried "Name"); using the champion locked in champion select (seraphine)',
+    );
+  });
+
+  it("stays quiet when the champion is known or there is no live data", () => {
       const quiet = diagnosticLines({ ...input, live: null, championSlug: null });
       expect(quiet.some((line) => line.startsWith("champion not recognised"))).toBe(false);
     });

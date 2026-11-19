@@ -49,6 +49,19 @@ export function resolveLiveChampion(
   return null;
 }
 
+/**
+ * The champion in a running game: the one the game's live data names, else the
+ * one the client had the player lock in. Never the locked one without a game
+ * running (no live data), so a pick left over from an earlier game is not used.
+ */
+export function championInGame(
+  liveSlug: string | null,
+  pickedSlug: string | null,
+  gameRunning: boolean,
+): string | null {
+  return liveSlug ?? (gameRunning ? pickedSlug : null);
+}
+
 /** The League client's champion id (champion select) to a catalog slug. */
 export function makeChampionIdResolver(data: OverlayData): (id: number) => string | null {
   const slugById = new Map<string, string>();

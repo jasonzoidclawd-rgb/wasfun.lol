@@ -6,6 +6,7 @@ import type { OverlayAugment, OverlayData } from "./data";
 import {
   knownAugmentNames,
   makeChampionIdResolver,
+  championInGame,
   makeChampionResolver,
   resolveLiveChampion,
   withGradedAugments,
@@ -100,6 +101,15 @@ describe("resolveLiveChampion", () => {
     expect(resolveLiveChampion({ champion: "Seraphine" }, resolve)).toBe("seraphine");
     expect(resolveLiveChampion({ champion: "Name", champion_names: ["Name", "game"] }, resolve)).toBeNull();
     expect(resolveLiveChampion(null, resolve)).toBeNull();
+  });
+});
+
+describe("championInGame", () => {
+  it("prefers the game's own champion, falls back to the locked-in one while a game runs, never outside one", () => {
+    expect(championInGame("garen", "seraphine", true)).toBe("garen");
+    expect(championInGame(null, "seraphine", true)).toBe("seraphine");
+    expect(championInGame(null, "seraphine", false)).toBeNull();
+    expect(championInGame(null, null, true)).toBeNull();
   });
 });
 

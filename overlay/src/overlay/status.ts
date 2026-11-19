@@ -257,6 +257,8 @@ export interface DiagnosticsInput extends StatusInput {
   scanning: boolean;
   /** Cards the augment screen offered at the last offer (3, or 4). */
   cardCount?: number;
+  /** The champion is the one locked in champion select: none of the game's names matched. */
+  championFromPick?: boolean;
   /** In game: what became of the build card's item icons (clientIcons.ts iconStatus). */
   itemIcons?: IconStatus | null;
 }
@@ -364,11 +366,15 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
-    ...(live && !input.championSlug
+    ...(live && (!input.championSlug || input.championFromPick)
       ? [
           `champion not recognised: the game sent ${JSON.stringify(live.raw_champion ?? live.champion)}${
             live.champion_names?.length ? ` (tried ${live.champion_names.map((name) => JSON.stringify(name)).join(", ")})` : ""
-          }; no badges until a catalog champion matches`,
+          }; ${
+            input.championFromPick
+              ? `using the champion locked in champion select (${input.championSlug})`
+              : "no badges until a catalog champion matches"
+          }`,
         ]
       : []),
     `pick screen: ${input.pickOpen ? "up" : "not up"}${input.cardCount === 4 ? ", four-card offer" : ""}, scanning ${yesNo(input.scanning)}${

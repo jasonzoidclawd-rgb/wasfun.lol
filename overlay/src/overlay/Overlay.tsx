@@ -18,6 +18,7 @@ import { collectorCatalog, collectorGrades, collectorOffer, offerConfidence, tie
 import {
   knownAugmentNames,
   makeChampionIdResolver,
+  championInGame,
   makeChampionResolver,
   resolveLiveChampion,
   withGradedAugments,
@@ -103,18 +104,22 @@ export default function Overlay() {
   const live = usePolledCommand<LivePlayerData>("get_live_player_data", 2000, mayhemLive);
 
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
-  const championSlug = resolveChampion ? resolveLiveChampion(live, resolveChampion) : null;
-  const engine = useChampionEngine(data, championSlug);
-
   // In champion select the game is not running yet, so the champion comes from
   // the client. Its rates are fetched then, which also gives the builds to put
   // into the game's shop; the same answer serves the game once it starts.
   const inChampSelect = detection?.is_mayhem === true && detection.phase === "champSelect";
   const pickedChampionId = usePolledCommand<number>("get_champ_select_champion", 2000, inChampSelect);
-  const panel = usePolledCommand<PanelState>("get_champ_select_panel_state", 2000, inChampSelect);
   const resolveChampionId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
   const pickedSlug =
     pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
+  // In game the champion is what the game's live data names; when none of the
+  // names it gives is a champion we know, the one the client had the player
+  // lock in is the same player's champion, so the badges still come.
+  const liveSlug = resolveChampion ? resolveLiveChampion(live, resolveChampion) : null;
+  const championSlug = championInGame(liveSlug, pickedSlug, mayhemLive && live !== null);
+  const engine = useChampionEngine(data, championSlug);
+
+  const panel = usePolledCommand<PanelState>("get_champ_select_panel_state", 2000, inChampSelect);
   const ratesState = useChampionRates(championSlug ?? pickedSlug);
   // What wasfun.lol sent for this champion: rates, tiers and the live augment
   // names, which also cover augments newer than this build, plus the augments
@@ -419,6 +424,7 @@ export default function Overlay() {
             itemSetSwitch,
             takenAugments: takenSlugs,
             cardCount: scan.cardCount,
+            championFromPick: liveSlug === null && championSlug !== null,
             itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
             lastFrame: scan.lastFrame,
             scanning,
