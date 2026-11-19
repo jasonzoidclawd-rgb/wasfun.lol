@@ -12,6 +12,9 @@ concurrency:
   group: ingest-telemetry
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   ingest:
     runs-on: [self-hosted, macOS, wasfun-ci]

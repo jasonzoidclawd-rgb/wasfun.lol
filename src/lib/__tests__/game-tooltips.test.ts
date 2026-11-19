@@ -58,12 +58,23 @@ describe("generated tooltips (public/data/game-tooltips)", () => {
     }
   });
 
-  it("fills items with Mayhem's own numbers", () => {
-    // Sterak's Gage, 26.22: Lifeline 90 s on Summoner's Rift, 60 s in the Kiwi override.
+  it("fills items with numbers that match Riot's data in every language", () => {
+    // Which number wins (Kiwi 60 s over Rift 90 s) is pinned on a frozen fixture in
+    // scripts/test_game_tooltips.py. Here only patch-independent facts: a value that
+    // Riot rebalances must never block a data publish (Update Data, 2026-11-17).
     const steraks = tooltips("en").items["3053"];
-    expect(slot(steraks.text, "Cooldown")?.b).toEqual([60]);
-    expect(slot(steraks.stats, "FlatHPPoolMod")?.b).toEqual([400]);
-    expect(slot(tooltips("zh-TW").items["3053"].text, "Cooldown")?.b).toEqual([60]);
+    const cooldown = slot(steraks.text, "Cooldown")?.b;
+    expect(cooldown?.length).toBe(1);
+    expect(cooldown![0]).toBeGreaterThan(0);
+    // Stat lines read the same number Riot's own item text states.
+    const raw = (read("data/internal/cdragon-item-latest.json") as { entities: { id: string; fields: { description: string } }[] })
+      .entities.find((e) => e.id === "3053")!.fields.description;
+    const health = Number(/<attention>\s*(\d+)<\/attention>\s*Health/.exec(raw)?.[1]);
+    expect(health).toBeGreaterThan(0);
+    expect(slot(steraks.stats, "FlatHPPoolMod")?.b).toEqual([health]);
+    for (const { code } of locales.locales) {
+      expect(slot(tooltips(code).items["3053"].text, "Cooldown")?.b, code).toEqual(cooldown);
+    }
   });
 
   it("covers every item the Mayhem shop lists", () => {

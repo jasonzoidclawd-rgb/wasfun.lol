@@ -111,6 +111,37 @@ if ! $force; then
   fi
 fi
 
+# Only a commit whose checks passed goes live (main has no branch protection, so
+# a merge can land before or despite red CI). ci.yml records each green push to
+# main, and the data publishers record each data commit they push after running
+# the same checks (deploy/mac-mini/mark-ci-green.sh). A data commit is green when
+# its parent is. Anything else waits here, without being marked failed, and is
+# picked up on the next run once its CI passes; a red one never ships.
+# --force (state/force) skips the wait, so the kill switch and an urgent fix
+# still go out; WASFUN_DEPLOY_REQUIRE_CI=off in deploy.env turns the wait off.
+CI_GREEN=${WASFUN_CI_GREEN_DIR:-/Users/Shared/wasfun-ci-green}
+ci_green() {
+  local c=$1 n=0
+  # A directory other accounts can write proves nothing (mark-ci-green.sh).
+  [ -d "$CI_GREEN" ] && [ -z "$(find "$CI_GREEN" -maxdepth 0 -perm -0002 2>/dev/null)" ] || return 1
+  while [ "$n" -lt 50 ]; do
+    [ -e "$CI_GREEN/$c" ] && return 0
+    [ -e "$CI_GREEN/$c.data" ] || return 1
+    c=$(git rev-parse -q --verify "$c^" 2>/dev/null) || return 1
+    n=$((n + 1))
+  done
+  return 1
+}
+if ! $force && [ "${WASFUN_DEPLOY_REQUIRE_CI:-on}" != "off" ] && ! ci_green "$head"; then
+  if [ "$(cat "$STATE/waiting-sha" 2>/dev/null || true)" != "$head" ]; then
+    echo "$head" > "$STATE/waiting-sha"
+    log "main at ${head:0:12}: waiting for green CI before building (nothing in $CI_GREEN)"
+    printf '%s waiting %s: no green CI yet\n' "$(date -u +%FT%TZ)" "${head:0:12}" > "$STATE/last-result"
+  fi
+  exit 0
+fi
+rm -f "$STATE/waiting-sha"
+
 id="$(date -u +%Y%m%dT%H%M%SZ)-${head:0:12}"
 rel="$RELEASES/$id"
 log "building ${head:0:12} into $rel"

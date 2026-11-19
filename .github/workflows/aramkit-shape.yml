@@ -17,6 +17,9 @@ on:
     branches: [claude/hexmayhem-breakdown-164w81]
     paths: [scripts/aramkit_shape.py, scripts/aramkit_normalize.py, .github/workflows/aramkit-shape.yml]
 
+permissions:
+  contents: read
+
 jobs:
   shape:
     runs-on: [self-hosted, macOS, wasfun-ci]

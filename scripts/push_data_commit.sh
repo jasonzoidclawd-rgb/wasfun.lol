@@ -80,3 +80,10 @@ EOF_CHANGED
   fi
   git commit -q -m "$message"
 done
+
+# Tell the Mac mini deploy this data commit passed the run's checks; it ships it
+# once its parent is green too (deploy/mac-mini/deploy.sh). Only in Actions: a
+# push from a laptop has run nothing.
+if [ -n "${GITHUB_ACTIONS:-}" ]; then
+  bash "$(dirname "$0")/../deploy/mac-mini/mark-ci-green.sh" "$(git rev-parse HEAD)" data
+fi

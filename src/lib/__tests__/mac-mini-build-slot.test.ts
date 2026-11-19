@@ -277,10 +277,9 @@ describe("io-sampler.py: attributes disk writes to processes", () => {
     spawnSync("python3", ["-I", script]);
     await done;
     const report = JSON.parse(readFileSync(path.join(dir, "out", "report.json"), "utf-8"));
-    // The sample is machine-wide, so another Python job writing at the same moment (CI's own
-    // `python3 -m unittest` job runs beside this one) is in the report too: look for our writer.
-    const python = report.top_processes.find((row: { command: string }) => /marker_writer\.py/i.test(row.command));
+    // The sampler sees the whole machine: on the Mini another CI job's
+    // `python3 -m unittest` can out-write this one, so look for the writer by name.
+    const python = report.top_processes.find((row: { command: string }) => /^python3? marker_writer\.py$/i.test(row.command)); // macOS names the binary "Python"
     expect(python?.gb, JSON.stringify(report.top_processes)).toBeGreaterThan(0.05);
-    expect(python?.command).toMatch(/^python3? marker_writer\.py$/i); // macOS names the binary "Python"
   }, 20_000);
 });

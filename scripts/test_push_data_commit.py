@@ -54,7 +54,9 @@ class PushDataCommitTest(unittest.TestCase):
         git(self.runner, "add", "-A", "public/data")
 
     def publish(self, *keep, overlap=None):
-        env = {**os.environ, "GITHUB_REF_NAME": "main"}
+        self.green = Path(self.tmp.name) / "green"
+        env = {**os.environ, "GITHUB_REF_NAME": "main", "GITHUB_ACTIONS": "true",
+               "WASFUN_CI_GREEN_DIR": str(self.green)}
         if overlap:
             env["DATA_OVERLAP"] = overlap
         return subprocess.run(
@@ -73,6 +75,29 @@ class PushDataCommitTest(unittest.TestCase):
         result = self.publish()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.remote_file("public/data/augments.json"), "fresh")
+
+    def test_records_the_pushed_data_commit_for_the_deploy(self):
+        # deploy/mac-mini/deploy.sh ships a data commit once its parent is green.
+        self.stage_run()
+        write(self.other, "src/app.ts", "v2\n")
+        git(self.other, "commit", "-q", "-am", "merge a PR")
+        git(self.other, "push", "-q", "origin", "main")
+        result = self.publish("public/data/pbe-preview.json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        pushed = git(self.remote, "rev-parse", "main")
+        self.assertEqual(sorted(p.name for p in self.green.iterdir()), [f"{pushed}.data"])
+
+    def test_records_nothing_when_nothing_was_pushed(self):
+        self.stage_run()
+        write(self.other, "public/data/augments.json", "fresh\n")
+        write(self.other, "public/data/pbe-preview.json", "pbe-from-refresh\n")
+        os.remove(self.other / "public/data/gone.json")
+        git(self.other, "add", "-A")
+        git(self.other, "commit", "-q", "-m", "same data")
+        git(self.other, "push", "-q", "origin", "main")
+        result = self.publish()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertFalse(self.green.exists() and any(self.green.iterdir()))
 
     def test_rebuilds_on_moved_main_and_keeps_the_other_publishers_files(self):
         self.stage_run()
