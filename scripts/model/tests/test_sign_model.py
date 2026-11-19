@@ -107,14 +107,44 @@ class SignModelTests(unittest.TestCase):
             stdout="OpenSSL 3.6.1 27 Jan 2026\n",
             stderr="",
         )
+        # no keg-only openssl@3 on this machine, only the linked Homebrew binary
         with (
-            patch("sign_model.Path.is_file", return_value=True),
+            patch("sign_model.Path.is_file", autospec=True, side_effect=lambda path: str(path) == homebrew),
             patch("sign_model.shutil.which", return_value="/usr/bin/openssl"),
             patch("sign_model.subprocess.run", return_value=version),
         ):
             resolved = sign_model.resolve_openssl()
 
         self.assertEqual(resolved, homebrew)
+
+    def test_prefers_the_keg_only_openssl3_that_the_runner_setup_installs(self):
+        keg = "/opt/homebrew/opt/openssl@3/bin/openssl"
+        version = subprocess.CompletedProcess([keg, "version"], 0, stdout="OpenSSL 3.6.1 27 Jan 2026\n", stderr="")
+        with (
+            patch("sign_model.Path.is_file", return_value=True),
+            patch("sign_model.subprocess.run", return_value=version),
+        ):
+            self.assertEqual(sign_model.resolve_openssl(), keg)
+
+    def test_version_check_accepts_openssl_3_and_later_only(self):
+        ok = sign_model.openssl_supports_ed25519
+        self.assertTrue(ok("OpenSSL 3.0.13 30 Jan 2024"))
+        self.assertTrue(ok("OpenSSL 4.0.0 7 Apr 2026"))
+        self.assertFalse(ok("OpenSSL 1.1.1w  11 Sep 2023"))
+        self.assertFalse(ok("LibreSSL 3.3.6"))
+        self.assertFalse(ok(""))
+
+    def test_names_every_path_it_looked_at_when_none_qualifies(self):
+        libressl = subprocess.CompletedProcess(["openssl", "version"], 0, stdout="LibreSSL 3.3.6\n", stderr="")
+        with (
+            patch("sign_model.Path.is_file", return_value=True),
+            patch("sign_model.shutil.which", return_value="/usr/bin/openssl"),
+            patch("sign_model.subprocess.run", return_value=libressl),
+        ):
+            with self.assertRaises(RuntimeError) as raised:
+                sign_model.resolve_openssl()
+        self.assertIn("/opt/homebrew/opt/openssl@3/bin/openssl", str(raised.exception))
+        self.assertIn("/usr/bin/openssl", str(raised.exception))
 
 
 if __name__ == "__main__":
