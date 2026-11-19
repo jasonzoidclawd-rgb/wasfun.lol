@@ -14,6 +14,10 @@ generator nor the other checker) answers every `@slot@` with
   {"base": [per rank] | "level": [at 1, at 18], "ratios": [{"stat": s, "coef": [per rank] | "level": [..]}],
    "percent": bool}   or   {"cannot": reason}
 
+or, when inputs multiply each other (a damage sum x a crit multiplier), with the number itself at
+the two input sets of POINTS: {"points": [[per rank at point 1], [per rank at point 2]]}. The
+generator's formula tree is evaluated at the same two points.
+
 `champions` covers every skill instead of a sample; `scripts/tooltip_crosscheck.brief.md` is the
 checker's whole instruction for it (one checker per champion folder).
 
@@ -221,12 +225,65 @@ def _generated(directory: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
+# Where a formula whose inputs multiply each other is compared: its number at champion level 1 and
+# at level 18, with these inputs (the brief hands the checker the same table). The values only need
+# to be non-zero, different between the two points and consistent (ad = base_ad + bonus_ad).
+POINTS = [
+    {"level": 1, "ap": 100, "bonus_ap": 100, "ad": 150, "bonus_ad": 60, "base_ad": 90, "health": 2000, "bonus_health": 800,
+     "base_health": 1200, "armor": 80, "bonus_armor": 30, "magic_resist": 60, "bonus_magic_resist": 20, "move_speed": 380,
+     "bonus_move_speed": 45, "ability_haste": 20, "bonus_attack_speed": 0.4, "crit_chance": 0.4, "crit_damage": 2.05,
+     "bonus_crit_damage": 0.3, "base_crit_damage": 1.75, "lethality": 18, "life_steal": 0.1, "heal_shield_power": 0.15,
+     "missing_health": 500, "current_health": 1500, "attack_range": 550, "mana": 1000, "bonus_mana": 400, "base_mana": 600,
+     "fury": 40, "stacks": 10},
+    {"level": 18, "ap": 450, "bonus_ap": 450, "ad": 320, "bonus_ad": 200, "base_ad": 120, "health": 3600, "bonus_health": 1500,
+     "base_health": 2100, "armor": 140, "bonus_armor": 60, "magic_resist": 90, "bonus_magic_resist": 40, "move_speed": 410,
+     "bonus_move_speed": 65, "ability_haste": 60, "bonus_attack_speed": 1.1, "crit_chance": 0.75, "crit_damage": 2.25,
+     "bonus_crit_damage": 0.5, "base_crit_damage": 1.75, "lethality": 30, "life_steal": 0.2, "heal_shield_power": 0.3,
+     "missing_health": 1200, "current_health": 2400, "attack_range": 600, "mana": 1800, "bonus_mana": 900, "base_mana": 900,
+     "fury": 85, "stacks": 25},
+]
+
+
+def _at(node: dict[str, Any], rank: int, point: dict[str, float]) -> float:
+    """The number a displayed value or formula tree gives at one rank (0-based) and one POINTS entry."""
+    if "mul" in node:
+        out = 1.0
+        for child in node["mul"]:
+            out *= _at(child, rank, point)
+        return out
+    if "add" in node:
+        return sum(_at(child, rank, point) for child in node["add"])
+    pick = lambda values: values[rank if len(values) > 1 else 0]  # noqa: E731
+    end = 0 if point["level"] == 1 else 1
+    total = 0.0
+    if "st" in node:
+        total += [value for level, value in node["st"] if level <= point["level"]][-1]
+    elif "lv" in node:
+        total += node["lv"][end]
+    elif "b" in node:
+        total += pick(node["b"]) + (node["lva"][end] if "lva" in node else 0.0)
+    for ratio in node.get("r", []):
+        stat = ratio["s"].removeprefix("target_")
+        stat = "stacks" if stat.startswith("stacks") else stat
+        total += (ratio["lv"][end] if "lv" in ratio else pick(ratio["c"])) * point[stat]
+    return total
+
+
+def _ranks(node: dict[str, Any]) -> int:
+    if "mul" in node or "add" in node:
+        return max(_ranks(child) for child in node.get("mul") or node["add"])
+    return max([len(node.get("b", []))] + [len(r.get("c", [])) for r in node.get("r", [])] + [1])
+
+
 def _norm(spec: Any) -> Any:
     """Generator value object → checker answer shape."""
     if not isinstance(spec, dict) or "gap" in spec or "live" in spec:
         return {"cannot": (spec or {}).get("gap") or (spec or {}).get("live") or "?"}
     if "split" in spec:
         return {"split": [_norm(p) for p in spec["split"]]}
+    if "x" in spec:
+        # a formula tree is compared as numbers: what the page's formula gives at the two POINTS
+        return {"points": [[_at(spec["x"], rank, point) for rank in range(_ranks(spec["x"]))] for point in POINTS]}
     # The generator stores a percent display ×100 ("25" for 0.25); checkers answer the raw fraction.
     if spec.get("pct") and not spec.get("sign"):
         spec = {**spec, **{k: [v / 100 for v in spec[k]] for k in ("b", "lv", "lva") if k in spec},
@@ -281,6 +338,9 @@ def same(a: dict[str, Any], b: dict[str, Any]) -> bool:
         return "cannot" in a and "cannot" in b
     if "split" in a or "split" in b:
         return "split" in a and "split" in b and all(same(x, y) for x, y in zip(a["split"], b["split"]))
+    if "points" in a or "points" in b:
+        return ("points" in a and "points" in b and len(a["points"]) == len(b["points"]) == len(POINTS)
+                and _numbers_equal(a["points"], b["points"]))
     for ranged, stepped in ((a, b), (b, a)):
         if "level" in ranged and "steps" in stepped and "level" not in stepped and "steps" not in ranged:
             # "3.5 - 11 (based on level)" against the list of jumps: the range prints the first and the

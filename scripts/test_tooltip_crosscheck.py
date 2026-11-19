@@ -1,6 +1,10 @@
 import unittest
 
-from tooltip_crosscheck import _by_name, _norm, all_states, champion_batch, same
+import json
+import re
+from pathlib import Path
+
+from tooltip_crosscheck import POINTS, _by_name, _norm, all_states, champion_batch, same
 from game_tooltips import expand
 
 SPELL = {
@@ -85,6 +89,34 @@ class SelectorTaskTest(unittest.TestCase):
         self.assertEqual(by_name["MeleeItemCalcValue"]["base"], [0.09])
         self.assertEqual(by_name["RangedItemCalcValue"]["base"], [0.06])
         self.assertEqual(by_name["Cooldown"]["base"], [15.0])
+
+
+class FormulaTreeTest(unittest.TestCase):
+    # Sivir Q: (60 / 85 + 70% bonus AD) x (1 + 0.4 x crit chance x (crit damage - 1))
+    TREE = {"x": {"mul": [{"b": [60.0, 85.0], "r": [{"s": "bonus_ad", "c": [0.7], "u": "pct"}]},
+                          {"add": [{"b": [1.0]}, {"mul": [{"b": [0.0], "r": [{"s": "crit_chance", "c": [0.4], "u": "pct"}]},
+                                                          {"b": [-1.0], "r": [{"s": "crit_damage", "c": [1.0], "u": "pct"}]}]}]}]},
+            "n": "TotalDamage"}
+
+    def test_a_formula_tree_is_compared_as_its_number_at_the_two_points(self):
+        first = [(60 + 0.7 * 60) * (1 + 0.4 * 0.4 * 1.05), (85 + 0.7 * 60) * (1 + 0.4 * 0.4 * 1.05)]
+        second = [(60 + 0.7 * 200) * (1 + 0.4 * 0.75 * 1.25), (85 + 0.7 * 200) * (1 + 0.4 * 0.75 * 1.25)]
+        gen = _norm(self.TREE)
+        self.assertTrue(same(gen, {"points": [first, second]}))
+        self.assertFalse(same(gen, {"points": [first, [second[0], second[1] + 5]]}))
+        self.assertFalse(same(gen, {"points": [first]}))
+        self.assertFalse(same(gen, {"base": [60, 85], "ratios": [{"stat": "bonus_ad", "coef": 0.7}]}))
+        self.assertFalse(same(gen, {"cannot": "crit interaction"}))
+
+    def test_level_forms_and_stacks_inside_a_tree_read_the_points_level(self):
+        tree = {"x": {"mul": [{"lv": [1.3, 1.6]}, {"st": [[1, 2.0], [6, 3.0]], "r": [{"s": "stacks.{aa}", "c": [0.5], "u": "per"}]},
+                              {"b": [10.0], "lva": [0.0, 8.0], "r": [{"s": "target_health", "lv": [0.01, 0.02]}]}]}}
+        self.assertTrue(same(_norm(tree), {"points": [[1.3 * (2 + 0.5 * 10) * (10 + 0.01 * 2000)],
+                                                      [1.6 * (3 + 0.5 * 25) * (18 + 0.02 * 3600)]]}))
+
+    def test_the_brief_hands_the_checker_the_same_points(self):
+        brief = (Path(__file__).with_name("tooltip_crosscheck.brief.md")).read_text()
+        self.assertEqual(json.loads(re.search(r"POINTS = (\[.*\])", brief).group(1)), POINTS)
 
 
 if __name__ == "__main__":

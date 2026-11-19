@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdragon_entity_adapters import _calculation_tree, augment_calculation_trees, champion_spell_numbers  # noqa: E402
 from riot_stringtable_hash import stringtable_key_hash  # noqa: E402
 from cdragon_formulas import fnv1a  # noqa: E402
-from spell_formula import ARAM_MAYHEM_MODE_KEY, run  # noqa: E402
+from spell_formula import ARAM_MAYHEM_MODE_KEY, _named, _same_name, mode_view, run  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCALES = json.loads((ROOT / "src" / "i18n" / "locales.json").read_text())["locales"]
@@ -102,7 +102,7 @@ def probe_calculation(spell: dict[str, Any], name: str, ranks: list[int], *, fix
     """probe_linear, or {"split": [melee, ranged]} when the number differs for ranged champions."""
     fixed = fixed or {}
     try:
-        return probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed=fixed)
+        return probe_value(spell, name, ranks, spells=spells, mode=mode, fixed=fixed)
     except Gap as gap:
         if str(gap) == "ability_haste is not linear" and "ability_haste" not in fixed:
             # 100 / (100 + haste) times a cooldown (Ashe E's charge, Olaf Q's refund): shown at 0
@@ -110,9 +110,162 @@ def probe_calculation(spell: dict[str, Any], name: str, ranks: list[int], *, fix
             return probe_calculation(spell, name, ranks, fixed={**fixed, "ability_haste": 0.0}, spells=spells, mode=mode)
         if "ranged" not in str(gap) or "ranged" in fixed:
             raise
-    melee = probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed={**fixed, "ranged": 0.0})
-    ranged = probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed={**fixed, "ranged": 1.0})
+    melee = probe_value(spell, name, ranks, spells=spells, mode=mode, fixed={**fixed, "ranged": 0.0})
+    ranged = probe_value(spell, name, ranks, spells=spells, mode=mode, fixed={**fixed, "ranged": 1.0})
     return melee if melee == ranged else {"split": [melee, ranged]}
+
+
+def _tree_gap(reason: str) -> bool:
+    """A gap that only says "not base (+ratios)": the formula may still be a product or sum of such values."""
+    if reason.startswith(STATE_PREFIXES) or reason.startswith("ability_haste"):
+        return False
+    return reason == "ratios interact" or reason.endswith((" is not linear", "changes with both rank and level"))
+
+
+def probe_value(spell: dict[str, Any], name: str, ranks: list[int], *, fixed: dict[str, float] | None = None,
+                spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> dict[str, Any]:
+    """probe_linear, or {"x": probe_tree} when the inputs multiply each other; the first gap when neither reads it."""
+    try:
+        return probe_linear(spell, name, ranks, spells=spells, mode=mode, fixed=fixed)
+    except Gap as gap:
+        if not _tree_gap(str(gap)):
+            raise
+        try:
+            return {"x": probe_tree(spell, name, ranks, spells=spells, mode=mode, fixed=fixed)}
+        except Gap:
+            raise gap from None
+
+
+def probe_tree(spell: dict[str, Any], name: str, ranks: list[int], *, fixed: dict[str, float] | None = None,
+               spells: dict[str, Any] | None = None, mode: str | None = ARAM_MAYHEM_MODE_KEY) -> dict[str, Any]:
+    """A calculation as Riot wrote it: {"mul": [...]} / {"add": [...]} of "base (+ratios)" values, or Gap.
+
+    Sivir Q is (base + AD + AP) x (1 + ratio x crit chance x (crit damage - 1)): no base plus linear
+    ratios, but each bracket is one. The calculation is taken apart only along Riot's own structure
+    (its multiplier, a sum's parts, a product's two parts, a stat times a sub-part) and only as far as
+    needed: every piece that probes as linear stays whole. The tree must then give the evaluator's
+    number at every rank, at levels 1, 9 and 18, for two sets of inputs.
+    """
+    fixed = fixed or {}
+    calculations = mode_view(spell, mode)[1]
+    scratch = {**spell, "calculations": dict(spell.get("calculations") or {})}
+    keys: dict[int, str] = {}  # id(leaf) -> the calculation that computes it
+
+    def leaf(part: dict[str, Any]) -> dict[str, Any]:
+        key = f"\x00{len(scratch['calculations'])}"
+        whole = str(part.get("__type", "")).startswith("GameCalculation")
+        scratch["calculations"][key] = part if whole else {"__type": "GameCalculation", "mFormulaParts": [part]}
+        spec = probe_linear(scratch, key, ranks, fixed=fixed, spells=spells, mode=mode)
+        keys[id(spec)] = key
+        return spec
+
+    def join(op: str, nodes: list[dict[str, Any]]) -> dict[str, Any]:
+        flat = [n for node in nodes for n in (node[op] if op in node else [node])]
+        return flat[0] if len(flat) == 1 else {op: flat}
+
+    def total(parts: Any) -> dict[str, Any]:
+        if not isinstance(parts, list) or not parts:
+            raise Gap("no parts")
+        linear, rest = [], []
+        for part in parts:
+            try:
+                leaf(part)
+                linear.append(part)
+            except Gap as gap:
+                if not _tree_gap(str(gap)):
+                    raise
+                rest.append(part)
+        terms = []
+        if linear:
+            terms.append(leaf(linear[0] if len(linear) == 1 else {"__type": "SumOfSubPartsCalculationPart", "mSubparts": linear}))
+        return join("add", terms + [tree(part) for part in rest])
+
+    def named(key: Any) -> Any:
+        return calculations.get(_same_name(calculations, str(key)))
+
+    def tree(part: Any) -> dict[str, Any]:
+        if not isinstance(part, dict):
+            raise Gap("malformed part")
+        part = _named(part)
+        try:
+            return leaf(part)
+        except Gap as gap:
+            if not _tree_gap(str(gap)):
+                raise
+            kind = part.get("__type")
+            if kind == "GameCalculation" and "ResultModifier" not in part:
+                factors = [total(part.get("mFormulaParts"))]
+            elif kind == "GameCalculationModified" and "mOverrideSpellLevel" not in part:
+                factors = [tree(named(part.get("mModifiedGameCalculation")))]
+            elif kind == "{f3cbe7b2}":
+                return tree(named(part.get("mSpellCalculationKey")))
+            elif kind == "SumOfSubPartsCalculationPart":
+                return total(part.get("mSubparts"))
+            elif kind == "ProductOfSubPartsCalculationPart":
+                return join("mul", [tree(part.get("mPart1")), tree(part.get("mPart2"))])
+            elif kind == "StatBySubPartCalculationPart":
+                stat = {"__type": "StatByCoefficientCalculationPart", "mCoefficient": 1.0,
+                        **{k: part[k] for k in ("mStat", "mStatFormula", "UseTargetStats") if k in part}}
+                return join("mul", [leaf(stat), tree(part.get("mSubpart"))])
+            else:
+                raise
+            if "mMultiplier" in part:
+                factors.append(tree(part["mMultiplier"]))
+            return join("mul", factors)
+
+    found = _same_name(calculations, name)
+    out = tree(calculations.get(found))
+    if "mul" not in out and "add" not in out:
+        raise Gap("no formula tree")
+
+    def value(node: dict[str, Any], rank: int, stats: dict[str, float]) -> float:
+        if "mul" in node:
+            return math.prod(value(n, rank, stats) for n in node["mul"])
+        if "add" in node:
+            return sum(value(n, rank, stats) for n in node["add"])
+        ev = run(scratch, keys[id(node)], rank=rank, stats=stats, spells=spells, mode=mode)
+        if ev.result is None:
+            raise Gap(ev.missing[0] if ev.missing else "no result")
+        return ev.result
+
+    for sample in (0, 1):
+        stats: dict[str, float] = dict(fixed)
+        for _ in range(16):
+            ev = run(spell, name, rank=ranks[0], stats=stats, spells=spells, mode=mode)
+            asked = sorted(m[6:] for m in ev.missing if m.startswith("input "))
+            if not asked:
+                break
+            for key in asked:
+                small = key in FRACTION_INPUTS or key.startswith(("stacks", "elapsed"))
+                stats[key] = 1.0 if key == "level" else ((0.35, 0.8)[sample] + 0.1 * len(stats) if small
+                                                         else (30.0, 110.0)[sample] + 17.0 * len(stats))
+        for level in ((1, 9, 18) if "level" in stats else (1,)):
+            if "level" in stats:
+                stats["level"] = level
+            for rank in ranks:
+                whole = run(spell, name, rank=rank, stats=stats, spells=spells, mode=mode)
+                if whole.result is None or not _close(value(out, rank, stats), whole.result):
+                    raise Gap("formula tree does not reproduce the calculation")
+    return _fold(out)
+
+
+def _fold(node: dict[str, Any]) -> dict[str, Any]:
+    """A plain number among a product's factors is multiplied into a value next to it: "x 3" bullets
+    times "25 (+15% AD)" reads "75 (+45% AD)"; a factor of 1 is dropped."""
+    if "add" in node:
+        return {"add": [_fold(n) for n in node["add"]]}
+    if "mul" not in node:
+        return node
+    factors = [_fold(n) for n in node["mul"]]
+    while True:
+        number = next((f for f in factors if set(f) == {"b"} and len(f["b"]) == 1), None)
+        if number is None:
+            break
+        into = next((f for f in factors if f is not number and "mul" not in f and "add" not in f), None)
+        if into is None and number["b"][0] != 1.0:
+            break
+        factors = [_scale(f, number["b"][0]) if f is into else f for f in factors if f is not number]
+    return factors[0] if len(factors) == 1 else {"mul": factors}
 
 
 def probe_linear(spell: dict[str, Any], name: str, ranks: list[int], *, fixed: dict[str, float] | None = None,
@@ -254,6 +407,8 @@ def _ranked(values: list[float]) -> list[float]:
 
 
 def _scale(spec: dict[str, Any], factor: float) -> dict[str, Any]:
+    if "x" in spec:
+        raise Gap("a formula tree with a multiplier")
     out = dict(spec)
     for key in ("b", "lv", "lva"):
         if key in out:
@@ -265,6 +420,15 @@ def _scale(spec: dict[str, Any], factor: float) -> dict[str, Any]:
     if "st" in out:
         out["st"] = [[lv, _clean(v * factor)] for lv, v in out["st"]]
     return out
+
+
+def _percent(spec: dict[str, Any]) -> dict[str, Any]:
+    """mDisplayAsPercent: the numbers x100 and marked; a formula tree keeps its fractions and is only marked."""
+    if "x" in spec:
+        return {**spec, "pct": True}
+    if "split" in spec:
+        return {**spec, "split": [_percent(part) for part in spec["split"]]}
+    return {**_scale(spec, 100.0), "pct": True}
 
 
 class Spell:
@@ -310,11 +474,7 @@ class Spell:
             spec = probe_calculation(entry, found, self.ranks, spells=spells, fixed=fixed)
             hint = (self.display if other is None else self.other_display.get(other.lower(), {})).get(name.lower(), {})
             if hint.get("mDisplayAsPercent"):
-                spec = _scale(spec, 100.0)
-                if "split" in spec:
-                    spec["split"] = [{**part, "pct": True} for part in spec["split"]]
-                else:
-                    spec["pct"] = True
+                spec = _percent(spec)
         else:
             raw = self._value(entry, name)
             if raw is None and other is None and name.lower() in self.extra:
@@ -519,8 +679,8 @@ def render(template: str, spell: Spell, table: dict[str, str], gaps: list[str]) 
     def side(ref: str) -> dict[str, Any]:
         percent, ref = ref.endswith("%"), ref.rstrip("%")
         spec = spell.slot(ref.partition("*")[0], float(ref.partition("*")[2]) if "*" in ref else None)
-        if "split" in spec:
-            raise Gap("a melee / ranged value inside a melee / ranged pair")
+        if "split" in spec or "x" in spec:
+            raise Gap("a melee / ranged value or a formula tree inside a melee / ranged pair")
         return {**spec, **PERCENT_SIGN} if percent and "r" not in spec else spec
 
     for match in TOKEN.finditer(text):

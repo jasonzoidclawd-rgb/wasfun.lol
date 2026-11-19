@@ -149,9 +149,10 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(spell.slot("PercentHealth1000Cuts", None),
                          {"b": [1.0], "r": [{"s": "ap", "c": [0.006], "u": "pct"}], "pct": True})
 
-    def test_a_crit_term_that_vanishes_at_crit_damage_one_is_still_a_gap(self):
+    def test_a_crit_term_that_vanishes_at_crit_damage_one_is_no_plain_ratio(self):
         # Viego R 26.23: 1.2 AD x (1 + crit chance x (crit damage - 1)). Moving every input to 1 step
-        # lands on crit damage 1, where the crit term is 0 and the moves look additive.
+        # lands on crit damage 1, where the crit term is 0 and the moves look additive. It is not
+        # "120% AD": it is Riot's product, read part by part.
         entry = {"calculations": {"Damage": {"__type": "GameCalculation", "mFormulaParts": [{
             "__type": "ProductOfSubPartsCalculationPart",
             "mPart1": {"__type": "StatByCoefficientCalculationPart", "mStat": 2, "mCoefficient": 1.2},
@@ -162,8 +163,62 @@ class ProbeTests(unittest.TestCase):
                  "mPart2": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
                      {"__type": "StatByCoefficientCalculationPart", "mStat": 9, "mCoefficient": 1.0},
                      {"__type": "NumberCalculationPart", "mNumber": -1.0}]}}]}}]}}}
+        ratio = lambda stat, coef: {"b": [0.0], "r": [{"s": stat, "c": [coef], "u": "pct"}]}  # noqa: E731
+        self.assertEqual(probe_calculation(entry, "Damage", [1]), {"x": {"mul": [
+            ratio("ad", 1.2),
+            {"add": [{"b": [1.0]}, {"mul": [ratio("crit_chance", 1.0),
+                                             {"b": [-1.0], "r": [{"s": "crit_damage", "c": [1.0], "u": "pct"}]}]}]}]}})
+
+    def test_a_formula_tree_follows_the_multiplier_and_folds_a_plain_number(self):
+        # Akshan R 26.23: MaxDamagePerBullet = DamagePerBulletWithCrit x 3, itself (base + AD) x a crit
+        # multiplier. The x3 is multiplied into the damage bracket; the crit bracket stays Riot's.
+        crit = {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+            {"__type": "NumberCalculationPart", "mNumber": 1.0},
+            {"__type": "ProductOfSubPartsCalculationPart",
+             "mPart1": {"__type": "StatByNamedDataValueCalculationPart", "mStat": 8, "mDataValue": "CritMod"},
+             "mPart2": {"__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                 {"__type": "StatByCoefficientCalculationPart", "mStat": 9, "mCoefficient": 1.0},
+                 {"__type": "NumberCalculationPart", "mNumber": -1.0}]}}]}
+        entry = {"values": {"Base": [0.0, 25.0, 35.0, 45.0], "CritMod": [0.3] * 4}, "calculations": {
+            "PerBullet": {"__type": "GameCalculation", "mMultiplier": crit, "mFormulaParts": [
+                {"__type": "NamedDataValueCalculationPart", "mDataValue": "Base"},
+                {"__type": "StatByCoefficientCalculationPart", "mStat": 2, "mCoefficient": 0.15}]},
+            "Max": {"__type": "GameCalculationModified", "mModifiedGameCalculation": "PerBullet",
+                    "mMultiplier": {"__type": "NumberCalculationPart", "mNumber": 3.0}}}}
+        multiplier = {"add": [{"b": [1.0]}, {"mul": [
+            {"b": [0.0], "r": [{"s": "crit_chance", "c": [0.3], "u": "pct"}]},
+            {"b": [-1.0], "r": [{"s": "crit_damage", "c": [1.0], "u": "pct"}]}]}]}
+        self.assertEqual(probe_calculation(entry, "PerBullet", [1, 2, 3]), {"x": {"mul": [
+            {"b": [25.0, 35.0, 45.0], "r": [{"s": "ad", "c": [0.15], "u": "pct"}]}, multiplier]}})
+        self.assertEqual(probe_calculation(entry, "Max", [1, 2, 3]), {"x": {"mul": [
+            {"b": [75.0, 105.0, 135.0], "r": [{"s": "ad", "c": [0.45], "u": "pct"}]}, multiplier]}})
+
+    def test_a_formula_tree_is_marked_percent_never_scaled_and_takes_no_template_multiplier(self):
+        # Ashe P 26.23 (mDisplayAsPercent): 1 + crit chance x (1 + bonus crit damage). The tree keeps
+        # its fractions; `@DamageBonus*100@` on a tree would need a second scale, so it stays a gap.
+        calc = {"__type": "GameCalculation", "mDisplayAsPercent": True, "mFormulaParts": [
+            {"__type": "NumberCalculationPart", "mNumber": 1.0},
+            {"__type": "StatBySubPartCalculationPart", "mStat": 8, "mSubpart": {
+                "__type": "SumOfSubPartsCalculationPart", "mSubparts": [
+                    {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                    {"__type": "StatByCoefficientCalculationPart", "mStat": 9, "mStatFormula": 2, "mCoefficient": 1.0}]}}]}
+        spell = Spell({"calculations": {"DamageBonus": {k: v for k, v in calc.items() if k != "mDisplayAsPercent"}}},
+                      ranks=[1], display={"DamageBonus": {"mDisplayAsPercent": True}})
+        self.assertEqual(spell.slot("DamageBonus", None), {"pct": True, "x": {"add": [{"b": [1.0]}, {"mul": [
+            {"b": [0.0], "r": [{"s": "crit_chance", "c": [1.0], "u": "pct"}]},
+            {"b": [1.0], "r": [{"s": "bonus_crit_damage", "c": [1.0], "u": "pct"}]}]}]}})
         with self.assertRaises(Gap):
-            probe_calculation(entry, "Damage", [1])
+            spell.slot("DamageBonus", 100.0)
+
+    def test_a_formula_no_part_of_which_is_linear_stays_a_gap(self):
+        # Kai'Sa E 26.23: clamp(1 + bonus attack speed, 1, 2) is not a product or a sum of ratios.
+        entry = {"calculations": {"Speed": {"__type": "GameCalculation", "mFormulaParts": [{
+            "__type": "ClampSubPartsCalculationPart", "mFloor": 1.0, "mCeiling": 2.0, "mSubparts": [
+                {"__type": "NumberCalculationPart", "mNumber": 1.0},
+                {"__type": "StatByCoefficientCalculationPart", "mStat": 4, "mStatFormula": 2, "mCoefficient": 1.0}]}]}}}
+        with self.assertRaises(Gap) as caught:
+            probe_calculation(entry, "Speed", [1])
+        self.assertIn("not linear", str(caught.exception))
 
     def test_a_ranged_multiplier_on_a_pure_ratio_is_a_split_not_a_gap(self):
         # Ravenous-line cleave 226668 (26.23): 80% AD, ranged x0.5, no flat part. Moving `ranged`
@@ -186,7 +241,7 @@ class ProbeTests(unittest.TestCase):
 
     def test_a_rank_ladder_plus_a_level_ladder_keeps_both(self):
         # Azir W: soldier damage = a per-level table + a per-rank base. The two add, so the value is
-        # the rank ladder at level 1 plus what levels add by 18; a product of the two stays a gap.
+        # the rank ladder at level 1 plus what levels add by 18.
         level = {"__type": "ByCharLevelInterpolationCalculationPart", "mStartValue": 0.0, "mEndValue": 85.0}
         rank = {"__type": "NamedDataValueCalculationPart", "mDataValue": "Base"}
         entry = {"values": {"Base": [50.0, 50.0, 67.0, 84.0, 101.0, 118.0, 118.0]}, "calculations": {
@@ -195,8 +250,9 @@ class ProbeTests(unittest.TestCase):
                 {"__type": "ProductOfSubPartsCalculationPart", "mPart1": level, "mPart2": rank}]}}}
         self.assertEqual(probe_calculation(entry, "Sum", [1, 2, 3, 4, 5]),
                          {"b": [50.0, 67.0, 84.0, 101.0, 118.0], "lva": [0.0, 85.0]})
-        with self.assertRaises(Gap):
-            probe_calculation(entry, "Product", [1, 2, 3, 4, 5])
+        # the product is neither ladder: it is the two values, multiplied (Yuumi R, Katarina E)
+        self.assertEqual(probe_calculation(entry, "Product", [1, 2, 3, 4, 5]),
+                         {"x": {"mul": [{"lv": [0.0, 85.0]}, {"b": [50.0, 67.0, 84.0, 101.0, 118.0]}]}})
 
     def test_a_state_condition_is_a_gap(self):
         entry = {"calculations": {"C": {"__type": "GameCalculationConditional", "mDefaultGameCalculation": "C"}}}

@@ -39,6 +39,25 @@ describe("generated tooltips (public/data/game-tooltips)", () => {
     for (const { code } of locales.locales) expect(Object.keys(tooltips(code).augments).length, code).toBeGreaterThan(200);
   });
 
+  it("has a label in every language for every stat a ratio reads", () => {
+    // 26.23: "bonus_ap" (Bel'Veth W) and "bonus_crit_damage" (Clown College) were printed as raw keys.
+    const stats = new Set<string>();
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node || typeof node !== "object") return;
+      const row = node as Record<string, unknown>;
+      if (typeof row.s === "string" && typeof row.u === "string" && !/^(stacks|elapsed)/.test(row.s))
+        stats.add(row.s.replace(/^target_/, ""));
+      Object.values(row).forEach(walk);
+    };
+    walk(tooltips("en"));
+    expect(stats.size).toBeGreaterThan(20);
+    for (const { code } of locales.locales) {
+      const labels = read(`messages/${code}.json`).gameTooltip.stat as Record<string, string>;
+      expect([...stats].filter((stat) => !labels[stat]), code).toEqual([]);
+    }
+  });
+
   it("fills items with Mayhem's own numbers", () => {
     // Sterak's Gage, 26.22: Lifeline 90 s on Summoner's Rift, 60 s in the Kiwi override.
     const steraks = tooltips("en").items["3053"];
