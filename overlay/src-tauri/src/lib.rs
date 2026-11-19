@@ -266,6 +266,8 @@ fn capture_area(
 struct Looked {
     button: bool,
     crops: Vec<(usize, image::DynamicImage)>,
+    /// How many cards the screen offers (the crops are of that layout's names).
+    card_count: usize,
     monitors_ms: f32,
     button_ms: f32,
     names_ms: f32,
@@ -316,6 +318,7 @@ fn look_at_pick_screen(
         return Ok(Looked {
             button: false,
             crops: Vec::new(),
+            card_count: calibration::CardLayout::Three.count(),
             monitors_ms,
             button_ms,
             names_ms: 0.0,
@@ -323,17 +326,25 @@ fn look_at_pick_screen(
     }
 
     let started = std::time::Instant::now();
-    let name_rects = calibration::physical_card_rects(&viewport);
-    let Some(band) = calibration::bounding_rect(&name_rects) else {
+    // One capture holds the names of either layout and the strip of card
+    // frames that says which layout the screen is in.
+    let probe = calibration::layout_probe_rect(&viewport);
+    let mut all_rects = calibration::physical_card_rects(&viewport, calibration::CardLayout::Three);
+    all_rects.extend(calibration::physical_card_rects(&viewport, calibration::CardLayout::Four));
+    all_rects.push(probe.clone());
+    let Some(band) = calibration::bounding_rect(&all_rects) else {
         return Ok(Looked {
             button,
             crops: Vec::new(),
+            card_count: calibration::CardLayout::Three.count(),
             monitors_ms,
             button_ms,
             names_ms: since_ms(started),
         });
     };
     let (image, area) = capture_area(monitor, &band)?;
+    let layout = calibration::card_layout_in_capture(&viewport, &probe, &area, &image);
+    let name_rects = calibration::physical_card_rects(&viewport, layout);
     let mut crops = Vec::with_capacity(name_rects.len());
     for (i, rect) in name_rects.iter().enumerate() {
         let Some(crop) = calibration::rect_in_capture(rect, &area, image.width(), image.height())
@@ -353,6 +364,7 @@ fn look_at_pick_screen(
     Ok(Looked {
         button,
         crops,
+        card_count: layout.count(),
         monitors_ms,
         button_ms,
         names_ms: since_ms(started),
@@ -386,6 +398,9 @@ pub struct PickScreenScan {
     /// The blue button under the cards is on screen: a pick is open.
     pub button: bool,
     pub cards: Vec<DetectedAugment>,
+    /// Cards the screen offers: 3, or 4 when four frames stand where the
+    /// four-card layout puts them. `region_index` runs from 0 to this less one.
+    pub card_count: usize,
     /// Time spent capturing the screen and reading the names, for diagnostics.
     pub capture_ms: u32,
     pub ocr_ms: u32,
@@ -428,12 +443,13 @@ async fn scan_pick_screen(
         names_ms: looked.names_ms,
         ..ScanStages::default()
     };
-    let (button, crops) = (looked.button, looked.crops);
+    let (button, crops, card_count) = (looked.button, looked.crops, looked.card_count);
     if crops.is_empty() {
         stages.total_ms = since_ms(whole);
         return Ok(PickScreenScan {
             button,
             cards: Vec::new(),
+            card_count,
             capture_ms,
             ocr_ms: 0,
             engine_ms: 0,
@@ -494,6 +510,7 @@ async fn scan_pick_screen(
     Ok(PickScreenScan {
         button,
         cards,
+        card_count,
         capture_ms,
         ocr_ms: started.elapsed().as_millis() as u32,
         engine_ms,

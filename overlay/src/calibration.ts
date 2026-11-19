@@ -36,6 +36,18 @@ export const CARD_NAME_REGIONS: NormalizedRegion[] = [
 ];
 
 /**
+ * The names when the game offers four cards (calibration.rs
+ * CARD_NAME_REGIONS_FOUR): the cards keep their size and pitch, so the four sit
+ * centred on the screen.
+ */
+export const CARD_NAME_REGIONS_FOUR: NormalizedRegion[] = [
+  { x: 0.142, y: 0.347, w: 0.14, h: 0.083 },
+  { x: 0.334, y: 0.347, w: 0.14, h: 0.083 },
+  { x: 0.526, y: 0.347, w: 0.14, h: 0.083 },
+  { x: 0.717, y: 0.347, w: 0.14, h: 0.083 },
+];
+
+/**
  * Bottom middle of each grade badge: just above the top edge of each card
  * (y 0.179), so the badge never covers the card's name or text.
  */
@@ -44,6 +56,19 @@ export const BADGE_ANCHORS: NormalizedAnchor[] = [
   { x: 0.5, y: 0.168 },
   { x: 0.695, y: 0.168 },
 ];
+
+/** The same, over each card of a four-card offer (card centres at 408, 776, 1144 and 1512 of 1920). */
+export const BADGE_ANCHORS_FOUR: NormalizedAnchor[] = [
+  { x: 0.2125, y: 0.168 },
+  { x: 0.4042, y: 0.168 },
+  { x: 0.5958, y: 0.168 },
+  { x: 0.7875, y: 0.168 },
+];
+
+/** The badge anchors of an offer of `count` cards (3, or 4 when four are on screen). */
+export function badgeAnchors(count: number): NormalizedAnchor[] {
+  return count === 4 ? BADGE_ANCHORS_FOUR : BADGE_ANCHORS;
+}
 
 const FULLSCREEN_TOLERANCE_PX = 24;
 const FULLSCREEN_TOLERANCE_RATIO = 0.02;

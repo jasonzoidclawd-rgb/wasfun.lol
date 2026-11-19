@@ -46,8 +46,9 @@ export function trackOtherScreen(
   showing: boolean,
   matchedCount: number,
   unmatchedRegionCount: number,
+  cardCount = 3,
 ): number {
-  if (!showing || matchedCount > 0 || unmatchedRegionCount < 3) return 0;
+  if (!showing || matchedCount > 0 || unmatchedRegionCount < cardCount) return 0;
   return previous + 1;
 }
 
@@ -76,15 +77,16 @@ type ReadCard = { augment: { slug: string }; regionIndex: number };
 
 /**
  * Card slots where the OCR read a name (two characters or more) that matched
- * no augment.
+ * no augment. `cardCount`: the cards on screen (3, or 4).
  */
 export function unmatchedRegions(
   read: ReadonlyArray<{ text: string; region_index: number }>,
   matched: ReadonlyArray<ReadCard>,
+  cardCount = 3,
 ): number[] {
   const regions = new Set<number>();
   for (const entry of read) {
-    if (entry.region_index < 0 || entry.region_index > 2) continue;
+    if (entry.region_index < 0 || entry.region_index >= cardCount) continue;
     if (entry.text.replace(/\s/g, "").length < 2) continue;
     if (matched.some((card) => card.regionIndex === entry.region_index)) continue;
     regions.add(entry.region_index);
@@ -93,51 +95,52 @@ export function unmatchedRegions(
 }
 
 /**
- * The three augment slugs by card slot, or null unless three distinct cards
- * fill slots 0, 1 and 2. Anything less is not an offer, so a stray OCR match
- * cannot raise one.
+ * The augment slugs by card slot, or null unless `cardCount` (3, or 4 when
+ * four are offered) distinct cards fill every slot. Anything less is not an
+ * offer, so a stray OCR match cannot raise one.
  */
-export function offerSlots(cards: ReadonlyArray<ReadCard>): string[] | null {
-  if (cards.length !== 3) return null;
+export function offerSlots(cards: ReadonlyArray<ReadCard>, cardCount = 3): string[] | null {
+  if (cards.length !== cardCount) return null;
   const slots: string[] = [];
   for (const card of cards) {
-    if (card.regionIndex < 0 || card.regionIndex > 2 || slots[card.regionIndex]) return null;
+    if (card.regionIndex < 0 || card.regionIndex >= cardCount || slots[card.regionIndex]) return null;
     slots[card.regionIndex] = card.augment.slug;
   }
-  if (slots.length !== 3 || new Set(slots).size !== 3) return null;
+  if (slots.length !== cardCount || new Set(slots).size !== cardCount) return null;
   return slots;
 }
 
 /**
- * Two known cards plus one whose name was read but matches no augment (new
- * this patch, not in the catalog yet): the slugs by slot with null for that
- * card, or null. The unknown card must have been read, so a card that is
- * merely unreadable for a moment does not count.
+ * All but one of the cards known, plus one whose name was read but matches no
+ * augment (new this patch, not in the catalog yet): the slugs by slot with
+ * null for that card, or null. The unknown card must have been read, so a card
+ * that is merely unreadable for a moment does not count.
  */
 export function partialOfferSlots(
   cards: ReadonlyArray<ReadCard>,
   unknownRegions: ReadonlyArray<number>,
+  cardCount = 3,
 ): Array<string | null> | null {
-  if (cards.length !== 2 || unknownRegions.length !== 1) return null;
-  const slots: Array<string | null> = [null, null, null];
+  if (cards.length !== cardCount - 1 || unknownRegions.length !== 1) return null;
+  const slots: Array<string | null> = Array.from({ length: cardCount }, () => null);
   for (const card of cards) {
-    if (card.regionIndex < 0 || card.regionIndex > 2 || slots[card.regionIndex]) return null;
+    if (card.regionIndex < 0 || card.regionIndex >= cardCount || slots[card.regionIndex]) return null;
     slots[card.regionIndex] = card.augment.slug;
   }
   const unknown = unknownRegions[0];
-  if (slots[unknown] !== null || slots[0] === slots[1] || slots[1] === slots[2] || slots[0] === slots[2]) {
-    return null;
-  }
+  if (slots[unknown] !== null) return null;
+  const known = slots.filter((slug): slug is string => slug !== null);
+  if (new Set(known).size !== known.length) return null;
   return slots;
 }
 
 export const offerKey = (slots: ReadonlyArray<string | null>) => slots.map((slug) => slug ?? "?").join("|");
 
 /** A partial read that agrees with the tracked offer: some cards hidden or unreadable. */
-function supportsOffer(tracker: OfferTracker, cards: ReadonlyArray<ReadCard>): boolean {
+function supportsOffer(tracker: OfferTracker, cards: ReadonlyArray<ReadCard>, cardCount: number): boolean {
   return (
     tracker.key !== null &&
-    cards.length >= 2 &&
+    cards.length >= cardCount - 1 &&
     cards.every((card) => tracker.slots[card.regionIndex] === card.augment.slug)
   );
 }
@@ -147,6 +150,7 @@ export function trackOffer(
   previous: OfferTracker,
   cards: ReadonlyArray<ReadCard>,
   unknownRegions: ReadonlyArray<number> = [],
+  cardCount = 3,
 ): OfferTracker {
   const seen = (slots: Array<string | null>): OfferTracker => {
     const key = offerKey(slots);
@@ -154,13 +158,13 @@ export function trackOffer(
       ? { ...previous, hits: previous.hits + 1, misses: 0 }
       : { key, slots, hits: 1, misses: 0 };
   };
-  const slots = offerSlots(cards);
+  const slots = offerSlots(cards, cardCount);
   if (slots) return seen(slots);
-  const partial = partialOfferSlots(cards, unknownRegions);
+  const partial = partialOfferSlots(cards, unknownRegions, cardCount);
   if (partial && offerKey(partial) === previous.key) return seen(partial);
-  // The card under the cursor can be unreadable for a moment; two of the three
-  // still agreeing with the offer on screen keeps it up.
-  if (supportsOffer(previous, cards)) return { ...previous, misses: 0 };
+  // The card under the cursor can be unreadable for a moment; all but one of the
+  // cards still agreeing with the offer on screen keeps it up.
+  if (supportsOffer(previous, cards, cardCount)) return { ...previous, misses: 0 };
   if (partial) return seen(partial);
 
   const misses = previous.misses + 1;

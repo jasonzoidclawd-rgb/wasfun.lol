@@ -255,6 +255,8 @@ export interface DiagnosticsInput extends StatusInput {
     lookMs: number;
   } | null;
   scanning: boolean;
+  /** Cards the augment screen offered at the last offer (3, or 4). */
+  cardCount?: number;
   /** In game: what became of the build card's item icons (clientIcons.ts iconStatus). */
   itemIcons?: IconStatus | null;
 }
@@ -362,7 +364,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
-    `pick screen: ${input.pickOpen ? "up" : "not up"}, scanning ${yesNo(input.scanning)}${
+    `pick screen: ${input.pickOpen ? "up" : "not up"}${input.cardCount === 4 ? ", four-card offer" : ""}, scanning ${yesNo(input.scanning)}${
       input.pick === null
         ? ""
         : `, augment pick ${input.pick.screen}${pickNote(input.pick)}`
@@ -387,7 +389,8 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
   ];
 
   if (lastFrame) {
-    const slots = [0, 1, 2].map((slot) => {
+    const cards = Math.max(3, input.cardCount ?? 3, ...lastFrame.read.map((entry) => entry.region_index + 1));
+    const slots = Array.from({ length: cards }, (_, slot) => slot).map((slot) => {
       const read = lastFrame.read.find((entry) => entry.region_index === slot)?.text;
       return `${slot + 1}: ${read ? `"${read}"` : "(nothing)"}`;
     });

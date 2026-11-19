@@ -1,5 +1,6 @@
 use wasfun_overlay_lib::calibration::{
-    bounding_rect, content_box, is_pick_button_fill, physical_card_rects, physical_rect_for_region,
+    bounding_rect, card_layout_in_capture, content_box, is_pick_button_fill, layout_probe_rect,
+    physical_card_rects, physical_rect_for_region, CardLayout,
     physical_to_logical_rect, pick_button_visible, rect_in_capture, region_on_monitor,
     select_viewport, MonitorInfo, Rect, PICK_BUTTON_REGION,
 };
@@ -36,7 +37,7 @@ fn uses_monitor_bounds_for_borderless_1920x1080() {
 #[test]
 fn supports_ultrawide_2560x1080_card_regions_without_clipping() {
     let calibration = select_viewport(&monitor(2560, 1080, 1.0), Some(&window(2560, 1080)));
-    let rects = physical_card_rects(&calibration.viewport);
+    let rects = physical_card_rects(&calibration.viewport, CardLayout::Three);
 
     assert_eq!(rects.len(), 3);
     for rect in rects {
@@ -88,7 +89,7 @@ fn content_box_centres_16_9_in_ultrawide_windows() {
 #[test]
 fn cards_stay_centred_at_every_aspect_ratio() {
     for (width, height) in [(1280, 720), (1920, 1080), (2560, 1080), (3440, 1440), (1920, 1200)] {
-        let rects = physical_card_rects(&window(width, height));
+        let rects = physical_card_rects(&window(width, height), CardLayout::Three);
         let left_margin = rects[0].x;
         let right_margin = width as i32 - (rects[2].x + rects[2].width as i32);
 
@@ -99,8 +100,8 @@ fn cards_stay_centred_at_every_aspect_ratio() {
 
 #[test]
 fn ultrawide_cards_match_the_16_9_layout_shifted_to_the_centre() {
-    let ultrawide = physical_card_rects(&window(2560, 1080));
-    let standard = physical_card_rects(&window(1920, 1080));
+    let ultrawide = physical_card_rects(&window(2560, 1080), CardLayout::Three);
+    let standard = physical_card_rects(&window(1920, 1080), CardLayout::Three);
 
     for (wide, normal) in ultrawide.iter().zip(standard.iter()) {
         assert_eq!(wide.x - normal.x, 320);
@@ -141,7 +142,7 @@ fn skips_rects_outside_the_capture() {
 
 #[test]
 fn the_three_card_names_share_one_band() {
-    let band = bounding_rect(&physical_card_rects(&window(1920, 1080))).unwrap();
+    let band = bounding_rect(&physical_card_rects(&window(1920, 1080), CardLayout::Three)).unwrap();
     assert_eq!(band, Rect { x: 420, y: 375, width: 1079, height: 90 });
     assert_eq!(bounding_rect(&[]), None);
 }
@@ -219,4 +220,79 @@ fn pick_button_needs_most_of_its_area() {
         ..rect
     };
     assert!(!pick_button_visible(&empty, |_, _| [9, 81, 99]));
+}
+
+/// The strip of card frames (rows 540-648, columns 192-1728 of a 1920x1080
+/// capture) cut from real games' screenshots: corpus/card-layout.
+fn layout_of_corpus_strip(name: &str) -> CardLayout {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../corpus/card-layout")
+        .join(name);
+    let strip = image::open(&path)
+        .unwrap_or_else(|error| panic!("{}: {}", path.display(), error))
+        .to_rgba8();
+    let viewport = window(1920, 1080);
+    let probe = layout_probe_rect(&viewport);
+    assert_eq!((probe.x, probe.y, probe.width, probe.height), (192, 540, 1536, 108));
+    let area = MonitorInfo {
+        x: probe.x,
+        y: probe.y,
+        width: probe.width,
+        height: probe.height,
+        scale_factor: 1.0,
+    };
+    card_layout_in_capture(&viewport, &probe, &area, &strip)
+}
+
+#[test]
+fn four_card_offer_is_told_from_the_frames() {
+    assert_eq!(layout_of_corpus_strip("four-cards-2026-11-19.png"), CardLayout::Four);
+}
+
+#[test]
+fn three_card_offers_stay_three_in_every_tier_and_with_a_card_lifted_by_the_pointer() {
+    for name in [
+        "three-cards-a.png",
+        "three-cards-b.png",
+        "three-cards-c.png",
+        "three-cards-d.png",
+        "three-cards-e.png",
+        "three-cards-hovered.png",
+    ] {
+        assert_eq!(layout_of_corpus_strip(name), CardLayout::Three, "{name}");
+    }
+}
+
+#[test]
+fn a_screen_without_cards_is_read_as_three_like_before() {
+    for name in ["not-a-pick-a.png", "not-a-pick-b.png", "not-a-pick-c.png"] {
+        assert_eq!(layout_of_corpus_strip(name), CardLayout::Three, "{name}");
+    }
+}
+
+#[test]
+fn four_card_names_are_cut_from_inside_each_card_and_clear_of_the_next() {
+    // Card frames of the four-card screenshot at 1920x1080 (left edge, right edge).
+    let cards = [(260, 556), (628, 924), (996, 1292), (1364, 1660)];
+    let rects = physical_card_rects(&window(1920, 1080), CardLayout::Four);
+    assert_eq!(rects.len(), 4);
+    for (rect, (left, right)) in rects.iter().zip(cards) {
+        assert!(rect.x >= left + 8, "{rect:?} starts left of card {left}");
+        assert!(rect.x + rect.width as i32 <= right - 8, "{rect:?} ends right of card {right}");
+        // The name sits at y 433-455 in the screenshot.
+        assert!(rect.y <= 433 && rect.y + rect.height as i32 >= 455);
+    }
+    // The names stay clear of the frames, and of the reroll buttons below.
+    assert!(rects.iter().all(|rect| rect.y + rect.height as i32 <= 470));
+}
+
+#[test]
+fn four_card_offer_fits_an_ultrawide_window_without_clipping() {
+    let viewport = window(3440, 1440);
+    let rects = physical_card_rects(&viewport, CardLayout::Four);
+    let content = content_box(&viewport);
+    for rect in rects {
+        assert!(rect.x >= content.x);
+        assert!(rect.x + rect.width as i32 <= content.x + content.width as i32);
+    }
 }

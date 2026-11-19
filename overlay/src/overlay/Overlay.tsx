@@ -194,7 +194,7 @@ export default function Overlay() {
   // screen closed), and the shop's sets rewritten with the latest one's build
   // first (owner, 2026-11-14: build the switch now, change it if the shop
   // does not show it).
-  const takenSlugs = useTakenAugments(mayhemLive ? championSlug : null, scan.pickOpen, scan.cards);
+  const takenSlugs = useTakenAugments(mayhemLive ? championSlug : null, scan.pickOpen, scan.cards, scan.cardCount);
   const taken = useMemo(() => takenSlugs.map(augmentSetName), [takenSlugs, augmentSetName]);
   const championIdInGame = useMemo(() => {
     const id = championSlug ? data?.champions.find((champion) => champion.slug === championSlug)?.id : undefined;
@@ -267,7 +267,7 @@ export default function Overlay() {
   const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
   const itemIcons = useItemIcons(card ? cardItemIds(card) : []);
 
-  const positions = useMemo(() => badgePositions(viewport), [viewport]);
+  const positions = useMemo(() => badgePositions(viewport, scan.cardCount), [viewport, scan.cardCount]);
   const rates = fetched?.augments ?? null;
   // Grades exist for this champion at all (not off, not loading), so a card
   // without one is a card without data yet, and says so.
@@ -417,6 +417,7 @@ export default function Overlay() {
             itemSets,
             itemSetSwitch,
             takenAugments: takenSlugs,
+            cardCount: scan.cardCount,
             itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
             lastFrame: scan.lastFrame,
             scanning,
