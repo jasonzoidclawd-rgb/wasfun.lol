@@ -64,8 +64,22 @@ def signing_key_from_env() -> str:
     return decoded
 
 
+def openssl_supports_ed25519(version_output: str) -> bool:
+    """OpenSSL 3.0 or later (LibreSSL and OpenSSL 1.x cannot sign Ed25519 here)."""
+    parts = version_output.split()
+    if len(parts) < 2 or parts[0] != "OpenSSL":
+        return False
+    major = parts[1].split(".", 1)[0]
+    return major.isdigit() and int(major) >= 3
+
+
 def resolve_openssl() -> str:
+    # The keg-only openssl@3 paths come first: setup-mac-runner.sh installs that
+    # formula, and a Homebrew change can leave /opt/homebrew/bin/openssl pointing
+    # elsewhere or missing (main CI, 2026-11-19 03:31 UTC).
     candidates = [
+        "/opt/homebrew/opt/openssl@3/bin/openssl",
+        "/usr/local/opt/openssl@3/bin/openssl",
         "/opt/homebrew/bin/openssl",
         "/usr/local/bin/openssl",
         shutil.which("openssl"),
@@ -84,11 +98,11 @@ def resolve_openssl() -> str:
                 capture_output=True,
                 text=True,
             )
-        except FileNotFoundError:
+        except (FileNotFoundError, PermissionError):
             continue
-        if result.returncode == 0 and result.stdout.startswith("OpenSSL 3."):
+        if result.returncode == 0 and openssl_supports_ed25519(result.stdout):
             return candidate
-    raise RuntimeError("OpenSSL 3.x is required for Ed25519 signing")
+    raise RuntimeError(f"OpenSSL 3.0 or later is required for Ed25519 signing (looked at: {', '.join(sorted(checked))})")
 
 
 def _run_openssl(args: list[str], *, input_bytes: bytes | None = None) -> bytes:
