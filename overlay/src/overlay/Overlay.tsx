@@ -19,6 +19,7 @@ import {
   knownAugmentNames,
   makeChampionIdResolver,
   makeChampionResolver,
+  resolveLiveChampion,
   withGradedAugments,
   withLiveAugments,
 } from "./engine";
@@ -102,7 +103,7 @@ export default function Overlay() {
   const live = usePolledCommand<LivePlayerData>("get_live_player_data", 2000, mayhemLive);
 
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
-  const championSlug = live && resolveChampion ? resolveChampion(live.champion) : null;
+  const championSlug = resolveChampion ? resolveLiveChampion(live, resolveChampion) : null;
   const engine = useChampionEngine(data, championSlug);
 
   // In champion select the game is not running yet, so the champion comes from

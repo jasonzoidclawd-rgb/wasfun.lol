@@ -364,6 +364,13 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
     }${
       input.championSlug ? ` (${input.championSlug})` : ""
     }`,
+    ...(live && !input.championSlug
+      ? [
+          `champion not recognised: the game sent ${JSON.stringify(live.raw_champion ?? live.champion)}${
+            live.champion_names?.length ? ` (tried ${live.champion_names.map((name) => JSON.stringify(name)).join(", ")})` : ""
+          }; no badges until a catalog champion matches`,
+        ]
+      : []),
     `pick screen: ${input.pickOpen ? "up" : "not up"}${input.cardCount === 4 ? ", four-card offer" : ""}, scanning ${yesNo(input.scanning)}${
       input.pick === null
         ? ""

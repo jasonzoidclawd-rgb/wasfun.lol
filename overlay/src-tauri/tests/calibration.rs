@@ -179,6 +179,8 @@ fn pick_button_is_found_on_every_kind_of_pick_screen() {
     assert!(pick_button_in_corpus_frame("shown-silver.png"));
     assert!(pick_button_in_corpus_frame("shown-gold.png"));
     assert!(pick_button_in_corpus_frame("shown-pentakill.png"));
+    // 26.23 (2026-11-19): portraits above the cards, a bonus line in each.
+    assert!(pick_button_in_corpus_frame("shown-26-23-with-portraits.png"));
 }
 
 #[test]
@@ -258,8 +260,23 @@ fn three_card_offers_stay_three_in_every_tier_and_with_a_card_lifted_by_the_poin
         "three-cards-d.png",
         "three-cards-e.png",
         "three-cards-hovered.png",
+        // 26.23 draws a champion portrait above each card and a bonus line at
+        // the foot of its text; the frames are the same.
+        "three-cards-with-portraits-2026-11-19.png",
     ] {
         assert_eq!(layout_of_corpus_strip(name), CardLayout::Three, "{name}");
+    }
+}
+
+#[test]
+fn three_card_names_of_the_26_23_screen_fall_inside_the_name_regions() {
+    // Name text of the 2026-11-19 screenshot at 1920x1080: (left, right) at y 433-455.
+    let names = [(539, 643), (917, 1002), (1285, 1369)];
+    let rects = physical_card_rects(&window(1920, 1080), CardLayout::Three);
+    assert_eq!(rects.len(), 3);
+    for (rect, (left, right)) in rects.iter().zip(names) {
+        assert!(rect.x <= left && rect.x + rect.width as i32 >= right, "{rect:?} misses the name at {left}-{right}");
+        assert!(rect.y <= 433 && rect.y + rect.height as i32 >= 455, "{rect:?} misses the name rows");
     }
 }
 

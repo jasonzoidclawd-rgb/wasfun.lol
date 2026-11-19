@@ -16,6 +16,15 @@ pub struct LiveItem {
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct LivePlayerData {
     pub champion: String,
+    /// Every name the API gave the champion, best first: each part of
+    /// `rawChampionName` (last part first), then the localized `championName`.
+    /// The overlay takes the first one it knows, so one odd answer (a
+    /// placeholder, a new naming) does not leave the player without a champion.
+    #[serde(default)]
+    pub champion_names: Vec<String>,
+    /// `rawChampionName` exactly as the API sent it, for the diagnostics panel.
+    #[serde(default)]
+    pub raw_champion: String,
     pub level: u32,
     pub is_dead: bool,
     pub game_time: f64,
@@ -71,6 +80,12 @@ pub(crate) fn live_player_data(
                 .unwrap_or("")
                 .to_string()
         });
+    let raw_champion = me
+        .get("rawChampionName")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let champion_names = champion_names(&raw_champion, me.get("championName").and_then(|v| v.as_str()));
     let is_dead = me.get("isDead").and_then(|v| v.as_bool()).unwrap_or(false);
     let items = me
         .get("items")
@@ -102,6 +117,8 @@ pub(crate) fn live_player_data(
 
     Some(LivePlayerData {
         champion,
+        champion_names,
+        raw_champion,
         level,
         is_dead,
         game_time,
@@ -109,6 +126,20 @@ pub(crate) fn live_player_data(
         gold,
         items,
     })
+}
+
+/// The names a player's champion may go by in the Live Client API's answer:
+/// the parts of `rawChampionName` ("game_character_displayname_Varus"), last
+/// first, then the localized `championName`. Empty and repeated names are dropped.
+fn champion_names(raw: &str, localized: Option<&str>) -> Vec<String> {
+    let mut names: Vec<String> = Vec::new();
+    for part in raw.rsplit('_').chain(localized) {
+        let part = part.trim();
+        if !part.is_empty() && !names.iter().any(|known| known == part) {
+            names.push(part.to_string());
+        }
+    }
+    names
 }
 
 #[cfg(test)]
@@ -180,5 +211,29 @@ mod tests {
         assert_eq!(data.gold, 0.0);
         assert!(data.items.is_empty());
         assert!(!data.is_dead);
+    }
+
+    #[test]
+    fn keeps_every_name_the_api_gave_the_champion() {
+        let active = json!({ "riotId": "Me#TW1" });
+        let players = json!([{
+            "riotId": "Me#TW1",
+            "rawChampionName": "game_character_displayname_Seraphine_Name",
+            "championName": "瑟菈紛"
+        }]);
+        let data = live_player_data(&active, &players, &json!({})).expect("player");
+        // The last part stays `champion`, as before; the others are there to be tried.
+        assert_eq!(data.champion, "Name");
+        assert_eq!(
+            data.champion_names,
+            ["Name", "Seraphine", "displayname", "character", "game", "瑟菈紛"]
+        );
+        assert_eq!(data.raw_champion, "game_character_displayname_Seraphine_Name");
+    }
+
+    #[test]
+    fn names_are_never_empty_or_repeated() {
+        assert_eq!(champion_names("", None), Vec::<String>::new());
+        assert_eq!(champion_names("game_Varus_", Some("Varus")), ["Varus", "game"]);
     }
 }

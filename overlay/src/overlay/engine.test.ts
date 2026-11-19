@@ -7,6 +7,7 @@ import {
   knownAugmentNames,
   makeChampionIdResolver,
   makeChampionResolver,
+  resolveLiveChampion,
   withGradedAugments,
   withLiveAugments,
 } from "./engine";
@@ -79,6 +80,26 @@ describe("makeChampionResolver", () => {
     expect(slugOf("Nunu und Willump")).toBe("nunu");
     expect(slugOf("Нуну и Виллумп")).toBe("nunu");
     expect(slugOf("Kai'Sa")).toBe("kaisa");
+  });
+});
+
+describe("resolveLiveChampion", () => {
+  const data = {
+    champions: [{ slug: "seraphine", name: "Seraphine", name_zh_TW: "瑟菈紛" }],
+  } as unknown as OverlayData;
+  const resolve = makeChampionResolver(data);
+
+  it("takes the first name the game gave that the catalog knows", () => {
+    // The last part of the raw name is a placeholder; an earlier one is the champion.
+    expect(resolveLiveChampion({ champion: "Name", champion_names: ["Name", "Seraphine", "game"] }, resolve)).toBe("seraphine");
+    // Or only the language the client runs in resolves.
+    expect(resolveLiveChampion({ champion: "Name", champion_names: ["Name", "瑟菈紛"] }, resolve)).toBe("seraphine");
+  });
+
+  it("uses `champion` alone from a game build that sends no list, and finds none when no name is known", () => {
+    expect(resolveLiveChampion({ champion: "Seraphine" }, resolve)).toBe("seraphine");
+    expect(resolveLiveChampion({ champion: "Name", champion_names: ["Name", "game"] }, resolve)).toBeNull();
+    expect(resolveLiveChampion(null, resolve)).toBeNull();
   });
 });
 

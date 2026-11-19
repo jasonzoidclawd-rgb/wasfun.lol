@@ -10,6 +10,7 @@ import type { ChampionRates, LiveAugment } from "../model/reroll";
 import { normalizeChampionName, resolveKnownChampionSlug } from "../championResolve";
 import type { DecisionEngineData } from "../decision/evaluate";
 import type { OverlayAugment, OverlayData } from "./data";
+import type { LivePlayerData } from "./types";
 
 /** Everything needed to read and grade one champion's augment offers. */
 export interface ChampionEngine {
@@ -28,6 +29,24 @@ export function makeChampionResolver(data: OverlayData): (name: string) => strin
   }
   const knownSlugs = new Set(data.champions.map((champion) => champion.slug));
   return (name) => resolveKnownChampionSlug(name, slugByName, knownSlugs);
+}
+
+/**
+ * The catalog champion the live game says the player is: the first of the
+ * names it gave that the catalog knows. One placeholder or odd spelling among
+ * them (the game once sent "Locked", and a build was shown "Name") does not
+ * leave the player without a champion while another name resolves.
+ */
+export function resolveLiveChampion(
+  live: Pick<LivePlayerData, "champion" | "champion_names"> | null,
+  resolve: (name: string) => string | null,
+): string | null {
+  if (!live) return null;
+  for (const name of live.champion_names?.length ? live.champion_names : [live.champion]) {
+    const slug = resolve(name);
+    if (slug) return slug;
+  }
+  return null;
 }
 
 /** The League client's champion id (champion select) to a catalog slug. */

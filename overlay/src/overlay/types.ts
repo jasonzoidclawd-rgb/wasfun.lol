@@ -59,6 +59,10 @@ export interface LiveItem {
 /** Live Client API snapshot of the local player. */
 export interface LivePlayerData {
   champion: string;
+  /** Every name the game gave the champion, best first; `champion` is one of them. */
+  champion_names?: string[];
+  /** `rawChampionName` as the game sent it. */
+  raw_champion?: string;
   level: number;
   is_dead: boolean;
   game_time: number;
