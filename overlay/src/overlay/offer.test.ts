@@ -360,3 +360,45 @@ describe("ownWorkMs", () => {
     expect(ownWorkMs(latency, 12)).toBe(92);
   });
 });
+
+describe("a four-card offer", () => {
+  const four = [card("a", 0), card("b", 1), card("c", 2), card("d", 3)];
+
+  it("is an offer only with all four cards in four slots", () => {
+    expect(offerSlots(four, 4)).toEqual(["a", "b", "c", "d"]);
+    expect(offerSlots(four)).toBeNull();
+    expect(offerSlots(four.slice(0, 3), 4)).toBeNull();
+    expect(offerSlots([card("a", 0), card("b", 1), card("c", 2), card("c", 3)], 4)).toBeNull();
+    expect(offerSlots([card("a", 0), card("b", 1), card("c", 2), card("d", 4)], 4)).toBeNull();
+  });
+
+  it("takes three known cards and one unreadable name for an offer with a new augment", () => {
+    expect(partialOfferSlots(four.slice(0, 3), [3], 4)).toEqual(["a", "b", "c", null]);
+    expect(partialOfferSlots(four.slice(0, 3), [1], 4)).toBeNull();
+    expect(partialOfferSlots(four.slice(0, 2), [3], 4)).toBeNull();
+  });
+
+  it("counts a read name in the fourth slot, and not in a fifth", () => {
+    const read = [{ text: "最終型態", region_index: 3 }, { text: "最終型態", region_index: 4 }];
+    expect(unmatchedRegions(read, [], 4)).toEqual([3]);
+    expect(unmatchedRegions(read, [])).toEqual([]);
+  });
+
+  it("is tracked and kept up by three of its four cards, like three cards by two", () => {
+    let tracker = trackOffer(EMPTY_TRACKER, four, [], 4);
+    expect(tracker.key).toBe("a|b|c|d");
+    expect(offerConfirmed(tracker)).toBe(true);
+    tracker = trackOffer(tracker, four.slice(0, 3), [], 4);
+    expect(tracker.key).toBe("a|b|c|d");
+    expect(tracker.misses).toBe(0);
+    // Two of four is not enough to keep it.
+    tracker = trackOffer(tracker, four.slice(0, 2), [], 4);
+    expect(tracker.misses).toBe(1);
+  });
+
+  it("is the other screen only when every one of the four names is unmatched", () => {
+    expect(trackOtherScreen(0, true, 0, 3, 4)).toBe(0);
+    expect(trackOtherScreen(0, true, 0, 4, 4)).toBe(1);
+    expect(trackOtherScreen(0, true, 0, 3)).toBe(1);
+  });
+});

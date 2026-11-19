@@ -51,3 +51,25 @@ describe("takenFrom", () => {
     expect(takenFrom([], 0)).toBeNull();
   });
 });
+
+describe("cardUnderPointer in a four-card offer", () => {
+  const over = (across: number, down: number) => ({
+    pointer: { x: across * 1920, y: down * 1080 },
+    window: { x: 0, y: 0, width: 1920, height: 1080 },
+  });
+
+  it("finds each of the four cards by its frames, and none in a gap", () => {
+    expect(cardUnderPointer(over(0.21, 0.4), 4)).toBe(0);
+    expect(cardUnderPointer(over(0.404, 0.4), 4)).toBe(1);
+    expect(cardUnderPointer(over(0.596, 0.4), 4)).toBe(2);
+    expect(cardUnderPointer(over(0.79, 0.4), 4)).toBe(3);
+    // Between cards 1 and 2 (x 568-616 of 1920) and on the reroll buttons.
+    expect(cardUnderPointer(over(0.308, 0.4), 4)).toBeNull();
+    expect(cardUnderPointer(over(0.404, 0.7), 4)).toBeNull();
+  });
+
+  it("keeps reading three columns without a count", () => {
+    expect(cardUnderPointer(over(0.5, 0.4))).toBe(1);
+    expect(cardUnderPointer(over(0.79, 0.4))).toBeNull();
+  });
+});

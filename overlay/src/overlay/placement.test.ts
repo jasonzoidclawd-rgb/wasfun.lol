@@ -35,3 +35,20 @@ describe("badgePositions", () => {
     }
   });
 });
+
+describe("badgePositions for a four-card offer", () => {
+  it("puts the four badges over the card centres of the game's four-card layout (408, 776, 1144, 1512 of 1920)", () => {
+    const positions = badgePositions({ width: 1920, height: 1080, pixelRatio: 1 }, 4);
+    expect(positions.map((p) => px(p.left))).toEqual([408, 776, 1144, 1512]);
+    expect(positions.every((p) => px(p.top) === 181)).toBe(true);
+  });
+
+  it("is symmetric about the screen's middle and keeps the three-card layout the default", () => {
+    const four = badgePositions({ width: 1920, height: 1080, pixelRatio: 1 }, 4).map((p) => px(p.left));
+    expect(four[0] + four[3]).toBe(1920);
+    expect(four[1] + four[2]).toBe(1920);
+    expect(badgePositions({ width: 1920, height: 1080, pixelRatio: 1 })).toEqual(
+      badgePositions({ width: 1920, height: 1080, pixelRatio: 1 }, 3),
+    );
+  });
+});

@@ -1,4 +1,4 @@
-import { BADGE_ANCHORS, cssPointFromNormalizedAnchor } from "../calibration";
+import { badgeAnchors, cssPointFromNormalizedAnchor } from "../calibration";
 
 export interface Viewport {
   /** Overlay window size in CSS pixels. */
@@ -14,14 +14,14 @@ export interface Viewport {
  * against the window itself (in a 16:9 box centred on ultrawide windows). The
  * display scaling cancels out: both sides work from the same window.
  */
-export function badgePositions(viewport: Viewport): Array<{ left: string; top: string }> {
+export function badgePositions(viewport: Viewport, cardCount = 3): Array<{ left: string; top: string }> {
   const physical = {
     x: 0,
     y: 0,
     width: Math.round(viewport.width * viewport.pixelRatio),
     height: Math.round(viewport.height * viewport.pixelRatio),
   };
-  return BADGE_ANCHORS.map((anchor) =>
+  return badgeAnchors(cardCount).map((anchor) =>
     cssPointFromNormalizedAnchor(anchor, physical, viewport.pixelRatio),
   );
 }

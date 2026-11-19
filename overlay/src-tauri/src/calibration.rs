@@ -59,6 +59,128 @@ pub const CARD_NAME_REGIONS: [CardRegion; 3] = [
     },
 ];
 
+/// The names when the game offers four cards (seen 2026-11-19, first pick of a
+/// game): the cards keep their size and the 368-pixel (1920 wide) pitch, so
+/// the four sit centred on the screen's middle. Each crop is kept inside its
+/// own card (269 of its 297 pixels) so a neighbour's frame never reaches it.
+pub const CARD_NAME_REGIONS_FOUR: [CardRegion; 4] = [
+    CardRegion {
+        x: 0.142,
+        y: 0.347,
+        w: 0.140,
+        h: 0.083,
+    },
+    CardRegion {
+        x: 0.334,
+        y: 0.347,
+        w: 0.140,
+        h: 0.083,
+    },
+    CardRegion {
+        x: 0.526,
+        y: 0.347,
+        w: 0.140,
+        h: 0.083,
+    },
+    CardRegion {
+        x: 0.717,
+        y: 0.347,
+        w: 0.140,
+        h: 0.083,
+    },
+];
+
+/// How many cards the pick screen offers.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CardLayout {
+    Three,
+    Four,
+}
+
+impl CardLayout {
+    pub fn count(self) -> usize {
+        match self {
+            CardLayout::Three => 3,
+            CardLayout::Four => 4,
+        }
+    }
+
+    pub fn name_regions(self) -> &'static [CardRegion] {
+        match self {
+            CardLayout::Three => &CARD_NAME_REGIONS,
+            CardLayout::Four => &CARD_NAME_REGIONS_FOUR,
+        }
+    }
+}
+
+/// Where the cards' frames stand, in a 1920-wide 16:9 box (measured on
+/// 1920x1080 captures of zh-TW games: ten with three cards, one with four):
+/// each card's left edge, and the distance from its left frame to its right.
+/// The straight sides are drawn in every tier's colour (silver, gold,
+/// prismatic) as a light band about 17 px wide on a dark card.
+const THREE_CARD_FRAMES: [f64; 3] = [444.0, 812.0, 1180.0];
+const FOUR_CARD_FRAMES: [f64; 4] = [260.0, 628.0, 996.0, 1364.0];
+const CARD_FRAME_SPAN: f64 = 297.0;
+/// The rows of the frames' straight sides, as shares of the box height: below
+/// the card text and above the card's lower corners.
+pub const LAYOUT_PROBE_Y: (f64, f64) = (0.50, 0.60);
+/// A frame is there when its band is this much lighter (0-255) than the
+/// lighter of the strips just outside and inside it.
+const FRAME_CONTRAST: f64 = 30.0;
+/// Frames needed to call a four-card offer; a tooltip or a card lifted under
+/// the pointer can hide a few.
+const FOUR_CARD_MIN_FRAMES: usize = 6;
+
+/// The strip of the screen the frames are looked for in (the box's full width
+/// between 10% and 90%, rows `LAYOUT_PROBE_Y`).
+pub fn layout_probe_rect(viewport: &Rect) -> Rect {
+    let content = content_box(viewport);
+    let region = CardRegion {
+        x: 0.10,
+        y: LAYOUT_PROBE_Y.0,
+        w: 0.80,
+        h: LAYOUT_PROBE_Y.1 - LAYOUT_PROBE_Y.0,
+    };
+    physical_rect_for_region(&region, &content)
+}
+
+/// Three cards or four, from the frames on screen. `column_luma(x)` is the mean
+/// brightness (0-255) over the probe rows at screen column `x`. Anything that
+/// does not show four cards' frames is read as three, as it always was.
+pub fn choose_card_layout(viewport: &Rect, column_luma: impl Fn(i32) -> f64) -> CardLayout {
+    let content = content_box(viewport);
+    let scale = content.width as f64 / 1920.0;
+    let mean = |centre: f64, from: f64, to: f64| -> f64 {
+        let first = (content.x as f64 + (centre + from) * scale).round() as i32;
+        let last = (content.x as f64 + (centre + to) * scale).round() as i32;
+        let mut sum = 0.0;
+        let mut count = 0;
+        for x in first..=last.max(first) {
+            sum += column_luma(x);
+            count += 1;
+        }
+        sum / count as f64
+    };
+    let frames_seen = |lefts: &[f64]| -> usize {
+        lefts
+            .iter()
+            .flat_map(|left| [*left, left + CARD_FRAME_SPAN])
+            .filter(|centre| {
+                let band = mean(*centre, -10.0, 10.0);
+                let outside = mean(*centre, -34.0, -20.0).max(mean(*centre, 20.0, 34.0));
+                band - outside >= FRAME_CONTRAST
+            })
+            .count()
+    };
+    let four = frames_seen(&FOUR_CARD_FRAMES);
+    let three = frames_seen(&THREE_CARD_FRAMES);
+    if four >= FOUR_CARD_MIN_FRAMES && four > three {
+        CardLayout::Four
+    } else {
+        CardLayout::Three
+    }
+}
+
 /// The inside of the blue button under the cards (the one that hides and shows
 /// them). The game shows it for every pick: augments, Pentakill ability
 /// upgrades and stat anvils, and takes it away once the pick is made. Kept a
@@ -146,8 +268,41 @@ pub fn rect_approximately_matches_monitor(monitor: &MonitorInfo, rect: &Rect) ->
         && (bottom_monitor(monitor) - bottom_rect(rect)).abs() <= tolerance
 }
 
-pub fn physical_card_rects(viewport: &Rect) -> Vec<Rect> {
-    CARD_NAME_REGIONS
+/// `choose_card_layout` on a capture: `probe` is `layout_probe_rect` and `area`
+/// the screen area the image shows (as `rect_in_capture` takes it).
+pub fn card_layout_in_capture(
+    viewport: &Rect,
+    probe: &Rect,
+    area: &MonitorInfo,
+    image: &image::RgbaImage,
+) -> CardLayout {
+    let Some(strip) = rect_in_capture(probe, area, image.width(), image.height()) else {
+        return CardLayout::Three;
+    };
+    if strip.width == 0 || strip.height == 0 {
+        return CardLayout::Three;
+    }
+    let scale_x = image.width() as f64 / area.width.max(1) as f64;
+    let step = (strip.height / 24).max(1) as usize;
+    choose_card_layout(viewport, |x| {
+        let column = ((x - area.x) as f64 * scale_x).round() as i64;
+        if column < strip.x as i64 || column >= strip.x as i64 + strip.width as i64 {
+            return 0.0;
+        }
+        let (mut sum, mut count) = (0.0, 0u32);
+        let top = strip.y as u32;
+        for row in (top..top + strip.height).step_by(step) {
+            let [r, g, b, _] = image.get_pixel(column as u32, row).0;
+            sum += (r as f64 + g as f64 + b as f64) / 3.0;
+            count += 1;
+        }
+        sum / count.max(1) as f64
+    })
+}
+
+pub fn physical_card_rects(viewport: &Rect, layout: CardLayout) -> Vec<Rect> {
+    layout
+        .name_regions()
         .iter()
         .map(|region| physical_rect_for_region(region, viewport))
         .collect()

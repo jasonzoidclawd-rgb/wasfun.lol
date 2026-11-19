@@ -312,6 +312,44 @@ describe("diagnosticLines", () => {
     },
   };
 
+    it("for a champion the catalog does not know, says what the game sent and what was tried, so a screenshot shows why no badges came", () => {
+      const lines = diagnosticLines({
+        ...input,
+        live: {
+          champion: "Name",
+          champion_names: ["Name", "displayname", "game"],
+          raw_champion: "game_character_displayname_Name",
+          level: 3,
+          is_dead: false,
+          game_time: 81,
+          game_mode: "KIWI",
+          gold: 1570,
+          items: [],
+        },
+        championSlug: null,
+      });
+      expect(lines).toContain(
+        'champion not recognised: the game sent "game_character_displayname_Name" (tried "Name", "displayname", "game"); no badges until a catalog champion matches',
+      );
+    });
+
+    it("says when the locked-in champion stands in for names the catalog does not know", () => {
+    const lines = diagnosticLines({
+      ...input,
+      live: { champion: "Name", raw_champion: "game_character_displayname_Name", champion_names: ["Name"], level: 3, is_dead: false, game_time: 81, game_mode: "KIWI", gold: 0, items: [] },
+      championSlug: "seraphine",
+      championFromPick: true,
+    });
+    expect(lines).toContain(
+      'champion not recognised: the game sent "game_character_displayname_Name" (tried "Name"); using the champion locked in champion select (seraphine)',
+    );
+  });
+
+  it("stays quiet when the champion is known or there is no live data", () => {
+      const quiet = diagnosticLines({ ...input, live: null, championSlug: null });
+      expect(quiet.some((line) => line.startsWith("champion not recognised"))).toBe(false);
+    });
+
   it("reports the physical size the OCR crops are cut from", () => {
     const lines = diagnosticLines(input);
     expect(lines[0]).toContain("1920x1080 px");

@@ -43,10 +43,12 @@ const hasText = (read: DetectedAugment[]) =>
 
 export interface AugmentScan {
   /**
-   * The cards of the offer on screen, once it is confirmed; else empty. Three,
-   * or two when the third card's name matched no augment.
+   * The cards of the offer on screen, once it is confirmed; else empty. All of
+   * them, or all but one when that card's name matched no augment.
    */
   cards: MatchedAugmentCard[];
+  /** How many cards that offer has: 3, or 4 when the game offers four (the last offer's, until the next). */
+  cardCount: number;
   /** When `cards` last changed, in ms since the epoch; 0 before any did. */
   cardsAt: number;
   /** The slot of that unmatched third card, or null. */
@@ -85,6 +87,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
   const [cards, setCards] = useState<MatchedAugmentCard[]>([]);
   // When `cards` last changed (ms); the clock is read where the frame arrives, not while drawing.
   const [cardsAt, setCardsAt] = useState(0);
+  const [cardCount, setCardCount] = useState(3);
   const [unknownRegion, setUnknownRegion] = useState<number | null>(null);
   const [lastFrame, setLastFrame] = useState<ScanFrame | null>(null);
   const [ocrBlocked, setOcrBlocked] = useState(false);
@@ -131,9 +134,10 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
         setOcrBlocked(false);
 
         const read = scan.cards;
+        const onScreen = scan.card_count === 4 ? 4 : 3;
         const matched = matchAugmentFrame(read, nameLookup, matchAugmentName);
-        const unmatched = unmatchedRegions(read, matched);
-        otherLooks = trackOtherScreen(otherLooks, shownSlots !== null, matched.length, unmatched.length);
+        const unmatched = unmatchedRegions(read, matched, onScreen);
+        otherLooks = trackOtherScreen(otherLooks, shownSlots !== null, matched.length, unmatched.length, onScreen);
         if (otherLooks >= OTHER_SCREEN_FRAMES) {
           // The augment screen gave way to another (a stat anvil) under the
           // same button: end it, so its badges come down and it counts as
@@ -169,11 +173,11 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
           if (firstTextAt === null && hasText(read)) firstTextAt = started;
         }
         // The pick is over: forget its offer and wait for the next button.
-        tracker = pick.open ? trackOffer(tracker, matched, unmatched) : EMPTY_TRACKER;
+        tracker = pick.open ? trackOffer(tracker, matched, unmatched, onScreen) : EMPTY_TRACKER;
 
         // The offer shown stays until the pick closes or a cleanly read reroll
         // replaces it; a tooltip over the cards changes nothing.
-        const frameSlots = offerSlots(matched) ?? partialOfferSlots(matched, unmatched);
+        const frameSlots = offerSlots(matched, onScreen) ?? partialOfferSlots(matched, unmatched, onScreen);
         const confirmed =
           frameSlots && offerKey(frameSlots) === tracker.key && offerConfirmed(tracker)
             ? frameSlots
@@ -207,6 +211,7 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
             pickSince = null;
           }
           shown = next;
+          if (next.length) setCardCount(onScreen);
           setCards(next);
           setCardsAt(Date.now());
           const unknown = slots ? slots.indexOf(null) : -1;
@@ -240,5 +245,5 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     };
   }, [enabled, nameLookup, captureFrames]);
 
-  return { cards, cardsAt, unknownRegion, lastFrame, ocrBlocked, pickOpen, latency };
+  return { cards, cardCount, cardsAt, unknownRegion, lastFrame, ocrBlocked, pickOpen, latency };
 }

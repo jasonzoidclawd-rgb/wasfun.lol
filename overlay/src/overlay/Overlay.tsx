@@ -18,7 +18,9 @@ import { collectorCatalog, collectorGrades, collectorOffer, offerConfidence, tie
 import {
   knownAugmentNames,
   makeChampionIdResolver,
+  championInGame,
   makeChampionResolver,
+  resolveLiveChampion,
   withGradedAugments,
   withLiveAugments,
 } from "./engine";
@@ -102,18 +104,22 @@ export default function Overlay() {
   const live = usePolledCommand<LivePlayerData>("get_live_player_data", 2000, mayhemLive);
 
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
-  const championSlug = live && resolveChampion ? resolveChampion(live.champion) : null;
-  const engine = useChampionEngine(data, championSlug);
-
   // In champion select the game is not running yet, so the champion comes from
   // the client. Its rates are fetched then, which also gives the builds to put
   // into the game's shop; the same answer serves the game once it starts.
   const inChampSelect = detection?.is_mayhem === true && detection.phase === "champSelect";
   const pickedChampionId = usePolledCommand<number>("get_champ_select_champion", 2000, inChampSelect);
-  const panel = usePolledCommand<PanelState>("get_champ_select_panel_state", 2000, inChampSelect);
   const resolveChampionId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
   const pickedSlug =
     pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
+  // In game the champion is what the game's live data names; when none of the
+  // names it gives is a champion we know, the one the client had the player
+  // lock in is the same player's champion, so the badges still come.
+  const liveSlug = resolveChampion ? resolveLiveChampion(live, resolveChampion) : null;
+  const championSlug = championInGame(liveSlug, pickedSlug, mayhemLive && live !== null);
+  const engine = useChampionEngine(data, championSlug);
+
+  const panel = usePolledCommand<PanelState>("get_champ_select_panel_state", 2000, inChampSelect);
   const ratesState = useChampionRates(championSlug ?? pickedSlug);
   // What wasfun.lol sent for this champion: rates, tiers and the live augment
   // names, which also cover augments newer than this build, plus the augments
@@ -194,7 +200,7 @@ export default function Overlay() {
   // screen closed), and the shop's sets rewritten with the latest one's build
   // first (owner, 2026-11-14: build the switch now, change it if the shop
   // does not show it).
-  const takenSlugs = useTakenAugments(mayhemLive ? championSlug : null, scan.pickOpen, scan.cards);
+  const takenSlugs = useTakenAugments(mayhemLive ? championSlug : null, scan.pickOpen, scan.cards, scan.cardCount);
   const taken = useMemo(() => takenSlugs.map(augmentSetName), [takenSlugs, augmentSetName]);
   const championIdInGame = useMemo(() => {
     const id = championSlug ? data?.champions.find((champion) => champion.slug === championSlug)?.id : undefined;
@@ -267,7 +273,7 @@ export default function Overlay() {
   const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
   const itemIcons = useItemIcons(card ? cardItemIds(card) : []);
 
-  const positions = useMemo(() => badgePositions(viewport), [viewport]);
+  const positions = useMemo(() => badgePositions(viewport, scan.cardCount), [viewport, scan.cardCount]);
   const rates = fetched?.augments ?? null;
   // Grades exist for this champion at all (not off, not loading), so a card
   // without one is a card without data yet, and says so.
@@ -417,6 +423,8 @@ export default function Overlay() {
             itemSets,
             itemSetSwitch,
             takenAugments: takenSlugs,
+            cardCount: scan.cardCount,
+            championFromPick: liveSlug === null && championSlug !== null,
             itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
             lastFrame: scan.lastFrame,
             scanning,

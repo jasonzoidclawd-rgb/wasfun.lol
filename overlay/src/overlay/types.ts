@@ -59,6 +59,10 @@ export interface LiveItem {
 /** Live Client API snapshot of the local player. */
 export interface LivePlayerData {
   champion: string;
+  /** Every name the game gave the champion, best first; `champion` is one of them. */
+  champion_names?: string[];
+  /** `rawChampionName` as the game sent it. */
+  raw_champion?: string;
   level: number;
   is_dead: boolean;
   game_time: number;
@@ -68,7 +72,7 @@ export interface LivePlayerData {
   items: LiveItem[];
 }
 
-/** One card-name crop read by OCR; `region_index` is the card slot, 0 to 2. */
+/** One card-name crop read by OCR; `region_index` is the card slot, 0 to the scan's `card_count` less one. */
 export interface DetectedAugment {
   text: string;
   region_index: number;
@@ -98,6 +102,8 @@ export interface ScanStages {
 export interface PickScreenScan {
   button: boolean;
   cards: DetectedAugment[];
+  /** Cards the screen offers: 3, or 4 when the four-card layout is on screen. */
+  card_count: number;
   /** Time spent capturing the screen and reading the names. */
   capture_ms: number;
   ocr_ms: number;

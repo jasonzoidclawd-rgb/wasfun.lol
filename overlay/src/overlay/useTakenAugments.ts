@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { cursorPosition, getCurrentWindow } from "@tauri-apps/api/window";
 import type { MatchedAugmentCard } from "../augmentSelection";
 import { cardUnderPointer, takenFrom, type OfferedCard } from "../model/takenAugment";
+import { useLatest } from "./hooks";
 
 /** How often the pointer is looked at while an augment screen is up. */
 export const POINTER_LOOK_MS = 100;
@@ -25,11 +26,13 @@ export function useTakenAugments(
   game: string | null,
   pickOpen: boolean,
   cards: readonly MatchedAugmentCard[],
+  cardCount = 3,
 ): readonly string[] {
   const [taken, setTaken] = useState<{ game: string | null; slugs: string[] }>({ game: null, slugs: [] });
   const offer = useRef<OfferedCard[]>([]);
   const lastCard = useRef<{ slot: number; at: number } | null>(null);
   const wasOpen = useRef(false);
+  const cardCountRef = useLatest(cardCount);
 
   // The offer on screen; kept through the close, when the scan drops the cards.
   useEffect(() => {
@@ -51,10 +54,13 @@ export function useTakenAugments(
           overlay.innerSize(),
         ]);
         if (cancelled) return;
-        const slot = cardUnderPointer({
-          pointer,
-          window: { x: position.x, y: position.y, width: size.width, height: size.height },
-        });
+        const slot = cardUnderPointer(
+          {
+            pointer,
+            window: { x: position.x, y: position.y, width: size.width, height: size.height },
+          },
+          cardCountRef.current,
+        );
         if (slot !== null) lastCard.current = { slot, at: performance.now() };
       } catch {
         // No pointer this time; the next look tries again.
@@ -66,7 +72,7 @@ export function useTakenAugments(
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [pickOpen, game]);
+  }, [pickOpen, game, cardCountRef]);
 
   useEffect(() => {
     if (wasOpen.current && !pickOpen && game !== null) {
