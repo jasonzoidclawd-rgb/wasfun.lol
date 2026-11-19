@@ -56,6 +56,15 @@ export function adPreviewOn(nodeEnv: string | undefined, flag: string | undefine
 }
 
 /**
+ * Whether an augment's own page carries its in-page ad slot. A removed or
+ * legacy augment's page is a short note with no grade and no statistics, so it
+ * carries none; live, disabled (back next patch) and unconfirmed pages do.
+ */
+export function augmentPageCarriesAds(status: string | undefined): boolean {
+  return status !== "removed" && status !== "unverified_legacy";
+}
+
+/**
  * Every ad position on the site, by its own name (for per-position counts).
  * All of them serve the one ad unit in NEXT_PUBLIC_ADSENSE_SLOT; the names
  * never reach AdSense. `ad-slots.test.ts` keeps this list equal to the

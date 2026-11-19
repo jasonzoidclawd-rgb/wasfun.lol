@@ -13,7 +13,7 @@ vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current }));
 vi.mock("@/i18n/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 
-import { AD_PLACEMENTS, adPreviewOn } from "../ads/adsense";
+import { AD_PLACEMENTS, adPreviewOn, augmentPageCarriesAds } from "../ads/adsense";
 
 const LIVE = {
   NEXT_PUBLIC_ADS_ENABLED: "true",
@@ -153,5 +153,22 @@ describe("placements", () => {
     for (const f of readdirSync("messages")) {
       expect(JSON.parse(readFileSync(`messages/${f}`, "utf8")).bc.adLabel, f).toBeTruthy();
     }
+  });
+});
+
+describe("retired augments", () => {
+  // A removed or legacy augment's page is a short note (about 120 words, no
+  // grade, no stats): an ad there would sit on a screen with little content.
+  test("only live, disabled and unconfirmed augment pages carry the in-page slot", () => {
+    expect(augmentPageCarriesAds("confirmed_live")).toBe(true);
+    expect(augmentPageCarriesAds("disabled")).toBe(true);
+    expect(augmentPageCarriesAds(undefined)).toBe(true);
+    expect(augmentPageCarriesAds("removed")).toBe(false);
+    expect(augmentPageCarriesAds("unverified_legacy")).toBe(false);
+  });
+
+  test("the augment page asks before placing its slot", () => {
+    const src = readFileSync("src/app/[locale]/augments/[slug]/page.tsx", "utf8");
+    expect(src).toMatch(/augmentPageCarriesAds\(augment\.availability\?\.status\)\s*&&\s*\(\s*<div className="mt-10">\s*<V3AdSlot slot="v3-augment"/);
   });
 });
