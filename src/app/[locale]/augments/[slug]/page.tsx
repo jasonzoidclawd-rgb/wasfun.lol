@@ -1,6 +1,7 @@
 import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { augmentPageCarriesAds } from "@/lib/ads/adsense";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -735,9 +736,11 @@ export default async function AugmentDetailPage({
         </div>
         <EntityFaq items={faq} url={pageUrl} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
-        <div className="mt-10">
-          <V3AdSlot slot="v3-augment" />
-        </div>
+        {augmentPageCarriesAds(augment.availability?.status) && (
+          <div className="mt-10">
+            <V3AdSlot slot="v3-augment" />
+          </div>
+        )}
       </div>
     </></ClientMessages>
   );
