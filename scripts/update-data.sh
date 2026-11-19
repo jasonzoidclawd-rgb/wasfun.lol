@@ -292,6 +292,10 @@ step "13/19 CommunityDragon pbe  →  preview snapshots + lifecycle reconciliati
 # Preview is advisory; a PBE outage must never block the live catalog.
 run_lane pbe-preview optional python3 scripts/cdragon_patch_pipeline.py --branch pbe
 
+# Dates an augment by the patch whose live game files first carried it, for the
+# ones the snapshot diff cannot see (admitted by the Mayhem pool alone).
+python3 scripts/augment_first_seen.py
+
 step "13b/19 CommunityDragon string tables  →  Headliner bands and rules (reference)"
 # Riot's own band names and rules in five locales; live client first, PBE as a
 # labelled preview. A failed fetch keeps the previous file.

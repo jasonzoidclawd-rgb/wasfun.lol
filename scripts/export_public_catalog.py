@@ -13,6 +13,7 @@ from pathlib import Path
 from data_paths import INTERNAL_DATA_DIR, ROOT
 from locale_registry import DESCRIPTION_FIELD_BY_KEY
 from release_manifest import as_manifest_list, manifest_introductions, manifest_latest_additions, patch_key
+from augment_first_seen import first_seen_patches
 from augment_wiki_translations import build_public_wiki_text
 from item_text_locales import build_public_item_text
 from intel_undocumented import riot_status_index
@@ -124,6 +125,7 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
     added_patches = lifecycle.get("added", {}) if isinstance(lifecycle, dict) else {}
     riot_added = manifest_latest_additions(read_optional_json(internal_dir / "augment-riot-releases.json") or None)
     playable_patch = build_playable_patch_overrides(internal_dir)
+    first_seen = first_seen_patches(internal_dir)
 
     for augment in augments.get("augments", []):
         slug = augment.get("slug")
@@ -137,7 +139,10 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
         # event kind travels with it so copy can say "added in" rather than
         # inferring "removed in" from the entity's current state.
         removed_patch = removed_patches.get(slug)
-        added_patch = added_patches.get(slug)
+        # An augment the snapshot diff cannot see (admitted by the Mayhem pool
+        # alone) is dated by the first-seen ledger: same kind of evidence, the
+        # patch whose live game files first carried it.
+        added_patch = added_patches.get(slug) or first_seen.get(str(augment.get("augmentId") or ""))
         # Provenance travels with the date. Every dated event we can currently
         # produce comes from a CDragon snapshot diff, which establishes when we
         # FIRST OBSERVED the transition — not that Riot made the change in that

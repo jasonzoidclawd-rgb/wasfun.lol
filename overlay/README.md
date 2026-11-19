@@ -72,6 +72,13 @@ from `/api/device/register` (`MAYHEM_TELEMETRY_ENDPOINT` and
 `MAYHEM_DEVICE_TOKEN` override both for development). Change the sharing
 page's lists and bump `CONSENT_VERSION` whenever the export gains a field.
 
+The wide lane (owner decision 2026-11-18): while the client is idle and the
+player's own games are sent, the collector also reads the history of the
+players in those games and of the players in the games found there
+(`WIDE_DEPTH` 2), keeps only Mayhem games on the newest patch seen, and sends
+them de-identified as `snowball` games, at most `WIDE_DAILY_LIMIT` (800) a day.
+Player ids stay in memory and are never stored or sent.
+
 **Microsoft Store** (`scripts/pack-msix.mjs`): every release also carries the
 Windows build as `wasfun.app_<version>_x64.msix` for Partner Center, packed on
 the Mac mini without the Windows SDK. Installed from the Store, the app leaves

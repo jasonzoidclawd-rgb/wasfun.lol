@@ -53,8 +53,15 @@ BANDS = (
 # readable `Kiwi_GoH_<Name>_Title` key the table carries is picked up the same way.
 # 26.22 PBE (read 2026-10-28): Kiwi_GoH_Worlds_Title = "Superfans", "Extra
 # Augment at Level 21!" (level cap 21, an extra augment at level 21).
+# 26.23 live (read 2026-11-19): four more, every key hashed. Riot's notes call them
+# Arcade, Debonair, La Ilusion and Maestro; the client titles are "Bit Rush",
+# "Debonair Zed", "La Ilusión" and "Maestro Jhin".
 LATER_BANDS = (
     ("superfans", "Kiwi_GoH_Worlds"),
+    ("bit-rush", "Kiwi_GoH_Arcade"),
+    ("debonair", "Kiwi_GoH_Debonair"),
+    ("la-ilusion", "Kiwi_GoH_LaIlusion"),
+    ("maestro", "Kiwi_GoH_Maestro"),
 )
 FIELDS = (("title", "_Title"), ("rule", "_Short_Desc"), ("details", "_Long_Desc"))
 _BAND_TITLE_KEY = re.compile(r"^(kiwi_goh_[a-z0-9]+)_title$", re.IGNORECASE)

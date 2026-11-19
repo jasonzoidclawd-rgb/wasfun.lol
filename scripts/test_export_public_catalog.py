@@ -173,6 +173,45 @@ class RiotNotesRelabelTests(unittest.TestCase):
         self.assertEqual(flags["salvation"]["lifecycle_provenance"], "snapshot_diff")
 
 
+class FirstSeenLabelTests(unittest.TestCase):
+    """An augment no snapshot diff and no Riot list dates takes the patch whose
+    live game files first carried it (`augment-first-seen.json`)."""
+
+    def _export(self, first_seen, snapshot_added=None, removed=None, riot=None):
+        rows = [
+            {"slug": "fortified", "augmentId": "Fortified", "name": "Fortified", "availability": {"status": "confirmed_live"}},
+            {"slug": "bees", "augmentId": "BEES", "name": "Bouncing Bees", "availability": {"status": "confirmed_live"}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            (d / "augments.json").write_text(json.dumps({"augments": rows}))
+            (d / "pool-rules.json").write_text(json.dumps({"lifecycle": {"added": snapshot_added or {}, "removed": removed or {}}}))
+            if riot:
+                (d / "augment-riot-releases.json").write_text(json.dumps(
+                    {"manifests": [{"patch": riot, "additions": {"rows": [{"augmentId": "Fortified"}]}}]}))
+            if first_seen is not None:
+                (d / "augment-first-seen.json").write_text(json.dumps({"schemaVersion": 1, "augments": first_seen}))
+            public = build_public_augments(d, set())
+        return {a["slug"]: a.get("flags", {}) for a in public["augments"]}
+
+    def test_a_dated_ledger_row_labels_the_augment_as_first_observed(self):
+        flags = self._export({"Fortified": "26.23", "BEES": None})
+        self.assertEqual(flags["fortified"]["lifecycle_patch"], "26.23")
+        self.assertEqual(flags["fortified"]["lifecycle_event"], "added")
+        self.assertEqual(flags["fortified"]["lifecycle_provenance"], "snapshot_diff")
+        self.assertNotIn("lifecycle_patch", flags["bees"])
+
+    def test_a_snapshot_event_a_riot_list_and_a_removal_each_win(self):
+        self.assertEqual(self._export({"Fortified": "26.23"}, snapshot_added={"fortified": "26.22"})["fortified"]["lifecycle_patch"], "26.22")
+        riot = self._export({"Fortified": "26.23"}, riot="26.24")["fortified"]
+        self.assertEqual((riot["lifecycle_patch"], riot["lifecycle_provenance"]), ("26.24", "riot_patch_notes"))
+        self.assertEqual(self._export({"Fortified": "26.23"}, removed={"fortified": "26.24"})["fortified"]["lifecycle_event"], "removed")
+
+    def test_no_ledger_or_a_malformed_date_labels_nothing(self):
+        self.assertNotIn("lifecycle_patch", self._export(None)["fortified"])
+        self.assertNotIn("lifecycle_patch", self._export({"Fortified": "soon"})["fortified"])
+
+
 class PlayablePatchOverrideTests(unittest.TestCase):
     """Owner review: an augment Riot's notes list but the game never shipped is
     dated by the reviewed override (`augment-playable-patch.json`)."""
