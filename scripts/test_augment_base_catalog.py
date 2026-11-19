@@ -322,6 +322,37 @@ class AugmentBaseCatalogTests(unittest.TestCase):
         self.assertEqual(juicebox["effectTextByLocale"]["ko"]["desc"], "흑마법사 주스 상자 요약")
         self.assertEqual(juicebox["effectTextByLocale"]["ko"]["tooltip"], "흑마법사 주스 상자 툴팁")
 
+    def test_an_augment_with_no_english_text_takes_it_from_its_bin_keys(self):
+        # 26.23: Fortified's English strings sit only under the hashed form of the keys its
+        # AugmentData row names ({339cd63df0} / {0821504773} in the live 16.23 table), so the
+        # English page had no effect text while twelve other languages did.
+        roster = [{"id": 3265, "augmentNameId": "Fortified", "nameTRA": "Fortified", "rarity": "kSilver"}]
+        bins = [{
+            "Maps/ModeSpecificData/Augments/Fortified": {
+                "__type": "AugmentData",
+                "AugmentPlatformId": 3265,
+                "DescriptionTra": "Fortified_Description",
+                "AugmentTooltipTra": "Fortified_Tooltip",
+            },
+        }]
+        desc = "Gain <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your bonus Armor by @Calc_BonusArmorPercent@."
+        catalog = build_base_catalog(
+            roster=roster,
+            arena_by_locale={"en": {"augments": []}},
+            stringtables_by_locale={"en": {"entries": {"{339cd63df0}": desc, "{0821504773}": desc + "<br><rules>x</rules>"}}},
+            fetched_at="2026-11-19T00:00:00+00:00",
+            wiki_rows=[{"name": "Fortified", "wikiRarity": "silver"}],
+            augment_bins=bins,
+        )
+        fortified = catalog["augments"][0]
+        self.assertEqual(fortified["effectTextByLocale"]["en"]["desc"], desc)
+        self.assertEqual(
+            fortified["provenance"]["effectTextByLocale"]["en"]["desc"],
+            "cdragon:stringtable:Fortified_Description(augment-bin)",
+        )
+        # kit tags read the top-level effect text, which keeps its own sources
+        self.assertEqual(fortified["effectText"], {"desc": "", "tooltip": ""})
+
     def test_kiwi_pool_admits_hashed_key_rows_and_reports_keyed_rows_outside_it(self):
         # 26.23 PBE: Fortified's stringtable keys are hashed only, so no kiwi_ token
         # sees it; SharkTempest left kiwi.bin's AugmentList but kept kiwi_ keys.

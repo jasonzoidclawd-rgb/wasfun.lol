@@ -295,15 +295,16 @@ def _fill_effect_from_bin_keys(
     bin_keys: dict[str, str] | None,
     stringtables_by_locale: dict[str, dict | list],
 ) -> None:
-    """Fill the empty desc/tooltip of each non-English locale from the bin-named keys.
+    """Fill the empty desc/tooltip of each locale from the bin-named keys.
 
-    English stays on its current sources: its effect text feeds kit tags, and the
-    English page reads the wiki text.
+    English is filled only when it has no text at all (26.23: Fortified, Mystic Guard and
+    Steadfaster Presence, whose English keys are hashed). An English row with any text stays
+    on its current sources, and the top-level `effectText` that feeds kit tags is never touched.
     """
     if not bin_keys:
         return
     for locale in CDRAGON_LOCALES:
-        if locale == "en":
+        if locale == "en" and any(localized[locale].get(kind) for kind in ("desc", "tooltip")):
             continue
         table = _locale_payload(stringtables_by_locale, locale)
         for kind in ("desc", "tooltip"):

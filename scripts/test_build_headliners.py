@@ -76,6 +76,30 @@ class BuildHeadlinersTests(unittest.TestCase):
         self.assertEqual([band["id"] for band in data["bands"]][-1], "superfans")
         self.assertEqual(data["bands"][-1]["rule"], {"en": "Extra Augment at Level 21!"})
 
+    def test_the_four_26_23_bands_are_read_from_their_hashed_keys(self):
+        # Read from the live 16.23 English table on 2026-11-19: all twelve keys are hashed.
+        table = en_table()
+        live = {
+            "Kiwi_GoH_Arcade": ("Bit Rush", "Gain access to Revive upon dying!",
+                                "Collect Tokens %i:arcadeCoin% by getting Takedowns. Cash in 4 Tokens %i:arcadeCoin% to revive while dead."),
+            "Kiwi_GoH_Debonair": ("Debonair Zed", "Augments grant additional Gold!", "Augments grant additional Gold and Hats! How fancy!"),
+            "Kiwi_GoH_LaIlusion": ("La Ilusión", "Allies drop a candle on death. Pick it up to shield yourself and nearby allies.",
+                                   "Allies drop a candle on death. Pick it up to shield yourself and nearby allies."),
+            "Kiwi_GoH_Maestro": ("Maestro Jhin", "Choose from 4 Augments!", "The Maestro has bequeathed you an additional Augment. Make a masterpiece!"),
+        }
+        for prefix, values in live.items():
+            for suffix, value in zip(("_Title", "_Short_Desc", "_Long_Desc"), values):
+                table["entries"][stringtable_key_hash(prefix + suffix)] = value
+        self.assertEqual(stringtable_key_hash("Kiwi_GoH_Arcade_Title"), "{1819c483f5}")
+        self.assertEqual(stringtable_key_hash("Kiwi_GoH_LaIlusion_Title"), "{0efbf03aeb}")
+        data = build_headliners({"en": table}, channel="latest", fetched_at="x")
+        self.assertEqual(validate(data), [])
+        added = {band["id"]: band for band in data["bands"][8:]}
+        self.assertEqual(list(added), ["bit-rush", "debonair", "la-ilusion", "maestro"])
+        self.assertEqual(added["bit-rush"]["title"], {"en": "Bit Rush"})
+        self.assertEqual(added["bit-rush"]["details"]["en"], "Collect Tokens by getting Takedowns. Cash in 4 Tokens to revive while dead.")
+        self.assertEqual(added["maestro"]["rule"], {"en": "Choose from 4 Augments!"})
+
     def test_a_readable_band_key_the_list_does_not_name_is_picked_up(self):
         table = en_table()
         table["entries"].update({

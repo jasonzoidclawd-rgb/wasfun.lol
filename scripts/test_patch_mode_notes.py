@@ -465,5 +465,47 @@ class Mayhem2622LayoutTests(unittest.TestCase):
         self.assertEqual(notes["newAugments"][0], {"name": "Blue Barrier", "rarity": "silver"})
 
 
+FIXTURE_26_23 = Path(__file__).parent / "fixtures" / "riot_patch_26_23_mayhem.html"
+
+
+class Mayhem2623LayoutTests(unittest.TestCase):
+    """26.23 (Riot's page read 2026-11-19): a new augment or Headliner is a paragraph holding a NEW
+    badge and the name, followed by a quote. A name followed by a list is a change to an existing one."""
+
+    def notes(self, html: str | None = None):
+        return scraper.extract_mayhem_notes(html if html is not None else FIXTURE_26_23.read_text(encoding="utf-8"))
+
+    def test_the_four_badged_augments_are_the_new_augments(self):
+        self.assertEqual(
+            [a["name"] for a in self.notes()["newAugments"]],
+            ["Fortified", "Mystic Guard", "Slime Time", "Steadfaster presence"],
+        )
+        self.assertEqual(self.notes()["removedAugments"], [])
+
+    def test_the_four_badged_headliners_are_the_headliners(self):
+        self.assertEqual(self.notes()["headliners"], ["Arcade", "Debonair", "La Ilusion", "Maestro"])
+
+    def test_a_changed_property_of_an_existing_headliner_is_not_a_headliner(self):
+        headliners = self.notes()["headliners"]
+        for name in ("Prismatic Anvil", "Bonus Experience", "True Damage", "Superfans"):
+            self.assertNotIn(name, headliners)
+
+    def test_a_changed_augment_is_not_new(self):
+        names = [a["name"] for a in self.notes()["newAugments"]]
+        for name in ("Boom and the Bass", "Bouncing Bees", "Salvation"):
+            self.assertNotIn(name, names)
+
+    def test_counts_follow_the_names(self):
+        self.assertEqual(
+            self.notes()["counts"],
+            {"headliners": 4, "newAugments": 4, "removedAugments": 0, "newByRarity": {}},
+        )
+
+    def test_headliner_changes_alone_name_no_headliner(self):
+        html = FIXTURE_26_23.read_text(encoding="utf-8").replace("NEW", "BUFF")
+        notes = self.notes(html)
+        self.assertEqual((notes or {}).get("headliners", []), [])
+
+
 if __name__ == "__main__":
     unittest.main()

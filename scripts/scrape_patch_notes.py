@@ -304,6 +304,37 @@ def extract_mayhem_lead(html: str) -> str | None:
 
 
 
+def _new_badged_name(node: _Node) -> str | None:
+    """26.23 layout: the name in a `<p><span><strong>NEW</strong></span><strong>Name</strong></p>` paragraph."""
+    children = node.elements()
+    if not children or children[0].tag != "span" or children[0].text().upper() != "NEW":
+        return None
+    marks = [strong.text() for strong in node.elements("strong") if strong.text()]
+    return marks[-1] if marks else None
+
+
+def _headliner_names(blocks: list[_Node]) -> list[str]:
+    """Headliners the section introduces. 26.21: a bare list, one bold name per item. 26.23: a NEW
+    badge paragraph per name. A list that follows a name paragraph holds that entry's changed
+    properties (True Damage, "Prismatic Anvil: capped ..."), never Headliners."""
+    names: list[str] = []
+    after_name = False
+    for node in blocks:
+        if node.tag == "p":
+            badged = _new_badged_name(node)
+            if badged:
+                names.append(badged)
+            after_name = bool(badged) or any(strong.text() for strong in node.elements("strong"))
+        elif node.tag == "ul":
+            if not after_name:
+                for item in node.elements("li"):
+                    marks = item.elements("strong")
+                    if marks and marks[0].text():
+                        names.append(marks[0].text())
+            after_name = False
+    return names
+
+
 def _badge_new_augments(blocks: list[_Node]) -> list[dict[str, object]]:
     """26.22 layout: `<p><strong>Name</strong></p>` then a list whose first item opens with a NEW badge.
 
@@ -313,6 +344,11 @@ def _badge_new_augments(blocks: list[_Node]) -> list[dict[str, object]]:
     name: str | None = None
     for node in blocks:
         if node.tag == "p":
+            badged = _new_badged_name(node)
+            if badged:
+                found.append({"name": badged, "rarity": None})
+                name = None
+                continue
             marks = [strong.text() for strong in node.elements("strong") if strong.text()]
             name = marks[-1] if marks else None
         elif node.tag == "ul" and name:
@@ -338,17 +374,11 @@ def extract_mayhem_notes(html: str) -> dict[str, object] | None:
     new_block = blocks.get("new augments")
     removed_block = blocks.get("removed augments")
     badge_new: list[dict[str, object]] = []
-    if headliners_block is None and new_block is None and removed_block is None:
+    if new_block is None:
         badge_new = _badge_new_augments(blocks.get("augments") or [])
-        if not badge_new:
-            return None
-
-    headliners: list[str] = []
-    for node in headliners_block or []:
-        for item in node.elements("li"):
-            names = item.elements("strong")
-            if names and names[0].text():
-                headliners.append(names[0].text())
+    headliners = _headliner_names(headliners_block or [])
+    if new_block is None and removed_block is None and not badge_new and not headliners:
+        return None
 
     new_augments: list[dict[str, object]] = []
     rarity: str | None = None
