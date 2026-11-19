@@ -225,6 +225,56 @@ def _generated(directory: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
+def _shown(doc: dict[str, Any]) -> dict[tuple[str, str], str]:
+    """(entry, slot name) → the value one language's file shows, as text. `sign` only says where the
+    percent sign comes from, so it is left out."""
+    out: dict[tuple[str, str], str] = {}
+
+    def walk(entry: str, node: Any) -> None:
+        if isinstance(node, dict):
+            if "n" in node:
+                value = {k: ([{a: b for a, b in h.items() if a != "sign"} for h in v] if k == "split" else v)
+                         for k, v in node.items() if k not in ("n", "sign")}
+                out[(entry, str(node["n"]))] = json.dumps(value, sort_keys=True)
+                return
+            for value in node.values():
+                walk(entry, value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(entry, value)
+
+    for name_id, entry in doc["augments"].items():
+        walk(f"augment:{name_id}", entry)
+    for champ, slots in doc["spells"].items():
+        for slot, entry in slots.items():
+            walk(f"spell:{champ}.{slot}", entry)
+    for item_id, entry in (doc.get("items") or {}).items():
+        walk(f"item:{item_id}", entry)
+    return out
+
+
+def locale_differences(generated_dir: Path) -> list[dict[str, Any]]:
+    """Every value a language's page shows differently from the English page.
+
+    The checkers read Riot's English text, so a number only another language's text shows
+    (26.23: zh-TW Sion P names @NonChampCap@, English does not) was never recomputed: it needs a
+    task built from that language's template. A "?" only one language has, or a value one
+    language drops, points at text the generator reads differently there (26.23: German's
+    "50&nbsp;%" pair was a "?", English's colon dropped Kindred's Mark bonuses)."""
+    english = _shown(json.loads((generated_dir / "en.json").read_text()))
+    rows = []
+    for path in sorted(generated_dir.glob("*.json")):
+        if path.stem == "en":
+            continue
+        here = _shown(json.loads(path.read_text()))
+        for key in sorted(set(english) | set(here)):
+            if english.get(key) != here.get(key):
+                rows.append({"locale": path.stem, "entry": key[0], "slot": key[1],
+                             "here": json.loads(here[key]) if key in here else None,
+                             "english": json.loads(english[key]) if key in english else None})
+    return rows
+
+
 # Where a formula whose inputs multiply each other is compared: its number at champion level 1 and
 # at level 18, with these inputs (the brief hands the checker the same table). The values only need
 # to be non-zero, different between the two points and consistent (ad = base_ad + bonus_ad).
@@ -412,6 +462,8 @@ def main(argv: list[str]) -> int:
     a = sub.add_parser("champions")
     a.add_argument("--raw", required=True, type=Path)
     a.add_argument("--out", required=True, type=Path)
+    d = sub.add_parser("locales")
+    d.add_argument("--generated", required=True, type=Path)
     c = sub.add_parser("compare")
     c.add_argument("--generated", required=True, type=Path)
     c.add_argument("batch", type=Path)
@@ -424,6 +476,9 @@ def main(argv: list[str]) -> int:
     if args.cmd == "champions":
         counts = champion_batches(args.raw, args.out)
         print(f"{sum(counts.values())} tasks for {len(counts)} champions → {args.out}")
+        return 0
+    if args.cmd == "locales":
+        print(json.dumps(locale_differences(args.generated), ensure_ascii=False, indent=1))
         return 0
     result = compare(args.generated, args.batch, args.answers)
     print(json.dumps(result, ensure_ascii=False, indent=1))

@@ -58,6 +58,15 @@ SELECTOR = re.compile(r"\{\{\s*([A-Za-z0-9_]*)@([A-Za-z0-9_.:]+)@([A-Za-z0-9_]*)
 # A percent sign Riot's text prints after a melee / ranged pair: shown as a percent, but the number
 # is already in percent points (`sign` tells it from mDisplayAsPercent, whose value was scaled x100).
 PERCENT_SIGN = {"pct": True, "sign": True}
+# Where that sign stands differs by language: "9%" (most), "9&nbsp;%" (German), "%9" (Turkish).
+# The "%" that closes an icon (`%i:cooldown%`) is none.
+SIGN_AFTER = re.compile(r"(?:&nbsp;|[ \xa0])?%(?!i:)")
+
+
+def _sign_before(text: str) -> bool:
+    return text.endswith("%") and not re.search(r"%i:[A-Za-z0-9_]+%$", text)
+
+
 # What render reads: a selector nothing resolved, the `@pair:MeleeValue*100%|RangedValue*100%@`
 # Spell.select makes for a melee / ranged selector, or a plain slot.
 TOKEN = re.compile(r"\{\{\s*[A-Za-z0-9_]*@(?P<selector>[A-Za-z0-9_.:]+)@[A-Za-z0-9_]*\s*\}\}"
@@ -566,9 +575,10 @@ class Spell:
             return None
         sides = []
         for branch in (melee, ranged):
-            refs = [f"{m.group(1)}{'*' + m.group(2) if m.group(2) else ''}{'%' if branch[m.end():m.end() + 1] == '%' else ''}"
+            refs = [f"{m.group(1)}{'*' + m.group(2) if m.group(2) else ''}"
+                    f"{'%' if SIGN_AFTER.match(branch, m.end()) or _sign_before(branch[:m.start()]) else ''}"
                     for m in SLOT.finditer(branch)]
-            rest = re.sub(r"<[^<>]*>|%i:[A-Za-z0-9_]+%", "", SLOT.sub("", branch))
+            rest = re.sub(r"<[^<>]*>|%i:[A-Za-z0-9_]+%|&nbsp;", "", SLOT.sub("", branch))
             if not re.fullmatch(r"[\s()|%]*", rest):
                 return None  # words of its own: not just the two numbers
             sides.append(refs)
@@ -635,8 +645,22 @@ def _is_counter(part: Any) -> bool:
             and all(str(r.get("s", "")).startswith("stacks") for r in part["r"]))
 
 
+def _stated(counter: dict[str, Any], others: list[dict[str, Any]]) -> bool:
+    """The text already gives what each stack adds: "grants @HealthGainPerStack@ max Health" (30)
+    beside "Total Health Gained: @HealthGained@" (0 + 30 per stack)."""
+    def given(coefs: list[float]) -> bool:
+        return any(len(other.get(key) or []) == len(coefs) and all(_close(x, y) for x, y in zip(other[key], coefs))
+                   for other in others for key in ("b", "lv"))
+    return all(given(ratio.get("lv") or ratio.get("c") or []) for ratio in counter["r"])
+
+
 def drop_counter_lines(parts: list[Any]) -> list[Any]:
-    """Drop `<br>`-separated "Label: value" lines whose only values are running totals."""
+    """Drop `<br>`-separated "Label: value" lines whose only values are running totals of a
+    number the text already gives.
+
+    Kindred's "Marks empower …:<li>… an additional @QMarkBonus@ Attack Speed" (0 + 5% per Mark)
+    has the same shape, but it is the only place the tooltip says what a Mark gives: it stays."""
+    plain = [p for p in parts if isinstance(p, dict) and not _is_counter(p)]
     lines: list[list[Any]] = [[]]
     for part in parts:
         if isinstance(part, str):
@@ -653,7 +677,8 @@ def drop_counter_lines(parts: list[Any]) -> list[Any]:
     for line in lines:
         values = [p for p in line if isinstance(p, dict)]
         text = "".join(p for p in line if isinstance(p, str))
-        if values and all(_is_counter(v) for v in values) and (":" in text or "：" in text):
+        if (values and all(_is_counter(v) and _stated(v, plain) for v in values)
+                and (":" in text or "：" in text)):
             kept.extend(p for p in line if isinstance(p, str) and BREAK.fullmatch(p))  # keep the line break
             continue
         kept.extend(line)
@@ -707,13 +732,18 @@ def render(template: str, spell: Spell, table: dict[str, str], gaps: list[str]) 
         cursor = match.end()
     if cursor < len(text):
         out.append(text[cursor:])
-    for i, part in enumerate(out[:-1]):
+    for i, part in enumerate(out):
         # "@Melee|Ranged@% Move Speed": the percent sign belongs to both halves, not to "ranged".
-        after = out[i + 1]
-        if (isinstance(part, dict) and "split" in part and isinstance(after, str) and after.startswith("%")
-                and not after.startswith("%i:") and not any("r" in half for half in part["split"])):
-            part["split"] = [{**half, **PERCENT_SIGN} for half in part["split"]]
-            out[i + 1] = after[1:]
+        if not (isinstance(part, dict) and "split" in part) or any("r" in half for half in part["split"]):
+            continue
+        after = SIGN_AFTER.match(out[i + 1]) if i + 1 < len(out) and isinstance(out[i + 1], str) else None
+        if after:
+            out[i + 1] = out[i + 1][after.end():]
+        elif i and isinstance(out[i - 1], str) and _sign_before(out[i - 1]):
+            out[i - 1] = out[i - 1][:-1]
+        else:
+            continue
+        part["split"] = [{**half, **PERCENT_SIGN} for half in part["split"]]
     out = [piece for piece in out if piece != ""]
     out = drop_counter_lines(out)
     leftover = [piece for piece in out if isinstance(piece, str) and KEYWORD.search(piece)]

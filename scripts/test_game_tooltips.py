@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from game_tooltips import (Gap, build, level_up_label, Spell, _display_hints, item_owners, item_sections,
+from game_tooltips import (Gap, build, drop_counter_lines, level_up_label, Spell, _display_hints, item_owners, item_sections,
                            probe_calculation, render, spell_owners)
 
 # Sterak's Gage 3053, trimmed from items.cdtb.bin (26.22): Rift Lifeline 90 s, Kiwi 60 s and a 70% shield.
@@ -338,6 +338,39 @@ class SelectorTests(unittest.TestCase):
         self.assertEqual(out, ["Gain ", {"split": [{"b": [9.0], "pct": True, "sign": True}, {"b": [6.0], "pct": True, "sign": True}],
                                          "n": "MeleeValue|RangedValue"}, " Move Speed %i:x%"])
 
+    def test_a_percent_sign_written_the_german_or_turkish_way_is_still_the_pairs(self):
+        # 26.23: German writes "@MeleeValue*100@&nbsp;%" (Steel Shoulderguards 3854 read "?"),
+        # Turkish "%@MeleeValue*100@" (its sign was lost: "50 / 30" for 50% / 30%).
+        split = {"split": [{"b": [9.0], "pct": True, "sign": True}, {"b": [6.0], "pct": True, "sign": True}],
+                 "n": "MeleeValue|RangedValue"}
+        german = {**self.RANGE_TABLE,
+                  "Item_Range_Type_Melee": "(<attention>%i:meleeActive%@MeleeValue*100@&nbsp;%</attention> | %i:rangedInactive%<if0is0>@RangedValue*100@&nbsp;%</if0is0>)",
+                  "Item_Range_Type_Ranged": "(%i:meleeInactive%<if0is0>@MeleeValue*100@&nbsp;%</if0is0> | <attention>%i:rangedActive%@RangedValue*100@&nbsp;%</attention>)"}
+        turkish = {**self.RANGE_TABLE,
+                   "Item_Range_Type_Melee": "(<attention>%i:meleeActive%%@MeleeValue*100@</attention> | %i:rangedInactive%<if0is0>%@RangedValue*100@</if0is0>)",
+                   "Item_Range_Type_Ranged": "(%i:meleeInactive%<if0is0>%@MeleeValue*100@</if0is0> | <attention>%i:rangedActive%%@RangedValue*100@</attention>)"}
+        for table in (german, turkish):
+            gaps: list[str] = []
+            out = render("Deals {{ Item_Melee_Ranged_Split }} of current Health.", Spell(self.RANGE, ranks=[1]), table, gaps)
+            self.assertEqual(out, ["Deals ", split, " of current Health."])
+            self.assertEqual(gaps, [])
+
+    def test_a_percent_sign_beside_a_pair_in_the_sentence_belongs_to_both_halves_in_every_language(self):
+        # Hexplate 3073: German "…@BonusAS@&nbsp;% Angriffstempo", Turkish "%@BonusAS@ Saldırı Hızı".
+        table = {**self.RANGE_TABLE, "Item_Range_Mod_1_Dynamic": "%i:meleeActive%@MeleeValue*100@",
+                 "Item_Range_Mod_2_Dynamic": "%i:rangedActive%@RangedValue*100@"}
+        split = {"split": [{"b": [9.0], "pct": True, "sign": True}, {"b": [6.0], "pct": True, "sign": True}],
+                 "n": "MeleeValue|RangedValue"}
+        plain = {"split": [{"b": [9.0]}, {"b": [6.0]}], "n": "MeleeValue|RangedValue"}
+        spell = Spell(self.RANGE, ranks=[1])
+        pair = "{{ Item_Range_Mod_@ChampRange@_Dynamic }}"
+        self.assertEqual(render(f"Erhalte <speed>{pair}&nbsp;% Lauftempo</speed>.", spell, table, []),
+                         ["Erhalte <speed>", split, " Lauftempo</speed>."])
+        self.assertEqual(render(f"<speed>%{pair} Hareket Hızı</speed> kazandırır.", spell, table, []),
+                         ["<speed>", split, " Hareket Hızı</speed> kazandırır."])
+        # An icon's closing "%" is no percent sign.
+        self.assertEqual(render(f"%i:cooldown%{pair} %i:x%", spell, table, []), ["%i:cooldown%", plain, " %i:x%"])
+
     def test_a_selector_riot_has_no_string_for_is_a_gap(self):
         spell = Spell({"values": {"GameModeInteger": [1.0] * 7}}, ranks=[1])
         gaps: list[str] = []
@@ -396,6 +429,26 @@ class OtherSpellEffectTest(unittest.TestCase):
             spell.slot("spell.KaisaQ:Effect7Amount", None)
         with self.assertRaises(Gap):
             spell.slot("spell.KaisaQ:Effect1Amount", None)
+
+
+class CounterLineTest(unittest.TestCase):
+    PER_STACK = {"b": [30.0], "n": "HealthGainPerStack"}
+    TOTAL = {"b": [0.0], "r": [{"s": "stacks.{14cf4ae0}", "c": [30.0], "u": "per"}], "n": "HealthGained"}
+    MARK = {"b": [0.0], "r": [{"s": "stacks.{64290302}", "c": [5.0], "u": "per"}], "pct": True, "n": "QMarkBonus"}
+
+    def test_a_running_total_of_a_number_the_text_gives_is_dropped(self):
+        head = ["Immobilizing a champion grants ", self.PER_STACK, " max Health."]
+        for label in ("Total Health Gained: <scaleHealth>", "체력 획득량: 총 <scaleHealth>", "Toplam Can: <scaleHealth>%"):
+            parts = [*head[:2], head[2] + "<br><br>" + label, self.TOTAL, "</scaleHealth>"]
+            self.assertEqual(drop_counter_lines(parts), head, label)
+
+    def test_a_per_stack_bonus_the_text_gives_nowhere_else_is_kept(self):
+        # Kindred P, 26.23: the only place the tooltip says what a Mark gives. English has a colon in
+        # front of the list and lost the three bonuses; Korean has none and kept them.
+        parts = ["After ", {"b": [4.0], "n": "InitialMarkThreshold"}, " Marks, Kindred gains range.<br><br>Marks empower"
+                 " Kindred's basic Abilities:<li><spellName>Dance of Arrows</spellName> grants an additional <attackSpeed>",
+                 self.MARK, " Attack Speed</attackSpeed>"]
+        self.assertEqual(drop_counter_lines(parts), parts)
 
 
 class MissingStringsTest(unittest.TestCase):

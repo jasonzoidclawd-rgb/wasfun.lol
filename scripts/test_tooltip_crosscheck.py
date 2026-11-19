@@ -2,9 +2,10 @@ import unittest
 
 import json
 import re
+import tempfile
 from pathlib import Path
 
-from tooltip_crosscheck import POINTS, _by_name, _norm, all_states, champion_batch, same
+from tooltip_crosscheck import POINTS, _by_name, _norm, all_states, champion_batch, locale_differences, same
 from game_tooltips import expand
 
 SPELL = {
@@ -117,6 +118,21 @@ class FormulaTreeTest(unittest.TestCase):
     def test_the_brief_hands_the_checker_the_same_points(self):
         brief = (Path(__file__).with_name("tooltip_crosscheck.brief.md")).read_text()
         self.assertEqual(json.loads(re.search(r"POINTS = (\[.*\])", brief).group(1)), POINTS)
+
+
+class LocaleDifferencesTest(unittest.TestCase):
+    def test_a_value_only_another_language_shows_is_listed_and_a_moved_percent_sign_is_not(self):
+        pair = {"split": [{"b": [9.0], "pct": True, "sign": True}, {"b": [6.0], "pct": True, "sign": True}], "n": "BonusAS"}
+        english = {"augments": {}, "items": {"3073": {"text": ["Gain ", pair, "."]}},
+                   "spells": {"sion": {"P": {"text": ["Gains ", {"b": [50.0], "n": "Lifesteal"}, "% Lifesteal."]}}}}
+        other = {"augments": {}, "items": {"3073": {"text": ["Gain ", {**pair, "split": [{"b": [9.0], "pct": True}, {"b": [6.0], "pct": True}]}, "."]}},
+                 "spells": {"sion": {"P": {"text": ["Gains ", {"b": [50.0], "n": "Lifesteal"}, "%, at most ", {"b": [75.0], "n": "NonChampCap"},
+                                                    " to monsters."]}}}}
+        with tempfile.TemporaryDirectory() as folder:
+            for name, doc in (("en", english), ("zh-TW", other)):
+                (Path(folder) / f"{name}.json").write_text(json.dumps(doc))
+            self.assertEqual(locale_differences(Path(folder)), [
+                {"locale": "zh-TW", "entry": "spell:sion.P", "slot": "NonChampCap", "here": {"b": [75.0]}, "english": None}])
 
 
 if __name__ == "__main__":
