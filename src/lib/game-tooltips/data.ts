@@ -28,18 +28,27 @@ export type TooltipValue = {
   b?: number[];
   /** Flat part at champion level 1 and 18. */
   lv?: number[];
+  /** Added on top of `b` by champion level: [at level 1 (always 0), at level 18]. */
+  lva?: number[];
   /** Flat part that jumps at a few levels: [level, value] from level 1 on. */
   st?: [number, number][];
-  /** Shown as a percent. */
+  /** Shown as a percent (numbers already ×100; a formula `x` keeps fractions and prints them as percents). */
   pct?: boolean;
+  /** The percent sign is Riot's text after a melee / ranged pair, not mDisplayAsPercent (same display). */
+  sign?: boolean;
   r?: TooltipRatio[];
   /** Melee and ranged numbers differ: [melee, ranged]. */
   split?: TooltipValue[];
+  /** Riot's formula when its inputs multiply each other: read through `treeText` (./tree.ts). */
+  x?: TooltipTree;
   /** Why the number cannot be computed from the data. */
   gap?: string;
   /** Filled in by the game itself (the ability an upgrade augment picked, a key binding). */
   live?: "spellName" | "spellKey" | "resource";
 };
+
+/** A product or a sum of values (Sivir Q: a damage sum × a crit multiplier); a leaf is a plain value. */
+export type TooltipTree = { mul: TooltipTree[] } | { add: TooltipTree[] } | TooltipValue;
 
 export type TooltipPart = string | TooltipValue;
 

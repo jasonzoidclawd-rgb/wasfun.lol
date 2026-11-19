@@ -2,7 +2,8 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { TooltipEntry, TooltipPart, TooltipRatio, TooltipValue } from "@/lib/game-tooltips/data";
 import { baseStat, inlineIconUrl, parseTooltip, statIconUrl, type TooltipNode } from "@/lib/game-tooltips/markup";
-import { formatDecimal } from "@/lib/i18n/format-decimal";
+import { tooltipNumber } from "@/lib/game-tooltips/number";
+import { treeText } from "@/lib/game-tooltips/tree";
 
 /**
  * Riot's in-game tooltip with the ARAM: Mayhem numbers, the way the game
@@ -25,14 +26,14 @@ const TAG_COLORS: Record<string, string> = {
 const MUTED = new Set(["rules", "flavortext", "postscriptleft", "postscriptright"]);
 const BOLD = new Set(["passive", "active", "spellpassive", "spellactive", "recast", "evolve", "keywordmajor", "attention"]);
 
-// A percent shows at most one decimal (the site-wide rendered-HTML rule: no "56.98%"); other numbers two.
-function num(value: number, locale: string, max = 2): string {
-  const digits = Number.isInteger(value) ? 0 : Number.isInteger(Math.round(value * 1000) / 100) ? 1 : 2;
-  return formatDecimal(value, Math.min(digits, max), locale);
-}
+const num = tooltipNumber;
 
 const ranked = (values: number[], locale: string, suffix = "") =>
   values.map((v) => num(v, locale, suffix === "%" ? 1 : 2) + suffix).join(" / ");
+
+/** " + 0–72 (based on level)": what champion levels add on top of the rank ladder (Azir W). */
+const levelAdded = (v: TooltipValue, locale: string, pct: string, byLevel: string) =>
+  v.lva ? ` + ${num(v.lva[0], locale, pct ? 1 : 2)}${pct}–${num(v.lva[1], locale, pct ? 1 : 2)}${pct} ${byLevel}` : "";
 
 export function useTooltipFormat() {
   const t = useTranslations("gameTooltip");
@@ -63,18 +64,28 @@ export function useTooltipFormat() {
     if (fraction) return t("perHundred", { amount: `+${amount}${percent}`, stat: statLabel(r.s) });
     return `+${amount}${percent} ${statLabel(r.s)}`;
   };
+  const flatText = (v: TooltipValue): string => {
+    const pct = v.pct ? "%" : "";
+    return v.st
+      ? `${v.st.map(([, x]) => num(x, locale, pct ? 1 : 2) + pct).join(" / ")} ${t("atLevels", { levels: v.st.map(([lv]) => lv).join(" / ") })}`
+      : v.lv
+        ? `${num(v.lv[0], locale, pct ? 1 : 2)}${pct}–${num(v.lv[1], locale, pct ? 1 : 2)}${pct} ${t("byLevel")}`
+        : v.b
+          ? ranked(v.b, locale, pct) + levelAdded(v, locale, pct, t("byLevel"))
+          : "";
+  };
   const valueText = (v: TooltipValue): string => {
     if (v.gap) return "?";
     if (v.live) return t(`live.${v.live}`);
     if (v.split) return t("split", { melee: valueText(v.split[0]), ranged: valueText(v.split[1]) });
-    const pct = v.pct ? "%" : "";
-    const flat = v.st
-      ? `${v.st.map(([, x]) => num(x, locale, pct ? 1 : 2) + pct).join(" / ")} ${t("atLevels", { levels: v.st.map(([lv]) => lv).join(" / ") })}`
-      : v.lv
-      ? `${num(v.lv[0], locale, pct ? 1 : 2)}${pct}–${num(v.lv[1], locale, pct ? 1 : 2)}${pct} ${t("byLevel")}`
-      : v.b
-        ? ranked(v.b, locale, pct)
-        : "";
+    if (v.x)
+      return treeText(v.x, Boolean(v.pct), {
+        num: (value, max) => num(value, locale, max),
+        statLabel,
+        ratioText: (r) => ratioText(r, false),
+        flatText,
+      });
+    const flat = flatText(v);
     const ratios = (v.r ?? []).map((r) => ratioText(r, Boolean(v.pct)));
     if (!ratios.length) return flat;
     return flat && !(v.b?.length === 1 && v.b[0] === 0) ? `${flat} (${ratios.join(") (")})` : ratios.join(" ");
@@ -83,7 +94,7 @@ export function useTooltipFormat() {
 }
 
 function Value({ value, percentAfter = false }: { value: TooltipValue; percentAfter?: boolean }) {
-  const { t, locale, ratioText } = useTooltipFormat();
+  const { t, locale, ratioText, valueText } = useTooltipFormat();
   if (value.gap)
     return (
       <span
@@ -95,6 +106,8 @@ function Value({ value, percentAfter = false }: { value: TooltipValue; percentAf
       </span>
     );
   if (value.live) return <span className="italic">{t(`live.${value.live}`)}</span>;
+  // a formula whose inputs multiply each other: Riot's own product, as text
+  if (value.x) return <span className="font-semibold">{valueText(value)}</span>;
   if (value.split)
     return (
       <>
@@ -114,6 +127,12 @@ function Value({ value, percentAfter = false }: { value: TooltipValue; percentAf
     <>
       {num(value.lv[0], locale, max)}
       {pct}–{num(value.lv[1], locale, max)}
+      {pct} <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span>
+    </>
+  ) : value.b && value.lva ? (
+    <>
+      {value.b.map((v) => num(v, locale, max) + pct).join(" / ")} + {num(value.lva[0], locale, max)}
+      {pct}–{num(value.lva[1], locale, max)}
       {pct} <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span>
     </>
   ) : value.b && !(value.b.length === 1 && value.b[0] === 0 && value.r?.length) ? (

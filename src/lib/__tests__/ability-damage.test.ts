@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isFlatDamageRow, levelUpDamage, levelUpNumbers, spellObject, type BinSpell } from "../../../scripts/ability-damage";
+import { isFlatDamageRow, levelUpDamage, levelUpNumbers, mayhemCooldown, spellObject, type BinSpell } from "../../../scripts/ability-damage";
 
 // Trimmed from the 26.22 champion bins (CommunityDragon). Each spell keeps its
 // LevelUp list and the DataValues it names; everything else is left out.
@@ -203,5 +203,22 @@ describe("spellObject (which bin object a slot's spell is)", () => {
     expect(spellObject(bin, "NaafiriWAbility/Naafiriw")).toEqual({ id: "hounds-pursuit" });
     expect(spellObject(bin, "NaafiriRAbility/NaafiriR")).toEqual({ id: "call-of-the-pack" });
     expect(spellObject(bin, "NaafiriEAbility/NaafiriE")).toBeUndefined();
+  });
+});
+
+describe("mayhemCooldown (the cooldown list ARAM: Mayhem uses)", () => {
+  // Ashe W 26.23: Rift 18/14.5/11/7.5/4, Mayhem 18/17/16/15/14 (the override field is printed as a hash).
+  const rift = [18, 18, 14.5, 11, 7.5, 4, 4];
+  const mayhem = [18, 18, 17, 16, 15, 14, 14];
+
+  it("takes Mayhem's list over the Rift's, under either spelling of the field", () => {
+    expect(mayhemCooldown({ cooldownTime: rift, "{f9c2333e}": { cherry: { value: [9] }, Kiwi: { value: mayhem } } })).toEqual(mayhem);
+    expect(mayhemCooldown({ cooldownTime: rift, cooldownTimeModeOverride: { "{bffdf499}": { value: mayhem } } })).toEqual(mayhem);
+  });
+
+  it("keeps the Rift's list when only another mode overrides it", () => {
+    expect(mayhemCooldown({ cooldownTime: rift, "{f9c2333e}": { cherry: { value: [9] } } })).toEqual(rift);
+    expect(mayhemCooldown({ cooldownTime: rift })).toEqual(rift);
+    expect(mayhemCooldown({})).toBeUndefined();
   });
 });
