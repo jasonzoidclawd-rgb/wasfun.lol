@@ -5,7 +5,7 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { createClient } from "@/lib/supabase/server";
 import { canViewVitals } from "@/lib/vitals/access";
 import { loadVitals } from "@/lib/vitals/server";
-import type { Metric } from "@/lib/vitals/reports";
+import type { Metric, ReportRow } from "@/lib/vitals/reports";
 import { copy } from "./copy";
 import styles from "./vitals.module.css";
 
@@ -74,6 +74,24 @@ function Chart({ title, note, points, accent, bars = false }: {
   );
 }
 
+function Breakdown({ title, rows, unit }: { title: string; rows: ReportRow[]; unit: string }) {
+  if (rows.length === 0) return null;
+  const max = Math.max(1, ...rows.map(({ value }) => value));
+
+  return <figure className={styles.breakdown}>
+    <figcaption><strong>{title}</strong> <span>{unit}</span></figcaption>
+    <ol>
+      {rows.map(({ label, value, clicks }, index) =>
+        <li key={`${label}-${index}`}>
+          <span>{label}</span>
+          <b>{number.format(value)}{clicks === undefined ? "" : ` / ${number.format(clicks)}`}</b>
+          <meter min={0} max={max} value={value} aria-hidden="true" />
+        </li>,
+      )}
+    </ol>
+  </figure>;
+}
+
 function Stat({ name, value, accent = "jade" }: { name: string; value: number | null; accent?: "jade" | "violet" }) {
   return <div className={styles.stat} data-accent={accent}><dt>{name}</dt><dd>{value === null ? "—" : number.format(value)}</dd></div>;
 }
@@ -96,6 +114,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   ]);
   const selected = range === "7" || range === "90" ? range : "30";
   const last = history?.latest;
+  const detail = last?.breakdowns;
   const reportDay = last ? new Date(Date.parse(last.at) + 8 * 3600_000).toISOString().slice(0, 10) : null;
   const cutoff = reportDay ? Date.parse(reportDay) - (Number(selected) - 1) * dayMs : 0;
   const points = (key: keyof NonNullable<typeof history>["series"]) =>
@@ -129,9 +148,50 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
         </div>
         <dl className={styles.inlineMetrics}>
           <div><dt>{copy.visitors}</dt><dd>{show(points("visitors").at(-1)?.value)}</dd></div>
+          <div><dt>{copy.bots}</dt><dd>{show(points("bots").at(-1)?.value)}</dd></div>
           <div><dt>{copy.impressions}</dt><dd>{show(points("impressions").at(-1)?.value)}</dd></div>
           <div><dt>{copy.accounts}</dt><dd>{show(last?.accounts)}</dd></div>
+          <div><dt>{copy.newAccounts}</dt><dd>{show(last?.newAccounts)}</dd></div>
+          <div><dt>{copy.signedIn}</dt><dd>{show(last?.signedIn)}</dd></div>
         </dl>
+        {detail && (detail.referrers.length || detail.countries.length || detail.pages.length || detail.devices.length) ? (
+          <details className={styles.releaseDetails} open>
+            <summary>{copy.trafficBreakdown}</summary>
+            <div className={styles.pair}>
+              <Breakdown title={copy.referrers} rows={detail.referrers} unit="Sessions" />
+              <Breakdown title={copy.pages} rows={detail.pages} unit="Sessions" />
+              <Breakdown title={copy.countries} rows={detail.countries} unit="Sessions" />
+              <Breakdown title={copy.devices} rows={detail.devices} unit="Sessions" />
+            </div>
+          </details>
+        ) : null}
+        {detail && (detail.googleQueries.length || detail.googleCountries.length) ? (
+          <details className={styles.releaseDetails}>
+            <summary>{copy.searchBreakdown}</summary>
+            <div className={styles.pair}>
+              <Breakdown title={copy.searchQueries} rows={detail.googleQueries} unit="Impressions" />
+              <Breakdown title={copy.countries} rows={detail.googleCountries} unit="Impressions" />
+            </div>
+          </details>
+        ) : null}
+        <details className={styles.releaseDetails} open>
+          <summary>{copy.bing}</summary>
+          {!last?.bingReported ? <p>{copy.bingStatus[detail?.bingStatus ?? "unavailable"]}</p> : null}
+          {detail?.bingDay ? <p>Latest provider data · {detail.bingDay}</p> : null}
+          {points("bingClicks").length || points("bingImpressions").length ? <div className={styles.pair}>
+            <Chart title={copy.bingClicks} note={copy.bingNote} points={points("bingClicks")} accent="jade" />
+            <Chart title={copy.bingImpressions} note={copy.bingNote} points={points("bingImpressions")} accent="violet" />
+          </div> : null}
+          {detail && (detail.bingQueries.length || detail.bingPages.length) ? (
+            <details className={styles.releaseDetails}>
+              <summary>{copy.bingBreakdown}</summary>
+              <div className={styles.pair}>
+                <Breakdown title={copy.searchQueries} rows={detail.bingQueries} unit="Impressions / clicks" />
+                <Breakdown title={copy.pages} rows={detail.bingPages} unit="Impressions / clicks" />
+              </div>
+            </details>
+          ) : null}
+        </details>
       </section>
       <section id="overlay">
         <h2>{copy.overlay}</h2>
@@ -146,6 +206,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
         <dl className={styles.inlineMetrics}>
           <div><dt>{copy.anon}</dt><dd>{show(last?.anonymous)}</dd></div>
           <div><dt>{copy.linked}</dt><dd>{show(last?.linked)}</dd></div>
+          <div><dt>{copy.newAnon}</dt><dd>{show(last?.newAnonymous)}</dd></div>
+          <div><dt>{copy.newLinked}</dt><dd>{show(last?.newLinked)}</dd></div>
+          <div><dt>{copy.dayUploaders}</dt><dd>{show(last?.uploaders24h)}</dd></div>
           <div><dt>{copy.weekGames}</dt><dd>{show(last?.games7d)}{last?.capped ? "+" : ""}</dd></div>
           <div><dt>{copy.gradedGames}</dt><dd>{show(last?.gradedGames)}</dd></div>
           <div><dt>{copy.gradedDevices}</dt><dd>{show(last?.gradedDevices)}</dd></div>
