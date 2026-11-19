@@ -115,11 +115,8 @@ jobs:
 
       - name: Run script unit tests
         if: steps.stage.outputs.publish == 'true'
-        run: cd scripts && python3 -m unittest discover -p "test_*.py"
+        run: cd scripts && python3 run_unit_tests.py
 
-      - name: Run model tests
-        if: steps.stage.outputs.publish == 'true'
-        run: python3 -m pytest scripts/model/tests -q
 
       - name: Commit and push PBE preview when it changed
         if: steps.stage.outputs.publish == 'true'

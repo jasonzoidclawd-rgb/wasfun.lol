@@ -99,9 +99,30 @@ missing_base_stats = bool(carried or bootstrapped)
 if missing_base_stats and "cdragon-live" not in degraded:
     degraded = [*degraded, "cdragon-live"]
 
+now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+structural_patch = read("patch-metadata.json").get("patch")
+
+
+def structural_published_at(previous, patch):
+    """The first run that wrote this structural patch (test_structural_clock.py).
+
+    The sitemap dates every champion, augment and item page by the later of this
+    and the statistics clock (src/lib/sitemap/entries.ts): on patch day the game
+    text of every page changes while the statistics clock stays put. A run on the
+    same patch keeps the earlier date, so a daily refresh never re-dates the pages.
+    With no earlier date for this patch, this run's time is used: late, never early.
+    """
+    if not isinstance(patch, str) or not patch.strip():
+        return None
+    prior = previous.get("structural") if isinstance(previous, dict) else None
+    if isinstance(prior, dict) and prior.get("patch") == patch and prior.get("published_at"):
+        return prior["published_at"]
+    return now
+
+
 status = {
     "schema_version": 1,
-    "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    "generated_at": now,
     "overall": os.environ["PIPELINE_OVERALL"],
     "degraded_lanes": degraded,
     "structural_lane": {
@@ -112,8 +133,9 @@ status = {
     },
     # The two clocks, recorded separately and never reconciled into one number.
     "structural": {
-        "patch": read("patch-metadata.json").get("patch"),
+        "patch": structural_patch,
         "source": "riot_patch_notes",
+        "published_at": structural_published_at(read("pipeline-status.json"), structural_patch),
     },
     "statistics": {
         "patch": read("meta.json").get("patch"),

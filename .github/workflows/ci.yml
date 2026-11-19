@@ -13,6 +13,9 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 jobs:
   test-and-lint:
     runs-on: [self-hosted, macOS, wasfun-ci]
@@ -92,7 +95,43 @@ jobs:
         run: python3 -m pip install pytest numpy opencc-python-reimplemented
 
       - name: Run script unit tests
-        run: cd scripts && python3 -m unittest discover -p "test_*.py"
+        run: cd scripts && python3 run_unit_tests.py
+
+  # Paused pipelines (CLAUDE.md step 4: short video, creators, model work).
+  # Shown on every change, but neither the data publishers nor the deploy wait
+  # on it (scripts/run_unit_tests.py says why).
+  paused-pipeline-tests:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install pytest numpy opencc-python-reimplemented
+
+      - name: Run paused-pipeline script tests
+        run: cd scripts && python3 run_unit_tests.py --paused
 
       - name: Run model tests
         run: python3 -m pytest scripts/model/tests -q
+
+  # The Mac mini deploy builds main only after this records the commit
+  # (deploy/mac-mini/deploy.sh, mark-ci-green.sh): a merge with red or
+  # unfinished CI waits instead of going live.
+  record-green:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test-and-lint, python-pipeline-tests]
+    runs-on: [self-hosted, macOS, wasfun-ci]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5.0.1
+
+      - name: Record green CI for the deploy
+        run: bash deploy/mac-mini/mark-ci-green.sh "$GITHUB_SHA"

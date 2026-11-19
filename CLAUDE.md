@@ -67,7 +67,9 @@ a checked-in snapshot only drifts.
 
 - Production runs on the Mac mini behind a Cloudflare Tunnel (`deploy/mac-mini/`,
   runbook `docs/operations/mac-mini-hosting.md`): a launchd loop checks `main`
-  every 5 minutes and rebuilds only when a web path changed. Vercel is not used
+  every 5 minutes and rebuilds only when a web path changed and the head is green
+  (`ci.yml` or a data publisher recorded it: `deploy/mac-mini/mark-ci-green.sh`;
+  a forced deploy skips the wait). Vercel is not used
   (account blocked 2026-11-07). The Cloudflare cache rule text lives in
   `docs/operations/oracle-cloud.md`; RSC payloads are never cached (Cloudflare
   ignores `Vary`).
@@ -79,7 +81,7 @@ a checked-in snapshot only drifts.
   both on the Mini (Windows cross-compiled with cargo-xwin) and copies PR test
   builds to `/Users/Shared/wasfun-test-builds/pr-<n>/`. Players get merged
   overlay code only from the next Actions → Release Overlay run.
-- `main` has no branch protection and every push ships to production: change it
+- `main` has no branch protection and every green push ships to production: change it
   only by merging a PR with green CI (AGENTS.md "Update Pipeline Is Product
   Infrastructure").
 

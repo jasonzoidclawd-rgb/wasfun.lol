@@ -128,11 +128,16 @@ describe("data publishers run normal CI before they push", () => {
   // ci.yml's change detection only decides whether CI may skip the site build.
   // A data publish always changes public/data, so it never skips and has
   // nothing to detect.
-  const CI_ONLY = new Set(["Detect what changed"]);
+  // Recording a green push for the deploy: publishers record their own data
+  // commit after the push instead (scripts/push_data_commit.sh).
+  const CI_ONLY = new Set(["Detect what changed", "Record green CI for the deploy"]);
+  // Paused pipelines' tests (scripts/run_unit_tests.py): their own CI job,
+  // which neither a publish nor a deploy waits on.
+  const PAUSED_ONLY = new Set(["Run paused-pipeline script tests", "Run model tests"]);
   const normalCi = [
     ...parseJobs(read("ci.yml"))
       .flat()
-      .filter((step) => !CI_ONLY.has(step.name)),
+      .filter((step) => !CI_ONLY.has(step.name) && !PAUSED_ONLY.has(step.name)),
     // Runs for every push that touches data/internal/**.
     ...parseJobs(read("overlay-builds.yml"))
       .flat()
@@ -153,7 +158,7 @@ describe("data publishers run normal CI before they push", () => {
     expect(required).toEqual(
       expect.arrayContaining([
         ".: npm run lint",
-        'scripts: python3 -m unittest discover -p "test_*.py"',
+        "scripts: python3 run_unit_tests.py",
         "overlay: npm run audit:windows-artifact",
       ]),
     );
