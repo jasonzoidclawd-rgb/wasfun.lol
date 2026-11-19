@@ -5,7 +5,7 @@
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
   "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
-  "scraped_at": "2026-11-18T11:11:57.672111Z",
+  "scraped_at": "2026-11-19T03:52:25.274325Z",
   "patches": [
     {
       "version": "26.23",
@@ -98,7 +98,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "bugfix"
             },
             {
               "subject": {
@@ -161,7 +162,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             },
             {
               "subject": {
@@ -224,7 +226,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             },
             {
               "subject": {
@@ -1614,7 +1617,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             },
             {
               "subject": {
@@ -1669,7 +1673,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             },
             {
               "subject": {
@@ -1724,7 +1729,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             },
             {
               "subject": {
@@ -3051,7 +3057,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             }
           ]
         },
@@ -3921,7 +3928,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "bugfix"
             },
             {
               "subject": {
@@ -4038,7 +4046,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             },
             {
               "subject": {
@@ -4093,7 +4102,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             }
           ]
         },

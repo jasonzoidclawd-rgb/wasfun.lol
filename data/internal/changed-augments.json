@@ -325,7 +325,7 @@
   },
   "26.23": {
    "patch": "26.23",
-   "parsedAt": "2026-11-18T11:14:35.008257+00:00",
+   "parsedAt": "2026-11-19T03:54:55.120631+00:00",
    "status": "provisional",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
@@ -436,6 +436,7 @@
     {
      "augmentId": "TheBoomAndTheBass",
      "evidence": [
+      "patch-notes:balance",
       "cdragon-diff:numeric"
      ]
     },
@@ -452,13 +453,56 @@
      ]
     }
    ],
-   "unmatchedNames": [
-    {
-     "augmentId": null,
-     "name": "Boom and the Bass",
-     "evidence": "patch-notes:balance"
-    }
-   ]
+   "unmatchedNames": [],
+   "riotLines": {
+    "ARAM_ADAPt": [
+     "Fixed a bug with the tooltip of ADAPt."
+    ],
+    "ARAM_CircleofDeath": [
+     "Fixed a bug with Circle of Death not dealing full damage if the user has omnivamp."
+    ],
+    "ARAM_Dashing": [
+     "Fixed a bug where Kled would get more haste than intended from Dashing."
+    ],
+    "ARAM_Firefox": [
+     "Fixed a bug where Fire Fox has incorrect damage tooltips."
+    ],
+    "ARAM_OkBoomerang": [
+     "Fixed a bug where OK Boomerang was properly firing."
+    ],
+    "ARAM_SkilledSniper": [
+     "Fixed a bug where Syndra's Scatter the Weak did not work with Skilled Sniper.",
+     "Fixed a bug where Anivia Q could be casted with no cooldown with Skilled Sniper."
+    ],
+    "ArcaneAxiom": [
+     "Fixed a bug where Arcane Axiom was granting cooldown refund for ultimates that were not yet on cooldown."
+    ],
+    "BouncingBees": [
+     "Basic Attack Damage Percent: 50 - 100% ⇒ 60%"
+    ],
+    "FinalForm": [
+     "Fixed a bug where Kindred would not receive the shield from Final Form."
+    ],
+    "GlassCannon": [
+     "Fixed a bug where Fiddlesticks Effigies were permanent with Glass Cannon."
+    ],
+    "Missile_Split": [
+     "Fixed a bug where Nidalee could use Javelin Toss while in Cougar Form with Missile Split."
+    ],
+    "Salvation": [
+     "Cooldown: 90s ⇒ 70s"
+    ],
+    "TheBoomAndTheBass": [
+     "Damage: 50 - 200 + 50% AD + 30% AP ⇒ 50 - 175 + 40% AD + 25% AP"
+    ],
+    "Totentanz": [
+     "Fixed a bug where Pantheon could ignore the pullback effect of Totentanz."
+    ],
+    "WeaponOfDestiny": [
+     "Fixed a bug where Yun Tal Wildarrows would not gain increased critical strike chance with Weapon of Destiny.",
+     "Fixed a bug where Weapon of Destiny could not apply to unique items like Wooglet's Witchcap."
+    ]
+   }
   }
  }
 }

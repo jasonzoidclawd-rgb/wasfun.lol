@@ -4,7 +4,7 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 81,
+    "existence": 77,
     "rarity": 3,
     "availability": 18
   },
@@ -212,13 +212,6 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
-      "augmentId": "ARAM_SlimeTime",
-      "name": "Slime Time",
-      "rarity": "silver"
-    },
-    {
-      "kind": "cdragon_only",
-      "source": "cdragon",
       "augmentId": "ARAM_SlowAndSteady",
       "name": "Slow And Steady",
       "rarity": "gold"
@@ -394,13 +387,6 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
-      "augmentId": "Fortified",
-      "name": "Fortified",
-      "rarity": "silver"
-    },
-    {
-      "kind": "cdragon_only",
-      "source": "cdragon",
       "augmentId": "FullyAutomated",
       "name": "Fully Automated",
       "rarity": "silver"
@@ -450,13 +436,6 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
-      "augmentId": "MysticGuard",
-      "name": "Mystic Guard",
-      "rarity": "silver"
-    },
-    {
-      "kind": "cdragon_only",
-      "source": "cdragon",
       "augmentId": "PoroCharge_Active",
       "name": "Poro Stampede",
       "rarity": "prismatic"
@@ -502,13 +481,6 @@
       "augmentId": "StabbyStabby",
       "name": "Stabby Stabby",
       "rarity": "silver"
-    },
-    {
-      "kind": "cdragon_only",
-      "source": "cdragon",
-      "augmentId": "SteadfastPresence",
-      "name": "Steadfaster Presence",
-      "rarity": "gold"
     },
     {
       "kind": "cdragon_only",

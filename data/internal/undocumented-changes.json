@@ -1,0 +1,1654 @@
+{
+ "schemaVersion": 1,
+ "sources": [
+  "data/internal/patch-events.json",
+  "data/internal/changed-augments.json",
+  "data/internal/patch-metadata.json"
+ ],
+ "patches": {
+  "26.18": {
+   "patch": "26.18",
+   "riotNotes": "unread",
+   "notesUrl": null,
+   "valuesTracked": false,
+   "counts": {
+    "listed": 0,
+    "bugfix": 0,
+    "mid-patch": 0,
+    "not-listed": 0,
+    "unknown": 23
+   },
+   "rows": [
+    {
+     "augmentId": "ARAM_DivineIntervention",
+     "slug": "divine-intervention",
+     "name": "Divine Intervention",
+     "nameZhTW": "聖光顯靈",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "@InitalDelay@ seconds into combat, call upon a protective star that slowly descends upon you. When it lands, you and nearby allies become <keywordMajor>Invulnerable</keywordMajor> for @InvulnerabilityDuration@ seconds. Then <keywordMajor>Autocast</keywordMajor> this every @BaseCD@ seconds."
+     },
+     "after": {
+      "tooltip": "Every @BaseCD@ seconds, <keywordMajor>Autocast</keywordMajor> a protective star that slowly descends upon you. When it lands, you and nearby allies become <keywordMajor>Invulnerable</keywordMajor> for @InvulnerabilityDuration@ seconds."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_DoubleTap",
+     "slug": "double-tap",
+     "name": "Double Tap",
+     "nameZhTW": "雙重命中",
+     "changeKind": "rarity",
+     "fields": [
+      "rarity"
+     ],
+     "before": {
+      "rarity": "gold"
+     },
+     "after": {
+      "rarity": "prismatic"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_Dropkick",
+     "slug": "dropkick",
+     "name": "Dropkick",
+     "nameZhTW": "奪命飛踢",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Your Attacks execute enemy champions below <scaleHealth>@Calc_Execute_Threshold@ max Health</scaleHealth>, <healing>restoring @Calc_Heal@ Health</healing> and <status>Knocking Back</status> enemies.<br><br>Upon landing or colliding with an enemy or terrain, <status>Knocked Back</status> enemies will explode, dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> to nearby enemies.<br><br><rules>These explosions can chain.<br><br>Enemies Dropkicked: @f3.0@<br>Total Health Gained: @f2.0@<br>Damage Dealt: @f1.0@</rules>"
+     },
+     "after": {
+      "tooltip": "Your Attacks and Abilities execute enemy champions below <scaleHealth>@Calc_Execute_Threshold@ max Health</scaleHealth>, <healing>restoring @Calc_Heal@ Health</healing> and <status>Knocking Back</status> the target.<br><br>Upon colliding with an enemy or terrain or reaching their terminus, <status>Knocked Back</status> enemies will explode dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> to nearby enemies.<br><br><rules>These explosions can chain.<br><br>Enemies Dropkicked: @f3.0@<br>Total Health Gained: @f2.0@<br>Damage Dealt: @f1.0@</rules>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_InfernalConduit",
+     "slug": "infernal-conduit",
+     "name": "Infernal Conduit",
+     "nameZhTW": "煉獄使者",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Your Abilities apply an infinitely stacking <keywordMajor>Burn</keywordMajor>, dealing <magicDamage>@BleedDamageTooltip@ magic damage</magicDamage> per second for @BleedDuration@ seconds.<br><br>All your <keywordMajor>Burn</keywordMajor> effects lower your basic Ability Cooldowns by @FlatCooldownRefundPerTick@ seconds when they damage enemies.<br><br>Damage Dealt: @f2@"
+     },
+     "after": {
+      "tooltip": "Your Abilities apply an infinitely stacking <keywordMajor>Burn</keywordMajor>, dealing <magicDamage>@BleedDamagePerSecond@ magic damage</magicDamage> per second for @BleedDuration@ seconds.<br><br>All your <keywordMajor>Burn</keywordMajor> effects lower your basic Ability Cooldowns by @FlatCooldownRefundPerTick@ seconds when they damage enemy champions.<br><br>Damage Dealt: @f2@"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_StuckInHereWithMe",
+     "slug": "stuck-in-here-with-me",
+     "name": "Stuck In Here With Me",
+     "nameZhTW": "隨我同困",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "After using your <keywordMajor>Ultimate</keywordMajor>, gain @DamageMitigation@ damage reduction for @TauntChannelTime@ seconds, after which you <status>Taunt</status> enemies inside for @TauntDuration@ seconds."
+     },
+     "after": {
+      "tooltip": "After using your <keywordMajor>Ultimate</keywordMajor>, gain @DamageMitigation@ damage reduction for @TauntChannelTime@ seconds, after which you <status>Taunt</status> enemies inside for @TauntDuration@ seconds. <br><br>Gain @UltimateHaste@ Ultimate Ability Haste."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_Upgrade_IE",
+     "slug": "upgrade-infinity-edge",
+     "name": "Upgrade Infinity Edge",
+     "nameZhTW": "升級無盡之刃",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Gain @CritChance*100@% %i:scaleCrit% Critical Strike Chance and <gold>500 Gold</gold>.<br>Having Infinity Edge allows your Critical Strikes to deal random <keyword>bonus Critical Strike Damage</keyword>, scaling up to @CritChanceToDamage*100@% of your Critical Strike Chance.<br><br>Crit Damage Dealt: <attention>@f1@</attention><br><br><br>"
+     },
+     "after": {
+      "tooltip": "Gain <gold>500 Gold</gold>.<br>Having Infinity Edge allows your Critical Strikes to deal random <keyword>bonus Critical Strike Damage</keyword>, scaling up to @CritChanceToDamage*100@% of your Critical Strike Chance.<br><br>Crit Damage Dealt: <attention>@f1@</attention><br><br><br>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "BloodMoneyBurn",
+     "slug": "combusting-interest",
+     "name": "Combusting Interest",
+     "nameZhTW": "燃燒利息",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Burns and damage over time applied to champions generates <gold>@GoldPerProc@ + @PercentGoldFromDamage*100@% of damage dealt as Gold</gold>.<br><br>Gold Generated: <b>@f1@</b>"
+     },
+     "after": {
+      "tooltip": "Burn and damage-over-time on champions generate <gold>@GoldPerProc@ + @PercentGoldFromDamage*100@% of damage dealt as Gold</gold>.<br><br>Gold Generated: <b>@f1@</b>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ChainReaction",
+     "slug": "chain-reaction",
+     "name": "Chain Reaction",
+     "nameZhTW": "連鎖反應",
+     "changeKind": "text",
+     "fields": [
+      "rarity",
+      "tooltip"
+     ],
+     "before": {
+      "rarity": "prismatic",
+      "tooltip": "If a champion you <status>Knock Back</status> with {{SpellName}} hits another champion, they are <status>Knocked Up</status> for @ChampCollideKnockupDuration@ seconds and are dealt <magicDamage>@EnemyHitDamage@ magic damage</magicDamage>. If enemy champions collide with terrain, they are <status>Knocked Up</status> for @MinKnockUpDuration@ seconds and are dealt <magicDamage>@WallCollisionDamage@ magic damage</magicDamage>.<br><br>Enemies Knocked Up: @f1@<br>Walls Hit: @f2@<br><br><rules>Knock Up Duration and Height scale with your spell's cooldown.</rules>"
+     },
+     "after": {
+      "rarity": "gold",
+      "tooltip": "If a champion you <status>Knock Back</status> with {{SpellName}} hits another champion, they are <status>Knocked Up</status> for @ChampCollideKnockupDuration@ seconds and are dealt <magicDamage>@EnemyHitDamage@ magic damage</magicDamage>. If enemy champions collide with terrain, they are <status>Knocked Up</status> for @MinKnockUpDuration@ seconds and are dealt <magicDamage>@WallCollisionDamage@ magic damage</magicDamage>.<br><br>Enemies Knocked Up: @f1@<br>Walls Hit: @f2@<br><br><rules>Knock Up Duration and Height scale with your spell's cooldown.<br><rules>Damage is increased to @Ult_DamageAmp@ for Ultimate Abilities.</rules></rules>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "DoOrDie",
+     "slug": "do-or-die",
+     "name": "Do or Die",
+     "nameZhTW": "背水一戰",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Do or Die",
+      "rarity": "prismatic",
+      "tooltip": "Double the max stacks of <keywordMajor>Mejai's Soulstealer</keywordMajor>, <keywordMajor>Leviathan</keywordMajor>, and <keywordMajor>Sword of the Occult</keywordMajor>.<br><br><flavorText>'No no Jarvan I said do OR die'</flavorText>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "DontStopCleavin",
+     "slug": "dont-stop-cleavin",
+     "name": "Don't Stop Cleavin'",
+     "nameZhTW": "割個不停",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Don't Stop Cleavin'",
+      "rarity": "gold",
+      "tooltip": "You may purchase unlimited amounts of <keywordMajor>The Black Cleaver</keywordMajor>. On purchase, increase the new <keywordMajor>Black Cleaver's</keywordMajor> stats by @PercentageAmp*100@% for each copy you already have.<br><br>Instantly gain <keywordMajor>The Brutalizer</keywordMajor>."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "DoransBiggestFan",
+     "slug": "dorans-biggest-fan",
+     "name": "Doran's Biggest Fan",
+     "nameZhTW": "多蘭的頭號粉絲",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Doran's Biggest Fan",
+      "rarity": "prismatic",
+      "tooltip": "Each purchase of <keywordMajor>Doran's Blade</keywordMajor>, <keywordMajor>Ring</keywordMajor>, and <keywordMajor>Shield</keywordMajor> beyond the first grants a stack to the original item. <br><br>Each stack grants @EffectivenessMod*100@% of the item's stats.<br><br><rules>The passive effects of these items do not increase. Your respective <keywordMajor>Doran's items</keywordMajor> are no longer sellable.</rules><br><br><flavorText>Like 30 Doran's Items</flavorText>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "DrinkUp",
+     "slug": "drink-up",
+     "name": "Drink Up",
+     "nameZhTW": "一飲而盡",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Drink Up",
+      "rarity": "silver",
+      "tooltip": "Everyone on your team instantly gains @InitalHealthPots@ <keywordMajor>Health Potions</keywordMajor>.<br><br>Gain @HealthPotsPerEvent@ <keywordMajor>Health Potions</keywordMajor> every @TakeDownCount@ takedowns."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "FutureSightHeartsteel",
+     "slug": "time-warp-heartsteel",
+     "name": "Time Warp: Heartsteel",
+     "nameZhTW": "時間扭曲：雄心之鋼",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Time Warp: Heartsteel",
+      "rarity": "gold",
+      "tooltip": "After gaining <scaleHealth>@BonusHealthRequirement@ Bonus Health</scaleHealth>, reach into the future and gain a <keywordMajor>Heartsteel</keywordMajor>.<br><br><rules>Heartsteel is not sellable.</rules><br><br><flavorText>Tap 10 Energy...</flavorText>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "HasteMakesWaste",
+     "slug": "haste-makes-waste",
+     "name": "Haste Makes Waste",
+     "nameZhTW": "欲速則不達",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Haste Makes Waste",
+      "rarity": "prismatic",
+      "tooltip": "Gain @AddedCDR*100@% %i:scaleCooldown% Cooldown Reduction.<br><br>Increase your  %i:scaleCooldown% Cooldown Reduction cap by @IncCapCDR*100@%."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "MercysStrike",
+     "slug": "mercys-strike",
+     "name": "Mercy's Strike",
+     "nameZhTW": "慈悲之擊",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "After using {{SpellName}}, your next basic attack gains <attention>@AttackRangeInc@ bonus attack range</attention>, <speed>@ASBonus*100@% attack speed</speed> and deals an additional <magicDamage>@MaxHealthDamage@ max Health magic damage</magicDamage>.<br><br>Total Damage Dealt: @f1.0@"
+     },
+     "after": {
+      "tooltip": "After healing or shielding your ally with {{SpellName}}, your next basic attack gains <attention>@AttackRangeInc@ bonus attack range</attention>, <speed>@ASBonus*100@% attack speed</speed> and deals an additional <magicDamage>@MaxHealthDamage@ max Health magic damage</magicDamage>.<br><br>Total Damage Dealt: @f1.0@<br><rules>Turret take @HealthPercentBase*100@% max health magic damage. </rules>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "NatureIsHealing",
+     "slug": "nature-is-healing",
+     "name": "Nature is Healing",
+     "nameZhTW": "自然治療",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Regenerate <healing>@MaxHealthHealPerSecond@ max Health</healing> per second while in <keyword>Brush</keyword>.<br><br>Total Healing: @f1.0@"
+     },
+     "after": {
+      "tooltip": "Entering <keyword>Brush</keyword> restores <healing>@FlatHeal@ + @MissingHealthHeal@ Missing Health</healing>, @BrushCooldown@ second cooldown per brush.<br><br>Total Healing: @f1.0@"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Nightstalking",
+     "slug": "nightstalking",
+     "name": "Nightstalking",
+     "nameZhTW": "暗夜潛行",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Takedowns against enemy champions within @TakedownWindow@ seconds of damaging them renders you invisible for @StealthDuration@ seconds."
+     },
+     "after": {
+      "tooltip": "Takedowns against enemy champions within @TakedownWindow@ seconds of damaging them grants you <speed>@StealthMoveSpeed*100@% Move Speed</speed> and renders you invisible for @StealthDuration@ seconds."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "SoulEater",
+     "slug": "soul-eater",
+     "name": "Soul Eater",
+     "nameZhTW": "食魂者",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "<status>Immobilizing</status> an enemy champion grants <scaleHealth>@HealthGainPerStack@ max Health</scaleHealth>.<br><br>Total Health Gained: <scaleHealth>@HealthGained@</scaleHealth>"
+     },
+     "after": {
+      "tooltip": "<status>Immobilizing</status> an enemy champion grants <scaleHealth>@HealthGainPerStack@ max Health</scaleHealth>.<br><br>Total Health Gained: <scaleHealth>@HealthGained@</scaleHealth><br><rules>If taken as your second Augment, starts with <scaleHealth>@StartingHPIfSecondAugmentTT@ Health</scaleHealth>.</rules>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "StabbyStabby",
+     "slug": "stabby-stabby",
+     "name": "Stabby Stabby",
+     "nameZhTW": "刺刺",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Stabby Stabby",
+      "rarity": "silver",
+      "tooltip": "Gain <armorPen>@ARPenConversion@</armorPen> Cooldown Reduction.<br><br>Increase your Cooldown Reduction Cap by @CDRCapIncrease*100@%."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "TitansPulse",
+     "slug": "stay-resolute",
+     "name": "Stay Resolute",
+     "nameZhTW": "果斷",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules> If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.<br>@SpellIDCD@ seconds cooldown per target.</rules>"
+     },
+     "after": {
+      "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Upgrade_DeathFireGrasp",
+     "slug": "upgrade-deathfire-grasp",
+     "name": "Upgrade: Deathfire Grasp",
+     "nameZhTW": "升級：冥火之擁",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Upgrade: Deathfire Grasp",
+      "rarity": "gold",
+      "tooltip": "Increase <keywordMajor>Deathfire Grasp's</keywordMajor> damage amplification to @NewDamageAmpOverwriteItem*100@% and reduce its Cooldown by @CooldownMod*100@%. <br><br><keywordMajor>Deathfire Grasp</keywordMajor> now targets all enemy champions within a @TargetAoE@ radius of your target."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Upgrade_InnervatingLocket",
+     "slug": "upgrade-innervating-locket",
+     "name": "Upgrade: Innervating Locket",
+     "nameZhTW": "升級：支配寶匣",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Upgrade: Innervating Locket",
+      "rarity": "gold",
+      "tooltip": "Increase <keywordMajor>Innervating Locket's</keywordMajor> <healing>Health</healing> and <scaleMana>Mana</scaleMana> restored by @RestoreMultiplier*100@%.<br><br><keywordMajor>Innervating Locket</keywordMajor> restores <healing>Health</healing> and <scaleMana>Mana</scaleMana> to all allied champions around your target.<br><br><flavorText>If you thought that Udyr was unkillable before...</flavorText>"
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Upgrade_ZzRotPortal",
+     "slug": "upgrade-zzrot-portal",
+     "name": "Upgrade: Zz'Rot Portal",
+     "nameZhTW": "升級：虛空之門",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Upgrade: Zz'Rot Portal",
+      "rarity": "silver",
+      "tooltip": "<keywordMajor>Zz'Rot Portal</keywordMajor> spawns @BaseMinionAdd@ additional minion, plus an additional minion for every @LevelsPerMinion@ levels you have.<br><br>Minions are also spawned when the portal is destroyed."
+     },
+     "detectedAt": "2026-09-10T08:39:41.349809Z",
+     "isHotfix": false,
+     "riot": "unknown",
+     "riotLines": [],
+     "inGame": "untested"
+    }
+   ],
+   "listedNotInFiles": [],
+   "gaps": [
+    "Riot's notes for this patch have not been parsed"
+   ]
+  },
+  "26.19": {
+   "patch": "26.19",
+   "riotNotes": "read",
+   "notesUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes",
+   "valuesTracked": false,
+   "counts": {
+    "listed": 0,
+    "bugfix": 1,
+    "mid-patch": 0,
+    "not-listed": 3,
+    "unknown": 0
+   },
+   "rows": [
+    {
+     "augmentId": "ARAM_ClownCollege",
+     "slug": "clown-college",
+     "name": "Clown College",
+     "nameZhTW": "小丑學院",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, spawn an exploding box that deals a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
+     },
+     "after": {
+      "tooltip": "Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, deal a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies."
+     },
+     "detectedAt": "2026-09-27T21:58:53.977746Z",
+     "isHotfix": true,
+     "riot": "bugfix",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_ImTheJuggernaut",
+     "slug": "titans-resolve",
+     "name": "Titan's Resolve",
+     "nameZhTW": "泰坦的決意",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Dealing and receiving champion damage grants you a stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
+     },
+     "after": {
+      "tooltip": "Dealing and receiving champion damage grants you @StacksPerHit@ stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>"
+     },
+     "detectedAt": "2026-09-27T21:58:53.977746Z",
+     "isHotfix": true,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Overloaded",
+     "slug": "overloaded",
+     "name": "Overloaded",
+     "nameZhTW": "輸出超負荷",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Overloaded",
+      "rarity": "prismatic",
+      "tooltip": ""
+     },
+     "detectedAt": "2026-09-27T21:58:53.977746Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "SurgeField",
+     "slug": "surge-field",
+     "name": "Surge Field",
+     "nameZhTW": "高能量場域",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Surge Field",
+      "rarity": "prismatic",
+      "tooltip": ""
+     },
+     "detectedAt": "2026-09-27T21:58:53.977746Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    }
+   ],
+   "listedNotInFiles": [],
+   "gaps": [
+    "1 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed"
+   ]
+  },
+  "26.20": {
+   "patch": "26.20",
+   "riotNotes": "read",
+   "notesUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
+   "valuesTracked": false,
+   "counts": {
+    "listed": 1,
+    "bugfix": 0,
+    "mid-patch": 0,
+    "not-listed": 1,
+    "unknown": 0
+   },
+   "rows": [
+    {
+     "augmentId": "ARAM_Juiced",
+     "slug": "juiced",
+     "name": "Juiced",
+     "nameZhTW": "強化攻擊",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> consume <scaleMana>@Calc_Mana_Cost@ Mana</scaleMana> to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@<br>Mana Consumed: @f2.0@</rules>"
+     },
+     "after": {
+      "tooltip": "<OnHit> %i:OnHit% On-Hit</OnHit> deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, this damage can <crit>Critically Strike</crit>.<br><br><rules>Damage Dealt: @f1.0@</rules>"
+     },
+     "detectedAt": "2026-10-08T22:29:46.567497Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_SonicBoom",
+     "slug": "sonic-boom",
+     "name": "Sonic Boom",
+     "nameZhTW": "餘音震盪",
+     "changeKind": "text",
+     "fields": [
+      "name"
+     ],
+     "before": {
+      "name": "Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@"
+     },
+     "after": {
+      "name": "Sonic Boom"
+     },
+     "detectedAt": "2026-10-10T17:24:12.329142Z",
+     "isHotfix": true,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    }
+   ],
+   "listedNotInFiles": [],
+   "gaps": [
+    "4 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed",
+    "Riot names \"Squishy Slappy Grab\", which matches no augment in our catalog"
+   ]
+  },
+  "26.21": {
+   "patch": "26.21",
+   "riotNotes": "read",
+   "notesUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
+   "valuesTracked": false,
+   "counts": {
+    "listed": 35,
+    "bugfix": 0,
+    "mid-patch": 0,
+    "not-listed": 5,
+    "unknown": 0
+   },
+   "rows": [
+    {
+     "augmentId": "ARAM_HighRoller",
+     "slug": "high-roller",
+     "name": "High Roller",
+     "nameZhTW": "土豪賭客",
+     "changeKind": "removed",
+     "fields": [],
+     "before": {
+      "name": "High Roller",
+      "rarity": "prismatic",
+      "tooltip": "Nearby enemies have a chance to drop Stat Anvils on death."
+     },
+     "after": {},
+     "detectedAt": "2026-10-21T15:48:18.828108Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_JeweledGauntlet",
+     "slug": "jeweled-gauntlet",
+     "name": "Jeweled Gauntlet",
+     "nameZhTW": "寶石手套",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@"
+     },
+     "after": {
+      "tooltip": "Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@"
+     },
+     "detectedAt": "2026-10-21T15:48:18.828108Z",
+     "isHotfix": true,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_Multishot",
+     "slug": "multishot",
+     "name": "Multishot",
+     "nameZhTW": "多重射擊",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Multishot",
+      "rarity": "prismatic",
+      "tooltip": ""
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_Multishot",
+     "slug": "multishot",
+     "name": "Multishot",
+     "nameZhTW": "多重射擊",
+     "changeKind": "removed",
+     "fields": [],
+     "before": {
+      "name": "Multishot",
+      "rarity": "prismatic",
+      "tooltip": ""
+     },
+     "after": {},
+     "detectedAt": "2026-10-21T15:48:18.828108Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ARAM_Upgrade_Immolate",
+     "slug": "upgrade-immolate",
+     "name": "Upgrade Immolate",
+     "nameZhTW": "升級獻祭",
+     "changeKind": "text",
+     "fields": [
+      "tooltip"
+     ],
+     "before": {
+      "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate.  Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
+     },
+     "after": {
+      "tooltip": "<attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@"
+     },
+     "detectedAt": "2026-10-21T15:48:18.828108Z",
+     "isHotfix": true,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ArcaneAxiom",
+     "slug": "arcane-axiom",
+     "name": "Arcane Axiom",
+     "nameZhTW": "奧術公理",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Arcane Axiom",
+      "rarity": "gold",
+      "tooltip": "When a champion that you damaged within @ResetWindow@ seconds dies, refund @UltimateRefund@ of your Ultimate Ability's total cooldown."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ArmoredImpact",
+     "slug": "armored-impact",
+     "name": "Armored Impact",
+     "nameZhTW": "裝甲衝擊",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Armored Impact",
+      "rarity": "gold",
+      "tooltip": "After casting an Ability, your next Attack deals @ArmorDamage@ bonus physical damage to nearby enemies."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "BEES",
+     "slug": "bees",
+     "name": "BEES!!!",
+     "nameZhTW": "蜜蜂來襲！！！",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "BEES!!!",
+      "rarity": "gold",
+      "tooltip": "Every @Calc_Cooldown@ seconds, your next Ability hit against an enemy champion throws a beehive at the target. Upon arriving, the hive explodes and <keyword>Bees</keyword> swarm to all nearby enemy champions, <status>Slowing</status> them by @Calc_Slow@ and dealing <magicDamage>@Calc_Damage@ magic damage</magicDamage> over @Damage_Duration@ seconds.<br><br><rules><keyword>Bees</keyword> apply <OnHit>%i:OnHit% On-Hit</OnHit> effects at @Calc_OnHit_Efficacy@ effectiveness.<br><br>Enemies Bee'd: @f3@<br><br><flavorText>According to all known laws of aviation, there is no way a bee should be able to fly...</flavorText></rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "BigShot",
+     "slug": "big-shot",
+     "name": "Big Shot",
+     "nameZhTW": "狂暴一擊",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Big Shot",
+      "rarity": "prismatic",
+      "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "BlueBarrier",
+     "slug": "blue-barrier",
+     "name": "Blue Barrier",
+     "nameZhTW": "藍色屏障",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Blue Barrier",
+      "rarity": "silver",
+      "tooltip": "{{Kiwi_Augment_BlueBarrier_Description}}<br><br><rules>Shields up to @ShieldMax@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "BrassBlast",
+     "slug": "brass-blast",
+     "name": "Brass Blast",
+     "nameZhTW": "銅管爆破",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Brass Blast",
+      "rarity": "gold",
+      "tooltip": "Replace a Summoner Spell with <spellName>Brass Blast</spellName>.<br><br><charge>Begin Charging</charge>: Charge up a large trumpet for up to @ChargeTimeTT@ seconds.<br><br><release>Release: Blow the trumpet, </release> <status>Knock Back</status> and deal between <magicDamage>@BrassBlastDamage_Min@ to @BrassBlastDamage_Max@ magic damage</magicDamage> based on charge time. <br><br><rules>Minimum Charge Time: @MinChargeTimeTT@ seconds</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "CrimsonCobalt",
+     "slug": "crimson-cobalt",
+     "name": "CRIMSON COBALT",
+     "nameZhTW": "血色鈷石",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "CRIMSON COBALT",
+      "rarity": "gold",
+      "tooltip": "Enemy champions damaged by {{SpellName}} are marked for @Debuff_Duration@ seconds. Attacking a marked enemy consumes the mark to deal <magicDamage>@Calc_Damage@ magic damage</magicDamage> and reduce the cooldown of {{SpellName}} by @Calc_Cooldown_Refund@.<br><br><rules>Damage Dealt: @f1@<br>Marks Consumed: @f3@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "DoubleTime",
+     "slug": "double-time",
+     "name": "Double Time",
+     "nameZhTW": "雙招連擊",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Double Time",
+      "rarity": "gold",
+      "tooltip": "Damaging an enemy champion with 2 separate Abilities within @DamageWindowSeconds@ seconds deals <magicDamage>@PercentOfManaDamage@ magic damage</magicDamage> and grants <scaleMana>@ManaGain@ %i:scaleMana% max Mana</scaleMana>.<br><br><rules>Mana Gained: @f1@<br><br>@ManaGainCD@ second Cooldown Per Target</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "EnchantingButterflies",
+     "slug": "enchanting-butterflies",
+     "name": "Enchanting Butterflies",
+     "nameZhTW": "迷人蝶影",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Enchanting Butterflies",
+      "rarity": "gold",
+      "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting @MaxButterfly@ <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>@SingleFireDamage@ Magic damage</magicDamage> with subsequent hits dealing @RepeatDamageMod@ damage.<br><br><rules>Damage Dealt: @f1@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "FlowOfSpirit",
+     "slug": "flow-of-spirit",
+     "name": "Flow of Spirit",
+     "nameZhTW": "活力流轉",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Flow of Spirit",
+      "rarity": "silver",
+      "tooltip": "Casting {{SpellName}} grants you <attackSpeed>@Calc_Attack_Speed@ %i:scaleAS% Attack Speed</attackSpeed> for @Buff_Duration@ seconds.<br><br><rules>Attacks Launched: @f2@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Fruitify",
+     "slug": "fruitify",
+     "name": "Fruitify",
+     "nameZhTW": "果實化",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Fruitify",
+      "rarity": "silver",
+      "tooltip": "Scoring a Takedown causes the slain champion to explode into @FruitsPerTakedown@ <keyword>Fruit</keyword>.<br><keyword>Fruit</keyword> <healing>restores @HealingPerFruit@ of your maximum health</healing> and restores <scaleMana>@ManaPerFruit@ of your maximum Mana</scaleMana>.<br><br><rules><keyword>Fruit</keyword> also grant @WeirdResourcePerFruit@ <energy>Energy</energy>, <energy>Fury</energy>, <energy>Rage</energy>, <energy>Dragonfury</energy>, and <energy>Courage</energy>.<br><br>Fruit Generated: @f1@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "GetJinxed",
+     "slug": "get-jinxed",
+     "name": "Get Jinxed",
+     "nameZhTW": "大鬧一場",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Get Jinxed",
+      "rarity": "gold",
+      "tooltip": "Replace a Summoner Spell with <spellName>Get Jinxed!</spellName><br><br><spellName>Get Jinxed!</spellName>: {{Kiwi_Augment_GetJinxed_Spell_Tooltip}}<br><br><rules>{{Kiwi_Augment_GetJinxed_Tracker}}<br><br><flavorText>\"Aww, c'mon. What's the worst that could happen?\" — Jinx, the Loose Cannon</flavorText></rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "GiftoftheDrowned",
+     "slug": "gift-of-the-drowned",
+     "name": "Gift of the Drowned",
+     "nameZhTW": "溺者贈禮",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Gift of the Drowned",
+      "rarity": "silver",
+      "tooltip": "<scaleHealth>%i:scaleHealth% Bonus Health</scaleHealth> is converted into <scaleLethality>%i:scaleAPen% Lethality</scaleLethality>.<br>(<scaleHealth>@Calc_HPtoLethality@ Health</scaleHealth> to <scaleLethality>@Calc_LethalitytoHP@ Lethality</scaleLethality>)<br><br>Gain <scaleLethality>@Calc_BonusLethality@ Lethality</scaleLethality>.<br><br><rules>Bonus Lethality: @f1.1@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "GroupHug",
+     "slug": "group-hug",
+     "name": "Group Hug",
+     "nameZhTW": "大家來抱抱",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Group Hug",
+      "rarity": "prismatic",
+      "tooltip": "<healing>Healing</healing> or <shield>Shielding</shield> an allied champion with {{SpellName}} casts that spell again on @TargetToPick@ other nearby allied champions.<br><br><rules>Heals and Shields are @Efficiency_Heal@ effective.<br><flavorText>The power of friendship!</flavorText></rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "HandsOffTheTalent",
+     "slug": "hands-off-the-talent",
+     "name": "Hands off the Talent",
+     "nameZhTW": "讓專業的來",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Hands off the Talent",
+      "rarity": "silver",
+      "tooltip": "Attacks fired at more than @MaxDistanceProximityTooltip@ of max Attack Range deal bonus <physicalDamage>@AdditionalDamage@ physical damage</physicalDamage> {{ Item_Keyword_OnHit }}.<br><br><rules>Long Range Attacks Fired: @f1@</rules><br>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "HeavyIsTheCrown",
+     "slug": "heavy-is-the-crown",
+     "name": "Heavy Is The Crown",
+     "nameZhTW": "沉重王冠",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Heavy Is The Crown",
+      "rarity": "gold",
+      "tooltip": "Gain %i:scaleAD% <scaleAD>@InitialFlatAD@ Attack Damage</scaleAD>, %i:scaleAP% <scaleAP>@InitialFlatAP@ Ability Power</scaleAP>, and increase your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @InitialStatIncrease*100@%. <danger>Decrease your total</danger> <speed>Move Speed </speed>by @InitialMSDecrease*-100@% in combat.<br><br>Getting a takedown grants you a stack of Burden, increasing your <scaleAD>Bonus Attack Damage</scaleAD>, <scaleAP>Bonus Ability Power</scaleAP>, and <attackSpeed>Total Attack Speed</attackSpeed> by @StatIncreasePercentPerTakedown*100@%, while further decreasing your <speed>Move Speed</speed> by @MSDecreasePerTakedown*-100@% per stack to a minimum of 50%.<br><br>Lose @PercentStackLostOnDeath*100@% of your stacks on death.<br><br><rules>Percent Stat Increase: @f1@%<br>Movement Speed Decrease: @f2@% </rules><br><br><flavorText>This is what you asked for...</flavorText>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "JeweledBracelet",
+     "slug": "jeweled-bracelet",
+     "name": "Jeweled Bracelet",
+     "nameZhTW": "寶石手鍊",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Jeweled Bracelet",
+      "rarity": "gold",
+      "tooltip": "{{SpellName}} can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain %i:scaleCrit% <crit>@CritChance@ Critical Strike Chance</crit>.<br><br><rules>Damage Dealt to Champions: @f1.0@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "LichBrain",
+     "slug": "lich-brain",
+     "name": "Lich Brain",
+     "nameZhTW": "巫妖思維",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Lich Brain",
+      "rarity": "silver",
+      "tooltip": "Gain <scaleAP>@Calc_AP@ Ability Power</scaleAP>."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "LonelyWarrior",
+     "slug": "lonely-warrior",
+     "name": "Lonely Warrior",
+     "nameZhTW": "孤勇者",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Lonely Warrior",
+      "rarity": "silver",
+      "tooltip": "Gain <attackSpeed>@ASPerEnemyTooltip@ Attack Speed</attackSpeed>, <scaleArmor>@ArmorPerEnemy@ Armor</scaleArmor>, and <scaleMR>@MRPerEnemy@ Magic Resist</scaleMR> for each nearby enemy champion within @ProximityRange@ Range."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "MoshMonster",
+     "slug": "mosh-monster",
+     "name": "Mosh Monster",
+     "nameZhTW": "衝撞怪獸",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Mosh Monster",
+      "rarity": "prismatic",
+      "tooltip": "Casting {{SpellName}} grants <scaleHealth>@InitialHPGain@ bonus Health</scaleHealth> and <status>Slows</status> nearby enemies by @SlowAmount@ for the duration of {{SpellName}}<br><br>Getting takedowns permanently increases the Health gained by @HPIncreasePerTakedown@ and increases the area of the slow zone.<br><br><rules>Takedowns earned while using {{SpellName}} are worth <attention>triple</attention>.</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "NoManaNoProblem",
+     "slug": "no-mana-no-problem",
+     "name": "No Mana, No Problem",
+     "nameZhTW": "沒有魔力也沒問題",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "No Mana, No Problem",
+      "rarity": "silver",
+      "tooltip": "<scaleMana>%i:scaleMana% Mana</scaleMana> from your items is converted into <scaleAP>%i:scaleAP% Ability Power</scaleAP>.<br>(<scaleMana>@Calc_ManaToAP@ Mana</scaleMana> to <scaleAP>@Calc_APPerMana@ Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by @APAmp*100@%</scaleAP>.<br><br><rules>Bonus Ability Power: @f1.1@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "PoroCharge_Active",
+     "slug": "poro-stampede",
+     "name": "Poro Stampede",
+     "nameZhTW": "普羅衝鋒",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Poro Stampede",
+      "rarity": "prismatic",
+      "tooltip": ""
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "PoroCharge_Active",
+     "slug": "poro-stampede",
+     "name": "Poro Stampede",
+     "nameZhTW": "普羅衝鋒",
+     "changeKind": "removed",
+     "fields": [],
+     "before": {
+      "name": "Poro Stampede",
+      "rarity": "prismatic",
+      "tooltip": ""
+     },
+     "after": {},
+     "detectedAt": "2026-10-21T15:48:18.828108Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Salvation",
+     "slug": "salvation",
+     "name": "Salvation",
+     "nameZhTW": "救贖",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Salvation",
+      "rarity": "gold",
+      "tooltip": "Taking damage that would reduce your Health below <scaleHealth>@HealthThresholdTooltipPercent@%</scaleHealth> releases a shockwave which deals <magicDamage>@Damage@ magic damage</magicDamage> and <Status>Knocks Back</Status> enemy champions while <healing>restoring @TotalHeal@ health to all allied champions</healing> hit."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "SapMagic",
+     "slug": "sap-magic",
+     "name": "Sap Magic",
+     "nameZhTW": "魔法樹液",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Sap Magic",
+      "rarity": "gold",
+      "tooltip": "Every @TimeLockout@ seconds, your next Attack deals <physicalDamage>@CalcDamage@ bonus physical damage</physicalDamage> and restores <healing>@CalcHeal@ Health </healing>{{ Item_Keyword_OnHit }}.<br><br>Casting an Ability reduces this effect's cooldown by <attention>@TimeRefund@ seconds</attention>.<br><br><rules>Health Restored: @f2@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Sound_Barrier",
+     "slug": "sound-barrier",
+     "name": "Sound Barrier",
+     "nameZhTW": "音障",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Sound Barrier",
+      "rarity": "silver",
+      "tooltip": "<shield>Shielding</shield> an ally grants @SpeedPercent@ <speed>Move Speed</speed> and <status>Ghost</status> decaying over @BurstDecayDuration@ seconds.<br><br><rules>Cooldown per target: @PerTargetCooldown@ seconds.</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "StillHere",
+     "slug": "still-here",
+     "name": "Still Here",
+     "nameZhTW": "屹立不退",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Still Here",
+      "rarity": "gold",
+      "tooltip": "Gain <attackSpeed>%i:scaleAS% @ASPerMissingPercentHP*100@% Attack Speed</attackSpeed> and <lifeSteal>%i:scaleLS% @OmnivampPerMissingPercentHP*100@% Lifesteal</lifeSteal> for each 1% of missing <scaleHealth>%i:scaleHealth% Health</scaleHealth>."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "TakeemDownDownDown",
+     "slug": "takeem-down-down-down",
+     "name": "Take'em Down Down Down",
+     "nameZhTW": "全面擊潰",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Take'em Down Down Down",
+      "rarity": "gold",
+      "tooltip": "Attacks and Abilities apply a stack to enemy champions for @Stack_Duration@ seconds and deal <magicDamage>@Calc_Damage_Hit@ magic damage</magicDamage> + <magicDamage>@Calc_Damage_Per_Previous_Stack@ magic damage per stack</magicDamage>.<br><br>Damaging an enemy that has @Stacks_Max@ stacks consumes them to deal <magicDamage>@Calc_Damage_Consume@ missing Health magic damage</magicDamage> and <healing>you restore health equal to @Calc_Healing@ of the damage dealt</healing>.<br><br><rules>Times Triggered: @f1@<br>Damage Dealt: @f2@<br>Healing: @f3@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "TheBoomAndTheBass",
+     "slug": "the-boom-and-the-bass",
+     "name": "The Boom and the Bass",
+     "nameZhTW": "轟鳴低音",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "The Boom and the Bass",
+      "rarity": "gold",
+      "tooltip": "After casting an Ability, your next Attack within @Charge_Duration@ seconds is faster, deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>, and grants you <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds.<br><br><rules>Attacks Empowered: @f1@<br>Damage Dealt: @f2@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "ThirdTimesTheHarm",
+     "slug": "third-times-the-harm",
+     "name": "Third Times the Harm",
+     "nameZhTW": "三度傷害",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Third Times the Harm",
+      "rarity": "prismatic",
+      "tooltip": "Every third consecutive Attack against an enemy champion within @Mark_Duration@ seconds grants you a stack and deals <trueDamage>@Calc_Damage@ max Health true damage + @f2@ true damage</trueDamage> (<trueDamage>@Calc_Damage_Per_Stack@</trueDamage> damage per stack).<br><br><rules>Stacks: @f1.0@<br>Damage Dealt: @f3@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "TickleMonster",
+     "slug": "tickle-monster",
+     "name": "Tickle Monster",
+     "nameZhTW": "搔癢怪獸",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Tickle Monster",
+      "rarity": "gold",
+      "tooltip": "<scaleAD>%i:scaleAD% Attack Damage</scaleAD> is converted into <attackSpeed>%i:scaleAS% Attack Speed</attackSpeed>.<br>(<scaleAD>@Calc_ADtoAS@ Attack Damage</scaleAD> to <attackSpeed>@Calc_ASPerAD@ Attack Speed</attackSpeed>)<br><br>Attacks deal <magicDamage>@Calc_OnHitDamage@ bonus magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>.<br><br><rules>Bonus Attack Speed: @f1.1*100@%</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Totentanz",
+     "slug": "totentanz",
+     "name": "Totentanz",
+     "nameZhTW": "死亡之舞",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Totentanz",
+      "rarity": "prismatic",
+      "tooltip": "Replace a Summoner Spell with <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>Deaths Defied: @f1@<br>Lives Forfeited: @f3@<br><br><flavorText>\"You all die, why not choose how?\" — Karthus, the Deathsinger</flavorText></rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "UltimateRecursion",
+     "slug": "ultimate-recursion",
+     "name": "Ultimate Recursion",
+     "nameZhTW": "大絕循環",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Ultimate Recursion",
+      "rarity": "silver",
+      "tooltip": "Gain @UltimateHaste@ Ultimate Ability Haste."
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Upgrade_Stormsurge",
+     "slug": "upgrade-stormsurge",
+     "name": "Upgrade Stormsurge",
+     "nameZhTW": "升級雷霆風暴",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Upgrade Stormsurge",
+      "rarity": "gold",
+      "tooltip": "<passive>Stormsurge's Squall</passive> now always detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions caught in the initial blast are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "WeaponOfDestiny",
+     "slug": "weapon-of-destiny",
+     "name": "Weapon of Destiny",
+     "nameZhTW": "命定武器",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Weapon of Destiny",
+      "rarity": "gold",
+      "tooltip": "Your first Legendary Item becomes the <prismatic>Weapon of Destiny</prismatic>. When a champion you damaged within the last 3 seconds dies, increase the <prismatic>Weapon of Destiny's</prismatic> stats.<br><br><rules>The <prismatic>Weapon of Destiny</prismatic> cannot be sold.<br>Upgrades: @f1@</rules>"
+     },
+     "detectedAt": "2026-11-01T02:22:53.213903Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [],
+     "inGame": "untested"
+    }
+   ],
+   "listedNotInFiles": [],
+   "gaps": []
+  },
+  "26.22": {
+   "patch": "26.22",
+   "riotNotes": "read",
+   "notesUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-22-notes",
+   "valuesTracked": false,
+   "counts": {
+    "listed": 0,
+    "bugfix": 0,
+    "mid-patch": 0,
+    "not-listed": 0,
+    "unknown": 0
+   },
+   "rows": [],
+   "listedNotInFiles": [],
+   "gaps": [
+    "11 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed",
+    "Riot names \"BEES!!!\", which matches no augment in our catalog",
+    "Riot names \"RISE!\", which matches no augment in our catalog"
+   ]
+  },
+  "26.23": {
+   "patch": "26.23",
+   "riotNotes": "read",
+   "notesUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+   "valuesTracked": true,
+   "counts": {
+    "listed": 2,
+    "bugfix": 1,
+    "mid-patch": 0,
+    "not-listed": 4,
+    "unknown": 0
+   },
+   "rows": [
+    {
+     "augmentId": "ARAM_Firefox",
+     "slug": "firefox",
+     "name": "FireFox",
+     "nameZhTW": "火狐",
+     "changeKind": "numeric",
+     "fields": [
+      "formulas.SingleFireDamage.0.EndValue",
+      "formulas.SingleFireDamage.0.StartValue",
+      "formulas.SingleFireDamage.1.Coefficient"
+     ],
+     "before": {
+      "formulas.SingleFireDamage.0.EndValue": 160.0,
+      "formulas.SingleFireDamage.0.StartValue": 35.0,
+      "formulas.SingleFireDamage.1.Coefficient": 0.25
+     },
+     "after": {
+      "formulas.SingleFireDamage.0.EndValue": 200.0,
+      "formulas.SingleFireDamage.0.StartValue": 45.0,
+      "formulas.SingleFireDamage.1.Coefficient": 0.4
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "bugfix",
+     "riotLines": [
+      "Fixed a bug where Fire Fox has incorrect damage tooltips."
+     ],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "GroupHug",
+     "slug": "group-hug",
+     "name": "Group Hug",
+     "nameZhTW": "大家來抱抱",
+     "changeKind": "numeric",
+     "fields": [
+      "values.MinRange"
+     ],
+     "before": {
+      "values.MinRange": 500.0
+     },
+     "after": {
+      "values.MinRange": 600.0
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "NoManaNoProblem",
+     "slug": "no-mana-no-problem",
+     "name": "No Mana, No Problem",
+     "nameZhTW": "沒有魔力也沒問題",
+     "changeKind": "numeric",
+     "fields": [
+      "formulas.{f717dc88}.0.Number"
+     ],
+     "before": {
+      "formulas.{f717dc88}.0.Number": 0.8
+     },
+     "after": {
+      "formulas.{f717dc88}.0.Number": 1.0
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Salvation",
+     "slug": "salvation",
+     "name": "Salvation",
+     "nameZhTW": "救贖",
+     "changeKind": "numeric",
+     "fields": [
+      "values.AuraCooldown"
+     ],
+     "before": {
+      "values.AuraCooldown": 90.0
+     },
+     "after": {
+      "values.AuraCooldown": 70.0
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [
+      "Cooldown: 90s ⇒ 70s"
+     ],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "SharkTempest",
+     "slug": "shark-tempest",
+     "name": "Shark Tempest",
+     "nameZhTW": "鯊魚風暴",
+     "changeKind": "text",
+     "fields": [
+      "pool.enabled",
+      "pool.listed"
+     ],
+     "before": {
+      "pool.enabled": true,
+      "pool.listed": true
+     },
+     "after": {
+      "pool.enabled": null,
+      "pool.listed": false
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "SurgeField",
+     "slug": "surge-field",
+     "name": "Surge Field",
+     "nameZhTW": "高能量場域",
+     "changeKind": "text",
+     "fields": [
+      "pool.enabled",
+      "pool.listed"
+     ],
+     "before": {
+      "pool.enabled": true,
+      "pool.listed": true
+     },
+     "after": {
+      "pool.enabled": null,
+      "pool.listed": false
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "TheBoomAndTheBass",
+     "slug": "the-boom-and-the-bass",
+     "name": "The Boom and the Bass",
+     "nameZhTW": "轟鳴低音",
+     "changeKind": "numeric",
+     "fields": [
+      "formulas.Calc_Damage.0.EndValue",
+      "formulas.Calc_Damage.1.Coefficient",
+      "formulas.Calc_Damage.2.Coefficient"
+     ],
+     "before": {
+      "formulas.Calc_Damage.0.EndValue": 200.0,
+      "formulas.Calc_Damage.1.Coefficient": 0.5,
+      "formulas.Calc_Damage.2.Coefficient": 0.3
+     },
+     "after": {
+      "formulas.Calc_Damage.0.EndValue": 175.0,
+      "formulas.Calc_Damage.1.Coefficient": 0.4,
+      "formulas.Calc_Damage.2.Coefficient": 0.25
+     },
+     "detectedAt": "2026-11-18T10:31:54.605089Z",
+     "isHotfix": false,
+     "riot": "listed",
+     "riotLines": [
+      "Damage: 50 - 200 + 50% AD + 30% AP ⇒ 50 - 175 + 40% AD + 25% AP"
+     ],
+     "inGame": "untested"
+    }
+   ],
+   "listedNotInFiles": [
+    {
+     "augmentId": "BouncingBees",
+     "slug": "bouncing-bees",
+     "name": "Bouncing Bees",
+     "riotLines": [
+      "Basic Attack Damage Percent: 50 - 100% ⇒ 60%"
+     ]
+    }
+   ],
+   "gaps": []
+  }
+ }
+}

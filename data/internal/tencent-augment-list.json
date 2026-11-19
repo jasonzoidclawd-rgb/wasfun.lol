@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-18T10:58:08Z",
+ "fetchedAt": "2026-11-19T03:38:38Z",
  "source": "https://game.gtimg.cn/images/lol/act/img/js/kiwi/kiwi_augments.json",
  "augments": [
   {
@@ -1179,7 +1179,7 @@
   },
   {
    "augmentId": "GoH_PentakillAug_Generic",
-   "name": "赛季之星:五杀摇滚",
+   "name": "GoH_PentakillAug_Generic_BlankName",
    "mode": "KIWI"
   },
   {
@@ -1188,13 +1188,23 @@
    "mode": "KIWI"
   },
   {
-   "augmentId": "ARAM_Quest_VoidImmolation",
-   "name": "艾卡西亚的陷落",
+   "augmentId": "ARAM_SlimeTime",
+   "name": "史莱姆时间",
    "mode": "KIWI"
   },
   {
-   "augmentId": "Overextender",
-   "name": "过量延伸者",
+   "augmentId": "SteadfastPresence",
+   "name": "超坚定风采",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "MysticGuard",
+   "name": "秘术卫士",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Fortified",
+   "name": "坚不可破",
    "mode": "KIWI"
   }
  ]

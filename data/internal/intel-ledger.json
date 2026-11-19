@@ -1,0 +1,3085 @@
+{
+ "schemaVersion": 1,
+ "labels": {
+  "in_game": "遊戲內實測",
+  "two_implementations": "兩套獨立實作一致",
+  "official": "對過官方來源（Riot 公告或遊戲原始資料）",
+  "unverified": "未驗證"
+ },
+ "sources": [
+  "data/creators/claims.json",
+  "docs/research/mayhem-knowledge-base.zh-TW.md §8",
+  "data/internal/undocumented-changes.json"
+ ],
+ "rows": [
+  {
+   "id": "creator:erdeng-6ad35287-keybinds",
+   "bucket": "mechanism",
+   "kind": "setting",
+   "statement": "四個客戶端按鍵設定（例如左鍵走 A、技能從最遠距離朝游標方向施放）讓海斗操作更順。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6ad35287000000001203fa52",
+     "at": "0:00"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6aec39a1-jeweled-crit-stacking",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "寶石手鍊和寶石手套一起拿時，大招的暴擊傷害是相乘而不是相加（影片：凱特琳出無盡和多米尼克後大招約 2.17 倍，再加寶石手套約 4.12 倍）。",
+   "patch": "26.22",
+   "augment": "jeweled-bracelet",
+   "champion": "caitlyn",
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6aec39a100000000160121da",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json jeweled-bracelet wikiDescription",
+     "note": "wiki 寫兩張的暴擊可同時判定、暴傷用加法疊：總倍率 100% + 2 ×（45% + 額外暴傷）；出無盡（+30% 暴傷）算出 2.5 倍，和影片的相乘說法相反"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json JeweledBracelet / ARAM_JeweledGauntlet",
+     "note": "兩張都只有 CritDamage 1.45，看不出疊法。自訂遊戲：凱特琳拿寶石手鍊（再加寶石手套）+ 無盡，對同一目標放大，比對暴擊與未暴擊的傷害數字"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫兩張的暴擊可同時判定、暴傷用加法疊：總倍率 100% + 2 ×（45% + 額外暴傷）；出無盡（+30% 暴傷）算出 2.5 倍，和影片的相乘說法相反",
+   "predictions": [
+    {
+     "hypothesis": "只拿寶石手鍊（對照組）",
+     "formula": "1.45 + 0.30",
+     "expected": 1.75
+    },
+    {
+     "hypothesis": "兩張都拿、wiki 的加法（兩次暴擊判定，暴傷相加）",
+     "formula": "1 + 2 × (0.45 + 0.30)",
+     "expected": 2.5
+    },
+    {
+     "hypothesis": "兩張都拿、影片的相乘",
+     "formula": "(1.45 + 0.30) × (1.45 + 0.30)",
+     "expected": 3.0625
+    }
+   ],
+   "related": [
+    "kb:V22"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6aeed79c-bees-onhit-x1-6",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "小蜜蜂的蜂群在 2 秒內每 0.5 秒以 40% 效果套用攻擊特效，共 4 次，等於攻擊特效傷害 ×1.6；影片以烏迪爾覺醒 Q 的 12% 最大生命物理傷害變成 19.2% 為例。",
+   "patch": "26.22",
+   "augment": "bees",
+   "champion": "udyr",
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6aeed79c000000001a026e06",
+     "at": "0:28"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json BEES",
+     "note": "攻擊特效效率 {a21a0bfc} = 0.4；TicksPerSecond 2 × Damage_Duration 2 = 4 次；4 × 40% = 160%"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bees wikiDescription",
+     "note": "applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total)；烏迪爾 Q 的 12% 本身不在我們的 CDragon 檔（英雄技能沒有收錄 DataValues）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6aeed79c-snowball-triggers-bees",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "雪球（標記）命中敵方英雄也會觸發小蜜蜂；烏迪爾先開覺醒 Q 再丟雪球，蜂群和閃電一起打出爆發。",
+   "patch": "26.22",
+   "augment": "bees",
+   "champion": "udyr",
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6aeed79c000000001a026e06",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json BEES tooltip",
+     "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢",
+   "predictions": [
+    {
+     "hypothesis": "雪球算「命中英雄的技能」",
+     "formula": "蜂巢觸發 1 次",
+     "expected": 1
+    },
+    {
+     "hypothesis": "召喚師技能不算",
+     "formula": "蜂巢觸發 0 次",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V23"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af0342f-boom-purist-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "低音轟鳴放技能後下一擊 +200% 攻速，配純粹 - 法師會換成 130 技能急速；再加裝備的 200 急速，影片說技能冷卻少 86%。",
+   "patch": "26.22",
+   "augment": "the-boom-and-the-bass",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+     "at": "0:18"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster / TheBoomAndTheBass",
+     "note": "Haste_Per_AS 0.65、Calc_Attack_Speed 2.0 → 200 × 0.65 = 130 急速，這段對；330 急速冷卻剩 100/430 = 23.3%，再乘純粹的 10% 冷卻縮減剩約 21%，約少 79%，不是 86%"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af0342f-crown-vs-deathcap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沉重王冠每層（參與擊殺）讓額外物攻、額外魔攻和總攻速各 +5%；滅世者的死亡之帽是總魔攻 +30%，所以 6 層約等於一頂帽子的倍率。",
+   "patch": "26.22",
+   "augment": "heavy-is-the-crown",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json HeavyIsTheCrown",
+     "note": "StatIncreasePercentPerTakedown 0.05（另有起始 +10%）；每層移速再降 2.5%，最多降 50%，陣亡掉一半層數，影片沒提"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 3089 Rabadon's Deathcap",
+     "note": "Magical Opus：總魔攻 +30%（王冠乘的是額外魔攻）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af0342f-purist-converts-temp-as",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "純粹 - 法師會把低音轟鳴那一下的臨時攻速、和沉重王冠的百分比攻速，一起換成技能急速（影片的「居家辦公」組合靠這點）。",
+   "patch": "26.22",
+   "augment": "purist-caster",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+     "at": "0:46"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster / TheBoomAndTheBass / HeavyIsTheCrown",
+     "note": "純粹卡面說轉換全部攻速；低音轟鳴只寫下一擊「更快」，王冠是總攻速 +%，兩者會不會被換算資料看不出。自訂遊戲：拿純粹 + 低音轟鳴，放技能前後看屬性面板的技能急速；王冠疊層前後同樣比對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "純粹卡面說轉換全部攻速；低音轟鳴只寫下一擊「更快」，王冠是總攻速 +%，兩者會不會被換算資料看不出。自訂遊戲：拿純粹 + 低音轟鳴，放技能前後看屬性面板的技能急速；王冠疊層前後同樣比對",
+   "predictions": [
+    {
+     "hypothesis": "低音轟鳴的臨時攻速也被換算",
+     "formula": "200% 攻速 × Haste_Per_AS 0.65",
+     "expected": 130
+    },
+    {
+     "hypothesis": "只換算常駐攻速",
+     "formula": "臨時攻速不換算",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V24"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af0342f-wod-horizon-focus",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "命定武器若落在視界專注上，只會升級魔攻和技能急速，因為這件裝只有這兩種屬性。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af0342f000000001201d498",
+     "at": "0:58"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "可升級屬性含魔攻（20 金/點）與技能急速（50 金/點）"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 4628 Horizon Focus",
+     "note": "屬性只有魔攻與 25 技能急速"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af186b8-wod-botrk",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "命定武器放在破敗王者之刃上，物攻、攻速、生命偷取三種屬性都會升級。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af186b800000000320229c2",
+     "at": "0:36"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "物攻 33.3 金/點、攻速 25 金/1%、生命偷取 40 金/1% 都在清單"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 3153 Blade of The Ruined King",
+     "note": "40 物攻、25% 攻速、10% 生命偷取"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af186b8-wod-hunger-no-tenacity",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "命定武器不升級韌性，所以放在無盡飢渴上時，每次升級都分給物攻和吸血類屬性。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af186b800000000320229c2",
+     "at": "0:31"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "可升級屬性清單沒有韌性；全能吸血 40 金/1%"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 2517 Endless Hunger",
+     "note": "65 物攻、5% 全能吸血、20% 韌性；影片說「吸血」，實際是全能吸血"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af186b8-wod-stormsurge-ms",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "命定武器會升級百分比移速，所以放在風暴狂湧上，法穿加得少，但移速會跟著擊殺一直漲。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af186b800000000320229c2",
+     "at": "0:48"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "百分比移速 66.6 金/1%、固定法穿 66.6 金/點都在清單"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 4646 Stormsurge",
+     "note": "90 魔攻、15 法穿、6% 移速"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af2cc8a-butterflies-fire-at-7",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "迷人蝶影：治療或護盾友軍會累積蝴蝶，之後傷害敵方英雄時射出。",
+   "patch": "26.22",
+   "augment": "enchanting-butterflies",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
+     "at": "0:08"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json EnchantingButterflies",
+     "note": "要先集滿 7 隻（{96606d80} = 7）才會在下次傷害時一次全部射出，第 2 隻起只有 75% 傷害（RepeatDamageMod 0.75）；影片講得像每次都射"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af2cc8a-butterflies-hsp-scaling",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "每隻蝴蝶的傷害含每 1% 治療與護盾強度 +3 點（基礎 50-100 隨等級）；禁忌雕像每個 8%，出兩個 +48、六個 +144。",
+   "patch": "26.22",
+   "augment": "enchanting-butterflies",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json EnchantingButterflies",
+     "note": "SingleFireDamage：50→100、+300 × 治療與護盾強度（Stat 34）、+1% 額外生命、+10% 魔攻"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 3114 Forbidden Idol",
+     "note": "8% 治療與護盾強度"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af2cc8a-wod-dawncore-butterflies",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "命定武器放在黎明核心上，參與擊殺會加治療與護盾強度，蝴蝶傷害跟著漲。",
+   "patch": "26.22",
+   "augment": "enchanting-butterflies",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
+     "at": "0:58"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "治療與護盾強度 50 金/1% 在可升級清單"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 6621 Dawncore",
+     "note": "有治療與護盾強度屬性"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af41f51-bouncing-bees-11x",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "彈跳蜜蜂任務做滿後，一下強化普攻約等於 11 倍傷害。",
+   "patch": "26.22",
+   "augment": "bouncing-bees",
+   "champion": "ezreal",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+     "at": "0:21"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害",
+   "predictions": [
+    {
+     "hypothesis": "wiki：基礎 1 次 + 三階各 +1，共 4 次彈跳，每次 100%",
+     "formula": "1 + 4 × 1.0",
+     "expected": 5
+    },
+    {
+     "hypothesis": "影片：總共約 11 倍",
+     "formula": "1 + 10 × 1.0（每階不只 +1 次）",
+     "expected": 11
+    }
+   ],
+   "related": [
+    "kb:V25"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af41f51-bouncing-bees-bounce",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "彈跳蜜蜂：放完技能後，下一次普攻會從目標彈一隻蜜蜂到最近的敵方英雄，傷害是那次普攻的 50%–100%（隨等級）。",
+   "patch": "26.22",
+   "augment": "bouncing-bees",
+   "champion": "ezreal",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+     "at": "0:08"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "放技能後強化下一次普攻，從主目標彈到 700 範圍內最近的敵方英雄，50%–100%（依等級）原傷害"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af41f51-bouncing-bees-quest",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "彈跳蜜蜂是任務型：把蜜蜂彈到敵方英雄累積一定次數後，每完成一階給額外物攻，並讓強化普攻多彈一次。",
+   "patch": "26.22",
+   "augment": "bouncing-bees",
+   "champion": "ezreal",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+     "at": "0:16"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "三階任務，每階給額外物攻 + 多一次彈跳（鏈式從新目標再彈）；影片卡面的「30 次」與每階物攻數字我們的檔案沒有（cdragon-augment-latest.json 無此卡），沒驗"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af41f51-bouncing-bees-turret",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "打防禦塔的強化普攻也會把蜜蜂彈到旁邊的敵方英雄。",
+   "patch": "26.22",
+   "augment": "bouncing-bees",
+   "champion": "ezreal",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+     "at": "0:36"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "卡面寫「從主目標」彈到 700 範圍內最近的敵方英雄，沒說主目標可不可以是塔。自訂遊戲：放技能後普攻敵方塔，塔下 700 內站一個敵方機器人，看有沒有蜜蜂"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面寫「從主目標」彈到 700 範圍內最近的敵方英雄，沒說主目標可不可以是塔。自訂遊戲：放技能後普攻敵方塔，塔下 700 內站一個敵方機器人，看有沒有蜜蜂",
+   "predictions": [
+    {
+     "hypothesis": "塔可以當主目標",
+     "formula": "1 次彈跳",
+     "expected": 1
+    },
+    {
+     "hypothesis": "只有單位或英雄當主目標才彈",
+     "formula": "0 次彈跳",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V27"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af41f51-ezreal-q-bees",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "伊澤瑞爾 Q 會帶攻擊特效，所以 Q 打中敵人也能觸發彈跳蜜蜂。",
+   "patch": "26.22",
+   "augment": "bouncing-bees",
+   "champion": "ezreal",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af41f51000000002b0024e2",
+     "at": "0:26"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "卡面只說「下一次普攻」被強化；Q 帶攻擊特效但不是普攻，會不會消耗強化資料看不出。自訂遊戲：拿彈跳蜜蜂，放 W 後不普攻，只用 Q 打中前排，看有沒有蜜蜂彈到後排"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面只說「下一次普攻」被強化；Q 帶攻擊特效但不是普攻，會不會消耗強化資料看不出。自訂遊戲：拿彈跳蜜蜂，放 W 後不普攻，只用 Q 打中前排，看有沒有蜜蜂彈到後排",
+   "predictions": [
+    {
+     "hypothesis": "Q 算觸發（攻擊特效技能等同普攻）",
+     "formula": "1 次彈跳",
+     "expected": 1
+    },
+    {
+     "hypothesis": "只有真正的普攻會觸發",
+     "formula": "0 次彈跳",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V26"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af577b9-get-jinxed-turn",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "「罪惡快感！」的火箭朝英雄面向前進；用會讓英雄轉身的技能（如俄洛依 Q、E）或跳舞動作，能讓火箭瞬間掉頭。",
+   "patch": "26.22",
+   "augment": "get-jinxed",
+   "champion": "illaoi",
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af577b90000000009021c63",
+     "at": "0:20"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json get-jinxed wikiDescription",
+     "note": "wiki 只寫火箭朝游標慢慢轉向，沒提面向；需自訂遊戲實測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 只寫火箭朝游標慢慢轉向，沒提面向；需自訂遊戲實測",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af6bec0-archmage-refund",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大法師：每放一個技能，隨機另一個技能的冷卻會減少「剛放那招基礎冷卻」的 30%。",
+   "patch": "26.22",
+   "augment": "archmage",
+   "champion": "ashe",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+     "at": "0:16"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent",
+     "note": "RefundPercent 0.3"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json archmage wikiDescription",
+     "note": "退還隨機另一招 30% 的已施放技能基礎冷卻；例：艾希 E 3 級基礎 70 秒，每放一次給別招減 21 秒"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af6bec0-ashe-ad-winrate",
+   "bucket": "meta",
+   "kind": "winrate",
+   "statement": "艾希沒拿到大法師就轉物理出裝，勝率高約 10 個百分點。",
+   "patch": "26.22",
+   "augment": "archmage",
+   "champion": "ashe",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+     "at": "0:36"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af6bec0-ashe-e3-archmage-loop",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "艾希拿大法師後，E 升到 3 級就能在泉水附近一直放技能（居家辦公）。",
+   "patch": "26.22",
+   "augment": "archmage",
+   "champion": "ashe",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+     "at": "0:23"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json AsheSpiritOfTheHawk BaseCooldown",
+     "note": "E 是充能技能，充能冷卻 90/80/70/60/50；E 3 級每放一次給別招減 0.3×70 = 21 秒。能不能循環要看大法師減的是 E 的充能計時還是別的，資料看不出。自訂遊戲：艾希 E 3 級、拿大法師，泉水裡輪流放 E、W、R，數 60 秒內 R 放了幾次"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "E 是充能技能，充能冷卻 90/80/70/60/50；E 3 級每放一次給別招減 0.3×70 = 21 秒。能不能循環要看大法師減的是 E 的充能計時還是別的，資料看不出。自訂遊戲：艾希 E 3 級、拿大法師，泉水裡輪流放 E、W、R，數 60 秒內 R 放了幾次",
+   "predictions": null,
+   "related": [
+    "kb:V28"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af6bec0-mandate-sell-loss",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "帝王命令賣掉只虧 720 金。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": "ashe",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af6bec00000000026027d6b",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 4005 cost",
+     "note": "2400 金 × 30%（賣價 70%）= 720；70% 回收是遊戲通用規則，我們檔案沒有另外存"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af96b01-wod-fated-ashes-6s",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "命定武器要在傷害敵人後 3 秒內對方死亡才升級；帶命定灰燼（3 秒灼燒）能把窗口拉長到 6 秒。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+     "at": "0:58"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny tooltip; cdragon-item-latest.json 2508 Fated Ashes",
+     "note": "3 秒窗口已由卡面確認；灼燒 3 秒內持續造成傷害。缺的是持續傷害的每一跳會不會重算 3 秒。自訂遊戲：帶命定灰燼，用技能打一次敵方機器人後不再出手，讓隊友機器人在第 5 秒擊殺，看命定有沒有升級"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "3 秒窗口已由卡面確認；灼燒 3 秒內持續造成傷害。缺的是持續傷害的每一跳會不會重算 3 秒。自訂遊戲：帶命定灰燼，用技能打一次敵方機器人後不再出手，讓隊友機器人在第 5 秒擊殺，看命定有沒有升級",
+   "predictions": [
+    {
+     "hypothesis": "灼燒每一跳都算傷害，窗口 = 灼燒 3 秒 + 3 秒",
+     "formula": "5 秒 < 3 + 3 → 升級",
+     "expected": 1
+    },
+    {
+     "hypothesis": "只看直接命中，窗口仍 3 秒",
+     "formula": "5 秒 > 3 → 不升級",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V30"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af96b01-wod-slot-order",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "命定武器會從裝備欄 1 到 6 找第一件合格傳說裝；想綁特定裝備，可以先不選增幅，買好後把那件放到第 1 格再選。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+     "at": "0:28"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "依欄位 1–6 掃描，給第一件合格傳說裝；影片的「預約購買」是國服官方小助手功能，沒驗"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af96b01-wod-tear-transfer",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "命定武器可以先綁在魔切等眼淚裝上，眼淚裝升級變形時，命定會轉到第 1 格那件真正想綁的裝備。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3004 Manamune / 3042 Muramana",
+     "note": "魔切 360 最大魔力時變成魔劍（不同 id）；wiki 只寫烏莉特法帽完成時命定會轉到第一件合格傳說裝，變形是否同樣重新掃描沒寫。自訂遊戲：魔切在第 3 格、另一件傳說裝在第 1 格，魔切變形後拿一次擊殺，看哪件屬性升級"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "魔切 360 最大魔力時變成魔劍（不同 id）；wiki 只寫烏莉特法帽完成時命定會轉到第一件合格傳說裝，變形是否同樣重新掃描沒寫。自訂遊戲：魔切在第 3 格、另一件傳說裝在第 1 格，魔切變形後拿一次擊殺，看哪件屬性升級",
+   "predictions": [
+    {
+     "hypothesis": "變形會重新掃描欄位，命定轉到第 1 格",
+     "formula": "第 1 格裝備升級 1 次",
+     "expected": 1
+    },
+    {
+     "hypothesis": "命定留在魔劍上",
+     "formula": "第 1 格裝備升級 0 次",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V29"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6af96b01-wod-ultra-hydra",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "終極九頭蛇（任務獎勵）也能成為命定武器。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+     "at": "0:48"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "Ultra Hydra 與 Void Immolation 不是傳說裝但可以拿到命定"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6af96b01-wod-witchcap",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "烏莉特的法帽任務完成後，原本的命定武器會不見，下一件傳說裝自動變成命定武器。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
+     "at": "0:51"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "命定在滅世帽或中婭時，任務完成不轉到烏莉特法帽；已累積的升級次數保留，轉到第一件合格傳說裝，沒有就給下一件買的"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afab21c-double-time-mana",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "雙招連擊：4 秒內用兩個不同技能傷害同一名敵方英雄，第二招多打 10% 最大魔力的魔法傷害，並永久增加 25 最大魔力（每個目標 4 秒冷卻），沒有上限。",
+   "patch": "26.22",
+   "augment": "double-time",
+   "champion": "ryze",
+   "first_seen_at": "2026-11-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+     "at": "0:06"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json DoubleTime (DamageWindowSeconds 4, ManaGainCD 4, ManaGain 25, PercentOfManaDamage 0.1)",
+     "note": "對過 Riot 遊戲資料：4 秒窗口、+25 最大魔力、同目標 4 秒冷卻、10% 最大魔力傷害；卡面沒有疊加上限"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json double-time wikiDescription",
+     "note": "wiki 寫法相同（permanently increase maximum mana by 25）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afab21c-lich-brain-health-ap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "巫妖思維給 30 + 4% 額外生命的法術強度，和峽谷製造者一樣是「生命轉法強」，在雷茲的循環裡多加一條。",
+   "patch": "26.22",
+   "augment": "lich-brain",
+   "champion": "ryze",
+   "first_seen_at": "2026-11-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json LichBrain Calc_AP (30 + 0.04 × stat 12, StatFormula 2)",
+     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afab21c-mind-to-matter-health",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "因心成體：獲得等於最大魔力 50% 的生命（上限 99,999），魔力一直長，生命就跟著長。",
+   "patch": "26.22",
+   "augment": "mind-to-matter",
+   "champion": "ryze",
+   "first_seen_at": "2026-11-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_MindtoMatter (ManaToHealthCalc coefficient 0.5, ConvertCap 99999)",
+     "note": "對過 Riot 遊戲資料：係數 0.5、上限 99,999；我們的扁平檔沒寫是最大魔力還是額外魔力"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json mind-to-matter wikiDescription",
+     "note": "wiki：50% maximum mana，上限 99,999 bonus health"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afab21c-riftmaker-health-ap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "峽谷製造者（虛空注入）把 2% 額外生命轉成法術強度。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": "ryze",
+   "first_seen_at": "2026-11-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+     "at": "0:23"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 4633 Riftmaker description (Void Infusion)",
+     "note": "對過 Riot 遊戲資料：Gain 2% of your bonus Health as Ability Power；3100 金，和影片裝備欄第 6 件價格一致"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afab21c-ryze-mana-loop",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "雷茲拿雙招連擊 + 因心成體 + 峽谷製造者，形成「法強→魔力→生命→法強」的循環，後期可以有幾千法強。",
+   "patch": "26.22",
+   "augment": "double-time",
+   "champion": "ryze",
+   "first_seen_at": "2026-11-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+     "at": "0:28"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "cdragon DoubleTime / ARAM_MindtoMatter / 4633 Riftmaker / LichBrain / RyzePassive",
+     "note": "每一環都有 Riot 數值，缺的只有雷茲被動「法強→最大魔力」的算式。若為 H1（每 100 法強 +10% 總最大魔力），每多 1 法強多 0.001 × M 魔力（M = 被動前的最大魔力），經因心成體 0.5 與峽谷製造者 0.02 回到 0.00001 × M 法強；M = 5,000 時循環增益 0.05，加巫妖思維與滅世（×1.3）也只有 0.195。增益 < 1 時循環會收斂成有限的放大（約 ×1/(1−增益)），不是無限成長；要到 M ≈ 25,600（兩條轉換 + 滅世）才會失控；裝備欄若有大天使之杖（1% 額外魔力轉法強），增益再多約 0.00001 × M，同一量級。所以「幾千法強」主要靠雙招連擊每次 +25 魔力無上限地疊，循環只是放大器（我們的算式，未驗證）。自訂遊戲或訓練模式量雷茲被動即可定下這一環"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "每一環都有 Riot 數值，缺的只有雷茲被動「法強→最大魔力」的算式。若為 H1（每 100 法強 +10% 總最大魔力），每多 1 法強多 0.001 × M 魔力（M = 被動前的最大魔力），經因心成體 0.5 與峽谷製造者 0.02 回到 0.00001 × M 法強；M = 5,000 時循環增益 0.05，加巫妖思維與滅世（×1.3）也只有 0.195。增益 < 1 時循環會收斂成有限的放大（約 ×1/(1−增益)），不是無限成長；要到 M ≈ 25,600（兩條轉換 + 滅世）才會失控；裝備欄若有大天使之杖（1% 額外魔力轉法強），增益再多約 0.00001 × M，同一量級。所以「幾千法強」主要靠雙招連擊每次 +25 魔力無上限地疊，循環只是放大器（我們的算式，未驗證）。自訂遊戲或訓練模式量雷茲被動即可定下這一環",
+   "predictions": [
+    {
+     "hypothesis": "H1：每 100 法強 +10% 總最大魔力，線性",
+     "formula": "(300 + 300) × (1 + 0.10 × 110 / 100)",
+     "expected": 666
+    },
+    {
+     "hypothesis": "H2：百分比只乘在額外魔力",
+     "formula": "300 + 300 × (1 + 0.10 × 110 / 100)",
+     "expected": 633
+    },
+    {
+     "hypothesis": "H3：每滿 100 法強才跳一級",
+     "formula": "(300 + 300) × (1 + 0.10 × 1)",
+     "expected": 660
+    }
+   ],
+   "related": [
+    "kb:V33"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6afab21c-ryze-passive-mana",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "雷茲被動：技能依「額外魔力」多打傷害，且法術強度越高，最大魔力的百分比加成越高，所以法強和魔力互相放大。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": "ryze",
+   "first_seen_at": "2026-11-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afab21c000000002b0043da",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json profiles.ryze passive description (Riot 技能說明)",
+     "note": "Riot 說明：傷害依額外魔力、最大魔力依法強按百分比提高；影片說「法力值越高傷害越高」，精確地說是額外魔力"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json ryze RyzePassive (PercentManaIncrease 10, APAmount 100)",
+     "note": "數值像是「每 100 法強 +10% 最大魔力」，但我們的檔案沒有把法強接上這個百分比的算式，乘在總魔力還是額外魔力也不知道：缺口，見 erdeng-6afab21c-ryze-mana-loop / V33"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-arcade-revive",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "26.23 新增四個大混戰活動加成（影片叫「城邦」），其中一個靠助攻就能復活。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:28"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Headliners / NEW Arcade",
+     "note": "方向對：26.23 新增四個 Headliner（Arcade、Debonair、La Ilusion、Maestro），Arcade 能復活。細節不同：每次參與擊殺（擊殺或助攻）拿 1 枚代幣，死亡時要花 4 枚才能復活，不是一次助攻就復活。"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-fortified",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "26.23 新坦克增幅「全面強化」（簡中 坚不可破）：先給 20 護甲，再把額外護甲提高 25%。",
+   "patch": "26.22",
+   "augment": "fortified",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:24"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-pbe.json（pbe-cycle-16.24.8394663，observed 2026-11-18T00:20Z；首次出現於 pbe-cycle-16.23，2026-11-11） Fortified values",
+     "note": "FlatArmor 20、BonusArmorPercent 0.25，銀色。"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Fortified",
+     "note": "Riot 公告文字同數值。"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-mystic-guard",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "26.23 新坦克增幅「祕術衛士」：先給 20 魔抗，再把額外魔抗提高 25%。",
+   "patch": "26.22",
+   "augment": "mystic-guard",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:24"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-pbe.json（pbe-cycle-16.24.8394663，observed 2026-11-18T00:20Z；首次出現於 pbe-cycle-16.23，2026-11-11） MysticGuard values",
+     "note": "FlatMR 20、BonusMRPercent 0.25，銀色。"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Mystic Guard",
+     "note": "Riot 公告文字同數值。"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-plating-bulwark",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "26.23 打掉一段鍍層後，防禦塔會在 20 秒內雙抗大增。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:16"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Systems / Turret Plating",
+     "note": "方向對：Riot 寫打掉鍍層後塔得到 Bulwark 增益。細節不同：雙抗是「每個附近英雄 60-80」，不是固定值，人越多塔越硬。持續秒數 Riot 公告沒寫，我們的資料也沒有（防禦塔不在 cdragon 快照內），20 秒未驗證。"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-slime-time-numbers",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "26.23 新坦克增幅「Slime Time」每 6 秒自動噴一團黏液，造成按最大生命計算的魔法傷害。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:24"
+    },
+    {
+     "kind": "ours:riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Slime Time",
+     "note": "Riot 證實機制：每隔幾秒自動噴黏液對附近敵人造成魔法傷害，命中英雄會留下踩到能補血的黏團。缺口：Riot 公告沒寫秒數與傷害比例；我們的 cdragon PBE 快照（16.24，2026-11-18）與 live（26.22）都沒有 Slime Time 這一列，augments.json 也沒有。6 秒與最大生命比例都未驗證。"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "Riot 證實機制：每隔幾秒自動噴黏液對附近敵人造成魔法傷害，命中英雄會留下踩到能補血的黏團。缺口：Riot 公告沒寫秒數與傷害比例；我們的 cdragon PBE 快照（16.24，2026-11-18）與 live（26.22）都沒有 Slime Time 這一列，augments.json 也沒有。6 秒與最大生命比例都未驗證。",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-steadfaster-presence",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "26.23 新坦克增幅「亦加堅定」：給 16% 額外雙抗與 20% 韌性，強化後變 32% 雙抗與 40% 韌性。",
+   "patch": "26.22",
+   "augment": "steadfast-presence",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:24"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-pbe.json（pbe-cycle-16.24.8394663，observed 2026-11-18T00:20Z；首次出現於 pbe-cycle-16.23，2026-11-11） SteadfastPresence values",
+     "note": "PassiveResistPercent 0.16、PassiveTenacity 0.2、EmpoweredResistPercent 0.32、EmpoweredTenacity 0.4、EmpoweredHealthPercent 0.4，金色。強化條件 = 生命低於 40%（Riot 公告），影片沒說條件。名稱：英文 Steadfaster Presence，PBE 簡中「超坚定风采」、繁中「亦加堅定」，和現有的「果斷」(stay-resolute) 不是同一個。"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Augments / NEW Steadfaster presence",
+     "note": "Riot：給額外護甲、魔抗與韌性，生命低於 40% 時加成提高。"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afc07a9-turret-plating",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "26.23 起，大混戰的外塔與二塔（兵營塔）加上鍍層，每座塔的血條分成三段。",
+   "patch": "26.22",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afc07a900000000260241bc",
+     "at": "0:08"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "League of Legends Patch 26.23 Notes (leagueoflegends.com, 2026-11-18), ARAM: Mayhem 段 Systems / Turret Plating",
+     "note": "Riot：外塔與兵營塔有鍍層，血條分三段，每打掉一段給附近隊伍分 100 金。另外所有大混戰防禦塔改為 120 護甲 / 120 魔抗，且不再隨時間降低抗性（影片沒提）。"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-X2x3WjmCmIs-armored-impact-pool",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "26.22 起裝甲衝擊能出現的英雄大幅減少：之前約 80 位，很多戰士拿不到了。",
+   "patch": "26.22",
+   "augment": "armored-impact",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=X2x3WjmCmIs",
+     "at": "0:13"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/stats-snapshots/2026-11-02 vs 2026-11-12 champion-build-feed",
+     "note": "有裝甲衝擊資料的英雄 26.21 = 80 位，26.22 = 38 位；少 42、多 0（含易大師 11、菲歐拉 114、賈克斯 24、犽宿 157、歐拉夫 2、泰達米爾 23）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-X2x3WjmCmIs-nmnp-ryze",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "瑞茲拿「沒有魔力也沒問題」是負收益：裝備給的法力被轉成 AP，瑞茲被動吃不到這些法力。",
+   "patch": "26.22",
+   "augment": "no-mana-no-problem",
+   "champion": "ryze",
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=X2x3WjmCmIs",
+     "at": "2:58"
+    },
+    {
+     "kind": "wiki",
+     "ref": "public/data/augments.json no-mana-no-problem wikiDescription",
+     "note": "裝備法力全部轉成 AP（每 10 點 0.8 AP）再加 15% AP；機制吻合。是否淨負收益要用瑞茲被動數值算過或實測"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "cdragon-augment-latest.json NoManaNoProblem (Calc_ManaToAP, Calc_APPerMana via scripts/cdragon_formulas.py); ryze.bin RyzePassive",
+     "note": "增幅：每 10 點裝備法力換 0.8 AP。瑞茲被動：每 100 AP 最大法力 +10%（PercentManaIncrease 10 / APAmount 100），另有 0.05 AP 係數。所以是「AP 變法力、額外法力變傷害」，不是影片說的法力變 AP 循環；淨收益要等 champion-spell-numbers.json 有 Q 的額外法力係數後代入算"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-X2x3WjmCmIs-wod-pen",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "命定武器的穿透升級在 26.22 被大砍（影片說幾乎砍半）。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=X2x3WjmCmIs",
+     "at": "0:55"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny",
+     "note": "固定物穿 35→20、固定法穿 25→15、物穿% 0.25→0.15、法穿% 0.15→0.09，約 -40%，不是砍半（舊值見 docs/research/mayhem-knowledge-base.zh-TW.md）"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:rainbow-flavor-y2E-C6-KRVs-archmage-haste-refund",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "艾克拿大法師、純粹 - 法師和靈光乍現堆滿技能急速後，大招幾乎能一直放。",
+   "patch": "26.22",
+   "augment": "archmage",
+   "champion": "ekko",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=y2E-C6-KRVs",
+     "at": "2:56"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent / ARAM_Purist_Caster Haste_Per_AS, Calc_CDR / ARAM_Eureka APToHasteConversion",
+     "note": "大法師 0.3、純粹每 1% 攻速換 0.65 急速且冷卻 -10%、靈光乍現 30% AP 換急速，都對得上。冷卻 = 基礎 × 100/(100+急速)"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/abilities.json ekko Q cooldown; public/data/augments.json archmage wikiDescription",
+     "note": "缺的一塊：大法師退的是放出那招的「基礎」冷卻還是急速後的冷卻。急速越高差越多，決定艾克大招能不能接近無限。V31，自訂大混戰（任何英雄都行）：拿大法師、記下面板急速，另一招在冷卻時放一招，看那招冷卻少了幾秒"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "大法師 0.3、純粹每 1% 攻速換 0.65 急速且冷卻 -10%、靈光乍現 30% AP 換急速，都對得上。冷卻 = 基礎 × 100/(100+急速)",
+   "predictions": [
+    {
+     "hypothesis": "退基礎冷卻的 30%（wiki 寫法，V28 的 21 秒也是這樣算）",
+     "formula": "0.3 × 7",
+     "expected": 2.1
+    },
+    {
+     "hypothesis": "退急速後冷卻的 30%",
+     "formula": "0.3 × 7 × 100/(100+100)",
+     "expected": 1.05
+    }
+   ],
+   "related": [
+    "kb:V31"
+   ]
+  },
+  {
+   "id": "creator:rainbow-flavor-y2E-C6-KRVs-archmage-sealed-r",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "回歸基本封住大招後再拿大法師，退還只會落在 Q、W、E，不會浪費在被封的大招上（影片裡易大師、雷玟都這樣拿）。",
+   "patch": "26.22",
+   "augment": "back-to-basics",
+   "champion": "masteryi",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=y2E-C6-KRVs",
+     "at": "15:32"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json back-to-basics / archmage wikiDescription",
+     "note": "回歸基本：技能傷害 +35%、+70 急速、治療護盾 +35%、大招永久封印；大法師：退還「隨機另一招」。缺的一塊：被封的大招算不算候選。V32，自訂大混戰：拿這兩張，先讓 W、E 進冷卻，再放 Q 30 次，數有幾次 W 或 E 的冷卻變短"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "回歸基本：技能傷害 +35%、+70 急速、治療護盾 +35%、大招永久封印；大法師：退還「隨機另一招」。缺的一塊：被封的大招算不算候選。V32，自訂大混戰：拿這兩張，先讓 W、E 進冷卻，再放 Q 30 次，數有幾次 W 或 E 的冷卻變短",
+   "predictions": [
+    {
+     "hypothesis": "被封的大招仍是候選（三選一，抽到大招就浪費）",
+     "formula": "2 / 3",
+     "expected": 0.667
+    },
+    {
+     "hypothesis": "被封的大招不算，只在 W、E 間抽",
+     "formula": "2 / 2",
+     "expected": 1
+    }
+   ],
+   "related": [
+    "kb:V32"
+   ]
+  },
+  {
+   "id": "creator:rainbow-flavor-y2E-C6-KRVs-forged-in-pool",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "鍛造大師（道具和增幅傷害 +45%）在 26.22 還拿得到。",
+   "patch": "26.22",
+   "augment": "forged-by-the-master",
+   "champion": "ekko",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=y2E-C6-KRVs",
+     "at": "0:49"
+    },
+    {
+     "kind": "aramkit",
+     "ref": "data/internal/stats-snapshots/2026-11-15/champion-build-feed.json.gz",
+     "note": "26.22 沒有任何一場鍛造大師"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json; data/internal/pool-rules.json forged-by-the-master",
+     "note": "26.22 增幅檔裡沒有這張，pool-rules 標 disabled；+45% 和 wiki 一致。這支 11/14 上傳的合輯至少混了 26.22 以前的片段，其他組合也不一定是現版本"
+    }
+   ],
+   "label": "official",
+   "verdict": "contradicted",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:rainbow-flavor-y2E-C6-KRVs-stay-resolute-start",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "堅定不移不是第一張增幅時，一拿到就先給 20 護甲和 20 魔抗，之後技能每打中英雄再疊。",
+   "patch": "26.22",
+   "augment": "stay-resolute",
+   "champion": "riven",
+   "first_seen_at": "2026-11-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=y2E-C6-KRVs",
+     "at": "19:55"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json TitansPulse AdditionalARMR, ARMR_Inc, SpellIDCD",
+     "note": "AdditionalARMR 20（不是第一張才給，護甲魔抗各 20）；每次命中 +2，11 級起 +3；同一目標 5 秒冷卻。疊到幾百的上限沒寫，和 spell_formula 剩下的泰坦脈衝 OutputType 缺口是同一條"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-e3cpL_FY_Ac-assistant-autobuy",
+   "bucket": "mechanism",
+   "kind": "setting",
+   "statement": "增幅先不選時，死亡時可用遊戲內的「智能工具」預約下一件裝備，它會自動幫你買。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+     "at": "0:17"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-e3cpL_FY_Ac-fated-ashes-window",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "命定灰燼（900 金）的灼燒會延長命定武器的 3 秒判定，等於有 6 秒能蹭參與擊殺；AP、AD 英雄（如達瑞斯）都能用技能觸發。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": "darius",
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+     "at": "1:08"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny tooltip",
+     "note": "Riot 說明：過去 3 秒內受過你傷害的英雄死亡時升級"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 2508 Fated Ashes",
+     "note": "900 金、30 AP；傷害型技能在 3 秒內造成 15 額外魔法傷害，和影片一致。缺的一塊：灼燒的每一跳算不算「你造成的傷害」而刷新 3 秒，見 V34"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "Riot 說明：過去 3 秒內受過你傷害的英雄死亡時升級",
+   "predictions": [
+    {
+     "hypothesis": "灼燒每跳都算你的傷害，判定延到最後一跳後 3 秒",
+     "formula": "最後一跳約在命中後 3 秒，判定到約 6 秒",
+     "expected": 1
+    },
+    {
+     "hypothesis": "只有技能命中那一下算",
+     "formula": "判定只到命中後 3 秒",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V34"
+   ]
+  },
+  {
+   "id": "creator:xianyanbao-e3cpL_FY_Ac-wod-slot-one",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "先不選命定武器、買好第二件傳說裝並把它放到第 1 格，再選命定武器，綁定的會是第 1 格那件，不是先買的那件。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+     "at": "0:29"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription",
+     "note": "wiki 寫拿到增幅時從第 1 格掃到第 6 格，綁第一件符合的傳說裝，和影片一致；Riot 說明只寫「第一件傳說道具」，沒講格子順序"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-e3cpL_FY_Ac-wod-tear-transfer",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "第一件出眼淚裝時命定武器先綁眼淚裝；眼淚裝疊滿變形後，命定武器會改綁到下一件傳說裝。",
+   "patch": "26.22",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/shorts/e3cpL_FY_Ac",
+     "at": "0:50"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V29",
+     "note": "同 V29（二等饼干也講過）：wiki 只寫烏莉特法帽的轉移規則，沒寫眼淚裝；照 V29 的自訂遊戲測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "同 V29（二等饼干也講過）：wiki 只寫烏莉特法帽的轉移規則，沒寫眼淚裝；照 V29 的自訂遊戲測",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "files:26.19:ARAM_ClownCollege:text:tooltip",
+   "bucket": "bug",
+   "kind": "undocumented_change",
+   "statement": "小丑學院（26.19）遊戲檔：tooltip Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, spawn an exploding box that deals a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies. → Gain <spellName>Deceive</spellName> Summoner Spell.<br>Gain <spellName>Backstab</spellName> Passive.<br><br>When you die, deal a large amount of <trueDamage>true damage</trueDamage> and <status>Fear</status> nearby enemies.。Riot 只列為錯誤修正。",
+   "patch": "26.19",
+   "augment": "clown-college",
+   "champion": null,
+   "first_seen_at": "2026-09-27T21:58:53.977746Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_ClownCollege text tooltip",
+     "at": "2026-09-27T21:58:53.977746Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "bugfix",
+   "related": []
+  },
+  {
+   "id": "files:26.19:ARAM_ImTheJuggernaut:text:tooltip",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "泰坦的決意（26.19）遊戲檔：tooltip Dealing and receiving champion damage grants you a stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules> → Dealing and receiving champion damage grants you @StacksPerHit@ stack of <keyword>Juggernauting</keyword> for @Stack_Duration@ seconds. For every @Stacks_Max@ stacks of <keyword>Juggernauting</keyword> you gain <attention>@Calc_AF@ Adaptive Force</attention>, <scaleArmor>@Calc_Defenses@ Armor</scaleArmor>, <scaleMR>@Calc_Defenses@ Magic Resist</scaleMR>, <attention>@Calc_Size@ Size</attention>, and <status>@Calc_Tenacity@ Tenacity</status>.<br><br><rules>Stacks fall off faster the more you have.<br>Maximum Juggernauting Level: @f1.0@</rules>。Riot 公告大混戰段沒寫。",
+   "patch": "26.19",
+   "augment": "titans-resolve",
+   "champion": null,
+   "first_seen_at": "2026-09-27T21:58:53.977746Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_ImTheJuggernaut text tooltip",
+     "at": "2026-09-27T21:58:53.977746Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.19:Overloaded:added:",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "輸出超負荷（26.19）遊戲檔：遊戲檔新增。Riot 公告大混戰段沒寫。",
+   "patch": "26.19",
+   "augment": "overloaded",
+   "champion": null,
+   "first_seen_at": "2026-09-27T21:58:53.977746Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json Overloaded added ",
+     "at": "2026-09-27T21:58:53.977746Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.19:SurgeField:added:",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "高能量場域（26.19）遊戲檔：遊戲檔新增。Riot 公告大混戰段沒寫。",
+   "patch": "26.19",
+   "augment": "surge-field",
+   "champion": null,
+   "first_seen_at": "2026-09-27T21:58:53.977746Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json SurgeField added ",
+     "at": "2026-09-27T21:58:53.977746Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.20:ARAM_SonicBoom:text:name",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "餘音震盪（26.20）遊戲檔：name Buffing, <healing>healing</healing>, or <shield>Shielding</shield> your ally deals <trueDamage>@Damage@ true damage</trueDamage> and <status>Slows enemies surrounding them</status> by @SlowAmount*-100@% for 2 seconds (@ProcCooldown@ seconds Cooldown).<br><br>Damage Dealt: @f2@ → Sonic Boom。Riot 公告大混戰段沒寫。",
+   "patch": "26.20",
+   "augment": "sonic-boom",
+   "champion": null,
+   "first_seen_at": "2026-10-10T17:24:12.329142Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_SonicBoom text name",
+     "at": "2026-10-10T17:24:12.329142Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.21:ARAM_JeweledGauntlet:text:tooltip",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "寶石手套（26.21）遊戲檔：tooltip Your Abilities can <crit>Critically Strike</crit> for @CritDamage*100@% total damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Bonus Damage: @f2@ → Your Abilities can <crit>Critically Strike</crit> for @CritDamageTooltip@% increased damage.<br><br>Gain <crit>%i:scaleCrit% @CritGranted@ Crit Chance</crit>.<br><br>Damage Dealt to Champions: @f2@。Riot 公告大混戰段沒寫。",
+   "patch": "26.21",
+   "augment": "jeweled-gauntlet",
+   "champion": null,
+   "first_seen_at": "2026-10-21T15:48:18.828108Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_JeweledGauntlet text tooltip",
+     "at": "2026-10-21T15:48:18.828108Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.21:ARAM_Multishot:added:",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "多重射擊（26.21）遊戲檔：遊戲檔新增。Riot 公告大混戰段沒寫。",
+   "patch": "26.21",
+   "augment": "multishot",
+   "champion": null,
+   "first_seen_at": "2026-11-01T02:22:53.213903Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_Multishot added ",
+     "at": "2026-11-01T02:22:53.213903Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.21:ARAM_Multishot:removed:",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "多重射擊（26.21）遊戲檔：遊戲檔移除。Riot 公告大混戰段沒寫。",
+   "patch": "26.21",
+   "augment": "multishot",
+   "champion": null,
+   "first_seen_at": "2026-10-21T15:48:18.828108Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_Multishot removed ",
+     "at": "2026-10-21T15:48:18.828108Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.21:ARAM_Upgrade_Immolate:text:tooltip",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "升級獻祭（26.21）遊戲檔：tooltip <attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate.  Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@ → <attention>Hollow Radiance</attention> and <attention>Sunfire Aegis</attention> grant <gold>@GoldPerTick@ Gold</gold> per target affected with Immolate. Gain <gold>250 Gold</gold>.<br><br>Gold Earned: @f1@。Riot 公告大混戰段沒寫。",
+   "patch": "26.21",
+   "augment": "upgrade-immolate",
+   "champion": null,
+   "first_seen_at": "2026-10-21T15:48:18.828108Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_Upgrade_Immolate text tooltip",
+     "at": "2026-10-21T15:48:18.828108Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.21:PoroCharge_Active:added:",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "普羅衝鋒（26.21）遊戲檔：遊戲檔新增。Riot 公告大混戰段沒寫。",
+   "patch": "26.21",
+   "augment": "poro-stampede",
+   "champion": null,
+   "first_seen_at": "2026-11-01T02:22:53.213903Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json PoroCharge_Active added ",
+     "at": "2026-11-01T02:22:53.213903Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": null,
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.23:ARAM_Firefox:numeric:formulas.SingleFireDamage.0.EndValue+formulas.SingleFireDamage.0.StartValue+formulas.SingleFireDamage.1.Coefficient",
+   "bucket": "bug",
+   "kind": "undocumented_change",
+   "statement": "火狐（26.23）遊戲檔：formulas.SingleFireDamage.0.EndValue 160 → 200；formulas.SingleFireDamage.0.StartValue 35 → 45；formulas.SingleFireDamage.1.Coefficient 0.25 → 0.4。Riot 只列為錯誤修正：「Fixed a bug where Fire Fox has incorrect damage tooltips.」。",
+   "patch": "26.23",
+   "augment": "firefox",
+   "champion": null,
+   "first_seen_at": "2026-11-18T10:31:54.605089Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json ARAM_Firefox numeric formulas.SingleFireDamage.0.EndValue,formulas.SingleFireDamage.0.StartValue,formulas.SingleFireDamage.1.Coefficient",
+     "at": "2026-11-18T10:31:54.605089Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": "自訂大混戰拿火狐，量出這個數字（formulas.SingleFireDamage.0.EndValue：200 = 新值生效，160 = 沒變、formulas.SingleFireDamage.0.StartValue：45 = 新值生效，35 = 沒變、formulas.SingleFireDamage.1.Coefficient：0.4 = 新值生效，0.25 = 沒變）",
+   "riot": "bugfix",
+   "related": []
+  },
+  {
+   "id": "files:26.23:BouncingBees:listed-not-in-files",
+   "bucket": "question",
+   "kind": "listed_not_in_files",
+   "statement": "Bouncing Bees（26.23）Riot 公告寫了改動（Basic Attack Damage Percent: 50 - 100% ⇒ 60%），遊戲檔卻沒有對應的數值變化：可能在伺服器端或 CommunityDragon 沒有這個值。",
+   "patch": "26.23",
+   "augment": "bouncing-bees",
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "open",
+   "gap": "遊戲檔看不到這個改動，只有遊戲內實測能確認",
+   "test": null,
+   "related": []
+  },
+  {
+   "id": "files:26.23:GroupHug:numeric:values.MinRange",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "大家來抱抱（26.23）遊戲檔：values.MinRange 500 → 600。Riot 公告大混戰段沒寫。",
+   "patch": "26.23",
+   "augment": "group-hug",
+   "champion": null,
+   "first_seen_at": "2026-11-18T10:31:54.605089Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json GroupHug numeric values.MinRange",
+     "at": "2026-11-18T10:31:54.605089Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": "自訂大混戰拿大家來抱抱，量出這個數字（values.MinRange：600 = 新值生效，500 = 沒變）",
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.23:NoManaNoProblem:numeric:formulas.{f717dc88}.0.Number",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "沒有魔力也沒問題（26.23）遊戲檔：formulas.{f717dc88}.0.Number 0.8 → 1。Riot 公告大混戰段沒寫。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-18T10:31:54.605089Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json NoManaNoProblem numeric formulas.{f717dc88}.0.Number",
+     "at": "2026-11-18T10:31:54.605089Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": "自訂大混戰拿沒有魔力也沒問題，量出這個數字（formulas.{f717dc88}.0.Number：1 = 新值生效，0.8 = 沒變）",
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.23:SharkTempest:text:pool.enabled+pool.listed",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "鯊魚風暴（26.23）遊戲檔：pool.enabled True → None；pool.listed True → False。Riot 公告大混戰段沒寫。",
+   "patch": "26.23",
+   "augment": "shark-tempest",
+   "champion": null,
+   "first_seen_at": "2026-11-18T10:31:54.605089Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json SharkTempest text pool.enabled,pool.listed",
+     "at": "2026-11-18T10:31:54.605089Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": "大混戰實戰記下鯊魚風暴還會不會出現在選增幅畫面（出現一次 = 還在池子裡）",
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "files:26.23:SurgeField:text:pool.enabled+pool.listed",
+   "bucket": "mechanism",
+   "kind": "undocumented_change",
+   "statement": "高能量場域（26.23）遊戲檔：pool.enabled True → None；pool.listed True → False。Riot 公告大混戰段沒寫。",
+   "patch": "26.23",
+   "augment": "surge-field",
+   "champion": null,
+   "first_seen_at": "2026-11-18T10:31:54.605089Z",
+   "sources": [
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/patch-events.json SurgeField text pool.enabled,pool.listed",
+     "at": "2026-11-18T10:31:54.605089Z"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）",
+   "test": "大混戰實戰記下高能量場域還會不會出現在選增幅畫面（出現一次 = 還在池子裡）",
+   "riot": "not-listed",
+   "related": []
+  },
+  {
+   "id": "kb:V1",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "自己 / 台服對局數據",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V1"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "所有勝率都是中國伺服器的；隊友分數的輸出佔比基準、出裝基準都要自己的資料校正",
+   "test": "修好 R2 金鑰：新建 R2 token，把 Access Key ID（32 字）和 Secret 貼進 Vercel，Redeploy；之後看 Supabase `ingested_games` > 0",
+   "who": "J（金鑰）→ M",
+   "state": "開放；R2 串負責",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V10",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "「紅溫」的意思",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V10"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "指南和短影音要用",
+   "test": "Jason 回一句",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V11",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "一片歌手 + 土司和奶油",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V11"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "創作者說還能減冷卻，卡面文字說不行",
+   "test": "拿到一片歌手時，對照拿土司和奶油前後那招的冷卻數字，截圖",
+   "who": "J、RP",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V12",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "佇列 2400 是否還會出現",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V12"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "只認一個 ID 會讓 overlay 整個不動",
+   "test": "overlay 診斷面板每場記一下佇列 ID",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V13",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "`playerAugment1-6` 順序 = 選的順序？",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V13"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "分階段統計要靠這個",
+   "test": "自己的對局進來後（V1）看多場；或 Jason 記下自己的選卡順序對照戰績",
+   "who": "J、M",
+   "state": "開放，等 V1",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V14",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "每一輪出各稀有度的機率",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V14"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "機率模型目前是估的",
+   "test": "自己的對局累積（V1）",
+   "who": "M",
+   "state": "開放，等 V1",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V15",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "`GAME_MECHANICS.md` §4、§5 過時",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V15"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "抽卡不是平均分布",
+   "test": "改寫或標成歷史",
+   "who": "M",
+   "state": "開放，低優先",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V16",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "主秀是否兩隊共用",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V16"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影響主秀相關增幅的評分",
+   "test": "有主秀的場次截圖兩隊的主秀標示",
+   "who": "J、RP",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V17",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "No Mana, No Problem 該標 26.21 還是 26.22",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V17"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "26.21 ARAMKit 沒有列，26.22 有 1,188,914 場 [ARAMKIT 11/6]",
+   "test": "有無 26.21 正式服畫面；或照 Riot 公告維持 26.21",
+   "who": "J 決定",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V18",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "創作者影片片段",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V18"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "2 個 Varus 片段待看、15 個 26.21 回放打不開",
+   "test": "見短影音串",
+   "who": "J",
+   "state": "短影音串負責",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V19",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "史萊姆時間的傷害與回血數字",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V19"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "PBE DataValues 沒有這兩個數字，卡面無法完整翻譯",
+   "test": "11/18 正式服 CDragon 或 Riot 說明",
+   "who": "M",
+   "state": "開放；等 26.23",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V2",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "崛起、一片歌手、彈跳蜜蜂的類型",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V2"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "answered",
+   "gap": null,
+   "test": "拿到時截圖卡面：有沒有寫技能名（`{{SpellName}}` 代入哪招）、有沒有任務進度條",
+   "who": "J",
+   "state": "已解（#303，11/7）：崛起、彈跳蜜蜂維持 standalone，一片歌手改 ability",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V20",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "「樂團爭霸戰」字串用途",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V20"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "PBE 新增，可能是新活動或新主秀",
+   "test": "11/18 後看正式服字串與畫面",
+   "who": "M、J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V21",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "22 張站上「可用」卻不在正式服 AugmentList（ARAMKit 26.22 都 0 場）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V21"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "可能多算可用卡（例 7001-7010 系列、Virtuous Cycle、Fully Automated）",
+   "test": "對照 26.23 ARAMKit 與池子清單；kiwi_jade 清單用途待查",
+   "who": "M、AK",
+   "state": "開放；增幅池串",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V22",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "寶石手鍊 + 寶石手套的大招暴傷是相乘還是相加（creator lead 6aec39a100000000160121da 0:11）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V22"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "創作者說相乘（凱特琳大招約 4 倍以上），wiki 寫加法：100% + 2 ×（45% + 額外暴傷）；影響寶石兩張卡的評分與指南數字",
+   "test": "自訂遊戲：凱特琳只出無盡，拿寶石手鍊（再加寶石手套），對同一木樁放大，暴擊 ÷ 未暴擊：只拿手鍊應為 1.75；兩張都拿，加法 2.5、相乘 3.06，對上哪個就是哪個公式",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6aec39a100000000160121da",
+    "t": "0:11"
+   },
+   "related": [
+    "creator:erdeng-6aec39a1-jeweled-crit-stacking"
+   ]
+  },
+  {
+   "id": "kb:V23",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "雪球（標記）能不能觸發小蜜蜂（creator lead 6aeed79c000000001a026e06 0:11）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V23"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "卡面只寫「技能」命中；能的話任何帶雪球的英雄都多一個觸發方式（影片：烏迪爾覺醒 Q 後丟雪球）",
+   "test": "自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6aeed79c000000001a026e06",
+    "t": "0:11"
+   },
+   "related": [
+    "creator:erdeng-6aeed79c-snowball-triggers-bees"
+   ]
+  },
+  {
+   "id": "kb:V24",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "純粹 - 法師會不會把臨時或百分比攻速換成急速（creator lead 6af0342f000000001201d498 0:46）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V24"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "「居家辦公」組合（低音轟鳴 + 純粹、沉重王冠 + 純粹）全靠這點",
+   "test": "自訂遊戲：拿純粹 + 低音轟鳴，放技能前後看屬性面板的技能急速；沉重王冠疊層前後同樣比對",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af0342f000000001201d498",
+    "t": "0:46"
+   },
+   "related": [
+    "creator:erdeng-6af0342f-purist-converts-temp-as"
+   ]
+  },
+  {
+   "id": "kb:V25",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "彈跳蜜蜂任務做滿後一下普攻幾倍傷害（creator lead 6af41f51000000002b0024e2 0:21）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V25"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說約 11 倍；wiki 推算 1 + 4 次彈跳 = 5 倍；CDragon 沒這張卡的數值，影響評分與指南數字",
+   "test": "自訂遊戲：伊澤瑞爾 18 級、三階任務做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次：總傷害 ÷ 一般普攻傷害，5 = wiki、11 = 影片",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af41f51000000002b0024e2",
+    "t": "0:21"
+   },
+   "related": [
+    "creator:erdeng-6af41f51-bouncing-bees-11x"
+   ]
+  },
+  {
+   "id": "kb:V26",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "伊澤瑞爾 Q 能不能觸發彈跳蜜蜂（creator lead 6af41f51000000002b0024e2 0:26）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V26"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "卡面只寫「下一次普攻」；能的話帶攻擊特效的技能都多一個觸發方式",
+   "test": "自訂遊戲：放 W 後不普攻，只用 Q 打中前排，看有沒有蜜蜂彈到後排（1 次 = 能、0 次 = 不能）",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af41f51000000002b0024e2",
+    "t": "0:26"
+   },
+   "related": [
+    "creator:erdeng-6af41f51-ezreal-q-bees"
+   ]
+  },
+  {
+   "id": "kb:V27",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "打防禦塔能不能觸發彈跳蜜蜂（creator lead 6af41f51000000002b0024e2 0:36）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V27"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "卡面寫「從主目標」彈出，沒說塔算不算",
+   "test": "和 V26 同一場：放技能後普攻敵方塔，塔下 700 內站一個敵方機器人，看有沒有蜜蜂",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af41f51000000002b0024e2",
+    "t": "0:36"
+   },
+   "related": [
+    "creator:erdeng-6af41f51-bouncing-bees-turret"
+   ]
+  },
+  {
+   "id": "kb:V28",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "大法師會不會減艾希 E 的充能計時（creator lead 6af6bec00000000026027d6b 0:23）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V28"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 E 3 級配大法師就能泉水循環放技能；E 3 級每放一次給別招減 21 秒已算出",
+   "test": "自訂遊戲：艾希 E 3 級、拿大法師，泉水裡輪流放 E、W、R，數 60 秒內 R 放了幾次，並看 E 充能計時有沒有被減",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af6bec00000000026027d6b",
+    "t": "0:23"
+   },
+   "related": [
+    "creator:erdeng-6af6bec0-ashe-e3-archmage-loop"
+   ]
+  },
+  {
+   "id": "kb:V29",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "魔切變形時命定武器會不會轉到第 1 格（creator lead 6af96b01000000002b0056ad 0:38）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V29"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片的「先綁眼淚裝再轉」技巧；wiki 只寫烏莉特法帽的轉移規則",
+   "test": "自訂遊戲：魔切放第 3 格、另一件傳說裝放第 1 格，魔切變形後拿一次擊殺，看哪件升級（第 1 格升 1 次 = 會轉）",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af96b01000000002b0056ad",
+    "t": "0:38"
+   },
+   "related": [
+    "creator:erdeng-6af96b01-wod-tear-transfer"
+   ]
+  },
+  {
+   "id": "kb:V3",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "命定武器等 24 張的翻譯過時",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V3"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "answered",
+   "gap": null,
+   "test": "在 Mini 抓新 wiki → 草稿 → `scripts/augment_wiki_translations.py check-draft` → `import-draft`。過時名單：`status` 指令（2026-11-07：ARAM_Firebrand、ARAM_ImTheJuggernaut、ARAM_InfernoTriggered、ARAM_JeweledGauntlet、ARAM_LightemUp、ARAM_Vulnerability、ArmoredImpact、BEES、BigShot、BrassBlast、CrimsonCobalt、DarkWind、GetJinxed、JeweledBracelet、Quest_UltraHydra、SoulEater、SquishySlappyGrab、TakeemDownDownDown、TheBoomAndTheBass、ThirdTimesTheHarm、TitansPulse、TrustyWeapon、Upgrade_Stormsurge、WeaponOfDestiny）",
+   "who": "M",
+   "state": "已解（#303，11/7）：12 語系 241 條全部最新",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V30",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "命定灰燼的灼燒會不會把命定武器的 3 秒窗口拉到 6 秒（creator lead 6af96b01000000002b0056ad 0:58）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V30"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影響命定武器疊層速度與出裝建議",
+   "test": "自訂遊戲：帶命定灰燼，技能打一次敵方機器人後不再出手，讓隊友在第 5 秒擊殺：升級 1 次 = 灼燒算、0 次 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6af96b01000000002b0056ad",
+    "t": "0:58"
+   },
+   "related": [
+    "creator:erdeng-6af96b01-wod-fated-ashes-6s"
+   ]
+  },
+  {
+   "id": "kb:V31",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "大法師退的是基礎冷卻還是急速後的冷卻（creator lead y2E-C6-KRVs 2:56）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V31"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "艾克等高急速組合能不能接近無限放大招就看這點；V28 的 21 秒是按基礎算",
+   "test": "自訂大混戰（任何英雄）：拿大法師、記下面板急速，另一招在冷卻時放一招，看那招冷卻少幾秒：急速 100、基礎 7 秒時 2.1 秒 = 基礎、1.05 秒 = 急速後",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "y2E-C6-KRVs",
+    "t": "2:56"
+   },
+   "related": [
+    "creator:rainbow-flavor-y2E-C6-KRVs-archmage-haste-refund"
+   ]
+  },
+  {
+   "id": "kb:V32",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "回歸基本封住的大招還會不會被大法師抽中（creator lead y2E-C6-KRVs 15:32）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V32"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "決定回歸基本 + 大法師是不是好組合",
+   "test": "自訂大混戰：拿這兩張，先讓 W、E 進冷卻，放 Q 30 次，數 W 或 E 被退還的比例：約 2/3 = 大招還算、全部 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "y2E-C6-KRVs",
+    "t": "15:32"
+   },
+   "related": [
+    "creator:rainbow-flavor-y2E-C6-KRVs-archmage-sealed-r"
+   ]
+  },
+  {
+   "id": "kb:V33",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "雷茲被動的「法強 → 最大魔力」算式（creator lead 6afab21c000000002b0043da 0:28）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V33"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "雙招連擊 + 因心成體 + 峽谷製造者 / 巫妖思維的循環只缺這一環；定下來就能算「循環增益」與後期法強，不必再測整套",
+   "test": "訓練模式或自訂遊戲：1 級雷茲買藍水晶 + 無用大棒 + 爆裂魔杖（110 法強），讀面板最大魔力：666 = 每 100 法強 +10% 總魔力、633 = 只乘額外魔力、660 = 每滿 100 才跳",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afab21c000000002b0043da",
+    "t": "0:28"
+   },
+   "related": [
+    "creator:erdeng-6afab21c-ryze-mana-loop"
+   ]
+  },
+  {
+   "id": "kb:V34",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "命定灰燼的灼燒會不會延長命定武器的 3 秒判定（creator lead e3cpL_FY_Ac 1:08）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V34"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說灼燒讓判定從 3 秒變 6 秒；Riot 說明只寫「過去 3 秒內受過你傷害」，灼燒每跳算不算沒寫",
+   "test": "自訂大混戰：帶命定武器 + 命定灰燼，技能打敵方機器人一下就停手，4–5 秒後讓隊友擊殺，看升級數有沒有 +1（+1 = 灼燒算）",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "e3cpL_FY_Ac",
+    "t": "1:08"
+   },
+   "related": [
+    "creator:xianyanbao-e3cpL_FY_Ac-fated-ashes-window"
+   ]
+  },
+  {
+   "id": "kb:V4",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "藍寶小蜜蜂指南數字過時",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V4"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "`src/content/guides/rumble-bees-combo.ts` 還寫「75 到 200」，26.22 已改 75-140、蜂巢飛行 1.1 秒；文中「約 300」的估算也要重算",
+   "test": "照 [RIOT] 26.22 改數字，重算估算",
+   "who": "R（已有）→ 高玩專區串",
+   "state": "開放，可直接做",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V5",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "26.23 新卡說明與新主秀",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V5"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "PBE 11/11：4 張新卡有說明、4 個新主秀（§3 26.23）",
+   "test": "Riot 26.23 版本說明確認上線內容",
+   "who": "R",
+   "state": "等 11/18",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V6",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "拍拍鼓勵是否被關",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V6"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "answered",
+   "gap": null,
+   "test": "26.22 ARAMKit（11/6）沒有它的列；Mini 讀正式服 KIWI 池；Jason 只要看到一次就截圖（看到一次 = 還在池裡）",
+   "who": "J、M、AK",
+   "state": "已解（11/11）：正式服 kiwi.bin 雖列入但站上已標停用，PBE 26.23 池子已無此卡",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V7",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "36 張「正式服可用」但 ARAMKit 26.22 沒有列",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V7"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "可能不在池子裡卻還顯示在站上",
+   "test": "Mini 讀正式服 26.22 KIWI 清單逐張對；等 ARAMKit 下一次發布再比。名單（2026-11-07）：Spirit Bomb、Forged By The Master、Tooth Fairy、Yowch, My Coins!、Endless Decimation、Shark Bait、Nature is Healing、Hellbent、Shark Tempest、Snowblast、Surge Field、Devil on Your Shoulder、Guilty Pleasure、Orbital Laser、Pat On The Back、Perseverance、Quantum Computing、Slow Cooker、Squishy Slappy Grab、Upgrade Mikael's Blessing、Fully Automated、ReEnergize、Snap Back、Virtuous Cycle、Dust To Diamonds、Do or Die、Don't Stop Cleavin'、Doran's Biggest Fan、Drink Up、Time Warp: Heartsteel、Haste Makes Waste、Stabby Stabby、Upgrade: Deathfire Grasp、Upgrade: Innervating Locket、Upgrade: Zz'Rot Portal、Reload",
+   "who": "M、AK",
+   "state": "開放；增幅池串負責",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V8",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "增幅勝率禁令是否涵蓋大混戰",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V8"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "涵蓋的話，站上和 overlay 的增幅勝率都要拿掉才過得了審",
+   "test": "Developer Portal 登記時直接問",
+   "who": "J",
+   "state": "開放；等 Jason 決定由哪條串負責",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V9",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "隊友實力分能不能過審",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V9"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "Riot 禁 MMR/ELO 計算器",
+   "test": "同 V8，一起問",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:confirmed-bc28ca543b",
+   "bucket": "mechanism",
+   "kind": "rule",
+   "statement": "26.22 新卡只有 2 張（崛起、一片歌手），不是 6 張",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-19",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 已確認"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "[RIOT] 26.22 公告 + [CDRAGON] PBE 比對，2026-11-03"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "related": []
+  }
+ ]
+}

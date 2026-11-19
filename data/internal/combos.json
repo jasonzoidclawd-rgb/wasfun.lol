@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-18T10:58:15.648901+00:00",
+  "scraped_at": "2026-11-19T03:38:45.386452+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -635,6 +635,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -1344,6 +1351,13 @@
       "champion": "ahri",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ahri",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -2189,6 +2203,13 @@
     },
     {
       "champion": "akshan",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "akshan",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -2730,6 +2751,13 @@
       "champion": "alistar",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "alistar",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -3414,6 +3442,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "ambessa",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -4018,6 +4053,13 @@
       "champion": "amumu",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -5031,6 +5073,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "annie",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -6550,6 +6599,13 @@
     },
     {
       "champion": "aurora",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "aurora",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -7271,6 +7327,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -7847,6 +7910,13 @@
       "champion": "bard",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "bard",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -8804,6 +8874,13 @@
     },
     {
       "champion": "blitzcrank",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "blitzcrank",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -9368,6 +9445,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "brand",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "brand",
@@ -11380,6 +11464,13 @@
     },
     {
       "champion": "camille",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "camille",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -11916,6 +12007,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "cassiopeia",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "cassiopeia",
@@ -12600,6 +12698,13 @@
       "champion": "chogath",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "chogath",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -13879,6 +13984,13 @@
     },
     {
       "champion": "darius",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "darius",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -14450,6 +14562,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "diana",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "diana",
@@ -15153,6 +15272,13 @@
     },
     {
       "champion": "draven",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "draven",
       "augment": "Upgrade Stormsurge",
       "augmentSlug": "upgrade-stormsurge",
       "tier": "C",
@@ -15932,6 +16058,13 @@
       "champion": "ekko",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ekko",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -17017,6 +17150,13 @@
       "champion": "evelynn",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "evelynn",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -19080,6 +19220,13 @@
     },
     {
       "champion": "fizz",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "fizz",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -19677,6 +19824,13 @@
       "champion": "galio",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "galio",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -20482,6 +20636,13 @@
       "champion": "garen",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "garen",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -21775,6 +21936,13 @@
     },
     {
       "champion": "gragas",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "gragas",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -23763,6 +23931,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -24236,6 +24411,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "hwei",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "hwei",
@@ -24869,6 +25051,13 @@
     },
     {
       "champion": "illaoi",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "illaoi",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -26136,6 +26325,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ivern",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -26754,6 +26950,13 @@
       "champion": "janna",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "janna",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -30665,6 +30868,13 @@
     },
     {
       "champion": "karma",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "karma",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -31437,6 +31647,13 @@
       "champion": "kassadin",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "kassadin",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -32744,6 +32961,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kayn",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -33948,6 +34172,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "khazix",
       "augment": "Upgrade Stormsurge",
       "augmentSlug": "upgrade-stormsurge",
       "tier": "C",
@@ -35002,6 +35233,13 @@
       "augmentSlug": "searing-dawn",
       "tier": "C",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "kled",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "kled",
@@ -35971,6 +36209,13 @@
     },
     {
       "champion": "ksante",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "ksante",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -36556,6 +36801,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "leblanc",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "leblanc",
@@ -37588,6 +37840,13 @@
     },
     {
       "champion": "leona",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "leona",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -38166,6 +38425,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lillia",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "lillia",
@@ -38785,6 +39051,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -39326,6 +39599,13 @@
       "champion": "locke",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "locke",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -40444,6 +40724,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lulu",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -41027,6 +41314,13 @@
       "champion": "lux",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lux",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -41699,6 +41993,13 @@
       "champion": "malphite",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -42397,6 +42698,13 @@
     },
     {
       "champion": "malzahar",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "malzahar",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -42868,6 +43176,13 @@
       "champion": "maokai",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "maokai",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -44273,6 +44588,13 @@
     },
     {
       "champion": "milio",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "milio",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -46230,6 +46552,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "morgana",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "morgana",
@@ -46898,6 +47227,13 @@
     },
     {
       "champion": "naafiri",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "naafiri",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -47474,6 +47810,13 @@
       "champion": "nami",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nami",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -48515,6 +48858,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nautilus",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -49063,6 +49413,13 @@
       "champion": "neeko",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "neeko",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -50176,6 +50533,13 @@
       "champion": "nilah",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "nilah",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -51245,6 +51609,13 @@
     },
     {
       "champion": "nunu",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nunu",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -51863,6 +52234,13 @@
       "champion": "olaf",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "olaf",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -52526,6 +52904,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "orianna",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -54633,6 +55018,13 @@
     },
     {
       "champion": "pyke",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "pyke",
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "C",
@@ -56327,6 +56719,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rakan",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -56898,6 +57297,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "rammus",
@@ -58121,6 +58527,13 @@
       "champion": "rell",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rell",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -60226,6 +60639,13 @@
     },
     {
       "champion": "riven",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "riven",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -60851,6 +61271,13 @@
       "champion": "rumble",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rumble",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -61514,6 +61941,13 @@
     },
     {
       "champion": "ryze",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ryze",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -62120,6 +62554,13 @@
       "augmentSlug": "searing-dawn",
       "tier": "C",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "samira",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "samira",
@@ -62769,6 +63210,13 @@
       "champion": "sejuani",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sejuani",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -63831,6 +64279,13 @@
     },
     {
       "champion": "seraphine",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "seraphine",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -64470,6 +64925,13 @@
       "champion": "sett",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "sett",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -68598,6 +69060,13 @@
     },
     {
       "champion": "soraka",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "soraka",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -69232,6 +69701,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "swain",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "swain",
@@ -69914,6 +70390,13 @@
     },
     {
       "champion": "sylas",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sylas",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -70441,6 +70924,13 @@
       "champion": "syndra",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "syndra",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -71073,6 +71563,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tahmkench",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "tahmkench",
@@ -72107,6 +72604,13 @@
       "champion": "talon",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "talon",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -73323,6 +73827,13 @@
     },
     {
       "champion": "thresh",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "thresh",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -74480,6 +74991,13 @@
       "champion": "trundle",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "trundle",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -76172,6 +76690,13 @@
     },
     {
       "champion": "twitch",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "twitch",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -77231,6 +77756,13 @@
       "champion": "urgot",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "urgot",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -78897,6 +79429,13 @@
       "champion": "veigar",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -79623,6 +80162,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -80192,6 +80738,13 @@
       "champion": "vex",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vex",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -81975,6 +82528,13 @@
     },
     {
       "champion": "viktor",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -82502,6 +83062,13 @@
       "champion": "vladimir",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vladimir",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -83718,6 +84285,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "warwick",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -84264,6 +84838,13 @@
     },
     {
       "champion": "xayah",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "xayah",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -84763,6 +85344,13 @@
       "champion": "xerath",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "xerath",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -86721,6 +87309,13 @@
     },
     {
       "champion": "yone",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "yone",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -87299,6 +87894,13 @@
       "augmentSlug": "searing-dawn",
       "tier": "C",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "yorick",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "yorick",
@@ -89110,6 +89712,13 @@
       "champion": "zaahen",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "zaahen",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -89549,6 +90158,13 @@
     },
     {
       "champion": "zac",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zac",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -90181,6 +90797,13 @@
       "champion": "zed",
       "augment": "Salvation",
       "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "zed",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -91173,6 +91796,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Snap Back",
       "augmentSlug": "snap-back",
       "tier": "C",
@@ -91714,6 +92344,13 @@
       "champion": "zilean",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -92864,6 +93501,13 @@
       "augmentSlug": "sap-magic",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
     },
     {
       "champion": "zyra",
