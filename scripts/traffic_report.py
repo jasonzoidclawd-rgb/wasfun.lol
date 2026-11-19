@@ -329,8 +329,9 @@ def collect_search_console(credentials_json: str | None, site: str, today: date,
                 return {"status": "no_data"}
             total = max(reported, key=lambda r: r["keys"][0])
             day = date.fromisoformat(total["keys"][0])
-            first_incomplete = (dates.get("metadata") or {}).get("first_incomplete_date")
-            provisional = bool(first_incomplete and day.isoformat() >= first_incomplete)
+            metadata = dates.get("metadata") or {}
+            first_incomplete = metadata.get("first_incomplete_date") or metadata.get("firstIncompleteDate")
+            provisional = day == today or bool(first_incomplete and day.isoformat() >= first_incomplete)
         params = {"startDate": day.isoformat(), "endDate": day.isoformat(), "rowLimit": TOP_N,
                   "dataState": "all" if latest else "final"}
         if not latest:

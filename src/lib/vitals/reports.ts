@@ -74,9 +74,21 @@ function latestReading(comments: Comment[]): Reading | null {
     try {
       const item: Reading = JSON.parse(marker);
       if (!Number.isFinite(Date.parse(item.at)) || (latest && Date.parse(latest.at) >= Date.parse(item.at))) continue;
-      const sources = [item.clarity, item.google, item.bing];
-      if (sources.some(source => source && Object.values(source).some(value =>
-        Array.isArray(value) && !value.every(row => row && typeof row.label === "string" && count(row.value) !== null)))) continue;
+      const validRows = (rows: unknown) => Array.isArray(rows) && rows.every(row =>
+        row && typeof row.label === "string" && count(row.value) !== null &&
+        (row.clicks === undefined || count(row.clicks) !== null));
+      const { clarity, google, bing } = item;
+      if (clarity && (![clarity.sessions, clarity.visitors, clarity.bots].every(n => count(n) !== null) ||
+        ![clarity.countries, clarity.pages, clarity.devices, clarity.referrers].every(validRows))) continue;
+      if (google && (!validRows(google.queries) || !validRows(google.countries) ||
+        count(google.clicks) === null || count(google.impressions) === null || !/^\d{4}-\d{2}-\d{2}$/.test(google.day))) continue;
+      if (bing && (!validRows(bing.queries) || !validRows(bing.pages) ||
+        count(bing.clicks) === null || count(bing.impressions) === null)) continue;
+      // A count collected during the same Pacific reporting day is partial
+      // even if Search Console omitted its incomplete-date metadata.
+      if (google && new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(item.at)) === google.day) {
+        google.provisional = true;
+      }
       latest = item;
     } catch { /* Keep the last valid report. */ }
   }
