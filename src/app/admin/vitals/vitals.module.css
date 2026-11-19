@@ -68,3 +68,14 @@
   .chart figcaption span { display: block; }
   .chart svg text { font-size: 17px; }
 }
+.releaseDetails > :is(.pair, p) { margin-block: 8px; }
+.breakdown { padding: 12px 16px; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); min-width: 0; }
+.breakdown figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.breakdown strong { color: #eeebf8; font-size: 1rem; }
+.breakdown ol { display: grid; gap: 8px; }
+.breakdown li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 2px 10px; }
+.breakdown li span { overflow-wrap: anywhere; }
+.breakdown b { color: #eeebf8; font-variant-numeric: tabular-nums; }
+.breakdown meter { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--jade); }
+.breakdown meter::-webkit-meter-bar { border: 0; background: var(--edge); }
+.breakdown meter::-webkit-meter-optimum-value { background: var(--jade); }

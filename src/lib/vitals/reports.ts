@@ -1,4 +1,7 @@
-type SeriesKey = "sessions" | "visitors" | "clicks" | "impressions" | "downloads" | "updates" | "games";
+const seriesKeys = ["sessions", "visitors", "bots", "clicks", "impressions", "bingClicks", "bingImpressions",
+  "downloads", "updates", "games"] as const;
+type SeriesKey = typeof seriesKeys[number];
+export type ReportRow = { label: string; value: number; clicks?: number };
 
 export type Metric = { day: string; value: number; capped?: boolean };
 
@@ -8,9 +11,55 @@ function count(value: unknown): number | null {
 
 type Comment = { body?: string; user?: { login?: string; type?: string } };
 
+function section(body: string, title: string): string {
+  return body.split(/^### /m).find((part) => part.startsWith(title))?.split("<!--")[0] ?? "";
+}
+
+function nestedRows(report: string, heading: string): ReportRow[] {
+  const lines = report.split("\n");
+  const start = lines.findIndex((line) => line.startsWith(`- ${heading}（`));
+  if (start < 0) return [];
+  const rows: ReportRow[] = [];
+  for (const line of lines.slice(start + 1)) {
+    if (!line.startsWith("  - ")) break;
+    const row = line.match(/^  - (.+?)(?: |(?<=」))(\d+)(?:／(\d+))?$/);
+    if (row) rows.push({ label: row[1].replace(/^`(.*)`$|^「(.*)」$/u, "$1$2"), value: Number(row[2]),
+      ...(row[3] === undefined ? {} : { clicks: Number(row[3]) }) });
+  }
+  return rows;
+}
+
+function inlineRows(report: string, heading: string): ReportRow[] {
+  const prefix = `- ${heading}（曝光）：`;
+  const raw = report.split("\n").find((line) => line.startsWith(prefix))?.slice(prefix.length) ?? "";
+  return Array.from(raw.matchAll(/(?:^|、)(?:「([^」]+)」|([^、]+?))\s*(\d+)(?=、|$)/gu),
+    ([, query, country, value]) => ({ label: (query ?? country).trim(), value: Number(value) }));
+}
+
+export function readBreakdowns(body: string) {
+  const clarity = section(body, "網站造訪（Microsoft Clarity）");
+  const google = section(body, "Google 搜尋（Search Console）");
+  const bing = section(body, "Bing 搜尋");
+  return {
+    countries: nestedRows(clarity, "國家／地區"),
+    pages: nestedRows(clarity, "熱門頁面"),
+    referrers: nestedRows(clarity, "來源"),
+    devices: nestedRows(clarity, "裝置"),
+    googleCountries: inlineRows(google, "國家"),
+    googleQueries: inlineRows(google, "搜尋字詞"),
+    bingPages: nestedRows(bing, "頁面"),
+    bingQueries: nestedRows(bing, "搜尋字詞"),
+    bingDay: bing.match(/Bing 最新資料到 (\d{4}-\d{2}-\d{2})/)?.[1] ?? null,
+    bingStatus: bing.includes("找不到已驗證的 wasfun.lol") ? "property" as const
+      : bing.includes("讀取失敗") ? "error" as const
+      : bing.includes("尚未設定") ? "unconfigured" as const
+      : "unavailable" as const,
+  };
+}
+
 export function readReports(comments: Comment[]) {
   const series = Object.fromEntries(
-    ["sessions", "visitors", "clicks", "impressions", "downloads", "updates", "games"].map((key) => [key, new Map<string, Metric>()]),
+    seriesKeys.map((key) => [key, new Map<string, Metric>()]),
   ) as Record<SeriesKey, Map<string, Metric>>;
   const states = comments.flatMap(({ body, user }) => {
     const marker = body?.match(/<!-- traffic-report-state (.+) -->/)?.[1];
@@ -34,6 +83,9 @@ export function readReports(comments: Comment[]) {
     const day = new Date(time + 8 * 3600_000).toISOString().slice(0, 10);
     add("sessions", day, state.clarity?.sessions);
     add("visitors", day, state.clarity?.users);
+    add("bots", day, state.clarity?.bots);
+    add("bingClicks", day, state.bing?.clicks_7d);
+    add("bingImpressions", day, state.bing?.impressions_7d);
     add("downloads", day, state.downloads?.installers);
     add("updates", day, state.downloads?.update_checks);
     const search = state.search_console;
@@ -45,14 +97,25 @@ export function readReports(comments: Comment[]) {
     const games = body.match(/上傳對局：過去 24 小時 (\d+) 場，過去 7 天 (\d+)(\+)? 場/);
     const capped = Boolean(games?.[3] && !a);
     add("games", day, count(a?.games) ?? (games ? Number(games[1]) : null), capped);
-    const devices = body.match(/匿名安裝（對局分享）共 (\d+) 個/);
-    const linked = body.match(/登入帳號綁定的裝置共 (\d+) 台/);
-    const users = body.match(/帳號共 (\d+) 個/);
+    const devices = body.match(/匿名安裝（對局分享）共 (\d+) 個，新增 (\d+)/);
+    const linked = body.match(/登入帳號綁定的裝置共 (\d+) 台，新綁定 (\d+)/);
+    const users = body.match(/帳號共 (\d+) 個，過去 24 小時新增 (\d+)、登入 (\d+)/);
+    const anonymousUploaders = count(a?.uploading_anonymous_devices_24h);
+    const linkedUploaders = count(a?.uploading_linked_devices_24h);
     latest = {
       at: new Date(time).toISOString(),
       anonymous: devices ? Number(devices[1]) : null,
       linked: linked ? Number(linked[1]) : null,
       accounts: users ? Number(users[1]) : null,
+      newAccounts: users ? Number(users[2]) : null,
+      signedIn: users ? Number(users[3]) : null,
+      newAnonymous: devices ? Number(devices[2]) : null,
+      newLinked: linked ? Number(linked[2]) : null,
+      uploaders24h: anonymousUploaders !== null && linkedUploaders !== null
+        ? anonymousUploaders + linkedUploaders
+        : null,
+      breakdowns: readBreakdowns(body),
+      bingReported: count(state.bing?.clicks_7d) !== null,
       games7d: count(a?.games_7d) ?? (games ? Number(games[2]) : null),
       games24h: count(a?.games) ?? (games ? Number(games[1]) : null),
       capped,
