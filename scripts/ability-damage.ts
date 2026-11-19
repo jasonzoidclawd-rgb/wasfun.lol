@@ -46,6 +46,9 @@ export interface BinSpell {
   SpellCalculationsModeOverride?: ModeBlock<"Calculations", Record<string, BinCalculation>>;
   "{66185ec4}"?: ModeBlock<"Calculations", Record<string, BinCalculation>>;
   mEffectAmount?: Array<{ value?: number[] }>;
+  cooldownTime?: number[];
+  cooldownTimeModeOverride?: ModeBlock<"value", number[]>;
+  "{f9c2333e}"?: ModeBlock<"value", number[]>;
   mClientData?: {
     mTooltipData?: {
       mLists?: {
@@ -348,6 +351,21 @@ export function spellObject<T>(bin: Record<string, T>, spellName: string): T | u
     if (fallback === undefined && path.toLowerCase().endsWith(loose)) fallback = value;
   }
   return fallback;
+}
+
+/**
+ * A spell's cooldown list as ARAM: Mayhem plays it: the mode's own list when the
+ * spell has one (26.23: 32 spells, Ashe W 18/17/16/15/14 where the Rift has
+ * 18/14.5/11/7.5/4; Garen W, K'Sante W and Thresh W match Riot's 26.20 notes),
+ * else the Rift's. The bins print the override field as the hash {f9c2333e}.
+ */
+export function mayhemCooldown(spell: BinSpell | undefined): number[] | undefined {
+  for (const overrides of [spell?.cooldownTimeModeOverride, spell?.["{f9c2333e}"]]) {
+    for (const [mode, block] of Object.entries(overrides ?? {})) {
+      if (MAYHEM.has(mode) && block?.value?.length) return block.value;
+    }
+  }
+  return spell?.cooldownTime;
 }
 
 export type LevelUpNumbers = { baseDamage?: number[]; ratios: AbilityRatios };

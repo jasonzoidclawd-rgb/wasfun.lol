@@ -526,7 +526,9 @@ class Evaluation:
             return None if stacks is None or scale is None else scale * stacks
         if kind == "ByCharLevelFormulaCalculationPart":
             # `values` is indexed by level (values[0] is level 0): Katarina passive values[1] 68.18 and
-            # values[18] 240.02 = wiki "68 - 240 (based on level)".
+            # values[18] 240.02 = wiki "68 - 240 (based on level)". It holds where values[0] is not 0 too:
+            # Lux passive [20, 30, ... 200 at 18] = wiki 30 - 200 (14.7 raised it from 20 - 190), Nautilus
+            # passive [8, 14, ... 116 at 18] = wiki 14 - 116 (13.3, from 8 - 110). A blind checker read both from 0.
             level, table = self._level(), part.get("values")
             if level is None:
                 return None
