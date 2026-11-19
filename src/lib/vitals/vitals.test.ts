@@ -43,3 +43,65 @@ describe("overlay and traffic reports", () => {
     expect(report.latest).toMatchObject({ games24h: 27, uploaders: 3, repeatDevices: null });
   });
 });
+
+describe("traffic source coverage", () => {
+  const author = { login: "github-actions[bot]", type: "Bot" };
+
+  it("reads the Clarity and Search Console breakdowns and Bing property error from existing reports", () => {
+    const report = readReports([{ user: author, body: [
+      "### 網站造訪（Microsoft Clarity）",
+      "- 來源（工作階段）",
+      "  - bing 3",
+      "  - chatgpt.com 3",
+      "- 熱門頁面（工作階段）",
+      "  - `/ko/tier-list/prismatic?utm_source=chatgpt.com` 2",
+      "### Google 搜尋（Search Console）",
+      "- 國家（曝光）：TUR 5、USA 58",
+      "- 搜尋字詞（曝光）：「aram crimson」2、「spell、item 2」1",
+      "### Bing 搜尋（也供應 ChatGPT 搜尋與 Copilot）",
+      "- ⚠️ 讀取失敗：這把金鑰的帳號裡找不到已驗證的 wasfun.lol 網站",
+      '<!-- traffic-report-state {"generated_at":"2026-11-18T22:54:52Z","clarity":{"bots":0}} -->',
+    ].join("\n") }]);
+    expect(report.latest?.breakdowns).toMatchObject({
+      referrers: [{ label: "bing", value: 3 }, { label: "chatgpt.com", value: 3 }],
+      pages: [{ label: "/ko/tier-list/prismatic?utm_source=chatgpt.com", value: 2 }],
+      googleCountries: [{ label: "TUR", value: 5 }, { label: "USA", value: 58 }],
+      googleQueries: [{ label: "aram crimson", value: 2 }, { label: "spell、item 2", value: 1 }],
+      bingStatus: "property",
+    });
+    expect(report.series.bots.get("2026-11-19")?.value).toBe(0);
+    expect(report.series.bingClicks.size).toBe(0);
+  });
+
+  it("charts a successful zero-click Bing reading and preserves page/query impressions and clicks", () => {
+    const report = readReports([{ user: author, body: [
+      "### Bing 搜尋",
+      "- 過去 7 天（Bing 最新資料到 2026-11-19）：點擊 0，曝光 4",
+      "- 搜尋字詞（近 14 天，曝光／點擊）",
+      "  - 「aram mayhem」4／0",
+      "- 頁面（近 14 天，曝光／點擊）",
+      "  - `/augments` 4／0",
+      '<!-- traffic-report-state {"generated_at":"2026-11-19T22:54:52Z","bing":{"clicks_7d":0,"impressions_7d":4}} -->',
+    ].join("\n") }]);
+    expect(report.latest?.bingReported).toBe(true);
+    expect(report.latest?.breakdowns).toMatchObject({
+      bingDay: "2026-11-19",
+      bingQueries: [{ label: "aram mayhem", value: 4, clicks: 0 }],
+      bingPages: [{ label: "/augments", value: 4, clicks: 0 }],
+    });
+    expect(report.series.bingClicks.get("2026-11-20")?.value).toBe(0);
+    expect(report.series.bingImpressions.get("2026-11-20")?.value).toBe(4);
+  });
+});
+
+it("keeps intraday traffic outside the daily series and ignores non-runner comments", () => {
+  const user = { login: "github-actions[bot]", type: "Bot" };
+  const at = "2026-11-20T02:15:00Z";
+  const body = '<!-- traffic-vitals-reading ' + JSON.stringify({ at, clarity: { sessions: 4,
+    visitors: 2, bots: 0, pages: [], referrers: [], devices: [], countries: [] }, google: null, bing: null, bingStatus: "property" }) + ' -->';
+  const malformed = body.replace(at, "2026-11-21T02:15:00Z").replace('"pages":[]', '"missing":[]');
+  const history = readReports([{ user, body }, { user, body: malformed }, { user: { login: "other", type: "User" }, body: body.replace(at, "2026-11-21T03:00:00Z") }]);
+  expect(history.traffic?.clarity?.sessions).toBe(4);
+  expect(history.traffic?.at).toBe(at);
+  expect(history.series.sessions.size).toBe(0);
+});

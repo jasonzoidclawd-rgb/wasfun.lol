@@ -9,6 +9,7 @@ name: Daily traffic report
 on:
   schedule:
     - cron: '7 16 * * *'
+    - cron: '7 4 * * *' # Midday Taipei. Refresh dashboard traffic only.
   workflow_dispatch:
 
 concurrency:
@@ -46,6 +47,8 @@ jobs:
         run: python3 -m pip install --quiet google-auth requests
 
       - name: Build and post the report
+        env:
+          INTRADAY: ${{ github.event.schedule == '7 4 * * *' }}
         run: |
           gh label create traffic-report --color 0E8A16 --description "Daily traffic report" 2>/dev/null || true
           issue=$(gh issue list --label traffic-report --state open --limit 1 --json number --jq '.[0].number')
@@ -59,5 +62,12 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments?since=$since&per_page=100" \
             --jq '[.[] | select(.body | contains("traffic-report-state"))] | last | .body // ""' > previous.md
 
-          python3 scripts/traffic_report.py --previous previous.md --out report.md
+          if [ "$INTRADAY" = true ]; then
+            python3 scripts/traffic_report.py --vitals-only --out report.md
+          else
+            python3 scripts/traffic_report.py --previous previous.md --out report.md
+          fi
           gh issue comment "$issue" --body-file report.md
+
+      - name: Refresh private dashboard report history
+        run: python3 scripts/sync_vitals_reports.py

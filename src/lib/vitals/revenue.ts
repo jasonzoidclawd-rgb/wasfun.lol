@@ -1,0 +1,110 @@
+import Stripe from "stripe";
+import { adsensePublisherId } from "@/lib/ads/adsense";
+
+type Days = 7 | 30 | 90;
+export type RevenueReading =
+  | { status: "ok"; value: string }
+  | { status: "not-connected" | "unavailable" };
+
+const notConnected: RevenueReading = { status: "not-connected" };
+const unavailable: RevenueReading = { status: "unavailable" };
+const dayMs = 86_400_000;
+
+function money(amount: number, currency: string): string {
+  return new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "code" }).format(amount);
+}
+
+async function adsenseEarnings(days: Days, now: number): Promise<RevenueReading> {
+  const publisher = adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
+  const credentials = process.env.WASFUN_ADSENSE_OAUTH_JSON;
+  if (!publisher || !credentials) return notConnected;
+
+  // AdSense requires an authorized publisher. A Search Console service account
+  // and the public ad tag cannot read an AdSense report.
+  const { client_id, client_secret, refresh_token } = JSON.parse(credentials);
+  if (![client_id, client_secret, refresh_token].every((v) => typeof v === "string" && v.length > 0)) return unavailable;
+  const signal = AbortSignal.timeout(6_000);
+  const token = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST", cache: "no-store", signal,
+    body: new URLSearchParams({ grant_type: "refresh_token", client_id, client_secret, refresh_token }),
+  });
+  if (!token.ok) return unavailable;
+  const { access_token } = await token.json();
+  if (typeof access_token !== "string" || !access_token) return unavailable;
+
+  const query = new URLSearchParams({
+    metrics: "ESTIMATED_EARNINGS", filters: "OWNED_SITE_DOMAIN_NAME==wasfun.lol", currencyCode: "USD",
+    reportingTimeZone: "GOOGLE_TIME_ZONE",
+  });
+  // GOOGLE_TIME_ZONE is America/Los_Angeles. Use calendar arithmetic across
+  // daylight-saving transitions so the last N report dates include today.
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date(now));
+  const end = Date.parse(today + "T00:00:00Z");
+  for (const [prefix, at] of [["startDate", end - (days - 1) * dayMs], ["endDate", end]] as const) {
+    const date = new Date(at);
+    query.set(prefix + ".year", String(date.getUTCFullYear()));
+    query.set(prefix + ".month", String(date.getUTCMonth() + 1));
+    query.set(prefix + ".day", String(date.getUTCDate()));
+  }
+  const result = await fetch(`https://adsense.googleapis.com/v2/accounts/${publisher}/reports:generate?${query}`, {
+    headers: { Authorization: `Bearer ${access_token}` }, cache: "no-store", signal,
+  });
+  if (!result.ok) return unavailable;
+  const report = await result.json();
+  const value = report.totals?.cells?.[0]?.value;
+  if (report.headers?.[0]?.name !== "ESTIMATED_EARNINGS" || typeof value !== "string" ||
+      !value.trim() || !Number.isFinite(Number(value))) return unavailable;
+  return { status: "ok", value: money(Number(value), "USD") };
+}
+
+async function paidInvoices(days: Days, now: number): Promise<RevenueReading> {
+  const key = process.env.WASFUN_VITALS_STRIPE_READ_KEY?.trim() || process.env.STRIPE_SECRET_KEY?.trim();
+  const monthly = process.env.STRIPE_PRICE_MEMBER_MONTHLY?.trim();
+  const yearly = process.env.STRIPE_PRICE_MEMBER_YEARLY?.trim();
+  if (!key || (!monthly && !yearly)) return notConnected;
+  if (!/^(sk|rk)_live_/.test(key)) return unavailable;
+
+  const stripe = new Stripe(key, { maxNetworkRetries: 0, timeout: 3_000 });
+  const prices = new Set([monthly, yearly].filter(Boolean));
+  const deadline = Date.now() + 7_000;
+  const created = { gte: Math.floor((now - days * dayMs) / 1_000), lte: Math.floor(now / 1_000) };
+  const amounts = new Map<string, number>();
+  for await (const invoice of stripe.invoices.list({ status: "paid", created, limit: 100 })) {
+    if (!invoice.livemode || Date.now() > deadline) return unavailable;
+    let matching = false;
+    let other = false;
+    const lines = invoice.lines.has_more
+      ? stripe.invoices.listLineItems(invoice.id!, { limit: 100 })
+      : invoice.lines.data;
+    for await (const line of lines) {
+      if (Date.now() > deadline) return unavailable;
+      const price = line.pricing?.price_details?.price;
+      if (typeof price === "string" && prices.has(price)) matching = true;
+      else other = true;
+    }
+    if (!matching) continue;
+    // Discounts, account credits and taxes on a mixed invoice cannot reliably
+    // be allocated to this site's plans using amount_paid.
+    if (other) return unavailable;
+    amounts.set(invoice.currency, (amounts.get(invoice.currency) ?? 0) + invoice.amount_paid);
+  }
+  if (!amounts.size) return { status: "ok", value: "No paid invoices in range" };
+  const values = [...amounts.entries()].sort().map(([code, amount]) => {
+    // ISK and UGX are transmitted in hundredths despite their zero-decimal ISO format.
+    const digits = code === "isk" || code === "ugx" ? 2 :
+      new Intl.NumberFormat("en", { style: "currency", currency: code }).resolvedOptions().maximumFractionDigits ?? 2;
+    return money(amount / 10 ** digits, code);
+  });
+  return { status: "ok", value: values.join(" + ") };
+}
+
+export async function loadRevenue(days: Days = 30) {
+  const now = Date.now();
+  const [adsense, stripe] = await Promise.all([
+    adsenseEarnings(days, now).catch(() => unavailable),
+    paidInvoices(days, now).catch(() => unavailable),
+  ]);
+  return { adsense, stripe };
+}
