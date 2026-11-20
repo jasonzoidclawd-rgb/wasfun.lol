@@ -41,10 +41,23 @@ type ClarityFunction = ((command: string, ...args: unknown[]) => void) & {
 declare global {
   interface Window {
     clarity?: ClarityFunction;
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 const CLARITY_SCRIPT_ID = "clarity-analytics-script";
+const GA_SCRIPT_ID = "ga4-analytics-script";
+
+/**
+ * EEA, UK and Switzerland, where Google Analytics stores no cookies until the
+ * visitor allows it (Clarity's own Consent Mode already does the same there).
+ */
+const ANALYTICS_CONSENT_REGIONS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+  "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+  "IS", "LI", "NO", "GB", "CH",
+];
 
 let senderOverride: AnalyticsSender | null = null;
 
@@ -64,12 +77,54 @@ function clarityProjectId(): string | null {
  */
 export function analyticsAllowed(): boolean {
   if (typeof window === "undefined" || !clarityProjectId()) return false;
+  return !visitorOptedOut();
+}
 
+function visitorOptedOut(): boolean {
   try {
-    return parseStoredConsent(window.localStorage.getItem(CONSENT_STORAGE_KEY)) !== "denied";
+    return parseStoredConsent(window.localStorage.getItem(CONSENT_STORAGE_KEY)) === "denied";
   } catch {
-    return true;
+    return false;
   }
+}
+
+/** Google Analytics 4 measurement id; unset or malformed keeps gtag.js off. */
+function gaMeasurementId(): string | null {
+  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  return id && /^G-[A-Z0-9]{4,16}$/.test(id) ? id : null;
+}
+
+/**
+ * Load gtag.js once a measurement id is configured, unless the visitor opted
+ * out. Page views come from GA4's enhanced measurement (history changes), so
+ * the wrapper's own events are not forwarded to it.
+ */
+export function enableGoogleAnalytics(): boolean {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  const id = gaMeasurementId();
+  if (!id || visitorOptedOut()) return false;
+  if (document.getElementById(GA_SCRIPT_ID)) return true;
+
+  window.dataLayer = window.dataLayer || [];
+  // gtag.js reads the arguments object itself, not an array copy of it.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
+  };
+  window.gtag("consent", "default", {
+    analytics_storage: "denied",
+    region: ANALYTICS_CONSENT_REGIONS,
+    wait_for_update: 500,
+  });
+  window.gtag("js", new Date());
+  window.gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+  const script = document.createElement("script");
+  script.id = GA_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+  document.head.appendChild(script);
+  return true;
 }
 
 function normalizeProperties(

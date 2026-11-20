@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
-import { CONTACT_EMAIL, LEGAL_LAST_UPDATED } from "@/lib/site";
+import { CONTACT_EMAIL, PRIVACY_LAST_UPDATED } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
@@ -27,7 +27,7 @@ export default async function PrivacyPage({
   setRequestLocale(locale);
   const t = await getTranslations("privacy");
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(LEGAL_LAST_UPDATED), // a calendar day: UTC, or a build west of UTC shows the day before
+    new Date(PRIVACY_LAST_UPDATED), // a calendar day: UTC, or a build west of UTC shows the day before
   );
 
   return (
