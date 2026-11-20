@@ -29,7 +29,7 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
   unverified_legacy: "patchSummaryUnverified",
   candidate_registry_present: "patchSummaryCandidate",
 };
-import { readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
+import { readAbilitiesFile, readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { augmentHeadlineCore, computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
@@ -63,7 +63,8 @@ import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
 import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { getStatsProvider } from "@/lib/data/stats-provider";
-import { augmentTooltip } from "@/lib/game-tooltips/data";
+import { augmentTooltip, championTooltips } from "@/lib/game-tooltips/data";
+import { abilityTerms, mentioningAbilities, type AbilityText } from "@/lib/augments/ability-mentions";
 import { GameTooltip } from "@/components/game/GameTooltip";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -500,6 +501,34 @@ export default async function AugmentDetailPage({
       .sort((a, b) => a.name.localeCompare(b.name, locale));
   }
   const eligiblePatch = eligible.length ? (loadBuildFeed<{ patch?: string }>()?.patch ?? null) : null;
+  // Spin To Win: mark each champion's abilities whose own Riot text says they spin (Jason 2026-11-20)
+  const terms = eligible.length ? abilityTerms(statId) : null;
+  if (terms) {
+    type Ability = LocalizedNameRecord & { key: string; description?: string; description_zh_TW?: string };
+    const { profiles } = await readAbilitiesFile<{ profiles: Record<string, { abilities?: Ability[] }> }>();
+    const plain = (parts: unknown[] | undefined) =>
+      (parts ?? []).map((p) => (typeof p === "string" ? p : " ")).join("").replace(/<[^>]+>/g, " ");
+    eligible = eligible.map((c) => {
+      const abilities = profiles[c.slug]?.abilities ?? [];
+      const en = championTooltips(c.slug, "en");
+      const zh = championTooltips(c.slug, "zh-TW");
+      const slot = (key: string) => (key === "passive" ? "P" : key.toUpperCase());
+      const texts: AbilityText[] = abilities.map((a) => ({
+        key: a.key,
+        nameEn: a.name,
+        nameZh: a.name_zh_TW ?? "",
+        textEn: `${a.description ?? ""} ${plain(en[slot(a.key)]?.text)}`,
+        textZh: `${a.description_zh_TW ?? ""} ${plain(zh[slot(a.key)]?.text)}`,
+      }));
+      const marked = mentioningAbilities(terms, texts).flatMap((m) => {
+        const a = abilities.find((x) => x.key === m.key);
+        return a ? [{ slot: slot(a.key), name: localizedName(a, locale) }] : [];
+      });
+      return { ...c, abilities: marked };
+    });
+    // champions with a marked ability first, each group in name order
+    eligible.sort((a, b) => Number(!a.abilities?.length) - Number(!b.abilities?.length));
+  }
   const kitLine =
     [...(augment.kit_tags ?? []).map(kitTagLabel), onlyFor ? tl("onlyChampions", { count: onlyFor }) : null].filter(Boolean).join(" · ") ||
     tl("anyChampion");
@@ -704,7 +733,7 @@ export default async function AugmentDetailPage({
             </section>
 
             {eligible.length > 0 && eligiblePatch && offeredCounts && (
-              <AugmentEligibleChampions name={augmentName} champions={eligible} roster={offeredCounts.roster} patch={eligiblePatch} source={getStatsProvider().name} />
+              <AugmentEligibleChampions name={augmentName} champions={eligible} roster={offeredCounts.roster} patch={eligiblePatch} source={getStatsProvider().name} marksAbilities={!!terms} />
             )}
 
             <EntityHotfixes englishName={augment.name} locale={locale} />

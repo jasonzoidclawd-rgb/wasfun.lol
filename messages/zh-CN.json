@@ -467,7 +467,8 @@
     "highRankNote": "高分段（约占全部对局的四分之一）的胜率；箭头是与全部分段的差距。",
     "eligibleTitle": "哪些英雄能拿到{name}",
     "eligibleLead": "{source} {patch} 版本的对局记录中，{roster} 位英雄里只有这 {count} 位选过{name}，其他英雄没有记录。",
-    "eligibleRule": "游戏没有公布谁能拿到、哪些技能算数；这份名单来自实际对局记录，不是 Riot 的数据。"
+    "eligibleRule": "游戏没有公布谁能拿到、哪些技能算数；这份名单来自实际对局记录，不是 Riot 的数据。",
+    "eligibleSpinNote": "英雄旁标出的技能，是 Riot 技能说明里写到“旋转”的技能（{marked} 位英雄有）。其他英雄的说明没写哪个技能会旋转。"
   },
   "items": {
     "title": "海克斯大乱斗装备",

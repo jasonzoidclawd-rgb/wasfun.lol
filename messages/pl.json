@@ -548,7 +548,8 @@
     "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami.",
     "eligibleTitle": "Bohaterowie, którzy dostają {name}",
     "eligibleLead": "W meczach patcha {patch} ({source}) {name} wybrało {count} z {roster} bohaterów. Pozostali bohaterowie nie mają żadnego zapisu.",
-    "eligibleRule": "Gra nie podaje, kto może to dostać ani które umiejętności się liczą, więc ta lista pochodzi z rozegranych meczów, a nie z danych Riot."
+    "eligibleRule": "Gra nie podaje, kto może to dostać ani które umiejętności się liczą, więc ta lista pochodzi z rozegranych meczów, a nie z danych Riot.",
+    "eligibleSpinNote": "Umiejętności przy bohaterze to te, których opis Riot mówi, że wirują ({marked} bohaterów). U pozostałych tekst Riot nie mówi, która umiejętność wiruje."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

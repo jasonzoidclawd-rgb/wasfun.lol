@@ -548,7 +548,8 @@
     "highRankNote": "Siegrate in der Gruppe hoher Ränge (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen.",
     "eligibleTitle": "Champions, die {name} bekommen",
     "eligibleLead": "In den Partien von Patch {patch} ({source}) haben {count} von {roster} Champions {name} gewählt. Für keinen anderen Champion gibt es einen Eintrag.",
-    "eligibleRule": "Das Spiel veröffentlicht nicht, wer es bekommen kann oder welche Fähigkeiten zählen. Diese Liste stammt aus gespielten Partien, nicht aus Riots Daten."
+    "eligibleRule": "Das Spiel veröffentlicht nicht, wer es bekommen kann oder welche Fähigkeiten zählen. Diese Liste stammt aus gespielten Partien, nicht aus Riots Daten.",
+    "eligibleSpinNote": "Neben einem Champion stehen die Fähigkeiten, deren Riot-Beschreibung sagt, dass sie wirbeln ({marked} Champions). Bei den übrigen sagt Riots Text nicht, welche Fähigkeit wirbelt."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

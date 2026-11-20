@@ -548,7 +548,8 @@
     "highRankNote": "Yüksek dereceler grubundaki kazanma oranı (maçların yaklaşık dörtte biri); ok tüm derecelerle karşılaştırır.",
     "eligibleTitle": "{name} alabilen şampiyonlar",
     "eligibleLead": "{patch} yaması maçlarında ({source}) {roster} şampiyondan yalnızca {count} tanesi {name} seçti. Diğer şampiyonlar için kayıt yok.",
-    "eligibleRule": "Oyun kimin alabileceğini ya da hangi yeteneklerin sayıldığını açıklamıyor; bu liste Riot verisinden değil, oynanmış maçlardan geliyor."
+    "eligibleRule": "Oyun kimin alabileceğini ya da hangi yeteneklerin sayıldığını açıklamıyor; bu liste Riot verisinden değil, oynanmış maçlardan geliyor.",
+    "eligibleSpinNote": "Şampiyonun yanında gösterilen yetenekler, Riot açıklamasında döndüğü yazanlardır ({marked} şampiyon). Diğerleri için Riot metni hangi yeteneğin döndüğünü söylemiyor."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

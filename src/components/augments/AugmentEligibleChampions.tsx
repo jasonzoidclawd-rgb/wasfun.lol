@@ -2,7 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 
-export type EligibleChampion = { slug: string; name: string; icon: string; tier: string | null };
+/** abilities: the ones whose Riot text names the augment's category (Spin To Win: they spin), slot letter + localized name */
+export type EligibleChampion = { slug: string; name: string; icon: string; tier: string | null; abilities?: { slot: string; name: string }[] };
 
 /**
  * "Champions that get it" on a champion-restricted augment page (Spin To Win:
@@ -17,12 +18,15 @@ export async function AugmentEligibleChampions({
   roster,
   patch,
   source,
+  marksAbilities = false,
 }: {
   name: string;
   champions: EligibleChampion[];
   roster: number;
   patch: string;
   source: string;
+  /** the augment has category terms: show the marked abilities and say what marked them */
+  marksAbilities?: boolean;
 }) {
   const t = await getTranslations("augments");
   return (
@@ -37,10 +41,20 @@ export async function AugmentEligibleChampions({
             <Link href={`/champions/${c.slug}`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 hover:text-[var(--color-neon-primary)]">
               <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={28} decorative />
               <span className="font-display text-[14px] font-bold uppercase leading-none">{c.name}</span>
+              {c.abilities?.length ? (
+                <span className="text-[13px] text-[var(--color-neon-primary)]" data-spin-abilities>
+                  {c.abilities.map((a) => `${a.slot} ${a.name}`).join(" · ")}
+                </span>
+              ) : null}
             </Link>
           </li>
         ))}
       </ul>
+      {marksAbilities && (
+        <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">
+          {t("eligibleSpinNote", { marked: champions.filter((c) => c.abilities?.length).length })}
+        </p>
+      )}
       <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("eligibleRule")}</p>
     </section>
   );

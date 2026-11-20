@@ -548,7 +548,8 @@
     "highRankNote": "Taux de victoire dans le groupe de hauts rangs (environ un quart des parties) ; la flèche le compare à tous les rangs.",
     "eligibleTitle": "Champions qui obtiennent {name}",
     "eligibleLead": "Dans les parties du patch {patch} ({source}), {count} champions sur {roster} ont choisi {name}. Aucun autre champion n'en a.",
-    "eligibleRule": "Le jeu ne publie ni qui peut l'obtenir ni quelles compétences comptent : cette liste vient des parties jouées, pas des données de Riot."
+    "eligibleRule": "Le jeu ne publie ni qui peut l'obtenir ni quelles compétences comptent : cette liste vient des parties jouées, pas des données de Riot.",
+    "eligibleSpinNote": "Les compétences affichées à côté d'un champion sont celles dont la description de Riot dit qu'elles tournoient ({marked} champions). Pour les autres, le texte de Riot ne dit pas quelle compétence tournoie."
   },
   "items": {
     "title": "Objets ARAM : Chaos",

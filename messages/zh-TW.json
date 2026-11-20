@@ -467,7 +467,8 @@
     "highRankNote": "高分段（約佔全部對戰的四分之一）的勝率；箭頭是與全部分段的差距。",
     "eligibleTitle": "哪些英雄拿得到{name}",
     "eligibleLead": "{source} {patch} 版本的對局紀錄裡，{roster} 位英雄中只有這 {count} 位選過{name}，其他英雄沒有紀錄。",
-    "eligibleRule": "遊戲沒有公布誰拿得到、哪些技能算數；這份名單來自實際對局紀錄，不是 Riot 的資料。"
+    "eligibleRule": "遊戲沒有公布誰拿得到、哪些技能算數；這份名單來自實際對局紀錄，不是 Riot 的資料。",
+    "eligibleSpinNote": "英雄旁標出的技能，是 Riot 技能說明裡寫到「旋轉」的技能（{marked} 位英雄有）。其他英雄的說明沒寫哪個技能會旋轉。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",
