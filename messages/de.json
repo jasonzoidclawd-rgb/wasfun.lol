@@ -545,7 +545,10 @@
     "whoBuildsFull": "Ganzer Build",
     "whoMoreLead": "Melde dich kostenlos mit Google an, um mehr Champions zu sehen, mit denen {name} stark oder schwach ist.",
     "whoMoreCta": "Anmelden und mehr sehen",
-    "highRankNote": "Siegrate in der Gruppe hoher Ränge (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen."
+    "highRankNote": "Siegrate in der Gruppe hoher Ränge (etwa ein Viertel der Spiele); der Pfeil vergleicht sie mit allen Rängen.",
+    "eligibleTitle": "Champions, die {name} bekommen",
+    "eligibleLead": "In den Partien von Patch {patch} ({source}) haben {count} von {roster} Champions {name} gewählt. Für keinen anderen Champion gibt es einen Eintrag.",
+    "eligibleRule": "Das Spiel veröffentlicht nicht, wer es bekommen kann oder welche Fähigkeiten zählen. Diese Liste stammt aus gespielten Partien, nicht aus Riots Daten."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

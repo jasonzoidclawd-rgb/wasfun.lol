@@ -124,19 +124,25 @@ export function loadAugmentChampions(augmentId: string, globalWr: number | null,
   return computeAugmentChampions(feed, augmentId, globalWr, shown ? { best: shown, worst: shown } : {});
 }
 
-export type OfferedCounts = { roster: number; byId: Map<string, number> };
+/** byId: how many champions have a row; championsById: which ones (feed keys = site champion slugs) */
+export type OfferedCounts = { roster: number; byId: Map<string, number>; championsById: Map<string, string[]> };
 
 /** How many champions have a row for each augment, out of the champions the feed covers. */
 export function offeredCounts(feed: AugmentChampionsFeed): OfferedCounts | null {
   if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return null;
   const byId = new Map<string, number>();
-  const champions = Object.values(feed.champions);
-  for (const champion of champions) {
+  const championsById = new Map<string, string[]>();
+  const champions = Object.entries(feed.champions);
+  for (const [slug, champion] of champions) {
     for (const row of champion.augments ?? []) {
-      if (row.augmentId) byId.set(row.augmentId, (byId.get(row.augmentId) ?? 0) + 1);
+      if (!row.augmentId) continue;
+      byId.set(row.augmentId, (byId.get(row.augmentId) ?? 0) + 1);
+      const list = championsById.get(row.augmentId) ?? [];
+      if (!list.includes(slug)) list.push(slug);
+      championsById.set(row.augmentId, list);
     }
   }
-  return { roster: champions.length, byId };
+  return { roster: champions.length, byId, championsById };
 }
 
 /**
@@ -151,6 +157,17 @@ export function restrictedTo(counts: OfferedCounts | null, augmentId: string | n
   if (!counts || !augmentId || thin) return null;
   const n = counts.byId.get(augmentId);
   return n && n * 2 <= counts.roster ? n : null;
+}
+
+/**
+ * The champions behind restrictedTo's count (Spin To Win: the 25 of 173 that
+ * took it), sorted, under the same conditions: null whenever the count is not
+ * shown. A row means a champion took the augment in the provider's games; it
+ * says nothing about which of its abilities the effect uses.
+ */
+export function restrictedChampions(counts: OfferedCounts | null, augmentId: string | null | undefined, thin: boolean): string[] | null {
+  if (restrictedTo(counts, augmentId, thin) == null) return null;
+  return [...(counts!.championsById.get(augmentId!) ?? [])].sort();
 }
 
 let offeredCache: { feed: unknown; counts: OfferedCounts | null } | null = null;

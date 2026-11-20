@@ -47,7 +47,8 @@ import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels, resolveKeywordSlots, stripIconSlots, type GameTextKeywords } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
-import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
+import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedChampions, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
+import { AugmentEligibleChampions, type EligibleChampion } from "@/components/augments/AugmentEligibleChampions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { AugmentGuide } from "@/components/augments/AugmentGuide";
 import { augmentGuide } from "@/lib/augments/augment-guides";
@@ -483,7 +484,22 @@ export default async function AugmentDetailPage({
     ? tb("changedNote", { kind: tb(`kind.${currentChange.kind}`), patch: currentChange.patch })
     : null;
   // a champion-restricted augment says how many champions get it, never "Any champion"
-  const onlyFor = restrictedTo(loadOfferedCounts(), statId, stat?.thin ?? true);
+  const offeredCounts = loadOfferedCounts();
+  const onlyFor = restrictedTo(offeredCounts, statId, stat?.thin ?? true);
+  // ...and which champions those are, from the same rows (the game publishes no list)
+  const eligibleSlugs = restrictedChampions(offeredCounts, statId, stat?.thin ?? true);
+  let eligible: EligibleChampion[] = [];
+  if (eligibleSlugs?.length) {
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
+    const bySlug = new Map(champions.map((c) => [c.slug, c]));
+    eligible = eligibleSlugs
+      .flatMap((s) => {
+        const c = bySlug.get(s);
+        return c ? [{ slug: s, name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null }] : [];
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, locale));
+  }
+  const eligiblePatch = eligible.length ? (loadBuildFeed<{ patch?: string }>()?.patch ?? null) : null;
   const kitLine =
     [...(augment.kit_tags ?? []).map(kitTagLabel), onlyFor ? tl("onlyChampions", { count: onlyFor }) : null].filter(Boolean).join(" · ") ||
     tl("anyChampion");
@@ -686,6 +702,10 @@ export default async function AugmentDetailPage({
                 </details>
               )}
             </section>
+
+            {eligible.length > 0 && eligiblePatch && offeredCounts && (
+              <AugmentEligibleChampions name={augmentName} champions={eligible} roster={offeredCounts.roster} patch={eligiblePatch} source={getStatsProvider().name} />
+            )}
 
             <EntityHotfixes englishName={augment.name} locale={locale} />
 

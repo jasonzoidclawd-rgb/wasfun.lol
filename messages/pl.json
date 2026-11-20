@@ -545,7 +545,10 @@
     "whoBuildsFull": "Pełny build",
     "whoMoreLead": "Zaloguj się za darmo przez Google, aby zobaczyć więcej bohaterów, z którymi {name} jest silne lub słabe.",
     "whoMoreCta": "Zaloguj się, aby zobaczyć więcej",
-    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami."
+    "highRankNote": "Współczynnik zwycięstw w grupie wysokich rang (około jednej czwartej gier); strzałka porównuje go ze wszystkimi rangami.",
+    "eligibleTitle": "Bohaterowie, którzy dostają {name}",
+    "eligibleLead": "W meczach patcha {patch} ({source}) {name} wybrało {count} z {roster} bohaterów. Pozostali bohaterowie nie mają żadnego zapisu.",
+    "eligibleRule": "Gra nie podaje, kto może to dostać ani które umiejętności się liczą, więc ta lista pochodzi z rozegranych meczów, a nie z danych Riot."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

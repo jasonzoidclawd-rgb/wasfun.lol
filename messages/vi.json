@@ -545,7 +545,10 @@
     "whoBuildsFull": "Xem đầy đủ",
     "whoMoreLead": "Đăng nhập miễn phí bằng Google để xem thêm các tướng mạnh và yếu với {name}.",
     "whoMoreCta": "Đăng nhập để xem thêm",
-    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao (khoảng một phần tư số trận); mũi tên so với mọi rank."
+    "highRankNote": "Tỉ lệ thắng ở nhóm rank cao (khoảng một phần tư số trận); mũi tên so với mọi rank.",
+    "eligibleTitle": "Những tướng nhận được {name}",
+    "eligibleLead": "Trong các trận ở phiên bản {patch} ({source}), chỉ {count} trên {roster} tướng đã chọn {name}. Các tướng khác không có ghi nhận.",
+    "eligibleRule": "Trò chơi không công bố tướng nào nhận được hay kỹ năng nào được tính, nên danh sách này lấy từ các trận đã chơi, không phải dữ liệu của Riot."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",

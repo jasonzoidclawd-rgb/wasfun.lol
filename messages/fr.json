@@ -545,7 +545,10 @@
     "whoBuildsFull": "Build complet",
     "whoMoreLead": "Connecte-toi gratuitement avec Google pour voir plus de champions avec lesquels {name} est fort ou faible.",
     "whoMoreCta": "Se connecter pour voir plus",
-    "highRankNote": "Taux de victoire dans le groupe de hauts rangs (environ un quart des parties) ; la flèche le compare à tous les rangs."
+    "highRankNote": "Taux de victoire dans le groupe de hauts rangs (environ un quart des parties) ; la flèche le compare à tous les rangs.",
+    "eligibleTitle": "Champions qui obtiennent {name}",
+    "eligibleLead": "Dans les parties du patch {patch} ({source}), {count} champions sur {roster} ont choisi {name}. Aucun autre champion n'en a.",
+    "eligibleRule": "Le jeu ne publie ni qui peut l'obtenir ni quelles compétences comptent : cette liste vient des parties jouées, pas des données de Riot."
   },
   "items": {
     "title": "Objets ARAM : Chaos",
