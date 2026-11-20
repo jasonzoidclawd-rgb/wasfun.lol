@@ -1,6 +1,6 @@
 {
-  "patch": "26.22",
-  "scraped_at": "2026-11-20T02:48:02.496041+00:00",
+  "patch": "26.23",
+  "scraped_at": "2026-11-20T13:03:49.955947+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -19168,7 +19168,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.23",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -19229,7 +19229,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.23",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {
@@ -19290,7 +19290,7 @@
         "lifecycle": "active",
         "lifecycle_patch": "26.23",
         "lifecycle_event": "added",
-        "lifecycle_provenance": "snapshot_diff"
+        "lifecycle_provenance": "riot_patch_notes"
       },
       "type": "standalone",
       "availability": {

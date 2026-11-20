@@ -7,7 +7,7 @@
     "aliases": 1,
     "source_matches": {
       "internal_augments": 317,
-      "wiki": 242,
+      "wiki": 240,
       "arammayhem_win_rate": 222
     }
   },
@@ -2613,7 +2613,7 @@
             },
             "slug": "hellbent",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -5594,7 +5594,7 @@
             },
             "slug": "spirit-bomb",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -7966,7 +7966,7 @@
             },
             "slug": "tooth-fairy",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -8726,7 +8726,7 @@
             },
             "slug": "endless-decimation",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -8886,7 +8886,7 @@
             },
             "slug": "shark-bait",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -9019,7 +9019,7 @@
             },
             "slug": "forged-by-the-master",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -10508,7 +10508,7 @@
             },
             "slug": "nature-is-healing",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -11479,21 +11479,11 @@
             },
             "slug": "shark-tempest",
             "rarity": "gold",
-            "lifecycle": "removed",
-            "hasWikiDescription": true
+            "lifecycle": "active",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Shark Tempest",
-            "name": "Shark Tempest",
-            "match": {
-              "method": "normalized",
-              "token": "sharktempest"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
@@ -11959,7 +11949,7 @@
             },
             "slug": "squishy-slappy-grab",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -12108,21 +12098,11 @@
             },
             "slug": "surge-field",
             "rarity": "prismatic",
-            "lifecycle": "removed",
-            "hasWikiDescription": true
+            "lifecycle": "active",
+            "hasWikiDescription": false
           }
         ],
-        "wiki": [
-          {
-            "sourceKey": "Surge Field",
-            "name": "Surge Field",
-            "match": {
-              "method": "normalized",
-              "token": "surgefield"
-            },
-            "hasWikiDescription": true
-          }
-        ],
+        "wiki": [],
         "arammayhem_win_rate": []
       }
     },
