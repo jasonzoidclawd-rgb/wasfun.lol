@@ -119,9 +119,25 @@ class ShortsRenderTests(unittest.TestCase):
     def test_every_line_is_checked_including_cards_chips_and_end_card(self):
         board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "badge": "g", "labels": ["l"], "chips": ["h"],
                              "cards": [{"name": "n", "image": "x.png"}], "card": {"name": "k", "text": "t", "image": "x.png"},
-                             "banners": [{"at": 1.0, "text": "q"}]}],
+                             "banners": [{"at": 1.0, "text": "q"}], "graphic": {"image": "x.png", "text": "r"}}],
                  "end": {"say": "d", "title": "e", "line": "f"}}
-        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "d", "e", "f"])
+        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "r", "d", "e", "f"])
+
+    def test_a_conversion_graphic_eases_in_and_stays(self):
+        # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated
+        self.assertIsNone(render.graphic_look(0.5, at=0.6))
+        self.assertLess(render.graphic_look(0.7, at=0.6), 1.0)
+        self.assertEqual(render.graphic_look(1.2, at=0.6), 1.0)
+        self.assertEqual(render.graphic_look(30.0, at=0.6), 1.0)
+
+    def test_a_row_of_four_cards_fits_the_width(self):
+        for count in (3, 4):
+            width, xs = render.card_row(count)
+            self.assertEqual(len(xs), count)
+            self.assertGreaterEqual(xs[0], 0)
+            self.assertLessEqual(xs[-1] + width, render.W)
+            self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
+        self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
 
     def test_a_kill_banner_pops_in_at_its_time_and_fades_out(self):
         # owner 2026-11-21: the replay hides the game's own 四殺/五殺 announcements, so the short draws its own
