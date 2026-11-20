@@ -96,4 +96,8 @@ describe("production build settings (.env.production)", () => {
     // GA4 property wasfun.lol, web stream 16383609006 (#422); without it gtag.js never loads.
     expect(settings.NEXT_PUBLIC_GA_MEASUREMENT_ID).toBe("G-SGQB8TSV1F");
   });
+
+  test("names the Google tag container for the same stream", () => {
+    expect(settings.NEXT_PUBLIC_GTM_CONTAINER_ID).toBe("GTM-5984B79Q");
+  });
 });
