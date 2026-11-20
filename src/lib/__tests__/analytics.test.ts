@@ -123,22 +123,29 @@ describe("analytics gate (Microsoft Clarity)", () => {
   });
 });
 
-describe("Google Analytics 4 gate", () => {
+describe("Google Analytics 4 gate (loaded through Google Tag Manager)", () => {
   const getItem = vi.fn<() => string | null>();
   let appended: { id?: string; src?: string; async?: boolean }[];
+  let dataLayerLengthAtAppend: number[];
   const win = () => window as unknown as { dataLayer?: ArrayLike<unknown>[] };
 
   beforeEach(() => {
     appended = [];
+    dataLayerLengthAtAppend = [];
     vi.stubGlobal("window", { localStorage: { getItem } });
     vi.stubGlobal("document", {
       createElement: () => ({}),
       getElementById: (id: string) => appended.find((el) => el.id === id) ?? null,
-      head: { appendChild: (el: { id?: string }) => appended.push(el) },
+      head: {
+        appendChild: (el: { id?: string }) => {
+          appended.push(el);
+          dataLayerLengthAtAppend.push(win().dataLayer?.length ?? 0);
+        },
+      },
     });
     getItem.mockReturnValue(null);
     vi.stubEnv("NEXT_PUBLIC_CLARITY_PROJECT_ID", "");
-    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "G-TEST123ABC");
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "GTM-TEST123");
   });
 
   afterEach(() => {
@@ -146,45 +153,68 @@ describe("Google Analytics 4 gate", () => {
     vi.unstubAllEnvs();
   });
 
-  test("loads nothing until a measurement id is configured", () => {
-    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "");
+  test("loads nothing until a GTM container id is configured", () => {
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "");
     expect(enableGoogleAnalytics()).toBe(false);
     expect(appended).toHaveLength(0);
+    expect(win().dataLayer ?? []).toHaveLength(0);
   });
 
-  test("ignores a malformed measurement id", () => {
-    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "G-1\"><script>");
+  test("ignores a malformed container id", () => {
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "GTM-1\"><script>");
     expect(enableGoogleAnalytics()).toBe(false);
     expect(appended).toHaveLength(0);
+    expect(win().dataLayer ?? []).toHaveLength(0);
+  });
+
+  test("does not read the old GA measurement id, so it cannot double-load", () => {
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "G-TEST123ABC");
+    expect(enableGoogleAnalytics()).toBe(false);
+    expect(appended).toHaveLength(0);
+    expect(win().dataLayer ?? []).toHaveLength(0);
   });
 
   test("a stored denial opts the visitor out", () => {
     getItem.mockReturnValue("denied");
     expect(enableGoogleAnalytics()).toBe(false);
     expect(appended).toHaveLength(0);
+    expect(win().dataLayer ?? []).toHaveLength(0);
   });
 
   test("does not depend on the Clarity project id", () => {
+    vi.stubEnv("NEXT_PUBLIC_CLARITY_PROJECT_ID", "");
     expect(enableGoogleAnalytics()).toBe(true);
     expect(appended).toHaveLength(1);
   });
 
-  test("loads gtag.js once, analytics storage denied by default in the EEA, UK and Switzerland", () => {
+  test("loads the GTM container once, consent denied by default in the EEA, UK and Switzerland", () => {
     expect(enableGoogleAnalytics()).toBe(true);
     expect(enableGoogleAnalytics()).toBe(true);
 
     expect(appended).toHaveLength(1);
-    expect(appended[0]).toMatchObject({ async: true, src: "https://www.googletagmanager.com/gtag/js?id=G-TEST123ABC" });
+    expect(appended[0]).toMatchObject({
+      id: "google-tag-manager-script",
+      async: true,
+      src: "https://www.googletagmanager.com/gtm.js?id=GTM-TEST123",
+    });
 
     const calls = (win().dataLayer ?? []).map((args) => Array.from(args));
-    expect(calls.map((c) => c[0])).toEqual(["consent", "js", "config"]);
-    const [, mode, consent] = calls[0] as [string, string, { analytics_storage: string; region: string[] }];
+    expect(calls.map((c) => c[0])).toEqual(["consent", "set", "js"]);
+    // all three commands are queued before the container script is appended
+    expect(dataLayerLengthAtAppend).toEqual([3]);
+
+    const [, mode, consent] = calls[0] as [string, string, { analytics_storage: string; region: string[]; wait_for_update: number }];
     expect(mode).toBe("default");
     expect(consent.analytics_storage).toBe("denied");
     // the default is regional: everywhere else GA4 runs as Clarity does
     for (const region of ["DE", "FR", "IE", "NO", "IS", "LI", "GB", "CH"]) expect(consent.region).toContain(region);
     expect(consent.region).not.toContain("US");
+    expect(consent.wait_for_update).toBe(500);
     expect(Object.keys(consent).sort()).toEqual(["analytics_storage", "region", "wait_for_update"]);
-    expect(calls[2]).toEqual(["config", "G-TEST123ABC", { allow_google_signals: false, allow_ad_personalization_signals: false }]);
+
+    expect(calls[1]).toEqual(["set", { allow_google_signals: false, allow_ad_personalization_signals: false }]);
+    expect(calls[2][0]).toBe("js");
+    expect(calls[2][1]).toBeInstanceOf(Date);
   });
 });
