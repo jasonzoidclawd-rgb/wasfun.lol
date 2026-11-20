@@ -54,6 +54,8 @@ CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
 MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "
 GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 64)
+# voiced lines are kept across runs, so a rerun after the voice service fails resumes instead of starting over
+VOICE_CACHE = Path.home() / ".cache" / "wasfun-shorts" / "voice"
 CLIP_BOX = (0, 300, 1080, 1340)  # x, y, width, height of gameplay footage: full width, most of the height
 # seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
 TAP_LEAD, TAP_BEAT, VERDICT_PAN, VERDICT_HOLD = 0.45, 0.9, 0.5, 2.0
@@ -255,14 +257,23 @@ def length(audio: Path) -> float:
         return 0.0
 
 
+def voice_cache_file(text: str, name: str, rate: str) -> Path:
+    return VOICE_CACHE / (hashlib.sha1(f"{name}\n{rate}\n{text}".encode()).hexdigest()[:20] + ".mp3")
+
+
 def voice(text: str, name: str, rate: str, out: Path) -> Path:
     """Voice one line and trim the silence the voice service pads it with."""
-    raw = out.with_suffix(".raw.mp3")
+    raw = voice_cache_file(text, name, rate)
+    if raw.exists() and raw.stat().st_size:
+        return tidy(raw, out.with_suffix(".wav"))
     if shutil.which("edge-tts"):
-        command = ["edge-tts", "--voice", name, f"--rate={rate}", "--text", text, "--write-media", str(raw)]
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        partial = raw.with_suffix(".part.mp3")
+        command = ["edge-tts", "--voice", name, f"--rate={rate}", "--text", text, "--write-media", str(partial)]
         # the voice service drops about half of first connections from the Mac mini (2026-11-11); retry with backoff
         for attempt in range(8):
-            if subprocess.run(command).returncode == 0 and raw.exists() and raw.stat().st_size:
+            if subprocess.run(command).returncode == 0 and partial.exists() and partial.stat().st_size:
+                partial.replace(raw)
                 break
             time.sleep(min(2 ** attempt, 20))
         else:

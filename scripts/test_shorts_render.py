@@ -84,6 +84,29 @@ class ShortsRenderTests(unittest.TestCase):
             spoken = render.length(render.tidy(raw, Path(folder) / "tidy.wav"))
         self.assertAlmostEqual(spoken, 0.5 + render.PAUSE + 0.5, delta=0.12)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+    def test_a_line_voiced_before_is_not_sent_to_the_voice_service_again(self):
+        # the voice service refused most requests for 20 minutes (2026-11-21); a rerun keeps what it already got
+        with tempfile.TemporaryDirectory() as folder:
+            cache, original = Path(folder) / "cache", render.VOICE_CACHE
+            render.VOICE_CACHE = cache
+            real_run = subprocess.run
+
+            def no_service(command, *args, **kwargs):
+                if command[0] == "edge-tts":
+                    raise AssertionError("asked the voice service for a cached line")
+                return real_run(command, *args, **kwargs)
+            try:
+                cached = render.voice_cache_file("你好。", "zh-TW-YunJheNeural", "+15%")
+                cached.parent.mkdir(parents=True)
+                real_run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", str(cached)], check=True)
+                self.assertNotEqual(cached, render.voice_cache_file("你好。", "zh-TW-HsiaoChenNeural", "+15%"))
+                render.subprocess.run = no_service
+                spoken = render.voice("你好。", "zh-TW-YunJheNeural", "+15%", Path(folder) / "line.wav")
+            finally:
+                render.subprocess.run, render.VOICE_CACHE = real_run, original
+            self.assertAlmostEqual(render.length(spoken), 1.0, delta=0.1)
+
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)
         self.assertAlmostEqual(out[0][1], 1.0)
