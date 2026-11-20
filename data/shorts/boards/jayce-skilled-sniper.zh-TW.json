@@ -1,126 +1,161 @@
 {
-  "voice": "zh-TW-YunJheNeural",
-  "rate": "+15%",
-  "guide": "/zh-TW/augments/skilled-sniper",
-  "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jayce_0.jpg",
-  "scenes": [
+ "voice": "zh-TW-YunJheNeural",
+ "rate": "+15%",
+ "guide": "/zh-TW/augments/skilled-sniper",
+ "background": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jayce_0.jpg",
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "jayce-penta.webm",
+   "from": 11.0,
+   "seconds": 4.0,
+   "banners": [
     {
-      "kind": "clip",
-      "clip": "jayce-penta.webm",
-      "from": 11.0,
-      "seconds": 4.0,
-      "banners": [
-        {
-          "at": 2.6,
-          "text": "五殺！"
-        }
-      ],
-      "title": "*59 殺* 的傑西 [[c:jc-game]]",
-      "say": "一場五十九殺的傑西，怎麼打的？[[c:jc-game]]",
-      "sub": "一場 *59 殺*的傑西，怎麼打的？[[c:jc-game]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w1.webm",
-      "from": 5.0,
-      "title": "*59 殺* 的傑西 [[c:jc-game]]",
-      "say": "這場他贏了，來看他拿的兩張卡。[[c:jc-game]]",
-      "sub": "這場他*贏了*，來看他拿的兩張卡。[[c:jc-game]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w1.webm",
-      "hold": 0.5,
-      "card": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
-        "name": "老練狙擊手",
-        "text": "600 距離外用技能命中英雄，冷卻縮短 80%（持續傷害技能 65%）[[c:skilled-sniper]]"
-      },
-      "title": "他的套路：*老練狙擊手* [[c:skilled-sniper]]",
-      "say": "第一張關鍵卡，老練狙擊手。"
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w1.webm",
-      "title": "他的套路：*老練狙擊手* [[c:skilled-sniper]]",
-      "say": "站在六百距離外，用技能打中英雄，冷卻直接縮短八成。[[c:skilled-sniper]]",
-      "sub": "站在 *600 距離外*用技能打中英雄，冷卻直接縮短 *80%*。[[c:skilled-sniper]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w1.webm",
-      "title": "他的套路：*老練狙擊手* [[c:skilled-sniper]]",
-      "hold": 0.3,
-      "say": "打中一次，冷卻幾乎回滿，可以一直丟。",
-      "sub": "打中一次，*冷卻幾乎回滿*，可以一直丟。"
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w4.webm",
-      "from": 9.0,
-      "hold": 0.5,
-      "card": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
-        "name": "巨人殺手",
-        "text": "體型變小，跑速多 20%；打比你大隻的英雄，傷害多 10%～30% [[c:giant-slayer]]"
-      },
-      "title": "再加一張 *巨人殺手* [[c:giant-slayer]]",
-      "say": "第二張，稜彩卡巨人殺手。"
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w4.webm",
-      "title": "再加一張 *巨人殺手* [[c:giant-slayer]]",
-      "say": "人變小、跑更快，打比自己大隻的英雄，傷害多百分之十到三十。[[c:giant-slayer]]",
-      "sub": "人變小、跑更快，打比自己大隻的英雄，傷害多 *10%～30%*。[[c:giant-slayer]]",
-      "seconds": 9.0,
-      "banners": [
-        {
-          "at": 7.3,
-          "text": "四殺！"
-        }
-      ]
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-w6.webm",
-      "from": 22.0,
-      "title": "*一次五殺* [[c:jc-game]]",
-      "say": "這場他拿了四次四殺，還有一次五殺。[[c:jc-game]]",
-      "sub": "這場他拿了 *4 次四殺*，還有*一次五殺*。[[c:jc-game]]",
-      "seconds": 3.0
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-penta.webm",
-      "from": 4.5,
-      "title": "*一次五殺* [[c:jc-game]]",
-      "say": "四殺之後，還沒結束。",
-      "seconds": 8.7,
-      "banners": [
-        {
-          "at": 0.9,
-          "text": "四殺！"
-        }
-      ]
-    },
-    {
-      "kind": "clip",
-      "clip": "jayce-penta.webm",
-      "title": "*一次五殺* [[c:jc-game]]",
-      "say": "五殺。",
-      "seconds": 2.0,
-      "banners": [
-        {
-          "at": 0.4,
-          "text": "五殺！"
-        }
-      ]
+     "at": 2.6,
+     "text": "五殺！"
     }
-  ],
-  "end": {
-    "title": "老練狙擊手怎麼運作？",
-    "say": "老練狙擊手的完整說明，在 wasfun 的增幅頁。",
-    "line": "wasfun.lol\n增幅：老練狙擊手"
+   ],
+   "title": "*59 殺* 的傑西 [[c:jc-game]]",
+   "say": "一場五十九殺的傑西，怎麼打的？[[c:jc-game]]",
+   "sub": "一場 *59 殺*的傑西，怎麼打的？[[c:jc-game]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "from": 5.0,
+   "title": "*59 殺* 的傑西 [[c:jc-game]]",
+   "say": "這場他贏了，先看他這場的四張卡。[[c:jc-game]]",
+   "sub": "這場他*贏了*，先看他這場的四張卡。[[c:jc-game]]"
+  },
+  {
+   "kind": "cards",
+   "title": "他這場的 *4 張增幅* [[c:jc-game]]",
+   "say": "四張增幅裡，關鍵是這兩張。[[c:jc-game]]",
+   "sub": "*4 張增幅*裡，關鍵是這*兩張*。[[c:jc-game]]",
+   "hold": 0.4,
+   "cards": [
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+     "name": "老練狙擊手"
+    },
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frombeginningtoend_small.png",
+     "name": "自始至終"
+    },
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+     "name": "巨人殺手"
+    },
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/homeguard_small.png",
+     "name": "溫泉加速"
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "hold": 0.5,
+   "card": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+    "name": "老練狙擊手",
+    "text": "600 距離外用技能命中英雄，冷卻縮短 80%（持續傷害技能 65%）[[c:skilled-sniper]]"
+   },
+   "title": "他的套路：*老練狙擊手* [[c:skilled-sniper]]",
+   "say": "第一張關鍵卡，老練狙擊手。"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "title": "他的套路：*老練狙擊手* [[c:skilled-sniper]]",
+   "say": "站在六百距離外，用技能打中英雄，冷卻直接縮短八成。[[c:skilled-sniper]]",
+   "sub": "站在 *600 距離外*用技能打中英雄，冷卻直接縮短 *80%*。[[c:skilled-sniper]]",
+   "graphic": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+    "text": "冷卻 -80% [[c:skilled-sniper]]",
+    "at": 0.8
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "title": "他的套路：*老練狙擊手* [[c:skilled-sniper]]",
+   "hold": 0.3,
+   "say": "打中一次，冷卻幾乎回滿，可以一直丟。",
+   "sub": "打中一次，*冷卻幾乎回滿*，可以一直丟。"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w4.webm",
+   "from": 9.0,
+   "hold": 0.5,
+   "card": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+    "name": "巨人殺手",
+    "text": "體型變小，跑速多 20%；打比你大隻的英雄，傷害多 10%～30% [[c:giant-slayer]]"
+   },
+   "title": "再加一張 *巨人殺手* [[c:giant-slayer]]",
+   "say": "第二張，稜彩卡巨人殺手。"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w4.webm",
+   "title": "再加一張 *巨人殺手* [[c:giant-slayer]]",
+   "say": "人變小、跑更快，打比自己大隻的英雄，傷害多百分之十到三十。[[c:giant-slayer]]",
+   "sub": "人變小、跑更快，打比自己大隻的英雄，傷害多 *10%～30%*。[[c:giant-slayer]]",
+   "seconds": 9.0,
+   "banners": [
+    {
+     "at": 7.3,
+     "text": "四殺！"
+    }
+   ],
+   "graphic": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+    "text": "跑速 +20% [[c:giant-slayer]]",
+    "at": 0.8
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w6.webm",
+   "from": 22.0,
+   "title": "*一次五殺* [[c:jc-game]]",
+   "say": "這場他拿了四次四殺，還有一次五殺。[[c:jc-game]]",
+   "sub": "這場他拿了 *4 次四殺*，還有*一次五殺*。[[c:jc-game]]",
+   "seconds": 3.0
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta.webm",
+   "from": 4.5,
+   "title": "*一次五殺* [[c:jc-game]]",
+   "say": "四殺之後，還沒結束。",
+   "seconds": 8.7,
+   "banners": [
+    {
+     "at": 0.9,
+     "text": "四殺！"
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta.webm",
+   "title": "*一次五殺* [[c:jc-game]]",
+   "say": "五殺。",
+   "seconds": 2.0,
+   "banners": [
+    {
+     "at": 0.4,
+     "text": "五殺！"
+    }
+   ]
   }
+ ],
+ "end": {
+  "title": "老練狙擊手怎麼運作？",
+  "say": "老練狙擊手的完整說明，在 wasfun 的增幅頁。",
+  "line": "wasfun.lol\n增幅：老練狙擊手"
+ }
 }

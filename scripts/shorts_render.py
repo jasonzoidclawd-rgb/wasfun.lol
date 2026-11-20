@@ -20,7 +20,9 @@ Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
 it from a replay) across the full width, with the headline above and the caption and
 optionally an augment card over its lower edge; consecutive scenes on the
 same clip keep playing it unless "from" is given; "seconds" fixes a clip scene's
-length and "banners": [{"at": 2.4, "text": "四殺！"}] pops a kill banner over the footage. "cards" lays out an augment offer (optionally a countdown, or a
+length, "banners": [{"at": 2.4, "text": "四殺！"}] pops a kill banner over the
+footage, and "graphic": {"image": "<icon>", "text": "…", "at": 0.6} eases in an
+icon → red arrow → result strip that stays for the scene. "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
@@ -196,6 +198,20 @@ def ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+def graphic_look(t: float, at: float) -> float | None:
+    """Opacity of a conversion graphic (icon → result) shown from `at` seconds; it stays for the scene."""
+    if t < at:
+        return None
+    return ease((t - at) / 0.35)
+
+
+def card_row(count: int) -> tuple[int, list[int]]:
+    """Card width and x positions for a row of `count` augment cards; four shrink to fit."""
+    width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
+    gap = (W - count * width) // (count + 1)
+    return width, [gap + index * (width + gap) for index in range(count)]
+
+
 BANNER_SECONDS = 1.6  # how long a kill banner (四殺！/五殺！) stays on the footage
 
 
@@ -224,6 +240,7 @@ def check_lines(board: dict) -> list[str]:
         lines += [*scene.get("labels", []), *scene.get("chips", []), *(card.get("name", "") for card in scene.get("cards", []))]
         lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
         lines += [banner.get("text", "") for banner in scene.get("banners", [])]
+        lines += [scene.get("graphic", {}).get("text", "")]
     end = board["end"]
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in lines if line]
@@ -368,6 +385,24 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.text((width // 2, int(350 * grow)), card["name"], font=face, fill=WHITE, anchor="mm")
         return image
 
+    def graphic_image(graphic: dict):
+        """Icon → red arrow → result, the reference short's way of explaining an effect over footage."""
+        icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
+        text = spoken(graphic.get("text", ""))
+        text_width = int(measure.textlength(text, font=mid))
+        total = icon.width + 36 + 130 + 28 + text_width
+        image = Image.new("RGBA", (min(W, total + 80), 240), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((0, 0, image.width - 1, 239), radius=34, fill=(8, 10, 22, 175))
+        x, middle = 40, 120
+        image.alpha_composite(icon, (x, middle - icon.height // 2))
+        x += icon.width + 36
+        draw.polygon([(x, middle - 20), (x + 72, middle - 20), (x + 72, middle - 46), (x + 130, middle),
+                      (x + 72, middle + 46), (x + 72, middle + 20), (x, middle + 20)], fill=HOT + (255,))
+        x += 130 + 28
+        draw.text((x, middle), text, font=mid, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        return image
+
     def faded(image, alpha: float):
         if alpha >= 1:
             return image
@@ -394,10 +429,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             card = scene.get("card")
             if card:
                 plan["card_icon"] = art(card["image"]).convert("RGBA").resize((150, 150))
+            if scene.get("graphic"):
+                plan["graphic_art"] = graphic_image(scene["graphic"])
         if scene.get("kind") == "cards":
-            plan["cards"] = [card_image(card) for card in scene["cards"]]
+            grow = card_row(len(scene["cards"]))[0] / 310
+            plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
             if "reveal" in scene:
-                plan["chosen"] = card_image(scene["cards"][scene["reveal"]], 1.18)
+                plan["chosen"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18)
         elif scene.get("images"):
             plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
@@ -419,11 +457,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
         scene, cards = plan["scene"], plan["cards"]
-        gap = (W - 3 * 310) // 4
+        width, xs = card_row(len(cards))
         reveal = scene.get("reveal")
         for index, card in enumerate(cards):
             enter = ease((t - 0.08 * index) / 0.28)
-            x, y = gap + index * (310 + gap), top + int(90 * (1 - enter))
+            x, y = xs[index], top + int(90 * (1 - enter))
             if reveal is None:
                 frame.alpha_composite(faded(card, enter), (x, y))
             elif index != reveal:
@@ -431,9 +469,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if reveal is not None:
             pop = ease(t / 0.3)
             chosen = plan["chosen"]
-            x = gap + reveal * (310 + gap) - int((chosen.width - 310) / 2 * pop)
+            x = xs[reveal] - int((chosen.width - width) / 2 * pop)
             x = max(20, min(W - chosen.width - 20, x))
-            y = top - int((chosen.height - 470) / 2 * pop)
+            y = top - int((chosen.height - cards[reveal].height) / 2 * pop)
             frame.alpha_composite(chosen if pop >= 1 else plan["cards"][reveal], (x, y))
             if pop >= 1:
                 draw.rounded_rectangle((x - 4, y - 4, x + chosen.width + 3, y + chosen.height + 3), radius=32, outline=GOLD + (255,), width=8)
@@ -527,6 +565,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
         frame.paste(clip_frame(scene, fresh), (cx, cy))
+        graphic = scene.get("graphic")
+        if graphic:
+            look = graphic_look(t, float(graphic.get("at", 0.6)))
+            if look:
+                image = plan["graphic_art"]
+                top = cy + int(ch * 0.52) + int(40 * (1 - look))
+                frame.alpha_composite(faded(image, look), ((W - image.width) // 2, top))
         for banner in scene.get("banners", []):
             look = banner_look(t, float(banner["at"]))
             if look:
