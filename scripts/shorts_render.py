@@ -327,7 +327,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     black = Image.new("RGB", (W, H), (0, 0, 0))
 
     def wrap(draw, text: str, face, width: int) -> list[str]:
-        return greedy(text, lambda value: draw.textlength(value, font=face), width)
+        # balanced, not greedy: greedy filled the first line and left 「跑速多 / 20%」 on a card (2026-11-21)
+        return balanced(text, lambda value: draw.textlength(value, font=face), width)
 
     def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD) -> int:
         for line in balanced(text, lambda value: draw.textlength(value, font=face), W - 120):
