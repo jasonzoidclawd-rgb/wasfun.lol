@@ -47,7 +47,7 @@ declare global {
 }
 
 const CLARITY_SCRIPT_ID = "clarity-analytics-script";
-const GA_SCRIPT_ID = "ga4-analytics-script";
+const GOOGLE_TAG_SCRIPT_ID = "google-tag-manager-script";
 
 /**
  * EEA, UK and Switzerland, where Google Analytics stores no cookies until the
@@ -88,25 +88,26 @@ function visitorOptedOut(): boolean {
   }
 }
 
-/** Google Analytics 4 measurement id; unset or malformed keeps gtag.js off. */
-function gaMeasurementId(): string | null {
-  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  return id && /^G-[A-Z0-9]{4,16}$/.test(id) ? id : null;
+/** Google Tag Manager container id; unset or malformed keeps the container off. */
+function gtmContainerId(): string | null {
+  const id = process.env.NEXT_PUBLIC_GTM_CONTAINER_ID;
+  return id && /^GTM-[A-Z0-9]{4,12}$/.test(id) ? id : null;
 }
 
 /**
- * Load gtag.js once a measurement id is configured, unless the visitor opted
- * out. Page views come from GA4's enhanced measurement (history changes), so
- * the wrapper's own events are not forwarded to it.
+ * Load the Google Tag Manager container once a container id is configured,
+ * unless the visitor opted out. The container's GA4 tag sends page views, with
+ * history changes from enhanced measurement, so the wrapper's own events are
+ * not forwarded to it.
  */
 export function enableGoogleAnalytics(): boolean {
   if (typeof window === "undefined" || typeof document === "undefined") return false;
-  const id = gaMeasurementId();
+  const id = gtmContainerId();
   if (!id || visitorOptedOut()) return false;
-  if (document.getElementById(GA_SCRIPT_ID)) return true;
+  if (document.getElementById(GOOGLE_TAG_SCRIPT_ID)) return true;
 
   window.dataLayer = window.dataLayer || [];
-  // gtag.js reads the arguments object itself, not an array copy of it.
+  // Google's tags read the arguments object itself, not an array copy of it.
   window.gtag = function gtag() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer?.push(arguments);
@@ -116,13 +117,13 @@ export function enableGoogleAnalytics(): boolean {
     region: ANALYTICS_CONSENT_REGIONS,
     wait_for_update: 500,
   });
+  window.gtag("set", { allow_google_signals: false, allow_ad_personalization_signals: false });
   window.gtag("js", new Date());
-  window.gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
 
   const script = document.createElement("script");
-  script.id = GA_SCRIPT_ID;
+  script.id = GOOGLE_TAG_SCRIPT_ID;
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
   document.head.appendChild(script);
   return true;
 }
