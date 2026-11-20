@@ -69,6 +69,10 @@ class ShortsRenderTests(unittest.TestCase):
         # the seam before a number is fine, the one after it is not
         self.assertFalse(render.balanced("他這一場一個人就殺了 37 個敵人。", pixels, 13)[0].endswith("37"))
 
+    def test_a_card_line_keeps_a_number_with_the_word_before_it(self):
+        self.assertEqual(render.balanced("體型變小，跑速多 20%；打比你大隻的英雄，傷害多 10%～30%", len, 26),
+                         ["體型變小，跑速多 20%；", "打比你大隻的英雄，傷害多 10%～30%"])
+
     def test_a_line_break_written_in_the_text_is_kept(self):
         self.assertEqual(render.balanced("wasfun.lol\nPick screen: Wukong", len, 24), ["wasfun.lol", "Pick screen: Wukong"])
 

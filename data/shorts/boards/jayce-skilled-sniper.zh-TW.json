@@ -47,7 +47,7 @@
       "card": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
         "name": "巨人殺手",
-        "text": "體型變小、多 20% 跑速；打比你大隻的英雄，多 10%～30% 傷害 [[c:giant-slayer]]"
+        "text": "體型變小，跑速多 20%；打比你大隻的英雄，傷害多 10%～30% [[c:giant-slayer]]"
       },
       "title": "再加一張 *巨人殺手* [[c:giant-slayer]]",
       "say": "第二張，稜彩卡巨人殺手。"
@@ -65,22 +65,23 @@
       "from": 22.0,
       "title": "*一次五殺* [[c:jc-game]]",
       "say": "這場他拿了四次四殺，還有一次五殺。[[c:jc-game]]",
-      "sub": "這場他拿了 *4 次四殺*，還有*一次五殺*。[[c:jc-game]]"
+      "sub": "這場他拿了 *4 次四殺*，還有*一次五殺*。[[c:jc-game]]",
+      "seconds": 3.0
     },
     {
       "kind": "clip",
       "clip": "jayce-penta.webm",
-      "from": 0.0,
+      "from": 4.5,
       "title": "*一次五殺* [[c:jc-game]]",
-      "hold": 6.0,
-      "say": "四殺之後，還沒結束。"
+      "say": "四殺之後，還沒結束。",
+      "seconds": 8.7
     },
     {
       "kind": "clip",
       "clip": "jayce-penta.webm",
       "title": "*一次五殺* [[c:jc-game]]",
-      "hold": 1.2,
-      "say": "五殺。"
+      "say": "五殺。",
+      "seconds": 2.0
     }
   ],
   "end": {
