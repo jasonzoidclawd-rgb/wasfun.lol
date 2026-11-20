@@ -549,7 +549,8 @@
     "eligibleTitle": "Champions qui obtiennent {name}",
     "eligibleLead": "Dans les parties du patch {patch} ({source}), {count} champions sur {roster} ont choisi {name}. Aucun autre champion n'en a.",
     "eligibleRule": "Le jeu ne publie ni qui peut l'obtenir ni quelles compétences comptent : cette liste vient des parties jouées, pas des données de Riot.",
-    "eligibleSpinNote": "Les compétences affichées à côté d'un champion sont celles dont la description de Riot dit qu'elles tournoient ({marked} champions). Pour les autres, le texte de Riot ne dit pas quelle compétence tournoie."
+    "eligibleSpinNote": "Les compétences mises en évidence sont celles dont la description de Riot dit qu'elles tournoient ({marked} champions).",
+    "eligibleWikiNote": "Les compétences marquées † figurent sur la liste communautaire du LoL Wiki, celles marquées ? y sont indiquées comme à tester. Aucune n'a été testée en jeu."
   },
   "items": {
     "title": "Objets ARAM : Chaos",

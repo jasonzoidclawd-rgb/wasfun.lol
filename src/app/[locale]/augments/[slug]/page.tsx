@@ -48,7 +48,7 @@ import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels, resolveKeywordSlots, stripIconSlots, type GameTextKeywords } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
 import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedChampions, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
-import { AugmentEligibleChampions, type EligibleChampion } from "@/components/augments/AugmentEligibleChampions";
+import { AugmentEligibleChampions, type EligibleChampion, type MarkedAbility } from "@/components/augments/AugmentEligibleChampions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { AugmentGuide } from "@/components/augments/AugmentGuide";
 import { augmentGuide } from "@/lib/augments/augment-guides";
@@ -64,7 +64,7 @@ import { EntityFaq } from "@/components/seo/EntityFaq";
 import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { augmentTooltip, championTooltips } from "@/lib/game-tooltips/data";
-import { abilityTerms, mentioningAbilities, type AbilityText } from "@/lib/augments/ability-mentions";
+import { abilityTerms, mentioningAbilities, wikiAbilityList, wikiNamedAbilities, type AbilityText } from "@/lib/augments/ability-mentions";
 import { GameTooltip } from "@/components/game/GameTooltip";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -489,14 +489,16 @@ export default async function AugmentDetailPage({
   const onlyFor = restrictedTo(offeredCounts, statId, stat?.thin ?? true);
   // ...and which champions those are, from the same rows (the game publishes no list)
   const eligibleSlugs = restrictedChampions(offeredCounts, statId, stat?.thin ?? true);
-  let eligible: EligibleChampion[] = [];
+  let eligible: (EligibleChampion & { nameEn: string })[] = [];
+  let championNamesEn: string[] = [];
   if (eligibleSlugs?.length) {
     const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
+    championNamesEn = champions.map((c) => c.name);
     const bySlug = new Map(champions.map((c) => [c.slug, c]));
     eligible = eligibleSlugs
       .flatMap((s) => {
         const c = bySlug.get(s);
-        return c ? [{ slug: s, name: localizedName(c, locale), icon: c.icon, tier: c.tier ?? null }] : [];
+        return c ? [{ slug: s, name: localizedName(c, locale), nameEn: c.name, icon: c.icon, tier: c.tier ?? null }] : [];
       })
       .sort((a, b) => a.name.localeCompare(b.name, locale));
   }
@@ -506,6 +508,7 @@ export default async function AugmentDetailPage({
   if (terms) {
     type Ability = LocalizedNameRecord & { key: string; description?: string; description_zh_TW?: string };
     const { profiles } = await readAbilitiesFile<{ profiles: Record<string, { abilities?: Ability[] }> }>();
+    const wikiList = wikiAbilityList(augment.wikiDescription);
     const plain = (parts: unknown[] | undefined) =>
       (parts ?? []).map((p) => (typeof p === "string" ? p : " ")).join("").replace(/<[^>]+>/g, " ");
     eligible = eligible.map((c) => {
@@ -520,14 +523,20 @@ export default async function AugmentDetailPage({
         textEn: `${a.description ?? ""} ${plain(en[slot(a.key)]?.text)}`,
         textZh: `${a.description_zh_TW ?? ""} ${plain(zh[slot(a.key)]?.text)}`,
       }));
-      const marked = mentioningAbilities(terms, texts).flatMap((m) => {
-        const a = abilities.find((x) => x.key === m.key);
-        return a ? [{ slot: slot(a.key), name: localizedName(a, locale) }] : [];
+      const riot = new Set(mentioningAbilities(terms, texts).map((m) => m.key));
+      // the LoL Wiki's list, shown apart: a community source, not Riot's text
+      const named = (part: string | undefined) => new Set(part ? wikiNamedAbilities(part, c.nameEn, championNamesEn, texts) : []);
+      const listed = named(wikiList?.listed);
+      const pending = named(wikiList?.pending);
+      const marked = abilities.flatMap((a) => {
+        const source: MarkedAbility["source"] | null = riot.has(a.key) ? "riot" : listed.has(a.key) ? "wiki" : pending.has(a.key) ? "wikiPending" : null;
+        return source ? [{ slot: slot(a.key), name: localizedName(a, locale), source }] : [];
       });
       return { ...c, abilities: marked };
     });
-    // champions with a marked ability first, each group in name order
-    eligible.sort((a, b) => Number(!a.abilities?.length) - Number(!b.abilities?.length));
+    // champions with an ability Riot's text marks first, then the wiki's, each group in name order
+    const rank = (c: EligibleChampion) => (c.abilities?.some((a) => a.source === "riot") ? 0 : c.abilities?.length ? 1 : 2);
+    eligible.sort((a, b) => rank(a) - rank(b));
   }
   const kitLine =
     [...(augment.kit_tags ?? []).map(kitTagLabel), onlyFor ? tl("onlyChampions", { count: onlyFor }) : null].filter(Boolean).join(" · ") ||

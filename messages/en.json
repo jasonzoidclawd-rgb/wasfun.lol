@@ -549,7 +549,8 @@
     "eligibleTitle": "Champions that get {name}",
     "eligibleLead": "In patch {patch} match data ({source}), {count} of {roster} champions took {name}. No other champion has a record of it.",
     "eligibleRule": "The game doesn't publish who can get it or which abilities count, so this list comes from games played, not from Riot's data.",
-    "eligibleSpinNote": "Abilities shown next to a champion are the ones whose Riot description says they spin ({marked} champions). For the rest, Riot's text doesn't say which ability spins."
+    "eligibleSpinNote": "Highlighted abilities are the ones whose Riot description says they spin ({marked} champions).",
+    "eligibleWikiNote": "Abilities marked † are on the LoL Wiki's community list, and those marked ? are listed there as pending a test. None of them has been tested in game."
   },
   "items": {
     "title": "ARAM Mayhem Items",

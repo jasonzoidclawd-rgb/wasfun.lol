@@ -2,8 +2,15 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 
-/** abilities: the ones whose Riot text names the augment's category (Spin To Win: they spin), slot letter + localized name */
-export type EligibleChampion = { slug: string; name: string; icon: string; tier: string | null; abilities?: { slot: string; name: string }[] };
+/**
+ * abilities: slot letter + localized name, by source. riot = Riot's own text
+ * names the augment's category (Spin To Win: it spins); wiki / wikiPending =
+ * only the LoL Wiki's community list names it (listed / pending a test).
+ */
+export type MarkedAbility = { slot: string; name: string; source: "riot" | "wiki" | "wikiPending" };
+export type EligibleChampion = { slug: string; name: string; icon: string; tier: string | null; abilities?: MarkedAbility[] };
+
+const MARK: Record<MarkedAbility["source"], string> = { riot: "", wiki: " †", wikiPending: " ?" };
 
 /**
  * "Champions that get it" on a champion-restricted augment page (Spin To Win:
@@ -42,8 +49,18 @@ export async function AugmentEligibleChampions({
               <EntityFrame src={c.icon} name={c.name} grade={frameGrade(c.tier)} size={28} decorative />
               <span className="font-display text-[14px] font-bold uppercase leading-none">{c.name}</span>
               {c.abilities?.length ? (
-                <span className="text-[13px] text-[var(--color-neon-primary)]" data-spin-abilities>
-                  {c.abilities.map((a) => `${a.slot} ${a.name}`).join(" · ")}
+                <span className="text-[13px]" data-spin-abilities>
+                  {c.abilities.map((a, i) => (
+                    <span key={a.slot}>
+                      {i > 0 && <span className="text-[var(--color-text-muted)]"> · </span>}
+                      <span
+                        data-ability-source={a.source}
+                        className={a.source === "riot" ? "text-[var(--color-neon-primary)]" : "text-[var(--color-text-secondary)]"}
+                      >
+                        {`${a.slot} ${a.name}${MARK[a.source]}`}
+                      </span>
+                    </span>
+                  ))}
                 </span>
               ) : null}
             </Link>
@@ -52,7 +69,12 @@ export async function AugmentEligibleChampions({
       </ul>
       {marksAbilities && (
         <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">
-          {t("eligibleSpinNote", { marked: champions.filter((c) => c.abilities?.length).length })}
+          {t("eligibleSpinNote", { marked: champions.filter((c) => c.abilities?.some((a) => a.source === "riot")).length })}
+        </p>
+      )}
+      {marksAbilities && champions.some((c) => c.abilities?.some((a) => a.source !== "riot")) && (
+        <p className="mt-1 text-[12.5px] font-medium text-[var(--color-text-muted)]" data-wiki-note>
+          {t("eligibleWikiNote")}
         </p>
       )}
       <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("eligibleRule")}</p>

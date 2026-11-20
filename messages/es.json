@@ -549,7 +549,8 @@
     "eligibleTitle": "Campeones que obtienen {name}",
     "eligibleLead": "En las partidas del parche {patch} ({source}), {count} de {roster} campeones eligieron {name}. Ningún otro campeón tiene registro.",
     "eligibleRule": "El juego no publica quién puede obtenerlo ni qué habilidades cuentan, así que esta lista sale de partidas jugadas, no de los datos de Riot.",
-    "eligibleSpinNote": "Las habilidades junto a un campeón son las que, según la descripción de Riot, giran ({marked} campeones). Para el resto, el texto de Riot no dice qué habilidad gira."
+    "eligibleSpinNote": "Las habilidades resaltadas son las que, según la descripción de Riot, giran ({marked} campeones).",
+    "eligibleWikiNote": "Las habilidades con † están en la lista de la comunidad de la LoL Wiki, y las que llevan ? figuran allí como pendientes de prueba. Ninguna se ha probado en el juego."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",

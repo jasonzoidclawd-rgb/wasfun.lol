@@ -549,7 +549,8 @@
     "eligibleTitle": "Champions, die {name} bekommen",
     "eligibleLead": "In den Partien von Patch {patch} ({source}) haben {count} von {roster} Champions {name} gewählt. Für keinen anderen Champion gibt es einen Eintrag.",
     "eligibleRule": "Das Spiel veröffentlicht nicht, wer es bekommen kann oder welche Fähigkeiten zählen. Diese Liste stammt aus gespielten Partien, nicht aus Riots Daten.",
-    "eligibleSpinNote": "Neben einem Champion stehen die Fähigkeiten, deren Riot-Beschreibung sagt, dass sie wirbeln ({marked} Champions). Bei den übrigen sagt Riots Text nicht, welche Fähigkeit wirbelt."
+    "eligibleSpinNote": "Hervorgehobene Fähigkeiten sind die, deren Riot-Beschreibung sagt, dass sie wirbeln ({marked} Champions).",
+    "eligibleWikiNote": "Mit † markierte Fähigkeiten stehen auf der Community-Liste des LoL Wiki, mit ? markierte stehen dort als noch zu testen. Keine davon wurde im Spiel getestet."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

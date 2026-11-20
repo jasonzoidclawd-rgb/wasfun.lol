@@ -49,3 +49,39 @@ export function mentioningAbilities(terms: AbilityTerms, abilities: AbilityText[
   }
   return out;
 }
+
+/**
+ * The LoL Wiki's own list, for an augment whose wiki text has one (Spin To Win:
+ * "Eligible Abilities: ... PENDING FOR TEST:: ..."). A community source, never
+ * tested by us: the page shows it apart from Riot's text and says so.
+ */
+export type WikiAbilityList = { listed: string; pending: string };
+
+export function wikiAbilityList(wiki: string | null | undefined): WikiAbilityList | null {
+  const m = wiki?.match(/Eligible Abilities:\s*([\s\S]*?)(?:\s*PENDING FOR TEST:*\s*([\s\S]*))?$/i);
+  return m ? { listed: m[1], pending: m[2] ?? "" } : null;
+}
+
+/**
+ * The keys of one champion's abilities that a wiki list names. The list runs
+ * "Ahri's Fox-Fire and Spirit Rush, Amumu's Tantrum, ...": the champion's part
+ * goes from "<name>'" to the next champion's name, so an ability name is only
+ * read under its own champion. A two-form name ("Queen's Wrath / Prey Seeker")
+ * counts when either form is there.
+ */
+export function wikiNamedAbilities(
+  segment: string,
+  champion: string,
+  allChampions: string[],
+  abilities: { key: string; nameEn: string }[],
+): string[] {
+  const lower = segment.toLowerCase();
+  const at = (name: string, from = 0) => lower.indexOf(`${name.toLowerCase()}'`, from);
+  const start = at(champion);
+  if (start < 0) return [];
+  const ends = allChampions.filter((n) => n !== champion).map((n) => at(n, start + 1)).filter((i) => i > start);
+  const part = lower.slice(start + champion.length, ends.length ? Math.min(...ends) : undefined);
+  return abilities
+    .filter((a) => a.nameEn.split(/\s*\/\s*/).some((n) => n && part.includes(n.toLowerCase())))
+    .map((a) => a.key);
+}
