@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import shorts_ledger
 import shorts_render as render
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,13 +110,24 @@ class ShortsRenderTests(unittest.TestCase):
         # new game patch makes every board stale for rendering (render.check
         # still refuses it), and must not fail the Update Data run that
         # publishes that patch (run 44196475261, 26.23, 2026-11-17).
-        claims = json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8"))
-        written_for = max((claim["patch"] for claim in claims), key=lambda p: tuple(map(int, p.split("."))))
+        # Each board is checked against the newest patch among the claims it cites,
+        # so a board written for a later patch does not make the older ones stale.
+        claims = {claim["id"]: claim for claim in json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8"))}
         boards = sorted((ROOT / "data/shorts/boards").glob("*.json"))
         self.assertTrue(boards)
         for path in boards:
             with self.subTest(path.name):
-                self.assertEqual(render.check(json.loads(path.read_text(encoding="utf-8")), current=written_for), [])
+                text = path.read_text(encoding="utf-8")
+                cited = [claims[i]["patch"] for i in shorts_ledger.CITATION.findall(text) if i in claims]
+                written_for = max(cited, key=lambda p: tuple(map(int, p.split("."))))
+                self.assertEqual(render.check(json.loads(text), current=written_for), [])
+
+    def test_gameplay_fills_the_width_and_most_of_the_height(self):
+        # owner feedback 2026-11-20: a small framed clip left the lower third empty
+        x, y, width, height = render.CLIP_BOX
+        self.assertEqual((x, width), (0, render.W))
+        self.assertGreaterEqual(height, 0.6 * render.H)
+        self.assertLessEqual(y + height, render.H - 250)  # the bottom band stays clear of the Shorts title overlay
 
     def test_a_board_is_stale_once_the_game_patch_moves_past_its_claims(self):
         board = json.loads(sorted((ROOT / "data/shorts/boards").glob("*.json"))[0].read_text(encoding="utf-8"))
