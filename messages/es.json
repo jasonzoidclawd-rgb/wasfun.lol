@@ -545,7 +545,12 @@
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Inicia sesión gratis con Google para ver más campeones con los que {name} es fuerte o débil.",
     "whoMoreCta": "Inicia sesión para ver más",
-    "highRankNote": "Tasa de victoria en el grupo de rangos altos (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos."
+    "highRankNote": "Tasa de victoria en el grupo de rangos altos (cerca de una cuarta parte de las partidas); la flecha la compara con todos los rangos.",
+    "eligibleTitle": "Campeones que obtienen {name}",
+    "eligibleLead": "En las partidas del parche {patch} ({source}), {count} de {roster} campeones eligieron {name}. Ningún otro campeón tiene registro.",
+    "eligibleRule": "El juego no publica quién puede obtenerlo ni qué habilidades cuentan, así que esta lista sale de partidas jugadas, no de los datos de Riot.",
+    "eligibleSpinNote": "Las habilidades resaltadas son las que, según la descripción de Riot, giran ({marked} campeones).",
+    "eligibleWikiNote": "Las habilidades con † están en la lista de la comunidad de la LoL Wiki, y las que llevan ? figuran allí como pendientes de prueba. Ninguna se ha probado en el juego."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",

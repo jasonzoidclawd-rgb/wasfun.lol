@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { computeAugmentChampions, computeAugmentRoles, offeredCounts, restrictedTo, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
+import { computeAugmentChampions, computeAugmentRoles, offeredCounts, restrictedChampions, restrictedTo, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
 
 const feed = (rows: Record<string, { winRate: number; games: number; stages?: Record<string, { winRate: number; games: number }> }>): AugmentChampionsFeed => ({
   semantics: { "augments[].winRate": { status: "champion-specific" } },
@@ -68,6 +68,21 @@ describe("who should take an augment", () => {
     expect(restrictedTo(counts, "Missing", false)).toBeNull();
     f.semantics = { "augments[].winRate": { status: "global-copy" } };
     expect(offeredCounts(f)).toBeNull();
+  });
+
+  test("names the champions a restricted augment went to, only when the count is shown", () => {
+    const f: AugmentChampionsFeed = {
+      semantics: { "augments[].winRate": { status: "champion-specific" } },
+      champions: Object.fromEntries(["zed", "a", "b", "c", "d", "garen"].map((s) => [s, { augments: [{ augmentId: "Other", winRate: 50, games: 900 }] }])),
+    };
+    f.champions.zed.augments!.push({ augmentId: "Spin", winRate: 50, games: 900 });
+    f.champions.garen.augments!.push({ augmentId: "Spin", winRate: 50, games: 900 });
+    const counts = offeredCounts(f);
+    expect(restrictedChampions(counts, "Spin", false)).toEqual(["garen", "zed"]); // sorted, every champion with a row
+    expect(restrictedChampions(counts, "Spin", true)).toBeNull(); // too few games: no list, like no count
+    expect(restrictedChampions(counts, "Other", false)).toBeNull(); // every champion: not restricted
+    expect(restrictedChampions(counts, "Missing", false)).toBeNull();
+    expect(restrictedChampions(null, "Spin", false)).toBeNull(); // statistics off or not champion-specific
   });
 });
 

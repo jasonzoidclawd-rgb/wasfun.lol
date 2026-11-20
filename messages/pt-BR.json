@@ -545,7 +545,12 @@
     "whoBuildsFull": "Build completa",
     "whoMoreLead": "Entre grátis com o Google para ver mais campeões com que {name} é forte ou fraco.",
     "whoMoreCta": "Entre para ver mais",
-    "highRankNote": "Taxa de vitória no grupo de elos altos (cerca de um quarto das partidas); a seta compara com todos os elos."
+    "highRankNote": "Taxa de vitória no grupo de elos altos (cerca de um quarto das partidas); a seta compara com todos os elos.",
+    "eligibleTitle": "Campeões que recebem {name}",
+    "eligibleLead": "Nas partidas do patch {patch} ({source}), {count} de {roster} campeões escolheram {name}. Nenhum outro campeão tem registro.",
+    "eligibleRule": "O jogo não divulga quem pode recebê-lo nem quais habilidades contam, então esta lista vem de partidas jogadas, não dos dados da Riot.",
+    "eligibleSpinNote": "As habilidades destacadas são as que a descrição da Riot diz que giram ({marked} campeões).",
+    "eligibleWikiNote": "As habilidades com † estão na lista da comunidade da LoL Wiki, e as com ? aparecem lá como pendentes de teste. Nenhuma foi testada no jogo."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",
