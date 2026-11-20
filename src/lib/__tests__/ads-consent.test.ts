@@ -91,4 +91,9 @@ describe("production build settings (.env.production)", () => {
     expect(["true", "false"]).toContain(settings.NEXT_PUBLIC_ADS_ENABLED);
     if (settings.NEXT_PUBLIC_ADS_ENABLED === "true") expect(adUnitId(unit)).not.toBeNull();
   });
+
+  test("turns on Google Analytics with the wasfun.lol web stream id", () => {
+    // GA4 property wasfun.lol, web stream 16383609006 (#422); without it gtag.js never loads.
+    expect(settings.NEXT_PUBLIC_GA_MEASUREMENT_ID).toBe("G-SGQB8TSV1F");
+  });
 });
