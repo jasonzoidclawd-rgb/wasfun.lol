@@ -19,7 +19,8 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
 Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
 it from a replay) across the full width, with the headline above and the caption and
 optionally an augment card over its lower edge; consecutive scenes on the
-same clip keep playing it unless "from" is given. "cards" lays out an augment offer (optionally a countdown, or a
+same clip keep playing it unless "from" is given; "seconds" fixes a clip scene's
+length and "banners": [{"at": 2.4, "text": "四殺！"}] pops a kill banner over the footage. "cards" lays out an augment offer (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
@@ -195,6 +196,19 @@ def ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+BANNER_SECONDS = 1.6  # how long a kill banner (四殺！/五殺！) stays on the footage
+
+
+def banner_look(t: float, at: float) -> tuple[float, float] | None:
+    """Scale and opacity of a banner shown at `at` seconds into its scene; None while it is off screen."""
+    k = t - at
+    if k < 0 or k > BANNER_SECONDS:
+        return None
+    scale = 1.6 - 0.6 * ease(k / 0.18)
+    alpha = min(1.0, k / 0.08 + 0.25) * (1 - ease((k - (BANNER_SECONDS - 0.3)) / 0.3))
+    return scale, alpha
+
+
 def screen_timeline(taps: int) -> tuple[list[float], float, float]:
     """When each tap lands, when the verdict is in view, and the shortest scene that shows it."""
     tap_times = [TAP_LEAD + i * TAP_BEAT for i in range(taps)]
@@ -209,6 +223,7 @@ def check_lines(board: dict) -> list[str]:
         lines += [scene.get("say", ""), scene.get("title", ""), scene.get("sub", ""), scene.get("badge", "")]
         lines += [*scene.get("labels", []), *scene.get("chips", []), *(card.get("name", "") for card in scene.get("cards", []))]
         lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
+        lines += [banner.get("text", "") for banner in scene.get("banners", [])]
     end = board["end"]
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in lines if line]
@@ -498,9 +513,26 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             raise SystemExit(f"no frames in {source} from {scene.get('from', 0)} s")
         return state["last"]
 
+    banner_art: dict[str, Image.Image] = {}
+
+    def banner_image(text: str):
+        if text not in banner_art:
+            box = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), text, font=huge, stroke_width=12)
+            art_image = Image.new("RGBA", (box[2] - box[0] + 40, box[3] - box[1] + 40), (0, 0, 0, 0))
+            ImageDraw.Draw(art_image).text((20 - box[0], 20 - box[1]), text, font=huge, fill=GOLD + (255,),
+                                           stroke_width=12, stroke_fill=(120, 20, 10))
+            banner_art[text] = art_image
+        return banner_art[text]
+
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
         frame.paste(clip_frame(scene, fresh), (cx, cy))
+        for banner in scene.get("banners", []):
+            look = banner_look(t, float(banner["at"]))
+            if look:
+                image = banner_image(banner["text"])
+                image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
+                frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
         card = scene.get("card")
         if card:
             rise = ease(t / 0.25)  # from the first frame: the card stands where the caption was

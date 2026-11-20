@@ -118,9 +118,21 @@ class ShortsRenderTests(unittest.TestCase):
 
     def test_every_line_is_checked_including_cards_chips_and_end_card(self):
         board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "badge": "g", "labels": ["l"], "chips": ["h"],
-                             "cards": [{"name": "n", "image": "x.png"}], "card": {"name": "k", "text": "t", "image": "x.png"}}],
+                             "cards": [{"name": "n", "image": "x.png"}], "card": {"name": "k", "text": "t", "image": "x.png"},
+                             "banners": [{"at": 1.0, "text": "q"}]}],
                  "end": {"say": "d", "title": "e", "line": "f"}}
-        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "d", "e", "f"])
+        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "d", "e", "f"])
+
+    def test_a_kill_banner_pops_in_at_its_time_and_fades_out(self):
+        # owner 2026-11-21: the replay hides the game's own 四殺/五殺 announcements, so the short draws its own
+        self.assertIsNone(render.banner_look(0.9, at=1.0))
+        scale, alpha = render.banner_look(1.0, at=1.0)
+        self.assertGreater(scale, 1.2)
+        settled, solid = render.banner_look(1.5, at=1.0)
+        self.assertAlmostEqual(settled, 1.0)
+        self.assertAlmostEqual(solid, 1.0)
+        self.assertLess(render.banner_look(1.0 + render.BANNER_SECONDS - 0.05, at=1.0)[1], 0.5)
+        self.assertIsNone(render.banner_look(1.0 + render.BANNER_SECONDS + 0.01, at=1.0))
 
     def test_screen_scene_holds_on_the_verdict_after_three_taps(self):
         taps, verdict, shortest = render.screen_timeline(3)
