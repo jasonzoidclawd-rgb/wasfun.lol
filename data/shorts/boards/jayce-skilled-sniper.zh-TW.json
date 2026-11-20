@@ -6,11 +6,26 @@
   "scenes": [
     {
       "kind": "clip",
+      "clip": "jayce-penta.webm",
+      "from": 11.0,
+      "seconds": 4.0,
+      "banners": [
+        {
+          "at": 2.6,
+          "text": "五殺！"
+        }
+      ],
+      "title": "*59 殺* 的傑西 [[c:jc-game]]",
+      "say": "一場五十九殺的傑西，怎麼打的？[[c:jc-game]]",
+      "sub": "一場 *59 殺*的傑西，怎麼打的？[[c:jc-game]]"
+    },
+    {
+      "kind": "clip",
       "clip": "jayce-w1.webm",
       "from": 5.0,
       "title": "*59 殺* 的傑西 [[c:jc-game]]",
-      "say": "這隻傑西，一場五十九殺，而且這場贏了。[[c:jc-game]]",
-      "sub": "這隻傑西 *59 殺*，而且這場贏了。[[c:jc-game]]"
+      "say": "這場他贏了，來看他拿的兩張卡。[[c:jc-game]]",
+      "sub": "這場他*贏了*，來看他拿的兩張卡。[[c:jc-game]]"
     },
     {
       "kind": "clip",
@@ -42,7 +57,7 @@
     {
       "kind": "clip",
       "clip": "jayce-w4.webm",
-      "from": 6.0,
+      "from": 9.0,
       "hold": 0.5,
       "card": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
@@ -57,7 +72,14 @@
       "clip": "jayce-w4.webm",
       "title": "再加一張 *巨人殺手* [[c:giant-slayer]]",
       "say": "人變小、跑更快，打比自己大隻的英雄，傷害多百分之十到三十。[[c:giant-slayer]]",
-      "sub": "人變小、跑更快，打比自己大隻的英雄，傷害多 *10%～30%*。[[c:giant-slayer]]"
+      "sub": "人變小、跑更快，打比自己大隻的英雄，傷害多 *10%～30%*。[[c:giant-slayer]]",
+      "seconds": 9.0,
+      "banners": [
+        {
+          "at": 7.3,
+          "text": "四殺！"
+        }
+      ]
     },
     {
       "kind": "clip",
@@ -74,14 +96,26 @@
       "from": 4.5,
       "title": "*一次五殺* [[c:jc-game]]",
       "say": "四殺之後，還沒結束。",
-      "seconds": 8.7
+      "seconds": 8.7,
+      "banners": [
+        {
+          "at": 0.9,
+          "text": "四殺！"
+        }
+      ]
     },
     {
       "kind": "clip",
       "clip": "jayce-penta.webm",
       "title": "*一次五殺* [[c:jc-game]]",
       "say": "五殺。",
-      "seconds": 2.0
+      "seconds": 2.0,
+      "banners": [
+        {
+          "at": 0.4,
+          "text": "五殺！"
+        }
+      ]
     }
   ],
   "end": {
