@@ -2,12 +2,12 @@
   "identity_key": "CDragon augmentNameId",
   "normalization": "lowercase, strip non-alphanumerics, strip leading Quest: prefix",
   "counts": {
-    "cdragon": 318,
-    "mapped_augmentIds": 318,
+    "cdragon": 317,
+    "mapped_augmentIds": 317,
     "aliases": 1,
     "source_matches": {
-      "internal_augments": 318,
-      "wiki": 239,
+      "internal_augments": 317,
+      "wiki": 242,
       "arammayhem_win_rate": 222
     }
   },
@@ -5237,10 +5237,20 @@
             "slug": "slime-time",
             "rarity": "silver",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Slime Time",
+            "name": "Slime Time",
+            "match": {
+              "method": "normalized",
+              "token": "slimetime"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -9047,10 +9057,20 @@
             "slug": "fortified",
             "rarity": "silver",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Fortified",
+            "name": "Fortified",
+            "match": {
+              "method": "normalized",
+              "token": "fortified"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -10452,10 +10472,20 @@
             "slug": "mystic-guard",
             "rarity": "silver",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Mystic Guard",
+            "name": "Mystic Guard",
+            "match": {
+              "method": "normalized",
+              "token": "mysticguard"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -10830,43 +10860,6 @@
             "win_rate": 47.22
           }
         ]
-      }
-    },
-    {
-      "augmentId": "PatOnTheBack",
-      "cdragon": {
-        "augmentNameId": "PatOnTheBack",
-        "name": "Pat On The Back",
-        "slug": "pat-on-the-back",
-        "rarity": "gold"
-      },
-      "sources": {
-        "internal_augments": [
-          {
-            "sourceKey": "pat-on-the-back",
-            "name": "Pat On The Back",
-            "match": {
-              "method": "normalized",
-              "token": "patontheback"
-            },
-            "slug": "pat-on-the-back",
-            "rarity": "gold",
-            "lifecycle": "removed",
-            "hasWikiDescription": true
-          }
-        ],
-        "wiki": [
-          {
-            "sourceKey": "Pat On The Back",
-            "name": "Pat On The Back",
-            "match": {
-              "method": "normalized",
-              "token": "patontheback"
-            },
-            "hasWikiDescription": true
-          }
-        ],
-        "arammayhem_win_rate": []
       }
     },
     {
@@ -12031,10 +12024,20 @@
             "slug": "steadfaster-presence",
             "rarity": "gold",
             "lifecycle": "active",
-            "hasWikiDescription": false
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Steadfaster Presence",
+            "name": "Steadfaster Presence",
+            "match": {
+              "method": "normalized",
+              "token": "steadfasterpresence"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },

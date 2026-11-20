@@ -2,9 +2,9 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "identity": 0,
-    "existence": 11,
+    "existence": 13,
     "rarity": 0,
-    "availability": 68
+    "availability": 67
   },
   "identity": [],
   "existence": [
@@ -30,6 +30,14 @@
       "sourceKey": "one-trick-pony",
       "name": "One Trick Pony",
       "rarity": "prismatic",
+      "status": "unmatched"
+    },
+    {
+      "kind": "source_only",
+      "source": "internal_augments",
+      "sourceKey": "pat-on-the-back",
+      "name": "Pat On The Back",
+      "rarity": "gold",
       "status": "unmatched"
     },
     {
@@ -77,6 +85,14 @@
       "source": "wiki",
       "sourceKey": "One Trick Pony",
       "name": "One Trick Pony",
+      "rarity": "",
+      "status": "unmatched"
+    },
+    {
+      "kind": "source_only",
+      "source": "wiki",
+      "sourceKey": "Pat On The Back",
+      "name": "Pat On The Back",
       "rarity": "",
       "status": "unmatched"
     },
@@ -390,13 +406,6 @@
       "source": "internal_augments",
       "augmentNameId": "ARAM_LightningStrikes",
       "name": "Lightning Strikes",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "PatOnTheBack",
-      "name": "Pat On The Back",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },

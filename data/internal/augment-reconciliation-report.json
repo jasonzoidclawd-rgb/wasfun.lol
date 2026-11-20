@@ -44,11 +44,11 @@
       "conflict"
     ],
     "byStatus": {
-      "confirmed_live": 250,
+      "confirmed_live": 260,
       "candidate_registry_present": 1,
-      "disabled": 13,
+      "disabled": 2,
       "removed": 58,
-      "unverified_legacy": 2,
+      "unverified_legacy": 3,
       "conflict": 0
     },
     "conflicts": [],
@@ -1799,7 +1799,7 @@
     }
   ],
   "unverifiedLegacy": {
-    "count": 2,
+    "count": 3,
     "augments": [
       {
         "slug": "double-strike",
@@ -1892,6 +1892,52 @@
             "removedSources": []
           }
         }
+      },
+      {
+        "slug": "pat-on-the-back",
+        "augmentId": "PatOnTheBack",
+        "name": "Pat On The Back",
+        "signals": {
+          "cdragon_registry": {
+            "present": false,
+            "augmentId": null,
+            "definitionPlaceholder": false
+          },
+          "kiwi": {
+            "present": false,
+            "keys": [],
+            "tokens": []
+          },
+          "wiki": {
+            "present": false,
+            "status": "absent",
+            "availabilityNotes": [],
+            "hasDescription": false,
+            "hasNotes": false,
+            "wikiFetchedAt": null
+          },
+          "tencent": {
+            "status": null
+          },
+          "telemetry": {
+            "status": null
+          },
+          "cdragon_diff": {
+            "removed": false
+          },
+          "tombstone": {
+            "removed": false
+          },
+          "existing_catalog": {
+            "slug": "pat-on-the-back",
+            "lifecycle": "removed"
+          },
+          "resolution": {
+            "liveSources": [],
+            "disabledSources": [],
+            "removedSources": []
+          }
+        }
       }
     ]
   },
@@ -1955,402 +2001,8 @@
     ]
   },
   "disabled": {
-    "count": 13,
+    "count": 2,
     "augments": [
-      {
-        "slug": "endless-decimation",
-        "augmentId": "EndlessDecimation",
-        "name": "Endless Decimation",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "EndlessDecimation",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_endlessdecimation_name",
-              "kiwi_endlessdecimation_summary",
-              "kiwi_endlessdecimation_tooltip"
-            ],
-            "tokens": [
-              "endlessdecimation"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "endless-decimation",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "forged-by-the-master",
-        "augmentId": "ForgedByTheMaster",
-        "name": "Forged By The Master",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ForgedByTheMaster",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "forged-by-the-master",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "hellbent",
-        "augmentId": "ARAM_Hellbent",
-        "name": "Hellbent",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_Hellbent",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_aram_hellbent_name",
-              "kiwi_augment_hellbent_summary",
-              "kiwi_augment_hellbent_tooltip"
-            ],
-            "tokens": [
-              "hellbent"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "hellbent",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "nature-is-healing",
-        "augmentId": "NatureIsHealing",
-        "name": "Nature is Healing",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "NatureIsHealing",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_augment_natureishealing_name",
-              "kiwi_augment_natureishealing_summary",
-              "kiwi_augment_natureishealing_tooltip"
-            ],
-            "tokens": [
-              "natureishealing"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "nature-is-healing",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "pat-on-the-back",
-        "augmentId": "PatOnTheBack",
-        "name": "Pat On The Back",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "PatOnTheBack",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "pat-on-the-back",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "shark-bait",
-        "augmentId": "FishBait",
-        "name": "Shark Bait",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "FishBait",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_fishbait_name",
-              "kiwi_fishbait_summary",
-              "kiwi_fishbait_tooltip"
-            ],
-            "tokens": [
-              "fishbait"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "shark-bait",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "shark-tempest",
-        "augmentId": "SharkTempest",
-        "name": "Shark Tempest",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "SharkTempest",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_augment_sharktempest_name",
-              "kiwi_augment_sharktempest_summary",
-              "kiwi_augment_sharktempest_tooltip"
-            ],
-            "tokens": [
-              "sharktempest"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "shark-tempest",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
       {
         "slug": "sneakerhead",
         "augmentId": "Quest_Sneakerhead",
@@ -2452,230 +2104,6 @@
           },
           "existing_catalog": {
             "slug": "snowblast",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "spirit-bomb",
-        "augmentId": "ARAM_SpiritBomb",
-        "name": "Spirit Bomb",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "ARAM_SpiritBomb",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_aram_spiritbomb_name",
-              "kiwi_augment_spiritbomb_summary",
-              "kiwi_augment_spiritbomb_tooltip"
-            ],
-            "tokens": [
-              "spiritbomb"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "spirit-bomb",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "squishy-slappy-grab",
-        "augmentId": "SquishySlappyGrab",
-        "name": "Squishy Slappy Grab",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "SquishySlappyGrab",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": false,
-            "keys": [],
-            "tokens": []
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "squishy-slappy-grab",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "surge-field",
-        "augmentId": "SurgeField",
-        "name": "Surge Field",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "SurgeField",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_surgefield_name"
-            ],
-            "tokens": [
-              "surgefield"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "surge-field",
-            "lifecycle": "active"
-          },
-          "resolution": {
-            "liveSources": [
-              "tencent"
-            ],
-            "disabledSources": [
-              "wiki"
-            ],
-            "removedSources": []
-          }
-        }
-      },
-      {
-        "slug": "tooth-fairy",
-        "augmentId": "BurstingTeeth",
-        "name": "Tooth Fairy",
-        "signals": {
-          "cdragon_registry": {
-            "present": true,
-            "augmentId": "BurstingTeeth",
-            "definitionPlaceholder": false
-          },
-          "kiwi": {
-            "present": true,
-            "keys": [
-              "kiwi_augment_burstingteeth_name",
-              "kiwi_augment_burstingteeth_summary",
-              "kiwi_augment_burstingteeth_tooltip"
-            ],
-            "tokens": [
-              "burstingteeth"
-            ]
-          },
-          "wiki": {
-            "present": true,
-            "status": "disabled",
-            "availabilityNotes": [
-              "This augment is currently disabled."
-            ],
-            "hasDescription": true,
-            "hasNotes": false,
-            "wikiFetchedAt": "2026-11-07T15:59:37+00:00"
-          },
-          "tencent": {
-            "status": "live"
-          },
-          "telemetry": {
-            "status": null
-          },
-          "cdragon_diff": {
-            "removed": false
-          },
-          "tombstone": {
-            "removed": false
-          },
-          "existing_catalog": {
-            "slug": "tooth-fairy",
             "lifecycle": "active"
           },
           "resolution": {

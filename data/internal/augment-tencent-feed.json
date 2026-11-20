@@ -2134,19 +2134,6 @@
       "patch": "26.12",
       "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
-    "PatOnTheBack": {
-      "tencent_status": "live",
-      "matchedNames": [
-        "轻拍背部"
-      ],
-      "matchedSections": {
-        "live": [
-          "轻拍背部"
-        ]
-      },
-      "patch": "26.12",
-      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
-    },
     "PinCushion": {
       "tencent_status": "live",
       "matchedNames": [
@@ -2770,6 +2757,19 @@
       "tencent_status": null,
       "matchedNames": [],
       "matchedSections": {}
+    },
+    "PatOnTheBack": {
+      "tencent_status": "live",
+      "matchedNames": [
+        "轻拍背部"
+      ],
+      "matchedSections": {
+        "live": [
+          "轻拍背部"
+        ]
+      },
+      "patch": "26.12",
+      "source": "https://lol.qq.com/gicp/news/410/37088140.html"
     },
     "support-main": {
       "tencent_status": null,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-11-19T03:38:37.067966+00:00",
+  "generated_at": "2026-11-20T02:48:02.496041+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -65,22 +65,22 @@
     "Rows without an arenaApiName are registry/stringtable definitions with no rich arena dataValues/calculations in the fetched endpoint."
   ],
   "counts": {
-    "augments": 318,
+    "augments": 317,
     "richEndpointMatches": 119,
     "definitionPlaceholders": 1,
     "withIconLarge": 119,
-    "withIconSmall": 318,
-    "withRosterSmallIcon": 318,
+    "withIconSmall": 317,
+    "withRosterSmallIcon": 317,
     "withDataValues": 119,
     "withCalculations": 45,
     "withTooltip": 285,
-    "withAllLocaleEffectText": 315,
-    "withAllLocaleNames": 318,
+    "withAllLocaleEffectText": 314,
+    "withAllLocaleNames": 317,
     "kiwiDefinitionTokens": 308,
     "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
-    "wikiCorroboratedRows": 1,
+    "wikiCorroboratedRows": 0,
     "manifestListedRows": 0,
     "kiwiPoolRows": 27
   },
@@ -1517,13 +1517,7 @@
       ]
     },
     "wikiMembership": {
-      "admitted": [
-        {
-          "augmentNameId": "PatOnTheBack",
-          "rosterId": 2137,
-          "wikiName": "Pat On The Back"
-        }
-      ],
+      "admitted": [],
       "ambiguous": [],
       "rarityMismatch": [],
       "noRegistryRow": [
@@ -2804,8 +2798,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "<font color='#F0C200'>QUEST:</font> <keywordMajor>Snipe</keywordMajor> @QuestRequirement@ enemy champions with abilities<br><br><font color='#F0C200'>REWARD:</font> Send a meteor at <keywordMajor>Sniped</keywordMajor> enemy champions, dealing <magicDamage>Magic damage</magicDamage> in an area around them",
+          "tooltip": "{{Augment_BangBang_Tooltip@f3@}}<br><br><flavorText>Bang! Bang! Oh, what a shot!</flavorText>"
         },
         "zh_tw": {
           "desc": "<font color='#F0C200'>任務：</font>用技能<keywordMajor>狙擊</keywordMajor>@QuestRequirement@名敵方英雄<br><br><font color='#F0C200'>獎勵：</font>召喚隕石砸向你<keywordMajor>狙擊</keywordMajor>的敵方英雄，對其周圍區域造成<magicDamage>魔法傷害</magicDamage>",
@@ -2890,8 +2884,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_BangBang_Desc(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_BangBang_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_BangBang_Desc(augment-bin)",
@@ -21679,8 +21673,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Your <passive>Missing Pings</passive> will launch a missile at the pinged location that <magicdamage>damages</magicdamage> enemies and <heal>heals</heal> allies.",
+          "tooltip": "Your <passive>Missing Pings</passive> will launch a missile at the pinged location that deals <magicDamage>@BaseDmgCalc@ + @DamageHPRatio*100@% missing Health magic damage</magicDamage> to enemies and heals allies for <scaleHealth>@BaseHealingCalc@ + @HealingHPRatio*100@% missing Health</scaleHealth>."
         },
         "zh_tw": {
           "desc": "使用<passive>敵人失去行蹤信號</passive>時，會向該位置發射一枚導彈，對敵軍<magicdamage>造成傷害</magicdamage>，並<heal>回復</heal>友軍生命。",
@@ -21765,8 +21759,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_MissingPingAugment_Desc(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_MissingPingAugment_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_MissingPingAugment_Desc(augment-bin)",
@@ -22077,8 +22071,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "<font color='#F0C200'>QUEST:</font> Hit enemy Champions with {{SpellName}} @QuestRequirement@ times.<br><br><font color='#F0C200'>REWARD:</font> Fire additional missiles per Quest Level.",
+          "tooltip": "<font color='#F0C200'>QUEST:</font> Hit enemy Champions with {{SpellName}} @QuestRequirement@ times.<br><br><font color='#F0C200'>REWARD:</font> Fire additional missiles per Quest Level."
         },
         "zh_tw": {
           "desc": "<font color='#F0C200'>任務：</font>以{{SpellName}}命中敵方英雄@QuestRequirement@次。<br><br><font color='#F0C200'>獎勵：</font>任務每升一級可發射額外飛彈。",
@@ -22163,8 +22157,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Kiwi_ARAM_Augment_Multshot_Tooltip(augment-bin)",
+            "tooltip": "cdragon:stringtable:Kiwi_ARAM_Augment_Multshot_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Kiwi_ARAM_Augment_Multshot_Tooltip(augment-bin)",
@@ -31580,8 +31574,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "<font color='#F0C200'>QUEST:</font> Hit enemy champions with {{SpellName}} @QuestRequirement@ times.<br><br><font color='#F0C200'>REWARD:</font> Gain Ability Haste on {{SpellName}} per Quest Level up to @MaxAbilityHasteReward@.",
+          "tooltip": "{{Augment_ARAM_QQQuest_Tooltip@f6@}}"
         },
         "zh_tw": {
           "desc": "<font color='#F0C200'>任務：</font>以{{SpellName}}命中敵方英雄@QuestRequirement@次。<br><br><font color='#F0C200'>獎勵：</font>任務每升一級，{{SpellName}}獲得技能加速，最多獲得@MaxAbilityHasteReward@。",
@@ -31666,8 +31660,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_SpecializedRecursion_Desc(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_ARAM_QQQuest_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_SpecializedRecursion_Desc(augment-bin)",
@@ -33672,8 +33666,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Damaging enemy champions with {{SpellName}} <healing>heals</healing> you.",
+          "tooltip": "<healing>Heal</healing> for @Lifesteal*100@% of the damage dealt to enemy champions by {{SpellName}}."
         },
         "zh_tw": {
           "desc": "以{{SpellName}}對敵方英雄造成傷害時，會<healing>治療</healing>自身。",
@@ -33758,8 +33752,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:ARAM_Augment_SustainingStrike_Desc(augment-bin)",
+            "tooltip": "cdragon:stringtable:ARAM_Augment_SustainingStrike_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:ARAM_Augment_SustainingStrike_Desc(augment-bin)",
@@ -43526,8 +43520,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "After casting an ability, your next Attack bounces to the nearest enemy<br><br><font color='#F0C200'>QUEST:</font> Bounce Attacks onto enemy Champions<br><br><font color='#F0C200'>REWARD:</font> Gain <physicalDamage>+%i:scaleAD%@ADPerMilestone@ Attack Damage</physicalDamage> and an extra bounce per Quest Level",
+          "tooltip": "After using an ability, your next attack bounces to the nearest enemy.<br><br><font color='#F0C200'>QUEST:</font> Bounce attacks onto enemy Champions<br><br><font color='#F0C200'>REWARD:</font> Gain <physicalDamage>+@ADPerMilestone@AD</physicalDamage> and an extra bounce per Quest Level<br><br>Total AD Gained: @f1@"
         },
         "zh_tw": {
           "desc": "施放技能後，下一次普攻會彈跳到最靠近的敵軍<br><br><font color='#F0C200'>任務：</font>將普攻彈跳到敵方英雄<br><br><font color='#F0C200'>獎勵：</font>每達成一個任務等級，獲得<physicalDamage>%i:scaleAD% @ADPerMilestone@物攻</physicalDamage>和一次額外彈跳",
@@ -43612,8 +43606,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:BouncingBees_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:BouncingBees_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:BouncingBees_Description(augment-bin)",
@@ -46092,8 +46086,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain a <shield>Shield</shield> for every second you spend <attention>Channeling</attention>.",
+          "tooltip": "While <attention>Channeling</attention> gain <shield>@Calc_Shield@ Shield</shield> every second. It decays when you are not <attention>Channeling</attention>.<br><br><rules>Total Shield: @f1.0@</rules>"
         },
         "zh_tw": {
           "desc": "每<attention>詠唱</attention>1秒，獲得1層<shield>護盾</shield>。",
@@ -46178,8 +46172,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_DontChangeTheChannel_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_DontChangeTheChannel_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_DontChangeTheChannel_Summary(augment-bin)",
@@ -49434,8 +49428,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Increase your Item and Augment damage by <attention>@Calc_Damage_Amp@</attention>.",
+          "tooltip": "Your <attention>Item</attention> and <attention>Augment</attention> damage are increased by <attention>@Calc_Damage_Amp@</attention>.<br><br><rules>Bonus Damage: @f1.0@</rules>"
         },
         "zh_tw": {
           "desc": "道具與增幅裝置的傷害提升<attention>@Calc_Damage_Amp@</attention>。",
@@ -49520,8 +49514,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_ForgedByTheMaster_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_ForgedByTheMaster_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_ForgedByTheMaster_Summary(augment-bin)",
@@ -49626,8 +49620,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your bonus <scaleArmor>Armor</scaleArmor> by @Calc_BonusArmorPercent@.",
+          "tooltip": "Gain %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your bonus <scaleArmor>Armor</scaleArmor> by @Calc_BonusArmorPercent@.<br><br><rules>Bonus <scaleArmor>Armor</scaleArmor> gained: @f1@</rules>"
         },
         "zh_tw": {
           "desc": "增加%i:scaleArmor% <scaleArmor>@Calc_FlatArmor@物防</scaleArmor>，接著將額外<scaleArmor>物防</scaleArmor>提高@Calc_BonusArmorPercent@。",
@@ -49712,8 +49706,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Fortified_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Fortified_Description(augment-bin)",
@@ -53559,8 +53553,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Activating {{SpellName}} grants you <speed>Movement Speed</speed> for its duration.",
+          "tooltip": "Activating {{SpellName}} grants you <speed>@Calc_Move_Speed@ Movement Speed</speed> for its duration."
         },
         "zh_tw": {
           "desc": "發動{{SpellName}}會在持續期間賦予自身<speed>跑速</speed>。",
@@ -53645,8 +53639,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_ItsGoTime_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_ItsGoTime_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_ItsGoTime_Summary(augment-bin)",
@@ -53948,8 +53942,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Basic Attacks {{ Item_Keyword_OnHit }} during {{SpellName}} reduce its cooldown.",
+          "tooltip": "Basic Attacks {{ Item_Keyword_OnHit }} during {{SpellName}} reduce its cooldown by @f2@ seconds.<br><br>Seconds Saved: @f1@"
         },
         "zh_tw": {
           "desc": "施放{{SpellName}}期間，普攻{{ Item_Keyword_OnHit }}會縮短該技能冷卻時間。",
@@ -54034,8 +54028,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_KeepGoing_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_KeepGoing_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_KeepGoing_Summary(augment-bin)",
@@ -56112,8 +56106,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain %i:scaleMR% <scaleMR>@Calc_FlatMR@ Magic Resist</scaleMR>, then increase your bonus <scaleMR>Magic Resist</scaleMR> by @Calc_BonusMRPercent@.",
+          "tooltip": "Gain %i:scaleMR% <scaleMR>@Calc_FlatMR@ Magic Resist</scaleMR>, then increase your bonus <scaleMR>Magic Resist</scaleMR> by @Calc_BonusMRPercent@. <br><br><rules>Bonus <scaleMR>Magic Resist</scaleMR> gained: @f1@</rules>"
         },
         "zh_tw": {
           "desc": "增加%i:scaleMR% <scaleMR>@Calc_FlatMR@魔防</scaleMR>，接著將額外<scaleMR>魔防</scaleMR>提高@Calc_BonusMRPercent@。",
@@ -56198,8 +56192,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:MysticGuard_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:MysticGuard_Description(augment-bin)",
@@ -57092,8 +57086,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "{{SpellName}}'s damage is increased by @Calc_AbilityDamagetoAH@% per <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ Ability Haste</scaleAbilityHaste>, but no longer benefits from <scaleAbilityHaste>%i:scaleCooldown% Ability Haste</scaleAbilityHaste>.",
+          "tooltip": "{{SpellName}}'s damage is increased by @Calc_AbilityDamagetoAH@% per <scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@ Ability Haste</scaleAbilityHaste>, but no longer benefits from <scaleAbilityHaste>%i:scaleCooldown% Ability Haste</scaleAbilityHaste>.<br><br><rules>Bonus Damage: @f1.1*100@%</rules>."
         },
         "zh_tw": {
           "desc": "每有<scaleAbilityHaste>%i:scaleCooldown% @AHMultiplier@技能加速</scaleAbilityHaste>，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於<scaleAbilityHaste>%i:scaleCooldown%技能加速</scaleAbilityHaste>。",
@@ -57178,8 +57172,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_OneHitWonder_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_OneHitWonder_Description(augment-bin)",
@@ -57483,8 +57477,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Attacks during {{SpellName}} gouge your target with <keywordMajor>Nails</keywordMajor>. Nails accumulate damage, execute, and grant <MS>Movement Speed</MS> upon expiration.",
+          "tooltip": "Attacks during {{SpellName}} gouge your target with <keywordMajor>Nails</keywordMajor>.<br><br>Nails explode once {{SpellName}} expires, dealing <physicalDamage>@DamagePerStack@ Physical Damage</physicalDamage> and granting <speed>@MSPerStack@ Move Speed</speed> per stack for 3 seconds. Nails will explode early and execute if the accumulated damage would kill the enemy champion.<br><br>Most Nails Detonated: @f1@"
         },
         "zh_tw": {
           "desc": "在{{SpellName}}期間普攻會用<keywordMajor>刺釘</keywordMajor>撕裂你的目標。釘刺會累積傷害、處決目標，並在結束時賦予<MS>跑速</MS>。",
@@ -57569,8 +57563,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_Overkill_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_Overkil_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_Overkill_Summary(augment-bin)",
@@ -57678,8 +57672,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Using another Ability resets the cooldown of {{SpellName}}.",
+          "tooltip": "{{Augment_Overloaded_Summary}}<br><br><rules>Resets: @f1.0@<br>Useful Resets: @f2.0@<br>Reset Efficacy: @f3.0@%<br><br><flavorText>\"They come for the scroll... Stick to the plan... EQEQEQ...\" — The Blue One</flavorText></rules>"
         },
         "zh_tw": {
           "desc": "使用其他技能會重置{{SpellName}}的冷卻時間。",
@@ -57764,8 +57758,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_Overloaded_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_Overloaded_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_Overloaded_Summary(augment-bin)",
@@ -57821,198 +57815,6 @@
       }
     },
     {
-      "augmentId": "PatOnTheBack",
-      "slug": "pat-on-the-back",
-      "cdragon": {
-        "rosterId": 2137,
-        "augmentNameId": "PatOnTheBack",
-        "arenaApiName": null,
-        "stringtableTokens": [
-          "patontheback"
-        ],
-        "kiwi": {
-          "present": false,
-          "tokens": [],
-          "keys": [],
-          "kinds": []
-        },
-        "membership": {
-          "source": "lol_wiki",
-          "wikiName": "Pat On The Back"
-        }
-      },
-      "name": "Pat On The Back",
-      "names": {
-        "en": "Pat On The Back",
-        "zh_tw": "拍拍鼓勵",
-        "zh_cn": "轻拍背部",
-        "ja": "よくやった",
-        "ko": "격려하기",
-        "es": "Palmadita en la Espalda",
-        "pt_br": "Tapinha nas Costas",
-        "de": "Schulterklopfer",
-        "fr": "Tape dans le dos",
-        "ru": "Поздравление",
-        "vi": "Vỗ Vai Động Viên",
-        "tr": "Sırtını Sıvazla",
-        "pl": "Poklepanie Po Plecach"
-      },
-      "rarity": "gold",
-      "icon": {
-        "large": "",
-        "small": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PatOnTheBack_small.png",
-        "rosterSmall": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/PatOnTheBack_small.png"
-      },
-      "effectText": {
-        "desc": "",
-        "tooltip": ""
-      },
-      "effectTextByLocale": {
-        "en": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "zh_tw": {
-          "desc": "經過友軍身旁時，對方會鼓勵你，賦予<shield>你護盾</shield>和<speed>跑速</speed>。",
-          "tooltip": "經過友軍身旁時，對方會鼓勵你，賦予你<shield>@Calc_Shield@護盾</shield>和<speed>@Calc_MS@跑速</speed>，持續@Buff_Duration@秒。此效果可累加。<br><br><rules>友軍必須間隔@Calc_Per_Target_Cooldown@秒，才能再次拍拍鼓勵你。<br><br>獲得鼓勵次數：@f1.0@</rules>"
-        },
-        "zh_cn": {
-          "desc": "友军会在你走过时鼓励你，为你提供<shield>护盾</shield>和<speed>移动速度</speed>。",
-          "tooltip": "友军会在你走过时鼓励你，为你提供持续@Buff_Duration@秒的<shield>@Calc_Shield@护盾</shield>和<speed>@Calc_MS@移动速度</speed>。这个效果可以叠加。<br><br><rules>每个友军需要经过@Calc_Per_Target_Cooldown@秒冷却时间才能重新轻拍你的背部。<br><br>已受到的鼓励次数：@f1.0@</rules>"
-        },
-        "ja": {
-          "desc": "味方の側を通り過ぎる際に相手から励まされ、<shield>シールド</shield>を獲得して<speed>移動速度</speed>が増加する。",
-          "tooltip": "味方の側を通り過ぎる際に相手から励まされ、@Buff_Duration@秒間、<shield>耐久値@Calc_Shield@のシールド</shield>を獲得して、<speed>移動速度が@Calc_MS@</speed>増加する。この効果はスタックする。<br><br><rules>味方ごとに@Calc_Per_Target_Cooldown@秒のクールダウンがあり、それが解消されるまで励まされることはない。<br><br>受け取った激励: @f1.0@</rules>"
-        },
-        "ko": {
-          "desc": "근처를 지나갈 때 아군이 격려하며 <shield>보호막</shield>과 <speed>이동 속도</speed>를 부여합니다.",
-          "tooltip": "아군 근처를 지나갈 때 아군이 격려하며 @Buff_Duration@초 동안 <shield>@Calc_Shield@의 보호막</shield>과 <speed>@Calc_MS@의 이동 속도</speed>를 부여합니다. 이 효과는 중첩될 수 있습니다.<br><br><rules>아군마다 다시 격려할 때까지 @Calc_Per_Target_Cooldown@초의 재사용 대기시간이 적용됩니다.<br><br>받은 격려: @f1.0@</rules>"
-        },
-        "es": {
-          "desc": "Los aliados te animan cuando pasas junto a ellos, lo que te otorga un <shield>escudo</shield> y <speed>velocidad de movimiento</speed>.",
-          "tooltip": "Los aliados te animan cuando pasas junto a ellos, lo que te otorga un <shield>escudo que absorbe @Calc_Shield@ de daño</shield> y <speed>@Calc_MS@ de Velocidad de Movimiento</speed> durante @Buff_Duration@ seg. Este efecto puede acumularse varias veces.<br><br><rules>Cada aliado tiene @Calc_Per_Target_Cooldown@ seg de enfriamiento para felicitarte de nuevo.<br><br>Ánimos recibidos: @f1.0@</rules>"
-        },
-        "pt_br": {
-          "desc": "Aliados comemoram quando você passa, concedendo <shield>Escudo</shield> e <speed>Velocidade de Movimento</speed>.",
-          "tooltip": "Aliados celebram quando você passa, concedendo <shield>@Calc_Shield@ de Escudo</shield> e <speed>@Calc_MS@ de Velocidade de Movimento</speed> por @Buff_Duration@s. Este efeito pode acumular.<br><br><rules>Cada aliado só pode te celebrar outra vez após @Calc_Per_Target_Cooldown@ de Tempo de Recarga.<br><br>Celebrações recebidas: @f1.0@</rules>"
-        },
-        "de": {
-          "desc": "Verbündete ermutigen dich, wenn du an ihnen vorbeigehst, und gewähren dir einen <shield>Schild</shield> sowie <speed>Lauftempo</speed>.",
-          "tooltip": "Verbündete ermutigen dich, wenn du an ihnen vorbeigehst, und gewähren dir @Buff_Duration@ Sekunden lang einen <shield>Schild in Höhe von @Calc_Shield@</shield> und <speed>@Calc_MS@ Lauftempo</speed>. Dieser Effekt kann gesteigert werden.<br><br><rules>Jeder Verbündete hat eine Abklingzeit von @Calc_Per_Target_Cooldown@, bevor er dir erneut auf die Schulter klopfen kann.<br><br>Erhaltene Zusprüche: @f1.0@</rules>"
-        },
-        "fr": {
-          "desc": "Les alliés vous encouragent lorsque vous passez à côté d'eux, vous conférant un <shield>bouclier</shield> et de la <speed>vitesse de déplacement</speed>.",
-          "tooltip": "Les alliés vous encouragent lorsque vous passez à côté d'eux, vous conférant un <shield>bouclier de @Calc_Shield@ PV</shield> et <speed>@Calc_MS@ vitesse de déplacement</speed> pendant @Buff_Duration@ sec. Cet effet est cumulable.<br><br><rules>Chaque allié dispose d'un délai de récupération de @Calc_Per_Target_Cooldown@ avant de pouvoir vous féliciter à nouveau.<br><br>Encouragements reçus : @f1.0@.</rules>"
-        },
-        "ru": {
-          "desc": "Проходя мимо союзников, вы получаете поздравления, дающие вам <shield>щит</shield> и <speed>скорость передвижения</speed>.",
-          "tooltip": "Проходя мимо союзников, вы получаете поздравления, дающие вам <shield>щит прочностью @Calc_Shield@</shield> и <speed>@Calc_MS@ скорости передвижения</speed> на @Buff_Duration@ сек. Эффект суммируется.<br><br><rules>Поздравления перезаряжаются @Calc_Per_Target_Cooldown@ для каждого союзника.<br><br>Полученные поздравления: @f1.0@</rules>"
-        },
-        "vi": {
-          "desc": "Đồng minh sẽ khích lệ khi bạn đi ngang qua, ban cho bạn <shield>Lá Chắn</shield> và <speed>Tốc Độ Di Chuyển</speed>.",
-          "tooltip": "Đồng minh sẽ khích lệ bạn khi bạn đi ngang qua họ, trao cho bạn <shield>@Calc_Shield@ Lá Chắn</shield> và <speed>@Calc_MS@ Tốc Độ Di Chuyển</speed> trong @Buff_Duration@ giây. Hiệu ứng này có thể cộng dồn.<br><br><rules>Mỗi đồng minh có thời gian hồi chiêu @Calc_Per_Target_Cooldown@ trước khi họ có thể khích lệ bạn lần nữa.<br><br>Khích Lệ Đã Nhận Được: @f1.0@</rules>"
-        },
-        "tr": {
-          "desc": "Yanından geçtiğinde takım arkadaşların seni cesaretlendirir ve sana <shield>kalkan</shield> ile <speed>hareket hızı</speed> kazandırır.",
-          "tooltip": "Yanından geçtiğinde takım arkadaşların seni cesaretlendirir ve sana @Buff_Duration@ saniyeliğine <shield>@Calc_Shield@ Kalkan</shield> ve <speed>@Calc_MS@ Hareket Hızı</speed> kazandırır. Bu etki birikebilir.<br><br><rules>Her takım arkadaşın tekrar sırtını sıvazlamadan önce @Calc_Per_Target_Cooldown@ saniyelik bir bekleme süresine sahiptir.<br><br>Alınan Cesaretlendirme: @f1.0@</rules>"
-        },
-        "pl": {
-          "desc": "Sojusznicy dodają ci otuchy, gdy ich mijasz, zapewniając <shield>tarczę</shield> i <speed>prędkość ruchu</speed>.",
-          "tooltip": "Sojusznicy dodają ci otuchy, gdy ich mijasz, zapewniając ci <shield>@Calc_Shield@ pkt. tarczy</shield> i <speed>@Calc_MS@ jedn. prędkości ruchu</speed> na @Buff_Duration@ sek. Ten efekt może się kumulować.<br><br><rules>Każdy sojusznik musi odczekać @Calc_Per_Target_Cooldown@ sek., zanim będzie mógł ponownie poklepać cię po plecach.<br><br>Otrzymane zachęty: @f1.0@</rules>"
-        }
-      },
-      "dataValues": {},
-      "calculations": {},
-      "definitionPlaceholder": false,
-      "provenance": {
-        "definition": "cdragon",
-        "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:cherry-augments.nameTRA",
-        "names": {
-          "en": "cdragon:cherry-augments.nameTRA",
-          "zh_tw": "cdragon:cherry-augments:zh_tw.nameTRA",
-          "zh_cn": "cdragon:cherry-augments:zh_cn.nameTRA",
-          "ja": "cdragon:cherry-augments:ja_jp.nameTRA",
-          "ko": "cdragon:cherry-augments:ko_kr.nameTRA",
-          "es": "cdragon:cherry-augments:es_mx.nameTRA",
-          "pt_br": "cdragon:cherry-augments:pt_br.nameTRA",
-          "de": "cdragon:cherry-augments:de_de.nameTRA",
-          "fr": "cdragon:cherry-augments:fr_fr.nameTRA",
-          "ru": "cdragon:cherry-augments:ru_ru.nameTRA",
-          "vi": "cdragon:cherry-augments:vi_vn.nameTRA",
-          "tr": "cdragon:cherry-augments:tr_tr.nameTRA",
-          "pl": "cdragon:cherry-augments:pl_pl.nameTRA"
-        },
-        "rarity": "cdragon:cherry-augments.rarity",
-        "icon": {
-          "large": "",
-          "small": "cdragon:cherry-augments.augmentSmallIconPath",
-          "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
-        },
-        "effectText": {
-          "desc": "",
-          "tooltip": ""
-        },
-        "effectTextByLocale": {
-          "en": {
-            "desc": "",
-            "tooltip": ""
-          },
-          "zh_tw": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "zh_cn": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "ja": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "ko": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "es": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "pt_br": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "de": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "fr": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "ru": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "vi": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "tr": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          },
-          "pl": {
-            "desc": "cdragon:stringtable:Augment_PatOnTheBack_Summary(augment-bin)",
-            "tooltip": "cdragon:stringtable:Augment_PatOnTheBack_Tooltip(augment-bin)"
-          }
-        },
-        "dataValues": "",
-        "calculations": "",
-        "membership": "lol_wiki:ARAM:_Mayhem/Augments"
-      }
-    },
-    {
       "augmentId": "PinCushion",
       "slug": "pin-cushion",
       "cdragon": {
@@ -58062,8 +57864,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Taking damage from champions builds up a burst of needles that fly out of you, dealing damage and slowing nearby enemies.",
+          "tooltip": "Taking damage from champions builds up a burst of needles. At critical mass, the needles burst, dealing <physicalDamage>@Calc_Damage@ physical damage</physicalDamage> and <status>Slowing </status> nearby enemies by @Calc_Slow@ for @Slow_Duration@ seconds.<br><br><rules>Bursts: @f1.0@<br>Damage: @f2.0@</rules>"
         },
         "zh_tw": {
           "desc": "受到英雄傷害時，會匯聚細針然後向四周爆裂，對鄰近敵軍造成傷害和緩速效果。",
@@ -58148,8 +57950,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_PinCushion_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_PinCushion_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_PinCushion_Summary(augment-bin)",
@@ -59439,8 +59241,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain a <attention>Tiamat</attention> when completing a Hydra Item.<br><br><font color='#F0C200'>QUEST:</font> Gain Ravenous Hydra, Profane Hydra and Titanic Hydra.<br><br><font color='#F0C200'>REWARD:</font> Gain Ultra Hydra.",
+          "tooltip": "{{Quest_UltraHydra_Description}}"
         },
         "zh_tw": {
           "desc": "合成一件九頭蛇道具時，獲得一把<attention>海神之斧</attention>。<br><br><font color='#F0C200'>任務：</font>持有狂怒九頭蛇、瀆神九頭蛇和泰坦九頭蛇。<br><br><font color='#F0C200'>獎勵：</font>獲得究極九頭蛇。",
@@ -59525,8 +59327,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Quest_UltraHydra_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Quest_UltraHydra_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Quest_UltraHydra_Description(augment-bin)",
@@ -59631,8 +59433,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "If you use {{SpellName}} to kill an enemy champion, you may <recast>Recast</recast> it.<br>Each subsequent<recast>Recast</recast><br>deals additional damage.",
+          "tooltip": "If you use {{SpellName}} to kill an enemy champion, you may <recast>Recast</recast> it once within @Calc_RecastWindow@ seconds. Each subsequent <recast>Recast</recast> deals additional damage.<br><br><rules>You may <recast>Recast</recast> up to two additional times, each dealing @Calc_RecastDamageMod@ more damage than the last. <br><br><flavorText>Make 'em remember you.</flavorText></rules>"
         },
         "zh_tw": {
           "desc": "施放「{{SpellName}}」擊殺敵方英雄時，可以<recast>重施技能</recast>。<br>後續每次<recast>重施技能</recast><br>都會造成額外傷害。",
@@ -59717,8 +59519,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:RISE_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:RISE_Description(augment-bin)",
@@ -60021,8 +59823,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Your {{SpellName}} deals increased damage and knocks you backward.",
+          "tooltip": "{{SpellName}} deals @DamageAmp@ increased damage and knocks you backward."
         },
         "zh_tw": {
           "desc": "你的{{SpellName}}造成更高傷害，並將你往後擊退。",
@@ -60107,8 +59909,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_Recoil_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_Recoil_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_Recoil_Summary(augment-bin)",
@@ -61597,8 +61399,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain @AbilityHaste@ Ability Haste on <spellName>Snowball</spellName>. Hitting an enemy casts a random beneficial Summoner Spell on you and a harmful one on them. Following up recast the beneficial one on yourself.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
+          "tooltip": "Gain @AbilityHaste@ Ability Haste on <spellName>Snowball</spellName>. Hitting an enemy casts a random beneficial Summoner Spell on you and a harmful one on them. Following up recast the beneficial one on yourself.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>"
         },
         "zh_tw": {
           "desc": "<spellName>雪球</spellName>獲得@AbilityHaste@技能加速。命中敵軍後，對自己隨機施放一個有益的召喚師技能，並對目標隨機施放一個有害的召喚師技能。接著重施對自己有益的技能。<br><br><rules>若無雪球，則獲得一顆<spellName>雪球</spellName>。</rules>",
@@ -61683,8 +61485,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Kiwi_SnowballRoulette_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Kiwi_SnowballRoulette_Description(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Kiwi_SnowballRoulette_Description(augment-bin)",
@@ -62777,8 +62579,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "<font color='#F0C200'>QUEST:</font> Hit enemy champions with {{SpellName}} @QuestRequirement@ times.<br><br><font color='#F0C200'>REWARD:</font> Permanently increase {{SpellName}} damage.",
+          "tooltip": "{{Augment_SpecializedEmpowerment_Tooltip@f6@}}"
         },
         "zh_tw": {
           "desc": "<font color='#F0C200'>任務：</font>以{{SpellName}}命中敵方英雄@QuestRequirement@次。<br><br><font color='#F0C200'>獎勵：</font>永久提升{{SpellName}}傷害",
@@ -62863,8 +62665,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_SpecializedEmpowerment_Desc(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_SpecializedEmpowerment_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_SpecializedEmpowerment_Desc(augment-bin)",
@@ -63168,8 +62970,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Occasionally send out squishy, slappy hands towards all nearby enemy champions, tethering them. Your next attack will pull in all tethered enemies.",
+          "tooltip": "Occasionally send out Squishy Slappy Hands that latch on to all nearby enemy champions for @Buff_Duration@ seconds. While you're latched onto enemies, your next attack will <status>pull</status> them to you, deal <magicDamage>@Calc_Damage@ magic damage</magicDamage>, and <status>stun them for @Stun_Duration@ seconds</status>. You gain <shield>@Calc_Shield@ shield</shield> for @Shield_Duration@ seconds per <status>pulled</status> enemy.<br><br>This has a @Cooldown@ second cooldown.<br><br><rules>Enemies Yoinked: @f1.0@<br>Damage Dealt: @f2.0@<br>Shield Gained: @f3.0@</rules>"
         },
         "zh_tw": {
           "desc": "偶爾會向所有鄰近敵方英雄甩出黏呼呼的巴掌，束縛他們。下一次普攻會將所有被束縛的敵軍拉向你。",
@@ -63254,8 +63056,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_SquishySlappyGrab_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_SquishySlappyGrab_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_SquishySlappyGrab_Summary(augment-bin)",
@@ -63557,8 +63359,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain bonus <scaleArmor>%i:scaleArmor% Armor</scaleArmor>, <scaleMR> %i:scaleMR% Magic Resist</scaleMR>, and <scaleTenacity>%i:scaleTenacity%Tenacity</scaleTenacity>. This bonus increases when you're below <scaleHealth>@EmpoweredHealthPercentTooltip@ maximum Health</scaleHealth>.<br><br>",
+          "tooltip": "Gain %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ Tenacity</scaleTenacity>. Increase your bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> by @PassiveResistPercentTooltip@.  <br><br>Increased to @EmpoweredResistPercentTooltip@ <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR>, and %i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ Tenacity</scaleTenacity> while below <scaleHealth>@EmpoweredHealthPercentTooltip@ maximum Health </scaleHealth>.<br>"
         },
         "zh_tw": {
           "desc": "增加額外<scaleArmor>%i:scaleArmor%物防</scaleArmor>、<scaleMR>%i:scaleMR%魔防</scaleMR>和<scaleTenacity>%i:scaleTenacity%韌性</scaleTenacity>。你的生命低於<scaleHealth>@EmpoweredHealthPercentTooltip@最大生命</scaleHealth>時，加成會提升。<br><br>",
@@ -63643,8 +63445,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:SteadfastPresence_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:SteadfastPresence_Description(augment-bin)",
@@ -63948,8 +63750,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "On Ultimate cast, spawn a <keywordMajor>Zone</keywordMajor> that grants <scaleAbilityHaste>Ability Haste</scaleAbilityHaste> and <speed>Movement Speed</speed>. While inside, it fires missiles that deal <magicDamage>@MissileDamagePercent*100@% of your damage</magicDamage>.",
+          "tooltip": "On ultimate cast, spawn a <keywordMajor>Zone</keywordMajor> around you. While in it, gain <scaleAbilityHaste>@ZoneAbilityHaste@ Ability Haste</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% Movement Speed</speed>, and fire missiles that deal <magicDamage>@MissileDamagePercent*100@% of damage dealt</magicDamage> to enemies.<br><br>The <keywordMajor>Zone</keywordMajor> follows you the first time you leave it and expires after a short duration the second time you do so.<br><br>Missile Damage: @f1@"
         },
         "zh_tw": {
           "desc": "施放大絕時，生成一個<keywordMajor>區域</keywordMajor>，為你提供<scaleAbilityHaste>技能加速</scaleAbilityHaste>和<speed>跑速</speed>。在裡面時，會發射飛彈，造成<magicDamage>等同於你@MissileDamagePercent*100@%的傷害</magicDamage>。",
@@ -64034,8 +63836,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_SurgeField_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_SurgeField_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_SurgeField_Summary(augment-bin)",
@@ -64531,8 +64333,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Your {{SpellName}} deals damage in an area around it.",
+          "tooltip": "Your terrain created by {{SpellName}} deals <magicDamage>@TickDamageTooltip@ magic damage</magicDamage> per second to nearby enemies.<br><br>Terrain Damage: @f1@<br><br><rules>Damage is increased by @Calc_TT_Ult_Damage_Amp@ for Ultimate Abilities.</rules>"
         },
         "zh_tw": {
           "desc": "你的{{SpellName}}在其周圍造成範圍傷害。",
@@ -64617,8 +64419,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_Terraind_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_Terraind_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_Terraind_Summary(augment-bin)",
@@ -65905,8 +65707,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Striking enemy champions with {{SpellName}} forges a bond of <keyword>Friendship</keyword>.<br><br>{{SpellName}} gains temporarily increased damage based on your level of <keyword>Friendship</keyword>.",
+          "tooltip": "When you strike an enemy champion with {{SpellName}}, forge a bond of <keyword>Friendship</keyword> that grants it <attention>@Calc_Damage_Amp@</attention> increased damage for @Buff_Duration@ seconds. This effect can stack.<br><br><rules>Bonus Damage: @f1.0@<br><font color=\"#ce69d1\">Maximum Friendship Level: @f2.0@</font></rules><br><br><flavorText>\"It's—it's not like I like you or anything!!\" — {{SpellNameOnly}}</flavorText>"
         },
         "zh_tw": {
           "desc": "以{{SpellName}}命中敵方英雄會締結<keyword>友誼</keyword>羈絆。<br><br>{{SpellName}}會根據你的<keyword>友誼</keyword>等級暫時提升傷害。",
@@ -65991,8 +65793,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_TrustyWeapon_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_TrustyWeapon_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_TrustyWeapon_Summary(augment-bin)",
@@ -66688,8 +66490,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain <gold>%i:goldCoins% @Gold@</gold>.<br><br><keywordMajor>Death's Dance's</keywordMajor> <passive>Ignore Pain</passive> is increased to @RangeMeleeSplitTT@ of damage received, and <healing>heals for more</healing> <keywordMajor>instantly</keywordMajor> when scoring a takedown.",
+          "tooltip": "Gain <gold>%i:goldCoins% @Gold@</gold>.<br><br><keywordMajor>Death's Dance's</keywordMajor> <passive>Ignore Pain</passive> is increased to @RangeMeleeSplitTT@ of damage received, and heals for <healing>@HealTotal_UpgradeDD_TT@</healing> <keywordMajor>instantly</keywordMajor> when scoring a takedown."
         },
         "zh_tw": {
           "desc": "獲得<gold>%i:goldCoins% @Gold@</gold>金錢。<br><br><keywordMajor>死亡之舞</keywordMajor>的<passive>無視痛苦</passive>效果提升為所受傷害的@RangeMeleeSplitTT@，且參與擊殺時<keywordMajor>立即</keywordMajor>獲得<healing>更多治療</healing>。",
@@ -66774,8 +66576,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:UpgradeDeathDance_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:UpgradeDeathDance_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:UpgradeDeathDance_Description(augment-bin)",
@@ -67469,8 +67271,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Your spell hits trigger Cleave against enemies. Increase Ravenous Hydra's Life Steal to @LifeStealTT@<br><br>Gain <font color=\"#ffd138\"><gold>@Gold@ Gold</gold></font>.",
+          "tooltip": "{{Upgrade_Ravenous_Description}}"
         },
         "zh_tw": {
           "desc": "技能命中時，對敵軍觸發劈砍。狂怒九頭蛇的普攻吸血提升至@LifeStealTT@<br><br>獲得<font color=\"#ffd138\"><gold>@Gold@金錢</gold></font>。",
@@ -67555,8 +67357,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Upgrade_Ravenous_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:Upgrade_Ravenous_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Upgrade_Ravenous_Description(augment-bin)",
@@ -67857,8 +67659,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Reduce Sundered Sky's per target cooldown to @PerTargetCooldown@ seconds and heal you for @MissingHealthRatio@ of missing health.<br><br>Gain<gold> @Gold@ Gold</gold>.",
+          "tooltip": "{{UpgradeSunderedSky_Description}}"
         },
         "zh_tw": {
           "desc": "突破天際對每個目標的冷卻時間縮短至@PerTargetCooldown@秒，並治療自身@MissingHealthRatio@已損失生命。<br><br>獲得<gold>@Gold@金錢</gold>。",
@@ -67943,8 +67745,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:UpgradeSunderedSky_Description(augment-bin)",
+            "tooltip": "cdragon:stringtable:UpgradeSunderedSky_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:UpgradeSunderedSky_Description(augment-bin)",
@@ -69429,8 +69231,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Striking an enemy champion with {{SpellName}} grants you <attention>@Calc_Resists@</attention> <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resist</scaleMR> based on their damage type for @Buff_Duration@ seconds. This effect can stack.",
+          "tooltip": "<br>Striking an enemy champion with {{SpellName}} grants you <attention>@Calc_Resists@</attention> <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resist</scaleMR> based on their damage type for @Buff_Duration@ seconds. This effect can stack.<br><br>Maximum Ward Level: @f2.0@"
         },
         "zh_tw": {
           "desc": "以{{SpellName}}擊中敵方英雄時，根據其傷害類型，賦予你<attention>@Calc_Resists@</attention><scaleArmor>物防</scaleArmor>或<scaleMR>魔防</scaleMR>，持續@Buff_Duration@秒。此效果可累加。",
@@ -69515,8 +69317,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_WardingWeapon_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_WardingWeapon_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_WardingWeapon_Summary(augment-bin)",
@@ -69621,8 +69423,8 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "",
-          "tooltip": ""
+          "desc": "Gain <lifeSteal>@Calc_Vamp@ Omnivamp</lifeSteal>.",
+          "tooltip": "Gain <lifeSteal>@Calc_Vamp@ Omnivamp</lifeSteal>."
         },
         "zh_tw": {
           "desc": "獲得<lifeSteal>@Calc_Vamp@全能吸血</lifeSteal>。",
@@ -69707,8 +69509,8 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "",
-            "tooltip": ""
+            "desc": "cdragon:stringtable:Augment_WarlockJuicebox_Summary(augment-bin)",
+            "tooltip": "cdragon:stringtable:Augment_WarlockJuicebox_Tooltip(augment-bin)"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:Augment_WarlockJuicebox_Summary(augment-bin)",

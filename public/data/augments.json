@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-19T03:38:37.067966+00:00",
+  "scraped_at": "2026-11-20T02:48:02.496041+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,11 +10,11 @@
   "counts": {
     "augments": 322,
     "availability": {
-      "confirmed_live": 250,
+      "confirmed_live": 260,
       "candidate_registry_present": 0,
-      "disabled": 13,
+      "disabled": 2,
       "removed": 57,
-      "unverified_legacy": 2,
+      "unverified_legacy": 3,
       "conflict": 0
     }
   },
@@ -1736,11 +1736,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "靈魂炸彈",
       "name_zh_CN": "灵魄炸弹",
@@ -1754,7 +1754,7 @@
       "name_vi": "Tinh Linh Cầu",
       "name_tr": "Ruh Bombası",
       "name_pl": "Duchowa Bomba",
-      "wikiDescription": "Your healing and shielding on yourself or allies builds up a Spirit Bomb on top of you. Once you have healed and shielded a combined total of 200 – 2000 (based on level), you toss the Spirit Bomb onto the most wounded allied champion over 1.1 seconds. Upon impact, the Spirit Bomb explodes in a 475 radius to heal allied champions within the area for 5% – 15% (based on level) (+ 3% per 100 AP) of their missing health and grants them a shield for 2 seconds that absorbs damage equal to 10% – 25% (based on level) (+ 2% per 100 AP) of their current health. Healing and shielding from this effect do not count toward the Spirit Bomb's trigger condition. The toss range for the Spirit Bomb is global; it will target the lowest-health ally on the map.",
+      "wikiDescription": "Your healing and shielding on yourself or allies builds up a Spirit Bomb on top of you. Once you have healed and shielded a combined total of 200 – 3000 (based on level), you toss the Spirit Bomb onto the most wounded allied champion over 1.1 seconds. Upon impact, the Spirit Bomb explodes in a 475 radius to heal allied champions within the area for 12% (+ 2.5% per 100 AP) of their missing health and grants them a shield for 2 seconds that absorbs damage equal to 15% (+ 2% per 100 AP) of their current health. Healing and shielding from this effect do not count toward the Spirit Bomb's trigger condition. The toss range for the Spirit Bomb is global; it will target the lowest-health ally on the map.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "對友方英雄進行治療和護盾會累積靈魂炸彈。滿層時，將該炸彈丟到生命最低的友軍身上，為其及附近友軍提供治療並護盾。",
       "description_zh_CN": "为友方英雄提供治疗和护盾时会为你积攒一颗【灵魄炸弹】。在满层时，投掷该炸弹至生命值最低的那个友军，从而对其和附近友军们提供治疗和护盾。",
@@ -2761,11 +2761,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "大師鑄造",
       "name_zh_CN": "大师铸就",
@@ -3129,11 +3129,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "quest",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "牙仙",
       "name_zh_CN": "牙仙子",
@@ -5272,7 +5272,7 @@
       "name_vi": "Lửa Hồ Ly",
       "name_tr": "Ateş Tilkisi",
       "name_pl": "Ognisty Lis",
-      "wikiDescription": "Automatically cast a modified version of Ahri's Fox-Fire, gaining 25% bonus movement speed that decays over 2 seconds and conjuring 3 flames that orbit you clockwise for up to 2.5 seconds at a radius of 150 units. The flames will fly toward the nearest visible enemies within 550 units, dealing 35 – 160 (based on level) (+ 25% bonus AD (+ 25% AP) adaptive damage, reduced to「 10.5 – 48 (based on level) (+ 7.5% bonus AD (+ 7.5% AP) 」「 30% of the original damage 」for enemies hit by subsequent flames from the same cast (7 second cooldown).",
+      "wikiDescription": "Automatically cast a modified version of Ahri's Fox-Fire, gaining 25% bonus movement speed that decays over 2 seconds and conjuring 3 flames that orbit you clockwise for up to 2.5 seconds at a radius of 150 units. The flames will fly toward the nearest visible enemies within 550 units, dealing 45 – 200 (based on level) (+ 25% bonus AD (+ 40% AP) adaptive damage, reduced to「 13.5 – 60 (based on level) (+ 7.5% bonus AD (+ 12% AP) 」「 30% of the original damage 」for enemies hit by subsequent flames from the same cast (7 second cooldown).",
       "wikiRarity": "silver",
       "description_zh_TW": "自動施放 獲得跑速並召喚三團環繞你的火焰，指定最靠近的可見敵軍並造成魔法傷害。",
       "description_zh_CN": "自动施放 获得移动速度并召唤3道烈焰环绕于你，瞄准距离内相距最近的那个可见英雄并造成魔法伤害。",
@@ -7132,11 +7132,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "無盡屠滅",
       "name_zh_CN": "无尽大杀四方",
@@ -8103,11 +8103,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "鯊魚誘餌",
       "name_zh_CN": "鲨鱼诱饵",
@@ -8245,7 +8245,7 @@
       "name_vi": "Chiến Hùng Ca",
       "name_tr": "Savaş Senfonisi",
       "name_pl": "Wojenna Symfonia",
-      "wikiDescription": "Gain the Conqueror and Lethal Tempo keystone runes. Conqueror Adaptive force per stack changed to 1.8 – 3.3 (based on level) bonus Attack Damage or 3 – 5.5 (based on level) Ability Power (Adaptive). Healing changed to ( 10% / 8%) of damage dealt. Lethal Tempo Bonus attack speed per stack changed to ( 13% – 18% / 8% – 12%) (based on level). Maximum bonus attack speed changed to ( 78% – 108% / 48% – 72%) (based on level). Removed: No longer empowers basic attacks at maximum stacks to fire a bolt that deals bonus adaptive damage. New Effect: At maximum stacks, gain 50 bonus attack range and increase the attack speed cap to 10.",
+      "wikiDescription": "Gain the Conqueror and Lethal Tempo keystone runes. Conqueror Adaptive force per stack changed to 1.8 – 3.3 (based on level) bonus Attack Damage or 3 – 5.5 (based on level) Ability Power (Adaptive). Healing changed to ( 10% / 8%) of damage dealt. Lethal Tempo Bonus attack speed per stack changed to ( 13% – 18% / 8% – 12%) (based on level). Maximum bonus attack speed changed to ( 78% – 108% / 48% – 72%) (based on level).",
       "wikiRarity": "prismatic",
       "description_zh_TW": "獲得致命節奏與征服者關鍵符文。",
       "description_zh_CN": "获得致命节奏和征服者基石符文。",
@@ -8649,11 +8649,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "自然治療",
       "name_zh_CN": "自然即是治愈",
@@ -9201,11 +9201,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "陰魂不散",
       "name_zh_CN": "濒死悟道",
@@ -9689,11 +9689,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "鯊魚風暴",
       "name_zh_CN": "鲨鱼暴风",
@@ -9707,8 +9707,6 @@
       "name_vi": "Bão Cá Mập",
       "name_tr": "Köpekbalığı Fırtınası",
       "name_pl": "Nawałnica Rekinów",
-      "wikiDescription": "Your Mark is empowered to circle sharks around it in a 300 radius, dealing 100 – 200 (based on level) magic damage to enemies it passes through as it travels and slowing targets hit by 40% for 1 second. If the missile hits an enemy champion, the sharks circle around their location in a 425 radius instead for 3 seconds, dealing「 30 – 90 (based on level) (+ 25% bonus AD) (+ 15% AP) magic damage every second 」「 90 – 270 (based on level) (+ 75% bonus AD) (+ 45% AP) total magic damage over the duration 」to enemies within the area and slowing them by 40% for 3 seconds. If Mark is not equipped, you will be prompted to replace one of your summoner spells with Mark. The damage dealt by this augment counts as area damage, thus it is able to trigger spell effects.",
-      "wikiRarity": "gold",
       "description_zh_TW": "鯊魚會圍繞你的雪球盤旋，緩速並傷害鄰近敵軍。當你的雪球命中英雄時，對方會被困在鯊魚風暴中！",
       "description_zh_CN": "鲨鱼们环绕着你的【雪球】，对附近的敌人们造成伤害和减速。当你的【雪球】命中一个英雄时，其会陷入一阵鲨鱼风暴之中！",
       "description_ja": "サメが雪玉の周囲を旋回し、周囲の敵にスロウ効果とダメージを与える。雪玉がチャンピオンに命中すると、そのチャンピオンはサメの嵐に閉じ込められる！",
@@ -9720,7 +9718,8 @@
       "description_ru": "У вашего Снежного кома кружат акулы, замедляющие врагов поблизости и наносящие им урон. Когда вы поражаете Снежным комом чемпиона, он попадает в акулью бурю!",
       "description_vi": "Cá Mập lượn quanh Cầu Tuyết của bạn, làm chậm và gây sát thương lên kẻ địch ở gần. Khi Cầu Tuyết của bạn trúng Tướng, chúng sẽ bị mắc kẹt trong một cơn bão cá mập!",
       "description_tr": "Köpekbalıkları kartopunu çevreler ve yakınındaki rakiplere hasar verip onları yavaşlatır. Kartopun bir şampiyona isabet ettiğinde rakip, köpekbalığı fırtınasında sıkışıp kalır!",
-      "description_pl": "Rekiny krążą wokół twojej Śnieżki, spowalniając i zadając obrażenia pobliskim wrogom. Gdy twoja Śnieżka trafi bohatera, zostanie on uwięziony w burzy rekinów!"
+      "description_pl": "Rekiny krążą wokół twojej Śnieżki, spowalniając i zadając obrażenia pobliskim wrogom. Gdy twoja Śnieżka trafi bohatera, zostanie on uwięziony w burzy rekinów!",
+      "description": "Sharks circle your Snowball, slowing and damaging nearby enemies. When your Snowball hits a Champion, they become trapped in a shark storm!"
     },
     {
       "augmentId": "Flash2",
@@ -10847,14 +10846,14 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed",
+        "lifecycle": "active",
         "lifecycle_patch": "26.19",
         "lifecycle_event": "added",
         "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "高能量場域",
       "name_zh_CN": "电涌力场",
@@ -10868,8 +10867,6 @@
       "name_vi": "Trường Năng Lượng",
       "name_tr": "Akım Bölgesi",
       "name_pl": "Pole Przypływu",
-      "wikiDescription": "Upon casting your ultimate ability, you spawn a surge zone beneath you that has a 300 radius. While you are within the zone, you gain 50 ability haste and 40% bonus movement speed, and your damage dealt to enemy champions fires missiles at them that deal 20% of the triggering damage instance pre-mitigation as bonus magic damage. The missile effect cannot trigger from itself. The zone lasts indefinitely as long as you stay within its radius. If you leave the zone's radius for the first time, it moves to your current location. Exiting the zone a second time causes it to disappear if you do not re-enter the area within 1.25 seconds.",
-      "wikiRarity": "prismatic",
       "description_zh_TW": "施放大絕時，生成一個區域，為你提供技能加速和跑速。在裡面時，會發射飛彈，造成等同於你@MissileDamagePercent*100@%的傷害。",
       "description_zh_CN": "在施放终极技能时，在你周围生成一个地带来提供技能急速和移动速度。在其中时，它会发射飞弹，飞弹造成相当于你造成的@MissileDamagePercent*100@%伤害。",
       "description_ja": "アルティメットスキル使用時、スキルヘイストと移動速度が増加するゾーンを発生させる。その範囲内にいる間は、ミサイルが発射されて自身のダメージの@MissileDamagePercent*100@%のダメージを与える。",
@@ -10881,7 +10878,8 @@
       "description_ru": "При применении абс. умения вы создаете область, дающую ускорение умений и скорость передвижения. Когда вы в ней, она выпускает снаряды, наносящие @MissileDamagePercent*100@% от вашего урона.",
       "description_vi": "Khi dùng Chiêu Cuối, tạo ra một Vùng giúp tăng Điểm Hồi Kỹ Năng và Tốc Độ Di Chuyển. Khi đứng bên trong, nó sẽ bắn ra các đường đạn gây @MissileDamagePercent*100@% sát thương của bạn.",
       "description_tr": "Ulti kullandığında etrafında yetenek hızı ve hareket hızı sağlayan bir alan oluşur. Alanın içindeyken hasarının %@MissileDamagePercent*100@ kadarına eşdeğer miktarda hasar veren atışlar gönderirsin.",
-      "description_pl": "Po użyciu superumiejętności stwórz strefę, która zapewnia przyspieszenie umiejętności i prędkość ruchu. Gdy jesteś w środku, wystrzeliwuje pociski, które zadają @MissileDamagePercent*100@% twoich obrażeń."
+      "description_pl": "Po użyciu superumiejętności stwórz strefę, która zapewnia przyspieszenie umiejętności i prędkość ruchu. Gdy jesteś w środku, wystrzeliwuje pociski, które zadają @MissileDamagePercent*100@% twoich obrażeń.",
+      "description": "On Ultimate cast, spawn a Zone that grants Ability Haste and Movement Speed. While inside, it fires missiles that deal @MissileDamagePercent*100@% of your damage."
     },
     {
       "augmentId": "GoldenSnowball",
@@ -13215,7 +13213,7 @@
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "unverified_legacy"
       },
       "name_zh_TW": "拍拍鼓勵",
       "name_zh_CN": "轻拍背部",
@@ -13982,7 +13980,8 @@
       "description_ru": "Снежный ком дает @AbilityHaste@ ускорения умений при применении. Попадая им по врагу, вы примените случайное заклинание призывателя с полож. эффектом на себя и отриц. – на цель. При повторном применении вы снова примените на себя случайное заклинание призывателя с полож. эффектом. Если у вас нет Снежного кома, вы получаете его.",
       "description_vi": "Nhận @AbilityHaste@ Điểm Hồi Kỹ Năng trên Cầu Tuyết. Khi đánh trúng kẻ địch, thi triển một Phép Bổ Trợ ngẫu nhiên có lợi lên bản thân và có hại lên kẻ địch đó. Tiếp tục thi triển lại phép có lợi lên bản thân. Nếu bạn chưa có Cầu Tuyết, nhận 1 Cầu Tuyết.",
       "description_tr": "Kartopu @AbilityHaste@ Yetenek Hızı kazanır. Onu rakibe isabet ettirdiğinde kendi üstünde rasgele faydalı bir sihirdar büyüsü, rakibin üstünde ise zararlı bir sihirdar büyüsü kullanırsın. Faydalı olan büyüyü kendi üstünde yeniden kullanırsın. Sende yoksa bir Kartopu kazanırsın.",
-      "description_pl": "Zyskujesz @AbilityHaste@ jedn. przyspieszenia umiejętności dla Śnieżki. Trafienie wroga używa losowego korzystnego czaru przywoływacza na tobie oraz szkodliwego na wrogu. Następnie ponownie zostaje użyty na tobie ten korzystny. Jeśli jej nie masz, zyskaj Śnieżkę."
+      "description_pl": "Zyskujesz @AbilityHaste@ jedn. przyspieszenia umiejętności dla Śnieżki. Trafienie wroga używa losowego korzystnego czaru przywoływacza na tobie oraz szkodliwego na wrogu. Następnie ponownie zostaje użyty na tobie ten korzystny. Jeśli jej nie masz, zyskaj Śnieżkę.",
+      "description": "Gain @AbilityHaste@ Ability Haste on Snowball. Hitting an enemy casts a random beneficial Summoner Spell on you and a harmful one on them. Following up recast the beneficial one on yourself. If you don't have one, gain a Snowball."
     },
     {
       "augmentId": "SnowballUpgrade",
@@ -14192,11 +14191,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "伸縮手掌黏黏樂",
       "name_zh_CN": "软弹啪叽抓",
@@ -17418,7 +17417,7 @@
       "name_vi": "Bướm Phù Phép",
       "name_tr": "Büyüleyici Kelebekler",
       "name_pl": "Czarujące Motyle",
-      "wikiDescription": "Healing or shielding an allied champion causes a Butterfly to gather around you, up to 7. After collecting 7 Butterflies, your next instance of damage against an enemy champion fires all of your Butterflies at them, with the first one dealing 50 – 100 (based on level) (+ 10% AP) (+ 1% bonus health) (+ 3 per 1% heal and shield power) magic damage and all subsequent Butterflies dealing「 75% damage, 」「 37.5 – 75 (based on level) (+ 7.5% AP) (+ 0.75% bonus health) (+ 2.25 per 1% heal and shield power) magic damage, 」for a total damage of 275 – 550 (based on level) (+ 55% AP) (+ 5.5% bonus health) (+ 16.5 per 1% heal and shield power). The Butterflies will orbit in a 150 radius around you.",
+      "wikiDescription": "Healing or shielding an allied champion causes a Butterfly to gather around you, up to 7. While you have Butterflies, your next instance of damage against an enemy champion fires all of your collected Butterflies at them, with the first one dealing 50 – 100 (based on level) (+ 10% AP) (+ 1% bonus health) (+ 3 per 1% heal and shield power) magic damage and all subsequent Butterflies dealing「 75% damage, 」「 37.5 – 75 (based on level) (+ 7.5% AP) (+ 0.75% bonus health) (+ 2.25 per 1% heal and shield power) magic damage, 」for a total damage of 275 – 550 (based on level) (+ 55% AP) (+ 5.5% bonus health) (+ 16.5 per 1% heal and shield power). The Butterflies will orbit in a 150 radius around you.",
       "wikiRarity": "gold",
       "description_zh_TW": "為友方英雄治療或賦予護盾時會收集蝴蝶。 收集@MaxButterfly@隻蝴蝶後，對敵方英雄造成傷害時，會放出所有蝴蝶，造成魔法傷害。",
       "description_zh_CN": "为友方英雄提供治疗或护盾时，会聚集蝴蝶。 在收集@MaxButterfly@只蝴蝶之后，对一个敌方英雄造成伤害时会将它们发射出去以造成魔法伤害。",
@@ -17723,7 +17722,7 @@
       "name_vi": "Ôm Tập Thể",
       "name_tr": "Grup Kucaklaşması",
       "name_pl": "Grupowy Przytulas",
-      "wikiDescription": "Upgrades one of your champion's abilities that can target allied champions and has a heal or shield effect, empowering the ability's cast to also target two of the closest allied champions within 500 units of the primary target.",
+      "wikiDescription": "Upgrades one of your champion's abilities that can target allied champions and has a heal or shield effect, empowering the ability's cast to also target two of the closest allied champions within 600 units of the primary target.",
       "wikiRarity": "prismatic",
       "description_zh_TW": "使用{{SpellName}}治療一名友方英雄或賦予其護盾時，會再度為@TargetToPick@名鄰近友方英雄施放該召喚師技能。",
       "description_zh_CN": "用【{{SpellName}}】技能 为友方英雄提供治疗或护盾时，会对@TargetToPick@名其他附近友方英雄再次施放该技能。",
@@ -18150,7 +18149,7 @@
       "name_vi": "Hết Năng Lượng, Không Vấn Đề",
       "name_tr": "Mana Yoksa Problem Yok",
       "name_pl": "Brak Many To Nie Problem",
-      "wikiDescription": "Convert all of the mana you gain from items into ability power at a rate of 0.8 ability power per 10 mana from items. Additionally, increase your ability power by 15%.",
+      "wikiDescription": "Convert all of the mana you gain from items into ability power at a rate of 1 ability power per 10 mana from items. Additionally, increase your ability power by 15%.",
       "wikiRarity": "silver",
       "description_zh_TW": "你從道具獲得的魔力會轉換 為魔攻。 總魔攻提升@APAmp*100@%。",
       "description_zh_CN": "来自你的装备的法力值转化 为法术强度。 使你的总法术强度提升@APAmp*100@%。",
@@ -19105,7 +19104,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.23",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -19163,7 +19165,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.23",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -19221,7 +19226,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.23",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -19279,7 +19287,10 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "active",
+        "lifecycle_patch": "26.23",
+        "lifecycle_event": "added",
+        "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
@@ -19297,7 +19308,7 @@
       "name_vi": "Càng Không Thể Lay Chuyển",
       "name_tr": "Daha Sağlam Duruş",
       "name_pl": "Niewzruszona Postawa",
-      "wikiDescription": "Gain 20% tenacity and Increase your total armor and total magic resistance by 16%. While below 40% maximum health, these bonuses are doubled to 40% tenacity and 32% increased total armor and magic resistance.",
+      "wikiDescription": "Gain 20% tenacity and increase your bonus armor and bonus magic resistance by 16%. While below 40% maximum health, these bonuses are doubled to 40% tenacity and 32% increased bonus armor and magic resistance.",
       "wikiRarity": "gold",
       "description_zh_TW": "增加額外物防、魔防和韌性。你的生命低於@EmpoweredHealthPercentTooltip@最大生命時，加成會提升。",
       "description_zh_CN": "获得额外护甲、魔法抗性和韧性。当你低于@EmpoweredHealthPercentTooltip@最大生命值时，该加成会提升。",

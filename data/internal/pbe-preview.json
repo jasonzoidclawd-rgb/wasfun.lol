@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.24.8398832+branch.main.content.beta",
-  "observed_at": "2026-11-19T03:52:34.526877Z",
+  "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
+  "observed_at": "2026-11-20T03:06:24.351553Z",
   "status": "fresh",
   "events": [
     {
@@ -2376,23 +2376,23 @@
     },
     {
       "after": {
-        "pool.enabled": null,
-        "pool.listed": false
-      },
-      "before": {
         "pool.enabled": true,
         "pool.listed": true
+      },
+      "before": {
+        "pool.enabled": null,
+        "pool.listed": false
       },
       "branch": "pbe",
       "canonical_id": "SurgeField",
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.22.8348910+branch.releases-16-22.content.release",
+        "base_version": "16.23.8399929+branch.releases-16-23.content.release",
         "target_branch": "pbe",
-        "target_version": "16.24.8394663+branch.main.content.beta"
+        "target_version": "16.24.8403318+branch.main.content.beta"
       },
-      "detected_at": "2026-11-18T00:20:25.892541Z",
+      "detected_at": "2026-11-20T03:06:24.351553Z",
       "entity_type": "augment",
       "fields_changed": [
         "pool.enabled",
@@ -2417,12 +2417,12 @@
         "zh-TW": "高能量場域"
       },
       "slug": "surge-field",
-      "source_patch_label": "pbe-cycle-16.24.8394663+branch.main.content.beta",
-      "lifecycle": "aged_out",
+      "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
+      "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.24.8394663+branch.main.content.beta",
-      "last_seen_at": "2026-11-18T00:20:25.892541Z"
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-16.24.8403318+branch.main.content.beta",
+      "last_seen_at": "2026-11-20T03:06:24.351553Z"
     },
     {
       "after": {

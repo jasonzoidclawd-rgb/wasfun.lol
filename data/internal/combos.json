@@ -1,6 +1,6 @@
 {
   "patch": "26.22",
-  "scraped_at": "2026-11-19T03:38:45.386452+00:00",
+  "scraped_at": "2026-11-20T02:48:11.023909+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -124,6 +124,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -177,6 +184,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aatrox",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aatrox",
@@ -401,6 +415,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aatrox",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "aatrox",
@@ -644,6 +665,13 @@
       "champion": "aatrox",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "aatrox",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -1125,6 +1153,13 @@
     },
     {
       "champion": "ahri",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "ahri",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -1185,6 +1220,13 @@
       "augmentSlug": "draw-your-sword",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ahri",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ahri",
@@ -1262,6 +1304,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ahri",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ahri",
@@ -1636,6 +1685,13 @@
     },
     {
       "champion": "akali",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "akali",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -1897,6 +1953,13 @@
       "champion": "akshan",
       "augment": "Double Tap",
       "augmentSlug": "double-tap",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "akshan",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -2126,6 +2189,13 @@
     },
     {
       "champion": "akshan",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "akshan",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -2224,6 +2294,13 @@
     },
     {
       "champion": "akshan",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "akshan",
       "augment": "Take'em Down Down Down",
       "augmentSlug": "takeem-down-down-down",
       "tier": "C",
@@ -2310,6 +2387,13 @@
       "champion": "alistar",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "alistar",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -2707,6 +2791,13 @@
     },
     {
       "champion": "alistar",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "alistar",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -2938,6 +3029,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ambessa",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -2984,6 +3082,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ambessa",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ambessa",
@@ -3323,6 +3428,13 @@
     },
     {
       "champion": "ambessa",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "ambessa",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -3451,6 +3563,13 @@
       "champion": "ambessa",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "ambessa",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -3710,6 +3829,13 @@
       "champion": "amumu",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -4004,6 +4130,13 @@
       "champion": "amumu",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -4468,6 +4601,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "anivia",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "annie",
@@ -4912,6 +5052,13 @@
     },
     {
       "champion": "annie",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "annie",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -4986,6 +5133,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "annie",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "annie",
@@ -5241,6 +5395,13 @@
     },
     {
       "champion": "aphelios",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aphelios",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -5280,6 +5441,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aphelios",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aphelios",
@@ -5597,6 +5765,13 @@
       "ref": "ability-fit:R"
     },
     {
+      "champion": "aphelios",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
       "champion": "ashe",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
@@ -5731,6 +5906,13 @@
     },
     {
       "champion": "ashe",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "ashe",
       "augment": "Juiced",
       "augmentSlug": "juiced",
       "tier": "B",
@@ -5819,6 +6001,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:W/R"
+    },
+    {
+      "champion": "ashe",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ashe",
@@ -6424,6 +6613,13 @@
     },
     {
       "champion": "aurora",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aurora",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -6505,6 +6701,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aurora",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "aurora",
@@ -7138,6 +7341,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "azir",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -7266,6 +7476,13 @@
       "champion": "azir",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -7555,6 +7772,13 @@
       "augmentSlug": "takeem-down-down-down",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "bard",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "bard",
@@ -7854,6 +8078,13 @@
       "champion": "bard",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "bard",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -8342,6 +8573,13 @@
     },
     {
       "champion": "belveth",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "belveth",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -8379,6 +8617,13 @@
       "champion": "belveth",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "belveth",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -8486,6 +8731,13 @@
       "augmentSlug": "third-times-the-harm",
       "tier": "B",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "belveth",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "belveth",
@@ -8834,6 +9086,13 @@
       "champion": "blitzcrank",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "blitzcrank",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -9231,6 +9490,13 @@
     },
     {
       "champion": "brand",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "brand",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
@@ -9282,6 +9548,13 @@
       "champion": "brand",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "brand",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -9354,6 +9627,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "brand",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "brand",
@@ -9665,6 +9945,13 @@
     },
     {
       "champion": "braum",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "braum",
       "augment": "Juiced",
       "augmentSlug": "juiced",
       "tier": "B",
@@ -9875,6 +10162,13 @@
     },
     {
       "champion": "briar",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "briar",
       "augment": "Vulnerability",
       "augmentSlug": "vulnerability",
       "tier": "S",
@@ -9959,6 +10253,13 @@
     },
     {
       "champion": "briar",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "briar",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -9998,6 +10299,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "briar",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "briar",
@@ -10463,6 +10771,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -10509,6 +10824,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "caitlyn",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "caitlyn",
@@ -10827,6 +11149,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -10925,6 +11254,13 @@
     },
     {
       "champion": "camille",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "camille",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -10971,6 +11307,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "camille",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "camille",
@@ -11289,6 +11632,13 @@
     },
     {
       "champion": "camille",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "camille",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -11473,6 +11823,13 @@
       "champion": "camille",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "camille",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -11779,6 +12136,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
@@ -11839,6 +12203,13 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "cassiopeia",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "cassiopeia",
@@ -11916,6 +12287,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "cassiopeia",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "cassiopeia",
@@ -12479,6 +12857,13 @@
     },
     {
       "champion": "chogath",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "chogath",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -12537,6 +12922,13 @@
       "champion": "chogath",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "chogath",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -12609,6 +13001,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "chogath",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "chogath",
@@ -12948,6 +13347,13 @@
     },
     {
       "champion": "corki",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "corki",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -12987,6 +13393,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "corki",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "corki",
@@ -13515,6 +13928,13 @@
     },
     {
       "champion": "darius",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "darius",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -13547,6 +13967,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "darius",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "darius",
@@ -13858,6 +14285,13 @@
     },
     {
       "champion": "darius",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "darius",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -14000,6 +14434,13 @@
       "champion": "darius",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "darius",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -14404,6 +14845,13 @@
     },
     {
       "champion": "diana",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "diana",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -14478,6 +14926,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "diana",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "diana",
@@ -14782,6 +15237,13 @@
     },
     {
       "champion": "draven",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "draven",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -14835,6 +15297,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "draven",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "draven",
@@ -15157,6 +15626,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "draven",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "draven",
@@ -15594,6 +16070,13 @@
     },
     {
       "champion": "ekko",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "ekko",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "A",
@@ -15885,6 +16368,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "ekko",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ekko",
@@ -16315,6 +16805,13 @@
     },
     {
       "champion": "elise",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "elise",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -16480,6 +16977,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/R"
+    },
+    {
+      "champion": "elise",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "elise",
@@ -16959,6 +17463,13 @@
     },
     {
       "champion": "evelynn",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "evelynn",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -17087,6 +17598,13 @@
       "champion": "evelynn",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "evelynn",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -17526,6 +18044,13 @@
     },
     {
       "champion": "ezreal",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ezreal",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -17556,6 +18081,13 @@
       "champion": "ezreal",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ezreal",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -18113,6 +18645,13 @@
       "ref": "ability-fit:W/E/R"
     },
     {
+      "champion": "fiddlesticks",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
       "champion": "fiora",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
@@ -18184,6 +18723,13 @@
     },
     {
       "champion": "fiora",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "fiora",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -18223,6 +18769,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "fiora",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "fiora",
@@ -18617,6 +19170,13 @@
       "ref": "ability-fit:Q/W/R"
     },
     {
+      "champion": "fiora",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
       "champion": "fizz",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
@@ -18720,6 +19280,13 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "fizz",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
     },
     {
       "champion": "fizz",
@@ -19080,6 +19647,13 @@
     },
     {
       "champion": "fizz",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "fizz",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
@@ -19341,6 +19915,13 @@
       "champion": "galio",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "galio",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -19766,6 +20347,13 @@
     },
     {
       "champion": "galio",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "galio",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -20200,6 +20788,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "garen",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -20239,6 +20834,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "garen",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "garen",
@@ -20662,6 +21264,13 @@
     },
     {
       "champion": "garen",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "garen",
       "augment": "Terrain'd",
       "augmentSlug": "terraind",
       "tier": "C",
@@ -20935,6 +21544,13 @@
     },
     {
       "champion": "gnar",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "gnar",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -21054,6 +21670,13 @@
     },
     {
       "champion": "gnar",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "gnar",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -21084,6 +21707,13 @@
       "champion": "gnar",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "gnar",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -21551,6 +22181,13 @@
     },
     {
       "champion": "gragas",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "gragas",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -21880,6 +22517,13 @@
     },
     {
       "champion": "gragas",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "gragas",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -22111,6 +22755,13 @@
     },
     {
       "champion": "graves",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "graves",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -22164,6 +22815,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "graves",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "graves",
@@ -22685,6 +23343,13 @@
     },
     {
       "champion": "gwen",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "gwen",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -22951,6 +23616,13 @@
     },
     {
       "champion": "hecarim",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "hecarim",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -22997,6 +23669,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "hecarim",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hecarim",
@@ -23151,6 +23830,13 @@
       "augmentSlug": "titans-resolve",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "hecarim",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "hecarim",
@@ -23693,6 +24379,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -23760,6 +24453,13 @@
       "augmentSlug": "draw-your-sword",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "heimerdinger",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "heimerdinger",
@@ -23837,6 +24537,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "heimerdinger",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "heimerdinger",
@@ -24246,6 +24953,13 @@
     },
     {
       "champion": "hwei",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "hwei",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -24320,6 +25034,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "hwei",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "hwei",
@@ -24638,6 +25359,13 @@
     },
     {
       "champion": "illaoi",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "illaoi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -24677,6 +25405,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "illaoi",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "illaoi",
@@ -25072,6 +25807,13 @@
     },
     {
       "champion": "illaoi",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "illaoi",
       "augment": "Titan's Resolve",
       "augmentSlug": "titans-resolve",
       "tier": "C",
@@ -25177,6 +25919,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "irelia",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -25223,6 +25972,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "irelia",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "irelia",
@@ -25730,6 +26486,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "irelia",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -26010,6 +26773,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "ivern",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -26164,6 +26934,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ivern",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -26238,6 +27015,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ivern",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ivern",
@@ -26598,6 +27382,13 @@
     },
     {
       "champion": "janna",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "janna",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -26899,6 +27690,13 @@
     },
     {
       "champion": "janna",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "janna",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -27109,6 +27907,13 @@
     },
     {
       "champion": "jarvaniv",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jarvaniv",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -27148,6 +27953,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jarvaniv",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jarvaniv",
@@ -27529,6 +28341,13 @@
     },
     {
       "champion": "jarvaniv",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "jarvaniv",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -27545,6 +28364,13 @@
       "champion": "jax",
       "augment": "Final Form",
       "augmentSlug": "final-form",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "jax",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "A",
       "ref": "mechanical:lifesteal"
     },
@@ -27794,6 +28620,13 @@
       "ref": "ability-fit:Q/W/E/R"
     },
     {
+      "champion": "jax",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
       "champion": "jayce",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
@@ -27942,6 +28775,13 @@
     },
     {
       "champion": "jayce",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "jayce",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -28058,6 +28898,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W"
+    },
+    {
+      "champion": "jayce",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "jayce",
@@ -28376,6 +29223,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -28415,6 +29269,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jhin",
@@ -28754,6 +29615,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "jhin",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -28866,6 +29734,13 @@
     },
     {
       "champion": "jinx",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jinx",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -28912,6 +29787,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jinx",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "jinx",
@@ -29230,6 +30112,13 @@
     },
     {
       "champion": "jinx",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "jinx",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -29321,6 +30210,13 @@
     },
     {
       "champion": "kaisa",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kaisa",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -29367,6 +30263,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kaisa",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kaisa",
@@ -29965,6 +30868,13 @@
     },
     {
       "champion": "kalista",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kalista",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -30011,6 +30921,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kalista",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kalista",
@@ -30672,6 +31589,13 @@
     },
     {
       "champion": "karma",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "karma",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -30800,6 +31724,13 @@
       "champion": "karma",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "karma",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -31603,6 +32534,13 @@
     },
     {
       "champion": "kassadin",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "kassadin",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -32212,6 +33150,13 @@
     },
     {
       "champion": "kayle",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "kayle",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -32723,6 +33668,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kayn",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -32891,6 +33843,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kayn",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -32970,6 +33929,13 @@
       "champion": "kayn",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kayn",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -33451,6 +34417,13 @@
     },
     {
       "champion": "kennen",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kennen",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "C",
@@ -33483,6 +34456,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kennen",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kennen",
@@ -33689,6 +34669,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "khazix",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -33735,6 +34722,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "khazix",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "khazix",
@@ -34270,6 +35264,13 @@
     },
     {
       "champion": "kindred",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kindred",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -34316,6 +35317,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kindred",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "kindred",
@@ -34914,6 +35922,13 @@
     },
     {
       "champion": "kled",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "kled",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -34972,6 +35987,13 @@
       "champion": "kled",
       "augment": "Double Tap",
       "augmentSlug": "double-tap",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kled",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -35166,6 +36188,13 @@
     },
     {
       "champion": "kled",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kled",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -35245,6 +36274,13 @@
       "champion": "kled",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "kled",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -35443,6 +36479,13 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "kogmaw",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
     },
     {
       "champion": "kogmaw",
@@ -35712,6 +36755,13 @@
     },
     {
       "champion": "ksante",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ksante",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -35758,6 +36808,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ksante",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ksante",
@@ -36223,6 +37280,13 @@
     },
     {
       "champion": "ksante",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "ksante",
       "augment": "Titan's Resolve",
       "augmentSlug": "titans-resolve",
       "tier": "C",
@@ -36461,6 +37525,13 @@
     },
     {
       "champion": "leblanc",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "leblanc",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -36643,6 +37714,13 @@
     },
     {
       "champion": "leblanc",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "leblanc",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -36710,6 +37788,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "leblanc",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "leblanc",
@@ -37000,6 +38085,13 @@
     },
     {
       "champion": "leesin",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "leesin",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -37046,6 +38138,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "leesin",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "leesin",
@@ -37417,6 +38516,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "leesin",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "leesin",
@@ -37800,6 +38906,13 @@
       "champion": "leona",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "leona",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -38197,6 +39310,13 @@
     },
     {
       "champion": "lillia",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "lillia",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
@@ -38248,6 +39368,13 @@
       "champion": "lillia",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lillia",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -38327,6 +39454,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lillia",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lillia",
@@ -38680,6 +39814,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "lissandra",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -38876,6 +40017,13 @@
     },
     {
       "champion": "lissandra",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lissandra",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -38957,6 +40105,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lissandra",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lissandra",
@@ -39541,6 +40696,13 @@
     },
     {
       "champion": "locke",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "locke",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "C",
@@ -39779,6 +40941,13 @@
     },
     {
       "champion": "lucian",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lucian",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -39825,6 +40994,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lucian",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lucian",
@@ -40367,6 +41543,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "lulu",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -40556,6 +41739,13 @@
     },
     {
       "champion": "lulu",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lulu",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -40630,6 +41820,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "lulu",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "lulu",
@@ -41137,6 +42334,13 @@
     },
     {
       "champion": "lux",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "lux",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -41251,6 +42455,13 @@
       "champion": "lux",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lux",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -41753,6 +42964,13 @@
     },
     {
       "champion": "malphite",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "malphite",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -41820,6 +43038,13 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "malphite",
@@ -41904,6 +43129,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "malphite",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "malphite",
@@ -42488,6 +43720,13 @@
     },
     {
       "champion": "malzahar",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "malzahar",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
@@ -42539,6 +43778,13 @@
       "champion": "malzahar",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -42611,6 +43857,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "malzahar",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "malzahar",
@@ -43146,6 +44399,13 @@
     },
     {
       "champion": "maokai",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "maokai",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -43314,6 +44574,13 @@
     },
     {
       "champion": "masteryi",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "masteryi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -43360,6 +44627,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "masteryi",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "masteryi",
@@ -43902,6 +45176,13 @@
     },
     {
       "champion": "mel",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "mel",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -44053,6 +45334,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "mel",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "mel",
@@ -44539,6 +45827,13 @@
     },
     {
       "champion": "milio",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "milio",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -44749,6 +46044,13 @@
     },
     {
       "champion": "missfortune",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "missfortune",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -44802,6 +46104,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "missfortune",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "missfortune",
@@ -45316,6 +46625,13 @@
     },
     {
       "champion": "monkeyking",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "monkeyking",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -45362,6 +46678,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "monkeyking",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "monkeyking",
@@ -45785,6 +47108,13 @@
     },
     {
       "champion": "monkeyking",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "monkeyking",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -46177,6 +47507,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "morgana",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -46380,6 +47717,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "morgana",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -46461,6 +47805,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "morgana",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "morgana",
@@ -46996,6 +48347,13 @@
     },
     {
       "champion": "naafiri",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "naafiri",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -47157,6 +48515,13 @@
     },
     {
       "champion": "naafiri",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "naafiri",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -47236,6 +48601,13 @@
       "champion": "naafiri",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "naafiri",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -47451,6 +48823,13 @@
     },
     {
       "champion": "nami",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "nami",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -47754,6 +49133,13 @@
       "champion": "nami",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nami",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -48179,6 +49565,13 @@
     },
     {
       "champion": "nasus",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nasus",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -48188,6 +49581,13 @@
       "champion": "nasus",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nasus",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -48515,6 +49915,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "nautilus",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -48697,6 +50104,13 @@
     },
     {
       "champion": "nautilus",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nautilus",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -48771,6 +50185,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "nautilus",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nautilus",
@@ -49042,6 +50463,13 @@
       "champion": "neeko",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "neeko",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -49343,6 +50771,13 @@
       "champion": "neeko",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "neeko",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -49719,6 +51154,13 @@
     },
     {
       "champion": "nidalee",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "nidalee",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -50272,6 +51714,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nilah",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -50391,6 +51840,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "nilah",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -50475,6 +51931,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "nilah",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -50547,6 +52010,13 @@
       "champion": "nilah",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "nilah",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -50664,6 +52134,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nocturne",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -50710,6 +52187,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "nocturne",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "nocturne",
@@ -51042,6 +52526,13 @@
     },
     {
       "champion": "nocturne",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "nocturne",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -51249,6 +52740,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "nunu",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "nunu",
@@ -51548,6 +53046,13 @@
       "champion": "nunu",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nunu",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -51924,6 +53429,13 @@
     },
     {
       "champion": "olaf",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "olaf",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -52169,6 +53681,13 @@
     },
     {
       "champion": "olaf",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "olaf",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -52255,6 +53774,13 @@
       "champion": "olaf",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "olaf",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -52666,6 +54192,13 @@
     },
     {
       "champion": "orianna",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "orianna",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -52733,6 +54266,13 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "orianna",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "orianna",
@@ -52810,6 +54350,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "orianna",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "orianna",
@@ -53111,6 +54658,13 @@
       "augmentSlug": "titans-resolve",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "ornn",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ornn",
@@ -53667,6 +55221,13 @@
     },
     {
       "champion": "pantheon",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "pantheon",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -53697,6 +55258,13 @@
       "champion": "pantheon",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "pantheon",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -53814,6 +55382,13 @@
     },
     {
       "champion": "pantheon",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "pantheon",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -53886,6 +55461,13 @@
       "champion": "poppy",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "poppy",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -54255,6 +55837,13 @@
     },
     {
       "champion": "poppy",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "poppy",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -54271,6 +55860,13 @@
       "champion": "poppy",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "poppy",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -54759,6 +56355,13 @@
     },
     {
       "champion": "pyke",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "pyke",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -54957,6 +56560,13 @@
       "champion": "pyke",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "pyke",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -55172,6 +56782,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "qiyana",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -55225,6 +56842,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "qiyana",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "qiyana",
@@ -55466,6 +57090,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "qiyana",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -55704,6 +57335,13 @@
     },
     {
       "champion": "quinn",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "quinn",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -55750,6 +57388,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "quinn",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "quinn",
@@ -56121,6 +57766,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "quinn",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "quinn",
@@ -56376,6 +58028,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "rakan",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -56551,6 +58210,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rakan",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -56625,6 +58291,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rakan",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rakan",
@@ -56868,6 +58541,13 @@
       "champion": "rammus",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -57132,6 +58812,13 @@
     },
     {
       "champion": "rammus",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rammus",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -57206,6 +58893,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rammus",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rammus",
@@ -57489,6 +59183,13 @@
     },
     {
       "champion": "reksai",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "reksai",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -57528,6 +59229,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "reksai",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "reksai",
@@ -58027,6 +59735,13 @@
       "ref": "ability-fit:Q/W/E/R"
     },
     {
+      "champion": "reksai",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
       "champion": "rell",
       "augment": "Bolstered",
       "augmentSlug": "double-defense",
@@ -58105,6 +59820,13 @@
     },
     {
       "champion": "rell",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "rell",
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
@@ -58121,6 +59843,13 @@
       "champion": "rell",
       "augment": "Goredrink",
       "augmentSlug": "goredrink",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "rell",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "A",
       "ref": "mechanical:lifesteal"
     },
@@ -58791,6 +60520,13 @@
     },
     {
       "champion": "renata",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "renata",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "A",
@@ -59379,6 +61115,13 @@
     },
     {
       "champion": "renekton",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "renekton",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -59416,6 +61159,13 @@
       "champion": "renekton",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "renekton",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -59540,6 +61290,13 @@
     },
     {
       "champion": "renekton",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "renekton",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -59645,6 +61402,13 @@
     },
     {
       "champion": "rengar",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rengar",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -59691,6 +61455,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rengar",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "rengar",
@@ -60106,6 +61877,13 @@
       "ref": "ability-fit:Q/W/E"
     },
     {
+      "champion": "rengar",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
       "champion": "riven",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
@@ -60205,6 +61983,13 @@
     },
     {
       "champion": "riven",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "riven",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -60251,6 +62036,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "riven",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "riven",
@@ -60405,6 +62197,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "riven",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "riven",
@@ -61220,6 +63019,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rumble",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -61696,6 +63502,13 @@
     },
     {
       "champion": "ryze",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "ryze",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -61763,6 +63576,13 @@
       "augmentSlug": "draw-your-sword",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ryze",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ryze",
@@ -61840,6 +63660,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ryze",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "ryze",
@@ -62319,6 +64146,13 @@
     },
     {
       "champion": "samira",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "samira",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -62482,6 +64316,13 @@
       "champion": "samira",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "samira",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -62722,6 +64563,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "S",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "sejuani",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "sejuani",
@@ -63159,6 +65007,13 @@
     },
     {
       "champion": "sejuani",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sejuani",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -63579,6 +65434,13 @@
     },
     {
       "champion": "senna",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "senna",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -63609,6 +65471,13 @@
       "champion": "senna",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "senna",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -63754,6 +65623,13 @@
     },
     {
       "champion": "senna",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "senna",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -63880,6 +65756,13 @@
     },
     {
       "champion": "seraphine",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "seraphine",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
       "tier": "A",
@@ -63940,6 +65823,13 @@
       "augmentSlug": "still-here",
       "tier": "A",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "seraphine",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "seraphine",
@@ -64447,6 +66337,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sett",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -64493,6 +66390,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sett",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sett",
@@ -64654,6 +66558,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sett",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "sett",
@@ -64951,6 +66862,13 @@
     },
     {
       "champion": "sett",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "sett",
       "augment": "Titan's Resolve",
       "augmentSlug": "titans-resolve",
       "tier": "C",
@@ -65042,6 +66960,13 @@
     },
     {
       "champion": "shaco",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "shaco",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -65081,6 +67006,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "shaco",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "shaco",
@@ -65375,6 +67307,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "shaco",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "shaco",
@@ -65842,6 +67781,13 @@
       "champion": "shyvana",
       "augment": "Goredrink",
       "augmentSlug": "goredrink",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "shyvana",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:lifesteal"
     },
@@ -66505,6 +68451,13 @@
     },
     {
       "champion": "sion",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sion",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -66523,6 +68476,13 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "sion",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sion",
@@ -66708,6 +68668,13 @@
     },
     {
       "champion": "sivir",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sivir",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -66747,6 +68714,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sivir",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "sivir",
@@ -67359,6 +69333,13 @@
     },
     {
       "champion": "skarner",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "skarner",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -67396,6 +69377,13 @@
       "champion": "skarner",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "skarner",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -67573,6 +69561,13 @@
       "augmentSlug": "third-times-the-harm",
       "tier": "B",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "skarner",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "skarner",
@@ -67989,6 +69984,13 @@
     },
     {
       "champion": "smolder",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "smolder",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -68012,6 +70014,13 @@
       "champion": "smolder",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "smolder",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -68257,6 +70266,13 @@
       "champion": "sona",
       "augment": "Goredrink",
       "augmentSlug": "goredrink",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "sona",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "A",
       "ref": "mechanical:lifesteal"
     },
@@ -68577,6 +70593,13 @@
     },
     {
       "champion": "sona",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "sona",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -68822,6 +70845,13 @@
     },
     {
       "champion": "soraka",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "soraka",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -68889,6 +70919,13 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "soraka",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "soraka",
@@ -68966,6 +71003,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "soraka",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "soraka",
@@ -69473,6 +71517,13 @@
     },
     {
       "champion": "swain",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "swain",
       "augment": "Armored Impact",
       "augmentSlug": "armored-impact",
       "tier": "C",
@@ -69533,6 +71584,13 @@
       "augmentSlug": "dont-change-the-channel",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "swain",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "swain",
@@ -69610,6 +71668,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "swain",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "swain",
@@ -70222,6 +72287,13 @@
     },
     {
       "champion": "sylas",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "sylas",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -70329,6 +72401,13 @@
       "champion": "sylas",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sylas",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -70698,6 +72777,13 @@
     },
     {
       "champion": "syndra",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "syndra",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -70756,6 +72842,13 @@
       "champion": "syndra",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "syndra",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -70828,6 +72921,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "syndra",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "syndra",
@@ -71153,6 +73253,13 @@
     },
     {
       "champion": "tahmkench",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "tahmkench",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -71384,6 +73491,13 @@
     },
     {
       "champion": "tahmkench",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tahmkench",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -71465,6 +73579,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tahmkench",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "tahmkench",
@@ -71743,6 +73864,13 @@
       "champion": "taliyah",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "taliyah",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -72406,6 +74534,13 @@
     },
     {
       "champion": "talon",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "talon",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -72555,6 +74690,13 @@
       "champion": "talon",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "talon",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -72770,6 +74912,13 @@
     },
     {
       "champion": "taric",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "taric",
       "augment": "Ominous Pact",
       "augmentSlug": "ominous-pact",
       "tier": "B",
@@ -73082,6 +75231,13 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "teemo",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
     },
     {
       "champion": "teemo",
@@ -73516,6 +75672,13 @@
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "A",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "thresh",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "thresh",
@@ -73673,6 +75836,13 @@
     },
     {
       "champion": "thresh",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "thresh",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -73740,6 +75910,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "thresh",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "thresh",
@@ -74247,6 +76424,13 @@
     },
     {
       "champion": "tristana",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tristana",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -74377,6 +76561,13 @@
       "augmentSlug": "third-times-the-harm",
       "tier": "B",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tristana",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "tristana",
@@ -74681,6 +76872,13 @@
     },
     {
       "champion": "trundle",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "trundle",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -74821,6 +77019,13 @@
     },
     {
       "champion": "trundle",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "trundle",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -74933,6 +77138,13 @@
     },
     {
       "champion": "trundle",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "trundle",
       "augment": "Lich Brain",
       "augmentSlug": "lich-brain",
       "tier": "C",
@@ -75012,6 +77224,13 @@
       "champion": "trundle",
       "augment": "Sonata",
       "augmentSlug": "sonata",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "trundle",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -75297,6 +77516,13 @@
     },
     {
       "champion": "tryndamere",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tryndamere",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -75327,6 +77553,13 @@
       "champion": "tryndamere",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tryndamere",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -75724,6 +77957,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -75770,6 +78010,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "twistedfate",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twistedfate",
@@ -76165,6 +78412,13 @@
     },
     {
       "champion": "twistedfate",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "twistedfate",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -76277,6 +78531,13 @@
     },
     {
       "champion": "twitch",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "twitch",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -76323,6 +78584,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "twitch",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "twitch",
@@ -76963,6 +79231,13 @@
     },
     {
       "champion": "udyr",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "udyr",
       "augment": "Final Form",
       "augmentSlug": "final-form",
       "tier": "B",
@@ -76988,6 +79263,13 @@
       "augmentSlug": "guilty-pleasure",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "udyr",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "udyr",
@@ -77222,6 +79504,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "urgot",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -77268,6 +79557,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "urgot",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "urgot",
@@ -77551,6 +79847,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "urgot",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -77782,6 +80085,13 @@
     },
     {
       "champion": "urgot",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "urgot",
       "augment": "Titan's Resolve",
       "augmentSlug": "titans-resolve",
       "tier": "C",
@@ -77880,6 +80190,13 @@
     },
     {
       "champion": "varus",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "varus",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "S",
@@ -77933,6 +80250,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "S",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "varus",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "S",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "varus",
@@ -78405,6 +80729,13 @@
     },
     {
       "champion": "varus",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "varus",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -78524,6 +80855,13 @@
     },
     {
       "champion": "vayne",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vayne",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -78570,6 +80908,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vayne",
@@ -78944,6 +81289,13 @@
     },
     {
       "champion": "vayne",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "vayne",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -79203,6 +81555,13 @@
     },
     {
       "champion": "veigar",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "veigar",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -79261,6 +81620,13 @@
       "champion": "veigar",
       "augment": "CRIMSON COBALT",
       "augmentSlug": "crimson-cobalt",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
       "tier": "C",
       "ref": "mechanical:on_hit"
     },
@@ -79333,6 +81699,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "veigar",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "veigar",
@@ -79770,6 +82143,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Ominous Pact",
       "augmentSlug": "ominous-pact",
       "tier": "A",
@@ -80005,6 +82385,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "velkoz",
@@ -80568,6 +82955,13 @@
     },
     {
       "champion": "vex",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vex",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -80642,6 +83036,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vex",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vex",
@@ -81072,6 +83473,13 @@
     },
     {
       "champion": "vi",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -81125,6 +83533,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vi",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vi",
@@ -81314,6 +83729,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "vi",
@@ -81569,6 +83991,13 @@
     },
     {
       "champion": "viego",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "viego",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -81615,6 +84044,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "viego",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "viego",
@@ -81804,6 +84240,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "viego",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "viego",
@@ -82353,6 +84796,13 @@
     },
     {
       "champion": "viktor",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "viktor",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -82467,6 +84917,13 @@
       "champion": "viktor",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -83018,6 +85475,13 @@
     },
     {
       "champion": "vladimir",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vladimir",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -83221,6 +85685,13 @@
     },
     {
       "champion": "volibear",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "volibear",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -83260,6 +85731,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "volibear",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "volibear",
@@ -83641,6 +86119,13 @@
     },
     {
       "champion": "volibear",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "volibear",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -83774,6 +86259,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "warwick",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -83827,6 +86319,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "warwick",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "warwick",
@@ -84002,6 +86501,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "warwick",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "warwick",
@@ -84306,6 +86812,13 @@
     },
     {
       "champion": "warwick",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "warwick",
       "augment": "Titan's Resolve",
       "augmentSlug": "titans-resolve",
       "tier": "C",
@@ -84411,6 +86924,13 @@
     },
     {
       "champion": "xayah",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xayah",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -84450,6 +86970,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "xayah",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "xayah",
@@ -84723,6 +87250,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "xayah",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "xayah",
@@ -85167,6 +87701,13 @@
     },
     {
       "champion": "xerath",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "xerath",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -85281,6 +87822,13 @@
       "champion": "xerath",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "xerath",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -85755,6 +88303,13 @@
     },
     {
       "champion": "xinzhao",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "xinzhao",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -85895,6 +88450,13 @@
     },
     {
       "champion": "xinzhao",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xinzhao",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "B",
@@ -85932,6 +88494,13 @@
       "champion": "xinzhao",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
+      "tier": "B",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "xinzhao",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "B",
       "ref": "mechanical:on_hit"
     },
@@ -86287,6 +88856,13 @@
     },
     {
       "champion": "yasuo",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yasuo",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -86340,6 +88916,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yasuo",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yasuo",
@@ -86536,6 +89119,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yasuo",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "yasuo",
@@ -86847,6 +89437,13 @@
     },
     {
       "champion": "yone",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yone",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -86900,6 +89497,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yone",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yone",
@@ -87096,6 +89700,13 @@
       "augmentSlug": "tickle-monster",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yone",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "yone",
@@ -87323,6 +89934,13 @@
     },
     {
       "champion": "yone",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "yone",
       "augment": "Upgrade Stormsurge",
       "augmentSlug": "upgrade-stormsurge",
       "tier": "C",
@@ -87428,6 +90046,13 @@
     },
     {
       "champion": "yorick",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yorick",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -87467,6 +90092,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yorick",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yorick",
@@ -87918,6 +90550,13 @@
     },
     {
       "champion": "yorick",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "yorick",
       "augment": "Tank It Or Leave It",
       "augmentSlug": "tank-it-or-leave-it",
       "tier": "C",
@@ -88072,6 +90711,13 @@
     },
     {
       "champion": "yunara",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yunara",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -88118,6 +90764,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yunara",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "yunara",
@@ -88772,6 +91425,13 @@
     },
     {
       "champion": "yuumi",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "yuumi",
       "augment": "Master of Duality",
       "augmentSlug": "master-of-duality",
       "tier": "A",
@@ -89185,6 +91845,13 @@
     },
     {
       "champion": "zaahen",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zaahen",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -89231,6 +91898,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zaahen",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zaahen",
@@ -89605,6 +92279,13 @@
     },
     {
       "champion": "zaahen",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "zaahen",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -89731,6 +92412,13 @@
     },
     {
       "champion": "zaahen",
+      "augment": "Spirit Bomb",
+      "augmentSlug": "spirit-bomb",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "zaahen",
       "augment": "Terrain'd",
       "augmentSlug": "terraind",
       "tier": "C",
@@ -89796,6 +92484,13 @@
       "champion": "zac",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
+      "tier": "S",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "zac",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -89969,6 +92664,13 @@
     },
     {
       "champion": "zac",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zac",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -90050,6 +92752,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zac",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zac",
@@ -90375,6 +93084,13 @@
     },
     {
       "champion": "zed",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zed",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -90421,6 +93137,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zed",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zed",
@@ -90914,6 +93637,13 @@
     },
     {
       "champion": "zeri",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zeri",
       "augment": "Ethereal Weapon",
       "augmentSlug": "ethereal-weapon",
       "tier": "A",
@@ -90960,6 +93690,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zeri",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zeri",
@@ -91607,6 +94344,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Triggered Inferno",
       "augmentSlug": "triggered-inferno",
       "tier": "B",
@@ -91728,6 +94472,13 @@
       "champion": "ziggs",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ziggs",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -92104,6 +94855,13 @@
     },
     {
       "champion": "zilean",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "zilean",
       "augment": "Trusty Weapon",
       "augmentSlug": "trusty-weapon",
       "tier": "B",
@@ -92171,6 +94929,13 @@
       "augmentSlug": "draw-your-sword",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zilean",
@@ -92248,6 +95013,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zilean",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zilean",
@@ -92734,6 +95506,13 @@
     },
     {
       "champion": "zoe",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "zoe",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -92864,6 +95643,13 @@
       "augmentSlug": "terror",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
+    },
+    {
+      "champion": "zoe",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "B",
+      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "zoe",
@@ -93133,6 +95919,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "Tooth Fairy",
+      "augmentSlug": "tooth-fairy",
+      "tier": "A",
+      "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "zyra",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -93343,6 +96136,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "Endless Decimation",
+      "augmentSlug": "endless-decimation",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zyra",
       "augment": "escAPADe",
       "augmentSlug": "escapade",
       "tier": "C",
@@ -93410,6 +96210,13 @@
       "augmentSlug": "heavy-is-the-crown",
       "tier": "C",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:on_hit"
     },
     {
       "champion": "zyra",

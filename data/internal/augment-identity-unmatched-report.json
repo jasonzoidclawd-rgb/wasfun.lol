@@ -2,8 +2,8 @@
   "identity_key": "CDragon augmentNameId",
   "counts": {
     "cdragon": 0,
-    "internal_augments": 6,
-    "wiki": 5,
+    "internal_augments": 7,
+    "wiki": 6,
     "arammayhem_win_rate": 0
   },
   "sources": {
@@ -54,6 +54,22 @@
         ],
         "slug": "one-trick-pony",
         "rarity": "prismatic",
+        "lifecycle": "removed",
+        "hasWikiDescription": true
+      },
+      {
+        "sourceKey": "pat-on-the-back",
+        "name": "Pat On The Back",
+        "status": "unmatched",
+        "tokens": [
+          {
+            "field": "name",
+            "value": "Pat On The Back",
+            "token": "patontheback"
+          }
+        ],
+        "slug": "pat-on-the-back",
+        "rarity": "gold",
         "lifecycle": "removed",
         "hasWikiDescription": true
       },
@@ -136,6 +152,19 @@
             "field": "name",
             "value": "One Trick Pony",
             "token": "onetrickpony"
+          }
+        ],
+        "hasWikiDescription": true
+      },
+      {
+        "sourceKey": "Pat On The Back",
+        "name": "Pat On The Back",
+        "status": "unmatched",
+        "tokens": [
+          {
+            "field": "name",
+            "value": "Pat On The Back",
+            "token": "patontheback"
           }
         ],
         "hasWikiDescription": true

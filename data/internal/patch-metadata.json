@@ -19,14 +19,33 @@
         "mayhem": {
           "source": "riot-notes",
           "headliners": [
-            "Prismatic Anvil",
-            "Bonus Experience"
+            "Arcade",
+            "Debonair",
+            "La Ilusion",
+            "Maestro"
           ],
-          "newAugments": [],
+          "newAugments": [
+            {
+              "name": "Fortified",
+              "rarity": null
+            },
+            {
+              "name": "Mystic Guard",
+              "rarity": null
+            },
+            {
+              "name": "Slime Time",
+              "rarity": null
+            },
+            {
+              "name": "Steadfaster presence",
+              "rarity": null
+            }
+          ],
           "removedAugments": [],
           "counts": {
-            "headliners": 2,
-            "newAugments": 0,
+            "headliners": 4,
+            "newAugments": 4,
             "removedAugments": 0,
             "newByRarity": {}
           },

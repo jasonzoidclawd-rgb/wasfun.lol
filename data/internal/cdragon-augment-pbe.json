@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8398832+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.24.8398832+branch.main.content.beta",
-  "observed_at": "2026-11-19T03:52:34.526877Z",
+  "source_version": "16.24.8403318+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
+  "observed_at": "2026-11-20T03:06:24.351553Z",
   "source_url": "",
   "entities": [
     {
@@ -8877,12 +8877,25 @@
     },
     {
       "fields": {
+        "formulas": {
+          "Augment_SurgeField.{2a606923}.0.Number": 0.3,
+          "Augment_SurgeField.{fb39b301}.0.Number": 0.4,
+          "{2a606923}.0.Number": 0.3,
+          "{fb39b301}.0.Number": 0.4
+        },
         "name": "Surge Field",
         "pool": {
-          "listed": false
+          "enabled": true,
+          "listed": true
         },
         "rarity": "prismatic",
-        "tooltip": ""
+        "tooltip": "",
+        "values": {
+          "Buff_Duration": 10.0,
+          "MaxLevel": 1.0,
+          "Radius": 360.0,
+          "ZoneAbilityHaste": 150.0
+        }
       },
       "id": "SurgeField",
       "names": {

@@ -4,9 +4,9 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 77,
+    "existence": 79,
     "rarity": 3,
-    "availability": 18
+    "availability": 7
   },
   "existence": [
     {
@@ -457,6 +457,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "SharkTempest",
+      "name": "Shark Tempest",
+      "rarity": "gold"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "SkipTheBasics",
       "name": "Ult Bot",
       "rarity": "prismatic"
@@ -481,6 +488,13 @@
       "augmentId": "StabbyStabby",
       "name": "Stabby Stabby",
       "rarity": "silver"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
+      "augmentId": "SurgeField",
+      "name": "Surge Field",
+      "rarity": "prismatic"
     },
     {
       "kind": "cdragon_only",
@@ -603,61 +617,11 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "EndlessDecimation",
-      "name": "Endless Decimation",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "ForgedByTheMaster",
-      "name": "Forged By The Master",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "ARAM_Hellbent",
-      "name": "Hellbent",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "NatureIsHealing",
-      "name": "Nature is Healing",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
       "augmentId": "Overextender",
       "name": "Overextender",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is only available on the Butcher's Bridge map."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "PatOnTheBack",
-      "name": "Pat On The Back",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
       ],
       "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
     },
@@ -683,26 +647,6 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "FishBait",
-      "name": "Shark Bait",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "SharkTempest",
-      "name": "Shark Tempest",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
       "augmentId": "SnapBack",
       "name": "Snap Back",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
@@ -715,46 +659,6 @@
       "source": "lol_wiki",
       "augmentId": "Snowbomb",
       "name": "Snowblast",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "ARAM_SpiritBomb",
-      "name": "Spirit Bomb",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "SquishySlappyGrab",
-      "name": "Squishy Slappy Grab",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "SurgeField",
-      "name": "Surge Field",
-      "signal": "wiki_availability_note_with_cdragon_registry_presence",
-      "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
-      ],
-      "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
-    },
-    {
-      "source": "lol_wiki",
-      "augmentId": "BurstingTeeth",
-      "name": "Tooth Fairy",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
