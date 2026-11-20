@@ -17,7 +17,7 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
      "end": {"title": "…", "say": "…", "line": "…"}}
 
 Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
-it from a replay) in a frame, with the headline above, the caption below and
+it from a replay) across the full width, with the headline above and the caption and
 optionally an augment card over its lower edge; consecutive scenes on the
 same clip keep playing it unless "from" is given. "cards" lays out an augment offer (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
@@ -54,7 +54,7 @@ CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
 MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "
 GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 64)
-CLIP_BOX = (30, 410, 1020, 908)  # x, y, width, height of gameplay footage in the frame
+CLIP_BOX = (0, 300, 1080, 1340)  # x, y, width, height of gameplay footage: full width, most of the height
 # seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
 TAP_LEAD, TAP_BEAT, VERDICT_PAN, VERDICT_HOLD = 0.45, 0.9, 0.5, 2.0
 
@@ -466,8 +466,6 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         return frame
 
     cx, cy, cw, ch = CLIP_BOX
-    clip_mask = Image.new("L", (cw, ch), 0)
-    ImageDraw.Draw(clip_mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=36, fill=255)
     decoders: dict[str, dict] = {}
 
     def clip_frame(scene: dict, fresh: bool):
@@ -490,12 +488,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
-        frame.paste(clip_frame(scene, fresh), (cx, cy), clip_mask)
-        draw.rounded_rectangle((cx - 3, cy - 3, cx + cw + 2, cy + ch + 2), radius=38, outline=(255, 255, 255, 200), width=4)
+        frame.paste(clip_frame(scene, fresh), (cx, cy))
         card = scene.get("card")
         if card:
             rise = ease(t / 0.25)  # from the first frame: the card stands where the caption was
-            top = cy + ch + 18 + int(60 * (1 - rise))  # under the footage, where the caption would be
+            top = cy + ch - 250 + int(60 * (1 - rise))  # over the footage's lower edge, where the caption would be
             panel = Image.new("RGBA", (cw - 40, 230), (0, 0, 0, 0))
             panel_draw = ImageDraw.Draw(panel)
             panel_draw.rounded_rectangle((0, 0, cw - 41, 229), radius=26, fill=(12, 14, 30, 225), outline=(190, 160, 255, 255), width=4)
@@ -533,15 +530,15 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         rise = 1.0 if carried else ease(t / 0.25)
         has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
         y = 300
+        if scene.get("kind") == "clip":  # footage first, so a two-line headline stays on top of it
+            draw_clip(frame, draw, plan, t, fresh)
         if title:
             y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
                          headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
                          marks=marked(scene.get("title", "")), hot=HOT)
-        if scene.get("kind") == "clip":
-            draw_clip(frame, draw, plan, t, fresh)
-        elif scene.get("kind") == "cards":
+        if scene.get("kind") == "cards":
             draw_cards(frame, draw, plan, t, max(y + 70, 520))
-        elif plan.get("icons"):
+        elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
             for icon, label in zip(icons, labels):
