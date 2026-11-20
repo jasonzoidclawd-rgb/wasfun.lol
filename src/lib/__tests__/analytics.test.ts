@@ -3,6 +3,7 @@ import {
   ANALYTICS_EVENTS,
   isClickEvent,
   enableAnalytics,
+  enableGoogleAnalytics,
   resetAnalyticsSenderForTests,
   setAnalyticsSenderForTests,
   track,
@@ -119,5 +120,71 @@ describe("analytics gate (Microsoft Clarity)", () => {
       "augment_plan_click",
       "overlay_promo_click",
     ]);
+  });
+});
+
+describe("Google Analytics 4 gate", () => {
+  const getItem = vi.fn<() => string | null>();
+  let appended: { id?: string; src?: string; async?: boolean }[];
+  const win = () => window as unknown as { dataLayer?: ArrayLike<unknown>[] };
+
+  beforeEach(() => {
+    appended = [];
+    vi.stubGlobal("window", { localStorage: { getItem } });
+    vi.stubGlobal("document", {
+      createElement: () => ({}),
+      getElementById: (id: string) => appended.find((el) => el.id === id) ?? null,
+      head: { appendChild: (el: { id?: string }) => appended.push(el) },
+    });
+    getItem.mockReturnValue(null);
+    vi.stubEnv("NEXT_PUBLIC_CLARITY_PROJECT_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "G-TEST123ABC");
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  test("loads nothing until a measurement id is configured", () => {
+    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "");
+    expect(enableGoogleAnalytics()).toBe(false);
+    expect(appended).toHaveLength(0);
+  });
+
+  test("ignores a malformed measurement id", () => {
+    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", "G-1\"><script>");
+    expect(enableGoogleAnalytics()).toBe(false);
+    expect(appended).toHaveLength(0);
+  });
+
+  test("a stored denial opts the visitor out", () => {
+    getItem.mockReturnValue("denied");
+    expect(enableGoogleAnalytics()).toBe(false);
+    expect(appended).toHaveLength(0);
+  });
+
+  test("does not depend on the Clarity project id", () => {
+    expect(enableGoogleAnalytics()).toBe(true);
+    expect(appended).toHaveLength(1);
+  });
+
+  test("loads gtag.js once, analytics storage denied by default in the EEA, UK and Switzerland", () => {
+    expect(enableGoogleAnalytics()).toBe(true);
+    expect(enableGoogleAnalytics()).toBe(true);
+
+    expect(appended).toHaveLength(1);
+    expect(appended[0]).toMatchObject({ async: true, src: "https://www.googletagmanager.com/gtag/js?id=G-TEST123ABC" });
+
+    const calls = (win().dataLayer ?? []).map((args) => Array.from(args));
+    expect(calls.map((c) => c[0])).toEqual(["consent", "js", "config"]);
+    const [, mode, consent] = calls[0] as [string, string, { analytics_storage: string; region: string[] }];
+    expect(mode).toBe("default");
+    expect(consent.analytics_storage).toBe("denied");
+    // the default is regional: everywhere else GA4 runs as Clarity does
+    for (const region of ["DE", "FR", "IE", "NO", "IS", "LI", "GB", "CH"]) expect(consent.region).toContain(region);
+    expect(consent.region).not.toContain("US");
+    expect(Object.keys(consent).sort()).toEqual(["analytics_storage", "region", "wait_for_update"]);
+    expect(calls[2]).toEqual(["config", "G-TEST123ABC", { allow_google_signals: false, allow_ad_personalization_signals: false }]);
   });
 });
