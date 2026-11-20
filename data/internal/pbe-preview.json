@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
-  "observed_at": "2026-11-20T03:06:24.351553Z",
+  "observed_at": "2026-11-20T14:43:53.342816Z",
   "status": "fresh",
   "events": [
     {
@@ -2388,11 +2388,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.23.8399929+branch.releases-16-23.content.release",
+        "base_version": "16.23.8406595+branch.releases-16-23.content.release",
         "target_branch": "pbe",
         "target_version": "16.24.8403318+branch.main.content.beta"
       },
-      "detected_at": "2026-11-20T03:06:24.351553Z",
+      "detected_at": "2026-11-20T14:43:53.342816Z",
       "entity_type": "augment",
       "fields_changed": [
         "pool.enabled",
@@ -2422,7 +2422,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.24.8403318+branch.main.content.beta",
-      "last_seen_at": "2026-11-20T03:06:24.351553Z"
+      "last_seen_at": "2026-11-20T14:43:53.342816Z"
     },
     {
       "after": {
