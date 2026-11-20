@@ -43,8 +43,9 @@ STATE_RE = re.compile(r"<!--\s*" + STATE_MARKER + r"\s+(\{.*?\})\s*-->", re.S)
 
 CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
 # Each scheduled reading uses 4 of the 10 Clarity requests allowed per project
-# per day. The daily and midday runs together use 8. The first live run showed that
-# "Country/Region" is not accepted as a dimension (the API silently answers
+# per day. The daily run adds one more for AI-referred visits (see
+# collect_ai_quality), so the daily and midday runs together use 9. The first
+# live run showed that "Country/Region" is not accepted as a dimension (the API silently answers
 # with one overall row), so the request says "Country".
 CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source", "Device")
 CLARITY_REQUEST_NAME = {"Country/Region": "Country"}
@@ -163,6 +164,126 @@ def collect_clarity(token: str | None, fetch: Fetch = http_json) -> dict[str, An
     result["bots"] = sum(row["bots"] for row in countries)
     result["users"] = sum(row["users"] for row in countries)
     return result
+
+
+# ── AI-referred visits (GEO) ─────────────────────────────────────────────────
+
+# Visit sources that are AI assistants answering a person's question. ChatGPT
+# tags the links it shows with utm_source=chatgpt.com, which Clarity reports as
+# the source even when the browser sends no referrer. Visits from AI apps that
+# send neither land in "direct", so the AI count is a floor, not the total.
+AI_SOURCE_RE = re.compile(
+    r"chatgpt|openai|perplexity|gemini|bard|copilot|claude|deepseek|doubao|kimi|grok|poe\.com|you\.com|meta\.ai|mistral",
+    re.I,
+)
+COMPARE_SOURCES = (("Google", re.compile(r"google", re.I)), ("Bing", re.compile(r"bing", re.I)))
+# Clarity metrics other than Traffic whose rows may carry the Source label.
+QUALITY_METRICS = ("EngagementTime", "ScrollDepth")
+
+
+def source_group(source: str) -> str | None:
+    if AI_SOURCE_RE.search(source):
+        return "AI"
+    for name, pattern in COMPARE_SOURCES:
+        if pattern.search(source) and not AI_SOURCE_RE.search(source):
+            return name
+    return None
+
+
+def numeric_fields(row: dict[str, Any]) -> dict[str, float]:
+    out = {}
+    for key, value in row.items():
+        if normalize_key(key) in {"source", "url", "pageurl"}:
+            continue
+        if isinstance(value, (int, float)) or (isinstance(value, str) and re.fullmatch(r"-?[\d.]+", value)):
+            out[key] = float(value)
+    return out
+
+
+def collect_ai_quality(token: str | None, fetch: Fetch = http_json) -> dict[str, Any]:
+    """One Clarity request (Source x URL) for the GEO section: how many sessions
+    each visit source sent, how many pages they viewed, and which pages AI
+    visitors read. Engagement time and scroll depth are kept only if the API
+    breaks them out by source; otherwise the section reports the gap."""
+    if not token:
+        return {"status": "missing_secret"}
+    query = urllib.parse.urlencode({"numOfDays": 1, "dimension1": "Source", "dimension2": "URL"})
+    try:
+        payload = fetch(f"{CLARITY_URL}?{query}", {"Authorization": f"Bearer {token}"})
+    except Exception as exc:  # noqa: BLE001 - the rest of the report still goes out
+        return {"status": "error", "error": describe_error(exc)}
+    metrics = sorted({e.get("metricName") for e in payload if isinstance(e, dict) and e.get("metricName")}) if isinstance(payload, list) else []
+    groups: dict[str, dict[str, Any]] = {}
+    ai_sources: dict[str, int] = {}
+    ai_pages: dict[str, int] = {}
+    for row in clarity_rows(payload):
+        source = row_label(row, "Source")
+        group = source_group(source)
+        if not group:
+            continue
+        sessions, _, _ = traffic_numbers(row)
+        bucket = groups.setdefault(group, {"sessions": 0, "pages_weighted": 0.0, "pages_rows": 0})
+        bucket["sessions"] += int(sessions)
+        pages = row.get("pagesPerSessionPercentage", row.get("pagesPerSession"))
+        if pages is not None:
+            bucket["pages_weighted"] += as_number(pages) * sessions
+            bucket["pages_rows"] += 1
+        if group == "AI":
+            ai_sources[source] = ai_sources.get(source, 0) + int(sessions)
+            url = row_label(row, "URL")
+            ai_pages[url] = ai_pages.get(url, 0) + int(sessions)
+    for bucket in groups.values():
+        has_pages = bucket.pop("pages_rows") > 0 and bucket["sessions"] > 0
+        weighted = bucket.pop("pages_weighted")
+        bucket["pages_per_session"] = round(weighted / bucket["sessions"], 2) if has_pages else None
+    quality: dict[str, Any] = {}
+    for metric in QUALITY_METRICS:
+        per_source = {}
+        for row in clarity_rows(payload, metric):
+            source = row_label(row, "Source")
+            if source_group(source) == "AI" or source_group(source) in dict(COMPARE_SOURCES):
+                per_source.setdefault(source, numeric_fields(row))
+        quality[metric] = per_source
+    return {
+        "status": "ok",
+        "metrics": metrics,
+        "groups": groups,
+        "ai_sources": sorted(({"key": k, "sessions": v} for k, v in ai_sources.items()), key=lambda r: (-r["sessions"], r["key"])),
+        "ai_pages": sorted(({"key": k, "sessions": v} for k, v in ai_pages.items()), key=lambda r: (-r["sessions"], r["key"])),
+        "quality": quality,
+    }
+
+
+def render_ai_quality(ai: dict[str, Any], previous: dict[str, Any]) -> list[str]:
+    lines = ["### AI 來源訪客（GEO）"]
+    if ai.get("status") == "missing_secret":
+        return lines + ["- 尚未設定 `CLARITY_API_TOKEN`，這段先跳過。", ""]
+    if ai.get("status") != "ok":
+        return lines + [f"- ⚠️ 讀取失敗：{ai.get('error')}", ""]
+    groups = ai["groups"]
+    ai_group = groups.get("AI", {"sessions": 0, "pages_per_session": None})
+    prev = (previous.get("ai_visits") or {}).get("sessions")
+    by_source = "、".join(f"{r['key']} {r['sessions']}" for r in ai["ai_sources"][:6]) or "無"
+    lines.append(f"- AI 助手帶來的工作階段 {ai_group['sessions']}{change(ai_group['sessions'], prev)}（{by_source}）")
+    lines.append("- 從 AI app 點進來但沒帶來源的訪客會算進「直接」，所以這是下限。")
+    compare = "、".join(f"{name} {groups[name]['sessions']}" for name, _ in COMPARE_SOURCES if name in groups) or "無"
+    lines.append(f"- 對照：{compare}")
+    pages = [f"{name} {groups[name]['pages_per_session']}" for name in ("AI", *dict(COMPARE_SOURCES)) if groups.get(name, {}).get("pages_per_session") is not None]
+    lines.append(f"- 每工作階段頁數（Clarity 原值）：{'、'.join(pages)}" if pages else "- 每工作階段頁數：缺口，Clarity 這次沒回這個欄位")
+    for metric, title in (("EngagementTime", "停留時間"), ("ScrollDepth", "捲動深度")):
+        rows = ai["quality"].get(metric) or {}
+        if rows:
+            shown = "；".join(
+                f"{source} " + "，".join(f"{k} {v:g}" for k, v in fields.items()) for source, fields in list(rows.items())[:6]
+            )
+            lines.append(f"- {title}（Clarity 原值，單位未驗證）：{shown}")
+        else:
+            lines.append(f"- {title}：缺口，Clarity 沒有按來源回傳 {metric}（這次回傳的指標：{'、'.join(ai['metrics']) or '無'}）")
+    if ai["ai_pages"]:
+        lines.append("- AI 訪客看過的頁面（工作階段）")
+        lines.extend(top_lines(ai["ai_pages"], lambda r: f"`{short_url(r['key'])}` {r['sessions']}"))
+    lines.append("")
+    return lines
 
 
 # ── Overlay downloads ────────────────────────────────────────────────────────
@@ -521,6 +642,8 @@ def render(report: dict[str, Any], previous: dict[str, Any]) -> str:
                 lines.extend(top_lines(data["rows"], label))
     lines.append("")
 
+    lines.extend(render_ai_quality(report.get("ai_quality") or {"status": "missing_secret"}, previous))
+
     downloads = report["downloads"]
     lines.append("### 疊加程式下載（GitHub 累計）")
     if downloads["status"] != "ok":
@@ -620,6 +743,9 @@ def state_of(report: dict[str, Any]) -> dict[str, Any]:
     state: dict[str, Any] = {"generated_at": report["generated_at"]}
     if report["clarity"].get("status") == "ok":
         state["clarity"] = {k: report["clarity"][k] for k in ("sessions", "bots", "users")}
+    ai = report.get("ai_quality") or {}
+    if ai.get("status") == "ok":
+        state["ai_visits"] = {"sessions": ai["groups"].get("AI", {}).get("sessions", 0)}
     if report["downloads"].get("status") == "ok":
         state["downloads"] = {k: report["downloads"][k] for k in ("installers", "update_checks")}
     if report["accounts"].get("status") == "ok":
@@ -637,6 +763,7 @@ def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json) -
     return {
         "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "clarity": collect_clarity(env.get("CLARITY_API_TOKEN"), fetch),
+        "ai_quality": collect_ai_quality(env.get("CLARITY_API_TOKEN"), fetch),
         "downloads": collect_downloads(env.get("GH_TOKEN"), fetch),
         "accounts": collect_accounts(env.get("SUPABASE_URL"), env.get("SUPABASE_SERVICE_ROLE_KEY"), now, fetch),
         "search_console": collect_search_console(

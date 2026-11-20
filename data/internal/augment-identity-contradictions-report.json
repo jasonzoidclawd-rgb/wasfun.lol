@@ -4,7 +4,7 @@
     "identity": 0,
     "existence": 13,
     "rarity": 0,
-    "availability": 67
+    "availability": 57
   },
   "identity": [],
   "existence": [
@@ -131,29 +131,8 @@
     },
     {
       "source": "internal_augments",
-      "augmentNameId": "ARAM_SpiritBomb",
-      "name": "Spirit Bomb",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "ForgedByTheMaster",
-      "name": "Forged By The Master",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
       "augmentNameId": "ARAM_FanTheHammer",
       "name": "Fan The Hammer",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "BurstingTeeth",
-      "name": "Tooth Fairy",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -166,43 +145,8 @@
     },
     {
       "source": "internal_augments",
-      "augmentNameId": "EndlessDecimation",
-      "name": "Endless Decimation",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "FishBait",
-      "name": "Shark Bait",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "NatureIsHealing",
-      "name": "Nature is Healing",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
       "augmentNameId": "ARAM_SpiritualPurification",
       "name": "Spiritual Purification",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "ARAM_Hellbent",
-      "name": "Hellbent",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "SharkTempest",
-      "name": "Shark Tempest",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -224,13 +168,6 @@
       "source": "internal_augments",
       "augmentNameId": "Snowbomb",
       "name": "Snowblast",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "SurgeField",
-      "name": "Surge Field",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -469,13 +406,6 @@
       "source": "internal_augments",
       "augmentNameId": "ARAM_SpeedDemon",
       "name": "Speed Demon",
-      "signal": "internal_removed_but_cdragon_registry_present",
-      "note": "Registry presence is definition only; this is reported, not resolved."
-    },
-    {
-      "source": "internal_augments",
-      "augmentNameId": "SquishySlappyGrab",
-      "name": "Squishy Slappy Grab",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },

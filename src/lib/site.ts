@@ -19,10 +19,12 @@ export const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@wasfun.lol";
 
 /**
- * "Last updated" stamp shown on Terms and Privacy. Bump when the operator
+ * "Last updated" stamp shown on Terms. Bump when the operator
  * reviews and revises the legal copy. ISO date, rendered per-locale.
  */
 export const LEGAL_LAST_UPDATED = "2026-11-10";
+/** The privacy page changed after the terms did (Google Analytics added). */
+export const PRIVACY_LAST_UPDATED = "2026-11-21";
 
 import { routing, type Locale } from "@/i18n/routing";
 

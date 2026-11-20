@@ -343,9 +343,59 @@
         ]
       },
       "removals": []
+    },
+    {
+      "schemaVersion": 1,
+      "patch": "26.23",
+      "source": "riot-notes",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+      "cdragonDiffNeedsSecondSource": true,
+      "undo": {
+        "providerMinGames": 1000
+      },
+      "additions": {
+        "listedAt": "2026-11-17",
+        "corroborationWindowDays": 14,
+        "rows": [
+          {
+            "augmentId": "Fortified",
+            "rosterId": 3265,
+            "name": "Fortified",
+            "rarity": "silver",
+            "listedName": "Fortified"
+          },
+          {
+            "augmentId": "MysticGuard",
+            "rosterId": 3264,
+            "name": "Mystic Guard",
+            "rarity": "silver",
+            "listedName": "Mystic Guard"
+          },
+          {
+            "augmentId": "SteadfastPresence",
+            "rosterId": 3263,
+            "name": "Steadfaster Presence",
+            "rarity": "gold",
+            "listedName": "Steadfaster presence"
+          }
+        ]
+      },
+      "removals": []
     }
   ],
   "report": {
+    "26.23": {
+      "additions": 3,
+      "removals": 0,
+      "unmatched": [
+        {
+          "kind": "added",
+          "name": "Slime Time",
+          "rarity": null,
+          "registryRows": 2
+        }
+      ]
+    },
     "26.22": {
       "additions": 2,
       "removals": 0,

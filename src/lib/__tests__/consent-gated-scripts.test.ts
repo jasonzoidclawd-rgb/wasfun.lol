@@ -104,3 +104,19 @@ describe("Microsoft Clarity", () => {
     expect(importers).toEqual(["src/lib/analytics.ts"]);
   });
 });
+
+describe("Google Analytics 4", () => {
+  // gtag.js loads only through the analytics wrapper: off until
+  // NEXT_PUBLIC_GA_MEASUREMENT_ID is set, honouring a stored "denied".
+  test("is loaded only by src/lib/analytics.ts", () => {
+    const importers = execFileSync("git", ["grep", "-l", "googletagmanager.com", "--", "src"], { encoding: "utf8" })
+      .trim()
+      .split("\n")
+      .filter((f) => !f.includes("__tests__"));
+    expect(importers).toEqual(["src/lib/analytics.ts"]);
+  });
+
+  test("is started from the analytics runtime", () => {
+    expect(readFileSync("src/components/analytics/AnalyticsRuntime.tsx", "utf8")).toContain("enableGoogleAnalytics()");
+  });
+});

@@ -27,6 +27,25 @@ CLARITY = {
     "Source": [("google", 25, 0, 18), ("direct", 25, 10, 9)],
 }
 
+# Source x URL rows in the shape the single-dimension answers have, with both
+# labels on each row. This is our assumption about the two-dimension answer,
+# not a recorded one: the first nightly run is what verifies it.
+SOURCE_BY_URL = [
+    {"metricName": "Traffic", "information": [
+        {"totalSessionCount": "4", "totalBotSessionCount": "0", "distinctUserCount": "4", "pagesPerSessionPercentage": 1.5,
+         "Source": "chatgpt.com", "Url": "https://wasfun.lol/augments/weapon-of-destiny"},
+        {"totalSessionCount": "2", "totalBotSessionCount": "0", "distinctUserCount": "2", "pagesPerSessionPercentage": 3.0,
+         "Source": "chatgpt.com", "Url": "https://wasfun.lol/"},
+        {"totalSessionCount": "1", "totalBotSessionCount": "0", "distinctUserCount": "1", "pagesPerSessionPercentage": 1.0,
+         "Source": "perplexity.ai", "Url": "https://wasfun.lol/augments/weapon-of-destiny"},
+        {"totalSessionCount": "5", "totalBotSessionCount": "0", "distinctUserCount": "5", "pagesPerSessionPercentage": 2.0,
+         "Source": "google", "Url": "https://wasfun.lol/zh-TW/augments/bees"},
+        {"totalSessionCount": "9", "totalBotSessionCount": "3", "distinctUserCount": "4", "pagesPerSessionPercentage": 1.0,
+         "Source": "", "Url": "https://wasfun.lol/"},
+    ]},
+    {"metricName": "ScrollDepth", "information": [{"averageScrollDepth": 40.0}]},
+]
+
 RELEASES = [
     {"tag_name": "overlay-v0.3.0", "draft": False, "assets": [
         {"name": "latest.json", "download_count": 3},
@@ -55,6 +74,8 @@ def fake_fetch(fail=()):
         for fragment in fail:
             if fragment in url:
                 raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+        if url.startswith(tr.CLARITY_URL) and "dimension2=URL" in url:
+            return SOURCE_BY_URL
         if url.startswith(tr.CLARITY_URL):
             for dimension, rows in CLARITY.items():
                 requested = tr.CLARITY_REQUEST_NAME.get(dimension, dimension)
@@ -162,6 +183,34 @@ class TrafficReportTests(unittest.TestCase):
             tr.row_label({"Source": "", "distinctUserCount": "4", "pagesPerSessionPercentage": 2.5, "totalSessionCount": "9"}, "Source"),
             "(直接／未標示)",
         )
+
+    def test_ai_quality_groups_ai_sources_with_one_request(self):
+        fetch = fake_fetch()
+        ai = tr.collect_ai_quality("t", fetch)
+        self.assertEqual(len(fetch.calls), 1)
+        self.assertIn("dimension1=Source&dimension2=URL", fetch.calls[0][0])
+        self.assertEqual(ai["groups"]["AI"]["sessions"], 7)
+        self.assertEqual(ai["groups"]["Google"]["sessions"], 5)
+        self.assertNotIn("Bing", ai["groups"])
+        # (4*1.5 + 2*3 + 1*1) / 7
+        self.assertEqual(ai["groups"]["AI"]["pages_per_session"], 1.86)
+        self.assertEqual(ai["ai_sources"][0], {"key": "chatgpt.com", "sessions": 6})
+        self.assertEqual(ai["ai_pages"][0], {"key": "https://wasfun.lol/augments/weapon-of-destiny", "sessions": 5})
+
+    def test_ai_quality_reports_a_gap_when_time_is_not_per_source(self):
+        body = "\n".join(tr.render_ai_quality(tr.collect_ai_quality("t", fake_fetch()), {"ai_visits": {"sessions": 4}}))
+        self.assertIn("AI 助手帶來的工作階段 7（前一天 4，+3，+75%）（chatgpt.com 6、perplexity.ai 1）", body)
+        self.assertIn("每工作階段頁數（Clarity 原值）：AI 1.86、Google 2.0", body)
+        self.assertIn("停留時間：缺口，Clarity 沒有按來源回傳 EngagementTime（這次回傳的指標：ScrollDepth、Traffic）", body)
+        self.assertIn("`/augments/weapon-of-destiny` 5", body)
+        self.assertNotIn(" 0 秒", body)
+
+    def test_ai_quality_failure_or_missing_token_never_sinks_the_report(self):
+        self.assertEqual(tr.collect_ai_quality(None, fake_fetch()), {"status": "missing_secret"})
+        report = tr.build_report(ENV, NOW, fake_fetch(fail=("dimension2=URL",)))
+        self.assertEqual(report["ai_quality"], {"status": "error", "error": "HTTP 403"})
+        self.assertEqual(report["clarity"]["sessions"], 50)
+        self.assertIn("### AI 來源訪客（GEO）\n- ⚠️ 讀取失敗：HTTP 403", tr.render(report, {}))
 
     def test_missing_token_skips_clarity_without_calls(self):
         fetch = fake_fetch()

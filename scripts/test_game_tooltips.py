@@ -149,6 +149,19 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(spell.slot("PercentHealth1000Cuts", None),
                          {"b": [1.0], "r": [{"s": "ap", "c": [0.006], "u": "pct"}], "pct": True})
 
+    def test_a_calculation_the_bin_names_by_hash_keeps_its_percent(self):
+        # Spin To Win 26.23: kiwi.bin prints SpinDamageAmp_Ult as {90a024ae} (0.5, mDisplayAsPercent).
+        # The game card says 50%; the page said "0.5" because the hint was looked up by the readable name.
+        calcs = {
+            "SpinDamageAmp": {"__type": "GameCalculation", "mDisplayAsPercent": True,
+                              "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 0.3}]},
+            "{90a024ae}": {"__type": "GameCalculation", "mDisplayAsPercent": True,
+                           "mFormulaParts": [{"__type": "NumberCalculationPart", "mNumber": 0.5}]}}
+        trees = {k: {f: v for f, v in c.items() if f != "mDisplayAsPercent"} for k, c in calcs.items()}
+        spell = Spell({"calculations": trees}, ranks=[1], display=_display_hints(calcs))
+        self.assertEqual(spell.slot("SpinDamageAmp", None), {"b": [30.0], "pct": True})
+        self.assertEqual(spell.slot("SpinDamageAmp_Ult", None), {"b": [50.0], "pct": True})
+
     def test_a_crit_term_that_vanishes_at_crit_damage_one_is_no_plain_ratio(self):
         # Viego R 26.23: 1.2 AD x (1 + crit chance x (crit damage - 1)). Moving every input to 1 step
         # lands on crit damage 1, where the crit term is 0 and the moves look additive. It is not

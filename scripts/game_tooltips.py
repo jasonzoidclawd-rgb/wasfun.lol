@@ -484,7 +484,9 @@ class Spell:
         found = _find(calcs, name)
         if found is not None:
             spec = probe_calculation(entry, found, self.ranks, spells=spells, fixed=fixed)
-            hint = (self.display if other is None else self.other_display.get(other.lower(), {})).get(name.lower(), {})
+            hints = self.display if other is None else self.other_display.get(other.lower(), {})
+            # the hints are keyed as the bin spells the calculation: its name, or its fnv1a `{hash}`
+            hint = hints.get(found.lower()) or hints.get(name.lower(), {})
             if hint.get("mDisplayAsPercent"):
                 spec = _percent(spec)
         else:

@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAdConsent } from "@/lib/ads/useAdConsent";
-import { analyticsAllowed, enableAnalytics, isClickEvent, track } from "@/lib/analytics";
+import { analyticsAllowed, enableAnalytics, enableGoogleAnalytics, isClickEvent, track } from "@/lib/analytics";
 import { useEffect, useRef } from "react";
 
 type EntityDetail = {
@@ -70,6 +70,10 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
   const pathname = usePathname();
   const lastPageView = useRef<string | null>(null);
   const trackedEntity = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (consent !== "denied") enableGoogleAnalytics();
+  }, [consent]);
 
   useEffect(() => {
     if (consent === "denied" || !analyticsAllowed()) return;
