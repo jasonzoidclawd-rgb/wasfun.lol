@@ -35,12 +35,17 @@ class DetectorTests(unittest.TestCase):
         self.assertFalse(detect_fingerprint("tank engine 160.12% 60.15%", FINGERPRINTS))
 
     def test_both_roundings_of_a_half_are_fingerprinted(self):
-        from verify_kill_switch import load_fingerprints
-        values = dict(load_fingerprints())
-        halves = [v for v in values.values() if any(x.endswith("5") and len(x.split(".")[1]) == 2 for x in v)]
-        for v in halves:
-            two = next(x for x in v if len(x.split(".")[1]) == 2)
-            self.assertIn(f"{float(two) + 0.001:.1f}", v)  # the half-up rounding JavaScript produces
+        from verify_kill_switch import rate_strings
+        self.assertEqual(rate_strings(56.25), {"56.25", "56.2", "56.3"})
+
+    def test_a_rate_with_more_decimals_rounds_from_its_own_value(self):
+        # AramHex rates carry four decimals. 1.4493 prints as "1.45" or "1.4";
+        # "1.5" would be rounding the already rounded "1.45" a second time. The
+        # old form of the test above did exactly that against the live feed and
+        # stopped the 2026-11-20 03:51 UTC publish of AramHex's 26.23 data.
+        from verify_kill_switch import rate_strings
+        self.assertEqual(rate_strings(1.4493), {"1.45", "1.4"})
+        self.assertEqual(rate_strings(58.1449), {"58.14", "58.1"})
 
     def test_generic_slugs_are_not_fingerprints(self):
         from verify_kill_switch import load_fingerprints
