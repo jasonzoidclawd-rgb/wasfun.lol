@@ -42,12 +42,29 @@ STATE_MARKER = "traffic-report-state"
 STATE_RE = re.compile(r"<!--\s*" + STATE_MARKER + r"\s+(\{.*?\})\s*-->", re.S)
 
 CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
-# Each scheduled reading uses 4 of the 10 Clarity requests allowed per project
-# per day. The daily run adds one more for AI-referred visits (see
-# collect_ai_quality), so the daily and midday runs together use 9. The first
-# live run showed that "Country/Region" is not accepted as a dimension (the API silently answers
-# with one overall row), so the request says "Country".
-CLARITY_DIMENSIONS = ("Country/Region", "URL", "Source", "Device")
+# Clarity allows 10 Export API requests per project, and the runs of 11/19 to
+# 11/21 show the 10 count over a rolling 24 hours, not a calendar day: the
+# 11/20 22:36Z report got HTTP 429 on its third request after 8 in the
+# previous 23h37m (11/19 22:59Z report 4, 11/20 12:41Z refresh 4). Scheduled
+# runs start hours late and drift, so one 24-hour window can hold two daily
+# reports and a midday refresh. Every run therefore makes 3 requests, and the
+# worst window costs 9. Breakdowns are read from requests that ask for two
+# dimensions at once and summed over the other one. That sum is exact for
+# session counts because a session has one country, one device and one visit
+# source. Users are summed only over device, and Clarity counts a user per
+# browser, so that sum stays a distinct count. The first live run after the
+# change verifies the shape of the two-dimension answer.
+# (dimensions requested together, breakdowns read from the answer)
+CLARITY_REQUESTS = (
+    (("Country/Region", "Device"), ("Country/Region", "Device")),
+    (("Source",), ("Source",)),
+    (("Source", "URL"), ("URL",)),
+)
+# The answer to this request also feeds the AI-referred visits section.
+SOURCE_URL_REQUEST = ("Source", "URL")
+# The first live run showed that "Country/Region" is not accepted as a
+# dimension (the API silently answers with one overall row), so the request
+# says "Country".
 CLARITY_REQUEST_NAME = {"Country/Region": "Country"}
 RELEASES_REPO = "jasonzoidclawd-rgb/wasfun.lol-releases"
 GSC_SITE_DEFAULT = "sc-domain:wasfun.lol"
@@ -100,7 +117,7 @@ METRIC_KEYS = {
     "totalsessioncount", "totalbotsessioncount", "distinctusercount", "distantusercount",
     "pagespersession", "pagespersessionpercentage", "subtotal",
 }
-LABEL_ALIASES = {"country/region": ("country", "countryregion"), "url": ("url", "pageurl")}
+LABEL_ALIASES = {"country/region": ("country", "countryregion"), "url": ("url", "pageurl"), "device": ("device", "devicetype")}
 
 
 def normalize_key(name: Any) -> str:
@@ -130,31 +147,45 @@ def row_label(row: dict[str, Any], dimension: str) -> str:
 
 
 def breakdown(rows: list[dict[str, Any]], dimension: str) -> list[dict[str, Any]]:
-    out = []
+    """Rows per value of one dimension. When the request asked for more than
+    one dimension, rows with the same value are summed over the others."""
+    totals: dict[str, dict[str, Any]] = {}
     for row in rows:
         sessions, bots, users = traffic_numbers(row)
-        out.append({
-            "key": row_label(row, dimension),
-            "sessions": int(sessions),
-            "bots": int(bots),
-            "users": int(users),
-        })
-    out.sort(key=lambda item: (-item["sessions"], item["key"]))
-    return out
+        key = row_label(row, dimension)
+        item = totals.setdefault(key, {"key": key, "sessions": 0, "bots": 0, "users": 0})
+        item["sessions"] += int(sessions)
+        item["bots"] += int(bots)
+        item["users"] += int(users)
+    return sorted(totals.values(), key=lambda item: (-item["sessions"], item["key"]))
+
+
+def clarity_query(dimensions: tuple[str, ...]) -> str:
+    params: dict[str, Any] = {"numOfDays": 1}
+    for index, dimension in enumerate(dimensions, start=1):
+        params[f"dimension{index}"] = CLARITY_REQUEST_NAME.get(dimension, dimension)
+    return urllib.parse.urlencode(params)
 
 
 def collect_clarity(token: str | None, fetch: Fetch = http_json) -> dict[str, Any]:
     if not token:
         return {"status": "missing_secret"}
-    result: dict[str, Any] = {"status": "ok", "breakdowns": {}}
-    for dimension in CLARITY_DIMENSIONS:
-        query = urllib.parse.urlencode({"numOfDays": 1, "dimension1": CLARITY_REQUEST_NAME.get(dimension, dimension)})
+    result: dict[str, Any] = {"status": "ok", "breakdowns": {}, "requests": 0}
+    for dimensions, feeds in CLARITY_REQUESTS:
+        result["requests"] += 1
         try:
-            payload = fetch(f"{CLARITY_URL}?{query}", {"Authorization": f"Bearer {token}"})
-        except Exception as exc:  # noqa: BLE001 - one failing dimension must not sink the report
-            result["breakdowns"][dimension] = {"error": describe_error(exc)}
+            payload = fetch(f"{CLARITY_URL}?{clarity_query(dimensions)}", {"Authorization": f"Bearer {token}"})
+        except Exception as exc:  # noqa: BLE001 - one failing request must not sink the report
+            for dimension in feeds:
+                result["breakdowns"][dimension] = {"error": describe_error(exc)}
+            if dimensions == SOURCE_URL_REQUEST:
+                result["source_url"] = {"error": describe_error(exc)}
             continue
-        result["breakdowns"][dimension] = {"rows": breakdown(clarity_rows(payload), dimension)}
+        rows = clarity_rows(payload)
+        for dimension in feeds:
+            result["breakdowns"][dimension] = {"rows": breakdown(rows, dimension)}
+        if dimensions == SOURCE_URL_REQUEST:
+            result["source_url"] = {"payload": payload}
     countries = result["breakdowns"].get("Country/Region", {}).get("rows")
     if countries is None:
         errors = [b.get("error") for b in result["breakdowns"].values() if b.get("error")]
@@ -200,18 +231,18 @@ def numeric_fields(row: dict[str, Any]) -> dict[str, float]:
     return out
 
 
-def collect_ai_quality(token: str | None, fetch: Fetch = http_json) -> dict[str, Any]:
-    """One Clarity request (Source x URL) for the GEO section: how many sessions
-    each visit source sent, how many pages they viewed, and which pages AI
-    visitors read. Engagement time and scroll depth are kept only if the API
-    breaks them out by source; otherwise the section reports the gap."""
-    if not token:
+def collect_ai_quality(clarity: dict[str, Any]) -> dict[str, Any]:
+    """The GEO section, read from the Source x URL answer that collect_clarity
+    already fetched (no request of its own): how many sessions each visit
+    source sent, how many pages they viewed, and which pages AI visitors read.
+    Engagement time and scroll depth are kept only if the API breaks them out
+    by source; otherwise the section reports the gap."""
+    if clarity.get("status") == "missing_secret":
         return {"status": "missing_secret"}
-    query = urllib.parse.urlencode({"numOfDays": 1, "dimension1": "Source", "dimension2": "URL"})
-    try:
-        payload = fetch(f"{CLARITY_URL}?{query}", {"Authorization": f"Bearer {token}"})
-    except Exception as exc:  # noqa: BLE001 - the rest of the report still goes out
-        return {"status": "error", "error": describe_error(exc)}
+    answer = clarity.get("source_url") or {"error": clarity.get("error") or "no data"}
+    if "payload" not in answer:
+        return {"status": "error", "error": answer.get("error")}
+    payload = answer["payload"]
     metrics = sorted({e.get("metricName") for e in payload if isinstance(e, dict) and e.get("metricName")}) if isinstance(payload, list) else []
     groups: dict[str, dict[str, Any]] = {}
     ai_sources: dict[str, int] = {}
@@ -760,10 +791,11 @@ def state_of(report: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json) -> dict[str, Any]:
+    clarity = collect_clarity(env.get("CLARITY_API_TOKEN"), fetch)
     return {
         "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
-        "clarity": collect_clarity(env.get("CLARITY_API_TOKEN"), fetch),
-        "ai_quality": collect_ai_quality(env.get("CLARITY_API_TOKEN"), fetch),
+        "clarity": clarity,
+        "ai_quality": collect_ai_quality(clarity),
         "downloads": collect_downloads(env.get("GH_TOKEN"), fetch),
         "accounts": collect_accounts(env.get("SUPABASE_URL"), env.get("SUPABASE_SERVICE_ROLE_KEY"), now, fetch),
         "search_console": collect_search_console(

@@ -21,11 +21,20 @@ def clarity_payload(dimension, rows):
 
 
 CLARITY = {
-    "Device": [("PC", 50, 10, 27)],
-    "Country/Region": [("Germany", 30, 4, 20), ("Taiwan", 12, 0, 2), ("United States", 8, 6, 5)],
-    "URL": [("https://www.wasfun.lol/de/augments/%E2%9C%A8", 9, 0, 6), ("https://www.wasfun.lol/", 20, 3, 15)],
     "Source": [("google", 25, 0, 18), ("direct", 25, 10, 9)],
 }
+
+# Country x Device rows with both labels on each row: our assumption about the
+# two-dimension answer, like SOURCE_BY_URL below, not a recorded one.
+COUNTRY_BY_DEVICE = [
+    {"metricName": "Traffic", "information": [
+        {"totalSessionCount": str(s), "totalBotSessionCount": str(b), "distantUserCount": str(u), "Country": c, "Device": d}
+        for c, d, s, b, u in [
+            ("Germany", "PC", 25, 4, 17), ("Germany", "Mobile", 5, 0, 3),
+            ("Taiwan", "PC", 12, 0, 2), ("United States", "Mobile", 8, 6, 5),
+        ]
+    ]},
+]
 
 # Source x URL rows in the shape the single-dimension answers have, with both
 # labels on each row. This is our assumption about the two-dimension answer,
@@ -42,6 +51,8 @@ SOURCE_BY_URL = [
          "Source": "google", "Url": "https://wasfun.lol/zh-TW/augments/bees"},
         {"totalSessionCount": "9", "totalBotSessionCount": "3", "distinctUserCount": "4", "pagesPerSessionPercentage": 1.0,
          "Source": "", "Url": "https://wasfun.lol/"},
+        {"totalSessionCount": "9", "totalBotSessionCount": "0", "distinctUserCount": "6", "pagesPerSessionPercentage": 1.0,
+         "Source": "", "Url": "https://www.wasfun.lol/de/augments/%E2%9C%A8"},
     ]},
     {"metricName": "ScrollDepth", "information": [{"averageScrollDepth": 40.0}]},
 ]
@@ -76,6 +87,8 @@ def fake_fetch(fail=()):
                 raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
         if url.startswith(tr.CLARITY_URL) and "dimension2=URL" in url:
             return SOURCE_BY_URL
+        if url.startswith(tr.CLARITY_URL) and "dimension1=Country&dimension2=Device" in url:
+            return COUNTRY_BY_DEVICE
         if url.startswith(tr.CLARITY_URL):
             for dimension, rows in CLARITY.items():
                 requested = tr.CLARITY_REQUEST_NAME.get(dimension, dimension)
@@ -162,13 +175,36 @@ def bing_fetch(answers=BING):
 
 
 class TrafficReportTests(unittest.TestCase):
-    def test_clarity_totals_sum_country_rows_and_spend_four_requests(self):
+    def test_clarity_spends_three_requests_and_sums_two_dimension_rows(self):
         fetch = fake_fetch()
         result = tr.collect_clarity("clarity-token", fetch)
-        self.assertEqual((result["sessions"], result["bots"], result["users"]), (50, 10, 27))
-        self.assertEqual(len(fetch.calls), 4)
+        queries = [url.split("?", 1)[1] for url, _ in fetch.calls]
+        self.assertEqual(queries, [
+            "numOfDays=1&dimension1=Country&dimension2=Device",
+            "numOfDays=1&dimension1=Source",
+            "numOfDays=1&dimension1=Source&dimension2=URL",
+        ])
         self.assertTrue(all(h["Authorization"] == "Bearer clarity-token" for _, h in fetch.calls))
-        self.assertEqual(result["breakdowns"]["URL"]["rows"][0]["key"], "https://www.wasfun.lol/")
+        self.assertEqual((result["sessions"], result["bots"], result["users"]), (50, 10, 27))
+        rows = result["breakdowns"]
+        self.assertEqual([(r["key"], r["sessions"]) for r in rows["Country/Region"]["rows"]],
+                         [("Germany", 30), ("Taiwan", 12), ("United States", 8)])
+        self.assertEqual([(r["key"], r["sessions"]) for r in rows["Device"]["rows"]], [("PC", 37), ("Mobile", 13)])
+        self.assertEqual([(r["key"], r["sessions"]) for r in rows["Source"]["rows"]], [("direct", 25), ("google", 25)])
+        # Pages are summed over visit sources (one source per session).
+        self.assertEqual(rows["URL"]["rows"][0], {"key": "https://wasfun.lol/", "sessions": 11, "bots": 3, "users": 6})
+
+    def test_daily_report_stays_within_the_rolling_clarity_budget(self):
+        # Two daily reports and a midday refresh can fall in one 24-hour
+        # window; Clarity allows 10 requests in it.
+        fetch = fake_fetch()
+        tr.build_report(ENV, NOW, fetch)
+        daily = sum(url.startswith(tr.CLARITY_URL) for url, _ in fetch.calls)
+        refresh = fake_fetch()
+        tr.collect_clarity("t", refresh)  # all that the midday --vitals-only run asks Clarity
+        midday = len(refresh.calls)
+        self.assertEqual(daily, 3)
+        self.assertLessEqual(2 * daily + midday, 10)
 
     def test_row_label_matches_the_apis_own_column_names(self):
         self.assertEqual(tr.row_label({"Country": "Taiwan", "totalSessionCount": "3"}, "Country/Region"), "Taiwan")
@@ -186,9 +222,9 @@ class TrafficReportTests(unittest.TestCase):
 
     def test_ai_quality_groups_ai_sources_with_one_request(self):
         fetch = fake_fetch()
-        ai = tr.collect_ai_quality("t", fetch)
-        self.assertEqual(len(fetch.calls), 1)
-        self.assertIn("dimension1=Source&dimension2=URL", fetch.calls[0][0])
+        ai = tr.collect_ai_quality(tr.collect_clarity("t", fetch))
+        # No request of its own: it reads the Source x URL answer.
+        self.assertEqual(len(fetch.calls), 3)
         self.assertEqual(ai["groups"]["AI"]["sessions"], 7)
         self.assertEqual(ai["groups"]["Google"]["sessions"], 5)
         self.assertNotIn("Bing", ai["groups"])
@@ -198,7 +234,7 @@ class TrafficReportTests(unittest.TestCase):
         self.assertEqual(ai["ai_pages"][0], {"key": "https://wasfun.lol/augments/weapon-of-destiny", "sessions": 5})
 
     def test_ai_quality_reports_a_gap_when_time_is_not_per_source(self):
-        body = "\n".join(tr.render_ai_quality(tr.collect_ai_quality("t", fake_fetch()), {"ai_visits": {"sessions": 4}}))
+        body = "\n".join(tr.render_ai_quality(tr.collect_ai_quality(tr.collect_clarity("t", fake_fetch())), {"ai_visits": {"sessions": 4}}))
         self.assertIn("AI 助手帶來的工作階段 7（前一天 4，+3，+75%）（chatgpt.com 6、perplexity.ai 1）", body)
         self.assertIn("每工作階段頁數（Clarity 原值）：AI 1.86、Google 2.0", body)
         self.assertIn("停留時間：缺口，Clarity 沒有按來源回傳 EngagementTime（這次回傳的指標：ScrollDepth、Traffic）", body)
@@ -206,7 +242,7 @@ class TrafficReportTests(unittest.TestCase):
         self.assertNotIn(" 0 秒", body)
 
     def test_ai_quality_failure_or_missing_token_never_sinks_the_report(self):
-        self.assertEqual(tr.collect_ai_quality(None, fake_fetch()), {"status": "missing_secret"})
+        self.assertEqual(tr.collect_ai_quality(tr.collect_clarity(None, fake_fetch())), {"status": "missing_secret"})
         report = tr.build_report(ENV, NOW, fake_fetch(fail=("dimension2=URL",)))
         self.assertEqual(report["ai_quality"], {"status": "error", "error": "HTTP 403"})
         self.assertEqual(report["clarity"]["sessions"], 50)
