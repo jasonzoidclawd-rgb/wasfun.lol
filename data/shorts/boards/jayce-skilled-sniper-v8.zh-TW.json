@@ -1,0 +1,262 @@
+{
+  "header": [
+    "當杰西拿到",
+    "老練狙擊手"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/skilled-sniper",
+  "music": {
+    "file": "sounds/music.wav",
+    "volume": 0.2,
+    "under_voice": 0.6
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "jayce-w1.webm",
+      "from": 6.0,
+      "seconds": 2.0,
+      "say": "當杰西拿到老練狙擊手",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+        "name": "老練狙擊手",
+        "text": "小技能在600距離外命中英雄，冷卻縮短80%（持續傷害技能65%）[[c:skilled-sniper]]",
+        "claim": "一場 59 殺 [[c:jc-game]]"
+      },
+      "sfx": [
+        {
+          "at": 0.0,
+          "sound": "sounds/hit.wav",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-w1.webm",
+      "say": "隔六百距離打中英雄，那招冷卻少八成 [[c:skilled-sniper]]",
+      "sub": "隔 *600* 打中，小技能冷卻少 *80%* [[c:skilled-sniper]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-w1.webm",
+      "say": "但這場不只是一直砲。對面五隻，有三隻是坦克定位 [[c:jc-comp]]",
+      "sub": "對面有 *3 隻坦克* [[c:jc-comp]]",
+      "build": {
+        "title": "對面陣容 [[c:jc-comp]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "champs/57.png",
+            "name": "茂凱"
+          },
+          {
+            "image": "champs/412.png",
+            "name": "瑟雷西"
+          },
+          {
+            "image": "champs/48.png",
+            "name": "特朗德"
+          },
+          {
+            "image": "champs/517.png",
+            "name": "賽勒斯"
+          },
+          {
+            "image": "champs/35.png",
+            "name": "薩科"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.2,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-w1.webm",
+      "say": "他的四個增幅 [[c:jc-game]]",
+      "sub": "這場的*四個增幅* [[c:jc-game]]",
+      "build": {
+        "title": "這場的四個增幅 [[c:jc-game]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+            "name": "老練狙擊手"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frombeginningtoend_small.png",
+            "name": "自始至終"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+            "name": "巨人殺手"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/homeguard_small.png",
+            "name": "溫泉加速"
+          }
+        ]
+      },
+      "seconds": 2.6,
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-w1.webm",
+      "say": "重點是巨人殺手：變小、跑速加兩成，打比自己大的英雄，最多多三成傷害 [[c:giant-slayer]]",
+      "sub": "變小，跑速 *+20%*，打大隻最多 *+30%* [[c:giant-slayer]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+        "text": "打大隻 最多+30% [[c:giant-slayer]]",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-w1.webm",
+      "say": "出裝看這三件：席利妲咒怨穿甲，蒐集者斬殺，傲慢擊殺後加物攻 [[c:jc-item-text]]",
+      "sub": "*35%* 穿甲，*5%* 斬殺，擊殺加物攻 [[c:jc-item-text]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:jc-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "items/3042.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "items/6695.png",
+            "name": "巨蛇鋒牙"
+          },
+          {
+            "image": "items/126697.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "items/6676.png",
+            "name": "蒐集者"
+          },
+          {
+            "image": "items/6694.png",
+            "name": "席利妲咒怨"
+          },
+          {
+            "image": "items/3161.png",
+            "name": "精進之矛"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.2,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-quadra-604.webm",
+      "from": 3.0,
+      "seconds": 4.5,
+      "say": "打團先用砲在遠處點 [[c:jc-hammer]]",
+      "sub": "先用*砲*在遠處點 [[c:jc-hammer]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-quadra-604.webm",
+      "seconds": 5.0,
+      "say": "再切錘子跳進去收，整場切了一百五十三次 [[c:jc-forms]]",
+      "sub": "再切*錘子*跳進去 [[c:jc-hammer]]，整場切 *153 次* [[c:jc-forms]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-quadra-604.webm",
+      "seconds": 4.6,
+      "bed": 0.5,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.6,
+        "focus": [
+          0.51,
+          0.21
+        ]
+      },
+      "sfx": [
+        {
+          "at": 1.45,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-penta-v6.webm",
+      "seconds": 15.0,
+      "bed": 0.5,
+      "sfx": [
+        {
+          "at": 14.2,
+          "sound": "sounds/riser.wav",
+          "volume": 0.5
+        }
+      ],
+      "from": 5.4
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-penta-v6.webm",
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.6,
+        "scale": 1.7,
+        "focus": [
+          0.5,
+          0.3
+        ]
+      },
+      "bed": 0.5,
+      "sfx": [
+        {
+          "at": 0.45,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.7
+        },
+        {
+          "at": 0.7,
+          "sound": "sounds/hit.wav",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jayce-penta-v6.webm",
+      "say": "一場五十九殺 [[c:jc-game]]",
+      "sub": "一場 *59 殺* [[c:jc-game]]",
+      "zoom": {
+        "at": -1,
+        "scale": 1.7,
+        "focus": [
+          0.5,
+          0.3
+        ]
+      }
+    }
+  ]
+}

@@ -334,5 +334,37 @@
     "source_ref": "Replay file TW2-465119092.rofl (game version 16.23) header, Jayce row ITEM0-5 = 3042/6695/126697/6676/6694/3161, re-read 2026-11-21; the same ids in the client's /lol-match-history/v1/games/465119092 (participant 5, item0-5). Names from the running zh_TW client's /lol-game-data/assets/v1/items.json. Order is inventory slot order, not purchase order (the match timeline has no purchase events).",
     "checked_at": "2026-11-21",
     "patch": "26.23"
+  },
+  {
+    "id": "jc-comp",
+    "text": "26.23 同一場大混戰：杰西這隊是辛吉德、艾克、亞歷斯塔、凱能、杰西；對面是茂凱、薩科、瑟雷西、特朗德、賽勒斯。對面五隻裡，茂凱、瑟雷西、特朗德三隻的英雄定位有坦克。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Teams: replay file TW2-465119092.rofl (game version 16.23) header, TEAM 100 (WIN Win) Singed/Ekko/Alistar/Kennen/Jayce, TEAM 200 (Fail) Maokai/Shaco/Thresh/Trundle/Sylas, re-read 2026-11-21. Roles: the running zh_TW client's /lol-game-data/assets/v1/champion-summary.json roles (茂凱 tank,support; 瑟雷西 support,tank; 特朗德 fighter,tank; 薩科 assassin; 賽勒斯 mage,assassin), the same as the tags in public/data/champions.json. Names from the same client file.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "jc-forms",
+    "text": "26.23 同一場大混戰：杰西整場放了 153 次大絕（杰西的大絕是切換砲／錘子形態）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465119092.rofl (game version 16.23) header, Jayce row SPELL4_CAST 153 (SPELL1-3_CAST 284/138/184), TIME_PLAYED 1944, TOTAL_TIME_SPENT_DEAD 379, re-read 2026-11-21. Jayce's fourth spell is Transform (Mercury Cannon / Mercury Hammer) in Riot's champion data. The count is casts, not a split of time per form.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "jc-item-text",
+    "text": "席利妲咒怨 35% 物理穿透；蒐集者會處決生命低於 5% 的英雄，擊殺英雄多拿 25 金錢；傲慢在擊殺時依擊殺英雄數暫時獲得物攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running zh_TW client's /lol-game-data/assets/v1/items.json, read 2026-11-21: 6694 席利妲咒怨 (35% 物理穿透), 6676 蒐集者 (處決生命低於5%的英雄; 擊殺英雄可額外獲得 25金錢), 126697 傲慢 (擊殺時，根據擊殺英雄數暫時獲得物攻).",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "jc-hammer",
+    "text": "26.23 同一場大混戰：杰西 600 秒那波四殺，第二殺時還在遠處，之後拿出錘子跳進敵人堆，第三、第四殺在茂凱旁邊收下。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Kill times from the running client's /lol-match-history/v1/game-timelines/465119092 (Jayce kills 604.1 Trundle, 606.4 Thresh, 613.2 Sylas, 614.2 Maokai). Form and position: one reader's frame read of the replay recording jayce-t600-619 (replay_clips.py, game 465119092, 16.23) on 2026-11-21: Jayce at range left of the fight at clip t≈7 (+204 gold), golden hammer in hand at t≈8.5, blue leap at t≈10.5, +200 / +25 gold beside Maokai at t≈12.5-15.5, 四連殺 banner at t≈16.5. Single reader, not cross-checked.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
   }
 ]
