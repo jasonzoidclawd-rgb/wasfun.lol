@@ -1,3 +1,4 @@
+import { loadGoogleAnalytics } from "./google-analytics";
 import { readFile } from "node:fs/promises";
 import { readLiveActivity } from "./activity";
 import { loadRevenue } from "./revenue";
@@ -67,7 +68,7 @@ async function readPipeline() {
 }
 
 export async function loadVitals(days: 7 | 30 | 90) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue] = await Promise.all([
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
@@ -75,8 +76,9 @@ export async function loadVitals(days: 7 | 30 | 90) {
     subscriptions().catch(() => null),
     readLiveActivity(),
     loadRevenue(days),
+    loadGoogleAnalytics(days),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, checkout: checkoutEnabled(), adsConfigured };
 }
