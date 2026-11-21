@@ -10,6 +10,7 @@ import shorts_ledger
 import shorts_render as render
 
 ROOT = Path(__file__).resolve().parent.parent
+CJK_FONT = "/System/Library/Fonts/STHeiti Medium.ttc"
 
 
 class ShortsRenderTests(unittest.TestCase):
@@ -122,6 +123,36 @@ class ShortsRenderTests(unittest.TestCase):
                              "banners": [{"at": 1.0, "text": "q"}], "graphic": {"image": "x.png", "text": "r"}}],
                  "end": {"say": "d", "title": "e", "line": "f"}}
         self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "r", "d", "e", "f"])
+
+    def test_an_illustration_pushes_in_slowly_over_its_scene(self):
+        # the hook beat after the highlight is a still AI illustration; it moves so the cut never looks frozen
+        self.assertEqual(render.art_zoom(0.0, 3.0), 1.0)
+        self.assertAlmostEqual(render.art_zoom(3.0, 3.0), render.ART_ZOOM)
+        self.assertLess(render.art_zoom(1.0, 3.0), render.art_zoom(2.0, 3.0))
+        self.assertAlmostEqual(render.art_zoom(9.0, 3.0), render.ART_ZOOM)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists(), "needs ffmpeg and a CJK font")
+    def test_an_illustration_scene_fills_the_footage_box_and_says_it_is_ai(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (64, 64), (20, 20, 20)).save(work / "bg.png")
+            Image.new("RGB", (512, 768), (230, 30, 30)).save(work / "art.png")
+            board = {"background": "bg.png", "scenes": [{"kind": "art", "image": "art.png", "title": "標題", "seconds": 1.5}],
+                     "end": {"title": "完"}}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render(board, out, Path(CJK_FONT), work / "tmp", work)
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+            red, green, _ = frame.getpixel((540, 900))  # the middle of the footage box shows the illustration
+            self.assertGreater(red, 180)
+            self.assertLess(green, 80)
+            # the AI tag sits on the illustration's lower-right corner: white text breaks up the red there
+            corner = frame.crop((700, 1540, 1060, 1630))
+            self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
 
     def test_a_conversion_graphic_eases_in_and_stays(self):
         # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated

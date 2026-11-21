@@ -22,7 +22,10 @@ optionally an augment card over its lower edge; consecutive scenes on the
 same clip keep playing it unless "from" is given; "seconds" fixes a clip scene's
 length, "banners": [{"at": 2.4, "text": "四殺！"}] pops a kill banner over the
 footage, and "graphic": {"image": "<icon>", "text": "…", "at": 0.6} eases in an
-icon → red arrow → result strip that stays for the scene. "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
+icon → red arrow → result strip that stays for the scene. "art" shows a still
+illustration ("image", an AI picture for the title beat) in the footage box,
+pushing in slowly, always stamped "AI 示意圖" so it is never taken for game
+footage; "seconds" sets its length. "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
@@ -210,6 +213,15 @@ def card_row(count: int) -> tuple[int, list[int]]:
     width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
     gap = (W - count * width) // (count + 1)
     return width, [gap + index * (width + gap) for index in range(count)]
+
+
+ART_ZOOM = 1.08  # an illustration scene pushes in this far over its length
+AI_TAG = "AI 示意圖"  # stamped on every illustration so it is never taken for game footage
+
+
+def art_zoom(t: float, seconds: float) -> float:
+    """Scale of an illustration `t` seconds into a scene of `seconds`: a slow, steady push-in."""
+    return 1.0 + (ART_ZOOM - 1.0) * max(0.0, min(1.0, t / max(seconds, 0.01)))
 
 
 BANNER_SECONDS = 1.6  # how long a kill banner (四殺！/五殺！) stays on the footage
@@ -424,6 +436,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             plan["capture"] = capture
             plan["pages"] = [Image.open(folder / name).convert("RGB") for name in capture["states"]]
             seconds = max(seconds, screen_timeline(len(capture["taps"]))[2])
+        if scene.get("kind") == "art":
+            seconds = max(seconds, float(scene.get("seconds", 0)))
+            picture, (_, _, box_w, box_h) = art(scene["image"]).convert("RGB"), CLIP_BOX
+            fit = max(box_w / picture.width, box_h / picture.height) * ART_ZOOM  # covers the box even fully zoomed in
+            plan["art"] = picture.resize((int(picture.width * fit) + 1, int(picture.height * fit) + 1))
         if scene.get("kind") == "clip":
             seconds = max(seconds, float(scene.get("seconds", 0)))
             card = scene.get("card")
@@ -562,6 +579,19 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             banner_art[text] = art_image
         return banner_art[text]
 
+    def draw_art(frame, plan: dict, t: float) -> None:
+        """The illustration cropped to the footage box, pushing in, with the AI tag on its lower-right corner."""
+        picture, zoom = plan["art"], art_zoom(t, plan["seconds"]) / ART_ZOOM
+        width, height = int(picture.width * zoom), int(picture.height * zoom)
+        left, top = (width - cw) // 2, (height - ch) // 2
+        frame.paste(picture.resize((width, height)).crop((left, top, left + cw, top + ch)), (cx, cy))
+        tag_draw = ImageDraw.Draw(frame)
+        right, bottom = cx + cw - 24, cy + ch - 24
+        box = tag_draw.textbbox((0, 0), AI_TAG, font=tiny)
+        tag_draw.rounded_rectangle((right - (box[2] - box[0]) - 36, bottom - (box[3] - box[1]) - 28, right, bottom),
+                                   radius=18, fill=(0, 0, 0, 170))
+        tag_draw.text((right - 18, bottom - 14), AI_TAG, font=tiny, fill=WHITE + (255,), anchor="rd")
+
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
         frame.paste(clip_frame(scene, fresh), (cx, cy))
@@ -617,10 +647,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         # a headline that carries over from the scene before stays put instead of fading in again
         carried = index > 0 and title == spoken(plans[index - 1]["scene"].get("title", ""))
         rise = 1.0 if carried else ease(t / 0.25)
-        has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
+        has_art = scene.get("kind") in ("cards", "screen", "clip", "art") or plan.get("icons")
         y = 300
         if scene.get("kind") == "clip":  # footage first, so a two-line headline stays on top of it
             draw_clip(frame, draw, plan, t, fresh)
+        if scene.get("kind") == "art":
+            draw_art(frame, plan, t)
         if title:
             y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
                          headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
