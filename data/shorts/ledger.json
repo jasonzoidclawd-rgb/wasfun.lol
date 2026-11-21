@@ -438,5 +438,13 @@
     "source_ref": "The running zh_TW client's /lol-game-data/assets/v1/items.json 3111 水星之靴, read 2026-11-21: 20 魔法防禦, 45 跑速, 30% 韌性.",
     "checked_at": "2026-11-21",
     "patch": "26.23"
+  },
+  {
+    "id": "sg-outliers",
+    "text": "26.23 同一場大混戰，辛吉德結算數據領先其他 9 人的項目：對英雄的控場時間是第二名（亞歷斯塔）的 2.6 倍；持續傷害 198,336，是第二名（凱能）的 3.2 倍；對英雄的真實傷害 77,465，是第二名（杰西）的 4.9 倍。總治療量 89,270 只排第四。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465119092.rofl (game version 16.23) header statsJson, read 2026-11-22 with scripts/replay_clips.py outliers --champion singed: TOTAL_TIME_CROWD_CONTROL_DEALT_TO_CHAMPIONS 1469 vs Alistar 558; Missions_PeriodicDamage 198336 vs Kennen 62084; TRUE_DAMAGE_DEALT_TO_CHAMPIONS 77465 vs Jayce 15929; TOTAL_HEAL 89270, fourth (Maokai 173336 first). The unit of the crowd-control time field is not documented in the file, so only the ratio is used; which item or skill each total comes from is not in the file.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
   }
 ]

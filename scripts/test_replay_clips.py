@@ -279,6 +279,21 @@ class RecordingBodyTests(unittest.TestCase):
         self.assertFalse(rc.recording_body(window, Path("/tmp/x"), enforce=False)["enforceFrameRate"])
 
 
+class OutlierTests(unittest.TestCase):
+    def test_only_stats_the_champion_leads_come_back_biggest_lead_first(self):
+        rows = [
+            {"SKIN": "Singed", "NAME": "x", "TRUE_DAMAGE_DEALT_TO_CHAMPIONS": "77465", "TOTAL_HEAL": "89270",
+             "MINIONS_KILLED": "168", "PING": "40"},
+            {"SKIN": "Jayce", "NAME": "y", "TRUE_DAMAGE_DEALT_TO_CHAMPIONS": "15929", "TOTAL_HEAL": "173336",
+             "MINIONS_KILLED": "127", "PING": "10"},
+        ]
+        found = rc.stat_outliers(rows, "singed")
+        self.assertEqual([row["stat"] for row in found], ["TRUE_DAMAGE_DEALT_TO_CHAMPIONS", "MINIONS_KILLED"])
+        self.assertEqual(found[0]["runnerUpChampion"], "jayce")
+        self.assertEqual(found[0]["times"], 4.86)
+        self.assertNotIn("x", json.dumps(found))
+
+
 class HoldKeyTests(unittest.TestCase):
     def test_a_key_holder_without_permission_stops_before_any_replay_opens(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -269,6 +269,33 @@ def rank_players(rows: list[dict], champion: str | None = None, augment: str | N
     return sorted(kept, key=lambda row: (-row["multikill"], -row["kills"], row["deaths"], row["gameId"]))
 
 
+# End-of-game fields that are not play: identities, settings, pings, ids of things.
+NOT_PLAY = ("NAME", "PUUID", "RIOT_ID", "SUMMONER", "ID", "SKIN", "TEAM", "ITEM", "PERK", "KEYSTONE",
+            "PING", "PLAYER_", "POSITION", "ROLE", "MUTED", "WAS_", "TIME_OF_", "2026_", "SURRENDER")
+
+
+def stat_outliers(raw_rows: list[dict], champion: str) -> list[dict]:
+    """Where one champion's end-of-game numbers stand out from the other nine:
+    each numeric stat it leads, with the runner-up and how many times larger it is,
+    biggest lead first. Champions only; a player's name never leaves the file."""
+    me = next((row for row in raw_rows if _key(row.get("SKIN")) == _key(champion)), None)
+    if me is None:
+        raise SystemExit(f"{champion} is not in this replay")
+    found = []
+    for key, value in me.items():
+        if any(part in key for part in NOT_PLAY):
+            continue
+        mine = _count(me, key)
+        others = [(_count(row, key), _key(row.get("SKIN"))) for row in raw_rows if row is not me]
+        if mine <= 0 or not others:
+            continue
+        runner, runner_champion = max(others)
+        if mine > runner:
+            found.append({"stat": key, "value": mine, "runnerUp": runner, "runnerUpChampion": runner_champion,
+                          "times": round(mine / runner, 2) if runner else None})
+    return sorted(found, key=lambda row: -(row["times"] or float("inf")))
+
+
 def idle_seconds(ioreg_text: str) -> float | None:
     """Seconds since the last key press or mouse move, from `ioreg -c IOHIDSystem`
     (HIDIdleTime is in nanoseconds). None when the text has no such line."""
@@ -522,6 +549,13 @@ def cmd_scan(args) -> int:
     return 0
 
 
+def cmd_outliers(args) -> int:
+    _version, meta = read_rofl(Path(args.rofl))
+    for row in stat_outliers(json.loads(meta.get("statsJson") or "[]"), args.champion)[: args.limit]:
+        print(json.dumps(row, ensure_ascii=False))
+    return 0
+
+
 def cmd_enable(args) -> int:
     cfg = Path(args.game_cfg) if args.game_cfg else find_game_cfg()
     if not cfg:
@@ -651,6 +685,10 @@ def main(argv: list[str] | None = None) -> int:
     scan.add_argument("--champion")
     scan.add_argument("--augment")
     scan.add_argument("--limit", type=int, default=15)
+    outliers = sub.add_parser("outliers", help="the end-of-game stats one champion leads, biggest lead first")
+    outliers.add_argument("--rofl", required=True)
+    outliers.add_argument("--champion", required=True)
+    outliers.add_argument("--limit", type=int, default=15)
     enable = sub.add_parser("enable-replay-api", help="set EnableReplayApi=1 in game.cfg (backs it up)")
     enable.add_argument("--game-cfg")
     record = sub.add_parser("record", help="download, open and film one game's highlights")
@@ -672,7 +710,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="macOS: wait until nobody has touched the keyboard or mouse for this long")
     record.add_argument("--idle-wait", type=float, default=3600, help="give up after waiting this many seconds")
     args = parser.parse_args(argv)
-    return {"probe": cmd_probe, "find": cmd_find, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
+    return {"probe": cmd_probe, "find": cmd_find, "outliers": cmd_outliers, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
 
 
 if __name__ == "__main__":
