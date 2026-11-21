@@ -221,6 +221,32 @@ class ShortsRenderTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
                          and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
+    def test_a_replay_screenshot_is_shown_whole_and_tagged_as_a_screenshot(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (400, 200), (230, 30, 30)).save(work / "shot.png")
+            board = {"header": ["一", "二"], "scenes": [{"kind": "still", "image": "shot.png", "seconds": 1.5}]}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render(board, out, Path(CJK_FONT), work / "tmp", work)
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+            red, green, _ = frame.getpixel((540, 954))  # the middle of the band shows the screenshot
+            self.assertGreater(red, 180)
+            self.assertLess(green, 80)
+            # a 2:1 screenshot is fitted whole, not cropped to fill the band: black above it, both edges kept
+            self.assertLess(max(frame.getpixel((540, 450))), 30)
+            self.assertGreater(frame.getpixel((12, 954))[0], 180)
+            # the 回放截圖 tag on the band's lower-right corner, never the AI tag
+            corner = frame.crop((700, 1420, 1060, 1510))
+            self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
+        self.assertEqual(render.STILL_TAG, "回放截圖")
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
+                         and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
     def test_a_header_board_plays_the_clip_sound_under_a_fixed_title(self):
         from PIL import Image
 

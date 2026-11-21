@@ -1,0 +1,139 @@
+{
+  "header": [
+    "辛吉德",
+    "全能吸血攪屎棍"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/steadfaster-presence",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "from": 0.0,
+      "say": "這場辛吉德的控場時間，是第二名的二點六倍 [[c:sg-outliers]]",
+      "sub": "控場時間是第二名的 *2.6 倍* [[c:sg-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "say": "持續傷害是第二名的三點二倍 [[c:sg-outliers]]",
+      "sub": "持續傷害 *198,336*，第二名的 *3.2 倍* [[c:sg-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "say": "對英雄的真實傷害，四點九倍 [[c:sg-outliers]]",
+      "sub": "對英雄真實傷害 *4.9 倍* [[c:sg-outliers]]"
+    },
+    {
+      "kind": "still",
+      "image": "panel-hud-3205.png",
+      "seconds": 2.4,
+      "say": "三十二分鐘，選他按住 C 看狀態欄 [[c:sg-stats-panel-3205]]",
+      "sub": "*32:05* 按住 C 的狀態欄 [[c:sg-stats-panel-3205]]"
+    },
+    {
+      "kind": "still",
+      "image": "panel-3205.png",
+      "seconds": 3.0,
+      "say": "韌性百分之八十一，全能吸血百分之二十 [[c:sg-stats-panel-3205]]",
+      "sub": "韌性 *81%*，全能吸血 *20%* [[c:sg-stats-panel-3205]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "from": 0.0,
+      "say": "出裝：冰晶節杖讓技能緩速百分之三十，峽谷製造者打滿給全能吸血 [[c:sg-item-text]] [[c:sg-riftmaker-vamp]]",
+      "sub": "冰杖緩速 *30%*，峽谷製造者給*全能吸血* [[c:sg-item-text]] [[c:sg-riftmaker-vamp]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:sg-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "items/6657.png",
+            "name": "時光之杖"
+          },
+          {
+            "image": "items/3135.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "items/6653.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "items/3116.png",
+            "name": "瑞萊的冰晶節杖"
+          },
+          {
+            "image": "items/3111.png",
+            "name": "水星之靴"
+          },
+          {
+            "image": "items/4633.png",
+            "name": "峽谷製造者"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "say": "增幅亦加堅定，殘血時韌性加百分之四十 [[c:steadfast-presence]]",
+      "sub": "亦加堅定：殘血韌性 *+40%* [[c:steadfast-presence]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+        "text": "殘血 韌性+40% [[c:steadfast-presence]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-546.webm",
+      "from": 2.0,
+      "seconds": 10.5,
+      "say": "先殺茂凱，再終止薩科的連殺 [[c:sg-kills]]",
+      "sub": "殺*茂凱*，再*終止*薩科的連殺 [[c:sg-kills]]",
+      "zoom": {
+        "at": 8.8,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1893.webm",
+      "from": 4.0,
+      "seconds": 8.0,
+      "say": "後期三秒內連殺瑟雷西、賽勒斯 [[c:sg-kills]]",
+      "sub": "*3 秒*內連殺兩隻 [[c:sg-kills]]",
+      "zoom": {
+        "at": 6.4,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-nexus.webm",
+      "from": 2.6,
+      "seconds": 7.3,
+      "zoom": {
+        "at": 4.6,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  ]
+}
