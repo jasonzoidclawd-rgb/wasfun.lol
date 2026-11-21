@@ -432,6 +432,23 @@ def finish_clip(clip_dir: Path) -> list[Path]:
     return clips
 
 
+HOLD_KEY_SOURCE = Path(__file__).resolve().parent / "hold_key.swift"
+C_KEYCODE = 8  # macOS virtual keycode of C
+
+
+def hold_key_binary(out: Path) -> Path:
+    """Compile scripts/hold_key.swift once and say whether it may post keys:
+    without Accessibility permission macOS drops them without a word."""
+    binary = out.parent / "bin" / "hold_key"
+    if not binary.exists() or binary.stat().st_mtime < HOLD_KEY_SOURCE.stat().st_mtime:
+        binary.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["swiftc", "-O", str(HOLD_KEY_SOURCE), "-o", str(binary)], check=True)
+    if subprocess.run([str(binary), str(C_KEYCODE), "0"], check=False).returncode != 0:
+        raise SystemExit(f"{binary} may not post keys: give it Accessibility permission "
+                         "(System Settings > Privacy & Security > Accessibility), then try again")
+    return binary
+
+
 def find_game_cfg() -> Path | None:
     return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
 
@@ -543,6 +560,8 @@ def cmd_record(args) -> int:
     if args.dry_run or not windows:
         return 0
 
+    holder = hold_key_binary(Path(args.out)) if args.hold_c else None
+
     # opening a replay takes over the game window: never while the owner is in a lobby, queue or game
     phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
     if not client_is_idle(phase):
@@ -590,6 +609,9 @@ def cmd_record(args) -> int:
             try:
                 replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
                 replay.post("/replay/recording", recording_body(window, clip_dir, enforce=not args.free_frame_rate))
+                if holder:
+                    # C held with the champion selected shows its full stats panel
+                    subprocess.Popen([str(holder), str(C_KEYCODE), str(length + 2)])
                 if not args.poll:
                     # On 16.22 the game froze mid-capture twice while this script asked for the
                     # recording state every second; leave it alone until the clip should be done.
@@ -642,6 +664,8 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--to", dest="end", type=float)
     record.add_argument("--announce", action="store_true", help="show the game's own announcements (PENTAKILL)")
     record.add_argument("--hud", action="store_true", help="show the team frames at the screen's sides (portraits, levels, health)")
+    record.add_argument("--hold-c", action="store_true",
+                        help="macOS: hold C through each clip, which shows the selected champion's stats panel")
     record.add_argument("--poll", action="store_true", help="ask the game for the recording state while it captures")
     record.add_argument("--free-frame-rate", action="store_true", help="do not make the game hold the clip's frame rate")
     record.add_argument("--idle-seconds", type=float, default=0,
