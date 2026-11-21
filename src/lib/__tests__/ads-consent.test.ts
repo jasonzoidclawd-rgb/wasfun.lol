@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { adsenseAccountMeta, adsensePublisherId, adsTxt, adUnitId, railAllowed } from "../ads/adsense";
 import { parseStoredConsent, shouldLoadAds } from "../ads/consent";
@@ -81,8 +81,15 @@ describe("production build settings (.env.production)", () => {
     for (const key of Object.keys(settings)) expect(key).toMatch(/^NEXT_PUBLIC_[A-Z0-9_]+$/);
   });
 
-  test("names a valid AdSense publisher, so /ads.txt and the meta tag ship on any host", () => {
+  test("names a valid AdSense publisher for the site-review meta tag", () => {
     expect(adsensePublisherId(settings.NEXT_PUBLIC_ADSENSE_CLIENT)).toBe("pub-3605957424730683");
+  });
+
+  test("serves a fixed root ads.txt even if the build host overrides the publisher env", () => {
+    const publisherId = adsensePublisherId(settings.NEXT_PUBLIC_ADSENSE_CLIENT);
+    expect(publisherId).not.toBeNull();
+    expect(readFileSync("public/ads.txt", "utf8")).toBe(adsTxt(publisherId!));
+    expect(existsSync("src/app/ads.txt/route.ts")).toBe(false);
   });
 
   test("ads stay off unless both a real unit and the switch are set", () => {
