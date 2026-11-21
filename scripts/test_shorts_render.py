@@ -1,4 +1,5 @@
 """Storyboard checks and the subtitle helpers of the shorts renderer (no rendering)."""
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -131,7 +132,8 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertLess(render.art_zoom(1.0, 3.0), render.art_zoom(2.0, 3.0))
         self.assertAlmostEqual(render.art_zoom(9.0, 3.0), render.ART_ZOOM)
 
-    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists(), "needs ffmpeg and a CJK font")
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
+                         and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
     def test_an_illustration_scene_fills_the_footage_box_and_says_it_is_ai(self):
         from PIL import Image
 
