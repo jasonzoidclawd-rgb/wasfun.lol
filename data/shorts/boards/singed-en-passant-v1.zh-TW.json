@@ -1,0 +1,171 @@
+{
+  "header": [
+    "當辛吉德拿到",
+    "吃過路兵"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/en-passant",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "from": 0.0,
+      "seconds": 2.0,
+      "say": "當辛吉德拿到吃過路兵",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+        "name": "吃過路兵",
+        "text": "打中破綻：最大生命 6% 真實傷害、回血、跑速 +50% [[c:en-passant]]",
+        "claim": "一場 305,265 傷害 [[c:sg-game]]"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "say": "對英雄打出三十萬五千傷害，全場第二 [[c:sg-game]]",
+      "sub": "對英雄傷害 *305,265*，全場*第二* [[c:sg-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "say": "隊上一百零四殺，他參與了九十八次 [[c:sg-involve]]",
+      "sub": "隊上 *104* 殺，他參與 *98* 次 [[c:sg-involve]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-600.webm",
+      "say": "他的四個增幅 [[c:sg-game]]",
+      "sub": "這場的*四個增幅* [[c:sg-game]]",
+      "build": {
+        "title": "這場的四個增幅 [[c:sg-game]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+            "name": "亦加堅定"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmuteprismatic_small.png",
+            "name": "質變：稜鏡"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+            "name": "吃過路兵"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/poltergeist_small.png",
+            "name": "守護面紗"
+          }
+        ]
+      },
+      "seconds": 2.6
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "say": "打中破綻，最大生命百分之六真實傷害，還回血、加跑速 [[c:en-passant]]",
+      "sub": "打中破綻：最大生命 *6%* 真傷，回血、跑速 *+50%* [[c:en-passant]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+        "text": "破綻 6% 真傷 [[c:en-passant]]",
+        "at": 0.3
+      },
+      "from": 0.0
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "say": "亦加堅定給韌性和雙抗，殘血時加成翻倍 [[c:steadfast-presence]]",
+      "sub": "韌性 *+20%*，殘血變 *+40%* [[c:steadfast-presence]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+        "text": "殘血 韌性+40% [[c:steadfast-presence]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "say": "出裝看這三件：黎安卓燒最大生命，冰晶節杖緩速，虛空之杖穿魔 [[c:sg-item-text]]",
+      "sub": "*2%* 最大生命灼燒，*30%* 緩速，*40%* 魔穿 [[c:sg-item-text]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:sg-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "items/6657.png",
+            "name": "時光之杖"
+          },
+          {
+            "image": "items/3135.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "items/6653.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "items/3116.png",
+            "name": "瑞萊的冰晶節杖"
+          },
+          {
+            "image": "items/3111.png",
+            "name": "水星之靴"
+          },
+          {
+            "image": "items/4633.png",
+            "name": "峽谷製造者"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-546.webm",
+      "from": 2.0,
+      "seconds": 10.5,
+      "say": "先殺茂凱，再終止薩科的連殺 [[c:sg-kills]]",
+      "sub": "殺*茂凱*，再*終止*薩科的連殺 [[c:sg-kills]]",
+      "zoom": {
+        "at": 8.8,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1893.webm",
+      "from": 4.0,
+      "seconds": 8.0,
+      "say": "後期三秒內連殺瑟雷西、賽勒斯 [[c:sg-kills]]",
+      "sub": "*3 秒*內連殺兩隻 [[c:sg-kills]]",
+      "zoom": {
+        "at": 6.4,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-nexus.webm",
+      "from": 2.6,
+      "seconds": 7.3,
+      "zoom": {
+        "at": 4.6,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  ]
+}

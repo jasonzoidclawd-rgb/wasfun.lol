@@ -56,6 +56,14 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual(render.balanced("This Tahm Kench got 37 kills", len, 24), ["This Tahm Kench", "got 37 kills"])
         self.assertEqual(render.balanced("fits on one line", len, 24), ["fits on one line"])
 
+    def test_a_long_item_name_wraps_under_its_icon_instead_of_running_into_the_next(self):
+        # the Singed v1 build row printed 「黎安卓的折磨」 and 「瑞萊的冰晶節杖」 over each other
+        self.assertEqual(render.item_label("時光之杖", len, 4), ["時光之杖"])
+        self.assertEqual(render.item_label("黎安卓的折磨", len, 4), ["黎安卓", "的折磨"])
+        lines = render.item_label("瑞萊的冰晶節杖", len, 4)
+        self.assertEqual("".join(lines), "瑞萊的冰晶節杖")
+        self.assertTrue(len(lines) == 2 and all(len(line) <= 4 for line in lines), lines)
+
     def test_two_lines_break_after_punctuation_and_never_after_a_number(self):
         # from the second render review
         self.assertEqual(render.balanced("暴擊換攻速，攻速再換暴擊傷害。", len, 13), ["暴擊換攻速，", "攻速再換暴擊傷害。"])

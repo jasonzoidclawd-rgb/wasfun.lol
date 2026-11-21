@@ -366,5 +366,61 @@
     "source_ref": "Kill times from the running client's /lol-match-history/v1/game-timelines/465119092 (Jayce kills 604.1 Trundle, 606.4 Thresh, 613.2 Sylas, 614.2 Maokai). Form and position: one reader's frame read of the replay recording jayce-t600-619 (replay_clips.py, game 465119092, 16.23) on 2026-11-21: Jayce at range left of the fight at clip t≈7 (+204 gold), golden hammer in hand at t≈8.5, blue leap at t≈10.5, +200 / +25 gold beside Maokai at t≈12.5-15.5, 四連殺 banner at t≈16.5. Single reader, not cross-checked.",
     "checked_at": "2026-11-21",
     "patch": "26.23"
+  },
+  {
+    "id": "sg-game",
+    "text": "26.23 同一場大混戰：辛吉德 13 殺 13 死 85 助攻，所屬隊伍獲勝；對英雄造成 305,265 傷害，全場十人第二，只輸杰西的 399,539；增幅是亦加堅定、質變：稜鏡、吃過路兵、守護面紗。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465119092.rofl (game version 16.23) header, re-read 2026-11-21: Singed row CHAMPIONS_KILLED 13, NUM_DEATHS 13, ASSISTS 85, WIN Win, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 305265, PLAYER_AUGMENT_1-4 3263/1238/2098/1034. TOTAL_DAMAGE_DEALT_TO_CHAMPIONS of all ten rows: Jayce 399539, Singed 305265, Kennen 153167, Sylas 147662, Trundle 127343, Ekko 119995, Shaco 107512, Alistar 103399, Maokai 102831, Thresh 68577. Augment names by id from the running zh_TW client's /lol-game-data/assets/v1/cherry-augments.json (3263 亦加堅定, 1238 質變：稜鏡, 2098 吃過路兵, 1034 守護面紗). Slot order is not pick order; which augment 質變：稜鏡 produced is unknown.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "sg-involve",
+    "text": "26.23 同一場大混戰：杰西這隊 104 次擊殺，辛吉德參與 98 次（自己殺或助攻）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465119092 CHAMPION_KILL events: 104 with killerId 1-5 (team 100); Singed is participant 1 (his killer/assist/victim counts 13/85/13 match the replay header row), killer or in assistingParticipantIds in 98 of them. Counted 2026-11-21.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "sg-kills",
+    "text": "26.23 同一場大混戰：辛吉德先殺茂凱，7 秒後終止薩科的連殺；後期 3 秒內連殺瑟雷西、賽勒斯，遊戲跳出雙殺。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465119092 CHAMPION_KILL events with killerId 1 (Singed): 549.5 s victim 6, 556.4 s victim 7, 1900.2 s victim 8, 1903.2 s victim 10; /lol-match-history/v1/games/465119092 participants 6 茂凱, 7 薩科, 8 瑟雷西, 10 賽勒斯. The replay recorded with interfaceAnnounce shows the game's banners 辛吉德 擊殺了 茂凱！, 終止擊殺！ (薩科 portrait), 辛吉德 擊殺了 瑟雷西！ and 雙殺！ (賽勒斯 portrait); banners read by one reader from frames, 2026-11-21.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "en-passant",
+    "text": "吃過路兵：看得到敵方英雄的破綻，用普攻或技能打中破綻時，造成目標最大生命 6% 的真實傷害、回復生命，並獲得 50% 跑速（2 秒內遞減）；效果可累加。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-spell-calculations.json (CommunityDragon kiwi.bin 16.23) ARAM_EndlessHunt: BaseVitalDamage 0.06, MS 0.5, MSDuration 2.0, VitalHeal by level 50-200, MissingHealthHeal 0.05; Riot's zh_TW tooltip in public/data/augments.json en-passant description_zh_TW (破綻, 真實傷害, 回復生命, 跑速, 效果可累加). Per-stack values not shown: the bin formula is a buff counter times 1.0, not resolved to a percent.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "steadfast-presence",
+    "text": "亦加堅定：韌性 +20%，額外物防和魔防 +16%；生命低於 40% 時變成韌性 +40%、物防魔防 +32%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-spell-calculations.json (CommunityDragon kiwi.bin 16.23) SteadfastPresence: PassiveTenacity 0.2, PassiveResistPercent 0.16, EmpoweredHealthPercent 0.4, EmpoweredTenacity 0.4, EmpoweredResistPercent 0.32; the client cherry-augments.json id 3263 is SteadfastPresence 亦加堅定. Riot's zh_TW tooltip in public/data/augments.json steadfaster-presence (增加額外物防、魔防和韌性；生命低於…時加成會提升).",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "sg-build",
+    "text": "26.23 同一場大混戰，辛吉德結束時的六件裝備：時光之杖、虛空之杖、黎安卓的折磨、瑞萊的冰晶節杖、水星之靴、峽谷製造者。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465119092.rofl (game version 16.23) header, re-read 2026-11-21, Singed row ITEM0-5 = 6657/3135/6653/3116/3111/4633 (slot order; purchase order unknown; ITEM6 220013 is the poro snack, left out). Names from the running zh_TW client's /lol-game-data/assets/v1/items.json.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "sg-item-text",
+    "text": "黎安卓的折磨讓傷害技能每秒燒目標最大生命 2% 的魔法傷害，持續 3 秒；瑞萊的冰晶節杖讓傷害技能緩速 30%；虛空之杖 40% 魔法穿透。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running zh_TW client's /lol-game-data/assets/v1/items.json, read 2026-11-21: 6653 黎安卓的折磨 (每秒受到 2%最大生命的魔法傷害，持續3秒), 3116 瑞萊的冰晶節杖 (傷害性技能會使敵軍緩速 30%，持續1秒), 3135 虛空之杖 (40% 魔法穿透).",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
   }
 ]

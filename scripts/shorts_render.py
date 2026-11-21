@@ -204,6 +204,14 @@ def two_lines(text: str, measure, width: float) -> list[str] | None:
     return best[1] if best else None
 
 
+def item_label(name: str, measure, width: float) -> list[str]:
+    """An item's name under its icon: one line when it fits, else two about equal halves."""
+    if measure(name) <= width:
+        return [name]
+    cut = (len(name) + 1) // 2
+    return [name[:cut], name[cut:]]
+
+
 def timed(pieces: list[str], duration: float) -> list[tuple[float, float, str]]:
     """Give each subtitle piece a share of the scene's duration in proportion to its length."""
     total = sum(len(p) for p in pieces) or 1
@@ -513,17 +521,20 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         width = len(items) * size + (len(items) - 1) * gap + 60
         title = spoken(build.get("title", ""))
         top = 84 if title else 30
-        image = Image.new("RGBA", (width, top + size + 80), (0, 0, 0, 0))
+        measure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        labels = [item_label(spoken(item.get("name", "")), lambda value: measure.textlength(value, font=tiny), size + gap)
+                  for item in items]
+        rows = max(len(label) for label in labels)
+        image = Image.new("RGBA", (width, top + size + 40 + 42 * rows), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
         draw.rounded_rectangle((0, 0, width - 1, image.height - 1), radius=30, fill=(8, 10, 22, 215), outline=(214, 180, 110, 255), width=4)
         if title:
             draw.text((width // 2, 44), title, font=small, fill=GOLD + (255,), anchor="mm")
-        for index, item in enumerate(items):
+        for index, (item, label) in enumerate(zip(items, labels)):
             x = 30 + index * (size + gap)
             image.alpha_composite(art(item["image"]).convert("RGBA").resize((size, size)), (x, top))
-            name = spoken(item.get("name", ""))
-            face = tiny if draw.textlength(name, font=tiny) <= size + gap else ImageFont.truetype(str(font), 28)
-            draw.text((x + size // 2, top + size + 38), name, font=face, fill=WHITE + (255,), anchor="mm")
+            for row, line in enumerate(label):
+                draw.text((x + size // 2, top + size + 38 + 42 * row), line, font=tiny, fill=WHITE + (255,), anchor="mm")
         return image
 
     def hook_image(hook: dict):
