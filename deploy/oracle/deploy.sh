@@ -38,7 +38,7 @@ LIVE_PORT=3000
 WEB_PATHS=(src public messages data/internal package.json package-lock.json next.config.ts tsconfig.json tsconfig.build.json
   .env.production deploy/oracle/deploy.sh scripts/fetch-icons.mjs scripts/build-overlay-changes.ts)
 # Pages every release must serve before it goes live.
-SMOKE_PATHS=(/en /zh-TW /de /en/champions /en/augments /en/tier-list /api/v1 /robots.txt /sitemap.xml)
+SMOKE_PATHS=(/en /zh-TW /de /en/champions /en/augments /en/tier-list /api/v1 /robots.txt /sitemap.xml /ads.txt)
 
 export GIT_DIR
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
@@ -140,6 +140,9 @@ for path in "${SMOKE_PATHS[@]}"; do
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "http://127.0.0.1:$SMOKE_PORT$path")
   [ "$code" = "200" ] || fail "smoke $path answered $code"
 done
+# A 200 response could still be an HTML fallback; verify the actual seller file.
+curl -fsS --max-time 10 "http://127.0.0.1:$SMOKE_PORT/ads.txt" \
+  | cmp -s - "$rel/public/ads.txt" || fail "smoke /ads.txt mismatches the authorized seller file"
 kill "$smoke_pid"; wait "$smoke_pid" 2>/dev/null || true
 smoke_pid=
 
