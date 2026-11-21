@@ -113,7 +113,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const { range } = await searchParams;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue } = await loadVitals(days);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics } = await loadVitals(days);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -151,6 +151,18 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
       </nav>
       <section id="traffic">
         <h2>{copy.traffic}</h2>
+        <details className={styles.releaseDetails} open>
+          <summary>{copy.googleAnalytics}</summary>
+          {googleAnalytics.status === "ok" ? <>
+            <dl className={styles.inlineMetrics}>
+              <div><dt>{copy.analyticsActiveUsers}</dt><dd>{show(googleAnalytics.activeUsers)}</dd></div>
+            </dl>
+            {googleAnalytics.historyAvailable ? <div className={styles.pair}>
+              <Chart title={copy.analyticsSessions} note={copy.analyticsSessionsNote} points={googleAnalytics.sessions} accent="jade" />
+              <Breakdown title={copy.referrers} rows={googleAnalytics.sources} unit="Sessions" />
+            </div> : <p>{copy.analyticsHistoryUnavailable}</p>}
+          </> : <p>{googleAnalytics.status === "not-connected" ? copy.notConnected : copy.unavailable}</p>}
+        </details>
         <div className={styles.pair}>
           <Chart title={copy.sessions} note={copy.sessionsNote} points={points("sessions")} accent="jade" />
           <Chart title={copy.clicks} note={copy.clicksNote} points={points("clicks")} accent="violet" />
