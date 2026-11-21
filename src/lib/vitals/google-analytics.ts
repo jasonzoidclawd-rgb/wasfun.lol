@@ -6,6 +6,8 @@ type Row = { dimensionValues?: { value: string }[]; metricValues?: { value: stri
 type GoogleReport = { rows?: Row[]; rowCount?: number };
 type Credentials = { client_email: string; private_key: string };
 
+type Market = { code: string; name: string; sessions: number; engaged: number | null };
+
 let client: JWT | undefined;
 
 function metric(row: Row | undefined, index = 0): number | null {
@@ -17,7 +19,15 @@ function reportDay(value: string) {
   return /^\d{8}$/.test(value) ? value.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3") : null;
 }
 
-export async function loadGoogleAnalytics(days: 7 | 30 | 90) {
+function breakdown(report: GoogleReport | undefined, dimension = 0): ReportRow[] {
+  return (report?.rows ?? []).flatMap(row => {
+    const label = row.dimensionValues?.[dimension]?.value;
+    const value = metric(row);
+    return label && value !== null ? [{ label, value }] : [];
+  });
+}
+
+export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
   const property = process.env.WASFUN_GA_PROPERTY_ID?.trim();
   const keyFile = process.env.WASFUN_GA_CREDENTIALS_FILE?.trim();
   if (!property || !/^\d+$/.test(property) || !keyFile) return { status: "not-connected" } as const;
@@ -37,34 +47,64 @@ export async function loadGoogleAnalytics(days: 7 | 30 | 90) {
       client!.request<T>({ url: url + ":" + method, method: "POST", data, signal, timeout: 6500, retry: false })
         .then(response => response.data);
     const historicalRange = [{ startDate: `${days}daysAgo`, endDate: "yesterday" }];
-    const [live, history] = await Promise.allSettled([
+    const report = (dimensions: string[], metrics: string[], limit?: number) => ({
+      dateRanges: historicalRange,
+      dimensions: dimensions.map(name => ({ name })),
+      metrics: metrics.map(name => ({ name })),
+      ...(limit ? { limit, orderBys: [{ metric: { metricName: metrics[0] }, desc: true }] } : {}),
+    });
+    const batch = (requests: object[]) => request<{ reports: GoogleReport[] }>("batchRunReports", { requests });
+    const validCountry = country && /^[A-Z]{2}$/.test(country) ? country : undefined;
+    const byMarket = (dimensions: string[]) => ({
+      ...report(dimensions, ["sessions"], 8),
+      dimensionFilter: { filter: { fieldName: "countryId", stringFilter: { matchType: "EXACT", value: validCountry } } },
+    });
+    const [live, history, geography, marketDetail] = await Promise.allSettled([
       request<GoogleReport>("runRealtimeReport", { metrics: [{ name: "activeUsers" }] }),
-      request<{ reports: GoogleReport[] }>("batchRunReports", { requests: [
-        { dateRanges: historicalRange, dimensions: [{ name: "date" }], metrics: [{ name: "sessions" }] },
-        { dateRanges: historicalRange, dimensions: [{ name: "sessionSource" }], metrics: [{ name: "sessions" }],
-          orderBys: [{ metric: { metricName: "sessions" }, desc: true }], limit: 8 },
-      ] }),
+      batch([
+        report(["date"], ["sessions"]),
+        report(["sessionSourceMedium"], ["sessions"], 8),
+        report(["landingPage"], ["sessions"], 8),
+        report(["deviceCategory"], ["sessions"], 8),
+      ]),
+      batch([
+        report([], ["sessions"]),
+        report(["countryId", "country"], ["sessions", "engagedSessions"], 30),
+      ]),
+      validCountry ? batch([
+        byMarket(["region"]),
+        byMarket(["sessionSourceMedium"]),
+        byMarket(["landingPage"]),
+      ]) : Promise.resolve(null),
     ]);
-    if (live.status === "rejected" && history.status === "rejected") return { status: "unavailable" } as const;
+    if ([live, history, geography].every(result => result.status === "rejected")) return { status: "unavailable" } as const;
 
-    const sessions: Metric[] = [];
-    const sources: ReportRow[] = [];
-    if (history.status === "fulfilled") {
-      const [byDate, bySource] = history.value.reports;
-      for (const row of byDate?.rows ?? []) {
-        const day = reportDay(row.dimensionValues?.[0]?.value ?? "");
-        const value = metric(row);
-        if (day && value !== null) sessions.push({ day, value });
-      }
-      sessions.sort((a, b) => a.day.localeCompare(b.day));
-      for (const row of bySource?.rows ?? []) {
-        const label = row.dimensionValues?.[0]?.value;
-        const value = metric(row);
-        if (label && value !== null) sources.push({ label, value });
-      }
-    }
-    return { status: "ok", activeUsers: live.status === "fulfilled" ? metric(live.value.rows?.[0]) ?? 0 : null,
-      historyAvailable: history.status === "fulfilled", sessions, sources } as const;
+    const historical = history.status === "fulfilled" ? history.value.reports : [];
+    const sessions: Metric[] = breakdown(historical[0]).flatMap(({label, value}) => {
+      const day = reportDay(label);
+      return day ? [{ day, value }] : [];
+    }).sort((a, b) => a.day.localeCompare(b.day));
+    const geoReports = geography.status === "fulfilled" ? geography.value.reports : [];
+    const markets: Market[] = (geoReports[1]?.rows ?? []).flatMap(row => {
+      const code = row.dimensionValues?.[0]?.value;
+      const name = row.dimensionValues?.[1]?.value;
+      const sessions = metric(row);
+      return code && name && sessions !== null ? [{ code, name, sessions, engaged: metric(row, 1) }] : [];
+    });
+    const detail = marketDetail.status === "fulfilled" ? marketDetail.value?.reports : undefined;
+    return {
+      status: "ok",
+      activeUsers: live.status === "fulfilled" ? metric(live.value.rows?.[0]) ?? 0 : null,
+      historyAvailable: history.status === "fulfilled",
+      geographyAvailable: geography.status === "fulfilled",
+      sessionTotal: metric(geoReports[0]?.rows?.[0]),
+      sessions,
+      sources: breakdown(historical[1]),
+      landingPages: breakdown(historical[2]),
+      devices: breakdown(historical[3]),
+      markets,
+      marketDetail: detail ? { regions: breakdown(detail[0]), sources: breakdown(detail[1]), landingPages: breakdown(detail[2]) } : null,
+    } as const;
   } catch {
     return { status: "unavailable" } as const;
   }
