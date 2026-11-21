@@ -125,6 +125,18 @@ class ShortsRenderTests(unittest.TestCase):
                  "end": {"say": "d", "title": "e", "line": "f"}}
         self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "r", "d", "e", "f"])
 
+    def test_a_header_and_a_hook_card_are_checked_and_the_end_card_is_optional(self):
+        board = {"header": ["當傑西拿到", "老練狙擊手"],
+                 "scenes": [{"kind": "clip", "clip": "a.webm", "hook": {"image": "x.png", "name": "n", "text": "t", "claim": "c"}}]}
+        self.assertEqual(render.check_lines(board), ["當傑西拿到", "老練狙擊手", "n", "t", "c"])
+
+    def test_game_sound_follows_the_picture_of_each_clip(self):
+        # a scene with "from" restarts its clip there; one without it carries on where that clip stopped,
+        # even after another clip played in between (the video decoder keeps one position per clip)
+        scenes = [{"kind": "clip", "clip": "a", "from": 5.0}, {"kind": "clip", "clip": "a"}, {"kind": "cards"},
+                  {"kind": "clip", "clip": "b"}, {"kind": "clip", "clip": "a"}, {"kind": "clip", "clip": "b", "from": 1.0}]
+        self.assertEqual(render.audio_offsets(scenes, [2.0, 3.0, 1.0, 4.0, 1.5, 2.0]), [5.0, 7.0, None, 0.0, 10.0, 1.0])
+
     def test_an_illustration_pushes_in_slowly_over_its_scene(self):
         # the hook beat after the highlight is a still AI illustration; it moves so the cut never looks frozen
         self.assertEqual(render.art_zoom(0.0, 3.0), 1.0)
@@ -155,6 +167,36 @@ class ShortsRenderTests(unittest.TestCase):
             # the AI tag sits on the illustration's lower-right corner: white text breaks up the red there
             corner = frame.crop((700, 1540, 1060, 1630))
             self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
+                         and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
+    def test_a_header_board_plays_the_clip_sound_under_a_fixed_title(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (64, 64), (40, 200, 40)).save(work / "icon.png")
+            # three seconds of blue footage with a tone on its sound track
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x180:d=3:r=30", "-f", "lavfi",
+                            "-i", "sine=frequency=440:duration=3", "-c:v", "libx264", "-c:a", "aac", "-shortest",
+                            str(work / "clip.mp4")], check=True)
+            board = {"header": ["當傑西拿到", "老練狙擊手"], "game_audio": True,
+                     "scenes": [{"kind": "clip", "clip": "clip.mp4", "seconds": 0.8,
+                                 "hook": {"image": "icon.png", "name": "老練狙擊手", "text": "說明", "claim": "一句"}},
+                                {"kind": "clip", "clip": "clip.mp4", "seconds": 1.0, "sub": "字幕"}]}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render(board, out, Path(CJK_FONT), work / "tmp", work)
+            silence = subprocess.run(["ffmpeg", "-i", str(out), "-af", "silencedetect=n=-35dB:d=0.3", "-f", "null", "-"],
+                                     capture_output=True, text=True).stderr
+            self.assertNotIn("silence_start", silence)  # the clip's tone plays through both scenes
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.4", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+            self.assertGreater(frame.getpixel((540, 600))[2], 150)  # footage in the band
+            self.assertEqual(frame.getpixel((540, 1800)), (0, 0, 0))  # black under it, no background art
+            title = frame.crop((0, 0, 1080, 380))
+            self.assertGreater(max(r + g for r, g, b in title.getdata()), 400)  # the header is drawn
 
     def test_a_conversion_graphic_eases_in_and_stays(self):
         # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated

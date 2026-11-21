@@ -259,8 +259,8 @@ def unfinished_clip(folder: Path) -> Path | None:
 
 
 def salvage_command(source: Path, target: Path) -> list[str]:
-    # copy the video stream as it is into a file with a proper index
-    return ["ffmpeg", "-y", "-v", "error", "-i", str(source), "-map", "0:v:0", "-c", "copy", str(target)]
+    # copy the video and the game sound as they are into a file with a proper index
+    return ["ffmpeg", "-y", "-v", "error", "-i", str(source), "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", str(target)]
 
 
 def client_is_idle(phase: object) -> bool:

@@ -215,6 +215,10 @@ class RecordingSafetyTests(unittest.TestCase):
             self.assertEqual(rc.unfinished_clip(clip), stuck)
             command = rc.salvage_command(stuck, clip / "16-22_TW2-1_01-salvaged.webm")
             self.assertEqual(command[command.index("-c") + 1], "copy")
+            # the game sound comes along: v4 of the Jayce short had 30 silent seconds because only the video was kept
+            maps = [command[i + 1] for i, part in enumerate(command) if part == "-map"]
+            self.assertIn("0:v:0", maps)
+            self.assertIn("0:a:0?", maps)
             # an earlier recovery does not hide a newer unclosed recording
             (clip / "16-22_TW2-1_01-salvaged.webm").write_bytes(b"older")
             self.assertEqual(rc.unfinished_clip(clip), stuck)

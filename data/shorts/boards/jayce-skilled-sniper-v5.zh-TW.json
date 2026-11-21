@@ -1,0 +1,69 @@
+{
+ "header": ["當傑西拿到", "老練狙擊手"],
+ "game_audio": true,
+ "guide": "/zh-TW/augments/skilled-sniper",
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "from": 6.0,
+   "seconds": 1.8,
+   "hook": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+    "name": "老練狙擊手",
+    "text": "600 距離外用技能命中英雄，冷卻縮短 80%（持續傷害技能 65%）[[c:skilled-sniper]]",
+    "claim": "一場 59 殺 [[c:jc-game]]"
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "seconds": 2.6,
+   "sub": "*600 距離外*打中英雄 [[c:skilled-sniper]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "seconds": 2.6,
+   "sub": "那招冷卻直接少 *80%* [[c:skilled-sniper]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "seconds": 2.4,
+   "sub": "所以技能*一直丟*"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "seconds": 2.6,
+   "sub": "這場 *59 殺 12 死* [[c:jc-game]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w4.webm",
+   "from": 9.0,
+   "seconds": 3.0,
+   "card": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+    "name": "巨人殺手",
+    "text": "體型變小，跑速多 20%；打比你大隻的英雄，傷害多 10%～30% [[c:giant-slayer]]"
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w4.webm",
+   "seconds": 6.0,
+   "sub": "再配*巨人殺手*，跑速多 *20%* [[c:giant-slayer]]",
+   "banners": [{"at": 4.3, "text": "四殺！"}]
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta.webm",
+   "from": 9.5,
+   "seconds": 5.5,
+   "sub": "還有一次*五殺* [[c:jc-game]]",
+   "banners": [{"at": 4.1, "text": "五殺！"}]
+  }
+ ]
+}
