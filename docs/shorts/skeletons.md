@@ -37,10 +37,10 @@
 | 24–30 s | 6 | 記憶點：一句短口訣配關鍵畫面，笑點接操作，不嘲笑玩家。 |
 | 30–34 s | 4 | 收尾：「想看整套，去說明欄的藍寶攻略。」放 `/zh-TW/guides/rumble-bees-combo`。 |
 
-## 高光開場：五殺 → 綽號標題 → 機制 → 爽局條件（45–55 秒）
+## 增幅卡開場 → 遊戲原音 → 結果收尾（20–35 秒）
 
-Jason 2026-11-21 指定的結構，完整提示詞在 [prompt-highlight-hook.zh-TW.md](prompt-highlight-hook.zh-TW.md)。
-這支比上面三個長，開場標題可以放一個有引用的戰績數字。
+2026-11-21 照高播放海斗短片的共同點重寫，完整提示詞在 [prompt-highlight-hook.zh-TW.md](prompt-highlight-hook.zh-TW.md)。
+固定兩行標題、第 0 秒放增幅卡、全程遊戲原音、最大的結果放最後，不放片尾卡。
 
 換題時必須把口播、畫面和說明欄一起換成該題的既有 `/guides` 頁。
 例如新版增幅題落在 `/zh-TW/guides/patch-26-22-new-augments`，不能導去不相關攻略。

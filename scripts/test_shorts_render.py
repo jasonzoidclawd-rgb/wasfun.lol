@@ -125,6 +125,61 @@ class ShortsRenderTests(unittest.TestCase):
                  "end": {"say": "d", "title": "e", "line": "f"}}
         self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "r", "d", "e", "f"])
 
+    def test_a_header_and_a_hook_card_are_checked_and_the_end_card_is_optional(self):
+        board = {"header": ["當杰西拿到", "老練狙擊手"],
+                 "scenes": [{"kind": "clip", "clip": "a.webm", "hook": {"image": "x.png", "name": "n", "text": "t", "claim": "c"}}]}
+        self.assertEqual(render.check_lines(board), ["當杰西拿到", "老練狙擊手", "n", "t", "c"])
+
+    def test_a_zoom_pushes_into_the_footage_from_its_moment_and_stays_inside_it(self):
+        zoom = {"at": 2.0, "scale": 2.0, "focus": [0.5, 0.3]}
+        self.assertEqual(render.zoom_box(1.9, zoom, 1000, 1000), (0, 0, 1000, 1000))
+        self.assertEqual(render.zoom_box(9.0, zoom, 1000, 1000), (250, 50, 750, 550))
+        left, top, right, bottom = render.zoom_box(2.15, zoom, 1000, 1000)  # halfway through the push
+        self.assertTrue(0 < left < 250 and 500 < right - left < 1000)
+        # a focus near the edge never shows anything outside the footage
+        self.assertEqual(render.zoom_box(9.0, {"at": 0, "scale": 2.0, "focus": [0.0, 1.0]}, 1000, 1000), (0, 500, 500, 1000))
+
+    def test_sound_effects_land_at_their_scene_time_in_the_film(self):
+        # Jason 2026-11-21 docked v6 for having no sound effects or music
+        scenes = [{"kind": "clip"}, {"kind": "clip", "sfx": [{"at": 0.6, "sound": "whoosh.wav", "volume": 0.8}]},
+                  {"kind": "clip", "sfx": [{"sound": "hit.wav"}]}]
+        self.assertEqual(render.sound_cues(scenes, [2.0, 3.0, 4.0]), [(2.6, "whoosh.wav", 0.8), (5.0, "hit.wav", 1.0)])
+
+    def test_the_music_bed_dips_under_a_voice_and_where_a_scene_asks(self):
+        scenes = [{"say": "當杰西拿到老練狙擊手"}, {}, {"bed": 0.3}]
+        gains = render.bed_gains(scenes, [2.0, 3.0, 4.0], {"volume": 0.2, "under_voice": 0.5})
+        self.assertEqual([(s, e) for s, e, _ in gains], [(0.0, 2.0), (2.0, 5.0), (5.0, 9.0)])
+        self.assertEqual([round(g, 4) for _, _, g in gains], [0.1, 0.2, 0.06])
+        expression = render.bed_expression(gains)
+        # holds 0.1 until just before the first change, glides, then holds the later levels
+        self.assertTrue(expression.startswith("if(lt(t,1.850),0.1000,if(lt(t,2.150),"))
+        self.assertIn("0.2000", expression)
+        self.assertTrue(expression.endswith("0.0600))))"))
+        self.assertEqual(render.bed_expression([(0, 2, 0.2), (2, 5, 0.2)]), "0.2000")
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "numpy is not installed")
+    def test_our_own_music_loops_on_the_bar_and_comes_out_the_same_each_run(self):
+        import numpy
+        import shorts_sounds as sounds
+
+        first = sounds.music(numpy.random.default_rng(1), bars=2)
+        self.assertEqual(first.size, round(2 * 4 * 60 / 128 * sounds.RATE))  # 2 bars at 128 BPM
+        self.assertTrue(numpy.array_equal(first, sounds.music(numpy.random.default_rng(1), bars=2)))
+        self.assertLess(numpy.max(numpy.abs(first)), 1.0)
+
+    def test_a_build_row_is_checked_like_every_other_line(self):
+        # Jason 2026-11-21: weave the build in; item names are on screen, so they go through the ledger check
+        board = {"scenes": [{"kind": "clip", "clip": "a.webm",
+                             "build": {"title": "這場出裝", "items": [{"image": "a.png", "name": "終極魔劍"}, {"image": "b.png", "name": "傲慢"}]}}]}
+        self.assertEqual(render.check_lines(board), ["這場出裝", "終極魔劍", "傲慢"])
+
+    def test_game_sound_follows_the_picture_of_each_clip(self):
+        # a scene with "from" restarts its clip there; one without it carries on where that clip stopped,
+        # even after another clip played in between (the video decoder keeps one position per clip)
+        scenes = [{"kind": "clip", "clip": "a", "from": 5.0}, {"kind": "clip", "clip": "a"}, {"kind": "cards"},
+                  {"kind": "clip", "clip": "b"}, {"kind": "clip", "clip": "a"}, {"kind": "clip", "clip": "b", "from": 1.0}]
+        self.assertEqual(render.audio_offsets(scenes, [2.0, 3.0, 1.0, 4.0, 1.5, 2.0]), [5.0, 7.0, None, 0.0, 10.0, 1.0])
+
     def test_an_illustration_pushes_in_slowly_over_its_scene(self):
         # the hook beat after the highlight is a still AI illustration; it moves so the cut never looks frozen
         self.assertEqual(render.art_zoom(0.0, 3.0), 1.0)
@@ -155,6 +210,42 @@ class ShortsRenderTests(unittest.TestCase):
             # the AI tag sits on the illustration's lower-right corner: white text breaks up the red there
             corner = frame.crop((700, 1540, 1060, 1630))
             self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
+                         and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
+    def test_a_header_board_plays_the_clip_sound_under_a_fixed_title(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (64, 64), (40, 200, 40)).save(work / "icon.png")
+            # five seconds of blue footage with a tone on its sound track
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x180:d=5:r=30", "-f", "lavfi",
+                            "-i", "sine=frequency=440:duration=5", "-c:v", "libx264", "-c:a", "aac", "-shortest",
+                            str(work / "clip.mp4")], check=True)
+            board = {"header": ["當杰西拿到", "老練狙擊手"], "game_audio": True,
+                     "scenes": [{"kind": "clip", "clip": "clip.mp4", "seconds": 0.8,
+                                 "hook": {"image": "icon.png", "name": "老練狙擊手", "text": "說明", "claim": "一句"}},
+                                {"kind": "clip", "clip": "clip.mp4", "seconds": 1.0, "sub": "字幕"},
+                                {"kind": "clip", "clip": "clip.mp4", "seconds": 1.0,
+                                 "build": {"title": "出裝", "at": 0.0, "items": [{"image": "icon.png", "name": "甲"}] * 6}}]}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render(board, out, Path(CJK_FONT), work / "tmp", work)
+            silence = subprocess.run(["ffmpeg", "-i", str(out), "-af", "silencedetect=n=-35dB:d=0.3", "-f", "null", "-"],
+                                     capture_output=True, text=True).stderr
+            self.assertNotIn("silence_start", silence)  # the clip's tone plays through both scenes
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.4", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+            self.assertGreater(frame.getpixel((540, 600))[2], 150)  # footage in the band
+            self.assertEqual(frame.getpixel((540, 1800)), (0, 0, 0))  # black under it, no background art
+            title = frame.crop((0, 0, 1080, 380))
+            self.assertGreater(max(r + g for r, g, b in title.getdata()), 400)  # the header is drawn
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "3.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            row = Image.open(still).convert("RGB").crop((0, 384, 1080, 760))
+            # the six green item icons sit over the top of the footage band
+            self.assertGreater(sum(1 for r, g, b in row.getdata() if g > 150 and r < 120 and b < 120), 6 * 60 * 60)
 
     def test_a_conversion_graphic_eases_in_and_stays(self):
         # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated

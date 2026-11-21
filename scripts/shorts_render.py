@@ -16,6 +16,22 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
        {"say": "…", "title": "…", "sub": "…", "images": ["<image>"], "labels": ["…"]}],
      "end": {"title": "…", "say": "…", "line": "…"}}
 
+Board keys from the 2026-11-21 style study (docs/shorts/prompt-highlight-hook.zh-TW.md):
+"header": ["當杰西拿到", "老練狙擊手"] puts a fixed two-line title (white over
+yellow) on every frame from the first, puts the footage in a full-width band
+under it on black (no background art), and replaces each scene's "title";
+"game_audio": true plays each clip's own game sound under any voice. A clip
+scene's "hook": {"image", "name", "text", "claim"} lays one big augment card over
+the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
+eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
+"focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
+"五連殺" announcement big) and holds. "music": {"file", "volume", "under_voice"} lays a
+looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
+times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
+at the end; a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
+moment. "say" and "end" are optional: a scene without a
+voice line lasts its "seconds" and its "sub" is spread over them.
+
 Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
 it from a replay) across the full width, with the headline above and the caption and
 optionally an augment card over its lower edge; consecutive scenes on the
@@ -63,6 +79,10 @@ GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 
 # voiced lines are kept across runs, so a rerun after the voice service fails resumes instead of starting over
 VOICE_CACHE = Path.home() / ".cache" / "wasfun-shorts" / "voice"
 CLIP_BOX = (0, 300, 1080, 1340)  # x, y, width, height of gameplay footage: full width, most of the height
+# with a "header": title 0-20 % of the height, footage 20-79 %, black below (포베's layout, 5 of 5 of its Shorts)
+BAND_BOX = (0, 384, 1080, 1140)
+YELLOW = (255, 230, 0)
+GAME_LOUDNESS = "loudnorm=I=-16:TP=-1.5:LRA=11"  # the studied Shorts sit near -16 LUFS; raw replay sound is near -28 dB
 # seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
 TAP_LEAD, TAP_BEAT, VERDICT_PAN, VERDICT_HOLD = 0.45, 0.9, 0.5, 2.0
 
@@ -201,6 +221,18 @@ def ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+def zoom_box(t: float, zoom: dict, width: int, height: int) -> tuple[int, int, int, int]:
+    """The part of a footage frame shown `t` seconds into a scene with a "zoom": all of it
+    before "at", then a quick push in to 1/"scale" of it around "focus" (fractions of the
+    frame), held for the rest of the scene and kept inside the frame."""
+    scale = 1 + (float(zoom.get("scale", 1.6)) - 1) * ease((t - float(zoom.get("at", 0))) / 0.3)
+    w, h = round(width / scale), round(height / scale)
+    fx, fy = zoom.get("focus", [0.5, 0.5])
+    left = min(max(round(fx * width - w / 2), 0), width - w)
+    top = min(max(round(fy * height - h / 2), 0), height - h)
+    return left, top, left + w, top + h
+
+
 def graphic_look(t: float, at: float) -> float | None:
     """Opacity of a conversion graphic (icon → result) shown from `at` seconds; it stays for the scene."""
     if t < at:
@@ -244,6 +276,57 @@ def screen_timeline(taps: int) -> tuple[list[float], float, float]:
     return tap_times, verdict, verdict + VERDICT_HOLD
 
 
+def audio_offsets(scenes: list[dict], seconds: list[float]) -> list[float | None]:
+    """Where in its clip each clip scene's sound starts, mirroring the video decoder: a scene
+    with "from" restarts its clip there, one without it carries on where that clip stopped."""
+    played: dict[str, float] = {}
+    out: list[float | None] = []
+    for scene, length_s in zip(scenes, seconds):
+        if scene.get("kind") != "clip":
+            out.append(None)
+            continue
+        clip = scene["clip"]
+        at = float(scene.get("from", 0)) if "from" in scene or clip not in played else played[clip]
+        out.append(at)
+        played[clip] = at + length_s
+    return out
+
+
+def sound_cues(scenes: list[dict], seconds: list[float]) -> list[tuple[float, str, float]]:
+    """Each scene's "sfx" at its time in the film: (seconds from the start, sound, volume)."""
+    cues, start = [], 0.0
+    for scene, length_s in zip(scenes, seconds):
+        for cue in scene.get("sfx", []):
+            cues.append((round(start + float(cue.get("at", 0)), 3), cue["sound"], float(cue.get("volume", 1.0))))
+        start += length_s
+    return sorted(cues)
+
+
+def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tuple[float, float, float]]:
+    """The music bed's level in each scene (start, end, gain): "volume", times "under_voice"
+    where the scene has a voice line, or times the scene's own "bed" (say 0.3 under the
+    game's kill announcements)."""
+    out, start = [], 0.0
+    for scene, length_s in zip(scenes, seconds):
+        factor = scene.get("bed", music.get("under_voice", 0.5) if scene.get("say") else 1.0)
+        out.append((round(start, 3), round(start + length_s, 3), float(music.get("volume", 0.2)) * float(factor)))
+        start += length_s
+    return out
+
+
+def bed_expression(gains: list[tuple[float, float, float]], ramp: float = 0.15) -> str:
+    """An ffmpeg volume expression holding each scene's level and gliding over 2 x `ramp`
+    seconds where it changes."""
+    expr = f"{gains[-1][2]:.4f}"
+    for (_, edge, before), (_, _, after) in reversed(list(zip(gains, gains[1:]))):
+        if abs(after - before) < 1e-6:
+            continue
+        lo, hi = edge - ramp, edge + ramp
+        glide = f"{before:.4f}+({after - before:.4f})*(t-{lo:.3f})/{2 * ramp:.3f}"
+        expr = f"if(lt(t,{lo:.3f}),{before:.4f},if(lt(t,{hi:.3f}),{glide},{expr}))"
+    return expr
+
+
 def check_lines(board: dict) -> list[str]:
     """Every line a viewer hears or reads."""
     lines = []
@@ -253,9 +336,13 @@ def check_lines(board: dict) -> list[str]:
         lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
         lines += [banner.get("text", "") for banner in scene.get("banners", [])]
         lines += [scene.get("graphic", {}).get("text", "")]
-    end = board["end"]
+        hook = scene.get("hook", {})
+        lines += [hook.get("name", ""), hook.get("text", ""), hook.get("claim", "")]
+        build = scene.get("build", {})
+        lines += [build.get("title", ""), *(item.get("name", "") for item in build.get("items", []))]
+    end = board.get("end") or {}
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
-    return [line for line in lines if line]
+    return [line for line in [*board.get("header", []), *lines] if line]
 
 
 def check(board: dict, current: str | None = None) -> list[str]:
@@ -359,11 +446,15 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         return next((face for face in headline_faces if measure.textlength(title, font=face) <= W - 120), headline_faces[-1])
     art = lambda ref: Image.open(fetch(ref, cache, base))  # noqa: E731
 
-    # background: the art, darkened, a little larger than the frame so it can drift
-    bg = art(board["background"]).convert("RGB")
-    scale = max((W + 160) / bg.width, (H + 160) / bg.height)
-    bg = bg.resize((int(bg.width * scale) + 1, int(bg.height * scale) + 1)).filter(ImageFilter.GaussianBlur(4))
-    bg = Image.blend(bg, Image.new("RGB", bg.size, INK), 0.5)
+    header = [spoken(line) for line in board.get("header", [])]
+    # background: the art, darkened, a little larger than the frame so it can drift; plain black under a header
+    if header:
+        bg = Image.new("RGB", (W + 160, H + 160), (0, 0, 0))
+    else:
+        bg = art(board["background"]).convert("RGB")
+        scale = max((W + 160) / bg.width, (H + 160) / bg.height)
+        bg = bg.resize((int(bg.width * scale) + 1, int(bg.height * scale) + 1)).filter(ImageFilter.GaussianBlur(4))
+        bg = Image.blend(bg, Image.new("RGB", bg.size, INK), 0.5)
     shade = Image.new("L", (1, H), 0)
     for y in range(H):  # darker at the top (headline) and from the caption down
         shade.putpixel((0, y), int(150 * max(0.0, 1 - y / 420) + 190 * max(0.0, min(1.0, (y - 1080) / 380))))
@@ -415,6 +506,61 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.text((x, middle), text, font=mid, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
         return image
 
+    def build_image(build: dict):
+        """The build as a row of item icons with their names, over the top of the footage."""
+        items = build["items"]
+        size, gap = 140, 18
+        width = len(items) * size + (len(items) - 1) * gap + 60
+        title = spoken(build.get("title", ""))
+        top = 84 if title else 30
+        image = Image.new("RGBA", (width, top + size + 80), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((0, 0, width - 1, image.height - 1), radius=30, fill=(8, 10, 22, 215), outline=(214, 180, 110, 255), width=4)
+        if title:
+            draw.text((width // 2, 44), title, font=small, fill=GOLD + (255,), anchor="mm")
+        for index, item in enumerate(items):
+            x = 30 + index * (size + gap)
+            image.alpha_composite(art(item["image"]).convert("RGBA").resize((size, size)), (x, top))
+            name = spoken(item.get("name", ""))
+            face = tiny if draw.textlength(name, font=tiny) <= size + gap else ImageFont.truetype(str(font), 28)
+            draw.text((x + size // 2, top + size + 38), name, font=face, fill=WHITE + (255,), anchor="mm")
+        return image
+
+    def hook_image(hook: dict):
+        """One augment card, big, over the footage: icon, name, what it does, and a claim line."""
+        width = W - 120
+        image = Image.new("RGBA", (width, 1000), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((0, 0, width - 1, 999), radius=40, fill=(12, 14, 30, 238), outline=(214, 180, 110, 255), width=8)
+        icon = art(hook["image"]).convert("RGBA").resize((300, 300))
+        image.alpha_composite(icon, ((width - 300) // 2, 50))
+        draw.text((width // 2, 420), spoken(hook["name"]), font=big, fill=GOLD + (255,), anchor="mm")
+        y = 510
+        for line in wrap(draw, spoken(hook.get("text", "")), small, width - 100)[:4]:
+            draw.text((width // 2, y), line, font=small, fill=WHITE + (255,), anchor="mt")
+            y += 66
+        claim = spoken(hook.get("claim", ""))
+        if claim:
+            draw.text((width // 2, 900), claim, font=big, fill=WHITE + (255,), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        return image
+
+    def header_image(lines: list[str]):
+        """The fixed title: a white line over a bigger yellow one, each fitted to the width."""
+        image = Image.new("RGBA", (W, BAND_BOX[1]), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        sizes, colours = ([84, 150] if len(lines) > 1 else [130]), ([WHITE, YELLOW] if len(lines) > 1 else [YELLOW])
+        y = 40
+        for line, size, colour in zip(lines, sizes, colours):
+            face = ImageFont.truetype(str(font), size)
+            while draw.textlength(line, font=face) > W * 0.93 and size > 40:
+                size -= 4
+                face = ImageFont.truetype(str(font), size)
+            box = draw.textbbox((0, 0), line, font=face, stroke_width=8)
+            draw.text(((W - draw.textlength(line, font=face)) // 2, y - box[1]), line, font=face, fill=colour + (255,),
+                      stroke_width=8, stroke_fill=(0, 0, 0, 255))
+            y += box[3] - box[1] + 18
+        return image
+
     def faded(image, alpha: float):
         if alpha >= 1:
             return image
@@ -422,7 +568,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         out_image.putalpha(out_image.getchannel("A").point(lambda a: int(a * alpha)))
         return out_image
 
-    scenes = [*board["scenes"], {**board["end"], "sub": board["end"].get("line", "")}]
+    scenes = [*board["scenes"], *([{**board["end"], "sub": board["end"].get("line", "")}] if board.get("end") else [])]
     plans, start = [], 0.0
     for index, scene in enumerate(scenes):
         text = spoken(scene.get("say", ""))
@@ -448,6 +594,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["card_icon"] = art(card["image"]).convert("RGBA").resize((150, 150))
             if scene.get("graphic"):
                 plan["graphic_art"] = graphic_image(scene["graphic"])
+            if scene.get("hook"):
+                plan["hook_art"] = hook_image(scene["hook"])
+            if scene.get("build"):
+                plan["build_art"] = build_image(scene["build"])
         if scene.get("kind") == "cards":
             grow = card_row(len(scene["cards"]))[0] / 310
             plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
@@ -457,19 +607,23 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
-        pages = [shown] if scene is scenes[-1] else chunks(shown, int(board.get("caption_width", 13)))  # the end card's line stays whole
+        pages = [shown] if scene is scenes[-1] and board.get("end") else chunks(shown, int(board.get("caption_width", 13)))  # the end card's line stays whole
         plan["subs"] = timed(pages, said or seconds) if shown else []
         plan["marks"] = marked(scene.get("sub") or scene.get("say", ""))
         plan["seconds"] = seconds
         plans.append(plan)
         start += seconds
     total = start
+    if board.get("game_audio"):
+        for plan, at in zip(plans, audio_offsets([plan["scene"] for plan in plans], [plan["seconds"] for plan in plans])):
+            plan["game_at"] = at
+    title_art = header_image(header) if header else None
 
     def caption(draw, plan: dict, t: float) -> None:
         current = next((piece for begin, end, piece in plan["subs"] if begin <= t < end), "")
         if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
             current = plan["subs"][-1][2]
-        if current and not plan["scene"].get("card"):  # an augment card takes the caption's place
+        if current and not (plan["scene"].get("card") or plan["scene"].get("hook")):  # a card takes the caption's place
             centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
 
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
@@ -547,7 +701,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                                    radius=30, outline=GOLD + (int(255 * pulse),), width=10)
         return frame
 
-    cx, cy, cw, ch = CLIP_BOX
+    cx, cy, cw, ch = BAND_BOX if header else CLIP_BOX
     decoders: dict[str, dict] = {}
 
     def clip_frame(scene: dict, fresh: bool):
@@ -594,7 +748,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
-        frame.paste(clip_frame(scene, fresh), (cx, cy))
+        picture = clip_frame(scene, fresh)
+        if scene.get("zoom"):
+            box = zoom_box(t, scene["zoom"], cw, ch)
+            if box != (0, 0, cw, ch):
+                picture = picture.crop(box).resize((cw, ch), Image.BICUBIC)
+        frame.paste(picture, (cx, cy))
         graphic = scene.get("graphic")
         if graphic:
             look = graphic_look(t, float(graphic.get("at", 0.6)))
@@ -622,6 +781,14 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 panel_draw.text((200, y), line, font=tiny, fill=WHITE + (255,))
                 y += 44
             frame.alpha_composite(faded(panel, rise), (cx + 20, top))
+        if plan.get("build_art") is not None:
+            look = graphic_look(t, float(scene["build"].get("at", 0.3)))
+            if look:
+                row = plan["build_art"]
+                frame.alpha_composite(faded(row, look), ((W - row.width) // 2, cy + 24 - int(30 * (1 - look))))
+        if plan.get("hook_art") is not None:  # on from the first frame: the hook is already there when the video starts
+            hook = plan["hook_art"]
+            frame.alpha_composite(hook, ((W - hook.width) // 2, cy + (ch - hook.height) // 2))
 
     video = work / "video.mp4"
     encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -653,7 +820,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             draw_clip(frame, draw, plan, t, fresh)
         if scene.get("kind") == "art":
             draw_art(frame, plan, t)
-        if title:
+        if title_art is not None:
+            frame.alpha_composite(title_art, (0, 0))
+        elif title:
             y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
                          headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
                          marks=marked(scene.get("title", "")), hot=HOT)
@@ -669,7 +838,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                               stroke_width=4, stroke_fill=(0, 0, 0))
                 x += 340
         caption(draw, plan, t)
-        draw.text((W // 2, 110), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+        if header:  # a small mark in the footage's corner, like the studied channels' watermarks
+            draw.text((cx + 24, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
+        else:
+            draw.text((W // 2, 110), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
         encoder.stdin.write(frame.convert("RGB").tobytes())
     encoder.stdin.close()
     for state in decoders.values():
@@ -678,13 +850,52 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         raise SystemExit("ffmpeg could not encode the frames")
 
     listing = work / "audio.txt"
+    channels = "2" if board.get("game_audio") else "1"
     with listing.open("w", encoding="utf-8") as handle:
         for number, plan in enumerate(plans):
             padded = work / f"scene{number}.wav"
-            source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
-            run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", f"{plan['seconds']:.3f}", "-ar", "44100", "-ac", "1", str(padded))
+            seconds = f"{plan['seconds']:.3f}"
+            if plan.get("game_at") is not None:
+                # the clip's own sound from where its picture is; a voice line, if any, goes over it
+                game = ["-ss", f"{plan['game_at']:.3f}", "-t", seconds, "-i", str(fetch(plan["scene"]["clip"], cache, base))]
+                if plan["track"]:
+                    run("ffmpeg", "-y", "-v", "error", *game, "-i", str(plan["track"]), "-filter_complex",
+                        "[0:a]volume=0.45,apad[g];[1:a]apad[v];[g][v]amix=inputs=2:duration=first:normalize=0",
+                        "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
+                else:
+                    run("ffmpeg", "-y", "-v", "error", *game, "-map", "0:a:0", "-af", "apad", "-t", seconds,
+                        "-ar", "44100", "-ac", channels, str(padded))
+            else:
+                source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
+                run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
             handle.write(f"file '{padded}'\n")
-    run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing),
+    loudness = ["-af", GAME_LOUDNESS, "-ar", "48000"] if board.get("game_audio") else []  # loudnorm would otherwise output 96 kHz
+    music = board.get("music")
+    scenes_, lengths = [plan["scene"] for plan in plans], [plan["seconds"] for plan in plans]
+    cues = sound_cues(scenes_, lengths)
+    if not music and not cues:
+        run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *loudness,
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
+        return
+    same = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
+    inputs, graph, mixed = [], [f"[1:a]{same}[base]"], ["[base]"]
+    if music:
+        inputs += ["-stream_loop", "-1", "-i", str(fetch(music["file"], cache, base))]
+        fade = max(total - 1.5, 0)
+        graph.append(f"[2:a]atrim=0:{total:.3f},{same},volume='{bed_expression(bed_gains(scenes_, lengths, music))}':eval=frame,"
+                     f"afade=t=out:st={fade:.3f}:d=1.5[bed]")
+        mixed.append("[bed]")
+    for number, (at, sound, gain) in enumerate(cues):
+        inputs += ["-i", str(fetch(sound, cache, base))]
+        delay = int(round(at * 1000))
+        graph.append(f"[{2 + bool(music) + number}:a]{same},adelay={delay}|{delay},volume={gain:.3f}[fx{number}]")
+        mixed.append(f"[fx{number}]")
+    final = f"amix=inputs={len(mixed)}:duration=first:normalize=0"
+    if board.get("game_audio"):
+        final += f",{GAME_LOUDNESS},aresample=48000"
+    graph.append("".join(mixed) + final + "[mix]")
+    run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *inputs,
+        "-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[mix]",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
 
 
