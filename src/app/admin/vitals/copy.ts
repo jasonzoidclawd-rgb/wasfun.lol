@@ -69,6 +69,7 @@ export const copy = {
   disabled: "Disabled",
   deployment: "Web build",
   pipeline: "Data pipeline",
+  hiddenGuides: "Augment guides hidden pending source review",
   livePatch: "Live patch",
   statsPatch: "Stats patch",
   dataUpdated: "Data published",

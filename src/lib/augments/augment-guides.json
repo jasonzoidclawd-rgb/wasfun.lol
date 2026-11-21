@@ -2,77 +2,77 @@
   "_about": "Hand-written key points per augment (owner decision 2026-10-29). Each entry is bound to source = sha256(English wikiDescription.strip())[:16]; when the wiki text changes the page hides the entry until it is re-checked. Every language's numbers must match the English point (augment-guides.test.ts).",
   "augments": {
     "weapon-of-destiny": {
-      "source": "05e0b8882ea9f16a",
+      "source": "37a17a5c653d13e6",
       "points": {
         "en": [
+          "Before taking the augment, put the eligible Legendary item you want to upgrade in slot 1.",
           "Every takedown within 3 seconds of your damage adds 200 gold of stats to one item, split equally across its stats: the fewer stats the item has, the more each one grows.",
-          "It goes to the first eligible Legendary in item slots 1 to 6, not the first one you bought, so keep the item you want in slot 1.",
-          "A two-stat item such as Void Staff gains about 5 AP and 1.5% magic penetration per takedown, and the item can no longer be sold."
+          "A two-stat item such as Void Staff gains about 5 AP and 0.9% magic penetration per takedown, and the item can no longer be sold."
         ],
         "zh-TW": [
+          "選擇增幅裝置前，把想強化且符合條件的傳說道具放在第 1 格。",
           "對敵方英雄造成傷害後 3 秒內參與擊殺，道具就多 200 金的能力值，平分給每一條：道具的能力值越少，每條加得越多。",
-          "效果給物品欄第 1 到 6 格中第一件符合條件的傳說道具，不是第一件買的，想指定就把它放在第 1 格。",
-          "像虛空之杖這種只有兩條能力值的道具，每次擊殺約多 5 魔攻與 1.5% 魔法穿透；這件道具之後不能販售。"
+          "像虛空之杖這種只有兩條能力值的道具，每次參與擊殺約多 5 魔攻與 0.9% 魔法穿透；這件道具之後不能販售。"
         ],
         "zh-CN": [
+          "选择强化符文前，把想升级且符合条件的传说装备放在第 1 格。",
           "对敌方英雄造成伤害后 3 秒内参与击杀，装备就多 200 金币的属性，平分给每一条：装备的属性越少，每条加得越多。",
-          "效果给物品栏第 1 到 6 格中第一件符合条件的传说装备，不是第一件买的，想指定就把它放在第 1 格。",
-          "像虚空之杖这种只有两条属性的装备，每次击杀约多 5 法术强度和 1.5% 法术穿透；这件装备之后无法出售。"
+          "像虚空之杖这种只有两条属性的装备，每次参与击杀约多 5 法术强度和 0.9% 法术穿透；这件装备之后无法出售。"
         ],
         "ja": [
+          "オーグメントを取る前に、強化したい対象のレジェンダリーアイテムをスロット1に置こう。",
           "ダメージを与えてから3秒以内にキルまたはアシストを取るたび、アイテムのステータスが200ゴールド分増え、各ステータスに均等に分けられる。ステータスが少ないアイテムほどひとつあたりの伸びが大きい。",
-          "対象はスロット1から6で最初に見つかったレジェンダリーアイテムで、最初に買ったアイテムではない。育てたいアイテムはスロット1に置こう。",
-          "ヴォイド スタッフのようにステータスがふたつのアイテムなら、キルまたはアシストのたびに魔力が約5、魔法防御貫通が1.5%増える。このアイテムは売却できなくなる。"
+          "ヴォイド スタッフのようにステータスがふたつのアイテムなら、キルまたはアシストのたびに魔力が約5、魔法防御貫通が0.9%増える。このアイテムは売却できなくなる。"
         ],
         "ko": [
+          "증강을 선택하기 전에 강화할 수 있는 전설급 아이템 중 원하는 것을 1번 칸에 두세요.",
           "피해를 입힌 뒤 3초 안에 처치에 관여할 때마다 아이템 능력치가 200골드만큼 늘어나 각 능력치에 똑같이 나뉩니다. 능력치가 적은 아이템일수록 하나당 더 많이 오릅니다.",
-          "효과는 처음 산 아이템이 아니라 1번부터 6번 칸 중 가장 앞에 있는 조건에 맞는 전설급 아이템에 붙으니, 원하는 아이템을 1번 칸에 두세요.",
-          "공허의 지팡이처럼 능력치가 두 개인 아이템은 처치 관여마다 주문력 약 5, 마법 관통력 1.5%가 오르며, 이 아이템은 더 이상 팔 수 없습니다."
+          "공허의 지팡이처럼 능력치가 두 개인 아이템은 처치 관여마다 주문력 약 5, 마법 관통력 0.9%가 오르며, 이 아이템은 더 이상 팔 수 없습니다."
         ],
         "de": [
+          "Lege den legendären Gegenstand, den du aufwerten willst und der dafür infrage kommt, vor der Wahl auf Platz 1.",
           "Jede Beteiligung an einem Kill innerhalb von 3 Sekunden nach deinem Schaden gibt einem Gegenstand Werte im Wert von 200 Gold, gleichmäßig auf seine Werte verteilt: Je weniger Werte der Gegenstand hat, desto stärker wächst jeder.",
-          "Es trifft den ersten geeigneten legendären Gegenstand in den Plätzen 1 bis 6, nicht den zuerst gekauften – leg den gewünschten Gegenstand also auf Platz 1.",
-          "Ein Gegenstand mit nur zwei Werten wie der Leerenstab bekommt pro Kill etwa 5 Fähigkeitsstärke und 1,5 % Magiedurchdringung, und er kann nicht mehr verkauft werden."
+          "Ein Gegenstand mit nur zwei Werten wie der Leerenstab bekommt pro Kill oder Assist etwa 5 Fähigkeitsstärke und 0,9 % Magiedurchdringung, und er kann nicht mehr verkauft werden."
         ],
         "es": [
+          "Antes de elegir el aumento, pon el objeto legendario válido que quieras mejorar en la ranura 1.",
           "Cada derribo en los 3 segundos tras dañar al enemigo añade 200 de oro en estadísticas a un objeto, repartido a partes iguales: cuantas menos estadísticas tenga el objeto, más crece cada una.",
-          "Se aplica al primer objeto Legendario válido de las ranuras 1 a 6, no al primero que compraste, así que deja el objeto que quieras en la ranura 1.",
-          "Un objeto de dos estadísticas como el Báculo del Vacío gana unos 5 de PH y un 1.5% de penetración mágica por derribo, y ya no se puede vender."
+          "Un objeto de dos estadísticas como el Báculo del Vacío gana unos 5 de PH y un 0.9% de penetración mágica por derribo, y ya no se puede vender."
         ],
         "fr": [
+          "Avant de choisir l’augment, placez l’objet légendaire éligible que vous voulez améliorer dans l’emplacement 1.",
           "Chaque élimination dans les 3 sec après vos dégâts ajoute 200 PO de statistiques à un objet, réparties à parts égales : moins l'objet a de statistiques, plus chacune grandit.",
-          "L'effet va au premier objet légendaire éligible des emplacements 1 à 6, pas au premier acheté : placez l'objet voulu en emplacement 1.",
-          "Un objet à deux statistiques comme le Bâton du vide gagne environ 5 de puissance et 1,5% de pénétration magique par élimination, et il ne peut plus être vendu."
+          "Un objet à deux statistiques comme le Bâton du vide gagne environ 5 de puissance et 0,9% de pénétration magique par élimination, et il ne peut plus être vendu."
         ],
         "pl": [
+          "Przed wyborem ulepszenia umieść przedmiot legendarny, który chcesz i możesz wzmocnić, w slocie 1.",
           "Każdy udział w zabójstwie w ciągu 3 sek. od zadania obrażeń dodaje przedmiotowi statystyki warte 200 sztuk złota, dzielone po równo: im mniej statystyk ma przedmiot, tym bardziej rośnie każda z nich.",
-          "Efekt trafia do pierwszego pasującego legendarnego przedmiotu w miejscach 1–6, a nie do pierwszego kupionego, więc trzymaj wybrany przedmiot w miejscu 1.",
-          "Przedmiot z dwiema statystykami, taki jak Kostur Pustki, zyskuje za każdy udział około 5 mocy umiejętności i 1,5% przebicia odporności na magię, a nie da się go już sprzedać."
+          "Przedmiot z dwiema statystykami, taki jak Kostur Pustki, zyskuje za każdy udział około 5 mocy umiejętności i 0,9% przebicia odporności na magię, a nie da się go już sprzedać."
         ],
         "pt-BR": [
+          "Antes de escolher o aprimoramento, coloque o item lendário elegível que quer melhorar no espaço 1.",
           "Cada abate em até 3 segundos após causar dano adiciona 200 de ouro em atributos a um item, divididos igualmente: quanto menos atributos o item tem, mais cada um cresce.",
-          "O efeito vai para o primeiro item Lendário elegível nos espaços 1 a 6, não para o primeiro comprado, então deixe o item desejado no espaço 1.",
-          "Um item de dois atributos como o Cajado do Vazio ganha cerca de 5 de PdH e 1,5% de Penetração Mágica por abate, e não pode mais ser vendido."
+          "Um item de dois atributos como o Cajado do Vazio ganha cerca de 5 de PdH e 0,9% de Penetração Mágica por abate, e não pode mais ser vendido."
         ],
         "ru": [
+          "Прежде чем выбрать аугментацию, положите подходящий легендарный предмет, который хотите усилить, в ячейку 1.",
           "Каждое участие в убийстве в течение 3 сек. после вашего урона добавляет предмету характеристики на 200 золота, поровну на каждую: чем меньше характеристик у предмета, тем сильнее растет каждая.",
-          "Эффект получает первый подходящий легендарный предмет в ячейках 1–6, а не первый купленный, поэтому держите нужный предмет в ячейке 1.",
-          "Предмет с двумя характеристиками, например Посох Бездны, получает за каждое участие около 5 силы умений и 1.5% магического пробивания, и его больше нельзя продать."
+          "Предмет с двумя характеристиками, например Посох Бездны, получает за каждое участие около 5 силы умений и 0.9% магического пробивания, и его больше нельзя продать."
         ],
         "tr": [
+          "Eklentiyi seçmeden önce geliştirmek istediğin uygun efsanevi eşyayı 1. yuvaya yerleştir.",
           "Hasar verdikten sonraki 3 saniye içindeki her alt etme, bir eşyaya 200 altın değerinde nitelik ekler ve bu eşit bölünür: eşyanın niteliği ne kadar azsa her biri o kadar çok artar.",
-          "Etki ilk satın aldığın eşyaya değil, 1-6. yuvalardaki ilk uygun efsanevi eşyaya gider; istediğin eşyayı 1. yuvada tut.",
-          "Hiçlik Değneği gibi iki nitelikli bir eşya her alt etmede yaklaşık 5 yetenek gücü ve %1,5 büyü nüfuzu kazanır ve artık satılamaz."
+          "Hiçlik Değneği gibi iki nitelikli bir eşya her alt etmede yaklaşık 5 yetenek gücü ve %0,9 büyü nüfuzu kazanır ve artık satılamaz."
         ],
         "vi": [
+          "Trước khi chọn lõi, hãy đặt trang bị Huyền Thoại đủ điều kiện mà bạn muốn nâng cấp vào ô số 1.",
           "Mỗi lần tham gia hạ gục trong 3 giây sau khi gây sát thương, một trang bị nhận thêm chỉ số trị giá 200 vàng, chia đều cho từng chỉ số: trang bị càng ít chỉ số thì mỗi chỉ số tăng càng nhiều.",
-          "Hiệu ứng vào Trang Bị Huyền Thoại hợp lệ đầu tiên ở ô 1 đến 6, không phải món mua đầu tiên, nên hãy để món bạn muốn ở ô 1.",
-          "Món hai chỉ số như Trượng Hư Vô nhận khoảng 5 SMPT và 1,5% Xuyên Kháng Phép mỗi lần hạ gục, và không thể bán món này nữa."
+          "Món hai chỉ số như Trượng Hư Vô nhận khoảng 5 SMPT và 0,9% Xuyên Kháng Phép mỗi lần hạ gục, và không thể bán món này nữa."
         ]
       }
     },
     "jeweled-bracelet": {
-      "source": "56a7df4a0cb58993",
+      "source": "c66516c5e4314e01",
       "points": {
         "en": [
           "One ability's damage can critically strike, for 145% damage plus your bonus critical strike damage.",
@@ -142,212 +142,212 @@
       }
     },
     "stay-resolute": {
-      "source": "0907fac48b5439db",
+      "source": "45117361d3e29ea6",
       "points": {
         "en": [
-          "Each time the upgraded ability damages an enemy champion, you permanently gain 1 to 3 armor or magic resist (by level), with no cap.",
-          "Targets that deal physical damage give armor and targets that deal magic damage give magic resist, once per target every 5 seconds per cast.",
+          "Each time the upgraded ability damages an enemy champion, you permanently gain 2 to 3 armor or magic resist (by level), with no cap.",
+          "The target’s adaptive type determines the resistance. Physical grants armor and magic grants magic resist, once per target every 5 seconds per cast.",
           "Taken early it has more time to stack; taken as a later augment it also gives 20 armor and 20 magic resist at once."
         ],
         "zh-TW": [
-          "升級的技能每次對敵方英雄造成傷害，就永久獲得 1 到 3（依等級）物防或魔防，沒有上限。",
-          "物理型目標給物防、魔法型目標給魔防；同一次施放對同一目標每 5 秒只算一次。",
+          "升級的技能每次對敵方英雄造成傷害，就永久獲得 2 到 3（依等級）物防或魔防，沒有上限。",
+          "依目標的適性類型決定抗性：物理給物防，魔法給魔防。同一次施放對同一目標每 5 秒只算一次。",
           "越早拿越有時間疊；若不是第一個增幅裝置，還會直接多 20 物防與 20 魔防。"
         ],
         "zh-CN": [
-          "升级的技能每次对敌方英雄造成伤害，就永久获得 1 到 3（基于等级）护甲或魔法抗性，没有上限。",
-          "物理型目标给护甲、魔法型目标给魔法抗性；同一次施放对同一目标每 5 秒只算一次。",
+          "升级的技能每次对敌方英雄造成伤害，就永久获得 2 到 3（基于等级）护甲或魔法抗性，没有上限。",
+          "抗性取决于目标的自适应类型：物理给护甲，魔法给魔抗。同一次施放对同一目标每 5 秒只算一次。",
           "越早拿越有时间叠；如果不是第一个强化符文，还会直接多 20 护甲和 20 魔法抗性。"
         ],
         "ja": [
-          "アップグレードしたスキルが敵チャンピオンにダメージを与えるたび、物理防御か魔法防御が1から3(レベルに応じて)恒久的に増え、上限はない。",
-          "物理タイプの対象からは物理防御、魔法タイプの対象からは魔法防御を得る。同じ発動で同じ対象から得られるのは5秒ごとに一度。",
+          "アップグレードしたスキルが敵チャンピオンにダメージを与えるたび、物理防御か魔法防御が2から3(レベルに応じて)恒久的に増え、上限はない。",
+          "相手のアダプティブタイプが物理なら物理防御、魔法なら魔法防御が増える。同じ発動で同じ対象から得られるのは5秒ごとに一度。",
           "早く取るほどスタックする時間が長い。最初のオーグメントでなければ、物理防御20と魔法防御20もすぐに得られる。"
         ],
         "ko": [
-          "업그레이드한 스킬이 적 챔피언에게 피해를 입힐 때마다 방어력 또는 마법 저항력을 1~3(레벨에 따라) 영구적으로 얻으며, 상한이 없습니다.",
-          "물리 유형 대상은 방어력, 마법 유형 대상은 마법 저항력을 주며, 스킬 사용마다 대상당 5초에 한 번만 얻습니다.",
+          "업그레이드한 스킬이 적 챔피언에게 피해를 입힐 때마다 방어력 또는 마법 저항력을 2~3(레벨에 따라) 영구적으로 얻으며, 상한이 없습니다.",
+          "대상의 적응형 능력치 유형이 물리면 방어력, 마법이면 마법 저항력을 얻습니다. 한 번 시전할 때 같은 대상에게서는 5초마다 한 번만 얻습니다.",
           "일찍 얻을수록 중첩할 시간이 길고, 첫 번째 증강이 아니면 방어력 20과 마법 저항력 20을 바로 얻습니다."
         ],
         "de": [
-          "Jedes Mal, wenn die aufgewertete Fähigkeit einem gegnerischen Champion Schaden zufügt, erhältst du dauerhaft 1 bis 3 Rüstung oder Magieresistenz (abhängig von der Stufe), ohne Obergrenze.",
-          "Ziele mit normalem Schaden geben Rüstung, Ziele mit magischem Schaden Magieresistenz, einmal pro Ziel alle 5 Sekunden pro Einsatz.",
+          "Jedes Mal, wenn die aufgewertete Fähigkeit einem gegnerischen Champion Schaden zufügt, erhältst du dauerhaft 2 bis 3 Rüstung oder Magieresistenz (abhängig von der Stufe), ohne Obergrenze.",
+          "Der adaptive Typ des Ziels bestimmt den Wert. Physisch gibt Rüstung, magisch gibt Magieresistenz. Pro Einsatz zählt dasselbe Ziel nur alle 5 Sekunden.",
           "Früh genommen hat sie mehr Zeit zum Steigern; als spätere Augmentierung gibt sie zusätzlich sofort 20 Rüstung und 20 Magieresistenz."
         ],
         "es": [
-          "Cada vez que la habilidad mejorada daña a un campeón enemigo, ganas de forma permanente de 1 a 3 de armadura o resistencia mágica (según el nivel), sin límite.",
-          "Los objetivos de daño físico dan armadura y los de daño mágico dan resistencia mágica, una vez por objetivo cada 5 segundos por lanzamiento.",
+          "Cada vez que la habilidad mejorada daña a un campeón enemigo, ganas de forma permanente de 2 a 3 de armadura o resistencia mágica (según el nivel), sin límite.",
+          "El tipo adaptable del objetivo determina la resistencia: físico da armadura y mágico da resistencia mágica. Cada lanzamiento cuenta una vez por objetivo cada 5 segundos.",
           "Si lo tomas pronto tiene más tiempo para acumularse; como aumento posterior también da 20 de armadura y 20 de resistencia mágica de golpe."
         ],
         "fr": [
-          "Chaque fois que la compétence améliorée inflige des dégâts à un champion ennemi, vous gagnez définitivement 1 à 3 d'armure ou de résistance magique (selon le niveau), sans limite.",
-          "Les cibles à dégâts physiques donnent de l'armure et les cibles à dégâts magiques de la résistance magique, une fois par cible toutes les 5 sec par lancement.",
+          "Chaque fois que la compétence améliorée inflige des dégâts à un champion ennemi, vous gagnez définitivement 2 à 3 d'armure ou de résistance magique (selon le niveau), sans limite.",
+          "Le type adaptatif de la cible détermine la résistance gagnée : armure pour le type physique, résistance magique pour le type magique. Chaque lancement compte une fois par cible toutes les 5 secondes.",
           "Pris tôt, il a plus de temps pour se cumuler ; pris comme augment suivant, il donne aussi 20 d'armure et 20 de résistance magique d'un coup."
         ],
         "pl": [
-          "Za każdym razem, gdy ulepszona umiejętność zada obrażenia wrogiemu bohaterowi, trwale zyskujesz od 1 do 3 pkt. pancerza lub odporności na magię (zależnie od poziomu), bez limitu.",
-          "Cele zadające obrażenia fizyczne dają pancerz, a magiczne odporność na magię, raz na cel co 5 sek. na jedno użycie.",
+          "Za każdym razem, gdy ulepszona umiejętność zada obrażenia wrogiemu bohaterowi, trwale zyskujesz od 2 do 3 pkt. pancerza lub odporności na magię (zależnie od poziomu), bez limitu.",
+          "Typ adaptacyjny celu określa premię: fizyczny daje pancerz, a magiczny odporność na magię. Jedno użycie może naliczyć premię z tego samego celu raz na 5 sekund.",
           "Wzięte wcześnie ma więcej czasu na kumulację; jako kolejne ulepszenie daje też od razu 20 pkt. pancerza i 20 pkt. odporności na magię."
         ],
         "pt-BR": [
-          "Toda vez que a habilidade aprimorada causa dano a um Campeão inimigo, você ganha permanentemente de 1 a 3 de Armadura ou Resistência Mágica (com base no nível), sem limite.",
-          "Alvos de dano físico dão Armadura e alvos de dano mágico dão Resistência Mágica, uma vez por alvo a cada 5 segundos por uso.",
+          "Toda vez que a habilidade aprimorada causa dano a um Campeão inimigo, você ganha permanentemente de 2 a 3 de Armadura ou Resistência Mágica (com base no nível), sem limite.",
+          "O tipo adaptativo do alvo define a resistência: físico concede Armadura e mágico concede Resistência Mágica. Cada conjuração conta uma vez por alvo a cada 5 segundos.",
           "Pego cedo, tem mais tempo para acumular; como aprimoramento posterior, também dá 20 de Armadura e 20 de Resistência Mágica de uma vez."
         ],
         "ru": [
-          "Каждый раз, когда улучшенное умение наносит урон вражескому чемпиону, вы навсегда получаете от 1 до 3 ед. брони или сопротивления магии (в зависимости от уровня), без предела.",
-          "Цели с физическим уроном дают броню, с магическим — сопротивление магии, раз на цель каждые 5 сек. за применение.",
+          "Каждый раз, когда улучшенное умение наносит урон вражескому чемпиону, вы навсегда получаете от 2 до 3 ед. брони или сопротивления магии (в зависимости от уровня), без предела.",
+          "Бонус зависит от адаптивного типа цели: физический дает броню, магический — сопротивление магии. При одном применении одна цель дает бонус раз в 5 секунд.",
           "Взятая рано успевает накопить больше; взятая не первой аугментацией сразу дает еще 20 брони и 20 сопротивления магии."
         ],
         "tr": [
-          "Geliştirilen yetenek bir rakip şampiyona her hasar verdiğinde kalıcı olarak 1 ile 3 arası (seviyeye bağlı olarak) zırh veya büyü direnci kazanırsın; sınırı yoktur.",
-          "Fiziksel hasar veren hedefler zırh, büyü hasarı veren hedefler büyü direnci verir; kullanım başına hedef başına 5 saniyede bir.",
+          "Geliştirilen yetenek bir rakip şampiyona her hasar verdiğinde kalıcı olarak 2 ile 3 arası (seviyeye bağlı olarak) zırh veya büyü direnci kazanırsın; sınırı yoktur.",
+          "Hedefin değişken türü fiziksel ise zırh, büyü ise büyü direnci kazanırsın. Her kullanımda aynı hedeften 5 saniyede bir kazanabilirsin.",
           "Erken alınırsa birikmek için daha çok zamanı olur; ilk eklentin değilse ayrıca anında 20 zırh ve 20 büyü direnci verir."
         ],
         "vi": [
-          "Mỗi lần kỹ năng được nâng cấp gây sát thương lên tướng địch, bạn vĩnh viễn nhận 1 đến 3 Giáp hoặc Kháng Phép (theo cấp), không giới hạn.",
-          "Mục tiêu gây sát thương vật lý cho Giáp, mục tiêu gây sát thương phép cho Kháng Phép, mỗi mục tiêu một lần mỗi 5 giây mỗi lần thi triển.",
+          "Mỗi lần kỹ năng được nâng cấp gây sát thương lên tướng địch, bạn vĩnh viễn nhận 2 đến 3 Giáp hoặc Kháng Phép (theo cấp), không giới hạn.",
+          "Loại thích ứng của mục tiêu quyết định chỉ số nhận được: vật lý cho Giáp, phép cho Kháng Phép. Mỗi lần dùng kỹ năng chỉ tính một lần trên cùng mục tiêu mỗi 5 giây.",
           "Lấy sớm thì có nhiều thời gian cộng dồn hơn; nếu không phải Lõi Nâng Cấp đầu tiên, còn nhận ngay 20 Giáp và 20 Kháng Phép."
         ]
       }
     },
     "bees": {
-      "source": "5b39f00b2e83920c",
+      "source": "910d05b095efc485",
       "points": {
         "en": [
           "An ability hit on an enemy champion throws a beehive that swarms enemy champions in a 425 radius for 2 seconds, once every 15 to 10 seconds (by level).",
-          "The swarm deals 75 to 200 magic damage (+150% bonus AD, +70% AP) over the 2 seconds and slows by 20%.",
+          "The swarm deals 75 to 140 magic damage (+150% bonus AD, +70% AP) over the 2 seconds and slows by 20%.",
           "Bees apply on-hit effects at 40% effectiveness 4 times, so on-hit items get extra value from every swarm."
         ],
         "zh-TW": [
           "技能命中敵方英雄時丟出蜂巢，讓 425 半徑內的敵方英雄被蜂群纏住 2 秒，冷卻 15 到 10 秒（依等級）。",
-          "蜂群在 2 秒內造成 75 到 200 魔法傷害（+150% 額外物攻、+70% 魔攻），並緩速 20%。",
+          "蜂群在 2 秒內造成 75 到 140 魔法傷害（+150% 額外物攻、+70% 魔攻），並緩速 20%。",
           "蜜蜂會以 40% 效力附加命中效果共 4 次，所以命中效果類道具每次都多賺一份。"
         ],
         "zh-CN": [
           "技能命中敌方英雄时投出蜂巢，让 425 半径内的敌方英雄被蜜蜂围攻 2 秒，冷却 15 到 10 秒（基于等级）。",
-          "蜜蜂在 2 秒内造成 75 到 200 魔法伤害（+150% 额外攻击力、+70% 法术强度），并减速 20%。",
+          "蜜蜂在 2 秒内造成 75 到 140 魔法伤害（+150% 额外攻击力、+70% 法术强度），并减速 20%。",
           "蜜蜂会以 40% 效能施加攻击特效共 4 次，所以攻击特效类装备每次都多赚一份。"
         ],
         "ja": [
           "スキルを敵チャンピオンに当てるとハチの巣を投げ、半径425の敵チャンピオンを2秒間ハチの群れで襲う。クールダウンは15から10秒(レベルに応じて)。",
-          "群れは2秒間で75から200の魔法ダメージ(+増加攻撃力の150%、+魔力の70%)を与え、20%のスロウを与える。",
+          "群れは2秒間で75から140の魔法ダメージ(+増加攻撃力の150%、+魔力の70%)を与え、20%のスロウを与える。",
           "ハチは通常攻撃時効果を40%の効果で4回発動させるので、通常攻撃時効果のアイテムが毎回さらに活きる。"
         ],
         "ko": [
           "스킬로 적 챔피언을 맞히면 벌집을 던져 반경 425 안의 적 챔피언을 2초 동안 벌 떼로 뒤덮습니다. 재사용 대기시간은 15~10초(레벨에 따라)입니다.",
-          "벌 떼는 2초 동안 75~200의 마법 피해(+추가 공격력의 150%, +주문력의 70%)를 입히고 20% 둔화시킵니다.",
+          "벌 떼는 2초 동안 75~140의 마법 피해(+추가 공격력의 150%, +주문력의 70%)를 입히고 20% 둔화시킵니다.",
           "벌은 적중 시 효과를 40% 효율로 4번 적용하므로 적중 시 효과 아이템이 매번 더 이득을 봅니다."
         ],
         "de": [
           "Triffst du einen gegnerischen Champion mit einer Fähigkeit, wirfst du einen Bienenstock, der gegnerische Champions in einem Radius von 425 für 2 Sekunden umschwärmt, alle 15 bis 10 Sekunden (abhängig von der Stufe).",
-          "Der Schwarm verursacht in den 2 Sekunden 75 bis 200 magischen Schaden (+150 % zusätzlicher Angriffsschaden, +70 % Fähigkeitsstärke) und verlangsamt um 20 %.",
+          "Der Schwarm verursacht in den 2 Sekunden 75 bis 140 magischen Schaden (+150 % zusätzlicher Angriffsschaden, +70 % Fähigkeitsstärke) und verlangsamt um 20 %.",
           "Bienen lösen Treffereffekte 4-mal mit 40 % Wirkung aus, also lohnen sich Gegenstände mit Treffereffekten bei jedem Schwarm zusätzlich."
         ],
         "es": [
           "Golpear a un campeón enemigo con una habilidad lanza una colmena que envuelve en abejas a los campeones enemigos en un radio de 425 durante 2 segundos, cada 15 a 10 segundos (según el nivel).",
-          "El enjambre inflige de 75 a 200 de daño mágico (+150% del daño de ataque adicional, +70% del PH) en esos 2 segundos y ralentiza un 20%.",
+          "El enjambre inflige de 75 a 140 de daño mágico (+150% del daño de ataque adicional, +70% del PH) en esos 2 segundos y ralentiza un 20%.",
           "Las abejas aplican efectos al impactar con un 40% de eficacia 4 veces, así que los objetos con efectos al impactar rinden más en cada enjambre."
         ],
         "fr": [
           "Toucher un champion ennemi avec une compétence lance une ruche qui fait assaillir les champions ennemis dans un rayon de 425 pendant 2 sec, toutes les 15 à 10 sec (selon le niveau).",
-          "L'essaim inflige 75 à 200 dégâts magiques (+150% des dégâts d'attaque bonus, +70% de la puissance) en 2 sec et ralentit de 20%.",
+          "L'essaim inflige 75 à 140 dégâts magiques (+150% des dégâts d'attaque bonus, +70% de la puissance) en 2 sec et ralentit de 20%.",
           "Les abeilles appliquent les effets à l'impact à 40% d'efficacité 4 fois : les objets à effet à l'impact rapportent plus à chaque essaim."
         ],
         "pl": [
           "Trafienie wrogiego bohatera umiejętnością rzuca ul, a pszczoły oblegają wrogich bohaterów w promieniu 425 jedn. przez 2 sek., co 15–10 sek. (zależnie od poziomu).",
-          "Rój zadaje w ciągu 2 sek. od 75 do 200 pkt. obrażeń magicznych (+150% dodatkowych obrażeń od ataku, +70% mocy umiejętności) i spowalnia o 20%.",
+          "Rój zadaje w ciągu 2 sek. od 75 do 140 pkt. obrażeń magicznych (+150% dodatkowych obrażeń od ataku, +70% mocy umiejętności) i spowalnia o 20%.",
           "Pszczoły nakładają efekty przy trafieniu z 40% skutecznością 4 razy, więc przedmioty z efektami przy trafieniu zyskują przy każdym roju."
         ],
         "pt-BR": [
           "Atingir um Campeão inimigo com uma habilidade arremessa uma colmeia que envolve os Campeões inimigos num raio de 425 em abelhas por 2 segundos, a cada 15 a 10 segundos (com base no nível).",
-          "O enxame causa de 75 a 200 de dano mágico (+150% do Dano de Ataque adicional, +70% do PdH) nos 2 segundos e reduz a velocidade em 20%.",
+          "O enxame causa de 75 a 140 de dano mágico (+150% do Dano de Ataque adicional, +70% do PdH) nos 2 segundos e reduz a velocidade em 20%.",
           "As abelhas aplicam Efeitos Ao Atingir com 40% de eficácia 4 vezes, então itens com Efeitos Ao Atingir rendem mais a cada enxame."
         ],
         "ru": [
           "Попадание умением по вражескому чемпиону бросает улей, и пчелы облепляют вражеских чемпионов в радиусе 425 ед. на 2 сек., раз в 15–10 сек. (в зависимости от уровня).",
-          "Рой наносит за 2 сек. от 75 до 200 магического урона (+150% доп. силы атаки, +70% силы умений) и замедляет на 20%.",
+          "Рой наносит за 2 сек. от 75 до 140 магического урона (+150% доп. силы атаки, +70% силы умений) и замедляет на 20%.",
           "Пчелы 4 раза применяют эффекты при попадании с эффективностью 40%, поэтому предметы с эффектами при попадании выигрывают от каждого роя."
         ],
         "tr": [
           "Bir rakip şampiyona yetenek isabet ettirmek bir kovan fırlatır ve 425 yarıçaptaki rakip şampiyonları 2 saniye arı sürüsüyle sarar; bekleme süresi 15 ile 10 saniye (seviyeye bağlı olarak).",
-          "Sürü 2 saniyede 75 ile 200 arası büyü hasarı (+ilave saldırı gücünün %150'si, +yetenek gücünün %70'i) verir ve %20 yavaşlatır.",
+          "Sürü 2 saniyede 75 ile 140 arası büyü hasarı (+ilave saldırı gücünün %150'si, +yetenek gücünün %70'i) verir ve %20 yavaşlatır.",
           "Arılar isabet etkilerini %40 etkinlikle 4 kez uygular; bu yüzden isabet etkili eşyalar her sürüde ekstra değer kazanır."
         ],
         "vi": [
           "Đánh trúng tướng địch bằng kỹ năng sẽ ném một tổ ong khiến bầy ong bu lấy tướng địch trong bán kính 425 trong 2 giây, mỗi 15 đến 10 giây (theo cấp).",
-          "Bầy ong gây 75 đến 200 sát thương phép (+150% SMCK cộng thêm, +70% SMPT) trong 2 giây và làm chậm 20%.",
+          "Bầy ong gây 75 đến 140 sát thương phép (+150% SMCK cộng thêm, +70% SMPT) trong 2 giây và làm chậm 20%.",
           "Ong kích hoạt hiệu ứng đòn đánh với 40% hiệu quả 4 lần, nên trang bị có hiệu ứng đòn đánh được lợi thêm mỗi lần."
         ]
       }
     },
     "jeweled-gauntlet": {
-      "source": "b0fcd829a8871946",
+      "source": "484cfcb9108ef7a2",
       "points": {
         "en": [
           "All your abilities can critically strike, for 145% damage plus your bonus critical strike damage.",
           "You gain 25% crit chance plus 4.5% per 100 AP, so at 400 AP your abilities crit 43% of the time before items.",
-          "With Vulnerability also equipped, only the crit chance of the augment with the higher crit damage applies."
+          "Abilities that already deal critical strikes keep their own critical-strike rules."
         ],
         "zh-TW": [
           "所有技能都能暴擊，造成 145% 加上額外暴擊傷害的傷害。",
           "獲得 25% 暴擊率，每 100 魔攻再加 4.5%：400 魔攻時，不算道具就有 43% 暴擊率。",
-          "同時擁有見縫插針時，只採用暴擊傷害較高的那個增幅裝置的暴擊率。"
+          "原本就能暴擊的技能會沿用自己的暴擊規則。"
         ],
         "zh-CN": [
           "所有技能都能暴击，造成 145% 加上额外暴击伤害的伤害。",
           "获得 25% 暴击几率，每 100 法术强度再加 4.5%：400 法术强度时，不算装备就有 43% 暴击几率。",
-          "同时拥有易损时，只采用暴击伤害较高的那个强化符文的暴击几率。"
+          "原本就能暴击的技能沿用自身的暴击规则。"
         ],
         "ja": [
           "すべてのスキルにクリティカルが発生し、145%+増加クリティカルダメージのダメージを与える。",
           "クリティカル率25%に加え、魔力100ごとに4.5%増える。魔力400ならアイテムなしで43%。",
-          "「搦め手」も持っている場合、クリティカルダメージが高い方のオーグメントのクリティカル率だけが使われる。"
+          "もともとクリティカルが発生するスキルには、そのスキル固有のクリティカル判定が適用される。"
         ],
         "ko": [
           "모든 스킬이 치명타로 적중해 145% + 추가 치명타 피해량의 피해를 입힐 수 있습니다.",
           "치명타 확률 25%에 주문력 100당 4.5%가 더해져, 주문력 400이면 아이템 없이도 43%입니다.",
-          "취약도 보유하면 치명타 피해량이 더 높은 증강의 치명타 확률만 적용됩니다."
+          "원래 치명타가 적용되는 스킬은 해당 스킬의 치명타 규칙을 그대로 따릅니다."
         ],
         "de": [
           "Alle deine Fähigkeiten können kritisch treffen und verursachen dann 145 % Schaden plus deinen zusätzlichen kritischen Trefferschaden.",
           "Du erhältst 25 % kritische Trefferchance plus 4,5 % pro 100 Fähigkeitsstärke – mit 400 Fähigkeitsstärke treffen deine Fähigkeiten schon ohne Gegenstände in 43 % der Fälle kritisch.",
-          "Hast du auch Verwundbarkeit, zählt nur die Krit-Chance der Augmentierung mit dem höheren kritischen Schaden."
+          "Fähigkeiten, die bereits kritisch treffen können, behalten ihre eigenen Regeln für kritische Treffer."
         ],
         "es": [
           "Todas tus habilidades pueden asestar golpes críticos que infligen un 145% del daño más tu daño de golpe crítico adicional.",
           "Ganas un 25% de probabilidad de crítico más un 4.5% por cada 100 de PH: con 400 de PH tus habilidades son críticas un 43% de las veces sin contar objetos.",
-          "Si también tienes Vulnerabilidad, solo cuenta la probabilidad de crítico del aumento con más daño crítico."
+          "Las habilidades que ya pueden asestar golpes críticos conservan sus propias reglas de crítico."
         ],
         "fr": [
           "Toutes vos compétences peuvent infliger des coups critiques de 145% des dégâts plus vos dégâts de coup critique bonus.",
           "Vous gagnez 25% de chances de coup critique plus 4,5% par tranche de 100 de puissance : à 400 de puissance, vos compétences font un critique 43% du temps sans compter les objets.",
-          "Avec Vulnérabilité également, seules les chances de coup critique de l'augment aux dégâts critiques les plus élevés comptent."
+          "Les compétences qui peuvent déjà infliger des coups critiques conservent leurs propres règles de critique."
         ],
         "pl": [
           "Wszystkie twoje umiejętności mogą trafiać krytycznie, zadając 145% obrażeń plus twoje dodatkowe obrażenia trafienia krytycznego.",
           "Zyskujesz 25% szansy na trafienie krytyczne plus 4,5% za każde 100 pkt. mocy umiejętności: przy 400 pkt. umiejętności trafiają krytycznie w 43% przypadków bez przedmiotów.",
-          "Jeśli masz też Wrażliwość, liczy się tylko szansa na krytyk ulepszenia z wyższymi obrażeniami krytycznymi."
+          "Umiejętności, które już mogą trafiać krytycznie, zachowują własne zasady trafień krytycznych."
         ],
         "pt-BR": [
           "Todas as suas habilidades podem causar Acerto Crítico, causando 145% de dano mais seu Dano de Acerto Crítico adicional.",
           "Você recebe 25% de Chance de Acerto Crítico mais 4,5% a cada 100 de PdH: com 400 de PdH suas habilidades dão crítico 43% das vezes sem contar itens.",
-          "Com Vulnerabilidade também, só vale a chance de crítico do aprimoramento com maior dano crítico."
+          "Habilidades que já podem causar acertos críticos mantêm suas próprias regras de crítico."
         ],
         "ru": [
           "Все ваши умения могут наносить критический удар: 145% урона плюс ваш дополнительный критический урон.",
           "Вы получаете 25% шанса крита плюс 4.5% за каждые 100 ед. силы умений: при 400 силы умений они критуют в 43% случаев без учета предметов.",
-          "Если есть и Уязвимость, учитывается только шанс крита аугментации с более высоким критическим уроном."
+          "Умения, которые уже могут наносить критические удары, сохраняют свои правила критического урона."
         ],
         "tr": [
           "Tüm yeteneklerin kritik vuruş yapabilir ve %145 artı ilave kritik vuruş hasarın kadar hasar verir.",
           "%25 kritik ihtimali ve her 100 yetenek gücü başına %4,5 kazanırsın: 400 yetenek gücünde, eşyalar hariç yeteneklerin %43 ihtimalle kritik vurur.",
-          "Zafiyet de varsa yalnızca kritik hasarı daha yüksek olan eklentinin kritik ihtimali geçerlidir."
+          "Zaten kritik vurabilen yetenekler kendi kritik vuruş kurallarını kullanmaya devam eder."
         ],
         "vi": [
           "Mọi kỹ năng của bạn có thể Chí Mạng, gây 145% sát thương cộng Sát Thương Chí Mạng cộng thêm của bạn.",
           "Nhận 25% Tỉ Lệ Chí Mạng cộng 4,5% mỗi 100 SMPT: với 400 SMPT, kỹ năng chí mạng 43% lần khi chưa tính trang bị.",
-          "Nếu có cả Yếu Điểm, chỉ Tỉ Lệ Chí Mạng của Lõi Nâng Cấp có Sát Thương Chí Mạng cao hơn được tính."
+          "Các kỹ năng vốn có thể chí mạng vẫn dùng cơ chế chí mạng riêng."
         ]
       }
     }

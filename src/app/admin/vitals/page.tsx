@@ -115,7 +115,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics } = await loadVitals(days, country);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides } = await loadVitals(days, country);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -310,6 +310,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <dl className={styles.rows}>
             <div><dt>{copy.deployment}</dt><dd>{deployment?.[0]?.slice(0, 12) || "—"}</dd></div>
             <div><dt>{copy.pipeline}</dt><dd>{pipeline?.overall ?? "—"}</dd></div>
+            <div><dt>{copy.hiddenGuides}</dt><dd>{hiddenGuides === null ? copy.unavailable : hiddenGuides.join(", ") || "0"}</dd></div>
             <div><dt>{copy.livePatch}</dt><dd>{pipeline?.structural.patch ?? "—"}</dd></div>
             <div><dt>{copy.statsPatch}</dt><dd>{pipeline?.statistics?.patch ?? "—"} {pipeline?.statistics?.augment_stats?.provider}</dd></div>
             <div><dt>{copy.dataUpdated}</dt><dd>{pipeline?.generated_at ? timestamp.format(new Date(pipeline.generated_at)) : "—"}</dd></div>

@@ -163,7 +163,8 @@ export async function generateMetadata({
   const aliases = aliasesForPage("augments", augment.slug, locale);
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
   const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
-  const lead = augmentEffectLead(augment, locale, keywords);
+  const guide = augment.availability?.status === "confirmed_live" ? augmentGuide(slug, augment.wikiDescription, locale) : null;
+  const lead = guide?.[0] ?? augmentEffectLead(augment, locale, keywords);
   const description = withAliases(
     sentences(
       locale,
