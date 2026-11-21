@@ -422,5 +422,21 @@
     "source_ref": "The running zh_TW client's /lol-game-data/assets/v1/items.json, read 2026-11-21: 6653 黎安卓的折磨 (每秒受到 2%最大生命的魔法傷害，持續3秒), 3116 瑞萊的冰晶節杖 (傷害性技能會使敵軍緩速 30%，持續1秒), 3135 虛空之杖 (40% 魔法穿透).",
     "checked_at": "2026-11-21",
     "patch": "26.23"
+  },
+  {
+    "id": "sg-riftmaker-vamp",
+    "text": "峽谷製造者：與敵方英雄戰鬥時每秒多 2% 傷害，最多 8%；達到最大效果時獲得全能吸血，近戰英雄 10%、遠程 6%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon latest (16.23.8406595) game/items.cdtb.bin.json Items/4633: EternityDamageIncreasePerSecond 0.02, EternityDamageIncreaseMax 0.08, VampAmountMelee 0.10, VampAmountRanged 0.06 (the Items/224633 variant has 0.15/0.08; the Singed replay header lists 4633). Riot's zh_TW tooltip from the running client's items.json 4633 says only 達到最大效果時，獲得全能吸血 without a number. Whether Mayhem changes the amount is unknown until the stats panel is read.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "sg-mercury-tenacity",
+    "text": "水星之靴：20 魔防、45 跑速、30% 韌性。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running zh_TW client's /lol-game-data/assets/v1/items.json 3111 水星之靴, read 2026-11-21: 20 魔法防禦, 45 跑速, 30% 韌性.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
   }
 ]
