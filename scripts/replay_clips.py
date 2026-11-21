@@ -100,6 +100,32 @@ RENDER_SETTINGS = {
     "interfaceTimeline": False,
 }
 
+
+
+def render_settings(announce: bool = False, hud: bool = False) -> dict:
+    """RENDER_SETTINGS, optionally with the game's own announcements ("PENTAKILL")
+    and the team frames shown. On 16.23 the announcement carries champion portraits
+    only; the team frames sit at the screen's left and right edges with champion
+    names, outside the renderer's centre crop. Check a clip's frames for player
+    names before using it."""
+    return {**RENDER_SETTINGS, "interfaceAnnounce": announce, "interfaceFrames": hud}
+
+
+def chosen_window(start: float | None, end: float | None) -> dict | None:
+    """--from/--to -> one window that replaces the takedown plan."""
+    if start is None and end is None:
+        return None
+    if start is None or end is None or end <= start or end - start > MAX_CLIP_S:
+        raise SystemExit(f"--from and --to must both be given, in order, at most {MAX_CLIP_S} s apart")
+    return {"start": start, "end": end, "takedowns": None}
+
+
+def clip_folder(champion: str, index: int, window: dict) -> str:
+    if window.get("takedowns") is None:
+        return f"{champion}-t{int(window['start'])}-{int(window['end'])}"
+    return f"{champion}-w{index}"  # a second champion of the same game gets its own folders
+
+
 READY_STATES = {"watch"}
 WAIT_STATES = {"downloading", "checking", "found", "download"}
 
@@ -261,6 +287,17 @@ def unfinished_clip(folder: Path) -> Path | None:
 def salvage_command(source: Path, target: Path) -> list[str]:
     # copy the video and the game sound as they are into a file with a proper index
     return ["ffmpeg", "-y", "-v", "error", "-i", str(source), "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", str(target)]
+
+
+def silent_clips(clips: list[Path]) -> list[Path]:
+    """Recordings without a sound track. On 16.23 the game sometimes starts a capture
+    without its sound (its log says "No WWise Recorder plugin present ... or audio is
+    off"); such a window has to be recorded again."""
+    if not shutil.which("ffprobe"):
+        return []
+    found = [subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                             "-of", "csv=p=0", str(clip)], capture_output=True, text=True, check=False) for clip in clips]
+    return [clip for clip, probe in zip(clips, found) if not probe.stdout.strip()]
 
 
 def client_is_idle(phase: object) -> bool:
@@ -497,7 +534,11 @@ def cmd_record(args) -> int:
     timeline = lcu.get(f"/lol-match-history/v1/game-timelines/{args.game}")
     windows = highlight_windows(takedown_times(timeline, target["participantId"]), args.windows,
                                 detail.get("gameDuration"))
-    plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": RENDER_SETTINGS}
+    chosen = chosen_window(args.start, args.end)
+    if chosen:
+        windows = [chosen]
+    settings = render_settings(args.announce, args.hud)
+    plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": settings}
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:
         return 0
@@ -531,17 +572,19 @@ def cmd_record(args) -> int:
         raise SystemExit("Replay API did not answer; run enable-replay-api and restart the client")
     players = replay.get("/liveclientdata/playerlist") or []
     name = selection_name(players, args.champion)
-    replay.post("/replay/render", {**RENDER_SETTINGS, **({"selectionName": name} if name else {})})
+    replay.post("/replay/render", {**settings, **({"selectionName": name} if name else {})})
 
     out = Path(args.out) / str(args.game)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
+    # a chosen window keeps the takedown plan.json of earlier recordings
+    plan_file = f"plan-{clip_folder(args.champion, 1, chosen)}.json" if chosen else "plan.json"
+    (out / plan_file).write_text(json.dumps(plan, ensure_ascii=False, indent=2))
     recorded, frozen = 0, False
     try:
         for index, window in enumerate(windows, start=1):
             if args.window_index and index != args.window_index:
                 continue
-            clip_dir = out / f"{args.champion}-w{index}"  # a second champion of the same game gets its own folders
+            clip_dir = out / clip_folder(args.champion, index, window)
             clip_dir.mkdir(exist_ok=True)
             length = window["end"] - window["start"]
             try:
@@ -555,7 +598,10 @@ def cmd_record(args) -> int:
                 replay.get("/replay/playback")  # a frozen game still accepts the connection but never answers
             except (urllib.error.URLError, OSError):
                 frozen = True
-            recorded += len(finish_clip(clip_dir))
+            clips = finish_clip(clip_dir)
+            recorded += len(clips)
+            for clip in silent_clips(clips):
+                print(f"no game sound in {clip}: record this window again", file=sys.stderr)
             if frozen:
                 break
     finally:
@@ -592,6 +638,10 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--out", default=str(DEFAULT_OUT))
     record.add_argument("--dry-run", action="store_true", help="print the highlight plan only")
     record.add_argument("--window-index", type=int, default=0, help="record only this window of the plan (1 = first)")
+    record.add_argument("--from", dest="start", type=float, help="record this game second instead of the plan (with --to)")
+    record.add_argument("--to", dest="end", type=float)
+    record.add_argument("--announce", action="store_true", help="show the game's own announcements (PENTAKILL)")
+    record.add_argument("--hud", action="store_true", help="show the team frames at the screen's sides (portraits, levels, health)")
     record.add_argument("--poll", action="store_true", help="ask the game for the recording state while it captures")
     record.add_argument("--free-frame-rate", action="store_true", help="do not make the game hold the clip's frame rate")
     record.add_argument("--idle-seconds", type=float, default=0,

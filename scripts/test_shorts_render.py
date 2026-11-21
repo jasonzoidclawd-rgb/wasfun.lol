@@ -126,9 +126,24 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "r", "d", "e", "f"])
 
     def test_a_header_and_a_hook_card_are_checked_and_the_end_card_is_optional(self):
-        board = {"header": ["當傑西拿到", "老練狙擊手"],
+        board = {"header": ["當杰西拿到", "老練狙擊手"],
                  "scenes": [{"kind": "clip", "clip": "a.webm", "hook": {"image": "x.png", "name": "n", "text": "t", "claim": "c"}}]}
-        self.assertEqual(render.check_lines(board), ["當傑西拿到", "老練狙擊手", "n", "t", "c"])
+        self.assertEqual(render.check_lines(board), ["當杰西拿到", "老練狙擊手", "n", "t", "c"])
+
+    def test_a_zoom_pushes_into_the_footage_from_its_moment_and_stays_inside_it(self):
+        zoom = {"at": 2.0, "scale": 2.0, "focus": [0.5, 0.3]}
+        self.assertEqual(render.zoom_box(1.9, zoom, 1000, 1000), (0, 0, 1000, 1000))
+        self.assertEqual(render.zoom_box(9.0, zoom, 1000, 1000), (250, 50, 750, 550))
+        left, top, right, bottom = render.zoom_box(2.15, zoom, 1000, 1000)  # halfway through the push
+        self.assertTrue(0 < left < 250 and 500 < right - left < 1000)
+        # a focus near the edge never shows anything outside the footage
+        self.assertEqual(render.zoom_box(9.0, {"at": 0, "scale": 2.0, "focus": [0.0, 1.0]}, 1000, 1000), (0, 500, 500, 1000))
+
+    def test_a_build_row_is_checked_like_every_other_line(self):
+        # Jason 2026-11-21: weave the build in; item names are on screen, so they go through the ledger check
+        board = {"scenes": [{"kind": "clip", "clip": "a.webm",
+                             "build": {"title": "這場出裝", "items": [{"image": "a.png", "name": "終極魔劍"}, {"image": "b.png", "name": "傲慢"}]}}]}
+        self.assertEqual(render.check_lines(board), ["這場出裝", "終極魔劍", "傲慢"])
 
     def test_game_sound_follows_the_picture_of_each_clip(self):
         # a scene with "from" restarts its clip there; one without it carries on where that clip stopped,
@@ -176,14 +191,16 @@ class ShortsRenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
             Image.new("RGB", (64, 64), (40, 200, 40)).save(work / "icon.png")
-            # three seconds of blue footage with a tone on its sound track
-            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x180:d=3:r=30", "-f", "lavfi",
-                            "-i", "sine=frequency=440:duration=3", "-c:v", "libx264", "-c:a", "aac", "-shortest",
+            # five seconds of blue footage with a tone on its sound track
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x180:d=5:r=30", "-f", "lavfi",
+                            "-i", "sine=frequency=440:duration=5", "-c:v", "libx264", "-c:a", "aac", "-shortest",
                             str(work / "clip.mp4")], check=True)
-            board = {"header": ["當傑西拿到", "老練狙擊手"], "game_audio": True,
+            board = {"header": ["當杰西拿到", "老練狙擊手"], "game_audio": True,
                      "scenes": [{"kind": "clip", "clip": "clip.mp4", "seconds": 0.8,
                                  "hook": {"image": "icon.png", "name": "老練狙擊手", "text": "說明", "claim": "一句"}},
-                                {"kind": "clip", "clip": "clip.mp4", "seconds": 1.0, "sub": "字幕"}]}
+                                {"kind": "clip", "clip": "clip.mp4", "seconds": 1.0, "sub": "字幕"},
+                                {"kind": "clip", "clip": "clip.mp4", "seconds": 1.0,
+                                 "build": {"title": "出裝", "at": 0.0, "items": [{"image": "icon.png", "name": "甲"}] * 6}}]}
             out = work / "out.mp4"
             (work / "tmp").mkdir()
             render.render(board, out, Path(CJK_FONT), work / "tmp", work)
@@ -197,6 +214,10 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertEqual(frame.getpixel((540, 1800)), (0, 0, 0))  # black under it, no background art
             title = frame.crop((0, 0, 1080, 380))
             self.assertGreater(max(r + g for r, g, b in title.getdata()), 400)  # the header is drawn
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "3.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            row = Image.open(still).convert("RGB").crop((0, 384, 1080, 760))
+            # the six green item icons sit over the top of the footage band
+            self.assertGreater(sum(1 for r, g, b in row.getdata() if g > 150 and r < 120 and b < 120), 6 * 60 * 60)
 
     def test_a_conversion_graphic_eases_in_and_stays(self):
         # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated

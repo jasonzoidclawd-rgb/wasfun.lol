@@ -17,12 +17,15 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
      "end": {"title": "…", "say": "…", "line": "…"}}
 
 Board keys from the 2026-11-21 style study (docs/shorts/prompt-highlight-hook.zh-TW.md):
-"header": ["當傑西拿到", "老練狙擊手"] puts a fixed two-line title (white over
+"header": ["當杰西拿到", "老練狙擊手"] puts a fixed two-line title (white over
 yellow) on every frame from the first, puts the footage in a full-width band
 under it on black (no background art), and replaces each scene's "title";
 "game_audio": true plays each clip's own game sound under any voice. A clip
 scene's "hook": {"image", "name", "text", "claim"} lays one big augment card over
-the footage for that scene. "say" and "end" are optional: a scene without a
+the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
+eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
+"focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
+"五連殺" announcement big) and holds. "say" and "end" are optional: a scene without a
 voice line lasts its "seconds" and its "sub" is spread over them.
 
 Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
@@ -214,6 +217,18 @@ def ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+def zoom_box(t: float, zoom: dict, width: int, height: int) -> tuple[int, int, int, int]:
+    """The part of a footage frame shown `t` seconds into a scene with a "zoom": all of it
+    before "at", then a quick push in to 1/"scale" of it around "focus" (fractions of the
+    frame), held for the rest of the scene and kept inside the frame."""
+    scale = 1 + (float(zoom.get("scale", 1.6)) - 1) * ease((t - float(zoom.get("at", 0))) / 0.3)
+    w, h = round(width / scale), round(height / scale)
+    fx, fy = zoom.get("focus", [0.5, 0.5])
+    left = min(max(round(fx * width - w / 2), 0), width - w)
+    top = min(max(round(fy * height - h / 2), 0), height - h)
+    return left, top, left + w, top + h
+
+
 def graphic_look(t: float, at: float) -> float | None:
     """Opacity of a conversion graphic (icon → result) shown from `at` seconds; it stays for the scene."""
     if t < at:
@@ -284,6 +299,8 @@ def check_lines(board: dict) -> list[str]:
         lines += [scene.get("graphic", {}).get("text", "")]
         hook = scene.get("hook", {})
         lines += [hook.get("name", ""), hook.get("text", ""), hook.get("claim", "")]
+        build = scene.get("build", {})
+        lines += [build.get("title", ""), *(item.get("name", "") for item in build.get("items", []))]
     end = board.get("end") or {}
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in [*board.get("header", []), *lines] if line]
@@ -450,6 +467,26 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.text((x, middle), text, font=mid, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
         return image
 
+    def build_image(build: dict):
+        """The build as a row of item icons with their names, over the top of the footage."""
+        items = build["items"]
+        size, gap = 140, 18
+        width = len(items) * size + (len(items) - 1) * gap + 60
+        title = spoken(build.get("title", ""))
+        top = 84 if title else 30
+        image = Image.new("RGBA", (width, top + size + 80), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((0, 0, width - 1, image.height - 1), radius=30, fill=(8, 10, 22, 215), outline=(214, 180, 110, 255), width=4)
+        if title:
+            draw.text((width // 2, 44), title, font=small, fill=GOLD + (255,), anchor="mm")
+        for index, item in enumerate(items):
+            x = 30 + index * (size + gap)
+            image.alpha_composite(art(item["image"]).convert("RGBA").resize((size, size)), (x, top))
+            name = spoken(item.get("name", ""))
+            face = tiny if draw.textlength(name, font=tiny) <= size + gap else ImageFont.truetype(str(font), 28)
+            draw.text((x + size // 2, top + size + 38), name, font=face, fill=WHITE + (255,), anchor="mm")
+        return image
+
     def hook_image(hook: dict):
         """One augment card, big, over the footage: icon, name, what it does, and a claim line."""
         width = W - 120
@@ -520,6 +557,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["graphic_art"] = graphic_image(scene["graphic"])
             if scene.get("hook"):
                 plan["hook_art"] = hook_image(scene["hook"])
+            if scene.get("build"):
+                plan["build_art"] = build_image(scene["build"])
         if scene.get("kind") == "cards":
             grow = card_row(len(scene["cards"]))[0] / 310
             plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
@@ -545,7 +584,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         current = next((piece for begin, end, piece in plan["subs"] if begin <= t < end), "")
         if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
             current = plan["subs"][-1][2]
-        if current and not plan["scene"].get("card"):  # an augment card takes the caption's place
+        if current and not (plan["scene"].get("card") or plan["scene"].get("hook")):  # a card takes the caption's place
             centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
 
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
@@ -670,7 +709,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
-        frame.paste(clip_frame(scene, fresh), (cx, cy))
+        picture = clip_frame(scene, fresh)
+        if scene.get("zoom"):
+            box = zoom_box(t, scene["zoom"], cw, ch)
+            if box != (0, 0, cw, ch):
+                picture = picture.crop(box).resize((cw, ch), Image.BICUBIC)
+        frame.paste(picture, (cx, cy))
         graphic = scene.get("graphic")
         if graphic:
             look = graphic_look(t, float(graphic.get("at", 0.6)))
@@ -698,6 +742,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 panel_draw.text((200, y), line, font=tiny, fill=WHITE + (255,))
                 y += 44
             frame.alpha_composite(faded(panel, rise), (cx + 20, top))
+        if plan.get("build_art") is not None:
+            look = graphic_look(t, float(scene["build"].get("at", 0.3)))
+            if look:
+                row = plan["build_art"]
+                frame.alpha_composite(faded(row, look), ((W - row.width) // 2, cy + 24 - int(30 * (1 - look))))
         if plan.get("hook_art") is not None:  # on from the first frame: the hook is already there when the video starts
             hook = plan["hook_art"]
             frame.alpha_composite(hook, ((W - hook.width) // 2, cy + (ch - hook.height) // 2))

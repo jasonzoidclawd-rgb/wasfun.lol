@@ -305,7 +305,7 @@
   },
   {
     "id": "jc-game",
-    "text": "26.23 同一場大混戰：傑西 59 殺 12 死 34 助攻，所屬隊伍獲勝；一次五殺、四次四殺；增幅是老練狙擊手、自始至終、巨人殺手、溫泉加速。",
+    "text": "26.23 同一場大混戰：杰西 59 殺 12 死 34 助攻，所屬隊伍獲勝；一次五殺、四次四殺；增幅是老練狙擊手、自始至終、巨人殺手、溫泉加速。",
     "source_kind": "owner_in_game",
     "source_ref": "Replay file TW2-465119092.rofl (game version 16.23), end-of-game stats re-read from the file header on 2026-11-21: Jayce row CHAMPIONS_KILLED 59, NUM_DEATHS 12, ASSISTS 34, PENTA_KILLS 1, QUADRA_KILLS 4, WIN Win, PLAYER_AUGMENT_1-4 1113/1038/1195/1105 (rosterIds of ARAM_SkilledSniper, ARAM_FromBeginningToEnd, ARAM_GiantSlayer, ARAM_Homeguard in data/internal/augment-base-catalog.json). The footage is recorded from the same replay; the penta's five kills are at 1590.1-1621.6 s in the client's match timeline.",
     "checked_at": "2026-11-21",
@@ -324,6 +324,14 @@
     "text": "巨人殺手：體型變小、獲得 20% 跑速；依目標英雄比自己大多少，對它多造成 10%、15%、25% 或 30% 傷害。",
     "source_kind": "riot_game_data",
     "source_ref": "data/internal/augment-spell-calculations.json (CommunityDragon kiwi.bin 16.23) ARAM_GiantSlayer: MovespeedMod 0.2, SmallBonusDamage 0.1, MedBonusDamage 0.15, LargeBonusDamage 0.25, XLargeBonusDamage 0.3; Riot's zh_TW tooltip in public/data/augments.json giant-slayer description_zh_TW.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "jc-build",
+    "text": "26.23 同一場大混戰，杰西結束時的六件裝備：終極魔劍、巨蛇鋒牙、傲慢、蒐集者、席利妲咒怨、精進之矛。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465119092.rofl (game version 16.23) header, Jayce row ITEM0-5 = 3042/6695/126697/6676/6694/3161, re-read 2026-11-21; the same ids in the client's /lol-match-history/v1/games/465119092 (participant 5, item0-5). Names from the running zh_TW client's /lol-game-data/assets/v1/items.json. Order is inventory slot order, not purchase order (the match timeline has no purchase events).",
     "checked_at": "2026-11-21",
     "patch": "26.23"
   }

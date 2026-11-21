@@ -5,6 +5,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import replay_clips as rc
@@ -90,6 +91,32 @@ class ReplayClipTests(unittest.TestCase):
     def test_render_hides_every_name_surface(self):
         for key in ("healthBarChampions", "interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
             self.assertIs(rc.RENDER_SETTINGS[key], False, key)
+
+    def test_announcements_and_the_hud_are_opt_in_and_names_stay_hidden(self):
+        # Jason 2026-11-21: the penta needs the game's own announcement, and the build is read off the HUD
+        self.assertEqual(rc.render_settings(), rc.RENDER_SETTINGS)
+        shown = rc.render_settings(announce=True, hud=True)
+        self.assertIs(shown["interfaceAnnounce"], True)
+        self.assertIs(shown["interfaceFrames"], True)
+        for key in ("healthBarChampions", "interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
+            self.assertIs(shown[key], False, key)
+
+    def test_a_chosen_window_replaces_the_plan_and_gets_its_own_folder(self):
+        self.assertEqual(rc.chosen_window(1586.0, 1626.0), {"start": 1586.0, "end": 1626.0, "takedowns": None})
+        self.assertIsNone(rc.chosen_window(None, None))
+        with self.assertRaises(SystemExit):
+            rc.chosen_window(1626.0, 1586.0)
+        self.assertEqual(rc.clip_folder("jayce", 1, {"start": 1586.0, "end": 1626.0, "takedowns": None}), "jayce-t1586-1626")
+        self.assertEqual(rc.clip_folder("jayce", 2, {"start": 10.0, "end": 20.0, "takedowns": 3}), "jayce-w2")
+
+    def test_a_recording_without_game_sound_is_reported(self):
+        quiet, loud = Path("quiet.webm"), Path("loud.webm")
+        # ffprobe prints one line per sound stream it finds
+        answers = {str(quiet): "", str(loud): "1\n"}
+        probe = lambda command, **_: rc.subprocess.CompletedProcess(command, 0, answers[command[-1]], "")
+        with mock.patch.object(rc.shutil, "which", return_value="/usr/bin/ffprobe"), \
+                mock.patch.object(rc.subprocess, "run", side_effect=probe):
+            self.assertEqual(rc.silent_clips([quiet, loud]), [quiet])
 
     def test_enable_replay_api_edits_game_cfg_once(self):
         text, changed = rc.enable_replay_api("[General]\nWindowMode=2\n[HUD]\nX=1\n")

@@ -1,0 +1,107 @@
+{
+ "header": [
+  "當杰西拿到",
+  "老練狙擊手"
+ ],
+ "game_audio": true,
+ "voice": "zh-TW-YunJheNeural",
+ "rate": "+15%",
+ "guide": "/zh-TW/augments/skilled-sniper",
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "from": 6.0,
+   "seconds": 2.0,
+   "say": "當杰西拿到老練狙擊手",
+   "hook": {
+    "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/skilledsniper_small.png",
+    "name": "老練狙擊手",
+    "text": "小技能在600距離外命中英雄，冷卻縮短80%（持續傷害技能65%）[[c:skilled-sniper]]",
+    "claim": "一場 59 殺 [[c:jc-game]]"
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "say": "隔六百距離用小技能打中英雄，那招冷卻直接少八成 [[c:skilled-sniper]]",
+   "sub": "隔 *600* 用小技能打中英雄，那招冷卻少 *80%* [[c:skilled-sniper]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-w1.webm",
+   "say": "所以技能一直丟",
+   "sub": "所以技能*一直丟*"
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta-v6.webm",
+   "from": 2.0,
+   "seconds": 3.4,
+   "say": "這場出這六件 [[c:jc-build]]",
+   "sub": "這場的*六件裝* [[c:jc-build]]",
+   "build": {
+    "title": "結束時的六件裝 [[c:jc-build]]",
+    "at": 0.2,
+    "items": [
+     {
+      "image": "items/3042.png",
+      "name": "終極魔劍"
+     },
+     {
+      "image": "items/6695.png",
+      "name": "巨蛇鋒牙"
+     },
+     {
+      "image": "items/126697.png",
+      "name": "傲慢"
+     },
+     {
+      "image": "items/6676.png",
+      "name": "蒐集者"
+     },
+     {
+      "image": "items/6694.png",
+      "name": "席利妲咒怨"
+     },
+     {
+      "image": "items/3161.png",
+      "name": "精進之矛"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta-v6.webm",
+   "seconds": 15.0
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta-v6.webm",
+   "seconds": 3.2,
+   "zoom": {
+    "at": 0.6,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.3
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "jayce-penta-v6.webm",
+   "say": "一場五十九殺 [[c:jc-game]]",
+   "sub": "一場 *59 殺* [[c:jc-game]]",
+   "zoom": {
+    "at": -1,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.3
+    ]
+   }
+  }
+ ]
+}
