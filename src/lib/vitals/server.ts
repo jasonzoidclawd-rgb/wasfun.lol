@@ -67,7 +67,7 @@ async function readPipeline() {
   return JSON.parse(await readFile("public/data/pipeline-status.json", "utf8")) as Pipeline;
 }
 
-export async function loadVitals(days: 7 | 30 | 90) {
+export async function loadVitals(days: 7 | 30 | 90, country?: string) {
   const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
@@ -76,7 +76,7 @@ export async function loadVitals(days: 7 | 30 | 90) {
     subscriptions().catch(() => null),
     readLiveActivity(),
     loadRevenue(days),
-    loadGoogleAnalytics(days),
+    loadGoogleAnalytics(days, country),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));

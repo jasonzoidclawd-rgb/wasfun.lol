@@ -22,6 +22,7 @@ const path = "/admin/vitals";
 const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "Asia/Taipei" });
 const timestamp = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Taipei" });
 const number = new Intl.NumberFormat("en");
+const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
 const dayMs = 86400_000;
 
 function Chart({ title, note, points, accent, bars = false }: {
@@ -98,7 +99,7 @@ function Stat({ name, value, accent = "jade" }: { name: string; value: number | 
   return <div className={styles.stat} data-accent={accent}><dt>{name}</dt><dd>{value === null ? "—" : number.format(value)}</dd></div>;
 }
 
-export default async function VitalsPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+export default async function VitalsPage({ searchParams }: { searchParams: Promise<{ range?: string; country?: string }> }) {
   const owner = process.env.WASFUN_VITALS_OWNER;
   if (!owner?.trim() || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) notFound();
   const { data, error } = await (await createClient()).auth.getUser();
@@ -110,10 +111,11 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
     </main>;
   }
   if (error || !canViewVitals(data.user, owner)) notFound();
-  const { range } = await searchParams;
+  const { range, country: requestedCountry } = await searchParams;
+  const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics } = await loadVitals(days);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics } = await loadVitals(days, country);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -130,6 +132,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const installerTotal = downloads?.reduce((sum, item) => sum + item.windows + item.mac, 0) ?? null;
   const updates = downloads?.reduce((sum, item) => sum + item.updateRequests, 0) ?? null;
   const sectionIds = ["traffic", "overlay", "revenue", "health"] as const;
+  const countryName = googleAnalytics.status === "ok"
+    ? googleAnalytics.markets.find(market => market.code === country)?.name ?? country : country;
+  const trafficHref = (range: string, market?: string) => `${path}?range=${range}${market ? "&country=" + market : ""}#ga4`;
   const show = (value: number | null | undefined) => value == null ? "—" : number.format(value);
 
   return <div className={styles.shell}>
@@ -142,7 +147,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
         <div><h1>{copy.title}</h1><p>{copy.activityChecked(timestamp.format(new Date(activity.at)))} · <RefreshVitals /></p>
           <p>{last ? copy.snapshot(timestamp.format(new Date(last.at))) : copy.noReport}</p></div>
         <nav className={styles.range} aria-label={copy.dateRange}>
-          {["7", "30", "90"].map((days) => <a key={days} href={`${path}?range=${days}`}
+          {["7", "30", "90"].map((days) => <a key={days} href={`${path}?range=${days}${country ? "&country=" + country : ""}`}
             aria-current={days === selected ? "page" : undefined}>{copy.days(days)}</a>)}
         </nav>
       </div>
@@ -151,15 +156,48 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
       </nav>
       <section id="traffic">
         <h2>{copy.traffic}</h2>
-        <details className={styles.releaseDetails} open>
+        <details className={styles.releaseDetails} id="ga4" open>
           <summary>{copy.googleAnalytics}</summary>
           {googleAnalytics.status === "ok" ? <>
             <dl className={styles.inlineMetrics}>
               <div><dt>{copy.analyticsActiveUsers}</dt><dd>{show(googleAnalytics.activeUsers)}</dd></div>
             </dl>
+            {googleAnalytics.geographyAvailable && googleAnalytics.markets.length ? (
+              <section aria-labelledby="ga4-geography">
+                <h3 id="ga4-geography">{copy.gaCountries}</h3>
+                <p>{copy.gaGeographyNote(days)}</p>
+                <div className={styles.tableWrap}><table>
+                  <thead><tr>
+                    <th scope="col">{copy.gaCountry}</th><th scope="col">{copy.gaSessions}</th>
+                    <th scope="col">{copy.gaShare}</th><th scope="col">{copy.gaEngaged}</th>
+                  </tr></thead>
+                  <tbody>{googleAnalytics.markets.map(({ code, name, sessions, engaged }) => <tr key={code}>
+                    <th scope="row">{/^[A-Z]{2}$/.test(code)
+                      ? <a href={trafficHref(selected, code)} aria-current={country === code ? "true" : undefined}>{name}</a>
+                      : name}</th>
+                    <td>{show(sessions)}</td>
+                    <td>{googleAnalytics.sessionTotal ? percent.format(sessions / googleAnalytics.sessionTotal) : "—"}</td>
+                    <td>{show(engaged)}</td>
+                  </tr>)}</tbody>
+                </table></div>
+              </section>
+            ) : <p>{googleAnalytics.geographyAvailable ? copy.gaNoData : copy.gaGeographyUnavailable}</p>}
+            {countryName && <section className={styles.panel} aria-labelledby="ga4-market">
+              <h3 id="ga4-market">{countryName}</h3>
+              <a href={trafficHref(selected)}>{copy.gaAllCountries}</a>
+              {googleAnalytics.marketDetail ? (
+                Object.values(googleAnalytics.marketDetail).some(rows => rows.length) ? <div className={styles.pair}>
+                  <Breakdown title={copy.gaRegions} rows={googleAnalytics.marketDetail.regions} unit="Sessions" />
+                  <Breakdown title={copy.gaSources} rows={googleAnalytics.marketDetail.sources} unit="Sessions" />
+                  <Breakdown title={copy.gaLandingPages} rows={googleAnalytics.marketDetail.landingPages} unit="Sessions" />
+                </div> : <p>{copy.gaNoData}</p>
+              ) : <p>{copy.gaGeographyUnavailable}</p>}
+            </section>}
             {googleAnalytics.historyAvailable ? <div className={styles.pair}>
               <Chart title={copy.analyticsSessions} note={copy.analyticsSessionsNote} points={googleAnalytics.sessions} accent="jade" />
-              <Breakdown title={copy.referrers} rows={googleAnalytics.sources} unit="Sessions" />
+              <Breakdown title={copy.gaSources} rows={googleAnalytics.sources} unit="Sessions" />
+              <Breakdown title={copy.gaLandingPages} rows={googleAnalytics.landingPages} unit="Sessions" />
+              <Breakdown title={copy.devices} rows={googleAnalytics.devices} unit="Sessions" />
             </div> : <p>{copy.analyticsHistoryUnavailable}</p>}
           </> : <p>{googleAnalytics.status === "not-connected" ? copy.notConnected : copy.unavailable}</p>}
         </details>
@@ -192,8 +230,8 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <details className={styles.releaseDetails}>
             <summary>{copy.searchBreakdown}{traffic?.google ? " · " + traffic.google.day : ""}</summary>
             <div className={styles.pair}>
-              <Breakdown title={copy.searchQueries} rows={googleQueries} unit="Impressions" />
-              <Breakdown title={copy.countries} rows={googleCountries} unit="Impressions" />
+              <Breakdown title={copy.searchQueries} rows={googleQueries} unit={googleQueries.some(row => row.clicks !== undefined) ? "Impressions / clicks" : "Impressions"} />
+              <Breakdown title={copy.countries} rows={googleCountries} unit={googleCountries.some(row => row.clicks !== undefined) ? "Impressions / clicks" : "Impressions"} />
             </div>
           </details>
         ) : null}
