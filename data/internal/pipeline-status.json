@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-20T13:32:20.940438Z",
-  "overall": "degraded",
-  "degraded_lanes": [
-    "pbe-preview"
-  ],
+  "generated_at": "2026-11-21T03:25:07.127904Z",
+  "overall": "ok",
+  "degraded_lanes": [],
   "structural_lane": {
     "status": "ok",
     "carriedForward": 0,
@@ -18,7 +16,7 @@
   },
   "statistics": {
     "patch": "26.23",
-    "observed_at": "2026-11-20T13:22:45.655406+00:00",
+    "observed_at": "2026-11-21T03:14:58.705088+00:00",
     "source": "https://aramkit.com",
     "augment_stats": {
       "provider": "aramkit",

@@ -302,5 +302,29 @@
     "source_ref": "data/internal/champion-build-feed.json (ARAMKit, patch 26.22), augment rows with at least 400 games, ordered by the feed's champion-specific result; champions.graves. Melee: public/data/augments.json draw-your-sword wikiDescription.",
     "checked_at": "2026-11-12",
     "patch": "26.22"
+  },
+  {
+    "id": "jc-game",
+    "text": "26.23 同一場大混戰：傑西 59 殺 12 死 34 助攻，所屬隊伍獲勝；一次五殺、四次四殺；增幅是老練狙擊手、自始至終、巨人殺手、溫泉加速。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465119092.rofl (game version 16.23), end-of-game stats re-read from the file header on 2026-11-21: Jayce row CHAMPIONS_KILLED 59, NUM_DEATHS 12, ASSISTS 34, PENTA_KILLS 1, QUADRA_KILLS 4, WIN Win, PLAYER_AUGMENT_1-4 1113/1038/1195/1105 (rosterIds of ARAM_SkilledSniper, ARAM_FromBeginningToEnd, ARAM_GiantSlayer, ARAM_Homeguard in data/internal/augment-base-catalog.json). The footage is recorded from the same replay; the penta's five kills are at 1590.1-1621.6 s in the client's match timeline.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "skilled-sniper",
+    "text": "老練狙擊手：在 600 距離外用非大絕技能命中敵方英雄，該技能冷卻縮短 80%；持續傷害的技能是 65%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-spell-calculations.json (CommunityDragon kiwi.bin 16.23) ARAM_SkilledSniper: SnipeDistance 600, ReducedCooldownPercent 0.8, PeriodicReductionAmount 0.65; Riot's zh_TW tooltip in public/data/augments.json skilled-sniper description_zh_TW.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
+  },
+  {
+    "id": "giant-slayer",
+    "text": "巨人殺手：體型變小、獲得 20% 跑速；依目標英雄比自己大多少，對它多造成 10%、15%、25% 或 30% 傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-spell-calculations.json (CommunityDragon kiwi.bin 16.23) ARAM_GiantSlayer: MovespeedMod 0.2, SmallBonusDamage 0.1, MedBonusDamage 0.15, LargeBonusDamage 0.25, XLargeBonusDamage 0.3; Riot's zh_TW tooltip in public/data/augments.json giant-slayer description_zh_TW.",
+    "checked_at": "2026-11-21",
+    "patch": "26.23"
   }
 ]

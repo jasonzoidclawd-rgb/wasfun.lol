@@ -1388,6 +1388,255 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6afd5440-diadem-100ap",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "怕沒魔力時可出低語之環（升成 Diadem of Songs 後 1000 法力），配沒有魔力也沒問題等於 100 AP，還保留 100% 基礎回魔。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:22"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 2526 Whispering Circlet / 2530 Diadem of Songs",
+     "note": "2530：200 生命、8% 治療護盾強度、1000 法力、100% 基礎回魔，2250 金（影片出裝欄的 2250 那格）；1000/10 = 100 AP。它要先以低語之環（300 法力）靠「法力湧流」累積 360 最大法力才轉型，轉換後這段還會不會累積見 V37"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-manaflow-still-transforms",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "拿了沒有魔力也沒問題，大天使之杖、低語之環的「法力湧流」仍會累積最大法力並照常轉型（影片直接用轉型後的熾天使、冠冕來算）。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3003 Archangel's Staff Manaflow / 2526 Whispering Circlet Manaflow",
+     "note": "大天使：命中技能 +5 最大法力（對英雄 ×2），最多 5 層、8 秒回 1 層，累積 360 轉型；增幅把「來自裝備的法力」轉成 AP，湧流加的最大法力算不算、計數會不會停，資料看不出"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "大天使：命中技能 +5 最大法力（對英雄 ×2），最多 5 層、8 秒回 1 層，累積 360 轉型；增幅把「來自裝備的法力」轉成 AP，湧流加的最大法力算不算、計數會不會停，資料看不出",
+   "predictions": [
+    {
+     "hypothesis": "湧流照常累積，36 次英雄命中（360 ÷ 10）就轉型",
+     "formula": "ceil(360 / (5×2)) = 36 ≤ 40",
+     "expected": 1
+    },
+    {
+     "hypothesis": "法力被轉換後湧流不再累積，永不轉型",
+     "formula": "累積 0",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V36",
+    "kb:V37"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6afd5440-nmnp-rate-26-23",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題：裝備給的法力每 10 點換成 1 點 AP（26.23）。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:07"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json NoManaNoProblem (scripts/cdragon_formulas.py augment no-mana-no-problem)",
+     "note": "26.23：Calc_ManaToAP 10、Calc_APPerMana 1.0，另把總 AP 再提高 APAmp 15%（影片沒提這 15%）"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/undocumented-changes.json NoManaNoProblem numeric 2026-11-18",
+     "note": "26.22 是每 10 點換 0.8 AP，26.23 改成 1.0；Riot 26.23 公告沒寫這項（riot: not-listed），所以只能標 unverified，不是 official。舊的 fytzjy Ryze 那列寫 0.8 是 26.22 的值"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-roa-155",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題配一件疊滿的時光之杖（75 AP、800 法力），這件裝備給 155 AP。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:15"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 6657 Rod of Ages",
+     "note": "45 AP、500 法力，每 60 秒 +3 AP、+30 法力，10 層 = 75 AP、800 法力；75 + 800/10 = 155，和影片相同。再乘增幅的總 AP +15% 是 178.25，影片沒算這 15%"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-seraph-180",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題配一件熾天使之擁（大天使轉型後，70 AP、1000 法力），這件裝備等於給 180 AP。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3040 Seraph's Embrace / 3003 Archangel's Staff",
+     "note": "熾天使 70 AP + 1000 法力 ÷ 10 = 170；影片的 180 只有在「敬畏」（額外法力轉 AP）仍讀得到被轉掉的 1000 法力、比例 1% 時才湊得到。3040 的敬畏比例在我們的資料是空白（大天使 3003 是 1%），而且被轉換的法力還算不算「額外法力」資料看不出，見 V36。不論哪種，影片都沒算增幅本身的總 AP +15%"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "熾天使 70 AP + 1000 法力 ÷ 10 = 170；影片的 180 只有在「敬畏」（額外法力轉 AP）仍讀得到被轉掉的 1000 法力、比例 1% 時才湊得到。3040 的敬畏比例在我們的資料是空白（大天使 3003 是 1%），而且被轉換的法力還算不算「額外法力」資料看不出，見 V36。不論哪種，影片都沒算增幅本身的總 AP +15%",
+   "predictions": [
+    {
+     "hypothesis": "敬畏仍讀得到被轉換的裝備法力",
+     "formula": "(70 + 600/10 + 600×1%) × 1.15",
+     "expected": 156.4
+    },
+    {
+     "hypothesis": "法力轉掉後額外法力為 0，敬畏不給 AP",
+     "formula": "(70 + 600/10) × 1.15",
+     "expected": 149.5
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-six-item-1000ap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題配時光之杖、大天使→熾天使、盧登回音、低語之環→冠冕、死亡之帽、虛空之杖，AP 可以超過 1000。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:17"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 6657 / 3040 / 6655 / 2530 / 3089 / 3135",
+     "note": "出裝欄 6 格以價格對應（2600 / 2900 / 2750 / 2250 / 3500 / 3000）。裝備 AP 75+70+100+0+130+95 = 470，法力 800+1000+600+1000 = 3400 → 340 AP，合計 810（不算敬畏）。死亡之帽 30% 與增幅 15% 若相乘 810×1.3×1.15 = 1211，若相加 810×1.45 = 1174.5；兩種都過 1000，所以結論不靠疊法，只靠我們自己的資料（unverified）。時光杖沒疊滿（45 AP、500 法力）也有 780×1.45 = 1131"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afea6d5-purist-cdr-stacking",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "技能急速約 310 時等於減 76% 冷卻；再加純粹 - 法師的 10% 冷卻縮減，合計減 86%（提莫大約兩秒多一個蘑菇）。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "teemo",
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afea6d50000000025013e11",
+     "at": "0:24"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster Calc_CDR 0.1",
+     "note": "310 急速：1 − 100/410 = 75.6%，這部分對。純粹另給 10% 冷卻縮減，和急速是相加（86%）、相乘（1 − 0.244×0.9 = 78.0%）還是換算成急速，資料看不出，見 V38。急速 310 本身要靠低音轟鳴的臨時攻速被換算（V24，已有那列 erdeng-6af0342f-purist-converts-temp-as），出裝欄 6 件我們無法從圖示全部對出"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json TeemoR; public/data/abilities.json Teemo R",
+     "note": "我們的檔案沒有提莫大招的充能時間（只有施放間隔 0.25 秒、MaxAmmo），所以「兩秒多一個蘑菇」算不出來，是缺口"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "310 急速：1 − 100/410 = 75.6%，這部分對。純粹另給 10% 冷卻縮減，和急速是相加（86%）、相乘（1 − 0.244×0.9 = 78.0%）還是換算成急速，資料看不出，見 V38。急速 310 本身要靠低音轟鳴的臨時攻速被換算（V24，已有那列 erdeng-6af0342f-purist-converts-temp-as），出裝欄 6 件我們無法從圖示全部對出",
+   "predictions": [
+    {
+     "hypothesis": "10% 冷卻縮減和急速換算的縮減相加",
+     "formula": "7 × (1 − 100/200 − 0.10)",
+     "expected": 2.8
+    },
+    {
+     "hypothesis": "兩者相乘",
+     "formula": "7 × 100/200 × 0.9",
+     "expected": 3.15
+    },
+    {
+     "hypothesis": "10% 先換成約 11.1 急速再一起算",
+     "formula": "7 × 100/(200 + 11.1)",
+     "expected": 3.32
+    }
+   ],
+   "related": [
+    "kb:V38"
+   ]
+  },
+  {
    "id": "creator:fytzjy-X2x3WjmCmIs-armored-impact-pool",
    "bucket": "meta",
    "kind": "pool",
@@ -2910,6 +3159,117 @@
    },
    "related": [
     "creator:xianyanbao-e3cpL_FY_Ac-fated-ashes-window"
+   ]
+  },
+  {
+   "id": "kb:V35",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "一轉就贏（ARAM_SpinToWin）哪些技能算「旋轉技能」",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V35"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "Riot 資料沒有名單：kiwi.bin 條目只有數值與 RootSpell，Arena 的 map30.bin 條目也一樣，261 個英雄檔沒有旋轉標籤或只出現在選過這張卡的 25 位英雄身上的未解雜湊（2026-11-20 在 CDragon latest 查，雜湊以 SpinDamageAmp_Ult = {90a024ae} 驗過算法）；站上目前只標 Riot 技能說明寫到旋轉的 13 招（25 位中 11 位），另 14 位一招都沒標",
+   "test": "自訂大混戰：拿到一轉就贏後，對木樁逐一只放 Q、W、E、R（被動能觸發的也試），每放一招看卡片上的「造成傷害」計數有沒有增加：增加 = 這招算、不動 = 不算。先測沒標到技能的 14 位（安比薩、劫、夜曲、拉姆斯、阿姆姆、阿璃、埃可尚、娜菲芮、賈克斯、雷尼克頓、雷玟、雷珂煞、赫克林、趙信），再抽查已標的 13 招",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V36",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "沒有魔力也沒問題把裝備法力轉成 AP 後，大天使 / 熾天使的「敬畏」還讀不讀得到那些法力（creator lead 6afd5440000000001c031cf1 0:11）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V36"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說一件熾天使給 180 AP，只有敬畏仍讀到 1000 法力（1%）時才成立；決定這張增幅配眼淚裝的實際 AP",
+   "test": "自訂大混戰、1 級、無 AP 符文：拿這張增幅、只買大天使之杖、不放技能，讀面板 AP：156.4 = 敬畏仍算、149.5 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afd5440000000001c031cf1",
+    "t": "0:11"
+   },
+   "related": [
+    "creator:erdeng-6afd5440-manaflow-still-transforms"
+   ]
+  },
+  {
+   "id": "kb:V37",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "拿沒有魔力也沒問題後，大天使 / 低語之環的「法力湧流」還會不會累積並轉型（creator lead 6afd5440000000001c031cf1 0:11）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V37"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片的出裝直接用熾天使、冠冕的數字；不會轉型的話這套出裝的 AP 要重算",
+   "test": "自訂大混戰：拿這張增幅、只買大天使之杖，對敵方英雄命中技能 40 次（36 次就該轉），看是否變成熾天使之擁",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afd5440000000001c031cf1",
+    "t": "0:11"
+   },
+   "related": [
+    "creator:erdeng-6afd5440-manaflow-still-transforms"
+   ]
+  },
+  {
+   "id": "kb:V38",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "純粹 - 法師的 10% 冷卻縮減和技能急速怎麼疊（creator lead 6afea6d50000000025013e11 0:24）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V38"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 310 急速 + 純粹 = 減 86% 冷卻；相乘只有 78%，提莫蘑菇、大招循環的節奏都看這點",
+   "test": "自訂大混戰、提莫 1 級、不買攻速裝：拿純粹、把面板急速湊到 100，讀 Q（基礎 7 秒）冷卻：2.8 秒 = 相加、3.15 = 相乘、3.32 = 換成約 11 急速",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afea6d50000000025013e11",
+    "t": "0:24"
+   },
+   "related": [
+    "creator:erdeng-6afea6d5-purist-cdr-stacking"
    ]
   },
   {

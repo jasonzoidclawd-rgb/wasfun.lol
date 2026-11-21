@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8403318+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
-  "observed_at": "2026-11-20T14:43:53.342816Z",
+  "source_version": "16.24.8407700+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+  "observed_at": "2026-11-21T03:13:11.399356Z",
   "source_url": "",
   "entities": [
     {
@@ -5736,11 +5736,21 @@
         "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. It <status>Slows</status> enemies for @MoveSpeedModTooltip*100@% for @SlowDuration@ seconds, <status>Knocks Up</status> for @KnockUpDuration@ seconds, and deals an additional <magicDamage>@SnowballDamage@ damage</magicDamage>.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
         "values": {
           "APRatio": 0.6,
+          "Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": 180.0,
+          "Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": 180.0,
           "Haste": 100.0,
           "KnockUpDuration": 0.75,
+          "KnockbackDistance": 120.0,
+          "KnockbackSpeed": 500.0,
+          "MinKnockbackDistance": 50.0,
+          "MinStunDuration": 0.25,
+          "MissileGrowthDistanceRatio": 0.7,
+          "MissileStartSizeRatio": 0.4,
+          "MissileStartSpeedRatio": 0.65,
           "MoveSpeedMod": -0.2,
           "MoveSpeedModTooltip": 0.2,
           "SlowDuration": 2.0,
+          "StunDuration": 0.75,
           "bADRatio": 1.0
         }
       },

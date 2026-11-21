@@ -1,4 +1,5 @@
 """Storyboard checks and the subtitle helpers of the shorts renderer (no rendering)."""
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -6,9 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import shorts_ledger
 import shorts_render as render
 
 ROOT = Path(__file__).resolve().parent.parent
+CJK_FONT = "/System/Library/Fonts/STHeiti Medium.ttc"
 
 
 class ShortsRenderTests(unittest.TestCase):
@@ -68,6 +71,10 @@ class ShortsRenderTests(unittest.TestCase):
         # the seam before a number is fine, the one after it is not
         self.assertFalse(render.balanced("他這一場一個人就殺了 37 個敵人。", pixels, 13)[0].endswith("37"))
 
+    def test_a_card_line_keeps_a_number_with_the_word_before_it(self):
+        self.assertEqual(render.balanced("體型變小，跑速多 20%；打比你大隻的英雄，傷害多 10%～30%", len, 26),
+                         ["體型變小，跑速多 20%；", "打比你大隻的英雄，傷害多 10%～30%"])
+
     def test_a_line_break_written_in_the_text_is_kept(self):
         self.assertEqual(render.balanced("wasfun.lol\nPick screen: Wukong", len, 24), ["wasfun.lol", "Pick screen: Wukong"])
 
@@ -83,6 +90,29 @@ class ShortsRenderTests(unittest.TestCase):
             spoken = render.length(render.tidy(raw, Path(folder) / "tidy.wav"))
         self.assertAlmostEqual(spoken, 0.5 + render.PAUSE + 0.5, delta=0.12)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+    def test_a_line_voiced_before_is_not_sent_to_the_voice_service_again(self):
+        # the voice service refused most requests for 20 minutes (2026-11-21); a rerun keeps what it already got
+        with tempfile.TemporaryDirectory() as folder:
+            cache, original = Path(folder) / "cache", render.VOICE_CACHE
+            render.VOICE_CACHE = cache
+            real_run = subprocess.run
+
+            def no_service(command, *args, **kwargs):
+                if command[0] == "edge-tts":
+                    raise AssertionError("asked the voice service for a cached line")
+                return real_run(command, *args, **kwargs)
+            try:
+                cached = render.voice_cache_file("你好。", "zh-TW-YunJheNeural", "+15%")
+                cached.parent.mkdir(parents=True)
+                real_run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", str(cached)], check=True)
+                self.assertNotEqual(cached, render.voice_cache_file("你好。", "zh-TW-HsiaoChenNeural", "+15%"))
+                render.subprocess.run = no_service
+                spoken = render.voice("你好。", "zh-TW-YunJheNeural", "+15%", Path(folder) / "line.wav")
+            finally:
+                render.subprocess.run, render.VOICE_CACHE = real_run, original
+            self.assertAlmostEqual(render.length(spoken), 1.0, delta=0.1)
+
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)
         self.assertAlmostEqual(out[0][1], 1.0)
@@ -90,9 +120,68 @@ class ShortsRenderTests(unittest.TestCase):
 
     def test_every_line_is_checked_including_cards_chips_and_end_card(self):
         board = {"scenes": [{"say": "a", "title": "b", "sub": "c", "badge": "g", "labels": ["l"], "chips": ["h"],
-                             "cards": [{"name": "n", "image": "x.png"}], "card": {"name": "k", "text": "t", "image": "x.png"}}],
+                             "cards": [{"name": "n", "image": "x.png"}], "card": {"name": "k", "text": "t", "image": "x.png"},
+                             "banners": [{"at": 1.0, "text": "q"}], "graphic": {"image": "x.png", "text": "r"}}],
                  "end": {"say": "d", "title": "e", "line": "f"}}
-        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "d", "e", "f"])
+        self.assertEqual(render.check_lines(board), ["a", "b", "c", "g", "l", "h", "n", "k", "t", "q", "r", "d", "e", "f"])
+
+    def test_an_illustration_pushes_in_slowly_over_its_scene(self):
+        # the hook beat after the highlight is a still AI illustration; it moves so the cut never looks frozen
+        self.assertEqual(render.art_zoom(0.0, 3.0), 1.0)
+        self.assertAlmostEqual(render.art_zoom(3.0, 3.0), render.ART_ZOOM)
+        self.assertLess(render.art_zoom(1.0, 3.0), render.art_zoom(2.0, 3.0))
+        self.assertAlmostEqual(render.art_zoom(9.0, 3.0), render.ART_ZOOM)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
+                         and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
+    def test_an_illustration_scene_fills_the_footage_box_and_says_it_is_ai(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (64, 64), (20, 20, 20)).save(work / "bg.png")
+            Image.new("RGB", (512, 768), (230, 30, 30)).save(work / "art.png")
+            board = {"background": "bg.png", "scenes": [{"kind": "art", "image": "art.png", "title": "標題", "seconds": 1.5}],
+                     "end": {"title": "完"}}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render(board, out, Path(CJK_FONT), work / "tmp", work)
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+            red, green, _ = frame.getpixel((540, 900))  # the middle of the footage box shows the illustration
+            self.assertGreater(red, 180)
+            self.assertLess(green, 80)
+            # the AI tag sits on the illustration's lower-right corner: white text breaks up the red there
+            corner = frame.crop((700, 1540, 1060, 1630))
+            self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
+
+    def test_a_conversion_graphic_eases_in_and_stays(self):
+        # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated
+        self.assertIsNone(render.graphic_look(0.5, at=0.6))
+        self.assertLess(render.graphic_look(0.7, at=0.6), 1.0)
+        self.assertEqual(render.graphic_look(1.2, at=0.6), 1.0)
+        self.assertEqual(render.graphic_look(30.0, at=0.6), 1.0)
+
+    def test_a_row_of_four_cards_fits_the_width(self):
+        for count in (3, 4):
+            width, xs = render.card_row(count)
+            self.assertEqual(len(xs), count)
+            self.assertGreaterEqual(xs[0], 0)
+            self.assertLessEqual(xs[-1] + width, render.W)
+            self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
+        self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
+
+    def test_a_kill_banner_pops_in_at_its_time_and_fades_out(self):
+        # owner 2026-11-21: the replay hides the game's own 四殺/五殺 announcements, so the short draws its own
+        self.assertIsNone(render.banner_look(0.9, at=1.0))
+        scale, alpha = render.banner_look(1.0, at=1.0)
+        self.assertGreater(scale, 1.2)
+        settled, solid = render.banner_look(1.5, at=1.0)
+        self.assertAlmostEqual(settled, 1.0)
+        self.assertAlmostEqual(solid, 1.0)
+        self.assertLess(render.banner_look(1.0 + render.BANNER_SECONDS - 0.05, at=1.0)[1], 0.5)
+        self.assertIsNone(render.banner_look(1.0 + render.BANNER_SECONDS + 0.01, at=1.0))
 
     def test_screen_scene_holds_on_the_verdict_after_three_taps(self):
         taps, verdict, shortest = render.screen_timeline(3)
@@ -109,13 +198,24 @@ class ShortsRenderTests(unittest.TestCase):
         # new game patch makes every board stale for rendering (render.check
         # still refuses it), and must not fail the Update Data run that
         # publishes that patch (run 44196475261, 26.23, 2026-11-17).
-        claims = json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8"))
-        written_for = max((claim["patch"] for claim in claims), key=lambda p: tuple(map(int, p.split("."))))
+        # Each board is checked against the newest patch among the claims it cites,
+        # so a board written for a later patch does not make the older ones stale.
+        claims = {claim["id"]: claim for claim in json.loads((ROOT / "data/shorts/ledger.json").read_text(encoding="utf-8"))}
         boards = sorted((ROOT / "data/shorts/boards").glob("*.json"))
         self.assertTrue(boards)
         for path in boards:
             with self.subTest(path.name):
-                self.assertEqual(render.check(json.loads(path.read_text(encoding="utf-8")), current=written_for), [])
+                text = path.read_text(encoding="utf-8")
+                cited = [claims[i]["patch"] for i in shorts_ledger.CITATION.findall(text) if i in claims]
+                written_for = max(cited, key=lambda p: tuple(map(int, p.split("."))))
+                self.assertEqual(render.check(json.loads(text), current=written_for), [])
+
+    def test_gameplay_fills_the_width_and_most_of_the_height(self):
+        # owner feedback 2026-11-20: a small framed clip left the lower third empty
+        x, y, width, height = render.CLIP_BOX
+        self.assertEqual((x, width), (0, render.W))
+        self.assertGreaterEqual(height, 0.6 * render.H)
+        self.assertLessEqual(y + height, render.H - 250)  # the bottom band stays clear of the Shorts title overlay
 
     def test_a_board_is_stale_once_the_game_patch_moves_past_its_claims(self):
         board = json.loads(sorted((ROOT / "data/shorts/boards").glob("*.json"))[0].read_text(encoding="utf-8"))

@@ -106,14 +106,21 @@ describe("Microsoft Clarity", () => {
 });
 
 describe("Google Analytics 4", () => {
-  // gtag.js loads only through the analytics wrapper: off until
-  // NEXT_PUBLIC_GA_MEASUREMENT_ID is set, honouring a stored "denied".
+  // The Google Tag Manager container (which holds the GA4 tag) loads only
+  // through the analytics wrapper: off until NEXT_PUBLIC_GTM_CONTAINER_ID is
+  // set, honouring a stored "denied".
   test("is loaded only by src/lib/analytics.ts", () => {
     const importers = execFileSync("git", ["grep", "-l", "googletagmanager.com", "--", "src"], { encoding: "utf8" })
       .trim()
       .split("\n")
       .filter((f) => !f.includes("__tests__"));
     expect(importers).toEqual(["src/lib/analytics.ts"]);
+  });
+
+  test("the wrapper no longer uses direct gtag.js or the GA measurement id", () => {
+    const source = readFileSync("src/lib/analytics.ts", "utf8");
+    expect(source).not.toContain("gtag/js");
+    expect(source).not.toContain("NEXT_PUBLIC_GA_MEASUREMENT_ID");
   });
 
   test("is started from the analytics runtime", () => {

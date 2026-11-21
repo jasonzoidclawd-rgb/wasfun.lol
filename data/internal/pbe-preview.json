@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
-  "observed_at": "2026-11-20T14:43:53.342816Z",
+  "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+  "observed_at": "2026-11-21T03:13:11.399356Z",
   "status": "fresh",
   "events": [
     {
@@ -185,6 +185,80 @@
       "observed_cycles": 11,
       "last_seen_cycle": "pbe-cycle-16.22.8340287+branch.releases-16-22.content.release",
       "last_seen_at": "2026-10-30T03:52:16.151766Z"
+    },
+    {
+      "after": {
+        "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": 180.0,
+        "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": 180.0,
+        "values.KnockbackDistance": 120.0,
+        "values.KnockbackSpeed": 500.0,
+        "values.MinKnockbackDistance": 50.0,
+        "values.MinStunDuration": 0.25,
+        "values.MissileGrowthDistanceRatio": 0.7,
+        "values.MissileStartSizeRatio": 0.4,
+        "values.MissileStartSpeedRatio": 0.65,
+        "values.StunDuration": 0.75
+      },
+      "before": {
+        "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": null,
+        "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": null,
+        "values.KnockbackDistance": null,
+        "values.KnockbackSpeed": null,
+        "values.MinKnockbackDistance": null,
+        "values.MinStunDuration": null,
+        "values.MissileGrowthDistanceRatio": null,
+        "values.MissileStartSizeRatio": null,
+        "values.MissileStartSpeedRatio": null,
+        "values.StunDuration": null
+      },
+      "branch": "pbe",
+      "canonical_id": "BiggestSnowballEver",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.23.8406595+branch.releases-16-23.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.24.8407700+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-21T03:13:11.399356Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth",
+        "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth",
+        "values.KnockbackDistance",
+        "values.KnockbackSpeed",
+        "values.MinKnockbackDistance",
+        "values.MinStunDuration",
+        "values.MissileGrowthDistanceRatio",
+        "values.MissileStartSizeRatio",
+        "values.MissileStartSpeedRatio",
+        "values.StunDuration"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "de": "Der größte Schneeball aller Zeiten",
+        "en": "Biggest Snowball Ever",
+        "es": "Gigantobola de Nieve",
+        "fr": "Boule de neige géante",
+        "ja": "超特大の雪玉！",
+        "ko": "데굴데굴 눈덩이!",
+        "pl": "Największa Śnieżka na Świecie",
+        "pt-BR": "A Maior Bola de Neve de Todas!",
+        "ru": "Огромный снежный ком",
+        "tr": "Büsbüyük Kartopu",
+        "vi": "Cầu Tuyết Trong Truyền Thuyết",
+        "zh-CN": "史上最大雪球",
+        "zh-TW": "巨無霸雪球"
+      },
+      "slug": "biggest-snowball-ever",
+      "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+      "last_seen_at": "2026-11-21T03:13:11.399356Z"
     },
     {
       "after": {
@@ -2390,9 +2464,9 @@
         "base_branch": "latest",
         "base_version": "16.23.8406595+branch.releases-16-23.content.release",
         "target_branch": "pbe",
-        "target_version": "16.24.8403318+branch.main.content.beta"
+        "target_version": "16.24.8407700+branch.main.content.beta"
       },
-      "detected_at": "2026-11-20T14:43:53.342816Z",
+      "detected_at": "2026-11-21T03:13:11.399356Z",
       "entity_type": "augment",
       "fields_changed": [
         "pool.enabled",
@@ -2417,12 +2491,12 @@
         "zh-TW": "高能量場域"
       },
       "slug": "surge-field",
-      "source_patch_label": "pbe-cycle-16.24.8403318+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8403318+branch.main.content.beta",
-      "last_seen_at": "2026-11-20T14:43:53.342816Z"
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+      "last_seen_at": "2026-11-21T03:13:11.399356Z"
     },
     {
       "after": {
