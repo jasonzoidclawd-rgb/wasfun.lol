@@ -526,15 +526,25 @@
     "source_kind": "wiki",
     "ref": "public/data/augments.json bouncing-bees wikiDescription",
     "note": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription（data: auto-update 2026-11-18 起）",
+    "note": "wiki 文字從「50%–100%（依等級）」改成「60% of the triggering attack's damage」；是 26.23 改版還是 wiki 更正不知道，所以兩個預測都留著"
    }
   ],
   "checked_at": "2026-11-16",
   "measure": "同一次強化普攻造成的總傷害（主目標 + 所有蜜蜂）÷ 一般普攻傷害",
   "predictions": [
    {
-    "hypothesis": "wiki：基礎 1 次 + 三階各 +1，共 4 次彈跳，每次 100%",
+    "hypothesis": "舊 wiki（26.22 時）：基礎 1 次 + 三階各 +1，共 4 次彈跳，滿等每次 100%",
     "formula": "1 + 4 × 1.0",
     "expected": 5
+   },
+   {
+    "hypothesis": "現行 wiki（2026-11-18 起）：4 次彈跳，每次 60%",
+    "formula": "1 + 4 × 0.6",
+    "expected": 3.4
    },
    {
     "hypothesis": "影片：總共約 11 倍",
@@ -1552,5 +1562,44 @@
   "creator": "erdeng-binggan",
   "patch": "26.23",
   "checked_at": "2026-11-20"
+ },
+ {
+  "id": "erdeng-6afff74a-jhin-fourth-shot-bee",
+  "creator": "erdeng-binggan",
+  "video_id": "6afff74a000000002b03a98d",
+  "url": "https://www.xiaohongshu.com/explore/6afff74a000000002b03a98d",
+  "t": "0:20",
+  "claim": "燼拿彈跳蜜蜂特別合：蜜蜂照觸發那一發普攻的傷害算，所以第 4 發子彈（必定暴擊）彈出去的蜜蜂也一樣痛，彈個四五次就能把後排打掉。",
+  "champion": "jhin",
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json JhinPassive FourthShotDamageMult 1.5, FourthShotExecutePercent 15/20/25%（6、11 級各 +5%）",
+    "note": "第 4 發暴擊倍率取 FourthShotDamageMult = 1.5 是我們的讀法（另有 CritReductionPercent 0.25，兩者關係檔案看不出）；已損生命加傷是照主目標還是照被彈到的目標算，也是缺口，這個測試用滿血目標把它排除。「彈四五次」的次數問題見 V25"
+   }
+  ],
+  "measure": "自訂大混戰、燼不買暴擊裝：拿彈跳蜜蜂，兩個滿血、同護甲的敵方機器人站在 700 內，放 W 後用第 4 發子彈打其中一個，讀蜜蜂打到另一個的傷害 ÷ 主目標受到的傷害",
+  "predictions": [
+   {
+    "hypothesis": "蜜蜂複製整發傷害（含第 4 發暴擊）",
+    "formula": "0.6",
+    "expected": 0.6
+   },
+   {
+    "hypothesis": "蜜蜂只算未暴擊的普攻傷害",
+    "formula": "0.6 ÷ 1.5",
+    "expected": 0.4
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-11-21"
  }
 ]
