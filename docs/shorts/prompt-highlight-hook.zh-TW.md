@@ -36,9 +36,22 @@
    CHAMPIONS_KILLED、NUM_DEATHS、ASSISTS、WIN、PENTA_KILLS、QUADRA_KILLS、LARGEST_MULTI_KILL、
    TOTAL_DAMAGE_DEALT_TO_CHAMPIONS、LARGEST_CRITICAL_STRIKE、LARGEST_ABILITY_DAMAGE、
    PLAYER_AUGMENT_1～4（rosterId，對 data/internal/augment-base-catalog.json 換成增幅）。
-2. 擊殺時間從客戶端的對戰時間軸讀（replay 檔頭沒有時間）。
-3. 把要講的戰績寫成一筆 owner_in_game 素材，source_ref 寫檔名、欄位名和數值；
+2. 擊殺時間從客戶端的對戰時間軸讀（replay 檔頭沒有時間）：
+   python3 scripts/replay_clips.py record --game {遊戲編號} --champion {英雄 slug} --windows 6 --dry-run
+   印出的 windows 是把擊殺分群後的片段（遊戲秒數）。要每一殺的時間，用同一支程式的
+   takedown_times 讀 /lol-match-history/v1/game-timelines/{遊戲編號}。
+3. 錄片段：拿掉 --dry-run，客戶端要閒置（沒開房、沒排隊），錄的時候不要動這台 Mac。
+   片段存在 .shorts-review/replays/{遊戲編號}/{英雄}-w{N}/，同一個資料夾的 plan.json 記著每段的 start。
+   換算：片段裡第幾秒 = 那一殺的遊戲秒數 − 該片段的 start。這只是推算，
+   要抽那一格出來看，確認畫面上真的是那一殺。replay 只能在同一個版本播，改版後就錄不了，
+   錄好的片段要留在 .shorts-review/。
+4. 把要講的戰績寫成一筆 owner_in_game 素材，source_ref 寫檔名、欄位名和數值；
    要講的增幅各寫一筆 riot_game_data 素材，數值逐一對 CommunityDragon 欄位。
+5. 兩個不能直接引用的地方：
+   - public/data/abilities.json 的 range，在會變身的英雄身上只有一個數字（傑西 Q 寫 600，
+     看起來是鎚子型態），不能拿來當砲型態的距離。
+   - LARGEST_CRITICAL_STRIKE、LARGEST_ABILITY_DAMAGE 到底怎麼算（單一下？含不含護盾？）沒有查過，
+     標題數字先只用擊殺數和 TOTAL_DAMAGE_DEALT_TO_CHAMPIONS。要用這兩個就先查清楚，查不到就標未驗證、不上片。
 
 第 1 段：高光開場（0～4 秒）
 照這個順序選，選到就停：
@@ -47,14 +60,14 @@ a. PENTA_KILLS ≥ 1：放五殺。從時間軸找出五次擊殺的時間，第
    算出來的五殺、四殺次數必須和檔頭 PENTA_KILLS、QUADRA_KILLS 一樣，對不上就停下回報。
 b. 沒有五殺、有四殺：同樣做法放四殺，疊「四殺！」。
 c. 都沒有：用單場最誇張的傷害。檔頭只給數字（LARGEST_CRITICAL_STRIKE、
-   LARGEST_ABILITY_DAMAGE），沒給時間，所以找不到是哪一下。這時停下來，
+   LARGEST_ABILITY_DAMAGE，意思還沒查清楚，見第 0 步），沒給時間，所以找不到是哪一下。這時停下來，
    請 Jason 給那一下在 replay 的時間；沒有時間就不能說畫面是那一下，
    改用 a/b 或換一場。
 第一格就要是打鬥畫面，前面不放片頭動畫。口播最多一句，可以只有「五殺。」。
 
 第 2 段：綽號標題 + AI 插圖（4～8 秒，scene kind "art"）
 標題公式：「{一個有引用的戰績數字}的{綽號}，到底怎麼做到的？」
-- 數字只能是第 0 步素材帳裡的戰績（擊殺數、對英雄總傷害、最大一擊）。
+- 數字只能是第 0 步素材帳裡的戰績（擊殺數、對英雄總傷害）。
   大數字可以用「萬」，例如 399,539 寫「近 40 萬」，換算寫進 sub 前先算過。
 - 綽號每支重想，不能直接用「瘸天帝」。從英雄外型、技能或這套打法的特色取，
   2～4 個字，用台灣玩家會懂的詞（例如「人形砲台」「跑跑天帝」）。
