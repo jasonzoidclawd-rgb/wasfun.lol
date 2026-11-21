@@ -19,7 +19,13 @@ moves and the Pick screen itself is on screen. A storyboard is JSON:
 Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
 it from a replay) across the full width, with the headline above and the caption and
 optionally an augment card over its lower edge; consecutive scenes on the
-same clip keep playing it unless "from" is given. "cards" lays out an augment offer (optionally a countdown, or a
+same clip keep playing it unless "from" is given; "seconds" fixes a clip scene's
+length, "banners": [{"at": 2.4, "text": "四殺！"}] pops a kill banner over the
+footage, and "graphic": {"image": "<icon>", "text": "…", "at": 0.6} eases in an
+icon → red arrow → result strip that stays for the scene. "art" shows a still
+illustration ("image", an AI picture for the title beat) in the footage box,
+pushing in slowly, always stamped "AI 示意圖" so it is never taken for game
+footage; "seconds" sets its length. "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
@@ -54,6 +60,8 @@ CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
 MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "
 GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 64)
+# voiced lines are kept across runs, so a rerun after the voice service fails resumes instead of starting over
+VOICE_CACHE = Path.home() / ".cache" / "wasfun-shorts" / "voice"
 CLIP_BOX = (0, 300, 1080, 1340)  # x, y, width, height of gameplay footage: full width, most of the height
 # seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
 TAP_LEAD, TAP_BEAT, VERDICT_PAN, VERDICT_HOLD = 0.45, 0.9, 0.5, 2.0
@@ -193,6 +201,42 @@ def ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
+def graphic_look(t: float, at: float) -> float | None:
+    """Opacity of a conversion graphic (icon → result) shown from `at` seconds; it stays for the scene."""
+    if t < at:
+        return None
+    return ease((t - at) / 0.35)
+
+
+def card_row(count: int) -> tuple[int, list[int]]:
+    """Card width and x positions for a row of `count` augment cards; four shrink to fit."""
+    width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
+    gap = (W - count * width) // (count + 1)
+    return width, [gap + index * (width + gap) for index in range(count)]
+
+
+ART_ZOOM = 1.08  # an illustration scene pushes in this far over its length
+AI_TAG = "AI 示意圖"  # stamped on every illustration so it is never taken for game footage
+
+
+def art_zoom(t: float, seconds: float) -> float:
+    """Scale of an illustration `t` seconds into a scene of `seconds`: a slow, steady push-in."""
+    return 1.0 + (ART_ZOOM - 1.0) * max(0.0, min(1.0, t / max(seconds, 0.01)))
+
+
+BANNER_SECONDS = 1.6  # how long a kill banner (四殺！/五殺！) stays on the footage
+
+
+def banner_look(t: float, at: float) -> tuple[float, float] | None:
+    """Scale and opacity of a banner shown at `at` seconds into its scene; None while it is off screen."""
+    k = t - at
+    if k < 0 or k > BANNER_SECONDS:
+        return None
+    scale = 1.6 - 0.6 * ease(k / 0.18)
+    alpha = min(1.0, k / 0.08 + 0.25) * (1 - ease((k - (BANNER_SECONDS - 0.3)) / 0.3))
+    return scale, alpha
+
+
 def screen_timeline(taps: int) -> tuple[list[float], float, float]:
     """When each tap lands, when the verdict is in view, and the shortest scene that shows it."""
     tap_times = [TAP_LEAD + i * TAP_BEAT for i in range(taps)]
@@ -207,6 +251,8 @@ def check_lines(board: dict) -> list[str]:
         lines += [scene.get("say", ""), scene.get("title", ""), scene.get("sub", ""), scene.get("badge", "")]
         lines += [*scene.get("labels", []), *scene.get("chips", []), *(card.get("name", "") for card in scene.get("cards", []))]
         lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
+        lines += [banner.get("text", "") for banner in scene.get("banners", [])]
+        lines += [scene.get("graphic", {}).get("text", "")]
     end = board["end"]
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in lines if line]
@@ -255,14 +301,23 @@ def length(audio: Path) -> float:
         return 0.0
 
 
+def voice_cache_file(text: str, name: str, rate: str) -> Path:
+    return VOICE_CACHE / (hashlib.sha1(f"{name}\n{rate}\n{text}".encode()).hexdigest()[:20] + ".mp3")
+
+
 def voice(text: str, name: str, rate: str, out: Path) -> Path:
     """Voice one line and trim the silence the voice service pads it with."""
-    raw = out.with_suffix(".raw.mp3")
+    raw = voice_cache_file(text, name, rate)
+    if raw.exists() and raw.stat().st_size:
+        return tidy(raw, out.with_suffix(".wav"))
     if shutil.which("edge-tts"):
-        command = ["edge-tts", "--voice", name, f"--rate={rate}", "--text", text, "--write-media", str(raw)]
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        partial = raw.with_suffix(".part.mp3")
+        command = ["edge-tts", "--voice", name, f"--rate={rate}", "--text", text, "--write-media", str(partial)]
         # the voice service drops about half of first connections from the Mac mini (2026-11-11); retry with backoff
         for attempt in range(8):
-            if subprocess.run(command).returncode == 0 and raw.exists() and raw.stat().st_size:
+            if subprocess.run(command).returncode == 0 and partial.exists() and partial.stat().st_size:
+                partial.replace(raw)
                 break
             time.sleep(min(2 ** attempt, 20))
         else:
@@ -316,7 +371,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     black = Image.new("RGB", (W, H), (0, 0, 0))
 
     def wrap(draw, text: str, face, width: int) -> list[str]:
-        return greedy(text, lambda value: draw.textlength(value, font=face), width)
+        # balanced, not greedy: greedy filled the first line and left 「跑速多 / 20%」 on a card (2026-11-21)
+        return balanced(text, lambda value: draw.textlength(value, font=face), width)
 
     def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD) -> int:
         for line in balanced(text, lambda value: draw.textlength(value, font=face), W - 120):
@@ -341,6 +397,24 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.text((width // 2, int(350 * grow)), card["name"], font=face, fill=WHITE, anchor="mm")
         return image
 
+    def graphic_image(graphic: dict):
+        """Icon → red arrow → result, the reference short's way of explaining an effect over footage."""
+        icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
+        text = spoken(graphic.get("text", ""))
+        text_width = int(measure.textlength(text, font=mid))
+        total = icon.width + 36 + 130 + 28 + text_width
+        image = Image.new("RGBA", (min(W, total + 80), 240), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((0, 0, image.width - 1, 239), radius=34, fill=(8, 10, 22, 175))
+        x, middle = 40, 120
+        image.alpha_composite(icon, (x, middle - icon.height // 2))
+        x += icon.width + 36
+        draw.polygon([(x, middle - 20), (x + 72, middle - 20), (x + 72, middle - 46), (x + 130, middle),
+                      (x + 72, middle + 46), (x + 72, middle + 20), (x, middle + 20)], fill=HOT + (255,))
+        x += 130 + 28
+        draw.text((x, middle), text, font=mid, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        return image
+
     def faded(image, alpha: float):
         if alpha >= 1:
             return image
@@ -362,15 +436,23 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             plan["capture"] = capture
             plan["pages"] = [Image.open(folder / name).convert("RGB") for name in capture["states"]]
             seconds = max(seconds, screen_timeline(len(capture["taps"]))[2])
+        if scene.get("kind") == "art":
+            seconds = max(seconds, float(scene.get("seconds", 0)))
+            picture, (_, _, box_w, box_h) = art(scene["image"]).convert("RGB"), CLIP_BOX
+            fit = max(box_w / picture.width, box_h / picture.height) * ART_ZOOM  # covers the box even fully zoomed in
+            plan["art"] = picture.resize((int(picture.width * fit) + 1, int(picture.height * fit) + 1))
         if scene.get("kind") == "clip":
             seconds = max(seconds, float(scene.get("seconds", 0)))
             card = scene.get("card")
             if card:
                 plan["card_icon"] = art(card["image"]).convert("RGBA").resize((150, 150))
+            if scene.get("graphic"):
+                plan["graphic_art"] = graphic_image(scene["graphic"])
         if scene.get("kind") == "cards":
-            plan["cards"] = [card_image(card) for card in scene["cards"]]
+            grow = card_row(len(scene["cards"]))[0] / 310
+            plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
             if "reveal" in scene:
-                plan["chosen"] = card_image(scene["cards"][scene["reveal"]], 1.18)
+                plan["chosen"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18)
         elif scene.get("images"):
             plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
@@ -392,11 +474,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
         scene, cards = plan["scene"], plan["cards"]
-        gap = (W - 3 * 310) // 4
+        width, xs = card_row(len(cards))
         reveal = scene.get("reveal")
         for index, card in enumerate(cards):
             enter = ease((t - 0.08 * index) / 0.28)
-            x, y = gap + index * (310 + gap), top + int(90 * (1 - enter))
+            x, y = xs[index], top + int(90 * (1 - enter))
             if reveal is None:
                 frame.alpha_composite(faded(card, enter), (x, y))
             elif index != reveal:
@@ -404,9 +486,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if reveal is not None:
             pop = ease(t / 0.3)
             chosen = plan["chosen"]
-            x = gap + reveal * (310 + gap) - int((chosen.width - 310) / 2 * pop)
+            x = xs[reveal] - int((chosen.width - width) / 2 * pop)
             x = max(20, min(W - chosen.width - 20, x))
-            y = top - int((chosen.height - 470) / 2 * pop)
+            y = top - int((chosen.height - cards[reveal].height) / 2 * pop)
             frame.alpha_composite(chosen if pop >= 1 else plan["cards"][reveal], (x, y))
             if pop >= 1:
                 draw.rounded_rectangle((x - 4, y - 4, x + chosen.width + 3, y + chosen.height + 3), radius=32, outline=GOLD + (255,), width=8)
@@ -486,9 +568,46 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             raise SystemExit(f"no frames in {source} from {scene.get('from', 0)} s")
         return state["last"]
 
+    banner_art: dict[str, Image.Image] = {}
+
+    def banner_image(text: str):
+        if text not in banner_art:
+            box = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), text, font=huge, stroke_width=12)
+            art_image = Image.new("RGBA", (box[2] - box[0] + 40, box[3] - box[1] + 40), (0, 0, 0, 0))
+            ImageDraw.Draw(art_image).text((20 - box[0], 20 - box[1]), text, font=huge, fill=GOLD + (255,),
+                                           stroke_width=12, stroke_fill=(120, 20, 10))
+            banner_art[text] = art_image
+        return banner_art[text]
+
+    def draw_art(frame, plan: dict, t: float) -> None:
+        """The illustration cropped to the footage box, pushing in, with the AI tag on its lower-right corner."""
+        picture, zoom = plan["art"], art_zoom(t, plan["seconds"]) / ART_ZOOM
+        width, height = int(picture.width * zoom), int(picture.height * zoom)
+        left, top = (width - cw) // 2, (height - ch) // 2
+        frame.paste(picture.resize((width, height)).crop((left, top, left + cw, top + ch)), (cx, cy))
+        tag_draw = ImageDraw.Draw(frame)
+        right, bottom = cx + cw - 24, cy + ch - 24
+        box = tag_draw.textbbox((0, 0), AI_TAG, font=tiny)
+        tag_draw.rounded_rectangle((right - (box[2] - box[0]) - 36, bottom - (box[3] - box[1]) - 28, right, bottom),
+                                   radius=18, fill=(0, 0, 0, 170))
+        tag_draw.text((right - 18, bottom - 14), AI_TAG, font=tiny, fill=WHITE + (255,), anchor="rd")
+
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
         frame.paste(clip_frame(scene, fresh), (cx, cy))
+        graphic = scene.get("graphic")
+        if graphic:
+            look = graphic_look(t, float(graphic.get("at", 0.6)))
+            if look:
+                image = plan["graphic_art"]
+                top = cy + int(ch * 0.52) + int(40 * (1 - look))
+                frame.alpha_composite(faded(image, look), ((W - image.width) // 2, top))
+        for banner in scene.get("banners", []):
+            look = banner_look(t, float(banner["at"]))
+            if look:
+                image = banner_image(banner["text"])
+                image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
+                frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
         card = scene.get("card")
         if card:
             rise = ease(t / 0.25)  # from the first frame: the card stands where the caption was
@@ -528,10 +647,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         # a headline that carries over from the scene before stays put instead of fading in again
         carried = index > 0 and title == spoken(plans[index - 1]["scene"].get("title", ""))
         rise = 1.0 if carried else ease(t / 0.25)
-        has_art = scene.get("kind") in ("cards", "screen", "clip") or plan.get("icons")
+        has_art = scene.get("kind") in ("cards", "screen", "clip", "art") or plan.get("icons")
         y = 300
         if scene.get("kind") == "clip":  # footage first, so a two-line headline stays on top of it
             draw_clip(frame, draw, plan, t, fresh)
+        if scene.get("kind") == "art":
+            draw_art(frame, plan, t)
         if title:
             y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
                          headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
