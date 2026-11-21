@@ -25,7 +25,11 @@ scene's "hook": {"image", "name", "text", "claim"} lays one big augment card ove
 the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
-"五連殺" announcement big) and holds. "say" and "end" are optional: a scene without a
+"五連殺" announcement big) and holds. "music": {"file", "volume", "under_voice"} lays a
+looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
+times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
+at the end; a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
+moment. "say" and "end" are optional: a scene without a
 voice line lasts its "seconds" and its "sub" is spread over them.
 
 Scene kinds: "clip" plays gameplay footage (scripts/replay_clips.py records
@@ -286,6 +290,41 @@ def audio_offsets(scenes: list[dict], seconds: list[float]) -> list[float | None
         out.append(at)
         played[clip] = at + length_s
     return out
+
+
+def sound_cues(scenes: list[dict], seconds: list[float]) -> list[tuple[float, str, float]]:
+    """Each scene's "sfx" at its time in the film: (seconds from the start, sound, volume)."""
+    cues, start = [], 0.0
+    for scene, length_s in zip(scenes, seconds):
+        for cue in scene.get("sfx", []):
+            cues.append((round(start + float(cue.get("at", 0)), 3), cue["sound"], float(cue.get("volume", 1.0))))
+        start += length_s
+    return sorted(cues)
+
+
+def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tuple[float, float, float]]:
+    """The music bed's level in each scene (start, end, gain): "volume", times "under_voice"
+    where the scene has a voice line, or times the scene's own "bed" (say 0.3 under the
+    game's kill announcements)."""
+    out, start = [], 0.0
+    for scene, length_s in zip(scenes, seconds):
+        factor = scene.get("bed", music.get("under_voice", 0.5) if scene.get("say") else 1.0)
+        out.append((round(start, 3), round(start + length_s, 3), float(music.get("volume", 0.2)) * float(factor)))
+        start += length_s
+    return out
+
+
+def bed_expression(gains: list[tuple[float, float, float]], ramp: float = 0.15) -> str:
+    """An ffmpeg volume expression holding each scene's level and gliding over 2 x `ramp`
+    seconds where it changes."""
+    expr = f"{gains[-1][2]:.4f}"
+    for (_, edge, before), (_, _, after) in reversed(list(zip(gains, gains[1:]))):
+        if abs(after - before) < 1e-6:
+            continue
+        lo, hi = edge - ramp, edge + ramp
+        glide = f"{before:.4f}+({after - before:.4f})*(t-{lo:.3f})/{2 * ramp:.3f}"
+        expr = f"if(lt(t,{lo:.3f}),{before:.4f},if(lt(t,{hi:.3f}),{glide},{expr}))"
+    return expr
 
 
 def check_lines(board: dict) -> list[str]:
@@ -831,7 +870,32 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
             handle.write(f"file '{padded}'\n")
     loudness = ["-af", GAME_LOUDNESS, "-ar", "48000"] if board.get("game_audio") else []  # loudnorm would otherwise output 96 kHz
-    run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *loudness,
+    music = board.get("music")
+    scenes_, lengths = [plan["scene"] for plan in plans], [plan["seconds"] for plan in plans]
+    cues = sound_cues(scenes_, lengths)
+    if not music and not cues:
+        run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *loudness,
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
+        return
+    same = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
+    inputs, graph, mixed = [], [f"[1:a]{same}[base]"], ["[base]"]
+    if music:
+        inputs += ["-stream_loop", "-1", "-i", str(fetch(music["file"], cache, base))]
+        fade = max(total - 1.5, 0)
+        graph.append(f"[2:a]atrim=0:{total:.3f},{same},volume='{bed_expression(bed_gains(scenes_, lengths, music))}':eval=frame,"
+                     f"afade=t=out:st={fade:.3f}:d=1.5[bed]")
+        mixed.append("[bed]")
+    for number, (at, sound, gain) in enumerate(cues):
+        inputs += ["-i", str(fetch(sound, cache, base))]
+        delay = int(round(at * 1000))
+        graph.append(f"[{2 + bool(music) + number}:a]{same},adelay={delay}|{delay},volume={gain:.3f}[fx{number}]")
+        mixed.append(f"[fx{number}]")
+    final = f"amix=inputs={len(mixed)}:duration=first:normalize=0"
+    if board.get("game_audio"):
+        final += f",{GAME_LOUDNESS},aresample=48000"
+    graph.append("".join(mixed) + final + "[mix]")
+    run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *inputs,
+        "-filter_complex", ";".join(graph), "-map", "0:v", "-map", "[mix]",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
 
 

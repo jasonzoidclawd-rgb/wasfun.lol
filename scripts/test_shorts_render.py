@@ -139,6 +139,34 @@ class ShortsRenderTests(unittest.TestCase):
         # a focus near the edge never shows anything outside the footage
         self.assertEqual(render.zoom_box(9.0, {"at": 0, "scale": 2.0, "focus": [0.0, 1.0]}, 1000, 1000), (0, 500, 500, 1000))
 
+    def test_sound_effects_land_at_their_scene_time_in_the_film(self):
+        # Jason 2026-11-21 docked v6 for having no sound effects or music
+        scenes = [{"kind": "clip"}, {"kind": "clip", "sfx": [{"at": 0.6, "sound": "whoosh.wav", "volume": 0.8}]},
+                  {"kind": "clip", "sfx": [{"sound": "hit.wav"}]}]
+        self.assertEqual(render.sound_cues(scenes, [2.0, 3.0, 4.0]), [(2.6, "whoosh.wav", 0.8), (5.0, "hit.wav", 1.0)])
+
+    def test_the_music_bed_dips_under_a_voice_and_where_a_scene_asks(self):
+        scenes = [{"say": "當杰西拿到老練狙擊手"}, {}, {"bed": 0.3}]
+        gains = render.bed_gains(scenes, [2.0, 3.0, 4.0], {"volume": 0.2, "under_voice": 0.5})
+        self.assertEqual([(s, e) for s, e, _ in gains], [(0.0, 2.0), (2.0, 5.0), (5.0, 9.0)])
+        self.assertEqual([round(g, 4) for _, _, g in gains], [0.1, 0.2, 0.06])
+        expression = render.bed_expression(gains)
+        # holds 0.1 until just before the first change, glides, then holds the later levels
+        self.assertTrue(expression.startswith("if(lt(t,1.850),0.1000,if(lt(t,2.150),"))
+        self.assertIn("0.2000", expression)
+        self.assertTrue(expression.endswith("0.0600))))"))
+        self.assertEqual(render.bed_expression([(0, 2, 0.2), (2, 5, 0.2)]), "0.2000")
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "numpy is not installed")
+    def test_our_own_music_loops_on_the_bar_and_comes_out_the_same_each_run(self):
+        import numpy
+        import shorts_sounds as sounds
+
+        first = sounds.music(numpy.random.default_rng(1), bars=2)
+        self.assertEqual(first.size, round(2 * 4 * 60 / 128 * sounds.RATE))  # 2 bars at 128 BPM
+        self.assertTrue(numpy.array_equal(first, sounds.music(numpy.random.default_rng(1), bars=2)))
+        self.assertLess(numpy.max(numpy.abs(first)), 1.0)
+
     def test_a_build_row_is_checked_like_every_other_line(self):
         # Jason 2026-11-21: weave the build in; item names are on screen, so they go through the ledger check
         board = {"scenes": [{"kind": "clip", "clip": "a.webm",
