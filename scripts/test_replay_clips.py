@@ -279,5 +279,20 @@ class RecordingBodyTests(unittest.TestCase):
         self.assertFalse(rc.recording_body(window, Path("/tmp/x"), enforce=False)["enforceFrameRate"])
 
 
+class HoldKeyTests(unittest.TestCase):
+    def test_a_key_holder_without_permission_stops_before_any_replay_opens(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "replays"
+            binary = Path(tmp) / "bin" / "hold_key"
+            binary.parent.mkdir()
+            binary.write_text("")
+            denied = mock.Mock(returncode=3)
+            with mock.patch.object(rc.subprocess, "run", return_value=denied) as run:
+                with self.assertRaises(SystemExit) as stop:
+                    rc.hold_key_binary(out)
+            self.assertIn("Accessibility", str(stop.exception))
+            self.assertEqual(run.call_args.args[0], [str(binary), "8", "0"])
+
+
 if __name__ == "__main__":
     unittest.main()
