@@ -149,7 +149,8 @@ a checked-in snapshot only drifts.
   changes, one of the four labels each, derived from sources, never by hand).
   `python3 scripts/intel_ledger.py report` prints the counts and the in-game test queue.
 - IndexNow: the 23:30 UTC `verify-live-seo.yml` run, after the live checks pass,
-  sends only sitemap URLs whose `lastmod` moved (`scripts/indexnow_submit.py`;
+  sends guides and patch notes whose text changed, and data pages only in the
+  days after a game patch, at most 2,000 a day (`scripts/indexnow_submit.py`;
   repository variable `WASFUN_INDEXNOW=off` stops it).
 - Overlay match telemetry: `/api/telemetry/upload` stores each batch in R2 with
   a Supabase receipt, then drains it into Supabase `telemetry_matches` /

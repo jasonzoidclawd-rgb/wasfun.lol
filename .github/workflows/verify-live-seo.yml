@@ -68,8 +68,10 @@ jobs:
         run: python3 scripts/verify_live_entity_routes.py --base-url "$BASE_URL"
 
       # Runs only after the checks above pass on the live site, once a day
-      # (the 23:30 run, after the 22:00 data refresh has deployed), so Bing and
-      # the other IndexNow engines re-crawl the pages that refresh changed.
+      # (the 23:30 run, after the 22:00 data refresh has deployed): guides and
+      # patch notes whose text changed, plus, in the days after a game patch,
+      # at most 2,000 data pages a day (no data page on a statistics-only day;
+      # Bing flagged the daily full push as batch mode on 2026-11-22).
       # Every language is sent: the site is self-hosted, so a page that renders
       # on demand costs no hosting quota (see the script's docstring).
       # Set the repository variable WASFUN_INDEXNOW=off to stop it.

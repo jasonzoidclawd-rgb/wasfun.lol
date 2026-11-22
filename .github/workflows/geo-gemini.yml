@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '17 10 * * 4'
   workflow_dispatch:
+    inputs:
+      model:
+        description: 'Gemini model (empty = gemini-flash-latest)'
+        required: false
+        default: ''
 
 concurrency:
   group: geo-gemini
@@ -26,6 +31,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ inputs.model }}
     steps:
       - uses: actions/checkout@v4
 

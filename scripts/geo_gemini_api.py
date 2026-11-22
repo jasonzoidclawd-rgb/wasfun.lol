@@ -46,9 +46,19 @@ def http_post(url: str, body: bytes, headers: dict[str, str]) -> Any:
 
 
 def describe_error(exc: Exception) -> str:
-    if isinstance(exc, urllib.error.HTTPError):
-        return f"HTTP {exc.code}"
-    return type(exc).__name__
+    """HTTP status plus the API's own reason (which quota, which model), never the request."""
+    if not isinstance(exc, urllib.error.HTTPError):
+        return type(exc).__name__
+    try:
+        reason = json.loads(exc.read().decode("utf-8")).get("error", {}).get("message", "")
+    except Exception:  # noqa: BLE001 - the status alone is still a usable gap
+        reason = ""
+    reason = " ".join(reason.split())[:240]
+    return f"HTTP {exc.code}" + (f" ({reason})" if reason else "")
+
+
+# After this many quota refusals in a row the rest would be refused too: stop asking.
+MAX_429_IN_A_ROW = 3
 
 
 def row_from_answer(question: dict[str, Any], answer: dict[str, Any], *, run: int, at: str) -> dict[str, Any]:
@@ -68,14 +78,22 @@ def row_from_answer(question: dict[str, Any], answer: dict[str, Any], *, run: in
 def run(questions: list[dict[str, Any]], key: str, *, runs: int = 2, model: str = DEFAULT_MODEL,
         post: Post = http_post, sleep: Callable[[float], None] = time.sleep) -> list[dict[str, Any]]:
     rows = []
+    refused_in_a_row = 0
     for n in range(1, runs + 1):
         for question in questions:
             at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            if refused_in_a_row >= MAX_429_IN_A_ROW:
+                rows.append({"id": question["id"], "engine": "gemini-api", "kind": "api", "run": n, "at": at,
+                             "error": f"not asked after {MAX_429_IN_A_ROW} HTTP 429 in a row", "wasfun": None})
+                continue
             body = json.dumps({"contents": [{"parts": [{"text": question["q"]}]}], "tools": [{"google_search": {}}]}).encode()
             try:
                 answer = post(API.format(model=model), body, {"x-goog-api-key": key})
                 rows.append(row_from_answer(question, answer, run=n, at=at))
+                refused_in_a_row = 0
             except Exception as exc:  # noqa: BLE001 - one failed question is a gap, the rest still run
+                is_quota = isinstance(exc, urllib.error.HTTPError) and exc.code == 429
+                refused_in_a_row = refused_in_a_row + 1 if is_quota else 0
                 rows.append({"id": question["id"], "engine": "gemini-api", "kind": "api", "run": n, "at": at,
                              "error": describe_error(exc), "wasfun": None})
             sleep(PAUSE_S)
@@ -105,7 +123,12 @@ def render(rows: list[dict[str, Any]], *, model: str | None, missing_key: bool =
     if no_search:
         lines.append("- 沒上網查：" + " ".join(dict.fromkeys(no_search)))
     if failed:
-        lines.append("- 沒答到（不算進分母）：" + "、".join(f"{r['id']} {r['error']}" for r in failed))
+        lines.append(f"- 沒答到（不算進分母）：{len(failed)} 題次")
+        by_error = collections.defaultdict(list)
+        for row in failed:
+            by_error[row["error"]].append(row["id"])
+        for error, ids in by_error.items():
+            lines.append(f"  - {error}：" + " ".join(dict.fromkeys(ids)))
     rivals = collections.Counter(s for r in answered for s in r["sites"] if "wasfun" not in s.lower())
     if rivals:
         lines.append("- 最常被引用的別家（題次）：" + "、".join(f"{s} {n}" for s, n in rivals.most_common(8)))
