@@ -25,7 +25,7 @@
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/ezreal/em_ezreal_easyez_01_inventory.png",
         "at": 0.3
       },
-      "from": 0.15
+      "from": 0.05
     },
     {
       "kind": "clip",
@@ -44,8 +44,8 @@
       "kind": "clip",
       "clip": "ezreal-455.webm",
       "tag": "Calculated from Riot's numbers, not tested in game [[c:ez-q-cd-auto-en]]",
-      "say": "Mystic Punch: one auto, and Q is back zero point nine five seconds after the cast. [[c:ez-augment-text-en]] [[c:ez-q-cd-auto-en]]",
-      "sub": "*Mystic Punch*: one auto, *Q* back *0.95 s* after the cast [[c:ez-augment-text-en]] [[c:ez-q-cd-auto-en]]",
+      "say": "Mystic Punch: one auto brings Q back within zero point nine five seconds of the cast. [[c:ez-augment-text-en]] [[c:ez-q-cd-auto-en]]",
+      "sub": "*Mystic Punch*: one auto, *Q* back within *0.95 s* [[c:ez-augment-text-en]] [[c:ez-q-cd-auto-en]]",
       "graphic": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mysticpunch_small.png",
         "text": "On-hit reduces cooldowns [[c:ez-augment-text-en]]",

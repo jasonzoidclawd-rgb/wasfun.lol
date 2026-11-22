@@ -64,8 +64,9 @@ should spot during recording"). He caught that EZ's autos shorten Q; the cut sho
 - While watching each clip, note what happens between ability casts: autos, on-hit procs, resets, stacks. For
   every item and augment, read its Riot text (stringtable plus bin values) and ask what it changes in what you
   see: cooldown refunds on hit or on auto, haste, attack speed, stacking. EZ example: Mystic Punch refunds
-  1.25 s per basic attack (`ARAM_MysticPunch` CooldownRefund; the wiki says basic attacks only, though Q applies
-  on-hit), and Q refunds 1.5 s of its own cooldown on hit (`CDRefund`).
+  1.25 s on-hit (`ARAM_MysticPunch` CooldownRefund; Riot's text says 「命中效果」/"On-Hit", the wiki says basic attacks
+  only, and Q 「可附加命中效果」, so whether Q triggers it is unverified), and Q refunds 1.5 s of its own cooldown on
+  hit (`CDRefund`).
 - Turn each interaction into the number a viewer would care about, from Riot values (EZ: Q 2.2 s after haste,
   about 0.95 s after one auto under Mystic Punch). Label it calculated, and put each unknown in the ledger as a
   gap (Mystic Punch's `MinCDR` 0.5 is unexplained, so the 0.95 s may be floored).
@@ -79,8 +80,10 @@ should spot during recording"). He caught that EZ's autos shorten Q; the cut sho
   calculator cannot model (EZ: Mystic Punch's refund is subtracted by hand, its `MinCDR` 0.5 is in no file we have,
   runes are unknown), and when his number differs, show where the gap comes from (his 1.2 s matches 85 haste, not
   the game's 105). Then put the computed number in the ledger and the cut.
-- Read the augment's wiki or Riot text for what triggers it: Mystic Punch fires on basic attacks only, so "every Q
-  hit cuts cooldowns again" was wrong and was cut from EZ v5.
+- What triggers an effect comes from Riot's stringtable text (resolve `{{ Item_Keyword_* }}` in the same locale),
+  never from the wiki. When Riot's text and the wiki disagree and no file settles it (EZ: does Q's hit trigger
+  Mystic Punch?), neither reading goes in the video. A number that depends on a case says which case and whether it is
+  a bound (EZ: "one auto, Q back within 0.95 s" assumes Q missed; a Q hit is sooner).
 
 ## Steps
 
@@ -97,6 +100,32 @@ should spot during recording"). He caught that EZ's autos shorten Q; the cut sho
 6. Tests from `scripts/`: `python3 -m unittest test_shorts_render test_shorts_ledger test_replay_clips`.
 7. Commit explicit paths, push, send a 720p copy with SendUserFile (the project folder takes 20 MB at most:
    `scale=720:-2`, `-b:v 1200k`, `-b:a 96k`), and report sources by the four labels plus every gap.
+8. Write the upload text per platform (see "Publishing"), but upload nothing until Jason says yes for that video.
+
+## Checks that caught real mistakes (2026-11-22)
+
+- A clip scene's `"tag"` is stamped top right and checked like a voice line. A tag too wide to sit beside the
+  wasfun.lol watermark drops under it; look at a crop of the top of the footage box in both languages.
+- Changing one line moves a run's start: the English build stopped with "starts at -0.80" when a line grew. Merge
+  or shorten lines before the anchor, never move the anchor.
+- Whisper both cuts and read them against the board. "Mystic Punch" comes out as "This stick punch" (Kokoro's
+  pronunciation, not a mix problem).
+- When a colleague questions a mechanic, quote Riot's stringtable text in both languages before answering, and
+  correct the earlier claim in the thread if it came from the wiki.
+
+## Publishing
+
+Plan and handles: project memory `media-outlets` (YouTube Shorts zh-TW first, then English TikTok, handle
+@wasfunlol). Jason creates accounts and signs in himself; you fill in profile text and art once he has.
+
+- Title = the video's own two title lines (the hook number), plus `#Shorts` on YouTube.
+- Description: the hook claim with the same on-screen label (「依 Riot 數值計算，未在遊戲內實測」), the wasfun.lol
+  link, then hashtags (#大混戰 #海克斯大亂鬥 #ARAMMayhem, the champion, #英雄聯盟; English #arammayhem
+  #leagueoflegends). Same rules as the video: no win or pick rates, no other champion named, no claim the ledger
+  lacks.
+- The channel description carries Riot's fan-content notice in English ("wasfun.lol isn't endorsed by Riot
+  Games...").
+- Cover: Jason's pick, with its AI illustration stamp.
 
 ## Timing a fully narrated cut
 

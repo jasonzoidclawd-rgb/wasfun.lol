@@ -24,7 +24,7 @@
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/ezreal/em_ezreal_easyez_01_inventory.png",
         "at": 0.3
       },
-      "from": 0.78
+      "from": 0.56
     },
     {
       "kind": "clip",
@@ -54,8 +54,8 @@
       "kind": "clip",
       "clip": "ezreal-455.webm",
       "tag": "依 Riot 數值計算，未在遊戲內實測 [[c:ez-q-cd-auto]]",
-      "say": "平 A 一下，Q 施放後零點九五秒就回來 [[c:ez-q-cd-auto]]",
-      "sub": "平 A 一下，*Q* 施放後 *0.95 秒*就回來 [[c:ez-q-cd-auto]]"
+      "say": "平 A 一下，Q 施放後最慢零點九五秒就回來 [[c:ez-q-cd-auto]]",
+      "sub": "平 A 一下，*Q* 施放後最慢 *0.95 秒*就回來 [[c:ez-q-cd-auto]]"
     },
     {
       "kind": "clip",
