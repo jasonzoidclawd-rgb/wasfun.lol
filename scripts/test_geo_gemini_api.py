@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The Gemini API answer-share run over fake API answers."""
 
+import io
 import json
 import unittest
 import urllib.error
@@ -78,7 +79,26 @@ class GeminiAnswerShareTests(unittest.TestCase):
         self.assertIsNone(rows[0]["wasfun"])
         body = geo.render(rows, model="m")
         self.assertIn("引用 wasfun.lol 1/1", body)
-        self.assertIn("沒答到（不算進分母）：en02 HTTP 429", body)
+        self.assertIn("沒答到（不算進分母）：1 題次", body)
+        self.assertIn("  - HTTP 429：en02", body)
+
+    def test_quota_refusals_keep_the_apis_reason_and_stop_after_three_in_a_row(self):
+        # The first live run (2026-11-22) got 60 × HTTP 429 and the comment could not say which quota.
+        reason = b'{"error": {"code": 429, "message": "Quota exceeded for metric: free_tier_requests, limit: 0, model: m"}}'
+
+        def refused():
+            return urllib.error.HTTPError("u", 429, "Too Many Requests", None, io.BytesIO(reason))
+
+        post = fake_post([refused(), refused(), refused()])
+        questions = QUESTIONS + [{"id": "cn01", "lang": "zh-CN", "q": "x"}]
+        rows = geo.run(questions, "k", runs=2, post=post, sleep=lambda s: None)
+        self.assertEqual(len(post.calls), 3)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[0]["error"], "HTTP 429 (Quota exceeded for metric: free_tier_requests, limit: 0, model: m)")
+        self.assertEqual(rows[3]["error"], "not asked after 3 HTTP 429 in a row")
+        body = geo.render(rows, model="m")
+        self.assertIn("沒答到（不算進分母）：6 題次", body)
+        self.assertIn("  - not asked after 3 HTTP 429 in a row：en02 tw10 cn01", body)
 
     def test_missing_key_reports_a_gap_without_calls(self):
         body = geo.render([], model=None, missing_key=True)

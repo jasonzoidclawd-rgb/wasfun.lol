@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from indexnow_submit import (
@@ -13,7 +13,9 @@ from indexnow_submit import (
     ENDPOINT,
     PUBLIC_DIR,
     changed_urls,
+    data_pages_for_today,
     find_key,
+    own_dated,
     prerendered_only,
     run,
     sitemap_entries,
@@ -35,6 +37,23 @@ SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
 </urlset>"""
 
 
+# The structural patch published the day before NOW: day 0 of the spread.
+STATUS = json.dumps({"structural": {"patch": "26.21", "published_at": "2026-10-29T10:00:00Z"}})
+
+
+def site(sitemap: str, status: str = STATUS):
+    """A live site serving the key, the sitemap and pipeline-status.json."""
+
+    def get(url: str):
+        if url.endswith(f"/{KEY}.txt"):
+            return 200, KEY
+        if url.endswith("/data/pipeline-status.json"):
+            return (200, status) if status else (404, "")
+        return 200, sitemap
+
+    return get
+
+
 class IndexNowTests(unittest.TestCase):
     def test_only_same_host_urls_changed_inside_the_window_are_sent_once(self):
         urls = changed_urls(sitemap_entries(SITEMAP), "wasfun.lol", NOW, 26)
@@ -49,7 +68,7 @@ class IndexNowTests(unittest.TestCase):
 
     def test_submits_with_the_live_key_and_batches_at_the_protocol_limit(self):
         many = "".join(
-            f"<url><loc>https://wasfun.lol/p/{i}</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url>"
+            f"<url><loc>https://wasfun.lol/guides/g{i}</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url>"
             for i in range(BATCH_SIZE + 5)
         )
         sitemap = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{many}</urlset>'
@@ -91,6 +110,7 @@ class IndexNowTests(unittest.TestCase):
             "https://wasfun.lol/sitemap.xml": index,
             "https://wasfun.lol/sitemaps/pages.xml": pages,
             "https://wasfun.lol/sitemaps/champions.xml": champions,
+            "https://wasfun.lol/data/pipeline-status.json": STATUS,
         }
         get = lambda url: (200, bodies[url]) if url in bodies else (404, "")  # noqa: E731
         sent: list[dict] = []
@@ -132,7 +152,7 @@ class IndexNowTests(unittest.TestCase):
             "<url><loc>https://wasfun.lol/pl/items/1</loc><lastmod>2026-10-29T22:10:00Z</lastmod></url>"
             "</urlset>"
         )
-        get = lambda url: (200, KEY) if url.endswith(".txt") else (200, sitemap)  # noqa: E731
+        get = site(sitemap)
         for all_locales, expected in ((False, ["https://wasfun.lol/items/1"]), (True, ["https://wasfun.lol/items/1", "https://wasfun.lol/pl/items/1"])):
             posts: list[dict] = []
             code, report = run(
@@ -141,6 +161,58 @@ class IndexNowTests(unittest.TestCase):
             )
             self.assertEqual(code, 0, report)
             self.assertEqual(posts[0]["urlList"], expected)
+
+    def test_guides_and_patch_notes_are_dated_by_their_own_text(self):
+        self.assertTrue(own_dated("https://wasfun.lol/guides/best-augments-for-marksmen"))
+        self.assertTrue(own_dated("https://wasfun.lol/zh-TW/guides/x"))
+        self.assertTrue(own_dated("https://wasfun.lol/patch-notes"))
+        self.assertTrue(own_dated("https://wasfun.lol/ko/patch-notes/26-19"))
+        self.assertFalse(own_dated("https://wasfun.lol/guides"))
+        self.assertFalse(own_dated("https://wasfun.lol"))
+        self.assertFalse(own_dated("https://wasfun.lol/de/augments/bees"))
+
+    def test_a_statistics_only_refresh_sends_no_data_page(self):
+        # Bing flagged the daily ~12,000-URL push as batch mode (2026-11-22).
+        old_patch = json.dumps({"structural": {"published_at": "2026-10-15T10:00:00Z"}})
+        posts: list[dict] = []
+        code, report = run(
+            "https://wasfun.lol", KEY, now=NOW, get=site(SITEMAP, old_patch),
+            post=lambda url, body: posts.append(json.loads(body)) or 200,
+        )
+        self.assertEqual(code, 0, report)
+        self.assertEqual([p["urlList"] for p in posts], [["https://wasfun.lol/guides/best-augments-for-marksmen"]])
+        self.assertIn("data pages: 0 sent today (day 15", report[1])
+
+    def test_after_a_patch_data_pages_go_out_a_capped_slice_a_day_main_languages_first(self):
+        pages = ["https://wasfun.lol/pl/items/1", "https://wasfun.lol/items/1", "https://wasfun.lol/pl/items/2",
+                 "https://wasfun.lol/items/2", "https://wasfun.lol/de/items/1"]
+        entries = [(url, datetime(2026, 10, 29, 22, 10, tzinfo=timezone.utc)) for url in pages]
+        entries.append(("https://wasfun.lol/items/old", datetime(2026, 10, 1, tzinfo=timezone.utc)))
+        published = datetime(2026, 10, 29, 10, 0, tzinfo=timezone.utc)
+        slices = []
+        for day in range(4):
+            now = published + timedelta(days=day, hours=13)
+            urls, index, total = data_pages_for_today(entries, "wasfun.lol", now, published, 2)
+            self.assertEqual((index, total), (day, 5))
+            slices.append(urls)
+        self.assertIn("de", PRERENDERED_CODES)
+        self.assertNotIn("pl", PRERENDERED_CODES)
+        self.assertEqual(slices, [
+            ["https://wasfun.lol/items/1", "https://wasfun.lol/items/2"],
+            ["https://wasfun.lol/de/items/1", "https://wasfun.lol/pl/items/1"],
+            ["https://wasfun.lol/pl/items/2"],
+            [],
+        ])
+
+    def test_an_unknown_patch_date_sends_no_data_page(self):
+        posts: list[dict] = []
+        code, report = run(
+            "https://wasfun.lol", KEY, now=NOW, get=site(SITEMAP, ""),
+            post=lambda url, body: posts.append(json.loads(body)) or 200,
+        )
+        self.assertEqual(code, 0, report)
+        self.assertEqual([p["urlList"] for p in posts], [["https://wasfun.lol/guides/best-augments-for-marksmen"]])
+        self.assertIn("structural patch date unknown", report[1])
 
     def test_nothing_is_sent_when_the_key_file_is_not_live(self):
         posts: list[bytes] = []
