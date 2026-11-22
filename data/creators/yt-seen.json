@@ -1,0 +1,39 @@
+{
+ "note": "YouTube uploads the daily Chrome routine has handled for youtube creators in data/creators/sources.json (value = claims / no-claims / skipped-cap). Per run and channel it reads at most 2 new uploads, the most-viewed first; the rest of that run's new uploads are marked skipped-cap (owner request 2026-11-22: add 防御塔质检员 and 显眼煲 to the daily run).",
+ "seen": {
+  "fytzjy": {
+   "fnzvWQJJQIE": "skipped-cap",
+   "ruKkukKs9HE": "skipped-cap",
+   "WsWdo9rX58g": "skipped-cap",
+   "emtOb3vcMDo": "skipped-cap",
+   "me9AFUm5YJI": "skipped-cap",
+   "qTaaLUrjwFk": "skipped-cap",
+   "HTHWKB-Fyjc": "claims",
+   "PNqV-tdULl0": "skipped-cap",
+   "YSC8dZ61Ib0": "skipped-cap",
+   "tweF2E9wps0": "skipped-cap",
+   "56Z7wCOw_EE": "skipped-cap",
+   "lcOmvrbcSW0": "skipped-cap",
+   "ERrb6o63iWY": "skipped-cap",
+   "XRBS8FNseOc": "skipped-cap",
+   "diJHOZqTnAg": "claims"
+  },
+  "xianyanbao": {
+   "W_z821Z4VJU": "skipped-cap",
+   "bQwddCz53Dg": "no-claims",
+   "U5jJbYQ-4B0": "skipped-cap",
+   "mn_Zl3dtEiQ": "skipped-cap",
+   "UVYFfzYl0gs": "skipped-cap",
+   "RaKq5UWgYrs": "skipped-cap",
+   "xENA2fy36y4": "skipped-cap",
+   "7YYtBQwfWvg": "claims",
+   "GAv8ij_lhas": "skipped-cap",
+   "WlBG_U5uSYo": "skipped-cap",
+   "Q9cKT0HkLTI": "skipped-cap",
+   "ABT3zDnBRfk": "skipped-cap",
+   "LLx4rAAzUek": "skipped-cap",
+   "KCYhhPOEVTs": "skipped-cap",
+   "VIXtCv_pVm4": "skipped-cap"
+  }
+ }
+}

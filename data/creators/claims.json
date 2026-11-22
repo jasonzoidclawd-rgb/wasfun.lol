@@ -1601,5 +1601,220 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-11-21"
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b0143e3000000001b01ec62",
+  "url": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "erdeng-6b0143e3-tickle-ad-to-as",
+  "t": "0:04",
+  "claim": "搔癢怪獸會把額外攻擊力換成攻速，普攻另外附帶魔法傷害，所以靠攻擊力打傷害的英雄拿了反而變弱。",
+  "augment": "tickle-monster",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json TickleMonster ADMultiplier 1.75 / CalcASVal 0.0175, Calc_OnHitDamage 5→50",
+    "note": "CDragon 26.23：每 1 點攻擊力換 1.75% 攻速，普攻命中附帶 5～50 魔法傷害（隨等級）；wikiDescription 寫的是「額外攻擊力」。我們的檔案說法一致，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b0143e3000000001b01ec62",
+  "url": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "erdeng-6b0143e3-kogmaw-w-max-hp",
+  "t": "0:18",
+  "claim": "搔癢怪獸適合大嘴：大嘴 W 的普攻加傷是目標最大生命的百分比魔法傷害，攻擊力被換掉也不受影響，攻速變快反而打更多下。",
+  "champion": "kogmaw",
+  "augment": "tickle-monster",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json KogMawBioArcaneBarrage MaxHealthDamage 2.25-6.75 by rank (+APRatio 0.015)",
+    "note": "W 加傷只吃技能等級和 AP（每 100 AP +1.5%），不吃攻擊力；我們的檔案說法一致，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b0143e3000000001b01ec62",
+  "url": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "erdeng-6b0143e3-xinzhao-passive-heal-as",
+  "t": "0:26",
+  "claim": "趙信被動每第三下普攻回血，攻速越快回血的頻率越高，所以趙信也適合搔癢怪獸。",
+  "champion": "xinzhao",
+  "augment": "tickle-monster",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json XinZhaoP HealHPRatio / HealAPRatio (0.4, +0.1 at 6, +0.2 at 11)",
+    "note": "被動治療按「每第三下」觸發，次數隨攻速等比增加；我們的檔案說法一致，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b0143e3000000001b01ec62",
+  "url": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "erdeng-6b0143e3-tap-dancer-stack-cap",
+  "t": "0:36",
+  "claim": "搔癢怪獸配輕舞飛揚，打一波小兵就能把攻速疊到上千。",
+  "augment": "tap-dancer",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_TapDancer MSPerHit 10, StackDuration 5, MaxStack 100, MSToASConversion 0.001 (Stat 7 = move_speed)",
+    "note": "每下普攻 +10 跑速、每層 5 秒且命中刷新；攻速 = 總跑速 × 0.1%。tooltip 寫「無限疊」，但資料有 MaxStack 100，上限有沒有生效是缺口（另有跑速軟上限，不在我們的檔案裡）。照字面「上千 %」攻速需要約 10000 總跑速：上限 100 層時最多 +1000 跑速，一波小兵（幾十下）兩種假設都到不了，這部分是 wrong 的方向；待驗 V40 量上限"
+   }
+  ],
+  "measure": "自訂大混戰：拿輕舞飛揚，對訓練假人在 5 秒內不斷普攻、累計 150 下以上，讀增益圖示上的層數",
+  "predictions": [
+   {
+    "hypothesis": "MaxStack 100 有生效",
+    "formula": "min(150, 100)",
+    "expected": 100
+   },
+   {
+    "hypothesis": "照 tooltip 無上限",
+    "formula": "150",
+    "expected": 150
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HTHWKB-Fyjc",
+  "url": "https://www.youtube.com/watch?v=HTHWKB-Fyjc",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "fytzjy-HTHWKB-Fyjc-caitlyn-traps-archmage-r",
+  "t": "2:46",
+  "claim": "凱特琳拿大法師後，放 W 陷阱也會退其他技能的冷卻，五個陷阱剛好能把大招刷回來。",
+  "champion": "caitlyn",
+  "augment": "archmage",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json archmage wikiDescription; data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+    "note": "大法師：放一招，隨機另一招退「剛放那招基礎冷卻」的 30%。凱特琳 W 是充能技，public/data/abilities.json 只有施放冷卻 0.5 秒，充能時間我們的檔案沒有（缺口）；大法師拿哪一個當「基礎冷卻」決定陷阱能不能刷大：用 0.5 秒時每次只退 0.15 秒"
+   }
+  ],
+  "measure": "自訂大混戰：凱特琳拿大法師、W 1 級，先讀 W 圖示上的充能總秒數 T；放大招後連放陷阱，每次退到大招時記下大招冷卻跳掉的秒數，算「跳掉秒數 ÷ T」",
+  "predictions": [
+   {
+    "hypothesis": "大法師用陷阱的充能時間當基礎冷卻",
+    "formula": "0.3 × T ÷ T",
+    "expected": 0.3
+   },
+   {
+    "hypothesis": "大法師用 0.5 秒施放冷卻當基礎冷卻",
+    "formula": "0.3 × 0.5 ÷ T（T 為十幾秒時 < 0.02）",
+    "expected": 0.0
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "diJHOZqTnAg",
+  "url": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "fytzjy-diJHOZqTnAg-tooth-gold-value",
+  "t": "0:13",
+  "claim": "牙仙子每撿一顆牙約等於 150 金幣的屬性。",
+  "augment": "tooth-fairy",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json tooth-fairy wikiDescription (3 lethality + 3 flat magic pen per stack); weapon-of-destiny wikiDescription gold values (50 per lethality, 66.6 per flat magic pen)",
+    "note": "只算 3 穿甲 = 3 × 50 = 150 金，數字對得上；3 法穿另值 3 × 66.6 ≈ 200 金，對法師才有用。換算金價取自 wiki 的命運之武器表，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "diJHOZqTnAg",
+  "url": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "fytzjy-diJHOZqTnAg-stormsurge-same-trigger",
+  "t": "0:35",
+  "claim": "拿牙仙子別出雷霆風暴：它觸發的條件和牙仙子一樣（2.5 秒內打掉 25% 最大生命），對多撿牙沒有幫助。",
+  "augment": "tooth-fairy",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/items.json 224646 Stormsurge wikiPassives Stormraider; public/data/augments.json tooth-fairy wikiDescription",
+    "note": "兩段 wiki 都是「2.5 秒內造成 25% 最大生命的傷害」；牙仙子寫明算減傷後的傷害，雷霆風暴的 wiki 沒寫，這點未查。說法和我們的檔案一致，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "diJHOZqTnAg",
+  "url": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+  "patch": "26.23",
+  "checked_at": "2026-11-22",
+  "id": "fytzjy-diJHOZqTnAg-axiom-arc-full-refund",
+  "t": "0:58",
+  "claim": "牙仙子疊高後出公理弧刃，參與擊殺甚至能退回 100% 的大招冷卻。",
+  "augment": "tooth-fairy",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/items.json 226696 Axiom Arc wikiPassives Flux (10% + 0.25% per lethality); tooth-fairy 3 lethality per tooth",
+    "note": "照 wiki：退 10% + 每點穿甲 0.25%，100% 需要 360 穿甲；只有公理弧刃 18 穿甲時約要 114 顆牙。但大混戰用的 226696 版說明只剩「大招傷害 +20%」，wiki 同段又寫 Flux 已移除：大混戰版還有沒有 Flux 是缺口"
+   }
+  ],
+  "measure": "自訂大混戰：只買公理弧刃（18 穿甲、不拿其他穿甲），大招放完立刻參與擊殺一個敵方機器人，讀大招冷卻被退回的百分比",
+  "predictions": [
+   {
+    "hypothesis": "大混戰版仍有 Flux",
+    "formula": "10% + 0.25% × 18",
+    "expected": 14.5
+   },
+   {
+    "hypothesis": "大混戰版已拿掉 Flux",
+    "formula": "0",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "id": "xianyanbao-7YYtBQwfWvg-next-season-7-items-r4",
+  "creator": "xianyanbao",
+  "video_id": "7YYtBQwfWvg",
+  "url": "https://www.youtube.com/shorts/7YYtBQwfWvg",
+  "t": "1:08",
+  "claim": "Riot 開發者影片預告：明年（2027 賽季）大混戰會開放等級上限、大招可以升到 4 級，裝備欄變 7 格，細節 1 月公布。",
+  "kind": "setting",
+  "status": "needs_test",
+  "not_formula": "還沒上線的改動，沒有數字可量；等 Riot 正式公告（patch notes 或開發者影片原文）出來後改成 official，上線後在遊戲內確認等級上限和裝備欄數",
+  "patch": "26.23",
+  "checked_at": "2026-11-22"
  }
 ]
