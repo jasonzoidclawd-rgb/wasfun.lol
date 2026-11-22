@@ -1,0 +1,46 @@
+name: GEO answer share (Gemini API)
+
+# Thursdays 18:17 Taipei (10:17 UTC), before the weekly browser run: asks the
+# 30 questions in data/seo/geo-questions.json to the free Gemini API with
+# Google Search on, twice each, and posts which sources each answer used as a
+# comment on the open `geo-report` issue. Read-only towards the repo. Without
+# GEMINI_API_KEY the comment says so and the run stays green.
+on:
+  schedule:
+    - cron: '17 10 * * 4'
+  workflow_dispatch:
+
+concurrency:
+  group: geo-gemini
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  ask:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    if: ${{ github.repository_owner == 'jasonzoidclawd-rgb' }}
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ask and post
+        run: |
+          gh label create geo-report --color 5319E7 --description "GEO answer share" 2>/dev/null || true
+          issue=$(gh issue list --label geo-report --state open --limit 1 --json number --jq '.[0].number')
+          if [ -z "$issue" ]; then
+            url=$(gh issue create --title "GEO 答案佔有率（Gemini API）" --label geo-report \
+              --body "每週四 18:17 台北自動貼上 Gemini API 的答案佔有率。由 .github/workflows/geo-gemini.yml 產生。")
+            issue="${url##*/}"
+          fi
+          python3 scripts/geo_gemini_api.py --out geo.md
+          gh issue comment "$issue" --body-file geo.md

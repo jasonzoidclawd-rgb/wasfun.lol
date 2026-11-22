@@ -10,19 +10,22 @@ import traffic_report as tr
 NOW = datetime(2026, 10, 29, 16, 7, tzinfo=timezone.utc)
 
 
-def clarity_payload(dimension, rows):
-    return [
-        {"metricName": "Traffic", "information": [
-            {"totalSessionCount": str(s), "totalBotSessionCount": str(b), "distantUserCount": str(u), dimension: key}
-            for key, s, b, u in rows
-        ]},
-        {"metricName": "ScrollDepth", "information": [{"averageScrollDepth": 40.0}]},
-    ]
-
-
-CLARITY = {
-    "Source": [("google", 25, 0, 18), ("direct", 25, 10, 9)],
-}
+# The Source answer: one row per visit source, with each metric broken out by
+# source (the 11/22 live report showed EngagementTime and ScrollDepth rows per
+# source; this fixture leaves EngagementTime out to exercise the gap line).
+SOURCE_ONLY = [
+    {"metricName": "Traffic", "information": [
+        {"totalSessionCount": str(s), "totalBotSessionCount": str(b), "distinctUserCount": str(u),
+         "pagesPerSessionPercentage": p, "Source": src}
+        for src, s, b, u, p in [
+            ("google", 25, 0, 18, 2.0), ("", 18, 10, 9, 1.0),
+            ("chatgpt.com", 6, 0, 6, 2.0), ("perplexity.ai", 1, 0, 1, 1.0),
+        ]
+    ]},
+    {"metricName": "ScrollDepth", "information": [
+        {"averageScrollDepth": 16.0, "Source": "chatgpt.com"}, {"averageScrollDepth": 99.0, "Source": "google"},
+    ]},
+]
 
 # Country x Device rows with both labels on each row: our assumption about the
 # two-dimension answer, like SOURCE_BY_URL below, not a recorded one.
@@ -89,11 +92,9 @@ def fake_fetch(fail=()):
             return SOURCE_BY_URL
         if url.startswith(tr.CLARITY_URL) and "dimension1=Country&dimension2=Device" in url:
             return COUNTRY_BY_DEVICE
+        if url.startswith(tr.CLARITY_URL) and url.endswith("dimension1=Source"):
+            return SOURCE_ONLY
         if url.startswith(tr.CLARITY_URL):
-            for dimension, rows in CLARITY.items():
-                requested = tr.CLARITY_REQUEST_NAME.get(dimension, dimension)
-                if f"dimension1={requested}" in url:
-                    return clarity_payload(requested, rows)
             raise AssertionError(url)
         if "api.github.com" in url:
             return RELEASES
@@ -190,7 +191,7 @@ class TrafficReportTests(unittest.TestCase):
         self.assertEqual([(r["key"], r["sessions"]) for r in rows["Country/Region"]["rows"]],
                          [("Germany", 30), ("Taiwan", 12), ("United States", 8)])
         self.assertEqual([(r["key"], r["sessions"]) for r in rows["Device"]["rows"]], [("PC", 37), ("Mobile", 13)])
-        self.assertEqual([(r["key"], r["sessions"]) for r in rows["Source"]["rows"]], [("direct", 25), ("google", 25)])
+        self.assertEqual([(r["key"], r["sessions"]) for r in rows["Source"]["rows"]], [("google", 25), ("(直接／未標示)", 18), ("chatgpt.com", 6), ("perplexity.ai", 1)])
         # Pages are summed over visit sources (one source per session).
         self.assertEqual(rows["URL"]["rows"][0], {"key": "https://wasfun.lol/", "sessions": 11, "bots": 3, "users": 6})
 
@@ -226,9 +227,10 @@ class TrafficReportTests(unittest.TestCase):
         # No request of its own: it reads the Source x URL answer.
         self.assertEqual(len(fetch.calls), 3)
         self.assertEqual(ai["groups"]["AI"]["sessions"], 7)
-        self.assertEqual(ai["groups"]["Google"]["sessions"], 5)
+        # Sessions per source come from the Source answer, not summed over pages.
+        self.assertEqual(ai["groups"]["Google"]["sessions"], 25)
         self.assertNotIn("Bing", ai["groups"])
-        # (4*1.5 + 2*3 + 1*1) / 7
+        # (6*2.0 + 1*1.0) / 7
         self.assertEqual(ai["groups"]["AI"]["pages_per_session"], 1.86)
         self.assertEqual(ai["ai_sources"][0], {"key": "chatgpt.com", "sessions": 6})
         self.assertEqual(ai["ai_pages"][0], {"key": "https://wasfun.lol/augments/weapon-of-destiny", "sessions": 5})
@@ -238,12 +240,16 @@ class TrafficReportTests(unittest.TestCase):
         self.assertIn("AI 助手帶來的工作階段 7（前一天 4，+3，+75%）（chatgpt.com 6、perplexity.ai 1）", body)
         self.assertIn("每工作階段頁數（Clarity 原值）：AI 1.86、Google 2.0", body)
         self.assertIn("停留時間：缺口，Clarity 沒有按來源回傳 EngagementTime（這次回傳的指標：ScrollDepth、Traffic）", body)
+        self.assertIn("捲動深度（Clarity 原值，單位未驗證）：chatgpt.com averageScrollDepth 16；google averageScrollDepth 99", body)
         self.assertIn("`/augments/weapon-of-destiny` 5", body)
         self.assertNotIn(" 0 秒", body)
 
     def test_ai_quality_failure_or_missing_token_never_sinks_the_report(self):
         self.assertEqual(tr.collect_ai_quality(tr.collect_clarity(None, fake_fetch())), {"status": "missing_secret"})
         report = tr.build_report(ENV, NOW, fake_fetch(fail=("dimension2=URL",)))
+        self.assertEqual(report["ai_quality"]["groups"]["AI"]["sessions"], 7)
+        self.assertIn("- AI 訪客看過的頁面：⚠️ HTTP 403", tr.render(report, {}))
+        report = tr.build_report(ENV, NOW, fake_fetch(fail=("dimension1=Source",)))
         self.assertEqual(report["ai_quality"], {"status": "error", "error": "HTTP 403"})
         self.assertEqual(report["clarity"]["sessions"], 50)
         self.assertIn("### AI 來源訪客（GEO）\n- ⚠️ 讀取失敗：HTTP 403", tr.render(report, {}))

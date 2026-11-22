@@ -60,8 +60,8 @@ CLARITY_REQUESTS = (
     (("Source",), ("Source",)),
     (("Source", "URL"), ("URL",)),
 )
-# The answer to this request also feeds the AI-referred visits section.
-SOURCE_URL_REQUEST = ("Source", "URL")
+# These answers also feed the AI-referred visits section, so they are kept.
+RAW_KEPT = {("Source",): "source", ("Source", "URL"): "source_url"}
 # The first live run showed that "Country/Region" is not accepted as a
 # dimension (the API silently answers with one overall row), so the request
 # says "Country".
@@ -178,14 +178,14 @@ def collect_clarity(token: str | None, fetch: Fetch = http_json) -> dict[str, An
         except Exception as exc:  # noqa: BLE001 - one failing request must not sink the report
             for dimension in feeds:
                 result["breakdowns"][dimension] = {"error": describe_error(exc)}
-            if dimensions == SOURCE_URL_REQUEST:
-                result["source_url"] = {"error": describe_error(exc)}
+            if dimensions in RAW_KEPT:
+                result[RAW_KEPT[dimensions]] = {"error": describe_error(exc)}
             continue
         rows = clarity_rows(payload)
         for dimension in feeds:
             result["breakdowns"][dimension] = {"rows": breakdown(rows, dimension)}
-        if dimensions == SOURCE_URL_REQUEST:
-            result["source_url"] = {"payload": payload}
+        if dimensions in RAW_KEPT:
+            result[RAW_KEPT[dimensions]] = {"payload": payload}
     countries = result["breakdowns"].get("Country/Region", {}).get("rows")
     if countries is None:
         errors = [b.get("error") for b in result["breakdowns"].values() if b.get("error")]
@@ -232,55 +232,63 @@ def numeric_fields(row: dict[str, Any]) -> dict[str, float]:
 
 
 def collect_ai_quality(clarity: dict[str, Any]) -> dict[str, Any]:
-    """The GEO section, read from the Source x URL answer that collect_clarity
-    already fetched (no request of its own): how many sessions each visit
-    source sent, how many pages they viewed, and which pages AI visitors read.
-    Engagement time and scroll depth are kept only if the API breaks them out
-    by source; otherwise the section reports the gap."""
+    """The GEO section, read from answers collect_clarity already fetched (no
+    request of its own). Sessions, pages per session, engagement time and
+    scroll depth per visit source come from the Source answer, one row per
+    source. The Source x URL answer only lists which pages AI visitors read:
+    a session that views three pages is in three of its rows, so its rows
+    never sum to a source's sessions (the 11/22 report showed Google 8 and
+    Bing 8 from it against 6 and 4 sessions)."""
     if clarity.get("status") == "missing_secret":
         return {"status": "missing_secret"}
-    answer = clarity.get("source_url") or {"error": clarity.get("error") or "no data"}
+    answer = clarity.get("source") or {"error": clarity.get("error") or "no data"}
     if "payload" not in answer:
         return {"status": "error", "error": answer.get("error")}
     payload = answer["payload"]
     metrics = sorted({e.get("metricName") for e in payload if isinstance(e, dict) and e.get("metricName")}) if isinstance(payload, list) else []
     groups: dict[str, dict[str, Any]] = {}
     ai_sources: dict[str, int] = {}
-    ai_pages: dict[str, int] = {}
     for row in clarity_rows(payload):
         source = row_label(row, "Source")
         group = source_group(source)
         if not group:
             continue
         sessions, _, _ = traffic_numbers(row)
-        bucket = groups.setdefault(group, {"sessions": 0, "pages_weighted": 0.0, "pages_rows": 0})
+        bucket = groups.setdefault(group, {"sessions": 0, "pages_weighted": 0.0, "pages_sessions": 0})
         bucket["sessions"] += int(sessions)
         pages = row.get("pagesPerSessionPercentage", row.get("pagesPerSession"))
         if pages is not None:
             bucket["pages_weighted"] += as_number(pages) * sessions
-            bucket["pages_rows"] += 1
+            bucket["pages_sessions"] += int(sessions)
         if group == "AI":
             ai_sources[source] = ai_sources.get(source, 0) + int(sessions)
-            url = row_label(row, "URL")
-            ai_pages[url] = ai_pages.get(url, 0) + int(sessions)
     for bucket in groups.values():
-        has_pages = bucket.pop("pages_rows") > 0 and bucket["sessions"] > 0
-        weighted = bucket.pop("pages_weighted")
-        bucket["pages_per_session"] = round(weighted / bucket["sessions"], 2) if has_pages else None
+        weighted, weight = bucket.pop("pages_weighted"), bucket.pop("pages_sessions")
+        bucket["pages_per_session"] = round(weighted / weight, 2) if weight else None
     quality: dict[str, Any] = {}
     for metric in QUALITY_METRICS:
         per_source = {}
         for row in clarity_rows(payload, metric):
             source = row_label(row, "Source")
-            if source_group(source) == "AI" or source_group(source) in dict(COMPARE_SOURCES):
+            if source_group(source):
                 per_source.setdefault(source, numeric_fields(row))
         quality[metric] = per_source
+    pages_answer = clarity.get("source_url") or {}
+    ai_pages: dict[str, int] | None = None
+    if "payload" in pages_answer:
+        ai_pages = {}
+        for row in clarity_rows(pages_answer["payload"]):
+            if source_group(row_label(row, "Source")) == "AI":
+                url = row_label(row, "URL")
+                ai_pages[url] = ai_pages.get(url, 0) + int(traffic_numbers(row)[0])
     return {
         "status": "ok",
         "metrics": metrics,
         "groups": groups,
         "ai_sources": sorted(({"key": k, "sessions": v} for k, v in ai_sources.items()), key=lambda r: (-r["sessions"], r["key"])),
-        "ai_pages": sorted(({"key": k, "sessions": v} for k, v in ai_pages.items()), key=lambda r: (-r["sessions"], r["key"])),
+        "ai_pages": None if ai_pages is None else sorted(
+            ({"key": k, "sessions": v} for k, v in ai_pages.items()), key=lambda r: (-r["sessions"], r["key"])),
+        "ai_pages_error": pages_answer.get("error"),
         "quality": quality,
     }
 
@@ -310,8 +318,10 @@ def render_ai_quality(ai: dict[str, Any], previous: dict[str, Any]) -> list[str]
             lines.append(f"- {title}（Clarity 原值，單位未驗證）：{shown}")
         else:
             lines.append(f"- {title}：缺口，Clarity 沒有按來源回傳 {metric}（這次回傳的指標：{'、'.join(ai['metrics']) or '無'}）")
-    if ai["ai_pages"]:
-        lines.append("- AI 訪客看過的頁面（工作階段）")
+    if ai["ai_pages"] is None:
+        lines.append(f"- AI 訪客看過的頁面：⚠️ {ai.get('ai_pages_error') or '沒有資料'}")
+    elif ai["ai_pages"]:
+        lines.append("- AI 訪客看過的頁面（看過該頁的工作階段，一個工作階段可算進多頁）")
         lines.extend(top_lines(ai["ai_pages"], lambda r: f"`{short_url(r['key'])}` {r['sessions']}"))
     lines.append("")
     return lines
