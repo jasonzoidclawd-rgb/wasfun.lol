@@ -558,5 +558,45 @@
     "source_ref": "Riot's en_US champion text, CommunityDragon 16.23 lol.stringtable.json (en_us), read 2026-11-22: spell_ezrealmysticshot_tooltip, spell_ezrealmysticshotextendedbelowline (\"This Ability applies {{ Item_Keyword_OnHit }} effects.\"), spell_ezrealpassive_summary. The amounts behind @Damage@ and @CDRefund@ are not used.",
     "checked_at": "2026-11-22",
     "patch": "26.23"
+  },
+  {
+    "id": "ez-q-cd",
+    "text": "Q 冷卻只剩 2.2 秒：Q 滿級 4.5 秒，基本功夫 70 加奪魄之鐮 20、終極魔劍 15，共 105 技能急速（依 Riot 數值計算，未在遊戲內實測）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic from Riot game files, not tested in game. CommunityDragon 16.23 characters/ezreal/ezreal.bin.json EzrealQ cooldownTime [5.75, 5.5, 5.25, 5.0, 4.75, 4.5, 3.5] (rank 5 = 4.5 s, as public/data/abilities.json), CDRefund 1.5. Ability haste: ARAM_BacktoBasics Haste 70 (CommunityDragon 16.23 kiwi.bin.json), Essence Reaver 3508 20 and Muramana 3042 15 (16.23 items-default.json; final items from ledger ez-build). 4.5 x 100 / (100 + 105) = 2.195 s. Gaps: the replay header records no runes (PERK0-5 = 0), so rune haste is not counted; the hit refund and Mystic Punch (CooldownRefund 1.25, MinCDR 0.5 of unknown meaning) are left out. The Replay API never shows the ability bar (tried 2026-11-22), so it could not be measured from the replay.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-q-cd-en",
+    "text": "Q's cooldown down to 2.2 s: 4.5 s at rank 5, 105 ability haste from Back To Basics 70, Essence Reaver 20 and Muramana 15 (calculated from Riot's numbers, not tested in game).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic from Riot game files, not tested in game. CommunityDragon 16.23 characters/ezreal/ezreal.bin.json EzrealQ cooldownTime [5.75, 5.5, 5.25, 5.0, 4.75, 4.5, 3.5] (rank 5 = 4.5 s, as public/data/abilities.json), CDRefund 1.5. Ability haste: ARAM_BacktoBasics Haste 70 (CommunityDragon 16.23 kiwi.bin.json), Essence Reaver 3508 20 and Muramana 3042 15 (16.23 items-default.json; final items from ledger ez-build). 4.5 x 100 / (100 + 105) = 2.195 s. Gaps: the replay header records no runes (PERK0-5 = 0), so rune haste is not counted; the hit refund and Mystic Punch (CooldownRefund 1.25, MinCDR 0.5 of unknown meaning) are left out. The Replay API never shows the ability bar (tried 2026-11-22), so it could not be measured from the replay.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-card-text",
+    "text": "選卡畫面的九張增幅卡：卡名、說明文字、標籤與稀有度照 Riot 遊戲檔繪製。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23: card layout kiwiaugmentselection uibase; DescriptionTra from maps/shipping/map30 kiwi.bin.json read through the zh_tw / en_us stringtables; rarity and augmentDisplayTags from cherry-augments.json. Slot values resolved from the same bins: Scoped Weapons RangeIncrease 75 x mRangedMultiplier 0.667 = 50 for a ranged champion; Witchful Thinking AP 20-80 by level; escAPADe ADAmp 0.15; Stats! AmountOfStatAnvils 2; Gift of the Drowned calc_bonuslethality 10-25 by level. The tag fill tint was matched by eye. Which nine cards were offered: ledger ez-offers.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-app",
+    "text": "wasfun.app：免費，Windows、Mac 都能用；選卡時每張卡標評級（依你玩的英雄）、最好那張卡的重骰機率；選角時把出裝路線加進商店。",
+    "source_kind": "wasfun_product",
+    "source_ref": "messages/zh-TW.json and messages/en.json overlay.title, overlay.lead, overlay.free_letters, overlay.free_reroll, overlay.free_champSelect, overlay.free_itemSets, overlay.readyBody, read 2026-11-22 (wasfun.app 0.3.12).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-app-tiers",
+    "text": "wasfun.app 對伊澤瑞爾的評級（11/20 資料）：第三輪基本功夫 S+、瘋狂科學家 S+、吃過路兵 A；第四輪射程強化改造 A、女巫思維 A、轉換惡作劇 S；第五輪能力值！A、溺者贈禮 S、因心成體 S+。",
+    "source_kind": "aramkit",
+    "source_ref": "https://wasfun.lol/api/overlay/data read 2026-11-22T01:51Z: tiers.provider aramkit, patch 26.23, dataDate 2026-11-20, champions.ezreal (1 = S+, 2 = S, 3 = A, as overlay/src/model/presentation.ts tierLetter). These are today's grades, not a record of what the overlay showed during the game.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
   }
 ]

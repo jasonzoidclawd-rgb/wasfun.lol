@@ -66,6 +66,11 @@ class ReplayClipTests(unittest.TestCase):
         self.assertEqual(rc.selection_name(players, "rumble"), "Yordle")
         self.assertIsNone(rc.selection_name(players, "lux"))
 
+    def test_selection_name_reads_the_raw_name_in_a_localized_client(self):
+        players = [{"championName": "伊澤瑞爾", "rawChampionName": "game_character_displayname_Ezreal",
+                    "riotIdGameName": "Blue", "summonerName": "Blue#TW2"}]
+        self.assertEqual(rc.selection_name(players, "ezreal"), "Blue#TW2")
+
     def test_rank_games_filters_by_augment_and_sorts_by_takedowns(self):
         rows = [("1", export("rumble", ["bees"], 5, 10)),
                 ("2", export("rumble", ["bees", "goliath"], 12, 20)),
