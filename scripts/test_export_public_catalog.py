@@ -275,3 +275,60 @@ class PlayablePatchOverrideTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ValueSlotTests(unittest.TestCase):
+    """A description's `@Name@` slots take the augment's own Mayhem data values."""
+
+    def test_a_slot_takes_its_data_value_times_the_multiplier(self):
+        from export_public_catalog import fill_value_slots
+        self.assertEqual(
+            fill_value_slots("增加@ADAmp*100@%物攻。", {"ADAmp": 0.15}, "zh_tw"),
+            "增加15%物攻。",
+        )
+
+    def test_the_name_is_matched_whatever_its_letter_case(self):
+        from export_public_catalog import fill_value_slots
+        self.assertEqual(fill_value_slots("@cooldown@s", {"Cooldown": 8.0}, "en"), "8s")
+
+    def test_a_slot_with_no_data_value_is_left_for_the_page_to_mask(self):
+        from export_public_catalog import fill_value_slots
+        text = "Deal @Calc_Damage@ damage every @Cooldown@ seconds (@f1@)."
+        self.assertEqual(
+            fill_value_slots(text, {"Cooldown": 8.0}, "en"),
+            "Deal @Calc_Damage@ damage every 8 seconds (@f1@).",
+        )
+        self.assertEqual(fill_value_slots(text, {}, "en"), text)
+        self.assertEqual(fill_value_slots(text, None, "en"), text)
+
+    def test_a_value_that_two_decimals_cannot_show_exactly_stays_a_slot(self):
+        # 1.66666 is neither "1.66" nor "1.67" for certain: the client's rounding is not ours to guess.
+        from export_public_catalog import fill_value_slots
+        self.assertEqual(fill_value_slots("@InverseRate@", {"InverseRate": 1.66666}, "en"), "@InverseRate@")
+        self.assertEqual(fill_value_slots("@Rate@", {"Rate": 0.6}, "en"), "0.6")
+        self.assertEqual(fill_value_slots("@Amp*100@", {"Amp": 0.075}, "en"), "7.5")
+
+    def test_the_decimal_mark_follows_the_language(self):
+        from export_public_catalog import fill_value_slots
+        self.assertEqual(fill_value_slots("@Amp*100@ %", {"Amp": 0.075}, "de"), "7,5 %")
+        self.assertEqual(fill_value_slots("@Amp*100@%", {"Amp": 0.075}, "pt_br"), "7,5%")
+        self.assertEqual(fill_value_slots("@Amp*100@%", {"Amp": 0.075}, "ja"), "7.5%")
+
+    def test_a_value_that_is_not_a_number_is_not_used(self):
+        from export_public_catalog import fill_value_slots
+        self.assertEqual(fill_value_slots("@Amp@", {"Amp": [1, 2]}, "en"), "@Amp@")
+        self.assertEqual(fill_value_slots("@Amp@", {"Amp": True}, "en"), "@Amp@")
+
+    def test_public_descriptions_are_filled_from_the_augment_values(self):
+        from export_public_catalog import add_public_localized_augment_descriptions
+        augment = {
+            "augmentId": "ARAM_escAPADe",
+            "wikiDescription": "wiki",
+            "effectTextByLocale": {
+                "zh_tw": {"desc": "增加<scaleAD>@ADAmp*100@%物攻</scaleAD>。"},
+                "de": {"desc": "Du erhältst @ADAmp*100@ % Angriffsschaden."},
+            },
+        }
+        add_public_localized_augment_descriptions(augment, {"ADAmp": 0.15})
+        self.assertEqual(augment["description_zh_TW"], "增加15%物攻。")
+        self.assertEqual(augment["description_de"], "Du erhältst 15 % Angriffsschaden.")

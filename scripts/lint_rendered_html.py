@@ -22,6 +22,11 @@ Quoted game text (Riot and wiki ability, item and augment descriptions such as
 "(+ 85.25% AP)") is not a statistics claim: its containers carry
 `data-game-text` and their subtrees are skipped. Nothing else is exempt.
 
+It also fails on a raw game-text marker a visitor or a crawler would read:
+Riot's value slot (`@ADAmp*100@`), keyword slot (`{{ Item_Keyword_OnHit }}`) or
+icon slot (`%i:scaleAD%`). This rule reads game text too, and the `content`,
+`alt`, `title` and `aria-label` attributes (meta descriptions, tooltips).
+
 Usage:
     python3 scripts/lint_rendered_html.py [--root .next/server/app]
 """
@@ -49,6 +54,11 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
     )),
 ]
 
+SLOT_RULE = "raw game-text slot"
+SLOT_PATTERN = re.compile(
+    r"@[A-Za-z][A-Za-z0-9_.:{}]*(?:\*-?[0-9.]+)?@|\{\{\s*[A-Za-z0-9_]+\s*\}\}|%i:[A-Za-z0-9_]+%"
+)
+READ_ATTRIBUTES = {"content", "alt", "title", "aria-label"}
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -64,19 +74,26 @@ class _Visible(HTMLParser):
     """Collects visible text, skipping scripts, styles and data-game-text subtrees.
 
     `parts` is all visible text; `count_parts` leaves out data-provider-counts
-    subtrees, for the count-of-games rule only.
+    subtrees, for the count-of-games rule only; `slot_parts` is everything a
+    reader or crawler gets, game text and the read attributes included, for
+    the raw-slot rule only.
     """
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self.count_parts: list[str] = []
+        self.slot_parts: list[str] = []
+        self.hidden_stack: list[str] = []  # open tags inside a script, style or template
         self.skip_stack: list[str] = []  # open tags inside a skipped subtree
         self.counts_stack: list[str] = []  # open tags inside a data-provider-counts subtree
 
     def handle_starttag(self, tag, attrs):
+        self.slot_parts.extend(v for k, v in attrs if k in READ_ATTRIBUTES and v)
         if tag in VOID:
             return
+        if self.hidden_stack or tag in ("script", "style", "template"):
+            self.hidden_stack.append(tag)
         if self.skip_stack or tag in ("script", "style", "template") or any(k == "data-game-text" for k, _ in attrs):
             self.skip_stack.append(tag)
         if self.counts_stack or any(k == "data-provider-counts" for k, _ in attrs):
@@ -85,12 +102,16 @@ class _Visible(HTMLParser):
     def handle_endtag(self, tag):
         if tag in VOID:
             return
+        if self.hidden_stack:
+            _pop_to(self.hidden_stack, tag)
         if self.skip_stack:
             _pop_to(self.skip_stack, tag)
         if self.counts_stack:
             _pop_to(self.counts_stack, tag)
 
     def handle_data(self, data):
+        if not self.hidden_stack:
+            self.slot_parts.append(data)
         if not self.skip_stack:
             self.parts.append(data)
             if not self.counts_stack:
@@ -118,6 +139,10 @@ def lint(root: Path) -> list[tuple[str, str, str]]:
             for m in pattern.finditer(text):
                 context = text[max(0, m.start() - 50) : m.end() + 30].strip()
                 problems.append((str(path.relative_to(root)), name, context))
+        text = _join(parser.slot_parts)
+        for m in SLOT_PATTERN.finditer(text):
+            context = text[max(0, m.start() - 50) : m.end() + 30].strip()
+            problems.append((str(path.relative_to(root)), SLOT_RULE, context))
     return problems
 
 
