@@ -510,5 +510,29 @@
     "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal ITEM0-5 = 3508/3146/3033/3006/3042/2501 (slot order; purchase order unknown; ITEM6 220013 is 普羅的飼料, left out). Names from the running zh_TW client's /lol-game-data/assets/v1/items.json, read 2026-11-22.",
     "checked_at": "2026-11-22",
     "patch": "26.23"
+  },
+  {
+    "id": "ez-item-text",
+    "text": "奪魄之鐮：魔法彎刀，使用技能後下一次普攻造成額外物理傷害，並獲得魔力命中效果。海克斯科技槍刃：80 魔法攻擊、40 物理攻擊、10% 全能吸血。致死宣告：30% 物理穿透，對英雄造成物理傷害時附加 40% 重創 3 秒。狂戰士護脛：30% 攻擊速度、45 跑速。終極魔劍：1000 魔力，對英雄的傷害性技能造成相當於 3%-4% 最大魔力的額外物理傷害。狂霸血甲：550 生命，增加等同 2.5% 額外生命的物理攻擊。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW item tooltips, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json (the game version of replay TW2-464911244 is 16.23.839), read 2026-11-22: ids 3508, 3146, 3033, 3006, 3042, 2501, checked against the default (en) file of the same version.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-kit-text",
+    "text": "伊澤瑞爾的 Q 祕術射擊造成物理傷害，可附加命中效果，命中目標時所有技能冷卻縮短；被動咒能高漲：技能每次命中都提升攻速，最多 5 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW champion data, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/champions/81.json, read 2026-11-22: spells[0].dynamicDescription (「造成 @Damage@ 物理傷害 (可附加命中效果)」, cooldown refund on hit) and passive 咒能高漲. The amounts behind @Damage@ and @CDRefund@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-spells",
+    "text": "26.23 同一場大混戰，伊澤瑞爾整場大絕（R）只放了 7 次，Q 535 次、W 259 次、E 102 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal SPELL1_CAST 535, SPELL2_CAST 259, SPELL3_CAST 102, SPELL4_CAST 7. When in the game the 7 R casts happened is not in the file; 基本功夫 was the third augment (ez-augments).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
   }
 ]
