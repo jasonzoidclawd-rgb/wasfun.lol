@@ -12,6 +12,7 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { EntityFrame, frameGrade } from "@/components/entities/EntityFrame";
 import { LetterChip } from "@/components/grades/LetterChip";
 import type { Rarity } from "@/lib/score/engine";
+import { HeadlinerBackdrop } from "@/components/headliners/HeadlinerBackdrop";
 import type { LocalizedHeadliner } from "@/lib/headliners";
 import type { PickCard, PickPayload } from "@/lib/score/pick-payload";
 import type { BuildItemInfo, ChampionBuilds } from "@/lib/champions/champion-builds";
@@ -431,8 +432,9 @@ function HeadlinerNote({ bands }: { bands: LocalizedHeadliner[] }) {
             type="button"
             onClick={() => setChosen(chosen === b.id ? null : b.id)}
             aria-pressed={chosen === b.id}
-            className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${chosen === b.id ? "border-[var(--color-text-primary)]" : "border-[var(--color-border-hover)] text-[var(--color-text-secondary)]"}`}
+            className={`group relative isolate min-h-11 overflow-hidden rounded-lg border px-3 text-sm font-semibold [text-shadow:0_1px_2px_rgb(0_0_0/0.9)] ${chosen === b.id ? "border-[var(--color-text-primary)]" : "border-[var(--color-border-hover)] text-[var(--color-text-secondary)]"}`}
           >
+            <HeadlinerBackdrop bandId={b.id} scrim="even" />
             {b.title}
           </button>
         ))}

@@ -1,0 +1,162 @@
+{
+  "cdragonVersion": "16.23.8406595+branch.releases-16-23.content.release",
+  "bands": {
+    "kda": {
+      "kind": "keyart",
+      "match": "progression track `kda` = Kiwi_GoH_KDA",
+      "art": {
+        "src": "/headliners/kda-art.webp",
+        "width": 720,
+        "height": 439,
+        "bytes": 24928,
+        "source": "plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwis32026/progression/kda_bg.kiwi_s3_2026.png"
+      }
+    },
+    "pentakill": {
+      "kind": "keyart",
+      "match": "progression track `pentakill` = Kiwi_GoH_Pentakill",
+      "art": {
+        "src": "/headliners/pentakill-art.webp",
+        "width": 720,
+        "height": 439,
+        "bytes": 20220,
+        "source": "plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwis32026/progression/pentakill_bg.kiwi_s3_2026.png"
+      }
+    },
+    "heartsteel": {
+      "kind": "keyart",
+      "match": "progression track `heartsteel` = Kiwi_GoH_Heartsteel",
+      "art": {
+        "src": "/headliners/heartsteel-art.webp",
+        "width": 720,
+        "height": 439,
+        "bytes": 18942,
+        "source": "plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwis32026/progression/heartsteel_bg.kiwi_s3_2026.png"
+      }
+    },
+    "true-damage": {
+      "kind": "keyart",
+      "match": "progression track `truedamage` = Kiwi_GoH_TrueDamage",
+      "art": {
+        "src": "/headliners/true-damage-art.webp",
+        "width": 720,
+        "height": 439,
+        "bytes": 31308,
+        "source": "plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwis32026/progression/truedamage_bg.kiwi_s3_2026.png"
+      }
+    },
+    "superfans": {
+      "kind": "keyart",
+      "match": "progression track `worlds` = Kiwi_GoH_Worlds (client title Superfans)",
+      "art": {
+        "src": "/headliners/superfans-art.webp",
+        "width": 720,
+        "height": 439,
+        "bytes": 26746,
+        "source": "plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwis32026/progression/worlds_bg.kiwi_s3_2026_kda3.png"
+      }
+    },
+    "command-line": {
+      "kind": "stage",
+      "match": "GameStart_CommandLine announcement draws BandLogo_PROJECT_Background + BandLogo_PROJECT_v2",
+      "art": {
+        "src": "/headliners/command-line-art.webp",
+        "width": 720,
+        "height": 360,
+        "bytes": 13370,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_project_background.png"
+      },
+      "logo": {
+        "src": "/headliners/command-line-logo.webp",
+        "width": 320,
+        "height": 285,
+        "bytes": 19714,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_project_v2.png"
+      }
+    },
+    "cafe-cuties": {
+      "kind": "stage",
+      "match": "file name BandLogo_CafeCuties (the GameStart_CafeCuties announcement draws BandLogo_CafeCuties_* parts)",
+      "logo": {
+        "src": "/headliners/cafe-cuties-logo.webp",
+        "width": 320,
+        "height": 369,
+        "bytes": 17446,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_cafecuties.png"
+      }
+    },
+    "space-groove": {
+      "kind": "stage",
+      "match": "GameStart_Disco announcement draws BandLogo_SpaceGroove",
+      "logo": {
+        "src": "/headliners/space-groove-logo.webp",
+        "width": 271,
+        "height": 279,
+        "bytes": 9384,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_spacegroove.png"
+      }
+    },
+    "bee-band": {
+      "kind": "stage",
+      "match": "GameStart_Bees announcement draws BandLogo_Bees_Background + BandLogo_Bees",
+      "art": {
+        "src": "/headliners/bee-band-art.webp",
+        "width": 720,
+        "height": 360,
+        "bytes": 17568,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_bees_background.png"
+      },
+      "logo": {
+        "src": "/headliners/bee-band-logo.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 25712,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_bees.png"
+      }
+    },
+    "bit-rush": {
+      "kind": "stage",
+      "match": "GameStart_Arcade announcement draws BandLogo_Arcade (Kiwi_GoH_Arcade, client title Bit Rush)",
+      "logo": {
+        "src": "/headliners/bit-rush-logo.webp",
+        "width": 320,
+        "height": 121,
+        "bytes": 4200,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_arcade.png"
+      }
+    },
+    "debonair": {
+      "kind": "stage",
+      "match": "GameStart_Debonair announcement draws BandLogo_Debonair",
+      "logo": {
+        "src": "/headliners/debonair-logo.webp",
+        "width": 320,
+        "height": 399,
+        "bytes": 23396,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_debonair.png"
+      }
+    },
+    "la-ilusion": {
+      "kind": "stage",
+      "match": "GameStart_LaIlusion announcement draws BandLogo_LaIlusion_LogoOnly_01",
+      "logo": {
+        "src": "/headliners/la-ilusion-logo.webp",
+        "width": 320,
+        "height": 249,
+        "bytes": 31776,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_bandlogo_lailusion_logoonly_01.png"
+      }
+    },
+    "maestro": {
+      "kind": "stage",
+      "match": "GameStart_Maestro announcement draws Band_Background_Maestro",
+      "art": {
+        "src": "/headliners/maestro-art.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 3396,
+        "source": "game/assets/maps/particles/kiwi/kiwi_s3_band_background_maestro.png"
+      }
+    }
+  }
+}
