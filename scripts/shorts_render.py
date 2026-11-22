@@ -25,7 +25,8 @@ scene's "hook": {"image", "name", "text", "claim"} lays one big augment card ove
 the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
-"五連殺" announcement big) and holds. "music": {"file", "volume", "under_voice"} lays a
+"五連殺" announcement big) and holds. "sticker": {"image", "at"} pops a sticker (a Riot
+emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
 at the end; a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
@@ -249,6 +250,15 @@ def graphic_look(t: float, at: float) -> float | None:
     if t < at:
         return None
     return ease((t - at) / 0.35)
+
+
+def sticker_look(t: float, at: float) -> tuple[float, float] | None:
+    """Scale and opacity of an opening sticker shown from `at` seconds: it pops past full size, then stays."""
+    k = t - at
+    if k < 0:
+        return None
+    scale = 1.0 + 0.25 * ease(k / 0.12) - 0.25 * ease((k - 0.12) / 0.2)
+    return scale, min(1.0, 0.4 + k / 0.1)
 
 
 def card_row(count: int) -> tuple[int, list[int]]:
@@ -619,6 +629,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["graphic_art"] = graphic_image(scene["graphic"])
             if scene.get("hook"):
                 plan["hook_art"] = hook_image(scene["hook"])
+            if scene.get("sticker"):
+                plan["sticker_art"] = art(scene["sticker"]["image"]).convert("RGBA").resize((300, 300))
             if scene.get("build"):
                 plan["build_art"] = build_image(scene["build"])
         if scene.get("kind") == "cards":
@@ -816,6 +828,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if plan.get("hook_art") is not None:  # on from the first frame: the hook is already there when the video starts
             hook = plan["hook_art"]
             frame.alpha_composite(hook, ((W - hook.width) // 2, cy + (ch - hook.height) // 2))
+        if plan.get("sticker_art") is not None:  # over the hook card's upper-right corner, or the band's
+            look = sticker_look(t, float(scene["sticker"].get("at", 0.2)))
+            if look:
+                size = int(300 * look[0])
+                sticker = faded(plan["sticker_art"].resize((size, size)), look[1])
+                frame.alpha_composite(sticker, (W - 30 - 150 - size // 2, cy + 20 + 150 - size // 2))
 
     video = work / "video.mp4"
     encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),

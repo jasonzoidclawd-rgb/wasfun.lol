@@ -305,6 +305,42 @@ class ShortsRenderTests(unittest.TestCase):
             # the six green item icons sit over the top of the footage band
             self.assertGreater(sum(1 for r, g, b in row.getdata() if g > 150 and r < 120 and b < 120), 6 * 60 * 60)
 
+    def test_an_opening_sticker_pops_in_and_stays(self):
+        # owner 2026-11-22: an opening sticker beside the hook card (二等饼干's 比讚); it overshoots, then settles
+        self.assertIsNone(render.sticker_look(0.1, at=0.2))
+        scale, alpha = render.sticker_look(0.3, at=0.2)
+        self.assertGreater(scale, 1.0)
+        self.assertGreater(alpha, 0.5)
+        self.assertEqual(render.sticker_look(0.8, at=0.2), (1.0, 1.0))
+        self.assertEqual(render.sticker_look(30.0, at=0.2), (1.0, 1.0))
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and Path(CJK_FONT).exists() and importlib.util.find_spec("PIL"),
+                         "needs ffmpeg, Pillow and a CJK font")
+    def test_a_sticker_sits_on_the_hook_cards_upper_right_corner(self):
+        from PIL import Image
+
+        def corner(sticker):
+            with tempfile.TemporaryDirectory() as folder:
+                work = Path(folder)
+                Image.new("RGB", (64, 64), (40, 90, 200)).save(work / "icon.png")
+                Image.new("RGBA", (64, 64), (255, 0, 255, 255)).save(work / "sticker.png")
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=320x180:d=2:r=30",
+                                "-c:v", "libx264", str(work / "clip.mp4")], check=True)
+                scene = {"kind": "clip", "clip": "clip.mp4", "seconds": 1.2,
+                         "hook": {"image": "icon.png", "name": "名", "text": "說明", "claim": "一句"}}
+                if sticker:
+                    scene["sticker"] = {"image": "sticker.png", "at": 0.1}
+                out = work / "out.mp4"
+                (work / "tmp").mkdir()
+                render.render({"header": ["一", "二"], "scenes": [scene]}, out, Path(CJK_FONT), work / "tmp", work)
+                still = work / "f.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+                box = Image.open(still).convert("RGB").crop((700, 384, 1080, 700))
+                return sum(1 for r, g, b in box.getdata() if r > 200 and b > 200 and g < 80)
+
+        self.assertEqual(corner(False), 0)
+        self.assertGreater(corner(True), 150 * 150)  # a magenta sticker over the card's upper-right corner
+
     def test_a_conversion_graphic_eases_in_and_stays(self):
         # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated
         self.assertIsNone(render.graphic_look(0.5, at=0.6))
