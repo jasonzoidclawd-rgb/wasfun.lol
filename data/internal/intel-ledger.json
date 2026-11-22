@@ -507,6 +507,11 @@
      "kind": "ours:wiki",
      "ref": "public/data/augments.json bouncing-bees wikiDescription",
      "note": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription（data: auto-update 2026-11-18 起）",
+     "note": "wiki 文字從「50%–100%（依等級）」改成「60% of the triggering attack's damage」；是 26.23 改版還是 wiki 更正不知道，所以兩個預測都留著"
     }
    ],
    "label": "unverified",
@@ -515,9 +520,14 @@
    "test": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害",
    "predictions": [
     {
-     "hypothesis": "wiki：基礎 1 次 + 三階各 +1，共 4 次彈跳，每次 100%",
+     "hypothesis": "舊 wiki（26.22 時）：基礎 1 次 + 三階各 +1，共 4 次彈跳，滿等每次 100%",
      "formula": "1 + 4 × 1.0",
      "expected": 5
+    },
+    {
+     "hypothesis": "現行 wiki（2026-11-18 起）：4 次彈跳，每次 60%",
+     "formula": "1 + 4 × 0.6",
+     "expected": 3.4
     },
     {
      "hypothesis": "影片：總共約 11 倍",
@@ -1388,6 +1398,465 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6afd5440-diadem-100ap",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "怕沒魔力時可出低語之環（升成 Diadem of Songs 後 1000 法力），配沒有魔力也沒問題等於 100 AP，還保留 100% 基礎回魔。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:22"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 2526 Whispering Circlet / 2530 Diadem of Songs",
+     "note": "2530：200 生命、8% 治療護盾強度、1000 法力、100% 基礎回魔，2250 金（影片出裝欄的 2250 那格）；1000/10 = 100 AP。它要先以低語之環（300 法力）靠「法力湧流」累積 360 最大法力才轉型，轉換後這段還會不會累積見 V37"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-manaflow-still-transforms",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "拿了沒有魔力也沒問題，大天使之杖、低語之環的「法力湧流」仍會累積最大法力並照常轉型（影片直接用轉型後的熾天使、冠冕來算）。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3003 Archangel's Staff Manaflow / 2526 Whispering Circlet Manaflow",
+     "note": "大天使：命中技能 +5 最大法力（對英雄 ×2），最多 5 層、8 秒回 1 層，累積 360 轉型；增幅把「來自裝備的法力」轉成 AP，湧流加的最大法力算不算、計數會不會停，資料看不出"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "大天使：命中技能 +5 最大法力（對英雄 ×2），最多 5 層、8 秒回 1 層，累積 360 轉型；增幅把「來自裝備的法力」轉成 AP，湧流加的最大法力算不算、計數會不會停，資料看不出",
+   "predictions": [
+    {
+     "hypothesis": "湧流照常累積，36 次英雄命中（360 ÷ 10）就轉型",
+     "formula": "ceil(360 / (5×2)) = 36 ≤ 40",
+     "expected": 1
+    },
+    {
+     "hypothesis": "法力被轉換後湧流不再累積，永不轉型",
+     "formula": "累積 0",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V36",
+    "kb:V37"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6afd5440-nmnp-rate-26-23",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題：裝備給的法力每 10 點換成 1 點 AP（26.23）。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:07"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json NoManaNoProblem (scripts/cdragon_formulas.py augment no-mana-no-problem)",
+     "note": "26.23：Calc_ManaToAP 10、Calc_APPerMana 1.0，另把總 AP 再提高 APAmp 15%（影片沒提這 15%）"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/undocumented-changes.json NoManaNoProblem numeric 2026-11-18",
+     "note": "26.22 是每 10 點換 0.8 AP，26.23 改成 1.0；Riot 26.23 公告沒寫這項（riot: not-listed），所以只能標 unverified，不是 official。舊的 fytzjy Ryze 那列寫 0.8 是 26.22 的值"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-roa-155",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題配一件疊滿的時光之杖（75 AP、800 法力），這件裝備給 155 AP。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:15"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 6657 Rod of Ages",
+     "note": "45 AP、500 法力，每 60 秒 +3 AP、+30 法力，10 層 = 75 AP、800 法力；75 + 800/10 = 155，和影片相同。再乘增幅的總 AP +15% 是 178.25，影片沒算這 15%"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-seraph-180",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題配一件熾天使之擁（大天使轉型後，70 AP、1000 法力），這件裝備等於給 180 AP。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:11"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3040 Seraph's Embrace / 3003 Archangel's Staff",
+     "note": "熾天使 70 AP + 1000 法力 ÷ 10 = 170；影片的 180 只有在「敬畏」（額外法力轉 AP）仍讀得到被轉掉的 1000 法力、比例 1% 時才湊得到。3040 的敬畏比例在我們的資料是空白（大天使 3003 是 1%），而且被轉換的法力還算不算「額外法力」資料看不出，見 V36。不論哪種，影片都沒算增幅本身的總 AP +15%"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "熾天使 70 AP + 1000 法力 ÷ 10 = 170；影片的 180 只有在「敬畏」（額外法力轉 AP）仍讀得到被轉掉的 1000 法力、比例 1% 時才湊得到。3040 的敬畏比例在我們的資料是空白（大天使 3003 是 1%），而且被轉換的法力還算不算「額外法力」資料看不出，見 V36。不論哪種，影片都沒算增幅本身的總 AP +15%",
+   "predictions": [
+    {
+     "hypothesis": "敬畏仍讀得到被轉換的裝備法力",
+     "formula": "(70 + 600/10 + 600×1%) × 1.15",
+     "expected": 156.4
+    },
+    {
+     "hypothesis": "法力轉掉後額外法力為 0，敬畏不給 AP",
+     "formula": "(70 + 600/10) × 1.15",
+     "expected": 149.5
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afd5440-six-item-1000ap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "沒有魔力也沒問題配時光之杖、大天使→熾天使、盧登回音、低語之環→冠冕、死亡之帽、虛空之杖，AP 可以超過 1000。",
+   "patch": "26.23",
+   "augment": "no-mana-no-problem",
+   "champion": null,
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afd5440000000001c031cf1",
+     "at": "0:17"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 6657 / 3040 / 6655 / 2530 / 3089 / 3135",
+     "note": "出裝欄 6 格以價格對應（2600 / 2900 / 2750 / 2250 / 3500 / 3000）。裝備 AP 75+70+100+0+130+95 = 470，法力 800+1000+600+1000 = 3400 → 340 AP，合計 810（不算敬畏）。死亡之帽 30% 與增幅 15% 若相乘 810×1.3×1.15 = 1211，若相加 810×1.45 = 1174.5；兩種都過 1000，所以結論不靠疊法，只靠我們自己的資料（unverified）。時光杖沒疊滿（45 AP、500 法力）也有 780×1.45 = 1131"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6afea6d5-purist-cdr-stacking",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "技能急速約 310 時等於減 76% 冷卻；再加純粹 - 法師的 10% 冷卻縮減，合計減 86%（提莫大約兩秒多一個蘑菇）。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "teemo",
+   "first_seen_at": "2026-11-20",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afea6d50000000025013e11",
+     "at": "0:24"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster Calc_CDR 0.1",
+     "note": "310 急速：1 − 100/410 = 75.6%，這部分對。純粹另給 10% 冷卻縮減，和急速是相加（86%）、相乘（1 − 0.244×0.9 = 78.0%）還是換算成急速，資料看不出，見 V38。急速 310 本身要靠低音轟鳴的臨時攻速被換算（V24，已有那列 erdeng-6af0342f-purist-converts-temp-as），出裝欄 6 件我們無法從圖示全部對出"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json TeemoR; public/data/abilities.json Teemo R",
+     "note": "我們的檔案沒有提莫大招的充能時間（只有施放間隔 0.25 秒、MaxAmmo），所以「兩秒多一個蘑菇」算不出來，是缺口"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "310 急速：1 − 100/410 = 75.6%，這部分對。純粹另給 10% 冷卻縮減，和急速是相加（86%）、相乘（1 − 0.244×0.9 = 78.0%）還是換算成急速，資料看不出，見 V38。急速 310 本身要靠低音轟鳴的臨時攻速被換算（V24，已有那列 erdeng-6af0342f-purist-converts-temp-as），出裝欄 6 件我們無法從圖示全部對出",
+   "predictions": [
+    {
+     "hypothesis": "10% 冷卻縮減和急速換算的縮減相加",
+     "formula": "7 × (1 − 100/200 − 0.10)",
+     "expected": 2.8
+    },
+    {
+     "hypothesis": "兩者相乘",
+     "formula": "7 × 100/200 × 0.9",
+     "expected": 3.15
+    },
+    {
+     "hypothesis": "10% 先換成約 11.1 急速再一起算",
+     "formula": "7 × 100/(200 + 11.1)",
+     "expected": 3.32
+    }
+   ],
+   "related": [
+    "kb:V38"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6afff74a-jhin-fourth-shot-bee",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "燼拿彈跳蜜蜂特別合：蜜蜂照觸發那一發普攻的傷害算，所以第 4 發子彈（必定暴擊）彈出去的蜜蜂也一樣痛，彈個四五次就能把後排打掉。",
+   "patch": "26.23",
+   "augment": "bouncing-bees",
+   "champion": "jhin",
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afff74a000000002b03a98d",
+     "at": "0:20"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json JhinPassive FourthShotDamageMult 1.5, FourthShotExecutePercent 15/20/25%（6、11 級各 +5%）",
+     "note": "第 4 發暴擊倍率取 FourthShotDamageMult = 1.5 是我們的讀法（另有 CritReductionPercent 0.25，兩者關係檔案看不出）；已損生命加傷是照主目標還是照被彈到的目標算，也是缺口，這個測試用滿血目標把它排除。「彈四五次」的次數問題見 V25"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）",
+   "predictions": [
+    {
+     "hypothesis": "蜜蜂複製整發傷害（含第 4 發暴擊）",
+     "formula": "0.6",
+     "expected": 0.6
+    },
+    {
+     "hypothesis": "蜜蜂只算未暴擊的普攻傷害",
+     "formula": "0.6 ÷ 1.5",
+     "expected": 0.4
+    }
+   ],
+   "related": [
+    "kb:V39"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-kogmaw-w-max-hp",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "搔癢怪獸適合大嘴：大嘴 W 的普攻加傷是目標最大生命的百分比魔法傷害，攻擊力被換掉也不受影響，攻速變快反而打更多下。",
+   "patch": "26.23",
+   "augment": "tickle-monster",
+   "champion": "kogmaw",
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json KogMawBioArcaneBarrage MaxHealthDamage 2.25-6.75 by rank (+APRatio 0.015)",
+     "note": "W 加傷只吃技能等級和 AP（每 100 AP +1.5%），不吃攻擊力；我們的檔案說法一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-tap-dancer-stack-cap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "搔癢怪獸配輕舞飛揚，打一波小兵就能把攻速疊到上千。",
+   "patch": "26.23",
+   "augment": "tap-dancer",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:36"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_TapDancer MSPerHit 10, StackDuration 5, MaxStack 100, MSToASConversion 0.001 (Stat 7 = move_speed)",
+     "note": "每下普攻 +10 跑速、每層 5 秒且命中刷新；攻速 = 總跑速 × 0.1%。tooltip 寫「無限疊」，但資料有 MaxStack 100，上限有沒有生效是缺口（另有跑速軟上限，不在我們的檔案裡）。照字面「上千 %」攻速需要約 10000 總跑速：上限 100 層時最多 +1000 跑速，一波小兵（幾十下）兩種假設都到不了，這部分是 wrong 的方向；待驗 V40 量上限"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "每下普攻 +10 跑速、每層 5 秒且命中刷新；攻速 = 總跑速 × 0.1%。tooltip 寫「無限疊」，但資料有 MaxStack 100，上限有沒有生效是缺口（另有跑速軟上限，不在我們的檔案裡）。照字面「上千 %」攻速需要約 10000 總跑速：上限 100 層時最多 +1000 跑速，一波小兵（幾十下）兩種假設都到不了，這部分是 wrong 的方向；待驗 V40 量上限",
+   "predictions": [
+    {
+     "hypothesis": "MaxStack 100 有生效",
+     "formula": "min(150, 100)",
+     "expected": 100
+    },
+    {
+     "hypothesis": "照 tooltip 無上限",
+     "formula": "150",
+     "expected": 150
+    }
+   ],
+   "related": [
+    "kb:V40"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-tickle-ad-to-as",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "搔癢怪獸會把額外攻擊力換成攻速，普攻另外附帶魔法傷害，所以靠攻擊力打傷害的英雄拿了反而變弱。",
+   "patch": "26.23",
+   "augment": "tickle-monster",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:04"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json TickleMonster ADMultiplier 1.75 / CalcASVal 0.0175, Calc_OnHitDamage 5→50",
+     "note": "CDragon 26.23：每 1 點攻擊力換 1.75% 攻速，普攻命中附帶 5～50 魔法傷害（隨等級）；wikiDescription 寫的是「額外攻擊力」。我們的檔案說法一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-xinzhao-passive-heal-as",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "趙信被動每第三下普攻回血，攻速越快回血的頻率越高，所以趙信也適合搔癢怪獸。",
+   "patch": "26.23",
+   "augment": "tickle-monster",
+   "champion": "xinzhao",
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:26"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json XinZhaoP HealHPRatio / HealAPRatio (0.4, +0.1 at 6, +0.2 at 11)",
+     "note": "被動治療按「每第三下」觸發，次數隨攻速等比增加；我們的檔案說法一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-HTHWKB-Fyjc-caitlyn-traps-archmage-r",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "凱特琳拿大法師後，放 W 陷阱也會退其他技能的冷卻，五個陷阱剛好能把大招刷回來。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "caitlyn",
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=HTHWKB-Fyjc",
+     "at": "2:46"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json archmage wikiDescription; data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+     "note": "大法師：放一招，隨機另一招退「剛放那招基礎冷卻」的 30%。凱特琳 W 是充能技，public/data/abilities.json 只有施放冷卻 0.5 秒，充能時間我們的檔案沒有（缺口）；大法師拿哪一個當「基礎冷卻」決定陷阱能不能刷大：用 0.5 秒時每次只退 0.15 秒"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "大法師：放一招，隨機另一招退「剛放那招基礎冷卻」的 30%。凱特琳 W 是充能技，public/data/abilities.json 只有施放冷卻 0.5 秒，充能時間我們的檔案沒有（缺口）；大法師拿哪一個當「基礎冷卻」決定陷阱能不能刷大：用 0.5 秒時每次只退 0.15 秒",
+   "predictions": [
+    {
+     "hypothesis": "大法師用陷阱的充能時間當基礎冷卻",
+     "formula": "0.3 × T ÷ T",
+     "expected": 0.3
+    },
+    {
+     "hypothesis": "大法師用 0.5 秒施放冷卻當基礎冷卻",
+     "formula": "0.3 × 0.5 ÷ T（T 為十幾秒時 < 0.02）",
+     "expected": 0.0
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-X2x3WjmCmIs-armored-impact-pool",
    "bucket": "meta",
    "kind": "pool",
@@ -1471,6 +1940,101 @@
    ],
    "label": "official",
    "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-diJHOZqTnAg-axiom-arc-full-refund",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "牙仙子疊高後出公理弧刃，參與擊殺甚至能退回 100% 的大招冷卻。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+     "at": "0:58"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 226696 Axiom Arc wikiPassives Flux (10% + 0.25% per lethality); tooth-fairy 3 lethality per tooth",
+     "note": "照 wiki：退 10% + 每點穿甲 0.25%，100% 需要 360 穿甲；只有公理弧刃 18 穿甲時約要 114 顆牙。但大混戰用的 226696 版說明只剩「大招傷害 +20%」，wiki 同段又寫 Flux 已移除：大混戰版還有沒有 Flux 是缺口"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "照 wiki：退 10% + 每點穿甲 0.25%，100% 需要 360 穿甲；只有公理弧刃 18 穿甲時約要 114 顆牙。但大混戰用的 226696 版說明只剩「大招傷害 +20%」，wiki 同段又寫 Flux 已移除：大混戰版還有沒有 Flux 是缺口",
+   "predictions": [
+    {
+     "hypothesis": "大混戰版仍有 Flux",
+     "formula": "10% + 0.25% × 18",
+     "expected": 14.5
+    },
+    {
+     "hypothesis": "大混戰版已拿掉 Flux",
+     "formula": "0",
+     "expected": 0
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-diJHOZqTnAg-stormsurge-same-trigger",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "拿牙仙子別出雷霆風暴：它觸發的條件和牙仙子一樣（2.5 秒內打掉 25% 最大生命），對多撿牙沒有幫助。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+     "at": "0:35"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 224646 Stormsurge wikiPassives Stormraider; public/data/augments.json tooth-fairy wikiDescription",
+     "note": "兩段 wiki 都是「2.5 秒內造成 25% 最大生命的傷害」；牙仙子寫明算減傷後的傷害，雷霆風暴的 wiki 沒寫，這點未查。說法和我們的檔案一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-diJHOZqTnAg-tooth-gold-value",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "牙仙子每撿一顆牙約等於 150 金幣的屬性。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+     "at": "0:13"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json tooth-fairy wikiDescription (3 lethality + 3 flat magic pen per stack); weapon-of-destiny wikiDescription gold values (50 per lethality, 66.6 per flat magic pen)",
+     "note": "只算 3 穿甲 = 3 × 50 = 150 金，數字對得上；3 法穿另值 3 × 66.6 ≈ 200 金，對法師才有用。換算金價取自 wiki 的命運之武器表，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -1620,6 +2184,29 @@
    "label": "unverified",
    "verdict": "holds",
    "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-7YYtBQwfWvg-next-season-7-items-r4",
+   "bucket": "mechanism",
+   "kind": "setting",
+   "statement": "Riot 開發者影片預告：明年（2027 賽季）大混戰會開放等級上限、大招可以升到 4 級，裝備欄變 7 格，細節 1 月公布。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/shorts/7YYtBQwfWvg",
+     "at": "1:08"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
    "test": null,
    "predictions": null,
    "related": []
@@ -2615,8 +3202,8 @@
    ],
    "label": "unverified",
    "verdict": "open",
-   "gap": "影片說約 11 倍；wiki 推算 1 + 4 次彈跳 = 5 倍；CDragon 沒這張卡的數值，影響評分與指南數字",
-   "test": "自訂遊戲：伊澤瑞爾 18 級、三階任務做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次：總傷害 ÷ 一般普攻傷害，5 = wiki、11 = 影片",
+   "gap": "影片說約 11 倍；舊 wiki（每次 100%）推算 1 + 4 次彈跳 = 5 倍，2026-11-18 起 wiki 改寫每次 60% = 3.4 倍；CDragon 沒這張卡的數值，影響評分與指南數字",
+   "test": "自訂遊戲：伊澤瑞爾 18 級、三階任務做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次：總傷害 ÷ 一般普攻傷害，5 = 舊 wiki、3.4 = 現行 wiki、11 = 影片",
    "who": "J",
    "state": "開放",
    "lead": {
@@ -2913,6 +3500,146 @@
    ]
   },
   {
+   "id": "kb:V35",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "一轉就贏（ARAM_SpinToWin）哪些技能算「旋轉技能」",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V35"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "Riot 資料沒有名單：kiwi.bin 條目只有數值與 RootSpell，Arena 的 map30.bin 條目也一樣，261 個英雄檔沒有旋轉標籤或只出現在選過這張卡的 25 位英雄身上的未解雜湊（2026-11-20 在 CDragon latest 查，雜湊以 SpinDamageAmp_Ult = {90a024ae} 驗過算法）；站上目前只標 Riot 技能說明寫到旋轉的 13 招（25 位中 11 位），另 14 位一招都沒標",
+   "test": "自訂大混戰：拿到一轉就贏後，對木樁逐一只放 Q、W、E、R（被動能觸發的也試），每放一招看卡片上的「造成傷害」計數有沒有增加：增加 = 這招算、不動 = 不算。先測沒標到技能的 14 位（安比薩、劫、夜曲、拉姆斯、阿姆姆、阿璃、埃可尚、娜菲芮、賈克斯、雷尼克頓、雷玟、雷珂煞、赫克林、趙信），再抽查已標的 13 招",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V36",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "沒有魔力也沒問題把裝備法力轉成 AP 後，大天使 / 熾天使的「敬畏」還讀不讀得到那些法力（creator lead 6afd5440000000001c031cf1 0:11）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V36"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說一件熾天使給 180 AP，只有敬畏仍讀到 1000 法力（1%）時才成立；決定這張增幅配眼淚裝的實際 AP",
+   "test": "自訂大混戰、1 級、無 AP 符文：拿這張增幅、只買大天使之杖、不放技能，讀面板 AP：156.4 = 敬畏仍算、149.5 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afd5440000000001c031cf1",
+    "t": "0:11"
+   },
+   "related": [
+    "creator:erdeng-6afd5440-manaflow-still-transforms"
+   ]
+  },
+  {
+   "id": "kb:V37",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "拿沒有魔力也沒問題後，大天使 / 低語之環的「法力湧流」還會不會累積並轉型（creator lead 6afd5440000000001c031cf1 0:11）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V37"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片的出裝直接用熾天使、冠冕的數字；不會轉型的話這套出裝的 AP 要重算",
+   "test": "自訂大混戰：拿這張增幅、只買大天使之杖，對敵方英雄命中技能 40 次（36 次就該轉），看是否變成熾天使之擁",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afd5440000000001c031cf1",
+    "t": "0:11"
+   },
+   "related": [
+    "creator:erdeng-6afd5440-manaflow-still-transforms"
+   ]
+  },
+  {
+   "id": "kb:V38",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "純粹 - 法師的 10% 冷卻縮減和技能急速怎麼疊（creator lead 6afea6d50000000025013e11 0:24）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V38"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 310 急速 + 純粹 = 減 86% 冷卻；相乘只有 78%，提莫蘑菇、大招循環的節奏都看這點",
+   "test": "自訂大混戰、提莫 1 級、不買攻速裝：拿純粹、把面板急速湊到 100，讀 Q（基礎 7 秒）冷卻：2.8 秒 = 相加、3.15 = 相乘、3.32 = 換成約 11 急速",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afea6d50000000025013e11",
+    "t": "0:24"
+   },
+   "related": [
+    "creator:erdeng-6afea6d5-purist-cdr-stacking"
+   ]
+  },
+  {
+   "id": "kb:V39",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "彈跳蜜蜂的蜜蜂算不算第 4 發子彈的暴擊（燼，creator lead 6afff74a000000002b03a98d 0:20）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V39"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說燼第 4 發彈出的蜜蜂一樣痛；wiki 只寫「觸發那次普攻傷害的 60%」，暴擊算不算沒寫，決定燼和暴擊英雄拿這張的價值",
+   "test": "自訂大混戰、燼不買暴擊裝：兩個滿血同護甲的敵方機器人站近，放 W 後用第 4 發打其中一個，蜜蜂傷害 ÷ 主目標傷害：0.6 = 含暴擊、0.4 = 不含（以 FourthShotDamageMult 1.5 算）",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afff74a000000002b03a98d",
+    "t": "0:20"
+   },
+   "related": [
+    "creator:erdeng-6afff74a-jhin-fourth-shot-bee"
+   ]
+  },
+  {
    "id": "kb:V4",
    "bucket": "question",
    "kind": "open_question",
@@ -2933,6 +3660,83 @@
    "test": "照 [RIOT] 26.22 改數字，重算估算",
    "who": "R（已有）→ 高玩專區串",
    "state": "開放，可直接做",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V40",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "輕舞飛揚的跑速層數有沒有上限（creator lead 6b0143e3000000001b01ec62 0:36）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V40"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說配搔癢怪獸一波小兵攻速疊上千；tooltip 寫無限疊，CDragon 有 MaxStack 100，上限決定這張卡在長團戰能疊多高",
+   "test": "自訂大混戰：拿輕舞飛揚，對假人 5 秒內連續普攻累計 150 下以上，讀增益圖示層數：100 = 上限生效、150 = 無上限",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b0143e3000000001b01ec62",
+    "t": "0:36"
+   },
+   "related": [
+    "creator:erdeng-6b0143e3-tap-dancer-stack-cap"
+   ]
+  },
+  {
+   "id": "kb:V41",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "大法師退冷卻時，充能技（凱特琳 W 陷阱）用哪個「基礎冷卻」（creator lead fytzjy HTHWKB-Fyjc 2:46）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V41"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說五個陷阱剛好刷回一次大招；用 0.5 秒施放冷卻算每次只退 0.15 秒，用充能時間算才可能刷大，結論適用所有充能技",
+   "test": "自訂大混戰：凱特琳拿大法師、W 1 級，先讀 W 充能總秒數 T，放大後連放陷阱，退到大招時記跳掉秒數：≈ 0.3T = 用充能時間、≈ 0.15 秒 = 用施放冷卻",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V42",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "大混戰版公理弧刃還有沒有擊殺退大招（Flux）（creator lead fytzjy diJHOZqTnAg 0:58）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V42"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說牙仙子疊高後參與擊殺能退 100% 大招；226696 版說明只剩大招傷害 +20%，wiki 同段寫 Flux 已移除",
+   "test": "自訂大混戰：只買公理弧刃（18 穿甲），放大後參與擊殺，讀大招冷卻退回比例：14.5% = 有 Flux、0 = 沒有",
+   "who": "J",
+   "state": "開放",
    "lead": null,
    "related": []
   },

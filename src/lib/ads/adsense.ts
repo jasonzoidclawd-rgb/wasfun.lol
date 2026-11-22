@@ -1,14 +1,15 @@
 /**
  * AdSense publisher identity, from NEXT_PUBLIC_ADSENSE_CLIENT ("ca-pub-<digits>").
- * The same id feeds the ad tag, the ownership meta tag Google reads during
- * site review, and /ads.txt. Anything else counts as unset.
+ * This id feeds the ad tag and ownership meta tag Google reads during site
+ * review. public/ads.txt is static and checked against it in tests so it never
+ * disappears when the build host overrides environment variables.
  */
 export function adsensePublisherId(client: string | undefined): string | null {
   const match = /^ca-(pub-\d{10,20})$/.exec(client?.trim() ?? "");
   return match ? match[1] : null;
 }
 
-/** Google's ads.txt line for a publisher (f08c47fec0942fa0 is Google's certification authority id). */
+/** Canonical Google seller line; the checked-in public/ads.txt must match it. */
 export function adsTxt(publisherId: string): string {
   return `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`;
 }

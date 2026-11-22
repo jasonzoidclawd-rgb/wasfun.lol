@@ -126,7 +126,34 @@ or touch the login; on a captcha or login wall, stop and report (no bypass).
    transcript (keep it in the session, never in the repo).
 5. Distill each transcript with steps 1-6 above (`creator` = erdeng-binggan,
    `video_id` = note id, url without the token), then add the id to xhs-seen.json.
-6. Close the tabs you opened.
+6. Then do "YouTube via Chrome" below in the same tab (owner request 2026-11-22: the daily
+   task covers 防御塔质检员 and 显眼煲 too), and only then close the tabs you opened. If
+   `list_connected_browsers` comes back empty, wait a few seconds and ask once more before
+   reporting that no browser is connected.
+
+## YouTube via Chrome (same daily task)
+
+Owner request 2026-11-22: the daily task also reads the YouTube creators in
+data/creators/sources.json (防御塔质检员 `fytzjy`, 显眼煲 `xianyanbao`). The cloud can't reach
+YouTube (proxy 403), so read them in the same Mini Chrome tab, read only, after 二等饼干.
+
+1. On any youtube.com page, `fetch('/feeds/videos.xml?channel_id=<id>')` in `javascript_tool`
+   and cut the text with regex (DOMParser is blocked by Trusted Types). fytzjy's channel id is
+   `UCZUcBH8A0cEhHGPfr3ZWnlA`. Keep `{videoId, published, title, views}`.
+2. New = ids not in data/creators/yt-seen.json for that creator and published on or after `since`.
+   Per channel read at most **2**, the most-viewed first; skip pure win-rate or news-poll titles.
+   Mark the other new ids `skipped-cap` so the next run only looks at newer uploads.
+3. Open `https://www.youtube.com/watch?v=<id>` (navigate on its own, then batch). The Shorts have
+   no caption tracks; read the burned-in subtitles with a contact sheet instead of one zoom per
+   second: define a function in the page that seeks the `<video>` (muted, paused) to t = 0.5, 2.7,
+   4.9 ... , draws the subtitle band (`ctx.drawImage(video, 0, y0, 360, y1-y0, ...)`) of each frame
+   into one canvas, 3 columns with the time printed above each crop, and shows it as a fixed `<img>`
+   at the top left. One `zoom` of 1080x500 then reads ~18 subtitles. Find the band first with a
+   sheet of 8 whole frames at 0.4 scale (fytzjy: y 395-465 when the title bar is on top, 422-478
+   when it is not; xianyanbao: 462-500). The video canvas is not tainted on YouTube.
+4. Distill with "For each transcript" (`creator` = the sources.json id, `video_id` = the video id,
+   url `https://www.youtube.com/watch?v=<id>`), then record the id in yt-seen.json as `claims` or
+   `no-claims`.
 
 ## Output
 

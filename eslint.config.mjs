@@ -19,6 +19,8 @@ const eslintConfig = [
       "overlay/dist/**",
       "overlay/src-tauri/target/**",
       "next-env.d.ts",
+      // pstack, vendored third-party code (scripts/vendor_pstack.sh)
+      ".claude/**",
     ],
   },
 ];
