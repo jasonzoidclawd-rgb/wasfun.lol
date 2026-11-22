@@ -1136,6 +1136,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         width = box[2] - box[0] + 36
         bottom = cy + 24 + (box[3] - box[1]) + 28 if top else cy + ch - 24
         right = cx + 24 + width if left else cx + cw - 24
+        mark = tag_draw.textbbox((cx + 24, cy + 18), "wasfun.lol", font=tiny)
+        if top and right - width < mark[2] + 12:
+            bottom = mark[3] + 12 + (box[3] - box[1]) + 28  # too wide to sit beside the watermark: go under it
         tag_draw.rounded_rectangle((right - width, bottom - (box[3] - box[1]) - 28, right, bottom),
                                    radius=18, fill=(0, 0, 0, 170))
         tag_draw.text((right - 18, bottom - 14), tag, font=tiny, fill=WHITE + (255,), anchor="rd")
