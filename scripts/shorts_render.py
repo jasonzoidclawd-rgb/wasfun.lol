@@ -488,12 +488,13 @@ def game_gains(scenes: list[dict], seconds: list[float], board: dict) -> list[tu
 
 def bed_expression(gains: list[tuple[float, float, float]], ramp: float = 0.15) -> str:
     """An ffmpeg volume expression holding each scene's level and gliding over 2 x `ramp`
-    seconds where it changes."""
+    seconds where it changes: a dip ends at the scene edge and a rise starts there, so a voice
+    line never begins or ends under a level that is still moving."""
     expr = f"{gains[-1][2]:.4f}"
     for (_, edge, before), (_, _, after) in reversed(list(zip(gains, gains[1:]))):
         if abs(after - before) < 1e-6:
             continue
-        lo, hi = edge - ramp, edge + ramp
+        lo, hi = (edge - 2 * ramp, edge) if after < before else (edge, edge + 2 * ramp)
         glide = f"{before:.4f}+({after - before:.4f})*(t-{lo:.3f})/{2 * ramp:.3f}"
         expr = f"if(lt(t,{lo:.3f}),{before:.4f},if(lt(t,{hi:.3f}),{glide},{expr}))"
     return expr

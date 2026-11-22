@@ -187,8 +187,8 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual([(s, e) for s, e, _ in gains], [(0.0, 2.0), (2.0, 5.0), (5.0, 9.0)])
         self.assertEqual([round(g, 4) for _, _, g in gains], [0.1, 0.2, 0.06])
         expression = render.bed_expression(gains)
-        # holds 0.1 until just before the first change, glides, then holds the later levels
-        self.assertTrue(expression.startswith("if(lt(t,1.850),0.1000,if(lt(t,2.150),"))
+        # holds 0.1 through the voice line, glides up after it ends, then holds the later levels
+        self.assertTrue(expression.startswith("if(lt(t,2.000),0.1000,if(lt(t,2.300),"))
         self.assertIn("0.2000", expression)
         self.assertTrue(expression.endswith("0.0600))))"))
         self.assertEqual(render.bed_expression([(0, 2, 0.2), (2, 5, 0.2)]), "0.2000")
@@ -202,6 +202,21 @@ class ShortsRenderTests(unittest.TestCase):
                                  (5.0, 7.0, 1.0), (7.0, 11.0, render.GAME_UNDER_VOICE)])
         self.assertLessEqual(render.GAME_UNDER_VOICE, 0.2)  # at least 14 dB under the voice
         self.assertEqual(render.game_gains(scenes[:1], [2.0], {"game_under_voice": 0.3}), [(0.0, 2.0, 0.3)])
+
+    def test_the_game_is_already_down_when_a_voice_line_starts(self):
+        # Fenrir cut 2026-11-22: lines after a quiet scene lost their first sound under the game ("Mortal" heard
+        # as "Wortle", "Structure" as "After"), because the dip was still gliding as the line began
+        gains = render.game_gains([{}, {"say": "Mortal Reminder."}, {}], [2.0, 3.0, 2.0], {})
+        expression = render.bed_expression(gains)
+
+        def at(t: float) -> float:
+            # the expression is our own if(lt(t,a),x,y) arithmetic, so evaluating it in Python is safe here
+            text = expression.replace("lt(t,", f"lt({t},").replace("(t-", f"({t}-").replace("if(", "_if(").replace("lt(", "_lt(")
+            return eval(text, {"_if": lambda c, a, b: a if c else b, "_lt": lambda a, b: a < b})
+        self.assertAlmostEqual(at(2.0), render.GAME_UNDER_VOICE, places=3)  # the line's first sound
+        self.assertAlmostEqual(at(4.99), render.GAME_UNDER_VOICE, places=3)  # its last
+        self.assertAlmostEqual(at(1.5), 1.0, places=3)
+        self.assertAlmostEqual(at(5.5), 1.0, places=3)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "numpy is not installed")
     def test_our_own_music_loops_on_the_bar_and_comes_out_the_same_each_run(self):
