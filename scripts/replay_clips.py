@@ -269,6 +269,33 @@ def rank_players(rows: list[dict], champion: str | None = None, augment: str | N
     return sorted(kept, key=lambda row: (-row["multikill"], -row["kills"], row["deaths"], row["gameId"]))
 
 
+# End-of-game fields that are not play: identities, settings, pings, ids of things.
+NOT_PLAY = ("NAME", "PUUID", "RIOT_ID", "SUMMONER", "ID", "SKIN", "TEAM", "ITEM", "PERK", "KEYSTONE",
+            "PING", "PLAYER_", "POSITION", "ROLE", "MUTED", "WAS_", "TIME_OF_", "2026_", "SURRENDER")
+
+
+def stat_outliers(raw_rows: list[dict], champion: str) -> list[dict]:
+    """Where one champion's end-of-game numbers stand out from the other nine:
+    each numeric stat it leads, with the runner-up and how many times larger it is,
+    biggest lead first. Champions only; a player's name never leaves the file."""
+    me = next((row for row in raw_rows if _key(row.get("SKIN")) == _key(champion)), None)
+    if me is None:
+        raise SystemExit(f"{champion} is not in this replay")
+    found = []
+    for key, value in me.items():
+        if any(part in key for part in NOT_PLAY):
+            continue
+        mine = _count(me, key)
+        others = [(_count(row, key), _key(row.get("SKIN"))) for row in raw_rows if row is not me]
+        if mine <= 0 or not others:
+            continue
+        runner, runner_champion = max(others)
+        if mine > runner:
+            found.append({"stat": key, "value": mine, "runnerUp": runner, "runnerUpChampion": runner_champion,
+                          "times": round(mine / runner, 2) if runner else None})
+    return sorted(found, key=lambda row: -(row["times"] or float("inf")))
+
+
 def idle_seconds(ioreg_text: str) -> float | None:
     """Seconds since the last key press or mouse move, from `ioreg -c IOHIDSystem`
     (HIDIdleTime is in nanoseconds). None when the text has no such line."""
@@ -321,7 +348,7 @@ def selection_name(players: list[dict], champion: str) -> str | None:
 def recording_body(window: dict, path: Path, fps: int = 60, enforce: bool = True) -> dict:
     return {
         "recording": True,
-        "path": str(path),
+        "path": str(path.resolve()),  # with a relative path the game recorded nothing (2026-11-22)
         "codec": "webm",
         "startTime": window["start"],
         "endTime": window["end"],
@@ -432,6 +459,23 @@ def finish_clip(clip_dir: Path) -> list[Path]:
     return clips
 
 
+HOLD_KEY_SOURCE = Path(__file__).resolve().parent / "hold_key.swift"
+C_KEYCODE = 8  # macOS virtual keycode of C
+
+
+def hold_key_binary(out: Path) -> Path:
+    """Compile scripts/hold_key.swift once and say whether it may post keys:
+    without Accessibility permission macOS drops them without a word."""
+    binary = out.parent / "bin" / "hold_key"
+    if not binary.exists() or binary.stat().st_mtime < HOLD_KEY_SOURCE.stat().st_mtime:
+        binary.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["swiftc", "-O", str(HOLD_KEY_SOURCE), "-o", str(binary)], check=True)
+    if subprocess.run([str(binary), str(C_KEYCODE), "0"], check=False).returncode != 0:
+        raise SystemExit(f"{binary} may not post keys: give it Accessibility permission "
+                         "(System Settings > Privacy & Security > Accessibility), then try again")
+    return binary
+
+
 def find_game_cfg() -> Path | None:
     return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
 
@@ -505,6 +549,13 @@ def cmd_scan(args) -> int:
     return 0
 
 
+def cmd_outliers(args) -> int:
+    _version, meta = read_rofl(Path(args.rofl))
+    for row in stat_outliers(json.loads(meta.get("statsJson") or "[]"), args.champion)[: args.limit]:
+        print(json.dumps(row, ensure_ascii=False))
+    return 0
+
+
 def cmd_enable(args) -> int:
     cfg = Path(args.game_cfg) if args.game_cfg else find_game_cfg()
     if not cfg:
@@ -542,6 +593,8 @@ def cmd_record(args) -> int:
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:
         return 0
+
+    holder = hold_key_binary(Path(args.out)) if args.hold_c else None
 
     # opening a replay takes over the game window: never while the owner is in a lobby, queue or game
     phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
@@ -590,6 +643,9 @@ def cmd_record(args) -> int:
             try:
                 replay.post("/replay/playback", {"time": max(0.0, window["start"] - 1), "paused": False, "speed": 1.0})
                 replay.post("/replay/recording", recording_body(window, clip_dir, enforce=not args.free_frame_rate))
+                if holder:
+                    # C held with the champion selected shows its full stats panel
+                    subprocess.Popen([str(holder), str(C_KEYCODE), str(length + 2)])
                 if not args.poll:
                     # On 16.22 the game froze mid-capture twice while this script asked for the
                     # recording state every second; leave it alone until the clip should be done.
@@ -629,6 +685,10 @@ def main(argv: list[str] | None = None) -> int:
     scan.add_argument("--champion")
     scan.add_argument("--augment")
     scan.add_argument("--limit", type=int, default=15)
+    outliers = sub.add_parser("outliers", help="the end-of-game stats one champion leads, biggest lead first")
+    outliers.add_argument("--rofl", required=True)
+    outliers.add_argument("--champion", required=True)
+    outliers.add_argument("--limit", type=int, default=15)
     enable = sub.add_parser("enable-replay-api", help="set EnableReplayApi=1 in game.cfg (backs it up)")
     enable.add_argument("--game-cfg")
     record = sub.add_parser("record", help="download, open and film one game's highlights")
@@ -642,13 +702,15 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--to", dest="end", type=float)
     record.add_argument("--announce", action="store_true", help="show the game's own announcements (PENTAKILL)")
     record.add_argument("--hud", action="store_true", help="show the team frames at the screen's sides (portraits, levels, health)")
+    record.add_argument("--hold-c", action="store_true",
+                        help="macOS: hold C through each clip, which shows the selected champion's stats panel")
     record.add_argument("--poll", action="store_true", help="ask the game for the recording state while it captures")
     record.add_argument("--free-frame-rate", action="store_true", help="do not make the game hold the clip's frame rate")
     record.add_argument("--idle-seconds", type=float, default=0,
                         help="macOS: wait until nobody has touched the keyboard or mouse for this long")
     record.add_argument("--idle-wait", type=float, default=3600, help="give up after waiting this many seconds")
     args = parser.parse_args(argv)
-    return {"probe": cmd_probe, "find": cmd_find, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
+    return {"probe": cmd_probe, "find": cmd_find, "outliers": cmd_outliers, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
 
 
 if __name__ == "__main__":

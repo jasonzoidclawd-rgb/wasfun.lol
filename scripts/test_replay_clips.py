@@ -132,6 +132,12 @@ class ReplayClipTests(unittest.TestCase):
         cmd = rc.vertical_command(Path("a.webm"), Path("b.mp4"))
         self.assertIn("crop=ih*9/16:ih,scale=1080:1920", cmd)
 
+    def test_the_game_is_given_an_absolute_folder(self):
+        # a relative --out recorded nothing: the game was handed a path it could not use (2026-11-22)
+        body = rc.recording_body({"start": 10.0, "end": 30.0}, Path("clips/ezreal"))
+        self.assertTrue(Path(body["path"]).is_absolute())
+        self.assertEqual(Path(body["path"]), Path.cwd() / "clips/ezreal")
+
     def test_dry_run_plans_without_touching_the_replay(self):
         calls = []
 
@@ -277,6 +283,36 @@ class RecordingBodyTests(unittest.TestCase):
         window = {"start": 10.0, "end": 20.0}
         self.assertTrue(rc.recording_body(window, Path("/tmp/x"))["enforceFrameRate"])
         self.assertFalse(rc.recording_body(window, Path("/tmp/x"), enforce=False)["enforceFrameRate"])
+
+
+class OutlierTests(unittest.TestCase):
+    def test_only_stats_the_champion_leads_come_back_biggest_lead_first(self):
+        rows = [
+            {"SKIN": "Singed", "NAME": "x", "TRUE_DAMAGE_DEALT_TO_CHAMPIONS": "77465", "TOTAL_HEAL": "89270",
+             "MINIONS_KILLED": "168", "PING": "40"},
+            {"SKIN": "Jayce", "NAME": "y", "TRUE_DAMAGE_DEALT_TO_CHAMPIONS": "15929", "TOTAL_HEAL": "173336",
+             "MINIONS_KILLED": "127", "PING": "10"},
+        ]
+        found = rc.stat_outliers(rows, "singed")
+        self.assertEqual([row["stat"] for row in found], ["TRUE_DAMAGE_DEALT_TO_CHAMPIONS", "MINIONS_KILLED"])
+        self.assertEqual(found[0]["runnerUpChampion"], "jayce")
+        self.assertEqual(found[0]["times"], 4.86)
+        self.assertNotIn("x", json.dumps(found))
+
+
+class HoldKeyTests(unittest.TestCase):
+    def test_a_key_holder_without_permission_stops_before_any_replay_opens(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "replays"
+            binary = Path(tmp) / "bin" / "hold_key"
+            binary.parent.mkdir()
+            binary.write_text("")
+            denied = mock.Mock(returncode=3)
+            with mock.patch.object(rc.subprocess, "run", return_value=denied) as run:
+                with self.assertRaises(SystemExit) as stop:
+                    rc.hold_key_binary(out)
+            self.assertIn("Accessibility", str(stop.exception))
+            self.assertEqual(run.call_args.args[0], [str(binary), "8", "0"])
 
 
 if __name__ == "__main__":

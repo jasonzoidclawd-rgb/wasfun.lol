@@ -252,4 +252,4 @@ Where pstack and this file differ, this file wins:
 - `docs/handoffs/overlay-current-state.md` — overlay auth, collector, item sets, compliance; verify against code
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
 - `docs/research/mayhem-knowledge-base.zh-TW.md` — sourced game facts and the open verification list
-- `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill, verify-wasfun, plus pstack's skills
+- `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill, shorts-cut, verify-wasfun, plus pstack's skills

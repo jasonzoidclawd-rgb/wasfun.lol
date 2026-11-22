@@ -56,6 +56,14 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual(render.balanced("This Tahm Kench got 37 kills", len, 24), ["This Tahm Kench", "got 37 kills"])
         self.assertEqual(render.balanced("fits on one line", len, 24), ["fits on one line"])
 
+    def test_a_long_item_name_wraps_under_its_icon_instead_of_running_into_the_next(self):
+        # the Singed v1 build row printed 「黎安卓的折磨」 and 「瑞萊的冰晶節杖」 over each other
+        self.assertEqual(render.item_label("時光之杖", len, 4), ["時光之杖"])
+        self.assertEqual(render.item_label("黎安卓的折磨", len, 4), ["黎安卓", "的折磨"])
+        lines = render.item_label("瑞萊的冰晶節杖", len, 4)
+        self.assertEqual("".join(lines), "瑞萊的冰晶節杖")
+        self.assertTrue(len(lines) == 2 and all(len(line) <= 4 for line in lines), lines)
+
     def test_two_lines_break_after_punctuation_and_never_after_a_number(self):
         # from the second render review
         self.assertEqual(render.balanced("暴擊換攻速，攻速再換暴擊傷害。", len, 13), ["暴擊換攻速，", "攻速再換暴擊傷害。"])
@@ -213,6 +221,56 @@ class ShortsRenderTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
                          and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
+    def test_a_replay_screenshot_is_shown_whole_and_tagged_as_a_screenshot(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (400, 200), (230, 30, 30)).save(work / "shot.png")
+            board = {"header": ["一", "二"], "scenes": [{"kind": "still", "image": "shot.png", "seconds": 1.5}]}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render(board, out, Path(CJK_FONT), work / "tmp", work)
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+            red, green, _ = frame.getpixel((540, 954))  # the middle of the band shows the screenshot
+            self.assertGreater(red, 180)
+            self.assertLess(green, 80)
+            # a 2:1 screenshot is fitted whole, not cropped to fill the band: black above it, both edges kept
+            self.assertLess(max(frame.getpixel((540, 450))), 30)
+            self.assertGreater(frame.getpixel((12, 954))[0], 180)
+            # the 回放截圖 tag on the band's lower-right corner, never the AI tag
+            corner = frame.crop((700, 1420, 1060, 1510))
+            self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
+        self.assertEqual(render.STILL_TAG, "回放截圖")
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and Path(CJK_FONT).exists() and importlib.util.find_spec("PIL"),
+                         "needs ffmpeg, Pillow and a CJK font")
+    def test_a_redrawn_offer_carries_its_source_tag(self):
+        from PIL import Image
+
+        def corner(tag):
+            with tempfile.TemporaryDirectory() as folder:
+                work = Path(folder)
+                Image.new("RGB", (64, 64), (40, 90, 200)).save(work / "icon.png")
+                cards = [{"image": "icon.png", "name": name} for name in ("甲", "乙", "丙")]
+                scene = {"kind": "cards", "seconds": 1.5, "reveal": 1, "cards": cards}
+                if tag:
+                    scene["tag"] = tag
+                out = work / "out.mp4"
+                (work / "tmp").mkdir()
+                render.render({"header": ["一", "二"], "scenes": [scene]}, out, Path(CJK_FONT), work / "tmp", work)
+                still = work / "f.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+                return list(Image.open(still).convert("RGB").crop((640, 1420, 1060, 1510)).getdata())
+
+        # the band's lower-right corner is empty without a tag and carries white text with one
+        self.assertLess(max(max(pixel) for pixel in corner(None)), 60)
+        self.assertGreater(max(min(pixel) for pixel in corner("依外掛紀錄重繪")), 200)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
+                         and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
     def test_a_header_board_plays_the_clip_sound_under_a_fixed_title(self):
         from PIL import Image
 
@@ -246,6 +304,42 @@ class ShortsRenderTests(unittest.TestCase):
             row = Image.open(still).convert("RGB").crop((0, 384, 1080, 760))
             # the six green item icons sit over the top of the footage band
             self.assertGreater(sum(1 for r, g, b in row.getdata() if g > 150 and r < 120 and b < 120), 6 * 60 * 60)
+
+    def test_an_opening_sticker_pops_in_and_stays(self):
+        # owner 2026-11-22: an opening sticker beside the hook card (二等饼干's 比讚); it overshoots, then settles
+        self.assertIsNone(render.sticker_look(0.1, at=0.2))
+        scale, alpha = render.sticker_look(0.3, at=0.2)
+        self.assertGreater(scale, 1.0)
+        self.assertGreater(alpha, 0.5)
+        self.assertEqual(render.sticker_look(0.8, at=0.2), (1.0, 1.0))
+        self.assertEqual(render.sticker_look(30.0, at=0.2), (1.0, 1.0))
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and Path(CJK_FONT).exists() and importlib.util.find_spec("PIL"),
+                         "needs ffmpeg, Pillow and a CJK font")
+    def test_a_sticker_sits_on_the_hook_cards_upper_right_corner(self):
+        from PIL import Image
+
+        def corner(sticker):
+            with tempfile.TemporaryDirectory() as folder:
+                work = Path(folder)
+                Image.new("RGB", (64, 64), (40, 90, 200)).save(work / "icon.png")
+                Image.new("RGBA", (64, 64), (255, 0, 255, 255)).save(work / "sticker.png")
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=320x180:d=2:r=30",
+                                "-c:v", "libx264", str(work / "clip.mp4")], check=True)
+                scene = {"kind": "clip", "clip": "clip.mp4", "seconds": 1.2,
+                         "hook": {"image": "icon.png", "name": "名", "text": "說明", "claim": "一句"}}
+                if sticker:
+                    scene["sticker"] = {"image": "sticker.png", "at": 0.1}
+                out = work / "out.mp4"
+                (work / "tmp").mkdir()
+                render.render({"header": ["一", "二"], "scenes": [scene]}, out, Path(CJK_FONT), work / "tmp", work)
+                still = work / "f.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+                box = Image.open(still).convert("RGB").crop((700, 384, 1080, 700))
+                return sum(1 for r, g, b in box.getdata() if r > 200 and b > 200 and g < 80)
+
+        self.assertEqual(corner(False), 0)
+        self.assertGreater(corner(True), 150 * 150)  # a magenta sticker over the card's upper-right corner
 
     def test_a_conversion_graphic_eases_in_and_stays(self):
         # the reference short explains an effect with icon → arrow → result over the footage, staying while narrated

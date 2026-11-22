@@ -1,0 +1,262 @@
+{
+  "header": [
+    "EZ 直接不要大招 [[c:ez-augments]] [[c:ez-augment-text]]",
+    "Q 了 535 下 [[c:ez-outliers]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/back-to-basics",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "from": 0.0,
+      "seconds": 3.0,
+      "say": "這場伊澤瑞爾拿了基本功夫 [[c:ez-augments]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+        "name": "基本功夫",
+        "text": "技能傷害提高、技能加速，但無法使用大絕 [[c:ez-augment-text]]",
+        "claim": "Q 放了 535 次 [[c:ez-outliers]]"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "技能更痛、冷卻更短，代價是不能放大絕 [[c:ez-augment-text]]",
+      "sub": "技能更痛，*不能放大絕* [[c:ez-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "前兩個增幅是升級閃耀劍和祕術拳擊 [[c:ez-augments]]",
+      "sub": "前兩個：*升級閃耀劍*、*祕術拳擊* [[c:ez-augments]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mysticpunch_small.png",
+        "text": "命中縮短技能冷卻 [[c:ez-augment-text]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "from": 8.0,
+      "seconds": 8.0,
+      "say": "七分四十三秒，連殺雷歐娜、犽凝 [[c:ez-kills]]",
+      "sub": "*7:43* 連殺雷歐娜、犽凝 [[c:ez-kills]]",
+      "zoom": {
+        "at": 6.3,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 0,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+          "name": "基本功夫"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+          "name": "瘋狂科學家"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+          "name": "吃過路兵"
+        }
+      ],
+      "say": "第三輪，三選一拿了基本功夫 [[c:ez-offers]]",
+      "sub": "第三輪拿*基本功夫* [[c:ez-offers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/scopedweapons_small.png",
+          "name": "射程強化改造"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/witchfulthinking_small.png",
+          "name": "女巫思維"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/escapade_small.png",
+          "name": "轉換惡作劇"
+        }
+      ],
+      "say": "第四輪拿轉換惡作劇，魔攻轉成物攻 [[c:ez-offers]] [[c:ez-augment-text]]",
+      "sub": "第四輪*轉換惡作劇* [[c:ez-offers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "from": 6.0,
+      "seconds": 9.5,
+      "say": "十分三十八秒，悟空、伊羅旖 [[c:ez-kills]]",
+      "sub": "*10:38* 悟空、伊羅旖 [[c:ez-kills]]",
+      "zoom": {
+        "at": 8.0,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "from": 5.0,
+      "say": "十二分二十七秒，先殺悟空、安妮 [[c:ez-kills]]",
+      "sub": "先殺*悟空*、*安妮* [[c:ez-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "再殺雷歐娜 [[c:ez-kills]]",
+      "sub": "再殺*雷歐娜* [[c:ez-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "seconds": 11.0,
+      "say": "最後伊羅旖，四殺 [[c:ez-kills]]",
+      "sub": "最後*伊羅旖*，*四殺* [[c:ez-kills]]",
+      "zoom": {
+        "at": 9.4,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "from": 19.0
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_small.png",
+          "name": "能力值！"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/giftofthedrowned_small.png",
+          "name": "溺者贈禮"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_small.png",
+          "name": "因心成體"
+        }
+      ],
+      "say": "第五輪拿因心成體，生命加上魔力的一半 [[c:ez-offers]] [[c:ez-augment-text]]",
+      "sub": "第五輪*因心成體* [[c:ez-offers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "出裝：奪魄之鐮、海克斯科技槍刃、致死宣告、狂戰士護脛、終極魔劍、狂霸血甲 [[c:ez-build]]",
+      "sub": "結束時六件裝 [[c:ez-build]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ez-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "海克斯科技槍刃"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "致死宣告"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "狂霸血甲"
+          }
+        ]
+      },
+      "from": 0.0
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "from": 6.0,
+      "say": "十八分又是雙殺，犽凝、悟空 [[c:ez-kills]]",
+      "sub": "*18:05* 犽凝、悟空 [[c:ez-kills]]",
+      "seconds": 8.5,
+      "zoom": {
+        "at": 6.4,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "from": 2.0,
+      "say": "整場 Q 放了五百三十五次，是第二名的三點五倍 [[c:ez-outliers]]",
+      "sub": "Q 放了 *535 次*，第二名的 *3.5 倍* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "seconds": 12.0,
+      "say": "二十六分，八秒內再一次四殺 [[c:ez-kills]]",
+      "sub": "*26:05* 再一次*四殺* [[c:ez-kills]]",
+      "zoom": {
+        "at": 11.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "from": 9.0
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "兩次四殺，其他九個人一次都沒有；對英雄傷害也是全場第一 [[c:ez-outliers]]",
+      "sub": "四殺 *2 次*，其他人 *0 次* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "from": 21.0,
+      "seconds": 6.9,
+      "zoom": {
+        "at": 2.8,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  ]
+}

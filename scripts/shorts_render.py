@@ -25,7 +25,8 @@ scene's "hook": {"image", "name", "text", "claim"} lays one big augment card ove
 the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
-"五連殺" announcement big) and holds. "music": {"file", "volume", "under_voice"} lays a
+"五連殺" announcement big) and holds. "sticker": {"image", "at"} pops a sticker (a Riot
+emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
 at the end; a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
@@ -41,8 +42,11 @@ footage, and "graphic": {"image": "<icon>", "text": "…", "at": 0.6} eases in a
 icon → red arrow → result strip that stays for the scene. "art" shows a still
 illustration ("image", an AI picture for the title beat) in the footage box,
 pushing in slowly, always stamped "AI 示意圖" so it is never taken for game
-footage; "seconds" sets its length. "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
-reveal of one card with a grade badge and stat chips); "screen" animates a
+footage; "seconds" sets its length. "still" shows a real replay screenshot (say a
+champion's stats panel) the same way, but whole on black instead of cropped to
+fill the box, stamped "回放截圖". "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
+reveal of one card with a grade badge and stat chips; "tag": "…" stamps where the
+cards came from, since the renderer redraws them); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
 colour it. <image> is a URL or a path;
@@ -204,6 +208,14 @@ def two_lines(text: str, measure, width: float) -> list[str] | None:
     return best[1] if best else None
 
 
+def item_label(name: str, measure, width: float) -> list[str]:
+    """An item's name under its icon: one line when it fits, else two about equal halves."""
+    if measure(name) <= width:
+        return [name]
+    cut = (len(name) + 1) // 2
+    return [name[:cut], name[cut:]]
+
+
 def timed(pieces: list[str], duration: float) -> list[tuple[float, float, str]]:
     """Give each subtitle piece a share of the scene's duration in proportion to its length."""
     total = sum(len(p) for p in pieces) or 1
@@ -240,6 +252,15 @@ def graphic_look(t: float, at: float) -> float | None:
     return ease((t - at) / 0.35)
 
 
+def sticker_look(t: float, at: float) -> tuple[float, float] | None:
+    """Scale and opacity of an opening sticker shown from `at` seconds: it pops past full size, then stays."""
+    k = t - at
+    if k < 0:
+        return None
+    scale = 1.0 + 0.25 * ease(k / 0.12) - 0.25 * ease((k - 0.12) / 0.2)
+    return scale, min(1.0, 0.4 + k / 0.1)
+
+
 def card_row(count: int) -> tuple[int, list[int]]:
     """Card width and x positions for a row of `count` augment cards; four shrink to fit."""
     width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
@@ -249,6 +270,7 @@ def card_row(count: int) -> tuple[int, list[int]]:
 
 ART_ZOOM = 1.08  # an illustration scene pushes in this far over its length
 AI_TAG = "AI 示意圖"  # stamped on every illustration so it is never taken for game footage
+STILL_TAG = "回放截圖"  # stamped on a real replay screenshot, which is shown whole
 
 
 def art_zoom(t: float, seconds: float) -> float:
@@ -513,17 +535,20 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         width = len(items) * size + (len(items) - 1) * gap + 60
         title = spoken(build.get("title", ""))
         top = 84 if title else 30
-        image = Image.new("RGBA", (width, top + size + 80), (0, 0, 0, 0))
+        measure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        labels = [item_label(spoken(item.get("name", "")), lambda value: measure.textlength(value, font=tiny), size + gap)
+                  for item in items]
+        rows = max(len(label) for label in labels)
+        image = Image.new("RGBA", (width, top + size + 40 + 42 * rows), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
         draw.rounded_rectangle((0, 0, width - 1, image.height - 1), radius=30, fill=(8, 10, 22, 215), outline=(214, 180, 110, 255), width=4)
         if title:
             draw.text((width // 2, 44), title, font=small, fill=GOLD + (255,), anchor="mm")
-        for index, item in enumerate(items):
+        for index, (item, label) in enumerate(zip(items, labels)):
             x = 30 + index * (size + gap)
             image.alpha_composite(art(item["image"]).convert("RGBA").resize((size, size)), (x, top))
-            name = spoken(item.get("name", ""))
-            face = tiny if draw.textlength(name, font=tiny) <= size + gap else ImageFont.truetype(str(font), 28)
-            draw.text((x + size // 2, top + size + 38), name, font=face, fill=WHITE + (255,), anchor="mm")
+            for row, line in enumerate(label):
+                draw.text((x + size // 2, top + size + 38 + 42 * row), line, font=tiny, fill=WHITE + (255,), anchor="mm")
         return image
 
     def hook_image(hook: dict):
@@ -587,6 +612,14 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             picture, (_, _, box_w, box_h) = art(scene["image"]).convert("RGB"), CLIP_BOX
             fit = max(box_w / picture.width, box_h / picture.height) * ART_ZOOM  # covers the box even fully zoomed in
             plan["art"] = picture.resize((int(picture.width * fit) + 1, int(picture.height * fit) + 1))
+        if scene.get("kind") == "still":
+            seconds = max(seconds, float(scene.get("seconds", 0)))
+            picture, (_, _, box_w, box_h) = art(scene["image"]).convert("RGB"), (BAND_BOX if header else CLIP_BOX)
+            fit = min(box_w / picture.width, box_h / picture.height)  # whole, never cropped
+            canvas = Image.new("RGB", (int(box_w * ART_ZOOM) + 1, int(box_h * ART_ZOOM) + 1), (0, 0, 0))
+            picture = picture.resize((int(picture.width * fit * ART_ZOOM), int(picture.height * fit * ART_ZOOM)), Image.LANCZOS)
+            canvas.paste(picture, ((canvas.width - picture.width) // 2, (canvas.height - picture.height) // 2))
+            plan["art"], plan["tag"] = canvas, STILL_TAG
         if scene.get("kind") == "clip":
             seconds = max(seconds, float(scene.get("seconds", 0)))
             card = scene.get("card")
@@ -596,6 +629,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["graphic_art"] = graphic_image(scene["graphic"])
             if scene.get("hook"):
                 plan["hook_art"] = hook_image(scene["hook"])
+            if scene.get("sticker"):
+                plan["sticker_art"] = art(scene["sticker"]["image"]).convert("RGBA").resize((300, 300))
             if scene.get("build"):
                 plan["build_art"] = build_image(scene["build"])
         if scene.get("kind") == "cards":
@@ -734,17 +769,21 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         return banner_art[text]
 
     def draw_art(frame, plan: dict, t: float) -> None:
-        """The illustration cropped to the footage box, pushing in, with the AI tag on its lower-right corner."""
+        """The illustration cropped to the footage box, pushing in, with its tag (AI or screenshot) on its lower-right corner."""
         picture, zoom = plan["art"], art_zoom(t, plan["seconds"]) / ART_ZOOM
         width, height = int(picture.width * zoom), int(picture.height * zoom)
         left, top = (width - cw) // 2, (height - ch) // 2
         frame.paste(picture.resize((width, height)).crop((left, top, left + cw, top + ch)), (cx, cy))
+        stamp(frame, plan.get("tag", AI_TAG))
+
+    def stamp(frame, tag: str) -> None:
+        """A small label on the footage box's lower-right corner saying what the picture is."""
         tag_draw = ImageDraw.Draw(frame)
         right, bottom = cx + cw - 24, cy + ch - 24
-        box = tag_draw.textbbox((0, 0), AI_TAG, font=tiny)
+        box = tag_draw.textbbox((0, 0), tag, font=tiny)
         tag_draw.rounded_rectangle((right - (box[2] - box[0]) - 36, bottom - (box[3] - box[1]) - 28, right, bottom),
                                    radius=18, fill=(0, 0, 0, 170))
-        tag_draw.text((right - 18, bottom - 14), AI_TAG, font=tiny, fill=WHITE + (255,), anchor="rd")
+        tag_draw.text((right - 18, bottom - 14), tag, font=tiny, fill=WHITE + (255,), anchor="rd")
 
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
@@ -789,6 +828,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if plan.get("hook_art") is not None:  # on from the first frame: the hook is already there when the video starts
             hook = plan["hook_art"]
             frame.alpha_composite(hook, ((W - hook.width) // 2, cy + (ch - hook.height) // 2))
+        if plan.get("sticker_art") is not None:  # over the hook card's upper-right corner, or the band's
+            look = sticker_look(t, float(scene["sticker"].get("at", 0.2)))
+            if look:
+                size = int(300 * look[0])
+                sticker = faded(plan["sticker_art"].resize((size, size)), look[1])
+                frame.alpha_composite(sticker, (W - 30 - 150 - size // 2, cy + 20 + 150 - size // 2))
 
     video = work / "video.mp4"
     encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -814,11 +859,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         # a headline that carries over from the scene before stays put instead of fading in again
         carried = index > 0 and title == spoken(plans[index - 1]["scene"].get("title", ""))
         rise = 1.0 if carried else ease(t / 0.25)
-        has_art = scene.get("kind") in ("cards", "screen", "clip", "art") or plan.get("icons")
+        has_art = scene.get("kind") in ("cards", "screen", "clip", "art", "still") or plan.get("icons")
         y = 300
         if scene.get("kind") == "clip":  # footage first, so a two-line headline stays on top of it
             draw_clip(frame, draw, plan, t, fresh)
-        if scene.get("kind") == "art":
+        if scene.get("kind") in ("art", "still"):
             draw_art(frame, plan, t)
         if title_art is not None:
             frame.alpha_composite(title_art, (0, 0))
@@ -828,6 +873,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                          marks=marked(scene.get("title", "")), hot=HOT)
         if scene.get("kind") == "cards":
             draw_cards(frame, draw, plan, t, max(y + 70, 520))
+            if scene.get("tag"):
+                stamp(frame, scene["tag"])
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
