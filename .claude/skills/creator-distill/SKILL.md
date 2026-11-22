@@ -126,7 +126,10 @@ or touch the login; on a captcha or login wall, stop and report (no bypass).
    transcript (keep it in the session, never in the repo).
 5. Distill each transcript with steps 1-6 above (`creator` = erdeng-binggan,
    `video_id` = note id, url without the token), then add the id to xhs-seen.json.
-6. Close the tabs you opened.
+6. Then do "YouTube via Chrome" below in the same tab (owner request 2026-11-22: the daily
+   task covers 防御塔质检员 and 显眼煲 too), and only then close the tabs you opened. If
+   `list_connected_browsers` comes back empty, wait a few seconds and ask once more before
+   reporting that no browser is connected.
 
 ## YouTube via Chrome (same daily task)
 
