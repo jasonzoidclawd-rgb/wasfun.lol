@@ -17,6 +17,11 @@ checklist of what must hold every time.
   upload and copyrighted songs are never baked in.
 - Use the game's own kill announcements (`record --announce`), zoomed in. Show the build. End on the nexus
   breaking when his side won.
+- Jason 2026-11-22 chose all three creator-note options (prompt "Jason 2026-11-22 定的三點"):
+  - full voice narration: a voiced line every 2-3 s from the first frame to the last, each one a ledger fact or a
+    kill call; the game sound is ducked under every line and comes up only at the kill announcements and the nexus;
+  - end on one question or call-to-action line after the nexus (for example 「…你還會選嗎？留言告訴我」);
+  - an opening sticker beside the hook card: a Riot summoner emote (CommunityDragon), never AI art or a drawn emoji.
 - Anything the replay cannot show (pick screens, own HUD, champ select) is either Jason's screenshot in a
   `"still"` scene or a redrawn `"cards"` scene with a `"tag"` saying where it came from.
 - Nothing is uploaded. Hand the render to Jason; draft PRs only.
@@ -37,7 +42,10 @@ checklist of what must hold every time.
 7. Commit explicit paths, push, send a small copy with SendUserFile, and report sources by the four labels
    plus every gap.
 
-## Open choices (Jason's, not yet made)
+## Timing a fully narrated cut
 
-Full voice narration, a call-to-action or question ending, an opening sticker. Don't adopt them until he
-decides; see "等 Jason 決定" in the prompt.
+A scene with "say" lasts its voice line, so splitting a fight into lines moves every zoom and kill call. Lay the
+lines out against the timeline's kill times (each kill call within about 1 s of its kill), give each announcement
+a short scene without "say" (its "zoom" "at" near 0.1), and keep every clip's "from" plus its scenes inside the
+clip's length. Then look at the announcement frames again. EZ v2's board was laid out this way
+(`data/shorts/boards/ezreal-back-to-basics-v2.zh-TW.json`). Voice with edge-tts, not the macOS fallback.
