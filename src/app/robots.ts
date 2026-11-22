@@ -59,6 +59,5 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: [...AI_TRAINING_CRAWLERS], disallow: "/" },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   };
 }
