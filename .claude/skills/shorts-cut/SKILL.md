@@ -58,6 +58,25 @@ checklist of what must hold every time.
 - Nothing is uploaded. Hand the render to Jason; draft PRs only.
 - No mouse or keyboard on the Mini while Jason uses it. Recording needs the client idle.
 
+## Watch the recording for mechanics
+
+Jason 2026-11-22: spotting how the build plays out on screen is part of the edit ("those are the things you
+should spot during recording"). He caught that EZ's autos shorten Q; the cut should have found it first.
+
+- While watching each clip, note what happens between ability casts: autos, on-hit procs, resets, stacks. For
+  every item and augment, read its Riot text (stringtable plus bin values) and ask what it changes in what you
+  see: cooldown refunds on hit or on auto, haste, attack speed, stacking. EZ example: Mystic Punch refunds
+  1.25 s per on-hit (`ARAM_MysticPunch` CooldownRefund), Q itself applies on-hit, and Q refunds its own
+  cooldown on hit.
+- Turn each interaction into the number a viewer would care about, from Riot values (EZ: Q 2.2 s after haste,
+  about 0.95 s after one auto under Mystic Punch). Label it calculated, and put each unknown in the ledger as a
+  gap (Mystic Punch's `MinCDR` 0.5 is unexplained, so the 0.95 s may be floored).
+- Then look for it in the footage. Only an interval you can pin to that ability counts as measured, and it is an
+  upper bound (the player may wait). On 2026-11-22 Ezreal's Q and auto bolts could not be told apart in 20 fps
+  tiles at normal replay speed, so EZ's Q was not measured; next time record the fight at a slower replay speed
+  or a closer camera.
+- When Jason's number and the files differ, show him the arithmetic and ask; print neither until he answers.
+
 ## Steps
 
 1. Find the game (LCU match history) and run `python3 scripts/replay_clips.py outliers --rofl <file>
