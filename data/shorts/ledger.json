@@ -454,5 +454,61 @@
     "source_ref": "Owner's replay screenshot of TW2-465119092.rofl (game version 16.23) at 32:05 with Singed selected and C held, sent 2026-11-22 (截圖 2026-11-22 清晨6.37.38.png). Stats panel read by icon: purple boot = tenacity 81%, red fangs = omnivamp 20%, hourglass = ability haste 15, purple swirl = magic penetration 34 | 40%; life steal 0%, crit 0%, heal and shield power 0%, attack range 125, regen 19 | 33. Which items or augments add up to 81% tenacity and 20% omnivamp is not shown on the panel. Health was 94%, so this is not the low-health value.",
     "checked_at": "2026-11-22",
     "patch": "26.23"
+  },
+  {
+    "id": "ez-game",
+    "text": "26.23 大混戰，伊澤瑞爾 28 殺 10 死 33 助攻，獲勝，遊戲長度 26 分 52 秒。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal row CHAMPIONS_KILLED 28, NUM_DEATHS 10, ASSISTS 33, WIN Win, LEVEL 21; gameLength 1612824 ms. Same game in the running client's /lol-match-history/v1/products/lol/current-summoner/matches (game 464911244, played 2026-11-20 06:17 Taipei, the owner's only Ezreal game in that history).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-outliers",
+    "text": "26.23 同一場大混戰，伊澤瑞爾的結算數據：Q 放了 535 次，是第二名（犽凝 153 次）的 3.5 倍；兩次四殺，其他 9 人一次都沒有；對英雄傷害 124,415，10 人中第一（第二名安妮 115,272）；對建築傷害是第二名的 2.38 倍。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22 with scripts/replay_clips.py outliers --champion ezreal and a full sort: SPELL1_CAST 535 vs Yone 153; QUADRA_KILLS 2 vs 0 for all nine others (PENTA_KILLS 0); TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 124415 vs Annie 115272; Missions_DamageToStructures 16030 vs Swain 6748. DOUBLE_KILLS 6 counts every level a multikill reached (each quadra also counts as a double and a triple), so it is not used as a count of separate double kills.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-kills",
+    "text": "26.23 同一場大混戰：伊澤瑞爾第一次四殺在 12:27 到 12:48 之間，依序擊殺悟空、安妮、雷歐娜、伊羅旖；第二次在 26:05 到 26:13 之間，依序擊殺雷歐娜、犽凝、悟空、安妮，之後主堡被破。另有雙殺：7:43 雷歐娜、犽凝；10:38 悟空、伊羅旖；18:05 犽凝、悟空。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/464911244 CHAMPION_KILL events with killerId 4 (Ezreal), read 2026-11-22: 463.6 s victim 7, 467.6 s victim 10; 638.5 s victim 6, 643.9 s victim 9; 747.7 s victim 6, 756.3 s victim 8, 758.9 s victim 7, 768.0 s victim 9; 1085.6 s victim 10, 1090.0 s victim 6; 1566.0 s victim 7, 1568.0 s victim 10, 1570.4 s victim 6, 1573.2 s victim 8. Participants from /lol-match-history/v1/games/464911244: 6 悟空, 7 雷歐娜, 8 安妮, 9 伊羅旖, 10 犽凝. The game's own banners are in the replay recorded with interfaceAnnounce.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-augments",
+    "text": "26.23 同一場大混戰，伊澤瑞爾依序拿的五個增幅：升級閃耀劍、祕術拳擊、基本功夫、轉換惡作劇、因心成體。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal PLAYER_AUGMENT_1-5 = 1996 upgrade-sheen, 1058 mystic-punch, 1004 back-to-basics, 1206 escapade, 1056 mind-to-matter (mapped with replay_clips.site_augments). The overlay's own record of this game (Supabase telemetry_round_choices, game hash 2e26d37d…) has rounds 3, 4 and 5 selecting back-to-basics, escapade and mind-to-matter, the same order; rounds 1 and 2 are not in it.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-offers",
+    "text": "26.23 同一場大混戰，外掛紀錄的伊澤瑞爾第 3 到第 5 輪選項：第 3 輪基本功夫、瘋狂科學家、吃過路兵（選基本功夫）；第 4 輪射程強化改造、女巫思維、轉換惡作劇（選轉換惡作劇）；第 5 輪能力值！、溺者贈禮、因心成體（選因心成體）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The wasfun overlay's OCR of the owner's pick screens, Supabase telemetry_round_choices for this game (collected 2026-11-19 22:45 UTC, duration 1612 s), read 2026-11-22: round 3 offered back-to-basics/mad-scientist/en-passant, round 4 scoped-weapons/witchful-thinking/escapade, round 5 stats/gift-of-the-drowned/mind-to-matter. UNVERIFIED for the unpicked cards: one reader (our OCR) only; the picked card in each round matches the replay file (ez-augments). Rounds 1 and 2 were not recorded. On screen these cards carry the tag 依外掛紀錄重繪.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-augment-text",
+    "text": "基本功夫：增加技能傷害、治療、護盾，並獲得技能加速，但無法使用大絕。祕術拳擊：命中效果會縮短技能冷卻時間。升級閃耀劍：魔法彎刀的效果會造成額外傷害，並依目標生命的一定比例治療你，另得 250 金錢。轉換惡作劇：將魔攻轉換為額外物攻，並增加物攻。因心成體：增加最大生命，增加量為魔力的一半。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW tooltips in public/data/augments.json (CommunityDragon 16.23), read 2026-11-22: back-to-basics, mystic-punch ({{ Item_Keyword_OnHit }}會縮短技能冷卻時間), upgrade-sheen, escapade, mind-to-matter. The amounts behind @CooldownRefund@ and @ADAmp@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-build",
+    "text": "26.23 同一場大混戰，伊澤瑞爾結束時的六件裝備：奪魄之鐮、海克斯科技槍刃、致死宣告、狂戰士護脛、終極魔劍、狂霸血甲。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal ITEM0-5 = 3508/3146/3033/3006/3042/2501 (slot order; purchase order unknown; ITEM6 220013 is 普羅的飼料, left out). Names from the running zh_TW client's /lol-game-data/assets/v1/items.json, read 2026-11-22.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
   }
 ]

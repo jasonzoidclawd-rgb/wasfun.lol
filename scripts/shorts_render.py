@@ -44,7 +44,8 @@ pushing in slowly, always stamped "AI 示意圖" so it is never taken for game
 footage; "seconds" sets its length. "still" shows a real replay screenshot (say a
 champion's stats panel) the same way, but whole on black instead of cropped to
 fill the box, stamped "回放截圖". "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
-reveal of one card with a grade badge and stat chips); "screen" animates a
+reveal of one card with a grade badge and stat chips; "tag": "…" stamps where the
+cards came from, since the renderer redraws them); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
 colour it. <image> is a URL or a path;
@@ -761,9 +762,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         width, height = int(picture.width * zoom), int(picture.height * zoom)
         left, top = (width - cw) // 2, (height - ch) // 2
         frame.paste(picture.resize((width, height)).crop((left, top, left + cw, top + ch)), (cx, cy))
+        stamp(frame, plan.get("tag", AI_TAG))
+
+    def stamp(frame, tag: str) -> None:
+        """A small label on the footage box's lower-right corner saying what the picture is."""
         tag_draw = ImageDraw.Draw(frame)
         right, bottom = cx + cw - 24, cy + ch - 24
-        tag = plan.get("tag", AI_TAG)
         box = tag_draw.textbbox((0, 0), tag, font=tiny)
         tag_draw.rounded_rectangle((right - (box[2] - box[0]) - 36, bottom - (box[3] - box[1]) - 28, right, bottom),
                                    radius=18, fill=(0, 0, 0, 170))
@@ -851,6 +855,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                          marks=marked(scene.get("title", "")), hot=HOT)
         if scene.get("kind") == "cards":
             draw_cards(frame, draw, plan, t, max(y + 70, 520))
+            if scene.get("tag"):
+                stamp(frame, scene["tag"])
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))

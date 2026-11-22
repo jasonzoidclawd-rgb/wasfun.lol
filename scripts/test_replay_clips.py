@@ -132,6 +132,12 @@ class ReplayClipTests(unittest.TestCase):
         cmd = rc.vertical_command(Path("a.webm"), Path("b.mp4"))
         self.assertIn("crop=ih*9/16:ih,scale=1080:1920", cmd)
 
+    def test_the_game_is_given_an_absolute_folder(self):
+        # a relative --out recorded nothing: the game was handed a path it could not use (2026-11-22)
+        body = rc.recording_body({"start": 10.0, "end": 30.0}, Path("clips/ezreal"))
+        self.assertTrue(Path(body["path"]).is_absolute())
+        self.assertEqual(Path(body["path"]), Path.cwd() / "clips/ezreal")
+
     def test_dry_run_plans_without_touching_the_replay(self):
         calls = []
 

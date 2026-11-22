@@ -245,6 +245,30 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
         self.assertEqual(render.STILL_TAG, "回放截圖")
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and Path(CJK_FONT).exists() and importlib.util.find_spec("PIL"),
+                         "needs ffmpeg, Pillow and a CJK font")
+    def test_a_redrawn_offer_carries_its_source_tag(self):
+        from PIL import Image
+
+        def corner(tag):
+            with tempfile.TemporaryDirectory() as folder:
+                work = Path(folder)
+                Image.new("RGB", (64, 64), (40, 90, 200)).save(work / "icon.png")
+                cards = [{"image": "icon.png", "name": name} for name in ("甲", "乙", "丙")]
+                scene = {"kind": "cards", "seconds": 1.5, "reveal": 1, "cards": cards}
+                if tag:
+                    scene["tag"] = tag
+                out = work / "out.mp4"
+                (work / "tmp").mkdir()
+                render.render({"header": ["一", "二"], "scenes": [scene]}, out, Path(CJK_FONT), work / "tmp", work)
+                still = work / "f.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+                return list(Image.open(still).convert("RGB").crop((640, 1420, 1060, 1510)).getdata())
+
+        # the band's lower-right corner is empty without a tag and carries white text with one
+        self.assertLess(max(max(pixel) for pixel in corner(None)), 60)
+        self.assertGreater(max(min(pixel) for pixel in corner("依外掛紀錄重繪")), 200)
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
                          and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
     def test_a_header_board_plays_the_clip_sound_under_a_fixed_title(self):

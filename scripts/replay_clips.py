@@ -348,7 +348,7 @@ def selection_name(players: list[dict], champion: str) -> str | None:
 def recording_body(window: dict, path: Path, fps: int = 60, enforce: bool = True) -> dict:
     return {
         "recording": True,
-        "path": str(path),
+        "path": str(path.resolve()),  # with a relative path the game recorded nothing (2026-11-22)
         "codec": "webm",
         "startTime": window["start"],
         "endTime": window["end"],
