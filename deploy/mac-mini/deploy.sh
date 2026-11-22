@@ -37,7 +37,7 @@ WEB_PATHS=(src public messages data/internal package.json package-lock.json next
   overlay/scripts/overlay-payload.mjs scripts/bigquery/private-calibration-schema.json)
 # Pages every release must serve before it goes live.
 # English has no /en prefix (localePrefix "as-needed"): /en answers 307 to /.
-SMOKE_PATHS=(/ /zh-TW /de /champions /augments /tier-list /api/v1 /robots.txt /sitemap.xml)
+SMOKE_PATHS=(/ /zh-TW /de /champions /augments /tier-list /api/v1 /robots.txt /sitemap.xml /ads.txt)
 
 export GIT_DIR
 export PATH="$ROOT/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -228,6 +228,9 @@ for path in "${SMOKE_PATHS[@]}"; do
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "http://127.0.0.1:$SMOKE_PORT$path")
   [ "$code" = "200" ] || fail "smoke $path answered $code"
 done
+# A 200 response could still be an HTML fallback; verify the actual seller file.
+curl -fsS --max-time 10 "http://127.0.0.1:$SMOKE_PORT/ads.txt" \
+  | cmp -s - "$rel/public/ads.txt" || fail "smoke /ads.txt mismatches the authorized seller file"
 kill "$smoke_pid"; wait "$smoke_pid" 2>/dev/null || true
 smoke_pid=
 

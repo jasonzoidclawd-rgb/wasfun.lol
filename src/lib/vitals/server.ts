@@ -1,3 +1,6 @@
+import { loadGoogleAnalytics } from "./google-analytics";
+import { GUIDE_SLUGS, augmentGuide } from "@/lib/augments/augment-guides";
+import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { readFile } from "node:fs/promises";
 import { readLiveActivity } from "./activity";
 import { loadRevenue } from "./revenue";
@@ -66,8 +69,14 @@ async function readPipeline() {
   return JSON.parse(await readFile("public/data/pipeline-status.json", "utf8")) as Pipeline;
 }
 
-export async function loadVitals(days: 7 | 30 | 90) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue] = await Promise.all([
+async function readHiddenGuides() {
+  const { augments } = await readAugmentsFile<{ augments: { slug: string; wikiDescription?: string }[] }>();
+  const sources = new Map(augments.map((augment) => [augment.slug, augment.wikiDescription]));
+  return GUIDE_SLUGS.filter((slug) => !augmentGuide(slug, sources.get(slug), "en"));
+}
+
+export async function loadVitals(days: 7 | 30 | 90, country?: string) {
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
@@ -75,8 +84,10 @@ export async function loadVitals(days: 7 | 30 | 90) {
     subscriptions().catch(() => null),
     readLiveActivity(),
     loadRevenue(days),
+    loadGoogleAnalytics(days, country),
+    readHiddenGuides().catch(() => null),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, checkout: checkoutEnabled(), adsConfigured };
 }

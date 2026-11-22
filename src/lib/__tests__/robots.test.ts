@@ -12,6 +12,10 @@ describe("robots.txt", () => {
     expect(disallow).toEqual(expect.arrayContaining(["/account", "/admin", "/tr/account", "/zh-TW/admin"]));
   });
 
+  test("writes no Host line: Bing's robots.txt tester reports it as an unsupported directive (2026-11-22)", () => {
+    expect(robots().host).toBeUndefined();
+  });
+
   test("never blocks the static assets pages need to render", () => {
     expect(disallow.some((path) => path.startsWith("/_next"))).toBe(false);
   });

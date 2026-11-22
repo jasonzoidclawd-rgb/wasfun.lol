@@ -149,7 +149,8 @@ a checked-in snapshot only drifts.
   changes, one of the four labels each, derived from sources, never by hand).
   `python3 scripts/intel_ledger.py report` prints the counts and the in-game test queue.
 - IndexNow: the 23:30 UTC `verify-live-seo.yml` run, after the live checks pass,
-  sends only sitemap URLs whose `lastmod` moved (`scripts/indexnow_submit.py`;
+  sends guides and patch notes whose text changed, and data pages only in the
+  days after a game patch, at most 2,000 a day (`scripts/indexnow_submit.py`;
   repository variable `WASFUN_INDEXNOW=off` stops it).
 - Overlay match telemetry: `/api/telemetry/upload` stores each batch in R2 with
   a Supabase receipt, then drains it into Supabase `telemetry_matches` /
@@ -224,6 +225,25 @@ On the Mini, when command output is evidence, use absolute tool paths
 (`/usr/bin/diff`, `/usr/bin/grep`, `/usr/bin/wc`): the rtk shell hook has
 returned wrong results for bare `diff` / `ls` / `find`.
 
+## pstack (owner request 2026-11-22)
+
+Lauren Tan's pstack (MIT) is vendored into `.claude/` at the commit in
+`.claude/pstack.lock`; update it only with `bash scripts/vendor_pstack.sh
+<commit>`, never by hand. Start rigorous work with `/poteto-mode`; read
+`.claude/docs/harness/claude-code.md` once per session for the Cursor→Claude
+name map. Here names have no `pstack:` prefix (`/poteto-mode`, subagent
+`poteto-agent`), and the model roles are `.claude/rules/pstack-models.md`.
+Where pstack and this file differ, this file wins:
+
+- PRs are drafts and agents never merge: a merge to `main` deploys. Skip the
+  Shipping and Autopilot-full playbooks; Autopilot-stack and Babysit are fine.
+- Claims use the four labels above, not pstack's measured/inferred/guess.
+- Replies to Jason are short zh-TW. Cursor-only steps (Bugbot, Automations,
+  `/deslop`, `control-ui`) are skipped with pstack's one-line note.
+- Prove web changes with `verify-wasfun`, the overlay with
+  `test-league-augment-overlay`. When a rule is broken twice, run `/correct`
+  and update AGENTS.md "Rules and what enforces them".
+
 ## Pointers
 
 - `AGENTS.md` — agent rules · `docs/README.md` — doc index and statuses
@@ -232,4 +252,4 @@ returned wrong results for bare `diff` / `ls` / `find`.
 - `docs/handoffs/overlay-current-state.md` — overlay auth, collector, item sets, compliance; verify against code
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
 - `docs/research/mayhem-knowledge-base.zh-TW.md` — sourced game facts and the open verification list
-- `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill, shorts-cut
+- `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill, shorts-cut, verify-wasfun, plus pstack's skills
