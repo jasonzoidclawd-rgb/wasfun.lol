@@ -91,20 +91,60 @@ def sanitized_description(value: object) -> str | None:
     return text or None
 
 
-def add_public_localized_augment_descriptions(augment: dict) -> None:
+# Riot's value slot: "@ADAmp@", "@ADAmp*100@" (game_tooltips.py SLOT).
+VALUE_SLOT_RE = re.compile(r"@([A-Za-z0-9_.:{}]+?)(?:\*(-?[0-9.]+))?@")
+# effectTextByLocale keys whose language writes the decimal mark as a comma
+# (the same answer Intl.NumberFormat gives the site: format-decimal.test.ts).
+COMMA_DECIMAL_LOCALES = frozenset({"es", "pt_br", "de", "fr", "ru", "vi", "tr", "pl"})
+
+
+def fill_value_slots(text: str, values: object, locale_key: str) -> str:
+    """Put the augment's own Mayhem data values into its description's slots.
+
+    `values` are the AugmentData numbers of this augment
+    (augment-spell-calculations.json, read from the game's kiwi.bin). A slot is
+    filled only when it names one of them and the result is a number two
+    decimals show exactly. A formula (`@Calc_Damage@`), a live counter (`@f1@`),
+    a value the game files do not carry and a number that would need rounding
+    all stay slots: the pages mask a slot, and nothing here guesses.
+    """
+    if not isinstance(values, dict) or "@" not in text:
+        return text
+    by_name = {
+        str(name).lower(): value for name, value in values.items()
+        if isinstance(value, (int, float)) and not isinstance(value, bool)
+    }
+
+    def fill(match: re.Match[str]) -> str:
+        value = by_name.get(match.group(1).lower())
+        if value is None:
+            return match.group(0)
+        value = float(value) * float(match.group(2) or 1)
+        shown = round(value, 2)
+        if abs(value - shown) > 1e-6:
+            return match.group(0)
+        number = f"{shown:.2f}".rstrip("0").rstrip(".")
+        return number.replace(".", ",") if locale_key in COMMA_DECIMAL_LOCALES else number
+
+    return VALUE_SLOT_RE.sub(fill, text)
+
+
+def add_public_localized_augment_descriptions(augment: dict, values: object = None) -> None:
     by_locale = augment.get("effectTextByLocale")
     if not isinstance(by_locale, dict):
         return
 
-    def card_text(localized: object) -> str | None:
+    def card_text(locale_key: str) -> str | None:
         # Upgrade augments (Upgrade Mikael's Blessing) leave `desc` empty and
         # carry their text in `tooltip` only.
+        localized = by_locale.get(locale_key)
         if not isinstance(localized, dict):
             return None
-        return sanitized_description(localized.get("desc")) or sanitized_description(localized.get("tooltip"))
+        text = sanitized_description(localized.get("desc")) or sanitized_description(localized.get("tooltip"))
+        return fill_value_slots(text, values, locale_key) if text else None
 
     for locale_key, public_field in LOCALIZED_AUGMENT_DESCRIPTION_FIELDS.items():
-        description = card_text(by_locale.get(locale_key))
+        description = card_text(locale_key)
         if description:
             augment[public_field] = description
 
@@ -112,7 +152,7 @@ def add_public_localized_augment_descriptions(augment: dict) -> None:
     # had none and rendered an empty Effect section. Riot's English card text
     # fills the gap until the wiki catches up.
     if not augment.get("wikiDescription") and not augment.get("description"):
-        english = card_text(by_locale.get("en"))
+        english = card_text("en")
         if english:
             augment["description"] = english
 
@@ -126,12 +166,17 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
     riot_added = manifest_latest_additions(read_optional_json(internal_dir / "augment-riot-releases.json") or None)
     playable_patch = build_playable_patch_overrides(internal_dir)
     first_seen = first_seen_patches(internal_dir)
+    # Each augment's Mayhem data values, as the cdragon-live lane read them from kiwi.bin.
+    calculations = read_optional_json(internal_dir / "augment-spell-calculations.json")
+    augment_values = calculations.get("augments") if isinstance(calculations, dict) else None
+    augment_values = augment_values if isinstance(augment_values, dict) else {}
 
     for augment in augments.get("augments", []):
         slug = augment.get("slug")
         if not slug:
             continue
-        add_public_localized_augment_descriptions(augment)
+        add_public_localized_augment_descriptions(
+            augment, (augment_values.get(str(augment.get("augmentId") or "")) or {}).get("values"))
         # A lifecycle patch is published ONLY when it comes from an observed
         # CDragon transition (we saw the entity present, then absent, or the
         # reverse). Entities that were already absent when tracking began have

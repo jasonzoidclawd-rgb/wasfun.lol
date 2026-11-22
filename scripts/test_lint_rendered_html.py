@@ -43,3 +43,23 @@ class RenderedLintTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RawSlotTests(unittest.TestCase):
+    """A raw game-text marker is a problem wherever a reader or crawler gets it."""
+
+    def test_a_value_slot_in_game_text_is_caught(self):
+        self.assertEqual(run("<div data-game-text><p>增加@ADAmp*100@%物攻。</p></div>"), ["raw game-text slot"])
+        self.assertEqual(run("<p>Gain @Haste@ Ability Haste.</p>"), ["raw game-text slot"])
+
+    def test_keyword_and_icon_slots_are_caught(self):
+        self.assertEqual(run("<p>{{ Item_Keyword_OnHit }} damage</p>"), ["raw game-text slot"])
+        self.assertEqual(run("<p>%i:scaleAD% Attack Damage</p>"), ["raw game-text slot"])
+
+    def test_meta_descriptions_and_tooltips_are_read(self):
+        self.assertEqual(run('<meta name="description" content="Gain @ADAmp*100@% AD">'), ["raw game-text slot"])
+        self.assertEqual(run('<span title="@Cooldown@ seconds">x</span>'), ["raw game-text slot"])
+
+    def test_data_payloads_and_ordinary_text_are_not(self):
+        self.assertEqual(run('<script>{"d":"@ADAmp*100@"}</script><p>mail a@b.c, 15% AD, @handle</p>'), [])
+        self.assertEqual(run('<a href="/x@y@z" class="@[300px]:w-full">ok</a>'), [])
