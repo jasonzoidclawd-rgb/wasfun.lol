@@ -507,6 +507,11 @@
      "kind": "ours:wiki",
      "ref": "public/data/augments.json bouncing-bees wikiDescription",
      "note": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription（data: auto-update 2026-11-18 起）",
+     "note": "wiki 文字從「50%–100%（依等級）」改成「60% of the triggering attack's damage」；是 26.23 改版還是 wiki 更正不知道，所以兩個預測都留著"
     }
    ],
    "label": "unverified",
@@ -515,9 +520,14 @@
    "test": "wiki：三階各 +1 次彈跳，滿等每次 100%，算出來是主目標 1 + 4 次彈跳 = 5 倍，和影片 11 倍不合；缺的是每階實際彈幾次（CDragon 沒這張卡的數值）。自訂遊戲：伊澤瑞爾 18 級、任務三階做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次，加總所有蜜蜂傷害 ÷ 單次普攻傷害",
    "predictions": [
     {
-     "hypothesis": "wiki：基礎 1 次 + 三階各 +1，共 4 次彈跳，每次 100%",
+     "hypothesis": "舊 wiki（26.22 時）：基礎 1 次 + 三階各 +1，共 4 次彈跳，滿等每次 100%",
      "formula": "1 + 4 × 1.0",
      "expected": 5
+    },
+    {
+     "hypothesis": "現行 wiki（2026-11-18 起）：4 次彈跳，每次 60%",
+     "formula": "1 + 4 × 0.6",
+     "expected": 3.4
     },
     {
      "hypothesis": "影片：總共約 11 倍",
@@ -1637,6 +1647,216 @@
    ]
   },
   {
+   "id": "creator:erdeng-6afff74a-jhin-fourth-shot-bee",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "燼拿彈跳蜜蜂特別合：蜜蜂照觸發那一發普攻的傷害算，所以第 4 發子彈（必定暴擊）彈出去的蜜蜂也一樣痛，彈個四五次就能把後排打掉。",
+   "patch": "26.23",
+   "augment": "bouncing-bees",
+   "champion": "jhin",
+   "first_seen_at": "2026-11-21",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6afff74a000000002b03a98d",
+     "at": "0:20"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json JhinPassive FourthShotDamageMult 1.5, FourthShotExecutePercent 15/20/25%（6、11 級各 +5%）",
+     "note": "第 4 發暴擊倍率取 FourthShotDamageMult = 1.5 是我們的讀法（另有 CritReductionPercent 0.25，兩者關係檔案看不出）；已損生命加傷是照主目標還是照被彈到的目標算，也是缺口，這個測試用滿血目標把它排除。「彈四五次」的次數問題見 V25"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）",
+   "predictions": [
+    {
+     "hypothesis": "蜜蜂複製整發傷害（含第 4 發暴擊）",
+     "formula": "0.6",
+     "expected": 0.6
+    },
+    {
+     "hypothesis": "蜜蜂只算未暴擊的普攻傷害",
+     "formula": "0.6 ÷ 1.5",
+     "expected": 0.4
+    }
+   ],
+   "related": [
+    "kb:V39"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-kogmaw-w-max-hp",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "搔癢怪獸適合大嘴：大嘴 W 的普攻加傷是目標最大生命的百分比魔法傷害，攻擊力被換掉也不受影響，攻速變快反而打更多下。",
+   "patch": "26.23",
+   "augment": "tickle-monster",
+   "champion": "kogmaw",
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json KogMawBioArcaneBarrage MaxHealthDamage 2.25-6.75 by rank (+APRatio 0.015)",
+     "note": "W 加傷只吃技能等級和 AP（每 100 AP +1.5%），不吃攻擊力；我們的檔案說法一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-tap-dancer-stack-cap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "搔癢怪獸配輕舞飛揚，打一波小兵就能把攻速疊到上千。",
+   "patch": "26.23",
+   "augment": "tap-dancer",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:36"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_TapDancer MSPerHit 10, StackDuration 5, MaxStack 100, MSToASConversion 0.001 (Stat 7 = move_speed)",
+     "note": "每下普攻 +10 跑速、每層 5 秒且命中刷新；攻速 = 總跑速 × 0.1%。tooltip 寫「無限疊」，但資料有 MaxStack 100，上限有沒有生效是缺口（另有跑速軟上限，不在我們的檔案裡）。照字面「上千 %」攻速需要約 10000 總跑速：上限 100 層時最多 +1000 跑速，一波小兵（幾十下）兩種假設都到不了，這部分是 wrong 的方向；待驗 V40 量上限"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "每下普攻 +10 跑速、每層 5 秒且命中刷新；攻速 = 總跑速 × 0.1%。tooltip 寫「無限疊」，但資料有 MaxStack 100，上限有沒有生效是缺口（另有跑速軟上限，不在我們的檔案裡）。照字面「上千 %」攻速需要約 10000 總跑速：上限 100 層時最多 +1000 跑速，一波小兵（幾十下）兩種假設都到不了，這部分是 wrong 的方向；待驗 V40 量上限",
+   "predictions": [
+    {
+     "hypothesis": "MaxStack 100 有生效",
+     "formula": "min(150, 100)",
+     "expected": 100
+    },
+    {
+     "hypothesis": "照 tooltip 無上限",
+     "formula": "150",
+     "expected": 150
+    }
+   ],
+   "related": [
+    "kb:V40"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-tickle-ad-to-as",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "搔癢怪獸會把額外攻擊力換成攻速，普攻另外附帶魔法傷害，所以靠攻擊力打傷害的英雄拿了反而變弱。",
+   "patch": "26.23",
+   "augment": "tickle-monster",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:04"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json TickleMonster ADMultiplier 1.75 / CalcASVal 0.0175, Calc_OnHitDamage 5→50",
+     "note": "CDragon 26.23：每 1 點攻擊力換 1.75% 攻速，普攻命中附帶 5～50 魔法傷害（隨等級）；wikiDescription 寫的是「額外攻擊力」。我們的檔案說法一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0143e3-xinzhao-passive-heal-as",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "趙信被動每第三下普攻回血，攻速越快回血的頻率越高，所以趙信也適合搔癢怪獸。",
+   "patch": "26.23",
+   "augment": "tickle-monster",
+   "champion": "xinzhao",
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0143e3000000001b01ec62",
+     "at": "0:26"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json XinZhaoP HealHPRatio / HealAPRatio (0.4, +0.1 at 6, +0.2 at 11)",
+     "note": "被動治療按「每第三下」觸發，次數隨攻速等比增加；我們的檔案說法一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-HTHWKB-Fyjc-caitlyn-traps-archmage-r",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "凱特琳拿大法師後，放 W 陷阱也會退其他技能的冷卻，五個陷阱剛好能把大招刷回來。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "caitlyn",
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=HTHWKB-Fyjc",
+     "at": "2:46"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json archmage wikiDescription; data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+     "note": "大法師：放一招，隨機另一招退「剛放那招基礎冷卻」的 30%。凱特琳 W 是充能技，public/data/abilities.json 只有施放冷卻 0.5 秒，充能時間我們的檔案沒有（缺口）；大法師拿哪一個當「基礎冷卻」決定陷阱能不能刷大：用 0.5 秒時每次只退 0.15 秒"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "大法師：放一招，隨機另一招退「剛放那招基礎冷卻」的 30%。凱特琳 W 是充能技，public/data/abilities.json 只有施放冷卻 0.5 秒，充能時間我們的檔案沒有（缺口）；大法師拿哪一個當「基礎冷卻」決定陷阱能不能刷大：用 0.5 秒時每次只退 0.15 秒",
+   "predictions": [
+    {
+     "hypothesis": "大法師用陷阱的充能時間當基礎冷卻",
+     "formula": "0.3 × T ÷ T",
+     "expected": 0.3
+    },
+    {
+     "hypothesis": "大法師用 0.5 秒施放冷卻當基礎冷卻",
+     "formula": "0.3 × 0.5 ÷ T（T 為十幾秒時 < 0.02）",
+     "expected": 0.0
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-X2x3WjmCmIs-armored-impact-pool",
    "bucket": "meta",
    "kind": "pool",
@@ -1720,6 +1940,101 @@
    ],
    "label": "official",
    "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-diJHOZqTnAg-axiom-arc-full-refund",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "牙仙子疊高後出公理弧刃，參與擊殺甚至能退回 100% 的大招冷卻。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+     "at": "0:58"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 226696 Axiom Arc wikiPassives Flux (10% + 0.25% per lethality); tooth-fairy 3 lethality per tooth",
+     "note": "照 wiki：退 10% + 每點穿甲 0.25%，100% 需要 360 穿甲；只有公理弧刃 18 穿甲時約要 114 顆牙。但大混戰用的 226696 版說明只剩「大招傷害 +20%」，wiki 同段又寫 Flux 已移除：大混戰版還有沒有 Flux 是缺口"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "照 wiki：退 10% + 每點穿甲 0.25%，100% 需要 360 穿甲；只有公理弧刃 18 穿甲時約要 114 顆牙。但大混戰用的 226696 版說明只剩「大招傷害 +20%」，wiki 同段又寫 Flux 已移除：大混戰版還有沒有 Flux 是缺口",
+   "predictions": [
+    {
+     "hypothesis": "大混戰版仍有 Flux",
+     "formula": "10% + 0.25% × 18",
+     "expected": 14.5
+    },
+    {
+     "hypothesis": "大混戰版已拿掉 Flux",
+     "formula": "0",
+     "expected": 0
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-diJHOZqTnAg-stormsurge-same-trigger",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "拿牙仙子別出雷霆風暴：它觸發的條件和牙仙子一樣（2.5 秒內打掉 25% 最大生命），對多撿牙沒有幫助。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+     "at": "0:35"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 224646 Stormsurge wikiPassives Stormraider; public/data/augments.json tooth-fairy wikiDescription",
+     "note": "兩段 wiki 都是「2.5 秒內造成 25% 最大生命的傷害」；牙仙子寫明算減傷後的傷害，雷霆風暴的 wiki 沒寫，這點未查。說法和我們的檔案一致，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-diJHOZqTnAg-tooth-gold-value",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "牙仙子每撿一顆牙約等於 150 金幣的屬性。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=diJHOZqTnAg",
+     "at": "0:13"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json tooth-fairy wikiDescription (3 lethality + 3 flat magic pen per stack); weapon-of-destiny wikiDescription gold values (50 per lethality, 66.6 per flat magic pen)",
+     "note": "只算 3 穿甲 = 3 × 50 = 150 金，數字對得上；3 法穿另值 3 × 66.6 ≈ 200 金，對法師才有用。換算金價取自 wiki 的命運之武器表，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -1869,6 +2184,29 @@
    "label": "unverified",
    "verdict": "holds",
    "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-7YYtBQwfWvg-next-season-7-items-r4",
+   "bucket": "mechanism",
+   "kind": "setting",
+   "statement": "Riot 開發者影片預告：明年（2027 賽季）大混戰會開放等級上限、大招可以升到 4 級，裝備欄變 7 格，細節 1 月公布。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/shorts/7YYtBQwfWvg",
+     "at": "1:08"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
    "test": null,
    "predictions": null,
    "related": []
@@ -2864,8 +3202,8 @@
    ],
    "label": "unverified",
    "verdict": "open",
-   "gap": "影片說約 11 倍；wiki 推算 1 + 4 次彈跳 = 5 倍；CDragon 沒這張卡的數值，影響評分與指南數字",
-   "test": "自訂遊戲：伊澤瑞爾 18 級、三階任務做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次：總傷害 ÷ 一般普攻傷害，5 = wiki、11 = 影片",
+   "gap": "影片說約 11 倍；舊 wiki（每次 100%）推算 1 + 4 次彈跳 = 5 倍，2026-11-18 起 wiki 改寫每次 60% = 3.4 倍；CDragon 沒這張卡的數值，影響評分與指南數字",
+   "test": "自訂遊戲：伊澤瑞爾 18 級、三階任務做完，對 5 個擠在一起的敵方機器人放 W 後普攻一次：總傷害 ÷ 一般普攻傷害，5 = 舊 wiki、3.4 = 現行 wiki、11 = 影片",
    "who": "J",
    "state": "開放",
    "lead": {
@@ -3273,6 +3611,35 @@
    ]
   },
   {
+   "id": "kb:V39",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "彈跳蜜蜂的蜜蜂算不算第 4 發子彈的暴擊（燼，creator lead 6afff74a000000002b03a98d 0:20）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V39"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說燼第 4 發彈出的蜜蜂一樣痛；wiki 只寫「觸發那次普攻傷害的 60%」，暴擊算不算沒寫，決定燼和暴擊英雄拿這張的價值",
+   "test": "自訂大混戰、燼不買暴擊裝：兩個滿血同護甲的敵方機器人站近，放 W 後用第 4 發打其中一個，蜜蜂傷害 ÷ 主目標傷害：0.6 = 含暴擊、0.4 = 不含（以 FourthShotDamageMult 1.5 算）",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6afff74a000000002b03a98d",
+    "t": "0:20"
+   },
+   "related": [
+    "creator:erdeng-6afff74a-jhin-fourth-shot-bee"
+   ]
+  },
+  {
    "id": "kb:V4",
    "bucket": "question",
    "kind": "open_question",
@@ -3293,6 +3660,83 @@
    "test": "照 [RIOT] 26.22 改數字，重算估算",
    "who": "R（已有）→ 高玩專區串",
    "state": "開放，可直接做",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V40",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "輕舞飛揚的跑速層數有沒有上限（creator lead 6b0143e3000000001b01ec62 0:36）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V40"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說配搔癢怪獸一波小兵攻速疊上千；tooltip 寫無限疊，CDragon 有 MaxStack 100，上限決定這張卡在長團戰能疊多高",
+   "test": "自訂大混戰：拿輕舞飛揚，對假人 5 秒內連續普攻累計 150 下以上，讀增益圖示層數：100 = 上限生效、150 = 無上限",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b0143e3000000001b01ec62",
+    "t": "0:36"
+   },
+   "related": [
+    "creator:erdeng-6b0143e3-tap-dancer-stack-cap"
+   ]
+  },
+  {
+   "id": "kb:V41",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "大法師退冷卻時，充能技（凱特琳 W 陷阱）用哪個「基礎冷卻」（creator lead fytzjy HTHWKB-Fyjc 2:46）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V41"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說五個陷阱剛好刷回一次大招；用 0.5 秒施放冷卻算每次只退 0.15 秒，用充能時間算才可能刷大，結論適用所有充能技",
+   "test": "自訂大混戰：凱特琳拿大法師、W 1 級，先讀 W 充能總秒數 T，放大後連放陷阱，退到大招時記跳掉秒數：≈ 0.3T = 用充能時間、≈ 0.15 秒 = 用施放冷卻",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V42",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "大混戰版公理弧刃還有沒有擊殺退大招（Flux）（creator lead fytzjy diJHOZqTnAg 0:58）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-22",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V42"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說牙仙子疊高後參與擊殺能退 100% 大招；226696 版說明只剩大招傷害 +20%，wiki 同段寫 Flux 已移除",
+   "test": "自訂大混戰：只買公理弧刃（18 穿甲），放大後參與擊殺，讀大招冷卻退回比例：14.5% = 有 Flux、0 = 沒有",
+   "who": "J",
+   "state": "開放",
    "lead": null,
    "related": []
   },
