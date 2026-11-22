@@ -41,6 +41,13 @@ agentdb.rvf.lock
 # Local Claude Code state stays out; repo skills are tracked.
 .claude/*
 !.claude/skills/
+# pstack (scripts/vendor_pstack.sh) and its model rule
+!.claude/agents/
+!.claude/docs/
+!.claude/rules/
+!.claude/README.md
+!.claude/LICENSE
+!.claude/pstack.lock
 .claude/skills/**/__pycache__/
 .claude/skills/**/.pytest_cache/
 claude-flow.config.json
