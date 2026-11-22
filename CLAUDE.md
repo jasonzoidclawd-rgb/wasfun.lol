@@ -232,4 +232,4 @@ returned wrong results for bare `diff` / `ls` / `find`.
 - `docs/handoffs/overlay-current-state.md` — overlay auth, collector, item sets, compliance; verify against code
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
 - `docs/research/mayhem-knowledge-base.zh-TW.md` — sourced game facts and the open verification list
-- `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill
+- `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill, shorts-cut
