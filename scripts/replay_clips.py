@@ -340,8 +340,12 @@ def selection_name(players: list[dict], champion: str) -> str | None:
     """Replay API /liveclientdata/playerlist -> the name the camera follows.
     `champion` is a slug or a display name ("twistedfate" ~ "Twisted Fate")."""
     for player in players:
-        if _key(player.get("championName")) == _key(champion):
-            return player.get("riotIdGameName") or player.get("summonerName") or player.get("riotId")
+        # championName is localized ("伊澤瑞爾" in a zh-TW client); rawChampionName ends in the English id
+        raw = str(player.get("rawChampionName") or "").rsplit("_", 1)[-1]
+        if _key(champion) in (_key(player.get("championName")), _key(raw)):
+            # 16.23: only summonerName sticks (GET /replay/render echoes it and attaches the camera);
+            # riotIdGameName and riotId came back empty (2026-11-22)
+            return player.get("summonerName") or player.get("riotIdGameName") or player.get("riotId")
     return None
 
 

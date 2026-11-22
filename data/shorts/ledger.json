@@ -510,5 +510,93 @@
     "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal ITEM0-5 = 3508/3146/3033/3006/3042/2501 (slot order; purchase order unknown; ITEM6 220013 is 普羅的飼料, left out). Names from the running zh_TW client's /lol-game-data/assets/v1/items.json, read 2026-11-22.",
     "checked_at": "2026-11-22",
     "patch": "26.23"
+  },
+  {
+    "id": "ez-item-text",
+    "text": "奪魄之鐮：魔法彎刀，使用技能後下一次普攻造成額外物理傷害，並獲得魔力命中效果。海克斯科技槍刃：80 魔法攻擊、40 物理攻擊、10% 全能吸血。致死宣告：30% 物理穿透，對英雄造成物理傷害時附加 40% 重創 3 秒。狂戰士護脛：30% 攻擊速度、45 跑速。終極魔劍：1000 魔力，對英雄的傷害性技能造成相當於 3%-4% 最大魔力的額外物理傷害。狂霸血甲：550 生命，增加等同 2.5% 額外生命的物理攻擊。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW item tooltips, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json (the game version of replay TW2-464911244 is 16.23.839), read 2026-11-22: ids 3508, 3146, 3033, 3006, 3042, 2501, checked against the default (en) file of the same version.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-kit-text",
+    "text": "伊澤瑞爾的 Q 祕術射擊造成物理傷害，可附加命中效果，命中目標時所有技能冷卻縮短；被動咒能高漲：技能每次命中都提升攻速，最多 5 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW champion data, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/champions/81.json, read 2026-11-22: spells[0].dynamicDescription (「造成 @Damage@ 物理傷害 (可附加命中效果)」, cooldown refund on hit) and passive 咒能高漲. The amounts behind @Damage@ and @CDRefund@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-spells",
+    "text": "26.23 同一場大混戰，伊澤瑞爾整場大絕（R）只放了 7 次，Q 535 次、W 259 次、E 102 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal SPELL1_CAST 535, SPELL2_CAST 259, SPELL3_CAST 102, SPELL4_CAST 7. When in the game the 7 R casts happened is not in the file; 基本功夫 was the third augment (ez-augments).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-augment-text-en",
+    "text": "Back To Basics: gain increased Ability Damage, Healing, Shielding and Ability Haste, but you cannot use your Ultimate Ability. Mystic Punch: On-Hit effects reduce the cooldown of your abilities. Upgrade Sheen: your Spellblade effects deal additional damage and heal you for a percent of the target's health, and you gain 250 Gold. escAPADe: convert Ability Power to bonus Attack Damage and gain Attack Damage. Mind to Matter: increase max Health by half of your Mana. Offer card names: Back To Basics, Mad Scientist, En Passant, Scoped Weapons, Witchful Thinking, escAPADe, Stats!, Gift of the Drowned, Mind to Matter.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the game version of replay TW2-464911244 is 16.23.839), read 2026-11-22: cherry_backtobasics_summary, cherry_mysticpunch_summary, kiwi_upgrade_sheen_summary, cherry_escapade_summary, cherry_mindtomatter_summary. Card names from the en_US names in public/data/augments.json for the slugs in ez-offers. The amounts behind @CooldownRefund@, @ADAmp@ and @ConversionRate@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-item-text-en",
+    "text": "Essence Reaver: Spellblade, after using an Ability your next Attack deals bonus physical damage and grants Mana On-Hit. Hextech Gunblade: 80 Ability Power, 40 Attack Damage, 10% Omnivamp. Mortal Reminder: 30% Armor Penetration; dealing physical damage applies 40% Wounds to enemy champions for 3 seconds. Berserker's Greaves: 30% Attack Speed, 45 Move Speed. Muramana: 1000 Mana; damaging Abilities against champions deal 3% - 4% max Mana as bonus physical damage. Overlord's Bloodmail: 550 Health; gain 2.5% of your bonus Health as Attack Damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltips and names, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-22: ids 3508, 3146, 3033, 3006, 3042, 2501 (the six items in ez-build).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-kit-text-en",
+    "text": "Ezreal's Q, Mystic Shot, deals physical damage to the first enemy hit, applies On-Hit effects, and reduces his Ability cooldowns when it hits. Passive, Rising Spell Force: his Ability hits grant Attack Speed, stacking up to 5 times.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US champion text, CommunityDragon 16.23 lol.stringtable.json (en_us), read 2026-11-22: spell_ezrealmysticshot_tooltip, spell_ezrealmysticshotextendedbelowline (\"This Ability applies {{ Item_Keyword_OnHit }} effects.\"), spell_ezrealpassive_summary. The amounts behind @Damage@ and @CDRefund@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-q-cd",
+    "text": "Q 冷卻只剩 2.2 秒：Q 滿級 4.5 秒，基本功夫 70 加奪魄之鐮 20、終極魔劍 15，共 105 技能急速（依 Riot 數值計算，未在遊戲內實測）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic from Riot game files, not tested in game. CommunityDragon 16.23 characters/ezreal/ezreal.bin.json EzrealQ cooldownTime [5.75, 5.5, 5.25, 5.0, 4.75, 4.5, 3.5] (rank 5 = 4.5 s, as public/data/abilities.json), CDRefund 1.5. Ability haste: ARAM_BacktoBasics Haste 70 (CommunityDragon 16.23 kiwi.bin.json), Essence Reaver 3508 20 and Muramana 3042 15 (16.23 items-default.json; final items from ledger ez-build). 4.5 x 100 / (100 + 105) = 2.195 s. Gaps: the replay header records no runes (PERK0-5 = 0), so rune haste is not counted; the hit refund and Mystic Punch (CooldownRefund 1.25, MinCDR 0.5 of unknown meaning) are left out. The Replay API never shows the ability bar (tried 2026-11-22), so it could not be measured from the replay.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-q-cd-en",
+    "text": "Q's cooldown down to 2.2 s: 4.5 s at rank 5, 105 ability haste from Back To Basics 70, Essence Reaver 20 and Muramana 15 (calculated from Riot's numbers, not tested in game).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic from Riot game files, not tested in game. CommunityDragon 16.23 characters/ezreal/ezreal.bin.json EzrealQ cooldownTime [5.75, 5.5, 5.25, 5.0, 4.75, 4.5, 3.5] (rank 5 = 4.5 s, as public/data/abilities.json), CDRefund 1.5. Ability haste: ARAM_BacktoBasics Haste 70 (CommunityDragon 16.23 kiwi.bin.json), Essence Reaver 3508 20 and Muramana 3042 15 (16.23 items-default.json; final items from ledger ez-build). 4.5 x 100 / (100 + 105) = 2.195 s. Gaps: the replay header records no runes (PERK0-5 = 0), so rune haste is not counted; the hit refund and Mystic Punch (CooldownRefund 1.25, MinCDR 0.5 of unknown meaning) are left out. The Replay API never shows the ability bar (tried 2026-11-22), so it could not be measured from the replay.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-card-text",
+    "text": "選卡畫面的九張增幅卡：卡名、說明文字、標籤與稀有度照 Riot 遊戲檔繪製。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23: card layout kiwiaugmentselection uibase; DescriptionTra from maps/shipping/map30 kiwi.bin.json read through the zh_tw / en_us stringtables; rarity and augmentDisplayTags from cherry-augments.json. Slot values resolved from the same bins: Scoped Weapons RangeIncrease 75 x mRangedMultiplier 0.667 = 50 for a ranged champion; Witchful Thinking AP 20-80 by level; escAPADe ADAmp 0.15; Stats! AmountOfStatAnvils 2; Gift of the Drowned calc_bonuslethality 10-25 by level. The tag fill tint was matched by eye. Which nine cards were offered: ledger ez-offers.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-app",
+    "text": "wasfun.app：免費，Windows、Mac 都能用；選卡時每張卡標評級（依你玩的英雄）、最好那張卡的重骰機率；選角時把出裝路線加進商店。",
+    "source_kind": "wasfun_product",
+    "source_ref": "messages/zh-TW.json and messages/en.json overlay.title, overlay.lead, overlay.free_letters, overlay.free_reroll, overlay.free_champSelect, overlay.free_itemSets, overlay.readyBody, read 2026-11-22 (wasfun.app 0.3.12).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-app-tiers",
+    "text": "wasfun.app 對伊澤瑞爾的評級（11/20 資料）：第三輪基本功夫 S+、瘋狂科學家 S+、吃過路兵 A；第四輪射程強化改造 A、女巫思維 A、轉換惡作劇 S；第五輪能力值！A、溺者贈禮 S、因心成體 S+。",
+    "source_kind": "aramkit",
+    "source_ref": "https://wasfun.lol/api/overlay/data read 2026-11-22T01:51Z: tiers.provider aramkit, patch 26.23, dataDate 2026-11-20, champions.ezreal (1 = S+, 2 = S, 3 = A, as overlay/src/model/presentation.ts tierLetter). These are today's grades, not a record of what the overlay showed during the game.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
   }
 ]

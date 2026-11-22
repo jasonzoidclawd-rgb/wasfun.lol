@@ -20,7 +20,8 @@ Board keys from the 2026-11-21 style study (docs/shorts/prompt-highlight-hook.zh
 "header": ["當杰西拿到", "老練狙擊手"] puts a fixed two-line title (white over
 yellow) on every frame from the first, puts the footage in a full-width band
 under it on black (no background art), and replaces each scene's "title";
-"game_audio": true plays each clip's own game sound under any voice. A clip
+"game_audio": true plays each clip's own game sound, gliding to about 15 dB under
+any voice line ("game_under_voice" sets the level). A clip
 scene's "hook": {"image", "name", "text", "claim"} lays one big augment card over
 the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
@@ -46,7 +47,10 @@ footage; "seconds" sets its length. "still" shows a real replay screenshot (say 
 champion's stats panel) the same way, but whole on black instead of cropped to
 fill the box, stamped "回放截圖". "cards" lays out an augment offer (three full size, four shrunk to fit) (optionally a countdown, or a
 reveal of one card with a grade badge and stat chips; "tag": "…" stamps where the
-cards came from, since the renderer redraws them); "screen" animates a
+cards came from, since the renderer redraws them). Cards that all carry "rarity" (prismatic /
+gold / silver), "text" and "tags" are drawn as the game's own card from Riot's art; "app":
+{"tiers": ["S+", …], "at": 0.3, "note": "…"} puts a wasfun.app grade badge over each card
+and stamps "note" lower-left (it is an illustration, never a capture); "screen" animates a
 capture made by scripts/shorts_capture_pick.mjs (taps, then the verdict); the
 default is a headline with optional icons. Wrap a phrase in *asterisks* to
 colour it. <image> is a URL or a path;
@@ -209,8 +213,15 @@ def two_lines(text: str, measure, width: float) -> list[str] | None:
 
 
 def item_label(name: str, measure, width: float) -> list[str]:
-    """An item's name under its icon: one line when it fits, else two about equal halves."""
+    """An item's name under its icon: one line when it fits, else two about equal halves.
+    Names with spaces break between words; a single word stays whole (the caller shrinks the font)."""
     if measure(name) <= width:
+        return [name]
+    if " " in name:
+        spaces = [i for i, ch in enumerate(name) if ch == " "]
+        cut = min(spaces, key=lambda at: abs(at - len(name) / 2))
+        return [name[:cut], name[cut + 1:]]
+    if name.isascii():
         return [name]
     cut = (len(name) + 1) // 2
     return [name[:cut], name[cut:]]
@@ -266,6 +277,130 @@ def card_row(count: int) -> tuple[int, list[int]]:
     width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
     gap = (W - count * width) // (count + 1)
     return width, [gap + index * (width + gap) for index in range(count)]
+
+
+# Riot's own augment card from the ARAM: Mayhem pick screen (owner 2026-11-22: "make the cards look identical
+# to in game cards"). Sources, CommunityDragon 16.23: the layout is game/clientstates/gameplay/ux/lol/kiwi/
+# kiwiaugmentselection/uibase.cdtb.bin.json (a 1600x1200 screen; one card slot is 364x586 and its parts sit at
+# RIOT_BOXES); the card's layers and sheen strength are Augment_{Silver,Gold,Prismatic}_IdleVFX in
+# game/gameplay.kiwiaugmentselection.bin.json; the text colours are the styles of game/ux/fonts.cdtb.bin.json;
+# the fonts are the game's own Beaufort (Latin) and FZXHYSZK (zh_TW). Nothing is committed: each file is
+# fetched at render time like the other art.
+CDRAGON = "https://raw.communitydragon.org/latest/"
+RIOT_CARD_FILES = CDRAGON + "game/assets/ux/cherry/augments/augmentselection/augmentcard_{}.png"
+RIOT_ATLAS = CDRAGON + "game/uiautoatlas/clientstates/gameplay/ux/lol/kiwi/kiwiaugmentselection/atlas_0.png"
+TAG_FRAME_BOX, REROLL_BOX = (2, 2, 66, 18), (322, 2, 400, 50)  # augmenttag_frame / reroll_button_idle in that atlas
+RIOT_FONTS = {"latin": CDRAGON + "game/assets/ux/fonts/beaufortforlol-bold.otf",
+              "cjk": CDRAGON + "game/assets/ux/fonts/fzxhyszk.ttf"}
+TEXT_ICON = CDRAGON + "plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol/{}/{}.png"
+GAMEPLAY_ICONS = {"statanvil", "cooldown", "activeeffect", "goldcoins", "augment"}  # the rest are statsicon
+RIOT_SLOT = (364, 586)
+RIOT_BOXES = {"icon": (92, 42, 180, 180), "name": (38, 261, 288, 33), "tag": (152, 302, 60, 16),
+              "text": (44, 348, 276, 194), "reroll": (147, 611, 78, 48)}
+RIOT_POINT = 1200 / 768  # the layout's font sizes are points of a 768-high screen
+RIOT_SIZES = {"name": 16, "tag": 9, "text": 10, "line": 16}  # BeaufortBold 16 / 9 / 10 with 16 line height
+RIOT_INK = (210, 230, 240)
+RIOT_STYLES = {  # lower-cased tag → colour (RGBA where Riot's style has alpha)
+    "scalead": (52, 141, 235), "scaleap": (255, 108, 120), "scalemana": (231, 156, 24), "scalehealth": (92, 153, 31),
+    "keywordmajor": (119, 221, 221), "scalelethality": (85, 95, 249), "shield": (235, 208, 77, 215),
+    "speed": (201, 253, 255, 150), "truedamage": (250, 250, 205), "healing": (143, 224, 96),
+    "keyword": (190, 130, 209), "scaleabilityhaste": (220, 255, 178)}
+RIOT_SHEEN = {"silver": None, "gold": 0.5, "prismatic": 0.75}  # SheenGlow alpha; silver has none
+RIOT_GLOW_MARGIN = 60  # the sheen spills this far (slot units) past the card
+TAG_FILL = (190, 184, 176)  # the tag frame is white; this is how it reads on a recorded pick screen
+TAG_INK = (19, 10, 1)  # HextechBlack
+RIOT_CARD_W = 330  # three cards across the 1080 frame
+RIOT_TOKEN = re.compile(r"<br\s*/?>|<(/?)([A-Za-z][A-Za-z0-9_]*)([^<>]*)>|%i:([A-Za-z0-9_]+)%")
+RIOT_COLOUR = re.compile(r"color\s*=\s*['\"]?#([0-9a-fA-F]{6})")
+CJK_CHARS = "\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f"  # one line break chance per character
+RIOT_UNIT = re.compile(rf"[{CJK_CHARS}]|[^\s{CJK_CHARS}]+\s*|\s+")
+NO_LINE_START = "。，、；：！？）」』%．,.;:!?)"
+# wasfun.app's card badge (overlay/src/overlay/overlay.css .badge.g-*): ring highlight/base/shadow, letter, glow
+APP_TIERS = {
+    "S+": {"ring": ((255, 211, 107), (255, 70, 85), (138, 16, 32)), "ink": (255, 107, 119), "glow": (255, 70, 85, 140), "border": 4},
+    "S": {"ring": ((255, 224, 176), (255, 140, 0), (138, 74, 0)), "ink": (255, 167, 51), "glow": (255, 140, 0, 107), "border": 3},
+    "A": {"ring": ((219, 234, 254), (59, 130, 246), (30, 58, 138)), "ink": (110, 164, 255), "glow": (59, 130, 246, 77), "border": 3},
+    "B": {"ring": ((220, 252, 231), (34, 197, 94), (20, 83, 45)), "ink": (74, 222, 128), "glow": (34, 197, 94, 56), "border": 3},
+    "C": {"ring": ((75, 85, 99), (75, 85, 99), (75, 85, 99)), "ink": (156, 163, 175), "glow": (0, 0, 0, 0), "border": 3},
+}
+APP_BADGE = (84, 66)  # the overlay's badge frame, sitting APP_BADGE_LIFT above the card (calibration.ts y 0.168)
+APP_BADGE_LIFT = 32
+OSWALD = "https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf"  # the badge letter's face
+
+
+def riot_markup(text: str) -> list[tuple]:
+    """Riot's card text as ("text", str, colour) / ("icon", name) / ("br",) pieces; a tag only picks a colour."""
+    pieces, colours, cursor = [], [RIOT_INK], 0
+    for match in RIOT_TOKEN.finditer(text):
+        if match.start() > cursor:
+            pieces.append(("text", text[cursor:match.start()], colours[-1]))
+        cursor = match.end()
+        closing, tag, attrs, icon = match.groups()
+        if icon:
+            pieces.append(("icon", icon.lower()))
+        elif tag is None:
+            pieces.append(("br",))
+        elif closing:
+            if len(colours) > 1:
+                colours.pop()
+        else:
+            hexed = RIOT_COLOUR.search(attrs or "")
+            colours.append(tuple(int(hexed[1][i:i + 2], 16) for i in (0, 2, 4)) if hexed
+                           else RIOT_STYLES.get(tag.lower(), colours[-1]))
+    if cursor < len(text):
+        pieces.append(("text", text[cursor:], colours[-1]))
+    return pieces
+
+
+def riot_wrap(pieces: list[tuple], measure, icon_width: float, width: float) -> list[list[tuple]]:
+    """Lines of pieces no wider than `width`: Chinese breaks between characters, Latin between words, and a
+    closing mark stays on the line before it."""
+    units = []
+    for piece in pieces:
+        if piece[0] != "text":
+            units.append(piece)
+            continue
+        for unit in RIOT_UNIT.findall(piece[1]):
+            units.append(("text", unit, piece[2]))
+    lines, line, used = [], [], 0.0
+    for unit in units:
+        if unit[0] == "br":
+            lines.append(line)
+            line, used = [], 0.0
+            continue
+        size = icon_width if unit[0] == "icon" else measure(unit[1].rstrip())
+        keep = unit[0] == "text" and unit[1][0] in NO_LINE_START
+        if line and used + size > width and not keep:
+            lines.append(line)
+            line, used = [], 0.0
+            if unit[0] == "text" and not unit[1].strip():
+                continue
+        line.append(unit)
+        used += icon_width if unit[0] == "icon" else measure(unit[1])
+    lines.append(line)
+    return lines
+
+
+def riot_card_files(rarity: str) -> tuple[str, str, str | None, float | None]:
+    """Background, rarity frame, sheen and its strength for a card of this rarity."""
+    if rarity not in RIOT_SHEEN:
+        raise ValueError(f"unknown augment rarity {rarity!r}")
+    sheen = RIOT_SHEEN[rarity]
+    return (RIOT_CARD_FILES.format("bg"), RIOT_CARD_FILES.format(f"frame_{rarity}"),
+            RIOT_CARD_FILES.format(f"sheenglow_{rarity}") if sheen else None, sheen)
+
+
+def riot_row(count: int) -> tuple[int, list[int]]:
+    """Card width and x positions (of the card itself, not its glow) for a row of Riot cards."""
+    width = RIOT_CARD_W if count <= 3 else (W - 20 * (count + 1)) // count
+    gap = (W - count * width) // (count + 1)
+    return width, [gap + index * (width + gap) for index in range(count)]
+
+
+def app_tier_look(tier: str) -> dict:
+    if tier not in APP_TIERS:
+        raise ValueError(f"unknown wasfun.app tier {tier!r}")
+    return APP_TIERS[tier]
 
 
 ART_ZOOM = 1.08  # an illustration scene pushes in this far over its length
@@ -336,6 +471,20 @@ def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tup
     return out
 
 
+GAME_UNDER_VOICE = 0.18  # about 15 dB under a voice line: at 0.45 the fights drowned the English voice (2026-11-22)
+
+
+def game_gains(scenes: list[dict], seconds: list[float], board: dict) -> list[tuple[float, float, float]]:
+    """The game sound's level in each scene (start, end, gain): full where nobody speaks, "game_under_voice"
+    (default GAME_UNDER_VOICE) under a voice line. bed_expression glides between them."""
+    under = float(board.get("game_under_voice", GAME_UNDER_VOICE))
+    out, start = [], 0.0
+    for scene, length_s in zip(scenes, seconds):
+        out.append((round(start, 3), round(start + length_s, 3), under if scene.get("say") else 1.0))
+        start += length_s
+    return out
+
+
 def bed_expression(gains: list[tuple[float, float, float]], ramp: float = 0.15) -> str:
     """An ffmpeg volume expression holding each scene's level and gliding over 2 x `ramp`
     seconds where it changes."""
@@ -354,7 +503,8 @@ def check_lines(board: dict) -> list[str]:
     lines = []
     for scene in board["scenes"]:
         lines += [scene.get("say", ""), scene.get("title", ""), scene.get("sub", ""), scene.get("badge", "")]
-        lines += [*scene.get("labels", []), *scene.get("chips", []), *(card.get("name", "") for card in scene.get("cards", []))]
+        lines += [*scene.get("labels", []), *scene.get("chips", [])]
+        lines += [line for card in scene.get("cards", []) for line in (card.get("name", ""), card.get("text", ""), *card.get("tags", []))]
         lines += [scene.get("card", {}).get("name", ""), scene.get("card", {}).get("text", "")]
         lines += [banner.get("text", "") for banner in scene.get("banners", [])]
         lines += [scene.get("graphic", {}).get("text", "")]
@@ -362,6 +512,7 @@ def check_lines(board: dict) -> list[str]:
         lines += [hook.get("name", ""), hook.get("text", ""), hook.get("claim", "")]
         build = scene.get("build", {})
         lines += [build.get("title", ""), *(item.get("name", "") for item in build.get("items", []))]
+        lines += [scene.get("tag", ""), scene.get("app", {}).get("note", "")] if scene.get("kind") == "cards" else []
     end = board.get("end") or {}
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in [*board.get("header", []), *lines] if line]
@@ -510,11 +661,151 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.text((width // 2, int(350 * grow)), card["name"], font=face, fill=WHITE, anchor="mm")
         return image
 
+    riot_faces: dict[tuple, ImageFont.FreeTypeFont] = {}
+
+    def riot_face(kind: str, size: float):
+        key = (kind, round(size))
+        if key not in riot_faces:
+            riot_faces[key] = ImageFont.truetype(str(fetch(RIOT_FONTS[kind], cache, base)), max(1, round(size)))
+        return riot_faces[key]
+
+    def atlas_part(box: tuple[int, int, int, int]):
+        return art(RIOT_ATLAS).convert("RGBA").crop(box)
+
+    def nine_slice(part, width: int, height: int, edge: int):
+        """Stretch a frame to width x height keeping its `edge`-pixel border unscaled."""
+        out_image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        pw, ph = part.size
+        xs_, ys_ = (0, edge, pw - edge, pw), (0, edge, ph - edge, ph)
+        tx, ty = (0, edge, width - edge, width), (0, edge, height - edge, height)
+        for row in range(3):
+            for col in range(3):
+                piece = part.crop((xs_[col], ys_[row], xs_[col + 1], ys_[row + 1]))
+                size = (tx[col + 1] - tx[col], ty[row + 1] - ty[row])
+                if size[0] > 0 and size[1] > 0:
+                    out_image.alpha_composite(piece.resize(size), (tx[col], ty[row]))
+        return out_image
+
+    def tinted(image, colour: tuple[int, int, int]):
+        r_, g_, b_, a_ = image.split()
+        r_, g_, b_ = (band.point(lambda v, c=c: v * c // 255) for band, c in zip((r_, g_, b_), colour))
+        return Image.merge("RGBA", (r_, g_, b_, a_))
+
+    def riot_card_image(card: dict, width: int):
+        """Riot's own pick-screen card (layers, layout, fonts and colours from the game files), with its reroll
+        button underneath. Returns the image and where the card's own top-left corner sits inside it."""
+        k = 2  # drawn at twice the size, then scaled down for clean edges
+        s = width / RIOT_SLOT[0] * k
+        margin, below = RIOT_GLOW_MARGIN, 80
+        sw, sh = round(RIOT_SLOT[0] * s), round(RIOT_SLOT[1] * s)
+        ox = oy = round(margin * s)
+        image = Image.new("RGBA", (sw + 2 * ox, oy + sh + round(below * s)), (0, 0, 0, 0))
+        bg_ref, frame_ref, sheen_ref, sheen_alpha = riot_card_files(card["rarity"])
+        if sheen_ref:
+            sheen = art(sheen_ref).convert("RGBA")
+            # the 1024 px sheen has the same pixel density as the frame's 312 x 512 content
+            size = (round(sheen.width * RIOT_SLOT[0] / 312 * s), round(sheen.height * RIOT_SLOT[1] / 512 * s))
+            sheen = sheen.resize(size, Image.LANCZOS)
+            sheen.putalpha(sheen.getchannel("A").point(lambda a: int(a * sheen_alpha)))
+            layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            layer.paste(sheen, (ox + sw // 2 - size[0] // 2, oy + sh // 2 - size[1] // 2))
+            image.alpha_composite(layer)
+        for ref in (bg_ref, frame_ref):
+            image.alpha_composite(art(ref).convert("RGBA").crop((100, 0, 412, 512)).resize((sw, sh), Image.LANCZOS), (ox, oy))
+        box = lambda name: [round(v * s) for v in RIOT_BOXES[name]]  # noqa: E731
+        ix, iy, iw, _ = box("icon")
+        image.alpha_composite(art(card["image"]).convert("RGBA").resize((iw, iw), Image.LANCZOS), (ox + ix, oy + iy))
+        draw = ImageDraw.Draw(image)
+        text = spoken(card.get("text", ""))
+        kind = "cjk" if re.search(f"[{CJK_CHARS}]", card["name"] + text) else "latin"
+        nx, ny, nw, nh = box("name")
+        name_face = riot_face(kind, RIOT_SIZES["name"] * RIOT_POINT * s)
+        while draw.textlength(card["name"], font=name_face) > nw and name_face.size > 8:
+            name_face = riot_face(kind, name_face.size - 1)
+        draw.text((ox + nx + nw / 2, oy + ny + nh), card["name"], font=name_face, fill=RIOT_INK + (255,), anchor="md",
+                  stroke_width=max(1, round(s)), stroke_fill=(0, 0, 0, 153))
+        tags = card.get("tags", [])
+        if tags:
+            tag_face = riot_face(kind, RIOT_SIZES["tag"] * RIOT_POINT * s)
+            _, ty, tw, th = box("tag")
+            frame_part = tinted(atlas_part(TAG_FRAME_BOX), TAG_FILL)
+            widths = [max(tw, round(draw.textlength(tag, font=tag_face) + 12 * s)) for tag in tags]
+            gap = round(4 * s)
+            x = ox + sw // 2 - (sum(widths) + gap * (len(tags) - 1)) // 2
+            for tag, tag_w in zip(tags, widths):
+                image.alpha_composite(nine_slice(frame_part.resize((64 * k, 16 * k)), tag_w, th, 4 * k), (x, oy + ty))
+                draw.text((x + tag_w / 2, oy + ty + th / 2), tag, font=tag_face, fill=TAG_INK + (255,), anchor="mm")
+                x += tag_w + gap
+        if text:
+            tx, ty, tw, _ = box("text")
+            text_face = riot_face(kind, RIOT_SIZES["text"] * RIOT_POINT * s)
+            line_h = RIOT_SIZES["line"] * RIOT_POINT * s
+            icon_size = round(line_h * 0.8)
+            lines = riot_wrap(riot_markup(text), lambda value: draw.textlength(value, font=text_face), icon_size, tw)
+            y = oy + ty
+            for line in lines:
+                pieces = [piece for piece in line]
+                if pieces and pieces[-1][0] == "text":
+                    pieces[-1] = ("text", pieces[-1][1].rstrip(), pieces[-1][2])
+                used = sum(icon_size if piece[0] == "icon" else draw.textlength(piece[1], font=text_face) for piece in pieces)
+                x = ox + tx + (tw - used) / 2
+                for piece in pieces:
+                    if piece[0] == "icon":
+                        group = "gameplay" if piece[1] in GAMEPLAY_ICONS else "statsicon"
+                        icon = art(TEXT_ICON.format(group, piece[1])).convert("RGBA").resize((icon_size, icon_size), Image.LANCZOS)
+                        image.alpha_composite(icon, (round(x), round(y + (line_h - icon_size) / 2)))
+                        x += icon_size
+                        continue
+                    colour = tuple(piece[2]) if len(piece[2]) == 4 else tuple(piece[2]) + (255,)
+                    draw.text((x, y + line_h / 2), piece[1], font=text_face, fill=colour, anchor="lm")
+                    x += draw.textlength(piece[1], font=text_face)
+                y += line_h
+        rx, ry, rw, rh = box("reroll")
+        image.alpha_composite(atlas_part(REROLL_BOX).resize((rw, rh), Image.LANCZOS), (ox + rx, oy + ry))
+        return image.resize((image.width // k, image.height // k), Image.LANCZOS), (ox // k, oy // k)
+
+    def app_badge_image(tier: str, scale: float):
+        """wasfun.app's tier badge as the overlay draws it (overlay.css .badge): ring, dark face, glowing letter."""
+        look, k = app_tier_look(tier), 2
+        bw, bh = round(APP_BADGE[0] * scale * k), round(APP_BADGE[1] * scale * k)
+        pad, radius, border = round(14 * scale * k), round(12 * scale * k), max(1, round(look["border"] * scale * k))
+        image = Image.new("RGBA", (bw + 2 * pad, bh + 2 * pad), (0, 0, 0, 0))
+        shape = (pad, pad, pad + bw - 1, pad + bh - 1)
+        if look["glow"][3]:
+            glow = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).rounded_rectangle(shape, radius=radius, fill=look["glow"])
+            image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(pad / 2)))
+        hi, mid_, lo = look["ring"]
+        ramp = Image.new("RGBA", (1, bh))
+        for y in range(bh):
+            f = y / max(1, bh - 1)
+            a, b, t_ = (hi, mid_, f * 2) if f < 0.5 else (mid_, lo, f * 2 - 1)
+            ramp.putpixel((0, y), tuple(int(a[i] + (b[i] - a[i]) * t_) for i in range(3)) + (255,))
+        mask = Image.new("L", image.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle(shape, radius=radius, fill=255)
+        ring = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        ring.paste(ramp.resize((bw, bh)), (pad, pad))
+        image.paste(ring, (0, 0), mask)
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((pad + border, pad + border, pad + bw - 1 - border, pad + bh - 1 - border),
+                               radius=max(1, radius - border), fill=(13, 11, 20, 255))
+        face = ImageFont.truetype(str(fetch(OSWALD, cache, base)), round(40 * scale * k))
+        face.set_variation_by_axes([600])
+        centre = (pad + bw / 2, pad + bh / 2)
+        if look["glow"][3]:
+            letter_glow = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            ImageDraw.Draw(letter_glow).text(centre, tier, font=face, fill=look["glow"][:3] + (255,), anchor="mm")
+            image.alpha_composite(letter_glow.filter(ImageFilter.GaussianBlur(4 * scale * k)))
+        draw.text(centre, tier, font=face, fill=look["ink"] + (255,), anchor="mm")
+        return image.resize((image.width // k, image.height // k), Image.LANCZOS), pad // k
+
     def graphic_image(graphic: dict):
         """Icon → red arrow → result, the reference short's way of explaining an effect over footage."""
         icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
         text = spoken(graphic.get("text", ""))
-        text_width = int(measure.textlength(text, font=mid))
+        room = W - 80 - (icon.width + 36 + 130 + 28)
+        face = next((f for f in (mid, small, tiny) if measure.textlength(text, font=f) <= room), tiny)  # longer English text
+        text_width = int(measure.textlength(text, font=face))
         total = icon.width + 36 + 130 + 28 + text_width
         image = Image.new("RGBA", (min(W, total + 80), 240), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
@@ -525,7 +816,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.polygon([(x, middle - 20), (x + 72, middle - 20), (x + 72, middle - 46), (x + 130, middle),
                       (x + 72, middle + 46), (x + 72, middle + 20), (x, middle + 20)], fill=HOT + (255,))
         x += 130 + 28
-        draw.text((x, middle), text, font=mid, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        draw.text((x, middle), text, font=face, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
         return image
 
     def build_image(build: dict):
@@ -538,6 +829,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         measure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         labels = [item_label(spoken(item.get("name", "")), lambda value: measure.textlength(value, font=tiny), size + gap)
                   for item in items]
+        label_face = tiny
+        for label_size in (32, 28, 24):  # a long English word under its icon: shrink until names keep a gap
+            if all(measure.textlength(line, font=label_face) <= size for label in labels for line in label):
+                break
+            label_face = ImageFont.truetype(str(font), label_size)
+            labels = [item_label(spoken(item.get("name", "")), lambda value: measure.textlength(value, font=label_face), size)
+                      for item in items]
         rows = max(len(label) for label in labels)
         image = Image.new("RGBA", (width, top + size + 40 + 42 * rows), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
@@ -548,7 +846,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             x = 30 + index * (size + gap)
             image.alpha_composite(art(item["image"]).convert("RGBA").resize((size, size)), (x, top))
             for row, line in enumerate(label):
-                draw.text((x + size // 2, top + size + 38 + 42 * row), line, font=tiny, fill=WHITE + (255,), anchor="mm")
+                draw.text((x + size // 2, top + size + 38 + 42 * row), line, font=label_face, fill=WHITE + (255,), anchor="mm")
         return image
 
     def hook_image(hook: dict):
@@ -633,11 +931,27 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["sticker_art"] = art(scene["sticker"]["image"]).convert("RGBA").resize((300, 300))
             if scene.get("build"):
                 plan["build_art"] = build_image(scene["build"])
-        if scene.get("kind") == "cards":
-            grow = card_row(len(scene["cards"]))[0] / 310
-            plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
+        if scene.get("kind") == "cards" and all("rarity" in card for card in scene["cards"]):
+            width, plan["xs"] = riot_row(len(scene["cards"]))
+            plan["width"], plan["riot"] = width, True
+            body = lambda w: (w, round(RIOT_SLOT[1] * w / RIOT_SLOT[0]))  # noqa: E731
+            plan["body"], plan["chosen_body"] = body(width), body(round(width * 1.08))
+            plan["cards"], plan["pads"] = zip(*(riot_card_image(card, width) for card in scene["cards"]))
             if "reveal" in scene:
-                plan["chosen"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18)
+                plan["chosen"], plan["chosen_pad"] = riot_card_image(scene["cards"][scene["reveal"]], round(width * 1.08))
+            app = scene.get("app")
+            if app:
+                scale = width / RIOT_SLOT[0] * 1.25
+                plan["badges"] = [app_badge_image(tier, scale) for tier in app["tiers"]]
+                plan["badge_lift"] = round(APP_BADGE_LIFT * width / RIOT_SLOT[0])
+        elif scene.get("kind") == "cards":
+            grow = card_row(len(scene["cards"]))[0] / 310
+            plan["width"], plan["xs"] = card_row(len(scene["cards"]))
+            plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
+            plan["pads"], plan["body"] = [(0, 0)] * len(plan["cards"]), plan["cards"][0].size
+            if "reveal" in scene:
+                plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18), (0, 0)
+                plan["chosen_body"] = plan["chosen"].size
         elif scene.get("images"):
             plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
@@ -661,41 +975,63 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if current and not (plan["scene"].get("card") or plan["scene"].get("hook")):  # a card takes the caption's place
             centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
 
+    def place(frame, image, x: float, y: float) -> None:
+        """alpha_composite that lets the image hang off the frame's edges."""
+        x, y = round(x), round(y)
+        left, upper = max(0, -x), max(0, -y)
+        if left >= image.width or upper >= image.height:
+            return
+        frame.alpha_composite(image.crop((left, upper, image.width, image.height)) if left or upper else image, (x + left, y + upper))
+
     def draw_cards(frame, draw, plan: dict, t: float, top: int) -> None:
-        scene, cards = plan["scene"], plan["cards"]
-        width, xs = card_row(len(cards))
+        scene, cards, pads = plan["scene"], plan["cards"], plan["pads"]
+        width, xs, (_, body_h) = plan["width"], plan["xs"], plan["body"]
+        badges = plan.get("badges")
+        if badges:  # room for the wasfun.app badges above the cards
+            top += max(image.height - 2 * pad for image, pad in badges) + plan["badge_lift"]
         reveal = scene.get("reveal")
+        bodies = []  # where each card's own top-left corner is, and how visible it is
         for index, card in enumerate(cards):
             enter = ease((t - 0.08 * index) / 0.28)
             x, y = xs[index], top + int(90 * (1 - enter))
-            if reveal is None:
-                frame.alpha_composite(faded(card, enter), (x, y))
-            elif index != reveal:
-                frame.alpha_composite(faded(card, 1 - 0.65 * ease(t / 0.3)), (x, y))
+            alpha = enter if reveal is None else (1 - 0.65 * ease(t / 0.3) if index != reveal else 1.0)
+            bodies.append((x + width / 2, y, alpha, width, body_h))
+            if reveal is None or index != reveal:
+                place(frame, faded(card, alpha), x - pads[index][0], y - pads[index][1])
         if reveal is not None:
             pop = ease(t / 0.3)
-            chosen = plan["chosen"]
-            x = xs[reveal] - int((chosen.width - width) / 2 * pop)
-            x = max(20, min(W - chosen.width - 20, x))
-            y = top - int((chosen.height - cards[reveal].height) / 2 * pop)
-            frame.alpha_composite(chosen if pop >= 1 else plan["cards"][reveal], (x, y))
+            chosen, (chosen_w, chosen_h) = plan["chosen"], plan["chosen_body"]
+            centre = min(W - 20 - chosen_w / 2, max(20 + chosen_w / 2, xs[reveal] + width / 2)) if pop >= 1 else xs[reveal] + width / 2
             if pop >= 1:
-                draw.rounded_rectangle((x - 4, y - 4, x + chosen.width + 3, y + chosen.height + 3), radius=32, outline=GOLD + (255,), width=8)
+                x, y = centre - chosen_w / 2, top - (chosen_h - body_h) / 2
+                place(frame, chosen, x - plan["chosen_pad"][0], y - plan["chosen_pad"][1])
+                bodies[reveal] = (centre, y, 1.0, chosen_w, chosen_h)
+            else:
+                place(frame, cards[reveal], xs[reveal] - pads[reveal][0], top - pads[reveal][1])
+            if pop >= 1 and not plan.get("riot"):
+                draw.rounded_rectangle((x - 4, y - 4, x + chosen_w + 3, y + chosen_h + 3), radius=32, outline=GOLD + (255,), width=8)
                 if scene.get("badge"):
-                    cx, cy = x + chosen.width - 30, y + 20
-                    draw.ellipse((cx - 78, cy - 78, cx + 78, cy + 78), fill=GOLD + (255,), outline=(0, 0, 0, 255), width=5)
-                    draw.text((cx, cy), scene["badge"], font=mid, fill=(20, 16, 0, 255), anchor="mm")
+                    bx, by = x + chosen_w - 30, y + 20
+                    draw.ellipse((bx - 78, by - 78, bx + 78, by + 78), fill=GOLD + (255,), outline=(0, 0, 0, 255), width=5)
+                    draw.text((bx, by), scene["badge"], font=mid, fill=(20, 16, 0, 255), anchor="mm")
+        if badges:
+            shown = ease((t - float(scene["app"].get("at", 0))) / 0.25)
+            for (image, pad), (centre, y, alpha, _, _) in zip(badges, bodies):
+                if shown * alpha > 0:
+                    place(frame, faded(image, shown * alpha), centre - image.width / 2, y - plan["badge_lift"] - (image.height - pad))
+        if reveal is not None:
             chips = scene.get("chips", [])
             if chips and plan["said"]:
                 shown_chips = chips[: int(len(chips) * min(1.0, t / (plan["said"] * 0.9)) + 0.999)] if t > 0.3 else []
-                cx, cy = 60, top + 600
+                # full-size game cards reach the subtitle line, so their chips go under the footage box
+                chip_x, chip_y = 60, (cy + ch + 40) if plan.get("riot") else top + 600
                 for chip in shown_chips:
                     width = int(draw.textlength(chip, font=small)) + 56
-                    if cx + width > W - 60:
-                        cx, cy = 60, cy + 100
-                    draw.rounded_rectangle((cx, cy, cx + width, cy + 80), radius=40, fill=(255, 214, 92, 235))
-                    draw.text((cx + width // 2, cy + 40), chip, font=small, fill=(20, 16, 0, 255), anchor="mm")
-                    cx += width + 20
+                    if chip_x + width > W - 60:
+                        chip_x, chip_y = 60, chip_y + 100
+                    draw.rounded_rectangle((chip_x, chip_y, chip_x + width, chip_y + 80), radius=40, fill=(255, 214, 92, 235))
+                    draw.text((chip_x + width // 2, chip_y + 40), chip, font=small, fill=(20, 16, 0, 255), anchor="mm")
+                    chip_x += width + 20
         count = float(scene.get("countdown", 0))
         left = plan["seconds"] - t
         if count and left <= count:
@@ -776,12 +1112,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         frame.paste(picture.resize((width, height)).crop((left, top, left + cw, top + ch)), (cx, cy))
         stamp(frame, plan.get("tag", AI_TAG))
 
-    def stamp(frame, tag: str) -> None:
-        """A small label on the footage box's lower-right corner saying what the picture is."""
+    def stamp(frame, tag: str, left: bool = False) -> None:
+        """A small label on the footage box's lower-right (or lower-left) corner saying what the picture is."""
         tag_draw = ImageDraw.Draw(frame)
-        right, bottom = cx + cw - 24, cy + ch - 24
         box = tag_draw.textbbox((0, 0), tag, font=tiny)
-        tag_draw.rounded_rectangle((right - (box[2] - box[0]) - 36, bottom - (box[3] - box[1]) - 28, right, bottom),
+        width, bottom = box[2] - box[0] + 36, cy + ch - 24
+        right = cx + 24 + width if left else cx + cw - 24
+        tag_draw.rounded_rectangle((right - width, bottom - (box[3] - box[1]) - 28, right, bottom),
                                    radius=18, fill=(0, 0, 0, 170))
         tag_draw.text((right - 18, bottom - 14), tag, font=tiny, fill=WHITE + (255,), anchor="rd")
 
@@ -875,6 +1212,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             draw_cards(frame, draw, plan, t, max(y + 70, 520))
             if scene.get("tag"):
                 stamp(frame, scene["tag"])
+            if scene.get("app", {}).get("note"):
+                stamp(frame, spoken(scene["app"]["note"]), left=True)
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
@@ -897,30 +1236,30 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         raise SystemExit("ffmpeg could not encode the frames")
 
     listing = work / "audio.txt"
+    game_listing = work / "game.txt"
     channels = "2" if board.get("game_audio") else "1"
-    with listing.open("w", encoding="utf-8") as handle:
+    with listing.open("w", encoding="utf-8") as handle, game_listing.open("w", encoding="utf-8") as game_handle:
         for number, plan in enumerate(plans):
             padded = work / f"scene{number}.wav"
             seconds = f"{plan['seconds']:.3f}"
-            if plan.get("game_at") is not None:
-                # the clip's own sound from where its picture is; a voice line, if any, goes over it
-                game = ["-ss", f"{plan['game_at']:.3f}", "-t", seconds, "-i", str(fetch(plan["scene"]["clip"], cache, base))]
-                if plan["track"]:
-                    run("ffmpeg", "-y", "-v", "error", *game, "-i", str(plan["track"]), "-filter_complex",
-                        "[0:a]volume=0.45,apad[g];[1:a]apad[v];[g][v]amix=inputs=2:duration=first:normalize=0",
-                        "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
-                else:
-                    run("ffmpeg", "-y", "-v", "error", *game, "-map", "0:a:0", "-af", "apad", "-t", seconds,
-                        "-ar", "44100", "-ac", channels, str(padded))
-            else:
-                source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
-                run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
+            source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
+            run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
             handle.write(f"file '{padded}'\n")
+            if board.get("game_audio"):
+                # the clip's own sound from where its picture is, kept apart so its level can glide under the voice
+                game_padded = work / f"game{number}.wav"
+                if plan.get("game_at") is not None:
+                    game = ["-ss", f"{plan['game_at']:.3f}", "-t", seconds, "-i", str(fetch(plan["scene"]["clip"], cache, base)),
+                            "-map", "0:a:0"]
+                else:
+                    game = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+                run("ffmpeg", "-y", "-v", "error", *game, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", "2", str(game_padded))
+                game_handle.write(f"file '{game_padded}'\n")
     loudness = ["-af", GAME_LOUDNESS, "-ar", "48000"] if board.get("game_audio") else []  # loudnorm would otherwise output 96 kHz
     music = board.get("music")
     scenes_, lengths = [plan["scene"] for plan in plans], [plan["seconds"] for plan in plans]
     cues = sound_cues(scenes_, lengths)
-    if not music and not cues:
+    if not music and not cues and not board.get("game_audio"):
         run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *loudness,
             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
         return
@@ -937,6 +1276,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         delay = int(round(at * 1000))
         graph.append(f"[{2 + bool(music) + number}:a]{same},adelay={delay}|{delay},volume={gain:.3f}[fx{number}]")
         mixed.append(f"[fx{number}]")
+    if board.get("game_audio"):
+        inputs += ["-f", "concat", "-safe", "0", "-i", str(game_listing)]
+        graph.append(f"[{2 + bool(music) + len(cues)}:a]{same},"
+                     f"volume='{bed_expression(game_gains(scenes_, lengths, board))}':eval=frame[game]")
+        mixed.append("[game]")
     final = f"amix=inputs={len(mixed)}:duration=first:normalize=0"
     if board.get("game_audio"):
         final += f",{GAME_LOUDNESS},aresample=48000"

@@ -1,0 +1,489 @@
+{
+  "header": [
+    "AD Ezreal, Back To Basics [[c:ez-augments]]",
+    "535 Q casts [[c:ez-outliers]]"
+  ],
+  "game_audio": true,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "caption_width": 40,
+  "guide": "/augments/back-to-basics",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "Ezreal took Back To Basics. He traded away his ult. [[c:ez-augments]] [[c:ez-augment-text-en]]",
+      "sub": "*Back To Basics*: trade away the *ult* [[c:ez-augments]] [[c:ez-augment-text-en]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+        "name": "Back To Basics",
+        "text": "More Ability Damage and Ability Haste, but no Ultimate [[c:ez-augment-text-en]]",
+        "claim": "535 Q casts [[c:ez-outliers]]"
+      },
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/ezreal/em_ezreal_easyez_01_inventory.png",
+        "at": 0.3
+      },
+      "from": 1.37
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "In return, his spells hit harder and come back faster. [[c:ez-augment-text-en]]",
+      "sub": "Harder spells, *shorter cooldowns* [[c:ez-augment-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "His Q applies on-hit effects. [[c:ez-kit-text-en]]",
+      "sub": "*Q* applies *on-hit* effects [[c:ez-kit-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "Mystic Punch: on-hit cuts cooldowns. [[c:ez-augment-text-en]]",
+      "sub": "*Mystic Punch*: on-hit cuts cooldowns [[c:ez-augment-text-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mysticpunch_small.png",
+        "text": "On-hit reduces cooldowns [[c:ez-augment-text-en]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "So every Q that lands cuts them again. [[c:ez-kit-text-en]] [[c:ez-augment-text-en]]",
+      "sub": "Every *Q* hit, *cooldowns drop again* [[c:ez-kit-text-en]] [[c:ez-augment-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "reveal": 0,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+          "name": "Back To Basics"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+          "name": "Mad Scientist"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_small.png",
+          "name": "En Passant"
+        }
+      ],
+      "say": "Round three: Back To Basics. The ult is locked. [[c:ez-offers]] [[c:ez-augment-text-en]]",
+      "sub": "Round 3: *Back To Basics* [[c:ez-offers]] [[c:ez-augment-text-en]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/scopedweapons_small.png",
+          "name": "Scoped Weapons"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/witchfulthinking_small.png",
+          "name": "Witchful Thinking"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/escapade_small.png",
+          "name": "escAPADe"
+        }
+      ],
+      "say": "Round four: escapade turns Ability Power into Attack Damage. [[c:ez-offers]] [[c:ez-augment-text-en]]",
+      "sub": "Round 4: *escAPADe* [[c:ez-offers]] [[c:ez-augment-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "That's why AD Ezreal builds Hextech Gunblade. [[c:ez-build]]",
+      "sub": "AD Ezreal on *Hextech Gunblade*? [[c:ez-build]]",
+      "graphic": {
+        "image": "items/3146.png",
+        "text": "80 Ability Power, 40 Attack Damage [[c:ez-item-text-en]]",
+        "at": 0.3
+      },
+      "from": 4.09
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "Its eighty ability power becomes attack damage. [[c:ez-item-text-en]] [[c:ez-augment-text-en]]",
+      "sub": "*80 AP* becomes *AD* [[c:ez-item-text-en]] [[c:ez-augment-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "Plus ten percent omnivamp. [[c:ez-item-text-en]]",
+      "sub": "Plus *10% Omnivamp* [[c:ez-item-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "Twenty-eight kills, ten deaths, thirty-three assists. [[c:ez-game]]",
+      "sub": "*28* kills, *10* deaths, *33* assists [[c:ez-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Q deals physical damage. [[c:ez-kit-text-en]]",
+      "sub": "*Q* deals *physical damage* [[c:ez-kit-text-en]]",
+      "from": 8.95
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Core item: Essence Reaver. [[c:ez-build]]",
+      "sub": "Core item: *Essence Reaver* [[c:ez-build]]",
+      "graphic": {
+        "image": "items/3508.png",
+        "text": "Spellblade [[c:ez-item-text-en]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "After a spell, his next attack hits harder and gives mana back. [[c:ez-item-text-en]]",
+      "sub": "Next attack *hits harder*, gives *mana* back [[c:ez-item-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Upgrade Sheen makes Spellblade hit even harder, and heal him. [[c:ez-augment-text-en]]",
+      "sub": "*Upgrade Sheen*: more damage, *heals* [[c:ez-augment-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Five hundred thirty-five Q casts this game. [[c:ez-outliers]]",
+      "sub": "*535* Q casts [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Second place had one fifty-three. [[c:ez-outliers]]",
+      "sub": "Second place: *153*, so *3.5x* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Most damage to champions in the game. [[c:ez-outliers]]",
+      "sub": "*124,415* to champions, *#1* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "And the ult? Cast just seven times. [[c:ez-spells]]",
+      "sub": "The ult? Only *7 casts* [[c:ez-spells]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_small.png",
+          "name": "Stats!"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/giftofthedrowned_small.png",
+          "name": "Gift of the Drowned"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_small.png",
+          "name": "Mind to Matter"
+        }
+      ],
+      "say": "Round five: Mind to Matter. Half his mana becomes health. [[c:ez-offers]] [[c:ez-augment-text-en]]",
+      "sub": "Round 5: *Mind to Matter* [[c:ez-offers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "His six items at the end. [[c:ez-build]]",
+      "sub": "His *six items* at the end [[c:ez-build]]",
+      "build": {
+        "title": "His six items at the end [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "Essence Reaver"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "Hextech Gunblade"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "Mortal Reminder"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "Berserker's Greaves"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "Muramana"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "Overlord's Bloodmail"
+          }
+        ],
+        "at": 0.1
+      },
+      "from": 1.19
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "Muramana: a thousand mana, and his spells hit harder off it. [[c:ez-item-text-en]]",
+      "sub": "*Muramana*: *1000* mana, spells hit off mana [[c:ez-item-text-en]]",
+      "build": {
+        "title": "His six items at the end [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "Essence Reaver"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "Hextech Gunblade"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "Mortal Reminder"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "Berserker's Greaves"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "Muramana"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "Overlord's Bloodmail"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "Mind to Matter turns that mana into health. [[c:ez-augment-text-en]]",
+      "sub": "*Mind to Matter*: mana into *health* [[c:ez-augment-text-en]]",
+      "build": {
+        "title": "His six items at the end [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "Essence Reaver"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "Hextech Gunblade"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "Mortal Reminder"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "Berserker's Greaves"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "Muramana"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "Overlord's Bloodmail"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "Overlord's Bloodmail turns bonus health into AD. [[c:ez-item-text-en]]",
+      "sub": "*Overlord's Bloodmail*: health into *AD* [[c:ez-item-text-en]]",
+      "build": {
+        "title": "His six items at the end [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "Essence Reaver"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "Hextech Gunblade"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "Mortal Reminder"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "Berserker's Greaves"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "Muramana"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "Overlord's Bloodmail"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "Mortal Reminder: thirty percent armor pen, plus Wounds. [[c:ez-item-text-en]]",
+      "sub": "*Mortal Reminder*: *30%* armor pen + *Wounds* [[c:ez-item-text-en]]",
+      "graphic": {
+        "image": "items/3033.png",
+        "text": "30% Armor Penetration [[c:ez-item-text-en]]",
+        "at": 0.2
+      },
+      "from": 8.18
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "Berserker's Greaves: attack speed and move speed. [[c:ez-item-text-en]]",
+      "sub": "*Berserker's Greaves*: attack + move speed [[c:ez-item-text-en]]",
+      "graphic": {
+        "image": "items/3006.png",
+        "text": "30% Attack Speed, 45 Move Speed [[c:ez-item-text-en]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "His passive stacks attack speed on every spell hit. [[c:ez-kit-text-en]]",
+      "sub": "Passive: spell hits *stack attack speed* [[c:ez-kit-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "Within eight seconds, a second quadra kill. [[c:ez-kills]]",
+      "sub": "*Second quadra kill* in 8 seconds [[c:ez-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "Two quadra kills. Nobody else got one. [[c:ez-outliers]]",
+      "sub": "Quadra kills: *2*. Everyone else: *0* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "say": "Structure damage: two point three eight times second place. [[c:ez-outliers]]",
+      "sub": "Structure damage: *2.38x* second place [[c:ez-outliers]]",
+      "from": 19.95
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "say": "Twenty-six fifty-two. The nexus is down. [[c:ez-game]]",
+      "sub": "*26:52*, nexus down [[c:ez-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "seconds": 1.25,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "say": "His ult, for five hundred thirty-five Q's. Would you take that trade? Tell me in the comments. [[c:ez-augment-text-en]] [[c:ez-outliers]]",
+      "sub": "*Ult* for *535 Qs*. Would you trade? [[c:ez-augment-text-en]] [[c:ez-outliers]]"
+    }
+  ]
+}

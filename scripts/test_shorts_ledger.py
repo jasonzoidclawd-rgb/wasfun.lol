@@ -72,6 +72,11 @@ class ShortsLedgerTests(unittest.TestCase):
                     errors = ledger.check_script(body + suffix, ledger.validate_ledger(self.claims), "26.21", bans)
                     self.assertIn("banned", " ".join(errors))
 
+    def test_wasfun_product_is_a_source(self):
+        # what wasfun.app does is cited from the site's own overlay page copy (messages/*.json)
+        with patch.dict(self.claims[0], {"source_kind": "wasfun_product"}):
+            self.assertIn("heat", ledger.validate_ledger(self.claims))
+
     def test_malformed_citation(self):
         self.assertTrue(self.check("[[c:heat"))
 

@@ -64,6 +64,12 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual("".join(lines), "瑞萊的冰晶節杖")
         self.assertTrue(len(lines) == 2 and all(len(line) <= 4 for line in lines), lines)
 
+    def test_an_english_item_name_wraps_between_words(self):
+        # the English Ezreal build row cut 「Muramana」 into 「Mura」「mana」 and 「Berserker's」 mid-word
+        self.assertEqual(render.item_label("Overlord's Bloodmail", len, 12), ["Overlord's", "Bloodmail"])
+        self.assertEqual(render.item_label("Gift of the Drowned", len, 12), ["Gift of the", "Drowned"])
+        self.assertEqual(render.item_label("Muramana", len, 6), ["Muramana"])
+
     def test_two_lines_break_after_punctuation_and_never_after_a_number(self):
         # from the second render review
         self.assertEqual(render.balanced("暴擊換攻速，攻速再換暴擊傷害。", len, 13), ["暴擊換攻速，", "攻速再換暴擊傷害。"])
@@ -164,6 +170,16 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertIn("0.2000", expression)
         self.assertTrue(expression.endswith("0.0600))))"))
         self.assertEqual(render.bed_expression([(0, 2, 0.2), (2, 5, 0.2)]), "0.2000")
+
+    def test_the_game_sound_dips_well_under_every_voice_line_and_glides_back(self):
+        # Jason 2026-11-22 on the English EZ cut: "the audio is a disaster"; the game sat 7 dB under the voice
+        # and stepped between levels at every scene edge
+        scenes = [{"say": "Ezreal took Back To Basics."}, {"say": "In return…"}, {}, {"say": "Round three."}]
+        gains = render.game_gains(scenes, [2.0, 3.0, 2.0, 4.0], {})
+        self.assertEqual(gains, [(0.0, 2.0, render.GAME_UNDER_VOICE), (2.0, 5.0, render.GAME_UNDER_VOICE),
+                                 (5.0, 7.0, 1.0), (7.0, 11.0, render.GAME_UNDER_VOICE)])
+        self.assertLessEqual(render.GAME_UNDER_VOICE, 0.2)  # at least 14 dB under the voice
+        self.assertEqual(render.game_gains(scenes[:1], [2.0], {"game_under_voice": 0.3}), [(0.0, 2.0, 0.3)])
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "numpy is not installed")
     def test_our_own_music_loops_on_the_bar_and_comes_out_the_same_each_run(self):
@@ -356,6 +372,53 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertLessEqual(xs[-1] + width, render.W)
             self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
         self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
+
+    def test_riot_card_text_keeps_the_games_colours_icons_and_breaks(self):
+        # owner 2026-11-22: the cards should look identical to the game's; the text colours are Riot's stylesheet
+        pieces = render.riot_markup("增加%i:scaleAP% <scaleAP>20魔攻</scaleAP>。<br>"
+                                    "體型變大(增加<font color = '#8347ff'>適性之力</font>)<unknownTag>x</unknownTag>")
+        self.assertEqual(pieces[0], ("text", "增加", render.RIOT_INK))
+        self.assertEqual(pieces[1], ("icon", "scaleap"))
+        self.assertIn(("text", "20魔攻", render.RIOT_STYLES["scaleap"]), pieces)
+        self.assertIn(("br",), pieces)
+        self.assertIn(("text", "適性之力", (0x83, 0x47, 0xFF)), pieces)
+        self.assertEqual(pieces[-1], ("text", "x", render.RIOT_INK))  # a tag with no style keeps the plain colour
+
+    def test_riot_card_text_wraps_like_the_game(self):
+        measure = lambda text: 10 * len(text)  # noqa: E731
+        lines = render.riot_wrap(render.riot_markup("增加最大生命，增加量為魔力的一半。"), measure, 12, 100)
+        self.assertEqual(["".join(p[1] for p in line if p[0] == "text") for line in lines],
+                         ["增加最大生命，增加量", "為魔力的一半。"])
+        # a closing mark never starts a line
+        lines = render.riot_wrap(render.riot_markup("一二三四五六七八九十。"), measure, 12, 100)
+        self.assertEqual(["".join(p[1] for p in line) for line in lines], ["一二三四五六七八九十。"])
+        lines = render.riot_wrap(render.riot_markup("Gain Ability Power now<br>ok"), measure, 12, 100)
+        self.assertEqual(["".join(p[1] for p in line).strip() for line in lines], ["Gain", "Ability", "Power now", "ok"])
+
+    def test_riot_card_rarity_and_layout_come_from_the_game(self):
+        self.assertEqual(render.riot_card_files("prismatic"), (
+            render.RIOT_CARD_FILES.format("bg"), render.RIOT_CARD_FILES.format("frame_prismatic"),
+            render.RIOT_CARD_FILES.format("sheenglow_prismatic"), 0.75))
+        self.assertIsNone(render.riot_card_files("silver")[2])  # silver cards have no sheen in the game's effect
+        with self.assertRaises(ValueError):
+            render.riot_card_files("bronze")
+        width, xs = render.riot_row(3)
+        self.assertEqual(len(xs), 3)
+        self.assertGreaterEqual(xs[0], 0)
+        self.assertLessEqual(xs[-1] + width, render.W)
+
+    def test_wasfun_app_badges_use_the_overlays_tier_colours(self):
+        # overlay/src/overlay/overlay.css .badge.g-splus … default (C)
+        self.assertEqual(render.app_tier_look("S+")["ring"], ((255, 211, 107), (255, 70, 85), (138, 16, 32)))
+        self.assertEqual(render.app_tier_look("C")["ink"], (156, 163, 175))
+        with self.assertRaises(ValueError):
+            render.app_tier_look("D")
+
+    def test_card_faces_tags_and_the_app_note_are_checked(self):
+        board = {"scenes": [{"kind": "cards", "tag": "t", "cards": [
+            {"name": "n", "image": "x.png", "text": "y", "tags": ["一般"], "rarity": "silver"}],
+            "app": {"tiers": ["S+"], "note": "z"}}]}
+        self.assertEqual(render.check_lines(board), ["n", "y", "一般", "t", "z"])
 
     def test_a_kill_banner_pops_in_at_its_time_and_fades_out(self):
         # owner 2026-11-21: the replay hides the game's own 四殺/五殺 announcements, so the short draws its own
