@@ -20,7 +20,8 @@ Board keys from the 2026-11-21 style study (docs/shorts/prompt-highlight-hook.zh
 "header": ["當杰西拿到", "老練狙擊手"] puts a fixed two-line title (white over
 yellow) on every frame from the first, puts the footage in a full-width band
 under it on black (no background art), and replaces each scene's "title";
-"game_audio": true plays each clip's own game sound under any voice. A clip
+"game_audio": true plays each clip's own game sound, gliding to about 15 dB under
+any voice line ("game_under_voice" sets the level). A clip
 scene's "hook": {"image", "name", "text", "claim"} lays one big augment card over
 the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
@@ -339,6 +340,20 @@ def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tup
     for scene, length_s in zip(scenes, seconds):
         factor = scene.get("bed", music.get("under_voice", 0.5) if scene.get("say") else 1.0)
         out.append((round(start, 3), round(start + length_s, 3), float(music.get("volume", 0.2)) * float(factor)))
+        start += length_s
+    return out
+
+
+GAME_UNDER_VOICE = 0.18  # about 15 dB under a voice line: at 0.45 the fights drowned the English voice (2026-11-22)
+
+
+def game_gains(scenes: list[dict], seconds: list[float], board: dict) -> list[tuple[float, float, float]]:
+    """The game sound's level in each scene (start, end, gain): full where nobody speaks, "game_under_voice"
+    (default GAME_UNDER_VOICE) under a voice line. bed_expression glides between them."""
+    under = float(board.get("game_under_voice", GAME_UNDER_VOICE))
+    out, start = [], 0.0
+    for scene, length_s in zip(scenes, seconds):
+        out.append((round(start, 3), round(start + length_s, 3), under if scene.get("say") else 1.0))
         start += length_s
     return out
 
@@ -913,30 +928,30 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         raise SystemExit("ffmpeg could not encode the frames")
 
     listing = work / "audio.txt"
+    game_listing = work / "game.txt"
     channels = "2" if board.get("game_audio") else "1"
-    with listing.open("w", encoding="utf-8") as handle:
+    with listing.open("w", encoding="utf-8") as handle, game_listing.open("w", encoding="utf-8") as game_handle:
         for number, plan in enumerate(plans):
             padded = work / f"scene{number}.wav"
             seconds = f"{plan['seconds']:.3f}"
-            if plan.get("game_at") is not None:
-                # the clip's own sound from where its picture is; a voice line, if any, goes over it
-                game = ["-ss", f"{plan['game_at']:.3f}", "-t", seconds, "-i", str(fetch(plan["scene"]["clip"], cache, base))]
-                if plan["track"]:
-                    run("ffmpeg", "-y", "-v", "error", *game, "-i", str(plan["track"]), "-filter_complex",
-                        "[0:a]volume=0.45,apad[g];[1:a]apad[v];[g][v]amix=inputs=2:duration=first:normalize=0",
-                        "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
-                else:
-                    run("ffmpeg", "-y", "-v", "error", *game, "-map", "0:a:0", "-af", "apad", "-t", seconds,
-                        "-ar", "44100", "-ac", channels, str(padded))
-            else:
-                source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
-                run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
+            source = ["-i", str(plan["track"])] if plan["track"] else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
+            run("ffmpeg", "-y", "-v", "error", *source, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", channels, str(padded))
             handle.write(f"file '{padded}'\n")
+            if board.get("game_audio"):
+                # the clip's own sound from where its picture is, kept apart so its level can glide under the voice
+                game_padded = work / f"game{number}.wav"
+                if plan.get("game_at") is not None:
+                    game = ["-ss", f"{plan['game_at']:.3f}", "-t", seconds, "-i", str(fetch(plan["scene"]["clip"], cache, base)),
+                            "-map", "0:a:0"]
+                else:
+                    game = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+                run("ffmpeg", "-y", "-v", "error", *game, "-af", "apad", "-t", seconds, "-ar", "44100", "-ac", "2", str(game_padded))
+                game_handle.write(f"file '{game_padded}'\n")
     loudness = ["-af", GAME_LOUDNESS, "-ar", "48000"] if board.get("game_audio") else []  # loudnorm would otherwise output 96 kHz
     music = board.get("music")
     scenes_, lengths = [plan["scene"] for plan in plans], [plan["seconds"] for plan in plans]
     cues = sound_cues(scenes_, lengths)
-    if not music and not cues:
+    if not music and not cues and not board.get("game_audio"):
         run("ffmpeg", "-y", "-v", "error", "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(listing), *loudness,
             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
         return
@@ -953,6 +968,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         delay = int(round(at * 1000))
         graph.append(f"[{2 + bool(music) + number}:a]{same},adelay={delay}|{delay},volume={gain:.3f}[fx{number}]")
         mixed.append(f"[fx{number}]")
+    if board.get("game_audio"):
+        inputs += ["-f", "concat", "-safe", "0", "-i", str(game_listing)]
+        graph.append(f"[{2 + bool(music) + len(cues)}:a]{same},"
+                     f"volume='{bed_expression(game_gains(scenes_, lengths, board))}':eval=frame[game]")
+        mixed.append("[game]")
     final = f"amix=inputs={len(mixed)}:duration=first:normalize=0"
     if board.get("game_audio"):
         final += f",{GAME_LOUDNESS},aresample=48000"

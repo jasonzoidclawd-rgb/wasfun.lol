@@ -171,6 +171,16 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertTrue(expression.endswith("0.0600))))"))
         self.assertEqual(render.bed_expression([(0, 2, 0.2), (2, 5, 0.2)]), "0.2000")
 
+    def test_the_game_sound_dips_well_under_every_voice_line_and_glides_back(self):
+        # Jason 2026-11-22 on the English EZ cut: "the audio is a disaster"; the game sat 7 dB under the voice
+        # and stepped between levels at every scene edge
+        scenes = [{"say": "Ezreal took Back To Basics."}, {"say": "In return…"}, {}, {"say": "Round three."}]
+        gains = render.game_gains(scenes, [2.0, 3.0, 2.0, 4.0], {})
+        self.assertEqual(gains, [(0.0, 2.0, render.GAME_UNDER_VOICE), (2.0, 5.0, render.GAME_UNDER_VOICE),
+                                 (5.0, 7.0, 1.0), (7.0, 11.0, render.GAME_UNDER_VOICE)])
+        self.assertLessEqual(render.GAME_UNDER_VOICE, 0.2)  # at least 14 dB under the voice
+        self.assertEqual(render.game_gains(scenes[:1], [2.0], {"game_under_voice": 0.3}), [(0.0, 2.0, 0.3)])
+
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "numpy is not installed")
     def test_our_own_music_loops_on_the_bar_and_comes_out_the_same_each_run(self):
         import numpy

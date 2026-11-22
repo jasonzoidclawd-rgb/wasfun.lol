@@ -19,7 +19,9 @@ checklist of what must hold every time.
   breaking when his side won.
 - Jason 2026-11-22 chose all three creator-note options (prompt "Jason 2026-11-22 定的三點"):
   - full voice narration: a voiced line every 2-3 s from the first frame to the last, each one a ledger fact;
-    the game sound is ducked under every line and comes up only at the kill announcements and the nexus;
+    the game sound glides to about 15 dB under every line (renderer GAME_UNDER_VOICE; at 0.45 Jason called the
+    English cut's audio "a disaster") and comes up only at the kill announcements and the nexus. Before handing a
+    cut over, transcribe it back (`whisper --model small.en` / `small`) and compare with the board;
   - end on one question or call-to-action line after the nexus (for example 「…你還會選嗎？留言告訴我」);
   - an opening sticker beside the hook card: a Riot summoner emote (CommunityDragon), never AI art or a drawn emoji.
 - Jason 2026-11-22 after v2: the narration becomes the video's captions (CC), so neither voice nor subtitles name
