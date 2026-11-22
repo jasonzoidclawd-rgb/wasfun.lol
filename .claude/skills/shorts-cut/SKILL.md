@@ -40,11 +40,16 @@ checklist of what must hold every time.
 - Pick screens are redrawn as the game's own cards (`"riot"` cards scene): Riot card art, rarity frame, tags, and the
   card text from the stringtable with its values filled in from the bin (ledger `riot_game_data`). Cards we only
   read by OCR (the unpicked ones) stay labelled unverified.
-- The wasfun.app plug: only features the site's overlay page states (`messages/*.json` `overlay.*`, ledger kind
+- The WASFUN.LOL plug (the site's overlay, still called wasfun.app on the site): only features the site's overlay page states (`messages/*.json` `overlay.*`, ledger kind
   `wasfun_product`), never win or pick rate. Grade badges come from `/api/overlay/data` tiers and are stamped as an
   illustration with their data date (`"app": {"tiers", "at", "note"}`), because they are today's grades, not what
   the overlay showed in that game. The address said and shown is wasfun.lol; wasfun.app does not resolve
   (checked 2026-11-22). Feature chips sit under the footage box when full-size cards fill it.
+- Brand (Jason 2026-11-22 "just use full letters WASFUN.LOL for brand recognition"): every name the viewer reads is
+  WASFUN.LOL in capitals: the watermark (renderer `BRAND`), subtitles, notes, end card, covers (wordmark bottom
+  left, opposite the AI stamp), channel name, titles and descriptions. Addresses stay lowercase (https://wasfun.lol)
+  and the handle stays @wasfunlol. Voice says "wasfun dot lol" (English) / 「wasfun.lol」 (zh); whisper it back.
+  The site itself still says wasfun.app; renaming it is a separate PR, never part of a Shorts PR.
 - Voices: zh-TW edge-tts; English Kokoro `kokoro:am_fenrir` at +10% (Jason's pick 2026-11-22 from 12 samples;
   edge-tts Andrew scored 6 and swallowed "No ult"). Kokoro runs locally through uv (`scripts/kokoro_voice.py`).
 - Covers: a GPT illustration with no text (Codex image generation), the video's two title lines and one voiced
@@ -105,7 +110,7 @@ should spot during recording"). He caught that EZ's autos shorten Q; the cut sho
 ## Checks that caught real mistakes (2026-11-22)
 
 - A clip scene's `"tag"` is stamped top right and checked like a voice line. A tag too wide to sit beside the
-  wasfun.lol watermark drops under it; look at a crop of the top of the footage box in both languages.
+  WASFUN.LOL watermark drops under it; look at a crop of the top of the footage box in both languages.
 - Changing one line moves a run's start: the English build stopped with "starts at -0.80" when a line grew. Merge
   or shorten lines before the anchor, never move the anchor.
 - Whisper both cuts and read them against the board. "Mystic Punch" comes out as "This stick punch" (Kokoro's
@@ -123,7 +128,7 @@ Plan and handles: project memory `media-outlets` (YouTube Shorts zh-TW first, th
   link, then hashtags (#大混戰 #海克斯大亂鬥 #ARAMMayhem, the champion, #英雄聯盟; English #arammayhem
   #leagueoflegends). Same rules as the video: no win or pick rates, no other champion named, no claim the ledger
   lacks.
-- The channel description carries Riot's fan-content notice in English ("wasfun.lol isn't endorsed by Riot
+- The channel description carries Riot's fan-content notice in English ("WASFUN.LOL isn't endorsed by Riot
   Games...").
 - Cover: Jason's pick, with its AI illustration stamp.
 

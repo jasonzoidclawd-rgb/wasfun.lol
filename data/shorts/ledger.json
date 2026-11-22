@@ -601,7 +601,7 @@
   },
   {
     "id": "ez-app",
-    "text": "wasfun.app：免費，Windows、Mac 都能用；選卡時每張卡標評級（依你玩的英雄）、最好那張卡的重骰機率；選角時把出裝路線加進商店。",
+    "text": "WASFUN.LOL（網站上的 overlay，站上文案仍叫 wasfun.app）：免費，Windows、Mac 都能用；選卡時每張卡標評級（依你玩的英雄）、最好那張卡的重骰機率；選角時把出裝路線加進商店。",
     "source_kind": "wasfun_product",
     "source_ref": "messages/zh-TW.json and messages/en.json overlay.title, overlay.lead, overlay.free_letters, overlay.free_reroll, overlay.free_champSelect, overlay.free_itemSets, overlay.readyBody, read 2026-11-22 (wasfun.app 0.3.12).",
     "checked_at": "2026-11-22",
@@ -609,7 +609,7 @@
   },
   {
     "id": "ez-app-tiers",
-    "text": "wasfun.app 對伊澤瑞爾的評級（11/20 資料）：第三輪基本功夫 S+、瘋狂科學家 S+、吃過路兵 A；第四輪射程強化改造 A、女巫思維 A、轉換惡作劇 S；第五輪能力值！A、溺者贈禮 S、因心成體 S+。",
+    "text": "WASFUN.LOL（網站上的 overlay，站上文案仍叫 wasfun.app） 對伊澤瑞爾的評級（11/20 資料）：第三輪基本功夫 S+、瘋狂科學家 S+、吃過路兵 A；第四輪射程強化改造 A、女巫思維 A、轉換惡作劇 S；第五輪能力值！A、溺者贈禮 S、因心成體 S+。",
     "source_kind": "aramkit",
     "source_ref": "https://wasfun.lol/api/overlay/data read 2026-11-22T01:51Z: tiers.provider aramkit, patch 26.23, dataDate 2026-11-20, champions.ezreal (1 = S+, 2 = S, 3 = A, as overlay/src/model/presentation.ts tierLetter). These are today's grades, not a record of what the overlay showed during the game.",
     "checked_at": "2026-11-22",

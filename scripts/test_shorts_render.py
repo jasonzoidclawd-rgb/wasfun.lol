@@ -234,6 +234,10 @@ class ShortsRenderTests(unittest.TestCase):
                              "build": {"title": "這場出裝", "items": [{"image": "a.png", "name": "終極魔劍"}, {"image": "b.png", "name": "傲慢"}]}}]}
         self.assertEqual(render.check_lines(board), ["這場出裝", "終極魔劍", "傲慢"])
 
+    def test_the_watermark_is_the_brand_in_capitals(self):
+        self.assertEqual(render.BRAND, "WASFUN.LOL")
+        self.assertNotIn('"wasfun.lol", font', Path(render.__file__).read_text())
+
     def test_a_clip_scene_tag_is_checked_and_stamped(self):
         # a calculated number on footage carries 「依 Riot 數值計算，未在遊戲內實測」 on screen (shorts-cut skill)
         board = {"scenes": [{"kind": "clip", "clip": "a.webm", "sub": "s", "tag": "依 Riot 數值計算"}]}

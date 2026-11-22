@@ -472,6 +472,7 @@ def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tup
     return out
 
 
+BRAND = "WASFUN.LOL"  # the watermark: Jason 2026-11-22 "just use full letters WASFUN.LOL for brand recognition"
 GAME_UNDER_VOICE = 0.18  # about 15 dB under a voice line: at 0.45 the fights drowned the English voice (2026-11-22)
 
 
@@ -1136,7 +1137,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         width = box[2] - box[0] + 36
         bottom = cy + 24 + (box[3] - box[1]) + 28 if top else cy + ch - 24
         right = cx + 24 + width if left else cx + cw - 24
-        mark = tag_draw.textbbox((cx + 24, cy + 18), "wasfun.lol", font=tiny)
+        mark = tag_draw.textbbox((cx + 24, cy + 18), BRAND, font=tiny)
         if top and right - width < mark[2] + 12:
             bottom = mark[3] + 12 + (box[3] - box[1]) + 28  # too wide to sit beside the watermark: go under it
         tag_draw.rounded_rectangle((right - width, bottom - (box[3] - box[1]) - 28, right, bottom),
@@ -1248,9 +1249,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 x += 340
         caption(draw, plan, t)
         if header:  # a small mark in the footage's corner, like the studied channels' watermarks
-            draw.text((cx + 24, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
+            draw.text((cx + 24, cy + 18), BRAND, font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
         else:
-            draw.text((W // 2, 110), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+            draw.text((W // 2, 110), BRAND, font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
         encoder.stdin.write(frame.convert("RGB").tobytes())
     encoder.stdin.close()
     for state in decoders.values():
