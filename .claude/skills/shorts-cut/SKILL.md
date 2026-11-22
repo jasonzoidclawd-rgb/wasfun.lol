@@ -27,6 +27,10 @@ checklist of what must hold every time.
   works: each item's and augment's Riot text (ledger `riot_game_data` claims), then how they connect. A connection
   is our reading of Riot text, reported as unverified, never as measured. No guesses at the player's intent or the
   enemy team, no purchase order. A slightly controversial angle ("自廢大絕", "AD 出魔攻裝？") is welcome.
+- Jason 2026-11-22 after v3: no made-up terms in voice or subtitles (「技能裝」 is not a word players use); the
+  closing question names something concrete. English cuts reuse the same clips and anchors, take every champion,
+  item and augment name and effect from Riot's en_US text (ledger `*-text-en` claims), never our translation, and
+  keep titles clear of claims the stats contradict (the "no ult" game still shows 7 R casts).
 - Anything the replay cannot show (pick screens, own HUD, champ select) is either Jason's screenshot in a
   `"still"` scene or a redrawn `"cards"` scene with a `"tag"` saying where it came from.
 - Nothing is uploaded. Hand the render to Jason; draft PRs only.

@@ -534,5 +534,29 @@
     "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header statsJson, read 2026-11-22: Ezreal SPELL1_CAST 535, SPELL2_CAST 259, SPELL3_CAST 102, SPELL4_CAST 7. When in the game the 7 R casts happened is not in the file; 基本功夫 was the third augment (ez-augments).",
     "checked_at": "2026-11-22",
     "patch": "26.23"
+  },
+  {
+    "id": "ez-augment-text-en",
+    "text": "Back To Basics: gain increased Ability Damage, Healing, Shielding and Ability Haste, but you cannot use your Ultimate Ability. Mystic Punch: On-Hit effects reduce the cooldown of your abilities. Upgrade Sheen: your Spellblade effects deal additional damage and heal you for a percent of the target's health, and you gain 250 Gold. escAPADe: convert Ability Power to bonus Attack Damage and gain Attack Damage. Mind to Matter: increase max Health by half of your Mana. Offer card names: Back To Basics, Mad Scientist, En Passant, Scoped Weapons, Witchful Thinking, escAPADe, Stats!, Gift of the Drowned, Mind to Matter.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the game version of replay TW2-464911244 is 16.23.839), read 2026-11-22: cherry_backtobasics_summary, cherry_mysticpunch_summary, kiwi_upgrade_sheen_summary, cherry_escapade_summary, cherry_mindtomatter_summary. Card names from the en_US names in public/data/augments.json for the slugs in ez-offers. The amounts behind @CooldownRefund@, @ADAmp@ and @ConversionRate@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-item-text-en",
+    "text": "Essence Reaver: Spellblade, after using an Ability your next Attack deals bonus physical damage and grants Mana On-Hit. Hextech Gunblade: 80 Ability Power, 40 Attack Damage, 10% Omnivamp. Mortal Reminder: 30% Armor Penetration; dealing physical damage applies 40% Wounds to enemy champions for 3 seconds. Berserker's Greaves: 30% Attack Speed, 45 Move Speed. Muramana: 1000 Mana; damaging Abilities against champions deal 3% - 4% max Mana as bonus physical damage. Overlord's Bloodmail: 550 Health; gain 2.5% of your bonus Health as Attack Damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltips and names, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-22: ids 3508, 3146, 3033, 3006, 3042, 2501 (the six items in ez-build).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-kit-text-en",
+    "text": "Ezreal's Q, Mystic Shot, deals physical damage to the first enemy hit, applies On-Hit effects, and reduces his Ability cooldowns when it hits. Passive, Rising Spell Force: his Ability hits grant Attack Speed, stacking up to 5 times.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US champion text, CommunityDragon 16.23 lol.stringtable.json (en_us), read 2026-11-22: spell_ezrealmysticshot_tooltip, spell_ezrealmysticshotextendedbelowline (\"This Ability applies {{ Item_Keyword_OnHit }} effects.\"), spell_ezrealpassive_summary. The amounts behind @Damage@ and @CDRefund@ are not used.",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
   }
 ]

@@ -64,6 +64,12 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual("".join(lines), "瑞萊的冰晶節杖")
         self.assertTrue(len(lines) == 2 and all(len(line) <= 4 for line in lines), lines)
 
+    def test_an_english_item_name_wraps_between_words(self):
+        # the English Ezreal build row cut 「Muramana」 into 「Mura」「mana」 and 「Berserker's」 mid-word
+        self.assertEqual(render.item_label("Overlord's Bloodmail", len, 12), ["Overlord's", "Bloodmail"])
+        self.assertEqual(render.item_label("Gift of the Drowned", len, 12), ["Gift of the", "Drowned"])
+        self.assertEqual(render.item_label("Muramana", len, 6), ["Muramana"])
+
     def test_two_lines_break_after_punctuation_and_never_after_a_number(self):
         # from the second render review
         self.assertEqual(render.balanced("暴擊換攻速，攻速再換暴擊傷害。", len, 13), ["暴擊換攻速，", "攻速再換暴擊傷害。"])

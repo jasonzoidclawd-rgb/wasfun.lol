@@ -209,8 +209,15 @@ def two_lines(text: str, measure, width: float) -> list[str] | None:
 
 
 def item_label(name: str, measure, width: float) -> list[str]:
-    """An item's name under its icon: one line when it fits, else two about equal halves."""
+    """An item's name under its icon: one line when it fits, else two about equal halves.
+    Names with spaces break between words; a single word stays whole (the caller shrinks the font)."""
     if measure(name) <= width:
+        return [name]
+    if " " in name:
+        spaces = [i for i, ch in enumerate(name) if ch == " "]
+        cut = min(spaces, key=lambda at: abs(at - len(name) / 2))
+        return [name[:cut], name[cut + 1:]]
+    if name.isascii():
         return [name]
     cut = (len(name) + 1) // 2
     return [name[:cut], name[cut:]]
@@ -514,7 +521,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         """Icon → red arrow → result, the reference short's way of explaining an effect over footage."""
         icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
         text = spoken(graphic.get("text", ""))
-        text_width = int(measure.textlength(text, font=mid))
+        room = W - 80 - (icon.width + 36 + 130 + 28)
+        face = next((f for f in (mid, small, tiny) if measure.textlength(text, font=f) <= room), tiny)  # longer English text
+        text_width = int(measure.textlength(text, font=face))
         total = icon.width + 36 + 130 + 28 + text_width
         image = Image.new("RGBA", (min(W, total + 80), 240), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
@@ -525,7 +534,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.polygon([(x, middle - 20), (x + 72, middle - 20), (x + 72, middle - 46), (x + 130, middle),
                       (x + 72, middle + 46), (x + 72, middle + 20), (x, middle + 20)], fill=HOT + (255,))
         x += 130 + 28
-        draw.text((x, middle), text, font=mid, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        draw.text((x, middle), text, font=face, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
         return image
 
     def build_image(build: dict):
@@ -538,6 +547,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         measure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         labels = [item_label(spoken(item.get("name", "")), lambda value: measure.textlength(value, font=tiny), size + gap)
                   for item in items]
+        label_face = tiny
+        for label_size in (32, 28, 24):  # a long English word under its icon: shrink until names keep a gap
+            if all(measure.textlength(line, font=label_face) <= size for label in labels for line in label):
+                break
+            label_face = ImageFont.truetype(str(font), label_size)
+            labels = [item_label(spoken(item.get("name", "")), lambda value: measure.textlength(value, font=label_face), size)
+                      for item in items]
         rows = max(len(label) for label in labels)
         image = Image.new("RGBA", (width, top + size + 40 + 42 * rows), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
@@ -548,7 +564,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             x = 30 + index * (size + gap)
             image.alpha_composite(art(item["image"]).convert("RGBA").resize((size, size)), (x, top))
             for row, line in enumerate(label):
-                draw.text((x + size // 2, top + size + 38 + 42 * row), line, font=tiny, fill=WHITE + (255,), anchor="mm")
+                draw.text((x + size // 2, top + size + 38 + 42 * row), line, font=label_face, fill=WHITE + (255,), anchor="mm")
         return image
 
     def hook_image(hook: dict):
