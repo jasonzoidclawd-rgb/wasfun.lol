@@ -515,6 +515,7 @@ def check_lines(board: dict) -> list[str]:
         build = scene.get("build", {})
         lines += [build.get("title", ""), *(item.get("name", "") for item in build.get("items", []))]
         lines += [scene.get("tag", ""), scene.get("app", {}).get("note", "")] if scene.get("kind") == "cards" else []
+        lines += [scene.get("tag", "")] if scene.get("kind") == "clip" else []
     end = board.get("end") or {}
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in [*board.get("header", []), *lines] if line]
@@ -1127,11 +1128,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         frame.paste(picture.resize((width, height)).crop((left, top, left + cw, top + ch)), (cx, cy))
         stamp(frame, plan.get("tag", AI_TAG))
 
-    def stamp(frame, tag: str, left: bool = False) -> None:
-        """A small label on the footage box's lower-right (or lower-left) corner saying what the picture is."""
+    def stamp(frame, tag: str, left: bool = False, top: bool = False) -> None:
+        """A small label on the footage box's lower-right (or lower-left, or top-right) corner saying what the
+        picture is; on footage it goes top-right, clear of the subtitles."""
         tag_draw = ImageDraw.Draw(frame)
         box = tag_draw.textbbox((0, 0), tag, font=tiny)
-        width, bottom = box[2] - box[0] + 36, cy + ch - 24
+        width = box[2] - box[0] + 36
+        bottom = cy + 24 + (box[3] - box[1]) + 28 if top else cy + ch - 24
         right = cx + 24 + width if left else cx + cw - 24
         tag_draw.rounded_rectangle((right - width, bottom - (box[3] - box[1]) - 28, right, bottom),
                                    radius=18, fill=(0, 0, 0, 170))
@@ -1215,6 +1218,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         y = 300
         if scene.get("kind") == "clip":  # footage first, so a two-line headline stays on top of it
             draw_clip(frame, draw, plan, t, fresh)
+            if scene.get("tag"):
+                stamp(frame, spoken(scene["tag"]), top=True)
         if scene.get("kind") in ("art", "still"):
             draw_art(frame, plan, t)
         if title_art is not None:

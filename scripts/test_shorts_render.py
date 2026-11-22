@@ -234,6 +234,11 @@ class ShortsRenderTests(unittest.TestCase):
                              "build": {"title": "這場出裝", "items": [{"image": "a.png", "name": "終極魔劍"}, {"image": "b.png", "name": "傲慢"}]}}]}
         self.assertEqual(render.check_lines(board), ["這場出裝", "終極魔劍", "傲慢"])
 
+    def test_a_clip_scene_tag_is_checked_and_stamped(self):
+        # a calculated number on footage carries 「依 Riot 數值計算，未在遊戲內實測」 on screen (shorts-cut skill)
+        board = {"scenes": [{"kind": "clip", "clip": "a.webm", "sub": "s", "tag": "依 Riot 數值計算"}]}
+        self.assertEqual(render.check_lines(board), ["s", "依 Riot 數值計算"])
+
     def test_game_sound_follows_the_picture_of_each_clip(self):
         # a scene with "from" restarts its clip there; one without it carries on where that clip stopped,
         # even after another clip played in between (the video decoder keeps one position per clip)

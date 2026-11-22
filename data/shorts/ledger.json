@@ -576,6 +576,22 @@
     "patch": "26.23"
   },
   {
+    "id": "ez-q-cd-auto",
+    "text": "平 A 一下，Q 在施放後 0.95 秒就回來：2.2 秒減祕術拳擊 1.25 秒（依 Riot 數值計算，未在遊戲內實測）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Calculated from Riot game files, not tested in game. Haste step through scripts/spell_formula.py's CooldownMultiplierCalculationPart (100 / (100 + haste)) on EzrealQ cooldownTime rank 5 = 4.5 s with 105 haste (ledger ez-q-cd): 2.195 s; the calculator holds EzrealQ CDRefund 1.5 with no ARAM Mayhem (Kiwi) override, and public/data/champion-mode-balance.json has no Ezreal row. Mystic Punch: kiwi.bin ARAM_MysticPunch CooldownRefund 1.25 (values only, no calculation in Riot data, so the subtraction is by hand): 2.195 - 1.25 = 0.945 s from the cast when one basic attack lands before Q is back (League wiki Module:MayhemAugmentData: 'Basic attacks on-hit reduce the remaining cooldowns of your abilities by 1.25 seconds'). Gaps: MinCDR 0.5 is read only by the server script Augment_ARAM_MysticPunch, which is not in the game files, and neither Riot text nor the wiki explains it; if it is a 0.5 s floor it does not change 0.945. Rune haste unknown (replay records no runes). Not measured: the Replay API shows no ability bar and Q bolts could not be told from autos in the footage (2026-11-22).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez-q-cd-auto-en",
+    "text": "One basic attack and Q is back 0.95 s after the cast: 2.2 s minus Mystic Punch's 1.25 s (calculated from Riot's numbers, not tested in game).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Calculated from Riot game files, not tested in game. Haste step through scripts/spell_formula.py's CooldownMultiplierCalculationPart (100 / (100 + haste)) on EzrealQ cooldownTime rank 5 = 4.5 s with 105 haste (ledger ez-q-cd): 2.195 s; the calculator holds EzrealQ CDRefund 1.5 with no ARAM Mayhem (Kiwi) override, and public/data/champion-mode-balance.json has no Ezreal row. Mystic Punch: kiwi.bin ARAM_MysticPunch CooldownRefund 1.25 (values only, no calculation in Riot data, so the subtraction is by hand): 2.195 - 1.25 = 0.945 s from the cast when one basic attack lands before Q is back (League wiki Module:MayhemAugmentData: 'Basic attacks on-hit reduce the remaining cooldowns of your abilities by 1.25 seconds'). Gaps: MinCDR 0.5 is read only by the server script Augment_ARAM_MysticPunch, which is not in the game files, and neither Riot text nor the wiki explains it; if it is a 0.5 s floor it does not change 0.945. Rune haste unknown (replay records no runes). Not measured: the Replay API shows no ability bar and Q bolts could not be told from autos in the footage (2026-11-22).",
+    "checked_at": "2026-11-22",
+    "patch": "26.23"
+  },
+  {
     "id": "ez-card-text",
     "text": "選卡畫面的九張增幅卡：卡名、說明文字、標籤與稀有度照 Riot 遊戲檔繪製。",
     "source_kind": "riot_game_data",

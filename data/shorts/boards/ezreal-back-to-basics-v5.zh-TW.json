@@ -1,0 +1,708 @@
+{
+  "header": [
+    "EZ 直接不要大招 [[c:ez-augments]] [[c:ez-augment-text]]",
+    "Q 冷卻只剩 2.2 秒 [[c:ez-q-cd]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/back-to-basics",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "tag": "依 Riot 數值計算，未在遊戲內實測 [[c:ez-q-cd]]",
+      "say": "這隻伊澤瑞爾的 Q，冷卻只剩二點二秒 [[c:ez-q-cd]]",
+      "sub": "*Q* 冷卻只剩 *2.2 秒* [[c:ez-q-cd]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+        "name": "基本功夫",
+        "text": "技能傷害提高、技能加速，但無法使用大絕 [[c:ez-augment-text]]",
+        "claim": "Q 冷卻 2.2 秒 [[c:ez-q-cd]]"
+      },
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/ezreal/em_ezreal_easyez_01_inventory.png",
+        "at": 0.3
+      },
+      "from": 0.78
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "代價是基本功夫，自廢大絕 [[c:ez-augments]] [[c:ez-augment-text]]",
+      "sub": "代價：*基本功夫*，*自廢大絕* [[c:ez-augments]] [[c:ez-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "tag": "依 Riot 數值計算，未在遊戲內實測 [[c:ez-q-cd]]",
+      "say": "滿級 Q 四點五秒，基本功夫加兩件裝，一百零五技能急速 [[c:ez-q-cd]]",
+      "sub": "*4.5 秒*，*105* 技能急速，砍到 *2.2 秒* [[c:ez-q-cd]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "say": "祕術拳擊：命中效果縮短冷卻 [[c:ez-augment-text]]",
+      "sub": "*祕術拳擊*：命中縮短冷卻 [[c:ez-augment-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mysticpunch_small.png",
+        "text": "命中縮短技能冷卻 [[c:ez-augment-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "tag": "依 Riot 數值計算，未在遊戲內實測 [[c:ez-q-cd-auto]]",
+      "say": "平 A 一下，Q 施放後零點九五秒就回來 [[c:ez-q-cd-auto]]",
+      "sub": "平 A 一下，*Q* 施放後 *0.95 秒*就回來 [[c:ez-q-cd-auto]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-455.webm",
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_large.png",
+          "rarity": "prismatic",
+          "name": "基本功夫",
+          "text": "增加技能傷害、<healing>治療</healing>、<shield>護盾</shield>，並獲得<scaleAbilityHaste>技能加速</scaleAbilityHaste>，但<keywordMajor>無法使用大絕</keywordMajor>。 [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_large.png",
+          "rarity": "prismatic",
+          "name": "瘋狂科學家",
+          "text": "每次復活時，體型變大(增加<font color = '#8347ff'>適性之力</font>及<scaleHealth>生命</scaleHealth>)或變小(增加技能加速及<speed>跑速</speed>)。 [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_large.png",
+          "rarity": "prismatic",
+          "name": "吃過路兵",
+          "text": "定期找出敵方英雄的<keywordMajor>破綻</keywordMajor>。用普攻或技能擊中破綻時，造成<trueDamage>最大生命的真實傷害</trueDamage>、<healing>回復自身生命</healing>並增加<speed>跑速</speed>。這些效果可累加。 [[c:ez-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S+",
+          "S+",
+          "A"
+        ],
+        "at": 0.4,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ez-app-tiers]]"
+      },
+      "say": "卡上這些字母，是 wasfun.app 依英雄算的評級 [[c:ez-app]] [[c:ez-app-tiers]]",
+      "sub": "卡上的字母：*wasfun.app* 依英雄算的*評級* [[c:ez-app]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 0,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_large.png",
+          "rarity": "prismatic",
+          "name": "基本功夫",
+          "text": "增加技能傷害、<healing>治療</healing>、<shield>護盾</shield>，並獲得<scaleAbilityHaste>技能加速</scaleAbilityHaste>，但<keywordMajor>無法使用大絕</keywordMajor>。 [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_large.png",
+          "rarity": "prismatic",
+          "name": "瘋狂科學家",
+          "text": "每次復活時，體型變大(增加<font color = '#8347ff'>適性之力</font>及<scaleHealth>生命</scaleHealth>)或變小(增加技能加速及<speed>跑速</speed>)。 [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dashing_large.png",
+          "rarity": "prismatic",
+          "name": "吃過路兵",
+          "text": "定期找出敵方英雄的<keywordMajor>破綻</keywordMajor>。用普攻或技能擊中破綻時，造成<trueDamage>最大生命的真實傷害</trueDamage>、<healing>回復自身生命</healing>並增加<speed>跑速</speed>。這些效果可累加。 [[c:ez-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S+",
+          "S+",
+          "A"
+        ],
+        "at": 0,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ez-app-tiers]]"
+      },
+      "say": "第三輪拿基本功夫，大絕直接封印 [[c:ez-offers]] [[c:ez-augment-text]]",
+      "sub": "第三輪拿*基本功夫*，大絕*封印* [[c:ez-offers]] [[c:ez-augment-text]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/scopedweapons_large.png",
+          "rarity": "silver",
+          "name": "射程強化改造",
+          "text": "獲得50攻擊距離。 [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/witchfulthinking_large.png",
+          "rarity": "silver",
+          "name": "女巫思維",
+          "text": "增加%i:scaleAP% <scaleAP>20–80（隨等級提升）魔攻</scaleAP>。 [[c:ez-card-text]]",
+          "tags": [
+            "傷害",
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/escapade_large.png",
+          "rarity": "silver",
+          "name": "轉換惡作劇",
+          "text": "將<scaleAP>魔攻</scaleAP>轉換為<scaleAD>額外物攻</scaleAD>。增加<scaleAD>15%物攻</scaleAD>。 [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "A",
+          "S"
+        ],
+        "at": 0.3,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ez-app-tiers]]"
+      },
+      "say": "第四輪轉換惡作劇，魔攻轉成物攻 [[c:ez-offers]] [[c:ez-augment-text]]",
+      "sub": "第四輪*轉換惡作劇*，魔攻轉物攻 [[c:ez-offers]] [[c:ez-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "所以 AD 伊澤瑞爾，出海克斯科技槍刃 [[c:ez-build]]",
+      "sub": "AD 出*海克斯科技槍刃*？ [[c:ez-build]]",
+      "graphic": {
+        "image": "items/3146.png",
+        "text": "80 魔攻、40 物攻 [[c:ez-item-text]]",
+        "at": 0.3
+      },
+      "from": 4.67
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "槍刃的八十魔攻，被轉換惡作劇轉成物攻 [[c:ez-item-text]] [[c:ez-augment-text]]",
+      "sub": "*80 魔攻*，轉成*物攻* [[c:ez-item-text]] [[c:ez-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "還多百分之十全能吸血 [[c:ez-item-text]]",
+      "sub": "還有 *10% 全能吸血* [[c:ez-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "say": "這場二十八殺、十死、三十三助攻 [[c:ez-game]]",
+      "sub": "*28* 殺 *10* 死 *33* 助攻 [[c:ez-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-630.webm",
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "Q 打的是物理傷害 [[c:ez-kit-text]]",
+      "sub": "*Q* 打的是*物理傷害* [[c:ez-kit-text]]",
+      "from": 11.27
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "核心裝：奪魄之鐮 [[c:ez-build]]",
+      "sub": "核心：*奪魄之鐮* [[c:ez-build]]",
+      "graphic": {
+        "image": "items/3508.png",
+        "text": "魔法彎刀 [[c:ez-item-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "放完技能，下一下普攻多打傷害、還回魔 [[c:ez-item-text]]",
+      "sub": "放完技能，普攻*多打傷害*、*回魔* [[c:ez-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "升級閃耀劍，再把這個魔法彎刀加強 [[c:ez-augment-text]] [[c:ez-item-text]]",
+      "sub": "*升級閃耀劍*：強化*魔法彎刀* [[c:ez-augment-text]] [[c:ez-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "多打傷害，還依目標生命回血 [[c:ez-augment-text]]",
+      "sub": "多打傷害，*依目標生命回血* [[c:ez-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "冷卻越短，被動攻速疊得越快 [[c:ez-kit-text]] [[c:ez-q-cd]]",
+      "sub": "冷卻越短，被動*攻速疊越快* [[c:ez-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "對英雄傷害十二萬四千多，全場第一 [[c:ez-outliers]]",
+      "sub": "對英雄傷害 *124,415*，全場*第一* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "say": "大絕呢？整場只放了七次 [[c:ez-spells]]",
+      "sub": "大絕？整場只放 *7 次* [[c:ez-spells]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-740.webm",
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_large.png",
+          "rarity": "silver",
+          "name": "能力值！",
+          "text": "獲得2塊%i:StatAnvil%能力值鐵砧！ [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/giftofthedrowned_large.png",
+          "rarity": "silver",
+          "name": "溺者贈禮",
+          "text": "<scaleHealth>%i:scaleHealth%額外生命</scaleHealth>會轉換<br>為<scaleLethality>%i:scaleAPen%物理致命</scaleLethality>。<br><br>獲得<scaleLethality>10–25（隨等級提升）物理致命</scaleLethality>。 [[c:ez-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_large.png",
+          "rarity": "silver",
+          "name": "因心成體",
+          "text": "增加<scaleHealth>最大生命</scaleHealth>，增加量為<scaleMana>魔力</scaleMana>的一半。 [[c:ez-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "S",
+          "S+"
+        ],
+        "at": 0.3,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ez-app-tiers]]"
+      },
+      "say": "第五輪因心成體：魔力的一半變成生命 [[c:ez-offers]] [[c:ez-augment-text]]",
+      "sub": "第五輪*因心成體* [[c:ez-offers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_large.png",
+          "rarity": "silver",
+          "name": "能力值！",
+          "text": "獲得2塊%i:StatAnvil%能力值鐵砧！ [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/giftofthedrowned_large.png",
+          "rarity": "silver",
+          "name": "溺者贈禮",
+          "text": "<scaleHealth>%i:scaleHealth%額外生命</scaleHealth>會轉換<br>為<scaleLethality>%i:scaleAPen%物理致命</scaleLethality>。<br><br>獲得<scaleLethality>10–25（隨等級提升）物理致命</scaleLethality>。 [[c:ez-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_large.png",
+          "rarity": "silver",
+          "name": "因心成體",
+          "text": "增加<scaleHealth>最大生命</scaleHealth>，增加量為<scaleMana>魔力</scaleMana>的一半。 [[c:ez-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "S",
+          "S+"
+        ],
+        "at": 0,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ez-app-tiers]]"
+      },
+      "say": "三輪他拿的，都是 wasfun.app 評級最高的 [[c:ez-offers]] [[c:ez-app-tiers]]",
+      "sub": "三輪都拿*評級最高*的 [[c:ez-app-tiers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "reveal": 2,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/stats_large.png",
+          "rarity": "silver",
+          "name": "能力值！",
+          "text": "獲得2塊%i:StatAnvil%能力值鐵砧！ [[c:ez-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/giftofthedrowned_large.png",
+          "rarity": "silver",
+          "name": "溺者贈禮",
+          "text": "<scaleHealth>%i:scaleHealth%額外生命</scaleHealth>會轉換<br>為<scaleLethality>%i:scaleAPen%物理致命</scaleLethality>。<br><br>獲得<scaleLethality>10–25（隨等級提升）物理致命</scaleLethality>。 [[c:ez-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mindtomatter_large.png",
+          "rarity": "silver",
+          "name": "因心成體",
+          "text": "增加<scaleHealth>最大生命</scaleHealth>，增加量為<scaleMana>魔力</scaleMana>的一半。 [[c:ez-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "S",
+          "S+"
+        ],
+        "at": 0,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ez-app-tiers]]"
+      },
+      "chips": [
+        "免費",
+        "Windows／Mac",
+        "每張卡標評級",
+        "重骰機率",
+        "出裝進商店"
+      ],
+      "say": "免費，Windows、Mac 都能用，去 wasfun.lol 下載 [[c:ez-app]]",
+      "sub": "*免費*，去 *wasfun.lol* 下載 [[c:ez-app]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "結束時的六件裝 [[c:ez-build]]",
+      "sub": "結束時的*六件裝* [[c:ez-build]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "海克斯科技槍刃"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "致死宣告"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "狂霸血甲"
+          }
+        ],
+        "at": 0.1
+      },
+      "from": 4.02
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "終極魔劍給一千魔力，技能再吃魔力加傷 [[c:ez-item-text]]",
+      "sub": "*終極魔劍*：*1000* 魔力，技能*吃魔力加傷* [[c:ez-item-text]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "海克斯科技槍刃"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "致死宣告"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "狂霸血甲"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "因心成體，把魔力變生命 [[c:ez-augment-text]]",
+      "sub": "*因心成體*：魔力變*生命* [[c:ez-augment-text]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "海克斯科技槍刃"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "致死宣告"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "狂霸血甲"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "say": "狂霸血甲，再把額外生命變物攻 [[c:ez-item-text]]",
+      "sub": "*狂霸血甲*：生命變*物攻* [[c:ez-item-text]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ez-build]]",
+        "items": [
+          {
+            "image": "items/3508.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "items/3146.png",
+            "name": "海克斯科技槍刃"
+          },
+          {
+            "image": "items/3033.png",
+            "name": "致死宣告"
+          },
+          {
+            "image": "items/3006.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "items/3042.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "items/2501.png",
+            "name": "狂霸血甲"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1080.webm",
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "致死宣告：三成物理穿透，加上重創 [[c:ez-item-text]]",
+      "sub": "*致死宣告*：*30%* 物理穿透＋*重創* [[c:ez-item-text]]",
+      "graphic": {
+        "image": "items/3033.png",
+        "text": "30% 物理穿透 [[c:ez-item-text]]",
+        "at": 0.2
+      },
+      "from": 9.82
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "狂戰士護脛：攻速加跑速 [[c:ez-item-text]]",
+      "sub": "*狂戰士護脛*：攻速＋跑速 [[c:ez-item-text]]",
+      "graphic": {
+        "image": "items/3006.png",
+        "text": "30% 攻速、45 跑速 [[c:ez-item-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "被動咒能高漲，技能命中還會疊攻速 [[c:ez-kit-text]]",
+      "sub": "被動：技能命中*疊攻速* [[c:ez-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "八秒內，第二次四殺 [[c:ez-kills]]",
+      "sub": "八秒內*第二次四殺* [[c:ez-kills]]",
+      "seconds": 2.5
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1556.webm",
+      "say": "兩次四殺，其他九個人一次都沒有 [[c:ez-outliers]]",
+      "sub": "四殺 *2 次*，其他人 *0 次* [[c:ez-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "say": "對建築傷害也是第二名的二點三八倍 [[c:ez-outliers]]",
+      "sub": "拆塔傷害第二名的 *2.38 倍* [[c:ez-outliers]]",
+      "from": 22.26
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "say": "二十六分五十二秒，主堡爆了 [[c:ez-game]]",
+      "sub": "*26:52* 主堡爆了 [[c:ez-game]]",
+      "seconds": 2.1
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "seconds": 1.25,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ezreal-1585.webm",
+      "tag": "依 Riot 數值計算，未在遊戲內實測 [[c:ez-q-cd]]",
+      "say": "拿大絕換二點二秒的 Q，你換不換？留言告訴我 [[c:ez-augment-text]] [[c:ez-q-cd]]",
+      "sub": "*大絕*換 *2.2 秒 Q*，你換不換？ [[c:ez-augment-text]] [[c:ez-q-cd]]"
+    }
+  ]
+}

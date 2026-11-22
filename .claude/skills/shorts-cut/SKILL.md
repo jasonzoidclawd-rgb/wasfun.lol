@@ -36,9 +36,7 @@ checklist of what must hold every time.
 - Jason 2026-11-22 after v3 (rated v4 zh "a solid 8"): lead with the build's most striking concrete number,
   in his words 「Ｑ多少下沒人在意,而是Ｑ的ＣＤ短到只有多少秒」. Hook, title, opening and closing say the same
   number. A number we calculate from Riot values (EZ Q 4.5 x 100/205 = 2.2 s) carries 「依 Riot 數值計算，未在遊戲內
-  實測」 on screen and lists its gaps in the ledger. When Jason states a mechanic number, check it against the game
-  files before printing it; if they differ (his "one auto leaves 1.2 s" vs Mystic Punch 1.25 s giving 0.95 s), tell
-  him what the files give and ask.
+  實測」 on screen (a clip scene's `"tag"`, stamped top right) and lists its gaps in the ledger.
 - Pick screens are redrawn as the game's own cards (`"riot"` cards scene): Riot card art, rarity frame, tags, and the
   card text from the stringtable with its values filled in from the bin (ledger `riot_game_data`). Cards we only
   read by OCR (the unpicked ones) stay labelled unverified.
@@ -66,8 +64,8 @@ should spot during recording"). He caught that EZ's autos shorten Q; the cut sho
 - While watching each clip, note what happens between ability casts: autos, on-hit procs, resets, stacks. For
   every item and augment, read its Riot text (stringtable plus bin values) and ask what it changes in what you
   see: cooldown refunds on hit or on auto, haste, attack speed, stacking. EZ example: Mystic Punch refunds
-  1.25 s per on-hit (`ARAM_MysticPunch` CooldownRefund), Q itself applies on-hit, and Q refunds its own
-  cooldown on hit.
+  1.25 s per basic attack (`ARAM_MysticPunch` CooldownRefund; the wiki says basic attacks only, though Q applies
+  on-hit), and Q refunds 1.5 s of its own cooldown on hit (`CDRefund`).
 - Turn each interaction into the number a viewer would care about, from Riot values (EZ: Q 2.2 s after haste,
   about 0.95 s after one auto under Mystic Punch). Label it calculated, and put each unknown in the ledger as a
   gap (Mystic Punch's `MinCDR` 0.5 is unexplained, so the 0.95 s may be floored).
@@ -75,7 +73,14 @@ should spot during recording"). He caught that EZ's autos shorten Q; the cut sho
   upper bound (the player may wait). On 2026-11-22 Ezreal's Q and auto bolts could not be told apart in 20 fps
   tiles at normal replay speed, so EZ's Q was not measured; next time record the fight at a slower replay speed
   or a closer camera.
-- When Jason's number and the files differ, show him the arithmetic and ask; print neither until he answers.
+- Compute it yourself with the repo calculator (`scripts/spell_formula.py`: `load_spell`, `run(..., mode="Kiwi")`
+  for ARAM Mayhem); never ask Jason which number to use. Jason 2026-11-22: "dont pretend that you didnt see me ask
+  you to calculate q CD, work that out by using our calculator". Give one answer with its derivation, say what the
+  calculator cannot model (EZ: Mystic Punch's refund is subtracted by hand, its `MinCDR` 0.5 is in no file we have,
+  runes are unknown), and when his number differs, show where the gap comes from (his 1.2 s matches 85 haste, not
+  the game's 105). Then put the computed number in the ledger and the cut.
+- Read the augment's wiki or Riot text for what triggers it: Mystic Punch fires on basic attacks only, so "every Q
+  hit cuts cooldowns again" was wrong and was cut from EZ v5.
 
 ## Steps
 
