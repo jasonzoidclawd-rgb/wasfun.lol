@@ -127,6 +127,28 @@ class ShortsRenderTests(unittest.TestCase):
                 render.subprocess.run, render.VOICE_CACHE = real_run, original
             self.assertAlmostEqual(render.length(spoken), 1.0, delta=0.1)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+    def test_a_kokoro_voice_runs_the_local_model_at_the_board_rate(self):
+        # Jason picked from Kokoro samples for the English cut (2026-11-22); "kokoro:<voice>" runs it on the Mini
+        with tempfile.TemporaryDirectory() as folder:
+            original, real_run, seen = render.VOICE_CACHE, subprocess.run, []
+            render.VOICE_CACHE = Path(folder) / "cache"
+
+            def fake_model(command, *args, **kwargs):
+                if command[0] == "uv":
+                    seen.append(command)
+                    return real_run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+                                     command[-1]], check=True)
+                return real_run(command, *args, **kwargs)
+            try:
+                render.subprocess.run = fake_model
+                spoken = render.voice("No ult.", "kokoro:am_puck", "+10%", Path(folder) / "line.wav")
+            finally:
+                render.subprocess.run, render.VOICE_CACHE = real_run, original
+            self.assertEqual(len(seen), 1)
+            self.assertEqual(seen[0][-5:-1], [str(render.KOKORO_SCRIPT), "am_puck", "1.1", "No ult."])
+            self.assertAlmostEqual(render.length(spoken), 1.0, delta=0.1)
+
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)
         self.assertAlmostEqual(out[0][1], 1.0)
