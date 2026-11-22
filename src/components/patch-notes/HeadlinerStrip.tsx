@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { HeadlinerBackdrop, LOGO_CLEARANCE } from "@/components/headliners/HeadlinerBackdrop";
+import { headlinerArt } from "@/lib/headliner-art";
 import { localizeHeadliners, type HeadlinersFile } from "@/lib/headliners";
 
 /**
@@ -33,12 +35,13 @@ export async function HeadlinerStrip({ file, locale }: { file: HeadlinersFile; l
           <li key={band.id} className="w-[220px] flex-none snap-start sm:w-auto">
             <Link
               href={`/headliners#${band.id}`}
-              className="group block h-full border border-[var(--color-border-default)] bg-[var(--color-bg-elevated)] p-3.5 hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-card-hover)]"
+              className={`group relative isolate block h-full min-h-[108px] overflow-hidden border border-[var(--color-border-default)] bg-[var(--color-bg-elevated)] p-3.5 hover:border-[var(--color-border-hover)] ${headlinerArt(band.id)?.logo ? LOGO_CLEARANCE : ""}`}
             >
-              <span className="font-display block text-[20px] font-extrabold uppercase leading-[1.1] text-[var(--color-text-primary)] group-hover:text-[var(--color-neon-primary)]">
+              <HeadlinerBackdrop bandId={band.id} />
+              <span className="font-display block text-[20px] font-extrabold uppercase leading-[1.1] text-[var(--color-text-primary)] [text-shadow:0_1px_3px_rgb(0_0_0/0.9)] group-hover:text-[var(--color-neon-primary)]">
                 {band.title}
               </span>
-              <span className="mt-2 block text-[13px] leading-[1.45] text-[var(--color-text-secondary)]">{band.rule}</span>
+              <span className="mt-2 block text-[13px] leading-[1.45] text-[var(--color-text-primary)]/90 [text-shadow:0_1px_2px_rgb(0_0_0/0.9)]">{band.rule}</span>
             </Link>
           </li>
         ))}
