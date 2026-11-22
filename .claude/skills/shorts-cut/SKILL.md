@@ -1,6 +1,6 @@
 ---
 name: shorts-cut
-description: Cut a zh-TW ARAM Mayhem Short from one of Jason's replays (record clips, write the ledger and storyboard, render, check, hand over). Use when asked to cut, re-cut or restyle a Short, or to copy a reference video's editing style.
+description: Cut a zh-TW or English ARAM Mayhem Short from one of Jason's replays (record clips, write the ledger and storyboard, render, check, hand over). Use when asked to cut, re-cut or restyle a Short, or to copy a reference video's editing style.
 ---
 
 # Cut a Short from a replay
@@ -13,7 +13,7 @@ checklist of what must hold every time.
 - Every number and mechanism line cites a `data/shorts/ledger.json` entry (`[[c:ID]]`) and is labelled one
   of: measured in game (replay file, timeline, frames we looked at), two implementations agree, official
   source (Riot game data or notes), unverified. A gap is reported, never filled.
-- No win or pick rates anywhere. No AI art. No sound effects and no music of our own; Jason adds a song at
+- No win or pick rates anywhere. No AI art inside the video (covers are the exception below). No sound effects and no music of our own; Jason adds a song at
   upload and copyrighted songs are never baked in.
 - Use the game's own kill announcements (`record --announce`), zoomed in. Show the build. End on the nexus
   breaking when his side won.
@@ -33,6 +33,26 @@ checklist of what must hold every time.
   closing question names something concrete. English cuts reuse the same clips and anchors, take every champion,
   item and augment name and effect from Riot's en_US text (ledger `*-text-en` claims), never our translation, and
   keep titles clear of claims the stats contradict (the "no ult" game still shows 7 R casts).
+- Jason 2026-11-22 after v3 (rated v4 zh "a solid 8"): lead with the build's most striking concrete number,
+  in his words 「Ｑ多少下沒人在意,而是Ｑ的ＣＤ短到只有多少秒」. Hook, title, opening and closing say the same
+  number. A number we calculate from Riot values (EZ Q 4.5 x 100/205 = 2.2 s) carries 「依 Riot 數值計算，未在遊戲內
+  實測」 on screen and lists its gaps in the ledger. When Jason states a mechanic number, check it against the game
+  files before printing it; if they differ (his "one auto leaves 1.2 s" vs Mystic Punch 1.25 s giving 0.95 s), tell
+  him what the files give and ask.
+- Pick screens are redrawn as the game's own cards (`"riot"` cards scene): Riot card art, rarity frame, tags, and the
+  card text from the stringtable with its values filled in from the bin (ledger `riot_game_data`). Cards we only
+  read by OCR (the unpicked ones) stay labelled unverified.
+- The wasfun.app plug: only features the site's overlay page states (`messages/*.json` `overlay.*`, ledger kind
+  `wasfun_product`), never win or pick rate. Grade badges come from `/api/overlay/data` tiers and are stamped as an
+  illustration with their data date (`"app": {"tiers", "at", "note"}`), because they are today's grades, not what
+  the overlay showed in that game. The address said and shown is wasfun.lol; wasfun.app does not resolve
+  (checked 2026-11-22). Feature chips sit under the footage box when full-size cards fill it.
+- Voices: zh-TW edge-tts; English Kokoro `kokoro:am_fenrir` at +10% (Jason's pick 2026-11-22 from 12 samples;
+  edge-tts Andrew scored 6 and swallowed "No ult"). Kokoro runs locally through uv (`scripts/kokoro_voice.py`).
+- Covers: a GPT illustration with no text (Codex image generation), the video's two title lines and one voiced
+  line laid on with PIL, and an 「AI 示意圖」 / "AI illustration" stamp. Make 2-3 directions; Jason liked the
+  card-pick one for EZ. `codex exec --skip-git-repo-check --enable image_generation -s workspace-write -C <dir>
+  "<prompt>" < /dev/null` (without `< /dev/null` it waits on stdin forever).
 - Anything the replay cannot show (pick screens, own HUD, champ select) is either Jason's screenshot in a
   `"still"` scene or a redrawn `"cards"` scene with a `"tag"` saying where it came from.
 - Nothing is uploaded. Hand the render to Jason; draft PRs only.
@@ -46,12 +66,13 @@ checklist of what must hold every time.
    --announce --free-frame-rate --out <absolute dir>`. Re-record any clip reported without game sound.
 3. Write ledger entries, then the board under `data/shorts/boards/`, and run
    `python3 scripts/shorts_render.py check <board>`.
-4. Render: `python3 scripts/shorts_render.py render <board> --media <dir> --font "/System/Library/Fonts/STHeiti Medium.ttc" --out <mp4>`.
+4. Render: `python3 scripts/shorts_render.py render <board> --media <dir> --font "/System/Library/Fonts/STHeiti Medium.ttc" --out <mp4>`
+   (English: `--font "/System/Library/Fonts/Supplemental/Arial Bold.ttf"`).
 5. Look at a contact sheet of the whole video (`fps=2,scale=216:384,tile=10x6`; this ffmpeg has no
    drawtext) and check every banner against the timeline. Measure loudness (`ebur128`).
 6. Tests from `scripts/`: `python3 -m unittest test_shorts_render test_shorts_ledger test_replay_clips`.
-7. Commit explicit paths, push, send a small copy with SendUserFile, and report sources by the four labels
-   plus every gap.
+7. Commit explicit paths, push, send a 720p copy with SendUserFile (the project folder takes 20 MB at most:
+   `scale=720:-2`, `-b:v 1200k`, `-b:a 96k`), and report sources by the four labels plus every gap.
 
 ## Timing a fully narrated cut
 
@@ -60,3 +81,12 @@ lines out against the timeline's kill times, give each announcement
 a short scene without "say" (its "zoom" "at" near 0.1), and keep every clip's "from" plus its scenes inside the
 clip's length. Then look at the announcement frames again. EZ v3's board was laid out this way
 (`data/shorts/boards/ezreal-back-to-basics-v3.zh-TW.json`). Voice with edge-tts, not the macOS fallback.
+
+## Replay facts (16.23, 2026-11-22)
+
+- The Replay API never shows the ability bar, whatever the interface flags, so cooldowns cannot be measured from
+  a replay; calculate them and label it.
+- The camera follows a player only when `selectionName` is the `summonerName`; `championName` is localized
+  (伊澤瑞爾), so match on `rawChampionName`. `screencapture` grabs the desktop, not the fullscreen game; use
+  `/replay/recording`.
+- Kill banners show champion names only (zh-TW 伊羅旖 is Illaoi, not a player).
