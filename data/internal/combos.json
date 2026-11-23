@@ -1,6 +1,6 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-11-23T02:08:11.395209+00:00",
+  "scraped_at": "2026-11-23T13:01:47.529468+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -9812,94 +9812,10 @@
     },
     {
       "champion": "braum",
-      "augment": "Bolstered",
-      "augmentSlug": "double-defense",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "braum",
-      "augment": "Group Hug",
-      "augmentSlug": "group-hug",
-      "tier": "S",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "braum",
-      "augment": "Chain Reaction",
-      "augmentSlug": "chain-reaction",
-      "tier": "A",
-      "ref": "ability-fit:R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "braum",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "braum",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "braum",
-      "augment": "Tank It Or Leave It",
-      "augmentSlug": "tank-it-or-leave-it",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "braum",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "braum",
-      "augment": "Adaptive Ward",
-      "augmentSlug": "adaptive-ward",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "braum",
-      "augment": "Courage of the Colossus",
-      "augmentSlug": "courage-of-the-colossus",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "braum",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Cruelty",
-      "augmentSlug": "cruelty",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "braum",
@@ -9910,50 +9826,8 @@
     },
     {
       "champion": "braum",
-      "augment": "Final Form",
-      "augmentSlug": "final-form",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "Flow of Spirit",
-      "augmentSlug": "flow-of-spirit",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
       "augment": "Fruitify",
       "augmentSlug": "fruitify",
-      "tier": "B",
-      "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "braum",
-      "augment": "Goredrink",
-      "augmentSlug": "goredrink",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "braum",
-      "augment": "Hellbent",
-      "augmentSlug": "hellbent",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "Juiced",
-      "augmentSlug": "juiced",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
     },
@@ -9963,125 +9837,6 @@
       "augmentSlug": "mind-to-matter",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "braum",
-      "augment": "Ominous Pact",
-      "augmentSlug": "ominous-pact",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Pin Cushion",
-      "augmentSlug": "pin-cushion",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Ravenous Bind",
-      "augmentSlug": "ravenous-bind",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "braum",
-      "augment": "Recoil",
-      "augmentSlug": "recoil",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Rejuvenation",
-      "augmentSlug": "rejuvenation",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Reload",
-      "augmentSlug": "reload",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Siphon",
-      "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Slap Around",
-      "augmentSlug": "slap-around",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "braum",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Soul Eater",
-      "augmentSlug": "soul-eater",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "braum",
-      "augment": "Stay Resolute",
-      "augmentSlug": "stay-resolute",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Still Here",
-      "augmentSlug": "still-here",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "Terror",
-      "augmentSlug": "terror",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
-      "augment": "Urf's Champion",
-      "augmentSlug": "quest-urfs-champion",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "Warlock Juicebox",
-      "augmentSlug": "warlock-juicebox",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "braum",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
     },
     {
       "champion": "briar",

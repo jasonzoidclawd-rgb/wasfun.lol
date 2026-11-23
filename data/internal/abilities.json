@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-23T02:11:45.295Z",
+  "scraped_at": "2026-11-23T13:05:54.155Z",
   "profiles": {
     "tahmkench": {
       "damageType": "magic",
@@ -44623,14 +44623,6 @@
           "name": "Concussive Blows",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_passive.png",
           "description": "Braum's basic attacks apply Concussive Blows. Once the first stack is applied, ally basic attacks also stack Concussive Blows. Upon reaching 4 stacks, the target is stunned and takes magic damage. For the next few seconds they cannot receive new stacks, but take bonus magic damage from Braum's attacks.",
-          "stats": {
-            "ccType": "stun",
-            "damageType": "magic",
-            "tags": [
-              "Trait_ImmobilizingCCSpell"
-            ],
-            "isOnHit": true
-          },
           "name_zh_TW": "震盪冰封",
           "description_zh_TW": "布郎姆的普攻將會造成震盪冰封效果。只要目標獲得第一層堆層， 友軍 的普攻也會累加震盪冰封。 累加 4 層之後，目標將會被暈眩並受到魔法傷害。在接下來的幾秒內該名目標無法再獲得新的累加，但被布郎姆攻擊將會承受額外魔法傷害。",
           "name_zh_CN": "震荡猛击",
@@ -44661,42 +44653,6 @@
           "name": "Winter's Bite",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_q.png",
           "description": "Braum propels freezing ice from his shield, slowing and dealing magic damage.Applies a stack of Concussive Blows.",
-          "stats": {
-            "baseDamage": [
-              75,
-              120,
-              165,
-              210,
-              255
-            ],
-            "hpRatio": 0.025,
-            "cooldown": [
-              8,
-              7.5,
-              7,
-              6.5,
-              6
-            ],
-            "manaCost": [
-              45,
-              50,
-              55,
-              60,
-              65
-            ],
-            "range": 1000,
-            "ccType": "slow",
-            "ccDuration": 2,
-            "damageType": "magic",
-            "tags": [
-              "Trait_DamageAbility",
-              "Trait_Ranged_StopsFirstHit"
-            ],
-            "isAoe": true,
-            "projectile": true,
-            "shield": true,
-            "longRange": true
-          },
           "name_zh_TW": "凜冬衝擊",
           "description_zh_TW": "布郎姆朝前方擊出一塊冰石，對命中的目標造成魔法傷害和緩速效果。 附加一層 震盪冰封 效果。",
           "name_zh_CN": "寒冬之咬",
@@ -44727,26 +44683,6 @@
           "name": "Stand Behind Me",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_w.png",
           "description": "Braum leaps to a target allied champion or minion. On arrival, Braum and the ally gain Armor and Magic Resist for a few seconds.",
-          "stats": {
-            "cooldown": [
-              12,
-              11,
-              10,
-              9,
-              8
-            ],
-            "manaCost": [
-              40
-            ],
-            "range": 650,
-            "damageType": "magic",
-            "tags": [
-              "PositiveEffect_MoveBlock",
-              "PositiveEffect_Boon"
-            ],
-            "isAoe": true,
-            "dash": true
-          },
           "name_zh_TW": "壁壘守護",
           "description_zh_TW": "布郎姆躍至周圍一名友方英雄或士兵身旁。落地後布郎姆和該名友軍獲得物理防禦和魔法防禦加成，持續數秒。",
           "name_zh_CN": "挺身而出",
@@ -44777,29 +44713,6 @@
           "name": "Unbreakable",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_e.png",
           "description": "Braum raises his shield in a direction for several seconds, intercepting all projectiles causing them to hit him and be destroyed. He negates the damage of the first attack completely and reduces the damage of all subsequent attacks from this direction.",
-          "stats": {
-            "cooldown": [
-              16,
-              14,
-              12,
-              10,
-              8
-            ],
-            "manaCost": [
-              30,
-              35,
-              40,
-              45,
-              50
-            ],
-            "damageType": "magic",
-            "tags": [
-              "Trait_Parry",
-              "Trait_SignatureSpell"
-            ],
-            "isAoe": true,
-            "shield": true
-          },
           "name_zh_TW": "雄心重盾",
           "description_zh_TW": "布郎姆朝目標方向舉起盾牌數秒，攔截所有朝布郎姆襲來的遠程火力並使其集火在他身上。盾牌可完全阻擋第一個攻擊的傷害，並減少接下來攻擊的傷害。",
           "name_zh_CN": "坚不可摧",
@@ -44830,38 +44743,6 @@
           "name": "Glacial Fissure",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/braum/hud/icons2d/braum_r.png",
           "description": "Braum slams the ground, knocking up enemies nearby and in a line in front of him. A fissure is left along the line that slows enemies.",
-          "stats": {
-            "baseDamage": [
-              150,
-              250,
-              350
-            ],
-            "apRatio": 0.6,
-            "cooldown": [
-              130,
-              115,
-              100,
-              85,
-              85
-            ],
-            "manaCost": [
-              100
-            ],
-            "range": 1250,
-            "ccType": "knockup",
-            "ccDuration": 0.6,
-            "damageType": "magic",
-            "tags": [
-              "Trait_Ultimate",
-              "Trait_ImmobilizingCCSpell",
-              "Trait_DamageAbility",
-              "Trait_AoE"
-            ],
-            "isAoe": true,
-            "projectile": true,
-            "knockup": true,
-            "longRange": true
-          },
           "name_zh_TW": "冰河裂隙",
           "description_zh_TW": "布郎姆用盾牌猛擊地面，擊飛周圍和前方一直線上的敵人。留在地面的裂隙會使行經的敵人緩速。",
           "name_zh_CN": "冰川裂隙",
