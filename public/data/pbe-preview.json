@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-  "observed_at": "2026-11-22T07:18:38.309862Z",
+  "observed_at": "2026-11-23T02:23:48.177095Z",
   "events": [
     {
       "entity_type": "augment",
@@ -64,7 +64,7 @@
         "values.MissileStartSpeedRatio": 0.65,
         "values.StunDuration": 0.75
       },
-      "detected_at": "2026-11-22T07:18:38.309862Z",
+      "detected_at": "2026-11-23T02:23:48.177095Z",
       "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -105,7 +105,7 @@
         "pool.enabled": true,
         "pool.listed": true
       },
-      "detected_at": "2026-11-22T07:18:38.309862Z",
+      "detected_at": "2026-11-23T02:23:48.177095Z",
       "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

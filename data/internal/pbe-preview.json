@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-  "observed_at": "2026-11-22T07:18:38.309862Z",
+  "observed_at": "2026-11-23T02:23:48.177095Z",
   "status": "fresh",
   "events": [
     {
@@ -220,7 +220,7 @@
         "target_branch": "pbe",
         "target_version": "16.24.8407700+branch.main.content.beta"
       },
-      "detected_at": "2026-11-22T07:18:38.309862Z",
+      "detected_at": "2026-11-23T02:23:48.177095Z",
       "entity_type": "augment",
       "fields_changed": [
         "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth",
@@ -258,7 +258,7 @@
       "first_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
       "observed_cycles": 1,
       "last_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-      "last_seen_at": "2026-11-22T07:18:38.309862Z"
+      "last_seen_at": "2026-11-23T02:23:48.177095Z"
     },
     {
       "after": {
@@ -2466,7 +2466,7 @@
         "target_branch": "pbe",
         "target_version": "16.24.8407700+branch.main.content.beta"
       },
-      "detected_at": "2026-11-22T07:18:38.309862Z",
+      "detected_at": "2026-11-23T02:23:48.177095Z",
       "entity_type": "augment",
       "fields_changed": [
         "pool.enabled",
@@ -2496,7 +2496,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-      "last_seen_at": "2026-11-22T07:18:38.309862Z"
+      "last_seen_at": "2026-11-23T02:23:48.177095Z"
     },
     {
       "after": {
