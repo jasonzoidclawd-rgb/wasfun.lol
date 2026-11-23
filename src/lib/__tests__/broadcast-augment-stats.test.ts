@@ -245,4 +245,27 @@ describe("patch changes", () => {
     const out = buildChanges(changed, [{ augmentId: "A", recentChanges: { patch: "26.19", changes: ["X: 1 ⇒ 2"] } }]);
     expect(out.get("A")).toEqual([{ patch: "26.19", kind: "balance", date: "2026-09-22", url: "u", lines: [{ before: "X: 1", after: "X: 2" }] }]);
   });
+
+  it("shows Riot's own bullets for a patch whose notes were parsed, instead of saying the notes gave no values", () => {
+    const changed = {
+      patches: {
+        "26.22": { changed: [{ augmentId: "A", evidence: ["patch-notes:balance"] }] },
+        "26.23": {
+          sources: { patchNotes: "u", patchNotesPublishedAt: "2026-11-17T18:00:00Z" },
+          changed: [{ augmentId: "A", evidence: ["patch-notes:bugfix"] }, { augmentId: "B", evidence: ["patch-notes:balance"] }],
+          riotLines: { A: ["Fixed a bug where A did not apply."], B: ["Cooldown: 90s ⇒ 70s"] },
+        },
+      },
+    };
+    const out = buildChanges(changed, []);
+    expect(out.get("B")).toEqual([{ patch: "26.23", kind: "balance", date: "2026-11-17", url: "u", lines: [{ before: "Cooldown: 90s", after: "Cooldown: 70s" }], riotText: true }]);
+    const [a23, a22] = out.get("A")!;
+    expect(a23).toMatchObject({ patch: "26.23", lines: [{ before: null, after: "Fixed a bug where A did not apply." }], riotText: true });
+    // a patch parsed before Riot's bullets were kept: no lines, and no claim about what the notes said
+    expect(a22.lines).toEqual([]);
+    expect(a22.riotText).toBeUndefined();
+    // the catalog's own lines replace Riot's English bullets
+    const merged = buildChanges(changed, [{ augmentId: "B", recentChanges: { patch: "26.23", changes: ["X: 1 ⇒ 2"] } }]);
+    expect(merged.get("B")?.[0]).toEqual({ patch: "26.23", kind: "balance", date: "2026-11-17", url: "u", lines: [{ before: "X: 1", after: "X: 2" }] });
+  });
 });

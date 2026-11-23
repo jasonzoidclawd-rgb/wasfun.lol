@@ -24,6 +24,7 @@ export async function AugmentChampions({
   rounds,
   champions,
   more,
+  answered = false,
   roles,
   builds,
 }: {
@@ -31,6 +32,8 @@ export async function AugmentChampions({
   name: string;
   /** more qualifying champions than the short lists show */
   more: boolean;
+  /** the page already answers "which champions" above: this section is the lists behind that answer */
+  answered?: boolean;
   baseline: number;
   offered: number;
   best: ChampionPairRow[];
@@ -69,18 +72,23 @@ export async function AugmentChampions({
   return (
     <section aria-labelledby="augment-champions" className="flex flex-col gap-6">
       <div>
-        <h2 id="augment-champions" className="bc-h2">{t("whoTitle", { name })}</h2>
-        {answer && <p className="mt-2.5 max-w-[68ch] text-[16px] font-medium leading-normal text-[var(--color-text-primary)]">{answer}</p>}
+        <h2 id="augment-champions" className="bc-h2">{t(answered ? "whoListsTitle" : "whoTitle", { name })}</h2>
+        {answer && !answered && <p className="mt-2.5 max-w-[68ch] text-[16px] font-medium leading-normal text-[var(--color-text-primary)]">{answer}</p>}
         <p className="mt-2 max-w-[68ch] text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("whoLead", { name, wr, count: offered })}</p>
       </div>
 
-      <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
+      <div>
+        <AugmentChampionLists augmentId={augmentId} name={name} wr={wr} initial={{ strong: withMeta(best), weak: withMeta(worst) }} more={more} />
+        {/* the note belongs to the lists it qualifies */}
+        <p className="mt-2 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("whoNote", { name })}</p>
+      </div>
 
       {/* These blocks stop short of the right edge; with ads on, a sticky unit takes that space. */}
       <AdBeside slot="rail-augment" tall={Boolean(roles) && Boolean(builds) && rounds.length > 0}>
-      {roles}
-
+      {/* what to build with it comes before the by-role breakdown: it is the question searchers ask */}
       {builds}
+
+      {roles}
 
       {rounds.length > 0 && (
         <div className="max-w-[640px]">
@@ -145,7 +153,6 @@ export async function AugmentChampions({
         </div>
       )}
 
-      <p className="text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("whoNote", { name })}</p>
       </AdBeside>
     </section>
   );

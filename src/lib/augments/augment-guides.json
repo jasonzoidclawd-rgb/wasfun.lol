@@ -2,7 +2,7 @@
   "_about": "Hand-written key points per augment (owner decision 2026-10-29). Each entry is bound to source = sha256(English wikiDescription.strip())[:16]; when the wiki text changes the page hides the entry until it is re-checked. Every language's numbers must match the English point (augment-guides.test.ts).",
   "augments": {
     "weapon-of-destiny": {
-      "source": "37a17a5c653d13e6",
+      "source": "ebfb3af2702e9251",
       "points": {
         "en": [
           "Before taking the augment, put the eligible Legendary item you want to upgrade in slot 1.",

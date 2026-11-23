@@ -420,6 +420,8 @@ export default async function AugmentDetailPage({
     return champion ? [{ ...row, name: champion.name }] : [];
   }) : [];
   let pickAdvice: string | null = null;
+  // the answer to "which champions", said under the heading that asks it (and once more in the FAQ)
+  let whoAnswer: string | null = null;
   if (who?.available) {
     const named = (rows: typeof who.best) =>
       rows.slice(0, 3).flatMap((r) => {
@@ -429,14 +431,12 @@ export default async function AugmentDetailPage({
     const top = named(who.best);
     const bottom = named(who.worst);
     if (top.length) {
-      faq.push({
-        question: tq("augmentWhoQ", { name: augmentName }),
-        answer: sentences(
-          locale,
-          t("whoAnswerBest", { name: augmentName, best: nameList(top, locale) }),
-          bottom.length ? t("whoAnswerWorst", { worst: nameList(bottom, locale) }) : null,
-        ),
-      });
+      whoAnswer = sentences(
+        locale,
+        t("whoAnswerBest", { name: augmentName, best: nameList(top, locale) }),
+        bottom.length ? t("whoAnswerWorst", { worst: nameList(bottom, locale) }) : null,
+      );
+      faq.push({ question: tq("augmentWhoQ", { name: augmentName }), answer: whoAnswer });
     }
     const round = bestPickRound(who.rounds, who.baseline);
     if (round) {
@@ -667,7 +667,12 @@ export default async function AugmentDetailPage({
                 <h2 id="augment-pick-advice" className="bc-h2">
                   {bestPlans.length ? t("whoTitle", { name: augmentName }) : tq("augmentPickQ", { name: augmentName })}
                 </h2>
-                {pickAdvice && <p className="mt-3 text-[var(--color-text-secondary)]">{pickAdvice}</p>}
+                {/* under "which champions" the champions come first; the pick round is said where its bars are */}
+                {bestPlans.length && whoAnswer ? (
+                  <p className="mt-3 text-[16px] font-medium leading-normal text-[var(--color-text-primary)]">{whoAnswer}</p>
+                ) : (
+                  pickAdvice && <p className="mt-3 text-[var(--color-text-secondary)]">{pickAdvice}</p>
+                )}
                 {bestPlans.length > 0 && (
                   <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                     {bestPlans.map((row) => (
@@ -779,11 +784,7 @@ export default async function AugmentDetailPage({
               <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
               {stat?.tier ? (
                 <>
-                  {stat.wr != null && stat.pr != null && (
-                    <p className="mt-2.5 text-[14.5px] font-medium leading-normal text-[var(--color-text-primary)]">
-                      {tt("rowLine", { win: formatDecimal(stat.wr, 1, locale), pick: formatDecimal(stat.pr, 1, locale) })}
-                    </p>
-                  )}
+                  {/* the rates themselves are in the header box above: no second copy here */}
                   <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>
                   <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
                     {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
@@ -803,6 +804,7 @@ export default async function AugmentDetailPage({
               augmentId={statId}
               name={augmentName}
               more={who.strongCount > who.best.length || who.weakCount > who.worst.length}
+              answered={bestPlans.length > 0 && whoAnswer != null}
               baseline={who.baseline}
               offered={who.offered}
               best={who.best}

@@ -24,16 +24,23 @@ export function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) 
         )}
       </div>
       {c.lines.length > 0 ? (
-        <div className="py-2">
+        <div className="py-2" lang={c.riotText ? "en" : undefined}>
+          {c.riotText && locale !== "en" && (
+            <p lang={locale} className="px-3 pb-1.5 text-[12px] font-medium text-[var(--color-text-muted)]">{t("riotLinesEnglish")}</p>
+          )}
           {c.lines.map((ln, i) => (
             <div key={i}>
+              {/* a Riot bullet with no before ⇒ after (a bug fix) is a sentence, not an added line */}
+              {c.riotText && !ln.before && ln.after && (
+                <p className="px-3 py-[5px] text-[14.5px] font-medium leading-[1.45] text-[var(--color-text-secondary)]">{ln.after}</p>
+              )}
               {ln.before && (
                 <div className="grid grid-cols-[30px_minmax(0,1fr)] items-baseline bg-[rgba(239,68,68,0.12)] text-[#ffb4b4]">
                   <span className="py-[5px] text-center font-mono text-sm font-bold">−</span>
                   <span className="py-[5px] pr-3 text-[14.5px] font-medium leading-[1.45]">{ln.before}</span>
                 </div>
               )}
-              {ln.after && (
+              {ln.after && !(c.riotText && !ln.before) && (
                 <div className="grid grid-cols-[30px_minmax(0,1fr)] items-baseline bg-[rgba(34,197,94,0.12)] text-[#a3ecbd]">
                   <span className="py-[5px] text-center font-mono text-sm font-bold">+</span>
                   <span className="py-[5px] pr-3 text-[14.5px] font-medium leading-[1.45]">{ln.after}</span>
