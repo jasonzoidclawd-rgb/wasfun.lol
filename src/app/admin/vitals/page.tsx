@@ -134,7 +134,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const sectionIds = ["traffic", "overlay", "revenue", "health"] as const;
   const countryName = googleAnalytics.status === "ok"
     ? googleAnalytics.markets.find(market => market.code === country)?.name ?? country : country;
-  const trafficHref = (range: string, market?: string) => `${path}?range=${range}${market ? "&country=" + market : ""}#ga4`;
+  const countryListHref = `${path}?range=${selected}#ga4-geography`;
   const show = (value: number | null | undefined) => value == null ? "—" : number.format(value);
 
   return <div className={styles.shell}>
@@ -162,29 +162,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
             <dl className={styles.inlineMetrics}>
               <div><dt>{copy.analyticsActiveUsers}</dt><dd>{show(googleAnalytics.activeUsers)}</dd></div>
             </dl>
-            {googleAnalytics.geographyAvailable && googleAnalytics.markets.length ? (
-              <section aria-labelledby="ga4-geography">
-                <h3 id="ga4-geography">{copy.gaCountries}</h3>
-                <p>{copy.gaGeographyNote(days)}</p>
-                <div className={styles.tableWrap}><table>
-                  <thead><tr>
-                    <th scope="col">{copy.gaCountry}</th><th scope="col">{copy.gaSessions}</th>
-                    <th scope="col">{copy.gaShare}</th><th scope="col">{copy.gaEngaged}</th>
-                  </tr></thead>
-                  <tbody>{googleAnalytics.markets.map(({ code, name, sessions, engaged }) => <tr key={code}>
-                    <th scope="row">{/^[A-Z]{2}$/.test(code)
-                      ? <a href={trafficHref(selected, code)} aria-current={country === code ? "true" : undefined}>{name}</a>
-                      : name}</th>
-                    <td>{show(sessions)}</td>
-                    <td>{googleAnalytics.sessionTotal ? percent.format(sessions / googleAnalytics.sessionTotal) : "—"}</td>
-                    <td>{show(engaged)}</td>
-                  </tr>)}</tbody>
-                </table></div>
-              </section>
-            ) : <p>{googleAnalytics.geographyAvailable ? copy.gaNoData : copy.gaGeographyUnavailable}</p>}
-            {countryName && <section className={styles.panel} aria-labelledby="ga4-market">
-              <h3 id="ga4-market">{countryName}</h3>
-              <a href={trafficHref(selected)}>{copy.gaAllCountries}</a>
+            {countryName && <section className={`${styles.panel} ${styles.market}`} aria-labelledby="ga4-market">
+              <h3 id="ga4-market" tabIndex={-1}>{countryName}</h3>
+              <a href={countryListHref}>{copy.gaAllCountries}</a>
               {googleAnalytics.marketDetail ? (
                 Object.values(googleAnalytics.marketDetail).some(rows => rows.length) ? <div className={styles.pair}>
                   <Breakdown title={copy.gaRegions} rows={googleAnalytics.marketDetail.regions} unit="Sessions" />
@@ -193,6 +173,26 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
                 </div> : <p>{copy.gaNoData}</p>
               ) : <p>{copy.gaGeographyUnavailable}</p>}
             </section>}
+            {googleAnalytics.geographyAvailable && googleAnalytics.markets.length ? (
+              <section aria-labelledby="ga4-geography">
+                <h3 id="ga4-geography" tabIndex={-1}>{copy.gaCountries}</h3>
+                <p>{copy.gaGeographyNote(days)}</p>
+                <div className={styles.tableWrap}><table>
+                  <thead><tr>
+                    <th scope="col">{copy.gaCountry}</th><th scope="col">{copy.gaSessions}</th>
+                    <th scope="col">{copy.gaShare}</th><th scope="col">{copy.gaEngaged}</th>
+                  </tr></thead>
+                  <tbody>{googleAnalytics.markets.map(({ code, name, sessions, engaged }) => <tr key={code}>
+                    <th scope="row">{/^[A-Z]{2}$/.test(code)
+                      ? <a href={`${path}?range=${selected}&country=${code}#ga4-market`} aria-current={country === code ? "true" : undefined}>{name}</a>
+                      : name}</th>
+                    <td>{show(sessions)}</td>
+                    <td>{googleAnalytics.sessionTotal ? percent.format(sessions / googleAnalytics.sessionTotal) : "—"}</td>
+                    <td>{show(engaged)}</td>
+                  </tr>)}</tbody>
+                </table></div>
+              </section>
+            ) : <p id="ga4-geography" tabIndex={-1}>{googleAnalytics.geographyAvailable ? copy.gaNoData : copy.gaGeographyUnavailable}</p>}
             {googleAnalytics.historyAvailable ? <div className={styles.pair}>
               <Chart title={copy.analyticsSessions} note={copy.analyticsSessionsNote} points={googleAnalytics.sessions} accent="jade" />
               <Breakdown title={copy.gaSources} rows={googleAnalytics.sources} unit="Sessions" />

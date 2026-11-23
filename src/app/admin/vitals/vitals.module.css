@@ -51,6 +51,12 @@
 .tableWrap table { margin-top: 5px; width: 100%; border-collapse: collapse; }
 .tableWrap :is(th, td) { padding: 6px 10px; border-bottom: 1px solid var(--edge); text-align: right; }
 .tableWrap th:first-child { text-align: left; }
+.tableWrap th a, .market > a { color: var(--jade); text-decoration: underline; text-underline-offset: 3px; }
+.tableWrap th a { display: block; }
+.tableWrap tr:has(a[aria-current]) { background: var(--edge); }
+.market { margin-top: 12px; }
+.market h3 { color: #eeebf8; font-size: 1.2rem; font-weight: 700; scroll-margin-top: 16px; }
+.market > a { display: inline-block; margin-block: 4px 10px; }
 .sources { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .sources a { text-decoration: underline; text-underline-offset: 3px; }
 .signIn { max-width: 540px; margin: 10vh auto; padding: 28px 20px; }
