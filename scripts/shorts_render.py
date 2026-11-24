@@ -27,7 +27,8 @@ the footage for that scene, and "build": {"title", "items": [{"image", "name"}],
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
 "五連殺" announcement big) and holds; "punches": [{"at", "scale"}] bump into the footage for
-0.4 s with a small shake (a kill landing). "sticker": {"image", "at"} pops a sticker (a Riot
+0.4 s with a small shake (a kill landing). "transition": "whip" | "zoom" | "flash" (or
+{"kind", "seconds"}) carries the scene in from the scene before's last frame. "sticker": {"image", "at"} pops a sticker (a Riot
 emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
@@ -445,6 +446,57 @@ def banner_look(t: float, at: float) -> tuple[float, float] | None:
     scale = 1.6 - 0.6 * ease(k / 0.18)
     alpha = min(1.0, k / 0.08 + 0.25) * (1 - ease((k - (BANNER_SECONDS - 0.3)) / 0.3))
     return scale, alpha
+
+
+TRANSITION_SECONDS = 0.3  # a scene's "transition" (whip / zoom / flash) runs over its first 0.3 s
+TRANSITIONS = ("whip", "zoom", "flash")
+
+
+def transition_progress(scene: dict, t: float) -> tuple[str, float] | None:
+    """The kind of a scene's entry transition and how far it is (0..1) `t` seconds in; None when the
+    scene has none or it is over. "transition" is a kind, or {"kind", "seconds"}."""
+    spec = scene.get("transition")
+    if not spec:
+        return None
+    kind, seconds = (spec, TRANSITION_SECONDS) if isinstance(spec, str) else (spec["kind"], float(spec.get("seconds", TRANSITION_SECONDS)))
+    if kind not in TRANSITIONS:
+        raise SystemExit(f"unknown transition {kind!r}; use one of {', '.join(TRANSITIONS)}")
+    return None if t >= seconds else (kind, t / seconds)
+
+
+def transition_frame(prev, new, kind: str, k: float):
+    """One frame of a transition `k` (0..1) of the way from the scene before's last frame `prev` to the new
+    scene's frame `new`, both RGB and the same size. whip: the old picture slides out left as the new one
+    comes in from the right, smeared sideways mid-move; zoom: the old picture pushes in and dissolves into the
+    new one through a light flash; flash: a dip to white."""
+    from PIL import Image
+
+    if k <= 0:
+        return prev.copy()
+    if k >= 1:
+        return new.copy()
+    width, height = new.size
+    s = ease(k)
+    if kind == "whip":
+        shift = round(width * s)
+        out = Image.new("RGB", (width, height))
+        out.paste(prev, (-shift, 0))
+        out.paste(new, (width - shift, 0))
+        smear = math.sin(math.pi * k)
+        if smear > 0.05:
+            blurred = out.resize((max(1, width // 12), height), Image.BILINEAR).resize((width, height), Image.BILINEAR)
+            out = Image.blend(out, blurred, min(1.0, smear))
+        return out
+    white = Image.new("RGB", (width, height), (255, 255, 255))
+    if kind == "zoom":
+        grow = 1 + 0.35 * s
+        w, h = round(width * grow), round(height * grow)
+        left, top = (w - width) // 2, (h - height) // 2
+        pushed = prev.resize((w, h), Image.BILINEAR).crop((left, top, left + width, top + height))
+        return Image.blend(Image.blend(pushed, new, s), white, 0.45 * math.sin(math.pi * k))
+    if kind == "flash":
+        return Image.blend(prev, white, s * 2) if k < 0.5 else Image.blend(white, new, ease((k - 0.5) * 2))
+    raise SystemExit(f"unknown transition {kind!r}")
 
 
 def screen_timeline(taps: int) -> tuple[list[float], float, float]:
@@ -1203,6 +1255,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                                stdin=subprocess.PIPE)
     frames = round(total * FPS)
     index, entered = 0, -1
+    shown_band = leaving = None
     for frame_no in range(frames):
         now = frame_no / FPS
         while index + 1 < len(plans) and now >= plans[index + 1]["start"]:
@@ -1249,6 +1302,14 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                               stroke_width=4, stroke_fill=(0, 0, 0))
                 x += 340
         caption(draw, plan, t)
+        if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
+            leaving = shown_band
+        moving = transition_progress(scene, t) if index > 0 else None
+        if moving and leaving is not None:
+            region = (cx, cy, cx + cw, cy + ch) if header else (0, 0, W, H)
+            frame.paste(transition_frame(leaving, frame.convert("RGB").crop(region), *moving), region[:2])
+            draw = ImageDraw.Draw(frame)
+        shown_band = frame.convert("RGB").crop((cx, cy, cx + cw, cy + ch) if header else (0, 0, W, H))
         if header:  # a small mark in the footage's corner, like the studied channels' watermarks
             draw.text((cx + 24, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
         else:

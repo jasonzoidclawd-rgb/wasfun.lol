@@ -1,0 +1,359 @@
+{
+  "header": [
+    "貪啃奇拿到",
+    "坦克引擎 [[c:tk-37-game-2623]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/tank-engine",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "en-1436-1480.mp4",
+      "from": 5.5,
+      "say": "等等…最後一分鐘，比旁邊的塔還大？！ [[c:tk-37-footage-2623]]",
+      "sub": "真實回放：*比塔還大？！* [[c:tk-37-footage-2623]]",
+      "zoom": {
+        "at": 1.2,
+        "scale": 1.3,
+        "focus": [
+          0.3,
+          0.5
+        ]
+      },
+      "sticker": {
+        "image": "stickers/3654.png",
+        "at": 2.0
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/tk_yummy.wav",
+          "volume": 1.0
+        },
+        {
+          "at": 1.2,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-94-118.mp4",
+      "from": 8.0,
+      "say": "倒帶。這場全靠這張增幅：坦克引擎 [[c:tank-engine-2623]]",
+      "sub": "倒帶，全靠：*坦克引擎* [[c:tank-engine-2623]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+        "name": "坦克引擎",
+        "text": "參與擊殺疊一層，每層最大生命和體型 +5%，死亡掉 65% 層數 [[c:tank-engine-2623]]",
+        "claim": "層數沒有上限 [[c:tank-engine-2623]]"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "sound": "sounds/lib/impactBell_heavy_000.wav",
+          "volume": 0.45
+        }
+      ],
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "en-94-118.mp4",
+      "transition": "whip",
+      "say": "參與擊殺就疊一層，每層生命和體型加百分之五；死一次掉六成五，所以不能死 [[c:tank-engine-2623]]",
+      "sub": "*參與擊殺疊一層*，每層 *+5%*；死一次 *掉 65%*，*不能死* [[c:tank-engine-2623]]",
+      "sticker": {
+        "image": "stickers/4299.png",
+        "at": 3.6
+      },
+      "sfx": [
+        {
+          "at": 3.6,
+          "sound": "sounds/lib/error_003.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-600-635.mp4",
+      "from": 12.55,
+      "seconds": 3.1,
+      "say": "十分鐘左右，直接衝進人堆… [[c:tk-37-footage-2623]]",
+      "sub": "十分鐘，*衝進人堆…* [[c:tk-37-footage-2623]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "en-600-635.mp4",
+      "from": 15.65,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.05,
+        "scale": 2.6,
+        "focus": [
+          0.485,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.7
+        },
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-600-635.mp4",
+      "from": 18.85,
+      "seconds": 3.9,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.15,
+          "sound": "sounds/lib/ann_QuadraKill.wav",
+          "volume": 0.7
+        },
+        {
+          "at": 0.15,
+          "sound": "sounds/lib/impactMetal_heavy_000.wav",
+          "volume": 0.5
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4913.png",
+        "at": 1.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "en-600-635.mp4",
+      "from": 22.8,
+      "seconds": 2.4,
+      "say": "四殺…連自己都不敢相信！ [[c:tk-37-footage-2623]]",
+      "sub": "*四殺*…連自己都 *不敢相信！* [[c:tk-37-footage-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "en-922-940.mp4",
+      "from": 10.4,
+      "seconds": 5.3,
+      "transition": "flash",
+      "say": "十五分半，還是被抓到了…層數直接掉一大半 [[c:tk-37-grind-2623]] [[c:tank-engine-2623]]",
+      "sub": "15 分半 *陣亡*，層數 *掉一大半* [[c:tk-37-grind-2623]] [[c:tank-engine-2623]]",
+      "sticker": {
+        "image": "stickers/4236.png",
+        "at": 2.6
+      },
+      "punches": [
+        {
+          "at": 2.6,
+          "scale": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "at": 2.6,
+          "sound": "sounds/lib/error_003.wav",
+          "volume": 0.6
+        }
+      ],
+      "zoom": {
+        "at": 4.5,
+        "scale": 2.2,
+        "focus": [
+          0.495,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "en-982-994.mp4",
+      "from": 3.6,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "復活，從頭一個一個吃回來 [[c:tk-37-grind-2623]]",
+      "sub": "復活，*連殺 1、2* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]",
+      "punches": [
+        {
+          "at": 1.2,
+          "scale": 1.1
+        },
+        {
+          "at": 4.6,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1146-1160.mp4",
+      "from": 3.4,
+      "seconds": 2.6,
+      "transition": "flash",
+      "sub": "連殺 *6* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]",
+      "punches": [
+        {
+          "at": 0.8,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1146-1160.mp4",
+      "from": 9.5,
+      "seconds": 2.6,
+      "transition": "flash",
+      "sub": "連殺 *7*，越吃越大 [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]",
+      "punches": [
+        {
+          "at": 1.0,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1240-1288.mp4",
+      "from": 14.2,
+      "seconds": 2.6,
+      "transition": "flash",
+      "sub": "連殺 *9* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]",
+      "punches": [
+        {
+          "at": 1.2,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1344-1370.mp4",
+      "from": 2.6,
+      "seconds": 4.2,
+      "transition": "flash",
+      "say": "十三個了，還是沒死 [[c:tk-37-grind-2623]]",
+      "sub": "連殺 *13*，*還沒死* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]",
+      "punches": [
+        {
+          "at": 2.0,
+          "scale": 1.12
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1344-1370.mp4",
+      "say": "出裝：雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽 [[c:tk-37-items-2623]]",
+      "sub": "雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽 [[c:tk-37-items-2623]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:tk-37-items-2623]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "items/3084.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "items/3083.png",
+            "name": "好戰者鎧甲"
+          },
+          {
+            "image": "items/4633.png",
+            "name": "峽谷製造者"
+          },
+          {
+            "image": "items/3089.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "items/3135.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "items/3020.png",
+            "name": "法師之靴"
+          }
+        ]
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1436-1480.mp4",
+      "from": 16.4,
+      "seconds": 4.0,
+      "transition": "whip",
+      "say": "最後一分鐘，連殺十七，比塔還大 [[c:tk-37-grind-2623]] [[c:tk-37-footage-2623]]",
+      "sub": "連殺 *17*，*比塔還大* [[c:tk-37-grind-2623]] [[c:tk-37-footage-2623]]",
+      "punches": [
+        {
+          "at": 2.0,
+          "scale": 1.12
+        }
+      ],
+      "sticker": {
+        "image": "stickers/10146.png",
+        "at": 2.0
+      },
+      "sfx": [
+        {
+          "at": 2.0,
+          "sound": "sounds/lib/tk_enormity.wav",
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "en-1436-1480.mp4",
+      "from": 26.6,
+      "seconds": 5.8,
+      "say": "三十七殺、連殺十九，一次都沒再死。坦克引擎跳出來，換你，選不選？ [[c:tk-37-game-2623]] [[c:tk-37-grind-2623]]",
+      "sub": "*37 殺*、連殺 *19*，*換你選不選？* [[c:tk-37-game-2623]] [[c:tk-37-grind-2623]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/lunarrevel/em_lunarrevel_tahmkench_blep_inventory.png",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "at": 5.9,
+          "sound": "sounds/lib/tk_another_meal.wav",
+          "volume": 1.0
+        }
+      ],
+      "transition": "flash",
+      "punches": [
+        {
+          "at": 2.1,
+          "scale": 1.1
+        }
+      ]
+    }
+  ]
+}

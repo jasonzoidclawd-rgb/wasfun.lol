@@ -846,5 +846,21 @@
     "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames. Re-recorded 2026-11-24 with -Locale=en_US (English client files fetched from the same 16.22 manifest): windows 600-635 s (TRIPLE KILL! and QUADRA KILL! banners for Tahm Kench, Tahm Kench portrait on the left, checked frame by frame), 94-118 s, 1240-1288 s and 1436-1480 s.",
     "checked_at": "2026-11-24",
     "patch": "26.23"
+  },
+  {
+    "id": "tk-37-grind-2623",
+    "text": "同一場貪啃奇：15 分 35 秒（935 秒）死亡之後到比賽結束（1494 秒）沒再死，期間 19 殺 9 助攻；連殺數在 987、990、1015、1083、1131、1150、1157、1198、1255、1276、1297、1311、1349、1367、1413、1425、1454、1465、1473 秒依序到 1 至 19。",
+    "source_kind": "owner_in_game",
+    "source_ref": "LCU match history timeline of game 462221664 (same game as TW2-462221664.rofl), read 2026-11-25: Tahm Kench is participant 4; his last CHAMPION_KILL as victim is at 935.0 s; after it he is killer in 19 events (986.8 ... 1472.9 s) and assister in 9 (1060.1, 1063.1, 1127.4, 1194.2, 1204.4, 1212.9, 1327.0, 1347.3, 1458.6 s). The 19 agrees with LARGEST_KILLING_SPREE 19 in the file header (two separate in-game records).",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-37-footage-late-2623",
+    "text": "同一場回放的畫面：15 分半貪啃奇雙殺後陣亡（SHUT DOWN!）；之後的擊殺都在畫面上，終局一分鐘貪啃奇比旁邊的防禦塔還大。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-25 from TW2-462221664.rofl in the 16.22 client with -Locale=en_US. Windows and what the frames show (checked frame by frame against the kill feed): 922-940 s (Tahm Kench has slain Ahri, DOUBLE KILL at about 929 s, Tahm Kench dies at about 935 s, then Xayah's SHUT DOWN! banner over Tahm Kench), 982-994 s (Tahm Kench has slain Braum at about 987 s, SHUT DOWN! at about 990 s), 1146-1160 s (Tahm Kench has slain Caitlyn at about 1150 s, DOUBLE KILL at about 1157 s), 1344-1370 s (Tahm Kench has slain Caitlyn at about 1349 s), and from the 2026-11-24 recordings 1240-1288 s (Tahm Kench has slain Ahri at about 1255 s) and 1436-1480 s (Tahm Kench beside a turret and larger than it; Tahm Kench is on a killing spree! at about 1455 s, on a rampage! at about 1465 s). Recordings end early; clip time is game time minus the window start, within about half a second.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
   }
 ]
