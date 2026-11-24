@@ -141,6 +141,8 @@
     "lead_aramhex": "Poziomy, współczynniki zwycięstw i plan dla każdego bohatera. Statystyki z AramHex.",
     "searchChamps": "Szukaj wśród {count} bohaterów",
     "browseTiers": "Przeglądaj poziomy",
+    "linkAugments": "Ulepszenia",
+    "linkTierList": "Rankingi poziomów ulepszeń ARAM: Chaos",
     "statChampions": "Bohaterowie",
     "statAugments": "Ulepszenia",
     "statStatsPatch": "Patch statystyk",
@@ -1497,8 +1499,9 @@
     }
   },
   "overlay": {
-    "metaTitle": "Overlay do ARAM: Chaos (ARAM Mayhem) – oceny ulepszeń w grze (Windows i Mac)",
-    "title": "wasfun.app dla Windows i Mac",
+    "metaTitle": "Overlay do ARAM: Chaos (ARAM Mayhem) – Windows i Mac",
+    "metaDescription": "Darmowy overlay do ARAM: Chaos (ARAM Mayhem) na Windows i Mac: ocena na każdej oferowanej karcie ulepszenia, dla bohatera, którym grasz, z jej współczynnikiem zwycięstw i wyborów.",
+    "title": "Overlay do ARAM: Chaos (ARAM Mayhem) na Windows i Mac",
     "lead": "Ocena na każdej oferowanej karcie ulepszenia, dla bohatera, którym grasz, z jej współczynnikiem zwycięstw i wyborów. Do pobrania za darmo.",
     "heroCta": "Pobierz za darmo",
     "videoAlt": "Losowanie zastępuje trzecią kartę; jej plakietka pojawia się i pokazuje porównanie z zastąpioną kartą.",

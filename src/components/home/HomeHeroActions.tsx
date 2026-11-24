@@ -24,7 +24,7 @@ export function HomeHeroActions({
   labels,
 }: {
   champions: HeroChampion[];
-  labels: { search: string; browse: string; recent: string };
+  labels: { search: string; browse: string; recent: string; augments: string; tierList: string };
 }) {
   const recentKey = useSyncExternalStore(subscribe, () => readRecentChampions().join(","), () => "");
   const bySlug = new Map(champions.map((c) => [c.slug, c]));
@@ -45,6 +45,15 @@ export function HomeHeroActions({
         </button>
         <Link href="/champions" className="bc-btn bc-btn-ghost h-14 px-6 text-[17px]">
           {labels.browse}
+        </Link>
+      </div>
+      {/* The two pages most searches mean ("augment list", "tier list"), one click from the first screen. */}
+      <div className="mt-2.5 flex flex-wrap gap-2.5">
+        <Link href="/augments" className="bc-btn bc-btn-ghost h-12 px-5 text-[16px]">
+          {labels.augments}
+        </Link>
+        <Link href="/tier-list" className="bc-btn bc-btn-ghost h-12 px-5 text-[16px]">
+          {labels.tierList}
         </Link>
       </div>
       {recent.length > 0 && (

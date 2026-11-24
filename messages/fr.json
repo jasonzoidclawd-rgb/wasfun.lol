@@ -141,6 +141,8 @@
     "lead_aramhex": "Tiers, taux de victoire et un plan pour chaque champion. Statistiques d'AramHex.",
     "searchChamps": "Rechercher parmi {count} champions",
     "browseTiers": "Parcourir les paliers",
+    "linkAugments": "Augments",
+    "linkTierList": "Classements des augments ARAM : Chaos",
     "statChampions": "Champions",
     "statAugments": "Augments",
     "statStatsPatch": "Patch des stats",
@@ -1497,8 +1499,9 @@
     }
   },
   "overlay": {
-    "metaTitle": "Overlay ARAM : Chaos (ARAM Mayhem) – la note de chaque augment en jeu (Windows et Mac)",
-    "title": "wasfun.app pour Windows et Mac",
+    "metaTitle": "Overlay ARAM : Chaos (ARAM Mayhem) pour Windows et Mac",
+    "metaDescription": "Overlay gratuit pour ARAM : Chaos (ARAM Mayhem) sur Windows et Mac : une note sur chaque carte d'augment proposée, pour le champion que vous jouez, avec son taux de victoire et de sélection.",
+    "title": "Overlay ARAM : Chaos (ARAM Mayhem) pour Windows et Mac",
     "lead": "Une note sur chaque carte d'augment proposée, pour le champion que vous jouez, avec son taux de victoire et de sélection. Téléchargement gratuit.",
     "heroCta": "L'obtenir gratuitement",
     "videoAlt": "Une relance remplace la troisième carte ; son badge apparaît et la compare à la carte remplacée.",

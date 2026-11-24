@@ -79,6 +79,8 @@
     "lead_aramhex": "全チャンピオンのティア、勝率、プラン。統計は AramHex より。",
     "searchChamps": "{count}体のチャンピオンを検索",
     "browseTiers": "Tier一覧",
+    "linkAugments": "オーグメント",
+    "linkTierList": "ランダムミッド：メイヘム オーグメント ティアリスト",
     "statChampions": "チャンピオン",
     "statAugments": "オーグメント",
     "statStatsPatch": "統計パッチ",
@@ -1497,8 +1499,9 @@
     }
   },
   "overlay": {
-    "metaTitle": "ランダムミッド：メイヘム用オーバーレイ：オーグメントカードに評価を表示（Windows・Mac）",
-    "title": "wasfun.app（Windows・Mac 版）",
+    "metaTitle": "ランダムミッド：メイヘム オーバーレイ：オーグメント評価（Windows・Mac）",
+    "metaDescription": "Windows・Mac 対応の無料のランダムミッド：メイヘム用オーバーレイ。提示されるオーグメントカードすべてに、使用中のチャンピオンでの評価と勝率・ピック率を表示します。",
+    "title": "ランダムミッド：メイヘム用オーバーレイ（Windows・Mac）",
     "lead": "提示されるオーグメントカードすべてに、使用中のチャンピオンでの評価と勝率・ピック率を表示。無料でダウンロードできます。",
     "heroCta": "無料で入手",
     "videoAlt": "リロールで3枚目のカードが入れ替わり、バッジが現れて、入れ替わる前のカードとの差を示します。",

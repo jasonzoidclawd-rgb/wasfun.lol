@@ -350,6 +350,496 @@
           "Các kỹ năng vốn có thể chí mạng vẫn dùng cơ chế chí mạng riêng."
         ]
       }
+    },
+    "crimson-cobalt": {
+      "source": "3ac37829c9323324",
+      "points": {
+        "en": [
+          "Upgrades one of your abilities: enemy champions it damages are marked for 4 seconds.",
+          "Your next basic attack on-hit against a marked target consumes the mark for 100 to 250 bonus magic damage (by level), +70% bonus AD and +35% AP.",
+          "That hit also reduces the upgraded ability's current cooldown by 65% of its total cooldown."
+        ],
+        "zh-TW": [
+          "升級你的其中一個技能：被它傷害的敵方英雄會被標記 4 秒。",
+          "你的下一次普攻命中被標記的目標時會消耗標記，造成 100 到 250（依等級）額外魔法傷害，+70% 額外物攻、+35% 魔攻。",
+          "這次命中同時讓被升級技能的目前冷卻時間縮短其總冷卻時間的 65%。"
+        ],
+        "zh-CN": [
+          "升级你的其中一个技能：被它伤害的敌方英雄会被标记 4 秒。",
+          "你的下一次普通攻击命中被标记的目标时会消耗标记，造成 100 到 250（基于等级）额外魔法伤害，+70% 额外攻击力、+35% 法术强度。",
+          "这次命中同时让被升级技能的当前冷却时间缩短其总冷却时间的 65%。"
+        ],
+        "ja": [
+          "いずれかのスキルをアップグレードし、そのスキルでダメージを与えた敵チャンピオンに4秒間マークを付ける。",
+          "マークされた対象への次の通常攻撃でマークを消費し、100から250(レベルに応じて)の追加魔法ダメージ(+増加攻撃力の70%、+魔力の35%)を与える。",
+          "このとき、アップグレードしたスキルの現在のクールダウンが、総クールダウンの65%短縮される。"
+        ],
+        "ko": [
+          "스킬 하나를 강화합니다. 이 스킬로 피해를 입은 적 챔피언에게 4초 동안 표식이 남습니다.",
+          "표식이 있는 대상에게 다음 기본 공격이 적중하면 표식이 소모되어 100~250(레벨에 따라)의 추가 마법 피해(+추가 공격력의 70%, +주문력의 35%)를 입힙니다.",
+          "이때 강화된 스킬의 현재 재사용 대기시간이 총 재사용 대기시간의 65%만큼 감소합니다."
+        ],
+        "de": [
+          "Wertet eine deiner Fähigkeiten auf: Gegnerische Champions, die sie beschädigt, werden 4 Sekunden lang markiert.",
+          "Dein nächster Grundangriff auf ein markiertes Ziel verbraucht die Markierung und verursacht 100 bis 250 zusätzlichen magischen Schaden (abhängig von der Stufe), +70 % zusätzlicher Angriffsschaden und +35 % Fähigkeitsstärke.",
+          "Dieser Treffer verringert außerdem die aktuelle Abklingzeit der aufgewerteten Fähigkeit um 65 % ihrer gesamten Abklingzeit."
+        ],
+        "es": [
+          "Mejora una de tus habilidades: los campeones enemigos a los que dañe quedan marcados durante 4 segundos.",
+          "Tu siguiente ataque básico contra un objetivo marcado consume la marca e inflige de 100 a 250 de daño mágico adicional (según el nivel), +70% del daño de ataque adicional y +35% del PH.",
+          "Ese golpe también reduce el enfriamiento actual de la habilidad mejorada en un 65% de su enfriamiento total."
+        ],
+        "fr": [
+          "Améliore une de vos compétences : les champions ennemis qu'elle touche sont marqués pendant 4 sec.",
+          "Votre prochaine attaque de base sur une cible marquée consomme la marque et inflige 100 à 250 dégâts magiques bonus (selon le niveau), +70% des dégâts d'attaque bonus et +35% de la puissance.",
+          "Ce coup réduit aussi le délai de récupération actuel de la compétence améliorée de 65% de son délai total."
+        ],
+        "pl": [
+          "Ulepsza jedną z twoich umiejętności: wrodzy bohaterowie, którym zada obrażenia, zostają oznaczeni na 4 sek.",
+          "Twój następny atak podstawowy w oznaczony cel zużywa oznaczenie i zadaje od 100 do 250 pkt. dodatkowych obrażeń magicznych (zależnie od poziomu), +70% dodatkowych obrażeń od ataku i +35% mocy umiejętności.",
+          "To trafienie skraca też aktualny czas odnowienia ulepszonej umiejętności o 65% jej całkowitego czasu odnowienia."
+        ],
+        "pt-BR": [
+          "Aprimora uma das suas habilidades: Campeões inimigos que ela atingir ficam marcados por 4 segundos.",
+          "Seu próximo ataque básico contra um alvo marcado consome a marca e causa de 100 a 250 de Dano Mágico adicional (com base no nível), +70% do Dano de Ataque adicional e +35% do PdH.",
+          "Esse golpe também reduz o Tempo de Recarga atual da habilidade aprimorada em 65% do Tempo de Recarga total."
+        ],
+        "ru": [
+          "Улучшает одно из ваших умений: вражеские чемпионы, получившие от него урон, помечаются на 4 сек.",
+          "Ваша следующая атака по помеченной цели снимает метку и наносит от 100 до 250 доп. маг. урона (в зависимости от уровня), +70% доп. силы атаки и +35% силы умений.",
+          "Этот удар также сокращает текущую перезарядку улучшенного умения на 65% от ее полной перезарядки."
+        ],
+        "tr": [
+          "Yeteneklerinden birini geliştirir: hasar verdiği rakip şampiyonlar 4 saniye boyunca işaretlenir.",
+          "İşaretli bir hedefe bir sonraki temel saldırın işareti tüketir ve 100 ile 250 arası (seviyeye bağlı olarak) ilave büyü hasarı verir; +ilave saldırı gücünün %70'i ve +yetenek gücünün %35'i.",
+          "Bu vuruş ayrıca geliştirilen yeteneğin mevcut bekleme süresini toplam bekleme süresinin %65'i kadar azaltır."
+        ],
+        "vi": [
+          "Nâng cấp một kỹ năng của bạn: tướng địch chịu sát thương từ kỹ năng đó bị đánh dấu trong 4 giây.",
+          "Đòn đánh thường tiếp theo vào mục tiêu bị đánh dấu sẽ tiêu thụ dấu, gây 100 đến 250 sát thương phép cộng thêm (theo cấp), +70% SMCK cộng thêm và +35% SMPT.",
+          "Đòn đánh đó cũng giảm thời gian hồi hiện tại của kỹ năng đã nâng cấp 65% tổng thời gian hồi."
+        ]
+      }
+    },
+    "enchanting-butterflies": {
+      "source": "c2413aafb9746c21",
+      "points": {
+        "en": [
+          "Healing or shielding an ally gathers a Butterfly around you, up to 7.",
+          "Your next damage to an enemy champion fires every collected Butterfly at them: with all 7, 275 to 550 magic damage in total (by level), +55% AP, +5.5% bonus health and +16.5 per 1% heal and shield power.",
+          "The first Butterfly deals 50 to 100 (+10% AP, +1% bonus health, +3 per 1% heal and shield power); each later one deals 75% of that."
+        ],
+        "zh-TW": [
+          "治療或護盾友方英雄時，會有一隻蝴蝶聚集在你身邊，最多 7 隻。",
+          "你下一次對敵方英雄造成傷害時，會把收集到的所有蝴蝶射向對方：7 隻齊全時共造成 275 到 550（依等級）魔法傷害，+55% 魔攻、+5.5% 額外生命、每 1% 治療和護盾強度 +16.5。",
+          "第一隻蝴蝶造成 50 到 100（+10% 魔攻、+1% 額外生命、每 1% 治療和護盾強度 +3）；之後每一隻造成其 75%。"
+        ],
+        "zh-CN": [
+          "为友方英雄提供治疗或护盾时，会有一只蝴蝶聚集在你身边，最多 7 只。",
+          "你下一次对敌方英雄造成伤害时，会将收集到的所有蝴蝶射向对方：7 只齐全时共造成 275 到 550（基于等级）魔法伤害，+55% 法术强度、+5.5% 额外生命值、每 1% 治疗和护盾强度 +16.5。",
+          "第一只蝴蝶造成 50 到 100（+10% 法术强度、+1% 额外生命值、每 1% 治疗和护盾强度 +3）；之后每一只造成其 75%。"
+        ],
+        "ja": [
+          "味方のチャンピオンに体力回復効果かシールド効果を与えると、自分の周りに蝶が集まる。最大7匹。",
+          "次に敵チャンピオンにダメージを与えると、集めた蝶がすべて放たれる。7匹そろっていれば合計275から550(レベルに応じて)の魔法ダメージ(+魔力の55%、+増加体力の5.5%、回復効果およびシールド量1%ごとに+16.5)。",
+          "最初の蝶は50から100(+魔力の10%、+増加体力の1%、回復効果およびシールド量1%ごとに+3)のダメージを与え、以降の蝶はその75%を与える。"
+        ],
+        "ko": [
+          "아군 챔피언의 체력을 회복시키거나 보호막을 씌우면 나비가 주변에 모입니다. 최대 7마리입니다.",
+          "다음에 적 챔피언에게 피해를 입히면 모은 나비가 모두 날아갑니다. 7마리가 모두 모였다면 총 275~550(레벨에 따라)의 마법 피해(+주문력의 55%, +추가 체력의 5.5%, 체력 회복 및 보호막 1%당 +16.5)를 입힙니다.",
+          "첫 번째 나비는 50~100(+주문력의 10%, +추가 체력의 1%, 체력 회복 및 보호막 1%당 +3)의 피해를 입히고, 이후 나비는 각각 그 75%를 입힙니다."
+        ],
+        "de": [
+          "Heilen oder Abschirmen eines Verbündeten sammelt einen Schmetterling um dich, bis zu 7.",
+          "Dein nächster Schaden an einem gegnerischen Champion lässt alle gesammelten Schmetterlinge auf ihn los: mit allen 7 insgesamt 275 bis 550 magischer Schaden (abhängig von der Stufe), +55 % Fähigkeitsstärke, +5,5 % zusätzliches Leben und +16,5 pro 1 % Heil- und Schildkraft.",
+          "Der erste Schmetterling verursacht 50 bis 100 (+10 % Fähigkeitsstärke, +1 % zusätzliches Leben, +3 pro 1 % Heil- und Schildkraft), jeder weitere 75 % davon."
+        ],
+        "es": [
+          "Curar u otorgar escudos a un aliado reúne una Mariposa a tu alrededor, hasta 7.",
+          "Tu siguiente daño a un campeón enemigo lanza todas las Mariposas reunidas hacia él: con las 7, de 275 a 550 de daño mágico en total (según el nivel), +55% del PH, +5.5% de la vida adicional y +16.5 por cada 1% de poder de curación y escudos.",
+          "La primera Mariposa inflige de 50 a 100 (+10% del PH, +1% de la vida adicional, +3 por cada 1% de poder de curación y escudos) y cada una de las siguientes inflige el 75% de eso."
+        ],
+        "fr": [
+          "Soigner ou octroyer un bouclier à un allié rassemble un papillon autour de vous, jusqu'à 7.",
+          "Vos prochains dégâts sur un champion ennemi lancent tous les papillons rassemblés sur lui : avec les 7, 275 à 550 dégâts magiques au total (selon le niveau), +55% de la puissance, +5,5% des PV bonus et +16,5 par tranche de 1% de puissance des soins et boucliers.",
+          "Le premier papillon inflige 50 à 100 (+10% de la puissance, +1% des PV bonus, +3 par tranche de 1% de puissance des soins et boucliers), chacun des suivants 75% de ce montant."
+        ],
+        "pl": [
+          "Leczenie lub nakładanie tarczy na sojusznika zbiera wokół ciebie motyla, maksymalnie 7.",
+          "Twoje następne obrażenia zadane wrogiemu bohaterowi wystrzeliwują w niego wszystkie zebrane motyle: przy wszystkich 7 łącznie 275–550 pkt. obrażeń magicznych (zależnie od poziomu), +55% mocy umiejętności, +5,5% dodatkowego zdrowia i +16,5 za każde 1% siły leczenia i tarcz.",
+          "Pierwszy motyl zadaje 50–100 pkt. (+10% mocy umiejętności, +1% dodatkowego zdrowia, +3 za każde 1% siły leczenia i tarcz), każdy kolejny 75% tej wartości."
+        ],
+        "pt-BR": [
+          "Curar ou conceder Escudo a um aliado reúne uma Borboleta ao seu redor, até 7.",
+          "Seu próximo dano a um Campeão inimigo dispara todas as Borboletas reunidas contra ele: com as 7, de 275 a 550 de Dano Mágico no total (com base no nível), +55% do PdH, +5,5% da Vida adicional e +16,5 a cada 1% de Poder de Cura e Escudo.",
+          "A primeira Borboleta causa de 50 a 100 (+10% do PdH, +1% da Vida adicional, +3 a cada 1% de Poder de Cura e Escudo) e cada uma das seguintes causa 75% disso."
+        ],
+        "ru": [
+          "Лечение или наложение щита на союзника собирает вокруг вас бабочку, до 7.",
+          "Ваш следующий урон по вражескому чемпиону выпускает в него всех собранных бабочек: при всех 7 суммарно от 275 до 550 магического урона (в зависимости от уровня), +55% силы умений, +5,5% доп. здоровья и +16,5 за каждый 1% силы лечения и щитов.",
+          "Первая бабочка наносит от 50 до 100 (+10% силы умений, +1% доп. здоровья, +3 за каждый 1% силы лечения и щитов), каждая следующая — 75% от этого."
+        ],
+        "tr": [
+          "Bir müttefiki iyileştirmek veya ona kalkan vermek etrafında bir kelebek toplar, en fazla 7.",
+          "Bir sonraki rakip şampiyona verdiğin hasar, toplanan tüm kelebekleri ona gönderir: 7'si de varsa toplam 275 ile 550 arası (seviyeye bağlı olarak) büyü hasarı; +yetenek gücünün %55'i, +ilave canın %5,5'i ve her %1 iyileştirme ve kalkan gücü başına +16,5.",
+          "İlk kelebek 50 ile 100 arası hasar verir (+yetenek gücünün %10'u, +ilave canın %1'i, her %1 iyileştirme ve kalkan gücü başına +3); sonraki her kelebek bunun %75'ini verir."
+        ],
+        "vi": [
+          "Hồi Máu hoặc tạo Lá Chắn cho đồng minh sẽ thu hút một con bướm quanh bạn, tối đa 7.",
+          "Lần gây sát thương tiếp theo lên tướng địch sẽ phóng toàn bộ bướm đã thu hút vào mục tiêu: đủ 7 con gây tổng cộng 275 đến 550 sát thương phép (theo cấp), +55% SMPT, +5,5% Máu cộng thêm và +16,5 mỗi 1% Sức mạnh Hồi máu và Lá chắn.",
+          "Con bướm đầu tiên gây 50 đến 100 (+10% SMPT, +1% Máu cộng thêm, +3 mỗi 1% Sức mạnh Hồi máu và Lá chắn), mỗi con sau đó gây 75% mức đó."
+        ]
+      }
+    },
+    "big-shot": {
+      "source": "2369a4fe157b239b",
+      "points": {
+        "en": [
+          "Converts 75% of your total attack speed into critical strike damage.",
+          "You also gain 25% bonus attack damage.",
+          "It also gives 35% critical strike damage."
+        ],
+        "zh-TW": [
+          "把你總攻速的 75% 轉換為暴擊傷害。",
+          "另外獲得 25% 額外物攻。",
+          "同時獲得 35% 暴擊傷害。"
+        ],
+        "zh-CN": [
+          "将你总攻击速度的 75% 转化为暴击伤害。",
+          "另外获得 25% 额外攻击力。",
+          "同时获得 35% 暴击伤害。"
+        ],
+        "ja": [
+          "合計攻撃速度の75%をクリティカルダメージに変換する。",
+          "さらに増加攻撃力を25%獲得する。",
+          "クリティカルダメージも35%獲得する。"
+        ],
+        "ko": [
+          "총 공격 속도의 75%를 치명타 피해량으로 전환합니다.",
+          "추가 공격력도 25% 얻습니다.",
+          "치명타 피해량도 35% 얻습니다."
+        ],
+        "de": [
+          "Wandelt 75 % deines gesamten Angriffstempos in kritischen Trefferschaden um.",
+          "Du erhältst außerdem 25 % zusätzlichen Angriffsschaden.",
+          "Zusätzlich erhältst du 35 % kritischen Trefferschaden."
+        ],
+        "es": [
+          "Convierte el 75% de tu velocidad de ataque total en daño de golpe crítico.",
+          "Además obtienes un 25% de daño de ataque adicional.",
+          "También obtienes un 35% de daño de golpe crítico."
+        ],
+        "fr": [
+          "Convertit 75% de votre vitesse d'attaque totale en dégâts de coup critique.",
+          "Vous gagnez aussi 25% de dégâts d'attaque bonus.",
+          "Vous gagnez aussi 35% de dégâts de coup critique."
+        ],
+        "pl": [
+          "Zamienia 75% twojej całkowitej prędkości ataku na obrażenia od trafienia krytycznego.",
+          "Dodatkowo zyskujesz 25% dodatkowych obrażeń od ataku.",
+          "Zyskujesz też 35% obrażeń od trafienia krytycznego."
+        ],
+        "pt-BR": [
+          "Converte 75% da sua Velocidade de Ataque total em Dano de Acerto Crítico.",
+          "Você também recebe 25% de Dano de Ataque adicional.",
+          "Você também recebe 35% de Dano de Acerto Crítico."
+        ],
+        "ru": [
+          "Преобразует 75% вашей общей скорости атаки в крит. урон.",
+          "Вы также получаете 25% доп. силы атаки.",
+          "Вы также получаете 35% крит. урона."
+        ],
+        "tr": [
+          "Toplam saldırı hızının %75'ini kritik vuruş hasarına dönüştürür.",
+          "Ayrıca %25 ilave saldırı gücü kazanırsın.",
+          "Ayrıca %35 kritik vuruş hasarı kazanırsın."
+        ],
+        "vi": [
+          "Chuyển 75% Tốc Độ Đánh tổng của bạn thành Sát Thương Chí Mạng.",
+          "Bạn cũng nhận 25% SMCK cộng thêm.",
+          "Bạn cũng nhận 35% Sát Thương Chí Mạng."
+        ]
+      }
+    },
+    "tank-it-or-leave-it": {
+      "source": "9311729a558f5456",
+      "points": {
+        "en": [
+          "Critical Defend Chance equals your critical strike chance, up to 50%.",
+          "Each Critical Defend reduces an instance of damage taken by 20%, with a 5 second cooldown per enemy spell cast instance.",
+          "It also gives 25% critical strike chance, which raises Critical Defend Chance too until the 50% cap."
+        ],
+        "zh-TW": [
+          "完美防禦機率等於你的暴擊率，上限 50%。",
+          "每次完美防禦會讓一次承受的傷害減少 20%，每個敵方技能施放實例有 5 秒冷卻。",
+          "同時增加 25% 暴擊率，在達到 50% 上限前也會提高完美防禦機率。"
+        ],
+        "zh-CN": [
+          "会心防御几率等于你的暴击几率，上限 50%。",
+          "每次会心防御会让一次受到的伤害降低 20%，每个敌方技能施放实例有 5 秒冷却。",
+          "同时获得 25% 暴击几率，在达到 50% 上限前也会提高会心防御几率。"
+        ],
+        "ja": [
+          "クリティカル防御率はクリティカル率と同じ値になる(上限50%)。",
+          "クリティカル防御が発生すると、受けるダメージが20%軽減される。敵のスペル発動ごとに5秒のクールダウンがある。",
+          "クリティカル率も25%増加し、上限の50%に達するまでクリティカル防御率も上がる。"
+        ],
+        "ko": [
+          "치명 방어 확률은 치명타 확률과 같으며 최대 50%입니다.",
+          "치명 방어가 발동하면 받는 피해가 20% 감소하며, 적 스킬 시전마다 5초의 재사용 대기시간이 있습니다.",
+          "치명타 확률도 25% 늘어나, 상한 50%에 이를 때까지 치명 방어 확률도 함께 오릅니다."
+        ],
+        "de": [
+          "Die Chance, dich kritisch zu verteidigen, entspricht deiner kritischen Trefferchance, höchstens 50 %.",
+          "Jede kritische Verteidigung verringert eine Instanz erlittenen Schadens um 20 %, mit 5 Sekunden Abklingzeit pro Zauberinstanz eines Gegners.",
+          "Zusätzlich erhältst du 25 % kritische Trefferchance, die die Verteidigungschance bis zur Grenze von 50 % ebenfalls erhöht."
+        ],
+        "es": [
+          "Tu probabilidad de defensa crítica es igual a tu probabilidad de golpe crítico, hasta un máximo de 50%.",
+          "Cada defensa crítica reduce un 20% una instancia de daño recibido, con 5 segundos de enfriamiento por cada lanzamiento de habilidad enemigo.",
+          "También otorga un 25% de probabilidad de golpe crítico, que aumenta además la probabilidad de defensa crítica hasta el máximo de 50%."
+        ],
+        "fr": [
+          "Vos chances de défense critique sont égales à vos chances de coup critique, jusqu'à 50% maximum.",
+          "Chaque défense critique réduit de 20% une instance de dégâts subis, avec 5 sec de délai de récupération par lancement de sort ennemi.",
+          "Vous gagnez aussi 25% de chances de coup critique, ce qui augmente aussi les chances de défense critique jusqu'au plafond de 50%."
+        ],
+        "pl": [
+          "Szansa na krytyczną obronę jest równa twojej szansie na trafienie krytyczne, maksymalnie 50%.",
+          "Każda krytyczna obrona zmniejsza o 20% jedną instancję otrzymanych obrażeń, z czasem odnowienia 5 sek. na każdą instancję czaru wroga.",
+          "Dodatkowo zyskujesz 25% szansy na trafienie krytyczne, co do limitu 50% zwiększa też szansę na krytyczną obronę."
+        ],
+        "pt-BR": [
+          "Sua chance de Defesa Crítica é igual à sua Chance de Acerto Crítico, até o máximo de 50%.",
+          "Cada Defesa Crítica reduz em 20% uma instância de dano sofrido, com 5 segundos de Tempo de Recarga por lançamento de habilidade inimiga.",
+          "Também concede 25% de Chance de Acerto Crítico, que também aumenta a chance de Defesa Crítica até o limite de 50%."
+        ],
+        "ru": [
+          "Шанс крит. защиты равен вашему шансу критического удара, но не более 50%.",
+          "Каждая крит. защита снижает получаемый урон от одного источника на 20%, перезарядка — 5 сек. на каждое применение умения врагом.",
+          "Также дает 25% шанса критического удара, который до предела в 50% повышает и шанс крит. защиты."
+        ],
+        "tr": [
+          "Kritik savunma ihtimalin kritik vuruş ihtimaline eşittir, en fazla %50.",
+          "Her kritik savunma, alınan bir hasar örneğini %20 azaltır; düşman yeteneği kullanımı başına 5 saniye bekleme süresi vardır.",
+          "Ayrıca %25 kritik vuruş ihtimali verir; bu, %50 sınırına kadar kritik savunma ihtimalini de artırır."
+        ],
+        "vi": [
+          "Tỉ lệ Thủ Đòn Chí Mạng bằng Tỉ Lệ Chí Mạng của bạn, tối đa 50%.",
+          "Mỗi lần Thủ Đòn Chí Mạng giảm 20% một lượng sát thương nhận vào, với thời gian hồi 5 giây cho mỗi lần thi triển kỹ năng của địch.",
+          "Đồng thời nhận 25% Tỉ Lệ Chí Mạng, cũng làm tăng tỉ lệ Thủ Đòn Chí Mạng đến mức tối đa 50%."
+        ]
+      }
+    },
+    "upgrade-stormsurge": {
+      "source": "f63c605a305b910c",
+      "points": {
+        "en": [
+          "Upgrades Stormsurge so Squall strikes the area around the primary target with lightning (350 radius) after its delay, for magic damage equal to 10% (+2% per 100 AP) of the target's maximum health.",
+          "Enemy champions hit are also inflicted with Squall and get struck the same way after the same delay; blasts from those secondary targets do not inflict Squall again.",
+          "It also gives 500 gold, and the item upgrade is permanent: it is not lost if the augment is removed or replaced."
+        ],
+        "zh-TW": [
+          "升級雷霆風暴：暴風會在延遲後以閃電打擊主要目標周圍的區域（半徑 350），造成等同目標最大生命 10%（每 100 魔攻 +2%）的魔法傷害。",
+          "被擊中的敵方英雄也會被附加暴風，在相同延遲後以同樣方式被打擊；這些次要目標引發的爆炸不會再附加暴風。",
+          "同時獲得 500 金錢，而且道具升級是永久的：移除或替換這個增幅裝置也不會消失。"
+        ],
+        "zh-CN": [
+          "升级风暴狂涌：风啸会在延迟后以闪电打击主要目标周围的区域（半径 350），造成等同目标最大生命值 10%（每 100 法术强度 +2%）的魔法伤害。",
+          "被击中的敌方英雄也会被附加风啸，在相同延迟后以同样方式被打击；这些次要目标引发的爆炸不会再附加风啸。",
+          "同时获得 500 金币，而且装备升级是永久的：移除或替换这个强化符文也不会消失。"
+        ],
+        "ja": [
+          "ストームサージをアップグレードする。スコールが遅延の後、主対象の周囲(半径350)に雷を落とし、対象の最大体力の10%(+魔力100ごとに2%)の魔法ダメージを与える。",
+          "命中した敵チャンピオンにもスコールが付与され、同じ遅延の後に同様に雷が落ちる。これら二次対象からの爆発ではスコールは再び付与されない。",
+          "ゴールドを500獲得し、アイテムのアップグレードは恒久的で、オーグメントを外したり入れ替えたりしても失われない。"
+        ],
+        "ko": [
+          "폭풍 쇄도를 강화합니다. 질풍이 지연 시간 후 주 대상 주변(반경 350)에 번개를 내리꽂아 대상 최대 체력의 10%(주문력 100당 +2%)만큼 마법 피해를 입힙니다.",
+          "맞은 적 챔피언에게도 질풍 표식이 남아 같은 지연 시간 후 같은 방식으로 번개를 맞습니다. 이렇게 추가로 맞은 대상의 폭발은 질풍을 다시 남기지 않습니다.",
+          "골드도 500 얻으며, 아이템 강화는 영구적이라 증강을 제거하거나 교체해도 사라지지 않습니다."
+        ],
+        "de": [
+          "Wertet Sturmblitz auf: Sturmbö schlägt nach ihrer Verzögerung mit einem Blitz in dem Bereich um das Hauptziel ein (Radius 350) und verursacht magischen Schaden in Höhe von 10 % (+2 % pro 100 Fähigkeitsstärke) des maximalen Lebens des Ziels.",
+          "Getroffene gegnerische Champions werden ebenfalls mit Sturmbö belegt und nach derselben Verzögerung auf dieselbe Weise getroffen; Explosionen dieser Nebenziele belegen niemanden erneut mit Sturmbö.",
+          "Du erhältst außerdem 500 Gold, und die Gegenstandsaufwertung ist dauerhaft: Sie geht nicht verloren, wenn die Augmentierung entfernt oder ersetzt wird."
+        ],
+        "es": [
+          "Mejora Descarga Tormentosa: Aguacero golpea con un rayo, tras su retraso, el área alrededor del objetivo principal (radio de 350) e inflige daño mágico igual al 10% (+2% por cada 100 de PH) de la vida máxima del objetivo.",
+          "Los campeones enemigos alcanzados también reciben Aguacero y son golpeados del mismo modo tras el mismo retraso; las explosiones de esos objetivos secundarios no vuelven a aplicar Aguacero.",
+          "También otorga 500 de oro, y la mejora del objeto es permanente: no se pierde si se quita o se reemplaza el aumento."
+        ],
+        "fr": [
+          "Améliore Onde orageuse : Rafale frappe d'un éclair, après son délai, la zone autour de la cible principale (rayon de 350) et inflige des dégâts magiques égaux à 10% (+2% par tranche de 100 de puissance) des PV max de la cible.",
+          "Les champions ennemis touchés sont aussi marqués par Rafale et frappés de la même façon après le même délai ; les explosions de ces cibles secondaires n'appliquent pas Rafale de nouveau.",
+          "Vous gagnez aussi 500 PO, et l'amélioration de l'objet est définitive : elle n'est pas perdue si l'augment est retiré ou remplacé."
+        ],
+        "pl": [
+          "Ulepsza Przepływ Burzy: Nawałnica po opóźnieniu uderza piorunem w obszar wokół głównego celu (promień 350) i zadaje obrażenia magiczne równe 10% (+2% za każde 100 pkt. mocy umiejętności) maksymalnego zdrowia celu.",
+          "Trafieni wrodzy bohaterowie zostają także oznaczeni Nawałnicą i po tym samym opóźnieniu są trafiani w ten sam sposób; eksplozje z tych dodatkowych celów nie oznaczają kolejnych Nawałnicą.",
+          "Zyskujesz też 500 szt. złota, a ulepszenie przedmiotu jest trwałe: nie przepada po usunięciu lub zastąpieniu ulepszenia."
+        ],
+        "pt-BR": [
+          "Aprimora Ápice da Tempestade: Dilúvio atinge com um raio, após seu atraso, a área ao redor do alvo principal (raio de 350), causando Dano Mágico igual a 10% (+2% a cada 100 de PdH) da Vida máxima do alvo.",
+          "Campeões inimigos atingidos também recebem Dilúvio e são atingidos do mesmo modo após o mesmo atraso; as explosões desses alvos secundários não aplicam Dilúvio de novo.",
+          "Também concede 500 de ouro, e o aprimoramento do item é permanente: não se perde se o Aprimoramento for removido ou substituído."
+        ],
+        "ru": [
+          "Улучшает Штормовой прилив: Порыв после задержки бьет молнией по области вокруг основной цели (радиус 350) и наносит маг. урон, равный 10% (+2% за каждые 100 силы умений) макс. здоровья цели.",
+          "Задетые вражеские чемпионы тоже получают метку Порыва и поражаются так же после такой же задержки; взрывы от этих вторичных целей не накладывают Порыв повторно.",
+          "Также дает 500 золота, а улучшение предмета постоянно: оно не пропадает, если аугментация убрана или заменена."
+        ],
+        "tr": [
+          "Yıldırım Asası'nı geliştirir: Bora, gecikmesinin ardından ana hedefin çevresindeki alana (yarıçap 350) yıldırım düşürür ve hedefin azami canının %10'u (+her 100 yetenek gücü için %2) kadar büyü hasarı verir.",
+          "İsabet alan rakip şampiyonlar da Bora ile işaretlenir ve aynı gecikmeden sonra aynı şekilde vurulur; bu ikincil hedeflerden gelen patlamalar yeniden Bora uygulamaz.",
+          "Ayrıca 500 Altın kazandırır ve eşya geliştirmesi kalıcıdır: eklenti kaldırılsa veya değiştirilse de kaybolmaz."
+        ],
+        "vi": [
+          "Nâng cấp Quyền Trượng Bão Tố: Gió Giật sau thời gian trễ sẽ giáng sét xuống khu vực quanh mục tiêu chính (bán kính 350), gây sát thương phép bằng 10% (+2% mỗi 100 SMPT) Máu tối đa của mục tiêu.",
+          "Tướng địch trúng đòn cũng bị Gió Giật đánh dấu và bị giáng sét theo cách tương tự sau cùng thời gian trễ; vụ nổ từ các mục tiêu phụ này không đánh dấu Gió Giật thêm nữa.",
+          "Nhận thêm 500 Vàng, và nâng cấp trang bị là vĩnh viễn: không mất khi Lõi Nâng Cấp bị gỡ hoặc thay thế."
+        ]
+      }
+    },
+    "mosh-monster": {
+      "source": "078b6c62218e25dc",
+      "points": {
+        "en": [
+          "Casting your ultimate gives you 300 to 750 bonus health (by level) and slows enemies within 350 units of you by 50% while it is active.",
+          "Each takedown on an enemy champion permanently increases the bonus health gained by 15 to 30 (by level).",
+          "Each takedown also expands the slow's radius; both increases are tripled if the takedown is scored while your ultimate is active."
+        ],
+        "zh-TW": [
+          "施放大絕會獲得 300 到 750（依等級）額外生命，並在技能持續期間讓你 350 範圍內的敵人緩速 50%。",
+          "每次參與擊殺敵方英雄，都會永久增加 15 到 30（依等級）的額外生命獲得量。",
+          "每次參與擊殺也會擴大緩速範圍；若在大絕持續期間完成，這兩項增幅都變成三倍。"
+        ],
+        "zh-CN": [
+          "施放终极技能会获得 300 到 750（基于等级）额外生命值，并在技能持续期间让你 350 范围内的敌人减速 50%。",
+          "每次参与击杀敌方英雄，都会永久增加 15 到 30（基于等级）的额外生命值获取量。",
+          "每次参与击杀也会扩大减速范围；若在终极技能持续期间完成，这两项增幅都变为三倍。"
+        ],
+        "ja": [
+          "アルティメットスキルを発動すると増加体力を300から750(レベルに応じて)獲得し、効果中は周囲350以内の敵に50%のスロウを与える。",
+          "敵チャンピオンに対するキルまたはアシストを獲得するたびに、獲得する増加体力が恒久的に15から30(レベルに応じて)増える。",
+          "キルまたはアシストを獲得するたびにスロウの範囲も広がり、アルティメットスキルの効果中に獲得した場合は両方の増加量が三倍になる。"
+        ],
+        "ko": [
+          "궁극기를 사용하면 추가 체력을 300~750(레벨에 따라) 얻고, 지속되는 동안 주변 350 이내의 적을 50% 둔화시킵니다.",
+          "적 챔피언 처치 관여 시마다 얻는 추가 체력이 영구적으로 15~30(레벨에 따라) 늘어납니다.",
+          "처치 관여 시마다 둔화 범위도 넓어지며, 궁극기가 지속되는 중에 얻으면 두 증가량 모두 세 배가 됩니다."
+        ],
+        "de": [
+          "Das Wirken deiner ultimativen Fähigkeit gewährt 300 bis 750 zusätzliches Leben (abhängig von der Stufe) und verlangsamt Gegner im Umkreis von 350 um dich um 50 %, solange sie aktiv ist.",
+          "Jede Kill-Beteiligung an einem gegnerischen Champion erhöht das erhaltene zusätzliche Leben dauerhaft um 15 bis 30 (abhängig von der Stufe).",
+          "Jede Kill-Beteiligung vergrößert außerdem den Radius der Verlangsamung; beide Erhöhungen werden verdreifacht, wenn sie bei aktiver ultimativer Fähigkeit erzielt wird."
+        ],
+        "es": [
+          "Lanzar tu habilidad definitiva te da de 300 a 750 de vida adicional (según el nivel) y ralentiza un 50% a los enemigos a menos de 350 de ti mientras esté activa.",
+          "Cada derribo de un campeón enemigo aumenta de forma permanente en 15 a 30 (según el nivel) la vida adicional que obtienes.",
+          "Cada derribo también amplía el radio de la ralentización; ambos aumentos se triplican si el derribo se logra con la habilidad definitiva activa."
+        ],
+        "fr": [
+          "Lancer votre compétence ultime vous octroie 300 à 750 PV bonus (selon le niveau) et ralentit de 50% les ennemis à moins de 350 de vous tant qu'elle est active.",
+          "Chaque élimination d'un champion ennemi augmente définitivement de 15 à 30 (selon le niveau) les PV bonus obtenus.",
+          "Chaque élimination agrandit aussi le rayon du ralentissement ; les deux augmentations sont triplées si elle est réalisée pendant que votre compétence ultime est active."
+        ],
+        "pl": [
+          "Użycie superumiejętności zapewnia 300–750 pkt. dodatkowego zdrowia (zależnie od poziomu) i spowalnia wrogów w promieniu 350 od ciebie o 50% przez czas jej działania.",
+          "Każdy udział w zabójstwie wrogiego bohatera trwale zwiększa zdobywane dodatkowe zdrowie o 15–30 pkt. (zależnie od poziomu).",
+          "Każdy udział w zabójstwie zwiększa też promień spowolnienia; oba wzrosty są potrojone, jeśli nastąpi w trakcie działania superumiejętności."
+        ],
+        "pt-BR": [
+          "Conjurar sua ultimate concede de 300 a 750 de Vida adicional (com base no nível) e causa 50% de Lentidão em inimigos a até 350 de você enquanto ela estiver ativa.",
+          "Cada eliminação de um Campeão inimigo aumenta permanentemente em 15 a 30 (com base no nível) a Vida adicional recebida.",
+          "Cada eliminação também amplia o raio da Lentidão; os dois aumentos são triplicados se ela ocorrer com a ultimate ativa."
+        ],
+        "ru": [
+          "Применение абсолютного умения дает 300–750 доп. здоровья (в зависимости от уровня) и замедляет врагов в радиусе 350 от вас на 50%, пока оно действует.",
+          "Каждое участие в убийстве вражеского чемпиона навсегда увеличивает получаемое доп. здоровье на 15–30 (в зависимости от уровня).",
+          "Каждое участие в убийстве также расширяет радиус замедления; оба прироста утраиваются, если убийство совершено во время действия абсолютного умения."
+        ],
+        "tr": [
+          "Ultini kullanmak 300 ile 750 arası (seviyeye bağlı olarak) ilave can verir ve etkin olduğu sürece 350 yakınındaki rakipleri %50 yavaşlatır.",
+          "Bir rakip şampiyonu alt etmeye katkı her seferinde kazandığın ilave canı kalıcı olarak 15 ile 30 arası (seviyeye bağlı olarak) artırır.",
+          "Her alt etme aynı zamanda yavaşlatmanın yarıçapını genişletir; ulti etkinken yapılırsa iki artış da üç katına çıkar."
+        ],
+        "vi": [
+          "Thi triển Chiêu Cuối cho bạn 300 đến 750 Máu cộng thêm (theo cấp) và làm chậm 50% kẻ địch trong 350 quanh bạn khi nó còn hiệu lực.",
+          "Mỗi lần tham gia hạ gục tướng địch vĩnh viễn tăng lượng Máu cộng thêm nhận được thêm 15 đến 30 (theo cấp).",
+          "Mỗi lần hạ gục cũng mở rộng bán kính làm chậm; cả hai mức tăng nhân ba nếu thực hiện khi Chiêu Cuối đang hoạt động."
+        ]
+      }
+    },
+    "spell-split": {
+      "source": "25f28d0c37b1e3fe",
+      "points": {
+        "en": [
+          "Upgrades one ability that has a missile: when the missile reaches maximum range, or when you recast, it splits in two over 0.25 seconds.",
+          "The split missiles fire perpendicularly in opposite directions and apply the same effects to enemies they hit.",
+          "Later missile hits from the same cast on the same enemy deal 30% damage, and the recast is available after 0.15 seconds."
+        ],
+        "zh-TW": [
+          "升級一個帶有飛彈的技能：飛彈抵達最遠距離或你重新施放時，會在 0.25 秒內分裂成兩發。",
+          "分裂出的飛彈朝相反的垂直方向射出，對命中的敵人造成相同效果。",
+          "同一次施放中，之後再命中同一個敵人的飛彈只造成 30% 傷害；重新施放要在 0.15 秒後才能使用。"
+        ],
+        "zh-CN": [
+          "升级一个带有飞弹的技能：飞弹到达最大距离或你再次施放时，会在 0.25 秒内分裂为两部分。",
+          "分裂出的飞弹朝相反的垂直方向射出，对命中的敌人造成相同效果。",
+          "同一次施放中，之后再命中同一个敌人的飞弹只造成 30% 伤害；再次施放需在 0.15 秒后才能使用。"
+        ],
+        "ja": [
+          "ミサイルを持つスキルをアップグレードする。ミサイルが最大射程に達したとき、または再発動したとき、0.25秒かけて二つに分裂する。",
+          "分裂したミサイルは互いに反対の垂直方向に飛び、命中した敵に同じ効果を与える。",
+          "同じ発動中の同じ敵への以降のミサイルのヒットは30%のダメージになる。再発動は0.15秒後から可能。"
+        ],
+        "ko": [
+          "투사체가 있는 스킬 하나를 강화합니다. 투사체가 최대 사거리에 도달하거나 재사용하면 0.25초에 걸쳐 두 개로 나뉩니다.",
+          "나뉜 투사체는 서로 반대 방향으로 수직으로 날아가며, 적중한 적에게 같은 효과를 적용합니다.",
+          "같은 시전에서 같은 적에게 이어서 적중하는 투사체는 30%의 피해를 입힙니다. 재사용은 0.15초 후부터 가능합니다."
+        ],
+        "de": [
+          "Wertet eine Fähigkeit mit Rakete auf: Erreicht die Rakete ihre maximale Reichweite oder wird die Fähigkeit erneut aktiviert, teilt sie sich innerhalb von 0,25 Sekunden in zwei.",
+          "Die geteilten Raketen fliegen senkrecht in entgegengesetzte Richtungen und wenden dieselben Effekte auf getroffene Gegner an.",
+          "Weitere Raketentreffer desselben Einsatzes auf denselben Gegner verursachen 30 % Schaden; die Reaktivierung ist nach 0,15 Sekunden möglich."
+        ],
+        "es": [
+          "Mejora una habilidad con proyectil: cuando el proyectil alcanza la distancia máxima, o al relanzar la habilidad, se divide en dos en 0.25 segundos.",
+          "Los proyectiles divididos salen en perpendicular y en direcciones opuestas, y aplican los mismos efectos a los enemigos que impactan.",
+          "Los impactos posteriores de la misma activación sobre el mismo enemigo infligen un 30% del daño; el relanzamiento está disponible tras 0.15 segundos."
+        ],
+        "fr": [
+          "Améliore une compétence à projectile : quand le projectile atteint sa portée max, ou quand vous relancez la compétence, il se divise en deux en 0,25 sec.",
+          "Les projectiles divisés partent perpendiculairement dans des directions opposées et appliquent les mêmes effets aux ennemis touchés.",
+          "Les touches suivantes du même lancer sur le même ennemi infligent 30% des dégâts ; la relance est possible après 0,15 sec."
+        ],
+        "pl": [
+          "Ulepsza umiejętność z pociskiem: gdy pocisk osiągnie maksymalny zasięg lub po ponownym użyciu umiejętności, rozdziela się na dwa w ciągu 0,25 sek.",
+          "Rozdzielone pociski lecą prostopadle w przeciwnych kierunkach i nakładają te same efekty na trafionych wrogów.",
+          "Kolejne trafienia pociskami z tego samego użycia w tego samego wroga zadają 30% obrażeń; ponowne użycie jest możliwe po 0,15 sek."
+        ],
+        "pt-BR": [
+          "Aprimora uma habilidade com projétil: quando o projétil atinge o alcance máximo, ou ao reconjurar, ele se divide em dois em 0,25 segundos.",
+          "Os projéteis divididos saem perpendicularmente em direções opostas e aplicam os mesmos efeitos aos inimigos atingidos.",
+          "Acertos seguintes da mesma conjuração no mesmo inimigo causam 30% de dano; a reconjuração fica disponível após 0,15 segundos."
+        ],
+        "ru": [
+          "Улучшает умение со снарядом: когда снаряд достигает максимальной дальности или при повторном применении, он разделяется надвое за 0,25 сек.",
+          "Разделившиеся снаряды летят перпендикулярно в противоположных направлениях и накладывают те же эффекты на пораженных врагов.",
+          "Последующие попадания снарядов от того же применения по тому же врагу наносят 30% урона; повторное применение доступно через 0,15 сек."
+        ],
+        "tr": [
+          "Atışı olan bir yeteneği geliştirir: atış azami menzile ulaştığında veya yetenek yeniden kullanıldığında 0,25 saniyede ikiye ayrılır.",
+          "Ayrılan atışlar zıt yönlere dik olarak gider ve isabet ettikleri düşmanlara aynı etkileri uygular.",
+          "Aynı kullanımdan aynı düşmana gelen sonraki isabetler %30 hasar verir; yeniden kullanım 0,15 saniye sonra yapılabilir."
+        ],
+        "vi": [
+          "Nâng cấp một kỹ năng có đường đạn: khi đường đạn đạt Tầm tối đa, hoặc khi Tái Kích Hoạt, nó tách thành hai trong 0,25 giây.",
+          "Các đường đạn tách ra bay vuông góc theo hai hướng ngược nhau và áp dụng cùng hiệu ứng lên kẻ địch trúng đòn.",
+          "Các lần trúng sau của cùng một lần thi triển lên cùng kẻ địch chỉ gây 30% sát thương; có thể Tái Kích Hoạt sau 0,15 giây."
+        ]
+      }
     }
   }
 }

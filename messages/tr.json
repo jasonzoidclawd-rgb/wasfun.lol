@@ -141,6 +141,8 @@
     "lead_aramhex": "Her şampiyon için kademeler, kazanma oranları ve bir plan. İstatistikler AramHex'ten.",
     "searchChamps": "{count} şampiyon içinde ara",
     "browseTiers": "Kademelere göz at",
+    "linkAugments": "Eklentiler",
+    "linkTierList": "ARAM: Şamata eklenti kademe listeleri",
     "statChampions": "Şampiyonlar",
     "statAugments": "Eklentiler",
     "statStatsPatch": "İstatistik yaması",
@@ -1497,8 +1499,9 @@
     }
   },
   "overlay": {
-    "metaTitle": "ARAM: Şamata (ARAM Mayhem) overlay – oyun içinde eklenti notları (Windows ve Mac)",
-    "title": "Windows ve Mac için wasfun.app",
+    "metaTitle": "ARAM: Şamata (ARAM Mayhem) overlay – Windows ve Mac",
+    "metaDescription": "Windows ve Mac için ücretsiz ARAM: Şamata (ARAM Mayhem) overlay'i: sana sunulan her eklenti kartında, oynadığın şampiyona göre bir not, kazanma ve seçilme oranıyla.",
+    "title": "ARAM: Şamata (ARAM Mayhem) overlay: Windows ve Mac",
     "lead": "Sana sunulan her eklenti kartında, oynadığın şampiyona göre bir not, kazanma ve seçilme oranıyla. Ücretsiz indir.",
     "heroCta": "Ücretsiz edin",
     "videoAlt": "Bir yenileme üçüncü kartı değiştirir; rozeti belirir ve değiştirdiği kartla karşılaştırmayı gösterir.",

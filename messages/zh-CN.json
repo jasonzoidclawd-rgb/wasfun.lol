@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "海克斯大乱斗（海斗）强度榜：强化符文推荐与英雄出装",
-    "description": "英雄联盟海克斯大乱斗（海斗、ARAM Mayhem）数据网站：所有强化符文的效果说明与强度榜、每位英雄各轮选择的强化符文胜率、出装攻略、赛季之星规则与版本更新，提供 13 种语言。"
+    "title": "海克斯大乱斗（海斗）强化符文大全与海斗榜：强度榜与英雄出装",
+    "description": "海克斯大乱斗符文大全与海斗榜：英雄联盟海克斯大乱斗（海斗、ARAM Mayhem）所有强化符文的效果说明与强度榜、每位英雄各轮选择的强化符文胜率、出装攻略、赛季之星规则与版本更新，提供 13 种语言。"
   },
   "nav": {
     "home": "首页",
@@ -72,13 +72,15 @@
     "movedPredates": "尚未得知：来源的 {patch} 数据日期早于版本开始，无法显示变动。",
     "noResults": "没有匹配的英雄。",
     "kicker": "海克斯大乱斗 · {patch} 版本",
-    "title": "找到你的英雄",
+    "title": "海克斯大乱斗符文大全与海斗榜",
     "lead_arammayhem": "每位英雄的梯队、胜率与攻略。数据来自 arammayhem.com。",
     "lead_aramgg": "每位英雄的梯队、胜率与攻略。数据来自 ARAMGG。",
     "lead_aramkit": "每位英雄的梯队、胜率与攻略。数据来自 ARAMKit。",
     "lead_aramhex": "每位英雄的梯队、胜率与攻略。数据来自 AramHex。",
     "searchChamps": "搜索 {count} 位英雄",
     "browseTiers": "浏览梯队",
+    "linkAugments": "海克斯大乱斗符文大全",
+    "linkTierList": "海斗榜 · 强化符文强度榜",
     "statChampions": "英雄",
     "statAugments": "强化符文",
     "statStatsPatch": "数据版本",
@@ -372,8 +374,8 @@
   "augments": {
     "title": "强化符文",
     "subtitle": "{count} 个可用强化符文 · 版本 {patch}",
-    "metaTitle": "海克斯大乱斗（海斗）强化符文大全：效果与强度",
-    "metaDescription": "海克斯大乱斗（海斗、ARAM Mayhem）所有强化符文的全英雄胜率与选取率、稀有度、版本改动与已移除的强化符文。每个强化符文都有自己的页面，用游戏内数值说明它怎么运作。",
+    "metaTitle": "海克斯大乱斗（海斗）符文大全：全部强化符文效果与强度",
+    "metaDescription": "海克斯大乱斗符文（强化符文）大全：海斗、ARAM Mayhem 所有强化符文的全英雄胜率与选取率、稀有度、版本改动与已移除的强化符文。每个强化符文都有自己的页面，用游戏内数值说明它怎么运作。",
     "metaDetailTitle": "{name} 海克斯大乱斗（海斗）强化符文：效果与强度",
     "metaDetailDescription": "{name} 是海克斯大乱斗（海斗）的{rarity}强化符文。查看效果脉络、版本状态与公开英雄强力组合。",
     "metaLiveStats": "{name}（{rarity}）在海克斯大乱斗（海斗）{patch} 版本：胜率 {wr}，选用率 {pr}。",
@@ -1428,7 +1430,7 @@
     "oddsStep": "第 {from} 轮 → 第 {to} 轮",
     "oddsAfter": "上一轮{rarity}",
     "oddsNote": "数据来自本版本的对局。轮次按实际选取强化符文的顺序计算。",
-    "metaIndexTitle": "海克斯大乱斗（海斗）强化符文强度榜：最强符文排名",
+    "metaIndexTitle": "海斗榜：海克斯大乱斗（海斗）强化符文强度榜与最强符文排名",
     "metaTitle": "海克斯大乱斗（海斗）{rarity}强化符文强度榜"
   },
   "method": {
@@ -1498,7 +1500,8 @@
   },
   "overlay": {
     "metaTitle": "海克斯大乱斗（海斗）助手：强化符文评级悬浮窗（Windows、Mac）",
-    "title": "wasfun.app：Windows 与 Mac 版",
+    "metaDescription": "免费的海克斯大乱斗（海斗）助手（悬浮窗），支持 Windows 与 Mac：在你拿到的每张强化符文卡上显示评级，按你正在玩的英雄计算，并附上胜率与选取率。免费下载。",
+    "title": "海克斯大乱斗（海斗）助手：Windows 与 Mac 版",
     "lead": "在你拿到的每张强化符文卡上显示评级，按你正在玩的英雄计算，并附上胜率与选取率。免费下载。",
     "heroCta": "免费获取",
     "videoAlt": "重掷换掉第三张卡，它的徽章弹出，并显示和被换掉的那张相比如何。",

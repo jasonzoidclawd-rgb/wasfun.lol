@@ -110,12 +110,13 @@ ${c.web}
 export const aramMayhemOverlayAppsCompared: Guide = {
   slug: "aram-mayhem-overlay-apps-compared",
   published: "2026-11-13",
+  updated: "2026-11-24",
   patch: "26.22",
   translations: {
     en: translation({
-      title: "ARAM Mayhem overlay apps compared: 9 augment helpers for Windows and Mac",
+      title: "ARAM Mayhem Augment Overlays Compared: 9 Apps (Windows & Mac)",
       description:
-        "ARAM Mayhem overlays side by side: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, the aramgg client, ARAMKit, AramHex, alunhex. What each shows, where it runs, which are free.",
+        "ARAM Mayhem augment overlays side by side: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, the aramgg client, ARAMKit, AramHex, alunhex. What each shows, where it runs, which are free.",
       intro:
         "An overlay puts a rating on the augment cards while you choose, so you don't have to tab out to a tier list. Nine tools do this for ARAM: Mayhem. We make wasfun.app, the first row; every line about another tool is what its own page said on November 13, 2026. All are third-party tools; none is made by Riot Games.",
       tableHeading: "The overlays at a glance",
@@ -160,9 +161,9 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "The same grades are on the web. On the [Pick screen](/pick) you tap the three augments you were offered and get each card's grade for your champion. The [augment tier list](/tier-list) ranks every augment, and each [champion page](/champions) lists that champion's best augments.",
     }),
     "zh-TW": translation({
-      title: "海克斯大亂鬥增幅裝置輔助工具比較：9 款選卡時顯示評級的程式（Windows、Mac）",
+      title: "大混戰（海克斯大亂鬥、海鬥）輔助程式比較：9 款增幅裝置評級程式（Windows、Mac）",
       description:
-        "隨機單中：大混戰（海克斯大亂鬥、海鬥）遊戲內增幅裝置輔助工具比較：wasfun.app、OP.GG Desktop、Blitz、Hexgate、YOUR.GG、aramgg 用戶端、ARAMKit、AramHex、alunhex。各自顯示什麼、支援哪些系統、哪些免費。",
+        "隨機單中：大混戰（海克斯大亂鬥、海鬥）遊戲內增幅裝置輔助程式比較：wasfun.app、OP.GG Desktop、Blitz、Hexgate、YOUR.GG、aramgg 用戶端、ARAMKit、AramHex、alunhex。各自顯示什麼、支援哪些系統、哪些免費。",
       intro:
         "這類輔助工具會在你選增幅裝置時，直接在卡片上顯示評級，不用切出去查強度榜。隨機單中：大混戰（海克斯大亂鬥）目前有九款這樣的工具。先說清楚：wasfun.app 是本站自己做的，排在表格第一列；其他工具寫的都是各家在 2026 年 11 月 13 日自己頁面上的說法。這些全部是第三方工具，沒有一款是 Riot Games 做的。",
       tableHeading: "一張表看完",
@@ -236,7 +237,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "同样的评级网页上也有。在[选择界面](/pick)点选你拿到的三个强化符文，就能看到每张卡对你英雄的评级。[强化符文强度榜](/tier-list)排出所有强化符文，每个[英雄页面](/champions)列出该英雄最适合的强化符文。",
     }),
     ja: translation({
-      title: "メイヘム用オーグメントオーバーレイ比較：選択画面に評価を出す9つのツール（Windows・Mac）",
+      title: "ランダムミッド：メイヘム オーバーレイ比較：評価を出す9つのツール（Windows・Mac）",
       description:
         "ランダムミッド：メイヘムのオーグメントオーバーレイを比較：wasfun.app、OP.GG Desktop、Blitz、Hexgate、YOUR.GG、aramgg クライアント、ARAMKit、AramHex、alunhex。表示内容、対応環境、無料かどうか。",
       intro:
@@ -283,7 +284,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "同じ評価はウェブでも見られます。[選択画面](/pick)で提示された3つのオーグメントをタップすると、使用中のチャンピオンでのカードごとの評価が出ます。[オーグメント ティアリスト](/tier-list)は全オーグメントを順位付けし、各[チャンピオンページ](/champions)にはそのチャンピオンに最適なオーグメントが載っています。",
     }),
     ko: translation({
-      title: "칼바람 아수라장 증강 티어 프로그램 비교: 게임 중 증강 등급을 보여주는 9가지 (Windows·Mac)",
+      title: "칼바람 아수라장 증강 오버레이·티어 프로그램 비교: 9가지 (Windows·Mac)",
       description:
         "무작위 총력전: 아수라장(칼바람 아수라장) 증강 오버레이 비교: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, aramgg 클라이언트, ARAMKit, AramHex, alunhex. 무엇을 보여주는지, 어디서 실행되는지, 무료인지.",
       intro:
@@ -321,7 +322,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "같은 등급을 웹에서도 볼 수 있습니다. [선택 화면](/pick)에서 제시된 증강 세 개를 누르면 내 챔피언 기준 카드별 등급이 나옵니다. [증강 티어 리스트](/tier-list)는 모든 증강의 순위를, 각 [챔피언 페이지](/champions)는 그 챔피언에게 가장 좋은 증강을 보여줍니다.",
     }),
     es: translation({
-      title: "Overlays de ARAM: Caos (ARAM Mayhem) comparados: 9 herramientas que puntúan tus aumentos (Windows y Mac)",
+      title: "Overlays de ARAM: Caos (ARAM Mayhem): 9 apps comparadas (Windows y Mac)",
       description:
         "Overlays de ARAM: Caos (ARAM Mayhem) lado a lado: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, el cliente de aramgg, ARAMKit, AramHex y alunhex. Qué muestra cada uno y cuáles son gratis.",
       intro:
@@ -368,7 +369,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "Las mismas notas están en la web. En la [pantalla de elección](/pick) tocas los tres aumentos que te ofrecieron y ves la nota de cada carta para tu campeón. La [tier list de aumentos](/tier-list) ordena todos los aumentos, y cada [página de campeón](/champions) lista los mejores aumentos de ese campeón.",
     }),
     "pt-BR": translation({
-      title: "Overlays do ARAM: Desordem (ARAM Mayhem) comparados: 9 ferramentas que dão nota aos Aprimoramentos (Windows e Mac)",
+      title: "Overlays do ARAM: Desordem (ARAM Mayhem): 9 apps comparados (Windows e Mac)",
       description:
         "Overlays do ARAM: Desordem (ARAM Mayhem) lado a lado: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, o cliente do aramgg, ARAMKit, AramHex e alunhex. O que cada um mostra e quais são grátis.",
       intro:
@@ -415,7 +416,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "As mesmas notas estão na web. Na [tela de escolha](/pick), você toca nos três Aprimoramentos oferecidos e vê a nota de cada carta para o seu campeão. A [tier list de Aprimoramentos](/tier-list) ordena todos os Aprimoramentos, e cada [página de campeão](/champions) lista os melhores Aprimoramentos daquele campeão.",
     }),
     de: translation({
-      title: "ARAM: Chaos (ARAM Mayhem) Overlays im Vergleich: 9 Tools, die deine Augmentierungen bewerten (Windows & Mac)",
+      title: "ARAM: Chaos (ARAM Mayhem) Overlays im Vergleich: 9 Apps (Windows & Mac)",
       description:
         "ARAM: Chaos (ARAM Mayhem) Overlays im Vergleich: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, aramgg-Client, ARAMKit, AramHex, alunhex. Was jedes zeigt, wo es läuft, welche kostenlos sind.",
       intro:
@@ -465,7 +466,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "Dieselben Noten gibt es im Web. Auf dem [Auswahlbildschirm](/pick) tippst du die drei angebotenen Augmentierungen an und siehst die Note jeder Karte für deinen Champion. Die [Tierliste der Augmentierungen](/tier-list) ordnet alle Augmentierungen, und jede [Champion-Seite](/champions) nennt die besten Augmentierungen dieses Champions.",
     }),
     fr: translation({
-      title: "Overlays ARAM : Chaos (ARAM Mayhem) comparés : 9 outils qui notent vos augments en jeu (Windows et Mac)",
+      title: "Overlays ARAM : Chaos (ARAM Mayhem) comparés : 9 apps (Windows et Mac)",
       description:
         "Overlays ARAM : Chaos (ARAM Mayhem) côte à côte : wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, le client aramgg, ARAMKit, AramHex, alunhex. Ce que chacun affiche et lesquels sont gratuits.",
       intro:
@@ -512,7 +513,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "Les mêmes notes sont sur le web. Sur l'[écran de choix](/pick), touchez les trois augments proposés pour voir la note de chaque carte pour votre champion. La [tier list des augments](/tier-list) classe tous les augments, et chaque [page de champion](/champions) liste les meilleurs augments de ce champion.",
     }),
     ru: translation({
-      title: "Оверлеи для ARAM: Хаос: сравнение 9 программ, которые оценивают аугментации в игре (Windows и Mac)",
+      title: "Оверлеи для ARAM: Хаос: сравнение 9 программ (Windows и Mac)",
       description:
         "Оверлеи для ARAM: Хаос в одной таблице: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, клиент aramgg, ARAMKit, AramHex, alunhex. Что показывает каждый, где работает и какие бесплатны.",
       intro:
@@ -562,7 +563,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "Те же оценки есть на сайте. На [экране выбора](/pick) отметьте три предложенные аугментации и увидите оценку каждой карты для вашего чемпиона. [Тир-лист аугментаций](/tier-list) ранжирует все аугментации, а на каждой [странице чемпиона](/champions) перечислены лучшие аугментации этого чемпиона.",
     }),
     vi: translation({
-      title: "So sánh overlay ARAM Hỗn Loạn (ARAM Mayhem): 9 công cụ chấm hạng Lõi Nâng Cấp trong trận (Windows, Mac)",
+      title: "So sánh overlay ARAM Hỗn Loạn (ARAM Mayhem): 9 công cụ (Windows, Mac)",
       description:
         "So sánh overlay ARAM Hỗn Loạn (ARAM Mayhem): wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, client aramgg, ARAMKit, AramHex, alunhex. Mỗi công cụ hiển thị gì, chạy ở đâu, cái nào miễn phí.",
       intro:
@@ -609,7 +610,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "Các hạng tương tự cũng có trên web. Ở [màn hình chọn](/pick), bạn chạm vào ba Lõi Nâng Cấp được đưa ra và xem hạng của từng thẻ cho tướng của mình. [Bảng xếp hạng Lõi Nâng Cấp](/tier-list) xếp hạng mọi Lõi Nâng Cấp, và mỗi [trang tướng](/champions) liệt kê các Lõi Nâng Cấp tốt nhất của tướng đó.",
     }),
     tr: translation({
-      title: "ARAM: Şamata (ARAM Mayhem) overlay karşılaştırması: eklentilerine not veren 9 araç (Windows ve Mac)",
+      title: "ARAM: Şamata (ARAM Mayhem) overlay karşılaştırması: 9 araç (Windows ve Mac)",
       description:
         "ARAM: Şamata (ARAM Mayhem) overlay'leri yan yana: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, aramgg istemcisi, ARAMKit, AramHex, alunhex. Her biri ne gösteriyor, hangileri ücretsiz.",
       intro:
@@ -656,7 +657,7 @@ export const aramMayhemOverlayAppsCompared: Guide = {
       web: "Aynı notlar web'de de var. [Seçim ekranında](/pick) sana sunulan üç eklentiye dokunursun ve her kartın şampiyonun için notunu görürsün. [Eklenti kademe listesi](/tier-list) tüm eklentileri sıralar, her [şampiyon sayfası](/champions) da o şampiyonun en iyi eklentilerini listeler.",
     }),
     pl: translation({
-      title: "Overlaye do ARAM: Chaos (ARAM Mayhem) – porównanie 9 narzędzi oceniających ulepszenia w grze (Windows i Mac)",
+      title: "Overlaye do ARAM: Chaos (ARAM Mayhem) – porównanie 9 narzędzi (Windows i Mac)",
       description:
         "Overlaye do ARAM: Chaos (ARAM Mayhem) obok siebie: wasfun.app, OP.GG Desktop, Blitz, Hexgate, YOUR.GG, klient aramgg, ARAMKit, AramHex, alunhex. Co pokazuje każdy, gdzie działa i które są darmowe.",
       intro:
