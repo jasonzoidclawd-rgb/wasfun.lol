@@ -5,16 +5,20 @@ description: Cut a zh-TW ARAM Mayhem Short from one of Jason's replays (record c
 
 # Cut a Short from a replay
 
-The rules live in `docs/shorts/prompt-highlight-hook.zh-TW.md`; read all of it first. This file is the
-checklist of what must hold every time.
+Read `taste.md` (next to this file) first: it is Jason's current editing taste, one rule per line with his
+own words and date, and it overrides the older, contradictory sections of
+`docs/shorts/prompt-highlight-hook.zh-TW.md` (the table in taste.md lists which). The prompt doc still holds the
+detailed craft notes. This file is the checklist of what must hold every time.
 
 ## Hard rules
 
 - Every number and mechanism line cites a `data/shorts/ledger.json` entry (`[[c:ID]]`) and is labelled one
   of: measured in game (replay file, timeline, frames we looked at), two implementations agree, official
   source (Riot game data or notes), unverified. A gap is reported, never filled.
-- No win or pick rates anywhere. No AI art. No sound effects and no music of our own; Jason adds a song at
-  upload and copyrighted songs are never baked in.
+- No win or pick rates anywhere. No AI art. No synthesized sounds or music of our own (Jason 2026-11-24:
+  "crappy … too bland"), and no Kenney stock sounds until he says which "weird sound effects" he meant
+  (taste.md §5). Game audio, the game's announcer and the champion's own voice lines are fine. Jason adds a song
+  at upload and copyrighted songs are never baked in.
 - Use the game's own kill announcements (`record --announce`), zoomed in. Show the build. End on the nexus
   breaking when his side won.
 - Jason 2026-11-22 chose all three creator-note options (prompt "Jason 2026-11-22 定的三點"):
@@ -40,18 +44,28 @@ checklist of what must hold every time.
 
 ## Steps
 
-1. Find the game (LCU match history) and run `python3 scripts/replay_clips.py outliers --rofl <file>
-   --champion <slug>` to see which numbers stand out.
-2. Record windows of at most 40 s: `replay_clips.py record --game <id> --champion <slug> --from <s> --to <s>
-   --announce --free-frame-rate --out <absolute dir>`. Re-record any clip reported without game sound.
-3. Write ledger entries, then the board under `data/shorts/boards/`, and run
-   `python3 scripts/shorts_render.py check <board>`.
+Jason 2026-11-24: "go over the game footage for scrip while also clip the a roll b roll as you go through it
+and follow the shock value intro, a roll b roll intertwine and progression towards end game."
+
+1. Find the game (LCU match history). `python3 scripts/replay_clips.py outliers --rofl <file> --champion <slug>`
+   gives the timeline's numbers, but it is a lookup, not the plan.
+2. Watch the whole game in order, recording windows of at most 40 s as you go:
+   `replay_clips.py record --game <id> --champion <slug> --from <s> --to <s> --announce --free-frame-rate --out <absolute dir>`.
+   Re-record any clip reported without game sound. While watching, write the voice lines and mark each A-roll
+   (gameplay) and B-roll (augment pick, cards, build) cut at the game time it happens. Note the most shocking
+   moment (the opener) and every step of any gradual build-up (each one gets its own short scene).
+3. Write ledger entries, then the board under `data/shorts/boards/` in the fixed shape: shock opener → A/B roll
+   intertwined in game order → progression to the endgame. Run
+   `python3 scripts/shorts_render.py check <board>` and `python3 scripts/shorts_taste_check.py <board>`; fix every
+   FAIL and say why each WARN stays.
 4. Render: `python3 scripts/shorts_render.py render <board> --media <dir> --font "/System/Library/Fonts/STHeiti Medium.ttc" --out <mp4>`.
 5. Look at a contact sheet of the whole video (`fps=2,scale=216:384,tile=10x6`; this ffmpeg has no
    drawtext) and check every banner against the timeline. Measure loudness (`ebur128`).
-6. Tests from `scripts/`: `python3 -m unittest test_shorts_render test_shorts_ledger test_replay_clips`.
+6. Tests from `scripts/`: `python3 -m unittest test_shorts_render test_shorts_ledger test_replay_clips test_shorts_taste_check`.
 7. Commit explicit paths, push, send a small copy with SendUserFile, and report sources by the four labels
-   plus every gap.
+   plus every gap. Never write that a cut matches his taste: only his rating says that.
+8. When he answers, add a row to taste.md's feedback log (his words, date, rating, which rule, whether it was a
+   repeat) and mark the dated predictions right or wrong.
 
 ## Timing a fully narrated cut
 

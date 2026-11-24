@@ -257,3 +257,4 @@ Where pstack and this file differ, this file wins:
 - `GAME_MECHANICS.md` — selection mechanics; patch-specific sections are dated
 - `docs/research/mayhem-knowledge-base.zh-TW.md` — sourced game facts and the open verification list
 - `.claude/skills/` — slice-contract, test-league-augment-overlay, creator-distill, shorts-cut, verify-wasfun, plus pstack's skills
+- `.claude/skills/shorts-cut/taste.md` — Jason's current Shorts editing taste (his words, dated); overrides older rules in `docs/shorts/`
