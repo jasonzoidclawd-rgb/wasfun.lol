@@ -267,6 +267,33 @@
     },
     {
       "kind": "clip",
+      "clip": "lillia-762.webm",
+      "from": 12.6,
+      "say": "對了，十二分多，她就先來過一次三殺 [[c:li-kills]]",
+      "sub": "*12 分多*就先*三殺*一次 [[c:li-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-762.webm",
+      "from": 19.8,
+      "seconds": 2.2,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.25
+        }
+      ]
+    },
+    {
+      "kind": "clip",
       "clip": "lillia-1630.webm",
       "say": "結束時的六格裝備，沒有鞋 [[c:li-build]]",
       "sub": "六格裝備，*沒有鞋* [[c:li-build]]",
@@ -347,7 +374,7 @@
       "clip": "lillia-nexus.webm",
       "say": "二十七分四十秒，主堡，爆炸 [[c:li-game]]",
       "sub": "*27:40* 主堡爆炸 [[c:li-game]]",
-      "from": 0.0
+      "from": 7.0
     },
     {
       "kind": "clip",
