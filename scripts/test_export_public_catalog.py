@@ -277,6 +277,48 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class AgreedSlotValueTests(unittest.TestCase):
+    """A formula slot is published only while a second implementation's answer still matches ours."""
+
+    ENTRY = {
+        "values": {"BaseShield": 100.0},
+        "calculations": {
+            "Calc_Crit": {"__type": "GameCalculation", "mFormulaParts": [
+                {"__type": "NumberCalculationPart", "mNumber": 0.25}]},
+        },
+    }
+
+    def augment(self):
+        return {"augmentId": "ARAM_Test", "description_zh_TW": "獲得@Calc_Crit@暴擊率，@f1@層。", "description_de": "@Calc_Crit@ / @Missing@"}
+
+    def test_an_agreed_slot_is_published_with_our_current_value(self):
+        from export_public_catalog import description_slot_values
+        values = description_slot_values(self.augment(), self.ENTRY, {"Calc_Crit": {"b": [25.0], "pct": True}})
+        self.assertEqual(values, {"Calc_Crit": {"b": [25.0], "pct": True}})
+
+    def test_a_fraction_agreed_as_a_plain_number_is_published_as_one(self):
+        from export_public_catalog import description_slot_values
+        values = description_slot_values(self.augment(), self.ENTRY, {"Calc_Crit": {"b": [0.25]}})
+        self.assertEqual(values, {"Calc_Crit": {"b": [0.25]}})
+
+    def test_a_slot_nobody_checked_stays_masked(self):
+        from export_public_catalog import description_slot_values
+        self.assertEqual(description_slot_values(self.augment(), self.ENTRY, {}), {})
+        self.assertEqual(description_slot_values(self.augment(), self.ENTRY, None), {})
+
+    def test_a_value_that_moved_since_the_check_is_masked_again(self):
+        # A patch changes 25% to 30%: the old agreement is about another number.
+        from export_public_catalog import description_slot_values
+        self.assertEqual(
+            description_slot_values(self.augment(), self.ENTRY, {"Calc_Crit": {"b": [30.0], "pct": True}}), {})
+
+    def test_an_agreed_slot_the_data_no_longer_resolves_is_masked(self):
+        from export_public_catalog import description_slot_values
+        self.assertEqual(
+            description_slot_values(self.augment(), self.ENTRY, {"Missing": {"b": [1.0]}, "f1": {"b": [3.0]}}), {})
+        self.assertEqual(description_slot_values(self.augment(), None, {"Calc_Crit": {"b": [25.0], "pct": True}}), {})
+
+
 class ValueSlotTests(unittest.TestCase):
     """A description's `@Name@` slots take the augment's own Mayhem data values."""
 

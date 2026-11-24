@@ -129,6 +129,58 @@ def fill_value_slots(text: str, values: object, locale_key: str) -> str:
     return VALUE_SLOT_RE.sub(fill, text)
 
 
+# Formula slots a second, independent implementation computed to the same value
+# (who, when and from which game version: the file's own header). Refreshed by
+# a new blind run, never by hand; a value the game data moved since is masked.
+SLOT_CROSSCHECK_PATH = ROOT / "data" / "crosschecks" / "augment-description-slots.json"
+
+
+def _same_value(ours: object, agreed: object) -> bool:
+    if isinstance(ours, bool) or isinstance(agreed, bool):
+        return ours is agreed
+    if isinstance(ours, (int, float)) and isinstance(agreed, (int, float)):
+        return abs(float(ours) - float(agreed)) <= 1e-9
+    if isinstance(ours, dict) and isinstance(agreed, dict):
+        return ours.keys() == agreed.keys() and all(_same_value(ours[k], agreed[k]) for k in ours)
+    if isinstance(ours, list) and isinstance(agreed, list):
+        return len(ours) == len(agreed) and all(_same_value(a, b) for a, b in zip(ours, agreed))
+    return ours == agreed
+
+
+def description_slot_values(augment: dict, entry: object, agreed: object) -> dict:
+    """Slot (as the description writes it, without the @) -> tooltip value object.
+
+    `entry` is the augment's row of augment-spell-calculations.json, `agreed`
+    its row of the cross-check file. A slot is published only when the value
+    computed now from `entry` equals the agreed one; everything else stays a
+    slot for the page to mask.
+    """
+    if not isinstance(entry, dict) or not isinstance(agreed, dict) or not agreed:
+        return {}
+    from game_tooltips import LIVE, Gap, Spell, _display_hints, _percent
+
+    spell = Spell(entry, ranks=[1], display=_display_hints(entry.get("calculations")))
+    out: dict = {}
+    for field, text in augment.items():
+        if not (field == "description" or field.startswith("description_")) or not isinstance(text, str):
+            continue
+        for match in VALUE_SLOT_RE.finditer(text):
+            slot = match.group(0)[1:-1]
+            if slot in out or slot not in agreed or LIVE.match(match.group(0)):
+                continue
+            try:
+                value = spell.slot(match.group(1), float(match.group(2)) if match.group(2) else None)
+            except (Gap, ValueError):
+                continue
+            # The lane keeps the formula, not Riot's display-as-percent flag: the agreed value says
+            # which of the two readings of the same number the game prints.
+            for shown in (value, _percent(value)):
+                if _same_value(shown, agreed[slot]):
+                    out[slot] = shown
+                    break
+    return out
+
+
 def add_public_localized_augment_descriptions(augment: dict, values: object = None) -> None:
     by_locale = augment.get("effectTextByLocale")
     if not isinstance(by_locale, dict):
@@ -170,13 +222,18 @@ def build_public_augments(internal_dir: Path, forbidden: set[str]) -> dict:
     calculations = read_optional_json(internal_dir / "augment-spell-calculations.json")
     augment_values = calculations.get("augments") if isinstance(calculations, dict) else None
     augment_values = augment_values if isinstance(augment_values, dict) else {}
+    agreed_slots = read_optional_json(SLOT_CROSSCHECK_PATH).get("agreed")
+    agreed_slots = agreed_slots if isinstance(agreed_slots, dict) else {}
 
     for augment in augments.get("augments", []):
         slug = augment.get("slug")
         if not slug:
             continue
-        add_public_localized_augment_descriptions(
-            augment, (augment_values.get(str(augment.get("augmentId") or "")) or {}).get("values"))
+        entry = augment_values.get(str(augment.get("augmentId") or ""))
+        add_public_localized_augment_descriptions(augment, (entry or {}).get("values"))
+        slot_values = description_slot_values(augment, entry, agreed_slots.get(str(augment.get("augmentId") or "")))
+        if slot_values:
+            augment["description_values"] = slot_values
         # A lifecycle patch is published ONLY when it comes from an observed
         # CDragon transition (we saw the entity present, then absent, or the
         # reverse). Entities that were already absent when tracking began have

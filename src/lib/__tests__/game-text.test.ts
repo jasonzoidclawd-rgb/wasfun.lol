@@ -5,6 +5,7 @@ import {
   keywordLabels,
   plainGameText,
   resolveKeywordSlots,
+  slotValue,
   splitGameText,
   stripIconSlots,
 } from "@/lib/augments/game-text";
@@ -55,6 +56,16 @@ describe("game text markers", () => {
     expect(plainGameText(QUEST_ZH_TW, zhKeywords)).toBe("任務：擁有?層以上的雄心之鋼。 獎勵：雄心之鋼堆層乘以?倍。");
     expect(plainGameText(DUAL_WIELD_ZH_TW, {}, "…")).toBe("普攻會射出一道箭矢，施加…但威力減弱。增加…%總攻速。");
     expect(plainGameText(MYSTIC_PUNCH_ZH_TW, zhKeywords)).not.toMatch(/[@{}%]/);
+  });
+
+  it("gives a slot its cross-checked value and nothing for a slot nobody checked", () => {
+    const values = { Calc_Damage: { b: [40] }, "Amp*100": { b: [15] } };
+    expect(slotValue("@Calc_Damage@", values)).toEqual({ b: [40] });
+    expect(slotValue("@Amp*100@", values)).toEqual({ b: [15] });
+    expect(slotValue("@Amp@", values)).toBeNull();
+    expect(slotValue("@toString@", values)).toBeNull();
+    expect(slotValue("{{SpellName}}", values)).toBeNull();
+    expect(slotValue("@Calc_Damage@", undefined)).toBeNull();
   });
 
   it("reports unfilled values for number and name slots, not for a keyword it can resolve", () => {

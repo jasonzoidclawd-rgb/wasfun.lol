@@ -54,6 +54,17 @@ export function splitGameText(text: string, keywords: GameTextKeywords = {}): Ga
     .filter((part) => part.value !== "");
 }
 
+/**
+ * The value a description slot (`@Calc_Damage@`) was cross-checked to, from
+ * the augment's `description_values` (scripts/export_public_catalog.py
+ * publishes one only while two independent implementations agree on it).
+ */
+export function slotValue<V>(slot: string, values: Readonly<Record<string, V>> | null | undefined): V | null {
+  if (!values || !slot.startsWith("@") || !slot.endsWith("@")) return null;
+  const key = slot.slice(1, -1);
+  return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : null;
+}
+
 /** Plain-string form for places that cannot render markup (tooltips, meta, clips). */
 export function plainGameText(text: string, keywords: GameTextKeywords = {}, placeholder = "?"): string {
   return splitGameText(text, keywords)
