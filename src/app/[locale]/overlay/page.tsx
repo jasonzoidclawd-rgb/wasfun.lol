@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "overlay" });
   return {
-    ...pageMetadata({ locale, path: "/overlay", title: t("metaTitle"), description: t("lead") }),
+    ...pageMetadata({ locale, path: "/overlay", title: t("metaTitle"), description: t("metaDescription") }),
     // not indexed until there is something to download
     ...(overlayDownloadEnabled() ? {} : { robots: { index: false, follow: true } }),
   };

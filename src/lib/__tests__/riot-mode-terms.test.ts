@@ -113,7 +113,7 @@ SEARCH_ALIASES.vi = { form: /ARAM Hỗn Loạn \(ARAM Mayhem\)/g, keys: ENGLISH_
 // Mac", which matches no search at all.
 const OVERLAY_TITLE: Record<string, RegExp> = {
   en: /ARAM Mayhem Overlay/,
-  "zh-TW": /輔助工具/,
+  "zh-TW": /輔助程式/,
   "zh-CN": /助手/,
   ko: /칼바람 아수라장 증강 티어 프로그램/,
 };
