@@ -1,4 +1,5 @@
 import {
+  GA_FIRST_DAY,
   MIN_SAMPLE,
   detectableDifference,
   proportion,
@@ -183,7 +184,7 @@ export function RetentionSection({ reading }: { reading: RetentionReading }) {
     </details>
     <details className={styles.releaseDetails}>
       <summary>Weekly cohorts (Sunday to Saturday) · share back in week N</summary>
-      {reading.weekly ? <div className={styles.tableWrap}><table>
+      {reading.weekly?.length === 0 ? <p>No whole Sunday-to-Saturday week since {GA_FIRST_DAY} yet.</p> : reading.weekly ? <div className={styles.tableWrap}><table>
         <thead><tr><th scope="col">First week</th><th scope="col">Users</th>{[1, 2, 3, 4].map((n) => <th key={n} scope="col">Week {n}</th>)}</tr></thead>
         <tbody>{reading.weekly.map((cohort) => cohortRow(cohort, [1, 2, 3, 4], reading.end, 7))}</tbody>
       </table></div> : <p>Unavailable</p>}
