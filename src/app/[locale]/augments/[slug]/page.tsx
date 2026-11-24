@@ -63,7 +63,7 @@ import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
 import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { getStatsProvider } from "@/lib/data/stats-provider";
-import { augmentTooltip, championTooltips } from "@/lib/game-tooltips/data";
+import { augmentTooltip, championTooltips, type TooltipValue } from "@/lib/game-tooltips/data";
 import { abilityTerms, mentioningAbilities, wikiAbilityList, wikiNamedAbilities, type AbilityText } from "@/lib/augments/ability-mentions";
 import { GameTooltip } from "@/components/game/GameTooltip";
 
@@ -77,6 +77,7 @@ interface AugmentRecord extends LocalizedDescriptionRecord {
   type?: AugmentType;
   icon?: string;
   wikiDescription?: string;
+  description_values?: Record<string, TooltipValue>;
   kit_tags?: string[];
   name_zh_TW?: string;
   name_zh_CN?: string;
@@ -706,7 +707,7 @@ export default async function AugmentDetailPage({
                       {tgt("wikiFallback")}
                     </summary>
                     <p data-game-text className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
-                      {wikiParts ? <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} /> : <GameText text={description} />}
+                      {wikiParts ? <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} /> : <GameText text={description} values={augment.description_values} />}
                     </p>
                   </details>
                 )
@@ -723,7 +724,7 @@ export default async function AugmentDetailPage({
                   </p>
                 ) : description ? (
                   <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
-                    <GameText text={description} />
+                    <GameText text={description} values={augment.description_values} />
                   </p>
                 ) : locale !== "en" && augment.wikiDescription ? (
                   <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.55] text-[var(--color-text-secondary)]">

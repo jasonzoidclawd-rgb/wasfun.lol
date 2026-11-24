@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { GameText } from "@/components/augments/GameText";
+import type { TooltipValue } from "@/lib/game-tooltips/data";
 import { ChangeCard } from "@/components/augments/ChangeCard";
 import { SynergyPanel } from "@/components/augments/SynergyPanel";
 import { ChangeBadge, Delta, DeltaHead } from "@/components/ui/broadcast";
@@ -28,6 +29,8 @@ export type AugmentListRow = {
   /** champions a champion-restricted augment goes to; null when any champion gets it */
   onlyFor: number | null;
   desc: string;
+  /** cross-checked numbers for the description's slots (the augment's `description_values`) */
+  descValues?: Record<string, TooltipValue>;
   /** derived from availability.status on the server (augments/page.tsx) */
   status: "live" | "disabled" | "retired" | "unseen"; // availability.status; "unseen": live there, but in none of this patch's games the source measured
   wr: number | null;
@@ -324,7 +327,7 @@ export function BroadcastAugmentList({
             <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
               {r.desc && (
                 <p className="text-[15.5px] leading-[1.55] text-[#dcd8e4]">
-                  <GameText text={r.desc} />
+                  <GameText text={r.desc} values={r.descValues} />
                 </p>
               )}
               {r.changes.map((c) => (

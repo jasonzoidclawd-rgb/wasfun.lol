@@ -6,6 +6,7 @@ import { BroadcastAugmentList, type AugmentListRow } from "@/components/augments
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { readPatchClocks } from "@/lib/data/clocks";
+import type { TooltipValue } from "@/lib/game-tooltips/data";
 import { readAugmentsFile, readPatchNotesFile } from "@/lib/data/read-public-file";
 import type { PatchNotesData } from "@/lib/types";
 import { isConfirmedLive, isDisabled, isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
@@ -28,6 +29,7 @@ type CatalogAugment = LocalizedNameRecord &
     rarity: string;
     type?: string;
     kit_tags?: string[];
+    description_values?: Record<string, TooltipValue>;
     availability?: { status?: string };
     flags?: { lifecycle_patch?: string; lifecycle_event?: string };
     recentChanges?: { patch: string; changes: string[] };
@@ -102,6 +104,7 @@ export default async function AugmentsPage({
         kit: a.kit_tags ?? [],
         onlyFor: status === "live" && !unseen ? restrictedTo(offered, a.augmentId, s?.thin ?? true) : null,
         desc: localizedDescription(a, locale),
+        descValues: a.description_values,
         status: unseen ? "unseen" : status,
         wr: status === "live" ? (s?.wr ?? null) : null,
         pr: status === "live" ? (s?.pr ?? null) : null,
