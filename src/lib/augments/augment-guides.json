@@ -507,6 +507,39 @@
     },
     "crimson-cobalt": {
       "source": "3ac37829c9323324",
+      "basis": [
+        {
+          "riot": {
+            "values:Debuff_Duration": 4
+          },
+          "tooltip": [
+            "are marked for"
+          ],
+          "wiki": [
+            "Upgrades one of your champion's abilities"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Damage.0.StartValue": 100,
+            "formulas:Calc_Damage.0.EndValue": 250,
+            "formulas:Calc_Damage.1.Coefficient": 0.7,
+            "formulas:Calc_Damage.2.Coefficient": 0.35
+          },
+          "wiki": [
+            "Your next basic attack on-hit against a marked target consumes the mark",
+            "(+ 70% bonus AD) (+ 35% AP) bonus magic damage"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{8a7e6cfb}.0.Number": 0.65
+          },
+          "wiki": [
+            "reduce the upgraded ability's current cooldown by 65% of its total cooldown"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Upgrades one of your abilities: enemy champions it damages are marked for 4 seconds.",
@@ -577,6 +610,44 @@
     },
     "enchanting-butterflies": {
       "source": "c2413aafb9746c21",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{96606d80}.0.Number": 7
+          },
+          "wiki": [
+            "Healing or shielding an allied champion causes a Butterfly to gather around you, up to 7"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:SingleFireDamage.0.StartValue": 50,
+            "formulas:SingleFireDamage.0.EndValue": 100,
+            "formulas:SingleFireDamage.1.Coefficient": 0.01,
+            "formulas:SingleFireDamage.2.Coefficient": 300,
+            "formulas:SingleFireDamage.3.Coefficient": 0.1,
+            "formulas:RepeatDamageMod.0.Number": 0.75,
+            "formulas:{96606d80}.0.Number": 7
+          },
+          "wiki": [
+            "your next instance of damage against an enemy champion fires all of your collected Butterflies at them",
+            "for a total damage of 275 – 550 (based on level) (+ 55% AP) (+ 5.5% bonus health) (+ 16.5 per 1% heal and shield power)"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:SingleFireDamage.0.StartValue": 50,
+            "formulas:SingleFireDamage.0.EndValue": 100,
+            "formulas:SingleFireDamage.1.Coefficient": 0.01,
+            "formulas:SingleFireDamage.2.Coefficient": 300,
+            "formulas:SingleFireDamage.3.Coefficient": 0.1,
+            "formulas:RepeatDamageMod.0.Number": 0.75
+          },
+          "wiki": [
+            "all subsequent Butterflies dealing"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Healing or shielding an ally gathers a Butterfly around you, up to 7.",
@@ -647,6 +718,33 @@
     },
     "big-shot": {
       "source": "2369a4fe157b239b",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{5615d931}.0.Number": 0.75
+          },
+          "tooltip": [
+            "of your Attack Speed",
+            "is converted into"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{cdab7380}.0.Number": 0.25
+          },
+          "tooltip": [
+            "bonus Attack Damage"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{d130a2db}.0.Number": 0.35
+          },
+          "tooltip": [
+            "Critical Strike Damage"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Converts 75% of your total attack speed into critical strike damage.",
@@ -717,6 +815,34 @@
     },
     "tank-it-or-leave-it": {
       "source": "9311729a558f5456",
+      "basis": [
+        {
+          "riot": {
+            "values:MaxChance": 0.5
+          },
+          "tooltip": [
+            "using your Crit Chance"
+          ]
+        },
+        {
+          "riot": {
+            "values:DamageReduction": 0.2,
+            "values:SpellIDCD": 5
+          },
+          "wiki": [
+            "5 second cooldown per enemy spell cast instance"
+          ]
+        },
+        {
+          "riot": {
+            "values:CritChance": 0.25,
+            "values:MaxChance": 0.5
+          },
+          "tooltip": [
+            "Gain @CritChance*100@% Crit Chance"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Critical Defend Chance equals your critical strike chance, up to 50%.",
@@ -787,6 +913,37 @@
     },
     "upgrade-stormsurge": {
       "source": "f63c605a305b910c",
+      "basis": [
+        {
+          "riot": {
+            "values:BlastRadius": 350,
+            "values:PercentHealthBase": 0.1,
+            "values:PercentHealthPerAP": 0.0002
+          },
+          "wiki": [
+            "empowering Squall to strike the area around the primary target with lightning (350 radius) after its delay"
+          ]
+        },
+        {
+          "riot": {
+            "values:SpreadSquallOnBlast": 1
+          },
+          "tooltip": [
+            "Enemy champions caught in the initial blast are marked by"
+          ],
+          "wiki": [
+            "Subsequent blasts from these secondary targets do not inflict Squall to champions hit"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Gold.0.Number": 500
+          },
+          "wiki": [
+            "The item upgrade is permanent and is not lost if this augment is removed or replaced"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Upgrades Stormsurge so Squall strikes the area around the primary target with lightning (350 radius) after its delay, for magic damage equal to 10% (+2% per 100 AP) of the target's maximum health.",
@@ -857,6 +1014,39 @@
     },
     "mosh-monster": {
       "source": "078b6c62218e25dc",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{b6bcdeac}.0.StartValue": 300,
+            "formulas:{b6bcdeac}.0.EndValue": 750,
+            "formulas:SlowAmount.0.Number": 0.5,
+            "values:InitialAOESize": 350
+          },
+          "wiki": [
+            "slows enemies within 350 units of you by 50% while it is active"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{1eac1a3b}.0.StartValue": 15,
+            "formulas:{1eac1a3b}.0.EndValue": 30
+          },
+          "tooltip": [
+            "Getting takedowns permanently increases the Health gained by"
+          ]
+        },
+        {
+          "riot": {
+            "values:CountersPerUltKill": 3
+          },
+          "tooltip": [
+            "increases the area of the slow zone"
+          ],
+          "wiki": [
+            "tripled if the takedown was scored while your ultimate was active"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Casting your ultimate gives you 300 to 750 bonus health (by level) and slows enemies within 350 units of you by 50% while it is active.",
@@ -927,6 +1117,31 @@
     },
     "spell-split": {
       "source": "25f28d0c37b1e3fe",
+      "basis": [
+        {
+          "riot": {
+            "values:DelayTime": 0.25
+          },
+          "wiki": [
+            "empowering the ability's missile to split in two over 0.25 seconds upon reaching maximum range, or when recast"
+          ]
+        },
+        {
+          "wiki": [
+            "Each of the split missiles fire perpendicularly in opposite directions and apply the same effects to enemies they hit"
+          ]
+        },
+        {
+          "riot": {
+            "values:DamageDeductionRatio": 0.3,
+            "values:RecastDelay": 0.15
+          },
+          "wiki": [
+            "Subsequent missile hits from the same cast against the same enemy deal 30% damage",
+            "Recast can be used after 0.15 seconds of the initial cast"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Upgrades one ability that has a missile: when the missile reaches maximum range, or when you recast, it splits in two over 0.25 seconds.",

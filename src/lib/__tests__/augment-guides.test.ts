@@ -80,6 +80,10 @@ describe("augment key points", () => {
     expect(augmentGuide(slug, { wiki: null, riot: null }, "en")).toBeNull();
   });
 
+  test("every guide carries a per-point basis (CLAUDE.md: add a basis to new entries)", () => {
+    for (const [slug, entry] of entries) expect(entry.basis, slug).toBeDefined();
+  });
+
   test("a per-point basis is recorded for every point, never empty", () => {
     for (const [slug, entry] of entries) {
       if (!entry.basis) continue;
