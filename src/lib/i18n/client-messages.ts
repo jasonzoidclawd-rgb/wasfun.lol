@@ -22,7 +22,7 @@ export function clientMessages(messages: AbstractIntlMessages, scope: ClientMess
     keys.member = ["followFree", "seePlans", "following", "follow"];
   } else if (scope === "augment") {
     keys.augments = ["whoStrong", "whoWeak", "whoNone", "whoMoreLead", "whoMoreCta"];
-    keys.augList = ["synVsAll", "released", "patchN", "riotNotes", "noDiffLines"];
+    keys.augList = ["synVsAll", "released", "patchN", "riotNotes", "noDiffLines", "riotLinesEnglish"];
   }
   return Object.fromEntries(Object.entries(keys).map(([namespace, names]) => {
     const source = messages[namespace];

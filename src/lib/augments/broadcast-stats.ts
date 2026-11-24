@@ -220,12 +220,20 @@ export type AugmentChange = {
   url: string | null;
   /** before → after lines, when the notes give them */
   lines: { before: string | null; after: string | null }[];
+  /** the lines are Riot's own English patch-note bullets (no other language is collected) */
+  riotText?: boolean;
 };
 
 type ChangedFile = {
   patches: Record<
     string,
-    { status?: string; sources?: { patchNotes?: string; patchNotesPublishedAt?: string }; changed: { augmentId: string; evidence: string[] }[] }
+    {
+      status?: string;
+      sources?: { patchNotes?: string; patchNotesPublishedAt?: string };
+      changed: { augmentId: string; evidence: string[] }[];
+      /** Riot's own bullets per augment, as the English notes print them */
+      riotLines?: Record<string, string[]>;
+    }
   >;
 };
 
@@ -247,8 +255,9 @@ export function splitChangeLine(text: string): { before: string | null; after: s
 
 /**
  * Per-augment change history: this patch's change kind from Riot's notes
- * (changed-augments.json) plus any before/after lines the catalog carries
- * (`recentChanges`). Keyed by augmentId.
+ * (changed-augments.json) with Riot's own bullets for it when the notes were
+ * parsed for them (`riotLines`), plus any before/after lines the catalog
+ * carries (`recentChanges`). Keyed by augmentId.
  */
 export function buildChanges(
   changed: ChangedFile | null,
@@ -258,12 +267,14 @@ export function buildChanges(
   const push = (id: string, c: AugmentChange) => out.set(id, [...(out.get(id) ?? []), c]);
   for (const [patch, entry] of Object.entries(changed?.patches ?? {})) {
     for (const c of entry.changed) {
+      const riot = entry.riotLines?.[c.augmentId] ?? [];
       push(c.augmentId, {
         patch,
         kind: changeKind(c.evidence),
         date: entry.sources?.patchNotesPublishedAt?.slice(0, 10) ?? null,
         url: entry.sources?.patchNotes ?? null,
-        lines: [],
+        lines: riot.map(splitChangeLine),
+        ...(riot.length ? { riotText: true } : {}),
       });
     }
   }
@@ -271,7 +282,10 @@ export function buildChanges(
     if (!a.augmentId || !a.recentChanges?.changes?.length) continue;
     const lines = a.recentChanges.changes.map(splitChangeLine);
     const same = out.get(a.augmentId)?.find((c) => c.patch === a.recentChanges!.patch);
-    if (same) same.lines = lines;
+    if (same) {
+      same.lines = lines;
+      delete same.riotText;
+    }
     // no kind from Riot's notes for this one: say "update", never guess "balance"
     else push(a.augmentId, { patch: a.recentChanges.patch, kind: "update", date: null, url: null, lines });
   }
