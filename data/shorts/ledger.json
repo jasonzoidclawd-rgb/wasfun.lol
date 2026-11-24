@@ -851,7 +851,7 @@
     "id": "tk-37-grind-2623",
     "text": "同一場貪啃奇：15 分 35 秒（935 秒）死亡之後到比賽結束（1494 秒）沒再死，期間 19 殺 9 助攻；連殺數在 987、990、1015、1083、1131、1150、1157、1198、1255、1276、1297、1311、1349、1367、1413、1425、1454、1465、1473 秒依序到 1 至 19。",
     "source_kind": "owner_in_game",
-    "source_ref": "LCU match history timeline of game 462221664 (same game as TW2-462221664.rofl), read 2026-11-25: Tahm Kench is participant 4; his last CHAMPION_KILL as victim is at 935.0 s; after it he is killer in 19 events (986.8 ... 1472.9 s) and assister in 9 (1060.1, 1063.1, 1127.4, 1194.2, 1204.4, 1212.9, 1327.0, 1347.3, 1458.6 s). The 19 agrees with LARGEST_KILLING_SPREE 19 in the file header (two separate in-game records).",
+    "source_ref": "LCU match history timeline of game 462221664 (same game as TW2-462221664.rofl), read 2026-11-25: Tahm Kench is participant 4; his last CHAMPION_KILL as victim is at 935.0 s; after it he is killer in 19 events (986.8 ... 1472.9 s) and assister in 9 (1060.1, 1063.1, 1127.4, 1194.2, 1204.4, 1212.9, 1327.0, 1347.3, 1458.6 s). The timeline has 8 deaths for him (the last at 935.0 s), matching NUM_DEATHS 8 in the file header, and the 19 kills after it match LARGEST_KILLING_SPREE 19; the header gives only those totals, so the order (which kill is streak 1, 2, ... 19) is counted from the timeline alone. The replay client's own spree callouts do not follow this count after a seek (Tahm Kench is on a killing spree! at about 1455 s, on a rampage! at about 1465 s, where the timeline gives streak 17 and 18); a likely cause, not checked, is that the client rebuilds the streak from the replay keyframe it seeks to.",
     "checked_at": "2026-11-25",
     "patch": "26.23"
   },
