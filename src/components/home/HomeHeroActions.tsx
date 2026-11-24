@@ -49,7 +49,7 @@ export function HomeHeroActions({
       </div>
       {/* The two pages most searches mean ("augment list", "tier list"), one click from the first screen. */}
       <div className="mt-2.5 flex flex-wrap gap-2.5">
-        <Link href="/augments" className="bc-btn bc-btn-primary h-12 px-5 text-[16px]">
+        <Link href="/augments" className="bc-btn bc-btn-ghost h-12 px-5 text-[16px]">
           {labels.augments}
         </Link>
         <Link href="/tier-list" className="bc-btn bc-btn-ghost h-12 px-5 text-[16px]">
