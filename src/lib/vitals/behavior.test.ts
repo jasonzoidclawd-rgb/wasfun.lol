@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import {
+  checkChange,
+  cohortsFrom,
+  compareProportions,
+  compareRates,
+  dayReturn,
+  detectableDifference,
+  lastCompleteDay,
+  proportion,
+  templatesFrom,
+  weeksBetween,
+} from "./behavior";
+
+const row = (dims: string[], ...metrics: number[]) => ({
+  dimensionValues: dims.map((value) => ({ value })),
+  metricValues: metrics.map((value) => ({ value: String(value) })),
+});
+
+describe("rates and comparisons", () => {
+  it("gives the textbook Wilson interval and no rate for an empty denominator", () => {
+    // 5 of 10: Wilson 95% = 0.2366 to 0.7634 (Wilson 1927, the usual worked example)
+    const half = proportion(5, 10);
+    expect(half.rate).toBe(0.5);
+    expect(half.low).toBeCloseTo(0.2366, 3);
+    expect(half.high).toBeCloseTo(0.7634, 3);
+    expect(proportion(0, 0)).toEqual({ count: 0, total: 0, rate: null, low: null, high: null });
+  });
+
+  it("calls a difference only past the 95% line, and refuses thin samples", () => {
+    expect(compareProportions(proportion(50, 100), proportion(70, 100)).verdict).toBe("up");
+    expect(compareProportions(proportion(50, 100), proportion(55, 100)).verdict).toBe("flat");
+    expect(compareProportions(proportion(70, 100), proportion(50, 100)).verdict).toBe("down");
+    expect(compareProportions(proportion(5, 29), proportion(25, 29)).verdict).toBe("thin");
+    expect(compareRates({ count: 10, total: 100 }, { count: 40, total: 100 }).verdict).toBe("up");
+    expect(compareRates({ count: 10, total: 100 }, { count: 12, total: 100 }).verdict).toBe("flat");
+  });
+
+  it("says how big a difference the volume can show", () => {
+    expect(detectableDifference(29)).toBeNull();
+    // 2.8 × sqrt(0.5 / 150) ≈ 16.2 points for two weeks of ~150 augment views
+    expect(detectableDifference(150)).toBeCloseTo(16.2, 1);
+  });
+});
+
+describe("GA4 rows to page templates", () => {
+  it("groups every language of a page into one template", () => {
+    const templates = templatesFrom(
+      [
+        row(["/augments/bees", "scroll_50"], 3),
+        row(["/zh-TW/augments/bees", "scroll_50"], 2),
+        row(["/zh-TW/augments/bees", "internal_link"], 4),
+        row(["/ko", "scroll"], 1),
+        row(["/augments/bees", "not_ours"], 9),
+      ],
+      [row(["/augments/bees"], 6, 120), row(["/zh-TW/augments/bees"], 4, 80), row(["/ko"], 2, 10)],
+    );
+    expect(templates.map((t) => t.template)).toEqual(["augment", "home"]);
+    expect(templates[0]).toEqual({ template: "augment", views: 10, engagedSeconds: 20, events: { scroll_50: 5, internal_link: 4 } });
+  });
+});
+
+describe("retention cohorts", () => {
+  const rows = [
+    row(["c2026-11-21", "0000"], 20, 20), row(["c2026-11-21", "0001"], 4, 20), row(["c2026-11-21", "0007"], 1, 20),
+    row(["c2026-11-22", "0000"], 10, 10), row(["c2026-11-22", "0001"], 1, 10),
+    row(["c2026-11-23", "0000"], 30, 30),
+  ];
+
+  it("pools day-N returns only over cohorts that have reached day N", () => {
+    const cohorts = cohortsFrom(rows);
+    expect(cohorts.map((c) => [c.start, c.size])).toEqual([["2026-11-21", 20], ["2026-11-22", 10], ["2026-11-23", 30]]);
+    // last full day 11-23: the 11-23 cohort has no day 1 yet, so 5 of 30
+    expect(dayReturn(cohorts, 1, "2026-11-23")).toMatchObject({ count: 5, total: 30, cohorts: 2 });
+    expect(dayReturn(cohorts, 7, "2026-11-23")).toMatchObject({ count: 0, total: 0, rate: null, cohorts: 0 });
+    expect(dayReturn(cohorts, 7, "2026-11-28")).toMatchObject({ count: 1, total: 20, cohorts: 1 });
+  });
+
+  it("uses whole Sunday-to-Saturday weeks only", () => {
+    // 2026-11-21 is a Saturday, 11-22 a Sunday
+    expect(weeksBetween("2026-11-21", "2026-11-27", 6)).toEqual([]);
+    expect(weeksBetween("2026-11-21", "2026-12-08", 6)).toEqual([["2026-11-22", "2026-11-28"], ["2026-11-29", "2026-12-05"]]);
+  });
+
+  it("reads the last complete day in Taipei", () => {
+    expect(lastCompleteDay(new Date("2026-11-24T15:59:00Z"))).toBe("2026-11-23");
+    expect(lastCompleteDay(new Date("2026-11-24T16:01:00Z"))).toBe("2026-11-24");
+  });
+});
+
+describe("change ledger check", () => {
+  const change = { id: "#1", shipped: "2026-12-10", live: "2026-12-11", what: "test", template: "augment", metrics: ["scroll", "scroll_50", "engaged_seconds"] };
+  const windows: [string, string][] = [];
+  const request = async <T,>(_method: string, data: object): Promise<T> => {
+    const ranges = (data as { requests: { dateRanges: { startDate: string; endDate: string }[] }[] }).requests[0].dateRanges[0];
+    windows.push([ranges.startDate, ranges.endDate]);
+    const after = ranges.startDate >= "2026-12-11";
+    return { reports: [
+      { rows: [row(["/augments/bees", "scroll"], after ? 70 : 50), row(["/augments/bees", "scroll_50"], after ? 80 : 60)] },
+      { rows: [row(["/augments/bees"], 100, 3000)] },
+    ] } as T;
+  };
+
+  it("starts the before window no earlier than the metric's first event, and skips the shipped day", async () => {
+    // scroll_50 first seen 12-05: the before window is 12-05 to 12-09 for every metric
+    const seen = new Map([["scroll", "2026-11-21"], ["page_view", "2026-11-21"], ["scroll_50", "2026-12-05"]]);
+    const result = await checkChange(request, change, "2026-12-30", seen);
+    expect(result.window).toEqual({ before: ["2026-12-05", "2026-12-09"], after: ["2026-12-11", "2026-12-24"] });
+    expect(result.metrics.map((m) => [m.metric, m.verdict])).toEqual([["scroll", "up"], ["scroll_50", "up"], ["engaged_seconds", "flat"]]);
+    expect(result.metrics[2].tested).toBe(false);
+  });
+
+  it("reports no before data for an event that did not exist yet, and too early before going live", async () => {
+    const result = await checkChange(request, change, "2026-12-30", new Map([["scroll", "2026-11-21"], ["page_view", "2026-11-21"]]));
+    expect(result.metrics.every((m) => m.verdict === "no-before")).toBe(true);
+    const early = await checkChange(request, change, "2026-12-10", new Map());
+    expect(early.metrics.every((m) => m.verdict === "too-early")).toBe(true);
+  });
+});
+
+describe("the dashboard sections render the readings", () => {
+  it("shows counts with denominators, the too-few label and the ledger verdicts", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { BehaviorSection, RetentionSection } = await import("@/app/admin/vitals/BehaviorSections");
+    const behavior = renderToStaticMarkup(createElement(BehaviorSection, { reading: {
+      status: "ok", start: "2026-11-21", end: "2026-11-30", detailAvailable: false,
+      templates: [{ template: "augment", views: 200, engagedSeconds: 41.6, events: { scroll_50: 90, internal_link: 12 } },
+        { template: "home", views: 12, engagedSeconds: 9, events: { scroll_50: 3 } }],
+      augmentSections: [], augmentLinks: { to: [], section: [] },
+      changes: [{ id: "#9", shipped: "2026-11-24", live: "2026-11-25", what: "x", template: "augment",
+        window: { before: ["2026-11-21", "2026-11-23"], after: ["2026-11-25", "2026-11-30"] },
+        metrics: [{ metric: "scroll", before: "40% (40/100)", after: "60% (60/100)", verdict: "up", tested: true }] }],
+    } }));
+    expect(behavior).toContain("45% (38–52) · 90/200");
+    expect(behavior).toContain("25% · 3/12 · too few");
+    expect(behavior).toContain("Needs the GA4 custom dimension");
+    expect(behavior).toContain("Higher, beyond chance (95%)");
+    expect(behavior).toContain("about 14 percentage points");
+    expect(behavior).not.toMatch(/NaN|undefined/);
+    const retention = renderToStaticMarkup(createElement(RetentionSection, { reading: {
+      status: "ok", start: "2026-11-21", end: "2026-11-23", users: { new: 80, returning: 20 }, sessions: { new: 90, returning: 30 },
+      byCountry: [{ country: "Taiwan", new: 10, returning: 5 }], byLanguage: [{ locale: "zh-TW", new: 10, returning: 5 }],
+      daily: [{ start: "2026-11-21", size: 20, returned: [20, 4] }], weekly: [],
+      d1: { ...proportion(4, 20), cohorts: 1 }, d7: { ...proportion(0, 0), cohorts: 0 },
+    } }));
+    expect(retention).toContain("No cohort is 7 days old yet");
+    expect(retention).toContain("20% · 4/20 · too few");
+    expect(retention).not.toMatch(/NaN|undefined/);
+  });
+});

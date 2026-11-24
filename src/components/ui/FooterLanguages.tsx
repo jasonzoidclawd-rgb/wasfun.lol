@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { LOCALE_LABELS } from "@/components/ui/nav-config";
+import { track } from "@/lib/analytics";
 import { languageLinks, type LanguageLink } from "@/lib/i18n/language-links";
 
 /**
@@ -24,6 +25,7 @@ export function FooterLanguages() {
   const switchTo = (link: LanguageLink) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    track("locale_switch", { from: locale, to: link.locale, section: "footer" });
     router.replace(`${link.path}${window.location.search}${window.location.hash}`, { locale: link.locale });
   };
 

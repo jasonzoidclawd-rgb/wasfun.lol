@@ -1,0 +1,13 @@
+{
+  "$comment": "Changes whose effect on site behaviour /admin/vitals checks (docs/operations/site-behavior-loop.md). One row per change that went live: shipped = the day it reached production, live = the first full day after (Taipei); the shipped day belongs to neither window, template = the page template it changed (src/lib/page-templates.json), metrics = what it should move: scroll_25 | scroll_50 | scroll_75 | scroll (GA4's 90%) | section:<data-track-section> | next_page | engaged_seconds. The page compares up to 14 days before shipped with up to 14 days from live; the last three rows are shown. Add the row in the PR that makes the change.",
+  "changes": [
+    {
+      "id": "#449 + #453",
+      "shipped": "2026-11-24",
+      "live": "2026-11-25",
+      "what": "Augment pages: key points and builds on the first screen; key points on 7 more augments",
+      "template": "augment",
+      "metrics": ["scroll", "engaged_seconds"]
+    }
+  ]
+}

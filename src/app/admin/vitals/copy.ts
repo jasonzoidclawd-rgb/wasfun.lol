@@ -27,6 +27,8 @@ export const copy = {
   gaLandingPages: "Landing pages",
   analyticsHistoryUnavailable: "GA4 historical data unavailable",
   overlay: "Overlay",
+  behavior: "Behaviour",
+  retention: "Retention",
   revenue: "Revenue",
   health: "Data health",
   sessions: "Site sessions",

@@ -27,25 +27,36 @@ function breakdown(report: GoogleReport | undefined, dimension = 0): ReportRow[]
   });
 }
 
-export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
+export type AnalyticsRequest = <T>(method: string, data: object) => Promise<T>;
+
+/** The GA4 property id and the service account key file are both set on the server. */
+export function analyticsConfigured(): boolean {
   const property = process.env.WASFUN_GA_PROPERTY_ID?.trim();
-  const keyFile = process.env.WASFUN_GA_CREDENTIALS_FILE?.trim();
-  if (!property || !/^\d+$/.test(property) || !keyFile) return { status: "not-connected" } as const;
+  return Boolean(property && /^\d+$/.test(property) && process.env.WASFUN_GA_CREDENTIALS_FILE?.trim());
+}
+
+/** A Data API caller for the configured property; each call times out after 6.5 s. */
+export async function analyticsRequester(): Promise<AnalyticsRequest> {
+  const property = process.env.WASFUN_GA_PROPERTY_ID!.trim();
+  if (!client) {
+    const credentials: Credentials = JSON.parse(await readFile(process.env.WASFUN_GA_CREDENTIALS_FILE!.trim(), "utf8"));
+    client = new JWT({
+      email: credentials.client_email,
+      key: credentials.private_key,
+      scopes: ["https://www.googleapis.com/auth/analytics.readonly"],
+    });
+  }
+  const url = `https://analyticsdata.googleapis.com/v1beta/properties/${property}`;
+  return <T>(method: string, data: object) =>
+    client!.request<T>({ url: url + ":" + method, method: "POST", data, signal: AbortSignal.timeout(6500), timeout: 6500, retry: false })
+      .then(response => response.data);
+}
+
+export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
+  if (!analyticsConfigured()) return { status: "not-connected" } as const;
 
   try {
-    if (!client) {
-      const credentials: Credentials = JSON.parse(await readFile(keyFile, "utf8"));
-      client = new JWT({
-        email: credentials.client_email,
-        key: credentials.private_key,
-        scopes: ["https://www.googleapis.com/auth/analytics.readonly"],
-      });
-    }
-    const url = `https://analyticsdata.googleapis.com/v1beta/properties/${property}`;
-    const signal = AbortSignal.timeout(6500);
-    const request = <T>(method: string, data: object) =>
-      client!.request<T>({ url: url + ":" + method, method: "POST", data, signal, timeout: 6500, retry: false })
-        .then(response => response.data);
+    const request = await analyticsRequester();
     const historicalRange = [{ startDate: `${days}daysAgo`, endDate: "yesterday" }];
     const report = (dimensions: string[], metrics: string[], limit?: number) => ({
       dateRanges: historicalRange,

@@ -10,6 +10,7 @@ import { DonateButton } from "@/components/ui/DonateButton";
 import { LOCALE_LABELS, Logo, NAV_ITEMS, isNavActive } from "@/components/ui/nav-config";
 import { useSignedIn } from "@/lib/plans/usePlan";
 import { useSessionHint } from "@/lib/auth/useSessionHint";
+import { track } from "@/lib/analytics";
 
 export function Navbar() {
   const t = useTranslations("nav");
@@ -156,6 +157,7 @@ function LanguageMenu() {
               lang={loc}
               onClick={() => {
                 setOpen(false);
+                if (loc !== locale) track("locale_switch", { from: locale, to: loc, section: "nav" });
                 // keep ?checkout=success, #get and the like across the switch
                 router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: loc });
               }}
