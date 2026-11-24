@@ -838,5 +838,13 @@
     "source_ref": "public/data/abilities.json tahmkench passive An Acquired Taste, description and description_zh_TW. Re-checked 2026-11-24 against public/data/abilities.json on 26.23: description_zh_TW unchanged.",
     "checked_at": "2026-11-24",
     "patch": "26.23"
+  },
+  {
+    "id": "tk-37-footage-2623",
+    "text": "同一場回放的畫面：大約 10 分鐘時貪啃奇連拿三連殺、四連殺（遊戲自己的擊殺公告）；最後一分鐘的貪啃奇體型比旁邊的防禦塔還大。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
   }
 ]
