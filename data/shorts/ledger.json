@@ -721,7 +721,7 @@
   },
   {
     "id": "li-kills",
-    "text": "26.23 同一場大混戰：莉莉亞在 12:49 到 12:59 之間連殺三人；25:06 到 25:40 之間又拿下三殺。",
+    "text": "26.23 同一場大混戰：莉莉亞在 12:49 到 12:59 之間連殺三人（遊戲播報三連殺）；25:06 到 25:40 之間又擊殺三人（間隔較長，遊戲只播報雙殺）。",
     "source_kind": "owner_in_game",
     "source_ref": "The running client's /lol-match-history/v1/game-timelines/465464899 CHAMPION_KILL events with killerId 8 (Lillia), read 2026-11-24: 769.0, 776.0, 779.5 s; 1506.9, 1534.4, 1540.8 s; and 1650.4 s. The game's own banners are in the replay recorded with interfaceAnnounce; we looked at the frames.",
     "checked_at": "2026-11-24",
