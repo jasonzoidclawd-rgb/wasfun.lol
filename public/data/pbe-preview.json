@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
-  "observed_at": "2026-11-24T02:51:57.838972Z",
+  "observed_at": "2026-11-24T05:57:13.074977Z",
   "events": [
     {
       "entity_type": "augment",
@@ -76,7 +76,7 @@
         "values.SnowballDamageMinPercent": 0.5,
         "values.StunDuration": 1.0
       },
-      "detected_at": "2026-11-24T02:51:57.838972Z",
+      "detected_at": "2026-11-24T05:57:13.074977Z",
       "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -117,7 +117,7 @@
         "pool.enabled": true,
         "pool.listed": true
       },
-      "detected_at": "2026-11-24T02:51:57.838972Z",
+      "detected_at": "2026-11-24T05:57:13.074977Z",
       "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
