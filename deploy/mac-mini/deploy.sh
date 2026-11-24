@@ -81,6 +81,16 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Next.js keeps every page it serves in the live release's page cache and never
+# removes one (4.6 GB in 21 hours, 2026-11-24). Trim it on every run, before
+# the exits below, since most runs build nothing. The script ships with the
+# release (this file runs alone from state/), so a release without it skips.
+trim=$CURRENT/deploy/mac-mini/trim-route-cache.mjs
+if [ -f "$trim" ]; then
+  node "$trim" "$CURRENT/.next/server/route-cache" "${WASFUN_ROUTE_CACHE_CAP_MB:-2048}" \
+    || log "WARNING: could not trim the page cache"
+fi
+
 # Only the run that holds the lock may spend state/force: one that lost the
 # race above must leave it for the next run.
 force=false
