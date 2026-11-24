@@ -23,6 +23,8 @@ import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { AugmentMeta } from "@/components/augments/AugmentMeta";
 import { loadAugmentTagIndex, metaFor } from "@/lib/augments/tag-meta";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
+import { recentAugmentGroups } from "@/lib/augments/recent";
+import { NewAugments } from "@/components/augments/NewAugments";
 import { DeltaHead, TierLabel } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { isConfirmedLive } from "@/lib/augments/availability";
@@ -44,6 +46,7 @@ type AugmentRecord = LocalizedNameRecord & {
   icon: string;
   rarity: string;
   availability?: { status?: string };
+  flags?: { lifecycle_patch?: string; lifecycle_event?: string };
 };
 type ChangedFile = { patches: Record<string, { status?: string; changed: { augmentId: string; evidence: string[] }[] }> };
 
@@ -147,6 +150,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tagIndex = loadAugmentTagIndex();
   // Stats observed before the patch went live can't describe the changed augments yet.
   const statsPredatePatch = !!augStats?.dataDate && !!patch && patchDataState(augStats.dataDate, patchStartOf(patch)).predates;
+  // the newest augments: most searched augment pages are recent additions; most picked first within a patch
+  const tChamp = await getTranslations("champion");
+  const pickRate = (a: AugmentRecord) => (a.augmentId ? (augStats?.byId.get(a.augmentId)?.pr ?? -1) : -1);
+  const newGroups = recentAugmentGroups(augmentsFile.augments, patch, (a, b) => pickRate(b) - pickRate(a) || localizedName(a, locale).localeCompare(localizedName(b, locale), locale)).map((g) => ({
+    patch: g.patch,
+    augments: g.augments.map((a) => ({
+      slug: a.slug,
+      name: localizedName(a, locale),
+      icon: a.icon,
+      rarity: a.rarity,
+      rarityLabel: a.rarity === "prismatic" || a.rarity === "gold" || a.rarity === "silver" ? tChamp(a.rarity) : a.rarity,
+    })),
+  }));
   const changed = changeList.changed
     .map((c) => ({ a: byId.get(c.augmentId), kind: changeKind(c.evidence) }))
     .filter((x): x is { a: AugmentRecord; kind: ReturnType<typeof changeKind> } => !!x.a);
@@ -250,6 +266,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+
+      <NewAugments groups={newGroups} perGroup={6} allHref className="pt-14" />
 
       <div className="mx-auto max-w-[970px] pt-12">
         <V3AdSlot slot="v3-home" />

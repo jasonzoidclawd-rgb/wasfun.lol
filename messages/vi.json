@@ -553,7 +553,8 @@
     "eligibleLead": "Trong các trận ở phiên bản {patch} ({source}), chỉ {count} trên {roster} tướng đã chọn {name}. Các tướng khác không có ghi nhận.",
     "eligibleRule": "Trò chơi không công bố tướng nào nhận được hay kỹ năng nào được tính, nên danh sách này lấy từ các trận đã chơi, không phải dữ liệu của Riot.",
     "eligibleSpinNote": "Kỹ năng được làm nổi bật là kỹ năng mà mô tả của Riot nói là xoay ({marked} tướng).",
-    "eligibleWikiNote": "Kỹ năng có dấu † nằm trong danh sách cộng đồng của LoL Wiki, dấu ? là kỹ năng Wiki ghi đang chờ kiểm tra. Chưa kỹ năng nào được kiểm tra trong trận."
+    "eligibleWikiNote": "Kỹ năng có dấu † nằm trong danh sách cộng đồng của LoL Wiki, dấu ? là kỹ năng Wiki ghi đang chờ kiểm tra. Chưa kỹ năng nào được kiểm tra trong trận.",
+    "newSince": "Mới ở {patch}"
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",
@@ -1703,7 +1704,12 @@
     "synGames": "Số trận",
     "synError": "Không tải được cộng hưởng. Đóng và mở lại Lõi Nâng Cấp này để thử lại.",
     "kickerDate": "{count} đang có · số liệu đo ngày {date}",
-    "kickerNoStats": "{count} đang có"
+    "kickerNoStats": "{count} đang có",
+    "newTitle": "Lõi Nâng Cấp mới",
+    "newLead": "Được thêm trong ba bản cập nhật gần nhất, bản mới nhất trước. Mỗi lõi mở trang riêng: cách hoạt động, ai nên chọn và lên đồ gì.",
+    "newGroup": "Thêm ở {patch} · {count}",
+    "newMore": "Hiện thêm {count}",
+    "newAll": "Tất cả Lõi Nâng Cấp mới"
   },
   "planMeter": {
     "tabOpen": "Mở",

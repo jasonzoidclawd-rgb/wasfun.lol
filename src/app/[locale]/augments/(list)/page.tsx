@@ -20,6 +20,8 @@ import { localizedDescription, localizedName, type LocalizedDescriptionRecord, t
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { sameRelease } from "@/lib/patch";
+import { recentAugmentGroups } from "@/lib/augments/recent";
+import { NewAugments } from "@/components/augments/NewAugments";
 
 type CatalogAugment = LocalizedNameRecord &
   LocalizedDescriptionRecord & {
@@ -120,6 +122,14 @@ export default async function AugmentsPage({
     });
 
   const liveCount = rows.filter((r) => r.status === "live").length;
+  // the newest augments first: most of the searched augment pages are recent additions; most picked first within a patch
+  const tChamp = await getTranslations("champion");
+  const rarityLabel = (r: string) => (r === "prismatic" || r === "gold" || r === "silver" ? tChamp(r) : r);
+  const pickRate = (a: CatalogAugment) => (a.augmentId ? (stats?.byId.get(a.augmentId)?.pr ?? -1) : -1);
+  const newGroups = recentAugmentGroups(augments, patch, (a, b) => pickRate(b) - pickRate(a) || localizedName(a, locale).localeCompare(localizedName(b, locale), locale)).map((g) => ({
+    patch: g.patch,
+    augments: g.augments.map((a) => ({ slug: a.slug, name: localizedName(a, locale), icon: a.icon, rarity: a.rarity, rarityLabel: rarityLabel(a.rarity) })),
+  }));
   const tHome = await getTranslations("home");
   // Same rule as Home: were these rates measured before the live patch (whose changes the badges show)?
   const predates = !!stats?.dataDate && !!patch && patchDataState(stats.dataDate, patchStartOf(patch)).predates;
@@ -152,6 +162,7 @@ export default async function AugmentsPage({
           )}
         </>
       }
+      featured={<NewAugments groups={newGroups} perGroup={12} />}
       fresh={statsDate ? <StatsFreshLine measuredOn={stats?.dataDate ?? null}>{t("statsDate", { date: statsDate })}</StatsFreshLine> : null}
       ad={<V3AdSlot slot="v3-augments" />}
       moreAds={[

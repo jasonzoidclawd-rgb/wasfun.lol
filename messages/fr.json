@@ -553,7 +553,8 @@
     "eligibleLead": "Dans les parties du patch {patch} ({source}), {count} champions sur {roster} ont choisi {name}. Aucun autre champion n'en a.",
     "eligibleRule": "Le jeu ne publie ni qui peut l'obtenir ni quelles compétences comptent : cette liste vient des parties jouées, pas des données de Riot.",
     "eligibleSpinNote": "Les compétences mises en évidence sont celles dont la description de Riot dit qu'elles tournoient ({marked} champions).",
-    "eligibleWikiNote": "Les compétences marquées † figurent sur la liste communautaire du LoL Wiki, celles marquées ? y sont indiquées comme à tester. Aucune n'a été testée en jeu."
+    "eligibleWikiNote": "Les compétences marquées † figurent sur la liste communautaire du LoL Wiki, celles marquées ? y sont indiquées comme à tester. Aucune n'a été testée en jeu.",
+    "newSince": "Nouveau en {patch}"
   },
   "items": {
     "title": "Objets ARAM : Chaos",
@@ -1703,7 +1704,12 @@
     "synGames": "Parties",
     "synError": "La synergie n’a pas pu se charger. Fermez puis rouvrez cet augment pour réessayer.",
     "kickerDate": "{count} en jeu · stats mesurées le {date}",
-    "kickerNoStats": "{count} en jeu"
+    "kickerNoStats": "{count} en jeu",
+    "newTitle": "Nouveaux augments",
+    "newLead": "Ajoutés lors des trois derniers patchs, le plus récent en premier. Chacun ouvre sa page : fonctionnement, champions qui le prennent et objets construits.",
+    "newGroup": "Ajoutés en {patch} · {count}",
+    "newMore": "Afficher {count} de plus",
+    "newAll": "Tous les nouveaux augments"
   },
   "planMeter": {
     "tabOpen": "Ouvert",

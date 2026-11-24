@@ -89,6 +89,7 @@ export function BroadcastAugmentList({
   statsOn,
   deltaTitle,
   header,
+  featured,
   fresh,
   ad,
   moreAds,
@@ -102,6 +103,8 @@ export function BroadcastAugmentList({
   deltaTitle: string | null;
 
   header: React.ReactNode;
+  /** between the header and the tabs: the newest augments */
+  featured?: React.ReactNode;
   fresh: React.ReactNode;
   ad: React.ReactNode;
   /** further breaks down the long list, in order */
@@ -162,6 +165,8 @@ export function BroadcastAugmentList({
           className="bc-input w-[260px] max-w-full"
         />
       </div>
+
+      {featured && <div className="pb-8">{featured}</div>}
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--color-border-default)]">
         <div className="flex flex-wrap gap-x-6" role="group" aria-label={t("tabAll")}>

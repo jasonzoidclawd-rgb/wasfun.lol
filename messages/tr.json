@@ -553,7 +553,8 @@
     "eligibleLead": "{patch} yaması maçlarında ({source}) {roster} şampiyondan yalnızca {count} tanesi {name} seçti. Diğer şampiyonlar için kayıt yok.",
     "eligibleRule": "Oyun kimin alabileceğini ya da hangi yeteneklerin sayıldığını açıklamıyor; bu liste Riot verisinden değil, oynanmış maçlardan geliyor.",
     "eligibleSpinNote": "Vurgulanan yetenekler, Riot açıklamasında döndüğü yazanlardır ({marked} şampiyon).",
-    "eligibleWikiNote": "† işaretli yetenekler LoL Wiki'nin topluluk listesinde yer alır, ? işaretliler orada test bekliyor olarak geçer. Hiçbiri oyun içinde test edilmedi."
+    "eligibleWikiNote": "† işaretli yetenekler LoL Wiki'nin topluluk listesinde yer alır, ? işaretliler orada test bekliyor olarak geçer. Hiçbiri oyun içinde test edilmedi.",
+    "newSince": "{patch} ile yeni"
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",
@@ -1703,7 +1704,12 @@
     "synGames": "Maçlar",
     "synError": "Sinerji yüklenemedi. Tekrar denemek için bu eklentiyi kapatıp yeniden aç.",
     "kickerDate": "{count} canlı · istatistikler {date} tarihinde ölçüldü",
-    "kickerNoStats": "{count} canlı"
+    "kickerNoStats": "{count} canlı",
+    "newTitle": "Yeni eklentiler",
+    "newLead": "Son üç yamada eklenenler, en yeni yama önce. Her biri kendi sayfasını açar: nasıl çalıştığı, kimin aldığı ve ne dizildiği.",
+    "newGroup": "{patch} ile eklendi · {count}",
+    "newMore": "{count} tane daha göster",
+    "newAll": "Tüm yeni eklentiler"
   },
   "planMeter": {
     "tabOpen": "Açık",

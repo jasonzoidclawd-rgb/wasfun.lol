@@ -472,7 +472,8 @@
     "eligibleLead": "{source} の {patch} パッチの試合記録では、{roster} 体中この {count} 体だけが{name}を選んでいます。ほかのチャンピオンには記録がありません。",
     "eligibleRule": "誰が獲得できるか、どのスキルが対象かはゲーム側で公開されていません。このリストは Riot のデータではなく、実際の試合記録によるものです。",
     "eligibleSpinNote": "強調表示のスキルは、Riot のスキル説明に「回転」と書かれているものです（{marked} 体）。",
-    "eligibleWikiNote": "† 付きのスキルは LoL Wiki のコミュニティ一覧に載っているもの、? 付きは Wiki で検証待ちとされているものです。どれもゲーム内では検証されていません。"
+    "eligibleWikiNote": "† 付きのスキルは LoL Wiki のコミュニティ一覧に載っているもの、? 付きは Wiki で検証待ちとされているものです。どれもゲーム内では検証されていません。",
+    "newSince": "{patch} で新登場"
   },
   "items": {
     "title": "ランダムミッド：メイヘム アイテム",
@@ -1703,7 +1704,12 @@
     "synGames": "試合数",
     "synError": "シナジーを読み込めませんでした。このオーグメントを閉じて再度開いてください。",
     "kickerDate": "実装中 {count} · 統計 {date} 時点",
-    "kickerNoStats": "実装中 {count}"
+    "kickerNoStats": "実装中 {count}",
+    "newTitle": "新しいオーグメント",
+    "newLead": "直近3パッチで追加されたオーグメント（新しいパッチ順）。各ページで効果、向いているチャンピオン、ビルドを確認できます。",
+    "newGroup": "{patch} で追加 · {count}",
+    "newMore": "さらに {count} 件を表示",
+    "newAll": "新しいオーグメントをすべて見る"
   },
   "planMeter": {
     "tabOpen": "開放済み",
