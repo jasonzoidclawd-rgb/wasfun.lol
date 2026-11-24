@@ -1,0 +1,345 @@
+{
+  "header": [
+    "我的貪啃奇拿到",
+    "坦克引擎 [[c:tk-37-game-2623]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/tank-engine",
+  "music": {
+    "file": "sounds/music.wav",
+    "volume": 0.22,
+    "under_voice": 0.6
+  },
+  "scenes": [
+    {
+      "kind": "art",
+      "image": "cover_a.png",
+      "seconds": 1.5,
+      "sub": "*我的貪啃奇*",
+      "sfx": [
+        {
+          "at": 0.0,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.6
+        },
+        {
+          "at": 0.05,
+          "sound": "sounds/lib/impactMetal_heavy_000.wav",
+          "volume": 0.7
+        },
+        {
+          "at": 0.2,
+          "sound": "sounds/lib/tk_yummy.wav",
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-1440-1478.mp4",
+      "from": 1.5,
+      "say": "等等…最後一分鐘，我比旁邊的塔還大？！ [[c:tk-37-footage-2623]]",
+      "sub": "真實回放：*我比塔還大？！* [[c:tk-37-footage-2623]]",
+      "zoom": {
+        "at": 1.2,
+        "scale": 1.3,
+        "focus": [
+          0.3,
+          0.5
+        ]
+      },
+      "sticker": {
+        "image": "stickers/3654.png",
+        "at": 2.0
+      },
+      "sfx": [
+        {
+          "at": 1.2,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.8
+        },
+        {
+          "at": 2.0,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-590-622.mp4",
+      "say": "這場我三十七殺，最長連殺十九，我自己都傻眼 [[c:tk-37-game-2623]]",
+      "sub": "*37 殺*，連殺 *19*，我自己都傻眼 [[c:tk-37-game-2623]]",
+      "punches": [
+        {
+          "at": 0.6,
+          "scale": 1.12
+        },
+        {
+          "at": 1.7,
+          "scale": 1.12
+        }
+      ],
+      "sfx": [
+        {
+          "at": 0.6,
+          "sound": "sounds/lib/impactPunch_medium_000.wav",
+          "volume": 0.6
+        },
+        {
+          "at": 1.7,
+          "sound": "sounds/lib/impactPunch_medium_000.wav",
+          "volume": 0.6
+        }
+      ],
+      "sticker": {
+        "image": "stickers/3131.png",
+        "at": 2.7
+      },
+      "from": 6.0
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-100-115.mp4",
+      "from": 2.0,
+      "say": "全靠這張增幅：坦克引擎 [[c:tank-engine-2623]]",
+      "sub": "全靠：*坦克引擎* [[c:tank-engine-2623]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+        "name": "坦克引擎",
+        "text": "參與擊殺疊一層，每層最大生命和體型 +5%，死亡掉 65% 層數 [[c:tank-engine-2623]]",
+        "claim": "層數沒有上限 [[c:tank-engine-2623]]"
+      },
+      "sfx": [
+        {
+          "at": 0.0,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.5
+        },
+        {
+          "at": 0.25,
+          "sound": "sounds/lib/impactBell_heavy_000.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-100-115.mp4",
+      "say": "我每參與一次擊殺就疊一層，每層生命和體型加百分之五 [[c:tank-engine-2623]]",
+      "sub": "*參與擊殺疊一層*，每層 *生命、體型 +5%* [[c:tank-engine-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-100-115.mp4",
+      "say": "層數沒有上限，可是死一次掉百分之六十五，所以我絕對不能死 [[c:tank-engine-2623]]",
+      "sub": "*沒有上限*，死一次 *掉 65%*，我 *不能死* [[c:tank-engine-2623]]",
+      "sticker": {
+        "image": "stickers/4299.png",
+        "at": 3.3
+      },
+      "sfx": [
+        {
+          "at": 3.3,
+          "sound": "sounds/lib/error_003.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-590-622.mp4",
+      "from": 24.0,
+      "seconds": 7.2,
+      "say": "十分鐘左右，我先拿三殺…等等，還有一個！ [[c:tk-37-footage-2623]]",
+      "sub": "*三殺*…等等，*還有一個！* [[c:tk-37-footage-2623]]",
+      "bed": 0.3,
+      "punches": [
+        {
+          "at": 2.0,
+          "scale": 1.15
+        }
+      ],
+      "zoom": {
+        "at": 5.5,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "sfx": [
+        {
+          "at": 2.0,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.6
+        },
+        {
+          "at": 4.0,
+          "sound": "sounds/riser.wav",
+          "volume": 0.5
+        },
+        {
+          "at": 5.5,
+          "sound": "sounds/lib/impactMetal_heavy_000.wav",
+          "volume": 0.9
+        }
+      ],
+      "banners": [
+        {
+          "at": 5.5,
+          "text": "四殺！"
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4913.png",
+        "at": 5.7
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-1245-1285.mp4",
+      "from": 7.0,
+      "say": "十五分半我還是死了一次，層數掉一大半，超痛…之後我一次都沒再死，連殺十九個 [[c:tk-37-game-2623]] [[c:tk-37-stacks]] [[c:tank-engine-2623]]",
+      "sub": "15 分半死一次，層數 *掉一大半* 超痛… 之後 *沒再死*，*連殺 19* [[c:tk-37-game-2623]] [[c:tk-37-stacks]] [[c:tank-engine-2623]]",
+      "punches": [
+        {
+          "at": 1.3,
+          "scale": 1.1
+        },
+        {
+          "at": 6.9,
+          "scale": 1.15
+        }
+      ],
+      "sfx": [
+        {
+          "at": 1.3,
+          "sound": "sounds/lib/error_003.wav",
+          "volume": 0.6
+        },
+        {
+          "at": 6.8,
+          "sound": "sounds/lib/ann_legendary.wav",
+          "volume": 0.9
+        },
+        {
+          "at": 6.9,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.7
+        }
+      ],
+      "seconds": 8.2,
+      "sticker": {
+        "image": "stickers/4236.png",
+        "at": 1.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-1245-1285.mp4",
+      "say": "我的出裝：雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽 [[c:tk-37-items-2623]]",
+      "sub": "雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽 [[c:tk-37-items-2623]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:tk-37-items-2623]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "items/3084.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "items/3083.png",
+            "name": "好戰者鎧甲"
+          },
+          {
+            "image": "items/4633.png",
+            "name": "峽谷製造者"
+          },
+          {
+            "image": "items/3089.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "items/3135.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "items/3020.png",
+            "name": "法師之靴"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-1440-1478.mp4",
+      "from": 3.8,
+      "say": "最後我疊到三十五層以上，生命和體型帳面上多了百分之一百七十五 [[c:tk-37-stacks]] [[c:tank-engine-2623]]",
+      "sub": "終局 *35 層以上*：生命、體型 *+175%* [[c:tk-37-stacks]] [[c:tank-engine-2623]]",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.25,
+        "focus": [
+          0.35,
+          0.5
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.0,
+          "sound": "sounds/riser.wav",
+          "volume": 0.4
+        },
+        {
+          "at": 1.5,
+          "sound": "sounds/lib/impactMetal_heavy_000.wav",
+          "volume": 0.8
+        },
+        {
+          "at": 5.2,
+          "sound": "sounds/lib/tk_enormity.wav",
+          "volume": 1.0
+        }
+      ],
+      "seconds": 9.6,
+      "sticker": {
+        "image": "stickers/10146.png",
+        "at": 5.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tk-1440-1478.mp4",
+      "say": "坦克引擎跳出來，換你，選不選？留言告訴我",
+      "sub": "坦克引擎跳出來，*換你選不選？*",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/lunarrevel/em_lunarrevel_tahmkench_blep_inventory.png",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "at": 0.2,
+          "sound": "sounds/whoosh.wav",
+          "volume": 0.4
+        },
+        {
+          "at": 4.0,
+          "sound": "sounds/lib/tk_another_meal.wav",
+          "volume": 1.0
+        }
+      ],
+      "seconds": 5.6,
+      "from": 1.5
+    }
+  ]
+}

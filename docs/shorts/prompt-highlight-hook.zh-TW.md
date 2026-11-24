@@ -335,6 +335,16 @@ ffmpeg 量音量），沒有逐句聽聲音：
 不用別人的影視台詞或版權音樂；梗音只用 Riot 遊戲內的英雄語音（replay 錄得到的）。
 套到直式短片時，第 1、2、3、4 點最容易照做（renderer 已有 "zoom"、"build"、"sticker"）。
 
+## Jason 2026-11-24：用玩家的身分剪
+
+「when editing do it as if you were the player, feel involved, express the emotion」。
+
+- 旁白是打這場的「我」在當下的反應，不是第三人稱的解說員：「等等…我比旁邊的塔還大？！」，不是「他比塔還大」。
+- 每一拍先決定玩家這時的情緒（不敢相信、興奮、緊張、心痛、臭屁），貼圖、音效、英雄台詞都對著那個情緒和那句話出現，例如「我自己都傻眼」配傻眼表情。
+- 畫面還沒發生的事，旁白先賣關子（「三殺…等等，還有一個！」），真正的四殺用 "banners" 對在畫面發生的那一刻。
+- 第一人稱不能多說事實：每個數字照樣要有 ledger 出處，情緒句（「超痛」「我不能死」）不能帶新數字。
+- 範例：`data/shorts/boards/tahmkench-tank-engine-v5.zh-TW.json`。
+
 ## storyboard 骨架
 
 ```json
