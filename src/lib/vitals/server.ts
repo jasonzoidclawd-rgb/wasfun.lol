@@ -1,5 +1,6 @@
 import { loadGoogleAnalytics } from "./google-analytics";
-import { GUIDE_SLUGS, augmentGuide } from "@/lib/augments/augment-guides";
+import { GUIDE_SLUGS, guideStatus } from "@/lib/augments/augment-guides";
+import { riotAugmentRecord } from "@/lib/augments/riot-augment-record";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { readFile } from "node:fs/promises";
 import { readLiveActivity } from "./activity";
@@ -70,9 +71,15 @@ async function readPipeline() {
 }
 
 async function readHiddenGuides() {
-  const { augments } = await readAugmentsFile<{ augments: { slug: string; wikiDescription?: string }[] }>();
-  const sources = new Map(augments.map((augment) => [augment.slug, augment.wikiDescription]));
-  return GUIDE_SLUGS.filter((slug) => !augmentGuide(slug, sources.get(slug), "en"));
+  const { augments } = await readAugmentsFile<{ augments: { slug: string; augmentId?: string; wikiDescription?: string }[] }>();
+  const bySlug = new Map(augments.map((augment) => [augment.slug, augment]));
+  // "weapon-of-destiny" when every point is hidden, "bees (2)" when only point 2 is
+  return GUIDE_SLUGS.flatMap((slug) => {
+    const augment = bySlug.get(slug);
+    const status = guideStatus(slug, { wiki: augment?.wikiDescription, riot: riotAugmentRecord(augment?.augmentId) });
+    if (!status?.hidden.length) return [];
+    return [status.shown.length ? `${slug} (${status.hidden.map((h) => h.point + 1).join(", ")})` : slug];
+  });
 }
 
 export async function loadVitals(days: 7 | 30 | 90, country?: string) {

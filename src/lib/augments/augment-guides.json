@@ -1,8 +1,37 @@
 {
-  "_about": "Hand-written key points per augment (owner decision 2026-10-29). Each entry is bound to source = sha256(English wikiDescription.strip())[:16]; when the wiki text changes the page hides the entry until it is re-checked. Every language's numbers must match the English point (augment-guides.test.ts).",
+  "_about": "Hand-written key points per augment (owner decision 2026-10-29). basis (owner decision 2026-11-24), one per point: the Riot values (CommunityDragon augment values/formulas, data/internal/cdragon-augment-latest.json), Riot English tooltip fragments and English LoL Wiki sentences the point rests on; a point shows while all of them hold, and scripts/guide_drift.ts reports what moved and which point it hid. An entry without basis is bound to source = sha256(English wikiDescription.strip())[:16] and any wiki change hides it whole. Every language's numbers must match the English point (augment-guides.test.ts).",
   "augments": {
     "weapon-of-destiny": {
       "source": "ebfb3af2702e9251",
+      "basis": [
+        {
+          "wiki": [
+            "scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found"
+          ]
+        },
+        {
+          "riot": {
+            "values:GoldValue": 200
+          },
+          "tooltip": [
+            "When a champion you damaged within the last 3 seconds dies"
+          ],
+          "wiki": [
+            "shared equally among them"
+          ]
+        },
+        {
+          "riot": {
+            "values:GoldValue": 200,
+            "values:BaselineGoldAmp": 1000,
+            "values:UpgradeAP": 50,
+            "values:UpgradeMagicPenPercent": 0.09
+          },
+          "tooltip": [
+            "cannot be sold"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Before taking the augment, put the eligible Legendary item you want to upgrade in slot 1.",
@@ -73,6 +102,35 @@
     },
     "jeweled-bracelet": {
       "source": "c66516c5e4314e01",
+      "basis": [
+        {
+          "riot": {
+            "formulas:CritDamage.0.Number": 1.45
+          },
+          "tooltip": [
+            "{{SpellName}} can <crit>Critically Strike</crit>"
+          ],
+          "wiki": [
+            "145% + bonus critical strike damage"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:CritChance.0.Number": 0.25
+          },
+          "tooltip": [
+            "Critical Strike Chance"
+          ]
+        },
+        {
+          "tooltip": [
+            "{{SpellName}} can"
+          ],
+          "wiki": [
+            "Jeweled Gauntlet"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "One ability's damage can critically strike, for 145% damage plus your bonus critical strike damage.",
@@ -143,6 +201,39 @@
     },
     "stay-resolute": {
       "source": "45117361d3e29ea6",
+      "basis": [
+        {
+          "riot": {
+            "formulas:ARMR_Inc.0.Level1Value": 2,
+            "formulas:ARMR_Inc.0.Breakpoints.0.AdditionalBonusAtThisLevel": 1
+          },
+          "tooltip": [
+            "Damaging enemy champions with {{SpellName}} grants you"
+          ],
+          "wiki": [
+            "stacking infinitely"
+          ]
+        },
+        {
+          "riot": {
+            "values:SpellIDCD": 5
+          },
+          "tooltip": [
+            "based on their"
+          ],
+          "wiki": [
+            "bonus armor for physical and bonus magic resistance for magic"
+          ]
+        },
+        {
+          "riot": {
+            "values:AdditionalARMR": 20
+          },
+          "tooltip": [
+            "If this is not your first augment"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "Each time the upgraded ability damages an enemy champion, you permanently gain 2 to 3 armor or magic resist (by level), with no cap.",
@@ -213,6 +304,45 @@
     },
     "bees": {
       "source": "910d05b095efc485",
+      "basis": [
+        {
+          "riot": {
+            "values:AoE_Radius": 425,
+            "values:Damage_Duration": 2,
+            "formulas:{4b11fb1c}.0.StartValue": 15,
+            "formulas:{4b11fb1c}.0.EndValue": 10
+          },
+          "tooltip": [
+            "your next Ability hit against an enemy champion throws a beehive"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Damage.0.StartValue": 75,
+            "formulas:Calc_Damage.0.EndValue": 140,
+            "formulas:Calc_Damage.1.Coefficient": 1.5,
+            "formulas:Calc_Damage.2.Coefficient": 0.7,
+            "formulas:Calc_Slow.0.Number": 0.2,
+            "values:Damage_Duration": 2
+          },
+          "wiki": [
+            "(+ 150% bonus AD)"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{a21a0bfc}.0.Number": 0.4,
+            "values:Damage_Duration": 2,
+            "values:TicksPerSecond": 2
+          },
+          "tooltip": [
+            "On-Hit</OnHit> effects at"
+          ],
+          "wiki": [
+            "applied on-hit effects at 40% effectiveness"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "An ability hit on an enemy champion throws a beehive that swarms enemy champions in a 425 radius for 2 seconds, once every 15 to 10 seconds (by level).",
@@ -283,6 +413,30 @@
     },
     "jeweled-gauntlet": {
       "source": "484cfcb9108ef7a2",
+      "basis": [
+        {
+          "riot": {
+            "values:CritDamage": 1.45
+          },
+          "tooltip": [
+            "Your Abilities can <crit>Critically Strike</crit>"
+          ],
+          "wiki": [
+            "145% + bonus critical strike damage"
+          ]
+        },
+        {
+          "riot": {
+            "values:CritChance": 0.25,
+            "values:CritConverRatio": 0.00045
+          }
+        },
+        {
+          "wiki": [
+            "has no effect on abilities that can already critically strike"
+          ]
+        }
+      ],
       "points": {
         "en": [
           "All your abilities can critically strike, for 145% damage plus your bonus critical strike damage.",

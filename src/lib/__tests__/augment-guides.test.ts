@@ -33,14 +33,27 @@ describe("augment key points", () => {
     for (const [slug] of entries) expect(slugs.has(slug), slug).toBe(true);
   });
 
-  test("a guide shows only while the wiki text it was written from is current", () => {
-    const [slug, entry] = entries[0];
+  test("a guide without a per-point basis shows only while the whole wiki text it was written from is current", () => {
+    const legacy = entries.find(([, e]) => !e.basis);
     const wiki = "Some wiki text.";
     expect(sourceHash(`  ${wiki}\n`)).toBe(sourceHash(wiki));
+    expect(augmentGuide("no-such-augment", { wiki, riot: null }, "en")).toBeNull();
+    for (const [, entry] of entries) expect(entry.source).toMatch(/^[0-9a-f]{16}$/);
+    if (!legacy) return;
+    const [slug] = legacy;
     // bound to another text: hidden
-    expect(augmentGuide(slug, wiki, "en")).toBeNull();
-    expect(augmentGuide(slug, null, "en")).toBeNull();
-    expect(augmentGuide("no-such-augment", wiki, "en")).toBeNull();
-    expect(entry.source).toMatch(/^[0-9a-f]{16}$/);
+    expect(augmentGuide(slug, { wiki, riot: null }, "en")).toBeNull();
+    expect(augmentGuide(slug, { wiki: null, riot: null }, "en")).toBeNull();
+  });
+
+  test("a per-point basis is recorded for every point, never empty", () => {
+    for (const [slug, entry] of entries) {
+      if (!entry.basis) continue;
+      expect(entry.basis, slug).toHaveLength(entry.points.en.length);
+      entry.basis.forEach((b, i) => {
+        const size = Object.keys(b.riot ?? {}).length + (b.tooltip?.length ?? 0) + (b.wiki?.length ?? 0);
+        expect(size, `${slug} point ${i + 1}`).toBeGreaterThan(0);
+      });
+    }
   });
 });

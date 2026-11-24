@@ -196,6 +196,10 @@ a checked-in snapshot only drifts.
   pinned by `guides.test.ts`): only facts sourced from Riot's text, the data
   feeds or a watched clip; what can't be sourced is left out, not hedged; never
   mention the owner, the pipeline or how the text was checked.
+- Augment key points (`src/lib/augments/augment-guides.json`) carry a `basis` per
+  point: the Riot values, Riot tooltip fragments and wiki sentences it rests on.
+  A point hides when one moves; Update Data's `guide-drift` issue says what moved
+  and which point it hid (`scripts/guide_drift.ts`). Add a basis to new entries.
 - Buff/nerf and number-change claims come from diffing CommunityDragon raw values
   and formulas (`docs/operations/patch-day-checklist.zh-TW.md` step 2a).
 - An augment's patch label is the patch it went live in; never write "removed"
