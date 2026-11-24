@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-  "observed_at": "2026-11-23T13:18:17.028445Z",
+  "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
+  "observed_at": "2026-11-24T01:17:30.488518Z",
   "status": "fresh",
   "events": [
     {
@@ -188,6 +188,92 @@
     },
     {
       "after": {
+        "formulas.{a3239fe6}.ModifiedGameCalculation": "SnowballDamage",
+        "formulas.{a3239fe6}.Multiplier.DataValue": "{06ebf8bf}",
+        "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. Based on distance traveled, it <status>Stuns</status> enemy champions for up to @StunDuration@ second, deals an additional <magicDamage>@SnowballDamageMin@ to @SnowballDamage@ damage</magicDamage>. and <status>Knocks Back</status> enemy champions.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
+        "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": 180.0,
+        "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": 180.0,
+        "values.KnockbackDistance": 120.0,
+        "values.KnockbackSpeed": 500.0,
+        "values.MinKnockbackDistance": 50.0,
+        "values.MinStunDuration": 0.25,
+        "values.MissileGrowthDistanceRatio": 0.6,
+        "values.MissileStartSizeRatio": 0.2,
+        "values.MissileStartSpeedRatio": 0.4,
+        "values.SnowballDamageMinPercent": 0.5,
+        "values.StunDuration": 1.0
+      },
+      "before": {
+        "formulas.{a3239fe6}.ModifiedGameCalculation": null,
+        "formulas.{a3239fe6}.Multiplier.DataValue": null,
+        "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. It <status>Slows</status> enemies for @MoveSpeedModTooltip*100@% for @SlowDuration@ seconds, <status>Knocks Up</status> for @KnockUpDuration@ seconds, and deals an additional <magicDamage>@SnowballDamage@ damage</magicDamage>.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
+        "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": null,
+        "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": null,
+        "values.KnockbackDistance": null,
+        "values.KnockbackSpeed": null,
+        "values.MinKnockbackDistance": null,
+        "values.MinStunDuration": null,
+        "values.MissileGrowthDistanceRatio": null,
+        "values.MissileStartSizeRatio": null,
+        "values.MissileStartSpeedRatio": null,
+        "values.SnowballDamageMinPercent": null,
+        "values.StunDuration": null
+      },
+      "branch": "pbe",
+      "canonical_id": "BiggestSnowballEver",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.23.8413489+branch.releases-16-23.content.release",
+        "target_branch": "pbe",
+        "target_version": "16.24.8412701+branch.main.content.beta"
+      },
+      "detected_at": "2026-11-24T01:17:30.488518Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "formulas.{a3239fe6}.ModifiedGameCalculation",
+        "formulas.{a3239fe6}.Multiplier.DataValue",
+        "tooltip",
+        "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth",
+        "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth",
+        "values.KnockbackDistance",
+        "values.KnockbackSpeed",
+        "values.MinKnockbackDistance",
+        "values.MinStunDuration",
+        "values.MissileGrowthDistanceRatio",
+        "values.MissileStartSizeRatio",
+        "values.MissileStartSpeedRatio",
+        "values.SnowballDamageMinPercent",
+        "values.StunDuration"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "de": "Der größte Schneeball aller Zeiten",
+        "en": "Biggest Snowball Ever",
+        "es": "Gigantobola de Nieve",
+        "fr": "Boule de neige géante",
+        "ja": "超特大の雪玉！",
+        "ko": "데굴데굴 눈덩이!",
+        "pl": "Największa Śnieżka na Świecie",
+        "pt-BR": "A Maior Bola de Neve de Todas!",
+        "ru": "Огромный снежный ком",
+        "tr": "Büsbüyük Kartopu",
+        "vi": "Cầu Tuyết Trong Truyền Thuyết",
+        "zh-CN": "史上最大雪球",
+        "zh-TW": "巨無霸雪球"
+      },
+      "slug": "biggest-snowball-ever",
+      "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-16.24.8412701+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-16.24.8412701+branch.main.content.beta",
+      "last_seen_at": "2026-11-24T01:17:30.488518Z"
+    },
+    {
+      "after": {
         "values.Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": 180.0,
         "values.Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": 180.0,
         "values.KnockbackDistance": 120.0,
@@ -256,8 +342,8 @@
       "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-16.24.8412701+branch.main.content.beta",
       "last_seen_at": "2026-11-23T13:18:17.028445Z"
     },
     {
@@ -2462,11 +2548,11 @@
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.23.8406595+branch.releases-16-23.content.release",
+        "base_version": "16.23.8413489+branch.releases-16-23.content.release",
         "target_branch": "pbe",
-        "target_version": "16.24.8407700+branch.main.content.beta"
+        "target_version": "16.24.8412701+branch.main.content.beta"
       },
-      "detected_at": "2026-11-23T13:18:17.028445Z",
+      "detected_at": "2026-11-24T01:17:30.488518Z",
       "entity_type": "augment",
       "fields_changed": [
         "pool.enabled",
@@ -2491,12 +2577,12 @@
         "zh-TW": "高能量場域"
       },
       "slug": "surge-field",
-      "source_patch_label": "pbe-cycle-16.24.8407700+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
-      "observed_cycles": 5,
-      "last_seen_cycle": "pbe-cycle-16.24.8407700+branch.main.content.beta",
-      "last_seen_at": "2026-11-23T13:18:17.028445Z"
+      "observed_cycles": 6,
+      "last_seen_cycle": "pbe-cycle-16.24.8412701+branch.main.content.beta",
+      "last_seen_at": "2026-11-24T01:17:30.488518Z"
     },
     {
       "after": {

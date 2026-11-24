@@ -1818,6 +1818,45 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-GeCBJZVie2k-katarina-archmage-we-loop",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "卡特琳娜拿大法師、技能急速約 180 時，點 E 1 級 W 4 級（或 E 2 級 W 5 級）就能 W、E 互刷。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "katarina",
+   "first_seen_at": "2026-11-23",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=GeCBJZVie2k",
+     "at": "0:31"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/abilities.json katarina W [15,14,13,12,11], E [12,11,10,9,8]; data/internal/champion-spell-numbers.json 55 KatarinaEWrapper DataCooldown [13,12,...], TooltipDaggerReduction 0.78-1.0",
+     "note": "算出來（未驗證）：退基礎冷卻時 E 1 級每放一次退 3.6 秒，W 4 級在 180 急速下冷卻 4.29 秒，一次退不滿；而且大法師退給隨機一招，不是固定給 W。互刷主要靠撿匕首讓 E 冷卻減 78% 以上，大法師只是加速。退的是基礎還是急速後冷卻看 V31。另一個缺口：E 1 級冷卻 abilities.json 寫 12 秒、CDragon DataCooldown 寫 13 秒，兩份不一致。"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "算出來（未驗證）：退基礎冷卻時 E 1 級每放一次退 3.6 秒，W 4 級在 180 急速下冷卻 4.29 秒，一次退不滿；而且大法師退給隨機一招，不是固定給 W。互刷主要靠撿匕首讓 E 冷卻減 78% 以上，大法師只是加速。退的是基礎還是急速後冷卻看 V31。另一個缺口：E 1 級冷卻 abilities.json 寫 12 秒、CDragon DataCooldown 寫 13 秒，兩份不一致。",
+   "predictions": [
+    {
+     "hypothesis": "大法師退 E 基礎冷卻的 30%（E 1 級 12 秒）",
+     "formula": "0.3 × 12",
+     "expected": 3.6
+    },
+    {
+     "hypothesis": "大法師退 E 急速後冷卻的 30%",
+     "formula": "0.3 × 12 × 100/280",
+     "expected": 1.29
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-HTHWKB-Fyjc-caitlyn-traps-archmage-r",
    "bucket": "exploit",
    "kind": "interaction",
@@ -2209,6 +2248,112 @@
    "gap": "需要遊戲內實測",
    "test": null,
    "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-GsoniQSNkvM-tahm-heartsteel-passive",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "塔姆一定要出心之鋼：心之鋼讓他變大，被動傷害也跟著變高。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "tahmkench",
+   "first_seen_at": "2026-11-23",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=GsoniQSNkvM",
+     "at": "0:45"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchPassive TotalDamage; scripts/spell_formula.py champion tahmkench P TotalDamage",
+     "note": "方向對、原因不對：被動傷害公式是等級成長 + 4% 額外生命（另加 AP × 每 100 額外生命 1.25%），裡面沒有體型。心之鋼加的是生命，傷害是因為生命變多才升：18 級、0 AP 時額外生命 0 → 60、2000 → 140（spell_formula 算出，未在遊戲內量過）。"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-GsoniQSNkvM-tahm-size-q-range",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "塔姆體型越大（心之鋼疊越多），Q 舌頭的距離越長。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "tahmkench",
+   "first_seen_at": "2026-11-23",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=GsoniQSNkvM",
+     "at": "0:47"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchQ (no range value); data/internal/cdragon-item-latest.json 223084 Heartsteel Goliath",
+     "note": "缺口：我們的檔案沒有塔姆 Q 的施放距離，心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "缺口：我們的檔案沒有塔姆 Q 的施放距離，心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43",
+   "predictions": [
+    {
+     "hypothesis": "Q 距離固定，不隨體型變",
+     "formula": "距離不變 → 原本打不到的點仍打不到",
+     "expected": 0
+    },
+    {
+     "hypothesis": "Q 距離隨體型變長",
+     "formula": "距離 × 體型倍率 > 原距離 → 記號點打得到",
+     "expected": 10
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-Mb0T-QpALmE-ekko-w-rank1-archmage",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "艾克配大法師時 W 只點 1 級：1 級 W 冷卻 22 秒最長，每放一次退給別招的秒數最多，W、R 能互相刷新。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "ekko",
+   "first_seen_at": "2026-11-23",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=Mb0T-QpALmE",
+     "at": "0:26"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/abilities.json ekko W cooldown [22,20,18,16,14], R cooldown [110,80,50]; public/data/augments.json archmage wikiDescription; data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+     "note": "W 1 級 22 秒和我們的檔案一致。點 1 級有沒有用全看 V31（大法師退基礎冷卻還是急速後冷卻）：退基礎時 W 1 級每放一次退 6.6 秒，5 級只退 4.2 秒；退急速後時 260 急速下只剩 1.83 秒，點幾級差不多。另外大法師退給「隨機」另一招，W、R 不是固定互刷。"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "W 1 級 22 秒和我們的檔案一致。點 1 級有沒有用全看 V31（大法師退基礎冷卻還是急速後冷卻）：退基礎時 W 1 級每放一次退 6.6 秒，5 級只退 4.2 秒；退急速後時 260 急速下只剩 1.83 秒，點幾級差不多。另外大法師退給「隨機」另一招，W、R 不是固定互刷。",
+   "predictions": [
+    {
+     "hypothesis": "大法師退放出那招基礎冷卻的 30%",
+     "formula": "0.3 × 22",
+     "expected": 6.6
+    },
+    {
+     "hypothesis": "大法師退急速後冷卻的 30%",
+     "formula": "0.3 × 22 × 100/(100+100)",
+     "expected": 3.3
+    }
+   ],
    "related": []
   },
   {
@@ -3735,6 +3880,30 @@
    "verdict": "open",
    "gap": "影片說牙仙子疊高後參與擊殺能退 100% 大招；226696 版說明只剩大招傷害 +20%，wiki 同段寫 Flux 已移除",
    "test": "自訂大混戰：只買公理弧刃（18 穿甲），放大後參與擊殺，讀大招冷卻退回比例：14.5% = 有 Flux、0 = 沒有",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V43",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "塔姆體型變大（心之鋼）會不會讓 Q 距離變長（creator lead xianyanbao GsoniQSNkvM 0:47）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-24",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V43"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說心之鋼越疊舌頭越長；我們的檔案沒有 Q 施放距離，心之鋼「巨人」只寫依總生命變大、沒有倍率，體型影不影響技能距離決定塔姆該不該硬出心之鋼",
+   "test": "自訂大混戰：塔姆 Q 1 級，沒買心之鋼時退到 Q 剛好打不到敵方機器人處做記號；買心之鋼、總生命 4000 以上後站回記號放 Q 10 次：0 次打中 = 距離固定、10 次 = 隨體型變長",
    "who": "J",
    "state": "開放",
    "lead": null,
