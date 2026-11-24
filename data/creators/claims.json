@@ -1816,5 +1816,126 @@
   "not_formula": "還沒上線的改動，沒有數字可量；等 Riot 正式公告（patch notes 或開發者影片原文）出來後改成 official，上線後在遊戲內確認等級上限和裝備欄數",
   "patch": "26.23",
   "checked_at": "2026-11-22"
+ },
+ {
+  "id": "xianyanbao-GsoniQSNkvM-tahm-heartsteel-passive",
+  "creator": "xianyanbao",
+  "video_id": "GsoniQSNkvM",
+  "url": "https://www.youtube.com/watch?v=GsoniQSNkvM",
+  "t": "0:45",
+  "claim": "塔姆一定要出心之鋼：心之鋼讓他變大，被動傷害也跟著變高。",
+  "champion": "tahmkench",
+  "kind": "mechanic",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchPassive TotalDamage; scripts/spell_formula.py champion tahmkench P TotalDamage",
+    "note": "方向對、原因不對：被動傷害公式是等級成長 + 4% 額外生命（另加 AP × 每 100 額外生命 1.25%），裡面沒有體型。心之鋼加的是生命，傷害是因為生命變多才升：18 級、0 AP 時額外生命 0 → 60、2000 → 140（spell_formula 算出，未在遊戲內量過）。"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-11-23"
+ },
+ {
+  "id": "xianyanbao-GsoniQSNkvM-tahm-size-q-range",
+  "creator": "xianyanbao",
+  "video_id": "GsoniQSNkvM",
+  "url": "https://www.youtube.com/watch?v=GsoniQSNkvM",
+  "t": "0:47",
+  "claim": "塔姆體型越大（心之鋼疊越多），Q 舌頭的距離越長。",
+  "champion": "tahmkench",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchQ (no range value); data/internal/cdragon-item-latest.json 223084 Heartsteel Goliath",
+    "note": "缺口：我們的檔案沒有塔姆 Q 的施放距離，心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43"
+   }
+  ],
+  "measure": "自訂大混戰：塔姆 Q 1 級、不買心之鋼時往後退到 Q 剛好打不到敵方機器人的位置做記號；買心之鋼並把總生命疊到 4000 以上後，站回記號放 Q 10 次，數打中幾次",
+  "predictions": [
+   {
+    "hypothesis": "Q 距離固定，不隨體型變",
+    "formula": "距離不變 → 原本打不到的點仍打不到",
+    "expected": 0
+   },
+   {
+    "hypothesis": "Q 距離隨體型變長",
+    "formula": "距離 × 體型倍率 > 原距離 → 記號點打得到",
+    "expected": 10
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-11-23"
+ },
+ {
+  "id": "xianyanbao-Mb0T-QpALmE-ekko-w-rank1-archmage",
+  "creator": "xianyanbao",
+  "video_id": "Mb0T-QpALmE",
+  "url": "https://www.youtube.com/watch?v=Mb0T-QpALmE",
+  "t": "0:26",
+  "claim": "艾克配大法師時 W 只點 1 級：1 級 W 冷卻 22 秒最長，每放一次退給別招的秒數最多，W、R 能互相刷新。",
+  "champion": "ekko",
+  "augment": "archmage",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/abilities.json ekko W cooldown [22,20,18,16,14], R cooldown [110,80,50]; public/data/augments.json archmage wikiDescription; data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+    "note": "W 1 級 22 秒和我們的檔案一致。點 1 級有沒有用全看 V31（大法師退基礎冷卻還是急速後冷卻）：退基礎時 W 1 級每放一次退 6.6 秒，5 級只退 4.2 秒；退急速後時 260 急速下只剩 1.83 秒，點幾級差不多。另外大法師退給「隨機」另一招，W、R 不是固定互刷。"
+   }
+  ],
+  "measure": "自訂大混戰：艾克 W 1 級、把面板急速湊到 100，大招放掉後放 W，大法師抽中大招那次記下大招冷卻跳掉幾秒",
+  "predictions": [
+   {
+    "hypothesis": "大法師退放出那招基礎冷卻的 30%",
+    "formula": "0.3 × 22",
+    "expected": 6.6
+   },
+   {
+    "hypothesis": "大法師退急速後冷卻的 30%",
+    "formula": "0.3 × 22 × 100/(100+100)",
+    "expected": 3.3
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-11-23"
+ },
+ {
+  "id": "fytzjy-GeCBJZVie2k-katarina-archmage-we-loop",
+  "creator": "fytzjy",
+  "video_id": "GeCBJZVie2k",
+  "url": "https://www.youtube.com/watch?v=GeCBJZVie2k",
+  "t": "0:31",
+  "claim": "卡特琳娜拿大法師、技能急速約 180 時，點 E 1 級 W 4 級（或 E 2 級 W 5 級）就能 W、E 互刷。",
+  "champion": "katarina",
+  "augment": "archmage",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/abilities.json katarina W [15,14,13,12,11], E [12,11,10,9,8]; data/internal/champion-spell-numbers.json 55 KatarinaEWrapper DataCooldown [13,12,...], TooltipDaggerReduction 0.78-1.0",
+    "note": "算出來（未驗證）：退基礎冷卻時 E 1 級每放一次退 3.6 秒，W 4 級在 180 急速下冷卻 4.29 秒，一次退不滿；而且大法師退給隨機一招，不是固定給 W。互刷主要靠撿匕首讓 E 冷卻減 78% 以上，大法師只是加速。退的是基礎還是急速後冷卻看 V31。另一個缺口：E 1 級冷卻 abilities.json 寫 12 秒、CDragon DataCooldown 寫 13 秒，兩份不一致。"
+   }
+  ],
+  "measure": "自訂大混戰：卡特 E 1 級、W 4 級、面板急速湊到 180，W 在冷卻時放 E，大法師抽中 W 那次記下 W 冷卻跳掉幾秒",
+  "predictions": [
+   {
+    "hypothesis": "大法師退 E 基礎冷卻的 30%（E 1 級 12 秒）",
+    "formula": "0.3 × 12",
+    "expected": 3.6
+   },
+   {
+    "hypothesis": "大法師退 E 急速後冷卻的 30%",
+    "formula": "0.3 × 12 × 100/280",
+    "expected": 1.29
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-11-23"
  }
 ]
