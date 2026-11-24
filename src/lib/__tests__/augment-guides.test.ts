@@ -51,6 +51,16 @@ describe("augment key points", () => {
     }
   });
 
+  test("a point never shows a two-decimal percentage (scripts/lint_rendered_html.py fails the build on one)", () => {
+    for (const [slug, entry] of entries) {
+      for (const locale of LOCALES) {
+        for (const point of entry.points[locale]) {
+          expect(point, `${slug} ${locale}`).not.toMatch(/(?<![\d.,])\d+[.,]\d{2}\s*%|%\s*\d+[.,]\d{2}(?!\d)/);
+        }
+      }
+    }
+  });
+
   test("every guide names an augment in the catalog", () => {
     const { augments } = JSON.parse(readFileSync(path.join(process.cwd(), "public/data/augments.json"), "utf-8")) as { augments: { slug: string }[] };
     const slugs = new Set(augments.map((a) => a.slug));
