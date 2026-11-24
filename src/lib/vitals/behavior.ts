@@ -395,7 +395,7 @@ export async function loadRetention(days: 7 | 30 | 90, now = new Date()): Promis
       weeks.length ? request<Report>("runReport", cohortRequest(
         weeks.map(([a, b]) => ({ name: `c${a}`, dimension: "firstSessionDate", dateRange: { startDate: a, endDate: b } })),
         "WEEKLY", 4, "cohortNthWeek",
-      )).catch(() => null) : Promise.resolve(null),
+      )).catch(() => null) : Promise.resolve({ rows: [] } as Report),
     ]);
     const [totals, countries, landings] = overview.reports;
     const split = (rows: Row[] | undefined, metricIndex = 0) => {
