@@ -314,6 +314,7 @@ RIOT_FONTS = {"latin": CDRAGON + "game/assets/ux/fonts/beaufortforlol-bold.otf",
               "cjk": CDRAGON + "game/assets/ux/fonts/fzxhyszk.ttf"}
 TEXT_ICON = CDRAGON + "plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol/{}/{}.png"
 GAMEPLAY_ICONS = {"statanvil", "cooldown", "activeeffect", "goldcoins", "augment"}  # the rest are statsicon
+ICON_FILES = {"scalear": "scalearmor"}  # Riot's icon names whose CommunityDragon file is spelled differently
 RIOT_SLOT = (364, 586)
 RIOT_BOXES = {"icon": (92, 42, 180, 180), "name": (38, 261, 288, 33), "tag": (152, 302, 60, 16),
               "text": (44, 348, 276, 194), "reroll": (147, 611, 78, 48)}
@@ -357,7 +358,7 @@ def riot_markup(text: str) -> list[tuple]:
         cursor = match.end()
         closing, tag, attrs, icon = match.groups()
         if icon:
-            pieces.append(("icon", icon.lower()))
+            pieces.append(("icon", ICON_FILES.get(icon.lower(), icon.lower())))
         elif tag is None:
             pieces.append(("br",))
         elif closing:

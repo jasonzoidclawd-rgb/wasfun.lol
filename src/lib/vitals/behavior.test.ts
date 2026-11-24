@@ -146,6 +146,9 @@ describe("the dashboard sections render the readings", () => {
     } }));
     expect(retention).toContain("No cohort is 7 days old yet");
     expect(retention).toContain("20% · 4/20 · too few");
+    // no whole Sunday-to-Saturday week yet is not a failed reading
+    expect(retention).toContain("No whole Sunday-to-Saturday week since 2026-11-21 yet");
+    expect(retention).not.toContain("Unavailable");
     expect(retention).not.toMatch(/NaN|undefined/);
   });
 });

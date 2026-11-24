@@ -1,0 +1,373 @@
+{
+  "header": [
+    "我的卡特蓮娜拿到",
+    "無敵大絕 [[c:kt-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/ultimate-unstoppable",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "from": 24.0,
+      "seconds": 4.0,
+      "say": "十二分鐘，我衝進人堆… [[c:kt-kills]]",
+      "sub": "12 分鐘，*衝進人堆…* [[c:kt-kills]]",
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/kt_dance.wav",
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "from": 28.0,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.05,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.7
+        },
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "from": 30.6,
+      "seconds": 6.8,
+      "say": "還沒完… [[c:kt-kills]]",
+      "sub": "*還沒完…* [[c:kt-kills]]",
+      "sfx": [
+        {
+          "at": 3.6,
+          "sound": "sounds/lib/kt_laugh.wav",
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "from": 37.4,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "sound": "sounds/lib/ann_QuadraKill.wav",
+          "volume": 0.8
+        },
+        {
+          "at": 0.6,
+          "sound": "sounds/lib/impactMetal_heavy_000.wav",
+          "volume": 0.5
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4219.png",
+        "at": 1.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "from": 0.0,
+      "say": "先倒帶。這場我拿到這張：無敵大絕 [[c:kt-augments]]",
+      "sub": "倒帶，這場靠：*無敵大絕* [[c:kt-augments]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
+        "name": "無敵大絕",
+        "text": "使用大絕後免疫控場 3 秒 [[c:kt-augment-text]]",
+        "claim": "比大絕多 0.5 秒 [[c:kt-unstoppable-math]]"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "sound": "sounds/lib/impactBell_heavy_000.wav",
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "大絕轉兩秒半，這張讓我免控三秒，轉完還多零點五秒 [[c:kt-kit-text]] [[c:kt-augment-text]] [[c:kt-unstoppable-math]]",
+      "sub": "轉 *2.5 秒*，免控 *3 秒*，*多 0.5 秒* [[c:kt-kit-text]] [[c:kt-augment-text]] [[c:kt-unstoppable-math]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+          "rarity": "gold",
+          "name": "命定武器",
+          "text": "你的第一個傳說道具會變成<prismatic>命定武器</prismatic>。每次參與擊殺英雄時，該武器都會獲得能力值加成。 [[c:kt-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bigbrain_large.png",
+          "rarity": "gold",
+          "name": "超強大腦",
+          "text": "每有<scaleAP>%i:scaleAP% 1魔攻</scaleAP>增加<shield>3護盾</shield>。在死亡或護盾耗盡後70秒重置。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/pinballsnowball_large.png",
+          "rarity": "gold",
+          "name": "彈珠台",
+          "text": "你的<spellName>雪球</spellName>獲得<speed>技能加速</speed>，且會造成額外<trueDamage>真實傷害</trueDamage>。<br><br><spellName>雪球</spellName>碰到牆體反彈時，體積和傷害會增加，並縮短冷卻時間。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "B",
+          "B"
+        ],
+        "at": 0.4,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "選卡時，wasfun 外掛當場幫每張卡標評級。第一輪，命定武器，S [[c:ez-app]] [[c:kt-offers]]",
+      "sub": "*wasfun 外掛*當場標評級：第一輪 *S* [[c:ez-app]] [[c:kt-offers]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutegold_large.png",
+          "rarity": "silver",
+          "name": "質變：金級",
+          "text": "獲得一件隨機<keywordMajor>%i:Augment%金色增幅裝置</keywordMajor>。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/zealot_large.png",
+          "rarity": "silver",
+          "name": "大絕循環",
+          "text": "獲得50大絕加速。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "B",
+          "S"
+        ],
+        "at": 0.0,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "第三輪，無敵大絕也是 S。前三輪，我都拿 S 那張 [[c:kt-offers]]",
+      "sub": "第三輪*無敵大絕*：又是 *S* [[c:kt-offers]]",
+      "reveal": 2
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "from": 9.53,
+      "say": "我的裝…普攻特效裝？ [[c:kt-build]] [[c:kt-item-text]]",
+      "sub": "等等，*普攻特效裝*？ [[c:kt-build]] [[c:kt-item-text]]",
+      "build": {
+        "title": "結束時的六格裝備 [[c:kt-build]]",
+        "items": [
+          {
+            "image": "items/2517.png",
+            "name": "無盡飢渴"
+          },
+          {
+            "image": "items/3077.png",
+            "name": "海神之斧"
+          },
+          {
+            "image": "items/3302.png",
+            "name": "臨界點"
+          },
+          {
+            "image": "items/3153.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "items/6672.png",
+            "name": "海妖殺手"
+          },
+          {
+            "image": "items/2021.png",
+            "name": "鑽掘機"
+          }
+        ],
+        "at": -1
+      },
+      "sticker": {
+        "image": "stickers/3815.png",
+        "at": 1.0
+      },
+      "sfx": [
+        {
+          "at": 1.0,
+          "sound": "sounds/lib/error_003.wav",
+          "volume": 0.5
+        }
+      ],
+      "seconds": 3.0
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "三級大絕一秒六刀，每一刀帶三成五命中效果 [[c:kt-kit-text]]",
+      "sub": "*6 刀*／秒，每刀帶 *35%* 命中效果 [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "每個人吃十五刀，大約五點二五次普攻特效 [[c:kt-r-math]]",
+      "sub": "*15 刀* ≈ *5.25 次*普攻特效 [[c:kt-r-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "十六分多，我又來了 [[c:kt-kills]]",
+      "sub": "16 分多，*又來了* [[c:kt-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "from": 21.0,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.05,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.7
+        },
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.4
+        }
+      ],
+      "sticker": {
+        "image": "stickers/3259.png",
+        "at": 0.6
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "from": 2.0,
+      "say": "我的被動：參與擊殺，技能冷卻直接減十五秒 [[c:kt-kit-text]]",
+      "sub": "被動：擊殺*冷卻減 15 秒* [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "這場我的大絕，轉了十八次 [[c:kt-spells]]",
+      "sub": "大絕轉了 *18 次* [[c:kt-spells]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "from": 0.0,
+      "say": "十七殺，物理傷害是第二名的二點四倍，四殺只有我一個 [[c:kt-game]] [[c:kt-outliers]]",
+      "sub": "*17 殺*、物傷 *2.39 倍*、四殺只有*我* [[c:kt-game]] [[c:kt-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "say": "十八分二十三秒，主堡爆了！ [[c:kt-game]]",
+      "sub": "*18:23* 主堡*爆了！* [[c:kt-game]]",
+      "punches": [
+        {
+          "at": 1.6,
+          "scale": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "at": 1.6,
+          "sound": "sounds/lib/impactPunch_heavy_000.wav",
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "say": "大絕免控三秒，換你，拿不拿？ [[c:kt-augment-text]]",
+      "sub": "大絕*免控 3 秒*，*換你拿不拿？* [[c:kt-augment-text]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/tft/10106_em_unbound_katarina_chosenofthewolf_unbeatable_inventory.png",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "at": 2.6,
+          "sound": "sounds/lib/kt_tooeasy.wav",
+          "volume": 1.0
+        }
+      ],
+      "seconds": 3.95
+    }
+  ]
+}
