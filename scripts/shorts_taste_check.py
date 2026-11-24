@@ -59,7 +59,8 @@ def check(board: dict) -> list[tuple[str, str]]:
             elif KENNEY_STEM.match(name):
                 found.append(("WARN", f"scene {i}: stock Kenney sound '{name}' (suspected 'weird sound effects', 2026-11-24, unconfirmed)"))
 
-    said = " ".join(CITE.sub("", s.get("say", "")) for s in scenes)
+    # 「其他」 (other) is not a pronoun.
+    said = " ".join(CITE.sub("", s.get("say", "")) for s in scenes).replace("其他", "")
     for pronoun in ("我", "他"):
         count = said.count(pronoun)
         if count > PRONOUN_LIMIT:

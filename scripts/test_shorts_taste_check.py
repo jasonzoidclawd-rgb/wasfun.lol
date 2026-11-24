@@ -26,6 +26,7 @@ class TasteCheckTest(unittest.TestCase):
     def test_pronouns_over_limit_fail_and_citations_are_ignored(self):
         board = {"scenes": [clip("a-100.webm", say="我我 [[c:我我我]]"), clip("a-100.webm", say="我…")]}
         self.assertEqual(self.levels(board), ["FAIL"])
+        self.assertEqual(self.levels({"scenes": [clip("a-100.webm", say="其他其他其他")]}), [])
 
     def test_card_opener_and_untransitioned_switch_warn(self):
         board = {"scenes": [{"kind": "cards"}, clip("a-100.webm"), clip("a-100.webm", hook={"name": "x"}, transition="zoom")]}

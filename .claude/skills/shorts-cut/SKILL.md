@@ -17,7 +17,8 @@ detailed craft notes. This file is the checklist of what must hold every time.
   source (Riot game data or notes), unverified. A gap is reported, never filled.
 - No win or pick rates anywhere. No AI art. No synthesized sounds or music of our own (Jason 2026-11-24:
   "crappy … too bland"), and no Kenney stock sounds until he says which "weird sound effects" he meant
-  (taste.md §5). Game audio, the game's announcer and the champion's own voice lines are fine. Jason adds a song
+  (taste.md §5). Jason let us use game audio, the game's announcer and the champion's own voice lines; whether
+  they are among the "weird" sounds is not confirmed. Jason adds a song
   at upload and copyrighted songs are never baked in.
 - Use the game's own kill announcements (`record --announce`), zoomed in. Show the build. End on the nexus
   breaking when his side won.
@@ -27,7 +28,9 @@ detailed craft notes. This file is the checklist of what must hold every time.
     English cut's audio "a disaster") and comes up only at the kill announcements and the nexus. Before handing a
     cut over, transcribe it back (`whisper --model small.en` / `small`) and compare with the board;
   - end on one question or call-to-action line after the nexus (for example 「…你還會選嗎？留言告訴我」);
-  - an opening sticker beside the hook card: a Riot summoner emote (CommunityDragon), never AI art or a drawn emoji.
+  - an opening sticker: a Riot summoner emote (CommunityDragon), never AI art or a drawn emoji. Since 2026-11-24
+    second 0 is the most shocking gameplay, not the hook card ("shock value intro", taste.md §2); put the sticker on
+    the hook wherever the hook now appears.
 - Jason 2026-11-22 after v2: the narration becomes the video's captions (CC), so neither voice nor subtitles name
   any other champion (no kill calls by name; "第二名" for stat comparisons). The narration explains why the build
   works: each item's and augment's Riot text (ledger `riot_game_data` claims), then how they connect. A connection

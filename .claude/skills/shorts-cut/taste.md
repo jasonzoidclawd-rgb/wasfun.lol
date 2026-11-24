@@ -31,7 +31,8 @@ FAIL 是他已經用話否決過的東西，一定要改；WARN 是意思還沒�
   > "the a roll progression isnt as progressive, where the gradual 19 kills/assist grind should get its individual scene whereas the sudden jump"
 
   做法：用比賽時間軸找出累積過程的每一步（例如每次連殺 +1），每步一個短場景，字幕寫當下的數字（要有 ledger 出處）。
-  貪啃奇 v8 這樣改之後，他沒有再提進度的問題（v8 範例：`tahmkench-tank-engine-v8.zh-TW.json`，在 PR #460）。
+  貪啃奇 v8 試過這樣改（`tahmkench-tank-engine-v8.zh-TW.json`，在 PR #460），但他看完 v8 要求重做，
+  回覆裡又寫了 "progression towards end game"。**v8 的做法夠不夠，未確認**；它是試過的版本，不是範本。
 - 檢查工具只抓得到「開場後時間倒流」，抓不到「跳太大」：伊澤瑞爾 v4（他評 8 分）也有 8 分鐘的跳躍。跳躍合不合理要自己判斷：
   **跳過的那段裡，結果有沒有在長？** 有就要補場景。
 
@@ -59,7 +60,8 @@ FAIL 是他已經用話否決過的東西，一定要改；WARN 是意思還沒�
 
 ## 5. 聲音
 
-- 可以用：遊戲原音、遊戲檔裡的主播語音（擊殺公告那一刻補上）、該英雄自己的台詞。
+- 他同意拿來用的：遊戲原音、遊戲檔裡的主播語音（擊殺公告那一刻補上）、該英雄自己的台詞（2026-11-24 他要我們從遊戲檔抽音效、下載英文語音）。
+  同意拿來用不等於聽起來不怪：主播和台詞也是「怪音效」的候選，未確認。
 - 可以用但版權不明：Jason 自己挑的失敗音效（b3FJgIZVW4g，6 秒），用在**慢速追人、失手的時刻和輸的結尾**（2026-11-24）。
   這透露一件事：他要的音效是**一聽就懂的梗**，對著畫面上的笑點，不是填空的打擊聲。
 - **不用**：我們自己合成的 hit、whoosh、riser、配樂（2026-11-24 "dont use those crappy sound effects you generated those are too bland"）。
@@ -106,7 +108,8 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 
 ## 回饋紀錄
 
-分母：到 2026-11-25 為止，Jason 對短片的意見共 **12 則**（只算他在討論串寫的，不含「可以」「同意」這類許可）。
+分母：到 2026-11-25 為止共 **12 列**意見（不含「可以」「同意」這類許可）。其中 6 列是他在討論串寫的原話；
+6 列（標「記憶」）是專案記憶裡的轉述，沒有對過原文。
 
 | 日期 | 片 | 他的話（節錄） | 評分 | 歸到 | 之後有沒有再犯 |
 |---|---|---|---|---|---|
@@ -119,7 +122,7 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 | 11-24 | 貪啃奇 v2-v3 | 素材庫太陽春；"much of the culprit is in the audio effects" | — | 5 | — |
 | 11-24 | 貪啃奇 v3/v4 | "do it as if you were the player … express the emotion" | — | 4 | 之後改成少代名詞 |
 | 11-24 | 貪啃奇 v5 | A/B roll、英文公告、"crappy sound effects you generated" | — | 2、5、6 | **Kenney 留到 v8** |
-| 11-24 | 貪啃奇 v7 | 轉場、進度、"fewer pronouns" | — | 2、3、4 | 進度和代名詞 v8 沒再提 |
+| 11-24 | 貪啃奇 v7 | 轉場、進度、"fewer pronouns" | — | 2、3、4 | 代名詞 v8 沒再提；進度在 v8 回覆裡又出現，未確認是否滿意 |
 | 11-24 | 莉莉亞／卡特 v2 | "fewer pronouns"、增幅效果、失敗音效 | — | 4、5 | 待看 v3 |
 | 11-24 | 貪啃奇 v8 | 工作順序；"the weird sound effects are still there" | — | 1、5 | — |
 
@@ -131,7 +134,8 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 **預測（2026-11-25 寫下，等他看了再對）**：
 
 - 莉莉亞 v3、卡特蓮娜 v3（PR #461，他還沒回）：檢查工具顯示兩支都還有 Kenney 音效（各 6 個）、A/B 切換沒有轉場（各 4 處）。
-  莉莉亞從 12 分多直接跳到 25 分（中間 12 分鐘沒有畫面）。預測他會再提「怪音效」或「轉場」或「進度跳」至少一項。
+  莉莉亞從 12 分多直接跳到 25 分（中間 12 分鐘沒有畫面）。三個預測分開算對錯：
+  (a) 他會說音效怪；(b) 他會說 A/B 切換要轉場；(c) 他會說莉莉亞的進度跳太快。
 - 貪啃奇 v9（還在做）：如果照第 1 節的順序做、拿掉 Kenney，預測他不會再提音效；轉場要看 v9 選哪種。
 
 他回了之後，在這張表補一列，寫「預測對／錯」。對的多，才能說這份規則有用。
