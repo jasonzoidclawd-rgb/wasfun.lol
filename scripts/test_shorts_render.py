@@ -392,6 +392,10 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertIn(("text", "適性之力", (0x83, 0x47, 0xFF)), pieces)
         self.assertEqual(pieces[-1], ("text", "x", render.RIOT_INK))  # a tag with no style keeps the plain colour
 
+    def test_riot_armor_icon_uses_the_file_communitydragon_has(self):
+        # 守護面紗 says %i:scaleAR%; CommunityDragon has statsicon/scalearmor.png, scalear.png is a 404
+        self.assertEqual(render.riot_markup("%i:scaleAR%"), [("icon", "scalearmor")])
+
     def test_riot_card_text_wraps_like_the_game(self):
         measure = lambda text: 10 * len(text)  # noqa: E731
         lines = render.riot_wrap(render.riot_markup("增加最大生命，增加量為魔力的一半。"), measure, 12, 100)
