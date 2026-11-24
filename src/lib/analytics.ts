@@ -1,6 +1,8 @@
 "use client";
 
+import { routing } from "@/i18n/routing";
 import { CONSENT_STORAGE_KEY, parseStoredConsent } from "@/lib/ads/consent";
+import { PAGE_TEMPLATES } from "@/lib/page-template";
 
 export const ANALYTICS_EVENTS = [
   "page_view",
@@ -18,7 +20,35 @@ export const ANALYTICS_EVENTS = [
   "augment_plan_click",
   // A link to /overlay from another page, tagged with that page (`from`).
   "overlay_promo_click",
+  // Site behaviour (docs/operations/site-behavior-loop.md): sent to GA4 and Clarity.
+  // How far down a page the reader scrolled, once per page view each; GA4's own
+  // enhanced-measurement `scroll` is the 90% mark.
+  "scroll_25",
+  "scroll_50",
+  "scroll_75",
+  // A `data-track-section` block stayed on screen for a second (`section`).
+  "section_view",
+  // A click on a link to another page of the site: `from` and `to` are page
+  // templates, `section` the block the link sat in ("none" outside one).
+  "internal_link",
+  // A language change from the navbar menu or the footer list (`from`, `to`
+  // locales; `section` = "nav" or "footer").
+  "locale_switch",
 ] as const;
+
+/**
+ * Events GA4 receives. Page views come from the container's own GA4 tag, and the
+ * Clarity-only events below are already covered there: `champion_open` and
+ * `augment_open` by page_view, `augment_internal_link` and `augment_plan_click`
+ * by `internal_link` (to = augment's links, champion-plan with section = "who").
+ */
+const GA_SKIPPED_EVENTS: ReadonlySet<AnalyticsEvent> = new Set([
+  "page_view",
+  "champion_open",
+  "augment_open",
+  "augment_internal_link",
+  "augment_plan_click",
+]);
 
 /** Events an element opts into with `data-track`; anything else in the attribute is ignored. */
 export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link", "overlay_promo_click"] as const;
@@ -128,6 +158,11 @@ export function enableGoogleAnalytics(): boolean {
   return true;
 }
 
+const SECTION_RE = /^[a-z][a-z-]{0,30}$/;
+const isTemplate = (value: unknown): value is string => typeof value === "string" && PAGE_TEMPLATES.includes(value);
+const isLocale = (value: unknown): value is string =>
+  typeof value === "string" && (routing.locales as readonly string[]).includes(value);
+
 function normalizeProperties(
   event: AnalyticsEvent,
   properties: Record<string, unknown> | undefined,
@@ -162,6 +197,23 @@ function normalizeProperties(
   if (event === "overlay_promo_click") {
     const from = properties.from;
     return typeof from === "string" && (OVERLAY_PROMO_SOURCES as readonly string[]).includes(from) ? { from } : undefined;
+  }
+
+  if (event === "section_view") {
+    const section = properties.section;
+    return typeof section === "string" && SECTION_RE.test(section) ? { section } : undefined;
+  }
+
+  if (event === "internal_link") {
+    const { from, to, section } = properties;
+    if (!isTemplate(from) || !isTemplate(to)) return undefined;
+    return { from, to, section: typeof section === "string" && SECTION_RE.test(section) ? section : "none" };
+  }
+
+  if (event === "locale_switch") {
+    const { from, to, section } = properties;
+    if (!isLocale(from) || !isLocale(to) || (section !== "nav" && section !== "footer")) return undefined;
+    return { from, to, section };
   }
 
   if (event === "ad_slot_viewable") {
@@ -203,18 +255,42 @@ export function enableAnalytics(): boolean {
   return true;
 }
 
-/** Send one of the allowlisted events as a Clarity custom event. */
-export function track(event: AnalyticsEvent, properties?: Record<string, unknown>): boolean {
-  if (!analyticsAllowed()) return false;
+/**
+ * True when either collector may run: Clarity or the GTM container is
+ * configured and the visitor has not opted out.
+ */
+export function trackingAllowed(): boolean {
+  if (typeof window === "undefined" || (!clarityProjectId() && !gtmContainerId())) return false;
+  return !visitorOptedOut();
+}
 
+/**
+ * Hand an event to GA4 through the shared dataLayer. The container's Google tag
+ * picks up `gtag("event", …)` commands (measured 2026-11-24 on production: a
+ * `/g/collect` hit with `en=` the event name and `ep.` its parameters). Only
+ * the allowlisted, normalized parameters are sent, never free text or URLs.
+ */
+function sendToGoogleAnalytics(event: AnalyticsEvent, properties: AnalyticsProperties | undefined): boolean {
+  if (GA_SKIPPED_EVENTS.has(event) || typeof window === "undefined" || typeof window.gtag !== "function") return false;
+  if (!gtmContainerId() || visitorOptedOut()) return false;
+  window.gtag("event", event, { ...properties });
+  return true;
+}
+
+/** Send one of the allowlisted events to GA4 and, as a custom event, to Clarity. */
+export function track(event: AnalyticsEvent, properties?: Record<string, unknown>): boolean {
+  if (typeof window === "undefined" || visitorOptedOut()) return false;
   const normalizedProperties = normalizeProperties(event, properties);
+  const sentToGoogle = sendToGoogleAnalytics(event, normalizedProperties);
+  if (!analyticsAllowed()) return sentToGoogle;
+
   if (senderOverride) {
     if (normalizedProperties) senderOverride(event, normalizedProperties);
     else senderOverride(event);
     return true;
   }
 
-  if (!enableAnalytics() || !window.clarity) return false;
+  if (!enableAnalytics() || !window.clarity) return sentToGoogle;
   // Clarity events carry no properties; values become session tags instead.
   for (const [key, value] of Object.entries(normalizedProperties ?? {})) {
     window.clarity("set", key, String(value));

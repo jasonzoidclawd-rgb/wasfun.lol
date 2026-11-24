@@ -7,7 +7,9 @@ import {
   resetAnalyticsSenderForTests,
   setAnalyticsSenderForTests,
   track,
+  trackingAllowed,
 } from "@/lib/analytics";
+import { pageTemplate, PAGE_TEMPLATES } from "@/lib/page-template";
 
 describe("analytics gate (Microsoft Clarity)", () => {
   const getItem = vi.fn<() => string | null>();
@@ -119,6 +121,12 @@ describe("analytics gate (Microsoft Clarity)", () => {
       "augment_internal_link",
       "augment_plan_click",
       "overlay_promo_click",
+      "scroll_25",
+      "scroll_50",
+      "scroll_75",
+      "section_view",
+      "internal_link",
+      "locale_switch",
     ]);
   });
 });
@@ -216,5 +224,83 @@ describe("Google Analytics 4 gate (loaded through Google Tag Manager)", () => {
     expect(calls[1]).toEqual(["set", { allow_google_signals: false, allow_ad_personalization_signals: false }]);
     expect(calls[2][0]).toBe("js");
     expect(calls[2][1]).toBeInstanceOf(Date);
+  });
+});
+
+describe("site-behaviour events reach GA4 through the dataLayer", () => {
+  const getItem = vi.fn<() => string | null>();
+  let gtag: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    gtag = vi.fn();
+    vi.stubGlobal("window", { localStorage: { getItem }, gtag });
+    getItem.mockReturnValue(null);
+    vi.stubEnv("NEXT_PUBLIC_CLARITY_PROJECT_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "GTM-TEST123");
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  test("sends an event with only its normalized parameters, without Clarity", () => {
+    expect(trackingAllowed()).toBe(true);
+    expect(track("internal_link", { from: "augment", to: "champion-plan", section: "who", href: "/x?q=me" })).toBe(true);
+    expect(track("section_view", { section: "builds" })).toBe(true);
+    expect(track("scroll_50")).toBe(true);
+    expect(gtag.mock.calls).toEqual([
+      ["event", "internal_link", { from: "augment", to: "champion-plan", section: "who" }],
+      ["event", "section_view", { section: "builds" }],
+      ["event", "scroll_50", {}],
+    ]);
+  });
+
+  test("an unknown template, locale or section never reaches GA4 as free text", () => {
+    track("internal_link", { from: "augment", to: "/champions/ahri", section: "who" });
+    track("internal_link", { from: "augment", to: "champion", section: "Not A Section" });
+    track("locale_switch", { from: "en", to: "xx", section: "nav" });
+    track("locale_switch", { from: "en", to: "zh-TW", section: "footer" });
+    track("section_view", { section: "<script>" });
+    expect(gtag.mock.calls).toEqual([
+      ["event", "internal_link", {}],
+      ["event", "internal_link", { from: "augment", to: "champion", section: "none" }],
+      ["event", "locale_switch", {}],
+      ["event", "locale_switch", { from: "en", to: "zh-TW", section: "footer" }],
+      ["event", "section_view", {}],
+    ]);
+  });
+
+  test("page views and the Clarity-only duplicates stay off GA4", () => {
+    for (const event of ["page_view", "champion_open", "augment_open", "augment_internal_link", "augment_plan_click"] as const) {
+      expect(track(event)).toBe(false);
+    }
+    expect(gtag).not.toHaveBeenCalled();
+  });
+
+  test("a stored denial or a missing container sends nothing", () => {
+    getItem.mockReturnValue("denied");
+    expect(track("scroll_25")).toBe(false);
+    getItem.mockReturnValue(null);
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "");
+    expect(trackingAllowed()).toBe(false);
+    expect(track("scroll_25")).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe("page templates", () => {
+  test("group a path the same way in every language", () => {
+    expect(pageTemplate("/")).toBe("home");
+    expect(pageTemplate("/zh-TW")).toBe("home");
+    expect(pageTemplate("/zh-TW/augments/weapon-of-destiny")).toBe("augment");
+    expect(pageTemplate("/augments/weapon-of-destiny?x=1")).toBe("augment");
+    expect(pageTemplate("/ko/augments")).toBe("augments");
+    expect(pageTemplate("/champions/ahri/plan")).toBe("champion-plan");
+    expect(pageTemplate("/pt-BR/champions/ahri")).toBe("champion");
+    expect(pageTemplate("/tier-list/prismatic")).toBe("tier-list");
+    expect(pageTemplate("/guides/aram-mayhem-4-0")).toBe("guide");
+    expect(pageTemplate("/privacy")).toBe("other");
+    expect(PAGE_TEMPLATES.at(-1)).toBe("other");
   });
 });

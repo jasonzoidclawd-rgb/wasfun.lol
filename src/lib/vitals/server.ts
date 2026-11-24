@@ -1,4 +1,5 @@
 import { loadGoogleAnalytics } from "./google-analytics";
+import { loadBehaviorAndRetention } from "./behavior";
 import { GUIDE_SLUGS, guideStatus } from "@/lib/augments/augment-guides";
 import { riotAugmentRecord } from "@/lib/augments/riot-augment-record";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
@@ -83,7 +84,7 @@ async function readHiddenGuides() {
 }
 
 export async function loadVitals(days: 7 | 30 | 90, country?: string) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides] = await Promise.all([
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, [behavior, retention]] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
@@ -93,8 +94,9 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
     loadRevenue(days),
     loadGoogleAnalytics(days, country),
     readHiddenGuides().catch(() => null),
+    loadBehaviorAndRetention(days),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, checkout: checkoutEnabled(), adsConfigured };
 }

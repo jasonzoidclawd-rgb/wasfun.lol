@@ -553,7 +553,7 @@ export default async function AugmentDetailPage({
       <JsonLd data={augmentJsonLd} />
       <div className="pb-[72px]" data-augment-guide={augment.slug}>
         {/* ─── Header (Broadcast): chrome rarity icon, name, kit, the stat box ─── */}
-        <section className="pt-6">
+        <section className="pt-6" data-track-section="header">
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/augments"
@@ -679,14 +679,14 @@ export default async function AugmentDetailPage({
           }`}
         >
           {guide && (
-            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1" data-track-section="key-points">
               <AugmentGuide name={augmentName} points={guide} />
             </div>
           )}
 
           <aside className={`flex min-w-0 flex-col gap-8 lg:col-start-2 lg:row-start-1 ${guide ? "lg:row-span-3" : "lg:row-span-2"}`}>
             {(pickAdvice || bestPlans.length > 0) && (
-              <section aria-labelledby="augment-pick-advice" className="max-w-[68ch]">
+              <section aria-labelledby="augment-pick-advice" className="max-w-[68ch]" data-track-section="who">
                 <h2 id="augment-pick-advice" className="font-display text-[clamp(24px,2.4vw,30px)] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">
                   {bestPlans.length ? t("whoTitle", { name: augmentName }) : tq("augmentPickQ", { name: augmentName })}
                 </h2>
@@ -709,9 +709,9 @@ export default async function AugmentDetailPage({
                 )}
               </section>
             )}
-            {who?.available && <AugmentChampionBuilds compact name={augmentName} rows={whoBuilds} lead={whoBuildsLead} />}
+            {who?.available && <div data-track-section="builds"><AugmentChampionBuilds compact name={augmentName} rows={whoBuilds} lead={whoBuildsLead} /></div>}
             {/* ─── the augment's tier across all champions (the source's S+ to C) ─── */}
-            <section aria-labelledby="augment-grade">
+            <section aria-labelledby="augment-grade" data-track-section="grade">
               <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
               {stat?.tier ? (
                 <>
@@ -729,7 +729,7 @@ export default async function AugmentDetailPage({
 
           <div className={`min-w-0 lg:col-start-1 ${guide ? "lg:row-start-2" : "max-lg:order-first lg:row-start-1"}`}>
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
-            <section aria-labelledby="augment-effect">
+            <section aria-labelledby="augment-effect" data-track-section="effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
               {tooltip && (
                 <>
@@ -796,7 +796,7 @@ export default async function AugmentDetailPage({
             <EntityHotfixes englishName={augment.name} locale={locale} />
 
             {changes.length > 0 && (
-              <section aria-labelledby="augment-changes" className="flex flex-col gap-4">
+              <section aria-labelledby="augment-changes" className="flex flex-col gap-4" data-track-section="changes">
                 <h2 id="augment-changes" className="bc-h2">{t("detailChanges")}</h2>
                 {changes.map((c) => (
                   <ChangeCard key={`${c.patch}-${c.kind}`} c={c} locale={locale} />
@@ -822,7 +822,7 @@ export default async function AugmentDetailPage({
         </div>
 
         {/* ─── Who should take it: across the page, strong and weak side by side ─── */}
-        <div className="mt-10 border-t border-[var(--color-border-default)] pt-8">
+        <div className="mt-10 border-t border-[var(--color-border-default)] pt-8" data-track-section="champions">
           {who?.available && statId ? (
             <AugmentChampions
               augmentId={statId}
@@ -843,8 +843,12 @@ export default async function AugmentDetailPage({
             </p>
           )}
         </div>
-        <EntityFaq items={faq} url={pageUrl} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
-        <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
+        <div data-track-section="faq">
+          <EntityFaq items={faq} url={pageUrl} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
+        </div>
+        <div data-track-section="guides">
+          <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
+        </div>
         {augmentPageCarriesAds(augment.availability?.status) && (
           <div className="mt-10">
             <V3AdSlot slot="v3-augment" />

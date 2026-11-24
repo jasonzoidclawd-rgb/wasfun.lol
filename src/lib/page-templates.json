@@ -1,0 +1,21 @@
+{
+  "$comment": "Page templates for site-behaviour events and their weekly report: the first pattern that matches a path without its locale prefix names the page's template; anything else is \"other\". Read by src/lib/page-template.ts, which both the browser events and the /admin/vitals behaviour section use, so pages are grouped the same way on both sides.",
+  "templates": [
+    ["home", "^/$"],
+    ["augment", "^/augments/[^/]+$"],
+    ["augments", "^/augments$"],
+    ["champion-plan", "^/champions/[^/]+/plan$"],
+    ["champion-pool", "^/champions/[^/]+/pool$"],
+    ["champion", "^/champions/[^/]+$"],
+    ["champions", "^/champions$"],
+    ["item", "^/items/[^/]+$"],
+    ["items", "^/items$"],
+    ["tier-list", "^/tier-list(/[^/]+)?$"],
+    ["pick", "^/pick(/[^/]+)?$"],
+    ["guide", "^/guides/[^/]+$"],
+    ["guides", "^/guides$"],
+    ["patch-notes", "^/patch-notes(/[^/]+)?$"],
+    ["overlay", "^/overlay$"],
+    ["tools", "^/(tools|damage-sim|advisor|plan|headliners|companion)$"]
+  ]
+}
