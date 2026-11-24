@@ -553,7 +553,8 @@
     "eligibleLead": "In den Partien von Patch {patch} ({source}) haben {count} von {roster} Champions {name} gewählt. Für keinen anderen Champion gibt es einen Eintrag.",
     "eligibleRule": "Das Spiel veröffentlicht nicht, wer es bekommen kann oder welche Fähigkeiten zählen. Diese Liste stammt aus gespielten Partien, nicht aus Riots Daten.",
     "eligibleSpinNote": "Hervorgehobene Fähigkeiten sind die, deren Riot-Beschreibung sagt, dass sie wirbeln ({marked} Champions).",
-    "eligibleWikiNote": "Mit † markierte Fähigkeiten stehen auf der Community-Liste des LoL Wiki, mit ? markierte stehen dort als noch zu testen. Keine davon wurde im Spiel getestet."
+    "eligibleWikiNote": "Mit † markierte Fähigkeiten stehen auf der Community-Liste des LoL Wiki, mit ? markierte stehen dort als noch zu testen. Keine davon wurde im Spiel getestet.",
+    "newSince": "Neu in {patch}"
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",
@@ -1703,7 +1704,12 @@
     "synGames": "Spiele",
     "synError": "Die Synergie konnte nicht geladen werden. Schließe diese Augmentierung und öffne sie erneut.",
     "kickerDate": "{count} aktiv · Statistiken gemessen am {date}",
-    "kickerNoStats": "{count} aktiv"
+    "kickerNoStats": "{count} aktiv",
+    "newTitle": "Neue Augmentierungen",
+    "newLead": "In den letzten drei Patches hinzugefügt, der neueste Patch zuerst. Jede öffnet ihre Seite: wie sie funktioniert, wer sie wählt und was gebaut wird.",
+    "newGroup": "Neu in {patch} · {count}",
+    "newMore": "{count} weitere anzeigen",
+    "newAll": "Alle neuen Augmentierungen"
   },
   "planMeter": {
     "tabOpen": "Offen",

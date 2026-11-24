@@ -37,6 +37,7 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
+import { addedRecently } from "@/lib/augments/recent";
 import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
@@ -360,6 +361,8 @@ export default async function AugmentDetailPage({
   const noData = live && !!stats && !stat;
   // no game in this patch's statistics offered it: said as the source shows it, never as a removal
   const unseen = noData && unseenThisPatch(augment, !!stat, stats?.patch, clocks.structuralPatch);
+  // added in one of the last few releases: the hero says so (most searched augment pages are recent additions)
+  const addedIn = addedRecently(augment, clocks.structuralPatch);
   const freshNoData = noData && !unseen && isNewThisPatch(augment, clocks.structuralPatch);
   const changes = (statId && loadChanges(augments).get(statId)) || [];
   // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
@@ -562,7 +565,7 @@ export default async function AugmentDetailPage({
             </a>
           </div>
           {/* Both columns start on one line; the icon centres on the name block; the stat column keeps one right edge. */}
-          <div className="mt-[22px] flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
+          <div className="mt-[22px] grid items-start gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto]">
             <div className="flex min-w-0 flex-wrap items-center gap-[22px]">
               <span className="md:hidden">
                 <AugmentIcon src={augment.icon} name={augmentName} rarity={augment.rarity} label={rarityLabel[augment.rarity]} note={iconNote} retired={!live} size={76} />
@@ -578,6 +581,11 @@ export default async function AugmentDetailPage({
                       {t(typeBadgeKey)}
                     </span>
                   )}
+                  {addedIn && (
+                    <span className="font-display inline-flex h-[22px] items-center bg-[var(--color-neon-primary)] px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-bg-primary)]">
+                      {t("newSince", { patch: addedIn })}
+                    </span>
+                  )}
                   {currentChange && live && (
                     <span className="font-display inline-flex h-[22px] items-center border border-[oklch(0.74_0.19_295_/_0.6)] px-2 text-[12px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-neon-primary)]">
                       {currentChange.patch} {tb(`kind.${currentChange.kind}`)}
@@ -589,7 +597,7 @@ export default async function AugmentDetailPage({
                     </span>
                   )}
                 </div>
-                <h1 className="mt-3 break-words font-display text-[clamp(40px,7vw,92px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">
+                <h1 className="mt-3 break-words font-display text-[clamp(36px,5.2vw,76px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">
                   {augmentName}
                 </h1>
                 <div className="mt-3 text-[15px] font-medium leading-[1.3] text-[var(--color-text-secondary)]">
@@ -599,7 +607,7 @@ export default async function AugmentDetailPage({
                 <AlsoCalled kind="augments" entityKey={augment.slug} locale={locale} />
               </div>
             </div>
-            <div className="flex flex-col items-start gap-2.5 max-md:w-full md:items-end">
+            <div className="flex flex-col items-start gap-2.5 max-md:w-full md:max-w-[20rem] md:items-end md:text-right">
               {stat && (stat.wr != null || stat.pr != null) && (
                 <div className="bc-stats max-md:w-full [&>*]:flex-auto">
                   {/* Phones: the box spans the content width, and if the grade wraps under the rates each part fills its row (no empty cell). */}
@@ -661,11 +669,24 @@ export default async function AugmentDetailPage({
           </div>
         </section>
 
-        <div className="mt-8 flex flex-wrap gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8">
-          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">
+        {/* Laptop and wider: how it works on the left (key points, the effect, its history); who takes it and what they
+            build on the right, so both answers searchers ask for sit on the first screen. Phones: key points, who and
+            builds, then the effect; with no key points the effect comes first. */}
+        <div
+          className={`mt-8 grid gap-x-12 gap-y-10 border-t border-[var(--color-border-default)] pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] ${
+            guide ? "lg:grid-rows-[auto_auto_1fr]" : "lg:grid-rows-[auto_1fr]"
+          }`}
+        >
+          {guide && (
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+              <AugmentGuide name={augmentName} points={guide} />
+            </div>
+          )}
+
+          <aside className={`flex min-w-0 flex-col gap-8 lg:col-start-2 lg:row-start-1 ${guide ? "lg:row-span-3" : "lg:row-span-2"}`}>
             {(pickAdvice || bestPlans.length > 0) && (
               <section aria-labelledby="augment-pick-advice" className="max-w-[68ch]">
-                <h2 id="augment-pick-advice" className="bc-h2">
+                <h2 id="augment-pick-advice" className="font-display text-[clamp(24px,2.4vw,30px)] font-extrabold uppercase leading-none text-[var(--color-text-primary)]">
                   {bestPlans.length ? t("whoTitle", { name: augmentName }) : tq("augmentPickQ", { name: augmentName })}
                 </h2>
                 {/* under "which champions" the champions come first; the pick round is said where its bars are */}
@@ -687,8 +708,25 @@ export default async function AugmentDetailPage({
                 )}
               </section>
             )}
-            {guide && <AugmentGuide name={augmentName} points={guide} />}
+            {who?.available && <AugmentChampionBuilds compact name={augmentName} rows={whoBuilds} lead={whoBuildsLead} />}
+            {/* ─── the augment's tier across all champions (the source's S+ to C) ─── */}
+            <section aria-labelledby="augment-grade">
+              <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
+              {stat?.tier ? (
+                <>
+                  {/* the rates themselves are in the header box above: no second copy here */}
+                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>
+                  <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
+                    {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
+                  </Link>
+                </>
+              ) : (
+                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{unseen ? tt("detailUnseen", { source: getStatsProvider().name }) : noData ? tt("detailNoData") : stats ? tt("detailUngraded") : tt("unavailable")}</p>
+              )}
+            </section>
+          </aside>
 
+          <div className={`min-w-0 lg:col-start-1 ${guide ? "lg:row-start-2" : "max-lg:order-first lg:row-start-1"}`}>
             {/* ─── Effect: the localized text, with Riot's full English wiki text one tap away ─── */}
             <section aria-labelledby="augment-effect">
               <h2 id="augment-effect" className="bc-h2">{t("detailEffect")}</h2>
@@ -747,7 +785,9 @@ export default async function AugmentDetailPage({
                 </details>
               )}
             </section>
+          </div>
 
+          <div className={`flex min-w-0 flex-col gap-10 lg:col-start-1 ${guide ? "lg:row-start-3" : "lg:row-start-2"}`}>
             {eligible.length > 0 && eligiblePatch && offeredCounts && (
               <AugmentEligibleChampions name={augmentName} champions={eligible} roster={offeredCounts.roster} patch={eligiblePatch} source={getStatsProvider().name} marksAbilities={!!terms} />
             )}
@@ -778,24 +818,6 @@ export default async function AugmentDetailPage({
               </section>
             )}
           </div>
-
-          <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-10">
-            {/* ─── the augment's tier across all champions (the source's S+ to C) ─── */}
-            <section aria-labelledby="augment-grade">
-              <h2 id="augment-grade" className="bc-label">{tt("detailHeading")}</h2>
-              {stat?.tier ? (
-                <>
-                  {/* the rates themselves are in the header box above: no second copy here */}
-                  <p className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{tt("detailNote", { letter: stat.tier })}</p>
-                  <Link href={`/tier-list/${augment.rarity}`} className="bc-link mt-1 inline-flex min-h-11 items-center text-[13px]">
-                    {tt("detailSeeList", { rarity: rarityLabel[augment.rarity] })}
-                  </Link>
-                </>
-              ) : (
-                <p className="mt-2.5 text-[14.5px] text-[var(--color-text-secondary)]">{unseen ? tt("detailUnseen", { source: getStatsProvider().name }) : noData ? tt("detailNoData") : stats ? tt("detailUngraded") : tt("unavailable")}</p>
-              )}
-            </section>
-          </aside>
         </div>
 
         {/* ─── Who should take it: across the page, strong and weak side by side ─── */}
@@ -813,7 +835,6 @@ export default async function AugmentDetailPage({
               rounds={who.rounds}
               champions={whoChampions}
               roles={<AugmentRoles name={augmentName} baseline={who.baseline} rows={roleRows} champions={whoChampions} />}
-              builds={<AugmentChampionBuilds name={augmentName} rows={whoBuilds} lead={whoBuildsLead} />}
             />
           ) : (
             <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">

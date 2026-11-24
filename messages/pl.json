@@ -553,7 +553,8 @@
     "eligibleLead": "W meczach patcha {patch} ({source}) {name} wybrało {count} z {roster} bohaterów. Pozostali bohaterowie nie mają żadnego zapisu.",
     "eligibleRule": "Gra nie podaje, kto może to dostać ani które umiejętności się liczą, więc ta lista pochodzi z rozegranych meczów, a nie z danych Riot.",
     "eligibleSpinNote": "Wyróżnione umiejętności to te, których opis Riot mówi, że wirują ({marked} bohaterów).",
-    "eligibleWikiNote": "Umiejętności oznaczone † są na liście społeczności LoL Wiki, a oznaczone ? figurują tam jako czekające na test. Żadna nie została sprawdzona w grze."
+    "eligibleWikiNote": "Umiejętności oznaczone † są na liście społeczności LoL Wiki, a oznaczone ? figurują tam jako czekające na test. Żadna nie została sprawdzona w grze.",
+    "newSince": "Nowość w {patch}"
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",
@@ -1703,7 +1704,12 @@
     "synGames": "Gry",
     "synError": "Nie udało się wczytać synergii. Zamknij i ponownie otwórz to ulepszenie, aby spróbować jeszcze raz.",
     "kickerDate": "Aktywne: {count} · statystyki zmierzone {date}",
-    "kickerNoStats": "Aktywne: {count}"
+    "kickerNoStats": "Aktywne: {count}",
+    "newTitle": "Nowe ulepszenia",
+    "newLead": "Dodane w trzech ostatnich patchach, najnowszy patch najpierw. Każde otwiera swoją stronę: jak działa, kto je bierze i co buduje.",
+    "newGroup": "Dodane w {patch} · {count}",
+    "newMore": "Pokaż jeszcze {count}",
+    "newAll": "Wszystkie nowe ulepszenia"
   },
   "planMeter": {
     "tabOpen": "Otwarty",

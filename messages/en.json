@@ -553,7 +553,8 @@
     "eligibleLead": "In patch {patch} match data ({source}), {count} of {roster} champions took {name}. No other champion has a record of it.",
     "eligibleRule": "The game doesn't publish who can get it or which abilities count, so this list comes from games played, not from Riot's data.",
     "eligibleSpinNote": "Highlighted abilities are the ones whose Riot description says they spin ({marked} champions).",
-    "eligibleWikiNote": "Abilities marked † are on the LoL Wiki's community list, and those marked ? are listed there as pending a test. None of them has been tested in game."
+    "eligibleWikiNote": "Abilities marked † are on the LoL Wiki's community list, and those marked ? are listed there as pending a test. None of them has been tested in game.",
+    "newSince": "New in {patch}"
   },
   "items": {
     "title": "ARAM Mayhem Items",
@@ -1703,7 +1704,12 @@
     "synGames": "Games",
     "synError": "Synergy couldn’t load. Close and reopen this augment to try again.",
     "kickerDate": "{count} live · stats measured {date}",
-    "kickerNoStats": "{count} live"
+    "kickerNoStats": "{count} live",
+    "newTitle": "New augments",
+    "newLead": "Added in the last three patches, newest patch first. Each one opens its page: how it works, who takes it and what they build.",
+    "newGroup": "Added in {patch} · {count}",
+    "newMore": "Show {count} more",
+    "newAll": "All new augments"
   },
   "planMeter": {
     "tabOpen": "Open",

@@ -146,7 +146,7 @@ export default async function PatchNotesPage({
   return (
     <div className="pb-16 pt-10">
       {jsonLd ? <JsonLd data={jsonLd} /> : null}
-      <header className="mb-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <header className="mb-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div className="min-w-0">
           <div className="bc-kicker">
             {current
@@ -155,7 +155,8 @@ export default async function PatchNotesPage({
                 : t("patchLabel", { patch: current.version })
               : t("title")}
           </div>
-          <h1 className="bc-h1">{t("title")}</h1>
+          {/* smaller than the site's bc-h1: the title is generic ("Patch notes"), and the patch's own news should reach the first screen */}
+          <h1 className="mt-2.5 font-display text-[clamp(40px,5.5vw,72px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">{t("title")}</h1>
           <p className="bc-lead mt-4 max-w-[620px]">{t("subtitle")}</p>
           {riotIntro ? (
             <details className="mt-3 max-w-[620px] text-[14px]">

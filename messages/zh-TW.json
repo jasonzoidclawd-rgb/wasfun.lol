@@ -472,7 +472,8 @@
     "eligibleLead": "{source} {patch} 版本的對局紀錄裡，{roster} 位英雄中只有這 {count} 位選過{name}，其他英雄沒有紀錄。",
     "eligibleRule": "遊戲沒有公布誰拿得到、哪些技能算數；這份名單來自實際對局紀錄，不是 Riot 的資料。",
     "eligibleSpinNote": "亮色標出的技能，是 Riot 技能說明裡寫到「旋轉」的技能（{marked} 位英雄有）。",
-    "eligibleWikiNote": "標 † 的技能列在 LoL Wiki 的社群清單上，標 ? 的是 Wiki 列為待測試；這些都還沒有在遊戲內實測。"
+    "eligibleWikiNote": "標 † 的技能列在 LoL Wiki 的社群清單上，標 ? 的是 Wiki 列為待測試；這些都還沒有在遊戲內實測。",
+    "newSince": "{patch} 新增"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",
@@ -1703,7 +1704,12 @@
     "synGames": "場數",
     "synError": "協同資料無法載入，請收合後重新展開此增幅裝置再試一次。",
     "kickerDate": "{count} 個現行 · 數據測量於 {date}",
-    "kickerNoStats": "{count} 個現行"
+    "kickerNoStats": "{count} 個現行",
+    "newTitle": "新增增幅裝置",
+    "newLead": "最近三個版本加入的增幅裝置，最新版本在前。點進去看怎麼運作、誰適合拿、出什麼裝。",
+    "newGroup": "{patch} 加入 · {count} 個",
+    "newMore": "再顯示 {count} 個",
+    "newAll": "所有新增增幅裝置"
   },
   "planMeter": {
     "tabOpen": "已開啟",

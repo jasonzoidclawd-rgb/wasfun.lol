@@ -553,7 +553,8 @@
     "eligibleLead": "En las partidas del parche {patch} ({source}), {count} de {roster} campeones eligieron {name}. Ningún otro campeón tiene registro.",
     "eligibleRule": "El juego no publica quién puede obtenerlo ni qué habilidades cuentan, así que esta lista sale de partidas jugadas, no de los datos de Riot.",
     "eligibleSpinNote": "Las habilidades resaltadas son las que, según la descripción de Riot, giran ({marked} campeones).",
-    "eligibleWikiNote": "Las habilidades con † están en la lista de la comunidad de la LoL Wiki, y las que llevan ? figuran allí como pendientes de prueba. Ninguna se ha probado en el juego."
+    "eligibleWikiNote": "Las habilidades con † están en la lista de la comunidad de la LoL Wiki, y las que llevan ? figuran allí como pendientes de prueba. Ninguna se ha probado en el juego.",
+    "newSince": "Nuevo en {patch}"
   },
   "items": {
     "title": "Objetos de ARAM: Caos",
@@ -1703,7 +1704,12 @@
     "synGames": "Partidas",
     "synError": "No se pudo cargar la sinergia. Cierra y vuelve a abrir este aumento para intentarlo de nuevo.",
     "kickerDate": "{count} activos · estadísticas medidas el {date}",
-    "kickerNoStats": "{count} activos"
+    "kickerNoStats": "{count} activos",
+    "newTitle": "Aumentos nuevos",
+    "newLead": "Añadidos en los tres últimos parches, el más reciente primero. Cada uno abre su página: cómo funciona, quién lo elige y qué construye.",
+    "newGroup": "Añadidos en {patch} · {count}",
+    "newMore": "Mostrar {count} más",
+    "newAll": "Todos los aumentos nuevos"
   },
   "planMeter": {
     "tabOpen": "Abierto",

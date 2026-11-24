@@ -472,7 +472,8 @@
     "eligibleLead": "{source} {patch} 版本的对局记录中，{roster} 位英雄里只有这 {count} 位选过{name}，其他英雄没有记录。",
     "eligibleRule": "游戏没有公布谁能拿到、哪些技能算数；这份名单来自实际对局记录，不是 Riot 的数据。",
     "eligibleSpinNote": "高亮标出的技能，是 Riot 技能说明里写到“旋转”的技能（{marked} 位英雄有）。",
-    "eligibleWikiNote": "标 † 的技能列在 LoL Wiki 的社区清单上，标 ? 的是 Wiki 列为待测试；这些都还没有在游戏内实测。"
+    "eligibleWikiNote": "标 † 的技能列在 LoL Wiki 的社区清单上，标 ? 的是 Wiki 列为待测试；这些都还没有在游戏内实测。",
+    "newSince": "{patch} 新增"
   },
   "items": {
     "title": "海克斯大乱斗装备",
@@ -1703,7 +1704,12 @@
     "synGames": "场数",
     "synError": "协同数据无法加载，请收起后重新展开此强化符文重试。",
     "kickerDate": "{count} 个现行 · 数据测量于 {date}",
-    "kickerNoStats": "{count} 个现行"
+    "kickerNoStats": "{count} 个现行",
+    "newTitle": "新增强化符文",
+    "newLead": "最近三个版本加入的强化符文，最新版本在前。点进去看怎么运作、谁适合拿、出什么装。",
+    "newGroup": "{patch} 加入 · {count} 个",
+    "newMore": "再显示 {count} 个",
+    "newAll": "所有新增强化符文"
   },
   "planMeter": {
     "tabOpen": "已打开",
