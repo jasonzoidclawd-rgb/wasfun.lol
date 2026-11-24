@@ -1937,5 +1937,516 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-11-23"
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-circle-of-death-heal-to-damage",
+  "t": "0:06",
+  "claim": "死亡循環會把自己的治療和生命回復，換成魔法傷害打在最近的敵方英雄身上。",
+  "augment": "circle-of-death",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
+    "note": "CDragon 26.23 tooltip：治療與生命回復量的 70% 轉成魔法傷害，打 1000 碼內最近的敵方英雄；wikiDescription 相同。我們的檔案說法一致，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-mundo-three-heals",
+  "t": "0:10",
+  "claim": "蒙多四個技能裡 Q、W、R 都會回血（E 不會），大招是依已損失生命立刻回一段，再依最大生命持續回血。",
+  "champion": "drmundo",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json DrMundoQ HealthRefundOnHitChampionMonsterPercent 1.0 / MinionPercent 0.5; DrMundoW GrayHealthStorage 0.25; DrMundoR MissingHealthHeal 0.15-0.4, MaxHealthHoT 0.2-1.2, Duration 10",
+    "note": "Q 命中英雄退回全部生命消耗（小兵退一半）、W 結束時回復儲存的灰色生命、R 立即回已損失生命的一定比例再於 10 秒內依最大生命回血；E 沒有回血數值。public/data/abilities.json 的 heal 旗標也是 P/Q/W/R。說法一致，未在遊戲內量過；Q 的「退回消耗」算不算治療另列 V44"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-mundo-q-refund-triggers-circle",
+  "t": "0:10",
+  "claim": "蒙多 Q 命中後退回的生命也算治療，會觸發死亡循環的傷害。",
+  "champion": "drmundo",
+  "augment": "circle-of-death",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json DrMundoQ HealthCost 40-100 (rank 1 = 50), HealthRefundOnHitMinionPercent 0.5; data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
+    "note": "缺口：退回生命消耗在遊戲裡是「治療」還是單純把扣的血加回來，我們的檔案沒寫；這決定蒙多每 4 秒一發 Q 能不能多打一段死亡循環。待驗 V44"
+   }
+  ],
+  "measure": "自訂大混戰：蒙多 Q 1 級、拿死亡循環，敵方英雄機器人站在 1000 碼內（最近的敵方英雄），Q 打一隻小兵，讀 Q 命中那一刻機器人身上跳出的魔法傷害（換算回魔抗前）",
+  "predictions": [
+   {
+    "hypothesis": "Q 退回的生命算治療",
+    "formula": "50 × 0.5 × 0.7",
+    "expected": 17.5
+   },
+   {
+    "hypothesis": "退回生命不算治療",
+    "formula": "0",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-mundo-more-hp-more-damage",
+  "t": "0:15",
+  "claim": "蒙多帶死亡循環時生命越高傷害越高，因為大招的持續回血是照最大生命算的。",
+  "champion": "drmundo",
+  "augment": "circle-of-death",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json DrMundoR MaxHealthHoT; data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
+    "note": "R 持續回血 = 最大生命 × MaxHealthHoT，死亡循環傷害 = 回復量 × 0.7，所以和最大生命成正比；被動「大幅提升生命回復」的數值不在我們的 CDragon 檔（缺口）。說法一致，未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-mundo-circle-build",
+  "t": "0:18",
+  "claim": "死亡循環蒙多的核心裝是心之鋼和狂徒，再補振奮盔甲（自身治療 +25%）和深淵面具（附近敵方英雄多受 12% 魔法傷害）。",
+  "champion": "drmundo",
+  "augment": "circle-of-death",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3084 Heartsteel 3000 / 3083 Warmog's Armor 3100 / 3065 Spirit Visage 2700 / 8020 Abyssal Mask 2650",
+    "note": "四件裝效果和價格對過 CDragon 26.23，和影片裝備欄的 3000/2700/3100/2650 一致；深淵面具放大所有魔法傷害，死亡循環是魔法傷害，檔案上說得通。振奮的 +25% 有沒有算進死亡循環的換算和 V46 同一個問題。是否最好用沒驗過"
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-forged-amps-circle",
+  "t": "0:30",
+  "claim": "大師鑄造（道具與增幅傷害 +45%）會放大死亡循環的傷害。",
+  "champion": "drmundo",
+  "augment": "forged-by-the-master",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json forged-by-the-master wikiDescription (+45% item effects and augments damage)",
+    "note": "缺口：死亡循環的傷害算不算「增幅裝置的傷害」我們的檔案沒寫。另外 data/internal/cdragon-augment-latest.json（26.23）沒有這張卡，但 ARAMKit 26.23 build feed 有 32,822 筆、pool-rules 標 confirmed_live，能不能拿到也只有第三方統計（未驗證）。待驗 V45"
+   }
+  ],
+  "measure": "自訂大混戰：蒙多拿死亡循環 + 大師鑄造，放 R，讀 R 立即回血的綠字 H 和同一刻敵方機器人身上的魔法傷害 D（換算回魔抗前），算 D ÷ H",
+  "predictions": [
+   {
+    "hypothesis": "大師鑄造放大死亡循環",
+    "formula": "0.7 × 1.45",
+    "expected": 1.015
+   },
+   {
+    "hypothesis": "不算增幅傷害",
+    "formula": "0.7",
+    "expected": 0.7
+   }
+  ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b03ec8f000000001b01e3a9",
+  "url": "https://www.xiaohongshu.com/explore/6b03ec8f000000001b01e3a9",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "erdeng-6b03ec8f-protein-shake-amps-circle",
+  "t": "0:30",
+  "claim": "蛋白飲的治療與護盾強度會讓死亡循環打得更痛（先放大治療再換成傷害）。",
+  "champion": "drmundo",
+  "augment": "protein-shake",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_ProteinShake InitialHS 25, ConversionRate 0.35 per 100 bonus armor / MR; data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
+    "note": "蛋白飲給 25% +（每 100 額外護甲、魔抗各 35%）治療強度；缺口：死亡循環用的是放大後還是放大前的治療量。生命回復通常不吃治療強度，這部分也沒寫在我們的檔案。待驗 V46"
+   }
+  ],
+  "measure": "自訂大混戰：蒙多拿死亡循環 + 蛋白飲、不買護甲魔抗裝（治療強度 25%），放 R，讀 R 立即回血的綠字 H 和同一刻機器人身上的魔法傷害 D（換算回魔抗前），算 D ÷ H",
+  "predictions": [
+   {
+    "hypothesis": "用放大後的治療量換算",
+    "formula": "0.7",
+    "expected": 0.7
+   },
+   {
+    "hypothesis": "用放大前的治療量換算",
+    "formula": "0.7 ÷ 1.25",
+    "expected": 0.56
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "aobEatoq-P8",
+  "url": "https://www.youtube.com/watch?v=aobEatoq-P8",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "fytzjy-aobEatoq-P8-irelia-ethereal-mystic-punch",
+  "t": "0:43",
+  "claim": "刀妹 Q 本身會觸發一次普攻特效，再拿幻影武器就觸發兩次，配祕術拳擊一發 Q 能退 2.5 秒冷卻。",
+  "champion": "irelia",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25; ARAM_EtherealWeapon Cooldown 1.5 (tooltip text says 1 second per target)",
+    "note": "2 × 1.25 = 2.5 和影片一致；缺口兩個：刀妹 Q 會觸發普攻特效這件事不在我們的檔案（abilities.json 說明沒寫），以及祕術拳擊寫的是「普攻」命中，技能觸發的特效算不算。另外幻影武器的每目標冷卻 tooltip 寫 1 秒、資料是 1.5 秒，兩邊不一致。待驗 V47"
+   }
+  ],
+  "measure": "自訂大混戰：刀妹拿祕術拳擊 + 幻影武器，先放 E 讓它進冷卻，再用 Q 打一隻沒被標記的小兵，讀 E 剩餘冷卻在 Q 命中瞬間少了幾秒",
+  "predictions": [
+   {
+    "hypothesis": "Q 自帶特效和幻影武器各觸發一次祕術拳擊",
+    "formula": "2 × 1.25",
+    "expected": 2.5
+   },
+   {
+    "hypothesis": "只觸發一次（兩個來源不疊）",
+    "formula": "1 × 1.25",
+    "expected": 1.25
+   },
+   {
+    "hypothesis": "祕術拳擊只認普攻，技能觸發不算",
+    "formula": "0",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "y-ShkHNt4D0",
+  "url": "https://www.youtube.com/watch?v=y-ShkHNt4D0",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "fytzjy-y-ShkHNt4D0-fey-magic-no-trigger",
+  "t": "0:13",
+  "claim": "妖精魔法在烏迪爾、奧恩、悠咪、賈克斯、艾克身上大絕打中也不會變形敵人，奧恩最明顯，拿了等於白拿。",
+  "champion": "ornn",
+  "augment": "fey-magic",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_FeyMagic PolyDuration 2, PolyCooldown 15; data/internal/pool-rules.json availability.offerable fey-magic",
+    "note": "tooltip 只寫「用大絕造成傷害」就變形，沒有排除任何英雄，pool-rules 也沒限制誰能拿；這幾隻的大絕傷害算不算「大絕」是缺口（可能是傷害來源標記不同）。待驗 V48"
+   }
+  ],
+  "not_formula": "有沒有變形是是或否，沒有數值；看敵方機器人有沒有變成小動物即可",
+  "measure": "自訂大混戰：奧恩拿妖精魔法，R 撞到敵方英雄機器人，看機器人有沒有變形 2 秒"
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "y-ShkHNt4D0",
+  "url": "https://www.youtube.com/watch?v=y-ShkHNt4D0",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "fytzjy-y-ShkHNt4D0-dashing-two-stage",
+  "t": "0:26",
+  "claim": "全憑身法的 175 技能加速，對李星、菲茲、阿克尚、葛雷夫、薩科、銳空這類二段位移英雄基本吃不到。",
+  "champion": "leesin",
+  "augment": "dashing",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Dashing Haste 175",
+    "note": "tooltip：衝刺、跳躍、閃現、傳送技能 +175 急速，沒寫二段技能怎麼判定；李星 Q 第一段是飛彈、第二段才是衝刺，急速掛不掛在整招上是缺口。待驗 V49"
+   }
+  ],
+  "measure": "自訂大混戰：李星不帶其他急速，拿全憑身法前後各放一次 Q1+Q2，讀 Q 實際冷卻秒數，算「有 ÷ 沒有」",
+  "predictions": [
+   {
+    "hypothesis": "175 急速有套到 Q",
+    "formula": "100 ÷ (100 + 175)",
+    "expected": 0.364
+   },
+   {
+    "hypothesis": "二段技能沒吃到",
+    "formula": "1",
+    "expected": 1
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "y-ShkHNt4D0",
+  "url": "https://www.youtube.com/watch?v=y-ShkHNt4D0",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "fytzjy-y-ShkHNt4D0-dashing-aurora-panel",
+  "t": "0:41",
+  "claim": "阿蘿拉拿全憑身法，大絕面板顯示冷卻變短，實際冷卻卻沒變。",
+  "champion": "aurora",
+  "augment": "dashing",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Dashing Haste 175",
+    "note": "我們的檔案只有 +175 急速，沒有任何英雄的例外；面板數字和實際計時不一致只能在遊戲裡看。待驗 V49"
+   }
+  ],
+  "measure": "自訂大混戰：阿蘿拉不帶其他急速、拿全憑身法，記下大絕 tooltip 顯示的冷卻 D，放大後用碼錶量到可再放的實際秒數 A，算 A ÷ D",
+  "predictions": [
+   {
+    "hypothesis": "面板和實際一致（急速有生效）",
+    "formula": "1",
+    "expected": 1
+   },
+   {
+    "hypothesis": "面板有算急速、實際沒有",
+    "formula": "(100 + 175) ÷ 100",
+    "expected": 2.75
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "y-ShkHNt4D0",
+  "url": "https://www.youtube.com/watch?v=y-ShkHNt4D0",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "fytzjy-y-ShkHNt4D0-dashing-zeri-no-as",
+  "t": "0:35",
+  "claim": "全憑身法以前在婕莉身上會給攻速，現在只給技能加速，婕莉拿它等於少一張稜彩。",
+  "champion": "zeri",
+  "augment": "dashing",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json dashing wikiDescription",
+    "note": "wiki 只寫卡莉絲塔改給 125% 攻速，沒有婕莉；CDragon 26.23 tooltip 連卡莉絲塔例外都沒寫。「婕莉現在拿不到攻速」和我們的檔案一致，以前有沒有不在我們的檔案；未在遊戲內量過。「等於少一張稜彩」是意見不檢查"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "y-ShkHNt4D0",
+  "url": "https://www.youtube.com/watch?v=y-ShkHNt4D0",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "fytzjy-y-ShkHNt4D0-arcane-axiom-no-refund",
+  "t": "0:47",
+  "claim": "奧術公理目前沒作用：路西恩大絕擊殺後，大絕冷卻只被公理弧刃退了 17%（69 秒變 58 秒），奧術公理的退冷卻沒有生效。",
+  "champion": "lucian",
+  "augment": "arcane-axiom",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ArcaneAxiom UltimateRefund 0.15→0.30, ResetWindow 3",
+    "note": "檔案寫 3 秒內傷害過的英雄死亡退大絕總冷卻 15%～30%（隨等級），沒有失效條件；69 → 58 約 16% 只對得上公理弧刃。影片裡公理弧刃有退冷卻，也是待驗 V42（大混戰版有沒有 Flux）的線索，但影片不算證據。待驗 V50"
+   }
+  ],
+  "measure": "自訂大混戰：路西恩 18 級、拿奧術公理、不買公理弧刃，放大絕打到敵方機器人後 3 秒內擊殺它，讀大絕剩餘冷卻被退回的比例",
+  "predictions": [
+   {
+    "hypothesis": "奧術公理有生效（18 級）",
+    "formula": "0.30",
+    "expected": 0.3
+   },
+   {
+    "hypothesis": "奧術公理沒生效",
+    "formula": "0",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "l2e96Hy0nyM",
+  "url": "https://www.youtube.com/watch?v=l2e96Hy0nyM",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-stealth",
+  "t": "0:12",
+  "claim": "騎「罪惡快感！」火箭時如果自己處於隱身（伊芙琳被動不受傷、不放技能 4 秒），火箭也跟著隱身；穿過燭光 E 變成小鬼也有類似效果。",
+  "champion": "evelynn",
+  "augment": "get-jinxed",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json get-jinxed wikiDescription; data/internal/cdragon-augment-latest.json GetJinxed",
+    "note": "wiki：騎乘期間無敵、無法被指定、不能行動，最長 15 秒，所以伊芙琳被動「4 秒不受傷不放技能」的條件在飛行中可以成立；火箭本體會不會跟著隱身我們的檔案沒寫。待驗 V51"
+   }
+  ],
+  "not_formula": "對面看不看得到火箭是是或否；用第二個帳號或觀戰視角看即可",
+  "measure": "自訂大混戰（兩個帳號或觀戰）：伊芙琳拿罪惡快感！，遠處起飛等 4 秒，看敵方視角有沒有看到火箭"
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "l2e96Hy0nyM",
+  "url": "https://www.youtube.com/watch?v=l2e96Hy0nyM",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-crit",
+  "t": "0:45",
+  "claim": "有寶石手套讓技能能暴擊時，「罪惡快感！」火箭的傷害也會暴擊，所以可以出無盡加傷。",
+  "augment": "get-jinxed",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-gauntlet wikiDescription (abilities can crit for 145% + bonus crit damage; 25% + 4.5% per 100 AP crit chance); public/data/augments.json get-jinxed wikiDescription; data/internal/cdragon-augment-latest.json GetJinxed",
+    "note": "寶石手套寫的是「技能」能暴擊，火箭是召喚師技能欄位的增幅技能，算不算是缺口。待驗 V52"
+   }
+  ],
+  "measure": "自訂大混戰：拿寶石手套 + 罪惡快感！，0 法強（暴擊率 25%），對敵方機器人飛滿 2000 距離撞 20 次，數出現暴擊字樣的次數",
+  "predictions": [
+   {
+    "hypothesis": "火箭吃寶石手套暴擊",
+    "formula": "20 × 0.25",
+    "expected": 5
+   },
+   {
+    "hypothesis": "召喚師欄位技能不能暴擊",
+    "formula": "0",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "l2e96Hy0nyM",
+  "url": "https://www.youtube.com/watch?v=l2e96Hy0nyM",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-forged",
+  "t": "1:02",
+  "claim": "大師鑄造會讓「罪惡快感！」火箭的傷害直接 +45%。",
+  "augment": "forged-by-the-master",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json forged-by-the-master wikiDescription (+45% item effects and augments damage); public/data/augments.json get-jinxed wikiDescription; data/internal/cdragon-augment-latest.json GetJinxed",
+    "note": "火箭是增幅給的技能，照 wiki 字面應該算增幅傷害；但大師鑄造不在 CDragon 26.23 增幅檔（ARAMKit 26.23 有對局，未驗證），範圍是缺口。和死亡循環同一個問題，待驗 V45"
+   }
+  ],
+  "measure": "自訂大混戰：同一隻英雄、同裝備，飛滿 2000 距離撞同一個敵方機器人，有大師鑄造和沒有各撞一次，算傷害比",
+  "predictions": [
+   {
+    "hypothesis": "火箭算增幅傷害",
+    "formula": "1.45",
+    "expected": 1.45
+   },
+   {
+    "hypothesis": "不算",
+    "formula": "1",
+    "expected": 1
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "l2e96Hy0nyM",
+  "url": "https://www.youtube.com/watch?v=l2e96Hy0nyM",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-dont-blink",
+  "t": "1:05",
+  "claim": "火箭後段速度很快，配別眨眼（每比目標快 10 跑速傷害 +1%）能多打不少傷害。",
+  "augment": "dont-blink",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json dont-blink wikiDescription; data/internal/cdragon-augment-latest.json GetJinxed BoosterSpeed3 1400",
+    "note": "火箭最後一段 1400 速度，別眨眼看的是「你的跑速」；騎乘時英雄面板跑速是 1400 還是原本的跑速，我們的檔案沒寫。待驗 V53"
+   }
+  ],
+  "measure": "自訂大混戰：不買鞋（自己和敵方機器人跑速相同），拿別眨眼和不拿各飛滿 2000 距離撞同一個機器人，算傷害比",
+  "predictions": [
+   {
+    "hypothesis": "火箭速度算自己的跑速（1400 對 約 350）",
+    "formula": "1 + (1400 − 350) ÷ 1000",
+    "expected": 2.05
+   },
+   {
+    "hypothesis": "用英雄原本跑速，和目標一樣",
+    "formula": "1",
+    "expected": 1
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "l2e96Hy0nyM",
+  "url": "https://www.youtube.com/watch?v=l2e96Hy0nyM",
+  "patch": "26.23",
+  "checked_at": "2026-11-24",
+  "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-physical",
+  "t": "1:08",
+  "claim": "「罪惡快感！」火箭是物理傷害，物理穿透（例如牙仙的穿甲）能直接讓它更痛。",
+  "augment": "get-jinxed",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json get-jinxed wikiDescription; data/internal/cdragon-augment-latest.json GetJinxed",
+    "note": "wiki 寫爆炸造成物理傷害（20～80 +12% 額外 AD +8% AP +3% 目標已損生命，依飛行距離最多 ×8）；CDragon 公式同樣的 0.12 額外 AD 係數。物理傷害吃穿甲是一般規則；說法一致，未在遊戲內量過"
+   }
+  ]
  }
 ]
