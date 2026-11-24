@@ -1,0 +1,382 @@
+{
+  "header": [
+    "不穿鞋的莉莉亞 [[c:li-build]]",
+    "緩速多扣 75 跑速 [[c:li-augment-text]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/ice-cold",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "say": "莉莉亞，整場一雙鞋都沒穿 [[c:li-build]]",
+      "sub": "*一雙鞋都沒穿* [[c:li-build]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_small.png",
+        "name": "雪地踱步",
+        "text": "緩速再多扣 75 跑速 [[c:li-augment-text]]",
+        "claim": "配別眨眼：+7.5% 傷害 [[c:li-blink-math]]"
+      },
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/tft/10030_em_chibi_lillia_fingertwiddle_inventory.png",
+        "at": 0.3
+      },
+      "from": 0.0
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "say": "沒鞋怎麼跑？Q 打中人，就疊跑速 [[c:li-kit-text]]",
+      "sub": "沒鞋？*Q 打中疊跑速* [[c:li-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "say": "雪地踱步：她的緩速，再多扣七十五跑速 [[c:li-augment-text]]",
+      "sub": "緩速*再扣 75* 跑速 [[c:li-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "say": "別眨眼：每比對手快十跑速，傷害加百分之一 [[c:li-augment-text]]",
+      "sub": "每快 *10* 跑速，傷害 *+1%* [[c:li-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "say": "七十五除以十，光緩速就多七點五趴傷害 [[c:li-blink-math]]",
+      "sub": "75 ÷ 10 = *+7.5%* 傷害 [[c:li-blink-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "seconds": 2.6,
+      "from": 38.8,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.25
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "say": "你被緩速，她還在疊跑速 [[c:li-item-text]] [[c:li-kit-text]]",
+      "sub": "你*被緩速*，她*疊跑速* [[c:li-item-text]] [[c:li-kit-text]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/spiritblossom/em_sb_lillia_inventory.png",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/adamant_large.png",
+          "rarity": "silver",
+          "name": "孤勇者",
+          "text": "附近每有一名敵方英雄，獲得<attackSpeed>%i:scaleAS%攻速</attackSpeed>、<scaleArmor>%i:scaleAR%物防</scaleArmor>和<scaleMR>%i:scaleMR%魔防</scaleMR>。  [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_large.png",
+          "rarity": "silver",
+          "name": "雪地踱步",
+          "text": "造成的<status>緩速</status>效果額外降低75<speed>跑速</speed>。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/poltergeist_large.png",
+          "rarity": "silver",
+          "name": "守護面紗",
+          "text": "每30秒獲得一道<attention>法術護盾</attention>，可阻擋下一個敵方技能。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "B",
+          "A",
+          "A"
+        ],
+        "at": 0.4,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "say": "卡上的字母，是 wasfun 外掛當場標的評級 [[c:ez-app]] [[c:li-offers]]",
+      "sub": "卡上的字母：*wasfun 外掛*標的*評級* [[c:ez-app]] [[c:li-offers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/adamant_large.png",
+          "rarity": "silver",
+          "name": "孤勇者",
+          "text": "附近每有一名敵方英雄，獲得<attackSpeed>%i:scaleAS%攻速</attackSpeed>、<scaleArmor>%i:scaleAR%物防</scaleArmor>和<scaleMR>%i:scaleMR%魔防</scaleMR>。  [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_large.png",
+          "rarity": "silver",
+          "name": "雪地踱步",
+          "text": "造成的<status>緩速</status>效果額外降低75<speed>跑速</speed>。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/poltergeist_large.png",
+          "rarity": "silver",
+          "name": "守護面紗",
+          "text": "每30秒獲得一道<attention>法術護盾</attention>，可阻擋下一個敵方技能。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "B",
+          "A",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 1,
+      "say": "第三輪，雪地踱步，A [[c:li-offers]]",
+      "sub": "第三輪*雪地踱步*：*A* [[c:li-offers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dontblink_large.png",
+          "rarity": "silver",
+          "name": "別眨眼",
+          "text": "每高出目標<speed>10跑速</speed>，傷害便增加1%。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/oceansoul_large.png",
+          "rarity": "silver",
+          "name": "海洋之魂",
+          "text": "獲得海洋之魂，對敵軍造成傷害後可增加大量<healing>生命</healing>及<scaleMana>魔力</scaleMana>回復。 [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>%i:scaleMana%魔力</scaleMana>會轉換<br>為<scaleAP>%i:scaleAP%魔攻</scaleAP>。<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "A",
+          "S"
+        ],
+        "at": 0.3,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 0,
+      "say": "第五輪，別眨眼，S，兩張湊齊 [[c:li-offers]]",
+      "sub": "第五輪*別眨眼*：*S* [[c:li-offers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dontblink_large.png",
+          "rarity": "silver",
+          "name": "別眨眼",
+          "text": "每高出目標<speed>10跑速</speed>，傷害便增加1%。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/oceansoul_large.png",
+          "rarity": "silver",
+          "name": "海洋之魂",
+          "text": "獲得海洋之魂，對敵軍造成傷害後可增加大量<healing>生命</healing>及<scaleMana>魔力</scaleMana>回復。 [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>%i:scaleMana%魔力</scaleMana>會轉換<br>為<scaleAP>%i:scaleAP%魔攻</scaleAP>。<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "A",
+          "S"
+        ],
+        "at": 0.0,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 0,
+      "chips": [
+        "免費",
+        "Windows／Mac",
+        "每張卡標評級",
+        "重骰機率",
+        "出裝進商店"
+      ],
+      "say": "免費，Windows、Mac 都能用，去 wasfun.lol 下載 [[c:ez-app]]",
+      "sub": "*免費*，去 *wasfun.lol* 下載 [[c:ez-app]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "結束時的六格裝備，沒有鞋 [[c:li-build]]",
+      "sub": "六格裝備，*沒有鞋* [[c:li-build]]",
+      "build": {
+        "title": "結束時的六格裝備 [[c:li-build]]",
+        "items": [
+          {
+            "image": "items/4633.png",
+            "name": "峽谷製造者"
+          },
+          {
+            "image": "items/3040.png",
+            "name": "熾天使的擁抱"
+          },
+          {
+            "image": "items/2503.png",
+            "name": "黑焰火炬"
+          },
+          {
+            "image": "items/6653.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "items/3116.png",
+            "name": "瑞萊的冰晶節杖"
+          },
+          {
+            "image": "items/4645.png",
+            "name": "黯影之炎"
+          }
+        ],
+        "at": 0.1
+      },
+      "from": 0.0
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "瑞萊：技能打中就緩速三成 [[c:li-item-text]]",
+      "sub": "*瑞萊*：技能*緩速 30%* [[c:li-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "有緩速，雪地踱步就再加碼 [[c:li-item-text]] [[c:li-augment-text]]",
+      "sub": "緩速＋*雪地踱步* [[c:li-item-text]] [[c:li-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "黑焰火炬：每燒到一個英雄，魔攻加百分之四 [[c:li-item-text]]",
+      "sub": "每燒一人，*魔攻 +4%* [[c:li-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "魔法傷害，第二名的一點七五倍 [[c:li-outliers]]",
+      "sub": "魔法傷害第二名的 *1.75 倍* [[c:li-outliers]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/tft/10027_em_chibi_lillia_panichands_inventory.png",
+        "at": 0.6
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "控場時間，第二名的二點五六倍 [[c:li-outliers]]",
+      "sub": "控場時間第二名的 *2.56 倍* [[c:li-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "say": "二十二殺、九死、二十九助攻 [[c:li-game]]",
+      "sub": "*22* 殺 *9* 死 *29* 助攻 [[c:li-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-nexus.webm",
+      "say": "二十七分四十秒，主堡，爆炸 [[c:li-game]]",
+      "sub": "*27:40* 主堡爆炸 [[c:li-game]]",
+      "from": 0.0
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-nexus.webm",
+      "seconds": 1.2,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "punches": [
+        {
+          "at": 0.1,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-nexus.webm",
+      "say": "不穿鞋的莉莉亞，你敢不敢玩？留言告訴我 [[c:li-build]]",
+      "sub": "*不穿鞋*的莉莉亞，你敢玩嗎？ [[c:li-build]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/flairs/poro_happy_taunt_inventory.png",
+        "at": 0.2
+      }
+    }
+  ]
+}
