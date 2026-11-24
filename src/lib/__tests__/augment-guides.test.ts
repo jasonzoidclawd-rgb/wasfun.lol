@@ -27,6 +27,30 @@ describe("augment key points", () => {
     }
   });
 
+  test("the augments that earn search impressions keep their key points", () => {
+    // slugs only: a hash is never frozen here, so a wiki change hides the block (augmentGuide) without failing CI
+    const slugs = [
+      "weapon-of-destiny", "bees", "jeweled-bracelet", "jeweled-gauntlet", "stay-resolute",
+      "crimson-cobalt", "enchanting-butterflies", "big-shot", "tank-it-or-leave-it",
+      "upgrade-stormsurge", "mosh-monster", "spell-split",
+    ];
+    for (const slug of slugs) {
+      expect(guideEntries()[slug], slug).toBeDefined();
+      expect(guideEntries()[slug].source, slug).toMatch(/^[0-9a-f]{16}$/);
+    }
+  });
+
+  test("a point never carries an unfilled template token or a win-rate claim", () => {
+    for (const [slug, entry] of entries) {
+      for (const locale of LOCALES) {
+        for (const point of entry.points[locale]) {
+          expect(point, `${slug} ${locale}`).not.toMatch(/[{}@]|\bwin ?rate\b/i);
+          expect(point.trim(), `${slug} ${locale}`).not.toBe("");
+        }
+      }
+    }
+  });
+
   test("every guide names an augment in the catalog", () => {
     const { augments } = JSON.parse(readFileSync(path.join(process.cwd(), "public/data/augments.json"), "utf-8")) as { augments: { slug: string }[] };
     const slugs = new Set(augments.map((a) => a.slug));
