@@ -26,7 +26,8 @@ scene's "hook": {"image", "name", "text", "claim"} lays one big augment card ove
 the footage for that scene, and "build": {"title", "items": [{"image", "name"}], "at"}
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
-"五連殺" announcement big) and holds. "sticker": {"image", "at"} pops a sticker (a Riot
+"五連殺" announcement big) and holds; "punches": [{"at", "scale"}] bump into the footage for
+0.4 s with a small shake (a kill landing). "sticker": {"image", "at"} pops a sticker (a Riot
 emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
@@ -69,6 +70,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -253,6 +255,24 @@ def zoom_box(t: float, zoom: dict, width: int, height: int) -> tuple[int, int, i
     fx, fy = zoom.get("focus", [0.5, 0.5])
     left = min(max(round(fx * width - w / 2), 0), width - w)
     top = min(max(round(fy * height - h / 2), 0), height - h)
+    return left, top, left + w, top + h
+
+
+def punch_box(t: float, punches: list[dict], width: int, height: int) -> tuple[int, int, int, int]:
+    """The part of a footage frame shown `t` seconds into a scene with "punches": a quick bump in to
+    1/"scale" of the frame at each "at" (0.08 s in, 0.35 s back out) with a small shake that dies with it."""
+    scale, shake = 1.0, 0.0
+    for punch in punches:
+        k = t - float(punch["at"])
+        if 0 <= k < 0.43:
+            bump = ease(k / 0.08) - ease((k - 0.08) / 0.35)
+            scale *= 1 + (float(punch.get("scale", 1.25)) - 1) * bump
+            shake += bump * math.sin(k * 90)
+    if scale <= 1.0:
+        return 0, 0, width, height
+    w, h = round(width / scale), round(height / scale)
+    left = min(max(round((width - w) / 2 + shake * (width - w) / 3), 0), width - w)
+    top = min(max(round((height - h) / 2 - shake * (height - h) / 4), 0), height - h)
     return left, top, left + w, top + h
 
 
@@ -1127,6 +1147,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         picture = clip_frame(scene, fresh)
         if scene.get("zoom"):
             box = zoom_box(t, scene["zoom"], cw, ch)
+            if box != (0, 0, cw, ch):
+                picture = picture.crop(box).resize((cw, ch), Image.BICUBIC)
+        if scene.get("punches"):
+            box = punch_box(t, scene["punches"], cw, ch)
             if box != (0, 0, cw, ch):
                 picture = picture.crop(box).resize((cw, ch), Image.BICUBIC)
         frame.paste(picture, (cx, cy))

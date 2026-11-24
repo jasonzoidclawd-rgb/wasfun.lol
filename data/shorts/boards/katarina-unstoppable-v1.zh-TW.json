@@ -1,0 +1,595 @@
+{
+  "header": [
+    "卡特蓮娜出普攻裝？ [[c:kt-build]] [[c:kt-item-text]]",
+    "大絕免控 3 秒 [[c:kt-augment-text]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-YunJheNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/ultimate-unstoppable",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "大絕轉兩秒半，這張卡直接給她免控三秒 [[c:kt-kit-text]] [[c:kt-augment-text]]",
+      "sub": "轉 *2.5 秒*，免控 *3 秒* [[c:kt-kit-text]] [[c:kt-augment-text]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
+        "name": "無敵大絕",
+        "text": "使用大絕後免疫控場 3 秒 [[c:kt-augment-text]]",
+        "claim": "比大絕多 0.5 秒 [[c:kt-unstoppable-math]]"
+      },
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/battleacademy/em_battle_academy_katarina_01_inventory.png",
+        "at": 0.3
+      },
+      "from": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "轉完還多送零點五秒 [[c:kt-unstoppable-math]]",
+      "sub": "還*多送 0.5 秒* [[c:kt-unstoppable-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "然後她出了，普攻裝？對，普攻特效裝 [[c:kt-build]] [[c:kt-item-text]]",
+      "sub": "等等，*普攻特效裝*？ [[c:kt-build]] [[c:kt-item-text]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/battlequeens/em_bq_kat_inventory.png",
+        "at": 0.6
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "三級大絕，每一刀都帶三成五的命中效果 [[c:kt-kit-text]]",
+      "sub": "每一刀帶 *35%* 命中效果 [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "一秒六刀，轉兩秒半，每個人吃十五刀 [[c:kt-r-math]]",
+      "sub": "*6 刀*／秒 × *2.5 秒* = *15 刀* [[c:kt-r-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "seconds": 2.2,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "from": 21.4,
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.25
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "十五刀乘三成五，大約五點二五次普攻特效 [[c:kt-r-math]]",
+      "sub": "≈ *5.25 次*普攻特效 [[c:kt-r-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "seconds": 2.2,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "from": 28.0,
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.25
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "物理那一段，還會吃攻速 [[c:kt-kit-text]]",
+      "sub": "物理那段*吃攻速* [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "say": "結果對英雄物理傷害，是第二名的二點四倍 [[c:kt-outliers]]",
+      "sub": "第二名的 *2.39 倍* [[c:kt-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-704.webm",
+      "seconds": 2.3,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "from": 37.6,
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.25
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+          "rarity": "gold",
+          "name": "命定武器",
+          "text": "你的第一個傳說道具會變成<prismatic>命定武器</prismatic>。每次參與擊殺英雄時，該武器都會獲得能力值加成。 [[c:kt-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bigbrain_large.png",
+          "rarity": "gold",
+          "name": "超強大腦",
+          "text": "每有<scaleAP>%i:scaleAP% 1魔攻</scaleAP>增加<shield>3護盾</shield>。在死亡或護盾耗盡後70秒重置。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/pinballsnowball_large.png",
+          "rarity": "gold",
+          "name": "彈珠台",
+          "text": "你的<spellName>雪球</spellName>獲得<speed>技能加速</speed>，且會造成額外<trueDamage>真實傷害</trueDamage>。<br><br><spellName>雪球</spellName>碰到牆體反彈時，體積和傷害會增加，並縮短冷卻時間。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "B",
+          "B"
+        ],
+        "at": 0.4,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "等等，卡上這些字母是什麼？wasfun 外掛當場標的評級 [[c:ez-app]] [[c:kt-offers]]",
+      "sub": "卡上的字母：*wasfun 外掛*標的*評級* [[c:ez-app]] [[c:kt-offers]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+          "rarity": "gold",
+          "name": "命定武器",
+          "text": "你的第一個傳說道具會變成<prismatic>命定武器</prismatic>。每次參與擊殺英雄時，該武器都會獲得能力值加成。 [[c:kt-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bigbrain_large.png",
+          "rarity": "gold",
+          "name": "超強大腦",
+          "text": "每有<scaleAP>%i:scaleAP% 1魔攻</scaleAP>增加<shield>3護盾</shield>。在死亡或護盾耗盡後70秒重置。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/pinballsnowball_large.png",
+          "rarity": "gold",
+          "name": "彈珠台",
+          "text": "你的<spellName>雪球</spellName>獲得<speed>技能加速</speed>，且會造成額外<trueDamage>真實傷害</trueDamage>。<br><br><spellName>雪球</spellName>碰到牆體反彈時，體積和傷害會增加，並縮短冷卻時間。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "B",
+          "B"
+        ],
+        "at": 0.0,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "第一輪，命定武器，S [[c:kt-offers]]",
+      "sub": "第一輪*命定武器*：*S* [[c:kt-offers]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/heavyisthecrown_large.png",
+          "rarity": "gold",
+          "name": "沉重王冠",
+          "text": "增加<scaleAD>%i:scaleAD%物攻</scaleAD>、<scaleAP>%i:scaleAP%魔攻</scaleAP>和<attackSpeed>%i:scaleAS%攻速</attackSpeed>，但<danger>降低</danger><speed>跑速</speed>。<br><br>參與擊殺會賦予你一層重擔，提升此效果。死亡時失去一半堆層 [[c:kt-card-text]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/marksmage_large.png",
+          "rarity": "gold",
+          "name": "射手法師",
+          "text": "你的普攻造成等同於<scaleAP>75%魔攻</scaleAP>的額外<physicalDamage>物理傷害</physicalDamage>。 [[c:kt-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradehubris_large.png",
+          "rarity": "gold",
+          "name": "升級雷霆風暴",
+          "text": "<passive>雷霆風暴的暴風</passive>現在必定會在範圍內引爆，造成最大生命的<magicDamage>魔法傷害</magicDamage>。<br><br>最初爆炸波及到的敵方英雄會被附加<passive>暴風</passive>標記。<br><br>獲得<gold>%i:goldCoins% 500金錢</gold>。 [[c:kt-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "B",
+          "B"
+        ],
+        "at": 0.3,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "第二輪，沉重王冠，又是 S [[c:kt-offers]]",
+      "sub": "第二輪*沉重王冠*：又 *S* [[c:kt-offers]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutegold_large.png",
+          "rarity": "silver",
+          "name": "質變：金級",
+          "text": "獲得一件隨機<keywordMajor>%i:Augment%金色增幅裝置</keywordMajor>。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/zealot_large.png",
+          "rarity": "silver",
+          "name": "大絕循環",
+          "text": "獲得50大絕加速。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "B",
+          "S"
+        ],
+        "at": 0.3,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "第三輪，無敵大絕，還是 S，三輪都拿了 S 那張 [[c:kt-offers]]",
+      "sub": "第三輪*無敵大絕*：還是 *S* [[c:kt-offers]]",
+      "reveal": 2
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutegold_large.png",
+          "rarity": "silver",
+          "name": "質變：金級",
+          "text": "獲得一件隨機<keywordMajor>%i:Augment%金色增幅裝置</keywordMajor>。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/zealot_large.png",
+          "rarity": "silver",
+          "name": "大絕循環",
+          "text": "獲得50大絕加速。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "B",
+          "S"
+        ],
+        "at": 0.0,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "免費，Windows、Mac 都能用，去 wasfun.lol 下載 [[c:ez-app]]",
+      "sub": "*免費*，去 *wasfun.lol* 下載 [[c:ez-app]]",
+      "reveal": 2,
+      "chips": [
+        "免費",
+        "Windows／Mac",
+        "每張卡標評級",
+        "重骰機率",
+        "出裝進商店"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "沉重王冠：物攻魔攻攻速都加，代價是走路變慢 [[c:kt-augment-text]]",
+      "sub": "*沉重王冠*：變強，但*走路變慢* [[c:kt-augment-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/heavyisthecrown_large.png",
+        "text": "參與擊殺疊一層 [[c:kt-augment-text]]",
+        "at": 0.2
+      },
+      "from": 5.5
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "參與擊殺疊一層，死了掉一半，所以，別死 [[c:kt-augment-text]]",
+      "sub": "擊殺*疊一層*，死了*掉一半* [[c:kt-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "命定武器：每參與一次擊殺，第一件傳說裝就再變強 [[c:kt-augment-text]]",
+      "sub": "*命定武器*：每次擊殺*再變強* [[c:kt-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "from": 18.4,
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.25
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-992.webm",
+      "say": "兩張卡吃擊殺，她的被動也吃擊殺 [[c:kt-augment-text]] [[c:kt-kit-text]]",
+      "sub": "*三樣*都吃擊殺 [[c:kt-augment-text]] [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "收工時的六格裝備 [[c:kt-build]]",
+      "sub": "收工時的*六格裝備* [[c:kt-build]]",
+      "build": {
+        "title": "結束時的六格裝備 [[c:kt-build]]",
+        "items": [
+          {
+            "image": "items/2517.png",
+            "name": "無盡飢渴"
+          },
+          {
+            "image": "items/3077.png",
+            "name": "海神之斧"
+          },
+          {
+            "image": "items/3302.png",
+            "name": "臨界點"
+          },
+          {
+            "image": "items/3153.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "items/6672.png",
+            "name": "海妖殺手"
+          },
+          {
+            "image": "items/2021.png",
+            "name": "鑽掘機"
+          }
+        ],
+        "at": 0.1
+      },
+      "from": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "臨界點、殞落王者之劍、海妖殺手，普攻都有命中效果 [[c:kt-item-text]]",
+      "sub": "三件都有*命中效果* [[c:kt-item-text]]",
+      "build": {
+        "title": "結束時的六格裝備 [[c:kt-build]]",
+        "items": [
+          {
+            "image": "items/2517.png",
+            "name": "無盡飢渴"
+          },
+          {
+            "image": "items/3077.png",
+            "name": "海神之斧"
+          },
+          {
+            "image": "items/3302.png",
+            "name": "臨界點"
+          },
+          {
+            "image": "items/3153.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "items/6672.png",
+            "name": "海妖殺手"
+          },
+          {
+            "image": "items/2021.png",
+            "name": "鑽掘機"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "無盡飢渴，把額外物攻轉成技能加速 [[c:kt-item-text]]",
+      "sub": "*無盡飢渴*：物攻轉*技能加速* [[c:kt-item-text]]",
+      "build": {
+        "title": "結束時的六格裝備 [[c:kt-build]]",
+        "items": [
+          {
+            "image": "items/2517.png",
+            "name": "無盡飢渴"
+          },
+          {
+            "image": "items/3077.png",
+            "name": "海神之斧"
+          },
+          {
+            "image": "items/3302.png",
+            "name": "臨界點"
+          },
+          {
+            "image": "items/3153.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "items/6672.png",
+            "name": "海妖殺手"
+          },
+          {
+            "image": "items/2021.png",
+            "name": "鑽掘機"
+          }
+        ],
+        "at": -1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "被動：參與擊殺，技能冷卻直接減十五秒 [[c:kt-kit-text]]",
+      "sub": "被動：擊殺*冷卻減 15 秒* [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "大絕整場轉了十八次 [[c:kt-spells]]",
+      "sub": "大絕轉了 *18 次* [[c:kt-spells]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "十七殺、十一死、十九助攻 [[c:kt-game]]",
+      "sub": "*17* 殺 *11* 死 *19* 助攻 [[c:kt-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1072.webm",
+      "say": "四殺一次，其他九個人？零次 [[c:kt-outliers]]",
+      "sub": "四殺 *1 次*，其他人 *0 次* [[c:kt-outliers]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/tft/10106_em_unbound_katarina_chosenofthewolf_unbeatable_inventory.png",
+        "at": 0.9
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "say": "對英雄總傷害八萬三，全場第一 [[c:kt-outliers]]",
+      "sub": "對英雄傷害 *83,002*，全場*第一* [[c:kt-outliers]]",
+      "from": 0.0
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "say": "十八分二十三秒，主堡，爆炸 [[c:kt-game]]",
+      "sub": "*18:23* 主堡爆炸 [[c:kt-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "seconds": 1.2,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "punches": [
+        {
+          "at": 0.1,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-nexus.webm",
+      "say": "大絕免控三秒，這張你拿不拿？留言告訴我 [[c:kt-augment-text]]",
+      "sub": "大絕*免控 3 秒*，你拿不拿？ [[c:kt-augment-text]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/flairs/poro_happy_taunt_inventory.png",
+        "at": 0.2
+      }
+    }
+  ]
+}

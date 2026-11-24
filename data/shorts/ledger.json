@@ -598,5 +598,205 @@
     "source_ref": "https://wasfun.lol/api/overlay/data read 2026-11-22T01:51Z: tiers.provider aramkit, patch 26.23, dataDate 2026-11-20, champions.ezreal (1 = S+, 2 = S, 3 = A, as overlay/src/model/presentation.ts tierLetter). These are today's grades, not a record of what the overlay showed during the game.",
     "checked_at": "2026-11-22",
     "patch": "26.23"
+  },
+  {
+    "id": "kt-game",
+    "text": "26.23 大混戰，卡特蓮娜 17 殺 11 死 19 助攻，18 級，獲勝，遊戲長度 18 分 23 秒。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465776478.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: Katarina row CHAMPIONS_KILLED 17, NUM_DEATHS 11, ASSISTS 19, LEVEL 18, WIN Win; gameLength 1103341 ms. Same game in the running client's /lol-match-history/v1/games/465776478 (created 2026-11-23 07:18 UTC, gameDuration 1103).",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-outliers",
+    "text": "26.23 同一場大混戰，卡特蓮娜的結算數據：對英雄物理傷害 58,664，是第二名（24,507）的 2.39 倍；對英雄總傷害 83,002，10 人中第一（第二名 48,707）；一次四殺，其他 9 人沒有。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465776478.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24, sorted over all ten rows: PHYSICAL_DAMAGE_DEALT_TO_CHAMPIONS 58664 vs Darius 24507; TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 83002 vs Syndra 48707; QUADRA_KILLS 1 vs 0 for the other nine (PENTA_KILLS 0). TRIPLE_KILLS 2 counts every level a multikill reached (the quadra also counts as a triple), so it is not used as two separate triples. 58664 / 83002 = 70.7 % of her damage to champions was physical (our arithmetic).",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-kills",
+    "text": "26.23 同一場大混戰：卡特蓮娜的四殺在 11:57 到 12:22 之間；之後在 16:45 到 16:51 之間又連殺三人。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465776478 CHAMPION_KILL events with killerId 1 (Katarina), read 2026-11-24: 717.4 s victim 6, 725.8 s victim 9, 732.4 s victim 10, 742.1 s victim 7; 1005.0 s victim 9, 1007.7 s victim 6, 1010.9 s victim 8. The game's own banners (雙殺/三殺/四殺) are in the replay recorded with interfaceAnnounce; we looked at the frames.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-spells",
+    "text": "26.23 同一場大混戰，卡特蓮娜整場大絕（R）放了 18 次，Q 68 次、W 48 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465776478.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: Katarina SPELL1_CAST 68, SPELL2_CAST 48, SPELL4_CAST 18. SPELL3_CAST reads 0 although E (瞬步) is used in the footage, so the E count is not used.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-augments",
+    "text": "26.23 同一場大混戰，卡特蓮娜的 4 個增幅裝置依序是命定武器、沉重王冠、無敵大絕、守護面紗。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465776478.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: PLAYER_AUGMENT_1..4 = 3081/3132/1112/1034, names from CommunityDragon 16.23 zh_tw cherry-augments.json ids (命定武器 WeaponOfDestiny, 沉重王冠 HeavyIsTheCrown, 無敵大絕 ARAM_UltimateUnstoppable, 守護面紗 VeilOfWarding). The overlay's pick record (kt-offers) has the same four in the same order.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-offers",
+    "text": "26.23 同一場大混戰，外掛紀錄的卡特蓮娜四輪選項與當時標的評級：第 1 輪命定武器 S、超強大腦 B、彈珠台 B（選命定武器）；第 2 輪沉重王冠 S、射手法師 B、升級雷霆風暴 B（選沉重王冠）；第 3 輪質變：金級 A、大絕循環 B、無敵大絕 S（選無敵大絕）；第 4 輪守護面紗 A、海洋之魂 A、雙響炮 A（選守護面紗）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The wasfun overlay's OCR of the owner's pick screens, Supabase telemetry_round_choices for game_hash 07099052… (telemetry_matches duration 1103 s, collected 2026-11-23 07:38 UTC), read 2026-11-24: offered_augment_slugs and selected_augment_slug per round (rounds 1, 2 and 4 after rerolls; rerolled_from kept), shown_tiers [S,B,B] / [S,B,B] / [A,B,S] / [A,A,A] with tier_version aramkit:26.23:2026-11-21 = the grades the overlay drew on those cards in that game. UNVERIFIED for the unpicked cards: one reader (our OCR) only; the picked card in each round matches the replay file (kt-augments). On screen these cards carry the tag 依外掛紀錄重繪.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-build",
+    "text": "26.23 同一場大混戰，卡特蓮娜結束時的六格裝備：無盡飢渴、海神之斧、臨界點、殞落王者之劍、海妖殺手、鑽掘機。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465776478.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: Katarina ITEM0-5 = 2517/3077/3302/3153/6672/2021 (slot order; purchase order unknown; ITEM6 220013 left out). Names from CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json. 海神之斧 and 鑽掘機 are components, not finished items, so this is not called a full build.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-item-text",
+    "text": "無盡飢渴：65 物理攻擊、5% 全能吸血，額外物攻轉化為技能加速。臨界點：30 物理攻擊、35% 攻擊速度，普攻造成額外魔法傷害（命中效果）。殞落王者之劍：40 物理攻擊、25% 攻擊速度，普攻造成等同敵軍當前生命一定比例的額外物理傷害（命中效果）。海妖殺手：45 物理攻擊、40% 攻擊速度，每三下普攻額外造成物理傷害（命中效果）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW item tooltips, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json, read 2026-11-24: ids 2517, 3302, 3153, 6672. The amount of 臨界點's bonus magic damage renders as 0 in the static file (a runtime value), so no amount is quoted.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-kit-text",
+    "text": "卡特蓮娜的大絕死亡蓮花：對最靠近的三名敵方英雄投擲飛刀，持續 2.5 秒；此技能附加傷害一定比例的命中與普攻命中效果，無法暴擊或附加普攻吸血，物理傷害部分額外根據攻速提升。三級大絕的命中效果比例是 35%，每秒 6 刀。被動貪婪：她 3 秒內傷害過的敵方英雄死亡時，技能冷卻減少 15 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 game/zh_tw/data/menu/main_zh_tw.stringtable.json: spell_katarinar_tooltip and spell_katarinar_tooltipextendedbelowline (「此技能附加 @OnHitRatio*100@% 傷害的命中與普攻命中效果，且無法暴擊或附加普攻吸血效果。此技能的物理傷害部分將額外根據攻速而提升。」), generatedtip_passive_katarinapassive_tooltip; values from 16.23 game/data/characters/katarina/katarina.bin.json KatarinaR DataValues (index 0 is padding, cooldownTime [75,75,60,45] = ranks 1-3 at index 1-3): Duration 2.5, TicksPerSecond 6, OnHitRatio [.., 0.25, 0.30, 0.35] -> rank 3 = 0.35; KatarinaPassive ResetWindow 3, ResetCDR 15. The only DataValuesModeOverride is cherry (Arena), not this mode; data/internal/champion-mode-balance.json lists no Katarina ability override for ARAM/Mayhem (tenacity 1.2, ability haste 10).",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-r-math",
+    "text": "三級大絕 2.5 秒、每秒 6 刀，對每名目標共 15 刀；每刀帶 35% 命中效果，合計約等於 5.25 次普攻的命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic on kt-kit-text values: 2.5 s x 6 per second = 15; 15 x 0.35 = 5.25. UNVERIFIED: that every tick lands on every one of the three targets and applies its on-hit at that ratio is our reading of the tooltip; not measured in game.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-augment-text",
+    "text": "無敵大絕：使用大絕後免疫控場效果 3 秒（冷卻 8 秒）。沉重王冠：增加物攻、魔攻和攻速，但降低跑速；參與擊殺再加一層，死亡失去一半堆層。命定武器：第一個傳說道具變成命定武器，每次參與擊殺英雄，該武器獲得能力值加成。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json AugmentData DescriptionTra read through game/zh_tw/data/menu/main_zh_tw.stringtable.json: Cherry_UltimateUnstoppable_Tooltip (UnstoppableDuration 3, Cooldown 8 from the same bin), Kiwi_Augment_HeavyIsTheCrown_Description, Kiwi_Augment_WeaponOfDestiny_Description. How many crown stacks she had and which item 命定武器 upgraded are not in any file we have, so neither is stated.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-unstoppable-math",
+    "text": "無敵大絕的免控 3 秒，比死亡蓮花的 2.5 秒多 0.5 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic on two Riot numbers: ARAM_UltimateUnstoppable UnstoppableDuration 3.0 (kiwi.bin) minus KatarinaR Duration 2.5 (katarina.bin). UNVERIFIED: that this keeps the whole R from being interrupted by crowd control is our reading; no frame we looked at shows crowd control landing during her R.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-card-text",
+    "text": "選卡畫面的卡片：卡名、說明文字、標籤與稀有度照 Riot 遊戲檔繪製。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23: DescriptionTra from game/maps/modespecificdata/kiwi.bin.json read through the zh_tw stringtable; rarity and augmentDisplayTags (kGeneral 一般, kDamage 傷害, kResilience 韌性, kUtility 輔助) from plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json. Slot values from kiwi.bin: UltimateRecursion UltimateHaste 50; ARAM_UltimateUnstoppable UnstoppableDuration 3, Cooldown 8; ARAM_Marksmage APRatio 0.75; Upgrade_Stormsurge Gold 500; ARAM_BigBrain AP 1, ShieldBase 3. Which cards were offered: ledger kt-offers.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-game",
+    "text": "26.23 大混戰，莉莉亞 22 殺 9 死 29 助攻，18 級，獲勝，遊戲長度 27 分 40 秒。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465464899.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: Lillia row CHAMPIONS_KILLED 22, NUM_DEATHS 9, ASSISTS 29, LEVEL 18, WIN Win; gameLength 1660489 ms. Same game in the running client's /lol-match-history/v1/games/465464899 (created 2026-11-22 01:15 UTC, gameDuration 1660).",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-outliers",
+    "text": "26.23 同一場大混戰，莉莉亞的結算數據：對英雄魔法傷害 133,916，是第二名（76,723）的 1.75 倍；對英雄總傷害 148,936，10 人中第一（第二名 137,993）；對英雄的控場時間 330，是第二名（129）的 2.56 倍。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465464899.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24, sorted over all ten rows: MAGIC_DAMAGE_DEALT_TO_CHAMPIONS 133916 vs 76723; TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 148936 vs 137993; TOTAL_TIME_CROWD_CONTROL_DEALT_TO_CHAMPIONS 330 vs 129 (the field's unit is not documented, so only the ratio is used; 330/129 = 2.56, our arithmetic).",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-kills",
+    "text": "26.23 同一場大混戰：莉莉亞在 12:49 到 12:59 之間連殺三人（遊戲播報三連殺）；25:06 到 25:40 之間又擊殺三人（間隔較長，遊戲只播報雙殺）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465464899 CHAMPION_KILL events with killerId 8 (Lillia), read 2026-11-24: 769.0, 776.0, 779.5 s; 1506.9, 1534.4, 1540.8 s; and 1650.4 s. The game's own banners are in the replay recorded with interfaceAnnounce; we looked at the frames.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-spells",
+    "text": "26.23 同一場大混戰，莉莉亞整場大絕（R）放了 12 次，Q 72 次、W 51 次、E 89 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465464899.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: Lillia SPELL1_CAST 72, SPELL2_CAST 51, SPELL3_CAST 89, SPELL4_CAST 12.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-augments",
+    "text": "26.23 同一場大混戰，莉莉亞的 5 個增幅裝置依序是雙招連擊、自始至終、雪地踱步、術士果汁盒、別眨眼。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465464899.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: PLAYER_AUGMENT_1..5 = 3036/1038/1044/2132/1026, names from CommunityDragon 16.23 zh_tw cherry-augments.json (DoubleTime, ARAM_FromBeginningToEnd, ARAM_IceCold, WarlockJuicebox, ARAM_DontBlink). The overlay's pick record (li-offers) has the same five in the same order.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-offers",
+    "text": "26.23 同一場大混戰，外掛紀錄的莉莉亞選項與當時標的評級：第 1 輪轟鳴低音 A、雙招連擊 S、暗夜潛行 B（選雙招連擊）；第 2 輪彈珠台 B、閃光俠 A、自始至終 S（選自始至終）；第 3 輪孤勇者 B、雪地踱步 A、守護面紗 A（選雪地踱步）；第 4 輪術士果汁盒 S、鯊魚誘餌 B、超強大腦 S（選術士果汁盒）；第 5 輪別眨眼 S、海洋之魂 A、沒有魔力也沒問題 S（選別眨眼）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The wasfun overlay's OCR of the owner's pick screens, Supabase telemetry_round_choices for game_hash 57e46618… (telemetry_matches duration 1660 s, collected 2026-11-22 01:45 UTC), read 2026-11-24: shown_tiers with tier_version aramkit:26.23:2026-11-20 = the grades the overlay drew on those cards. The overlay logged the third pick screen twice (rows 3 and 4 at 642 s and 643 s; row 4's rerolled_from starts with row 3's offer and row 3 has no pick), so the five pick screens are rows 1, 2, 4, 5, 6. 別眨眼 was picked at 907 s. UNVERIFIED for the unpicked cards: one reader (our OCR) only; each picked card matches the replay file (li-augments). Zh-TW names of the unpicked cards from public/data/augments.json. On screen these cards carry the tag 依外掛紀錄重繪.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-build",
+    "text": "26.23 同一場大混戰，莉莉亞結束時的六格裝備：峽谷製造者、熾天使的擁抱、黑焰火炬、黎安卓的折磨、瑞萊的冰晶節杖、黯影之炎，沒有鞋子。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465464899.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-24: Lillia ITEM0-5 = 4633/3040/2503/6653/3116/4645 (slot order; purchase order unknown; ITEM6 220013 left out). Names from CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json, read 2026-11-24. None of the six is a boots item; whether she owned boots earlier is not in the file.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-item-text",
+    "text": "瑞萊的冰晶節杖：65 魔法攻擊、400 生命，傷害性技能使敵軍緩速 30%，持續 1 秒。黑焰火炬：80 魔法攻擊，傷害性技能造成持續 3 秒的燃燒魔法傷害；每有一位敵方英雄在燃燒，提升 4% 魔攻。黎安卓的折磨：60 魔法攻擊、300 生命，傷害性技能燃燒敵軍，每秒受到 2% 最大生命的魔法傷害，持續 3 秒。黯影之炎：110 魔法攻擊、15 魔法穿透。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW item tooltips, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json, read 2026-11-24: ids 3116, 2503, 6653, 4645.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-kit-text",
+    "text": "莉莉亞的被動夢沉枝枒：技能命中英雄時，一段時間內造成一部分最大生命的額外傷害。Q 盛綻之舞的被動：技能命中敵人時獲得可累加的跑速。E 飛旋種籽：對命中的敵人造成傷害與緩速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/champions/876.json passive and spells q/e descriptions, read 2026-11-24.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-augment-text",
+    "text": "雪地踱步：造成的緩速效果額外降低 75 跑速。別眨眼：每高出目標 10 跑速，傷害增加 1%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json AugmentData DescriptionTra read through game/zh_tw/data/menu/main_zh_tw.stringtable.json: Kiwi/Cherry ARAM_IceCold DescriptionTra with ExtraSlowAmount 75 (Augment_ARAM_IceCold DataValues, SlowDuration 1); ARAM_DontBlink with BonusDamagePerMSDifference 0.001 (the tooltip shows it x1000 per 10 move speed = 1%).",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-blink-math",
+    "text": "雪地踱步讓緩速多扣 75 跑速；照別眨眼每 10 跑速 1% 傷害，等於多 7.5% 傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic on li-augment-text: 75 / 10 x 1% = 7.5%. UNVERIFIED: that the extra slow counts toward 別眨眼's speed gap and that she is faster than the target is our reading of the two tooltips; not measured in game. 別眨眼 was picked at 907 s (li-offers), so this only applies to footage after 15:07.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-card-text",
+    "text": "選卡畫面的卡片：卡名、說明文字、標籤與稀有度照 Riot 遊戲檔繪製。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23: DescriptionTra from game/maps/modespecificdata/kiwi.bin.json read through the zh_tw stringtable; rarity and augmentDisplayTags from plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json. Slot values from kiwi.bin: ARAM_IceCold ExtraSlowAmount 75; ARAM_DontBlink BonusDamagePerMSDifference 0.001; VeilOfWarding Cooldown 30; NoManaNoProblem APAmp 0.15. Which cards were offered: ledger li-offers.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
   }
 ]
