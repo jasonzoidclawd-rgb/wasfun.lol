@@ -33,6 +33,11 @@
     { "id": "en-augment-spell-split", "locale": "en", "query": "spell split", "page": "/augments/spell-split", "shipped": null, "evidence": "GSC Oct 25-Nov 10: 19 impressions, position 7.0, 0 clicks" },
     { "id": "en-augment-mosh-monster", "locale": "en", "query": "mosh monster augment", "page": "/augments/mosh-monster", "shipped": null, "evidence": "GSC Oct 25-Nov 10: 13 impressions, position 5.2, 0 clicks" },
     { "id": "control-wod-how", "locale": "en", "query": "how does weapon of destiny work", "page": "/augments/weapon-of-destiny", "shipped": "2026-11-13", "evidence": "control: answered by the augment FAQ (#341), not by this list's changes" },
-    { "id": "control-ko-bracelet", "locale": "ko", "query": "롤 보석팔찌", "page": "/ko/augments/jeweled-bracelet", "shipped": null, "evidence": "control: page left unchanged" }
+    { "id": "control-ko-bracelet", "locale": "ko", "query": "롤 보석팔찌", "page": "/ko/augments/jeweled-bracelet", "shipped": null, "evidence": "control: page left unchanged" },
+    { "id": "zh-CN-bing-hex-runes", "locale": "zh-CN", "query": "海克斯大乱斗符文", "page": "/zh-CN/augments", "shipped": null, "evidence": "Bing Webmaster 14 days to 2026-11-21: 64 impressions, 0 clicks, position about 8; shown /zh-CN" },
+    { "id": "zh-CN-bing-hex-reverse", "locale": "zh-CN", "query": "大乱斗海克斯", "page": "/zh-CN", "shipped": null, "evidence": "Bing Webmaster 14 days to 2026-11-21: 16 impressions, 0 clicks" },
+    { "id": "zh-CN-bing-haidou-board", "locale": "zh-CN", "query": "海斗榜", "page": "/zh-CN/tier-list", "shipped": null, "evidence": "Bing Webmaster 14 days to 2026-11-21: 31 impressions, 1 click, position about 4" },
+    { "id": "ko-bing-howling", "locale": "ko", "query": "칼바람 아수라장", "page": "/ko", "shipped": null, "evidence": "Bing Webmaster 14 days to 2026-11-21: 25 impressions, 0 clicks" },
+    { "id": "ko-bing-howling-augments", "locale": "ko", "query": "칼바람 증강", "page": "/ko/augments", "shipped": null, "evidence": "Bing Webmaster 14 days to 2026-11-21: 9 impressions, 0 clicks" }
   ]
 }

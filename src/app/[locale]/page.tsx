@@ -172,7 +172,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="bc-lead mt-[18px] max-w-[560px]">{t(providerMessageKey("lead", getStatsProvider()))}</p>
           <HomeHeroActions
             champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: c.icon, tier: c.tier }))}
-            labels={{ search: t("searchChamps", { count: champions.length }), browse: t("browseTiers"), recent: t("recent") }}
+            labels={{ search: t("searchChamps", { count: champions.length }), browse: t("browseTiers"), recent: t("recent"), augments: t("linkAugments"), tierList: t("linkTierList") }}
           />
         </div>
         <div className="bc-stats">
