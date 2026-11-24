@@ -1,0 +1,124 @@
+{
+  "header": [
+    "當貪啃奇拿到",
+    "坦克引擎 [[c:tk-37-game-2623]]"
+  ],
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/tank-engine",
+  "scenes": [
+    {
+      "kind": "art",
+      "image": "cover_a.png",
+      "seconds": 2.4,
+      "say": "這隻貪啃奇，一場殺了三十七個 [[c:tk-37-game-2623]]",
+      "sub": "一場 *37 殺* [[c:tk-37-game-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "from": 6.6,
+      "say": "關鍵是坦克引擎，每參與一次擊殺就疊一層 [[c:tank-engine-2623]]",
+      "sub": "*坦克引擎*：參與擊殺 *疊一層* [[c:tank-engine-2623]]",
+      "hook": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+        "name": "坦克引擎",
+        "text": "參與擊殺疊一層，每層最大生命和體型 +5%，死亡掉 65% 層數 [[c:tank-engine-2623]]",
+        "claim": "終局 35 層以上 [[c:tk-37-stacks]]"
+      },
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/lunarrevel/em_lunarrevel_tahmkench_blep_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "say": "每層最大生命和體型加百分之五，沒有上限 [[c:tank-engine-2623]]",
+      "sub": "每層 *生命和體型 +5%*，*沒有上限* [[c:tank-engine-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "from": 8.1,
+      "say": "他的裝備：雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽 [[c:tk-37-items-2623]]",
+      "sub": "雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽 [[c:tk-37-items-2623]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:tk-37-items-2623]]",
+        "items": [
+          {
+            "image": "items/3084.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "items/3083.png",
+            "name": "好戰者鎧甲"
+          },
+          {
+            "image": "items/4633.png",
+            "name": "峽谷製造者"
+          },
+          {
+            "image": "items/3089.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "items/3135.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "items/3020.png",
+            "name": "法師之靴"
+          }
+        ],
+        "at": 0.1
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w1.webm",
+      "say": "貪啃奇的普攻看總生命加傷害，血越多打越痛 [[c:tk-passive-2623]]",
+      "sub": "普攻看 *總生命* 加傷害，*血越多打越痛* [[c:tk-passive-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "from": 0.3,
+      "say": "開局五分鐘，才三層左右 [[c:tk-37-stacks]]",
+      "sub": "5 分鐘：約 *3 層* [[c:tk-37-stacks]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "say": "十五分鐘疊到二十層，結果死一次，剩不到十層 [[c:tk-37-stacks]]",
+      "sub": "15 分鐘 *20 層* → 死一次 *剩不到 10 層* [[c:tk-37-stacks]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w3.webm",
+      "say": "之後他再也沒死，連殺十九個 [[c:tk-37-game-2623]] [[c:tk-37-stacks]]",
+      "sub": "之後 *沒再死*，*連殺 19 個* [[c:tk-37-game-2623]] [[c:tk-37-stacks]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "from": 0.0,
+      "say": "最後疊到三十五層以上，生命和體型帳面上加了百分之一百七十五 [[c:tk-37-stacks]] [[c:tank-engine-2623]]",
+      "sub": "終局 *35 層以上*：生命、體型 *+175%* [[c:tk-37-stacks]] [[c:tank-engine-2623]]",
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.35,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "tahmkench-w2.webm",
+      "say": "坦克引擎跳出來，你選不選？留言告訴我",
+      "sub": "坦克引擎跳出來，*你選不選？*"
+    }
+  ]
+}

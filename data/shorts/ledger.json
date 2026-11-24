@@ -798,5 +798,45 @@
     "source_ref": "CommunityDragon 16.23: DescriptionTra from game/maps/modespecificdata/kiwi.bin.json read through the zh_tw stringtable; rarity and augmentDisplayTags from plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json. Slot values from kiwi.bin: ARAM_IceCold ExtraSlowAmount 75; ARAM_DontBlink BonusDamagePerMSDifference 0.001; VeilOfWarding Cooldown 30; NoManaNoProblem APAmp 0.15. Which cards were offered: ledger li-offers.",
     "checked_at": "2026-11-24",
     "patch": "26.23"
+  },
+  {
+    "id": "tk-37-stacks",
+    "text": "同一場貪啃奇的坦克引擎層數（依時間軸推算）：5 分鐘約 3 層，15 分鐘約 20 層，15 分半死亡後剩不到 10 層；之後 28 次參與擊殺沒再死，終局 35 到 37 層，依增幅文字等於最大生命和體型 +175% 以上。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Unverified (our computation only). LCU match history timeline of game 462221664 (same game as TW2-462221664.rofl): Tahm Kench's CHAMPION_KILL events as killer or assister (+1 stack) and as victim (lose 65%), applying the tank-engine wiki rule. The rounding of the 65% loss is unknown, so values are given as ranges: floor/round/ceil give 300 s 2-4, before the 935 s death about 20-22, after it 7-9, final 35-37. Whether the game caps the size increase was not measured. Computed 2026-11-24. The game was played on 16.22; recomputed 2026-11-24.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-37-game-2623",
+    "text": "26.22 一場大混戰：貪啃奇 37 殺 8 死 37 助攻，最長連殺 19，增幅是坦克引擎、極度邪惡、昇華儀式、土司和奶油。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462221664.rofl (game version 16.22), end-of-game stats of the Tahm Kench row: CHAMPIONS_KILLED 37, NUM_DEATHS 8, ASSISTS 37, LARGEST_KILLING_SPREE 19, PLAYER_AUGMENT_1-4; read 2026-11-11. The footage in the short is recorded from the same replay. Re-read from the file header 2026-11-24 (CHAMPIONS_KILLED 37, NUM_DEATHS 8, ASSISTS 37, LARGEST_KILLING_SPREE 19); the game itself was played on 16.22 and its facts do not change.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-37-items-2623",
+    "text": "同一場貪啃奇的裝備：雄心之鋼、好戰者鎧甲、峽谷製造者、死亡之帽、虛空之杖、法師之靴。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462221664.rofl, Tahm Kench row ITEM0-ITEM6 (3084, 3083, 4633, 3089, 3135, 3020); item names from public/data/items.json name_zh_TW. Re-read from the file header 2026-11-24 (ITEM0-5 unchanged; ITEM6 is 220013, not shown); the game itself was played on 16.22.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "tank-engine-2623",
+    "text": "坦克引擎：參與擊殺英雄得一層，層數沒有上限；每層最大生命和體型加 5%；死亡時失去 65% 的層數。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json tank-engine wikiDescription. Re-checked 2026-11-24 against public/data/augments.json on 26.23: wikiDescription unchanged.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-passive-2623",
+    "text": "貪啃奇的被動品味獨到：普攻會根據自身的總生命獲得額外傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json tahmkench passive An Acquired Taste, description and description_zh_TW. Re-checked 2026-11-24 against public/data/abilities.json on 26.23: description_zh_TW unchanged.",
+    "checked_at": "2026-11-24",
+    "patch": "26.23"
   }
 ]
