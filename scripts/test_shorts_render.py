@@ -153,6 +153,14 @@ class ShortsRenderTests(unittest.TestCase):
         # a focus near the edge never shows anything outside the footage
         self.assertEqual(render.zoom_box(9.0, {"at": 0, "scale": 2.0, "focus": [0.0, 1.0]}, 1000, 1000), (0, 500, 500, 1000))
 
+    def test_a_punch_bumps_into_the_footage_and_comes_back(self):
+        # Jason 2026-11-24: the editing itself can be playful; a punch is a quick bump-in with a small shake on a kill
+        punches = [{"at": 1.0, "scale": 1.3}]
+        self.assertEqual(render.punch_box(0.9, punches, 1000, 1000), (0, 0, 1000, 1000))
+        left, top, right, bottom = render.punch_box(1.08, punches, 1000, 1000)  # at the peak
+        self.assertTrue(700 < right - left < 800 and 0 <= left and right <= 1000 and 0 <= top and bottom <= 1000)
+        self.assertEqual(render.punch_box(1.6, punches, 1000, 1000), (0, 0, 1000, 1000))  # back to the whole frame
+
     def test_sound_effects_land_at_their_scene_time_in_the_film(self):
         # Jason 2026-11-21 docked v6 for having no sound effects or music
         scenes = [{"kind": "clip"}, {"kind": "clip", "sfx": [{"at": 0.6, "sound": "whoosh.wav", "volume": 0.8}]},
