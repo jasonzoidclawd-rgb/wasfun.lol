@@ -77,6 +77,9 @@ FAIL 是他已經用話否決過的東西，一定要改；WARN 是意思還沒�
 
 - 多殺不用我們的字幕，**放大遊戲自己的公告**，最好是英文公告（2026-11-24 "zoom in on in game banner and if you can unify the banner in english"；
   記憶：「五殺zoom in那個加分」）。
+- **打架的畫面要有遊戲介面，至少要有血條**（2026-11-25："Many of the fight scenes don't really have the UI, so it's really hard to tell who's fighting who … switch those back on"）。
+  錄影工具原本為了不露出其他玩家的名字（名字在血條上）把血條關了，現在預設打開。
+  名字要藏，要把 game.cfg 的 ShowSummonerNames 設成 0；回放算圖會不會照這個設定，**未驗證**，要看錄出來的畫面。
 - 出裝要露出來；卡片要跟遊戲裡一模一樣（記憶）。
 - 可以玩：表情貼圖、推近、節奏都可以俏皮，數字照樣要有出處（記憶："you can be as playful as you want with the editing too"）。
 - 表情只用 Riot 召喚師表情；不用 AI 圖（封面例外，標「AI 示意圖」）。
@@ -110,7 +113,7 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 
 ## 回饋紀錄
 
-分母：到 2026-11-25 為止共 **13 列**意見（不含「可以」「同意」這類許可）。其中 7 列是他在討論串寫的原話；
+分母：到 2026-11-25 為止共 **14 列**意見（不含「可以」「同意」這類許可）。其中 8 列是他在討論串寫的原話；
 6 列（標「記憶」）是專案記憶裡的轉述，沒有對過原文。
 
 | 日期 | 片 | 他的話（節錄） | 評分 | 歸到 | 之後有沒有再犯 |
@@ -128,6 +131,7 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 | 11-24 | 莉莉亞／卡特 v2 | "fewer pronouns"、增幅效果、失敗音效 | — | 4、5 | 待看 v3 |
 | 11-24 | 貪啃奇 v8 | 工作順序；"the weird sound effects are still there" | — | 1、5 | — |
 | 11-25 | 卡特 v3／莉莉亞 v3 | 「卡特的話我會給8分，利亚内部我給一個5分」「故事性可能要强一点」，兩支都要重建 | 8／5 | 2 故事性 | — |
+| 11-25 | 全部打架畫面 | "really hard to tell who's fighting who … switch those back on" | — | 6 介面 | 從 11-03 錄影工具起每一版都是（血條關著） |
 
 **對答案（2026-11-25，莉莉亞／卡特 v3）**：(a) 音效怪：他沒提，**錯**；(b) 要轉場：他沒提，**錯**；
 (c) 莉莉亞進度跳：他沒直接說，只說「故事性要強一點」，**未確定**。三個預測 0 對、2 錯、1 未定。

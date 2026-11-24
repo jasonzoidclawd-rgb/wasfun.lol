@@ -18,9 +18,11 @@ client. A replay is a finished game; the Replay API is Riot's own interface for
 filming replays. The games come from the TW crawler's local database
 (scripts/lcu_crawler.py), whose LCU reading of strangers' histories is the
 owner-accepted risk recorded there. Published clips must not show other
-players' names: the render settings below hide the champion health bars (the
-names sit on them), kill callouts, chat and scoreboard. Review the first clips
-by eye before posting anything.
+players' names: the render settings below hide kill callouts, chat and the
+scoreboard. Champion health bars stay on (Jason 2026-11-25: without them fights
+are "really hard to tell who's fighting who"); the name above each bar is the
+player's unless game.cfg has ShowSummonerNames=0, so `record` warns when it is 1.
+Review the first clips by eye before posting anything.
 
 Replays only play on the client's current patch, so a game must be recorded in
 the same patch it was played in.
@@ -79,12 +81,13 @@ LEAD_S = 8
 TAIL_S = 4
 MAX_CLIP_S = 40
 
-# Names sit on the champion health bars; callouts, chat and the scoreboard also
-# print names. Everything that can show another player's name is off.
+# Callouts, chat and the scoreboard print names: off. Health bars are on so a fight
+# shows who is on which team (Jason 2026-11-25); their name label follows game.cfg
+# ShowSummonerNames (see summoner_names_shown).
 RENDER_SETTINGS = {
     "cameraAttached": True,
     "cameraMode": "top",
-    "healthBarChampions": False,
+    "healthBarChampions": True,
     "interfaceAll": True,
     "interfaceAnnounce": False,
     "interfaceChat": False,
@@ -484,6 +487,11 @@ def find_game_cfg() -> Path | None:
     return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
 
 
+def summoner_names_shown(text: str) -> bool:
+    """True unless game.cfg sets ShowSummonerNames=0 (player names over the health bars)."""
+    return not re.search(r"(?m)^\s*ShowSummonerNames\s*=\s*0\s*$", text)
+
+
 def wait_for(check: Callable[[], bool], timeout: float, step: float = 2.0, sleep=time.sleep) -> bool:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -593,6 +601,10 @@ def cmd_record(args) -> int:
     if chosen:
         windows = [chosen]
     settings = render_settings(args.announce, args.hud)
+    cfg = find_game_cfg()
+    if cfg and summoner_names_shown(cfg.read_text(errors="replace")):
+        print(f"warning: {cfg} has ShowSummonerNames=1, so player names show over the health bars;"
+              " check the frames before publishing", file=sys.stderr)
     plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": settings}
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:

@@ -93,9 +93,16 @@ class ReplayClipTests(unittest.TestCase):
             rows = rc.crawler_rows(path)
         self.assertEqual([game_id for game_id, _ in rows], ["42"])
 
-    def test_render_hides_every_name_surface(self):
-        for key in ("healthBarChampions", "interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
+    def test_render_hides_name_lists_but_keeps_health_bars(self):
+        # Jason 2026-11-25: without health bars "it's really hard to tell who's fighting who"
+        self.assertIs(rc.RENDER_SETTINGS["healthBarChampions"], True)
+        for key in ("interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
             self.assertIs(rc.RENDER_SETTINGS[key], False, key)
+
+    def test_player_names_over_health_bars_follow_game_cfg(self):
+        self.assertTrue(rc.summoner_names_shown("[HUD]\nShowSummonerNames=1\n"))
+        self.assertTrue(rc.summoner_names_shown("[HUD]\n"))
+        self.assertFalse(rc.summoner_names_shown("[HUD]\nShowSummonerNamesInScoreboard=1\nShowSummonerNames=0\n"))
 
     def test_announcements_and_the_hud_are_opt_in_and_names_stay_hidden(self):
         # Jason 2026-11-21: the penta needs the game's own announcement, and the build is read off the HUD
@@ -103,7 +110,7 @@ class ReplayClipTests(unittest.TestCase):
         shown = rc.render_settings(announce=True, hud=True)
         self.assertIs(shown["interfaceAnnounce"], True)
         self.assertIs(shown["interfaceFrames"], True)
-        for key in ("healthBarChampions", "interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
+        for key in ("interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
             self.assertIs(shown[key], False, key)
 
     def test_a_chosen_window_replaces_the_plan_and_gets_its_own_folder(self):
