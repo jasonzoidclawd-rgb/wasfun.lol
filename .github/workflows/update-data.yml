@@ -82,6 +82,21 @@ jobs:
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 
+      # Key-point drift (owner request 2026-11-24): what moved under the
+      # hand-written augment key points since the last publish (Riot's values
+      # and tooltip, the LoL Wiki text) and which point that hid. Reporting
+      # only: it never blocks the publish (scripts/guide_drift.ts).
+      - name: Compute key-point drift
+        continue-on-error: true
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git show HEAD:public/data/augments.json > "$RUNNER_TEMP/prev-augments.json" || true
+          git show HEAD:data/internal/cdragon-augment-latest.json > "$RUNNER_TEMP/prev-cdragon.json" || true
+          npx jiti scripts/guide_drift.ts \
+            --prev-augments "$RUNNER_TEMP/prev-augments.json" --prev-cdragon "$RUNNER_TEMP/prev-cdragon.json" \
+            --json "$RUNNER_TEMP/guide-drift.json" --markdown "$RUNNER_TEMP/guide-drift.md"
+
       - name: Verify active champion roster coverage
         run: python3 scripts/check_roster_coverage.py
 
@@ -174,6 +189,33 @@ jobs:
       # Reporting only, and after publishing. Statistics trailing the live
       # game by a patch is the normal steady state for this mode and no longer
       # fails the run; only structural drift (our catalog behind Riot) does.
+      # One open "guide-drift" issue: a comment for each run in which something
+      # under the key points moved, closed once every point shows again.
+      - name: Report key-point drift
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/guide-drift.json"
+          md="$RUNNER_TEMP/guide-drift.md"
+          [ -f "$report" ] || exit 0
+          [ -s "$md" ] && cat "$md" >> "$GITHUB_STEP_SUMMARY"
+          changed=$(python3 -c "import json,sys; print(sum(len(g['changes']) for g in json.load(open(sys.argv[1]))))" "$report")
+          hidden=$(python3 -c "import json,sys; print(sum(len(g['hidden']) for g in json.load(open(sys.argv[1]))))" "$report")
+          gh label create guide-drift --color 5319E7 --description "What moved under the augment key points" 2>/dev/null || true
+          existing=$(gh issue list --label guide-drift --state open --limit 1 --json number --jq '.[0].number')
+          if [ "$changed" -gt 0 ]; then
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body-file "$md"
+            else
+              existing=$(gh issue create --title "攻略重點偵測：Riot 或 Wiki 改了攻略重點依賴的內容" --label guide-drift --body-file "$md" | grep -oE '[0-9]+$')
+            fi
+          fi
+          if [ "$hidden" -eq 0 ] && [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "所有攻略重點都照常顯示。"
+          fi
+
       - name: Report freshness and manage staleness issue
         id: freshness
         if: always()

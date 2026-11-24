@@ -52,6 +52,7 @@ import { AugmentEligibleChampions, type EligibleChampion, type MarkedAbility } f
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { AugmentGuide } from "@/components/augments/AugmentGuide";
 import { augmentGuide } from "@/lib/augments/augment-guides";
+import { riotAugmentRecord } from "@/lib/augments/riot-augment-record";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
@@ -163,7 +164,7 @@ export async function generateMetadata({
   const aliases = aliasesForPage("augments", augment.slug, locale);
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
   const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
-  const guide = augment.availability?.status === "confirmed_live" ? augmentGuide(slug, augment.wikiDescription, locale) : null;
+  const guide = augment.availability?.status === "confirmed_live" ? augmentGuide(slug, { wiki: augment.wikiDescription, riot: riotAugmentRecord(augment.augmentId) }, locale) : null;
   const lead = guide?.[0] ?? augmentEffectLead(augment, locale, keywords);
   const description = withAliases(
     sentences(
@@ -478,8 +479,8 @@ export default async function AugmentDetailPage({
         ? markWikiEntities(wikiTranslation, wikiMatcher(locale, await entityLinks(locale)), enWiki ? linkedHrefs(enWiki) : new Set<string>())
         : null;
   const description = wikiTranslation || nativeDescription(augment, locale);
-  // hand-written key points, shown only while the wiki text they were written from is current
-  const guide = augmentGuide(augment.slug, augment.wikiDescription, locale);
+  // hand-written key points, each shown only while the Riot values and texts it rests on are current
+  const guide = augmentGuide(augment.slug, { wiki: augment.wikiDescription, riot: riotAugmentRecord(augment.augmentId) }, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange
