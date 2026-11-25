@@ -488,8 +488,19 @@ def find_game_cfg() -> Path | None:
 
 
 def summoner_names_shown(text: str) -> bool:
-    """True unless game.cfg sets ShowSummonerNames=0 (player names over the health bars)."""
-    return not re.search(r"(?m)^\s*ShowSummonerNames\s*=\s*0\s*$", text)
+    """True unless exactly one explicit ShowSummonerNames=0 setting is present."""
+    values = re.findall(r"(?mi)^\s*ShowSummonerNames\s*=\s*([01])\s*$", text)
+    return values != ["0"]
+
+
+def require_summoner_names_hidden(cfg: Path | None) -> None:
+    """Refuse to record with health bars unless the name-hiding setting is explicit."""
+    if cfg is None:
+        raise SystemExit("cannot verify player-name privacy: game.cfg was not found; "
+                         "refusing to record with champion health bars on")
+    if summoner_names_shown(cfg.read_text(errors="replace")):
+        raise SystemExit(f"{cfg} must contain exactly one ShowSummonerNames=0 setting; "
+                         "refusing to record with champion health bars on")
 
 
 def wait_for(check: Callable[[], bool], timeout: float, step: float = 2.0, sleep=time.sleep) -> bool:
@@ -601,10 +612,8 @@ def cmd_record(args) -> int:
     if chosen:
         windows = [chosen]
     settings = render_settings(args.announce, args.hud)
-    cfg = find_game_cfg()
-    if cfg and summoner_names_shown(cfg.read_text(errors="replace")):
-        print(f"warning: {cfg} has ShowSummonerNames=1, so player names show over the health bars;"
-              " check the frames before publishing", file=sys.stderr)
+    if not args.dry_run and windows:
+        require_summoner_names_hidden(find_game_cfg())
     plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": settings}
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:
