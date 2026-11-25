@@ -103,6 +103,20 @@ class ReplayClipTests(unittest.TestCase):
         self.assertTrue(rc.summoner_names_shown("[HUD]\nShowSummonerNames=1\n"))
         self.assertTrue(rc.summoner_names_shown("[HUD]\n"))
         self.assertFalse(rc.summoner_names_shown("[HUD]\nShowSummonerNamesInScoreboard=1\nShowSummonerNames=0\n"))
+        self.assertTrue(rc.summoner_names_shown("[HUD]\nShowSummonerNames=0\nShowSummonerNames=1\n"))
+
+    def test_recording_fails_closed_without_explicit_name_hiding(self):
+        with self.assertRaisesRegex(SystemExit, "game.cfg was not found"):
+            rc.require_summoner_names_hidden(None)
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "game.cfg"
+            for text in ("[HUD]\n", "[HUD]\nShowSummonerNames=1\n",
+                         "[HUD]\nShowSummonerNames=0\nShowSummonerNames=1\n"):
+                cfg.write_text(text)
+                with self.assertRaisesRegex(SystemExit, "ShowSummonerNames=0"):
+                    rc.require_summoner_names_hidden(cfg)
+            cfg.write_text("[HUD]\nShowSummonerNames=0\n")
+            self.assertIsNone(rc.require_summoner_names_hidden(cfg))
 
     def test_announcements_and_the_hud_are_opt_in_and_names_stay_hidden(self):
         # Jason 2026-11-21: the penta needs the game's own announcement, and the build is read off the HUD
