@@ -1,0 +1,229 @@
+{
+  "header": [
+    "貪啃奇拿到",
+    "坦克引擎 [[c:tk-37-game-2623]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/tank-engine",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/t1450-1476.webm",
+      "from": 2.0,
+      "seconds": 5.0,
+      "say": "這隻貪啃奇，最後比塔還大，碰到就倒？！ [[c:tk-37-footage-2623]]",
+      "sub": "最後 *比塔還大*，*碰到就倒？！* [[c:tk-37-footage-2623]]",
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.3,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "sticker": {
+        "image": "stickers/3654.png",
+        "at": 1.5
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/tk_yummy.wav",
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_large.png",
+          "rarity": "gold",
+          "name": "坦克引擎",
+          "text": "參與擊殺時獲得一層堆層，可增加5%體型和<scaleHealth>5%最大生命</scaleHealth>。死亡時會失去65%堆層。 [[c:tk-card-text-2623]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "reveal": 0,
+      "say": "倒帶。核心是坦克引擎：參與擊殺疊一層，生命和體型各加百分之五，死掉丟六成五 [[c:tank-engine-2623]]",
+      "sub": "*參與擊殺疊一層*：生命、體型 *+5%*，死亡 *掉 65%* [[c:tank-engine-2623]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t150-170.webm",
+      "from": 1.5,
+      "seconds": 9.5,
+      "transition": "whip",
+      "say": "結果開局一直死，層數根本疊不起來 [[c:tk-37-early-2623]]",
+      "sub": "開局 *一直死*，層數 *疊不起來* [[c:tk-37-early-2623]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandbutter_large.png",
+          "rarity": "gold",
+          "name": "土司和奶油",
+          "text": "你的「<font color='#F0C200'>毒舌</font>」獲得100技能加速。 [[c:tk-card-text-2623]]",
+          "tags": [
+            "一般"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/phenomenalevil_large.png",
+          "rarity": "gold",
+          "name": "極度邪惡",
+          "text": "使用技能對敵方英雄造成傷害後，可永久增加<scaleAP>1魔攻</scaleAP>。<br><br>若這是你拿的第二件增幅裝置，開始時有<scaleAP>40魔攻</scaleAP>。 [[c:tk-card-text-2623]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/glasscannon_large.png",
+          "rarity": "prismatic",
+          "name": "昇華儀式",
+          "text": "對敵方英雄造成傷害3秒內參與擊殺，會遺留<keywordMajor>精華</keywordMajor>，持續8秒。攻擊<keywordMajor>精華</keywordMajor>會將其消耗。<br><br>消耗<keywordMajor>精華</keywordMajor>會讓你瞬移到其位置，並使你<attention>無法被指定</attention>且<attention>無人能擋</attention>，並賦予<speed>100%跑速</speed>，在2秒內逐漸衰減。此外還會重置你的基礎技能冷卻時間。 [[c:tk-card-text-2623]]",
+          "tags": [
+            "傷害",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "另外三張：毒舌多一百技能加速；技能打到人就永久加魔攻；參與擊殺留下精華，吃掉就重置技能 [[c:bread-and-butter-2623]] [[c:phenomenal-evil-2623]] [[c:rite-of-ascension-2623]]",
+      "sub": "*Q 加速*、*永久加魔攻*、*擊殺重置技能* [[c:tk-card-text-2623]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t610-632.webm",
+      "from": 1.0,
+      "seconds": 10.0,
+      "transition": "whip",
+      "say": "直到這一波，一口氣三殺 [[c:tk-37-early-2623]] [[c:tk-37-footage-2623]]",
+      "sub": "這一波，*三殺* [[c:tk-37-early-2623]] [[c:tk-37-footage-2623]]",
+      "zoom": {
+        "at": 6.9,
+        "scale": 2.4,
+        "focus": [
+          0.49,
+          0.22
+        ]
+      }
+    },
+    {
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png"
+      ],
+      "labels": [
+        "品味獨到",
+        "毒舌"
+      ],
+      "say": "秒人的關鍵在被動：毒舌打中英雄，多一段被動傷害，吃的是額外生命，魔攻還會跟生命相乘 [[c:tk-q-passive-2623]]",
+      "sub": "*Q 帶被動傷害*：*額外生命 × 魔攻* [[c:tk-q-passive-2623]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t703-723.webm",
+      "from": 1.0,
+      "seconds": 10.0,
+      "transition": "whip",
+      "say": "開始滾雪球，連殺一路往上 [[c:tk-37-early-2623]]",
+      "sub": "連殺 *一路往上* [[c:tk-37-early-2623]]"
+    },
+    {
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_large.png",
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png"
+      ],
+      "labels": [
+        "坦克引擎",
+        "毒舌"
+      ],
+      "say": "坦克引擎每疊一層，生命變多，體型也變大；體型越大，毒舌伸得越遠 [[c:tank-engine-size-2623]]",
+      "sub": "*越大越痛*，也 *勾得越遠* [[c:tank-engine-size-2623]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t915-940.webm",
+      "from": 1.0,
+      "seconds": 10.0,
+      "transition": "flash",
+      "say": "連殺十三，還是被抓到，層數掉六成五 [[c:tk-37-early-2623]] [[c:tank-engine-2623]]",
+      "sub": "連殺 *13* 被斷，層數 *掉 65%* [[c:tk-37-early-2623]] [[c:tank-engine-2623]]"
+    },
+    {
+      "images": [
+        "items/3084.png",
+        "items/3083.png",
+        "items/4633.png",
+        "items/3089.png",
+        "items/3135.png",
+        "items/3020.png"
+      ],
+      "labels": [
+        "雄心之鋼",
+        "好戰者鎧甲",
+        "峽谷製造者",
+        "死亡之帽",
+        "虛空之杖",
+        "法師之靴"
+      ],
+      "say": "出裝：雄心之鋼堆生命，死亡之帽和虛空之杖堆魔攻，兩邊一起放大毒舌 [[c:tk-37-items-2623]] [[c:tk-q-passive-2623]]",
+      "sub": "*生命* 和 *魔攻* 一起堆 [[c:tk-37-items-2623]] [[c:tk-q-passive-2623]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t983-1003.webm",
+      "from": 1.0,
+      "seconds": 10.0,
+      "transition": "whip",
+      "say": "復活，從頭再吃回來 [[c:tk-37-grind-2623]]",
+      "sub": "復活，*再吃回來* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t1405-1430.webm",
+      "from": 1.0,
+      "seconds": 10.0,
+      "transition": "flash",
+      "say": "單次技能最高打出一千五百一十六 [[c:tk-37-damage-2623]]",
+      "sub": "單次技能最高 *1,516* [[c:tk-37-damage-2623]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t1476-1494.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "transition": "flash",
+      "say": "三十七殺、連殺十九。坦克引擎跳出來，換你，選不選？ [[c:tk-37-game-2623]]",
+      "sub": "*37 殺*、連殺 *19*，*換你選不選？* [[c:tk-37-game-2623]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/lunarrevel/em_lunarrevel_tahmkench_blep_inventory.png",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "at": 5.0,
+          "sound": "sounds/lib/tk_another_meal.wav",
+          "volume": 1.0
+        }
+      ]
+    }
+  ]
+}
