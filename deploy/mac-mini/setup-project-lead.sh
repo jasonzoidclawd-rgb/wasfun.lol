@@ -3,9 +3,9 @@
 # Safe to re-run. What it does on each check: deploy/mac-mini/project-lead.sh.
 #
 #   bash deploy/mac-mini/setup-project-lead.sh             install + load (checks every 30 min)
-#   bash deploy/mac-mini/setup-project-lead.sh --token     store a Claude Code token for headless runs
+#   bash deploy/mac-mini/setup-project-lead.sh --api-key   store the Anthropic API key runs bill to (the default login)
+#   bash deploy/mac-mini/setup-project-lead.sh --token     store a Claude Code token, for LEAD_AUTH=subscription
 #                                                          (reuses the creator watcher's if it has one)
-#   bash deploy/mac-mini/setup-project-lead.sh --api-key   store an Anthropic API key (only for LEAD_AUTH=api)
 #   bash deploy/mac-mini/setup-project-lead.sh --dry-run   one check that reads GitHub, calls no model
 #   bash deploy/mac-mini/setup-project-lead.sh --uninstall unload the agent (keeps the clone and runs)
 #
@@ -41,7 +41,7 @@ case "${1:-}" in
     read -rs KEY; echo
     [ -n "$KEY" ] || { echo "empty key, nothing saved" >&2; exit 1; }
     printf '%s' "$KEY" > "$H/anthropic-key"; chmod 600 "$H/anthropic-key"
-    echo "saved; set LEAD_AUTH=api in $PLIST (EnvironmentVariables) to use it"
+    echo "saved; runs bill this key, at most \$2 a run and \$40 a month (LEAD_MAX_USD, LEAD_MONTH_USD in $PLIST)"
     exit 0 ;;
   --uninstall)
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
@@ -86,7 +86,9 @@ cat > "$PLIST" <<EOF
   <key>EnvironmentVariables</key>
   <dict>
     <key>WASFUN_LEAD_HOME</key><string>$H</string>
-    <key>LEAD_AUTH</key><string>subscription</string>
+    <key>LEAD_AUTH</key><string>api</string>
+    <key>LEAD_MAX_USD</key><string>2</string>
+    <key>LEAD_MONTH_USD</key><string>40</string>
     <key>LEAD_EVERY_H</key><string>24</string>
   </dict>
   <key>StartInterval</key><integer>1800</integer>

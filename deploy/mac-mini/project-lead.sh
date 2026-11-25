@@ -12,16 +12,18 @@
 #  3. opens a draft PR for each new branch and posts the run's report on the lead issue
 # Nothing here merges, marks a PR ready, pushes main or touches /opt/wasfun.
 #
-# Login: the Claude subscription by default (token from `claude setup-token`, in
-# $H/claude-token), so a run costs no API money but counts against the plan's usage limits.
-# LEAD_AUTH=api uses $H/anthropic-key instead, billed per token, capped per run by
-# LEAD_MAX_USD (default 2).
+# Login (Jason chose the API key, 2026-11-26): LEAD_AUTH=api (default) bills $H/anthropic-key
+# per token, at most LEAD_MAX_USD a run (default 2) and LEAD_MONTH_USD a UTC month (default 40).
+# The month total in $H/spend.tsv sums Claude Code's own estimates, not the invoice.
+# LEAD_AUTH=subscription uses the Claude plan's token ($H/claude-token) at no API cost.
 set -euo pipefail
 
 H=${WASFUN_LEAD_HOME:-$HOME/.wasfun-lead}
 REPO=$H/repo
 OWNER=${LEAD_OWNER:-jasonzoidclawd-rgb}
-AUTH=${LEAD_AUTH:-subscription}
+AUTH=${LEAD_AUTH:-api}
+MAX_USD=${LEAD_MAX_USD:-2}
+MONTH_USD=${LEAD_MONTH_USD:-40}
 MODEL=${LEAD_MODEL:-opus}
 MAX_OPEN=${LEAD_MAX_OPEN:-2}
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
@@ -77,6 +79,19 @@ if [ "$(field inbox)" = "0" ] && [ "$(field run_now)" = false ] && [ "$age_h" -l
 fi
 open_prs=$(field open_lead_prs)
 echo "$(stamp) run $RUN_ID (instructions $(field inbox), last run ${age_h}h ago, open lead PRs $open_prs)"
+if [ "$AUTH" = api ]; then
+  month=$(date -u +%Y-%m)
+  spent=$($PL month-spend --ledger "$H/spend.tsv")
+  if python3 -c 'import sys; a, b, c = map(float, sys.argv[1:]); sys.exit(0 if a + b > c else 1)' \
+      "$spent" "$MAX_USD" "$MONTH_USD"; then
+    echo "$(stamp) month cap: \$$spent of \$$MONTH_USD estimated; no run until next month"
+    if [ ! -e "$H/cap-noted-$month" ]; then
+      gh issue comment "$ISSUE" --body "Project lead: this month's API cap is reached (estimated \$$spent of \$$MONTH_USD, $month UTC). No runs until next month. Change LEAD_MONTH_USD in ~/Library/LaunchAgents/lol.wasfun.lead.plist to raise it." >/dev/null || true
+      touch "$H/cap-noted-$month"
+    fi
+    rm -rf "$RUN"; exit 0
+  fi
+fi
 if [ -n "${LEAD_DRY_RUN:-}" ]; then
   echo "$(stamp) dry run: snapshot in $RUN/state.md, no model run"; exit 0
 fi
@@ -85,18 +100,19 @@ fi
 budget=()
 t0=$(date +%s)
 if [ "$AUTH" = api ]; then
-  [ -s "$H/anthropic-key" ] || { echo "$(stamp) ERROR: LEAD_AUTH=api but no $H/anthropic-key"; exit 3; }
+  [ -s "$H/anthropic-key" ] || { echo "$(stamp) ERROR: no API key; run: bash deploy/mac-mini/setup-project-lead.sh --api-key"; exit 3; }
   ANTHROPIC_API_KEY=$(cat "$H/anthropic-key"); export ANTHROPIC_API_KEY
   unset CLAUDE_CODE_OAUTH_TOKEN
-  budget=(--max-budget-usd "${LEAD_MAX_USD:-2}")
+  budget=(--max-budget-usd "$MAX_USD")
 else
   unset ANTHROPIC_API_KEY  # a key in the environment would silently bill the API instead
   if [ -s "$H/claude-token" ]; then
     CLAUDE_CODE_OAUTH_TOKEN=$(cat "$H/claude-token"); export CLAUDE_CODE_OAUTH_TOKEN
   fi
 fi
-if ! claude auth status 2>/dev/null | grep -Eq 'loggedIn"?: *true'; then
-  echo "$(stamp) ERROR: Claude Code is not logged in; run: bash deploy/mac-mini/setup-project-lead.sh --token"
+# (an API key is checked by the run itself: a bad key fails it and the report says so)
+if [ "$AUTH" != api ] && ! claude auth status 2>/dev/null | grep -Eq 'loggedIn"?: *true'; then
+  echo "$(stamp) ERROR: Claude Code is not logged in ($AUTH); run: bash deploy/mac-mini/setup-project-lead.sh --api-key (or --token)"
   exit 3
 fi
 
@@ -152,6 +168,11 @@ for b in $($PL field "$rows" refused); do
 done
 
 meta=$($PL run-meta --result "$RUN/claude.json" --model "$MODEL" --auth "$AUTH" --exit "$code" --started "$t0")
+if [ "$AUTH" = api ]; then
+  # a run that reported no cost counts as the full per-run cap
+  cost=$($PL field "$meta" total_cost_usd 2>/dev/null || echo "$MAX_USD")
+  printf '%s\t%s\n' "$(date -u +%Y-%m)" "$cost" >> "$H/spend.tsv"
+fi
 args=(--run "$RUN" --run-id "$RUN_ID" --meta "$meta" --branches "$rows")
 for p in ${prs[@]+"${prs[@]}"}; do args+=(--pr "$p"); done
 $PL report "${args[@]}" > "$RUN/comment.md"

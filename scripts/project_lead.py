@@ -275,7 +275,7 @@ def compose_report(run_id: str, report: str, meta: dict, branches: list[dict], p
     bits = [f"{k} {meta[k]}" for k in ("model", "auth", "num_turns", "duration_min", "exit") if k in meta]
     if "total_cost_usd" in meta:
         bits.append(f"cost estimate ${meta['total_cost_usd']:.2f}"
-                    + (" (inside the subscription)" if meta.get("auth") == "subscription" else ""))
+                    + (" (inside the subscription)" if meta.get("auth") == "subscription" else " (API)"))
     lines += ["", "<sub>" + " · ".join(bits) + " · reply here to instruct the next run; "
               "`/lead pause` stops runs, `/lead resume` restarts, `/lead run` runs at the next check</sub>"]
     return "\n".join(lines) + "\n"
@@ -294,6 +294,24 @@ def pr_meta(prs_file: Path, branch: str, run_id: str) -> tuple[str, str]:
             + _clip(str(row.get("body") or "(the run wrote no PR description)"), 20000)
             + "\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n")
     return title, body
+
+
+def month_spend(ledger: Path, month: str) -> float:
+    """API dollars this calendar month (UTC) from the ledger: one `YYYY-MM<TAB>usd` line per run.
+    The amounts are Claude Code's own client-side estimates, not the invoice."""
+    total = 0.0
+    try:
+        lines = ledger.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return 0.0
+    for line in lines:
+        parts = line.split("\t")
+        if len(parts) == 2 and parts[0] == month:
+            try:
+                total += float(parts[1])
+            except ValueError:
+                continue
+    return round(total, 4)
 
 
 def run_meta(result_file: Path, model: str, auth: str, code: int, started: float, now: float) -> dict:
@@ -334,6 +352,8 @@ def main(argv: list[str] | None = None) -> int:
     rm.add_argument("--auth", required=True)
     rm.add_argument("--exit", type=int, required=True)
     rm.add_argument("--started", type=float, required=True)
+    sp = sub.add_parser("month-spend")
+    sp.add_argument("--ledger", required=True)
     f = sub.add_parser("field")
     f.add_argument("json")
     f.add_argument("key")
@@ -357,6 +377,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "run-meta":
         import time
         print(json.dumps(run_meta(Path(args.result), args.model, args.auth, args.exit, args.started, time.time())))
+    elif args.cmd == "month-spend":
+        print(month_spend(Path(args.ledger), datetime.now(timezone.utc).strftime("%Y-%m")))
     elif args.cmd == "field":
         data = json.loads(args.json)
         if args.key in ("ok", "refused"):  # branch names from `check` output

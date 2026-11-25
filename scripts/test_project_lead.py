@@ -181,5 +181,14 @@ class MetaTests(unittest.TestCase):
             self.assertNotIn("num_turns", lead.run_meta(Path(root) / "none", "opus", "api", 1, 0, 60))
 
 
+class SpendTests(unittest.TestCase):
+    def test_month_spend(self):
+        with tempfile.TemporaryDirectory() as root:
+            ledger = Path(root) / "spend.tsv"
+            self.assertEqual(lead.month_spend(ledger, "2026-11"), 0.0)
+            ledger.write_text("2026-10\t9.5\n2026-11\t1.25\n2026-11\t0.5\nbroken line\n2026-11\tx\n")
+            self.assertEqual(lead.month_spend(ledger, "2026-11"), 1.75)
+
+
 if __name__ == "__main__":
     unittest.main()
