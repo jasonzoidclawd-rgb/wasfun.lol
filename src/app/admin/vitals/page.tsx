@@ -104,14 +104,15 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const owner = process.env.WASFUN_VITALS_OWNER;
   if (!owner?.trim() || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) notFound();
   const { data, error } = await (await createClient()).auth.getUser();
-  if (!data.user) {
+  // A signed-in account that is not the owner's is told so, never shown a bare 404:
+  // the owner signed in with another Google account read the 404 as a broken page (2026-11-25).
+  if (!data.user || error || !canViewVitals(data.user, owner)) {
     return <main className={styles.signIn}>
       <h1>{copy.title}</h1>
-      <p>{copy.signInPrompt}</p>
+      <p>{data.user ? copy.wrongAccount(data.user.email || "another account") : copy.signInPrompt}</p>
       <GoogleSignInButton label={copy.signIn} next={path} />
     </main>;
   }
-  if (error || !canViewVitals(data.user, owner)) notFound();
   const { range, country: requestedCountry } = await searchParams;
   const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
