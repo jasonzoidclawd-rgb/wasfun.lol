@@ -87,5 +87,17 @@ class TasteCheckTest(unittest.TestCase):
         self.assertIn("FAIL", self.levels(board))
 
 
+    def test_multikill_missing_from_every_gameplay_span_fails(self):
+        # A board can currently pass by omitting the whole chain, not just by showing it partially.
+        board = {**KT, "scenes": [clip("katarina-710.webm", **{"from": 40.0, "seconds": 5.0})]}
+        findings = check(board)
+        self.assertEqual([level for level, _ in findings], ["FAIL"])
+        self.assertIn("not shown in any uninterrupted gameplay span", findings[0][1])
+
+        findings = check({**KT, "scenes": []})
+        self.assertEqual([level for level, _ in findings], ["FAIL"])
+        self.assertIn("not shown in any uninterrupted gameplay span", findings[0][1])
+
+
 if __name__ == "__main__":
     unittest.main()
