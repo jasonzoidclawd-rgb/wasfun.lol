@@ -198,5 +198,6 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file.
 | The only League client write is the item-set list; no process access | `lcu.rs` `the_only_client_write_is_the_item_set_list`, `overlay-no-process-access.test.ts` |
 | Overlay changes build on Windows and macOS | `overlay-builds.yml` (build only) |
 | Rust changes get a release build plus a binary timestamp check | nothing (CI builds, nobody checks the timestamp) |
+| The headless project lead pushes only `claude/lead-*` branches that avoid protected paths, opens drafts only, never merges | `scripts/project_lead.py check` run by `deploy/mac-mini/project-lead.sh`, `scripts/test_project_lead.py`; the model run has no GitHub credentials |
 | Claims carry one of the four labels | `scripts/intel_ledger.py` for ledger rows; nothing elsewhere |
 | pstack workers open draft PRs | `scripts/vendor_pstack.sh` patches `worker.md` and fails if the line moves |

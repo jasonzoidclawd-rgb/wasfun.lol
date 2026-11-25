@@ -1,0 +1,184 @@
+"""Offline checks for the project lead's guardrails (no network, no model)."""
+import json
+import os
+import subprocess
+from pathlib import Path
+import tempfile
+import unittest
+
+import project_lead as lead
+
+OWNER = "jasonzoidclawd-rgb"
+
+
+def comment(at, body, login=OWNER):
+    return {"createdAt": at, "body": body, "author": {"login": login}}
+
+
+class GuardTests(unittest.TestCase):
+    def test_protected_paths(self):
+        hits = lead.protected_hits([
+            "src/app/page.tsx", ".github/workflows/ci.yml", "public/data/augments.json",
+            "deploy/mac-mini/deploy.sh", "package.json", "scripts/project_lead.py",
+            ".claude/skills/project-lead/SKILL.md", "supabase/migrations/x.sql", "config/.env.local",
+            "scripts/guide_drift.ts",
+        ])
+        self.assertEqual(hits, [
+            ".github/workflows/ci.yml", "public/data/augments.json", "deploy/mac-mini/deploy.sh",
+            "package.json", "scripts/project_lead.py", ".claude/skills/project-lead/SKILL.md",
+            "supabase/migrations/x.sql", "config/.env.local",
+        ])
+
+    def test_branch_rules(self):
+        self.assertEqual(lead.check_branch("claude/lead-fix-sitemap", ["src/a.ts"], 2, True), [])
+        self.assertTrue(lead.check_branch("main", ["src/a.ts"], 1, True))
+        self.assertTrue(lead.check_branch("claude/project-thread-x", ["src/a.ts"], 1, True))
+        self.assertIn("no commits ahead of origin/main", lead.check_branch("claude/lead-abc", [], 0, True))
+        self.assertTrue(any("rewrite" in p for p in lead.check_branch("claude/lead-abc", ["a"], 1, False)))
+        self.assertTrue(any("protected" in p for p in lead.check_branch("claude/lead-abc", [".github/x"], 1, True)))
+        self.assertTrue(lead.check_branch("claude/lead-abc", ["f"] * 41, 1, True))
+
+
+class ControlTests(unittest.TestCase):
+    def test_instructions_after_last_report(self):
+        rows = [
+            comment("2026-11-25T01:00:00Z", "old instruction"),
+            comment("2026-11-25T02:00:00Z", f"{lead.MARKER} run=a -->\nreport"),
+            comment("2026-11-25T03:00:00Z", "請先修 sitemap"),
+            comment("2026-11-25T04:00:00Z", "drive-by", login="someone-else"),
+        ]
+        ctl = lead.control(rows, OWNER)
+        self.assertEqual([c["body"] for c in ctl["inbox"]], ["請先修 sitemap"])
+        self.assertFalse(ctl["paused"])
+
+    def test_pause_resume_and_run(self):
+        rows = [comment("2026-11-25T01:00:00Z", "/lead pause")]
+        self.assertTrue(lead.control(rows, OWNER)["paused"])
+        self.assertEqual(lead.control(rows, OWNER)["inbox"], [])
+        rows.append(comment("2026-11-25T02:00:00Z", "/lead resume\n/lead run"))
+        ctl = lead.control(rows, OWNER)
+        self.assertFalse(ctl["paused"])
+        self.assertTrue(ctl["run_now"])
+        # someone else cannot pause the lead
+        self.assertFalse(lead.control([comment("2026-11-25T05:00:00Z", "/lead pause", "x")], OWNER)["paused"])
+
+    def test_report_is_never_an_instruction(self):
+        rows = [comment("2026-11-25T02:00:00Z", f"{lead.MARKER} run=b -->\n/lead pause")]
+        ctl = lead.control(rows, OWNER)
+        self.assertFalse(ctl["paused"])
+        self.assertEqual(ctl["inbox"], [])
+
+
+class SnapshotTests(unittest.TestCase):
+    def test_gather_and_render(self):
+        answers = {
+            ("pr", "list"): [
+                {"number": 470, "title": "Lead fix", "isDraft": True, "headRefName": "claude/lead-fix-x",
+                 "updatedAt": "t", "statusCheckRollup": [{"conclusion": "SUCCESS"}]},
+                {"number": 469, "title": "Shorts", "isDraft": True, "headRefName": "claude/project-thread-i0dblp",
+                 "updatedAt": "t", "statusCheckRollup": [{"conclusion": "FAILURE"}]},
+            ],
+            ("issue", "list"): [{"number": 237, "title": "每日流量報告", "updatedAt": "t",
+                                 "labels": [{"name": "traffic-report"}]}],
+            ("run", "list"): [{"workflowName": "Update Data", "displayTitle": "", "conclusion": "success",
+                               "status": "completed", "createdAt": "t", "headBranch": "main", "event": "schedule"}],
+            ("issue", "view", "500"): {"comments": [comment("2026-11-25T03:00:00Z", "先做 step 1")]},
+            ("issue", "view", "237"): {"comments": [{"body": "clicks 12"}], "body": ""},
+            ("pr", "view", "470"): {"comments": [comment("x", "請改標題")], "reviews": []},
+        }
+
+        def run(cmd):
+            if cmd[0] == "curl":
+                return "abc123\n2026-11-25\nmini\n"
+            for key, value in answers.items():
+                if tuple(cmd[1:1 + len(key)]) == key:
+                    return json.dumps(value)
+            raise AssertionError(cmd)
+
+        state = lead.gather(run, 500, OWNER)
+        self.assertEqual([p["number"] for p in state["lead_prs"]], [470])
+        self.assertEqual(state["lead_prs"][0]["jason_notes"], ["請改標題"])
+        text = lead.render_state(state)
+        self.assertIn("先做 step 1", text)
+        self.assertIn("#469 draft Shorts [claude/project-thread-i0dblp, checks FAILING", text)
+        self.assertIn("#237 clicks 12", text)
+        self.assertIn("abc123", text)
+        self.assertIn("(none open)", text)  # no guide-drift issue
+
+
+class RepoCheckTests(unittest.TestCase):
+    def sh(self, *args, cwd):
+        subprocess.run(args, cwd=cwd, check=True, capture_output=True)
+
+    def test_check_repo(self):
+        with tempfile.TemporaryDirectory() as root:
+            origin, work = f"{root}/origin.git", f"{root}/work"
+            self.sh("git", "init", "-q", "--bare", "-b", "main", origin, cwd=root)
+            self.sh("git", "clone", "-q", origin, work, cwd=root)
+            for k, v in (("user.email", "t@t"), ("user.name", "t")):
+                self.sh("git", "config", k, v, cwd=work)
+            Path(f"{work}/README.md").write_text("x\n")
+            self.sh("git", "add", "README.md", cwd=work)
+            self.sh("git", "commit", "-qm", "base", cwd=work)
+            self.sh("git", "push", "-q", "origin", "HEAD:main", cwd=work)
+            self.sh("git", "fetch", "-q", "origin", cwd=work)
+            self.sh("git", "checkout", "-qb", "claude/lead-good", cwd=work)
+            Path(f"{work}/notes.md").write_text("y\n")
+            self.sh("git", "add", "notes.md", cwd=work)
+            self.sh("git", "commit", "-qm", "good", cwd=work)
+            self.sh("git", "checkout", "-qb", "claude/lead-bad", "origin/main", cwd=work)
+            os.makedirs(f"{work}/.github/workflows")
+            Path(f"{work}/.github/workflows/x.yml").write_text("on: push\n")
+            self.sh("git", "add", ".github/workflows/x.yml", cwd=work)
+            self.sh("git", "commit", "-qm", "bad", cwd=work)
+            rows = {r["branch"]: r for r in lead.check_repo(work)}
+            self.assertTrue(rows["claude/lead-good"]["ok"])
+            self.assertFalse(rows["claude/lead-bad"]["ok"])
+            self.assertNotIn("main", rows)
+            # with one lead PR open and a limit of one, no new branch may be pushed
+            full = {r["branch"]: r for r in lead.check_repo(work, open_prs=1, max_open=1)}
+            self.assertFalse(full["claude/lead-good"]["ok"])
+            self.assertIn("wait for review", full["claude/lead-good"]["problems"][-1])
+            # once pushed, nothing new on the branch means nothing to report
+            self.sh("git", "push", "-q", "origin", "claude/lead-good", cwd=work)
+            self.sh("git", "fetch", "-q", "origin", cwd=work)
+            self.assertNotIn("claude/lead-good", {r["branch"] for r in lead.check_repo(work)})
+
+
+class ReportTests(unittest.TestCase):
+    def test_report_has_marker_and_refusals(self):
+        body = lead.compose_report(
+            "20261126T0030", "做了 X", {"model": "opus", "auth": "subscription", "total_cost_usd": 1.234},
+            [{"branch": "claude/lead-x", "ok": True, "ahead": 1, "files": 2, "problems": []},
+             {"branch": "claude/lead-y", "ok": False, "ahead": 1, "files": 1,
+              "problems": ["touches protected paths: .github/x"]}],
+            ["opened draft PR https://example/pr/1"])
+        self.assertTrue(lead.is_report(body))
+        self.assertIn("NOT pushed `claude/lead-y`", body)
+        self.assertIn("$1.23 (inside the subscription)", body)
+
+
+class MetaTests(unittest.TestCase):
+    def test_pr_meta(self):
+        with tempfile.TemporaryDirectory() as root:
+            prs = Path(root) / "prs.json"
+            prs.write_text(json.dumps([{"branch": "claude/lead-x", "title": "Fix\nsitemap", "body": "Why"}]))
+            title, body = lead.pr_meta(prs, "claude/lead-x", "r1")
+            self.assertEqual(title, "Fix sitemap")
+            self.assertIn("Why", body)
+            self.assertIn("Jason decides Ready and merge", body)
+            title, body = lead.pr_meta(Path(root) / "missing.json", "claude/lead-y", "r1")
+            self.assertEqual(title, "claude/lead-y")
+
+    def test_run_meta(self):
+        with tempfile.TemporaryDirectory() as root:
+            res = Path(root) / "claude.json"
+            res.write_text(json.dumps({"num_turns": 12, "total_cost_usd": 0.5, "result": "x"}))
+            meta = lead.run_meta(res, "opus", "subscription", 0, 0, 600)
+            self.assertEqual(meta, {"model": "opus", "auth": "subscription", "exit": 0,
+                                    "duration_min": 10, "num_turns": 12, "total_cost_usd": 0.5})
+            self.assertNotIn("num_turns", lead.run_meta(Path(root) / "none", "opus", "api", 1, 0, 60))
+
+
+if __name__ == "__main__":
+    unittest.main()
