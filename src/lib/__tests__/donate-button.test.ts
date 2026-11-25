@@ -13,7 +13,7 @@ vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 vi.mock("@/i18n/navigation", () => ({ usePathname: () => "/" }));
 
 import { DonateButton, DonateFloat } from "@/components/ui/DonateButton";
-import { SEAL_GRID, SealSprite } from "@/components/ui/SealSprite";
+import { MUMMY_GRID, MummySprite } from "@/components/ui/MummySprite";
 import { donateHref, donateLink } from "@/lib/donate/config";
 import { donateEnabled } from "@/lib/plans/flags";
 import locales from "@/i18n/locales.json";
@@ -83,7 +83,7 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
     expect(html).not.toContain("title=");
   });
 
-  test("the corner seal is a button that opens the bubble first: no outbound link until then", () => {
+  test("the corner mascot is a button that opens the bubble first: no outbound link until then", () => {
     vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", "on");
     vi.stubEnv("NEXT_PUBLIC_DONATE_URL", KOFI);
     const html = renderToStaticMarkup(createElement(DonateFloat));
@@ -94,23 +94,31 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
   });
 
   test("the mascot is one decorative inline SVG on a pixel grid, with no image request", () => {
-    const html = renderToStaticMarkup(createElement(SealSprite));
+    const html = renderToStaticMarkup(createElement(MummySprite));
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain(`viewBox="0 0 ${SEAL_GRID.width} ${SEAL_GRID.height}"`);
+    // the header slot the old seal used: 52 x 36, so the header does not shift
+    expect(MUMMY_GRID).toEqual({ width: 52, height: 36 });
+    expect(html).toContain(`viewBox="0 0 ${MUMMY_GRID.width} ${MUMMY_GRID.height}"`);
     expect(html).not.toMatch(/<image|href=|url\(/);
-    for (const part of ["seal-cap", "seal-eyes-open", "seal-eyes-shut", "seal-eyes-happy", "seal-tail-a", "seal-tail-b", "seal-heart"]) {
+    for (const part of ["mm-still", "mm-eyes", "mm-hope", "mm-coin", "mm-reach", "mm-flap-a", "mm-flap-b", "mm-fly-a", "mm-fly-b"]) {
       expect(html).toContain(`class="${part}"`);
     }
-    // every rect sits on whole grid pixels
-    for (const m of html.matchAll(/x="([^"]+)" y="([^"]+)" width="([^"]+)"/g)) {
-      expect(m.slice(1, 4).every((n) => Number.isInteger(Number(n)))).toBe(true);
+    // every rect sits on whole grid pixels inside the 52 x 36 box, in every pose
+    for (const variant of ["a", "b", "c"] as const) {
+      const pose = renderToStaticMarkup(createElement(MummySprite, { variant }));
+      for (const m of pose.matchAll(/x="([^"]+)" y="([^"]+)" width="([^"]+)"/g)) {
+        const [x, y, w] = m.slice(1, 4).map(Number);
+        expect([x, y, w].every(Number.isInteger)).toBe(true);
+        expect(x >= 0 && y >= 0 && x + w <= MUMMY_GRID.width && y < MUMMY_GRID.height).toBe(true);
+      }
+      expect(pose).not.toContain('fill="undefined"');
     }
   });
 
   test("mascot motion stops under prefers-reduced-motion", () => {
     const css = readFileSync(path.join(process.cwd(), "src/styles/globals.css"), "utf8");
     const block = css.slice(css.indexOf(".donate-bubble {"));
-    expect(block).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.seal-sprite \*[^}]*\.donate-bubble \{ animation: none; \}/);
+    expect(block).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.mummy-sprite \*[^}]*\.donate-bubble \{ animation: none; \}/);
   });
 
   test("production default: nothing in the repo turns it on", () => {

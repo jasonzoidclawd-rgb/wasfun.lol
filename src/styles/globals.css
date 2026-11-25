@@ -406,36 +406,42 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 @keyframes syn-sheen { 0%, 30% { transform: translateX(-120%) skewX(-18deg); } 85%, 100% { transform: translateX(280%) skewX(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .syn-sheen::after { animation: none; display: none; } }
 
-/* Donate mascot (src/components/ui/SealSprite.tsx): pixel-step motion only.
+/* Donate mascot (src/components/ui/MummySprite.tsx): pixel-step motion only.
    One unit inside the SVG is one grid pixel, so every move lands on the grid. */
-.seal-cap { animation: seal-breathe 3.4s steps(1, end) infinite; }
-.seal-eyes-open { animation: seal-blink-open 4.6s steps(1, end) infinite; }
-.seal-eyes-shut { opacity: 0; animation: seal-blink 4.6s steps(1, end) infinite; }
-.seal-eyes-happy { opacity: 0; }
-.seal-tail-a { animation: seal-wag-a 5.4s steps(1, end) infinite; }
-.seal-tail-b { opacity: 0; animation: seal-wag-b 5.4s steps(1, end) infinite; }
-.seal-heart { opacity: 0; animation: seal-heart 9s steps(1, end) infinite; }
-@keyframes seal-breathe { 0% { transform: translateY(0); } 55% { transform: translateY(1px); } }
-@keyframes seal-blink { 0%, 93% { opacity: 0; } 94%, 97% { opacity: 1; } 98% { opacity: 0; } }
-@keyframes seal-blink-open { 0%, 93% { opacity: 1; } 94%, 97% { opacity: 0; } 98% { opacity: 1; } }
-@keyframes seal-wag-a { 0%, 79% { opacity: 1; } 80% { opacity: 0; } 85% { opacity: 1; } 90% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes seal-wag-b { 0%, 79% { opacity: 0; } 80% { opacity: 1; } 85% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes seal-heart { 0%, 77% { opacity: 0; transform: translateY(0); } 78% { opacity: 1; transform: translateY(0); } 84% { opacity: 1; transform: translateY(-1px); } 90% { opacity: 1; transform: translateY(-2px); } 96% { opacity: 1; transform: translateY(-3px); } 100% { opacity: 0; } }
-/* Happy: hovered, focused, or the speech bubble is open. */
-.seal-host:is(:hover, :focus-visible, [data-happy]) :is(.seal-eyes-open, .seal-eyes-shut) { animation: none; opacity: 0; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-eyes-happy { opacity: 1; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-tail-a { animation: seal-flip 0.8s steps(1, end) infinite; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-tail-b { animation: seal-flip 0.8s steps(1, end) infinite reverse; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-heart { animation: seal-heart-pop 1.8s steps(1, end) infinite; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-all { animation: seal-hop 0.4s steps(1, end) 1; }
-@keyframes seal-flip { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes seal-heart-pop { 0% { opacity: 1; transform: translateY(0); } 25% { opacity: 1; transform: translateY(-1px); } 50% { opacity: 1; transform: translateY(-2px); } 75% { opacity: 1; transform: translateY(-3px); } 90% { opacity: 0; } }
-@keyframes seal-hop { 0% { transform: translateY(-1px); } 50% { transform: translateY(0); } }
-/* A dark edge the width of the page background, so the free-standing seal reads over any content. */
-.seal-sticker { filter: drop-shadow(2px 0 0 #0b0a10) drop-shadow(-2px 0 0 #0b0a10) drop-shadow(0 -2px 0 #0b0a10) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)); }
+.mm-eyes { animation: mm-blink 5.2s steps(1, end) infinite; }
+.mm-hope, .mm-coin { opacity: 0; }
+.mm-reach { animation: mm-shake 1.7s steps(1, end) infinite; }
+.mm-flap-a { animation: mm-flip 1.3s steps(1, end) infinite; }
+.mm-flap-b { opacity: 0; animation: mm-flip 1.3s steps(1, end) infinite reverse; }
+.mm-fly { animation: mm-fly 2.4s steps(1, end) infinite; }
+.mm-fly-a { animation: mm-flip 0.2s steps(1, end) infinite; }
+.mm-fly-b { opacity: 0; animation: mm-flip 0.2s steps(1, end) infinite reverse; }
+@keyframes mm-flip { 0% { opacity: 1; } 50% { opacity: 0; } }
+/* The glint in the eyes goes out for a moment. */
+@keyframes mm-blink { 0%, 90% { opacity: 1; } 91%, 95% { opacity: 0; } 96% { opacity: 1; } }
+/* A weak hand: an uneven one-pixel tremble. */
+@keyframes mm-shake { 0% { transform: translateY(0); } 20% { transform: translateY(1px); } 28% { transform: translateY(0); } 52% { transform: translateY(1px); } 58% { transform: translateY(0); } 64% { transform: translateY(1px); } 72% { transform: translateY(0); } }
+/* The fly circles the empty mug. */
+@keyframes mm-fly {
+  0% { transform: translate(0, 0); } 12.5% { transform: translate(2px, 2px); } 25% { transform: translate(1px, 5px); } 37.5% { transform: translate(-2px, 6px); }
+  50% { transform: translate(-5px, 4px); } 62.5% { transform: translate(-6px, 1px); } 75% { transform: translate(-4px, -1px); } 87.5% { transform: translate(-2px, -2px); }
+}
+/* Hope: hovered, focused, or the speech bubble is open. The eyes light up,
+   the fly leaves, the mug lifts and a coin keeps dropping into it. */
+.mascot-host:is(:hover, :focus-visible, [data-happy]) .mm-eyes { animation: none; opacity: 0; }
+.mascot-host:is(:hover, :focus-visible, [data-happy]) .mm-hope { opacity: 1; }
+.mascot-host:is(:hover, :focus-visible, [data-happy]) .mm-fly { animation: none; opacity: 0; }
+.mascot-host:is(:hover, :focus-visible, [data-happy]) .mm-coin { animation: mm-coin 1.4s steps(1, end) infinite; }
+.mascot-host:is(:hover, :focus-visible, [data-happy]) .mm-reach { animation: mm-catch 1.4s steps(1, end) infinite; }
+/* The collapsed pose gets its soul back. */
+.mascot-host:is(:hover, :focus-visible, [data-happy]) [data-pose="c"] :is(.mm-flap-a, .mm-flap-b) { animation: none; opacity: 0; }
+@keyframes mm-coin { 0% { opacity: 1; transform: translateY(-14px); } 10% { transform: translateY(-12px); } 20% { transform: translateY(-9px); } 30% { transform: translateY(-6px); } 40% { transform: translateY(-3px); } 50%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mm-catch { 0% { transform: translateY(-1px); } 50% { transform: translateY(0); } 60% { transform: translateY(-1px); } }
+/* A dark edge the width of the page background, so the free-standing mascot reads over any content. */
+.mascot-sticker { filter: drop-shadow(2px 0 0 #0b0a10) drop-shadow(-2px 0 0 #0b0a10) drop-shadow(0 -2px 0 #0b0a10) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)); }
 .donate-bubble { animation: donate-bubble 0.16s ease-out; transform-origin: bottom right; }
 @keyframes donate-bubble { 0% { opacity: 0; transform: translateY(6px) scale(0.96); } }
 @media (prefers-reduced-motion: reduce) {
-  .seal-sprite *, .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-sprite *, .donate-bubble { animation: none; }
-  .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-heart { opacity: 1; }
+  .mummy-sprite *, .mascot-host:is(:hover, :focus-visible, [data-happy]) .mummy-sprite *, .donate-bubble { animation: none; }
+  .mascot-host:is(:hover, :focus-visible, [data-happy]) .mm-coin { opacity: 1; transform: translateY(-5px); }
 }
