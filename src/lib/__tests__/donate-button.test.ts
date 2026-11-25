@@ -13,12 +13,22 @@ vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 vi.mock("@/i18n/navigation", () => ({ usePathname: () => "/" }));
 
 import { DonateButton, DonateFloat } from "@/components/ui/DonateButton";
-import { MUMMY_GRID, MummySprite } from "@/components/ui/MummySprite";
+import { MUMMY_FRAME, MummySprite } from "@/components/ui/MummySprite";
 import { donateHref, donateLink } from "@/lib/donate/config";
 import { donateEnabled } from "@/lib/plans/flags";
 import locales from "@/i18n/locales.json";
 
 afterEach(() => vi.unstubAllEnvs());
+
+const globalsCss = () => readFileSync(path.join(process.cwd(), "src/styles/globals.css"), "utf8");
+/** The mascot's CSS, written by scripts/draw_donate_mascot.py between its markers. */
+const mascotCss = () => {
+  const css = globalsCss();
+  const [start, end] = [css.indexOf("/* mascot:frames:start"), css.indexOf("/* mascot:frames:end */")];
+  expect(start).toBeGreaterThan(-1);
+  expect(end).toBeGreaterThan(start);
+  return css.slice(start, end);
+};
 
 const KOFI = "https://ko-fi.com/wasfun";
 
@@ -93,32 +103,35 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
     expect(html).not.toContain("href=");
   });
 
-  test("the mascot is one decorative inline SVG on a pixel grid, with no image request", () => {
-    const html = renderToStaticMarkup(createElement(MummySprite));
-    expect(html).toContain('aria-hidden="true"');
+  test("the mascot is one decorative sprite: every frame whole, inside one small sheet", () => {
+    expect(renderToStaticMarkup(createElement(MummySprite))).toBe('<span aria-hidden="true" class="mummy-sprite"></span>');
     // the header slot the old seal used: 52 x 36, so the header does not shift
-    expect(MUMMY_GRID).toEqual({ width: 52, height: 36 });
-    expect(html).toContain(`viewBox="0 0 ${MUMMY_GRID.width} ${MUMMY_GRID.height}"`);
-    expect(html).not.toMatch(/<image|href=|url\(/);
-    for (const part of ["mm-still", "mm-eyes", "mm-hope", "mm-coin", "mm-reach", "mm-flap-a", "mm-flap-b", "mm-fly-a", "mm-fly-b"]) {
-      expect(html).toContain(`class="${part}"`);
+    expect(MUMMY_FRAME).toEqual({ width: 52, height: 36 });
+    const sheet = readFileSync(path.join(process.cwd(), "src/styles/mascot/mummy-sheet.png"));
+    const [w, h] = [sheet.readUInt32BE(16), sheet.readUInt32BE(20)]; // PNG IHDR
+    expect(h).toBe(MUMMY_FRAME.height);
+    expect(w % MUMMY_FRAME.width).toBe(0);
+    expect(sheet.length).toBeLessThan(8 * 1024);
+    const block = mascotCss();
+    expect(block).toContain(`width: ${MUMMY_FRAME.width}px; height: ${MUMMY_FRAME.height}px;`);
+    expect(block).toContain(`url("./mascot/mummy-sheet.png")`);
+    expect(block).toContain(`/ ${w}px ${h}px no-repeat`);
+    expect(block).toContain("image-rendering: pixelated");
+    // every frame a keyframe or the still shows starts on a frame edge inside the sheet
+    const shown = [...block.matchAll(/(?:background-position: |url\("[^"]+"\) )(-?\d+)px 0/g)].map((m) => Number(m[1]));
+    expect(shown.length).toBeGreaterThan(30);
+    for (const x of shown) {
+      expect(x <= 0 && x % MUMMY_FRAME.width === 0 && MUMMY_FRAME.width - x <= w).toBe(true);
     }
-    // every rect sits on whole grid pixels inside the 52 x 36 box, in every pose
-    for (const variant of ["a", "b", "c"] as const) {
-      const pose = renderToStaticMarkup(createElement(MummySprite, { variant }));
-      for (const m of pose.matchAll(/x="([^"]+)" y="([^"]+)" width="([^"]+)"/g)) {
-        const [x, y, w] = m.slice(1, 4).map(Number);
-        expect([x, y, w].every(Number.isInteger)).toBe(true);
-        expect(x >= 0 && y >= 0 && x + w <= MUMMY_GRID.width && y < MUMMY_GRID.height).toBe(true);
-      }
-      expect(pose).not.toContain('fill="undefined"');
-    }
+    // hovering plays the startle once, then the coin loop
+    expect(block).toMatch(/\.mascot-host:is\(:hover, :focus-visible, \[data-happy\]\) \.mummy-sprite \{ animation: mm-hope-in \d+ms steps\(1, end\) forwards, mm-hope \d+ms steps\(1, end\) \d+ms infinite; \}/);
   });
 
   test("mascot motion stops under prefers-reduced-motion", () => {
-    const css = readFileSync(path.join(process.cwd(), "src/styles/globals.css"), "utf8");
-    const block = css.slice(css.indexOf(".donate-bubble {"));
-    expect(block).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.mummy-sprite \*[^}]*\.donate-bubble \{ animation: none; \}/);
+    expect(mascotCss()).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.mummy-sprite, \.mascot-host:is\(:hover, :focus-visible, \[data-happy\]\) \.mummy-sprite \{ animation: none; \}/,
+    );
+    expect(globalsCss()).toContain("@media (prefers-reduced-motion: reduce) { .donate-bubble { animation: none; } }");
   });
 
   test("production default: nothing in the repo turns it on", () => {
