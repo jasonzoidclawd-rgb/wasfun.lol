@@ -62,7 +62,7 @@ fi
 mkdir -p "$H/bin"; cp scripts/project_lead.py "$H/bin/project_lead.py"
 PL="python3 $H/bin/project_lead.py"
 
-RUN_ID=$(date -u +%Y%m%dT%H%M)
+RUN_ID=$(date -u +%Y%m%dT%H%M%S)  # seconds: two checks in one minute must not share a folder
 RUN=$H/runs/$RUN_ID
 if ! decision=$($PL snapshot --out "$RUN" --issue "$ISSUE" --owner "$OWNER" 2> "$H/log/snapshot.err"); then
   echo "$(stamp) ERROR: could not read GitHub (is gh logged in?); see $H/log/snapshot.err"; exit 6
