@@ -79,7 +79,8 @@ FAIL 是他已經用話否決過的東西，一定要改；WARN 是意思還沒�
   記憶：「五殺zoom in那個加分」）。
 - **打架的畫面要有遊戲介面，至少要有血條**（2026-11-25："Many of the fight scenes don't really have the UI, so it's really hard to tell who's fighting who … switch those back on"）。
   錄影工具原本為了不露出其他玩家的名字（名字在血條上）把血條關了，現在預設打開。
-  名字要藏，要把 game.cfg 的 ShowSummonerNames 設成 0；回放算圖會不會照這個設定，**未驗證**，要看錄出來的畫面。
+  名字要藏，要把 game.cfg 的 ShowSummonerNames 設成 0。Jason 說 "i never see player names anyways"，所以 2026-11-25 已把 Mini 的
+  game.cfg 和 PersistedSettings.json 都改成 0（備份 `*.bak-20261125-names`，在同一個 Config 資料夾）。回放算圖會不會照這個設定，**未驗證**，要看錄出來的畫面。
 - 出裝要露出來；卡片要跟遊戲裡一模一樣（記憶）。
 - 可以玩：表情貼圖、推近、節奏都可以俏皮，數字照樣要有出處（記憶："you can be as playful as you want with the editing too"）。
 - 表情只用 Riot 召喚師表情；不用 AI 圖（封面例外，標「AI 示意圖」）。
