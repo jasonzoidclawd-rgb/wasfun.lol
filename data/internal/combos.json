@@ -1,6 +1,6 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-11-25T04:47:49.677653+00:00",
+  "scraped_at": "2026-11-25T15:46:05.448570+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -80743,27 +80743,6 @@
     },
     {
       "champion": "vayne",
-      "augment": "Chain Reaction",
-      "augmentSlug": "chain-reaction",
-      "tier": "S",
-      "ref": "ability-fit:E"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Armored Impact",
-      "augmentSlug": "armored-impact",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "BEES!!!",
-      "augmentSlug": "bees",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
       "augment": "Big Shot",
       "augmentSlug": "big-shot",
       "tier": "A",
@@ -80774,21 +80753,14 @@
       "augment": "Blade Waltz",
       "augmentSlug": "blade-waltz",
       "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "vayne",
       "augment": "Clown College",
       "augmentSlug": "clown-college",
       "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "CRIMSON COBALT",
-      "augmentSlug": "crimson-cobalt",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "vayne",
@@ -80813,13 +80785,6 @@
     },
     {
       "champion": "vayne",
-      "augment": "Double Tap",
-      "augmentSlug": "double-tap",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
       "augment": "Draw Your Sword",
       "augmentSlug": "draw-your-sword",
       "tier": "A",
@@ -80830,7 +80795,7 @@
       "augment": "Dual Wield",
       "augmentSlug": "dual-wield",
       "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
@@ -80841,38 +80806,10 @@
     },
     {
       "champion": "vayne",
-      "augment": "Empowered By The Faithful",
-      "augmentSlug": "empowered-by-the-faithful",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "vayne",
       "augment": "Empyrean Promise",
       "augmentSlug": "empyrean-promise",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Endless Decimation",
-      "augmentSlug": "endless-decimation",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Ethereal Weapon",
-      "augmentSlug": "ethereal-weapon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Firebrand",
-      "augmentSlug": "firebrand",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vayne",
@@ -80883,24 +80820,10 @@
     },
     {
       "champion": "vayne",
-      "augment": "Flow of Spirit",
-      "augmentSlug": "flow-of-spirit",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "vayne",
       "augment": "Get Excited!",
       "augmentSlug": "get-excited",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Heavy Hitter",
-      "augmentSlug": "heavy-hitter",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vayne",
@@ -80911,38 +80834,10 @@
     },
     {
       "champion": "vayne",
-      "augment": "Hellbent",
-      "augmentSlug": "hellbent",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Juiced",
-      "augmentSlug": "juiced",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Light 'Em Up!",
-      "augmentSlug": "light-em-up",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Lil' Extra Help",
-      "augmentSlug": "lil-extra-help",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
@@ -80953,66 +80848,10 @@
     },
     {
       "champion": "vayne",
-      "augment": "Marksmage",
-      "augmentSlug": "marksmage",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Mercy's Strike",
-      "augmentSlug": "mercys-strike",
-      "tier": "A",
-      "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Mystic Punch",
-      "augmentSlug": "mystic-punch",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
       "augment": "Outlaw's Grit",
       "augmentSlug": "outlaws-grit",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Quickstep",
-      "augmentSlug": "quickstep",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Recoil",
-      "augmentSlug": "recoil",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Reload",
-      "augmentSlug": "reload",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
     },
     {
       "champion": "vayne",
@@ -81023,36 +80862,8 @@
     },
     {
       "champion": "vayne",
-      "augment": "Sap Magic",
-      "augmentSlug": "sap-magic",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vayne",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Shrink Ray",
-      "augmentSlug": "shrink-ray",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -81061,7 +80872,7 @@
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
@@ -81086,45 +80897,24 @@
     },
     {
       "champion": "vayne",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Tank It Or Leave It",
-      "augmentSlug": "tank-it-or-leave-it",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vayne",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Third Times the Harm",
-      "augmentSlug": "third-times-the-harm",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
       "augment": "Tickle Monster",
       "augmentSlug": "tickle-monster",
       "tier": "A",
-      "ref": "mechanical:on_hit"
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
@@ -81132,27 +80922,6 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Typhoon",
-      "augmentSlug": "typhoon",
-      "tier": "A",
-      "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
     },
     {
       "champion": "vayne",
@@ -81191,27 +80960,6 @@
     },
     {
       "champion": "vayne",
-      "augment": "BONK!",
-      "augmentSlug": "bonk",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Courage of the Colossus",
-      "augmentSlug": "courage-of-the-colossus",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Cruelty",
-      "augmentSlug": "cruelty",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vayne",
       "augment": "Double Time",
       "augmentSlug": "double-time",
       "tier": "B",
@@ -81233,66 +80981,10 @@
     },
     {
       "champion": "vayne",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
+      "augment": "Juiced",
+      "augmentSlug": "juiced",
       "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vayne",
-      "augment": "It's Go Time",
-      "augmentSlug": "its-go-time",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Ominous Pact",
-      "augmentSlug": "ominous-pact",
-      "tier": "B",
-      "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Pin Cushion",
-      "augmentSlug": "pin-cushion",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Ravenous Bind",
-      "augmentSlug": "ravenous-bind",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Slap Around",
-      "augmentSlug": "slap-around",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Soul Eater",
-      "augmentSlug": "soul-eater",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Terror",
-      "augmentSlug": "terror",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Tooth Fairy",
-      "augmentSlug": "tooth-fairy",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
+      "ref": "mechanical:mana_scaling"
     },
     {
       "champion": "vayne",
@@ -81300,6 +80992,160 @@
       "augmentSlug": "triggered-inferno",
       "tier": "B",
       "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "vayne",
+      "augment": "ADAPt",
+      "augmentSlug": "adapt",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "BEES!!!",
+      "augmentSlug": "bees",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Brass Blast",
+      "augmentSlug": "brass-blast",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Enchanting Butterflies",
+      "augmentSlug": "enchanting-butterflies",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "From Beginning To End",
+      "augmentSlug": "from-beginning-to-end",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Get Jinxed",
+      "augmentSlug": "get-jinxed",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Goldrend",
+      "augmentSlug": "goldrend",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Hands off the Talent",
+      "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Hellbent",
+      "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Lich Brain",
+      "augmentSlug": "lich-brain",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Light 'Em Up!",
+      "augmentSlug": "light-em-up",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Marksmage",
+      "augmentSlug": "marksmage",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Master of Duality",
+      "augmentSlug": "master-of-duality",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "No Mana, No Problem",
+      "augmentSlug": "no-mana-no-problem",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Ok Boomerang",
+      "augmentSlug": "ok-boomerang",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Ominous Pact",
+      "augmentSlug": "ominous-pact",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Salvation",
+      "augmentSlug": "salvation",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Slime Time",
+      "augmentSlug": "slime-time",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
+    },
+    {
+      "champion": "vayne",
+      "augment": "Upgrade Stormsurge",
+      "augmentSlug": "upgrade-stormsurge",
+      "tier": "C",
+      "ref": "mechanical:ap_scaling"
     },
     {
       "champion": "veigar",
