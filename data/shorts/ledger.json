@@ -745,9 +745,9 @@
   },
   {
     "id": "li-offers",
-    "text": "26.23 同一場大混戰，外掛紀錄的莉莉亞選項與當時標的評級：第 1 輪轟鳴低音 A、雙招連擊 S、暗夜潛行 B（選雙招連擊）；第 2 輪彈珠台 B、閃光俠 A、自始至終 S（選自始至終）；第 3 輪孤勇者 B、雪地踱步 A、守護面紗 A（選雪地踱步）；第 4 輪術士果汁盒 S、鯊魚誘餌 B、超強大腦 S（選術士果汁盒）；第 5 輪別眨眼 S、海洋之魂 A、沒有魔力也沒問題 S（選別眨眼）。",
+    "text": "26.23 同一場大混戰，外掛紀錄的莉莉亞選項與當時標的評級：第 1 輪轟鳴低音 A、雙招連擊 S、暗夜潛行 B（選雙招連擊）；第 2 輪彈珠台 B、閃光俠 A、自始至終 S（選自始至終）；第 3 輪孤勇者 B、雪地踱步 A、守護面紗 A（選雪地踱步）；第 4 輪術士果汁盒 S、鯊魚誘餌 B、超強大腦 S（選術士果汁盒）；第 5 輪別眨眼 S、海洋之魂 A、沒有魔力也沒問題 S（選別眨眼）。五次選卡時間依序約在 0:40、5:40、10:43、12:40、15:07。",
     "source_kind": "owner_in_game",
-    "source_ref": "The wasfun overlay's OCR of the owner's pick screens, Supabase telemetry_round_choices for game_hash 57e46618… (telemetry_matches duration 1660 s, collected 2026-11-22 01:45 UTC), read 2026-11-24: shown_tiers with tier_version aramkit:26.23:2026-11-20 = the grades the overlay drew on those cards. The overlay logged the third pick screen twice (rows 3 and 4 at 642 s and 643 s; row 4's rerolled_from starts with row 3's offer and row 3 has no pick), so the five pick screens are rows 1, 2, 4, 5, 6. 別眨眼 was picked at 907 s. UNVERIFIED for the unpicked cards: one reader (our OCR) only; each picked card matches the replay file (li-augments). Zh-TW names of the unpicked cards from public/data/augments.json. On screen these cards carry the tag 依外掛紀錄重繪.",
+    "source_ref": "The wasfun overlay's OCR of the owner's pick screens, Supabase telemetry_round_choices for game_hash 57e46618… (telemetry_matches duration 1660 s, collected 2026-11-22 01:45 UTC), read 2026-11-24: shown_tiers with tier_version aramkit:26.23:2026-11-20 = the grades the overlay drew on those cards. The overlay logged the third pick screen twice (rows 3 and 4 at 642 s and 643 s; row 4's rerolled_from starts with row 3's offer and row 3 has no pick), so the five pick screens are rows 1, 2, 4, 5, 6. 別眨眼 was picked at 907 s. UNVERIFIED for the unpicked cards: one reader (our OCR) only; each picked card matches the replay file (li-augments). Zh-TW names of the unpicked cards from public/data/augments.json. On screen these cards carry the tag 依外掛紀錄重繪. Pick times: offset_seconds of the five pick rows 40, 340, 643, 760, 907 s, written as m:ss (our arithmetic).",
     "checked_at": "2026-11-24",
     "patch": "26.23"
   },
@@ -843,7 +843,7 @@
     "id": "tk-37-footage-2623",
     "text": "同一場回放的畫面：大約 10 分鐘時貪啃奇連拿三連殺、四連殺（遊戲自己的擊殺公告）；最後一分鐘的貪啃奇體型比旁邊的防禦塔還大。",
     "source_kind": "owner_in_game",
-    "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames. Re-recorded 2026-11-24 with -Locale=en_US (English client files fetched from the same 16.22 manifest): windows 600-635 s (TRIPLE KILL! and QUADRA KILL! banners for Tahm Kench, Tahm Kench portrait on the left, checked frame by frame), 94-118 s, 1240-1288 s and 1436-1480 s.",
+    "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames.",
     "checked_at": "2026-11-24",
     "patch": "26.23"
   },
@@ -860,6 +860,46 @@
     "text": "同一場回放的畫面：15 分半貪啃奇雙殺後陣亡（SHUT DOWN!）；之後的擊殺都在畫面上，終局一分鐘貪啃奇比旁邊的防禦塔還大。",
     "source_kind": "owner_in_game",
     "source_ref": "Recorded 2026-11-25 from TW2-462221664.rofl in the 16.22 client with -Locale=en_US. Windows and what the frames show (checked frame by frame against the kill feed): 922-940 s (Tahm Kench has slain Ahri, DOUBLE KILL at about 929 s, Tahm Kench dies at about 935 s, then Xayah's SHUT DOWN! banner over Tahm Kench), 982-994 s (Tahm Kench has slain Braum at about 987 s, SHUT DOWN! at about 990 s), 1146-1160 s (Tahm Kench has slain Caitlyn at about 1150 s, DOUBLE KILL at about 1157 s), 1344-1370 s (Tahm Kench has slain Caitlyn at about 1349 s), and from the 2026-11-24 recordings 1240-1288 s (Tahm Kench has slain Ahri at about 1255 s) and 1436-1480 s (Tahm Kench beside a turret and larger than it; Tahm Kench is on a killing spree! at about 1455 s, on a rampage! at about 1465 s). Recordings end early; clip time is game time minus the window start, within about half a second.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-augment-text-more",
+    "text": "守護面紗：每 30 秒獲得一道法術護盾，可阻擋下一個敵方技能。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW augment description in public/data/augments.json description_zh_TW (slug veil-of-warding), read 2026-11-25; structural patch 26.23 per public/data/pipeline-status.json; same text and VeilOfWarding Cooldown 30 as ledger li-card-text (kiwi.bin).",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-augment-text-more",
+    "text": "雙招連擊：短時間內連續用 2 個不同技能傷害敵方英雄，會造成魔法傷害並賦予最大魔力。自始至終：獲得先發制人及靈魂收割關鍵符文。術士果汁盒：獲得全能吸血（數值沒有寫出）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's zh_TW augment descriptions in public/data/augments.json description_zh_TW (slugs double-time, from-beginning-to-end, warlock-juicebox), read 2026-11-25; names and ids 3036/1038/2132 match CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json. Warlock Juicebox's text is '獲得@Calc_Vamp@全能吸血。' with the value unresolved, so no number is used.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "li-kill-timeline",
+    "text": "26.23 同一場大混戰，莉莉亞的擊殺累計：1:33 第 1 殺、4:01 第 4 殺、5:41 第 5 殺、6:45 第 7 殺、11:05 第 9 殺、11:41 第 10 殺、11:53 第 11 殺、12:49 第 12 殺、12:59 第 14 殺、14:10 第 16 殺、17:32 第 17 殺、17:38 第 18 殺、25:06 第 19 殺、25:40 第 21 殺、27:30 第 22 殺；另有 29 次助攻，20:28 到 20:41 之間連續 4 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465464899, read 2026-11-25: CHAMPION_KILL events with killerId 8 (Lillia) at 93.2, 193.9, 229.1, 241.9, 341.8, 378.9, 405.7, 605.3, 665.8, 701.4, 713.6, 769.0, 776.0, 779.5, 827.9, 850.4, 1052.3, 1058.7, 1506.9, 1534.4, 1540.8, 1650.4 s (22, matching li-game's CHAMPIONS_KILLED 22); assists (8 in assistingParticipantIds) 29, including 1228.6, 1228.6, 1233.3, 1241.6 s.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-kill-timeline",
+    "text": "26.23 同一場大混戰，卡特蓮娜的擊殺累計：6:03 第 1 殺、9:32 第 3 殺、12:22 第 8 殺、15:05 第 12 殺、16:50 第 16 殺、18:16 第 17 殺；14:51 到 15:05 之間連殺三人。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465776478, read 2026-11-25: CHAMPION_KILL events with Katarina (championId 55) as killer at 363.6, 471.3, 572.3, 669.1, 717.4, 725.8, 732.4, 742.1, 815.8, 891.1, 902.0, 905.4, 941.8, 1005.0, 1007.7, 1010.9, 1096.5 s (17).",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-takedowns",
+    "text": "26.23 同一場大混戰，卡特蓮娜參與擊殺（擊殺加助攻）累計：4:59 第 1 次、6:03 第 3 次、11:57 第 16 次、12:22 第 20 次、14:51 第 23 次、15:05 第 26 次、16:51 第 32 次、18:16 第 36 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465776478, read 2026-11-25: CHAMPION_KILL events with Katarina (participantId 1) as killer (17, listed in kt-kill-timeline) or in assistingParticipantIds (19) at 299.1, 361.4, 470.5, 541.8, 546.1, 556.9, 625.0, 629.2, 654.9, 671.5, 681.7, 726.2, 768.3, 894.6, 959.6, 963.2, 1025.9, 1059.5, 1063.1 s; 36 together, matching kt-game's 17 kills + 19 assists.",
     "checked_at": "2026-11-25",
     "patch": "26.23"
   }

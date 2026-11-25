@@ -1,0 +1,268 @@
+{
+  "header": [
+    "當莉莉亞拿到",
+    "雪地踱步＋別眨眼 [[c:li-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/ice-cold",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "lillia-760.webm",
+      "from": 17.0,
+      "seconds": 11.5,
+      "say": "莉莉亞衝進去… [[c:li-kills]]",
+      "sub": "*衝進去…* [[c:li-kills]]",
+      "sfx": [
+        {
+          "at": 1.5,
+          "sound": "sounds/lib/li_blooming.wav",
+          "volume": 1.0
+        },
+        {
+          "at": 5.1,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.8
+        },
+        {
+          "at": 10.9,
+          "sound": "sounds/lib/ann_Ace.wav",
+          "volume": 0.8
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4910.png",
+        "at": 10.9
+      }
+    },
+    {
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/aram_phenomenalevil_large.png",
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frombeginningtoend_large.png",
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/warlockjuicebox_large.png"
+      ],
+      "labels": [
+        "雙招連擊",
+        "自始至終",
+        "術士果汁盒"
+      ],
+      "say": "倒帶。這場五張增幅，先看另外三張 [[c:li-augments]]",
+      "sub": "*追加魔傷*、*兩個關鍵符文*、*全能吸血* [[c:li-augment-text-more]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/adamant_large.png",
+          "rarity": "silver",
+          "name": "孤勇者",
+          "text": "附近每有一名敵方英雄，獲得<attackSpeed>%i:scaleAS%攻速</attackSpeed>、<scaleArmor>%i:scaleAR%物防</scaleArmor>和<scaleMR>%i:scaleMR%魔防</scaleMR>。  [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_large.png",
+          "rarity": "silver",
+          "name": "雪地踱步",
+          "text": "造成的<status>緩速</status>效果額外降低75<speed>跑速</speed>。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/poltergeist_large.png",
+          "rarity": "silver",
+          "name": "守護面紗",
+          "text": "每30秒獲得一道<attention>法術護盾</attention>，可阻擋下一個敵方技能。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "B",
+          "A",
+          "A"
+        ],
+        "at": 0.4,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 1,
+      "say": "第三張，雪地踱步：緩速再多扣七十五跑速 [[c:li-offers]] [[c:li-augment-text]]",
+      "sub": "*雪地踱步*：緩速*再扣 75* 跑速 [[c:li-offers]] [[c:li-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-700.webm",
+      "from": 5.5,
+      "seconds": 10.5,
+      "sub": "緩速*一沾上…* [[c:li-augment-text]]",
+      "sfx": [
+        {
+          "at": 8.4,
+          "sound": "sounds/lib/li_sleepy.wav",
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dontblink_large.png",
+          "rarity": "silver",
+          "name": "別眨眼",
+          "text": "每高出目標<speed>10跑速</speed>，傷害便增加1%。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/oceansoul_large.png",
+          "rarity": "silver",
+          "name": "海洋之魂",
+          "text": "獲得海洋之魂，對敵軍造成傷害後可增加大量<healing>生命</healing>及<scaleMana>魔力</scaleMana>回復。 [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>%i:scaleMana%魔力</scaleMana>會轉換<br>為<scaleAP>%i:scaleAP%魔攻</scaleAP>。<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "A",
+          "S"
+        ],
+        "at": 0.3,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 0,
+      "say": "第五張，別眨眼：比對手快越多，傷害越高 [[c:li-offers]] [[c:li-card-text]]",
+      "sub": "別眨眼：*比對手快*，傷害就高 [[c:li-card-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1045.webm",
+      "from": 4.0,
+      "seconds": 11.0,
+      "sub": "*越追越痛* [[c:li-blink-math]]",
+      "sfx": [
+        {
+          "at": 9.6,
+          "sound": "sounds/lib/ann_DoubleKill.wav",
+          "volume": 0.8
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4536.png",
+        "at": 10.0
+      }
+    },
+    {
+      "images": [
+        "items/4633.png",
+        "items/3040.png",
+        "items/2503.png",
+        "items/6653.png",
+        "items/3116.png",
+        "items/4645.png"
+      ],
+      "labels": [
+        "峽谷製造者",
+        "熾天使的擁抱",
+        "黑焰火炬",
+        "黎安卓的折磨",
+        "瑞萊的冰晶節杖",
+        "黯影之炎"
+      ],
+      "say": "六格裝…鞋呢？ [[c:li-build]]",
+      "sub": "結束時*沒有鞋* [[c:li-build]]",
+      "hold": 1.2
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1502.webm",
+      "from": 15.0,
+      "seconds": 2.6,
+      "sub": "*沒鞋，慢慢追…* [[c:li-build]]",
+      "sfx": [
+        {
+          "at": 0.3,
+          "sound": "sounds/lib/fail_short.wav",
+          "volume": 0.4
+        }
+      ],
+      "bed": 0.4
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1502.webm",
+      "from": 30.0,
+      "seconds": 10.0,
+      "sfx": [
+        {
+          "at": 8.7,
+          "sound": "sounds/lib/ann_DoubleKill.wav",
+          "volume": 0.8
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4913.png",
+        "at": 9.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "from": 23.0,
+      "seconds": 8.0,
+      "say": "主堡，爆了！ [[c:li-game]]",
+      "sub": "主堡*爆了！* [[c:li-game]]",
+      "punches": [
+        {
+          "at": 4.4,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1630.webm",
+      "from": 31.0,
+      "seconds": 4.4,
+      "say": "沒鞋靠緩速追，換你，敢不敢玩？ [[c:li-build]] [[c:li-augment-text]]",
+      "sub": "*沒鞋靠緩速追*，*換你敢不敢玩？* [[c:li-build]] [[c:li-augment-text]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/tft/10027_em_chibi_lillia_panichands_inventory.png",
+        "at": 0.2
+      },
+      "sfx": [
+        {
+          "at": 2.6,
+          "sound": "sounds/lib/li_sleepwell.wav",
+          "volume": 1.0
+        }
+      ]
+    }
+  ]
+}

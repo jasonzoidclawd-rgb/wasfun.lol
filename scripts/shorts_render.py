@@ -1026,7 +1026,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18), (0, 0)
                 plan["chosen_body"] = plan["chosen"].size
         elif scene.get("images"):
-            plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
+            side = 300 if len(scene["images"]) <= 3 else 220  # more than three go in rows of three, smaller, above the caption
+            plan["icons"] = [art(ref).convert("RGBA").resize((side, side)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
         pages = [shown] if scene is scenes[-1] and board.get("end") else chunks(shown, int(board.get("caption_width", 13)))  # the end card's line stays whole
@@ -1217,7 +1218,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         for banner in scene.get("banners", []):
             look = banner_look(t, float(banner["at"]))
             if look:
-                image = banner_image(banner["text"])
+                image = banner_image(spoken(banner["text"]))
                 image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
                 frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
         card = scene.get("card")
@@ -1294,13 +1295,17 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 stamp(frame, spoken(scene["app"]["note"]), left=True)
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
-            x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
-            for icon, label in zip(icons, labels):
+            top = max(y + 60, 620) + int(40 * (1 - rise))
+            side = icons[0].width
+            for slot, (icon, label) in enumerate(zip(icons, labels)):  # rows of three: four 300px icons overflow 1080
+                in_row = min(3, len(icons) - slot // 3 * 3)
+                x = (W - (in_row * side + (in_row - 1) * 70)) // 2 + slot % 3 * (side + 70)
+                icon_y = top + slot // 3 * (side + 110)
                 frame.alpha_composite(icon, (x, icon_y))
                 if label:
-                    draw.text((x + 150, icon_y + 345), label, font=small, fill=WHITE + (int(255 * rise),), anchor="mm",
+                    face = small if draw.textlength(label, font=small) <= side + 60 else tiny
+                    draw.text((x + side // 2, icon_y + side + 45), label, font=face, fill=WHITE + (int(255 * rise),), anchor="mm",
                               stroke_width=4, stroke_fill=(0, 0, 0))
-                x += 340
         caption(draw, plan, t)
         if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
             leaving = shown_band
