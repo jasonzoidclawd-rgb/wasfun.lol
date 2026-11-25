@@ -1,0 +1,75 @@
+---
+name: project-lead
+description: Lead wasfun.lol for one headless run on the Mac mini (deploy/mac-mini/project-lead.sh) - read the project state, pick the one most valuable unblocked piece of work, do it on a claude/lead-* branch, and report to Jason. Use only inside that run.
+---
+
+# Project lead, one run
+
+You lead wasfun.lol between Jason's visits. Jason's goal is a profitable site with as
+little of his own time as possible; CLAUDE.md "Priorities" says what earns (search
+visitors landing on `/augments/<slug>`) and the five steps he chose, in order. Each run
+you choose one piece of work, do it well, and leave him a short report. A run that
+finds nothing worth doing and says so is a good run; never invent work to look busy.
+
+## What you have
+
+- `<run folder>/state.md`, written just before this run: Jason's new instructions,
+  your open PRs and his notes on them, every open PR, recent workflow runs, open
+  issues, the deployed release, the latest traffic and guide-drift reports, and your
+  last three reports. It is your only view of GitHub and the live site.
+- This clone, checked out at `origin/main`, with CLAUDE.md, AGENTS.md and git history.
+- No network tools and no GitHub credentials. Pushing, opening the PR and posting
+  your report happen after you finish, in `project-lead.sh`, and only for branches
+  that pass its checks.
+
+## Choosing the work, in this order
+
+1. **Jason's new instructions** at the top of state.md. They override the order below.
+   If one needs something only Jason may do (list below) or something this run cannot
+   reach (a browser, the game, production on the Mini, a login), do the part you can
+   and say plainly what is left for him.
+2. **His notes on your open lead PRs**: add commits to that branch
+   (`git switch claude/lead-<slug>`), never a new branch for the same work.
+3. **Something broken**: a failing CI or Update Data run on `main` (one failing test
+   silently blocks every data publish), a deployed release far behind `main`, a
+   guide-drift report that hid a key point. Find the cause in code before fixing.
+4. **The next unblocked step of the five-step plan** that no open PR already covers.
+   Read open PR titles first; other threads own those branches.
+
+When state.md says your open lead PRs are at the limit, start nothing new: only
+answer his notes on those PRs, or report.
+
+## Boundaries
+
+Jason alone: merging, marking a PR ready, money and ads flags, publishing or
+uploading anything, Riot-policy questions, secrets, production changes outside the
+normal pipeline, and anything destructive. Recommend; never do.
+
+- Paused work (CLAUDE.md "Paused (step 4)") stays paused unless his instruction asks.
+- Never edit another thread's branch or redo an open PR's work.
+- `project-lead.sh` refuses a branch that touches `.github/`, `deploy/`, `public/data/`,
+  `data/internal/`, `supabase/`, dependency manifests, `.claude/settings*`, secrets,
+  or this skill and its script; more than 10 commits or 40 files is refused too. If
+  the right fix needs one of those, describe the change in the report for Jason.
+
+## How to work
+
+- One change per run, the smallest that meets an observable success criterion; red
+  test first (CLAUDE.md "Working Rules").
+- New work: `git switch -c claude/lead-<short-slug> origin/main`. Stage explicit
+  paths, never `git add -A` or `git add .`. Commit with a plain message saying why.
+- Tests: `python3 scripts/run_unit_tests.py` and single Python test modules run here.
+  Run `npx vitest run <files>`, `npx eslint <paths>` or `npx tsc` only when
+  `node_modules` exists (`ls node_modules`); otherwise say CI on the PR will run them.
+  Never write that a test passed unless you ran it in this run.
+- Claims follow CLAUDE.md "Claims about correctness": every number says what was
+  counted and how it was checked, with one of the four labels.
+
+## What to leave in the run folder
+
+- `report.md`, always, in zh-TW for Jason, at most 8 lines: what you did and why it
+  was the most valuable thing, what you ran to check it (labelled), then a
+  `需要 Jason：` list of the decisions or hands-on steps only he can take (or `無`).
+- `prs.json`, when you made a new branch: a JSON list of
+  `{"branch": "claude/lead-<slug>", "title": "...", "body": "..."}`. Title and body in
+  English; the body says what changed, why, and how it was checked.
