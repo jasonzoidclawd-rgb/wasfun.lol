@@ -2448,5 +2448,388 @@
     "note": "wiki 寫爆炸造成物理傷害（20～80 +12% 額外 AD +8% AP +3% 目標已損生命，依飛行距離最多 ×8）；CDragon 公式同樣的 0.12 額外 AD 係數。物理傷害吃穿甲是一般規則；說法一致，未在遊戲內量過"
    }
   ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-dashing-needs-dash",
+  "t": "0:44",
+  "claim": "全憑身法的技能急速只在技能真的位移時才算：夜曲大絕飛出去才吃得到、沒飛就沒有；李星 Q 沒中、布萊爾 W 接了第二段、銳兒 W 上馬轉下馬都吃不到。",
+  "champion": "nocturne",
+  "augment": "dashing",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Dashing Haste 175; data/internal/cdragon-champion-latest.json nocturne R cooldown 160/130/100",
+    "note": "tooltip 只寫「衝刺、跳躍、閃現或傳送類技能」+175 急速，沒寫是看技能種類還是看這次施放有沒有位移。Riot 26.23 說明只修了克雷德拿太多急速。待驗 V54"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, ARAM: Mayhem Bugfixes (read 2026-11-25 on leagueoflegends.com)",
+    "note": "Fixed a bug where Kled would get more haste than intended from Dashing（只有這一條，沒提其他英雄）"
+   }
+  ],
+  "measure": "自訂大混戰：夜曲 6 級、大絕 1 級、不帶其他急速、拿全憑身法，放大絕但不選目標飛出去，讀大絕冷卻秒數",
+  "predictions": [
+   {
+    "hypothesis": "看技能種類，沒飛也吃到急速",
+    "formula": "160 × 100 ÷ (100 + 175)",
+    "expected": 58.2
+   },
+   {
+    "hypothesis": "看這次有沒有位移，沒飛就沒有急速",
+    "formula": "160",
+    "expected": 160
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-dashing-kalista-as-removed",
+  "t": "1:23",
+  "claim": "卡莉絲塔以前拿全憑身法會改給攻速，26.23 這個效果被拿掉了，現在拿它等於白拿一張增幅。",
+  "champion": "kalista",
+  "augment": "dashing",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json dashing wikiDescription",
+    "note": "wiki 仍寫卡莉絲塔改給 125% 額外攻速；我們網站卡面用的是這段，若影片對就是站上寫錯"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Dashing tooltip + values（只有 Haste 175）",
+    "note": "26.23 tooltip 與數值都沒有卡莉絲塔例外，但例外本來就可能不寫在 tooltip，不能當證據"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, ARAM: Mayhem Bugfixes (read 2026-11-25 on leagueoflegends.com)",
+    "note": "26.23 說明沒提卡莉絲塔或全憑身法給攻速。待驗 V55"
+   }
+  ],
+  "measure": "自訂大混戰：卡莉絲塔 1 級、不買裝，拿全憑身法前後讀屬性面板的額外攻速 %",
+  "predictions": [
+   {
+    "hypothesis": "wiki 的例外還在",
+    "formula": "+125%",
+    "expected": 125
+   },
+   {
+    "hypothesis": "例外已拿掉（只給急速）",
+    "formula": "+0%",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-udyr-fey-magic-w",
+  "t": "0:25",
+  "claim": "烏迪爾拿妖精魔法：一般和覺醒大絕打中都不會變形敵人，反而 W 會觸發變形；加幻影武器也一樣。",
+  "champion": "udyr",
+  "augment": "fey-magic",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_FeyMagic PolyDuration 2, PolyCooldown 15（「用大絕造成傷害」）",
+    "note": "檔案只說大絕傷害會變形，沒有英雄例外；W 會觸發等於遊戲把烏迪爾的哪一招當大絕認錯了，只能在遊戲裡看。y-ShkHNt4D0 那列已記烏迪爾大絕不觸發，這列新增的是 W 會觸發。待驗 V56"
+   }
+  ],
+  "not_formula": "有沒有變形是是或否，不是數值；自訂大混戰用 W 打機器人看有沒有變成小動物"
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-blue-barrier-icd",
+  "t": "1:40",
+  "claim": "藍色屏障 26.23 被暗改：以前 1 秒能疊 4 層護盾，現在 1.5 秒只能觸發一次（效率剩約 1/6），Riot 公告沒寫。",
+  "champion": "karthus",
+  "augment": "blue-barrier",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BlueBarrier ShieldDuration 1.5, ShieldMax 300→800, {fbcf6ee7} 2.0→4.5（花費法力換護盾倍率）",
+    "note": "檔案沒有內建冷卻值；1.5 是護盾持續時間。檔案歷史從 11/19（26.23）才開始，26.22 的值無從比對"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json blue-barrier wikiDescription",
+    "note": "wiki 寫多次觸發的護盾可以疊加（不會刷新前一層），和影片說的舊行為一致"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, ARAM: Mayhem Bugfixes (read 2026-11-25 on leagueoflegends.com)",
+    "note": "26.23 說明沒有藍色屏障。显眼煲 q7LjUMZ2m6I 0:10 也說同一件事（同樣 1 秒 4 次 → 1.5 秒 1 次）。待驗 V57"
+   }
+  ],
+  "measure": "自訂大混戰：卡爾瑟斯 18 級，1 秒內連放 Q、W、E，數身上同時有幾層護盾（或護盾條總值）",
+  "predictions": [
+   {
+    "hypothesis": "沒有內建冷卻（wiki 舊行為）",
+    "formula": "每次施放一層 = 3",
+    "expected": 3
+   },
+   {
+    "hypothesis": "1.5 秒內建冷卻（影片）",
+    "formula": "1",
+    "expected": 1
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-bouncing-bees-corki",
+  "t": "1:49",
+  "claim": "彈跳蜜蜂寫的是彈跳造成 60% 普攻傷害，但庫奇前期彈出去只有個位數傷害，遠低於這個數字。",
+  "champion": "corki",
+  "augment": "bouncing-bees",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, Mayhem Augments: Bouncing Bees Basic Attack Damage Percent 50 - 100% ⇒ 60%",
+    "note": "60% 是官方數字"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json corki base AD 52; corki P RapidReload AttackConversion 0.2, BasicAttackTOOLTIP = 0.2 × AD（spell_formula.py 算 10.4）",
+    "note": "庫奇普攻被被動拆成兩段；蜜蜂吃的是哪一段我們的檔案沒寫。只吃 20% 那段時 1 級彈跳 = 6.2，正好是影片說的個位數。待驗 V58"
+   }
+  ],
+  "measure": "自訂大混戰：庫奇 1 級不買裝（攻擊力 52）、拿彈跳蜜蜂，放技能後普攻小兵讓蜜蜂彈到敵方機器人，讀彈跳傷害（換回雙抗前）",
+  "predictions": [
+   {
+    "hypothesis": "彈跳 = 整發普攻的 60%",
+    "formula": "0.6 × 52",
+    "expected": 31.2
+   },
+   {
+    "hypothesis": "只吃被動 20% 那段",
+    "formula": "0.6 × 0.2 × 52",
+    "expected": 6.24
+   },
+   {
+    "hypothesis": "普攻加被動那段都算",
+    "formula": "0.6 × (52 + 10.4)",
+    "expected": 37.44
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-bit-rush-summoners",
+  "t": "2:17",
+  "claim": "Bit Rush 主秀集滿 4 枚代幣復活後，原本的召喚師技能有機率變不回來。",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, Mayhem Headliners: NEW Arcade（Collect Tokens by getting Takedowns. Cash in 4 Tokens to revive while dead.）; data/internal/headliners.json bit-rush rule",
+    "note": "說明與字串只寫死亡時可用復甦，沒寫復活後召喚師技能怎麼還原；是不是 bug 只能在遊戲裡看。待驗 V59"
+   }
+  ],
+  "not_formula": "召喚師技能有沒有變回來是是或否；記錄 10 次復活裡變不回來的次數"
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-giant-slayer-own-size",
+  "t": "2:23",
+  "claim": "巨人殺手的加傷不看敵我體型差，只看敵方英雄現在的體型有沒有比他自己原本大。",
+  "augment": "giant-slayer",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_GiantSlayer SizeMod 0.25, SmallBonusDamage 0.10, MedBonusDamage 0.15, LargeBonusDamage 0.25, XLargeBonusDamage 0.30；tooltip「依對方比你大多少」",
+    "note": "tooltip 說比的是對方比你大多少，和影片相反；四個門檻各對應多大的體型差檔案沒寫，所以預測只取兩端。待驗 V60"
+   }
+  ],
+  "measure": "自訂大混戰：拿巨人殺手（自己縮到 25%），用同一招打一個沒變大的普通體型敵方機器人，和沒拿增幅時比傷害倍率",
+  "predictions": [
+   {
+    "hypothesis": "比的是對方和你的體型差（tooltip），普通體型已是你的 4 倍，拿最高檔",
+    "formula": "1 + 0.30",
+    "expected": 1.3
+   },
+   {
+    "hypothesis": "只比對方現在和他自己原本的體型（影片），沒變大就沒加傷",
+    "formula": "1",
+    "expected": 1
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "HBY1LAF-Xj0",
+  "url": "https://www.youtube.com/watch?v=HBY1LAF-Xj0",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-HBY1LAF-Xj0-ldr-bonus-health",
+  "t": "2:32",
+  "claim": "多明尼克爵爺的致意加傷只看敵方英雄的額外生命，和你自己的血量無關；對方額外生命滿 1500 就拿滿 15%。",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3036 description",
+    "note": "道具說明寫依對方額外生命最多加 15%，1500 額外生命達上限，和影片一致；未在遊戲內量過"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "8joSdzNDrHI",
+  "url": "https://www.youtube.com/watch?v=8joSdzNDrHI",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-8joSdzNDrHI-circle-of-death-omnivamp-partial",
+  "t": "0:12",
+  "claim": "Riot 26.23 修了死亡循環遇到全能吸血打不出全額傷害的 bug，但只修一半：同時造成傷害又回血的技能（蒙多、塞拉斯 W，連蒙多大絕和生命回復），傷害帶出的全能吸血仍會吞掉該次治療觸發的死亡循環傷害；只有不帶傷害的回血（如索拉卡、索娜）現在才不受影響。",
+  "champion": "sylas",
+  "augment": "circle-of-death",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, ARAM: Mayhem Bugfixes (read 2026-11-25 on leagueoflegends.com)",
+    "note": "Fixed a bug with Circle of Death not dealing full damage if the user has omnivamp（只寫已修好，沒分技能種類）"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
+    "note": "全能吸血和死亡循環怎麼互動檔案沒寫。待驗 V61"
+   }
+  ],
+  "measure": "自訂大混戰：塞拉斯拿死亡循環 + 一件有全能吸血的裝備，W 打敵方機器人 A，讀 W 回血綠字 H 和最近的機器人身上的死亡循環傷害 D（換回魔抗前），算 D ÷ H",
+  "predictions": [
+   {
+    "hypothesis": "已修好",
+    "formula": "0.7",
+    "expected": 0.7
+   },
+   {
+    "hypothesis": "仍被吞（影片）",
+    "formula": "0",
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "8joSdzNDrHI",
+  "url": "https://www.youtube.com/watch?v=8joSdzNDrHI",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "fytzjy-8joSdzNDrHI-zac-mayhem-healing",
+  "t": "0:36",
+  "claim": "札克在大混戰有 +10% 治療效果的英雄平衡加成。",
+  "champion": "zac",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "data/internal/champion-mode-balance.json zac mayhem healing 1.1, dmg_taken 0.96（wiki ARAM: Mayhem 模式覆寫，抓取 2026-11-25）",
+    "note": "和影片一致；來源是 wiki，未在遊戲內量過，Riot 26.23 說明沒列札克"
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "q7LjUMZ2m6I",
+  "url": "https://www.youtube.com/watch?v=q7LjUMZ2m6I",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "xianyanbao-q7LjUMZ2m6I-blue-barrier-105-champions",
+  "t": "1:02",
+  "claim": "全英雄只有 105 位能拿到藍色屏障。",
+  "augment": "blue-barrier",
+  "kind": "pool",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json（ARAMKit 26.23, 2026-11-24）BlueBarrier 列",
+    "note": "173 位英雄裡 105 位有藍色屏障的對局列，和影片一致；stats-snapshots 11/06（26.22）到 11/24 都是同一批 105 位，所以不是 26.23 才改的池子。缺的多是不用法力或少用法力的英雄，但也有瑟雷西、雷歐娜、吉茵珂絲、艾希等用法力的英雄，規則不明（缺口）"
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "5NpSMaQj0Gc",
+  "url": "https://www.youtube.com/watch?v=5NpSMaQj0Gc",
+  "patch": "26.23",
+  "checked_at": "2026-11-25",
+  "id": "xianyanbao-5NpSMaQj0Gc-thresh-bees-flay",
+  "t": "2:21",
+  "claim": "瑟雷西拿彈跳蜜蜂，每次彈跳都帶 E 被動（鞭笞）的額外傷害，而 E 被動跟靈魂數和法強有關。",
+  "champion": "thresh",
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json thresh E PAttackDamageMax = 1.7 × 靈魂 + PassiveADRatioTT × AD（1 級 0.9）；APRatio 0.6 只在主動 E 的 TotalDamage",
+    "note": "E 被動只吃靈魂和攻擊力，法強只加主動 E，所以「跟法強有關」這半句和檔案不合。蜜蜂彈跳會不會帶普攻附加的被動傷害檔案沒寫。待驗 V62"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "Riot 26.23 patch notes, Mayhem Augments: Bouncing Bees Basic Attack Damage Percent ⇒ 60%",
+    "note": "彈跳 = 觸發那發普攻的 60%"
+   }
+  ],
+  "measure": "自訂大混戰：瑟雷西 1 級、E 1 級、0 靈魂、不買裝（攻擊力 54），10 秒不普攻讓鞭笞充滿，放 Q 後普攻小兵讓蜜蜂彈到敵方機器人，讀彈跳總傷害（換回雙抗前）",
+  "predictions": [
+   {
+    "hypothesis": "彈跳帶鞭笞被動",
+    "formula": "0.6 × (54 + 0.9 × 54)",
+    "expected": 61.56
+   },
+   {
+    "hypothesis": "彈跳只吃普攻本體",
+    "formula": "0.6 × 54",
+    "expected": 32.4
+   }
+  ]
  }
 ]
