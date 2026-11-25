@@ -16,21 +16,21 @@
     {
       "kind": "clip",
       "clip": "clips/t1450-1476.webm",
-      "from": 2.0,
-      "seconds": 5.0,
-      "say": "這隻貪啃奇，最後比塔還大，碰到就倒？！ [[c:tk-37-footage-2623]]",
-      "sub": "最後 *比塔還大*，*碰到就倒？！* [[c:tk-37-footage-2623]]",
+      "from": 0.0,
+      "seconds": 3.8,
+      "say": "最後一分鐘，這隻貪啃奇大成這樣？！ [[c:tk-37-footage-2623]]",
+      "sub": "最後一分鐘，*大成這樣？！* [[c:tk-37-footage-2623]]",
       "zoom": {
-        "at": 1.0,
-        "scale": 1.3,
+        "at": 0.6,
+        "scale": 1.25,
         "focus": [
-          0.5,
-          0.5
+          0.4,
+          0.45
         ]
       },
       "sticker": {
         "image": "stickers/3654.png",
-        "at": 1.5
+        "at": 1.2
       },
       "sfx": [
         {
@@ -62,8 +62,8 @@
     {
       "kind": "clip",
       "clip": "clips/t150-170.webm",
-      "from": 1.5,
-      "seconds": 9.5,
+      "from": 2.0,
+      "seconds": 9.0,
       "transition": "whip",
       "say": "結果開局一直死，層數根本疊不起來 [[c:tk-37-early-2623]]",
       "sub": "開局 *一直死*，層數 *疊不起來* [[c:tk-37-early-2623]]"
@@ -109,7 +109,7 @@
       "kind": "clip",
       "clip": "clips/t610-632.webm",
       "from": 1.0,
-      "seconds": 10.0,
+      "seconds": 9.5,
       "transition": "whip",
       "say": "直到這一波，一口氣三殺 [[c:tk-37-early-2623]] [[c:tk-37-footage-2623]]",
       "sub": "這一波，*三殺* [[c:tk-37-early-2623]] [[c:tk-37-footage-2623]]",
@@ -139,7 +139,7 @@
       "kind": "clip",
       "clip": "clips/t703-723.webm",
       "from": 1.0,
-      "seconds": 10.0,
+      "seconds": 8.0,
       "transition": "whip",
       "say": "開始滾雪球，連殺一路往上 [[c:tk-37-early-2623]]",
       "sub": "連殺 *一路往上* [[c:tk-37-early-2623]]"
@@ -159,12 +159,28 @@
     },
     {
       "kind": "clip",
-      "clip": "clips/t915-940.webm",
-      "from": 1.0,
-      "seconds": 10.0,
+      "clip": "clips/t926-940.webm",
+      "from": 0.0,
+      "seconds": 6.5,
+      "transition": "whip",
+      "sub": "連殺 *13* [[c:tk-37-early-2623]] [[c:tk-37-footage-2623]]",
+      "zoom": {
+        "at": 0.3,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t931-941.webm",
+      "from": 3.0,
+      "seconds": 4.5,
       "transition": "flash",
       "say": "連殺十三，還是被抓到，層數掉六成五 [[c:tk-37-early-2623]] [[c:tank-engine-2623]]",
-      "sub": "連殺 *13* 被斷，層數 *掉 65%* [[c:tk-37-early-2623]] [[c:tank-engine-2623]]"
+      "sub": "被斷，層數 *掉 65%* [[c:tk-37-early-2623]] [[c:tank-engine-2623]]"
     },
     {
       "images": [
@@ -190,26 +206,53 @@
     {
       "kind": "clip",
       "clip": "clips/t983-1003.webm",
-      "from": 1.0,
-      "seconds": 10.0,
+      "from": 2.5,
+      "seconds": 5.0,
       "transition": "whip",
       "say": "復活，從頭再吃回來 [[c:tk-37-grind-2623]]",
       "sub": "復活，*再吃回來* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]"
     },
     {
       "kind": "clip",
-      "clip": "clips/t1405-1430.webm",
-      "from": 1.0,
-      "seconds": 10.0,
+      "clip": "clips/t1128-1158.webm",
+      "from": 4.0,
+      "seconds": 6.0,
       "transition": "flash",
-      "say": "單次技能最高打出一千五百一十六 [[c:tk-37-damage-2623]]",
+      "sub": "越吃 *越大* [[c:tk-37-grind-2623]] [[c:tk-37-footage-late-2623]]"
+    },
+    {
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png"
+      ],
+      "labels": [
+        "毒舌"
+      ],
+      "transition": "zoom",
+      "say": "這場單次技能最高打出一千五百一十六 [[c:tk-37-damage-2623]]",
       "sub": "單次技能最高 *1,516* [[c:tk-37-damage-2623]]"
     },
     {
       "kind": "clip",
-      "clip": "clips/t1476-1494.webm",
+      "clip": "clips/t1462-1476.webm",
+      "from": 1.6,
+      "seconds": 4.5,
+      "transition": "whip",
+      "say": "毒舌直接從畫面外伸進來 [[c:tk-37-footage-2623]] [[c:tk-q-passive-2623]]",
+      "sub": "毒舌 *從畫面外* 伸進來 [[c:tk-37-footage-2623]] [[c:tk-q-passive-2623]]",
+      "zoom": {
+        "at": 0.8,
+        "scale": 1.5,
+        "focus": [
+          0.48,
+          0.45
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/t1486-1497.webm",
       "from": 1.0,
-      "seconds": 6.0,
+      "seconds": 7.0,
       "transition": "flash",
       "say": "三十七殺、連殺十九。坦克引擎跳出來，換你，選不選？ [[c:tk-37-game-2623]]",
       "sub": "*37 殺*、連殺 *19*，*換你選不選？* [[c:tk-37-game-2623]]",
