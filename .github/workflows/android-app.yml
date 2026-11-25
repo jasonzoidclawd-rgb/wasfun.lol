@@ -143,6 +143,33 @@ jobs:
           "$adb" shell pm list packages | /usr/bin/grep -E "chrome|webview" || true
           "$adb" shell dumpsys package com.android.chrome | /usr/bin/grep -m1 versionName || true
           "$adb" install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          # A fresh emulator's Chrome shows its first-run screens, which a
+          # phone that already uses Chrome never does: skip them.
+          "$adb" shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+          "$adb" shell chmod 644 /data/local/tmp/chrome-command-line
+          "$adb" shell am set-debug-app --persistent com.android.chrome
+          "$adb" shell am force-stop com.android.chrome
+          skip_fre() {
+            for i in 1 2 3 4 5; do
+              top=$("$adb" shell dumpsys activity activities | /usr/bin/grep topResumedActivity || true)
+              case "$top" in *firstrun*) ;; *) return 0 ;; esac
+              "$adb" shell uiautomator dump /sdcard/ui.xml > /dev/null
+              point=$("$adb" exec-out cat /sdcard/ui.xml | /usr/bin/python3 -c '
+          import re, sys
+          ui = sys.stdin.read()
+          for label in ("Use without an account", "No thanks", "Accept & continue", "Skip", "Got it", "Done"):
+              m = re.search(r"text=\"" + re.escape(label) + r"\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", ui)
+              if m:
+                  x1, y1, x2, y2 = map(int, m.groups())
+                  print((x1 + x2) // 2, (y1 + y2) // 2, label)
+                  break
+          ')
+              echo "first-run screen: tap ${point:-nothing found}"
+              [ -n "$point" ] || return 0
+              "$adb" shell input tap $(echo "$point" | cut -d' ' -f1-2)
+              sleep 4
+            done
+          }
           shots="$RUNNER_TEMP/smoke" && mkdir -p "$shots"
           shot() {
             "$adb" exec-out screencap -p > "$shots/$1.png"
@@ -152,9 +179,13 @@ jobs:
             echo "BEGIN-SHOT $1"; /usr/bin/base64 -b 4000 -i "$shots/$1-small.jpg"; echo "END-SHOT $1"
           }
           "$adb" shell am start -W -n lol.wasfun.app/com.google.androidbrowserhelper.trusted.LauncherActivity
-          sleep 30
+          sleep 10
+          skip_fre
+          sleep 20
           shot 1-launch
           "$adb" shell am start -W -a android.intent.action.VIEW -d "https://wasfun.lol/zh-TW/augments" lol.wasfun.app
+          sleep 5
+          skip_fre
           sleep 20
           shot 2-zh-TW-augments
           "$adb" logcat -d | /usr/bin/grep -iE "TwaLauncher|TrustedWebActivity|androidbrowserhelper|FATAL" | tail -20 || true
