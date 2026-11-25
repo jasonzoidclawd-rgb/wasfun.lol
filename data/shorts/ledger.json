@@ -862,5 +862,29 @@
     "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames.",
     "checked_at": "2026-11-24",
     "patch": "26.23"
+  },
+  {
+    "id": "li-kill-timeline",
+    "text": "26.23 同一場大混戰，莉莉亞的擊殺累計：1:33 第 1 殺、4:01 第 4 殺、5:41 第 5 殺、6:45 第 7 殺、11:05 第 9 殺、11:41 第 10 殺、11:53 第 11 殺、12:49 第 12 殺、12:59 第 14 殺、14:10 第 16 殺、17:32 第 17 殺、17:38 第 18 殺、25:06 第 19 殺、25:40 第 21 殺、27:30 第 22 殺；另有 29 次助攻，20:28 到 20:41 之間連續 4 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465464899, read 2026-11-25: CHAMPION_KILL events with killerId 8 (Lillia) at 93.2, 193.9, 229.1, 241.9, 341.8, 378.9, 405.7, 605.3, 665.8, 701.4, 713.6, 769.0, 776.0, 779.5, 827.9, 850.4, 1052.3, 1058.7, 1506.9, 1534.4, 1540.8, 1650.4 s (22, matching li-game's CHAMPIONS_KILLED 22); assists (8 in assistingParticipantIds) 29, including 1228.6, 1228.6, 1233.3, 1241.6 s.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-kill-timeline",
+    "text": "26.23 同一場大混戰，卡特蓮娜的擊殺累計：6:03 第 1 殺、9:32 第 3 殺、12:22 第 8 殺、15:05 第 12 殺、16:50 第 16 殺、18:16 第 17 殺；14:51 到 15:05 之間連殺三人。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465776478, read 2026-11-25: CHAMPION_KILL events with Katarina (championId 55) as killer at 363.6, 471.3, 572.3, 669.1, 717.4, 725.8, 732.4, 742.1, 815.8, 891.1, 902.0, 905.4, 941.8, 1005.0, 1007.7, 1010.9, 1096.5 s (17).",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "kt-takedowns",
+    "text": "26.23 同一場大混戰，卡特蓮娜參與擊殺（擊殺加助攻）累計：4:59 第 1 次、6:03 第 3 次、11:57 第 16 次、12:22 第 20 次、14:51 第 23 次、15:05 第 26 次、16:51 第 32 次、18:16 第 36 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465776478, read 2026-11-25: CHAMPION_KILL events with Katarina (participantId 1) as killer (17, listed in kt-kill-timeline) or in assistingParticipantIds (19) at 299.1, 361.4, 470.5, 541.8, 546.1, 556.9, 625.0, 629.2, 654.9, 671.5, 681.7, 726.2, 768.3, 894.6, 959.6, 963.2, 1025.9, 1059.5, 1063.1 s; 36 together, matching kt-game's 17 kills + 19 assists.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
   }
 ]

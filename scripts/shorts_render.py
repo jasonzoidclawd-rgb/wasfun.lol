@@ -1165,7 +1165,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         for banner in scene.get("banners", []):
             look = banner_look(t, float(banner["at"]))
             if look:
-                image = banner_image(banner["text"])
+                image = banner_image(spoken(banner["text"]))
                 image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
                 frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
         card = scene.get("card")
