@@ -992,6 +992,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             canvas.paste(picture, ((canvas.width - picture.width) // 2, (canvas.height - picture.height) // 2))
             plan["art"], plan["tag"] = canvas, STILL_TAG
         if scene.get("kind") == "clip":
+            if "seconds" in scene and seconds > float(scene["seconds"]):
+                # the footage plays on past the board's "seconds", so a multikill run checked by
+                # shorts_taste_check.py no longer matches what is on screen
+                print(f"WARN scene {index}: voice line {seconds:.2f} s runs past its seconds {scene['seconds']}", file=sys.stderr)
             seconds = max(seconds, float(scene.get("seconds", 0)))
             card = scene.get("card")
             if card:
