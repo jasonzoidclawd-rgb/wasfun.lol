@@ -301,15 +301,15 @@ def card_row(count: int) -> tuple[int, list[int]]:
 
 
 def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
-    """Icon side and (x, y offset) slots for a headline's icons: up to three 300 px icons in a row; a longer
-    build wraps into rows of three smaller icons so it fits the width and clears the caption."""
+    """Icon side and (x, y offset) slots for a headline, preserving the current three-column spacing."""
     side = 300 if count <= 3 else 220
     slots = []
     for row in range(0, count, 3):
         per_row = min(3, count - row)
-        left = (W - (per_row * side + (per_row - 1) * 40)) // 2
-        slots += [(left + index * (side + 40), row // 3 * (side + 100)) for index in range(per_row)]
+        left = (W - (per_row * side + (per_row - 1) * 70)) // 2
+        slots += [(left + index * (side + 70), row * (side + 110)) for index in range(per_row)]
     return side, slots
+
 
 
 # Riot's own augment card from the ARAM: Mayhem pick screen (owner 2026-11-22: "make the cards look identical
@@ -1004,6 +1004,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             canvas.paste(picture, ((canvas.width - picture.width) // 2, (canvas.height - picture.height) // 2))
             plan["art"], plan["tag"] = canvas, STILL_TAG
         if scene.get("kind") == "clip":
+            if "seconds" in scene and seconds > float(scene["seconds"]):
+                # the footage plays on past the board's "seconds", so a multikill run checked by
+                # shorts_taste_check.py no longer matches what is on screen
+                print(f"WARN scene {index}: voice line {seconds:.2f} s runs past its seconds {scene['seconds']}", file=sys.stderr)
             seconds = max(seconds, float(scene.get("seconds", 0)))
             card = scene.get("card")
             if card:
@@ -1230,7 +1234,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         for banner in scene.get("banners", []):
             look = banner_look(t, float(banner["at"]))
             if look:
-                image = banner_image(banner["text"])
+                image = banner_image(spoken(banner["text"]))
                 image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
                 frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
         card = scene.get("card")
@@ -1310,10 +1314,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             top = max(y + 60, 620) + int(40 * (1 - rise))
             side, slots = icon_grid(len(icons))
             for icon, label, (x, dy) in zip(icons, labels, slots):
-                frame.alpha_composite(icon, (x, top + dy))
+                icon_y = top + dy
+                frame.alpha_composite(icon, (x, icon_y))
                 if label:
-                    draw.text((x + side // 2, top + dy + side + 45), label, font=small, fill=WHITE + (int(255 * rise),),
-                              anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+                    face = small if draw.textlength(label, font=small) <= side + 60 else tiny
+                    draw.text((x + side // 2, icon_y + side + 45), label, font=face, fill=WHITE + (int(255 * rise),), anchor="mm",
+                              stroke_width=4, stroke_fill=(0, 0, 0))
         caption(draw, plan, t)
         if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
             leaving = shown_band

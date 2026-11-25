@@ -54,6 +54,7 @@ from pathlib import Path
 from typing import Callable, Protocol
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shorts_taste_check import CHAIN_LEAD_S, CHAIN_TAIL_S, multikill_chains  # noqa: E402
 from lcu_crawler import (  # noqa: E402
     DEFAULT_STATE_DIR,
     LcuHttp,
@@ -180,6 +181,25 @@ def takedown_times(timeline: dict, participant_id: int) -> list[float]:
                 if isinstance(stamp, (int, float)) and stamp >= 0:
                     times.append(stamp / 1000)
     return sorted(times)
+
+
+def kill_times(timeline: dict, participant_id: int) -> list[float]:
+    """Game seconds of every champion kill the participant made (not assists): the multikill banners."""
+    times = []
+    for frame in timeline.get("frames") or []:
+        for event in frame.get("events") or []:
+            stamp = event.get("timestamp")
+            if (event.get("type") == "CHAMPION_KILL" and event.get("killerId") == participant_id
+                    and isinstance(stamp, (int, float)) and stamp >= 0):
+                times.append(stamp / 1000)
+    return sorted(times)
+
+
+def multikill_windows(kills: list[float]) -> list[dict]:
+    """A recording window per multikill: the run-up before the first kill through the last banner,
+    with margin over what shorts_taste_check requires. Longer than MAX_CLIP_S: record it back to back."""
+    return [{"kills": chain, "start": round(chain[0] - CHAIN_LEAD_S - 3, 1), "end": round(chain[-1] + CHAIN_TAIL_S + 2, 1)}
+            for chain in multikill_chains(kills)]
 
 
 def highlight_windows(times: list[float], count: int, duration: float | None = None) -> list[dict]:
@@ -614,7 +634,8 @@ def cmd_record(args) -> int:
     settings = render_settings(args.announce, args.hud)
     if not args.dry_run and windows:
         require_summoner_names_hidden(find_game_cfg())
-    plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": settings}
+    plan = {"gameId": args.game, "champion": args.champion, "windows": windows,
+            "multikills": multikill_windows(kill_times(timeline, target["participantId"])), "render": settings}
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:
         return 0

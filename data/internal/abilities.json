@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-11-25T04:55:14.904Z",
+  "scraped_at": "2026-11-25T15:58:56.935Z",
   "profiles": {
     "tahmkench": {
       "damageType": "magic",
@@ -5953,10 +5953,6 @@
           "name": "Night Hunter",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_p.png",
           "description": "Vayne ruthlessly hunts evil-doers, gaining Move Speed when moving toward nearby enemy champions.",
-          "stats": {
-            "range": 2000,
-            "longRange": true
-          },
           "name_zh_TW": "夜之狩獵",
           "description_zh_TW": "汎無情的獵殺邪惡事物，往敵方英雄移動時會增加跑速。",
           "name_zh_CN": "暗夜猎手",
@@ -5987,35 +5983,6 @@
           "name": "Tumble",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_q.png",
           "description": "Vayne tumbles, maneuvering to carefully place her next shot. Her next attack deals bonus damage.",
-          "stats": {
-            "apRatio": 0.5,
-            "totalAdRatio": 0.75,
-            "cooldown": [
-              6,
-              5,
-              4,
-              3,
-              2
-            ],
-            "manaCost": [
-              30
-            ],
-            "range": 300,
-            "damageType": "physical",
-            "tags": [
-              "PositiveEffect_MoveBlock",
-              "Trait_AttackReset",
-              "Trait_PlayerSelectedDashDirection",
-              "Trait_DamageAbility",
-              "Trait_Invisibility",
-              "Trait_Strike",
-              "Trait_SignatureSpell",
-              "PositiveEffect_EmpowerAttack"
-            ],
-            "isAoe": true,
-            "isOnHit": true,
-            "dash": true
-          },
           "name_zh_TW": "翻滾瞄準",
           "description_zh_TW": "汎翻滾至指定位置，蓄勢發動下一波攻擊。她下次的攻擊將造成額外傷害。",
           "name_zh_CN": "闪避突袭",
@@ -6046,22 +6013,6 @@
           "name": "Silver Bolts",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_w.png",
           "description": "Vayne tips her bolts with a rare metal, toxic to evil things. The third consecutive attack or ability against the same target deals a percentage of the target's max health as bonus true damage.",
-          "stats": {
-            "baseDamage": [
-              40,
-              55,
-              70,
-              85,
-              100
-            ],
-            "range": 750,
-            "damageType": "true",
-            "tags": [
-              "Trait_PassiveSlot"
-            ],
-            "isAoe": true,
-            "projectile": true
-          },
           "name_zh_TW": "神聖銀箭",
           "description_zh_TW": "汎在箭尖塗上稀有金屬，對所有邪惡的事物有害。對相同目標使用普通攻擊或者是技能三次以後，會造成目標最大生命值一定百分比的真實傷害。",
           "name_zh_CN": "圣银弩箭",
@@ -6092,39 +6043,6 @@
           "name": "Condemn",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_e.png",
           "description": "Vayne draws a heavy crossbow from her back, and fires a huge bolt at her target, knocking them back and dealing damage. If they collide with terrain, they are impaled, dealing bonus damage and stunning them.",
-          "stats": {
-            "baseDamage": [
-              50,
-              85,
-              120,
-              155,
-              190
-            ],
-            "adRatio": 0.5,
-            "cooldown": [
-              20,
-              18,
-              16,
-              14,
-              12
-            ],
-            "manaCost": [
-              90
-            ],
-            "range": 550,
-            "ccType": "stun",
-            "ccDuration": 1.5,
-            "damageType": "physical",
-            "tags": [
-              "Trait_ImmobilizingCCSpell",
-              "Trait_DamageAbility",
-              "Trait_KnockBack",
-              "Trait_Low_Damage"
-            ],
-            "isAoe": true,
-            "projectile": true,
-            "knockback": true
-          },
           "name_zh_TW": "重型弩箭",
           "description_zh_TW": "汎拿出背後的巨型十字弓，並且對著目標發射巨大的弩箭，造成傷害並且擊退對方。如果目標撞擊到地形物，則受到衝擊產生額外的傷害並且暈眩。",
           "name_zh_CN": "恶魔审判",
@@ -6155,24 +6073,6 @@
           "name": "Final Hour",
           "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/vayne/hud/icons2d/vayne_r.png",
           "description": "Readying herself for an epic confrontation, Vayne gains increased Attack Damage, Invisibility during Tumble, reduced Tumble cooldown, and more bonus Move Speed from Night Hunter",
-          "stats": {
-            "cooldown": [
-              100,
-              85,
-              70,
-              70,
-              70
-            ],
-            "manaCost": [
-              80
-            ],
-            "range": 1,
-            "tags": [
-              "Trait_Ultimate",
-              "Trait_AttackBuff_Duration"
-            ],
-            "isAoe": true
-          },
           "name_zh_TW": "死亡通緝",
           "description_zh_TW": "讓自己準備發動追殺，汎增加物理攻擊力，使用翻滾瞄準時附加潛隱效果，減少翻滾瞄準的冷卻時間，並且得到更多的跑速",
           "name_zh_CN": "终极时刻",

@@ -22,6 +22,11 @@ detailed craft notes. This file is the checklist of what must hold every time.
   at upload and copyrighted songs are never baked in.
 - Use the game's own kill announcements (`record --announce`), zoomed in. Show the build. End on the nexus
   breaking when his side won.
+- Every multikill plays out in one unbroken run of gameplay (Jason 2026-11-25: "Many of the scenes were cut
+  short of the development of multi kill"): from at least 3 s before the first kill to at least 5 s after the
+  last, every kill in between, no B-roll or jump inside. A flash of only the last kill, the opener included,
+  counts as cut short. `shorts_taste_check.py` fails the board otherwise. The 5 s is measured (the banner
+  showed up to 2.5 s after the kill and stayed about 3 s); the 3 s run-up is our choice, unverified.
 - Jason 2026-11-22 chose all three creator-note options (prompt "Jason 2026-11-22 定的三點"):
   - full voice narration: a voiced line every 2-3 s from the first frame to the last, each one a ledger fact;
     the game sound glides to about 15 dB under every line (renderer GAME_UNDER_VOICE; at 0.45 Jason called the
@@ -52,13 +57,23 @@ and follow the shock value intro, a roll b roll intertwine and progression towar
 
 1. Find the game (LCU match history). `python3 scripts/replay_clips.py outliers --rofl <file> --champion <slug>`
    gives the timeline's numbers, but it is a lookup, not the plan.
-2. Watch the whole game in order, recording windows of at most 40 s as you go:
+2. Run `replay_clips.py record --game <id> --champion <slug> --dry-run` first: its `multikills` list gives one
+   recording window per multikill (run-up through the last banner, with margin). Record each of those whole;
+   never trim one to fit the 40 s cap (record a longer one back to back instead). Then watch the whole game in
+   order, recording windows of at most 40 s as you go:
    `replay_clips.py record --game <id> --champion <slug> --from <s> --to <s> --announce --free-frame-rate --out <absolute dir>`.
    Re-record any clip reported without game sound. While watching, write the voice lines and mark each A-roll
    (gameplay) and B-roll (augment pick, cards, build) cut at the game time it happens. Note the most shocking
    moment (the opener) and every step of any gradual build-up (each one gets its own short scene).
 3. Write ledger entries, then the board under `data/shorts/boards/` in the fixed shape: shock opener → A/B roll
-   intertwined in game order → progression to the endgame. Run
+   intertwined in game order → progression to the endgame. The board carries
+   `"kills": {"claim": "<ledger id>", "times": [<the player's own kill seconds>]}` and
+   `"clip_starts": {"<clip file>": <game second the recording starts>}`, read from the recording's window, not
+   guessed from the file name; without them the multikill check fails as a gap. Check each start against the
+   kill banners before trusting it (a banner shows 0 to 0.8 s after the timeline kill, about 2.5 s later when
+   queued behind another): on 2026-11-25 the Katarina 999 window came out about 3 s late and was re-recorded.
+   Sample frames with `select='between(t,a,b)',fps=2:start_time=a`, so each tile's time is known instead of
+   counted (counting a 48-tile sheet put the triple 2 s late). Run
    `python3 scripts/shorts_render.py check <board>` and `python3 scripts/shorts_taste_check.py <board>`; fix every
    FAIL and say why each WARN stays.
 4. Render: `python3 scripts/shorts_render.py render <board> --media <dir> --font "/System/Library/Fonts/STHeiti Medium.ttc" --out <mp4>`.
@@ -72,8 +87,11 @@ and follow the shock value intro, a roll b roll intertwine and progression towar
 
 ## Timing a fully narrated cut
 
-A scene with "say" lasts its voice line, so splitting a fight into lines moves every zoom and kill call. Lay the
-lines out against the timeline's kill times, give each announcement
+A multikill sets its own length, not the voice lines or the ~10 s A-roll rhythm: Katarina's quadra (717.4 to
+742.1 s) needs about 33 s. Split it into back-to-back scenes of the same footage for voice and zooms, put the
+B-roll before or after it, and cut B-roll or a weaker fight to make room; say in the hand-over which and how
+long the cut runs. Never speed it up or skip the middle. A scene with "say" lasts its voice line, so splitting a
+fight into lines moves every zoom and kill call. Lay the lines out against the timeline's kill times, give each announcement
 a short scene without "say" (its "zoom" "at" near 0.1), and keep every clip's "from" plus its scenes inside the
 clip's length. Then look at the announcement frames again. EZ v3's board was laid out this way
 (`data/shorts/boards/ezreal-back-to-basics-v3.zh-TW.json`). Voice with edge-tts, not the macOS fallback.
