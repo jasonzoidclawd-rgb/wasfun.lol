@@ -97,6 +97,8 @@ if [ -n "${LEAD_DRY_RUN:-}" ]; then
 fi
 
 # --- model run, without GitHub credentials --------------------------------------------
+# --setting-sources project,local: Jason's own ~/.claude/settings.json (its Bash allow list,
+# hooks, and advisorModel fable, which cost $0.84 of the first $1.52 run) stays out of the run
 budget=()
 t0=$(date +%s)
 if [ "$AUTH" = api ]; then
@@ -133,7 +135,7 @@ set +e
   cd "$REPO"
   env -u GH_TOKEN -u GITHUB_TOKEN GH_CONFIG_DIR="$H/no-gh" GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND=false \
     GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
-    claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk \
+    claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project,local \
       --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
       --output-format json ${budget[@]+"${budget[@]}"} \
       > "$RUN/claude.json" 2> "$RUN/claude.err"
