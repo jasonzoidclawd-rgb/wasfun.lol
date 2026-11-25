@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8412701+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.24.8412701+branch.main.content.beta",
-  "observed_at": "2026-11-24T05:57:13.074977Z",
+  "source_version": "16.24.8416789+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.24.8416789+branch.main.content.beta",
+  "observed_at": "2026-11-25T05:09:55.866177Z",
   "source_url": "",
   "entities": [
     {
@@ -5492,29 +5492,6 @@
     },
     {
       "fields": {
-        "name": "Echo Cast",
-        "pool": {
-          "enabled": true,
-          "listed": true
-        },
-        "rarity": "prismatic",
-        "tooltip": "Casting your {{SpellName}} sends a clone of the ability toward your mouse position and recasts it after @DelayTime@ seconds.",
-        "values": {
-          "CloneDamageRatio": 1.0,
-          "CloneDuration": 4.0,
-          "CloneMissileSpeed": 1000.0,
-          "CloneMoveToDistance": 500.0,
-          "DelayTime": 0.25
-        }
-      },
-      "id": "Ability_SelfAOE_DoubleCast",
-      "names": {
-        "en": "Echo Cast"
-      },
-      "slug": "ability_-self-a-o-e_-double-cast"
-    },
-    {
-      "fields": {
         "name": "Adamant",
         "pool": {
           "listed": false
@@ -5725,9 +5702,7 @@
           "SnowballDamage.1.DataValue": "APRatio",
           "SnowballDamage.2.DataValue": "BADRatio",
           "SnowballDamage.2.Stat": 2.0,
-          "SnowballDamage.2.StatFormula": 2.0,
-          "{a3239fe6}.ModifiedGameCalculation": "SnowballDamage",
-          "{a3239fe6}.Multiplier.DataValue": "{06ebf8bf}"
+          "SnowballDamage.2.StatFormula": 2.0
         },
         "name": "Biggest Snowball Ever",
         "pool": {
@@ -5735,25 +5710,14 @@
           "listed": true
         },
         "rarity": "prismatic",
-        "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. Based on distance traveled, it <status>Stuns</status> enemy champions for up to @StunDuration@ second, deals an additional <magicDamage>@SnowballDamageMin@ to @SnowballDamage@ damage</magicDamage>. and <status>Knocks Back</status> enemy champions.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
+        "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. It <status>Slows</status> enemies for @MoveSpeedModTooltip*100@% for @SlowDuration@ seconds, <status>Knocks Up</status> for @KnockUpDuration@ seconds, and deals an additional <magicDamage>@SnowballDamage@ damage</magicDamage>.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
         "values": {
           "APRatio": 0.6,
-          "Augment_BiggestSnowballEver_GrowingBounce.BigSnowball_MissileWidth": 180.0,
-          "Augment_BiggestSnowballEver_GrowingMissile.BigSnowball_MissileWidth": 180.0,
           "Haste": 100.0,
           "KnockUpDuration": 0.75,
-          "KnockbackDistance": 120.0,
-          "KnockbackSpeed": 500.0,
-          "MinKnockbackDistance": 50.0,
-          "MinStunDuration": 0.25,
-          "MissileGrowthDistanceRatio": 0.6,
-          "MissileStartSizeRatio": 0.2,
-          "MissileStartSpeedRatio": 0.4,
           "MoveSpeedMod": -0.2,
           "MoveSpeedModTooltip": 0.2,
           "SlowDuration": 2.0,
-          "SnowballDamageMinPercent": 0.5,
-          "StunDuration": 1.0,
           "bADRatio": 1.0
         }
       },
@@ -6456,6 +6420,30 @@
         "zh-TW": "塵土變鑽石"
       },
       "slug": "dust-to-diamonds"
+    },
+    {
+      "fields": {
+        "name": "Echo Cast",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
+        "rarity": "prismatic",
+        "tooltip": "",
+        "values": {
+          "CloneDamageRatio": 1.0,
+          "CloneDuration": 4.0,
+          "CloneMissileSpeed": 1000.0,
+          "CloneMoveToDistance": 500.0,
+          "DelayTime": 0.25
+        }
+      },
+      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
+      "id": "EchoCast",
+      "names": {
+        "en": "Echo Cast"
+      },
+      "slug": "echo-cast"
     },
     {
       "fields": {
