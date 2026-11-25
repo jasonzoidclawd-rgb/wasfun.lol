@@ -69,7 +69,11 @@ and follow the shock value intro, a roll b roll intertwine and progression towar
    intertwined in game order → progression to the endgame. The board carries
    `"kills": {"claim": "<ledger id>", "times": [<the player's own kill seconds>]}` and
    `"clip_starts": {"<clip file>": <game second the recording starts>}`, read from the recording's window, not
-   guessed from the file name; without them the multikill check fails as a gap. Run
+   guessed from the file name; without them the multikill check fails as a gap. Check each start against the
+   kill banners before trusting it (a banner shows 0 to 0.8 s after the timeline kill, about 2.5 s later when
+   queued behind another): on 2026-11-25 the Katarina 999 window came out about 3 s late and was re-recorded.
+   Sample frames with `select='between(t,a,b)',fps=2:start_time=a`, so each tile's time is known instead of
+   counted (counting a 48-tile sheet put the triple 2 s late). Run
    `python3 scripts/shorts_render.py check <board>` and `python3 scripts/shorts_taste_check.py <board>`; fix every
    FAIL and say why each WARN stays.
 4. Render: `python3 scripts/shorts_render.py render <board> --media <dir> --font "/System/Library/Fonts/STHeiti Medium.ttc" --out <mp4>`.

@@ -1,0 +1,366 @@
+{
+  "header": [
+    "當卡特蓮娜拿到",
+    "無敵大絕 [[c:kt-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/ultimate-unstoppable",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "kills": {
+    "claim": "kt-kill-timeline",
+    "times": [
+      363.6,
+      471.3,
+      572.3,
+      669.1,
+      717.4,
+      725.8,
+      732.4,
+      742.1,
+      815.8,
+      891.1,
+      902.0,
+      905.4,
+      941.8,
+      1005.0,
+      1007.7,
+      1010.9,
+      1096.5
+    ]
+  },
+  "clip_starts": {
+    "katarina-996.webm": 996.0,
+    "katarina-711.webm": 711.4,
+    "katarina-1088.webm": 1088.0
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "katarina-996.webm",
+      "from": 5.9,
+      "seconds": 2.9,
+      "say": "卡特蓮娜，六秒連殺三人 [[c:kt-kills]]",
+      "sub": "*六秒*連殺*三人* [[c:kt-kills]]",
+      "sticker": {
+        "image": "stickers/4219.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-996.webm",
+      "from": 8.8,
+      "seconds": 3.2,
+      "punches": [
+        {
+          "at": 0.15,
+          "scale": 1.15
+        },
+        {
+          "at": 2.85,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-996.webm",
+      "from": 12.0,
+      "seconds": 2.6,
+      "say": "整場十七殺 [[c:kt-game]]",
+      "sub": "整場 *17 殺* [[c:kt-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-996.webm",
+      "from": 14.6,
+      "seconds": 2.2,
+      "punches": [
+        {
+          "at": 0.25,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-996.webm",
+      "from": 16.8,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.2,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutegold_large.png",
+          "rarity": "silver",
+          "name": "質變：金級",
+          "text": "獲得一件隨機<keywordMajor>%i:Augment%金色增幅裝置</keywordMajor>。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/zealot_large.png",
+          "rarity": "silver",
+          "name": "大絕循環",
+          "text": "獲得50大絕加速。 [[c:kt-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:kt-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "A",
+          "B",
+          "S"
+        ],
+        "at": 0.0,
+        "note": "wasfun 外掛當場標的評級，11/21 資料 [[c:kt-offers]]"
+      },
+      "say": "關鍵：無敵大絕，放大絕就不怕被控 [[c:kt-offers]] [[c:kt-augment-text]]",
+      "sub": "*無敵大絕*：大絕中*免控* [[c:kt-offers]] [[c:kt-augment-text]]",
+      "reveal": 2,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 3.0,
+      "seconds": 2.8,
+      "say": "大絕一秒六刀 [[c:kt-kit-text]]",
+      "sub": "大絕*一秒 6 刀* [[c:kt-kit-text]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 5.8,
+      "seconds": 3.0,
+      "punches": [
+        {
+          "at": 0.2,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 8.8,
+      "seconds": 3.0,
+      "say": "每刀都帶命中效果 [[c:kt-kit-text]]",
+      "sub": "每刀都帶*命中效果* [[c:kt-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 11.8,
+      "seconds": 3.2,
+      "say": "命定武器：參與擊殺，武器就變強 [[c:kt-augments]] [[c:kt-augment-text]]",
+      "sub": "*命定武器*：參與擊殺*就變強* [[c:kt-augment-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+        "text": "參與擊殺，武器變強 [[c:kt-augment-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 15.0,
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 17.4,
+      "seconds": 2.8,
+      "say": "沉重王冠：擊殺再疊一層 [[c:kt-augments]] [[c:kt-augment-text]]",
+      "sub": "*沉重王冠*：擊殺*再疊一層* [[c:kt-augment-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/heavyisthecrown_large.png",
+        "text": "參與擊殺，再疊一層 [[c:kt-augment-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 20.2,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0.4,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 23.2,
+      "seconds": 3.4,
+      "say": "無敵大絕：免控三秒 [[c:kt-augment-text]]",
+      "sub": "*無敵大絕*：*免控 3 秒* [[c:kt-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 26.6,
+      "seconds": 3.4,
+      "say": "比大絕的兩秒半還長 [[c:kt-unstoppable-math]]",
+      "sub": "比大絕的 *2.5 秒*還長 [[c:kt-unstoppable-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 30.0,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.4,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "sound": "sounds/lib/ann_QuadraKill.wav",
+          "volume": 0.9
+        }
+      ],
+      "sticker": {
+        "image": "stickers/3259.png",
+        "at": 0.8
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-711.webm",
+      "from": 33.2,
+      "seconds": 3.4,
+      "say": "二十五秒，四殺 [[c:kt-kills]]",
+      "sub": "*25 秒*，*四殺* [[c:kt-kills]]"
+    },
+    {
+      "images": [
+        "items/3302.png",
+        "items/3153.png",
+        "items/6672.png"
+      ],
+      "labels": [
+        "臨界點",
+        "殞落王者之劍",
+        "海妖殺手"
+      ],
+      "say": "臨界點、殞落王者之劍、海妖殺手，三件都帶命中效果 [[c:kt-build]] [[c:kt-item-text]]",
+      "sub": "三件*命中效果*裝 [[c:kt-build]] [[c:kt-item-text]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1088.webm",
+      "from": 5.5,
+      "seconds": 3.6,
+      "say": "最後一殺，第十七殺 [[c:kt-kill-timeline]]",
+      "sub": "第 *17* 殺 [[c:kt-kill-timeline]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1088.webm",
+      "from": 9.1,
+      "seconds": 3.6,
+      "punches": [
+        {
+          "at": 0.2,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "katarina-1088.webm",
+      "from": 12.7,
+      "seconds": 3.2,
+      "say": "主堡，爆了！ [[c:kt-game]]",
+      "sub": "主堡*爆了！* [[c:kt-game]]",
+      "punches": [
+        {
+          "at": 2.6,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png"
+      ],
+      "labels": [
+        "無敵大絕"
+      ],
+      "say": "大絕免控三秒，換你，拿不拿？ [[c:kt-augment-text]]",
+      "sub": "*換你拿不拿？* [[c:kt-augment-text]]",
+      "sfx": [
+        {
+          "at": 2.0,
+          "sound": "sounds/lib/kt_tooeasy.wav",
+          "volume": 1.0
+        }
+      ],
+      "transition": "whip"
+    }
+  ]
+}
