@@ -45,6 +45,12 @@ class ReplayClipTests(unittest.TestCase):
         ])
         self.assertEqual(rc.highlight_windows([], 2), [])
 
+    def test_multikill_windows_cover_the_run_up_and_the_last_banner(self):
+        # Only the target's own kills count: 306 and 315 (assist at 300 is not a kill) -> a double.
+        self.assertEqual(rc.kill_times(TIMELINE, 3), [95.0, 306.0, 315.0])
+        self.assertEqual(rc.multikill_windows(rc.kill_times(TIMELINE, 3)),
+                         [{"kills": [306.0, 315.0], "start": 300.0, "end": 322.0}])
+
     def test_recording_waits_for_an_idle_client(self):
         for phase in (None, "None", "EndOfGame"):
             self.assertTrue(rc.client_is_idle(phase))

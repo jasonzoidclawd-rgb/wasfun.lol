@@ -28,6 +28,17 @@ KENNEY_STEM = re.compile(
 # Jason 2026-11-24 on Lillia/Katarina v2 and TK v7: "fewer pronouns".
 PRONOUN_LIMIT = 2
 CITE = re.compile(r"\[\[c:[^\]]*\]\]")
+# Jason 2026-11-25: "Many of the scenes were cut short of the development of multi kill".
+# A multikill is the player's own kills, each within 10 s of the one before (the 5th within 30 s,
+# League wiki, not checked by us). The 10 s matches Riot's banners in our replays: Katarina's kills
+# 9.7 s apart were a quadra, Lillia's 27.5 s apart were not (ledger kt-kills, li-kills).
+CHAIN_GAP_S = 10.0
+PENTA_GAP_S = 30.0
+# Our choice, unverified: the run-up that shows how the fight starts.
+CHAIN_LEAD_S = 3.0
+# Measured in game: the banner came 0-1.5 s after the kill on Katarina 704 and 2.5 s after it on
+# Lillia 760 (queued behind the double kill's), and stayed about 3 s, so it was gone 5 s after the kill.
+CHAIN_TAIL_S = 5.0
 
 
 def stem(sound: str) -> str:
@@ -41,6 +52,72 @@ def is_broll(scene: dict) -> bool:
 def clip_minute(scene: dict) -> int | None:
     match = re.search(r"(\d{2,4})(?:-\d+)?\.(?:webm|mp4)$", scene.get("clip") or "")
     return int(match.group(1)) if match else None
+
+
+def multikill_chains(kill_times: list[float]) -> list[list[float]]:
+    """The player's kills grouped into multikills (two or more), in game order."""
+    chains: list[list[float]] = []
+    for moment in sorted(kill_times):
+        limit = PENTA_GAP_S if chains and len(chains[-1]) == 4 else CHAIN_GAP_S
+        if chains and moment - chains[-1][-1] <= limit:
+            chains[-1].append(moment)
+        else:
+            chains.append([moment])
+    return [chain for chain in chains if len(chain) >= 2]
+
+
+def game_spans(board: dict) -> tuple[list[tuple[float, float, list[int]]], list[str]]:
+    """Runs of back-to-back clip scenes as (game start, game end, scene indexes); B-roll or a jump ends a run."""
+    starts = board.get("clip_starts") or {}
+    spans: list[tuple[float, float, list[int]]] = []
+    gaps: list[str] = []
+    previous = None
+    for i, scene in enumerate(board.get("scenes", [])):
+        if scene.get("kind") != "clip":
+            previous = None
+            continue
+        name = scene.get("clip")
+        if name not in starts:
+            gaps.append(f"scene {i}: no game time for clip '{name}' (add it to the board's clip_starts)")
+            previous = None
+            continue
+        begin = starts[name] + float(scene.get("from", 0))
+        end = begin + float(scene.get("seconds", 0))
+        # a run may cross into the next recording when game time carries on (a long penta)
+        if previous and spans and abs(begin - spans[-1][1]) <= 0.25:
+            spans[-1] = (spans[-1][0], end, spans[-1][2] + [i])
+        else:
+            spans.append((begin, end, [i]))
+        previous = name
+    return spans, gaps
+
+
+def multikill_findings(board: dict) -> list[tuple[str, str]]:
+    kills = board.get("kills")
+    if not isinstance(kills, dict) or not isinstance(kills.get("times"), list) or not kills.get("claim"):
+        return [("FAIL", "board has no kills {claim, times}: the player's own kill times are needed to check "
+                         "that each multikill plays out (2026-11-25, 'cut short of the development of multi kill')")]
+    chains = multikill_chains(kills["times"])
+    if not chains:
+        return []
+    spans, gaps = game_spans(board)
+    found = [("FAIL", gap) for gap in gaps]
+    for chain in chains:
+        for begin, end, indexes in spans:
+            shown = [t for t in chain if begin <= t <= end]
+            if not shown:
+                continue
+            where = f"scene {indexes[0]}" if len(indexes) == 1 else f"scenes {indexes[0]}-{indexes[-1]}"
+            if len(shown) < len(chain):
+                found.append(("FAIL", f"{where} (game {begin:.1f}-{end:.1f} s) shows {len(shown)} of {len(chain)} kills of "
+                                      f"the multikill at {chain[0]:.1f}-{chain[-1]:.1f} s ('cut short of the development of multi kill', 2026-11-25)"))
+            elif chain[0] - begin < CHAIN_LEAD_S:
+                found.append(("FAIL", f"{where} starts {chain[0] - begin:.1f} s before the first kill at {chain[0]:.1f} s; "
+                                      f"show at least {CHAIN_LEAD_S:.0f} s of the run-up ('development of multi kill', 2026-11-25)"))
+            elif end - chain[-1] < CHAIN_TAIL_S:
+                found.append(("FAIL", f"{where} ends {end - chain[-1]:.1f} s after the last kill at {chain[-1]:.1f} s; "
+                                      f"keep {CHAIN_TAIL_S:.0f} s so the game's banner plays out ('development of multi kill', 2026-11-25)"))
+    return found
 
 
 def check(board: dict) -> list[tuple[str, str]]:
@@ -79,6 +156,7 @@ def check(board: dict) -> list[tuple[str, str]]:
     jumps = [(a, b) for a, b in zip(minutes, minutes[1:]) if b < a]
     if jumps:
         found.append(("WARN", f"A-roll runs backwards in game time after the opener: {jumps} ('progression towards end game', 2026-11-24)"))
+    found.extend(multikill_findings(board))
     return found
 
 
