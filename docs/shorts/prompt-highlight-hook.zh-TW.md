@@ -335,6 +335,35 @@ ffmpeg 量音量），沒有逐句聽聲音：
 不用別人的影視台詞或版權音樂；梗音只用 Riot 遊戲內的英雄語音（replay 錄得到的）。
 套到直式短片時，第 1、2、3、4 點最容易照做（renderer 已有 "zoom"、"build"、"sticker"）。
 
+## Jason 2026-11-24：用玩家的身分剪
+
+「when editing do it as if you were the player, feel involved, express the emotion」。
+
+- 旁白是打這場的「我」在當下的反應，不是第三人稱的解說員：「等等…我比旁邊的塔還大？！」，不是「他比塔還大」。
+- 每一拍先決定玩家這時的情緒（不敢相信、興奮、緊張、心痛、臭屁），貼圖、音效、英雄台詞都對著那個情緒和那句話出現，例如「我自己都傻眼」配傻眼表情。
+- 畫面還沒發生的事，旁白先賣關子（「等等，還有一個！」），真正的四殺在畫面發生的那一刻放大遊戲自己的公告（見下一節）。
+- 第一人稱不能多說事實：每個數字照樣要有 ledger 出處，情緒句（「超痛」「我不能死」）不能帶新數字。
+- 範例：`data/shorts/boards/tahmkench-tank-engine-v5.zh-TW.json`。
+
+## Jason 2026-11-24：A-roll、B-roll、公告和音效
+
+「game play progression as A roll 出裝選牌 當作Ｂroll ,另外三殺四殺五殺那些不要用字幕zoom in on in game banner … dont use those crappy sound effects you generated」。
+
+- A-roll 是遊戲畫面照比賽時間往下走；開場可以先閃一個結局鏡頭，然後「倒帶」回到時間順序。增幅卡（"hook"）和出裝（"build"）是插在中間的 B-roll，不另外排一段非遊戲畫面。
+- 多殺不用 "banners" 字幕：拆一個沒有旁白的短場景，從公告出現前 0.1 秒開始，"zoom" 對準遊戲公告（1080p 錄影公告中心約 [0.5, 0.218]，scale 3 剛好整個公告在畫面內），場景長度不超過公告停留的時間（約 2.5 秒）。
+- 錄下來的回放沒有主播聲音時，在公告那一刻補上遊戲檔裡同一句主播語音（素材庫「語音_主播精華」）。
+- 不用自己合成的 whoosh、riser、打擊或配樂。聲音只用遊戲聲、英雄台詞、主播、遊戲檔裡的音樂，和有授權的素材（Kenney CC0）。
+- 範例：`data/shorts/boards/tahmkench-tank-engine-v6.zh-TW.json`。
+
+## Jason 2026-11-24：轉場、慢慢累積的過程、少用「我」
+
+「the a roll and b roll switch can use some more transition, and the a roll progression isnt as progressive … just fewer pronouns」。
+
+- 每次進出 B-roll（增幅卡、出裝）都加轉場：場景的 "transition" 設 "zoom"（推近，進 B-roll）或 "whip"（甩鏡，回遊戲畫面）；換一段新回放也用 "whip"，連殺過程的快剪用 "flash"。轉場只跑新場景開頭 0.3 秒，從上一個場景最後一格接過來。
+- 結果是慢慢疊出來的（連殺、層數），就拆成一段段短場景照比賽時間排，每段停在一次真的擊殺上，字幕寫當下的連殺數。擊殺時間從比賽時間軸（LCU timeline）抓，畫面逐格對擊殺訊息，再寫進 ledger；不要從死亡直接跳到結局。
+- 旁白和字幕仍是玩家視角，但中文能省主詞就省，不要每句都「我」。
+- 範例：`data/shorts/boards/tahmkench-tank-engine-v8.zh-TW.json`。
+
 ## storyboard 骨架
 
 ```json
