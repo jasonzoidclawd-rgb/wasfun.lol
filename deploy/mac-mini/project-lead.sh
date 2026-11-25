@@ -62,7 +62,9 @@ PL="python3 $H/bin/project_lead.py"
 
 RUN_ID=$(date -u +%Y%m%dT%H%M)
 RUN=$H/runs/$RUN_ID
-decision=$($PL snapshot --out "$RUN" --issue "$ISSUE" --owner "$OWNER")
+if ! decision=$($PL snapshot --out "$RUN" --issue "$ISSUE" --owner "$OWNER" 2> "$H/log/snapshot.err"); then
+  echo "$(stamp) ERROR: could not read GitHub (is gh logged in?); see $H/log/snapshot.err"; exit 6
+fi
 field() { $PL field "$decision" "$1"; }
 
 last=$(cat "$H/last-run" 2>/dev/null || echo 0)
@@ -117,10 +119,11 @@ set +e
     GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
     claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk \
       --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
-      --max-turns "${LEAD_MAX_TURNS:-150}" --output-format json ${budget[@]+"${budget[@]}"} \
+      --output-format json ${budget[@]+"${budget[@]}"} \
       > "$RUN/claude.json" 2> "$RUN/claude.err"
 ) &
 pid=$!
+# the watchdog is the run's only length limit (this Claude Code lists no --max-turns)
 ( sleep $(( ${LEAD_TIMEOUT_MIN:-90} * 60 )); kill -INT "$pid" 2>/dev/null; sleep 30; kill "$pid" 2>/dev/null ) &
 watchdog=$!
 wait "$pid"; code=$?

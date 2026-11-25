@@ -141,6 +141,8 @@ def gh_json(run: Runner, args: list[str]):
 
 def _clip(text: str, limit: int) -> str:
     text = (text or "").strip()
+    if MARKER not in text:  # bots' hidden JSON blocks cost tokens and say nothing new
+        text = re.sub(r"<!--.*?-->", "", text, flags=re.S).strip()
     return text if len(text) <= limit else text[:limit] + "\n…(cut)"
 
 

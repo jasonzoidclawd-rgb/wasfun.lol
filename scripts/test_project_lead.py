@@ -83,7 +83,7 @@ class SnapshotTests(unittest.TestCase):
             ("run", "list"): [{"workflowName": "Update Data", "displayTitle": "", "conclusion": "success",
                                "status": "completed", "createdAt": "t", "headBranch": "main", "event": "schedule"}],
             ("issue", "view", "500"): {"comments": [comment("2026-11-25T03:00:00Z", "先做 step 1")]},
-            ("issue", "view", "237"): {"comments": [{"body": "clicks 12"}], "body": ""},
+            ("issue", "view", "237"): {"comments": [{"body": "<!-- {\"raw\": 1} -->\nclicks 12"}], "body": ""},
             ("pr", "view", "470"): {"comments": [comment("x", "請改標題")], "reviews": []},
         }
 
@@ -102,6 +102,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("先做 step 1", text)
         self.assertIn("#469 draft Shorts [claude/project-thread-i0dblp, checks FAILING", text)
         self.assertIn("#237 clicks 12", text)
+        self.assertNotIn("raw", text)
         self.assertIn("abc123", text)
         self.assertIn("(none open)", text)  # no guide-drift issue
 
