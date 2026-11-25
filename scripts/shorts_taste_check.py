@@ -103,10 +103,12 @@ def multikill_findings(board: dict) -> list[tuple[str, str]]:
     spans, gaps = game_spans(board)
     found = [("FAIL", gap) for gap in gaps]
     for chain in chains:
+        shown_anywhere = False
         for begin, end, indexes in spans:
             shown = [t for t in chain if begin <= t <= end]
             if not shown:
                 continue
+            shown_anywhere = True
             where = f"scene {indexes[0]}" if len(indexes) == 1 else f"scenes {indexes[0]}-{indexes[-1]}"
             if len(shown) < len(chain):
                 found.append(("FAIL", f"{where} (game {begin:.1f}-{end:.1f} s) shows {len(shown)} of {len(chain)} kills of "
@@ -117,6 +119,9 @@ def multikill_findings(board: dict) -> list[tuple[str, str]]:
             elif end - chain[-1] < CHAIN_TAIL_S:
                 found.append(("FAIL", f"{where} ends {end - chain[-1]:.1f} s after the last kill at {chain[-1]:.1f} s; "
                                       f"keep {CHAIN_TAIL_S:.0f} s so the game's banner plays out ('development of multi kill', 2026-11-25)"))
+        if not shown_anywhere:
+            found.append(("FAIL", f"multikill at {chain[0]:.1f}-{chain[-1]:.1f} s is not shown in any uninterrupted gameplay span "
+                                  f"('cut short of the development of multi kill', 2026-11-25)"))
     return found
 
 
