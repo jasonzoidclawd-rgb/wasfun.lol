@@ -8,10 +8,17 @@ name: Android App Build
 # the `ci` user, about 1 GB, reused by later runs. PR builds are copied to
 # /Users/Shared/wasfun-test-builds/android-pr-<n>/ (a separate folder, because
 # overlay-builds.yml empties pr-<n>/).
+#
+# Emulator smoke test (opt-in: the `android-smoke` label on a PR, or a manual
+# run): boots a headless Android emulator with Chrome, installs the APK, opens
+# the app and a deep link, and keeps screenshots next to the APK. The emulator
+# and its system image (about 3 GB) are removed again afterwards, because the
+# Mini's disk is shared with production.
 
 on:
   workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - ".github/workflows/android-app.yml"
       - "mobile/android/**"
@@ -38,6 +45,8 @@ jobs:
       ANDROID_HOME: ${{ github.workspace }}/../.android-sdk
       PLATFORM: platforms;android-36
       BUILD_TOOLS: "36.0.0"
+      SMOKE: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'android-smoke') }}
+      SMOKE_IMAGE: system-images;android-35;google_apis_playstore;arm64-v8a
 
     steps:
       - name: Check out repository
@@ -112,6 +121,56 @@ jobs:
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | /usr/bin/grep -E "Signer #1 certificate (DN|SHA-256)"
           echo "::notice title=APK::$pkg opens https://$host$path ($(/usr/bin/stat -f %z "$apk") bytes, debug-signed)"
 
+      - name: Emulator smoke test
+        if: env.SMOKE == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          avdmanager="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$sdkmanager" --install emulator platform-tools "$SMOKE_IMAGE" > /dev/null
+          echo no | "$avdmanager" create avd -n wasfun-smoke -k "$SMOKE_IMAGE" -d pixel_7 --force > /dev/null
+          "$ANDROID_HOME/emulator/emulator" -avd wasfun-smoke -no-window -no-audio -no-snapshot -no-boot-anim \
+            -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          "$adb" wait-for-device
+          for i in $(seq 1 90); do
+            [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+            sleep 5
+          done
+          [ "$("$adb" shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 "$RUNNER_TEMP/emulator.log"; echo "::error::emulator did not boot"; exit 1; }
+          "$adb" shell settings put global window_animation_scale 0
+          "$adb" shell pm list packages | /usr/bin/grep -E "chrome|webview" || true
+          "$adb" shell dumpsys package com.android.chrome | /usr/bin/grep -m1 versionName || true
+          "$adb" install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          shots="$RUNNER_TEMP/smoke" && mkdir -p "$shots"
+          shot() {
+            "$adb" exec-out screencap -p > "$shots/$1.png"
+            "$adb" shell dumpsys activity activities | /usr/bin/grep -m2 -E "topResumedActivity|mResumedActivity" || true
+            # A small copy in the log, so a reviewer without access to the Mini can see it.
+            /usr/bin/sips -s format jpeg -s formatOptions 60 --resampleWidth 360 "$shots/$1.png" --out "$shots/$1-small.jpg" > /dev/null
+            echo "BEGIN-SHOT $1"; /usr/bin/base64 -b 4000 -i "$shots/$1-small.jpg"; echo "END-SHOT $1"
+          }
+          "$adb" shell am start -W -n lol.wasfun.app/com.google.androidbrowserhelper.trusted.LauncherActivity
+          sleep 30
+          shot 1-launch
+          "$adb" shell am start -W -a android.intent.action.VIEW -d "https://wasfun.lol/zh-TW/augments" lol.wasfun.app
+          sleep 20
+          shot 2-zh-TW-augments
+          "$adb" logcat -d | /usr/bin/grep -iE "TwaLauncher|TrustedWebActivity|androidbrowserhelper|FATAL" | tail -20 || true
+
+      - name: Remove emulator
+        if: always() && env.SMOKE == 'true'
+        shell: bash
+        run: |
+          "$ANDROID_HOME/platform-tools/adb" emu kill 2>/dev/null || true
+          sleep 5
+          pkill -f "qemu-system.*wasfun-smoke" 2>/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n wasfun-smoke 2>/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --uninstall "$SMOKE_IMAGE" emulator > /dev/null 2>&1 || true
+          rm -rf "$HOME/.android/avd/wasfun-smoke.avd" "$HOME/.android/avd/wasfun-smoke.ini"
+          du -sh "$ANDROID_HOME" 2>/dev/null || true
+
       - name: Keep test build
         if: github.event_name == 'pull_request'
         shell: bash
@@ -124,6 +183,7 @@ jobs:
           mkdir -p "$shared"
           cp mobile/android/app/build/outputs/apk/debug/app-debug.apk "$shared/wasfun-android-debug.apk"
           echo "${HEAD_SHA:0:7}" > "$shared/commit.txt"
+          if [ -d "$RUNNER_TEMP/smoke" ]; then cp "$RUNNER_TEMP"/smoke/*.png "$shared/"; fi
           chmod -R a+rX "$shared"
           ls -l "$shared"
           echo "::notice title=Test build::$shared/wasfun-android-debug.apk"
