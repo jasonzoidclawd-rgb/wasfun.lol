@@ -1,0 +1,51 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id "com.android.application"
+}
+
+// Every site-bound value lives in ../twa.json, which
+// src/lib/__tests__/android-twa.test.ts keeps in step with the web manifest.
+def twa = new JsonSlurper().parse(rootProject.file("twa.json"))
+def origin = "https://" + twa.host
+
+android {
+    namespace "lol.wasfun.app"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId twa.packageId
+        minSdk 21
+        targetSdk 36
+        versionCode twa.versionCode
+        versionName twa.versionName
+
+        manifestPlaceholders = [
+            hostName    : twa.host,
+            launchUrl   : origin + twa.launchPath,
+        ]
+        resValue "string", "appName", twa.launcherName
+        resValue "color", "themeColor", twa.themeColor
+        resValue "color", "backgroundColor", twa.backgroundColor
+        // Digital Asset Links: the app claims the site here; the site claims
+        // the app in public/.well-known/assetlinks.json once a release key exists.
+        resValue "string", "assetStatements",
+            '[{ \\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], ' +
+            '\\"target\\": {\\"namespace\\": \\"web\\", \\"site\\": \\"' + origin + '\\"}}]'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}
