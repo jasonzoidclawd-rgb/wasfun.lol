@@ -307,7 +307,7 @@ def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
     for row in range(0, count, 3):
         per_row = min(3, count - row)
         left = (W - (per_row * side + (per_row - 1) * 70)) // 2
-        slots += [(left + index * (side + 70), row * (side + 110)) for index in range(per_row)]
+        slots += [(left + index * (side + 70), (row // 3) * (side + 110)) for index in range(per_row)]
     return side, slots
 
 
