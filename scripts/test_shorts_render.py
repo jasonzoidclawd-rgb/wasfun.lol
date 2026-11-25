@@ -404,6 +404,16 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
         self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
 
+    def test_a_build_of_six_items_fits_the_width_and_clears_the_caption(self):
+        self.assertEqual(render.icon_grid(2)[0], 300)  # a pair keeps the large icons
+        for count in (1, 2, 3, 4, 6):
+            side, slots = render.icon_grid(count)
+            self.assertEqual(len(slots), count)
+            for x, dy in slots:
+                self.assertGreaterEqual(x, 0)
+                self.assertLessEqual(x + side, render.W)
+                self.assertLess(620 + dy + side + 45 + 30, 1330)  # label bottom stays above the headline caption
+
     def test_riot_card_text_keeps_the_games_colours_icons_and_breaks(self):
         # owner 2026-11-22: the cards should look identical to the game's; the text colours are Riot's stylesheet
         pieces = render.riot_markup("增加%i:scaleAP% <scaleAP>20魔攻</scaleAP>。<br>"

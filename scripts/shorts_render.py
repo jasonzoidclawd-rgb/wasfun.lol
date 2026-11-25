@@ -300,6 +300,18 @@ def card_row(count: int) -> tuple[int, list[int]]:
     return width, [gap + index * (width + gap) for index in range(count)]
 
 
+def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
+    """Icon side and (x, y offset) slots for a headline's icons: up to three 300 px icons in a row; a longer
+    build wraps into rows of three smaller icons so it fits the width and clears the caption."""
+    side = 300 if count <= 3 else 220
+    slots = []
+    for row in range(0, count, 3):
+        per_row = min(3, count - row)
+        left = (W - (per_row * side + (per_row - 1) * 40)) // 2
+        slots += [(left + index * (side + 40), row // 3 * (side + 100)) for index in range(per_row)]
+    return side, slots
+
+
 # Riot's own augment card from the ARAM: Mayhem pick screen (owner 2026-11-22: "make the cards look identical
 # to in game cards"). Sources, CommunityDragon 16.23: the layout is game/clientstates/gameplay/ux/lol/kiwi/
 # kiwiaugmentselection/uibase.cdtb.bin.json (a 1600x1200 screen; one card slot is 364x586 and its parts sit at
@@ -1026,7 +1038,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18), (0, 0)
                 plan["chosen_body"] = plan["chosen"].size
         elif scene.get("images"):
-            plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
+            side = icon_grid(len(scene["images"]))[0]
+            plan["icons"] = [art(ref).convert("RGBA").resize((side, side)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
         pages = [shown] if scene is scenes[-1] and board.get("end") else chunks(shown, int(board.get("caption_width", 13)))  # the end card's line stays whole
@@ -1294,13 +1307,13 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 stamp(frame, spoken(scene["app"]["note"]), left=True)
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
-            x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
-            for icon, label in zip(icons, labels):
-                frame.alpha_composite(icon, (x, icon_y))
+            top = max(y + 60, 620) + int(40 * (1 - rise))
+            side, slots = icon_grid(len(icons))
+            for icon, label, (x, dy) in zip(icons, labels, slots):
+                frame.alpha_composite(icon, (x, top + dy))
                 if label:
-                    draw.text((x + 150, icon_y + 345), label, font=small, fill=WHITE + (int(255 * rise),), anchor="mm",
-                              stroke_width=4, stroke_fill=(0, 0, 0))
-                x += 340
+                    draw.text((x + side // 2, top + dy + side + 45), label, font=small, fill=WHITE + (int(255 * rise),),
+                              anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
         caption(draw, plan, t)
         if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
             leaving = shown_band

@@ -176,8 +176,8 @@
     {
       "kind": "clip",
       "clip": "clips/t931-941.webm",
-      "from": 3.0,
-      "seconds": 4.5,
+      "from": 2.0,
+      "seconds": 4.3,
       "transition": "flash",
       "say": "連殺十三，還是被抓到，層數掉六成五 [[c:tk-37-early-2623]] [[c:tank-engine-2623]]",
       "sub": "被斷，層數 *掉 65%* [[c:tk-37-early-2623]] [[c:tank-engine-2623]]"
@@ -251,8 +251,8 @@
     {
       "kind": "clip",
       "clip": "clips/t1486-1497.webm",
-      "from": 1.0,
-      "seconds": 7.0,
+      "from": 0.0,
+      "seconds": 5.2,
       "transition": "flash",
       "say": "三十七殺、連殺十九。坦克引擎跳出來，換你，選不選？ [[c:tk-37-game-2623]]",
       "sub": "*37 殺*、連殺 *19*，*換你選不選？* [[c:tk-37-game-2623]]",
@@ -262,11 +262,19 @@
       },
       "sfx": [
         {
-          "at": 5.0,
+          "at": 4.0,
           "sound": "sounds/lib/tk_another_meal.wav",
           "volume": 1.0
         }
-      ]
+      ],
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.4,
+        "focus": [
+          0.54,
+          0.45
+        ]
+      }
     }
   ]
 }
