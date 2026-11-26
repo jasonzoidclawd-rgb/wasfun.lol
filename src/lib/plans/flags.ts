@@ -1,6 +1,6 @@
 /**
- * v3 money flags. Each is off unless its variable is exactly "on", and
- * production leaves them unset: taking payments, the paid-tier path and moving
+ * v3 money flags. Each is off unless its variable is exactly "on" (Donate is
+ * the exception: on unless "off"), and production leaves them unset: taking payments, the paid-tier path and moving
  * existing members wait on the owner. `NEXT_PUBLIC_` names are written out in
  * full so Next.js can inline them in client code.
  */
@@ -26,9 +26,9 @@ export const memberExtrasEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WAS
 export const deviceLinkEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_DEVICE_LINK);
 
 /**
- * The Donate button (header on every page, plus a footer line). Off until the
- * owner sets this to "on" AND NEXT_PUBLIC_DONATE_URL holds an allowed tip-jar
- * link (src/lib/donate/config.ts). Kept off while the site is on Vercel Hobby
- * (non-commercial only) and before Riot has approved the product.
+ * The Donate button (header on every page, plus a footer line). On by owner
+ * decision 2026-11-26 (he gave the Ko-fi link to turn it on); the one money
+ * flag that defaults on, so "off" is the switch that hides it. The link is
+ * src/lib/donate/config.ts.
  */
-export const donateEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_DONATE);
+export const donateEnabled = (): boolean => process.env.NEXT_PUBLIC_WASFUN_DONATE !== "off";
