@@ -8,7 +8,8 @@ import { getGuide } from "@/lib/guides/catalog";
 import { LATEST_RELEASE, createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
 import { fetchLatestOverlayRelease } from "@/lib/overlay/latest-release";
-import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
+import { changelogFor } from "@/lib/overlay/changelog";
+import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { createClient } from "@/lib/supabase/server";
@@ -69,6 +70,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const trust = ["automate", "hidden", "inject", "updates", "riot"] as const;
   const macSteps = ["install", "open", "terms", "record", "update"] as const;
   const badges = overlayShot(locale, "badges");
+  const changelog = changelogFor(locale);
   const shot = { width: OVERLAY_SHOT_SIZE.width, height: OVERLAY_SHOT_SIZE.height };
   const open = overlayDownloadEnabled();
   // how the other in-game helpers compare, in the languages that guide is written in
@@ -92,14 +94,11 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
         </div>
         <figure>
           <div className="bc-card overflow-hidden">
-            {/* The reroll clip, or its still for visitors who asked for less motion. */}
-            <video autoPlay muted loop playsInline poster={badges} {...shot} aria-label={t("videoAlt")} className="block h-auto w-full motion-reduce:hidden">
-              <source src={overlayShot(locale, "reroll")} type="video/mp4" />
-            </video>
-            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed rendered picture, see lib/overlay/shots */}
-            <img src={badges} alt={t("shotAlt")} {...shot} className="hidden h-auto w-full motion-reduce:block" />
+            {/* A real in-game screenshot, see public/overlay/real */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed screenshot, not a user upload */}
+            <img src={OVERLAY_REAL_SHOT} alt={t("realShotAlt")} width={1920} height={1080} className="block h-auto w-full" />
           </div>
-          <figcaption className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("shotCaption")}</figcaption>
+          <figcaption className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("realShotCaption")}</figcaption>
         </figure>
       </div>
 
@@ -128,6 +127,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                 <img src={f.src} alt={f.alt} {...shot} loading="lazy" className="bc-card block h-auto w-full" />
               </figure>
             ))}
+            <p className="col-span-2 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("shotCaption")}</p>
           </div>
           <dl className="grid gap-3.5">
             {legend.map((k) => (
@@ -229,6 +229,28 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
           )}
         </div>
       </div>
+
+      <section className="bc-card mt-4 p-[clamp(18px,3vw,28px)]" aria-labelledby="overlay-changelog">
+        <h2 id="overlay-changelog" className="bc-label">{t("changelogTitle")}</h2>
+        <p className="mt-2 text-[13px] leading-normal text-[var(--color-text-muted)]">{t("changelogNote")}</p>
+        <div className="mt-4 grid gap-6">
+          {changelog.map((entry) => (
+            <div key={entry.version}>
+              <h3 className="font-display text-[15px] font-bold uppercase tracking-[.04em] text-[var(--color-text-primary)]">
+                {t("changelogVersion", {
+                  version: entry.version,
+                  date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${entry.date}T00:00:00Z`)),
+                })}
+              </h3>
+              <ul className="mt-2 space-y-2 text-[15px] leading-normal text-[var(--color-text-secondary)]" role="list">
+                {entry.items.map((line) => (
+                  <li key={line}>• {line}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="bc-card mt-4 p-[clamp(18px,3vw,28px)]" aria-labelledby="overlay-trust">
         <h2 id="overlay-trust" className="bc-label">{t("trustTitle")}</h2>
