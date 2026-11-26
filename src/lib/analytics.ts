@@ -35,8 +35,8 @@ export const ANALYTICS_EVENTS = [
   // A language change from the navbar menu or the footer list (`from`, `to`
   // locales; `section` = "nav" or "footer").
   "locale_switch",
-  // A click out to one of WASFUN.LOL's own channels (`channel` = discord |
-  // youtube, `from` = home | footer).
+  // A click out to one of WASFUN.LOL's own channels (`channel` = an id from
+  // src/lib/community/channels.ts, `from` = home | footer).
   "community_click",
 ] as const;
 

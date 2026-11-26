@@ -16,6 +16,7 @@ import { isClickEvent, resetAnalyticsSenderForTests, setAnalyticsSenderForTests,
 const DISCORD = "https://discord.gg/aW7hDuS264";
 const YOUTUBE_ZH = "https://www.youtube.com/@wasfunlol";
 const YOUTUBE_EN = "https://www.youtube.com/@wasfunlol_en";
+const INSTAGRAM = "https://www.instagram.com/wasfun.lol/";
 const read = (p: string) => readFileSync(path.join(process.cwd(), p), "utf8");
 
 afterEach(() => {
@@ -25,10 +26,10 @@ afterEach(() => {
 });
 
 describe("which channel each language gets", () => {
-  test("every language gets the Discord invite and a YouTube channel", () => {
+  test("every language gets the Discord invite, a YouTube channel and Instagram", () => {
     for (const locale of routing.locales) {
       const links = communityLinks(locale);
-      expect(links.map((l) => l.channel)).toEqual(["discord", "youtube"]);
+      expect(links.map((l) => l.channel)).toEqual(["discord", "youtube", "instagram"]);
       expect(links[0].href).toBe(DISCORD);
     }
   });
@@ -42,8 +43,8 @@ describe("which channel each language gets", () => {
 
   test("only finished channels on https hosts we checked, linked by handle", () => {
     const hosts = new Set(communityProfiles().map((url) => new URL(url).host));
-    expect([...hosts].sort()).toEqual(["discord.gg", "www.youtube.com"]);
-    expect(communityProfiles()).toEqual([DISCORD, YOUTUBE_EN, YOUTUBE_ZH]);
+    expect([...hosts].sort()).toEqual(["discord.gg", "www.instagram.com", "www.youtube.com"]);
+    expect(communityProfiles()).toEqual([DISCORD, YOUTUBE_EN, YOUTUBE_ZH, INSTAGRAM]);
     for (const { urls } of COMMUNITY_CHANNELS) {
       for (const url of Object.values(urls)) expect(url.startsWith("https://")).toBe(true);
     }
@@ -54,7 +55,7 @@ describe("where the links are", () => {
   test("the Organization in the site graph lists the channels as sameAs", () => {
     const org = (buildSiteJsonLd("en", "x")["@graph"] as Record<string, unknown>[])[0];
     expect(org["@type"]).toBe("Organization");
-    expect(org.sameAs).toEqual([DISCORD, YOUTUBE_EN, YOUTUBE_ZH]);
+    expect(org.sameAs).toEqual([DISCORD, YOUTUBE_EN, YOUTUBE_ZH, INSTAGRAM]);
   });
 
   test("the home page and the footer render the links, counted by channel and place", () => {
@@ -85,6 +86,7 @@ describe("where the links are", () => {
     expect(text).toContain(`- [Discord](${DISCORD})`);
     expect(text).toContain(`- [YouTube](${YOUTUBE_EN})`);
     expect(text).toContain(`- [YouTube](${YOUTUBE_ZH})`);
+    expect(text).toContain(`- [Instagram](${INSTAGRAM})`);
   });
 });
 
@@ -97,11 +99,13 @@ describe("counting the clicks", () => {
     expect(isClickEvent("community_click")).toBe(true);
     track("community_click", { channel: "discord", from: "home" });
     track("community_click", { channel: "youtube", from: "footer" });
+    track("community_click", { channel: "instagram", from: "footer" });
     track("community_click", { channel: "https://evil.test", from: "home" });
     track("community_click", { channel: "discord", from: "somewhere" });
     expect(sender.mock.calls).toEqual([
       ["community_click", { channel: "discord", from: "home" }],
       ["community_click", { channel: "youtube", from: "footer" }],
+      ["community_click", { channel: "instagram", from: "footer" }],
       ["community_click"],
       ["community_click"],
     ]);
