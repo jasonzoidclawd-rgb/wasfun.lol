@@ -25,8 +25,8 @@
     },
     {
       "id": "own visits out",
-      "shipped": "2026-11-27",
-      "live": "2026-11-28",
+      "shipped": "2026-11-26",
+      "live": "2026-11-27",
       "what": "Measurement: browsers the owner opened /admin/vitals in, and automated browsers (navigator.webdriver), no longer report to GA4 or Clarity; every template's numbers drop our own visits from here",
       "template": "augment",
       "metrics": [
@@ -36,8 +36,8 @@
     },
     {
       "id": "augment next step",
-      "shipped": "2026-11-27",
-      "live": "2026-11-28",
+      "shipped": "2026-11-26",
+      "live": "2026-11-27",
       "what": "Augment pages: the header ends with build-plan links for the three champions that play the augment most (provider game counts, no rate shown)",
       "template": "augment",
       "metrics": [
