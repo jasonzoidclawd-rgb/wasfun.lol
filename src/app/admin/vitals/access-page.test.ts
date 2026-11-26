@@ -35,3 +35,15 @@ describe("/admin/vitals for a visitor who may not see it", () => {
     expect(html).not.toContain("owner@example.com");
   });
 });
+
+describe("/admin/vitals for the owner", () => {
+  it("marks the owner's browser so its visits stay out of GA4 and Clarity", async () => {
+    const { readFileSync } = await import("node:fs");
+    const source = readFileSync(new URL("./page.tsx", import.meta.url), "utf8");
+    const gate = source.indexOf("!canViewVitals(data.user, owner)");
+    const mark = source.indexOf("<MarkInternalVisitor />");
+    // rendered only after the access gate has returned for everyone else
+    expect(gate).toBeGreaterThan(0);
+    expect(mark).toBeGreaterThan(gate);
+  });
+});

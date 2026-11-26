@@ -114,9 +114,31 @@ export function analyticsAllowed(): boolean {
   return !visitorOptedOut();
 }
 
-function visitorOptedOut(): boolean {
+/**
+ * Set in a browser the owner opened /admin/vitals in (MarkInternalVisitor), so
+ * our own visits stay out of what vitals measures (owner request 2026-11-26).
+ */
+export const INTERNAL_VISITOR_KEY = "wasfun:internal-visitor";
+
+export function markInternalVisitor(): void {
   try {
-    return parseStoredConsent(window.localStorage.getItem(CONSENT_STORAGE_KEY)) === "denied";
+    window.localStorage.setItem(INTERNAL_VISITOR_KEY, "1");
+  } catch {
+    // blocked storage: this browser stays measured
+  }
+}
+
+/**
+ * Neither collector runs for a stored denial, a browser marked as ours, or an
+ * automated one: Playwright, Puppeteer and WebDriver set navigator.webdriver,
+ * which covers the Mini's scheduled live checks.
+ */
+function visitorOptedOut(): boolean {
+  if (typeof navigator !== "undefined" && navigator.webdriver === true) return true;
+  try {
+    const storage = window.localStorage;
+    return storage.getItem(INTERNAL_VISITOR_KEY) === "1"
+      || parseStoredConsent(storage.getItem(CONSENT_STORAGE_KEY)) === "denied";
   } catch {
     return false;
   }

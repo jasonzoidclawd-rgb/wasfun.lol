@@ -1,3 +1,13 @@
+import siteChanges from "@/lib/vitals/site-changes.json";
+
+/** The day our own visits stopped reaching GA4 and Clarity (the "own visits out" ledger row). */
+const ownVisitsOutFrom = siteChanges.changes.find((change) => change.id === "own visits out")?.live ?? null;
+
+/** What every GA4/Clarity number says about our own visits. */
+export const ownVisitsNote = ownVisitsOutFrom
+  ? `our own visits left out from ${ownVisitsOutFrom} (browsers the owner opened this page in, and automated browsers); earlier days include them`
+  : "includes owner visits";
+
 export const copy = {
   title: "Project vitals",
   ownerOnly: "Owner only",
@@ -34,7 +44,7 @@ export const copy = {
   revenue: "Revenue",
   health: "Data health",
   sessions: "Site sessions",
-  sessionsNote: "Latest reported 24 hours · includes owner visits",
+  sessionsNote: `Latest reported 24 hours · ${ownVisitsNote}`,
   clicks: "Google search clicks",
   clicksNote: "Latest available search day",
   visitors: "Unique visitors",

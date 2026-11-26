@@ -7,6 +7,7 @@ import { canViewVitals } from "@/lib/vitals/access";
 import { loadVitals } from "@/lib/vitals/server";
 import type { Metric, ReportRow } from "@/lib/vitals/reports";
 import { RefreshVitals } from "./RefreshVitals";
+import { MarkInternalVisitor } from "./MarkInternalVisitor";
 import { BehaviorSection, RetentionSection } from "./BehaviorSections";
 import { ChannelsSection } from "./ChannelsSection";
 import type { RevenueReading } from "@/lib/vitals/revenue";
@@ -141,6 +142,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const show = (value: number | null | undefined) => value == null ? "—" : number.format(value);
 
   return <div className={styles.shell}>
+    <MarkInternalVisitor />
     <header className={styles.brand}><div>
       <Link href="/" prefetch={false}><span aria-hidden="true">{"//"}</span> wasfun.lol</Link>
       <span className={styles.owner}>{copy.ownerOnly}</span>
