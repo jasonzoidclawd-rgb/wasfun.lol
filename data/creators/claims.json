@@ -3042,5 +3042,96 @@
     "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但守護者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
    }
   ]
+ },
+ {
+  "creator": "pobe",
+  "video_id": "i0jHHC0ANow",
+  "url": "https://www.youtube.com/watch?v=i0jHHC0ANow",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "pobe-i0jHHC0ANow-archmage-rank1-e",
+  "t": "0:00",
+  "claim": "大法師把「剛放出技能的基礎冷卻」的 30% 返還給另一個隨機技能；伊澤瑞爾 E 只點 1 級（26 秒）時每次返還 7.8 秒，點高 E 基礎冷卻變短、返還也變少，所以影片 E 只點 1 級來讓 R 連發。",
+  "champion": "ezreal",
+  "augment": "archmage",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+    "note": "30% 和影片一致"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json archmage wikiDescription",
+    "note": "wiki 寫 30% of the casted ability's base cooldown，返還給另一個隨機技能；「基礎」是否指未計急速前只有 wiki 這樣寫"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json ezreal E cooldown [26, 23, 20, 17, 14]",
+    "note": "26 × 0.3 = 7.8 秒，和置頂留言一致；來源是置頂留言（t 0:00），韓文由我們讀，無母語校對"
+   }
+  ]
+ },
+ {
+  "creator": "pobe",
+  "video_id": "AqWUw1N9bzE",
+  "url": "https://www.youtube.com/watch?v=AqWUw1N9bzE",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "pobe-AqWUw1N9bzE-purist-caster-additive",
+  "t": "0:00",
+  "claim": "純粹 - 法師的「總冷卻再減 10%」和技能急速換算的冷卻縮減直接相加：500 急速 = 83.3%，加上 10% 變 93.3%（約等於 1400 急速），凱爾 R 因此幾乎沒有冷卻。",
+  "champion": "kayle",
+  "augment": "purist-caster",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json purist-caster wikiDescription",
+    "note": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json lux W cooldown [12, 11.5, 11, 10.5, 10]; kayle R [160, 120, 80]",
+    "note": "測試用拉克絲 W 1 級 12 秒：拉克絲沒有攻速被動，純粹 - 法師轉換的攻速是 0。凱爾 R 3 級 500 急速：相加 5.3 秒、相乘 12.0 秒。來源是置頂留言（t 0:00），韓文由我們讀，無母語校對"
+   }
+  ],
+  "measure": "自訂大混戰：拉克絲拿純粹 - 法師，不買攻速，用裝備把屬性面板技能急速做到剛好 100，讀 W 1 級提示上的冷卻秒數",
+  "predictions": [
+   {
+    "hypothesis": "影片：10% 和急速的冷卻縮減相加",
+    "formula": "12 × (100/(100+100) − 0.10)",
+    "expected": 4.8
+   },
+   {
+    "hypothesis": "10% 乘在急速之後",
+    "formula": "12 × 100/(100+100) × 0.9",
+    "expected": 5.4
+   }
+  ]
+ },
+ {
+  "creator": "pobe",
+  "video_id": "AqWUw1N9bzE",
+  "url": "https://www.youtube.com/watch?v=AqWUw1N9bzE",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "pobe-AqWUw1N9bzE-ult-bot-efficiency",
+  "t": "0:00",
+  "claim": "大絕電腦讓技能急速只作用在大絕、但效果 +50%（另給 100 急速），所以 334 急速就有 500 急速的效果；影片說它不會再另外算裝備上的「大絕急速」。",
+  "champion": "kayle",
+  "augment": "ult-bot",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json ult-bot description_ko",
+    "note": "韓文說明：急速只作用於大絕、效果增加 50%、急速 +100；334 × 1.5 = 501。cdragon-augment-latest.json 沒有 ult-bot，我們的 availability 不是 confirmed_live，影片可能是舊版本，現在不能測；「不另算大絕急速」沒有檔案可對（缺口）。韓文由我們讀，無母語校對"
+   }
+  ]
  }
 ]

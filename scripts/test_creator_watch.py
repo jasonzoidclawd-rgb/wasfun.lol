@@ -132,8 +132,32 @@ class LedgerTests(unittest.TestCase):
 
     def test_sources_config(self):
         cfg = json.loads((ROOT / "data" / "creators" / "sources.json").read_text(encoding="utf-8"))
-        self.assertEqual({c["platform"] for c in cfg["creators"]}, {"youtube", "xiaohongshu"})
+        self.assertEqual({c["platform"] for c in cfg["creators"]}, {"youtube", "xiaohongshu", "bilibili"})
         self.assertTrue(cfg["since"].startswith("2026-11-03"))
+        for c in cfg["creators"]:
+            # the Mini watcher can only list youtube/xiaohongshu; everything else is read in Chrome
+            if c["platform"] == "bilibili":
+                self.assertTrue(c.get("chrome_only"), c["id"])
+                self.assertRegex(str(c.get("mid", "")), r"^\d+$")
+            if c["platform"] == "youtube":
+                self.assertRegex(c.get("channel_id", "") or "UC" + "x" * 22, r"^UC[\w-]{22}$")
+            if "cap" in c:
+                self.assertIn(c["cap"], (1, 2))
+
+    def test_chrome_only_creators_are_not_polled(self):
+        import tempfile
+        from unittest import mock
+
+        cfg = {"since": "2026-11-03T19:00:00Z", "creators": [
+            {"id": "kr", "name": "kr", "platform": "youtube", "channel_id": "UC" + "a" * 22, "chrome_only": True},
+            {"id": "bili", "name": "bili", "platform": "bilibili", "mid": "1", "chrome_only": True}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "sources.json"
+            src.write_text(json.dumps(cfg), encoding="utf-8")
+            with mock.patch.object(watch, "SOURCES", src), mock.patch.object(watch, "HOME", Path(tmp)), \
+                    mock.patch.object(watch, "list_uploads", side_effect=AssertionError("polled")) as lister:
+                self.assertEqual(watch.poll(limit=5, dry_run=True), 0)
+            lister.assert_not_called()
 
 
 if __name__ == "__main__":
