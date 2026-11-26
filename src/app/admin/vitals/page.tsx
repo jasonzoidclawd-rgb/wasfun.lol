@@ -10,6 +10,7 @@ import { RefreshVitals } from "./RefreshVitals";
 import { MarkInternalVisitor } from "./MarkInternalVisitor";
 import { BehaviorSection, RetentionSection } from "./BehaviorSections";
 import { ChannelsSection } from "./ChannelsSection";
+import { DemographicsSection } from "./DemographicsSection";
 import type { RevenueReading } from "@/lib/vitals/revenue";
 import { copy } from "./copy";
 import styles from "./vitals.module.css";
@@ -119,7 +120,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels } = await loadVitals(days, country);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels, demographics } = await loadVitals(days, country);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -135,7 +136,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
     Array.from(history?.series[key].values() ?? []).filter((point) => Date.parse(point.day) >= cutoff);
   const installerTotal = downloads?.reduce((sum, item) => sum + item.windows + item.mac, 0) ?? null;
   const updates = downloads?.reduce((sum, item) => sum + item.updateRequests, 0) ?? null;
-  const sectionIds = ["traffic", "behavior", "retention", "channels", "overlay", "revenue", "health"] as const;
+  const sectionIds = ["traffic", "demographics", "behavior", "retention", "channels", "overlay", "revenue", "health"] as const;
   const countryName = googleAnalytics.status === "ok"
     ? googleAnalytics.markets.find(market => market.code === country)?.name ?? country : country;
   const countryListHref = `${path}?range=${selected}#ga4-geography`;
@@ -260,6 +261,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           ) : null}
         </details>
       </section>
+      <DemographicsSection reading={demographics} />
       <BehaviorSection reading={behavior} />
       <RetentionSection reading={retention} />
       <ChannelsSection reading={channels} days={days} />

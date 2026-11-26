@@ -20,6 +20,7 @@ export const copy = {
   sections: "Dashboard sections",
   days: (days: string) => `${days} days`,
   traffic: "Traffic",
+  demographics: "Demographics",
   googleAnalytics: "Google Analytics (GA4)",
   analyticsActiveUsers: "Active users · last 30 minutes",
   analyticsSessions: "GA4 daily sessions",
