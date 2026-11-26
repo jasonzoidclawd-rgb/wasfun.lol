@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { TooltipEntry, TooltipPart, TooltipRatio, TooltipValue } from "@/lib/game-tooltips/data";
 import { baseStat, inlineIconUrl, parseTooltip, statIconUrl, type TooltipNode } from "@/lib/game-tooltips/markup";
 import { tooltipNumber } from "@/lib/game-tooltips/number";
+import { ratioText as formatRatio, hasUnknownScale } from "@/lib/game-tooltips/ratio";
 import { treeText } from "@/lib/game-tooltips/tree";
 
 /**
@@ -45,25 +46,14 @@ export function useTooltipFormat() {
     const label = t.has(`stat.${stat}`) ? t(`stat.${stat}`) : stat;
     return target ? t("targets", { stat: label }) : label;
   };
-  const ratioText = (r: TooltipRatio, pct: boolean) => {
-    const fraction = /attack_speed|crit_chance|crit_damage|life_steal|_percent$/.test(r.s);
-    const percent = r.u === "pct" && !fraction ? "%" : pct ? "%" : "";
-    const coefs = r.lv ?? r.c ?? [];
-    // Under 1% per point (Gwen's 0.036% AP) reads as an amount per 100 points of the stat.
-    const perHundredPoints =
-      percent && !fraction && r.u === "pct" && coefs.every((c) => Math.abs(c * (pct ? 1 : 100)) < 1);
-    // A percent value's coefficients are already in percent points (game_tooltips.py scales them with it).
-    const unit = r.u === "per" || fraction || pct ? 1 : 100;
-    const scale = perHundredPoints ? unit * 100 : unit;
-    const max = percent ? 1 : 2;
-    const amount = r.lv
-      ? `${num(r.lv[0] * scale, locale, max)}–${num(r.lv[1] * scale, locale, max)}`
-      : (r.c ?? []).map((c) => num(c * scale, locale, max)).join(" / ");
-    if (perHundredPoints) return t("perHundredPoints", { amount: `+${amount}${percent}`, stat: statLabel(r.s) });
-    if (r.u === "per") return `+${amount}${percent} ${statLabel(r.s)}`;
-    if (fraction) return t("perHundred", { amount: `+${amount}${percent}`, stat: statLabel(r.s) });
-    return `+${amount}${percent} ${statLabel(r.s)}`;
-  };
+  // `percent`: the value is itself a percent (its own `pct`, or Riot's "%" beside the slot)
+  const ratioText = (r: TooltipRatio, percent: boolean) =>
+    formatRatio(r, percent, {
+      num: (value, max) => num(value, locale, max),
+      statLabel,
+      perHundred: (amount, stat) => t("perHundred", { amount, stat }),
+      perHundredPoints: (amount, stat) => t("perHundredPoints", { amount, stat }),
+    });
   const flatText = (v: TooltipValue): string => {
     const pct = v.pct ? "%" : "";
     return v.st
@@ -74,28 +64,38 @@ export function useTooltipFormat() {
           ? ranked(v.b, locale, pct) + levelAdded(v, locale, pct, t("byLevel"))
           : "";
   };
-  const valueText = (v: TooltipValue): string => {
-    if (v.gap) return "?";
+  const valueText = (v: TooltipValue, percentSign = false): string => {
+    if (v.gap || hasUnknownScale(v)) return "?";
     if (v.live) return t(`live.${v.live}`);
-    if (v.split) return t("split", { melee: valueText(v.split[0]), ranged: valueText(v.split[1]) });
+    if (v.split) return t("split", { melee: valueText(v.split[0], percentSign), ranged: valueText(v.split[1], percentSign) });
     if (v.x)
       return treeText(v.x, Boolean(v.pct), {
         num: (value, max) => num(value, locale, max),
         statLabel,
-        ratioText: (r) => ratioText(r, false),
+        ratioText,
         flatText,
       });
     const flat = flatText(v);
-    const ratios = (v.r ?? []).map((r) => ratioText(r, Boolean(v.pct)));
+    const ratios = (v.r ?? []).map((r) => ratioText(r, Boolean(v.pct) || percentSign));
     if (!ratios.length) return flat;
     return flat && !(v.b?.length === 1 && v.b[0] === 0) ? `${flat} (${ratios.join(") (")})` : ratios.join(" ");
   };
   return { t, locale, valueText, ratioText, statLabel };
 }
 
-function Value({ value, percentAfter = false }: { value: TooltipValue; percentAfter?: boolean }) {
+function Value({
+  value,
+  percentAfter = false,
+  percentSign = false,
+}: {
+  value: TooltipValue;
+  /** The text right after starts with "%": the flat number keeps one decimal. */
+  percentAfter?: boolean;
+  /** Riot's English template prints a "%" beside the slot: the value is a percent (ratio.ts). */
+  percentSign?: boolean;
+}) {
   const { t, locale, ratioText, valueText } = useTooltipFormat();
-  if (value.gap)
+  if (value.gap || hasUnknownScale(value))
     return (
       <span
         title={t("gap")}
@@ -107,12 +107,12 @@ function Value({ value, percentAfter = false }: { value: TooltipValue; percentAf
     );
   if (value.live) return <span className="italic">{t(`live.${value.live}`)}</span>;
   // a formula whose inputs multiply each other: Riot's own product, as text
-  if (value.x) return <span className="font-semibold">{valueText(value)}</span>;
+  if (value.x) return <span className="font-semibold">{valueText(value, percentSign)}</span>;
   if (value.split)
     return (
       <>
-        <Value value={value.split[0]} /> <span className="text-[var(--color-text-muted)]">{t("melee")}</span> /{" "}
-        <Value value={value.split[1]} /> <span className="text-[var(--color-text-muted)]">{t("ranged")}</span>
+        <Value value={value.split[0]} percentAfter={percentAfter} percentSign={percentSign} /> <span className="text-[var(--color-text-muted)]">{t("melee")}</span> /{" "}
+        <Value value={value.split[1]} percentAfter={percentAfter} percentSign={percentSign} /> <span className="text-[var(--color-text-muted)]">{t("ranged")}</span>
       </>
     );
   const pct = value.pct ? "%" : "";
@@ -151,7 +151,7 @@ function Value({ value, percentAfter = false }: { value: TooltipValue; percentAf
               // eslint-disable-next-line @next/next/no-img-element -- Riot's 16 px stat icon
               <img src={icon} alt="" width={14} height={14} loading="lazy" className="mr-0.5 inline h-[1em] w-[1em] align-[-0.15em]" />
             )}
-            {ratioText(r, Boolean(value.pct))})
+            {ratioText(r, Boolean(value.pct) || percentSign)})
           </span>
         );
       })}
@@ -165,7 +165,14 @@ function Nodes({ nodes }: { nodes: TooltipNode[] }): ReactNode {
     if (node.kind === "br") return <br key={i} />;
     if (node.kind === "value") {
       const next = nodes[i + 1];
-      return <Value key={i} value={node.value} percentAfter={next?.kind === "text" && next.text.startsWith("%")} />;
+      return (
+        <Value
+          key={i}
+          value={node.value}
+          percentAfter={next?.kind === "text" && next.text.startsWith("%")}
+          percentSign={Boolean(node.percentSign)}
+        />
+      );
     }
     if (node.kind === "icon") {
       const url = inlineIconUrl(node.name);

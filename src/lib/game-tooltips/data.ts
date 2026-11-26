@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { percentSignBeside } from "./markup";
 
 /**
  * Riot's in-game tooltip text with the ARAM: Mayhem numbers filled in, one
@@ -39,6 +40,12 @@ export type TooltipValue = {
   r?: TooltipRatio[];
   /** Melee and ranged numbers differ: [melee, ranged]. */
   split?: TooltipValue[];
+  /**
+   * Riot's English template prints its own "%" beside this slot (`@TotalHealthDamage@%`), so the
+   * value is a percent. Set when the file loads (annotatePercentSigns), from English for every
+   * language: a translation can carry a stray "%" (Russian Biscuit) or drop one.
+   */
+  ps?: boolean;
   /** Riot's formula when its inputs multiply each other: read through `treeText` (./tree.ts). */
   x?: TooltipTree;
   /** Why the number cannot be computed from the data. */
@@ -74,17 +81,67 @@ type TooltipFile = {
 
 const cache = new Map<string, TooltipFile>();
 
+type PartLists = Record<string, TooltipPart[]>;
+
+/** Every list of tooltip parts in a file, by a key that is the same in every language. */
+function partLists(file: TooltipFile): PartLists {
+  const out: PartLists = {};
+  const add = (key: string, owner: { text?: TooltipPart[]; below?: TooltipPart[]; stats?: TooltipPart[] }) => {
+    for (const field of ["text", "below", "stats"] as const) {
+      const parts = owner[field];
+      if (Array.isArray(parts)) out[`${key} ${field}`] = parts;
+    }
+  };
+  for (const [id, entry] of Object.entries(file.augments ?? {})) add(`augment ${id}`, entry);
+  for (const [champion, slots] of Object.entries(file.spells ?? {}))
+    for (const [slot, entry] of Object.entries(slots)) add(`spell ${champion} ${slot}`, entry);
+  for (const [id, item] of Object.entries(file.items ?? {})) add(`item ${id}`, item);
+  return out;
+}
+
+/** Each value's place among the values of its list: its slot name and how many came before. */
+const slotKeys = (parts: TooltipPart[]) => {
+  const seen = new Map<string, number>();
+  return parts.map((part) => {
+    if (typeof part === "string") return null;
+    const name = part.n ?? "";
+    const count = seen.get(name) ?? 0;
+    seen.set(name, count + 1);
+    return `${name}#${count}`;
+  });
+};
+
+/** Mark every value of `file` with `ps`: does English print a "%" beside the same slot? */
+export function annotatePercentSigns(file: TooltipFile, english: TooltipFile): TooltipFile {
+  const englishLists = partLists(english);
+  for (const [key, parts] of Object.entries(partLists(file))) {
+    const reference = englishLists[key];
+    if (!reference) continue;
+    const signs = new Map<string, boolean>();
+    slotKeys(reference).forEach((slot, i) => slot && signs.set(slot, percentSignBeside(reference, i)));
+    slotKeys(parts).forEach((slot, i) => {
+      const part = parts[i];
+      if (slot && typeof part !== "string" && signs.has(slot)) part.ps = signs.get(slot);
+    });
+  }
+  return file;
+}
+
+function readFile(locale: string): TooltipFile {
+  try {
+    // literal directory for the file tracer
+    return JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "game-tooltips", `${locale}.json`), "utf-8"));
+  } catch {
+    return {};
+  }
+}
+
 function load(locale: string): TooltipFile {
   const production = process.env.NODE_ENV === "production";
   const hit = production ? cache.get(locale) : undefined;
   if (hit) return hit;
-  let file: TooltipFile;
-  try {
-    // literal directory for the file tracer
-    file = JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "game-tooltips", `${locale}.json`), "utf-8"));
-  } catch {
-    file = {};
-  }
+  const file = readFile(locale);
+  annotatePercentSigns(file, locale === "en" ? file : readFile("en"));
   if (production) cache.set(locale, file);
   return file;
 }

@@ -7,18 +7,38 @@ import type { TooltipPart, TooltipValue } from "./data";
  */
 export type TooltipNode =
   | { kind: "text"; text: string }
-  | { kind: "value"; value: TooltipValue }
+  /** `percentSign`: Riot's template prints its own "%" right beside the slot (`@Damage@%`, Turkish `%@Damage@`). */
+  | { kind: "value"; value: TooltipValue; percentSign?: boolean }
   | { kind: "br" }
   | { kind: "icon"; name: string }
   | { kind: "tag"; tag: string; color?: string; children: TooltipNode[] };
 
 const TOKEN = /<br\s*\/?>|<\/?([A-Za-z][A-Za-z0-9_]*)([^<>]*)>|%i:([A-Za-z0-9_]+)%|\u0001(\d+)\u0001/g;
 const COLOR = /color\s*=\s*['"]?(#[0-9a-fA-F]{6})['"]?/;
+// The "%" Riot's text prints beside a slot: "9%", "9&nbsp;%" (German), "%9" (Turkish). The "%" that
+// closes an icon (`%i:cooldown%`) is none. Same reading as scripts/game_tooltips.py SIGN_AFTER.
+const SIGN_AFTER = /^(?:&nbsp;|[ \u00a0])?%(?!i:)/;
+const SIGN_BEFORE = /%$/;
+const ICON_BEFORE = /%i:[A-Za-z0-9_]+%$/;
+
+/** Does the template print a "%" right beside the value at `index`? */
+export function percentSignBeside(parts: TooltipPart[], index: number): boolean {
+  const next = parts[index + 1];
+  const previous = parts[index - 1];
+  return (
+    (typeof next === "string" && SIGN_AFTER.test(next)) ||
+    (typeof previous === "string" && SIGN_BEFORE.test(previous) && !ICON_BEFORE.test(previous))
+  );
+}
 
 export function parseTooltip(parts: TooltipPart[]): TooltipNode[] {
-  const values: TooltipValue[] = [];
+  const values: { value: TooltipValue; percentSign: boolean }[] = [];
   const source = parts
-    .map((part) => (typeof part === "string" ? part.replace(/\u0001/g, "") : `\u0001${values.push(part) - 1}\u0001`))
+    .map((part, i) =>
+      typeof part === "string"
+        ? part.replace(/\u0001/g, "")
+        : `\u0001${values.push({ value: part, percentSign: part.ps ?? percentSignBeside(parts, i) }) - 1}\u0001`,
+    )
     .join("");
   const root: TooltipNode[] = [];
   const stack: { tag: string; children: TooltipNode[] }[] = [{ tag: "", children: root }];
@@ -29,7 +49,10 @@ export function parseTooltip(parts: TooltipPart[]): TooltipNode[] {
     if (at > cursor) top().push({ kind: "text", text: decode(source.slice(cursor, at)) });
     cursor = at + match[0].length;
     const [token, tag, attrs, icon, value] = match;
-    if (value !== undefined) top().push({ kind: "value", value: values[Number(value)] });
+    if (value !== undefined) {
+      const found = values[Number(value)];
+      top().push(found.percentSign ? { kind: "value", ...found } : { kind: "value", value: found.value });
+    }
     else if (icon) top().push({ kind: "icon", name: icon });
     else if (/^<br/i.test(token)) top().push({ kind: "br" });
     else if (token.startsWith("</")) {
@@ -53,12 +76,15 @@ function decode(text: string): string {
 }
 
 /** Text without markup, for meta descriptions and search snippets. */
-export function plainTooltip(nodes: TooltipNode[], formatValue: (value: TooltipValue) => string): string {
+export function plainTooltip(
+  nodes: TooltipNode[],
+  formatValue: (value: TooltipValue, percentSign: boolean) => string,
+): string {
   const out: string[] = [];
   const walk = (list: TooltipNode[]) => {
     for (const node of list) {
       if (node.kind === "text") out.push(node.text);
-      else if (node.kind === "value") out.push(formatValue(node.value));
+      else if (node.kind === "value") out.push(formatValue(node.value, Boolean(node.percentSign)));
       else if (node.kind === "br") out.push(" ");
       else if (node.kind === "tag") walk(node.children);
     }
