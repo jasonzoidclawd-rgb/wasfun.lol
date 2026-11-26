@@ -671,6 +671,12 @@ def cmd_record(args) -> int:
         raise SystemExit("Replay API did not answer; run enable-replay-api and restart the client")
     players = replay.get("/liveclientdata/playerlist") or []
     name = selection_name(players, args.champion)
+    # without a name the camera stays wherever it was, and every champion's clip comes out the same (2026-11-27)
+    print(f"camera follows {args.champion}: selectionName={name!r}", file=sys.stderr)
+    if not name:
+        close_replay()
+        seen = [(p.get("championName"), p.get("rawChampionName"), p.get("summonerName"), p.get("riotIdGameName")) for p in players]
+        raise SystemExit(f"no player name for {args.champion!r} in the replay's playerlist {seen}; the camera would not follow it")
     replay.post("/replay/render", {**settings, **({"selectionName": name} if name else {})})
 
     out = Path(args.out) / str(args.game)
@@ -700,6 +706,10 @@ def cmd_record(args) -> int:
                 replay.get("/replay/playback")  # a frozen game still accepts the connection but never answers
             except (urllib.error.URLError, OSError):
                 frozen = True
+                # the frozen game still holds the .tmp; salvaged before it closed, the copy lost its
+                # sound track (2026-11-27: no audio stream, the same file salvaged later had it)
+                close_replay()
+                time.sleep(3)
             clips = finish_clip(clip_dir)
             recorded += len(clips)
             for clip in silent_clips(clips):
