@@ -26,6 +26,7 @@ describe("site → channel clicks", () => {
     expect(linkTarget("https://www.youtube.com/@wasfunlol")).toBe("youtube-zh");
     expect(linkTarget("https://www.youtube.com/@wasfunlol/shorts")).toBe("youtube-zh");
     expect(linkTarget("https://www.instagram.com/wasfun.lol/")).toBe("instagram");
+    expect(linkTarget("https://x.com/wasfun_lol")).toBe("x");
     expect(linkTarget("https://ko-fi.com/wasfun")).toBe("donate");
   });
 
@@ -33,6 +34,7 @@ describe("site → channel clicks", () => {
     expect(linkTarget("https://discord.gg/someoneelse")).toBeNull();
     expect(linkTarget("https://www.youtube.com/@aramcore")).toBeNull();
     expect(linkTarget("https://ko-fi.com.evil.example/x")).toBeNull();
+    expect(linkTarget("https://x.com/wasfunlol")).toBeNull();
     expect(linkTarget("(not set)")).toBeNull();
   });
 
@@ -50,6 +52,7 @@ describe("visits from each platform", () => {
   it("classifies GA4 session sources and keeps the sources it counted", () => {
     expect(referrerOf("m.youtube.com")).toBe("youtube");
     expect(referrerOf("www.instagram.com")).toBe("instagram");
+    expect(referrerOf("t.co")).toBe("x");
     expect(referrerOf("google")).toBeNull();
     expect(arrivalsByPlatform([
       row(["youtube.com", "(referral)"], 4, 2), row(["m.youtube.com", "(referral)"], 1, 1),

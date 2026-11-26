@@ -37,7 +37,8 @@ export const GAPS = [
   "YouTube subscribers: not shown on the public channel page. A free YouTube Data API key as the YOUTUBE_API_KEY Actions secret makes the collector read them (and channel-wide views).",
   "Instagram followers and post reach: Instagram shows nothing without a login. Needs the Instagram Graph API (a Business or Creator account linked to a Facebook page, plus a Meta app token).",
   "Discord messages and active members over time: the invite API gives only member and online counts. Needs a bot token with the server's insights permission.",
-  "TikTok, X, Reddit: no account to read (TikTok's handle is due to change, X and Reddit are not created).",
+  "X followers and post views: the collector has no X reader yet, so nothing is read there.",
+  "TikTok, Reddit: no account to read (TikTok's handle is due to change, Reddit is not created).",
   "Android installs: the app is not on Google Play, so there is no install count anywhere.",
   "Clicks from our YouTube descriptions: the links there are plain text, not clickable, until each channel completes YouTube's one-time verification in YouTube Studio (seen on both Shorts, 2026-11-26).",
 ];
@@ -60,6 +61,7 @@ function audience(id: string, reading: ChannelsReading): string {
     return `${count(y.videos, "video")} · ${count(views, "view")} on the ${count(y.entries.length, "newest video", "newest videos")} · ${subscribers}`;
   }
   if (id === "instagram") return "Not readable without a login (gap)";
+  if (id === "x") return "Not read yet (gap)";
   return "—";
 }
 

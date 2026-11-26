@@ -6,7 +6,7 @@
     { "id": "youtube-zh", "name": "YouTube @wasfunlol", "url": "https://www.youtube.com/@wasfunlol", "status": "live", "read": "youtube", "handle": "wasfunlol", "match": ["youtube.com/@wasfunlol"] },
     { "id": "instagram", "name": "Instagram @wasfun.lol", "url": "https://www.instagram.com/wasfun.lol/", "status": "live", "read": "none", "match": ["instagram.com/wasfun.lol"] },
     { "id": "tiktok", "name": "TikTok", "url": null, "status": "not-linked", "read": "none", "match": [] },
-    { "id": "x", "name": "X", "url": null, "status": "not-created", "read": "none", "match": [] },
+    { "id": "x", "name": "X @wasfun_lol", "url": "https://x.com/wasfun_lol", "status": "live", "read": "none", "match": ["x.com/wasfun_lol", "twitter.com/wasfun_lol"] },
     { "id": "reddit", "name": "Reddit", "url": null, "status": "not-created", "read": "none", "match": [] }
   ],
   "referrers": [
@@ -14,6 +14,7 @@
     { "id": "youtube", "name": "YouTube", "sources": ["youtube.com", "m.youtube.com", "youtube", "com.google.android.youtube"] },
     { "id": "instagram", "name": "Instagram", "sources": ["instagram.com", "l.instagram.com", "instagram", "com.instagram.android"] },
     { "id": "tiktok", "name": "TikTok", "sources": ["tiktok.com", "tiktok", "com.zhiliaoapp.musically"] },
+    { "id": "x", "name": "X", "sources": ["x.com", "t.co", "twitter.com", "x", "twitter"] },
     { "id": "android-app", "name": "WASFUN.LOL Android app", "sources": ["android-app", "lol.wasfun.app", "android-app://lol.wasfun.app"] }
   ]
 }
