@@ -1,4 +1,5 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { communityProfiles } from "@/lib/community/channels";
 
 /**
  * One @id per site-wide entity, the same in every language, so each page's
@@ -35,6 +36,8 @@ export function buildSiteJsonLd(locale: string, description: string): Record<str
           width: 512,
           height: 512,
         },
+        // its own Discord and YouTube channels, so engines tie them to this site
+        sameAs: communityProfiles(),
       },
       {
         "@type": "WebSite",

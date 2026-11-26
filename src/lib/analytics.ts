@@ -3,6 +3,7 @@
 import { routing } from "@/i18n/routing";
 import { CONSENT_STORAGE_KEY, parseStoredConsent } from "@/lib/ads/consent";
 import { PAGE_TEMPLATES } from "@/lib/page-template";
+import { COMMUNITY_CHANNEL_IDS, COMMUNITY_SOURCES } from "@/lib/community/channels";
 
 export const ANALYTICS_EVENTS = [
   "page_view",
@@ -34,6 +35,9 @@ export const ANALYTICS_EVENTS = [
   // A language change from the navbar menu or the footer list (`from`, `to`
   // locales; `section` = "nav" or "footer").
   "locale_switch",
+  // A click out to one of WASFUN.LOL's own channels (`channel` = an id from
+  // src/lib/community/channels.ts, `from` = home | footer).
+  "community_click",
 ] as const;
 
 /**
@@ -51,7 +55,7 @@ const GA_SKIPPED_EVENTS: ReadonlySet<AnalyticsEvent> = new Set([
 ]);
 
 /** Events an element opts into with `data-track`; anything else in the attribute is ignored. */
-export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link", "overlay_promo_click"] as const;
+export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link", "overlay_promo_click", "community_click"] as const;
 
 /** Where an `overlay_promo_click` came from (`data-track-from`). */
 export const OVERLAY_PROMO_SOURCES = ["home", "augment", "plan", "tools"] as const;
@@ -197,6 +201,13 @@ function normalizeProperties(
   if (event === "overlay_promo_click") {
     const from = properties.from;
     return typeof from === "string" && (OVERLAY_PROMO_SOURCES as readonly string[]).includes(from) ? { from } : undefined;
+  }
+
+  if (event === "community_click") {
+    const { channel, from } = properties;
+    return (COMMUNITY_CHANNEL_IDS as readonly unknown[]).includes(channel) && (COMMUNITY_SOURCES as readonly unknown[]).includes(from)
+      ? { channel: channel as string, from: from as string }
+      : undefined;
   }
 
   if (event === "section_view") {

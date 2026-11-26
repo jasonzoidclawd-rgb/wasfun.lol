@@ -18,6 +18,7 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { HomeHeroActions } from "@/components/home/HomeHeroActions";
+import { CommunityCard } from "@/components/home/CommunityCard";
 import { PodiumCard } from "@/components/champions/PodiumCard";
 import { AugmentIcon } from "@/components/augments/AugmentIcon";
 import { AugmentMeta } from "@/components/augments/AugmentMeta";
@@ -232,6 +233,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </section>
       )}
+
+      <CommunityCard locale={locale} />
 
       {podium.length > 0 && (
         <section className="pt-14">

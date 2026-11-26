@@ -127,6 +127,7 @@ describe("analytics gate (Microsoft Clarity)", () => {
       "section_view",
       "internal_link",
       "locale_switch",
+      "community_click",
     ]);
   });
 });

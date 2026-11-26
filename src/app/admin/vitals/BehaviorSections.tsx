@@ -79,7 +79,7 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
         <th scope="col">Page type</th><th scope="col">Views</th><th scope="col">Engaged s / view</th>
         <th scope="col">Scrolled 25%</th><th scope="col">50%</th><th scope="col">75%</th><th scope="col">90%</th>
         <th scope="col">Next page / 100</th><th scope="col">Overlay clicks</th><th scope="col">Searches</th>
-        <th scope="col">Outbound</th><th scope="col">Language</th>
+        <th scope="col">Outbound</th><th scope="col">Community</th><th scope="col">Language</th>
       </tr></thead>
       <tbody>{reading.templates.map((item) => <tr key={item.template}>
         <th scope="row">{item.template}</th>
@@ -91,6 +91,7 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
         <td>{number.format((item.events.overlay_promo_click ?? 0) + (item.events.overlay_cta_click ?? 0))}</td>
         <td>{number.format(item.events.entity_search ?? 0)}</td>
         <td>{number.format(item.events.click ?? 0)}</td>
+        <td>{number.format(item.events.community_click ?? 0)}</td>
         <td>{number.format(item.events.locale_switch ?? 0)}</td>
       </tr>)}</tbody>
     </table></div>
