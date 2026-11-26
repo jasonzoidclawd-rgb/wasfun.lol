@@ -1110,5 +1110,69 @@
     "source_ref": "public/data/game-tooltips/{en,zh-TW,zh-CN,ko}.json augments ArcaneAxiom, read 2026-11-26: ResetWindow 3, UltimateRefund 15-30 by level (pct). en 'When a champion that you damaged within 3 seconds dies, refund 15–30% of your Ultimate Ability's total cooldown.'",
     "checked_at": "2026-11-26",
     "patch": "26.23"
+  },
+  {
+    "id": "ta-game",
+    "text": "26.23 大混戰，塔里克 16 殺 5 死 41 助攻，17 級，獲勝，遊戲長度 14 分 16 秒；16 殺是十人中最多（第二名 14 殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465923362.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: Taric row (TEAM 100) CHAMPIONS_KILLED 16, NUM_DEATHS 5, ASSISTS 41, LEVEL 17, WIN Win; gameLength 855852 ms; the other nine rows have at most 14 kills (Neeko 14, Viktor 14). The running client's /lol-match-history/v1/games/465923362 (gameMode KIWI, gameDuration 856 s) and /game-timelines/465923362, read 2026-11-26: participant 5 (championId 44) kills 16, deaths 5, assists 41, win true. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-augments",
+    "text": "同一場，塔里克的四個增幅裝置：迷人蝶影、蛋白飲、全部都給你、幻焰之誓（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465923362.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: Taric PLAYER_AUGMENT_1-4 = 3163, 1324, 1141, 1331, mapped by scripts/replay_clips.py site_augments to enchanting-butterflies, protein-shake, all-for-you, empyrean-promise. Whether the field order is pick order is not shown anywhere, so no round numbers are claimed. Names from public/data/augments.json names (zh_tw 迷人蝶影 / 蛋白飲 / 全部都給你 / 幻焰之誓; zh_cn 迷人蝴蝶 / 蛋白粉奶昔 / 全心为你 / 至高天诺言; ko 황홀한 나비 / 프로틴 음료 / 너만을 위해 / 창공의 서약). No overlay record exists for this game (telemetry_round_choices has no rows for its game hash), so offers and grades are unknown. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-butterfly-text",
+    "text": "迷人蝶影（Riot 卡面）：治療或護盾友方英雄會收集蝴蝶；收集 7 隻後，對敵方英雄造成傷害時放出全部，每隻造成 50–100（依等級）＋10% 魔攻＋1% 額外生命的魔法傷害，並隨治療與護盾強度提高，後續命中造成 75% 傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,ko,zh-CN}.json augment EnchantingButterflies, read 2026-11-26: MaxButterfly 7; SingleFireDamage lv [50, 100] + ap 0.1 + bonus_health 0.01 + heal_shield_power 300 (pct); RepeatDamageMod 75%. How the 300 heal_shield_power coefficient converts to damage per point is our reading (scripts/spell_formula.py), so the video says only that the damage rises with heal and shield power. Added in 26.21 per Riot's notes (augments.json lifecycle_patch 26.21, riot_patch_notes), not a 26.23 change.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-protein-text",
+    "text": "蛋白飲（Riot 卡面）：獲得 25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療與護盾強度。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,ko,zh-CN}.json augment ARAM_ProteinShake BonusHSPower b 25 + bonus_armor 0.35 + bonus_magic_resist 0.35, read 2026-11-26.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-card-text",
+    "text": "選卡畫面的四張卡：卡名、說明、稀有度與標籤照 Riot 遊戲檔繪製（全部都給你：對友軍使用時治療和護盾效果提升 30%；幻焰之誓見 Riot 卡面；迷人蝶影、蛋白飲見 ta-butterfly-text、ta-protein-text）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,zh-CN,ko}.json augments EnchantingButterflies, ARAM_ProteinShake, ARAM_AllForYou (HealShieldAmp 30), EmpyreanPromise, read 2026-11-26; rarity from CommunityDragon latest v1/cherry-augments.json (3163 kGold, 1324 kPrismatic, 1141 kGold, 1331 kPrismatic) and augmentDisplayTags (3163 kDamage; 1324 kUtility, kResilience; 1141 kResilience, kAlly; 1331 kResilience, kUtility), tag names from the 16.23 lol.stringtable cherry_augmentdisplaytag_*: zh_tw 傷害 / 輔助 / 韌性 / 隊友, en Damage / Utility / Resilience / Ally, ko_kr 피해량 / 보조 / 저항 / 아군, zh_cn 伤害 / 功能 / 复原力 / 己方. The cards are redrawn; this game has no overlay record, so no grades are shown.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-build",
+    "text": "同一場，塔里克結束時的六格裝備：雄心之鋼、芬布爾之冬、抗魔斗篷、鍍板鋼蓋、無盡絕望、荊棘之甲。其中物防來自鍍板鋼蓋 25、無盡絕望 50、荊棘之甲 75。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465923362.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: Taric ITEM0-5 = 3084/3121/1033/3047/2502/3075 (slot order; purchase order unknown; ITEM6 220013 Poro-Snax left out). Names and stats from CommunityDragon latest (16.23) plugins/rcp-be-lol-game-data/global/<locale>/v1/items.json: en Heartsteel, Fimbulwinter, Null-Magic Mantle, Plated Steelcaps (25 Armor), Unending Despair (50 Armor), Thornmail (75 Armor); zh_tw 雄心之鋼、芬布爾之冬、抗魔斗篷、鍍板鋼蓋、無盡絕望、荊棘之甲; zh_cn 心之钢、末日寒冬、抗魔斗篷、铁板靴、无终恨意、荆棘之甲; ko_kr 강철심장, 종말의 겨울, 마법무효화의 망토, 판금 장화, 끝없는 절망, 가시 갑옷. Total bonus armor in game (levels, abilities) is not known, so no heal and shield power total is claimed. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-teammates",
+    "text": "同一場，塔里克給隊友的治療 13,107、護盾 5,108；總治療 39,002，是第二名 11,408 的 3.42 倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465923362.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: Taric TOTAL_HEAL_ON_TEAMMATES 13107, TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES 5108, TOTAL_HEAL 39002; runner-up TOTAL_HEAL Ornn 11408 (scripts/replay_clips.py outliers; ratio 3.42 is our arithmetic, rounded to two decimals). TOTAL_HEAL includes self-healing. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ta-kill-timeline",
+    "text": "同一場，塔里克的 16 殺裡有一次雙殺（4:14、4:17）和一次三殺（13:50、13:59、14:06）；三殺後約 10 秒遊戲結束。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/games/465923362 (gameMode KIWI, gameDuration 856 s) and /game-timelines/465923362, read 2026-11-26: CHAMPION_KILL events with Taric (participantId 5) as killer at 106.6, 200.0, 254.0, 256.6, 272.1, 351.3, 378.6, 457.8, 486.8, 612.9, 641.7, 654.0, 799.2, 830.1, 838.6, 846.4 s (16); the two chains are the multikill windows of scripts/replay_clips.py record (kills at most 10 s apart); replay header DOUBLE_KILLS 2, TRIPLE_KILLS 1, LARGEST_MULTI_KILL 3 (the second double is presumably counted inside the triple; not claimed). Game length 855.9 s. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
   }
 ]

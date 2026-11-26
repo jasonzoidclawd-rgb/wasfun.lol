@@ -1,0 +1,362 @@
+{
+  "header": [
+    "카서스가 [[c:ka-augments]]",
+    "마나 없음, 상관없음을 고르는 이유 [[c:ka-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+15%",
+  "guide": "/ko/augments/no-mana-no-problem",
+  "clip_starts": {
+    "karthus-410.webm": 410.0,
+    "karthus-532.webm": 532.0,
+    "karthus-585.webm": 585.0,
+    "karthus-655.webm": 655.0,
+    "karthus-758.webm": 758.0,
+    "karthus-896.webm": 896.0,
+    "karthus-1074.webm": 1074.0,
+    "karthus-1480.webm": 1480.0
+  },
+  "kills": {
+    "claim": "ka-kill-timeline",
+    "times": [
+      94.9,
+      105.8,
+      188.9,
+      213.8,
+      329.5,
+      362.4,
+      417.734,
+      417.734,
+      450.6,
+      474.9,
+      538.568,
+      539.103,
+      590.961,
+      598.445,
+      661.248,
+      665.54,
+      705.4,
+      764.465,
+      769.281,
+      816.5,
+      902.561,
+      908.909,
+      942.6,
+      1082.0,
+      1359.8
+    ]
+  },
+  "caption_width": 16,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "죽었는데 더블킬 [[c:ka-death-kills]]",
+      "sub": "*죽었는데* *더블킬* [[c:ka-death-kills]]",
+      "from": 4.6,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/karthus/em_karthus_getem_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "패시브로 죽어도 스킬을 계속 씁니다 [[c:ka-passive]]",
+      "sub": "패시브: 죽어도 *스킬 사용* [[c:ka-passive]]",
+      "from": 8.7,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "오버레이 기록으로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "궁극의 저지 불가",
+          "text": "궁극기 사용 시 3초 동안 <status>군중 제어 효과</status>에 면역이 됩니다. (재사용 대기시간 8초) [[c:ka-card-text]]",
+          "tags": [
+            "저항"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "마나 없음, 상관없음",
+          "text": "아이템으로 얻는 <scaleMana>마나</scaleMana>가 <scaleAP>주문력</scaleAP>으로 전환됩니다.<br>(<scaleMana>10의 마나</scaleMana>가 <scaleAP>1의 주문력</scaleAP>으로 전환)<br><br>총<scaleAP>주문력이 15%</scaleAP> 증가합니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "리치 두뇌",
+          "text": "<scaleAP>주문력을 30(+추가 체력의 4%)</scaleAP> 얻습니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.3,
+        "note": "wasfun.app 평가 예시, 11/20 데이터 [[c:ka-offers]]"
+      },
+      "say": "두 번째 증강, 앱 평가는 S [[c:ka-offers]]",
+      "sub": "앱 평가: *S* [[c:ka-offers]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "오버레이 기록으로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "궁극의 저지 불가",
+          "text": "궁극기 사용 시 3초 동안 <status>군중 제어 효과</status>에 면역이 됩니다. (재사용 대기시간 8초) [[c:ka-card-text]]",
+          "tags": [
+            "저항"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "마나 없음, 상관없음",
+          "text": "아이템으로 얻는 <scaleMana>마나</scaleMana>가 <scaleAP>주문력</scaleAP>으로 전환됩니다.<br>(<scaleMana>10의 마나</scaleMana>가 <scaleAP>1의 주문력</scaleAP>으로 전환)<br><br>총<scaleAP>주문력이 15%</scaleAP> 증가합니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "리치 두뇌",
+          "text": "<scaleAP>주문력을 30(+추가 체력의 4%)</scaleAP> 얻습니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 평가 예시, 11/20 데이터 [[c:ka-offers]]"
+      },
+      "say": "아이템 마나 열당 주문력 하나 [[c:ka-nmnp-text]]",
+      "sub": "아이템 마나 → *주문력* (10:1) [[c:ka-nmnp-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "오버레이 기록으로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "궁극의 저지 불가",
+          "text": "궁극기 사용 시 3초 동안 <status>군중 제어 효과</status>에 면역이 됩니다. (재사용 대기시간 8초) [[c:ka-card-text]]",
+          "tags": [
+            "저항"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "마나 없음, 상관없음",
+          "text": "아이템으로 얻는 <scaleMana>마나</scaleMana>가 <scaleAP>주문력</scaleAP>으로 전환됩니다.<br>(<scaleMana>10의 마나</scaleMana>가 <scaleAP>1의 주문력</scaleAP>으로 전환)<br><br>총<scaleAP>주문력이 15%</scaleAP> 증가합니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "리치 두뇌",
+          "text": "<scaleAP>주문력을 30(+추가 체력의 4%)</scaleAP> 얻습니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 평가 예시, 11/20 데이터 [[c:ka-offers]]"
+      },
+      "say": "이십육 점 이삼 패치에서 영 점 팔이 일로, 패치 노트엔 없습니다 [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "sub": "*26.23*: *0.8 → 1*, 패치 노트엔 없음 [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "오버레이 기록으로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "궁극의 저지 불가",
+          "text": "궁극기 사용 시 3초 동안 <status>군중 제어 효과</status>에 면역이 됩니다. (재사용 대기시간 8초) [[c:ka-card-text]]",
+          "tags": [
+            "저항"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "마나 없음, 상관없음",
+          "text": "아이템으로 얻는 <scaleMana>마나</scaleMana>가 <scaleAP>주문력</scaleAP>으로 전환됩니다.<br>(<scaleMana>10의 마나</scaleMana>가 <scaleAP>1의 주문력</scaleAP>으로 전환)<br><br>총<scaleAP>주문력이 15%</scaleAP> 증가합니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "리치 두뇌",
+          "text": "<scaleAP>주문력을 30(+추가 체력의 4%)</scaleAP> 얻습니다. [[c:ka-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 평가 예시, 11/20 데이터 [[c:ka-offers]]"
+      },
+      "say": "wasfun은 무료, 윈도우와 맥 지원 [[c:ez-app]]",
+      "sub": "*무료*, *wasfun.lol* [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "무료",
+        "Windows / Mac",
+        "카드마다 평가",
+        "리롤 확률",
+        "상점에 빌드"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-532.webm",
+      "say": "8분 57초, 사망 [[c:ka-death-kills]]",
+      "sub": "*8:57* 사망 [[c:ka-death-kills]]",
+      "from": 3.5,
+      "seconds": 4.35,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-532.webm",
+      "say": "영혼 상태로 두 명 처치 [[c:ka-death-kills]]",
+      "sub": "영혼 상태, *두 명* 처치 [[c:ka-death-kills]]",
+      "from": 7.85,
+      "seconds": 4.35
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-585.webm",
+      "say": "9분 51초, 먼저 한 명 [[c:ka-kill-timeline]]",
+      "sub": "*9:51* 먼저 *한 명* [[c:ka-kill-timeline]]",
+      "from": 2.9,
+      "seconds": 8.0
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-585.webm",
+      "say": "사망하고 2초 안에 두 번째 [[c:ka-death-kills]]",
+      "sub": "사망 후 *두 번째* [[c:ka-death-kills]]",
+      "from": 10.9,
+      "seconds": 8.0
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-655.webm",
+      "say": "11분 1초, 같은 패턴 [[c:ka-kill-timeline]]",
+      "sub": "*11:01*, 같은 패턴 [[c:ka-kill-timeline]]",
+      "from": 3.2,
+      "seconds": 6.2
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-655.webm",
+      "say": "사망 2초 뒤, 또 한 명 [[c:ka-death-kills]]",
+      "sub": "사망 *2초* 뒤 또 한 명 [[c:ka-death-kills]]",
+      "from": 9.4,
+      "seconds": 6.2
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-758.webm",
+      "say": "12분 44초, 이번엔 살아서 더블킬 [[c:ka-kill-timeline]] [[c:ka-death-kills]]",
+      "sub": "*12:44* 생존, *더블킬* [[c:ka-kill-timeline]] [[c:ka-death-kills]]",
+      "from": 3.4,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-758.webm",
+      "say": "대천사의 포옹과 실체화 장비, 마나 천삼백 [[c:ka-mana-items]]",
+      "sub": "대천사+실체화: 마나 *1300* [[c:ka-mana-items]]",
+      "from": 9.9,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-896.webm",
+      "say": "15분 2초, 여섯 번째 더블킬 [[c:ka-kill-timeline]]",
+      "sub": "*15:02*, *6*번째 더블킬 [[c:ka-kill-timeline]]",
+      "from": 3.4,
+      "seconds": 7.3
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-896.webm",
+      "say": "표기 수치로 주문력 백사에서 백삼십 [[c:ka-nmnp-math]]",
+      "sub": "표기 수치: 주문력 *104 → 130* [[c:ka-nmnp-math]]",
+      "from": 10.7,
+      "seconds": 7.3
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "이십오 킬, 넥서스 파괴 [[c:ka-game]]",
+      "sub": "*25*킬, 넥서스 파괴 [[c:ka-game]]",
+      "from": 19.0
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "카서스로 이 증강, 다른 활용법 아시나요?",
+      "sub": "다른 *활용법* 아시나요?"
+    }
+  ]
+}

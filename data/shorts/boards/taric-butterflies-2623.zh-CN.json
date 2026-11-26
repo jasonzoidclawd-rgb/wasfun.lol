@@ -1,0 +1,659 @@
+{
+  "header": [
+    "瓦洛兰之盾 16 杀 [[c:ta-game]]",
+    "辅助 × 迷人蝴蝶 [[c:ta-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "guide": "/zh-CN/augments/enchanting-butterflies",
+  "clip_starts": {
+    "taric-222.webm": 222.0,
+    "taric-636.webm": 636.0,
+    "taric-793.webm": 793.0,
+    "taric-821.webm": 821.0
+  },
+  "kills": {
+    "claim": "ta-kill-timeline",
+    "times": [
+      106.6,
+      200.0,
+      254.0,
+      256.6,
+      272.1,
+      351.3,
+      378.6,
+      457.8,
+      486.8,
+      612.9,
+      641.7,
+      654.0,
+      799.2,
+      830.1,
+      838.6,
+      846.4
+    ]
+  },
+  "card_font": "zh-CN",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "辅助，十六杀 [[c:ta-game]]",
+      "sub": "*辅助*，*16* 杀 [[c:ta-game]]",
+      "from": 28.9,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "img/taric_love_glamorus_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "全场十个人里最多，四分十四秒先来一个双杀 [[c:ta-game]] [[c:ta-kill-timeline]]",
+      "sub": "*10* 人里*最多*，*4:14* 双杀 [[c:ta-kill-timeline]]",
+      "from": 33.0,
+      "seconds": 6.9
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "这局的四个强化符文，选择顺序回放里看不到 [[c:ta-augments]]",
+      "sub": "四个强化符文（*顺序不明*） [[c:ta-augments]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "核心是迷人蝴蝶：治疗或护盾队友，身边就会聚集蝴蝶 [[c:ta-butterfly-text]]",
+      "sub": "*迷人蝴蝶*：治疗／护盾队友 → *蝴蝶* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "攒满七只，下一次打到敌方英雄就全部射出去 [[c:ta-butterfly-text]]",
+      "sub": "攒满 *7* 只 → *全部射出* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "第一只五十到一百，看等级，之后每只打百分之七十五 [[c:ta-butterfly-text]]",
+      "sub": "首只 *50–100*，之后每只 *75%* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "伤害还吃法强、额外生命，和治疗护盾强度 [[c:ta-butterfly-text]]",
+      "sub": "加成：法强、额外生命、*治疗和护盾强度* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "蛋白粉奶昔：额外护甲和魔抗越高，治疗和护盾强度越高 [[c:ta-protein-text]]",
+      "sub": "*蛋白粉奶昔*：护甲魔抗 → *治疗和护盾强度* [[c:ta-protein-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "全心为你：对队友的治疗和护盾再加百分之三十 [[c:ta-card-text]]",
+      "sub": "*全心为你*：对队友 *+30%* [[c:ta-card-text]]",
+      "reveal": 2
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "至高天诺言：多一个召唤师技能，传送到队友身边给护盾 [[c:ta-card-text]]",
+      "sub": "*至高天诺言*：传送到队友身边 + *护盾* [[c:ta-card-text]]",
+      "reveal": 3
+    },
+    {
+      "kind": "cards",
+      "tag": "据回放记录重绘",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝴蝶",
+          "text": "为友方英雄提供<healing>治疗</healing>或<shield>护盾</shield>时，会在你周围聚集<keyword>蝴蝶</keyword>。<br>收集7只<keyword>蝴蝶</keyword>后，对一个敌方英雄造成伤害时将它们全部发射出去，以造成<magicDamage>50–100（+10% 法强）（+1% 额外生命值）（随治疗和护盾强度提高）魔法伤害</magicDamage>，后续命中造成75%伤害。 [[c:ta-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白粉奶昔",
+          "text": "获得<healing>25%（每 100 额外护甲 +35%）（每 100 额外魔法抗性 +35%）治疗和护盾强度</healing>，基于额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔抗</scaleMR>。 [[c:ta-card-text]]",
+          "tags": [
+            "功能",
+            "复原力"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全心为你",
+          "text": "你的<healing>治疗</healing>和<shield>护盾</shield>在用在一个友军身上时会变强30%。 [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "己方"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "至高天诺言",
+          "text": "获得15%治疗和护盾强度。获得<spellName>至高天诺言</spellName>作为一个召唤师技能。<br><br><rules><active>警惕</active><br>传送至你的友军并在着陆时提供持续3秒的<shield>100–250（+100% 法强）（+10% 额外生命值）护盾值</shield>。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "复原力",
+            "功能"
+          ]
+        }
+      ],
+      "say": "wasfun 免费，Windows、Mac 都能用 [[c:ez-app]]",
+      "sub": "*免费*，去 *wasfun.lol* 下载 [[c:ez-app]]",
+      "reveal": 0,
+      "chips": [
+        "免费",
+        "Windows／Mac",
+        "每张卡标评级",
+        "重骰概率",
+        "出装进商店"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-636.webm",
+      "say": "十分四十二秒，一个人头 [[c:ta-kill-timeline]]",
+      "sub": "*10:42* 一个人头 [[c:ta-kill-timeline]]",
+      "from": 2.5,
+      "seconds": 6.0,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-636.webm",
+      "say": "给队友的治疗一万三，护盾五千一 [[c:ta-teammates]]",
+      "sub": "队友治疗 *13,107*，护盾 *5,108* [[c:ta-teammates]]",
+      "from": 8.5,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-636.webm",
+      "say": "十分五十四秒，又一个 [[c:ta-kill-timeline]]",
+      "sub": "*10:54* 又一个 [[c:ta-kill-timeline]]",
+      "from": 15.0,
+      "seconds": 7.0
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "最后的六件装备 [[c:ta-build]]",
+      "sub": "最后的*六件装备* [[c:ta-build]]",
+      "from": 1.0,
+      "seconds": 3.0,
+      "build": {
+        "title": "最后的六件装备 [[c:ta-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "img/3084_tank_t4_heartsteel.png",
+            "name": "心之钢"
+          },
+          {
+            "image": "img/3121_fimbulwinter.png",
+            "name": "末日寒冬"
+          },
+          {
+            "image": "img/1033_base_t1_magicmantle.png",
+            "name": "抗魔斗篷"
+          },
+          {
+            "image": "img/3047_class_t2_ninjatabi.png",
+            "name": "铁板靴"
+          },
+          {
+            "image": "img/2502_unendingdespair.png",
+            "name": "无终恨意"
+          },
+          {
+            "image": "img/3075_tank_t3_thornmail.png",
+            "name": "荆棘之甲"
+          }
+        ]
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "三件加起来，护甲一百五 [[c:ta-build]]",
+      "sub": "护甲 *25 + 50 + 75 = 150* [[c:ta-build]]",
+      "from": 4.0,
+      "seconds": 4.0,
+      "build": {
+        "title": "最后的六件装备 [[c:ta-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "img/3084_tank_t4_heartsteel.png",
+            "name": "心之钢"
+          },
+          {
+            "image": "img/3121_fimbulwinter.png",
+            "name": "末日寒冬"
+          },
+          {
+            "image": "img/1033_base_t1_magicmantle.png",
+            "name": "抗魔斗篷"
+          },
+          {
+            "image": "img/3047_class_t2_ninjatabi.png",
+            "name": "铁板靴"
+          },
+          {
+            "image": "img/2502_unendingdespair.png",
+            "name": "无终恨意"
+          },
+          {
+            "image": "img/3075_tank_t3_thornmail.png",
+            "name": "荆棘之甲"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "十七级，击杀全场第一，第二名十四杀 [[c:ta-game]]",
+      "sub": "*17* 级，击杀*第一*（第二名 *14*） [[c:ta-game]]",
+      "from": 8.0,
+      "seconds": 4.9,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "十三分五十秒，第一个 [[c:ta-kill-timeline]]",
+      "sub": "*13:50* 第一个 [[c:ta-kill-timeline]]",
+      "from": 6.0,
+      "seconds": 6.0,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "总治疗三万九千零二，是第二名的三点四二倍 [[c:ta-teammates]]",
+      "sub": "总治疗 *39,002*，第二名的 *3.42 倍* [[c:ta-teammates]]",
+      "from": 12.0,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "十六杀五死四十一助攻，十七级 [[c:ta-game]]",
+      "sub": "*16* / *5* / *41*，*17* 级 [[c:ta-game]]",
+      "from": 18.5,
+      "seconds": 6.1
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "十四分零六秒，三杀 [[c:ta-kill-timeline]]",
+      "sub": "*14:06* *三杀* [[c:ta-kill-timeline]]",
+      "from": 24.6,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 0.9,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "主水晶爆了。辅助拿这张，你会怎么出装？弹幕告诉我",
+      "sub": "你会*怎么出装*？",
+      "from": 29.0,
+      "seconds": 5.0
+    }
+  ]
+}
