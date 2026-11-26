@@ -1174,5 +1174,13 @@
     "source_ref": "The running client's /lol-match-history/v1/games/465923362 (gameMode KIWI, gameDuration 856 s) and /game-timelines/465923362, read 2026-11-26: CHAMPION_KILL events with Taric (participantId 5) as killer at 106.6, 200.0, 254.0, 256.6, 272.1, 351.3, 378.6, 457.8, 486.8, 612.9, 641.7, 654.0, 799.2, 830.1, 838.6, 846.4 s (16); the two chains are the multikill windows of scripts/replay_clips.py record (kills at most 10 s apart); replay header DOUBLE_KILLS 2, TRIPLE_KILLS 1, LARGEST_MULTI_KILL 3 (the second double is presumably counted inside the triple; not claimed). Game length 855.9 s. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
     "checked_at": "2026-11-26",
     "patch": "26.23"
+  },
+  {
+    "id": "tenacity-definition",
+    "text": "韌性：縮短緩速和暈眩等控制效果的持續時間；不影響滯空或壓制。（Riot 裝備關鍵字：減少暈眩、緩速、嘲諷、恐懼、沉默、致盲、沉睡、變形和硬控場的作用時間。）韌性不加物防、魔防或生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon latest (content-metadata 16.23.8418428) game/zh_tw/data/menu/en_us/lol.stringtable.json, read 2026-11-27: key game_dynamicmenutext_[attributes]_tenacity (stat tooltip) and item_keyworddefinition_tenacity (item keyword); en_us equivalents say 'Reduces the duration of crowd control debuffs, such as Slows and Stuns. Does not affect Airborne or Suppression.' The last sentence (no armor, magic resist or health) follows from the definition naming only durations; how several tenacity sources combine is not stated there and is not claimed.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
   }
 ]

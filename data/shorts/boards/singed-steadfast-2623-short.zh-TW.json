@@ -37,11 +37,11 @@
       "kind": "clip",
       "clip": "singed-1892.webm",
       "seconds": 3.4,
-      "say": "亦加堅定，韌性加百分之二十 [[c:steadfast-presence]]",
-      "sub": "亦加堅定：韌性 *+20%* [[c:steadfast-presence]]",
+      "say": "亦加堅定，物防魔防加一成六 [[c:steadfast-presence]]",
+      "sub": "亦加堅定：物防魔防 *+16%* [[c:steadfast-presence]]",
       "graphic": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
-        "text": "韌性 +20%　物防魔防 +16% [[c:steadfast-presence]]",
+        "text": "物防魔防 +16%　韌性 +20% [[c:steadfast-presence]]",
         "at": 0.2
       },
       "from": 8.2
@@ -50,11 +50,11 @@
       "kind": "clip",
       "clip": "singed-1892.webm",
       "seconds": 3.4,
-      "say": "血掉到四成以下，直接翻倍 [[c:steadfast-presence]]",
+      "say": "血掉到四成以下，全部翻倍 [[c:steadfast-presence]]",
       "sub": "生命 *< 40%*：效果*翻倍* [[c:steadfast-presence]]",
       "graphic": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
-        "text": "韌性 +40%　物防魔防 +32% [[c:steadfast-presence]]",
+        "text": "物防魔防 +32%　韌性 +40% [[c:steadfast-presence]]",
         "at": 0.0
       },
       "from": 11.6
@@ -63,8 +63,8 @@
       "kind": "clip",
       "clip": "singed-1892.webm",
       "seconds": 3.1,
-      "say": "越殘越硬，再疊水星之靴三成 [[c:steadfast-presence]] [[c:sg-mercury-tenacity]]",
-      "sub": "越殘越硬＋水星之靴 *30%* [[c:steadfast-presence]] [[c:sg-mercury-tenacity]]",
+      "say": "韌性不是變硬，是被控的時間變短 [[c:tenacity-definition]]",
+      "sub": "韌性：被控時間*變短*，不是變硬 [[c:tenacity-definition]]",
       "from": 15.0
     },
     {
