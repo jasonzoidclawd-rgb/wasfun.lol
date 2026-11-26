@@ -30,6 +30,7 @@ export const copy = {
   overlay: "Overlay",
   behavior: "Behaviour",
   retention: "Retention",
+  channels: "Channels",
   revenue: "Revenue",
   health: "Data health",
   sessions: "Site sessions",
