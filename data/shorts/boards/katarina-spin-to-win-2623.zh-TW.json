@@ -87,8 +87,13 @@
       "clip": "kat-631.webm",
       "from": 22.8,
       "seconds": 4.9,
-      "say": "這張增幅，你還會給誰？",
-      "sub": "這張增幅，你還會*給誰*？"
+      "say": "換作你，出裝怎麼選？",
+      "sub": "換作你，出裝*怎麼選*？"
     }
-  ]
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
 }

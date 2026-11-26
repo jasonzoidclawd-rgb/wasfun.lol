@@ -29,10 +29,10 @@ eases in a row of item icons over the top of the footage, and "zoom": {"at", "sc
 "五連殺" announcement big) and holds; "punches": [{"at", "scale"}] bump into the footage for
 0.4 s with a small shake (a kill landing). "transition": "whip" | "zoom" | "flash" (or
 {"kind", "seconds"}) carries the scene in from the scene before's last frame. "sticker": {"image", "at"} pops a sticker (a Riot
-emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice"} lays a
+emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice", "fade_out"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
-at the end; a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
+over the last "fade_out" seconds (1.5; 0 for a film that loops); a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
 moment. "say" and "end" are optional: a scene without a
 voice line lasts its "seconds" and its "sub" is spread over them.
 
@@ -565,6 +565,13 @@ def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tup
         out.append((round(start, 3), round(start + length_s, 3), float(music.get("volume", 0.2)) * float(factor)))
         start += length_s
     return out
+
+
+def bed_fade(total: float, music: dict) -> str:
+    """The bed's fade-out at the end of the film: "fade_out" seconds (default 1.5); 0 keeps it at full level to
+    the last frame, for a film made to loop (its bed file is cut to loop at the same length)."""
+    seconds = float(music.get("fade_out", 1.5))
+    return f",afade=t=out:st={max(total - seconds, 0):.3f}:d={seconds}" if seconds > 0 else ""
 
 
 GAME_UNDER_VOICE = 0.18  # about 15 dB under a voice line: at 0.45 the fights drowned the English voice (2026-11-22)
@@ -1396,9 +1403,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     inputs, graph, mixed = [], [f"[1:a]{same}[base]"], ["[base]"]
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(fetch(music["file"], cache, base))]
-        fade = max(total - 1.5, 0)
-        graph.append(f"[2:a]atrim=0:{total:.3f},{same},volume='{bed_expression(bed_gains(scenes_, lengths, music))}':eval=frame,"
-                     f"afade=t=out:st={fade:.3f}:d=1.5[bed]")
+        graph.append(f"[2:a]atrim=0:{total:.3f},{same},volume='{bed_expression(bed_gains(scenes_, lengths, music))}':eval=frame"
+                     f"{bed_fade(total, music)}[bed]")
         mixed.append("[bed]")
     for number, (at, sound, gain) in enumerate(cues):
         inputs += ["-i", str(fetch(sound, cache, base))]

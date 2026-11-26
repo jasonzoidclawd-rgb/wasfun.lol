@@ -1,0 +1,100 @@
+{
+  "header": [
+    "WHEN KATARINA GETS [[c:kspin-game]]",
+    "SPIN TO WIN [[c:kspin-game]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+0%",
+  "guide": "/augments/spin-to-win",
+  "clip_starts": {
+    "kat-566.webm": 566.0,
+    "kat-631.webm": 631.0
+  },
+  "kills": {
+    "claim": "kspin-kills",
+    "times": [
+      89.4,
+      92.9,
+      138.9,
+      170.3,
+      315.9,
+      361.4,
+      366.1,
+      374.2,
+      584.6,
+      586.5,
+      589.7,
+      649.3,
+      650.8,
+      653.6,
+      770.5,
+      776.1,
+      817.9,
+      829.9,
+      830.6
+    ]
+  },
+  "caption_width": 40,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 13.6,
+      "seconds": 5.0,
+      "say": "Katarina this game: nineteen kills, the most champion damage. [[c:kspin-game]]",
+      "sub": "Katarina: *19 kills*, top damage [[c:kspin-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 18.6,
+      "seconds": 5.0,
+      "say": "Spin To Win: her spin abilities deal thirty percent more. [[c:kspin-game]] [[c:spin-to-win]]",
+      "sub": "*Spin To Win*: spins +30% damage [[c:spin-to-win]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/spintowin_small.png",
+        "text": "Spin abilities +30% damage, +30 haste [[c:spin-to-win]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 23.6,
+      "seconds": 5.2,
+      "say": "Fifty percent on the ultimate. Triple kill in five seconds. [[c:spin-to-win]] [[c:kspin-kills]]",
+      "sub": "Ult *+50%*, triple in 5 s [[c:spin-to-win]] [[c:kspin-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 14.3,
+      "seconds": 4.0,
+      "say": "A minute later, again. [[c:kspin-kills]]",
+      "sub": "A minute later, *again* [[c:kspin-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 18.3,
+      "seconds": 4.5,
+      "say": "Another triple kill, inside five seconds. [[c:kspin-kills]]",
+      "sub": "*Within 5 s*, another triple [[c:kspin-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 22.8,
+      "seconds": 4.9,
+      "say": "Your turn: how would you build it?",
+      "sub": "Your turn: *how would you build it*?"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
+}
