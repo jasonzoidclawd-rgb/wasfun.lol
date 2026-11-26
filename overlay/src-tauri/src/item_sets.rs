@@ -357,6 +357,9 @@ pub enum ImportOutcome {
 pub(crate) trait ItemSetClient {
     async fn champ_select_session(&self) -> Result<Value, String>;
     async fn gameflow_session(&self) -> Result<Value, String>;
+    /// The player's own account document (summoner id), for an import once
+    /// champion select is over.
+    async fn current_summoner(&self) -> Result<Value, String>;
     async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String>;
     async fn write_item_sets(&self, summoner_id: u64, list: &Value) -> Result<(), String>;
 }
@@ -402,6 +405,40 @@ pub(crate) async fn import_with(
         Err(_) => HOWLING_ABYSS_MAP_ID,
     };
     let placement = Placement { champion_id, summoner_id: player.summoner_id, map_id };
+    (write_sets(client, placement, specs, Ranks::Keep).await, Some(placement))
+}
+
+/// The summoner id in a `/lol-summoner/v1/current-summoner` document; None
+/// when it is missing or not a positive whole number.
+pub fn summoner_id_of(summoner: &Value) -> Option<u64> {
+    summoner.get("summonerId").and_then(Value::as_u64).filter(|id| *id > 0)
+}
+
+/// The same import for an overlay that started after champion select (the
+/// player opened it in game): there is no champion select session to name the
+/// player, so the summoner id comes from the client's account document and the
+/// champion from the game itself (`champion_id`, the live player data the
+/// overlay already reads). Same write, same checks on the player's own sets.
+pub(crate) async fn import_in_game_with(
+    client: &impl ItemSetClient,
+    champion_id: u32,
+    specs: &[SetSpec],
+) -> (ImportOutcome, Option<Placement>) {
+    if champion_id == 0 || check_specs(specs).is_err() {
+        return (ImportOutcome::BadRequest, None);
+    }
+    let summoner_id = match client.current_summoner().await {
+        Ok(summoner) => match summoner_id_of(&summoner) {
+            Some(id) => id,
+            None => return (ImportOutcome::NoSummoner, None),
+        },
+        Err(_) => return (ImportOutcome::ClientUnavailable, None),
+    };
+    let map_id = match client.gameflow_session().await {
+        Ok(gameflow) => session_map_id(&gameflow),
+        Err(_) => HOWLING_ABYSS_MAP_ID,
+    };
+    let placement = Placement { champion_id, summoner_id, map_id };
     (write_sets(client, placement, specs, Ranks::Keep).await, Some(placement))
 }
 
@@ -603,6 +640,7 @@ mod tests {
     struct FakeClient {
         session: Result<Value, String>,
         gameflow: Result<Value, String>,
+        summoner: Result<Value, String>,
         reads: Mutex<Vec<Result<Value, String>>>,
         write_ok: bool,
         calls: Mutex<Vec<&'static str>>,
@@ -617,6 +655,7 @@ mod tests {
                     "myTeam": [{ "cellId": 1, "championId": 901, "summonerId": 4242 }],
                 })),
                 gameflow: Ok(json!({ "gameData": { "queue": { "mapId": 12 } } })),
+                summoner: Ok(json!({ "summonerId": 4242, "puuid": "not-used" })),
                 reads: Mutex::new(reads),
                 write_ok: true,
                 calls: Mutex::new(Vec::new()),
@@ -642,6 +681,11 @@ mod tests {
         async fn gameflow_session(&self) -> Result<Value, String> {
             self.calls.lock().unwrap().push("gameflow");
             self.gameflow.clone()
+        }
+
+        async fn current_summoner(&self) -> Result<Value, String> {
+            self.calls.lock().unwrap().push("summoner");
+            self.summoner.clone()
         }
 
         async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String> {
@@ -681,6 +725,60 @@ mod tests {
         assert_eq!(written["itemSets"][1]["associatedMaps"], json!([12]));
     }
 
+    fn import_in_game(client: &FakeClient, champion_id: u32) -> (ImportOutcome, Option<Placement>) {
+        tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap()
+            .block_on(import_in_game_with(client, champion_id, &[spec("wasfun.lol: Crit")]))
+    }
+
+    #[test]
+    fn an_overlay_started_in_game_writes_the_sets_for_the_players_champion() {
+        let before = list(vec![players_set("a")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(before.clone())]);
+
+        let (outcome, placement) = import_in_game(&client, 901);
+
+        assert_eq!(outcome, ImportOutcome::Written);
+        // No champion select session is asked for; the player comes from the account document.
+        assert_eq!(client.calls(), ["summoner", "gameflow", "read", "write", "read"]);
+        assert_eq!(placement, Some(Placement { champion_id: 901, summoner_id: 4242, map_id: 12 }));
+        let written = &client.writes()[0];
+        assert_eq!(written["itemSets"][0], players_set("a"));
+        assert_eq!(written["itemSets"][1]["associatedChampions"], json!([901]));
+        assert_eq!(written["itemSets"][1]["associatedMaps"], json!([12]));
+    }
+
+    #[test]
+    fn an_in_game_import_without_the_player_writes_nothing() {
+        let mut client = FakeClient::new(vec![Ok(list(vec![]))]);
+        client.summoner = Ok(json!({ "puuid": "x" }));
+        assert_eq!(import_in_game(&client, 901), (ImportOutcome::NoSummoner, None));
+        client.summoner = Ok(json!({ "summonerId": 0 }));
+        assert_eq!(import_in_game(&client, 901), (ImportOutcome::NoSummoner, None));
+        client.summoner = Err("down".to_string());
+        assert_eq!(import_in_game(&client, 901), (ImportOutcome::ClientUnavailable, None));
+        assert_eq!(import_in_game(&client, 0), (ImportOutcome::BadRequest, None));
+        assert!(client.writes().is_empty());
+    }
+
+    #[test]
+    fn in_game_import_keeps_the_players_list_whole_like_the_champion_select_one() {
+        let before = list(vec![players_set("a"), players_set("b")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(list(vec![players_set("a")]))]);
+
+        assert_eq!(import_in_game(&client, 901).0, ImportOutcome::Restored);
+        assert_eq!(client.writes()[1], before);
+    }
+
+    #[test]
+    fn reads_the_summoner_id_only_when_it_is_a_positive_number() {
+        assert_eq!(summoner_id_of(&json!({ "summonerId": 4242 })), Some(4242));
+        for bad in [json!({}), json!({ "summonerId": 0 }), json!({ "summonerId": "4242" }), json!({ "summonerId": -1 })] {
+            assert_eq!(summoner_id_of(&bad), None, "{bad}");
+        }
+    }
+
     #[test]
     fn writes_nothing_when_the_list_cannot_be_read() {
         for answer in [Err("down".to_string()), Ok(json!({})), Ok(json!({ "itemSets": null }))] {
@@ -718,6 +816,7 @@ mod tests {
         impl ItemSetClient for RestoreRefused {
             async fn champ_select_session(&self) -> Result<Value, String> { self.0.champ_select_session().await }
             async fn gameflow_session(&self) -> Result<Value, String> { self.0.gameflow_session().await }
+            async fn current_summoner(&self) -> Result<Value, String> { self.0.current_summoner().await }
             async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String> { self.0.read_item_sets(summoner_id).await }
             async fn write_item_sets(&self, summoner_id: u64, list: &Value) -> Result<(), String> {
                 self.0.write_item_sets(summoner_id, list).await?;

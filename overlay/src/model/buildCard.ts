@@ -195,3 +195,28 @@ export function buildCardWanted(live: Pick<LivePlayerData, "game_time" | "is_dea
 export function buildCardVisible(wanted: boolean, lastWantedAt: number, now: number): boolean {
   return wanted || (lastWantedAt > 0 && now - lastWantedAt < BUILD_CARD_LINGER_MS);
 }
+
+/**
+ * The player's choice for the in-game card (tray: "Build card in game"):
+ * `auto` is the shop moments above, `always` keeps it up for the whole game,
+ * `hidden` never shows it. The words are the ones the app sends
+ * (`BuildCardMode` in settings.rs).
+ */
+export type BuildCardMode = "auto" | "always" | "hidden";
+
+/** The mode a word from the app names; anything else is the default, `auto`. */
+export function buildCardMode(word: unknown): BuildCardMode {
+  return word === "always" || word === "hidden" ? word : "auto";
+}
+
+/**
+ * Whether the card is drawn over the game. `auto` follows the shop moments
+ * (`atShop`) and stays away when the champion's build is already in the game's
+ * shop (`buildInShop`); `always` is the player asking for it, so the shop copy
+ * does not hide it; `hidden` wins over everything.
+ */
+export function buildCardShown(mode: BuildCardMode, atShop: boolean, buildInShop: boolean): boolean {
+  if (mode === "hidden") return false;
+  if (mode === "always") return true;
+  return atShop && !buildInShop;
+}
