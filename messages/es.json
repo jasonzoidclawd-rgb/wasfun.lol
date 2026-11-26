@@ -1381,7 +1381,7 @@
     "thisGameEmpty": "Toca “Tomé esta” debajo de la carta que tomes. Las cartas se borran para la siguiente pantalla.",
     "level": "Nv. {level}",
     "extraScreen": "Extra",
-    "thisGameLine": "victorias {win}% entre todos los campeones · {offered} cartas ofrecidas",
+    "thisGameLine": "{offered} cartas ofrecidas",
     "undoLast": "Deshacer la última",
     "newGame": "Nueva partida",
     "pandoraForGame": "según lo que tienes",
@@ -1501,7 +1501,7 @@
       "following": "Sigue campeones, con alertas cuando cambian sus letras",
       "history": "Las letras de campeones del parche anterior, rangos de puesto y tus partidas guardadas",
       "everythingMember": "Todo lo de Miembro",
-      "overlayFull": "wasfun.app completo: tasas, probabilidades de tirada, Esta partida registrada sola, orden de build y controles de diseño",
+      "overlayFull": "wasfun.app completo: probabilidades de tirada, Esta partida registrada sola, orden de build y controles de diseño",
       "pandora": "Caja de Pandora calificada según lo que tienes"
     }
   },

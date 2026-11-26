@@ -13,7 +13,7 @@ import { memberExtrasEnabled } from "@/lib/plans/flags";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
-import { checkoutEnabled, displayPrices, TRIAL_DAYS } from "@/lib/billing/config";
+import { checkoutEnabled, displayPrices, trialOffered, TRIAL_DAYS } from "@/lib/billing/config";
 import { FREE_PLANS_ANON, SIGN_IN_BONUS } from "@/lib/champion-plans/meter";
 import { safeNextPath } from "@/lib/auth/redirects";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -288,7 +288,7 @@ export default async function AccountPage({
           checkout={checkout}
           viewer={viewer}
           trialDays={TRIAL_DAYS}
-          trialEligible={!billing}
+          trialEligible={!billing && trialOffered()}
           freePlans={FREE_PLANS_ANON}
           signedInPlans={signed}
           signInNext={afterSignIn}

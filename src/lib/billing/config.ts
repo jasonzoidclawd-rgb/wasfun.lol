@@ -6,6 +6,7 @@
  * Membership page offers invite codes only and the billing routes 404.
  */
 import { parsePrice } from "@/lib/plans/config";
+import { paddleConfig } from "./paddle";
 
 export type Interval = "month" | "year";
 
@@ -59,19 +60,32 @@ export function stripeConfig(env: Record<string, string | undefined> = process.e
  */
 export function checkoutEnabled(env: Record<string, string | undefined> = process.env): boolean {
   const p = displayPrices(env);
-  const cfg = stripeConfig(env);
-  return (
+  const common =
     env.NEXT_PUBLIC_WASFUN_CHECKOUT === "on" &&
-    cfg !== null &&
-    cfg.prices.month !== null &&
-    cfg.prices.year !== null &&
-    cfg.webhookSecret !== null &&
     !!env.SUPABASE_SERVICE_ROLE_KEY?.trim() &&
     !!env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
     p.month !== null &&
-    p.year !== null
-  );
+    p.year !== null;
+  if (!common) return false;
+  if (billingProvider(env) === "paddle") {
+    const pc = paddleConfig(env);
+    return pc !== null && pc.prices.month !== null && pc.prices.year !== null && pc.webhookSecret !== null && pc.clientToken !== null;
+  }
+  const cfg = stripeConfig(env);
+  return cfg !== null && cfg.prices.month !== null && cfg.prices.year !== null && cfg.webhookSecret !== null;
 }
+
+export type BillingProvider = "stripe" | "paddle";
+
+/**
+ * Which provider the billing routes use. Stripe unless WASFUN_BILLING_PROVIDER
+ * is exactly "paddle" (Stripe does not open accounts in Taiwan; see paddle.ts).
+ */
+export const billingProvider = (env: Record<string, string | undefined> = process.env): BillingProvider =>
+  env.WASFUN_BILLING_PROVIDER?.trim() === "paddle" ? "paddle" : "stripe";
+
+/** A free trial is offered only through Stripe: a Paddle trial lives on the price, so it could not be limited to one per account. */
+export const trialOffered = (env: Record<string, string | undefined> = process.env): boolean => billingProvider(env) === "stripe";
 
 export const intervalOf = (priceId: string | null | undefined, cfg: StripeConfig): Interval | null =>
   priceId && priceId === cfg.prices.month ? "month" : priceId && priceId === cfg.prices.year ? "year" : null;

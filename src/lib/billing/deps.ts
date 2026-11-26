@@ -8,8 +8,10 @@ import { createServiceClient, requireActiveEntitlement } from "@/lib/entitlement
 import { createClient } from "@/lib/supabase/server";
 import { localizedUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
-import { checkoutEnabled, stripeConfig } from "./config";
+import { checkoutEnabled, stripeConfig, type BillingProvider } from "./config";
 import type { BillingDeps } from "./handlers";
+import { createPaddlePortalUrl, fetchPaddleSubscription, paddleConfig } from "./paddle";
+import type { PaddleDeps } from "./paddle-handlers";
 import { MissingUserError, type EntitlementTarget } from "./sync";
 
 type Service = ReturnType<typeof createServiceClient>;
@@ -28,7 +30,8 @@ function check<T>(result: { data: T; error: DbError }): T {
   return result.data;
 }
 
-export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store"]> {
+/** `provider` only labels the entitlement note; the billing columns hold either provider's ids. */
+export function supabaseBillingStore(db: Service, provider: BillingProvider = "stripe"): ReturnType<BillingDeps["store"]> {
   return {
     async userForCustomer(customerId) {
       const data = check(await db.from("billing_customers").select("user_id").eq("stripe_customer_id", customerId).maybeSingle());
@@ -85,7 +88,7 @@ export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store
                 expires_at: target.expiresAt,
                 billing_subscription_id: subscriptionId,
                 billing_event_at: eventAt,
-                note: `stripe:${subscriptionId}`,
+                note: `${provider}:${subscriptionId}`,
               },
               { onConflict: "billing_subscription_id", ignoreDuplicates: true },
             )
@@ -130,7 +133,7 @@ export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store
               billing_subscription_id: subscriptionId,
               billing_event_at: eventAt,
               revoked_by: "billing",
-              note: `stripe:${subscriptionId}`,
+              note: `${provider}:${subscriptionId}`,
             },
             { onConflict: "billing_subscription_id", ignoreDuplicates: true },
           )
@@ -143,12 +146,11 @@ export function supabaseBillingStore(db: Service): ReturnType<BillingDeps["store
 
 let stripeClient: Stripe | null = null;
 
-export function createBillingDeps(): BillingDeps {
+type SharedDeps = Omit<BillingDeps, "config" | "stripe" | "store">;
+
+function sharedDeps(): SharedDeps {
   return {
     enabled: () => checkoutEnabled(),
-    config: () => stripeConfig(),
-    stripe: () => (stripeClient ??= new Stripe(stripeConfig()!.secretKey)),
-    store: () => supabaseBillingStore(createServiceClient()),
     currentUser: async () => {
       try {
         const {
@@ -172,5 +174,29 @@ export function createBillingDeps(): BillingDeps {
     url: (path, locale) => localizedUrl(path, locale as Locale),
     now: () => new Date(),
     log: (message, detail) => console.error(`[billing] ${message}`, detail ?? {}),
+  };
+}
+
+export function createBillingDeps(): BillingDeps {
+  return {
+    ...sharedDeps(),
+    config: () => stripeConfig(),
+    stripe: () => (stripeClient ??= new Stripe(stripeConfig()!.secretKey)),
+    store: () => supabaseBillingStore(createServiceClient(), "stripe"),
+  };
+}
+
+export function createPaddleDeps(): PaddleDeps {
+  return {
+    ...sharedDeps(),
+    config: () => paddleConfig(),
+    paddle: () => {
+      const cfg = paddleConfig()!;
+      return {
+        subscription: (id) => fetchPaddleSubscription(cfg, id),
+        portalUrl: (customerId) => createPaddlePortalUrl(cfg, customerId),
+      };
+    },
+    store: () => supabaseBillingStore(createServiceClient(), "paddle"),
   };
 }

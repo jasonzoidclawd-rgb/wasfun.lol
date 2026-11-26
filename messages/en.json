@@ -1381,7 +1381,7 @@
     "thisGameEmpty": "Tap “Took this” under the card you take. The cards clear for the next screen.",
     "level": "Lv {level}",
     "extraScreen": "Extra",
-    "thisGameLine": "win {win}% across all champions · {offered} cards offered",
+    "thisGameLine": "{offered} cards offered",
     "undoLast": "Undo last",
     "newGame": "New game",
     "pandoraForGame": "for what you hold",
@@ -1501,7 +1501,7 @@
       "following": "Follow champions, with alerts when their letters move",
       "history": "Last patch's champion letters, rank ranges, and your saved games",
       "everythingMember": "Everything in Member",
-      "overlayFull": "Full wasfun.app: rates, reroll odds, This game logged by itself, build order, and layout controls",
+      "overlayFull": "Full wasfun.app: reroll odds, This game logged by itself, build order, and layout controls",
       "pandora": "Pandora's Box graded for what you hold"
     }
   },

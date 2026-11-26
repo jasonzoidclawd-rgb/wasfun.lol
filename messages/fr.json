@@ -1381,7 +1381,7 @@
     "thisGameEmpty": "Touchez « Pris » sous la carte que vous prenez. Les cartes s'effacent pour l'écran suivant.",
     "level": "Niv. {level}",
     "extraScreen": "Bonus",
-    "thisGameLine": "victoire {win}% tous champions · {offered} cartes proposées",
+    "thisGameLine": "{offered} cartes proposées",
     "undoLast": "Annuler le dernier",
     "newGame": "Nouvelle partie",
     "pandoraForGame": "selon ce que vous avez",
@@ -1501,7 +1501,7 @@
       "following": "Suivez des champions, avec des alertes quand leurs lettres changent",
       "history": "Lettres des champions du patch précédent, fourchettes de rang et vos parties enregistrées",
       "everythingMember": "Tout ce qui est inclus dans Membre",
-      "overlayFull": "wasfun.app complet : taux, chances de relance, Cette partie enregistrée automatiquement, ordre de build et réglages de disposition",
+      "overlayFull": "wasfun.app complet : chances de relance, Cette partie enregistrée automatiquement, ordre de build et réglages de disposition",
       "pandora": "La Boîte de Pandore notée selon ce que vous avez"
     }
   },

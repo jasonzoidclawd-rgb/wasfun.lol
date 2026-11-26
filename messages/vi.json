@@ -1381,7 +1381,7 @@
     "thisGameEmpty": "Chạm “Đã lấy” dưới thẻ bạn chọn. Các thẻ sẽ được xóa cho màn hình tiếp theo.",
     "level": "Cấp {level}",
     "extraScreen": "Thêm",
-    "thisGameLine": "thắng {win}% trên mọi tướng · {offered} thẻ được đưa ra",
+    "thisGameLine": "{offered} thẻ được đưa ra",
     "undoLast": "Hoàn tác lượt cuối",
     "newGame": "Trận mới",
     "pandoraForGame": "theo những gì bạn đang có",
@@ -1501,7 +1501,7 @@
       "following": "Theo dõi tướng, kèm thông báo khi hạng của họ thay đổi",
       "history": "Hạng tướng của bản trước, khoảng hạng và các trận bạn đã lưu",
       "everythingMember": "Mọi thứ trong gói Thành viên",
-      "overlayFull": "wasfun.app đầy đủ: tỉ lệ, xác suất đổi lại, Trận này tự động ghi, thứ tự lên đồ và tùy chỉnh bố cục",
+      "overlayFull": "wasfun.app đầy đủ: xác suất đổi lại, Trận này tự động ghi, thứ tự lên đồ và tùy chỉnh bố cục",
       "pandora": "Hộp Pandora được xếp hạng theo những gì bạn đang có"
     }
   },
