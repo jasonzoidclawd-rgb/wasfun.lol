@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.24.8416789+branch.main.content.beta",
-  "observed_at": "2026-11-25T16:11:20.338382Z",
+  "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
+  "observed_at": "2026-11-26T00:51:05.172930Z",
   "events": [
     {
       "entity_type": "augment",
@@ -46,8 +46,8 @@
         }
       },
       "after": {},
-      "detected_at": "2026-11-25T16:11:20.338382Z",
-      "source_patch_label": "pbe-cycle-16.24.8416789+branch.main.content.beta",
+      "detected_at": "2026-11-26T00:51:05.172930Z",
+      "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -92,8 +92,8 @@
           "DelayTime": 0.25
         }
       },
-      "detected_at": "2026-11-25T16:11:20.338382Z",
-      "source_patch_label": "pbe-cycle-16.24.8416789+branch.main.content.beta",
+      "detected_at": "2026-11-26T00:51:05.172930Z",
+      "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.png",
@@ -134,8 +134,8 @@
         "pool.enabled": true,
         "pool.listed": true
       },
-      "detected_at": "2026-11-25T16:11:20.338382Z",
-      "source_patch_label": "pbe-cycle-16.24.8416789+branch.main.content.beta",
+      "detected_at": "2026-11-26T00:51:05.172930Z",
+      "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
