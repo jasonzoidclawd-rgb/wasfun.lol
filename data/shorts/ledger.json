@@ -1182,5 +1182,21 @@
     "source_ref": "CommunityDragon latest (content-metadata 16.23.8418428) game/zh_tw/data/menu/en_us/lol.stringtable.json, read 2026-11-27: key game_dynamicmenutext_[attributes]_tenacity (stat tooltip) and item_keyworddefinition_tenacity (item keyword); en_us equivalents say 'Reduces the duration of crowd control debuffs, such as Slows and Stuns. Does not affect Airborne or Suppression.' The last sentence (no armor, magic resist or health) follows from the definition naming only durations; how several tenacity sources combine is not stated there and is not claimed.",
     "checked_at": "2026-11-27",
     "patch": "26.23"
+  },
+  {
+    "id": "sg-build-order",
+    "text": "同一場辛吉德的成裝順序（每 30 秒讀一次，時間是「這個時間點已經有」）：6:00 黎安卓的折磨、8:30 瑞萊的冰晶節杖、11:30 時光之杖、14:30 峽谷製造者、16:00 虛空之杖、19:00 千變萬化之賈克修；18:30 貪婪護脛不見、26:00 賈克修不見、水星之靴出現。9 分鐘那次雙殺時身上已經有黎安卓和瑞萊。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay of TW2-465119092.rofl (16.23) opened 2026-11-27, paused at every 30 s from 30 to 1950 s, Singed's items read from the Replay API /liveclientdata/playerlist (.shorts-review/singed-2623/build-order.json, tools/build_order.py). First seen: 6653 at 360 s, 3116 at 510, 6657 at 690, 4633 at 870, 3135 at 960, Jak'Sho at 1140; 貪婪護脛 gone at 1110, Jak'Sho gone and 3111 present at 1560. Each time is the first 30 s sample that shows the item, so the purchase happened in the 30 s before. Whether items that disappeared were sold or changed by an augment is not shown.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sg-trundle-kills",
+    "text": "同一場，17:55 特朗德擊殺辛吉德（茂凱助攻）；31:15 辛吉德擊殺特朗德，沒有人助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465119092, read 2026-11-27: CHAMPION_KILL 1074.7 s killer 9 (特朗德, championId 48) victim 1 (辛吉德) assists [6 茂凱]; 1875.3 s killer 1 victim 9, assists []. Recorded banners: 特朗德 擊殺了 辛吉德！ and 辛吉德 擊殺了 特朗德！ (read from frames 2026-11-27).",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
   }
 ]
