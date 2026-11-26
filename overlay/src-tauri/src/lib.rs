@@ -22,6 +22,7 @@ pub mod ocr;
 mod overlay_data;
 mod read_cache;
 mod release_install;
+mod replay_stats;
 mod sanitize;
 mod screen_recording;
 pub mod settings;

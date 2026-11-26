@@ -75,3 +75,6 @@ riot-discovery/
 
 # build-time icon downloads (scripts/fetch-icons.mjs)
 public/assets/icons/
+
+# Local analysis output with player data (match findings, 2026-11-27); never commit.
+.wasfun-analysis/
