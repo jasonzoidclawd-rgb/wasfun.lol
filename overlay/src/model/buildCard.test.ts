@@ -4,6 +4,8 @@ import {
   BUILD_CARD_LINGER_MS,
   EARLY_GAME_SECONDS,
   buildCard,
+  buildCardMode,
+  buildCardShown,
   buildCardVisible,
   buildCardWanted,
   cardItemIds,
@@ -133,5 +135,28 @@ describe("buildCardWanted / buildCardVisible", () => {
     expect(buildCardVisible(false, 0, 1000)).toBe(false);
     expect(buildCardVisible(false, 1000, 1000 + BUILD_CARD_LINGER_MS - 1)).toBe(true);
     expect(buildCardVisible(false, 1000, 1000 + BUILD_CARD_LINGER_MS)).toBe(false);
+  });
+});
+
+describe("buildCardMode / buildCardShown", () => {
+  it("reads the app's words and treats anything else as auto", () => {
+    expect(buildCardMode("always")).toBe("always");
+    expect(buildCardMode("hidden")).toBe("hidden");
+    expect(buildCardMode("auto")).toBe("auto");
+    for (const word of [undefined, null, "", "Always", 3]) expect(buildCardMode(word)).toBe("auto");
+  });
+
+  it("auto shows at the shop moments, and not when the build is in the game's shop", () => {
+    expect(buildCardShown("auto", true, false)).toBe(true);
+    expect(buildCardShown("auto", true, true)).toBe(false);
+    expect(buildCardShown("auto", false, false)).toBe(false);
+  });
+
+  it("always stays up at any time, even with the build in the shop", () => {
+    for (const atShop of [true, false]) for (const inShop of [true, false]) expect(buildCardShown("always", atShop, inShop)).toBe(true);
+  });
+
+  it("hidden never shows", () => {
+    for (const atShop of [true, false]) for (const inShop of [true, false]) expect(buildCardShown("hidden", atShop, inShop)).toBe(false);
   });
 });

@@ -10,7 +10,8 @@ import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
 import { Badge, type BadgeCombo, type BadgeSwap } from "./Badge";
 import { BuildCardView } from "./BuildCard";
-import { buildCard, cardItemIds } from "../model/buildCard";
+import { buildCard, buildCardShown, cardItemIds } from "../model/buildCard";
+import { useBuildCardMode } from "./useBuildCardMode";
 import { useBuildCardVisible } from "./useBuildCardVisible";
 import { itemIconCache, useItemIcons } from "./useItemIcons";
 import { iconStatus } from "./clientIcons";
@@ -271,6 +272,9 @@ export default function Overlay() {
     [fetched, live],
   );
   const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
+  // The player's tray choice: at the shop (default), kept on screen, or hidden.
+  const cardMode = useBuildCardMode();
+  const cardShown = buildCardShown(cardMode, cardVisible, buildInShop);
   const itemIcons = useItemIcons(card ? cardItemIds(card) : []);
 
   const positions = useMemo(() => badgePositions(viewport, scan.cardCount), [viewport, scan.cardCount]);
@@ -387,7 +391,7 @@ export default function Overlay() {
           );
         })}
 
-      {inFront && mayhemLive && cardVisible && !scan.pickOpen && card && !buildInShop && (
+      {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
         <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
       )}
 

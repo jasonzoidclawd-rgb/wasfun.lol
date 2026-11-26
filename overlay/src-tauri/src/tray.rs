@@ -20,6 +20,7 @@ pub const TRAY_VISIBILITY: &str = "visibility";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_TEAMMATES: &str = "teammates";
+pub const TRAY_BUILD_CARD: &str = "build-card";
 pub const TRAY_SHARING: &str = "sharing";
 pub const TRAY_SHARE_CARD: &str = "share-card";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
@@ -35,6 +36,8 @@ const SCREEN_RECORDING_SETTINGS: &str =
 
 pub const CHECK_FOR_UPDATES_EVENT: &str = "check-for-updates";
 pub const TOGGLE_DIAGNOSTICS_EVENT: &str = "toggle-diagnostics";
+/// Carries the build card mode word ("auto", "always", "hidden") to the overlay.
+pub const BUILD_CARD_MODE_EVENT: &str = "build-card-mode";
 
 /// Windows cuts a tray tooltip at 127 UTF-16 units; leave room for the title.
 const MAX_STATUS_CHARS: usize = 90;
@@ -45,6 +48,9 @@ struct ItemSetsSwitch(CheckMenuItem<Wry>);
 
 /// The tray's teammates check mark (`teammates.rs`).
 struct TeammatesSwitch(CheckMenuItem<Wry>);
+
+/// The tray's build card line, whose text names the mode a click leaves.
+struct BuildCardSwitch(MenuItem<Wry>);
 
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
@@ -98,6 +104,13 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         app.state::<SettingsState>().get().teammate_scores,
         None::<&str>,
     )?;
+    let build_card = MenuItem::with_id(
+        app,
+        TRAY_BUILD_CARD,
+        app.state::<SettingsState>().get().build_card.menu_label(),
+        true,
+        None::<&str>,
+    )?;
     let sharing = MenuItem::with_id(app, TRAY_SHARING, "Game sharing…", true, None::<&str>)?;
     let share_card = MenuItem::with_id(app, TRAY_SHARE_CARD, "Share last game…", true, None::<&str>)?;
     let updates = MenuItem::with_id(
@@ -125,6 +138,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &diagnostics,
             &item_sets,
             &teammates,
+            &build_card,
             &sharing,
             &share_card,
             &PredefinedMenuItem::separator(app)?,
@@ -162,6 +176,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     });
     app.manage(ItemSetsSwitch(item_sets));
     app.manage(TeammatesSwitch(teammates));
+    app.manage(BuildCardSwitch(build_card));
     app.manage(crate::visibility::ToggleItem(visibility));
     Ok(())
 }
@@ -227,6 +242,25 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             });
             if saved.is_err() {
                 let _ = switch.0.set_checked(!wanted);
+            }
+        }
+        TRAY_BUILD_CARD => {
+            // Auto → kept on screen → hidden → auto. The line names the mode
+            // now in force; the overlay is told the new one, and nothing
+            // changes (line included) if it cannot be saved.
+            let line = app.state::<BuildCardSwitch>();
+            let state = app.state::<SettingsState>();
+            let settings = state.get();
+            let next = settings.build_card.next();
+            if state
+                .set(crate::settings::Settings {
+                    build_card: next,
+                    ..settings
+                })
+                .is_ok()
+            {
+                let _ = line.0.set_text(next.menu_label());
+                let _ = app.emit(BUILD_CARD_MODE_EVENT, next.word());
             }
         }
         TRAY_SHARING => {
@@ -315,6 +349,7 @@ mod tests {
     fn events_match_what_the_frontend_listens_for() {
         assert_eq!(CHECK_FOR_UPDATES_EVENT, "check-for-updates");
         assert_eq!(TOGGLE_DIAGNOSTICS_EVENT, "toggle-diagnostics");
+        assert_eq!(BUILD_CARD_MODE_EVENT, "build-card-mode");
     }
 
     #[test]

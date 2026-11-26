@@ -10,6 +10,50 @@ use std::sync::Mutex;
 
 pub const SETTINGS_FILE_NAME: &str = "settings.json";
 
+/// When the in-game build card shows over the game (the tray has the switch,
+/// `tray.rs`; the card itself is `BuildCardView` in the frontend).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum BuildCardMode {
+    /// At the shop: the first minute and while the player is dead, and only
+    /// when the champion's build is not already in the game's shop.
+    #[default]
+    Auto,
+    /// Whenever the game runs, even with the build in the shop.
+    Always,
+    /// Never over the game.
+    Hidden,
+}
+
+impl BuildCardMode {
+    /// The mode the tray's click switches to.
+    pub fn next(self) -> Self {
+        match self {
+            Self::Auto => Self::Always,
+            Self::Always => Self::Hidden,
+            Self::Hidden => Self::Auto,
+        }
+    }
+
+    /// The tray's line for this mode; clicking it picks the next one.
+    pub fn menu_label(self) -> &'static str {
+        match self {
+            Self::Auto => "Build card in game: at the shop (click: keep on screen)",
+            Self::Always => "Build card in game: kept on screen (click: hide)",
+            Self::Hidden => "Build card in game: hidden (click: at the shop)",
+        }
+    }
+
+    /// The word the frontend receives (`build-card-mode` event, `get_settings`).
+    pub fn word(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Always => "always",
+            Self::Hidden => "hidden",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
@@ -23,6 +67,8 @@ pub struct Settings {
     /// score and in-team label in champion select (`teammates.rs`). The tray
     /// has the switch.
     pub teammate_scores: bool,
+    /// When the build card shows over the game (`BuildCardMode`).
+    pub build_card: BuildCardMode,
 }
 
 impl Default for Settings {
@@ -33,6 +79,7 @@ impl Default for Settings {
             auto_check_updates: true,
             import_item_sets: true,
             teammate_scores: true,
+            build_card: BuildCardMode::Auto,
         }
     }
 }
@@ -142,6 +189,7 @@ mod tests {
             auto_check_updates: false,
             import_item_sets: false,
             teammate_scores: false,
+            build_card: BuildCardMode::Hidden,
         };
 
         let saved = state.set(wanted.clone()).unwrap();
@@ -159,6 +207,28 @@ mod tests {
         assert_eq!(on_disk["auto_check_updates"], false);
         assert_eq!(on_disk["import_item_sets"], false);
         assert_eq!(on_disk["teammate_scores"], false);
+        assert_eq!(on_disk["build_card"], "hidden");
+    }
+
+    #[test]
+    fn the_build_card_defaults_to_the_shop_moments_and_cycles_through_all_three() {
+        assert_eq!(Settings::default().build_card, BuildCardMode::Auto);
+        // A settings file from before the switch existed keeps the old behaviour.
+        assert_eq!(parse_settings(r#"{"overlay_enabled": true}"#).build_card, BuildCardMode::Auto);
+        let mut mode = BuildCardMode::Auto;
+        let mut seen = Vec::new();
+        for _ in 0..3 {
+            seen.push(mode.word());
+            mode = mode.next();
+        }
+        assert_eq!(seen, ["auto", "always", "hidden"]);
+        assert_eq!(mode, BuildCardMode::Auto);
+        // The word the frontend gets is the one written to the file.
+        for mode in [BuildCardMode::Auto, BuildCardMode::Always, BuildCardMode::Hidden] {
+            assert_eq!(serde_json::to_value(mode).unwrap(), mode.word());
+        }
+        // An unknown word reads as the whole file's defaults, not a crash.
+        assert_eq!(parse_settings(r#"{"build_card": "sideways"}"#), Settings::default());
     }
 
     #[test]
