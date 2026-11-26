@@ -188,6 +188,8 @@ def poll(limit: int, dry_run: bool) -> int:
     since = sources["since"]
     new = 0
     for creator in sources["creators"]:
+        if creator.get("chrome_only"):  # read by the daily Chrome task (creator-distill skill), not here
+            continue
         seen = set(state["seen"].setdefault(creator["id"], {}))
         try:
             uploads = list_uploads(creator, state)

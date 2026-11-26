@@ -126,22 +126,25 @@ or touch the login; on a captcha or login wall, stop and report (no bypass).
    transcript (keep it in the session, never in the repo).
 5. Distill each transcript with steps 1-6 above (`creator` = erdeng-binggan,
    `video_id` = note id, url without the token), then add the id to xhs-seen.json.
-6. Then do "YouTube via Chrome" below in the same tab (owner request 2026-11-22: the daily
-   task covers 防御塔质检员 and 显眼煲 too), and only then close the tabs you opened. If
+6. Then do "YouTube via Chrome" and "Bilibili via Chrome" below in the same tab (owner requests
+   2026-11-22 and 2026-11-26), and only then close the tabs you opened. If
    `list_connected_browsers` comes back empty, wait a few seconds and ask once more before
    reporting that no browser is connected.
 
 ## YouTube via Chrome (same daily task)
 
 Owner request 2026-11-22: the daily task also reads the YouTube creators in
-data/creators/sources.json (防御塔质检员 `fytzjy`, 显眼煲 `xianyanbao`). The cloud can't reach
-YouTube (proxy 403), so read them in the same Mini Chrome tab, read only, after 二等饼干.
+data/creators/sources.json (防御塔质检员 `fytzjy`, 显眼煲 `xianyanbao`; since 2026-11-26 also the
+top Korean and Chinese channels, `chrome_only`). The cloud can't reach YouTube (proxy 403), so read
+them in the same Mini Chrome tab, read only, after 二等饼干.
 
 1. On any youtube.com page, `fetch('/feeds/videos.xml?channel_id=<id>')` in `javascript_tool`
    and cut the text with regex (DOMParser is blocked by Trusted Types). fytzjy's channel id is
    `UCZUcBH8A0cEhHGPfr3ZWnlA`. Keep `{videoId, published, title, views}`.
 2. New = ids not in data/creators/yt-seen.json for that creator and published on or after `since`.
-   Per channel read at most **2**, the most-viewed first; skip pure win-rate or news-poll titles.
+   Per channel read at most its `cap` (default **2**), the most-viewed first; skip pure win-rate or
+   news-poll titles. The feed has no view counts for Shorts: read them from the channel's `/shorts`
+   tab (`ytInitialData` → `shortsLockupViewModel.overlayMetadata`).
    Mark the other new ids `skipped-cap` so the next run only looks at newer uploads.
 3. Open `https://www.youtube.com/watch?v=<id>` (navigate on its own, then batch). The Shorts have
    no caption tracks; read the burned-in subtitles with a contact sheet instead of one zoom per
@@ -151,13 +154,42 @@ YouTube (proxy 403), so read them in the same Mini Chrome tab, read only, after 
    at the top left. One `zoom` of 1080x500 then reads ~18 subtitles. Find the band first with a
    sheet of 8 whole frames at 0.4 scale (fytzjy: y 395-465 when the title bar is on top, 422-478
    when it is not; xianyanbao: 462-500). The video canvas is not tainted on YouTube.
+   Also read the first ~10 comments (POST `/youtubei/v1/next` with the comment section's
+   continuation token, `commentEntityPayload.properties.content`). 포베 pins a comment that states
+   the trigger condition and the arithmetic; treat it as part of the transcript (`t` = `0:00`).
+   Korean (`lang` ko): write the claim in zh-TW and add "韓文由我們讀，無母語校對" to the evidence
+   note; the reading itself stays 未驗證.
 4. Distill with "For each transcript" (`creator` = the sources.json id, `video_id` = the video id,
    url `https://www.youtube.com/watch?v=<id>`), then record the id in yt-seen.json as `claims` or
    `no-claims`.
 
+## Bilibili via Chrome (same daily task)
+
+Owner request 2026-11-26 ("start syphoning the top korean and chinese channels"). Bilibili creators
+in sources.json (`platform` bilibili, `mid`) are read in the same Mini Chrome (logged in), read only,
+after YouTube. Never like, coin, follow, comment or send danmaku.
+
+1. Open `https://space.bilibili.com/<mid>/video`, then in `javascript_tool`
+   `fetch('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid=<mid>', {credentials:'include'})`
+   (`x/space/wbi/arc/search` answers -403 unsigned). Archive items:
+   `modules.module_dynamic.major.archive` {bvid, title, stat.play (text such as 18.9万)}, `modules.module_author.pub_ts`.
+2. New = bvids not in data/creators/bili-seen.json for that creator, published on or after `since`;
+   read at most `cap`, the most-played first; mark the rest `skipped-cap`. Skip win-rate titles.
+3. Per video: `x/web-interface/view?bvid=` (aid, cid, desc), the top 12 hot comments
+   `x/v2/reply?type=1&oid=<aid>&sort=1&ps=12`, and subtitles from `x/player/wbi/v2?aid=&cid=`
+   (`data.subtitle.subtitles[].subtitle_url`) when there are any. Most of these videos have no
+   subtitles and are voice over gameplay: then the transcript is the title, desc and comments only,
+   and the summary says the voice was not read (gap). Tool output blocks some query strings:
+   replace `=&?%` in text you return.
+4. Distill with "For each transcript" (`video_id` = bvid, url `https://www.bilibili.com/video/<bvid>`),
+   then record the bvid in bili-seen.json as `claims` / `no-claims`.
+
 ## Output
 
 End with a short zh-TW summary for the owner: per video, how many claims and
-their statuses, and the one or two most interesting verified or needs_test items.
+their statuses, and the one or two most interesting verified or needs_test items. For the Korean and
+Chinese top channels also give, per video read, one idea we could cut from Jason's own replays
+(structure and idea only: never their footage, script or voice) and any question their comments ask
+that our augment pages do not answer.
 Do not edit site code, public/data/ or guides here: publishing verified claims to
 pages is a separate, reviewed step.
