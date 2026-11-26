@@ -1,5 +1,5 @@
 import { proportion, MIN_SAMPLE } from "@/lib/vitals/behavior";
-import type { DemographicsReading } from "@/lib/vitals/demographics";
+import type { Demographic, DemographicsReading } from "@/lib/vitals/demographics";
 import { ownVisitsNote } from "./copy";
 import styles from "./vitals.module.css";
 
@@ -17,6 +17,16 @@ function share(users: number, total: number): string {
   if (r.rate === null) return "—";
   const p = (x: number) => whole.format(x * 100);
   return total < MIN_SAMPLE ? `${p(r.rate)}% · too few` : `${p(r.rate)}% (${p(r.low!)}–${p(r.high!)})`;
+}
+
+/** One line per reason, naming every row it covers (age, gender and interests share one). */
+function gapGroups(items: Demographic[]): [string, string[]][] {
+  const groups = new Map<string, string[]>();
+  for (const item of items) {
+    const why = item.status === "gap" ? item.why : "GA4 did not answer this request";
+    groups.set(why, [...(groups.get(why) ?? []), item.label]);
+  }
+  return Array.from(groups);
 }
 
 export function DemographicsSection({ reading }: { reading: DemographicsReading }) {
@@ -43,7 +53,7 @@ export function DemographicsSection({ reading }: { reading: DemographicsReading 
     </div>
     <h3>What cannot be read yet</h3>
     <ul>
-      {missing.map((item) => <li key={item.dimension}>{item.label}: {item.status === "gap" ? item.why : "GA4 did not answer this request"}.</li>)}
+      {gapGroups(missing).map(([why, labels]) => <li key={why}>{labels.join(", ")}: {why}.</li>)}
       {DEMOGRAPHIC_GAPS.map((gap) => <li key={gap}>{gap}</li>)}
     </ul>
   </section>;

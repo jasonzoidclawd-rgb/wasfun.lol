@@ -19,7 +19,7 @@ describe("Demographics section", () => {
     expect(html).toContain("84% (77–89)");
     expect(html).toContain("too few");
     expect(html).toContain("Not placed by GA4");
-    expect(html).toMatch(/Age: GA4 places nobody here: age, gender and interests need Google signals/);
+    expect(html).toMatch(/Age, Gender, Interests: GA4 places nobody here: age, gender and interests need Google signals/);
     expect(html).toContain("YouTube Analytics API");
     expect(html).not.toMatch(/>0%</);
   });
