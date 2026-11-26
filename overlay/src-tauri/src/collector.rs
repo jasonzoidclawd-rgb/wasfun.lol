@@ -74,10 +74,10 @@ const WIDE_PLAYERS_KEPT: usize = 5000;
 /// champion select panel reads teammates' recent games and shares those games
 /// in the same anonymous form (`teammates.rs`, 2026-11-07). 4: the terms say
 /// the app also reads and shares other players' recent games (the wide lane,
-/// 2026-11-18) and name the new daily cap. 5: the terms say the app reads
-/// three numbers per player from replays the player saved (replay_stats.rs,
-/// 2026-11-27).
-pub const CONSENT_VERSION: u8 = 5;
+/// 2026-11-18) and name the new daily cap. The terms that add the three
+/// replay numbers (replay_stats.rs) keep version 4: players are not asked
+/// again for them (owner decision 2026-11-27).
+pub const CONSENT_VERSION: u8 = 4;
 /// How often the collector looks at the client while it is allowed to.
 pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
 /// Games read per tick, so a first look at 20 games spreads over minutes.
