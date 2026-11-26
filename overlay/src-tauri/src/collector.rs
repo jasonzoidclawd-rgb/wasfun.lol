@@ -6,8 +6,10 @@
 //! - The app does nothing until the player accepts the sharing terms, shown at
 //!   launch; declining quits. `CONSENT_VERSION` asks again when what is sent
 //!   changes. There is no pause: sharing stops by uninstalling.
-//! - Reads match-history pages and game pages only, with GETs
-//!   (`CLIENT_READS`), and never while a game or champion select runs.
+//! - Reads match-history pages, game pages and the saved-replay folder's
+//!   path only, with GETs (`CLIENT_READS`), and never while a game or
+//!   champion select runs. From replays of games it already shared it takes
+//!   three numbers per player (`replay_stats.rs`).
 //! - The game pages the champion select teammate table reads (`teammates.rs`)
 //!   are queued here too, in the same de-identified form as `snowball` games
 //!   without contributor rounds, at most `TEAMMATE_DAILY_LIMIT` a day (owner
@@ -40,6 +42,10 @@ use crate::sanitize::{
     game_hash, is_mayhem_game, participant_augments, sanitize_match, ContributorRound,
     MatchCatalog, MatchSource, SafeMatchExport,
 };
+use crate::replay_stats::{
+    pending_replays, read_metadata, replay_players, ReplayStatsAnswer, ReplayStatsGame,
+    REPLAY_STATS_PATH,
+};
 use crate::upload_queue::UploadQueue;
 
 /// Nobody plays more Mayhem games than this in a day; more is a broken client
@@ -68,7 +74,9 @@ const WIDE_PLAYERS_KEPT: usize = 5000;
 /// champion select panel reads teammates' recent games and shares those games
 /// in the same anonymous form (`teammates.rs`, 2026-11-07). 4: the terms say
 /// the app also reads and shares other players' recent games (the wide lane,
-/// 2026-11-18) and name the new daily cap.
+/// 2026-11-18) and name the new daily cap. The terms that add the three
+/// replay numbers (replay_stats.rs) keep version 4: players are not asked
+/// again for them (owner decision 2026-11-27).
 pub const CONSENT_VERSION: u8 = 4;
 /// How often the collector looks at the client while it is allowed to.
 pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
@@ -76,6 +84,9 @@ pub const TICK_INTERVAL: Duration = Duration::from_secs(60);
 const GAMES_PER_TICK: usize = 3;
 /// Game hashes remembered as sent: a day's own, teammates' and wide-lane games, several times over.
 const SENT_GAMES_KEPT: usize = 4000;
+const REPLAYS_KEPT: usize = 1000;
+/// A replay whose game the server cannot take yet is offered again after this.
+const REPLAY_RETRY_AFTER: Duration = Duration::from_secs(3600);
 /// Augment screens a game can hold (four picks plus Headliner extras).
 pub const MAX_SCREENS: u8 = 6;
 /// Screens recorded per pick: the first one plus rerolls.
@@ -100,11 +111,13 @@ fn api_endpoint_from_env(path: &str) -> Result<String, String> {
 }
 
 /// Every client path the collector reads, all with GET. Pinned by a test.
-pub const CLIENT_READS: [&str; 4] = [
+/// The last one is where the client keeps saved replays (replay_stats.rs).
+pub const CLIENT_READS: [&str; 5] = [
     "/lol-gameflow/v1/gameflow-phase",
     "/lol-summoner/v1/current-summoner",
     "/lol-match-history/v1/products/lol/{puuid}/matches?begIndex=0&endIndex=20",
     "/lol-match-history/v1/games/{gameId}",
+    "/lol-replays/v1/rofls/path",
 ];
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
@@ -117,6 +130,8 @@ struct CollectorSettings {
     teammate_exported_today: u16,
     wide_exported_today: u16,
     sent_games: VecDeque<String>,
+    /// Shared games whose replay numbers were sent, or whose replay cannot be read.
+    replay_sent: VecDeque<String>,
     /// The anonymous upload key wasfun.lol issued this install.
     device_token: Option<String>,
 }
@@ -140,6 +155,16 @@ impl CollectorSettings {
         self.sent_games.push_back(hash);
         while self.sent_games.len() > SENT_GAMES_KEPT {
             self.sent_games.pop_front();
+        }
+    }
+
+    fn remember_replay_sent(&mut self, hash: String) {
+        if self.replay_sent.contains(&hash) {
+            return;
+        }
+        self.replay_sent.push_back(hash);
+        while self.replay_sent.len() > REPLAYS_KEPT {
+            self.replay_sent.pop_front();
         }
     }
 }
@@ -208,6 +233,8 @@ struct CollectorRuntime {
     /// Games from the history still to read, newest first.
     pending: VecDeque<String>,
     wide: WideRuntime,
+    /// Replays the server asked for again later, with when they were last sent.
+    replay_waiting: HashMap<String, std::time::Instant>,
 }
 
 /// The wide lane's state, in memory only: it starts empty with each launch.
@@ -876,6 +903,10 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
     if !runtime.pending.is_empty() {
         return Ok(()); // the player's own games come first
     }
+    // A replay that fails to send waits for a later tick; it never stops the rest.
+    if let Err(error) = send_replay_stats(state, &client, &mut runtime.replay_waiting).await {
+        eprintln!("collector: replay numbers not sent: {error}");
+    }
     if let Ok(mut seeds) = state.wide_seeds.lock() {
         for page in seeds.drain(..) {
             runtime.wide.add_players(&page, WIDE_DEPTH);
@@ -893,6 +924,74 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
         }
     }
     read_wide_games(state, &client, &mut runtime.wide, &catalog).await
+}
+
+/// Sends the replay-only numbers (replay_stats.rs) of shared games the player
+/// saved a replay of. A replay that cannot be read is not tried again; one the
+/// server cannot take yet, or that failed to send, waits `REPLAY_RETRY_AFTER`.
+async fn send_replay_stats(
+    state: &CollectorState,
+    client: &LcuClient,
+    waiting: &mut HashMap<String, std::time::Instant>,
+) -> Result<(), String> {
+    let directory = match client.get_json(CLIENT_READS[4]).await? {
+        serde_json::Value::String(path) if !path.trim().is_empty() => PathBuf::from(path),
+        _ => return Ok(()),
+    };
+    waiting.retain(|_, sent| sent.elapsed() < REPLAY_RETRY_AFTER);
+    let (shared, mut skip) = state.read(|settings| {
+        (
+            settings.sent_games.iter().cloned().collect::<HashSet<_>>(),
+            settings.replay_sent.iter().cloned().collect::<HashSet<_>>(),
+        )
+    });
+    skip.extend(waiting.keys().cloned());
+    let mut games = Vec::new();
+    for (path, hash) in pending_replays(&directory, &shared, &skip, std::time::SystemTime::now()) {
+        match read_metadata(&path).ok().as_ref().and_then(replay_players) {
+            Some(players) => games.push(ReplayStatsGame { game_hash: hash, players }),
+            None => state.update(|settings| settings.remember_replay_sent(hash))?,
+        }
+    }
+    if games.is_empty() {
+        return Ok(());
+    }
+    // Whatever the answer (an older server without this route, a network
+    // failure), these wait an hour before they are offered again.
+    for game in &games {
+        waiting.insert(game.game_hash.clone(), std::time::Instant::now());
+    }
+    let token = device_token(state).await?;
+    let response = reqwest::Client::builder()
+        .user_agent(crate::USER_AGENT)
+        .timeout(Duration::from_secs(15))
+        .build()
+        .map_err(|error| error.to_string())?
+        .post(api_endpoint_from_env(REPLAY_STATS_PATH)?)
+        .bearer_auth(token)
+        .json(&serde_json::json!({ "games": games }))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?;
+    let status = response.status();
+    if status.as_u16() == 400 {
+        // The server will never take these: do not send them again.
+        for game in &games {
+            state.update(|settings| settings.remember_replay_sent(game.game_hash.clone()))?;
+        }
+        return Err("HTTP 400: replay numbers refused".to_string());
+    }
+    let answer: ReplayStatsAnswer = response
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())?;
+    for hash in answer.done {
+        waiting.remove(&hash);
+        state.update(|settings| settings.remember_replay_sent(hash))?;
+    }
+    Ok(())
 }
 
 /// The reads the history loops make of the client.
@@ -1266,6 +1365,7 @@ mod tests {
                 "/lol-summoner/v1/current-summoner",
                 "/lol-match-history/v1/products/lol/{puuid}/matches?begIndex=0&endIndex=20",
                 "/lol-match-history/v1/games/{gameId}",
+                "/lol-replays/v1/rofls/path",
             ]
         );
     }
