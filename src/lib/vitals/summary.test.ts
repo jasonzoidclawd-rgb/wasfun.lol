@@ -12,7 +12,7 @@ describe("vitals summary (the five lines on top, for Jason and for Claude)", () 
       status: "ok", start: "2026-10-28", end: "2026-11-26", detailAvailable: true, augmentSections: [], augmentLinks: { to: [], section: [] },
       templates: [{ template: "augment", views: 72, engagedSeconds: 720, events: { internal_link: 6 } }],
       changes: [{ id: "augment next step", shipped: "2026-11-26", live: "2026-11-27", what: "x", template: "augment", window: null,
-        metrics: [{ metric: "next_page", before: "—", after: "—", verdict: "too-early" }] }],
+        metrics: [{ metric: "next_page", before: "—", after: "—", verdict: "too-early" }], days: [] }],
     },
   });
 

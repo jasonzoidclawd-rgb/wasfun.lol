@@ -130,8 +130,22 @@ describe("the dashboard sections render the readings", () => {
       augmentSections: [], augmentLinks: { to: [], section: [] },
       changes: [{ id: "#9", shipped: "2026-11-24", live: "2026-11-25", what: "x", template: "augment",
         window: { before: ["2026-11-21", "2026-11-23"], after: ["2026-11-25", "2026-11-30"] },
-        metrics: [{ metric: "scroll", before: "40% (40/100)", after: "60% (60/100)", verdict: "up", tested: true }] }],
+        metrics: [{ metric: "scroll", before: "40% (40/100)", after: "60% (60/100)", verdict: "up", tested: true }],
+        days: [
+          { day: "2026-11-25", n: 1, views: 12, thin: true, metrics: [{ metric: "scroll",
+            day: { count: 7, total: 12, text: "58.3% · 7/12 · too few", thin: true },
+            since: { count: 7, total: 12, text: "58.3% · 7/12 · too few", thin: true, verdict: "thin" } }] },
+          { day: "2026-11-26", n: 2, views: 88, thin: false, metrics: [{ metric: "scroll",
+            day: { count: 53, total: 88, text: "60.2% · 53/88", thin: false },
+            since: { count: 60, total: 100, text: "60% (50–69) · 60/100", thin: false, verdict: "up" } }] },
+        ] }],
     } }));
+    expect(behavior).toContain("Day by day since 2026-11-25 · 2 of 14 days");
+    expect(behavior).toContain("1 · 2026-11-25 · too few to read");
+    expect(behavior).toContain("60% (50–69) · 60/100 · Higher, beyond chance (95%)");
+    // the real ledger: the augment next step (#482) is live, so its suggestion is on hold, not repeated
+    expect(behavior).toContain("Done, measuring.");
+    expect(behavior).not.toContain("Add a next step beside");
     expect(behavior).toContain("45% (38–52) · 90/200");
     expect(behavior).toContain("25% · 3/12 · too few");
     expect(behavior).toContain("Needs the GA4 custom dimension");
@@ -150,5 +164,91 @@ describe("the dashboard sections render the readings", () => {
     expect(retention).toContain("No whole Sunday-to-Saturday week since 2026-11-21 yet");
     expect(retention).not.toContain("Unavailable");
     expect(retention).not.toMatch(/NaN|undefined/);
+  });
+});
+
+describe("a change read day by day since it went live", () => {
+  const change = { id: "#2", shipped: "2026-12-10", live: "2026-12-11", what: "test", template: "augment", metrics: ["scroll", "next_page", "engaged_seconds"] };
+  const daily: Record<string, [number, number, number, number]> = {
+    // views, scroll (90%), internal_link, engaged seconds
+    "20261211": [100, 70, 20, 4000],
+    "20261212": [10, 9, 1, 300],
+    "20261213": [100, 60, 10, 3000],
+  };
+  const request = async <T,>(_method: string, data: object): Promise<T> => {
+    const first = (data as { requests: { dimensions: { name: string }[] }[] }).requests[0];
+    if (first.dimensions[0].name === "date") {
+      return { reports: [
+        { rows: Object.entries(daily).flatMap(([day, [, scroll, links]]) => [
+          row([day, "/ko/augments/bees", "scroll"], scroll), row([day, "/augments/bees", "internal_link"], links)]) },
+        { rows: Object.entries(daily).map(([day, [views, , , seconds]]) => row([day, "/augments/bees"], views, seconds)) },
+      ] } as T;
+    }
+    return { reports: [
+      { rows: [row(["/augments/bees", "scroll"], 50), row(["/augments/bees", "internal_link"], 10)] },
+      { rows: [row(["/augments/bees"], 100, 3000)] },
+    ] } as T;
+  };
+  const seen = new Map([["scroll", "2026-11-21"], ["page_view", "2026-11-21"], ["internal_link", "2026-11-21"]]);
+
+  it("gives each day its count and denominator, a running total with its range, and marks thin days", async () => {
+    const result = await checkChange(request, change, "2026-12-13", seen);
+    expect(result.days?.map((d) => [d.day, d.n, d.views, d.thin])).toEqual([
+      ["2026-12-11", 1, 100, false], ["2026-12-12", 2, 10, true], ["2026-12-13", 3, 100, false]]);
+    const scroll = result.days!.map((d) => d.metrics.find((m) => m.metric === "scroll")!);
+    expect(scroll[0].day).toMatchObject({ count: 70, total: 100 });
+    expect(scroll[1].day.text).toContain("too few");
+    // running total: 70+9+60 of 210 views, against 50 of 100 before
+    expect(scroll[2].since).toMatchObject({ count: 139, total: 210, verdict: "up" });
+    expect(scroll[2].since.text).toMatch(/66\.2% \(\d+–\d+\) · 139\/210/);
+    const links = result.days!.map((d) => d.metrics.find((m) => m.metric === "next_page")!);
+    expect(links[2].since).toMatchObject({ count: 31, total: 210 });
+    const engaged = result.days![2].metrics.find((m) => m.metric === "engaged_seconds")!;
+    expect(engaged.since.verdict).toBe("shown-only");
+    expect(engaged.since.text).toBe("35 s (210)");
+  });
+
+  it("has no days before it goes live, and says so when the daily reading fails", async () => {
+    expect((await checkChange(request, change, "2026-12-10", seen)).days).toEqual([]);
+    const failing = async <T,>(method: string, data: object): Promise<T> => {
+      if ((data as { requests: { dimensions: { name: string }[] }[] }).requests[0].dimensions[0].name === "date") throw new Error("quota");
+      return request<T>(method, data);
+    };
+    const result = await checkChange(failing, change, "2026-12-13", seen);
+    expect(result.days).toBeNull();
+    expect(result.metrics.map((m) => m.verdict)).toEqual(["flat", "flat", "flat"]);
+  });
+});
+
+describe("what to try next knows what the ledger already changed", () => {
+  const reading = {
+    status: "ok" as const, start: "2026-11-21", end: "2026-11-26", detailAvailable: true,
+    templates: [{ template: "augment", views: 200, engagedSeconds: 40, events: { scroll_50: 40, internal_link: 12 } }],
+    augmentSections: [{ key: "key-points", count: 44 }, { key: "who", count: 120 }, { key: "builds", count: 100 }, { key: "champions", count: 90 }],
+    augmentLinks: { to: [], section: [] }, changes: [],
+  };
+  const ledger = [
+    { id: "#A", shipped: "2026-11-24", live: "2026-11-25", what: "answers up", template: "augment", metrics: ["scroll"],
+      addresses: ["section:key-points", "section:builds", "scroll_50"] },
+    { id: "#B", shipped: "2026-11-26", live: "2026-11-27", what: "next step", template: "augment", metrics: ["next_page"], addresses: ["next_page"] },
+    { id: "#C", shipped: "2026-11-26", live: "2026-11-27", what: "home", template: "home", metrics: ["next_page"], addresses: ["next_page"] },
+  ];
+
+  it("labels each suggestion done and measuring, waiting to go live, or open, and drops the advice while it is measured", async () => {
+    const { nextSteps } = await import("@/app/admin/vitals/BehaviorSections");
+    const steps = nextSteps(reading, ledger);
+    expect(steps.map((s) => [s.key, s.status.kind])).toEqual([
+      ["section:key-points", "measuring"], ["next_page", "pending"], ["scroll_50", "measuring"]]);
+    expect(steps[0].status.text).toContain("#A");
+    expect(steps[0].status.text).toContain("2026-11-24");
+    expect(steps[0].status.text).toContain("2026-12-08");
+    expect(steps[1].status.text).toContain("2026-11-27");
+    expect(steps.every((s) => s.status.kind === "open" || s.action === null)).toBe(true);
+    const later = nextSteps({ ...reading, end: "2026-12-20" }, ledger);
+    expect(later[0].status.kind).toBe("measured");
+    expect(later[0].status.text).toContain("2026-12-08");
+    expect(later[0].action).not.toBeNull();
+    const none = nextSteps(reading, []);
+    expect(none.every((s) => s.status.kind === "open" && s.action)).toBe(true);
   });
 });

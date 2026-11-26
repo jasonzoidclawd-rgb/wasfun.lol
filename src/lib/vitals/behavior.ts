@@ -171,13 +171,32 @@ export function lastCompleteDay(now = new Date()): string {
   return addDays(new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10), -1);
 }
 
-type Change = { id: string; shipped: string; live: string; what: string; template: string; metrics: string[] };
+/**
+ * One ledger row. `addresses` names the "What to try next" suggestions the
+ * change answers (next_page, scroll_50, section:<block>), so the page shows
+ * them as done instead of suggesting the same work again.
+ */
+export type Change = { id: string; shipped: string; live: string; what: string; template: string; metrics: string[]; addresses?: string[] };
 export const SITE_CHANGES: Change[] = changes.changes;
 
-export type ChangeCheck = {
-  id: string; shipped: string; live: string; what: string; template: string;
+/** One reading of a metric: the count, its denominator and how it is shown. */
+export type DailyCell = { count: number; total: number; text: string; thin: boolean };
+export type ChangeDay = {
+  day: string;
+  /** Day 1 is the first full day the change was live. */
+  n: number;
+  /** Page views of the change's template that day. */
+  views: number;
+  thin: boolean;
+  /** `since` runs from the first live day through this day, against the whole before window. */
+  metrics: { metric: string; day: DailyCell; since: DailyCell & { verdict: Verdict | "no-before" | "shown-only" } }[];
+};
+
+export type ChangeCheck = Omit<Change, "metrics"> & {
   window: { before: [string, string]; after: [string, string] } | null;
   metrics: { metric: string; before: string; after: string; verdict: Verdict | "no-before" | "too-early"; tested?: boolean }[];
+  /** Day by day since it went live; [] before it is live, null when GA4 would not give the daily rows. */
+  days: ChangeDay[] | null;
 };
 
 /** Rates a change ledger metric can name, read off one template's events. */
@@ -250,6 +269,83 @@ function sectionsFor(rows: Row[], template: string): Breakdown {
 }
 
 const fmtShare = (count: number, total: number) => total ? `${Math.round((count / total) * 1000) / 10}% (${count}/${total})` : "—";
+const pct1 = (value: number) => Math.round(value * 1000) / 10;
+
+type Reading = ReturnType<typeof metricOf>;
+
+/**
+ * A reading as text with its 95% range: Wilson for a share of views, the
+ * normal approximation to a Poisson count for events per view (next_page can
+ * happen more than once a view); a mean has no range because GA4 only gives totals.
+ */
+function cellOf(m: Reading, withRange: boolean): DailyCell {
+  const thin = m.total < MIN_SAMPLE;
+  if (m.kind === "mean") {
+    return { count: Math.round((m.value ?? 0) * m.total), total: m.total, thin,
+      text: m.value == null ? "—" : `${Math.round(m.value)} s (${m.total})${thin ? " · too few" : ""}` };
+  }
+  if (!m.total) return { count: m.count, total: 0, thin, text: "— (0 views)" };
+  let range = "";
+  if (withRange && !thin) {
+    const [low, high] = m.kind === "share"
+      ? (({ low, high }) => [low ?? 0, high ?? 0])(proportion(m.count, m.total))
+      : [Math.max(0, m.count - 1.96 * Math.sqrt(m.count)) / m.total, (m.count + 1.96 * Math.sqrt(Math.max(m.count, 1))) / m.total];
+    range = ` (${Math.round(low * 100)}–${Math.round(high * 100)})`;
+  }
+  return { count: m.count, total: m.total, thin, text: `${pct1(m.count / m.total)}%${range} · ${m.count}/${m.total}${thin ? " · too few" : ""}` };
+}
+
+function verdictOf(before: Reading, after: Reading, hasBefore: boolean): Verdict | "no-before" {
+  if (!hasBefore) return "no-before";
+  if (after.kind === "rate" && before.kind === "rate") return compareRates(before, after).verdict;
+  if (after.kind === "share" && before.kind === "share") {
+    return compareProportions(proportion(before.count, before.total), proportion(after.count, after.total)).verdict;
+  }
+  return before.total < MIN_SAMPLE || after.total < MIN_SAMPLE ? "thin" : "flat";
+}
+
+const isoDay = (day: string) => `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}`;
+
+/** The after window split by GA4's `date`: one template reading per day (days with no rows read as 0 views). */
+async function dailyWindow(request: AnalyticsRequest, start: string, end: string, needsSections: boolean, template: string) {
+  const { reports } = await request<{ reports: Report[] }>("batchRunReports", {
+    requests: [
+      { dateRanges: range(start, end), dimensions: dims(["date", "pagePath", "eventName"]), metrics: [{ name: "eventCount" }],
+        dimensionFilter: eventIs(EVENTS), limit: 100000 },
+      { dateRanges: range(start, end), dimensions: dims(["date", "pagePath"]),
+        metrics: [{ name: "screenPageViews" }, { name: "userEngagementDuration" }], limit: 100000 },
+    ],
+  });
+  let sectionRows: Row[] = [];
+  if (needsSections) {
+    // the section dimension may not be registered; then section metrics read 0 for the day, as in detailWindow
+    sectionRows = await request<Report>("runReport", {
+      dateRanges: range(start, end), dimensions: dims(["date", "pagePath", "customEvent:section"]), metrics: [{ name: "eventCount" }],
+      dimensionFilter: eventIs(["section_view"]), limit: 100000,
+    }).then((r) => r.rows ?? []).catch(() => []);
+  }
+  const byDay = (rows: Row[]) => {
+    const map = new Map<string, Row[]>();
+    for (const r of rows) {
+      const [day, ...rest] = r.dimensionValues ?? [];
+      if (!/^\d{8}$/.test(day?.value ?? "")) continue;
+      const key = isoDay(day.value);
+      map.set(key, [...(map.get(key) ?? []), { ...r, dimensionValues: rest }]);
+    }
+    return map;
+  };
+  const events = byDay(reports[0]?.rows ?? []);
+  const views = byDay(reports[1]?.rows ?? []);
+  const sections = byDay(sectionRows);
+  const result = new Map<string, { item: TemplateBehavior | undefined; sections: Breakdown }>();
+  for (let day = start; day <= end; day = addDays(day, 1)) {
+    result.set(day, {
+      item: templatesFrom(events.get(day) ?? [], views.get(day) ?? []).find((t) => t.template === template),
+      sections: sectionsFor(sections.get(day) ?? [], template),
+    });
+  }
+  return result;
+}
 
 
 /**
@@ -260,7 +356,7 @@ const fmtShare = (count: number, total: number) => total ? `${Math.round((count 
 export async function checkChange(request: AnalyticsRequest, change: Change, lastDay: string, seen: Map<string, string>): Promise<ChangeCheck> {
   const afterEnd = [addDays(change.live, 13), lastDay].sort()[0];
   if (afterEnd < change.live) {
-    return { ...change, window: null, metrics: change.metrics.map((metric) => ({ metric, before: "—", after: "—", verdict: "too-early" })) };
+    return { ...change, window: null, days: [], metrics: change.metrics.map((metric) => ({ metric, before: "—", after: "—", verdict: "too-early" })) };
   }
   // the day it shipped belongs to neither window
   const beforeEnd = addDays(change.shipped, -1);
@@ -269,18 +365,21 @@ export async function checkChange(request: AnalyticsRequest, change: Change, las
   const hasBefore = beforeStart <= beforeEnd;
   const window = { before: [beforeStart, beforeEnd] as [string, string], after: [change.live, afterEnd] as [string, string] };
   const needsSections = change.metrics.some((m) => m.startsWith("section:"));
-  const [before, after, beforeDetail, afterDetail] = await Promise.all([
+  const [before, after, beforeDetail, afterDetail, daily] = await Promise.all([
     hasBefore ? behaviorWindow(request, beforeStart, beforeEnd) : Promise.resolve([]),
     behaviorWindow(request, change.live, afterEnd),
     needsSections && hasBefore ? detailWindow(request, beforeStart, beforeEnd) : Promise.resolve(null),
     needsSections ? detailWindow(request, change.live, afterEnd) : Promise.resolve(null),
+    dailyWindow(request, change.live, afterEnd, needsSections, change.template).catch(() => null),
   ]);
   const pick = (rows: TemplateBehavior[]) => rows.find(({ template }) => template === change.template);
+  const baseline = new Map(change.metrics.map((metric) =>
+    [metric, metricOf(pick(before), metric, sectionsFor(beforeDetail?.sections ?? [], change.template))]));
   return {
     ...change,
     window: hasBefore ? window : { before: ["—", "—"], after: window.after },
     metrics: change.metrics.map((metric) => {
-      const b = metricOf(pick(before), metric, sectionsFor(beforeDetail?.sections ?? [], change.template));
+      const b = baseline.get(metric)!;
       const a = metricOf(pick(after), metric, sectionsFor(afterDetail?.sections ?? [], change.template));
       if (a.kind === "mean" || b.kind === "mean") {
         const show = (m: typeof a) => m.kind === "mean" && m.value != null ? `${Math.round(m.value)} s (${m.total})` : "—";
@@ -288,11 +387,32 @@ export async function checkChange(request: AnalyticsRequest, change: Change, las
         const verdict: Verdict | "no-before" = !hasBefore ? "no-before" : b.total < MIN_SAMPLE || a.total < MIN_SAMPLE ? "thin" : "flat";
         return { metric, before: hasBefore ? show(b) : "—", after: show(a), verdict, tested: false };
       }
-      const verdict = !hasBefore ? "no-before" : a.kind === "rate"
-        ? compareRates(b, a).verdict : compareProportions(proportion(b.count, b.total), proportion(a.count, a.total)).verdict;
-      return { metric, before: hasBefore ? fmtShare(b.count, b.total) : "—", after: fmtShare(a.count, a.total), verdict, tested: true };
+      return { metric, before: hasBefore ? fmtShare(b.count, b.total) : "—", after: fmtShare(a.count, a.total), verdict: verdictOf(b, a, hasBefore), tested: true };
     }),
+    days: daily && dailyDays(daily, change, baseline, hasBefore),
   };
+}
+
+/** Each live day's reading plus the running total since the first live day, compared with the before window. */
+function dailyDays(daily: Map<string, { item: TemplateBehavior | undefined; sections: Breakdown }>, change: Change,
+  baseline: Map<string, Reading>, hasBefore: boolean): ChangeDay[] {
+  const running = new Map<string, { count: number; total: number; seconds: number }>();
+  return [...daily].map(([day, { item, sections }], index) => ({
+    day, n: index + 1, views: item?.views ?? 0, thin: (item?.views ?? 0) < MIN_SAMPLE,
+    metrics: change.metrics.map((metric) => {
+      const today = metricOf(item, metric, sections);
+      const sum = running.get(metric) ?? { count: 0, total: 0, seconds: 0 };
+      sum.total += today.total;
+      if (today.kind === "mean") sum.seconds += (today.value ?? 0) * today.total;
+      else sum.count += today.count;
+      running.set(metric, sum);
+      const since: Reading = today.kind === "mean"
+        ? { kind: "mean", value: sum.total ? sum.seconds / sum.total : null, total: sum.total }
+        : { kind: today.kind, count: sum.count, total: sum.total };
+      const verdict = since.kind === "mean" ? "shown-only" as const : verdictOf(baseline.get(metric)!, since, hasBefore);
+      return { metric, day: cellOf(today, false), since: { ...cellOf(since, true), verdict } };
+    }),
+  }));
 }
 
 export type BehaviorReading =
