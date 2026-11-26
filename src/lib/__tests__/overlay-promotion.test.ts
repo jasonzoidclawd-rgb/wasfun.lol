@@ -19,7 +19,8 @@ vi.mock("next-intl/server", () => ({
 
 import { routing } from "@/i18n/routing";
 import { OVERLAY_PROMO_SOURCES, isClickEvent, resetAnalyticsSenderForTests, setAnalyticsSenderForTests, track } from "@/lib/analytics";
-import { OVERLAY_CARDS_SHOT, overlayShot } from "@/lib/overlay/shots";
+import { changelogFor } from "@/lib/overlay/changelog";
+import { OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, overlayShot } from "@/lib/overlay/shots";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import OverlayPage from "@/app/[locale]/overlay/page";
 import { sitemapEntries as sitemap } from "@/lib/sitemap/entries";
@@ -45,11 +46,22 @@ describe("overlay pictures", () => {
     expect(overlayShot("xx", "badges")).toBe("/overlay/shots/en/badges.webp");
   });
 
-  test("/overlay shows the clip, its caption, the badge legend and what it never does", async () => {
+  test("/overlay opens with a real in-game screenshot, labels the rendered badge pictures, and shows the legend, the release notes and what it never does", async () => {
     const html = renderToStaticMarkup(await OverlayPage({ params: Promise.resolve({ locale: "zh-TW" }) }));
-    expect(html).toContain('src="/overlay/shots/zh-TW/reroll.mp4"');
-    expect(html).toContain('poster="/overlay/shots/zh-TW/badges.webp"');
+    // the top picture is the game itself, not a rendering
+    expect(existsSync(pub(OVERLAY_REAL_SHOT))).toBe(true);
+    expect(html.indexOf(OVERLAY_REAL_SHOT)).toBeGreaterThan(-1);
+    expect(html).toContain("realShotCaption");
+    // the badge pictures further down are renderings, and say so
+    expect(html).toContain('src="/overlay/shots/zh-TW/badge.webp"');
     expect(html).toContain("shotCaption");
+    expect(html.indexOf("realShotCaption")).toBeLessThan(html.indexOf('src="/overlay/shots/zh-TW/badge.webp"'));
+    // release notes: every version in the changelog, newest first
+    expect(html).toContain("changelogTitle");
+    // (the translator is mocked to return keys, so the version heading is checked through each entry's own lines)
+    const entries = changelogFor("zh-TW");
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) for (const line of entry.items) expect(html).toContain(line);
     for (const k of ["letter", "wr", "pr", "change", "reroll", "swap", "collecting"]) expect(html).toContain(`legend_${k}`);
     for (const k of ["automate", "hidden", "inject", "updates", "riot"]) expect(html).toContain(`trust_${k}`);
     // the bullets of the old build are gone

@@ -21,3 +21,10 @@ export function overlayShot(locale: string, kind: keyof typeof FILES): string {
   const folder = (routing.locales as readonly string[]).includes(locale) ? locale : routing.defaultLocale;
   return `/overlay/shots/${folder}/${FILES[kind]}`;
 }
+
+/**
+ * A real in-game screenshot (public/overlay/real/): the build card over the
+ * game, 1920x1080, with other players' chat blurred. Not rendered: unlike the
+ * pictures above it is the game itself.
+ */
+export const OVERLAY_REAL_SHOT = "/overlay/real/build-card-in-game.webp";
