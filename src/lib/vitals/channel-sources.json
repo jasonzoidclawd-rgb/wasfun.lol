@@ -1,0 +1,19 @@
+{
+  "$comment": "WASFUN.LOL's own channels, for /admin/vitals #channels (src/lib/vitals/channels.ts) and the collector scripts/sync_vitals_channels.py. status: live = the account exists and we post there; not-linked = exists but its handle is due to change, so the site does not link it yet; not-created = no account. read: how the collector reads the audience (discord-invite = Discord's public invite API, youtube = the channel page + its RSS feed, none = nothing public to read). match: substrings of an outbound link URL (GA4 linkUrl) that mean a click to this channel; the first channel whose match fits wins, so the longer YouTube handle comes first.",
+  "channels": [
+    { "id": "discord", "name": "Discord", "url": "https://discord.gg/aW7hDuS264", "status": "live", "read": "discord-invite", "invite": "aW7hDuS264", "match": ["discord.gg/aw7hdus264", "discord.com/invite/aw7hdus264"] },
+    { "id": "youtube-en", "name": "YouTube @wasfunlol_en", "url": "https://www.youtube.com/@wasfunlol_en", "status": "live", "read": "youtube", "handle": "wasfunlol_en", "match": ["youtube.com/@wasfunlol_en"] },
+    { "id": "youtube-zh", "name": "YouTube @wasfunlol", "url": "https://www.youtube.com/@wasfunlol", "status": "live", "read": "youtube", "handle": "wasfunlol", "match": ["youtube.com/@wasfunlol"] },
+    { "id": "instagram", "name": "Instagram @wasfun.lol", "url": "https://www.instagram.com/wasfun.lol/", "status": "live", "read": "none", "match": ["instagram.com/wasfun.lol"] },
+    { "id": "tiktok", "name": "TikTok", "url": null, "status": "not-linked", "read": "none", "match": [] },
+    { "id": "x", "name": "X", "url": null, "status": "not-created", "read": "none", "match": [] },
+    { "id": "reddit", "name": "Reddit", "url": null, "status": "not-created", "read": "none", "match": [] }
+  ],
+  "referrers": [
+    { "id": "discord", "name": "Discord", "sources": ["discord.com", "discordapp.com", "com.discord", "discord"] },
+    { "id": "youtube", "name": "YouTube", "sources": ["youtube.com", "m.youtube.com", "youtube", "com.google.android.youtube"] },
+    { "id": "instagram", "name": "Instagram", "sources": ["instagram.com", "l.instagram.com", "instagram", "com.instagram.android"] },
+    { "id": "tiktok", "name": "TikTok", "sources": ["tiktok.com", "tiktok", "com.zhiliaoapp.musically"] },
+    { "id": "android-app", "name": "WASFUN.LOL Android app", "sources": ["android-app", "lol.wasfun.app", "android-app://lol.wasfun.app"] }
+  ]
+}
