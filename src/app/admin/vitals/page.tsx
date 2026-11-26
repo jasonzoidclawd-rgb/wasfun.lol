@@ -11,6 +11,7 @@ import { MarkInternalVisitor } from "./MarkInternalVisitor";
 import { BehaviorSection, RetentionSection } from "./BehaviorSections";
 import { ChannelsSection } from "./ChannelsSection";
 import { DemographicsSection } from "./DemographicsSection";
+import { summarize } from "@/lib/vitals/summary";
 import type { RevenueReading } from "@/lib/vitals/revenue";
 import { copy } from "./copy";
 import styles from "./vitals.module.css";
@@ -136,6 +137,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
     Array.from(history?.series[key].values() ?? []).filter((point) => Date.parse(point.day) >= cutoff);
   const installerTotal = downloads?.reduce((sum, item) => sum + item.windows + item.mac, 0) ?? null;
   const updates = downloads?.reduce((sum, item) => sum + item.updateRequests, 0) ?? null;
+  const summary = summarize({ demographics, googleClicks: Array.from(history?.series.clicks.values() ?? []), behavior });
   const sectionIds = ["traffic", "demographics", "behavior", "retention", "channels", "overlay", "revenue", "health"] as const;
   const countryName = googleAnalytics.status === "ok"
     ? googleAnalytics.markets.find(market => market.code === country)?.name ?? country : country;
@@ -157,6 +159,10 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
             aria-current={days === selected ? "page" : undefined}>{copy.days(days)}</a>)}
         </nav>
       </div>
+      <section id="summary" lang="zh-Hant" className={styles.summary} aria-label="重點">
+        <ul>{summary.map((line) => <li key={line.topic} data-topic={line.topic} title={line.source}>{line.text}</li>)}</ul>
+        <p className={styles.note}>每行的來源在滑鼠移上去時顯示；同一份數字也在 <a href={`/api/admin/vitals?range=${selected}`}>/api/admin/vitals</a>（JSON）。</p>
+      </section>
       <nav className={styles.sections} aria-label={copy.sections}>
         {sectionIds.map((name) => <a key={name} href={`#${name}`}>{copy[name]}</a>)}
       </nav>
