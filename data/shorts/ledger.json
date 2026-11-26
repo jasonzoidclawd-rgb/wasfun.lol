@@ -843,7 +843,7 @@
     "id": "tk-37-footage-2623",
     "text": "同一場回放的畫面：大約 10 分鐘時貪啃奇連拿三連殺、四連殺（遊戲自己的擊殺公告）；最後一分鐘的貪啃奇體型比旁邊的防禦塔還大。",
     "source_kind": "owner_in_game",
-    "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames.",
+    "source_ref": "Recorded 2026-11-24 from TW2-462221664.rofl in a 16.22 game client rebuilt from Riot's 16.22 manifest (the 16.23 client crashes on this replay). Replay API windows 590-622 s (三連殺 and 四連殺 announcements for Tahm Kench at about 616 s and 620 s) and 1440-1469 s (Tahm Kench beside a turret, larger than it); the game is 1494 s long (gameLength in the file header). Times are the requested replay windows, not read from the frames. Re-recorded 2026-11-24 with -Locale=en_US (English client files fetched from the same 16.22 manifest): windows 600-635 s (TRIPLE KILL! and QUADRA KILL! banners for Tahm Kench, Tahm Kench portrait on the left, checked frame by frame), 94-118 s, 1240-1288 s and 1436-1480 s.",
     "checked_at": "2026-11-24",
     "patch": "26.23"
   },
@@ -900,6 +900,70 @@
     "text": "26.23 同一場大混戰，卡特蓮娜參與擊殺（擊殺加助攻）累計：4:59 第 1 次、6:03 第 3 次、11:57 第 16 次、12:22 第 20 次、14:51 第 23 次、15:05 第 26 次、16:51 第 32 次、18:16 第 36 次。",
     "source_kind": "owner_in_game",
     "source_ref": "The running client's /lol-match-history/v1/game-timelines/465776478, read 2026-11-25: CHAMPION_KILL events with Katarina (participantId 1) as killer (17, listed in kt-kill-timeline) or in assistingParticipantIds (19) at 299.1, 361.4, 470.5, 541.8, 546.1, 556.9, 625.0, 629.2, 654.9, 671.5, 681.7, 726.2, 768.3, 894.6, 959.6, 963.2, 1025.9, 1059.5, 1063.1 s; 36 together, matching kt-game's 17 kills + 19 assists.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-37-early-2623",
+    "text": "同一場貪啃奇：開場到 9 分 22 秒死了 7 次（158、236、294、351、445、505、562 秒）；之後 9 分 56 秒到 10 分 18 秒的 22 秒內連拿 4 殺，再一路連殺到第 13 殺（929 秒），935 秒才再死。",
+    "source_kind": "owner_in_game",
+    "source_ref": "LCU match history timeline of game 462221664 (same game as TW2-462221664.rofl), saved by the 2026-11-25 session and re-read 2026-11-25: Tahm Kench is participant 4. CHAMPION_KILL events with him as victim at 158.2, 235.6, 293.5, 351.0, 444.8, 505.2, 562.2 and 935.0 s (8 deaths, matching NUM_DEATHS 8 in the file header); as killer at 595.9, 604.7, 614.0, 617.9 s, then 708.3, 743.3, 773.0, 775.9, 784.4, 816.4, 856.0, 922.5, 929.2 s (13 kills without a death between them). The order is counted from the timeline alone; the header has only totals.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "phenomenal-evil-2623",
+    "text": "極度邪惡：使用技能對敵方英雄造成傷害後，可永久增加1魔攻。 若這是你拿的第二件增幅裝置，開始時有40魔攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/augments.json phenomenal-evil description_zh_TW on 26.23, read 2026-11-25.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "bread-and-butter-2623",
+    "text": "土司和奶油：你的Q獲得100技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/augments.json bread-and-butter description_zh_TW on 26.23, read 2026-11-25 (@spell1KeyBind@ is the game's key placeholder; wikiDescription says the first basic ability (Q)).",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "rite-of-ascension-2623",
+    "text": "昇華儀式：參與擊殺時，敵方英雄會留下精華。攻擊精華會獲得跑速，並重置基礎技能冷卻時間。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/augments.json rite-of-ascension description_zh_TW on 26.23, read 2026-11-25.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-q-passive-2623",
+    "text": "貪啃奇的Q毒舌命中英雄時，會附加一層品味獨到，多打一段被動傷害；被動傷害是等級基礎值 +4% 額外生命，再加上「魔攻 × 額外生命 × 0.0125%」（每 100 魔攻再加 1.25% 額外生命）。毒舌的距離會隨貪啃奇的體型增加。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json spells.tahmkench P and Q (Riot's in-game tooltip from the champion bin, read by scripts/game_tooltips.py on 26.23): P TotalDamage = add[lv 5-60, 0.04 bonus_health, mul[1.0 ap, 0.000125 bonus_health]]; Q text: 並附加一層品味獨到，造成 Spell.TahmKenchPassive:TotalDamage 額外魔法傷害; Q below: 毒舌的距離會隨著貪啃奇體型增加。 The mul term is our parser's reading of Riot's formula tree (fractions, src/lib/game-tooltips/data.ts). public/data/patch-notes.json lists no Tahm Kench change, so 26.22 (the game) is assumed the same: unverified against the 16.22 client bin.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-37-damage-2623",
+    "text": "這場貪啃奇對英雄造成 131,678 傷害，其中魔法傷害 120,791；單次技能最高 1,516。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-462221664.rofl (16.22) end-of-game stats, Tahm Kench row: TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 131678, MAGIC_DAMAGE_DEALT_TO_CHAMPIONS 120791, LARGEST_ABILITY_DAMAGE 1516, LARGEST_ATTACK_DAMAGE 477; read 2026-11-25. Which ability made the 1,516 hit is not in the file (gap).",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "tank-engine-size-2623",
+    "text": "坦克引擎每一層讓最大生命和體型各多 5%；體型變大，毒舌就伸得更遠，生命變多，毒舌帶的被動傷害就更高。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Joins two Riot texts already in the ledger: tank-engine-2623 (+5% max health and size per stack) and tk-q-passive-2623 (Q range grows with size; Q adds passive damage that scales with bonus health). The join is our reading of Riot's text, not measured in game.",
+    "checked_at": "2026-11-25",
+    "patch": "26.23"
+  },
+  {
+    "id": "tk-card-text-2623",
+    "text": "選卡畫面的四張卡：坦克引擎（金、韌性）、極度邪惡（金、傷害）、土司和奶油（金、一般）、昇華儀式（稜鏡、傷害與輔助）；卡名、說明、標籤與稀有度照 Riot 遊戲檔繪製，昇華儀式的回血那句省略。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon latest plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json read 2026-11-25: id 1353 坦克引擎 kGold [kResilience]; 1390 極度邪惡 kGold [kDamage]; 1103 土司和奶油 kGold [kGeneral]; 2099 昇華儀式 kPrismatic [kDamage, kUtility] (same ids as the replay header PLAYER_AUGMENT_1-4). Card text from public/data/game-tooltips/zh-TW.json augments ARAM_TankEngine, ARAM_PhenomenalEvil, ARAM_BreadAndButter (spell name filled with Q 毒舌), ARAM_DivineDomain (heal sentence left out, flavour quote left out). Pick order and pick times are not in the replay file: the cards are not shown as one offer.",
     "checked_at": "2026-11-25",
     "patch": "26.23"
   }

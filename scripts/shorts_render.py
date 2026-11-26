@@ -300,6 +300,18 @@ def card_row(count: int) -> tuple[int, list[int]]:
     return width, [gap + index * (width + gap) for index in range(count)]
 
 
+def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
+    """Icon side and (x, y offset) slots for a headline, preserving the current three-column spacing."""
+    side = 300 if count <= 3 else 220
+    slots = []
+    for row in range(0, count, 3):
+        per_row = min(3, count - row)
+        left = (W - (per_row * side + (per_row - 1) * 70)) // 2
+        slots += [(left + index * (side + 70), (row // 3) * (side + 110)) for index in range(per_row)]
+    return side, slots
+
+
+
 # Riot's own augment card from the ARAM: Mayhem pick screen (owner 2026-11-22: "make the cards look identical
 # to in game cards"). Sources, CommunityDragon 16.23: the layout is game/clientstates/gameplay/ux/lol/kiwi/
 # kiwiaugmentselection/uibase.cdtb.bin.json (a 1600x1200 screen; one card slot is 364x586 and its parts sit at
@@ -1030,7 +1042,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18), (0, 0)
                 plan["chosen_body"] = plan["chosen"].size
         elif scene.get("images"):
-            side = 300 if len(scene["images"]) <= 3 else 220  # more than three go in rows of three, smaller, above the caption
+            side = icon_grid(len(scene["images"]))[0]
             plan["icons"] = [art(ref).convert("RGBA").resize((side, side)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
@@ -1300,11 +1312,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             top = max(y + 60, 620) + int(40 * (1 - rise))
-            side = icons[0].width
-            for slot, (icon, label) in enumerate(zip(icons, labels)):  # rows of three: four 300px icons overflow 1080
-                in_row = min(3, len(icons) - slot // 3 * 3)
-                x = (W - (in_row * side + (in_row - 1) * 70)) // 2 + slot % 3 * (side + 70)
-                icon_y = top + slot // 3 * (side + 110)
+            side, slots = icon_grid(len(icons))
+            for icon, label, (x, dy) in zip(icons, labels, slots):
+                icon_y = top + dy
                 frame.alpha_composite(icon, (x, icon_y))
                 if label:
                     face = small if draw.textlength(label, font=small) <= side + 60 else tiny
