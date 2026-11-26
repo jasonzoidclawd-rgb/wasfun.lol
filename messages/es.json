@@ -46,7 +46,8 @@
     "terms": "Términos",
     "contact": "Contacto",
     "copyright": "© {year} wasfun.lol",
-    "riotDisclaimer": "wasfun.lol no está respaldado por Riot Games y no refleja las opiniones ni los puntos de vista de Riot Games ni de nadie que participe oficialmente en la producción o la gestión de League of Legends. League of Legends y Riot Games son marcas comerciales o marcas registradas de Riot Games, Inc."
+    "riotDisclaimer": "wasfun.lol no está respaldado por Riot Games y no refleja las opiniones ni los puntos de vista de Riot Games ni de nadie que participe oficialmente en la producción o la gestión de League of Legends. League of Legends y Riot Games son marcas comerciales o marcas registradas de Riot Games, Inc.",
+    "communityTitle": "Comunidad"
   },
   "members": {
     "eyebrow": "Membresía",
@@ -161,7 +162,12 @@
     "overlayKicker": "wasfun.app",
     "overlayTitle": "Notas sobre tus cartas, en la partida",
     "overlayBody": "wasfun.app, gratis, muestra nota, tasa de victorias y tasa de elección sobre cada carta de aumento que te ofrecen, para el campeón que juegas.",
-    "overlayCta": "Mira cómo funciona →"
+    "overlayCta": "Mira cómo funciona →",
+    "communityKicker": "Comunidad",
+    "communityTitle": "Únete al Discord de WASFUN.LOL",
+    "communityBody": "Pregunta cómo funciona un aumento, comparte builds y habla de los parches con otros jugadores. Canales en 繁體中文, English, 한국어, 简体中文.",
+    "communityDiscord": "Unirse a Discord",
+    "communityYoutube": "Ver en YouTube"
   },
   "dashboard": {
     "patchLive": "El parche {patch} ya está disponible",

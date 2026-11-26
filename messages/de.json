@@ -46,7 +46,8 @@
     "terms": "Nutzungsbedingungen",
     "contact": "Kontakt",
     "copyright": "© {year} wasfun.lol",
-    "riotDisclaimer": "wasfun.lol wird nicht von Riot Games unterstützt und gibt nicht die Ansichten oder Meinungen von Riot Games oder von Personen wieder, die offiziell an der Produktion oder Verwaltung von League of Legends beteiligt sind. League of Legends und Riot Games sind Marken oder eingetragene Marken von Riot Games, Inc."
+    "riotDisclaimer": "wasfun.lol wird nicht von Riot Games unterstützt und gibt nicht die Ansichten oder Meinungen von Riot Games oder von Personen wieder, die offiziell an der Produktion oder Verwaltung von League of Legends beteiligt sind. League of Legends und Riot Games sind Marken oder eingetragene Marken von Riot Games, Inc.",
+    "communityTitle": "Community"
   },
   "members": {
     "eyebrow": "Mitgliedschaft",
@@ -161,7 +162,12 @@
     "overlayKicker": "wasfun.app",
     "overlayTitle": "Noten auf deinen Karten, im Spiel",
     "overlayBody": "Die kostenlose wasfun.app zeigt über jeder angebotenen Augmentierungskarte Note, Siegrate und Pickrate für den Champion, den du spielst.",
-    "overlayCta": "So funktioniert es →"
+    "overlayCta": "So funktioniert es →",
+    "communityKicker": "Community",
+    "communityTitle": "Tritt dem WASFUN.LOL-Discord bei",
+    "communityBody": "Frag, wie eine Augmentierung funktioniert, tausch Builds aus und sprich mit anderen über die Patches. Kanäle auf 繁體中文, English, 한국어, 简体中文.",
+    "communityDiscord": "Discord beitreten",
+    "communityYoutube": "Auf YouTube ansehen"
   },
   "dashboard": {
     "patchLive": "Patch {patch} ist live",

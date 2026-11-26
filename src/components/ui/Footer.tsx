@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
 import { providerMessageKey } from "@/lib/data/stats-provider-shared";
 import { Link } from "@/i18n/navigation";
@@ -6,6 +6,7 @@ import { readPatchClocks } from "@/lib/data/clocks";
 import { FOOTER_EXPLORE_EXTRA, Logo, NAV_ITEMS } from "@/components/ui/nav-config";
 import { donateHref } from "@/lib/donate/config";
 import { FooterLanguages } from "@/components/ui/FooterLanguages";
+import { CHANNEL_LABELS, communityLinks } from "@/lib/community/channels";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -18,6 +19,7 @@ export async function Footer() {
   const provider = getCatalogStatsProvider();
   const year = new Date().getFullYear();
   const donate = donateHref();
+  const community = communityLinks(await getLocale());
 
   const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
     {
@@ -85,6 +87,25 @@ export async function Footer() {
               ))}
             </nav>
           ))}
+          <nav aria-label={t("communityTitle")} className="flex flex-col gap-2.5">
+            <h2 className="font-display text-[13px] font-bold uppercase leading-none tracking-[.12em] text-[var(--color-text-muted)]">
+              {t("communityTitle")}
+            </h2>
+            {community.map((link) => (
+              <a
+                key={link.channel}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="community_click"
+                data-track-channel={link.channel}
+                data-track-from="footer"
+                className="text-[14.5px] font-medium leading-[1.2] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+              >
+                {CHANNEL_LABELS[link.channel]}{"\u00a0↗"}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
       <FooterLanguages />

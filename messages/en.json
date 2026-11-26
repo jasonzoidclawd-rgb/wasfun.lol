@@ -46,7 +46,8 @@
     "terms": "Terms",
     "contact": "Contact",
     "copyright": "© {year} wasfun.lol",
-    "riotDisclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc."
+    "riotDisclaimer": "wasfun.lol isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc.",
+    "communityTitle": "Community"
   },
   "members": {
     "eyebrow": "Membership",
@@ -161,7 +162,12 @@
     "overlayKicker": "wasfun.app",
     "overlayTitle": "Grades on your cards, in game",
     "overlayBody": "The free wasfun.app puts a grade, win rate and pick rate above each augment card you're offered, for the champion you're playing.",
-    "overlayCta": "See how it works →"
+    "overlayCta": "See how it works →",
+    "communityKicker": "Community",
+    "communityTitle": "Join the WASFUN.LOL Discord",
+    "communityBody": "Ask how an augment works, trade builds and talk patches with other players. Channels in 繁體中文, English, 한국어, 简体中文.",
+    "communityDiscord": "Join Discord",
+    "communityYoutube": "Watch on YouTube"
   },
   "dashboard": {
     "patchLive": "Patch {patch} is live",

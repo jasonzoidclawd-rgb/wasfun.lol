@@ -46,7 +46,8 @@
     "terms": "Условия",
     "contact": "Контакты",
     "copyright": "© {year} wasfun.lol",
-    "riotDisclaimer": "wasfun.lol не одобрен Riot Games и не отражает взгляды или мнения Riot Games или кого-либо, официально участвующего в создании или управлении League of Legends. League of Legends и Riot Games являются товарными знаками или зарегистрированными товарными знаками Riot Games, Inc."
+    "riotDisclaimer": "wasfun.lol не одобрен Riot Games и не отражает взгляды или мнения Riot Games или кого-либо, официально участвующего в создании или управлении League of Legends. League of Legends и Riot Games являются товарными знаками или зарегистрированными товарными знаками Riot Games, Inc.",
+    "communityTitle": "Сообщество"
   },
   "members": {
     "eyebrow": "Членство",
@@ -161,7 +162,12 @@
     "overlayKicker": "wasfun.app",
     "overlayTitle": "Оценки на ваших картах прямо в игре",
     "overlayBody": "Бесплатное приложение wasfun.app показывает над каждой предложенной картой аугментации оценку, процент побед и процент выбора для чемпиона, за которого вы играете.",
-    "overlayCta": "Как это работает →"
+    "overlayCta": "Как это работает →",
+    "communityKicker": "Сообщество",
+    "communityTitle": "Присоединяйтесь к Discord WASFUN.LOL",
+    "communityBody": "Спросите, как работает аугментация, делитесь сборками и обсуждайте патчи с другими игроками. Каналы: 繁體中文, English, 한국어, 简体中文.",
+    "communityDiscord": "Войти в Discord",
+    "communityYoutube": "Смотреть на YouTube"
   },
   "dashboard": {
     "patchLive": "Патч {patch} вышел",
