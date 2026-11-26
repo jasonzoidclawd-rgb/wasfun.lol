@@ -8,7 +8,8 @@
   "rate": "+15%",
   "guide": "/zh-TW/augments/steadfaster-presence",
   "clip_starts": {
-    "singed-chase-1856.webm": 1856.0,
+    "singed-fight-1830.webm": 1830.0,
+    "singed-freeze-1854.webm": 1854.6,
     "singed-1892.webm": 1892.0,
     "singed-1926.webm": 1926.0
   },
@@ -22,37 +23,55 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "singed-chase-1856.webm",
-      "from": 14.5,
-      "say": "殘血被一路追 [[c:sg-chase-3115]]",
-      "sub": "*殘血*被一路追 [[c:sg-chase-3115]]",
-      "zoom": {
-        "scale": 1.5,
-        "focus": [
-          0.55,
-          0.24
-        ],
-        "at": -1
-      },
+      "clip": "singed-fight-1830.webm",
+      "from": 13.0,
+      "seconds": 4.0,
+      "say": "辛吉德滿血衝進團戰 [[c:sg-chase-3115]]",
+      "sub": "*滿血*衝進團戰 [[c:sg-chase-3115]]",
       "sticker": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/classic/5127_caution_singed_inventory.accessories_16_15.png",
         "at": 0.3
-      },
-      "seconds": 2.0
+      }
     },
     {
       "kind": "clip",
-      "clip": "singed-chase-1856.webm",
+      "clip": "singed-fight-1830.webm",
+      "from": 17.0,
+      "seconds": 4.0,
+      "say": "先終止薩科的連殺 [[c:sg-chase-3115]]",
+      "sub": "*終止*薩科的連殺 [[c:sg-chase-3115]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 21.0,
+      "seconds": 3.6,
+      "say": "下一秒，血只剩一絲 [[c:sg-chase-3115]]",
+      "sub": "血只剩*一絲* [[c:sg-chase-3115]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-freeze-1854.webm",
+      "from": 0.0,
+      "seconds": 1.8,
+      "say": "活，還是死？",
+      "sub": "*活*，還是*死*？",
+      "zoom": {
+        "scale": 1.6,
+        "focus": [
+          0.7,
+          0.45
+        ],
+        "at": 0.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 24.6,
+      "seconds": 4.6,
       "say": "瑞萊：技能緩速百分之三十 [[c:sg-item-text]]",
       "sub": "瑞萊：技能緩速 *30%* [[c:sg-item-text]]",
-      "zoom": {
-        "scale": 1.5,
-        "focus": [
-          0.52,
-          0.32
-        ],
-        "at": -1
-      },
       "build": {
         "title": "",
         "items": [
@@ -66,37 +85,15 @@
           }
         ]
       },
-      "from": 16.5,
-      "seconds": 2.6
+      "transition": "flash"
     },
     {
       "kind": "clip",
-      "clip": "singed-chase-1856.webm",
-      "seconds": 3.5,
-      "sub": "回頭*反殺*，沒人助攻 [[c:sg-trundle-kills]]",
-      "zoom": {
-        "scale": 1.5,
-        "focus": [
-          0.5,
-          0.36
-        ],
-        "at": -1
-      },
-      "from": 19.1
-    },
-    {
-      "kind": "clip",
-      "clip": "singed-chase-1856.webm",
+      "clip": "singed-fight-1830.webm",
+      "from": 29.2,
+      "seconds": 4.8,
       "say": "黎安卓：技能每秒燒最大生命百分之二 [[c:sg-item-text]]",
       "sub": "黎安卓：每秒燒 *2%* 最大生命 [[c:sg-item-text]]",
-      "zoom": {
-        "scale": 1.5,
-        "focus": [
-          0.45,
-          0.4
-        ],
-        "at": -1
-      },
       "build": {
         "title": "",
         "items": [
@@ -109,9 +106,23 @@
             "name": "8:30 瑞萊 [[c:sg-build-order]]"
           }
         ]
-      },
-      "from": 22.6,
-      "seconds": 3.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 40.5,
+      "seconds": 4.0,
+      "say": "特朗德追進毒霧 [[c:sg-chase-3115]]",
+      "sub": "特朗德追進*毒霧* [[c:sg-chase-3115]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 44.5,
+      "seconds": 5.0,
+      "sub": "回頭*反殺*，沒人助攻 [[c:sg-trundle-kills]]"
     },
     {
       "kind": "clip",
