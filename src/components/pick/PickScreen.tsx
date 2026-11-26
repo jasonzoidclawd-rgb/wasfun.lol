@@ -287,7 +287,7 @@ export function PickScreen({
                 <Icon src={c?.icon ?? null} rarity={screen.rarity} size={28} />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold">{c?.name ?? screen.taken}</div>
-                  {c && <div className="text-xs text-[var(--color-text-secondary)]">{t("thisGameLine", { win: formatDecimal(c.winRate, 1, locale), offered: screen.offered.length })}</div>}
+                  {c && <div className="text-xs text-[var(--color-text-secondary)]">{t("thisGameLine", { offered: screen.offered.length })}</div>}
                 </div>
                 {c && <LetterChip letter={SITE_LETTER[c.letter]} thin={c.outlined} label={chipLabel(c)} />}
               </li>

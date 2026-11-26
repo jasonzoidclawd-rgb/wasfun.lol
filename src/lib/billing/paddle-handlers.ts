@@ -1,0 +1,181 @@
+/**
+ * Billing route handlers for Paddle, with injectable dependencies like the
+ * Stripe ones in handlers.ts. The webhook feeds the same provider-neutral
+ * `syncSubscription`, so every rule about when access is granted, held or
+ * revoked is shared with Stripe and tested once.
+ *
+ * Checkout differs from Stripe: Paddle's checkout opens in the browser
+ * (Paddle.js overlay), so the server answers with what the overlay needs
+ * instead of a redirect URL, after the same checks (signed in, not already
+ * a member, no open subscription).
+ */
+import { isSupportedLocale } from "@/i18n/routing";
+import type { Interval } from "./config";
+import type { BillingDeps } from "./handlers";
+import {
+  paddleSnapshot,
+  transactionPaidThrough,
+  transactionUserId,
+  verifyPaddleSignature,
+  type PaddleConfig,
+  type PaddleEnvironment,
+  type PaddleSubscription,
+  type PaddleTransaction,
+} from "./paddle";
+import { syncSubscription } from "./sync";
+
+export interface PaddleDeps extends Omit<BillingDeps, "config" | "stripe"> {
+  config: () => PaddleConfig | null;
+  paddle: () => {
+    subscription(id: string): Promise<PaddleSubscription>;
+    portalUrl(customerId: string): Promise<string | null>;
+  };
+}
+
+/** What the browser passes to Paddle.Checkout.open. */
+export interface PaddleCheckoutPayload {
+  token: string;
+  environment: PaddleEnvironment;
+  priceId: string;
+  customer: { id: string } | { email: string } | null;
+  customData: { user_id: string };
+  locale: string;
+  successUrl: string;
+}
+
+const json = (body: unknown, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+
+const localeOf = (value: unknown): string => (typeof value === "string" && isSupportedLocale(value) ? value : "en");
+
+/**
+ * Our locale → Paddle checkout language. Paddle names the Chinese scripts and
+ * plain Portuguese; the other codes are passed as they are. Which of our 13
+ * languages Paddle's checkout actually renders is not yet checked (needs the
+ * sandbox), and an unsupported one shows in English.
+ */
+export const paddleLocale = (locale: string): string =>
+  locale === "zh-CN" ? "zh-Hans" : locale === "zh-TW" ? "zh-Hant" : locale === "pt-BR" ? "pt" : locale;
+
+/** POST /api/billing/checkout {interval, locale} → {paddle: PaddleCheckoutPayload}. */
+export async function handlePaddleCheckout(request: Request, deps: PaddleDeps): Promise<Response> {
+  const cfg = deps.config();
+  if (!deps.enabled() || !cfg?.clientToken) return json({ error: "checkout-disabled" }, 404);
+  const body = (await request.json().catch(() => ({}))) as { interval?: string; locale?: unknown };
+  const interval: Interval | null = body.interval === "month" || body.interval === "year" ? body.interval : null;
+  const priceId = interval ? cfg.prices[interval] : null;
+  if (!interval || !priceId) return json({ error: "bad-interval" }, 400);
+  const locale = localeOf(body.locale);
+
+  const user = await deps.currentUser();
+  if (!user) return json({ error: "unauthenticated" }, 401);
+  // Fail closed: a failed lookup must not let a paying member buy twice.
+  const member = await deps.memberCheck();
+  if (member === "unknown") return json({ error: "lookup-failed" }, 503);
+  if (member === "member") return json({ error: "already-member" }, 409);
+
+  try {
+    const store = deps.store();
+    if (await store.hasOpenSubscription(user.id)) return json({ error: "already-subscribed" }, 409);
+    // A returning buyer keeps their Paddle customer (and its saved card); a
+    // new one is created by Paddle from the email, and the first webhook links it.
+    const customerId = await store.customerFor(user.id);
+    const payload: PaddleCheckoutPayload = {
+      token: cfg.clientToken,
+      environment: cfg.environment,
+      priceId,
+      customer: customerId ? { id: customerId } : user.email ? { email: user.email } : null,
+      customData: { user_id: user.id },
+      locale: paddleLocale(locale),
+      successUrl: `${deps.url("/account", locale)}?checkout=success`,
+    };
+    return json({ paddle: payload, trial: false });
+  } catch (e) {
+    deps.log("paddle checkout failed", { error: String(e) });
+    return json({ error: "store-error" }, 502);
+  }
+}
+
+/** POST /api/billing/portal {locale} → {url} of Paddle's customer portal (manage, cancel, invoices). */
+export async function handlePaddlePortal(request: Request, deps: PaddleDeps): Promise<Response> {
+  if (!deps.config()) return json({ error: "billing-disabled" }, 404);
+  await request.json().catch(() => ({}));
+  const user = await deps.currentUser();
+  if (!user) return json({ error: "unauthenticated" }, 401);
+  try {
+    const customer = await deps.store().customerFor(user.id);
+    if (!customer) return json({ error: "no-customer" }, 404);
+    const url = await deps.paddle().portalUrl(customer);
+    if (!url) return json({ error: "no-portal-url" }, 502);
+    return json({ url });
+  } catch (e) {
+    deps.log("paddle portal failed", { error: String(e) });
+    return json({ error: "paddle-error" }, 502);
+  }
+}
+
+interface PaddleEvent {
+  event_id?: string;
+  event_type?: string;
+  occurred_at?: string;
+  data?: unknown;
+}
+
+/**
+ * POST /api/billing/paddle-webhook. Only a correctly signed, fresh Paddle
+ * event moves an entitlement. `subscription.*` events carry the whole
+ * subscription and grant trials, hold renewals and revoke; paid time is
+ * granted only by `transaction.completed`, through the period that
+ * transaction billed. A store failure answers 500 so Paddle retries;
+ * everything else answers 200 (events we ignore included).
+ */
+export async function handlePaddleWebhook(request: Request, deps: PaddleDeps): Promise<Response> {
+  const cfg = deps.config();
+  if (!cfg?.webhookSecret) return json({ error: "webhook-disabled" }, 404);
+  const payload = await request.text();
+  const nowSeconds = Math.floor(deps.now().getTime() / 1000);
+  if (!verifyPaddleSignature(payload, request.headers.get("paddle-signature"), cfg.webhookSecret, nowSeconds)) {
+    return json({ error: "bad-signature" }, 400);
+  }
+  let event: PaddleEvent;
+  try {
+    event = JSON.parse(payload) as PaddleEvent;
+  } catch {
+    return json({ error: "bad-payload" }, 400);
+  }
+  const type = event.event_type ?? "";
+  const occurred = event.occurred_at ? Date.parse(event.occurred_at) : NaN;
+  if (!Number.isFinite(occurred) || !event.data || typeof event.data !== "object") return json({ error: "bad-payload" }, 400);
+  const eventAt = new Date(occurred);
+
+  const done = (result: string) => {
+    if (result === "no-user") deps.log("paddle webhook: no user for event", { event: event.event_id, type });
+    return json({ received: true, result });
+  };
+  try {
+    if (type.startsWith("subscription.")) {
+      return done(await syncSubscription(deps.store(), paddleSnapshot(event.data as PaddleSubscription, cfg), eventAt, deps.now()));
+    }
+    if (type === "transaction.completed") {
+      const txn = event.data as PaddleTransaction;
+      if (!txn.subscription_id) return done("ignored");
+      const snap = paddleSnapshot(await deps.paddle().subscription(txn.subscription_id), cfg);
+      // Extend only through the period this transaction billed, never further.
+      const paidThrough = transactionPaidThrough(txn);
+      const currentPeriodEnd =
+        paidThrough != null && snap.currentPeriodEnd != null ? Math.min(paidThrough, snap.currentPeriodEnd) : (paidThrough ?? snap.currentPeriodEnd);
+      return done(
+        await syncSubscription(
+          deps.store(),
+          { ...snap, paid: true, currentPeriodEnd, userId: snap.userId ?? transactionUserId(txn) },
+          eventAt,
+          deps.now(),
+        ),
+      );
+    }
+  } catch (e) {
+    deps.log("paddle webhook sync failed", { event: event.event_id, error: String(e) });
+    return json({ error: "sync-failed" }, 500);
+  }
+  return done("ignored");
+}
