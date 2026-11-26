@@ -1,7 +1,7 @@
 /**
- * The Donate button: off unless the owner flips NEXT_PUBLIC_WASFUN_DONATE to
- * "on" AND NEXT_PUBLIC_DONATE_URL is an allowed https tip-jar link. Copy lives
- * in all 13 languages.
+ * The Donate button: on with the owner's Ko-fi page unless
+ * NEXT_PUBLIC_WASFUN_DONATE is "off"; NEXT_PUBLIC_DONATE_URL may replace the
+ * link with another allowed https tip-jar link. Copy lives in all 13 languages.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -14,7 +14,7 @@ vi.mock("@/i18n/navigation", () => ({ usePathname: () => "/" }));
 
 import { DonateButton, DonateFloat } from "@/components/ui/DonateButton";
 import { MUMMY_FRAME, MummySprite } from "@/components/ui/MummySprite";
-import { donateHref, donateLink } from "@/lib/donate/config";
+import { donateHref, donateLink, OWNER_DONATE_URL } from "@/lib/donate/config";
 import { donateEnabled } from "@/lib/plans/flags";
 import locales from "@/i18n/locales.json";
 
@@ -62,18 +62,24 @@ describe("donateLink: only allowed https tip-jar links", () => {
   });
 });
 
-describe("donate flag: off unless exactly \"on\" and a valid link is set", () => {
-  test("unset, \"true\" or a bad link keeps the button hidden", () => {
-    vi.stubEnv("NEXT_PUBLIC_DONATE_URL", KOFI);
+describe("donate: on with the owner's Ko-fi unless switched off", () => {
+  test("by default the button goes to the owner's Ko-fi page (owner decision 2026-11-26)", () => {
     vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", undefined as unknown as string);
+    vi.stubEnv("NEXT_PUBLIC_DONATE_URL", undefined as unknown as string);
+    expect(OWNER_DONATE_URL).toBe("https://ko-fi.com/thanksforyoursupport");
+    expect([donateEnabled(), donateHref()]).toEqual([true, OWNER_DONATE_URL]);
+  });
+
+  test("\"off\" hides it; an environment link replaces the default; a bad one hides it", () => {
+    vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", "off");
     expect([donateEnabled(), donateHref()]).toEqual([false, null]);
-    vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", "true");
-    expect([donateEnabled(), donateHref()]).toEqual([false, null]);
-    vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", "on");
-    vi.stubEnv("NEXT_PUBLIC_DONATE_URL", "http://ko-fi.com/wasfun");
-    expect(donateHref()).toBeNull();
     expect(renderToStaticMarkup(createElement(DonateButton))).toBe("");
     expect(renderToStaticMarkup(createElement(DonateFloat))).toBe("");
+    vi.stubEnv("NEXT_PUBLIC_WASFUN_DONATE", "on");
+    vi.stubEnv("NEXT_PUBLIC_DONATE_URL", KOFI);
+    expect(donateHref()).toBe(KOFI);
+    vi.stubEnv("NEXT_PUBLIC_DONATE_URL", "http://ko-fi.com/wasfun");
+    expect(donateHref()).toBeNull();
   });
 
   test("on with a valid link renders one external link that opens a new tab", () => {
@@ -134,17 +140,8 @@ describe("donate flag: off unless exactly \"on\" and a valid link is set", () =>
     expect(globalsCss()).toContain("@media (prefers-reduced-motion: reduce) { .donate-bubble { animation: none; } }");
   });
 
-  test("production default: nothing in the repo turns it on", () => {
-    const root = process.cwd();
-    for (const f of [".env", ".env.production", "vercel.json"]) {
-      let text = "";
-      try {
-        text = readFileSync(path.join(root, f), "utf8");
-      } catch {
-        continue;
-      }
-      expect(text).not.toMatch(/NEXT_PUBLIC_WASFUN_DONATE\s*=\s*"?on/);
-    }
+  test("the committed default link passes the same host check as any other", () => {
+    expect(donateLink(OWNER_DONATE_URL)).toBe(OWNER_DONATE_URL);
   });
 });
 

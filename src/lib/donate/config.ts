@@ -35,10 +35,17 @@ export function donateLink(value: string | undefined): string | null {
   return url.toString();
 }
 
+/** The owner's tip jar (owner decision 2026-11-26: he gave this link to turn Donate on). */
+export const OWNER_DONATE_URL = "https://ko-fi.com/thanksforyoursupport";
+
 /**
- * Where the Donate button goes, or null to hide it. Both values are inlined at
- * build time (`NEXT_PUBLIC_`), so the button costs no server work per request.
+ * Where the Donate button goes, or null to hide it: the owner's Ko-fi unless
+ * NEXT_PUBLIC_DONATE_URL names another link (an invalid one hides the button
+ * rather than falling back). Both values are inlined at build time
+ * (`NEXT_PUBLIC_`), so the button costs no server work per request.
  */
 export function donateHref(): string | null {
-  return donateEnabled() ? donateLink(process.env.NEXT_PUBLIC_DONATE_URL) : null;
+  if (!donateEnabled()) return null;
+  const override = process.env.NEXT_PUBLIC_DONATE_URL?.trim();
+  return donateLink(override || OWNER_DONATE_URL);
 }

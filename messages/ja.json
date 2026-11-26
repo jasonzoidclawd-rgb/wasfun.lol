@@ -1384,7 +1384,7 @@
     "thisGameEmpty": "選んだカードの下の「これを選んだ」をタップ。次の画面に向けてカードがクリアされます。",
     "level": "Lv {level}",
     "extraScreen": "追加",
-    "thisGameLine": "全チャンピオンでの勝率 {win}% · 提示されたカード {offered} 枚",
+    "thisGameLine": "提示されたカード {offered} 枚",
     "undoLast": "直前を取り消す",
     "newGame": "新しい試合",
     "pandoraForGame": "手持ちのオーグメントに対して",
@@ -1504,7 +1504,7 @@
       "following": "チャンピオンをフォローし、評価が動いたら通知",
       "history": "前パッチのチャンピオン評価、順位の幅、保存した試合",
       "everythingMember": "メンバーのすべて",
-      "overlayFull": "完全な wasfun.app：比率、リロール確率、この試合の自動記録、ビルド順、レイアウト設定",
+      "overlayFull": "完全な wasfun.app：リロール確率、この試合の自動記録、ビルド順、レイアウト設定",
       "pandora": "手持ちに合わせて評価するパンドラの箱"
     }
   },
