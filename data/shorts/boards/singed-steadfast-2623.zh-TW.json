@@ -8,15 +8,13 @@
   "rate": "+15%",
   "guide": "/zh-TW/augments/steadfaster-presence",
   "clip_starts": {
+    "singed-chase-1856.webm": 1856.0,
     "singed-1892.webm": 1892.0,
-    "singed-543.webm": 543.0,
     "singed-1926.webm": 1926.0
   },
   "kills": {
     "claim": "sg-kills",
     "times": [
-      549.5,
-      556.4,
       1900.2,
       1903.2
     ]
@@ -24,20 +22,123 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "singed-1892.webm",
-      "from": 5.0,
-      "seconds": 3.2,
-      "say": "衝進人堆，三秒雙殺 [[c:sg-kills]]",
-      "sub": "衝進人堆，三秒*雙殺* [[c:sg-kills]]",
+      "clip": "singed-chase-1856.webm",
+      "from": 14.5,
+      "say": "殘血追進毒霧 [[c:sg-chase-3115]]",
+      "sub": "殘血追進*毒霧* [[c:sg-chase-3115]]",
+      "zoom": {
+        "scale": 1.5,
+        "focus": [
+          0.55,
+          0.24
+        ],
+        "at": -1
+      },
       "sticker": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/classic/5127_caution_singed_inventory.accessories_16_15.png",
         "at": 0.3
-      }
+      },
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-chase-1856.webm",
+      "say": "瑞萊：技能緩速百分之三十 [[c:sg-item-text]]",
+      "sub": "瑞萊：技能緩速 *30%* [[c:sg-item-text]]",
+      "zoom": {
+        "scale": 1.5,
+        "focus": [
+          0.52,
+          0.32
+        ],
+        "at": -1
+      },
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
+            "name": "6:00 黎安卓 [[c:sg-build-order]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3116.png",
+            "name": "8:30 瑞萊 [[c:sg-build-order]]"
+          }
+        ]
+      },
+      "from": 16.5,
+      "seconds": 2.6
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-chase-1856.webm",
+      "seconds": 3.5,
+      "sub": "沒人助攻，*單殺* [[c:sg-trundle-kills]]",
+      "zoom": {
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.36
+        ],
+        "at": -1
+      },
+      "from": 19.1
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-chase-1856.webm",
+      "say": "黎安卓：技能每秒燒最大生命百分之二 [[c:sg-item-text]]",
+      "sub": "黎安卓：每秒燒 *2%* 最大生命 [[c:sg-item-text]]",
+      "zoom": {
+        "scale": 1.5,
+        "focus": [
+          0.45,
+          0.4
+        ],
+        "at": -1
+      },
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
+            "name": "6:00 黎安卓 [[c:sg-build-order]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3116.png",
+            "name": "8:30 瑞萊 [[c:sg-build-order]]"
+          }
+        ]
+      },
+      "from": 22.6,
+      "seconds": 3.4
     },
     {
       "kind": "clip",
       "clip": "singed-1892.webm",
-      "seconds": 3.4,
+      "from": 5.0,
+      "say": "再衝進人堆 [[c:sg-kills]]",
+      "sub": "再衝進*人堆* [[c:sg-kills]]",
+      "transition": "whip",
+      "seconds": 1.7
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.2,
+      "sub": "第一殺 [[c:sg-kills]]",
+      "from": 6.7
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.6,
+      "sub": "三秒*雙殺* [[c:sg-kills]]",
+      "from": 9.9
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
       "say": "亦加堅定，物防魔防加一成六 [[c:steadfast-presence]]",
       "sub": "亦加堅定：物防魔防 *+16%* [[c:steadfast-presence]]",
       "graphic": {
@@ -45,12 +146,12 @@
         "text": "物防魔防 +16%　韌性 +20% [[c:steadfast-presence]]",
         "at": 0.2
       },
-      "from": 8.2
+      "seconds": 3.4,
+      "from": 13.5
     },
     {
       "kind": "clip",
-      "clip": "singed-1892.webm",
-      "seconds": 3.4,
+      "clip": "singed-1926.webm",
       "say": "血掉到四成以下，全部翻倍 [[c:steadfast-presence]]",
       "sub": "生命 *< 40%*：效果*翻倍* [[c:steadfast-presence]]",
       "graphic": {
@@ -58,53 +159,14 @@
         "text": "物防魔防 +32%　韌性 +40% [[c:steadfast-presence]]",
         "at": 0.0
       },
-      "from": 11.6
+      "from": 0.5,
+      "transition": "zoom"
     },
     {
       "kind": "clip",
-      "clip": "singed-1892.webm",
-      "seconds": 3.1,
+      "clip": "singed-1926.webm",
       "say": "韌性不是變硬，是被控的時間變短 [[c:tenacity-definition]]",
-      "sub": "韌性：被控時間*變短*，不是變硬 [[c:tenacity-definition]]",
-      "from": 15.0
-    },
-    {
-      "kind": "clip",
-      "clip": "singed-543.webm",
-      "from": 3.0,
-      "seconds": 4.0,
-      "say": "倒回九分鐘，第一殺 [[c:sg-kills]]",
-      "sub": "倒回 *9 分鐘*：第一殺 [[c:sg-kills]]",
-      "transition": "whip"
-    },
-    {
-      "kind": "clip",
-      "clip": "singed-543.webm",
-      "from": 7.0,
-      "seconds": 5.0,
-      "say": "四成血以下，物防魔防也翻倍成三成二 [[c:steadfast-presence]]",
-      "sub": "生命 < 40%：物防魔防 *+32%* [[c:steadfast-presence]]",
-      "graphic": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
-        "text": "物防魔防 +16% → +32% [[c:steadfast-presence]]",
-        "at": 0.2
-      }
-    },
-    {
-      "kind": "clip",
-      "clip": "singed-543.webm",
-      "from": 12.0,
-      "seconds": 5.0,
-      "say": "七秒後，終止對面的連殺 [[c:sg-kills]]",
-      "sub": "7 秒後，*終止*連殺 [[c:sg-kills]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "singed-543.webm",
-      "from": 17.0,
-      "seconds": 4.7,
-      "say": "全隊一百零四殺，參與九十八殺 [[c:sg-involve]]",
-      "sub": "全隊 104 殺，參與 *98* [[c:sg-involve]]"
+      "sub": "韌性：被控時間*變短*，不是變硬 [[c:tenacity-definition]]"
     },
     {
       "kind": "still",
@@ -118,10 +180,16 @@
       "kind": "clip",
       "clip": "singed-1926.webm",
       "from": 10.8,
-      "seconds": 8.1,
-      "say": "這張增幅，你還會給誰？",
-      "sub": "這張增幅，你還會*給誰*？",
+      "say": "全隊一百零四殺，參與九十八殺 [[c:sg-involve]]",
+      "sub": "全隊 104 殺，參與 *98* [[c:sg-involve]]",
       "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "say": "亦加堅定，你還會給誰？",
+      "sub": "亦加堅定，你還會*給誰*？",
+      "seconds": 4.5
     }
   ]
 }

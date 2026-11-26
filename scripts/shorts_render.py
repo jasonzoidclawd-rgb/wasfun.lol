@@ -567,6 +567,7 @@ def bed_gains(scenes: list[dict], seconds: list[float], music: dict) -> list[tup
     return out
 
 
+GAME_LEVEL = "loudnorm=I=-18:TP=-3:LRA=11"  # the game track alone, before the voice ducks it
 GAME_UNDER_VOICE = 0.18  # about 15 dB under a voice line: at 0.45 the fights drowned the English voice (2026-11-22)
 
 
@@ -1407,7 +1408,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         mixed.append(f"[fx{number}]")
     if board.get("game_audio"):
         inputs += ["-f", "concat", "-safe", "0", "-i", str(game_listing)]
-        graph.append(f"[{2 + bool(music) + len(cues)}:a]{same},"
+        # the game track is levelled first: raw replay sound sits near -28 LUFS, so a kill with no voice over it
+        # came out about 12 dB under the voiced scenes (Singed v3, 2026-11-27: -27.7 vs -15.4 LUFS)
+        graph.append(f"[{2 + bool(music) + len(cues)}:a]{same},{GAME_LEVEL},{same},"
                      f"volume='{bed_expression(game_gains(scenes_, lengths, board))}':eval=frame[game]")
         mixed.append("[game]")
     final = f"amix=inputs={len(mixed)}:duration=first:normalize=0"

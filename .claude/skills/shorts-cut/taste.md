@@ -175,6 +175,7 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 | 11-25 | 莉莉亞／卡特 v5 | "Many of the scenes were cut short of the development of multi kill"；兩支作廢，從頭重做 | — | 2 多殺 | v4 六段多殺場景全部只演一部分、v5 兩個開場也是（重算 kt-kill-timeline／li-kill-timeline 對分鏡） |
 | 11-26 | 卡爾瑟斯／塔里克四語 | "yeah a bit too long"；給標竿 9MsG5OGeCGI "good example of shorts" | — | 8 | 待看辛吉德試剪 |
 | 11-26 | 辛吉德亦加堅定試剪 | 「韌性…他不是變硬」；配樂指定 udUy5BWlBe0，重剪 | — | 4 名詞、5 配樂 | 「越殘越硬」和上架標題已改；其他板子掃過沒有同樣錯誤 |
+| 11-26 | 辛吉德 v2 | 「完全没有战斗画面，B 也不知道在剪什么」「重新找那个片段音效也加进去」；要的片段是「特朗德追辛吉德追到死」「在靠近藍方追到中路」 | — | 2 開場、6 畫面、5 音效 | 是：錄影鏡頭沒跟辛吉德（16.23 seek 後 selectionName 失效，改用 /replay/sequence 走時間軸位置）；沒配音的擊殺段比配音段小 12 dB（v3 起遊戲聲先整平再壓） |
 
 **對答案（2026-11-25，莉莉亞／卡特 v3）**：(a) 音效怪：他沒提，**錯**；(b) 要轉場：他沒提，**錯**；
 (c) 莉莉亞進度跳：他沒直接說，只說「故事性要強一點」，**未確定**。三個預測 0 對、2 錯、1 未定。
