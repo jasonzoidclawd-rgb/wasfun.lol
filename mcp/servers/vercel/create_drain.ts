@@ -7,9 +7,7 @@ export type CreateDrainInput = {
         compression?: "gzip" | "none";
         encoding: "json" | "ndjson";
         endpoint: string;
-        headers: {
-
-        };
+        headers: Record<string, string>;
         secret?: string;
         type: string;
       } | {
@@ -17,9 +15,7 @@ export type CreateDrainInput = {
         endpoint: {
             traces: string;
           };
-        headers: {
-
-        };
+        headers: Record<string, string>;
         secret?: string;
         type: string;
       } | {

@@ -23,9 +23,12 @@ export type CreateAiGatewayVirtualModelInput = {
       /** The geo zone, for example `us` or `eu`. */
       geoRegion?: string;
       /** Region overrides for each provider, keyed by provider slug. */
-      providers?: {
-
-      };
+      providers?: Record<string, {
+            /** The geo zone, for example `us` or `eu`. */
+            geoRegion?: string;
+            /** The pin scope: `zone` (a geo zone) or `global`. */
+            scope?: "zone" | "global";
+          } | null>;
       /** The pin scope: `zone` (a geo zone) or `global`. */
       scope?: "zone" | "global";
     };
@@ -59,17 +62,13 @@ export type CreateAiGatewayVirtualModelInput = {
     /** Restrict routing to these providers. */
     providerOnly?: Array<string>;
     /** Provider-specific options, keyed by provider slug. */
-    providerOptions?: {
-
-    };
+    providerOptions?: Record<string, Record<string, unknown>>;
     /** The providers to try, in order. */
     providerOrder?: Array<string>;
     /** Provider timeouts in milliseconds. */
     providerTimeouts?: "@default" | {
         /** The timeout for each provider that uses a BYOK credential, keyed by provider slug. */
-        byok?: {
-
-        };
+        byok?: Record<string, number>;
       };
     /** The service tier for providers that support it. */
     serviceTier?: "@default" | "flex" | "priority" | "fast";

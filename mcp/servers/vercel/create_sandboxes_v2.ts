@@ -6,9 +6,7 @@ export type CreateSandboxesV2Input = {
     /** CPU architecture. */
     architecture?: "amd64" | "arm64";
     /** Default environment variables for the sandbox. */
-    env?: {
-
-    };
+    env?: Record<string, string>;
     /** The regions the sandbox falls back to when it cannot be created in `region`. */
     failoverRegions?: Array<"iad1" | "sfo1" | "cle1" | "cdg1" | "fra1" | "arn1" | "sin1" | "pdx1" | "lhr1" | "icn1" | "bom1" | "cpt1" | "dub1" | "gru1" | "hkg1" | "syd1" | "yul1" | "hnd1" | "kix1">;
     /** Image to use for the sandbox. */
@@ -23,9 +21,12 @@ export type CreateSandboxesV2Input = {
       expiration?: unknown | number;
     };
     /** List of drives to mount to the sandbox at the provided path. */
-    mounts?: {
-
-    };
+    mounts?: Record<string, {
+        /** Name of the drive to mount. */
+        drive: string;
+        /** Mount the drive as read-write, or as a read-only snapshot. */
+        mode?: "snapshot" | "read-write";
+      }>;
     /** Name for the sandbox. */
     name?: string;
     /** The Connect network id for the target Secure Compute private network. */
@@ -42,9 +43,7 @@ export type CreateSandboxesV2Input = {
             /** The domain (or pattern) of requests to add headers for. */
             domain: string;
             /** HTTP headers to inject into requests for this domain. */
-            headers: {
-
-            };
+            headers: Record<string, unknown>;
             /** Optional L7 match. */
             match?: {
               /** Header matchers. */
@@ -60,9 +59,7 @@ export type CreateSandboxesV2Input = {
         /** The network access policy mode. */
         mode: "allow-all" | "deny-all" | "custom" | "default-allow" | "default-deny";
       } | {
-        allow?: Array<string> | {
-
-          };
+        allow?: Array<string> | Record<string, Array<unknown>>;
         subnets?: {
           allow?: Array<string>;
           deny?: Array<string>;
@@ -106,9 +103,7 @@ export type CreateSandboxesV2Input = {
         type: "snapshot";
       };
     /** Key-value tags to associate with the sandbox. */
-    tags?: {
-
-    };
+    tags?: Record<string, string>;
     /** Maximum duration in milliseconds that the sandbox can run before being automatically stopped. */
     timeout?: number;
   };

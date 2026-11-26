@@ -72,9 +72,7 @@ export type PutFirewallConfigInput = {
         notes?: string;
       }>;
     logHeaders?: string | Array<string>;
-    managedRules?: {
-
-    };
+    managedRules?: Record<string, unknown>;
     rules?: Array<{
         action: {
           mitigate?: {
@@ -111,9 +109,9 @@ export type PutFirewallConfigInput = {
           name: string;
           valid?: boolean;
           validationErrors?: Array<unknown> | string;
-        }> | {
-
-      };
+        }> | Record<string, {
+          action: "deny" | "challenge" | "log" | "allow";
+        }>;
   };
   /** Team slug to use for this operation. */
   slug?: string;

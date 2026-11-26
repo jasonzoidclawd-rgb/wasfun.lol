@@ -12,9 +12,7 @@ export type CreateObservabilityQueryInput = {
     /** Filter to apply to the query. */
     filter?: string;
     /** Time bucket size */
-    granularity?: {
-
-    };
+    granularity?: Record<string, unknown>;
     /** Dimensions to group results by. */
     groupBy?: Array<string>;
     /** Maximum number of results */
@@ -25,9 +23,7 @@ export type CreateObservabilityQueryInput = {
     orderBy?: string;
     /** Direction to order grouped results by. */
     orderDirection?: "asc" | "desc";
-    scope: {
-
-      };
+    scope: Record<string, unknown>;
     /** Start timestamp */
     startTime?: string;
   };

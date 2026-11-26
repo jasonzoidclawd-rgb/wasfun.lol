@@ -14,9 +14,7 @@ export type UpdateSessionNetworkPolicyInput = {
           /** The domain (or pattern) of requests to add headers for. */
           domain: string;
           /** HTTP headers to inject into requests for this domain. */
-          headers: {
-
-          };
+          headers: Record<string, string>;
           /** Optional L7 match. */
           match?: {
             /** Header matchers. */
@@ -37,9 +35,15 @@ export type UpdateSessionNetworkPolicyInput = {
       /** The network access policy mode. */
       mode: "allow-all" | "deny-all" | "custom" | "default-allow" | "default-deny";
     } | {
-      allow?: Array<string> | {
-
-        };
+      allow?: Array<string> | Record<string, Array<{
+              /** HTTP/1.1 proxy URL to forward traffic to. */
+              forwardURL?: unknown;
+              /** Optional L7 match. */
+              match?: unknown;
+              /** Answer matching requests from the proxy with this response instead of forwarding them to the origin. */
+              response?: unknown;
+              transform?: unknown;
+            }>>;
       subnets?: {
         allow?: Array<string>;
         deny?: Array<string>;

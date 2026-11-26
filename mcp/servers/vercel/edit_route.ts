@@ -19,9 +19,7 @@ export type EditRouteInput = {
               type?: unknown;
               value?: unknown;
             }>;
-          headers?: {
-
-          };
+          headers?: Record<string, unknown>;
           missing?: Array<{
               key?: unknown;
               type?: unknown;
@@ -56,9 +54,7 @@ export type EditRouteInput = {
               type?: unknown;
               value?: unknown;
             }>;
-          headers?: {
-
-          };
+          headers?: Record<string, unknown>;
           missing?: Array<{
               key?: unknown;
               type?: unknown;

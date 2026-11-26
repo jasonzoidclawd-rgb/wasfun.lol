@@ -23,9 +23,7 @@ export type AddRouteInput = {
             type?: "host" | "header" | "cookie" | "query";
             value?: string;
           }>;
-        headers?: {
-
-        };
+        headers?: Record<string, unknown>;
         missing?: Array<{
             key?: string;
             type?: "host" | "header" | "cookie" | "query";
@@ -38,9 +36,7 @@ export type AddRouteInput = {
             args?: unknown;
             env?: Array<unknown>;
             op?: "append" | "set" | "delete";
-            target?: {
-
-            };
+            target?: Record<string, unknown>;
             type?: "request.headers" | "request.query" | "response.headers";
           }>;
       };

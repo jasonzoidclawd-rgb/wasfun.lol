@@ -3,9 +3,7 @@ import { callMCPTool } from "../../client.ts";
 
 export type CreateEdgeConfigInput = {
   requestBody: {
-    items?: {
-
-    };
+    items?: Record<string, unknown>;
     slug: string;
   };
   /** Team slug to use for this operation. */

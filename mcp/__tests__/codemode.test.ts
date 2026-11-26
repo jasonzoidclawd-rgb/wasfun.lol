@@ -55,6 +55,7 @@ describe("wrapper generator", () => {
     expect(tsType({ type: "object", properties: { q: { type: "string" }, n: { type: "integer" } }, required: ["q"] }))
       .toBe("{\n  q: string;\n  n?: number;\n}");
     expect(tsType({ anyOf: [{ type: "string" }, { type: "null" }] })).toBe("string | null");
+    expect(tsType({ type: "object", properties: {} })).toBe("Record<string, unknown>");
     expect(oneLine("Searches threads. Returns ids.\nMore.")).toBe("Searches threads.");
   });
 });

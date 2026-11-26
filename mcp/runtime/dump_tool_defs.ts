@@ -18,7 +18,7 @@ function run(chunk: Chunk, allKnown: string[]): Promise<unknown[]> {
     "--system-prompt", "You export tool definitions. Never call a tool. Output only JSON.",
     ...claudeBaseArgs({ model: process.env.CODEMODE_DUMP_MODEL ?? "haiku" }),
     "--max-turns", "1",
-    "--disallowedTools", ...disallowed, ...serverPrefixesToHide(chunk.server),
+    "--disallowedTools", ...disallowed, ...serverPrefixesToHide(),
   ];
   return new Promise((resolve, reject) => {
     const p = spawn("claude", args, { stdio: ["ignore", "pipe", "pipe"] });
@@ -38,7 +38,7 @@ function run(chunk: Chunk, allKnown: string[]): Promise<unknown[]> {
 }
 
 // Session-control servers are never wrapped; hide them from the exporter so its context stays small.
-function serverPrefixesToHide(_server: string): string[] {
+function serverPrefixesToHide(): string[] {
   return ["mcp__claude-code-remote", "mcp__claude-in-chrome", "mcp__hearthbot"];
 }
 

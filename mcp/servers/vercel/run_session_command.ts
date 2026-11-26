@@ -10,9 +10,7 @@ export type RunSessionCommandInput = {
     /** The working directory in which to execute the command. */
     cwd?: string;
     /** Additional environment variables to set for this command. */
-    env?: {
-
-    };
+    env?: Record<string, string>;
     /** If true, stream the logs of the command execution in real-time via ND-JSON. */
     logs?: boolean;
     /** Execute the command with root (superuser) privileges. */

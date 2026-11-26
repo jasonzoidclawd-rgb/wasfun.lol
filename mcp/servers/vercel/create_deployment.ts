@@ -113,9 +113,7 @@ export type CreateDeploymentInput = {
         type: "cursor-origin";
       };
     /** An object containing the deployment's metadata. */
-    meta?: {
-
-    };
+    meta?: Record<string, string>;
     monorepoManager?: string | null;
     /** A string with the project name used in the deployment URL */
     name: string;

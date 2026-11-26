@@ -5,9 +5,10 @@ export type AcceptProjectTransferRequestInput = {
   /** The code of the project transfer request. */
   code: string;
   requestBody?: {
-    acceptedPolicies?: {
-
-    };
+    acceptedPolicies?: Record<string, {
+        eula: string;
+        privacy: string;
+      }>;
     /** The desired name for the project */
     newProjectName?: string;
   };

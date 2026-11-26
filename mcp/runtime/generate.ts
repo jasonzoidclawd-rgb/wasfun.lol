@@ -43,7 +43,7 @@ export function tsType(s: Schema | undefined, depth = 0): string {
     case "null": return "null";
     case "array": return `Array<${tsType(s.items, depth + 1)}>`;
     case "object": {
-      if (!s.properties) {
+      if (!s.properties || Object.keys(s.properties).length === 0) {
         const ap = s.additionalProperties;
         return ap && typeof ap === "object" ? `Record<string, ${tsType(ap, depth + 1)}>` : "Record<string, unknown>";
       }

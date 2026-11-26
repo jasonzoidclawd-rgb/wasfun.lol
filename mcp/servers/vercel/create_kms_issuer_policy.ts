@@ -11,9 +11,7 @@ export type CreateKmsIssuerPolicyInput = {
     /** The project ID for the project grant policy. */
     projectId: string;
     /** The claims that KMS should include in signed JWTs for this policy. */
-    tokenClaims?: {
-
-    };
+    tokenClaims?: Record<string, unknown>;
   };
   /** Team slug to use for this operation. */
   slug?: string;

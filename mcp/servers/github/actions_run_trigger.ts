@@ -3,9 +3,7 @@ import { callMCPTool } from "../../client.ts";
 
 export type ActionsRunTriggerInput = {
   /** Inputs the workflow accepts. */
-  inputs?: {
-
-  };
+  inputs?: Record<string, unknown>;
   /** The method to execute */
   method: "run_workflow" | "rerun_workflow_run" | "rerun_failed_jobs" | "cancel_workflow_run" | "delete_workflow_run_logs";
   /** Repository owner */
