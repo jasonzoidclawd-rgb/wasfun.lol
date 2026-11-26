@@ -80,8 +80,11 @@ BREAK = re.compile(r"(<br\s*/?>)", re.I)
 LIVE_PAREN = re.compile(r"\s?[(（][^()（）@]*@f\d+(?:\.\d+)?@[^()（）@]*[)）]")
 
 # Inputs a calculation may read. Fractions (1.0 = 100%) are probed with 1, the rest with 100.
+# The page reads the same list (src/lib/game-tooltips/ratio.ts FRACTION_STATS; a test keeps them equal).
+# Heal and shield power (stat 34) is a fraction: Mercy's Strike adds 0.2 x stat 34 to a 0.025
+# max-health fraction, Sound Barrier 0.5 x stat 34 to a 0.2 - 0.4 move-speed fraction (26.23 kiwi.bin).
 FRACTION_INPUTS = {"attack_speed", "bonus_attack_speed", "crit_chance", "crit_damage", "life_steal",
-                   "current_health_percent", "missing_health_percent"}
+                   "current_health_percent", "missing_health_percent", "heal_shield_power"}
 # Inputs that are game state, never a stat ratio the tooltip can print: a gap when they change the number.
 STATE_PREFIXES = ("condition.", "ranged")
 EPS = 1e-6

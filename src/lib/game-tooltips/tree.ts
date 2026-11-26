@@ -1,4 +1,5 @@
 import type { TooltipRatio, TooltipTree, TooltipValue } from "@/lib/game-tooltips/data";
+import { isFractionStat } from "@/lib/game-tooltips/ratio";
 
 /**
  * Riot's formula as text when its inputs multiply each other, so it is no
@@ -14,13 +15,12 @@ export type TreeFormat = {
   /** A number in the page's language, at most `max` decimals. */
   num: (value: number, max?: number) => string;
   statLabel: (stat: string) => string;
-  /** The page's own ratio text ("+60% AP", "+0.5 per 100% bonus attack speed"). */
-  ratioText: (ratio: TooltipRatio) => string;
+  /** The page's own ratio text ("+60% AP", "+0.5 per 100% bonus attack speed"); `percent` as in ratio.ts. */
+  ratioText: (ratio: TooltipRatio, percent: boolean) => string;
   /** The page's own flat part ("60 / 85 / 110", "5–60 (based on level)"). */
   flatText: (value: TooltipValue) => string;
 };
 
-const FRACTION_STAT = /attack_speed|crit_chance|crit_damage|life_steal|_percent$/;
 const isLeaf = (node: TooltipTree): node is TooltipValue => !("mul" in node) && !("add" in node);
 // 0.3 × 100 is 30.000000000000004
 const hundred = (value: number) => Math.round(value * 1e6) / 1e4;
@@ -34,12 +34,12 @@ function kind(node: TooltipTree): Kind {
   }
   const ratios = node.r ?? [];
   const flats = [...(node.b ?? []), ...(node.lv ?? []), ...(node.lva ?? []), ...(node.st ?? []).map(([, x]) => x)];
-  const fractions = ratios.every((r) => r.u !== "per" && FRACTION_STAT.test(r.s));
+  const fractions = ratios.every((r) => r.u !== "per" && isFractionStat(r.s));
   // "1.5 + 0.25% bonus AD", "0.12 + 0.02% AP": a multiplier near 1 that grows by under 1% per point
   const slight =
     flats.some((x) => x !== 0) &&
     flats.every((x) => Math.abs(x) <= 3) &&
-    ratios.every((r) => r.u !== "per" && (FRACTION_STAT.test(r.s) || (r.lv ?? r.c ?? []).every((c) => Math.abs(c) < 0.01)));
+    ratios.every((r) => r.u !== "per" && (isFractionStat(r.s) || (r.lv ?? r.c ?? []).every((c) => Math.abs(c) < 0.01)));
   if (!(fractions || slight) || flats.some((x) => Math.abs(x) > 10)) return "quantity";
   return ratios.length ? "fraction" : "number";
 }
@@ -55,7 +55,7 @@ const times100 = (v: TooltipValue): TooltipValue => ({
 
 function ratioTerm(r: TooltipRatio, percent: boolean, alone: boolean, fmt: TreeFormat): string {
   const coefs = r.lv ?? r.c ?? [];
-  const fraction = FRACTION_STAT.test(r.s);
+  const fraction = isFractionStat(r.s);
   const one = coefs.every((c) => Math.abs(c - 1) < 1e-9);
   // "AD × …", "Fury × …", "crit damage − 100%": a whole stat needs no "100%" in front
   if (r.u !== "per" && one && (alone || (percent && fraction))) return fmt.statLabel(r.s);
@@ -63,7 +63,11 @@ function ratioTerm(r: TooltipRatio, percent: boolean, alone: boolean, fmt: TreeF
     const amount = coefs.map((c) => fmt.num(hundred(c), 2)).join(r.lv ? "–" : " / ");
     return fraction ? `${amount}% × ${fmt.statLabel(r.s)}` : `${amount}% ${fmt.statLabel(r.s)}`;
   }
-  return fmt.ratioText(r).replace(/^\+/, "");
+  // Under 1% per point is a slight multiplier ("150% + 25% per 100 bonus AD", Volibear W): the
+  // coefficient is a fraction per point, so in percent points it is 100 times that.
+  if (!fraction && r.u !== "per" && coefs.every((c) => Math.abs(c * 100) < 1))
+    return fmt.ratioText({ ...r, ...(r.lv ? { lv: r.lv.map(hundred) } : { c: coefs.map(hundred) }) }, true).replace(/^\+/, "");
+  return fmt.ratioText(r, false).replace(/^\+/, "");
 }
 
 /** [text, how many terms it adds up] */

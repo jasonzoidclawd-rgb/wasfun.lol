@@ -7,10 +7,12 @@ import { treeText, type TreeFormat } from "@/lib/game-tooltips/tree";
 const fmt: TreeFormat = {
   num: (value) => String(value),
   statLabel: (stat) => stat,
-  ratioText: (r: TooltipRatio) =>
+  ratioText: (r: TooltipRatio, percent: boolean) =>
     r.u === "per"
       ? `+${(r.c ?? []).join(" / ")} per stack`
-      : `+${(r.c ?? r.lv ?? []).map((c) => Math.round(c * 1e4) / 100).join(" / ")}% ${r.s}`,
+      : percent
+        ? `+${(r.c ?? r.lv ?? []).map((c) => Math.round(c * 1e4) / 100).join(" / ")}% per 100 ${r.s}`
+        : `+${(r.c ?? r.lv ?? []).map((c) => Math.round(c * 1e4) / 100).join(" / ")}% ${r.s}`,
   flatText: (v: TooltipValue) => {
     const pct = v.pct ? "%" : "";
     if (v.lv) return `${v.lv[0]}${pct}–${v.lv[1]}${pct} (based on level)`;
@@ -36,7 +38,8 @@ describe("tooltip numbers", () => {
 describe("formula tree text", () => {
   it("prints a multiplier near 1 that grows slightly per point in percent", () => {
     const volibearW: TooltipTree = { mul: [{ b: [5, 30], r: [ratio("ad", [1.1])] }, { b: [1.5], r: [ratio("bonus_ad", [0.0025])] }] };
-    expect(treeText(volibearW, false, fmt)).toBe("(5 / 30 + 110% ad) × (150% + 0.25% bonus_ad)");
+    // 1.5 + 0.0025 x bonus AD: in percent points that is 25 per 100 bonus AD (the page's own wording)
+    expect(treeText(volibearW, false, fmt)).toBe("(5 / 30 + 110% ad) × (150% + 25% per 100 bonus_ad)");
     // health per Fury is an amount, not a multiplier: 1.2% AP per point is no slight growth
     const perFury: TooltipTree = { mul: [{ b: [0], r: [ratio("fury", [1])] }, { b: [0.5, 0.95], r: [ratio("ap", [0.012])] }] };
     expect(treeText(perFury, false, fmt)).toBe("fury × (0.5 / 0.95 + 1.2% ap)");
