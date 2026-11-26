@@ -18,7 +18,9 @@ import { iconStatus } from "./clientIcons";
 import { collectorCatalog, collectorGrades, collectorOffer, offerConfidence, tierTableName } from "./contribution";
 import {
   knownAugmentNames,
+  itemSetTarget,
   makeChampionIdResolver,
+  makeChampionSlugResolver,
   championInGame,
   makeChampionResolver,
   resolveLiveChampion,
@@ -149,9 +151,19 @@ export default function Overlay() {
       .filter((augment) => augment.build)
       .map((augment) => augmentSetName(augment.slug));
   }, [fetched, augmentSetName]);
-  const itemSets = useItemSetImport(
+  // The sets go in during champion select; an overlay opened after it
+  // (the player started it in game) writes them for the game's champion.
+  const idOfSlug = useMemo(() => (data ? makeChampionSlugResolver(data) : null), [data]);
+  const shopTarget = itemSetTarget(
     inChampSelect,
-    pickedSlug ? pickedChampionId : null,
+    { id: pickedChampionId, slug: pickedSlug },
+    mayhemLive && live !== null,
+    championSlug,
+    idOfSlug,
+  );
+  const itemSets = useItemSetImport(
+    shopTarget.active,
+    shopTarget.championId,
     fetched?.builds ?? null,
     augmentSets,
   );
@@ -159,7 +171,7 @@ export default function Overlay() {
   // game the shop's item set is then the build, and the overlay draws no card
   // over the game for that champion (owner decision 2026-11-07).
   const [shopSlug, setShopSlug] = useState<string | null>(null);
-  const nextShopSlug = shopChampionAfter(itemSets, pickedSlug, shopSlug);
+  const nextShopSlug = shopChampionAfter(itemSets, shopTarget.slug, shopSlug);
   if (nextShopSlug !== shopSlug) setShopSlug(nextShopSlug);
   const buildInShop = shopSlug !== null && shopSlug === championSlug;
   const nameLookup = useMemo(() => {

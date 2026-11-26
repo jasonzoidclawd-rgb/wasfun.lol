@@ -311,6 +311,36 @@ pub(crate) fn is_allowed_gameflow_path(path: &str) -> bool {
     READONLY_GAMEFLOW_PATHS.contains(&path)
 }
 
+/// The local player's own account document, read (GET) once, only to take the
+/// summoner id the item-set list is filed under when the overlay starts after
+/// champion select (`item_sets.rs` `import_in_game_with`). The collector reads
+/// the same path for the PUUID (`collector.rs` `CLIENT_READS`). Not part of
+/// the read-only gameflow gate.
+pub(crate) const CURRENT_SUMMONER_PATH: &str = "/lol-summoner/v1/current-summoner";
+
+pub(crate) async fn get_current_summoner(
+    credentials: &LeagueClientCredentials,
+) -> Result<serde_json::Value, String> {
+    reqwest::Client::builder()
+        .danger_accept_invalid_certs(true)
+        .timeout(LOCAL_READ_TIMEOUT)
+        .build()
+        .map_err(|error| error.to_string())?
+        .get(format!(
+            "https://127.0.0.1:{}{}",
+            credentials.port, CURRENT_SUMMONER_PATH
+        ))
+        .basic_auth("riot", Some(&credentials.auth_token))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())
+}
+
 /// The local player's item-set list. The one place the overlay writes to the
 /// client (`item_sets.rs`); `summoner_id` is a number, so nothing else can be
 /// put in the path.
@@ -943,6 +973,14 @@ mod tests {
     fn the_only_client_write_is_the_item_set_list() {
         assert_eq!(item_sets_path(4242), "/lol-item-sets/v1/item-sets/4242/sets");
         assert!(!is_allowed_gameflow_path(&item_sets_path(4242)));
+    }
+
+    /// Compliance pin: the player's own summoner id is read from one GET path,
+    /// which the read-only gate does not open for anything else.
+    #[test]
+    fn the_players_own_summoner_is_one_get_path_outside_the_gate() {
+        assert_eq!(CURRENT_SUMMONER_PATH, "/lol-summoner/v1/current-summoner");
+        assert!(!is_allowed_gameflow_path(CURRENT_SUMMONER_PATH));
     }
 
     /// Compliance pin: teammates' histories (owner decision 2026-11-07) are

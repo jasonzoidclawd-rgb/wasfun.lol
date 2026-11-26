@@ -71,6 +71,44 @@ export function makeChampionIdResolver(data: OverlayData): (id: number) => strin
   return (id) => slugById.get(String(id)) ?? null;
 }
 
+/** A catalog slug to the League client's champion id; null for a champion the catalog has no id for. */
+export function makeChampionSlugResolver(data: OverlayData): (slug: string) => number | null {
+  const idBySlug = new Map<string, number>();
+  for (const champion of data.champions) {
+    const id = Number(champion.id);
+    if (champion.id && Number.isInteger(id) && id > 0) idBySlug.set(champion.slug, id);
+  }
+  return (slug) => idBySlug.get(slug) ?? null;
+}
+
+/** The champion whose build goes into the game's shop, and whether to ask now. */
+export interface ItemSetTarget {
+  active: boolean;
+  championId: number | null;
+  slug: string | null;
+}
+
+/**
+ * Which champion the item sets are written for. In champion select it is the
+ * one the player locked in (the client's id). In a running game it is the
+ * game's own champion, for an overlay opened after champion select: nothing
+ * was written for the game then, and the write is the same one, with the same
+ * checks (item_sets_lcu.rs `import_item_sets`). Otherwise nothing is asked.
+ */
+export function itemSetTarget(
+  inChampSelect: boolean,
+  picked: { id: number | null; slug: string | null },
+  gameRunning: boolean,
+  gameSlug: string | null,
+  idOf: ((slug: string) => number | null) | null,
+): ItemSetTarget {
+  if (inChampSelect) return { active: true, championId: picked.slug ? picked.id : null, slug: picked.slug };
+  if (gameRunning) {
+    return { active: true, championId: gameSlug && idOf ? idOf(gameSlug) : null, slug: gameSlug };
+  }
+  return { active: false, championId: null, slug: null };
+}
+
 /**
  * `lookup` plus what wasfun.lol lists as live that this build lacks: augments
  * new since it was built, and the names an augment has in languages the build

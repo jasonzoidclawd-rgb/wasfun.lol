@@ -3,7 +3,7 @@
 //! adding their build paths to the client's item sets.
 
 use crate::item_sets::{
-    import_with, local_champion_id, shop_names_for, shop_record, switch_with, ImportOutcome,
+    import_in_game_with, import_with, local_champion_id, shop_names_for, shop_record, switch_with, ImportOutcome,
     ItemSetClient, Placement, SetSpec, ShopRecord, ShopSets,
 };
 use crate::lcu::{self, LeagueClientCredentials};
@@ -21,6 +21,10 @@ impl ItemSetClient for LcuItemSets<'_> {
 
     async fn gameflow_session(&self) -> Result<Value, String> {
         lcu::get_allowed_lcu_json(self.credentials, "/lol-gameflow/v1/session").await
+    }
+
+    async fn current_summoner(&self) -> Result<Value, String> {
+        lcu::get_current_summoner(self.credentials).await
     }
 
     async fn read_item_sets(&self, summoner_id: u64) -> Result<Value, String> {
@@ -99,8 +103,11 @@ pub async fn get_champ_select_view(
 }
 
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
-/// player's item sets for `champion_id`. Only while the client is in ARAM
-/// Mayhem champion select and the tray switch is on.
+/// player's item sets for `champion_id`. Only in ARAM Mayhem and with the tray
+/// switch on: in champion select, or in the game when the overlay was opened
+/// after champion select (nothing was written for this champion then; the
+/// frontend asks only if the overlay has not already, and a repeat finds the
+/// sets already there and writes nothing).
 #[tauri::command]
 pub async fn import_item_sets(
     detection: tauri::State<'_, crate::detection::DetectionState>,
@@ -113,14 +120,20 @@ pub async fn import_item_sets(
         return Ok(ImportOutcome::Disabled);
     }
     let latest = detection.latest();
-    if !latest.is_mayhem || latest.phase != lcu::NormalizedGameflowPhase::ChampSelect {
+    let in_game = latest.phase == lcu::NormalizedGameflowPhase::InProgress;
+    if !latest.is_mayhem || !(in_game || latest.phase == lcu::NormalizedGameflowPhase::ChampSelect) {
         return Ok(ImportOutcome::NotInChampSelect);
     }
     let Some(credentials) = lcu::discover_lcu_credentials() else {
         return Ok(ImportOutcome::ClientUnavailable);
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
-    let (outcome, placement) = import_with(&LcuItemSets { credentials: &credentials }, champion_id, &sets).await;
+    let client = LcuItemSets { credentials: &credentials };
+    let (outcome, placement) = if in_game {
+        import_in_game_with(&client, champion_id, &sets).await
+    } else {
+        import_with(&client, champion_id, &sets).await
+    };
     if let (Some(placement), Ok(mut placed)) = (placement, PLACEMENT.lock()) {
         *placed = Some(placement);
     }

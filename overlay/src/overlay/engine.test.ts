@@ -5,7 +5,9 @@ import { rerollBeatsBest, type ChampionRates } from "../model/reroll";
 import type { OverlayAugment, OverlayData } from "./data";
 import {
   knownAugmentNames,
+  itemSetTarget,
   makeChampionIdResolver,
+  makeChampionSlugResolver,
   championInGame,
   makeChampionResolver,
   resolveLiveChampion,
@@ -150,6 +152,43 @@ describe("makeChampionIdResolver", () => {
   it("knows nothing about an id the catalog lacks", () => {
     expect(slugOf(99999)).toBeNull();
     expect(slugOf(0)).toBeNull();
+  });
+});
+
+describe("makeChampionSlugResolver / itemSetTarget", () => {
+  const data = {
+    champions: [
+      { slug: "smolder", name: "Smolder", id: "901" },
+      { slug: "no-key", name: "No Key" },
+      { slug: "bad-key", name: "Bad Key", id: "x" },
+    ],
+  } as OverlayData;
+  const idOf = makeChampionSlugResolver(data);
+
+  it("turns a slug into the client's numeric champion id", () => {
+    expect(idOf("smolder")).toBe(901);
+    expect(idOf("no-key")).toBeNull();
+    expect(idOf("bad-key")).toBeNull();
+    expect(idOf("nobody")).toBeNull();
+  });
+
+  it("in champion select uses the locked-in champion, and waits while none is resolved", () => {
+    expect(itemSetTarget(true, { id: 901, slug: "smolder" }, false, null, idOf)).toEqual({ active: true, championId: 901, slug: "smolder" });
+    expect(itemSetTarget(true, { id: 901, slug: null }, false, null, idOf)).toEqual({ active: true, championId: null, slug: null });
+    // A game's champion is not used while champion select is still up.
+    expect(itemSetTarget(true, { id: null, slug: null }, true, "smolder", idOf).championId).toBeNull();
+  });
+
+  it("in a running game uses the game's champion, so an overlay opened late still writes the sets", () => {
+    expect(itemSetTarget(false, { id: null, slug: null }, true, "smolder", idOf)).toEqual({ active: true, championId: 901, slug: "smolder" });
+    // A champion the game named that the catalog has no id for is waiting, not guessed.
+    expect(itemSetTarget(false, { id: null, slug: null }, true, "no-key", idOf)).toEqual({ active: true, championId: null, slug: "no-key" });
+    expect(itemSetTarget(false, { id: null, slug: null }, true, null, idOf)).toEqual({ active: true, championId: null, slug: null });
+    expect(itemSetTarget(false, { id: null, slug: null }, true, "smolder", null).championId).toBeNull();
+  });
+
+  it("outside both asks nothing", () => {
+    expect(itemSetTarget(false, { id: 901, slug: "smolder" }, false, "smolder", idOf)).toEqual({ active: false, championId: null, slug: null });
   });
 });
 
