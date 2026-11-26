@@ -2831,5 +2831,216 @@
     "expected": 32.4
    }
   ]
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b06aea9000000001f0174c8",
+  "url": "https://www.xiaohongshu.com/explore/6b06aea9000000001f0174c8",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "erdeng-6b06aea9-camera-side-offset",
+  "t": "0:09",
+  "claim": "選項→鏡頭的鏡頭偏移模式，從「固定鏡頭偏移」改成「依紅藍方鏡頭偏移」，畫面能看到更遠的地方。",
+  "champion": null,
+  "augment": null,
+  "kind": "setting",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "repo 沒有客戶端鏡頭設定的資料",
+    "note": "我們的檔案無法比對。依名稱這個選項是把鏡頭往敵方那側偏，不是拉遠鏡頭高度；「看更遠」只在敵方方向成立，待實機截圖比對"
+   }
+  ],
+  "not_formula": "客戶端鏡頭設定，沒有可計算的遊戲數值"
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b06aea9000000001f0174c8",
+  "url": "https://www.xiaohongshu.com/explore/6b06aea9000000001f0174c8",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "erdeng-6b06aea9-attack-range-hotkey",
+  "t": "0:25",
+  "claim": "按住 C 再按 F10（影片畫面標 c+F10），可以讓自己的普攻距離圈一直顯示，適合抓不準距離的射手。",
+  "champion": null,
+  "augment": null,
+  "kind": "setting",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "repo 沒有客戶端熱鍵的資料",
+    "note": "我們的檔案無法比對；自訂遊戲按一次，看普攻範圍圈是否常駐，再對照熱鍵設定裡的名稱"
+   }
+  ],
+  "not_formula": "客戶端熱鍵，沒有可計算的遊戲數值"
+ },
+ {
+  "creator": "erdeng-binggan",
+  "video_id": "6b06aea9000000001f0174c8",
+  "url": "https://www.xiaohongshu.com/explore/6b06aea9000000001f0174c8",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "erdeng-6b06aea9-tear-rebuy-mana",
+  "t": "0:35",
+  "claim": "站泉水的「居家辦公」打法沒魔力時，在商店反覆買女神之淚再撤回（或賣掉），幾秒內就能把魔力補滿。",
+  "champion": null,
+  "augment": null,
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3070 Tear of the Goddess: 240 Mana, cost 400",
+    "note": "每買一次多 240 最大魔力；賣掉或撤回時目前魔力怎麼算檔案沒寫，這決定招式成不成立。賣出每輪約花 120 金（7 折回收），撤回不花錢但可能整個還原。待驗 V63"
+   }
+  ],
+  "measure": "自訂大混戰：在泉水把魔力用到 100（最大 500 的英雄或等級），買女神之淚後立刻賣掉，讀賣掉後的目前魔力；再用「撤回」重做一次，另記一筆",
+  "predictions": [
+   {
+    "hypothesis": "買入加 240 目前魔力，賣出只降最大魔力",
+    "formula": "100 + 240",
+    "expected": 340
+   },
+   {
+    "hypothesis": "賣出同時扣掉 240 目前魔力",
+    "formula": "100 + 240 - 240",
+    "expected": 100
+   },
+   {
+    "hypothesis": "賣出時目前魔力按比例縮回",
+    "formula": "340 × 500 / 740",
+    "expected": 229.7
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "gKmAxg65G-Y",
+  "url": "https://www.youtube.com/watch?v=gKmAxg65G-Y",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "fytzjy-gKmAxg65G-Y-boom-bass-melee",
+  "t": "1:59",
+  "claim": "低音轟鳴不只遠程能用，近戰英雄拿也有加成。",
+  "champion": null,
+  "augment": "the-boom-and-the-bass",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json the-boom-and-the-bass wikiDescription",
+    "note": "wiki 寫近戰／遠程兩組數值：額外魔法傷害 50–175 對 25–87.5、額外物攻係數 40% 對 20%、法強係數 25% 對 12.5%，近戰是遠程的兩倍；+200% 攻速與跑速兩邊相同。只有 wiki 這樣寫"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "C0GTLNYe6CE",
+  "url": "https://www.youtube.com/watch?v=C0GTLNYe6CE",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "fytzjy-C0GTLNYe6CE-tenacity-stacking",
+  "t": "0:48",
+  "claim": "韌性同來源相乘、不同來源（裝備、增幅、藥水）相加；水銀之靴 + 無盡飢渴 + 抗擊藥劑 + 亦加堅定，影片說常駐 99%、低於 40% 生命時 109% 韌性。",
+  "champion": null,
+  "augment": "steadfaster-presence",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3111 Mercury's Treads 30% Tenacity、2517 Endless Hunger 20%、2138 Elixir of Iron 25%、3053 Sterak's Gage 20%",
+    "note": "四個數字和影片一致；韌性怎麼疊檔案沒寫。照影片自己的規則（裝備 1-0.7×0.8=44% 再加 25% + 20%）常駐應是 89% 不是 99%，低血 109% 才對得上，所以「99%」連它自己的算法都不合。待驗 V64"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json steadfaster-presence wikiDescription",
+    "note": "20% 韌性，生命低於 40% 時 40%，和影片一致"
+   }
+  ],
+  "measure": "自訂大混戰：拿亦加堅定，買水銀之靴 + 無盡飢渴並喝抗擊藥劑，滿血時讀屬性面板的韌性",
+  "predictions": [
+   {
+    "hypothesis": "影片：裝備之間相乘，裝備、增幅、藥水之間相加",
+    "formula": "(1 - 0.7 × 0.8) + 0.25 + 0.20",
+    "expected": 89
+   },
+   {
+    "hypothesis": "所有來源一律相乘",
+    "formula": "1 - 0.7 × 0.8 × 0.75 × 0.8",
+    "expected": 66.4
+   },
+   {
+    "hypothesis": "所有來源一律相加",
+    "formula": "30 + 20 + 25 + 20",
+    "expected": 95
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "ToNk79SatKI",
+  "url": "https://www.youtube.com/watch?v=ToNk79SatKI",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "xianyanbao-ToNk79SatKI-shyvana-dragon-e-repeat",
+  "t": "0:22",
+  "claim": "希瓦娜龍形態的 E 落地後會再爆一次，多打 40% 的傷害。",
+  "champion": "shyvana",
+  "augment": null,
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "python3 scripts/cdragon_formulas.py champion shyvana --slot E: Calc_Multihit_Efficacy 0.4、RepeatExplosionDelay 0.25、DamageDragonMod 1.25",
+    "note": "檔案有 0.25 秒後的重複爆炸、效率 40%，另外龍形態 E 傷害 ×1.25；只有我們的檔案這樣寫"
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "ToNk79SatKI",
+  "url": "https://www.youtube.com/watch?v=ToNk79SatKI",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "xianyanbao-ToNk79SatKI-shyvana-one-hit-wonder-e",
+  "t": "0:15",
+  "claim": "希瓦娜拿一片歌手綁 E，E 的傷害按技能急速百分比加成，急速堆高可以一個 E 秒後排。",
+  "champion": "shyvana",
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+    "note": "wiki：選定技能不吃技能急速，改成每 10 急速 +7.5% 傷害（70 急速 = +52.5%）。重複爆炸那 40% 吃不吃加成檔案沒寫；cdragon-augment-latest.json 沒有一片歌手的數值（缺口）"
+   }
+  ]
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "4LcGab5m2CM",
+  "url": "https://www.youtube.com/watch?v=4LcGab5m2CM",
+  "patch": "26.23",
+  "checked_at": "2026-11-26",
+  "id": "xianyanbao-4LcGab5m2CM-yone-core-build",
+  "t": "0:57",
+  "claim": "永恩開局守護者之刃 + 長劍，核心出死亡之舞和破敗王者之刃，再補一雙鞋。",
+  "champion": "yone",
+  "augment": null,
+  "kind": "build",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json yone items.starting / builds.families",
+    "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但守護者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
+   }
+  ]
  }
 ]
