@@ -1,0 +1,12 @@
+;; macOS sandbox for mcp/run: no network except the bridge socket, no reads under /Users, /Volumes or the
+;; Mini's deploy secrets except this mcp/ folder, writes only to mcp/workspace and mcp/skills.
+(version 1)
+(allow default)
+(deny network*)
+(allow network-outbound (remote unix-socket (path-literal (param "SOCK"))))
+(deny file-read* file-write*
+  (subpath "/Users") (subpath "/Volumes") (subpath "/opt/wasfun") (subpath "/private/etc/wasfun") (subpath "/private/var/root"))
+(allow file-read* (subpath (param "MCP")) (subpath (param "NODE_PREFIX")) (literal (param "SOCK")))
+(deny file-write* (require-not (require-any
+  (subpath (param "WORKSPACE")) (subpath (param "SKILLS")) (literal "/dev/null") (literal "/dev/stdout") (literal "/dev/stderr") (literal "/dev/tty"))))
+(deny file-read* file-write* (subpath (param "STATE")))
