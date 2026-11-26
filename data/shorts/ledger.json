@@ -1299,7 +1299,7 @@
     "id": "fi-kills",
     "text": "26.23 同一場大混戰：菲歐拉的擊殺時間（秒）92.3、141.8、149.0、206.9、236.7、240.2、251.5、316.0、367.6、445.7、449.8、454.5、484.2、614.5、615.9、618.3、626.9；614.5–626.9 秒 13 秒內 4 殺；445.7–454.5 秒 9 秒內 3 殺。",
     "source_kind": "owner_in_game",
-    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466586879 CHAMPION_KILL events with killerId 8 (Fiora), read 2026-11-27. Fiora died at 92.7, 156.1, 209.7, 253.0, 325.1, 367.7, 484.9, 539.3 s. Team kills 37, Fiora killer or assister in 30.",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466586879 CHAMPION_KILL events with killerId 8 (Fiora), read 2026-11-27. Fiora died at 92.7, 156.1, 209.7, 253.0, 325.1, 367.7, 484.9, 539.3 s. Team kills 37, Fiora killer or assister in 30. Replay recordings read by one reader (not a second check): window 428–466 shows 菲歐拉 擊殺了 厄薩斯 about 446, 雙殺 about 451, 三連殺 about 457; window 600–639 shows 菲歐拉 擊殺了 雷茲 about 614, 雙殺 about 617, 三連殺 about 620, 四連殺 about 627 (banners trail the kill events by 0–3 s).",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   }
