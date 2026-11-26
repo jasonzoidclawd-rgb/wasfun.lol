@@ -1,0 +1,355 @@
+{
+  "header": [
+    "當卡爾瑟斯拿到 [[c:ka-augments]]",
+    "沒有魔力也沒問題 [[c:ka-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/no-mana-no-problem",
+  "clip_starts": {
+    "karthus-410.webm": 410.0,
+    "karthus-532.webm": 532.0,
+    "karthus-585.webm": 585.0,
+    "karthus-655.webm": 655.0,
+    "karthus-758.webm": 758.0,
+    "karthus-896.webm": 896.0,
+    "karthus-1074.webm": 1074.0,
+    "karthus-1480.webm": 1480.0
+  },
+  "kills": {
+    "claim": "ka-kill-timeline",
+    "times": [
+      94.9,
+      105.8,
+      188.9,
+      213.8,
+      329.5,
+      362.4,
+      417.734,
+      417.734,
+      450.6,
+      474.9,
+      538.568,
+      539.103,
+      590.961,
+      598.445,
+      661.248,
+      665.54,
+      705.4,
+      764.465,
+      769.281,
+      816.5,
+      902.561,
+      908.909,
+      942.6,
+      1082.0,
+      1359.8
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "死了，還雙殺 [[c:ka-death-kills]]",
+      "sub": "*死了*，還*雙殺* [[c:ka-death-kills]]",
+      "from": 4.6,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/karthus/em_karthus_getem_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "被動讓靈魂繼續放技能 [[c:ka-passive]]",
+      "sub": "被動：死後*繼續放技能* [[c:ka-passive]]",
+      "from": 8.7,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:ka-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>魔力</scaleMana>會轉換為<scaleAP>魔攻</scaleAP>。<br>(<scaleMana>10魔力</scaleMana>轉換為<scaleAP>1魔攻</scaleAP>)<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖思維",
+          "text": "獲得<scaleAP>30（+4%額外生命）魔攻</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.3,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ka-offers]]"
+      },
+      "say": "第二輪，外掛把這張評成 S [[c:ka-offers]]",
+      "sub": "外掛評級：*S* [[c:ka-offers]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:ka-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>魔力</scaleMana>會轉換為<scaleAP>魔攻</scaleAP>。<br>(<scaleMana>10魔力</scaleMana>轉換為<scaleAP>1魔攻</scaleAP>)<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖思維",
+          "text": "獲得<scaleAP>30（+4%額外生命）魔攻</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ka-offers]]"
+      },
+      "say": "道具的魔力，每十點轉成一點魔攻 [[c:ka-nmnp-text]]",
+      "sub": "道具魔力 → *魔攻*（10:1） [[c:ka-nmnp-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:ka-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>魔力</scaleMana>會轉換為<scaleAP>魔攻</scaleAP>。<br>(<scaleMana>10魔力</scaleMana>轉換為<scaleAP>1魔攻</scaleAP>)<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖思維",
+          "text": "獲得<scaleAP>30（+4%額外生命）魔攻</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ka-offers]]"
+      },
+      "say": "二十六點二三從零點八改成一，公告沒寫 [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "sub": "*26.23*：*0.8 → 1*，公告沒寫 [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫<status>控場效果</status>3秒(冷卻時間8秒)。 [[c:ka-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>魔力</scaleMana>會轉換為<scaleAP>魔攻</scaleAP>。<br>(<scaleMana>10魔力</scaleMana>轉換為<scaleAP>1魔攻</scaleAP>)<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖思維",
+          "text": "獲得<scaleAP>30（+4%額外生命）魔攻</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 評級示意，11/20 資料 [[c:ka-offers]]"
+      },
+      "say": "wasfun 免費，Windows、Mac 都能用 [[c:ez-app]]",
+      "sub": "*免費*，去 *wasfun.lol* 下載 [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "免費",
+        "Windows／Mac",
+        "每張卡標評級",
+        "重骰機率",
+        "出裝進商店"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "熾天使加時現者，一千三百魔力 [[c:ka-mana-items]]",
+      "sub": "熾天使＋時現者：*1300* 魔力 [[c:ka-mana-items]]",
+      "from": 4.0,
+      "build": {
+        "title": "結束時的六件裝 [[c:ka-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "雷霆風暴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "烏莉特的法帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "時現者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "熾天使的擁抱"
+          }
+        ]
+      },
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "照面板算，一百零四變一百三十魔攻 [[c:ka-nmnp-math]]",
+      "sub": "面板算：*104 → 130* 魔攻 [[c:ka-nmnp-math]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ka-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "雷霆風暴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "烏莉特的法帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "時現者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "熾天使的擁抱"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "二十五殺，主堡爆了 [[c:ka-game]]",
+      "sub": "*25* 殺，主堡爆了 [[c:ka-game]]",
+      "from": 19.0,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "卡爾瑟斯拿這張，你還知道什麼用法？",
+      "sub": "你還知道*什麼用法*？"
+    }
+  ]
+}

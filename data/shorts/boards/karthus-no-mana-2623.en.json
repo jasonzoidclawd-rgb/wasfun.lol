@@ -1,0 +1,356 @@
+{
+  "header": [
+    "KARTHUS + NO MANA, NO PROBLEM [[c:ka-augments]]",
+    "THE SILENT 25% BUFF [[c:ka-nmnp-math]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+0%",
+  "guide": "/augments/no-mana-no-problem",
+  "clip_starts": {
+    "karthus-410.webm": 410.0,
+    "karthus-532.webm": 532.0,
+    "karthus-585.webm": 585.0,
+    "karthus-655.webm": 655.0,
+    "karthus-758.webm": 758.0,
+    "karthus-896.webm": 896.0,
+    "karthus-1074.webm": 1074.0,
+    "karthus-1480.webm": 1480.0
+  },
+  "kills": {
+    "claim": "ka-kill-timeline",
+    "times": [
+      94.9,
+      105.8,
+      188.9,
+      213.8,
+      329.5,
+      362.4,
+      417.734,
+      417.734,
+      450.6,
+      474.9,
+      538.568,
+      539.103,
+      590.961,
+      598.445,
+      661.248,
+      665.54,
+      705.4,
+      764.465,
+      769.281,
+      816.5,
+      902.561,
+      908.909,
+      942.6,
+      1082.0,
+      1359.8
+    ]
+  },
+  "caption_width": 40,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "Dead. Still a double kill. [[c:ka-death-kills]]",
+      "sub": "*Dead.* Still a *double kill.* [[c:ka-death-kills]]",
+      "from": 4.6,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/karthus/em_karthus_getem_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "The passive keeps casting after death. [[c:ka-passive]]",
+      "sub": "Passive: *keeps casting* after death [[c:ka-passive]]",
+      "from": 8.7,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "Ultimate Unstoppable",
+          "text": "After using your Ultimate, you become immune to <status>crowd control</status> for 3 seconds. (8 second Cooldown). [[c:ka-card-text]]",
+          "tags": [
+            "Resilience"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "No Mana, No Problem",
+          "text": "<scaleMana>Mana</scaleMana> from your items is converted into <scaleAP>Ability Power</scaleAP>.<br>(<scaleMana>10 Mana</scaleMana> to <scaleAP>1 Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by 15%</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "Lich Brain",
+          "text": "Gain <scaleAP>30 (+4% bonus Health) Ability Power</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.3,
+        "note": "wasfun.app grades, illustration, data of Nov 20 [[c:ka-offers]]"
+      },
+      "say": "Round two. The app graded this card S. [[c:ka-offers]]",
+      "sub": "App grade: *S* [[c:ka-offers]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "Ultimate Unstoppable",
+          "text": "After using your Ultimate, you become immune to <status>crowd control</status> for 3 seconds. (8 second Cooldown). [[c:ka-card-text]]",
+          "tags": [
+            "Resilience"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "No Mana, No Problem",
+          "text": "<scaleMana>Mana</scaleMana> from your items is converted into <scaleAP>Ability Power</scaleAP>.<br>(<scaleMana>10 Mana</scaleMana> to <scaleAP>1 Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by 15%</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "Lich Brain",
+          "text": "Gain <scaleAP>30 (+4% bonus Health) Ability Power</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app grades, illustration, data of Nov 20 [[c:ka-offers]]"
+      },
+      "say": "Item mana turns into Ability Power, ten to one. [[c:ka-nmnp-text]]",
+      "sub": "Item mana → *AP* (10:1) [[c:ka-nmnp-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "Ultimate Unstoppable",
+          "text": "After using your Ultimate, you become immune to <status>crowd control</status> for 3 seconds. (8 second Cooldown). [[c:ka-card-text]]",
+          "tags": [
+            "Resilience"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "No Mana, No Problem",
+          "text": "<scaleMana>Mana</scaleMana> from your items is converted into <scaleAP>Ability Power</scaleAP>.<br>(<scaleMana>10 Mana</scaleMana> to <scaleAP>1 Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by 15%</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "Lich Brain",
+          "text": "Gain <scaleAP>30 (+4% bonus Health) Ability Power</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app grades, illustration, data of Nov 20 [[c:ka-offers]]"
+      },
+      "say": "Patch twenty-six point twenty-three moved it from zero point eight to one. Not in the patch notes. [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "sub": "*26.23*: *0.8 → 1*, not in the notes [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from overlay record",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "Ultimate Unstoppable",
+          "text": "After using your Ultimate, you become immune to <status>crowd control</status> for 3 seconds. (8 second Cooldown). [[c:ka-card-text]]",
+          "tags": [
+            "Resilience"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "No Mana, No Problem",
+          "text": "<scaleMana>Mana</scaleMana> from your items is converted into <scaleAP>Ability Power</scaleAP>.<br>(<scaleMana>10 Mana</scaleMana> to <scaleAP>1 Ability Power</scaleAP>)<br><br>Increase your total <scaleAP>Ability Power by 15%</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "Lich Brain",
+          "text": "Gain <scaleAP>30 (+4% bonus Health) Ability Power</scaleAP>. [[c:ka-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app grades, illustration, data of Nov 20 [[c:ka-offers]]"
+      },
+      "say": "wasfun is free on Windows and Mac. [[c:ez-app]]",
+      "sub": "*Free* at *wasfun.lol* [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "Free",
+        "Windows / Mac",
+        "A grade on every card",
+        "Reroll odds",
+        "Builds in the shop"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "Seraph's and Actualizer. Thirteen hundred mana. [[c:ka-mana-items]]",
+      "sub": "Seraph's + Actualizer: *1300* mana [[c:ka-mana-items]]",
+      "from": 4.0,
+      "build": {
+        "title": "Final six items [[c:ka-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "Stormsurge"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "Wooglet's Witchcap"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "Actualizer"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "Shadowflame"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "Void Staff"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "Seraph's Embrace"
+          }
+        ]
+      },
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "On listed stats, a hundred and four AP becomes a hundred and thirty. [[c:ka-nmnp-math]]",
+      "sub": "Listed stats: *104 → 130* AP [[c:ka-nmnp-math]]",
+      "build": {
+        "title": "Final six items [[c:ka-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "Stormsurge"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "Wooglet's Witchcap"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "Actualizer"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "Shadowflame"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "Void Staff"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "Seraph's Embrace"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "Twenty-five kills. Nexus down. [[c:ka-game]]",
+      "sub": "*25* kills. Nexus down. [[c:ka-game]]",
+      "from": 19.0,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "What would you build with this card?",
+      "sub": "What would *you* build?"
+    }
+  ]
+}

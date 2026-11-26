@@ -1,0 +1,620 @@
+{
+  "header": [
+    "卡尔萨斯 × 没法力，没问题 [[c:ka-augments]]",
+    "26.23 悄悄加强 [[c:ka-nmnp-2623]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "guide": "/zh-CN/augments/no-mana-no-problem",
+  "clip_starts": {
+    "karthus-410.webm": 410.0,
+    "karthus-532.webm": 532.0,
+    "karthus-585.webm": 585.0,
+    "karthus-655.webm": 655.0,
+    "karthus-758.webm": 758.0,
+    "karthus-896.webm": 896.0,
+    "karthus-1074.webm": 1074.0,
+    "karthus-1480.webm": 1480.0
+  },
+  "kills": {
+    "claim": "ka-kill-timeline",
+    "times": [
+      94.9,
+      105.8,
+      188.9,
+      213.8,
+      329.5,
+      362.4,
+      417.734,
+      417.734,
+      450.6,
+      474.9,
+      538.568,
+      539.103,
+      590.961,
+      598.445,
+      661.248,
+      665.54,
+      705.4,
+      764.465,
+      769.281,
+      816.5,
+      902.561,
+      908.909,
+      942.6,
+      1082.0,
+      1359.8
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "死了，还能双杀 [[c:ka-death-kills]]",
+      "sub": "*死了*，还能*双杀* [[c:ka-death-kills]]",
+      "from": 4.6,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/karthus/em_karthus_getem_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-410.webm",
+      "say": "被动死亡契约：死后变成灵体，继续放技能 [[c:ka-passive]]",
+      "sub": "被动：死后*继续放技能* [[c:ka-passive]]",
+      "from": 8.7,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "据插件记录重绘",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "终极不可阻挡",
+          "text": "在你使用你的终极技能后，你获得持续3秒的<status>控制免疫</status>。 (8秒冷却时间)。 [[c:ka-card-text]]",
+          "tags": [
+            "复原力"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "没法力，没问题",
+          "text": "来自你的装备的<scaleMana>法力值</scaleMana>转化为<scaleAP>法术强度</scaleAP>。<br>(每<scaleMana>10法力值</scaleMana>转为<scaleAP>1法术强度</scaleAP>)<br><br>使你的总<scaleAP>法术强度提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖大脑",
+          "text": "获得<scaleAP>30（+4%额外生命值）法术强度</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.3,
+        "note": "wasfun.app 评级示意，11/20 数据 [[c:ka-offers]]"
+      },
+      "say": "第二轮三选一，插件给它打了 S [[c:ka-offers]]",
+      "sub": "插件评级：*S* [[c:ka-offers]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "据插件记录重绘",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "终极不可阻挡",
+          "text": "在你使用你的终极技能后，你获得持续3秒的<status>控制免疫</status>。 (8秒冷却时间)。 [[c:ka-card-text]]",
+          "tags": [
+            "复原力"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "没法力，没问题",
+          "text": "来自你的装备的<scaleMana>法力值</scaleMana>转化为<scaleAP>法术强度</scaleAP>。<br>(每<scaleMana>10法力值</scaleMana>转为<scaleAP>1法术强度</scaleAP>)<br><br>使你的总<scaleAP>法术强度提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖大脑",
+          "text": "获得<scaleAP>30（+4%额外生命值）法术强度</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 评级示意，11/20 数据 [[c:ka-offers]]"
+      },
+      "say": "装备给的法力值，每十点转成一点法强 [[c:ka-nmnp-text]]",
+      "sub": "装备法力 → *法强*（10:1） [[c:ka-nmnp-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "据插件记录重绘",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "终极不可阻挡",
+          "text": "在你使用你的终极技能后，你获得持续3秒的<status>控制免疫</status>。 (8秒冷却时间)。 [[c:ka-card-text]]",
+          "tags": [
+            "复原力"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "没法力，没问题",
+          "text": "来自你的装备的<scaleMana>法力值</scaleMana>转化为<scaleAP>法术强度</scaleAP>。<br>(每<scaleMana>10法力值</scaleMana>转为<scaleAP>1法术强度</scaleAP>)<br><br>使你的总<scaleAP>法术强度提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖大脑",
+          "text": "获得<scaleAP>30（+4%额外生命值）法术强度</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 评级示意，11/20 数据 [[c:ka-offers]]"
+      },
+      "say": "总法强再提升百分之十五 [[c:ka-nmnp-text]]",
+      "sub": "总法强 *+15%* [[c:ka-nmnp-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "据插件记录重绘",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "终极不可阻挡",
+          "text": "在你使用你的终极技能后，你获得持续3秒的<status>控制免疫</status>。 (8秒冷却时间)。 [[c:ka-card-text]]",
+          "tags": [
+            "复原力"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "没法力，没问题",
+          "text": "来自你的装备的<scaleMana>法力值</scaleMana>转化为<scaleAP>法术强度</scaleAP>。<br>(每<scaleMana>10法力值</scaleMana>转为<scaleAP>1法术强度</scaleAP>)<br><br>使你的总<scaleAP>法术强度提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖大脑",
+          "text": "获得<scaleAP>30（+4%额外生命值）法术强度</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 评级示意，11/20 数据 [[c:ka-offers]]"
+      },
+      "say": "二十六点二二还是零点八，二十六点二三改成一，公告里一个字都没提 [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "sub": "*26.22*：0.8 → *26.23*：*1*，公告没写 [[c:ka-nmnp-2623]] [[c:ka-nmnp-notes]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "据插件记录重绘",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png",
+          "rarity": "silver",
+          "name": "终极不可阻挡",
+          "text": "在你使用你的终极技能后，你获得持续3秒的<status>控制免疫</status>。 (8秒冷却时间)。 [[c:ka-card-text]]",
+          "tags": [
+            "复原力"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "没法力，没问题",
+          "text": "来自你的装备的<scaleMana>法力值</scaleMana>转化为<scaleAP>法术强度</scaleAP>。<br>(每<scaleMana>10法力值</scaleMana>转为<scaleAP>1法术强度</scaleAP>)<br><br>使你的总<scaleAP>法术强度提升15%</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/lichbrain_large.png",
+          "rarity": "silver",
+          "name": "巫妖大脑",
+          "text": "获得<scaleAP>30（+4%额外生命值）法术强度</scaleAP>。 [[c:ka-card-text]]",
+          "tags": [
+            "伤害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "C",
+          "S",
+          "A"
+        ],
+        "at": 0.0,
+        "note": "wasfun.app 评级示意，11/20 数据 [[c:ka-offers]]"
+      },
+      "say": "wasfun 免费，Windows、Mac 都能用 [[c:ez-app]]",
+      "sub": "*免费*，去 *wasfun.lol* 下载 [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "免费",
+        "Windows／Mac",
+        "每张卡标评级",
+        "重骰概率",
+        "出装进商店"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-532.webm",
+      "say": "八分五十七秒，阵亡 [[c:ka-death-kills]]",
+      "sub": "*8:57* 阵亡 [[c:ka-death-kills]]",
+      "from": 3.5,
+      "seconds": 4.35,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-532.webm",
+      "say": "灵体状态，连拿两个人头 [[c:ka-death-kills]]",
+      "sub": "灵体状态，*两个人头* [[c:ka-death-kills]]",
+      "from": 7.85,
+      "seconds": 4.35
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-585.webm",
+      "say": "第三轮，珠光护手：技能可以暴击 [[c:ka-gauntlet-text]] [[c:ka-augments]]",
+      "sub": "第三轮：*珠光护手* [[c:ka-augments]]",
+      "from": 0.0,
+      "seconds": 2.9,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_small.png",
+        "name": "珠光护手",
+        "text": "技能可以暴击，造成 45% 额外伤害 [[c:ka-gauntlet-text]]"
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-585.webm",
+      "say": "整场 Q 放了二百三十六次 [[c:ka-spells]]",
+      "sub": "*Q* 放了 *236* 次 [[c:ka-spells]]",
+      "from": 2.9,
+      "seconds": 8.0,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-585.webm",
+      "say": "这一波，又是先阵亡，再补一个人头 [[c:ka-death-kills]]",
+      "sub": "先*阵亡*，再补*人头* [[c:ka-death-kills]]",
+      "from": 10.9,
+      "seconds": 8.0
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-655.webm",
+      "say": "十一分零一秒，同样的剧本 [[c:ka-kill-timeline]]",
+      "sub": "*11:01*，同样的剧本 [[c:ka-kill-timeline]]",
+      "from": 3.2,
+      "seconds": 6.2
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-655.webm",
+      "say": "阵亡后两秒，又一个人头 [[c:ka-death-kills]]",
+      "sub": "阵亡后*两秒*，又一个 [[c:ka-death-kills]]",
+      "from": 9.4,
+      "seconds": 6.2
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-758.webm",
+      "say": "十二分四十四秒，这次没死，双杀 [[c:ka-kill-timeline]] [[c:ka-death-kills]]",
+      "sub": "*12:44* 没死，*双杀* [[c:ka-kill-timeline]] [[c:ka-death-kills]]",
+      "from": 3.4,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-758.webm",
+      "say": "对英雄伤害十三万零四百二十九，全场第一 [[c:ka-outliers]]",
+      "sub": "英雄伤害 *130,429*，*第一* [[c:ka-outliers]]",
+      "from": 9.9,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-896.webm",
+      "say": "第四轮奥术公理：三秒内死掉的英雄，返还大招冷却 [[c:ka-axiom-text]] [[c:ka-augments]]",
+      "sub": "第四轮：*奥术公理* [[c:ka-augments]]",
+      "from": 0.0,
+      "seconds": 3.4,
+      "card": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_small.png",
+        "name": "奥术公理",
+        "text": "受伤英雄 3 秒内阵亡，返还大招冷却 [[c:ka-axiom-text]]"
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-896.webm",
+      "say": "十五分零二秒，第六次双杀 [[c:ka-kill-timeline]]",
+      "sub": "*15:02*，第 *6* 次双杀 [[c:ka-kill-timeline]]",
+      "from": 3.4,
+      "seconds": 7.3,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-896.webm",
+      "say": "单次技能最高伤害两千八百零二，是第二名的二点一四倍 [[c:ka-outliers]]",
+      "sub": "单次最高 *2,802*，第二名的 *2.14 倍* [[c:ka-outliers]]",
+      "from": 10.7,
+      "seconds": 7.3
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1074.webm",
+      "say": "最后的六件装备 [[c:ka-build]]",
+      "sub": "最后的*六件装备* [[c:ka-build]]",
+      "from": 2.0,
+      "build": {
+        "title": "最后的六件装备 [[c:ka-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "风暴狂涌"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "沃格勒特的巫师帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "实现器"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "影焰"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虚空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "炽天使之拥"
+          }
+        ]
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1074.webm",
+      "say": "炽天使之拥一千法力，实现器三百 [[c:ka-mana-items]]",
+      "sub": "炽天使 *1000* ＋ 实现器 *300* [[c:ka-mana-items]]",
+      "build": {
+        "title": "最后的六件装备 [[c:ka-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "风暴狂涌"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "沃格勒特的巫师帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "实现器"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "影焰"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虚空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "炽天使之拥"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1074.webm",
+      "say": "按面板算，二十六点二二能换一百零四法强，现在是一百三十 [[c:ka-nmnp-math]]",
+      "sub": "面板算：*104 → 130* 法强 [[c:ka-nmnp-math]]",
+      "build": {
+        "title": "最后的六件装备 [[c:ka-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "风暴狂涌"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "沃格勒特的巫师帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "实现器"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "影焰"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虚空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "炽天使之拥"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1074.webm",
+      "say": "沃格勒特的巫师帽，总法强再提升百分之五十 [[c:ka-amp-text]]",
+      "sub": "巫师帽：总法强 *+50%* [[c:ka-amp-text]]",
+      "build": {
+        "title": "最后的六件装备 [[c:ka-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "风暴狂涌"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "沃格勒特的巫师帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "实现器"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "影焰"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虚空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "炽天使之拥"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1074.webm",
+      "say": "两个百分比怎么叠，拳头没写，这里不乱算 [[c:ka-amp-text]]",
+      "sub": "两个 % 怎么叠：*官方没写* [[c:ka-amp-text]]",
+      "build": {
+        "title": "最后的六件装备 [[c:ka-build]]",
+        "at": -1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4646_stormsurge.png",
+            "name": "风暴狂涌"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3385_forge_wooglets_witchcap.png",
+            "name": "沃格勒特的巫师帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2522_manaactive.png",
+            "name": "实现器"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "影焰"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虚空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "炽天使之拥"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "二十五杀二十一死，主水晶爆了 [[c:ka-game]]",
+      "sub": "*25* 杀 *21* 死，主水晶爆了 [[c:ka-game]]",
+      "from": 19.0,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "karthus-1480.webm",
+      "say": "这张卡，你会给哪个英雄拿？弹幕告诉我",
+      "sub": "你会给*哪个英雄*拿？"
+    }
+  ],
+  "card_font": "zh-CN"
+}

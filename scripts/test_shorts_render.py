@@ -447,6 +447,15 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertIn(("text", "適性之力", (0x83, 0x47, 0xFF)), pieces)
         self.assertEqual(pieces[-1], ("text", "x", render.RIOT_INK))  # a tag with no style keeps the plain colour
 
+    def test_riot_card_font_is_the_games_font_for_that_language(self):
+        # the game draws ko_KR in Uttum Dotum and zh_CN in FZDaHei (game/ux/fonts.cdtb.bin.json); FZXHYSZK has no Hangul
+        self.assertEqual(render.riot_font_kind("마나 없음, 상관없음"), "ko")
+        self.assertEqual(render.riot_font_kind("沒有魔力也沒問題"), "cjk")
+        self.assertEqual(render.riot_font_kind("没法力，没问题", "zh-CN"), "zh-CN")
+        self.assertEqual(render.riot_font_kind("No Mana, No Problem", "zh-CN"), "latin")
+        self.assertTrue(render.RIOT_FONTS["ko"].endswith("uttumdotum.ttf"))
+        self.assertTrue(render.RIOT_FONTS["zh-CN"].endswith("fzdhtk.ttf"))
+
     def test_riot_armor_icon_uses_the_file_communitydragon_has(self):
         # 守護面紗 says %i:scaleAR%; CommunityDragon has statsicon/scalearmor.png, scalear.png is a 404
         self.assertEqual(render.riot_markup("%i:scaleAR%"), [("icon", "scalearmor")])
