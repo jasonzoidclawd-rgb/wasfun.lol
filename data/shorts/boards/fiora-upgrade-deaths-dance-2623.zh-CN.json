@@ -1,0 +1,124 @@
+{
+  "header": [
+    "当无双剑姬拿到 [[c:fi-game]]",
+    "升级：死亡之舞 [[c:fi-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "guide": "/zh-CN/augments/upgrade-deaths-dance",
+  "loop": "The last line runs into the first: '升级死亡之舞，每次冲进去，' → '所受伤害的四成，改成三秒内慢慢流血' (Jason 2026-11-27: 無限 loop 循環).",
+  "clip_starts": {
+    "fiora-428.webm": 428.0,
+    "fiora-600.webm": 600.0
+  },
+  "kills": {
+    "claim": "fi-kills",
+    "times": [
+      92.3,
+      141.8,
+      149.0,
+      206.9,
+      236.7,
+      240.2,
+      251.5,
+      316.0,
+      367.6,
+      445.7,
+      449.8,
+      454.5,
+      484.2,
+      614.5,
+      615.9,
+      618.3,
+      626.9
+    ]
+  },
+  "card_font": "zh-CN",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 14.6,
+      "seconds": 4.3,
+      "say": "所受伤害的四成，改成三秒内慢慢流血 [[c:upgrade-deaths-dance]]",
+      "sub": "所受伤害 *40%* → 3秒流血 [[c:upgrade-deaths-dance]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradedeathdance_small.png",
+        "text": "死亡之舞：近战 30% → *40%* [[c:upgrade-deaths-dance]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 18.9,
+      "seconds": 4.4,
+      "say": "打过的敌人三秒内阵亡，剩下的流血全部净化 [[c:upgrade-deaths-dance]]",
+      "sub": "3秒内击杀：*流血净化* [[c:upgrade-deaths-dance]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 23.3,
+      "seconds": 4.1,
+      "say": "参与击杀，即刻回血 [[c:upgrade-deaths-dance]]",
+      "sub": "参与击杀：*即刻*回 125% 额外攻击力 [[c:upgrade-deaths-dance]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 27.4,
+      "seconds": 4.2,
+      "say": "九秒三杀 [[c:fi-kills]]",
+      "sub": "*9秒三杀* [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 11.4,
+      "seconds": 4.1,
+      "say": "三分钟后，再冲进去 [[c:fi-kills]]",
+      "sub": "三分钟后，*再冲* [[c:fi-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 15.5,
+      "seconds": 4.5,
+      "say": "四秒内连杀三个 [[c:fi-kills]]",
+      "sub": "*4秒内*连杀三个 [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 20.0,
+      "seconds": 5.0,
+      "say": "这局十七杀全场最多，对英雄伤害也第一 [[c:fi-game]]",
+      "sub": "*17杀*、英雄伤害 *31,098* 都第一 [[c:fi-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 25.0,
+      "seconds": 3.4,
+      "say": "十三秒，四杀 [[c:fi-kills]]",
+      "sub": "*13秒*，四杀 [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 28.4,
+      "seconds": 2.9,
+      "say": "升级死亡之舞，每次冲进去， [[c:upgrade-deaths-dance]]",
+      "sub": "升级死亡之舞：*每次冲进去* [[c:upgrade-deaths-dance]]"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.zh-CN.wav",
+    "volume": 0.3,
+    "under_voice": 0.55,
+    "fade_out": 0
+  }
+}

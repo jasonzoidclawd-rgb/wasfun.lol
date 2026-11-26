@@ -1,0 +1,148 @@
+{
+  "header": [
+    "스웨인이 얻은 [[c:sw-game]]",
+    "지옥불 난사 발동 [[c:sw-game]]"
+  ],
+  "game_audio": true,
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+15%",
+  "guide": "/ko/augments/triggered-inferno",
+  "clip_starts": {
+    "swain-578.webm": 578.0,
+    "swain-836.webm": 836.0,
+    "swain-950.webm": 950.0,
+    "swain-1176.webm": 1176.0
+  },
+  "kills": {
+    "claim": "sw-kills",
+    "times": [
+      150.9,
+      210.6,
+      331.4,
+      402.6,
+      447.9,
+      464.0,
+      525.4,
+      595.2,
+      596.3,
+      691.4,
+      855.1,
+      856.8,
+      861.9,
+      971.0,
+      974.2,
+      975.6,
+      1194.4,
+      1195.0
+    ]
+  },
+  "caption_width": 16,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 14.0,
+      "seconds": 4.5,
+      "say": "이번 판 스웨인, 트리플킬 두 번, 회복량 1위 [[c:sw-kills]] [[c:sw-game]]",
+      "sub": "스웨인: *트리플킬 두 번*, 회복량 1위 [[c:sw-kills]] [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 18.5,
+      "seconds": 5.0,
+      "say": "프리즘 증강은 지옥불 난사 발동 [[c:sw-game]] [[c:triggered-inferno]]",
+      "sub": "프리즘: *지옥불 난사 발동* [[c:sw-game]] [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "다른 공격·스킬로 적중 → 스타일 상승 [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 15.0,
+      "seconds": 4.1,
+      "say": "다른 공격이나 스킬로 챔피언을 치면, 스타일이 B에서 S로 [[c:triggered-inferno]] [[c:sw-style-letters]]",
+      "sub": "발밑 글자 = *스타일*: B → S [[c:sw-style-letters]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 19.1,
+      "seconds": 4.0,
+      "say": "S 등급이면 2초 동안 주변 모든 적에게 10회 사격 [[c:triggered-inferno]]",
+      "sub": "S 등급: *2초 10회* [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "사격당 +40% 공격력 +25% 주문력 [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 23.1,
+      "seconds": 4.0,
+      "say": "체력 30% 미만인 적은 모든 사격이 치명타 [[c:triggered-inferno]]",
+      "sub": "체력 *30% 미만*: 매번 치명타 [[c:triggered-inferno]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 27.1,
+      "seconds": 4.3,
+      "say": "7초 만에 트리플킬, 이어서 에이스 [[c:sw-kills]]",
+      "sub": "*7초 트리플킬*, 에이스 [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 17.5,
+      "seconds": 4.0,
+      "say": "2분 뒤, 한 번 더 [[c:sw-kills]]",
+      "sub": "2분 뒤, *한 번 더* [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 21.5,
+      "seconds": 4.5,
+      "say": "5초, 또 트리플킬 [[c:sw-kills]]",
+      "sub": "*5초*, 또 트리플킬 [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 26.0,
+      "seconds": 5.0,
+      "say": "회복량 8만 7천, 2위는 4만 7천 [[c:sw-game]]",
+      "sub": "회복량 *87,154*, 2위 47,864 [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 15.2,
+      "seconds": 4.4,
+      "say": "20분 가까이 돼도 연속 킬, 총 18킬 [[c:sw-game]] [[c:sw-kills]]",
+      "sub": "20분 가까이 연속 킬: *18킬* [[c:sw-game]] [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 19.6,
+      "seconds": 4.6,
+      "say": "당신이라면, 빌드는 어떻게 고를래요?",
+      "sub": "당신이라면, 빌드는 *어떻게*?"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
+}

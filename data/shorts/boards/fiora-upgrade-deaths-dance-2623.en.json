@@ -1,0 +1,124 @@
+{
+  "header": [
+    "WHEN FIORA GETS [[c:fi-game]]",
+    "UPGRADE DEATH'S DANCE [[c:fi-game]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+0%",
+  "guide": "/augments/upgrade-deaths-dance",
+  "loop": "The last line runs into the first: \"Upgrade Death's Dance. Every dive,\" → 'forty percent of the damage turns into a three-second bleed.' (Jason 2026-11-27: 無限 loop 循環).",
+  "clip_starts": {
+    "fiora-428.webm": 428.0,
+    "fiora-600.webm": 600.0
+  },
+  "kills": {
+    "claim": "fi-kills",
+    "times": [
+      92.3,
+      141.8,
+      149.0,
+      206.9,
+      236.7,
+      240.2,
+      251.5,
+      316.0,
+      367.6,
+      445.7,
+      449.8,
+      454.5,
+      484.2,
+      614.5,
+      615.9,
+      618.3,
+      626.9
+    ]
+  },
+  "caption_width": 40,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 14.6,
+      "seconds": 4.3,
+      "say": "forty percent of the damage turns into a three-second bleed. [[c:upgrade-deaths-dance]]",
+      "sub": "*40%* of damage taken → 3 s bleed [[c:upgrade-deaths-dance]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradedeathdance_small.png",
+        "text": "Death's Dance: melee 30% → *40%* [[c:upgrade-deaths-dance]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 18.9,
+      "seconds": 4.4,
+      "say": "An enemy she hit dies within three seconds: the bleed is cleansed. [[c:upgrade-deaths-dance]]",
+      "sub": "Kill within 3 s: *bleed cleansed* [[c:upgrade-deaths-dance]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 23.3,
+      "seconds": 4.1,
+      "say": "Takedown: instant heal. [[c:upgrade-deaths-dance]]",
+      "sub": "Takedown: heal *instantly*, 125% bonus AD [[c:upgrade-deaths-dance]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 27.4,
+      "seconds": 4.2,
+      "say": "Triple kill in nine seconds. [[c:fi-kills]]",
+      "sub": "*Triple in 9 s* [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 11.4,
+      "seconds": 4.1,
+      "say": "Three minutes later, she dives again. [[c:fi-kills]]",
+      "sub": "Three minutes later, *dive again* [[c:fi-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 15.5,
+      "seconds": 4.5,
+      "say": "Three kills inside four seconds. [[c:fi-kills]]",
+      "sub": "*Within 4 s*, three kills [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 20.0,
+      "seconds": 5.0,
+      "say": "Seventeen kills, the most, and top champion damage too. [[c:fi-game]]",
+      "sub": "*17 kills*, damage *31,098*: both first [[c:fi-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 25.0,
+      "seconds": 3.4,
+      "say": "Thirteen seconds, quadra kill. [[c:fi-kills]]",
+      "sub": "*13 s*, quadra kill [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 28.4,
+      "seconds": 2.9,
+      "say": "Upgrade Death's Dance. Every dive, [[c:upgrade-deaths-dance]]",
+      "sub": "Upgrade Death's Dance: *every dive* [[c:upgrade-deaths-dance]]"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.en.wav",
+    "volume": 0.3,
+    "under_voice": 0.55,
+    "fade_out": 0
+  }
+}

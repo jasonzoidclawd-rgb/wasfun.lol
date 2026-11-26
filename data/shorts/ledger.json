@@ -1243,7 +1243,63 @@
     "id": "kspin-kills",
     "text": "26.23 同一場大混戰：卡特蓮娜的擊殺時間（秒）89.4、92.9、138.9、170.3、315.9、361.4、366.1、374.2、584.6、586.5、589.7、649.3、650.8、653.6、770.5、776.1、817.9、829.9、830.6；584.6–589.7 秒與 649.3–653.6 秒各是 5 秒內 3 殺。",
     "source_kind": "owner_in_game",
-    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465754019 CHAMPION_KILL events with killerId = Katarina's participant id, read 2026-11-27. Replay header Katarina row DOUBLE_KILLS 6, TRIPLE_KILLS 3, QUADRA_KILLS 0, PENTA_KILLS 0.",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465754019 CHAMPION_KILL events with killerId = Katarina's participant id, read 2026-11-27. Replay header Katarina row DOUBLE_KILLS 6, TRIPLE_KILLS 3, QUADRA_KILLS 0, PENTA_KILLS 0. Window 631–662, read by one reader: 卡特蓮娜 擊殺了 伽離 about 649, 雙殺 about 652, 三連殺 about 655, then a shutdown banner with Katarina as the victim about 657.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "heavy-hitter",
+    "text": "重型打手：普攻額外造成自身最大生命 3.5% 的物理傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_HeavyHitter (Riot zh_TW tooltip: 普攻造成額外 3.5% 生命 物理傷害); data/internal/augment-spell-calculations.json ARAM_HeavyHitter: HealthPercent 0.035, HealthPercentDamage = StatByNamedDataValueCalculationPart mStat 12 with no mStatFormula and no UseTargetStats. Reading stat 12 as health and formula 0 as total, on the holder's own stats, follows scripts/spell_formula.py STAT_NAMES / STAT_FORMULAS; that 'own maximum health' is meant is our reading of that table, not measured in game.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "steel-your-heart",
+    "text": "心鋼起來（任務）：雄心之鋼達到 300 層以上；獎勵是雄心之鋼層數乘以 3 倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_Quest_SteelYourHeart (Riot zh_TW tooltip); data/internal/augment-spell-calculations.json ARAM_Quest_SteelYourHeart StackThreshold 300, StackMultiplication 3.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sett-game",
+    "text": "26.23 同一場大混戰：賽特 29 殺 13 死 27 助攻，所屬隊伍獲勝；擊殺數與劫並列全場最高（29）；單次技能傷害 4,069 全場最高；對英雄總傷害 137,993，全場第二（第一是莉莉亞 148,936）；增幅含心鋼起來、重型打手；出裝含雄心之鋼。是否完成心鋼起來任務：未知。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465464899.rofl (game version 16.23.840.6595) header, read 2026-11-27: Sett row CHAMPIONS_KILLED 29, NUM_DEATHS 13, ASSISTS 27, WIN Win, LARGEST_ABILITY_DAMAGE 4069, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 137993, ITEM0-6 include 3084 Heartsteel. All ten rows (kills / damage to champions / largest ability): Sett 29/137993/4069, Zed 29/137394/3227, Lillia 22/148936/823, Vladimir 20/68817/3148, Ezreal 12/88135/1315, Xerath 12/62246/1713, KogMaw 12/131981/785, Taliyah 10/37786/1360, Morgana 5/49219/2156, Skarner 4/41462/634. PLAYER_AUGMENT ids 3129/1152/2026/1020/1181; 1152 = 心鋼起來, 1181 = 重型打手 in CommunityDragon zh_tw cherry-augments.json. The header has no Heartsteel stack count, so quest completion is a gap.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sett-kills",
+    "text": "26.23 同一場大混戰：賽特的擊殺時間（秒）103.6、190.5、245.9、268.0、402.7、450.4、457.8、509.3、591.9、607.0、710.9、773.9、927.2、987.4、991.1、992.8、1142.9、1145.8、1228.6、1228.6、1233.3、1239.5、1351.3、1351.3、1396.6、1396.6、1491.1、1594.2、1600.8；1228.6–1239.5 秒 11 秒內 4 殺；987.4–992.8 秒 6 秒內 3 殺。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465464899 CHAMPION_KILL events with killerId = Sett's participant id, read 2026-11-27. Replay header Sett row DOUBLE_KILLS 7, TRIPLE_KILLS 2, QUADRA_KILLS 1, PENTA_KILLS 0. Replay recordings read by one reader (not a second check): window 969–1001 shows 賽特 擊殺了 齊勒斯 about 989, 雙殺 about 992, 三連殺 about 995 (banners trail the kill events by 1–3 s); window 1210–1248 shows Sett 雙殺 about 1229, 三連殺 about 1233, 四連殺 about 1239, then 消滅敵隊 about 1245.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "upgrade-deaths-dance",
+    "text": "升級死亡之舞（銀色）：獲得 250 金錢；死亡之舞的無視痛苦提升為所受傷害的 40%（近戰）／15%（遠程），且參與擊殺時立即回復 125% 額外攻擊力的生命。原本的死亡之舞：所受傷害的 30%（近戰）／10%（遠程）改為 3 秒內的流血傷害；受過傷害的敵方英雄 3 秒內死亡時，淨化剩餘流血並在 2 秒內回復 100% 額外攻擊力的生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.Upgrade_DeathDance (Riot zh_TW tooltip: Gold 250, RangeMeleeSplitTT 40%/15%, HealTotal_UpgradeDD_TT 125% bonus AD, 立即) and items 6333 Death's Dance (MeleeItemCalcValue|RangedItemCalcValue 30%/10%, BleedDurationWorst 3, TakedownWindow 3, HealDuration 2, HealTotal 100% bonus AD); data/internal/augment-spell-calculations.json Upgrade_DeathDance: MeleeItemCalcValue 0.4, RangeItemCalcValue 0.15, HealPercent 1.25 on stat 2 formula 2 (bonus AD), Gold 250. Not the prismatic 死亡之舞 (Totentanz), which is a different augment.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "fi-game",
+    "text": "26.23 同一場大混戰：菲歐拉 17 殺 8 死 13 助攻，所屬隊伍獲勝，遊戲 10 分 43 秒；擊殺全場最多（第二名厄薩斯 11）；對英雄傷害 31,098 全場最高；一次四殺；增幅含升級死亡之舞，出裝含死亡之舞。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-466586879.rofl (game version 16.23.841.8428) header, read 2026-11-27: Fiora row CHAMPIONS_KILLED 17, NUM_DEATHS 8, ASSISTS 13, WIN Win, QUADRA_KILLS 1, TRIPLE_KILLS 2, DOUBLE_KILLS 4, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 31098, ITEM3 6333 Death's Dance, PLAYER_AUGMENT 1238/2157/1019 (2157 = 升級死亡之舞, silver, in CommunityDragon zh_tw cherry-augments.json). All ten rows kills / damage to champions: Fiora 17/31098, Aatrox 11/30436, Shaco 8/14254, Ryze 8/26165, Locke 8/16043, Tristana 6/15938, Ekko 6/19151, Jayce 5/21884, Gangplank 3/14610, Akshan 0/2571. gameDuration 643 s from the running client's /lol-match-history/v1/games/466586879.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "fi-kills",
+    "text": "26.23 同一場大混戰：菲歐拉的擊殺時間（秒）92.3、141.8、149.0、206.9、236.7、240.2、251.5、316.0、367.6、445.7、449.8、454.5、484.2、614.5、615.9、618.3、626.9；614.5–626.9 秒 13 秒內 4 殺；445.7–454.5 秒 9 秒內 3 殺。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466586879 CHAMPION_KILL events with killerId 8 (Fiora), read 2026-11-27. Fiora died at 92.7, 156.1, 209.7, 253.0, 325.1, 367.7, 484.9, 539.3 s. Team kills 37, Fiora killer or assister in 30. Replay recordings read by one reader (not a second check): window 428–466 shows 菲歐拉 擊殺了 厄薩斯 about 446, 雙殺 about 451, 三連殺 about 457; window 600–639 shows 菲歐拉 擊殺了 雷茲 about 614, 雙殺 about 617, 三連殺 about 620, 四連殺 about 627 (banners trail the kill events by 0–3 s).",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   }

@@ -1,0 +1,118 @@
+{
+  "header": [
+    "当腕豪拿到 [[c:sett-game]]",
+    "重量级打击手 [[c:sett-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "guide": "/zh-CN/augments/heavy-hitter",
+  "clip_starts": {
+    "sett-969.webm": 969.0,
+    "sett-1210.webm": 1210.0
+  },
+  "kills": {
+    "claim": "sett-kills",
+    "times": [
+      103.6,
+      190.5,
+      245.9,
+      268.0,
+      402.7,
+      450.4,
+      457.8,
+      509.3,
+      591.9,
+      607.0,
+      710.9,
+      773.9,
+      927.2,
+      987.4,
+      991.1,
+      992.8,
+      1142.9,
+      1145.8,
+      1228.6,
+      1228.6,
+      1233.3,
+      1239.5,
+      1351.3,
+      1351.3,
+      1396.6,
+      1396.6,
+      1491.1,
+      1594.2,
+      1600.8
+    ]
+  },
+  "card_font": "zh-CN",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "sett-969.webm",
+      "from": 15.4,
+      "seconds": 4.1,
+      "say": "这局腕豪二十九杀，并列全场最多 [[c:sett-game]]",
+      "sub": "腕豪：*29杀*，并列第一 [[c:sett-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sett-969.webm",
+      "from": 19.5,
+      "seconds": 5.0,
+      "say": "重量级打击手：普攻额外打百分之三点五生命值 [[c:heavy-hitter]]",
+      "sub": "*重量级打击手*：普攻 +3.5% 生命值 [[c:heavy-hitter]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/heavyhitter_small.png",
+        "text": "攻击额外造成 3.5% 生命值 物理伤害 [[c:heavy-hitter]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sett-969.webm",
+      "from": 24.5,
+      "seconds": 4.3,
+      "say": "六秒三杀 [[c:sett-kills]]",
+      "sub": "*6秒*三杀 [[c:sett-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sett-1210.webm",
+      "from": 15.6,
+      "seconds": 4.0,
+      "say": "四分钟后，一进场就双杀 [[c:sett-kills]]",
+      "sub": "四分钟后，一进场*双杀* [[c:sett-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "sett-1210.webm",
+      "from": 19.6,
+      "seconds": 5.0,
+      "say": "接着三杀 [[c:sett-kills]]",
+      "sub": "接着*三杀* [[c:sett-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sett-1210.webm",
+      "from": 24.6,
+      "seconds": 5.4,
+      "say": "十一秒内，四杀 [[c:sett-kills]]",
+      "sub": "*11秒*，四杀 [[c:sett-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sett-1210.webm",
+      "from": 30.0,
+      "seconds": 4.5,
+      "say": "换作你，出装怎么选？",
+      "sub": "换作你，出装*怎么选*？"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
+}

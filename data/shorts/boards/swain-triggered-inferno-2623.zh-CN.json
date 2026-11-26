@@ -1,0 +1,148 @@
+{
+  "header": [
+    "当诺克萨斯统领拿到 [[c:sw-game]]",
+    "扳机炼狱 [[c:sw-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "guide": "/zh-CN/augments/triggered-inferno",
+  "clip_starts": {
+    "swain-578.webm": 578.0,
+    "swain-836.webm": 836.0,
+    "swain-950.webm": 950.0,
+    "swain-1176.webm": 1176.0
+  },
+  "kills": {
+    "claim": "sw-kills",
+    "times": [
+      150.9,
+      210.6,
+      331.4,
+      402.6,
+      447.9,
+      464.0,
+      525.4,
+      595.2,
+      596.3,
+      691.4,
+      855.1,
+      856.8,
+      861.9,
+      971.0,
+      974.2,
+      975.6,
+      1194.4,
+      1195.0
+    ]
+  },
+  "card_font": "zh-CN",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 14.0,
+      "seconds": 4.5,
+      "say": "这局斯维因两次三杀，治疗全场第一 [[c:sw-kills]] [[c:sw-game]]",
+      "sub": "斯维因：*两次三杀*，治疗全场第一 [[c:sw-kills]] [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 18.5,
+      "seconds": 5.0,
+      "say": "这局拿到的棱彩符文，是扳机炼狱 [[c:sw-game]] [[c:triggered-inferno]]",
+      "sub": "棱彩：*扳机炼狱* [[c:sw-game]] [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "换不同攻击或技能 → 评价等级提升 [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 15.0,
+      "seconds": 4.1,
+      "say": "换不同的攻击或技能打英雄，评价等级从B跳到S [[c:triggered-inferno]] [[c:sw-style-letters]]",
+      "sub": "脚下字母 = *评价等级*：B → S [[c:sw-style-letters]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 19.1,
+      "seconds": 4.0,
+      "say": "到了S级，两秒对周围所有敌人射击十次 [[c:triggered-inferno]]",
+      "sub": "S级：*2秒10次* [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "每发 +40% 攻击力 +25% 法强 [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 23.1,
+      "seconds": 4.0,
+      "say": "生命低于三成的敌人，每发都暴击 [[c:triggered-inferno]]",
+      "sub": "生命 *< 30%*：每发暴击 [[c:triggered-inferno]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 27.1,
+      "seconds": 4.3,
+      "say": "七秒三杀，接着团灭对面 [[c:sw-kills]]",
+      "sub": "*7秒三杀*，团灭对面 [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 17.5,
+      "seconds": 4.0,
+      "say": "两分钟后，再来一次 [[c:sw-kills]]",
+      "sub": "两分钟后，*再一次* [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 21.5,
+      "seconds": 4.5,
+      "say": "五秒，又是三杀 [[c:sw-kills]]",
+      "sub": "*5秒*，又是三杀 [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 26.0,
+      "seconds": 5.0,
+      "say": "治疗八万七，第二名才四万七 [[c:sw-game]]",
+      "sub": "治疗 *87,154*，第二名 47,864 [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 15.2,
+      "seconds": 4.4,
+      "say": "快二十分钟，还在连杀，全场十八杀 [[c:sw-game]] [[c:sw-kills]]",
+      "sub": "快20分钟还在连杀：*18杀* [[c:sw-game]] [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 19.6,
+      "seconds": 4.6,
+      "say": "换作你，出装怎么选？",
+      "sub": "换作你，出装*怎么选*？"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
+}

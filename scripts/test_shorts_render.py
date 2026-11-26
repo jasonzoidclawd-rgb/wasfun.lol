@@ -224,6 +224,12 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertTrue(expression.endswith("0.0600))))"))
         self.assertEqual(render.bed_expression([(0, 2, 0.2), (2, 5, 0.2)]), "0.2000")
 
+    def test_the_music_bed_fades_out_at_the_end_unless_the_film_loops(self):
+        # Jason 2026-11-27 asked for the Fiora cut as an endless loop and then for music: a fade would mark the seam
+        self.assertEqual(render.bed_fade(30.0, {"file": "m.wav"}), ",afade=t=out:st=28.500:d=1.5")
+        self.assertEqual(render.bed_fade(30.0, {"file": "m.wav", "fade_out": 3}), ",afade=t=out:st=27.000:d=3.0")
+        self.assertEqual(render.bed_fade(30.0, {"file": "m.wav", "fade_out": 0}), "")
+
     def test_the_game_sound_dips_well_under_every_voice_line_and_glides_back(self):
         # Jason 2026-11-22 on the English EZ cut: "the audio is a disaster"; the game sat 7 dB under the voice
         # and stepped between levels at every scene edge

@@ -1,0 +1,100 @@
+{
+  "header": [
+    "当不祥之刃拿到 [[c:kspin-game]]",
+    "旋转至胜 [[c:kspin-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "guide": "/zh-CN/augments/spin-to-win",
+  "clip_starts": {
+    "kat-566.webm": 566.0,
+    "kat-631.webm": 631.0
+  },
+  "kills": {
+    "claim": "kspin-kills",
+    "times": [
+      89.4,
+      92.9,
+      138.9,
+      170.3,
+      315.9,
+      361.4,
+      366.1,
+      374.2,
+      584.6,
+      586.5,
+      589.7,
+      649.3,
+      650.8,
+      653.6,
+      770.5,
+      776.1,
+      817.9,
+      829.9,
+      830.6
+    ]
+  },
+  "card_font": "zh-CN",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 13.6,
+      "seconds": 5.0,
+      "say": "这局卡特十九杀，对英雄伤害全场最高 [[c:kspin-game]]",
+      "sub": "卡特：*19杀*，英雄伤害第一 [[c:kspin-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 18.6,
+      "seconds": 5.0,
+      "say": "强化符文旋转至胜：旋转类技能多三成伤害 [[c:kspin-game]] [[c:spin-to-win]]",
+      "sub": "*旋转至胜*：旋转技能 +30% 伤害 [[c:spin-to-win]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/spintowin_small.png",
+        "text": "旋转技能 +30% 伤害、+30 技能急速 [[c:spin-to-win]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 23.6,
+      "seconds": 5.2,
+      "say": "大招多五成，五秒三杀 [[c:spin-to-win]] [[c:kspin-kills]]",
+      "sub": "大招 *+50%*，5秒三杀 [[c:spin-to-win]] [[c:kspin-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 14.3,
+      "seconds": 4.0,
+      "say": "一分钟后，再来一次 [[c:kspin-kills]]",
+      "sub": "一分钟后，*再一次* [[c:kspin-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 18.3,
+      "seconds": 4.5,
+      "say": "又是五秒内三杀 [[c:kspin-kills]]",
+      "sub": "*5秒内*，又是三杀 [[c:kspin-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 22.8,
+      "seconds": 4.9,
+      "say": "换作你，出装怎么选？",
+      "sub": "换作你，出装*怎么选*？"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
+}

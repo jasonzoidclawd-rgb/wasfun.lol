@@ -1,0 +1,148 @@
+{
+  "header": [
+    "WHEN SWAIN GETS [[c:sw-game]]",
+    "TRIGGERED INFERNO [[c:sw-game]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+0%",
+  "guide": "/augments/triggered-inferno",
+  "clip_starts": {
+    "swain-578.webm": 578.0,
+    "swain-836.webm": 836.0,
+    "swain-950.webm": 950.0,
+    "swain-1176.webm": 1176.0
+  },
+  "kills": {
+    "claim": "sw-kills",
+    "times": [
+      150.9,
+      210.6,
+      331.4,
+      402.6,
+      447.9,
+      464.0,
+      525.4,
+      595.2,
+      596.3,
+      691.4,
+      855.1,
+      856.8,
+      861.9,
+      971.0,
+      974.2,
+      975.6,
+      1194.4,
+      1195.0
+    ]
+  },
+  "caption_width": 40,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 14.0,
+      "seconds": 4.5,
+      "say": "Swain this game: two triple kills, and the most healing. [[c:sw-kills]] [[c:sw-game]]",
+      "sub": "Swain: *two triples*, top healing [[c:sw-kills]] [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 18.5,
+      "seconds": 5.0,
+      "say": "His prismatic augment: Triggered Inferno. [[c:sw-game]] [[c:triggered-inferno]]",
+      "sub": "Prismatic: *Triggered Inferno* [[c:sw-game]] [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "Switch attacks or abilities → Style ranks up [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 15.0,
+      "seconds": 4.1,
+      "say": "Switch attacks and abilities on champions: Style goes B to S. [[c:triggered-inferno]] [[c:sw-style-letters]]",
+      "sub": "Letter at his feet = *Style*: B → S [[c:sw-style-letters]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 19.1,
+      "seconds": 4.0,
+      "say": "At S, ten shots at every enemy nearby, over two seconds. [[c:triggered-inferno]]",
+      "sub": "S rank: *10 shots in 2 s* [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "Each shot +40% AD +25% AP [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 23.1,
+      "seconds": 4.0,
+      "say": "Enemies under thirty percent health: every shot crits. [[c:triggered-inferno]]",
+      "sub": "Health *< 30%*: every shot crits [[c:triggered-inferno]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 27.1,
+      "seconds": 4.3,
+      "say": "Triple kill in seven seconds, then an ace. [[c:sw-kills]]",
+      "sub": "*Triple in 7 s*, then ace [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 17.5,
+      "seconds": 4.0,
+      "say": "Two minutes later, again. [[c:sw-kills]]",
+      "sub": "Two minutes later, *again* [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 21.5,
+      "seconds": 4.5,
+      "say": "Five seconds, another triple kill. [[c:sw-kills]]",
+      "sub": "*5 s*, another triple [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 26.0,
+      "seconds": 5.0,
+      "say": "Eighty-seven thousand healing. Second place: forty-seven. [[c:sw-game]]",
+      "sub": "Healing *87,154*, second 47,864 [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 15.2,
+      "seconds": 4.4,
+      "say": "Almost twenty minutes in, still chaining. Eighteen kills. [[c:sw-game]] [[c:sw-kills]]",
+      "sub": "Near 20 min, still going: *18 kills* [[c:sw-game]] [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 19.6,
+      "seconds": 4.6,
+      "say": "Your turn: how would you build it?",
+      "sub": "Your turn: *how would you build it*?"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  }
+}

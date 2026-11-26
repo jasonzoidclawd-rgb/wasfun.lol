@@ -1,0 +1,124 @@
+{
+  "header": [
+    "피오라가 얻은 [[c:fi-game]]",
+    "죽음의 무도 업그레이드 [[c:fi-game]]"
+  ],
+  "game_audio": true,
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+15%",
+  "guide": "/ko/augments/upgrade-deaths-dance",
+  "loop": "The last line runs into the first: '죽음의 무도 업그레이드, 파고들 때마다' → '받는 피해의 40%가 3초에 걸친 출혈로 바뀝니다' (Jason 2026-11-27: 無限 loop 循環).",
+  "clip_starts": {
+    "fiora-428.webm": 428.0,
+    "fiora-600.webm": 600.0
+  },
+  "kills": {
+    "claim": "fi-kills",
+    "times": [
+      92.3,
+      141.8,
+      149.0,
+      206.9,
+      236.7,
+      240.2,
+      251.5,
+      316.0,
+      367.6,
+      445.7,
+      449.8,
+      454.5,
+      484.2,
+      614.5,
+      615.9,
+      618.3,
+      626.9
+    ]
+  },
+  "caption_width": 16,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 14.6,
+      "seconds": 4.3,
+      "say": "받는 피해의 40%가 3초에 걸친 출혈로 바뀝니다 [[c:upgrade-deaths-dance]]",
+      "sub": "받는 피해 *40%* → 3초 출혈 [[c:upgrade-deaths-dance]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradedeathdance_small.png",
+        "text": "죽음의 무도: 근접 30% → *40%* [[c:upgrade-deaths-dance]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 18.9,
+      "seconds": 4.4,
+      "say": "때린 적이 3초 안에 쓰러지면, 남은 출혈이 사라지고 [[c:upgrade-deaths-dance]]",
+      "sub": "3초 안에 처치: *출혈 제거* [[c:upgrade-deaths-dance]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 23.3,
+      "seconds": 4.1,
+      "say": "처치 관여 시 즉시 회복 [[c:upgrade-deaths-dance]]",
+      "sub": "처치 관여: *즉시* 추가 공격력 125% 회복 [[c:upgrade-deaths-dance]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-428.webm",
+      "from": 27.4,
+      "seconds": 4.2,
+      "say": "9초 만에 트리플킬 [[c:fi-kills]]",
+      "sub": "*9초 트리플킬* [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 11.4,
+      "seconds": 4.1,
+      "say": "3분 뒤, 다시 파고듭니다 [[c:fi-kills]]",
+      "sub": "3분 뒤, *다시 진입* [[c:fi-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 15.5,
+      "seconds": 4.5,
+      "say": "4초 안에 세 명 연속 처치 [[c:fi-kills]]",
+      "sub": "*4초 안에* 세 명 [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 20.0,
+      "seconds": 5.0,
+      "say": "이번 판 17킬 최다, 챔피언 피해량도 1위 [[c:fi-game]]",
+      "sub": "*17킬*, 피해량 *31,098* 모두 1위 [[c:fi-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 25.0,
+      "seconds": 3.4,
+      "say": "13초, 쿼드라킬 [[c:fi-kills]]",
+      "sub": "*13초*, 쿼드라킬 [[c:fi-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "fiora-600.webm",
+      "from": 28.4,
+      "seconds": 2.9,
+      "say": "죽음의 무도 업그레이드, 파고들 때마다 [[c:upgrade-deaths-dance]]",
+      "sub": "죽음의 무도 업그레이드: *파고들 때마다* [[c:upgrade-deaths-dance]]"
+    }
+  ],
+  "music": {
+    "file": "sounds/bed.ko.wav",
+    "volume": 0.3,
+    "under_voice": 0.55,
+    "fade_out": 0
+  }
+}
