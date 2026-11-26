@@ -1,0 +1,207 @@
+{
+  "header": [
+    "When Singed gets [[c:sg-game]]",
+    "Steadfaster Presence [[c:sg-game]]"
+  ],
+  "game_audio": true,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "guide": "/augments/steadfaster-presence",
+  "clip_starts": {
+    "singed-fight-1830.webm": 1830.0,
+    "singed-freeze-1854.webm": 1854.6,
+    "singed-1892.webm": 1892.0,
+    "singed-1926.webm": 1926.0
+  },
+  "kills": {
+    "claim": "sg-kills",
+    "times": [
+      1900.2,
+      1903.2
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 13.0,
+      "seconds": 4.0,
+      "sub": "*Full health*, straight into the fight [[c:sg-chase-3115]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/classic/5127_caution_singed_inventory.accessories_16_15.png",
+        "at": 0.3
+      },
+      "say": "Singed dives into the fight at full health. [[c:sg-chase-3115]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 17.0,
+      "seconds": 4.0,
+      "sub": "*Shuts down* Shaco [[c:sg-chase-3115]]",
+      "say": "First, he shuts down Shaco. [[c:sg-chase-3115]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 21.0,
+      "seconds": 3.6,
+      "sub": "Health: *a sliver* [[c:sg-chase-3115]]",
+      "say": "A second later, he's down to a sliver. [[c:sg-chase-3115]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-freeze-1854.webm",
+      "from": 0.0,
+      "seconds": 1.8,
+      "sub": "*Live*, or *die*?",
+      "zoom": {
+        "scale": 1.6,
+        "focus": [
+          0.7,
+          0.45
+        ],
+        "at": 0.0
+      },
+      "say": "Live, or die?"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 24.6,
+      "seconds": 4.6,
+      "sub": "Rylai's: abilities slow *30%* [[c:sg-item-text]]",
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
+            "name": "6:00 Liandry's [[c:sg-build-order]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3116.png",
+            "name": "8:30 Rylai's [[c:sg-build-order]]"
+          }
+        ]
+      },
+      "transition": "flash",
+      "say": "Rylai's: his abilities slow by thirty percent. [[c:sg-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 29.2,
+      "seconds": 4.8,
+      "sub": "Liandry's: burn *2%* max health per second [[c:sg-item-text]]",
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
+            "name": "6:00 Liandry's [[c:sg-build-order]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3116.png",
+            "name": "8:30 Rylai's [[c:sg-build-order]]"
+          }
+        ]
+      },
+      "say": "Liandry's: they burn two percent max health every second. [[c:sg-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 40.5,
+      "seconds": 4.0,
+      "sub": "Trundle chases into the *poison* [[c:sg-chase-3115]]",
+      "transition": "whip",
+      "say": "Trundle chases him into the poison. [[c:sg-chase-3115]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-fight-1830.webm",
+      "from": 44.5,
+      "seconds": 5.0,
+      "sub": "Turns and *kills him*, no assists [[c:sg-trundle-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "from": 5.0,
+      "sub": "Back into the *crowd* [[c:sg-kills]]",
+      "transition": "whip",
+      "seconds": 1.7,
+      "say": "Then he dives back in. [[c:sg-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.2,
+      "sub": "First kill [[c:sg-kills]]",
+      "from": 6.7
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.6,
+      "sub": "*Double kill* in three seconds [[c:sg-kills]]",
+      "from": 9.9
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "sub": "Steadfaster Presence: armor & MR *+16%* [[c:steadfast-presence]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
+        "text": "Armor & MR +16%  Tenacity +20% [[c:steadfast-presence]]",
+        "at": 0.2
+      },
+      "seconds": 4.6,
+      "from": 13.5,
+      "say": "Steadfaster Presence: sixteen percent more armor and magic resist. [[c:steadfast-presence]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "sub": "Health *< 40%*: everything *doubles* [[c:steadfast-presence]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
+        "text": "Armor & MR +32%  Tenacity +40% [[c:steadfast-presence]]",
+        "at": 0.0
+      },
+      "from": 0.5,
+      "transition": "zoom",
+      "say": "Below forty percent health, it all doubles. [[c:steadfast-presence]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "sub": "Tenacity: CC ends *sooner*, not tankier [[c:tenacity-definition]]",
+      "say": "Tenacity doesn't make you tankier. It makes crowd control end sooner. [[c:tenacity-definition]]"
+    },
+    {
+      "kind": "still",
+      "image": "panel-3205.png",
+      "seconds": 2.8,
+      "sub": "32:05, hold C: tenacity *81%* [[c:sg-stats-panel-3205]]",
+      "transition": "zoom",
+      "say": "At thirty-two minutes, holding C: eighty-one percent tenacity. [[c:sg-stats-panel-3205]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "from": 10.8,
+      "sub": "Team: 104 kills. He was in on *98* [[c:sg-involve]]",
+      "transition": "whip",
+      "say": "His team got a hundred and four kills. He was in on ninety-eight. [[c:sg-involve]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "sub": "Steadfaster Presence: who else *gets it*?",
+      "seconds": 4.5,
+      "say": "Steadfaster Presence. Who else would you give it to?"
+    }
+  ],
+  "caption_width": 40
+}
