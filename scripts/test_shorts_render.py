@@ -127,6 +127,28 @@ class ShortsRenderTests(unittest.TestCase):
                 render.subprocess.run, render.VOICE_CACHE = real_run, original
             self.assertAlmostEqual(render.length(spoken), 1.0, delta=0.1)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+    def test_a_kokoro_voice_runs_the_local_model_at_the_board_rate(self):
+        # Jason picked from Kokoro samples for the English cut (2026-11-22); "kokoro:<voice>" runs it on the Mini
+        with tempfile.TemporaryDirectory() as folder:
+            original, real_run, seen = render.VOICE_CACHE, subprocess.run, []
+            render.VOICE_CACHE = Path(folder) / "cache"
+
+            def fake_model(command, *args, **kwargs):
+                if command[0] == "uv":
+                    seen.append(command)
+                    return real_run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+                                     command[-1]], check=True)
+                return real_run(command, *args, **kwargs)
+            try:
+                render.subprocess.run = fake_model
+                spoken = render.voice("No ult.", "kokoro:am_puck", "+10%", Path(folder) / "line.wav")
+            finally:
+                render.subprocess.run, render.VOICE_CACHE = real_run, original
+            self.assertEqual(len(seen), 1)
+            self.assertEqual(seen[0][-5:-1], [str(render.KOKORO_SCRIPT), "am_puck", "1.1", "No ult."])
+            self.assertAlmostEqual(render.length(spoken), 1.0, delta=0.1)
+
     def test_timed_shares_follow_length_and_fill_the_scene(self):
         out = render.timed(["一二", "三四五六"], 3.0)
         self.assertAlmostEqual(out[0][1], 1.0)
@@ -424,6 +446,15 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertIn(("br",), pieces)
         self.assertIn(("text", "適性之力", (0x83, 0x47, 0xFF)), pieces)
         self.assertEqual(pieces[-1], ("text", "x", render.RIOT_INK))  # a tag with no style keeps the plain colour
+
+    def test_riot_card_font_is_the_games_font_for_that_language(self):
+        # the game draws ko_KR in Uttum Dotum and zh_CN in FZDaHei (game/ux/fonts.cdtb.bin.json); FZXHYSZK has no Hangul
+        self.assertEqual(render.riot_font_kind("마나 없음, 상관없음"), "ko")
+        self.assertEqual(render.riot_font_kind("沒有魔力也沒問題"), "cjk")
+        self.assertEqual(render.riot_font_kind("没法力，没问题", "zh-CN"), "zh-CN")
+        self.assertEqual(render.riot_font_kind("No Mana, No Problem", "zh-CN"), "latin")
+        self.assertTrue(render.RIOT_FONTS["ko"].endswith("uttumdotum.ttf"))
+        self.assertTrue(render.RIOT_FONTS["zh-CN"].endswith("fzdhtk.ttf"))
 
     def test_riot_armor_icon_uses_the_file_communitydragon_has(self):
         # 守護面紗 says %i:scaleAR%; CommunityDragon has statsicon/scalearmor.png, scalear.png is a 404

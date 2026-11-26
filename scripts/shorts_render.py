@@ -63,7 +63,8 @@ against --media when given (footage lives outside the repository). Set
 `check` runs every spoken and on-screen line through the shorts ledger
 (scripts/shorts_ledger.py: claims, patch, banned phrases) with citations
 kept; `render` strips the citations, voices each scene, and times the scene
-to its audio. Voice: edge-tts when installed, otherwise macOS `say`. Needs
+to its audio. Voice: a "kokoro:<voice>" name runs Kokoro locally through uv
+(scripts/kokoro_voice.py); otherwise edge-tts when installed, else macOS `say`. Needs
 ffmpeg and Pillow; runs on the Mac mini, which can reach the art hosts.
 """
 from __future__ import annotations
@@ -324,7 +325,10 @@ RIOT_CARD_FILES = CDRAGON + "game/assets/ux/cherry/augments/augmentselection/aug
 RIOT_ATLAS = CDRAGON + "game/uiautoatlas/clientstates/gameplay/ux/lol/kiwi/kiwiaugmentselection/atlas_0.png"
 TAG_FRAME_BOX, REROLL_BOX = (2, 2, 66, 18), (322, 2, 400, 50)  # augmenttag_frame / reroll_button_idle in that atlas
 RIOT_FONTS = {"latin": CDRAGON + "game/assets/ux/fonts/beaufortforlol-bold.otf",
-              "cjk": CDRAGON + "game/assets/ux/fonts/fzxhyszk.ttf"}
+              "cjk": CDRAGON + "game/assets/ux/fonts/fzxhyszk.ttf",
+              # the game's ko_KR and zh_CN faces (game/ux/fonts.cdtb.bin.json); FZXHYSZK has no Hangul
+              "ko": CDRAGON + "game/assets/ux/fonts/uttumdotum.ttf",
+              "zh-CN": CDRAGON + "game/assets/ux/fonts/fzdhtk.ttf"}
 TEXT_ICON = CDRAGON + "plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol/{}/{}.png"
 GAMEPLAY_ICONS = {"statanvil", "cooldown", "activeeffect", "goldcoins", "augment"}  # the rest are statsicon
 ICON_FILES = {"scalear": "scalearmor"}  # Riot's icon names whose CommunityDragon file is spelled differently
@@ -360,6 +364,13 @@ APP_TIERS = {
 APP_BADGE = (84, 66)  # the overlay's badge frame, sitting APP_BADGE_LIFT above the card (calibration.ts y 0.168)
 APP_BADGE_LIFT = 32
 OSWALD = "https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf"  # the badge letter's face
+
+
+def riot_font_kind(text: str, cjk: str = "cjk") -> str:
+    """Which RIOT_FONTS face draws this card text: Hangul is Korean, other CJK is `cjk` (a board's card_font)."""
+    if re.search("[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]", text):
+        return "ko"
+    return cjk if re.search(f"[{CJK_CHARS}]", text) else "latin"
 
 
 def riot_markup(text: str) -> list[tuple]:
@@ -646,6 +657,9 @@ def length(audio: Path) -> float:
         return 0.0
 
 
+KOKORO_SCRIPT = Path(__file__).resolve().parent / "kokoro_voice.py"
+
+
 def voice_cache_file(text: str, name: str, rate: str) -> Path:
     return VOICE_CACHE / (hashlib.sha1(f"{name}\n{rate}\n{text}".encode()).hexdigest()[:20] + ".mp3")
 
@@ -655,7 +669,17 @@ def voice(text: str, name: str, rate: str, out: Path) -> Path:
     raw = voice_cache_file(text, name, rate)
     if raw.exists() and raw.stat().st_size:
         return tidy(raw, out.with_suffix(".wav"))
-    if shutil.which("edge-tts"):
+    if name.startswith("kokoro:"):
+        # Kokoro (Apache-2.0) runs on the Mini in a throwaway uv env; rate "+10%" is speed 1.1
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        partial = raw.with_suffix(".part.wav")
+        speed = str(round(1 + int(rate.rstrip("%")) / 100, 2))
+        subprocess.run(["uv", "run", "--python", "3.12", "--with", "kokoro", "--with", "soundfile", "--with",
+                        "misaki[en]", "python", str(KOKORO_SCRIPT), name.split(":", 1)[1], speed, text, str(partial)],
+                       check=True)
+        run("ffmpeg", "-v", "error", "-y", "-i", str(partial), str(raw))
+        partial.unlink()
+    elif shutil.which("edge-tts"):
         raw.parent.mkdir(parents=True, exist_ok=True)
         partial = raw.with_suffix(".part.mp3")
         command = ["edge-tts", "--voice", name, f"--rate={rate}", "--text", text, "--write-media", str(partial)]
@@ -802,7 +826,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         image.alpha_composite(art(card["image"]).convert("RGBA").resize((iw, iw), Image.LANCZOS), (ox + ix, oy + iy))
         draw = ImageDraw.Draw(image)
         text = spoken(card.get("text", ""))
-        kind = "cjk" if re.search(f"[{CJK_CHARS}]", card["name"] + text) else "latin"
+        kind = riot_font_kind(card["name"] + text, board.get("card_font", "cjk"))
         nx, ny, nw, nh = box("name")
         name_face = riot_face(kind, RIOT_SIZES["name"] * RIOT_POINT * s)
         while draw.textlength(card["name"], font=name_face) > nw and name_face.size > 8:

@@ -966,5 +966,149 @@
     "source_ref": "CommunityDragon latest plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json read 2026-11-25: id 1353 坦克引擎 kGold [kResilience]; 1390 極度邪惡 kGold [kDamage]; 1103 土司和奶油 kGold [kGeneral]; 2099 昇華儀式 kPrismatic [kDamage, kUtility] (same ids as the replay header PLAYER_AUGMENT_1-4). Card text from public/data/game-tooltips/zh-TW.json augments ARAM_TankEngine, ARAM_PhenomenalEvil, ARAM_BreadAndButter (spell name filled with Q 毒舌), ARAM_DivineDomain (heal sentence left out, flavour quote left out). Pick order and pick times are not in the replay file: the cards are not shown as one offer.",
     "checked_at": "2026-11-25",
     "patch": "26.23"
+  },
+  {
+    "id": "ka-game",
+    "text": "26.23 大混戰，卡爾瑟斯 25 殺 21 死 30 助攻，18 級，獲勝，遊戲長度 25 分 3 秒。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465077415.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: Karthus row (TEAM 100) CHAMPIONS_KILLED 25, NUM_DEATHS 21, ASSISTS 30, LEVEL 18, WIN Win; gameLength 1503762 ms. Same game in The running client's /lol-match-history/v1/games/465077415 (gameMode KIWI, created 2026-11-20 15:28 UTC, gameDuration 1503 s), read 2026-11-26.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-augments",
+    "text": "26.23 同一場大混戰，卡爾瑟斯的增幅裝置有：沒有魔力也沒問題、烏莉特的法帽（任務）、寶石手套、奧術公理。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465077415.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: PLAYER_AUGMENT_1..6 = 3176/3170/1156/3059/1048/3118. Names from CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/<locale>/v1/cherry-augments.json: 3059 No Mana, No Problem / 沒有魔力也沒問題 / 没法力，没问题 / 마나 없음, 상관없음 (kSilver); 1156 Wooglet's Witchcap quest (kPrismatic); 1048 Jeweled Gauntlet / 寶石手套 (kPrismatic); 3118 Arcane Axiom / 奧術公理 (kGold); 3170 HEAVY / 重金屬 / 重型 / 헤비 and 3176 (blank name) both use the Pentakill icon (headliner band entries). Pick order and offers are not in the file.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-build",
+    "text": "26.23 同一場大混戰，卡爾瑟斯結束時的六格裝備：雷霆風暴、烏莉特的法帽、時現者、黯影之炎、虛空之杖、熾天使的擁抱。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465077415.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: ITEM0-5 = 4646/228002/2522/4645/3135/3040 (slot order; purchase order unknown; ITEM6 220013 Poro-Snax left out). Names from CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/<locale>/v1/items.json: en Stormsurge, Wooglet's Witchcap, Actualizer, Shadowflame, Void Staff, Seraph's Embrace; zh_tw 雷霆風暴、烏莉特的法帽、時現者、黯影之炎、虛空之杖、熾天使的擁抱; zh_cn 风暴狂涌、沃格勒特的巫师帽、实现器、影焰、虚空之杖、炽天使之拥; ko_kr 폭풍 쇄도, 우글렛의 마녀 모자, 실체화 장비, 그림자불꽃, 공허의 지팡이, 대천사의 포옹.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-mana-items",
+    "text": "熾天使的擁抱面板 1000 魔力，時現者面板 300 魔力，兩件合計 1300；這場其他四件裝備沒有魔力。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's item stats with the ARAM: Mayhem numbers, public/data/game-tooltips/en.json items (written by scripts/game_tooltips.py from CommunityDragon 16.23), read 2026-11-26: 3040 FlatMPPoolMod 1000, 2522 FlatMPPoolMod 300; 4646, 228002, 4645, 3135 have no FlatMPPoolMod. 1000 + 300 = 1300 is our arithmetic. Mana Seraph's Embrace kept from Archangel's Staff stacks is not in any file we have, so 1300 is the listed stats only.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-nmnp-text",
+    "text": "沒有魔力也沒問題（銀色）：你從道具獲得的魔力會轉換為魔攻（10 魔力轉換為 1 魔攻）；總魔攻提升 15%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's card text with the numbers filled in, public/data/game-tooltips/{en,zh-TW,zh-CN,ko}.json augments NoManaNoProblem, read 2026-11-26: Calc_ManaToAP 10, Calc_APPerMana 1.0, APAmp 15. en 'Mana from your items is converted into Ability Power. (10 Mana to 1 Ability Power) Increase your total Ability Power by 15%.'; ko '아이템으로 얻는 마나가 주문력으로 전환됩니다. (10의 마나가 1의 주문력으로 전환) 총주문력이 15% 증가합니다.'; zh-CN '来自你的装备的法力值转化为法术强度。(每10法力值转为1法术强度) 使你的总法术强度提升15%。' Rarity kSilver from CommunityDragon 16.23 cherry-augments.json id 3059.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-nmnp-2623",
+    "text": "26.23 遊戲檔：沒有魔力也沒問題的轉換率，從 26.22 的每 10 魔力轉 0.8 魔攻，改成每 10 魔力轉 1 魔攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/undocumented-changes.json patches 26.23 row NoManaNoProblem (detectedAt 2026-11-18T10:31:54Z, changeKind numeric): formulas {f717dc88}.0.Number 0.8 -> 1.0, read 2026-11-26. {f717dc88} is the FNV-1a hash of calc_appermana (the card's @Calc_APPerMana@); {8e5ab46a} = calc_manatoap stays 10 (data/internal/augment-spell-calculations.json). Source build CommunityDragon 16.23.8418428 (data/internal/cdragon-augment-latest.json). This is the game file only: whether the game applies 1.0 in a match is NOT measured.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-nmnp-notes",
+    "text": "Riot 26.23 更新公告的大混戰段落沒有提到沒有魔力也沒問題；該段落列出的增幅改動是轟鳴低音、蜜蜂來襲、救贖，以及四個新增幅。",
+    "source_kind": "riot_notes",
+    "source_ref": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes, read 2026-11-26: the ARAM: Mayhem section's Augments list has NEW Fortified, Mystic Guard, Slime Time, Steadfaster presence, then Boom and the Bass, Bouncing Bees, Salvation; the page has no 'No Mana' text anywhere. data/internal/undocumented-changes.json marks the row riot not-listed.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-nmnp-math",
+    "text": "以兩件裝備的面板 1300 魔力算：26.23 的 1.0 換到 130 魔攻，26.22 的 0.8 是 104，多 26 點，也就是轉換的部分多 25%（還沒算總魔攻提升）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic on ka-mana-items and ka-nmnp-2623: 1300 / 10 x 1.0 = 130; 1300 / 10 x 0.8 = 104; 130 - 104 = 26; 1.0 / 0.8 = 1.25. UNVERIFIED: the AP Karthus actually got in this game was not read (no stats-panel capture); that all 1300 listed mana converts is our reading of the card text.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-amp-text",
+    "text": "烏莉特的法帽：總魔攻提升 50%。沒有魔力也沒問題：總魔攻提升 15%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json items 228002 Magical Opus APAmp 50 and augments NoManaNoProblem APAmp 15, read 2026-11-26 (same text in the zh-TW, zh-CN and ko files). How the two increases combine is not stated by Riot and is not calculated here.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-outliers",
+    "text": "26.23 同一場大混戰，卡爾瑟斯對英雄總傷害 130,429，10 人中第一，是第二名 98,212 的 1.33 倍；單一技能最高傷害 2,802，是第二名 1,307 的 2.14 倍。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465077415.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26, sorted over all ten rows by scripts/replay_clips.py outliers: TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 130429 vs Vayne 98212 (1.33x); LARGEST_ABILITY_DAMAGE 2802 vs Viktor 1307 (2.14x); MAGIC_DAMAGE_DEALT_TO_CHAMPIONS 126956. Ratios are our arithmetic, rounded to two decimals.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-spells",
+    "text": "26.23 同一場大混戰，卡爾瑟斯整場 Q 放了 236 次，大絕放了 11 次。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465077415.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-26: Karthus SPELL1_CAST 236, SPELL4_CAST 11 (SPELL2_CAST 31, SPELL3_CAST 32).",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-kill-timeline",
+    "text": "26.23 同一場大混戰，卡爾瑟斯的 25 殺裡有 6 次雙殺：6:57（同一刻兩殺）、8:58、9:51、11:01、12:44、15:02；第 25 殺在 22:39。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465077415, read 2026-11-26: CHAMPION_KILL events with Karthus (participantId 4) as killer at 94.9, 105.8, 188.9, 213.8, 329.5, 362.4, 417.7, 417.7, 450.6, 474.9, 538.6, 539.1, 591.0, 598.4, 661.2, 665.5, 705.4, 764.5, 769.3, 816.5, 902.6, 908.9, 942.6, 1082.0, 1359.8 s (25); the six pairs are the multikill windows of scripts/replay_clips.py record --dry-run; DOUBLE_KILLS 6, LARGEST_MULTI_KILL 2 in the replay header.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-offers",
+    "text": "26.23 同一場大混戰，外掛紀錄的卡爾瑟斯第 2 輪選項與當時標的評級：無敵大絕 C、沒有魔力也沒問題 S、巫妖思維 A，選了沒有魔力也沒問題。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The wasfun overlay's OCR of the owner's pick screens, Supabase telemetry_round_choices for game_hash cc54110f… (telemetry_matches duration_seconds 1503, collected 2026-11-20 15:54 UTC), read 2026-11-26: round 2 offered_augment_slugs [ultimate-unstoppable, no-mana-no-problem, lich-brain] after two rerolls, selected no-mana-no-problem, shown_tiers [C,S,A], tier_version aramkit:26.23:2026-11-20 = the grades the overlay drew on those cards in that game. The four picked slugs (quest-wooglets-witchcap, no-mana-no-problem, jeweled-gauntlet, arcane-axiom) match the replay file's augments (ka-augments), and the duration matches ka-game. UNVERIFIED for the two unpicked cards: one reader (our OCR) only. On screen these cards carry the tag 依外掛紀錄重繪.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-card-text",
+    "text": "選卡畫面的卡片：卡名、說明文字與稀有度照 Riot 遊戲檔繪製（無敵大絕：使用大絕後免疫控場 3 秒，冷卻 8 秒；巫妖思維：獲得 30（+4% 額外生命）魔攻；沒有魔力也沒問題見 ka-nmnp-text）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,zh-CN,ko}.json augments ARAM_UltimateUnstoppable (UnstoppableDuration 3, Cooldown 8), LichBrain (Calc_AP 30 + 0.04 bonus_health), NoManaNoProblem, read 2026-11-26; names and rarity (all silver) from public/data/augments.json; icons from CommunityDragon latest assets/ux/{cherry,kiwi}/augments/icons. The in-game card shows Lich Brain's ratio as a computed number; we show the ratio instead. Tags from CommunityDragon 16.23 cherry-augments.json augmentDisplayTags (1112 Ultimate Unstoppable kResilience, 3059 No Mana No Problem kDamage, 3094 Lich Brain kDamage), named through the game stringtables cherry_augmentdisplaytag_damage / _resilience: en Damage / Resilience, zh_tw 傷害 / 韌性, zh_cn 伤害 / 复原力, ko_kr 피해량 / 저항.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-death-kills",
+    "text": "26.23 同一場大混戰，卡爾瑟斯 6 次雙殺裡有 4 次，至少一殺是在卡爾瑟斯陣亡之後才拿到：6:55 陣亡、6:57 兩殺；8:57 陣亡、8:58 與 8:59 各一殺；9:56 陣亡、9:58 一殺；11:03 陣亡、11:05 一殺（陣亡後約兩秒）。12:44 那次雙殺前後沒有陣亡（上一次 11:45，下一次 13:32）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465077415, read 2026-11-26: CHAMPION_KILL with Karthus (participantId 4) as victim at 415.157, 537.566, 596.842, 663.264, 705.256, 812.209 s; as killer at 417.734 x2, 538.568, 539.103, 598.445, 665.540 s (see ka-kill-timeline). The replay recorded 2026-11-26 shows the game's own banner of Karthus being killed, then the 雙殺 banner, in the 410-427 s window. That those kills came from casting in spirit form (ka-passive) is our reading: the files give times, not which spell killed.",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-passive",
+    "text": "卡爾瑟斯被動「無視死亡！」：在死亡後，卡爾瑟斯會進入靈體型態，讓他可以繼續施放技能。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json karthus passive, read 2026-11-26 (Riot's champion data): en Death Defied 'Upon dying, Karthus enters a spirit form that allows him to continue casting spells.'; zh_TW 無視死亡！; zh_CN 死亡契约 '在死亡时，卡尔萨斯会化为一个灵体，能够继续施放技能。'; ko 죽음 극복 '카서스가 죽으면 영혼이 되어 스킬을 사용할 수 있습니다.'",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-gauntlet-text",
+    "text": "寶石手套（大混戰版）：技能可以造成暴擊，造成 45% 額外傷害；並獲得暴擊率（隨魔攻提升）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,zh-CN,ko}.json augments ARAM_JeweledGauntlet, read 2026-11-26: CritDamageTooltip 45; CritGranted 25 with an AP ratio of 0.045 (pct). en 'Your Abilities can Critically Strike for 45% increased damage. Gain ... Crit Chance.' zh-CN '你的技能可产生暴击以造成45%额外伤害。获得...暴击几率。'",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
+  },
+  {
+    "id": "ka-axiom-text",
+    "text": "奧術公理：遭受你傷害的英雄在 3 秒內死亡時，返還 15–30%（隨等級提升）大絕總冷卻時間。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,zh-CN,ko}.json augments ArcaneAxiom, read 2026-11-26: ResetWindow 3, UltimateRefund 15-30 by level (pct). en 'When a champion that you damaged within 3 seconds dies, refund 15–30% of your Ultimate Ability's total cooldown.'",
+    "checked_at": "2026-11-26",
+    "patch": "26.23"
   }
 ]
