@@ -70,3 +70,7 @@ reading and its error. Clicks out to a channel are GA4's outbound `click`
 (`linkUrl`); visits from a platform are GA4 `sessionSource`. YouTube
 subscribers need the optional `YOUTUBE_API_KEY` Actions secret; Instagram has
 no reading without the Graph API.
+Links we post that point back to the site carry
+`utm_source=<platform>&utm_medium=social&utm_campaign=wasfun-<what>` (the
+Shorts' descriptions use `wasfun-shorts`); the page counts sessions whose
+campaign starts with `wasfun-` as coming from our own posts.

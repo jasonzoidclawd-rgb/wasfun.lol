@@ -1,5 +1,6 @@
 import {
   CHANNELS,
+  OUR_CAMPAIGN_PREFIX,
   REFERRERS,
   androidOf,
   discordOf,
@@ -37,7 +38,7 @@ export const GAPS = [
   "Discord messages and active members over time: the invite API gives only member and online counts. Needs a bot token with the server's insights permission.",
   "TikTok, X, Reddit: no account to read (TikTok's handle is due to change, X and Reddit are not created).",
   "Android installs: the app is not on Google Play, so there is no install count anywhere.",
-  "YouTube → site visits from our own videos only: both Shorts' descriptions link without utm_source (checked 2026-11-26), so GA4 cannot tell our videos from anyone else's YouTube link.",
+  "Clicks from our YouTube descriptions: the links there are plain text, not clickable, until each channel completes YouTube's one-time verification in YouTube Studio (seen on both Shorts, 2026-11-26).",
 ];
 
 function Readout({ at, error }: { at: string | null | undefined; error?: { at: string; error: string } }) {
@@ -112,15 +113,16 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
 
     <h3 className={styles.subhead}>Visits from each platform · {days}d</h3>
     {ga ? <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
-      <thead><tr><th scope="col">Platform</th><th scope="col">Sessions</th><th scope="col">Engaged sessions</th><th scope="col">GA4 session sources counted</th></tr></thead>
+      <thead><tr><th scope="col">Platform</th><th scope="col">Sessions</th><th scope="col">Engaged sessions</th><th scope="col">From our own tagged links</th><th scope="col">GA4 session sources counted</th></tr></thead>
       <tbody>{REFERRERS.map(({ id, name }) => <tr key={id}>
         <th scope="row">{name}</th>
         <td>{number.format(ga.arrivals[id]?.sessions ?? 0)}</td>
         <td>{number.format(ga.arrivals[id]?.engaged ?? 0)}</td>
+        <td>{number.format(ga.arrivals[id]?.ours ?? 0)}</td>
         <td>{ga.arrivals[id]?.sources.join(", ") || "none seen"}</td>
       </tr>)}</tbody>
     </table></div> : <p>{gaNote}</p>}
-    <p className={styles.note}>YouTube counts every session GA4 attributes to YouTube, from our videos or anyone else&apos;s.</p>
+    <p className={styles.note}>Sessions count every visit GA4 attributes to the platform, from our posts or anyone else&apos;s; &quot;from our own tagged links&quot; counts only links carrying utm_campaign={OUR_CAMPAIGN_PREFIX}… (the Shorts&apos; descriptions since 2026-11-26).</p>
 
     <h3 className={styles.subhead}>Shorts and videos</h3>
     {shorts.length ? <div className={`${styles.tableWrap} ${styles.textTable}`}><table>

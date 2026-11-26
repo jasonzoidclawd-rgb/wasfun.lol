@@ -52,10 +52,11 @@ describe("visits from each platform", () => {
     expect(referrerOf("www.instagram.com")).toBe("instagram");
     expect(referrerOf("google")).toBeNull();
     expect(arrivalsByPlatform([
-      row(["youtube.com"], 4, 2), row(["m.youtube.com"], 1, 1), row(["discord.com"], 2, 0), row(["google"], 50, 30),
+      row(["youtube.com", "(referral)"], 4, 2), row(["m.youtube.com", "(referral)"], 1, 1),
+      row(["youtube", "wasfun-shorts"], 3, 1), row(["discord.com", "(referral)"], 2, 0), row(["google", "(organic)"], 50, 30),
     ])).toEqual({
-      youtube: { sessions: 5, engaged: 3, sources: ["youtube.com", "m.youtube.com"] },
-      discord: { sessions: 2, engaged: 0, sources: ["discord.com"] },
+      youtube: { sessions: 8, engaged: 4, ours: 3, sources: ["youtube.com", "m.youtube.com", "youtube"] },
+      discord: { sessions: 2, engaged: 0, ours: 0, sources: ["discord.com"] },
     });
   });
 });
