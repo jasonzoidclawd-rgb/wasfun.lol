@@ -1174,5 +1174,77 @@
     "source_ref": "The running client's /lol-match-history/v1/games/465923362 (gameMode KIWI, gameDuration 856 s) and /game-timelines/465923362, read 2026-11-26: CHAMPION_KILL events with Taric (participantId 5) as killer at 106.6, 200.0, 254.0, 256.6, 272.1, 351.3, 378.6, 457.8, 486.8, 612.9, 641.7, 654.0, 799.2, 830.1, 838.6, 846.4 s (16); the two chains are the multikill windows of scripts/replay_clips.py record (kills at most 10 s apart); replay header DOUBLE_KILLS 2, TRIPLE_KILLS 1, LARGEST_MULTI_KILL 3 (the second double is presumably counted inside the triple; not claimed). Game length 855.9 s. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
     "checked_at": "2026-11-26",
     "patch": "26.23"
+  },
+  {
+    "id": "triggered-inferno",
+    "text": "觸發地獄火狂襲（稜鏡）：換用跟上次不同的普攻或技能打敵方英雄，煞氣從 F 升到 S；每級煞氣跑速 +4.25%～5%；到 S 級消耗煞氣，2 秒內對附近所有敵人射 10 波，每發 20～40（依等級）+40% 攻擊力 +25% 魔力物理傷害；生命低於 30% 的敵人吃爆擊；冷卻 5 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_InfernoTriggered (Riot zh_TW tooltip: 煞氣 F級到S級, Calc_Style_MS_Per_Stack 4.25/4.5/4.75/5.0 at levels 1/6/11/16, 2秒內 10波, Calc_Damage_Per_Shot 20-40 + 0.4 AD + 0.25 AP, Calc_Crit_Threshold 30%); data/internal/augment-spell-calculations.json ARAM_InfernoTriggered values Cooldown 5.0, MinionDamageMod 0.25 (CommunityDragon 16.23). Same tooltip in en/ko/zh-CN game-tooltips files.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sw-game",
+    "text": "26.23 同一場大混戰：斯溫 18 殺 16 死 51 助攻，所屬隊伍獲勝；全隊 91 次擊殺，斯溫參與 69 次；總治療 87,154，全場十人最高，第二名伊澤瑞爾 47,864；增幅含觸發地獄火狂襲。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-464911244.rofl (game version 16.23.839) header, read 2026-11-27: Swain row CHAMPIONS_KILLED 18, NUM_DEATHS 16, ASSISTS 51, WIN Win, TOTAL_HEAL 87154; TOTAL_HEAL of all ten rows: Swain 87154, Ezreal 47864, Illaoi 33832, Leona 30097, Morgana 13803, Leblanc 7098, Yone 4546, Brand 4394, MonkeyKing 3708, Annie 2550; PLAYER_AUGMENT ids 2132/1045/2005/1138/1028, 2005 = 觸發地獄火狂襲 in the running zh_TW client's cherry-augments.json. Team kills and involvement from the running client's /lol-match-history/v1/game-timelines/464911244 CHAMPION_KILL events: 91 by team 100, Swain (participant 2) killer or assister in 69.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sw-kills",
+    "text": "26.23 同一場大混戰：斯溫 855–862 秒 7 秒內 3 殺，遊戲跳出雙殺、三連殺，接著消滅敵隊；971–976 秒 5 秒內再 3 殺，遊戲跳出斯溫擊殺了安妮、雙殺、三連殺。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/464911244 CHAMPION_KILL events with killerId 2 (Swain): 150.9, 210.6, 331.4, 402.6, 447.9, 464.0, 525.4, 595.2, 596.3, 691.4, 855.1, 856.8, 861.9, 971.0, 974.2, 975.6, 1194.4, 1195.0 s. The replay recorded with interfaceAnnounce from 836 s and 950 s shows 雙殺！ at ~857 s, 三連殺！ at ~862 s, 消滅敵隊 at ~864 s, and 斯溫 擊殺了 安妮！ at ~971 s, 雙殺！ at ~974 s, 三連殺！ at ~977 s; banners read by one reader from frames, 2026-11-27.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sw-style-letters",
+    "text": "26.23 同一場大混戰 852–860 秒的回放：斯溫腳下的字母從 B 跳到 S，之後掉回低級，再爬回 S。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay TW2-464911244.rofl recorded from 836 s (.shorts-review/batch-1127 swain-t836-871), frames every 0.5 s from 14-28 s read by one reader 2026-11-27: letter under Swain B at ~16.5-17.5 s, S at ~18 s, a low letter at ~20-21 s, A at ~21.5 s, S at ~22-24 s. Which letter after S is F vs another rank is not readable at that size; that the drop means Style was consumed by the volley is Riot's text (triggered-inferno), not seen separately.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "sw-kills-more",
+    "text": "26.23 同一場大混戰：斯溫 595–596 秒 2 殺，遊戲跳出斯溫擊殺了安妮、雙殺；1194–1195 秒再 2 殺，遊戲跳出斯溫擊殺了安妮、雙殺，約 1199 秒悟空擊殺了斯溫。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Kill times from the running client's /lol-match-history/v1/game-timelines/464911244 CHAMPION_KILL events with killerId 2 (see sw-kills). Banners in the replay recorded with interfaceAnnounce from 578 s (斯溫 擊殺了 安妮！ ~595 s, 雙殺！ ~598 s) and from 1176 s (salvaged recording, 28.1 s: 斯溫 擊殺了 安妮！ ~1194 s, 雙殺！, 悟空 擊殺了 斯溫！ ~1199 s); read by one reader from frames, 2026-11-27.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "spin-to-win",
+    "text": "一轉就贏：旋轉技能增加 30 技能加速，並額外造成 30% 傷害，大絕額外造成 50% 傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_SpinToWin (Riot zh_TW tooltip: SpinHaste 30, SpinDamageAmp 30%, SpinDamageAmp_Ult 50%); CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json Augment_ARAM_SpinToWin: DataValues SpinHaste 30, mSpellCalculations SpinDamageAmp 0.3 and {90a024ae} 0.5; AugmentPlatformId 1214. The bin names no eligible abilities (logic is in mScriptName Augment_ARAM_SpinToWin).",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "spin-to-win-katarina",
+    "text": "UNVERIFIED：維基列出的一轉就贏適用技能包含卡特蓮娜的貪婪（被動）與死亡蓮花（大絕）。Riot 的文字只寫「旋轉技能」，沒有列出哪些技能。",
+    "source_kind": "wiki",
+    "source_ref": "public/data/augments.json spin-to-win wikiDescription (League wiki): 'Eligible Abilities: ... Katarina's Voracity and Death Lotus ...'. Not in Riot data: kiwi.bin.json Augment_ARAM_SpinToWin and katarina.bin.json (CommunityDragon latest, read 2026-11-27) carry no eligibility list or spin tag. Not measured in game.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "kspin-game",
+    "text": "26.23 同一場大混戰：卡特蓮娜 19 殺 16 死 18 助攻，所屬隊伍獲勝；擊殺數與派克並列全場最高（19）；對英雄傷害 41,779 全場最高；全隊 48 次擊殺，卡特參與 37 次；增幅含一轉就贏。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-465754019.rofl (game version 16.23.840.6595) header, read 2026-11-27: Katarina row CHAMPIONS_KILLED 19, NUM_DEATHS 16, ASSISTS 18, WIN Win; CHAMPIONS_KILLED of all ten rows: Katarina 19, Pyke 19, Lillia 11, Ekko 11, Zyra 10, TwistedFate 9, Viktor 8, Amumu 8, Leona 5, Neeko 4; TOTAL_DAMAGE_DEALT_TO_CHAMPIONS: Katarina 41779, Lillia 34654, Viktor 29720, TwistedFate 25961, Zyra 23843, Pyke 23705, Ekko 22727, Amumu 18475, Neeko 16678, Leona 15159; PLAYER_AUGMENT ids 1243/1054/1029/1214, 1214 = 一轉就贏 in CommunityDragon zh_tw cherry-augments.json. Team kills and involvement from the running client's /lol-match-history/v1/game-timelines/465754019 CHAMPION_KILL events: 48 by Katarina's team, Katarina killer or assister in 37.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "kspin-kills",
+    "text": "26.23 同一場大混戰：卡特蓮娜的擊殺時間（秒）89.4、92.9、138.9、170.3、315.9、361.4、366.1、374.2、584.6、586.5、589.7、649.3、650.8、653.6、770.5、776.1、817.9、829.9、830.6；584.6–589.7 秒與 649.3–653.6 秒各是 5 秒內 3 殺。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465754019 CHAMPION_KILL events with killerId = Katarina's participant id, read 2026-11-27. Replay header Katarina row DOUBLE_KILLS 6, TRIPLE_KILLS 3, QUADRA_KILLS 0, PENTA_KILLS 0.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
   }
 ]
