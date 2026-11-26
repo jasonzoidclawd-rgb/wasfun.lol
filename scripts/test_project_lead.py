@@ -179,6 +179,12 @@ class MetaTests(unittest.TestCase):
             self.assertEqual(meta, {"model": "opus", "auth": "subscription", "exit": 0,
                                     "duration_min": 10, "num_turns": 12, "total_cost_usd": 0.5})
             self.assertNotIn("num_turns", lead.run_meta(Path(root) / "none", "opus", "api", 1, 0, 60))
+            # a run that fails at once says why in the report
+            res.write_text(json.dumps({"is_error": True, "num_turns": 1, "result": "Invalid API key\n· Fix it"}))
+            meta = lead.run_meta(res, "opus", "api", 1, 0, 14)
+            self.assertEqual(meta["error"], "Invalid API key · Fix it")
+            body = lead.compose_report("r", "", meta, [], [])
+            self.assertIn("Claude Code said: Invalid API key", body)
 
 
 class SpendTests(unittest.TestCase):

@@ -265,7 +265,7 @@ def check_repo(repo: str, base: str = "origin/main", open_prs: int = 0, max_open
 
 def compose_report(run_id: str, report: str, meta: dict, branches: list[dict], prs: list[str]) -> str:
     lines = [f"{MARKER} run={run_id} -->", f"**Project lead run {run_id}**", "",
-             _clip(report or "(the run wrote no report)", 6000), ""]
+             _clip(report or _no_report(meta), 6000), ""]
     for b in branches:
         if b["ok"]:
             lines.append(f"- pushed `{b['branch']}` ({b['ahead']} commits, {b['files']} files)")
@@ -279,6 +279,12 @@ def compose_report(run_id: str, report: str, meta: dict, branches: list[dict], p
     lines += ["", "<sub>" + " · ".join(bits) + " · reply here to instruct the next run; "
               "`/lead pause` stops runs, `/lead resume` restarts, `/lead run` runs at the next check</sub>"]
     return "\n".join(lines) + "\n"
+
+
+def _no_report(meta: dict) -> str:
+    if meta.get("error"):
+        return f"(the run wrote no report; Claude Code said: {meta['error']})"
+    return "(the run wrote no report)"
 
 
 def pr_meta(prs_file: Path, branch: str, run_id: str) -> tuple[str, str]:
@@ -319,6 +325,10 @@ def run_meta(result_file: Path, model: str, auth: str, code: int, started: float
     try:
         res = json.loads(result_file.read_text(encoding="utf-8"))
         out.update({k: res[k] for k in ("num_turns", "total_cost_usd") if k in res})
+        if res.get("is_error") or code != 0:
+            why = res.get("result") or res.get("subtype") or ""
+            if why:
+                out["error"] = " ".join(str(why).split())[:300]
     except (OSError, ValueError, TypeError):
         pass
     return out

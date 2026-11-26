@@ -39,7 +39,12 @@ case "${1:-}" in
     umask 077
     printf 'Paste the Anthropic API key (input hidden): '
     read -rs KEY; echo
+    KEY=$(printf '%s' "$KEY" | tr -d '[:space:]')  # a pasted space or newline makes a 401
     [ -n "$KEY" ] || { echo "empty key, nothing saved" >&2; exit 1; }
+    case "$KEY" in
+      sk-ant-*) [ "${#KEY}" -ge 80 ] || { echo "only ${#KEY} characters: the list shows a shortened key; copy the full one when it is created" >&2; exit 1; } ;;
+      *) echo "does not start with sk-ant-, nothing saved" >&2; exit 1 ;;
+    esac
     printf '%s' "$KEY" > "$H/anthropic-key"; chmod 600 "$H/anthropic-key"
     echo "saved; runs bill this key, at most \$2 a run and \$40 a month (LEAD_MAX_USD, LEAD_MONTH_USD in $PLIST)"
     exit 0 ;;
