@@ -56,18 +56,26 @@ export function referrerOf(source: string): string | null {
   return REFERRERS.find(({ sources }) => sources.includes(lower))?.id ?? null;
 }
 
-export type Arrivals = { sessions: number; engaged: number; sources: string[] };
+export type Arrivals = { sessions: number; engaged: number; ours: number; sources: string[] };
 
-/** Sessions (and engaged sessions) per platform from GA4 sessionSource rows. */
+/**
+ * The utm_campaign on every link WASFUN.LOL posts that points back to the site
+ * (wasfun-shorts on the Shorts' descriptions, since 2026-11-26). A session whose
+ * campaign starts with it came from one of our own posts.
+ */
+export const OUR_CAMPAIGN_PREFIX = "wasfun-";
+
+/** Sessions (engaged, and from our own tagged links) per platform from GA4 sessionSource × sessionCampaignName rows. */
 export function arrivalsByPlatform(rows: Row[]): Record<string, Arrivals> {
   const out: Record<string, Arrivals> = {};
   for (const row of rows) {
     const source = row.dimensionValues?.[0]?.value ?? "";
     const id = referrerOf(source);
     if (!id) continue;
-    const item = out[id] ??= { sessions: 0, engaged: 0, sources: [] };
+    const item = out[id] ??= { sessions: 0, engaged: 0, ours: 0, sources: [] };
     item.sessions += value(row, 0);
     item.engaged += value(row, 1);
+    if ((row.dimensionValues?.[1]?.value ?? "").startsWith(OUR_CAMPAIGN_PREFIX)) item.ours += value(row, 0);
     if (!item.sources.includes(source)) item.sources.push(source);
   }
   return out;
@@ -89,7 +97,7 @@ export async function loadChannelTraffic(days: 7 | 30 | 90, now = new Date()): P
         // GA4's enhanced-measurement outbound click carries the link's URL
         { dateRanges, dimensions: [{ name: "linkUrl" }], metrics: [{ name: "eventCount" }], limit: 1000,
           dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { matchType: "EXACT", value: "click" } } } },
-        { dateRanges, dimensions: [{ name: "sessionSource" }], metrics: [{ name: "sessions" }, { name: "engagedSessions" }], limit: 1000 },
+        { dateRanges, dimensions: [{ name: "sessionSource" }, { name: "sessionCampaignName" }], metrics: [{ name: "sessions" }, { name: "engagedSessions" }], limit: 1000 },
       ],
     });
     return { status: "ok", start, end, clicks: clicksByTarget(reports[0]?.rows ?? []), arrivals: arrivalsByPlatform(reports[1]?.rows ?? []) };
