@@ -1,0 +1,142 @@
+{
+  "header": [
+    "當斯溫拿到 [[c:sw-game]]",
+    "觸發地獄火狂襲 [[c:sw-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/triggered-inferno",
+  "clip_starts": {
+    "swain-578.webm": 578.0,
+    "swain-836.webm": 836.0,
+    "swain-950.webm": 950.0,
+    "swain-1176.webm": 1176.0
+  },
+  "kills": {
+    "claim": "sw-kills",
+    "times": [
+      150.9,
+      210.6,
+      331.4,
+      402.6,
+      447.9,
+      464.0,
+      525.4,
+      595.2,
+      596.3,
+      691.4,
+      855.1,
+      856.8,
+      861.9,
+      971.0,
+      974.2,
+      975.6,
+      1194.4,
+      1195.0
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 14.0,
+      "seconds": 4.5,
+      "say": "這場斯溫兩次三連殺，治療全場第一 [[c:sw-kills]] [[c:sw-game]]",
+      "sub": "斯溫：*兩次三連殺*，治療全場第一 [[c:sw-kills]] [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-578.webm",
+      "from": 18.5,
+      "seconds": 5.0,
+      "say": "這場拿到的稜鏡，是觸發地獄火狂襲 [[c:sw-game]] [[c:triggered-inferno]]",
+      "sub": "稜鏡：*觸發地獄火狂襲* [[c:sw-game]] [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "換不同普攻或技能 → 煞氣升級 [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 15.0,
+      "seconds": 4.1,
+      "say": "換不同普攻或技能打英雄，煞氣從 B 跳到 S [[c:triggered-inferno]] [[c:sw-style-letters]]",
+      "sub": "腳下字母 = *煞氣*：B → S [[c:sw-style-letters]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 19.1,
+      "seconds": 4.0,
+      "say": "到 S 級，兩秒對身邊所有敵人掃十波 [[c:triggered-inferno]]",
+      "sub": "S 級：*2 秒 10 波* [[c:triggered-inferno]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+        "text": "每發 +40% 攻擊 +25% 魔力 [[c:triggered-inferno]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 23.1,
+      "seconds": 4.0,
+      "say": "血低於三成的敵人，每發都爆擊 [[c:triggered-inferno]]",
+      "sub": "生命 *< 30%*：每發爆擊 [[c:triggered-inferno]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-836.webm",
+      "from": 27.1,
+      "seconds": 4.3,
+      "say": "七秒三殺，接著消滅敵隊 [[c:sw-kills]]",
+      "sub": "*7 秒三殺*，消滅敵隊 [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 17.5,
+      "seconds": 4.0,
+      "say": "兩分鐘後，再來一次 [[c:sw-kills]]",
+      "sub": "兩分鐘後，*再一次* [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 21.5,
+      "seconds": 4.5,
+      "say": "五秒，又是三連殺 [[c:sw-kills]]",
+      "sub": "*5 秒*，又是三連殺 [[c:sw-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-950.webm",
+      "from": 26.0,
+      "seconds": 5.0,
+      "say": "治療八萬七，第二名才四萬七 [[c:sw-game]]",
+      "sub": "治療 *87,154*，第二名 47,864 [[c:sw-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 15.2,
+      "seconds": 4.4,
+      "say": "快二十分鐘，還在連殺，全場十八殺 [[c:sw-game]] [[c:sw-kills]]",
+      "sub": "快 20 分鐘還在連殺：*18 殺* [[c:sw-game]] [[c:sw-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "swain-1176.webm",
+      "from": 19.6,
+      "seconds": 4.6,
+      "say": "這張稜鏡，你還會給誰？",
+      "sub": "這張稜鏡，你還會*給誰*？"
+    }
+  ]
+}
