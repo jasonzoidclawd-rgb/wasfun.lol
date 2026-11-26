@@ -1,0 +1,451 @@
+{
+  "header": [
+    "輔助塔里克 16 殺 [[c:ta-game]]",
+    "迷人蝶影 [[c:ta-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/enchanting-butterflies",
+  "clip_starts": {
+    "taric-222.webm": 222.0,
+    "taric-636.webm": 636.0,
+    "taric-793.webm": 793.0,
+    "taric-821.webm": 821.0
+  },
+  "kills": {
+    "claim": "ta-kill-timeline",
+    "times": [
+      106.6,
+      200.0,
+      254.0,
+      256.6,
+      272.1,
+      351.3,
+      378.6,
+      457.8,
+      486.8,
+      612.9,
+      641.7,
+      654.0,
+      799.2,
+      830.1,
+      838.6,
+      846.4
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "輔助，十六殺 [[c:ta-game]]",
+      "sub": "*輔助*，*16* 殺 [[c:ta-game]]",
+      "from": 28.9,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "img/taric_love_glamorus_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "十個人裡最多，四分十四秒先來個雙殺 [[c:ta-game]] [[c:ta-kill-timeline]]",
+      "sub": "*10* 人裡*最多*，*4:14* 雙殺 [[c:ta-kill-timeline]]",
+      "from": 33.0,
+      "seconds": 6.9
+    },
+    {
+      "kind": "cards",
+      "tag": "依回放紀錄重繪 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝶影",
+          "text": "為友方英雄<healing>治療</healing>或賦予<shield>護盾</shield>時會收集你四周的<keyword>蝴蝶</keyword>。<br><br>收集7隻<keyword>蝴蝶</keyword>後，對敵方英雄造成傷害時，會放出所有蝴蝶，每隻蝴蝶造成<magicDamage>50–100（+10% 魔攻）（+1% 額外生命）（隨治療和護盾強度提高）魔法傷害</magicDamage>，後續命中造成75%傷害。 [[c:ta-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白飲",
+          "text": "根據額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，增加<healing>25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療量和護盾量</healing>。 [[c:ta-card-text]]",
+          "tags": [
+            "輔助",
+            "韌性"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全部都給你",
+          "text": "對友軍使用時，你的<healing>治療</healing>和<shield>護盾</shield>效果提升30%。 [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "隊友"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "幻焰之誓",
+          "text": "增加 15%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>100–250（+100% 魔攻）（+10% 額外生命）護盾</shield>，持續3秒。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "四張增幅裝置，關鍵是迷人蝶影 [[c:ta-augments]]",
+      "sub": "關鍵：*迷人蝶影* [[c:ta-augments]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "依回放紀錄重繪 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝶影",
+          "text": "為友方英雄<healing>治療</healing>或賦予<shield>護盾</shield>時會收集你四周的<keyword>蝴蝶</keyword>。<br><br>收集7隻<keyword>蝴蝶</keyword>後，對敵方英雄造成傷害時，會放出所有蝴蝶，每隻蝴蝶造成<magicDamage>50–100（+10% 魔攻）（+1% 額外生命）（隨治療和護盾強度提高）魔法傷害</magicDamage>，後續命中造成75%傷害。 [[c:ta-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白飲",
+          "text": "根據額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，增加<healing>25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療量和護盾量</healing>。 [[c:ta-card-text]]",
+          "tags": [
+            "輔助",
+            "韌性"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全部都給你",
+          "text": "對友軍使用時，你的<healing>治療</healing>和<shield>護盾</shield>效果提升30%。 [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "隊友"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "幻焰之誓",
+          "text": "增加 15%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>100–250（+100% 魔攻）（+10% 額外生命）護盾</shield>，持續3秒。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "治療或護盾隊友，身邊就會聚集蝴蝶 [[c:ta-butterfly-text]]",
+      "sub": "治療／護盾隊友 → 收集*蝴蝶* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "依回放紀錄重繪 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝶影",
+          "text": "為友方英雄<healing>治療</healing>或賦予<shield>護盾</shield>時會收集你四周的<keyword>蝴蝶</keyword>。<br><br>收集7隻<keyword>蝴蝶</keyword>後，對敵方英雄造成傷害時，會放出所有蝴蝶，每隻蝴蝶造成<magicDamage>50–100（+10% 魔攻）（+1% 額外生命）（隨治療和護盾強度提高）魔法傷害</magicDamage>，後續命中造成75%傷害。 [[c:ta-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白飲",
+          "text": "根據額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，增加<healing>25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療量和護盾量</healing>。 [[c:ta-card-text]]",
+          "tags": [
+            "輔助",
+            "韌性"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全部都給你",
+          "text": "對友軍使用時，你的<healing>治療</healing>和<shield>護盾</shield>效果提升30%。 [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "隊友"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "幻焰之誓",
+          "text": "增加 15%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>100–250（+100% 魔攻）（+10% 額外生命）護盾</shield>，持續3秒。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "集滿七隻，打到敵人就全部射出去 [[c:ta-butterfly-text]]",
+      "sub": "集滿 *7* 隻 → *全部射出* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "依回放紀錄重繪 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝶影",
+          "text": "為友方英雄<healing>治療</healing>或賦予<shield>護盾</shield>時會收集你四周的<keyword>蝴蝶</keyword>。<br><br>收集7隻<keyword>蝴蝶</keyword>後，對敵方英雄造成傷害時，會放出所有蝴蝶，每隻蝴蝶造成<magicDamage>50–100（+10% 魔攻）（+1% 額外生命）（隨治療和護盾強度提高）魔法傷害</magicDamage>，後續命中造成75%傷害。 [[c:ta-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白飲",
+          "text": "根據額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，增加<healing>25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療量和護盾量</healing>。 [[c:ta-card-text]]",
+          "tags": [
+            "輔助",
+            "韌性"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全部都給你",
+          "text": "對友軍使用時，你的<healing>治療</healing>和<shield>護盾</shield>效果提升30%。 [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "隊友"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "幻焰之誓",
+          "text": "增加 15%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>100–250（+100% 魔攻）（+10% 額外生命）護盾</shield>，持續3秒。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "傷害還會隨治療和護盾強度變高 [[c:ta-butterfly-text]]",
+      "sub": "傷害隨*治療和護盾強度*提高 [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "依回放紀錄重繪 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝶影",
+          "text": "為友方英雄<healing>治療</healing>或賦予<shield>護盾</shield>時會收集你四周的<keyword>蝴蝶</keyword>。<br><br>收集7隻<keyword>蝴蝶</keyword>後，對敵方英雄造成傷害時，會放出所有蝴蝶，每隻蝴蝶造成<magicDamage>50–100（+10% 魔攻）（+1% 額外生命）（隨治療和護盾強度提高）魔法傷害</magicDamage>，後續命中造成75%傷害。 [[c:ta-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白飲",
+          "text": "根據額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，增加<healing>25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療量和護盾量</healing>。 [[c:ta-card-text]]",
+          "tags": [
+            "輔助",
+            "韌性"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全部都給你",
+          "text": "對友軍使用時，你的<healing>治療</healing>和<shield>護盾</shield>效果提升30%。 [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "隊友"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "幻焰之誓",
+          "text": "增加 15%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>100–250（+100% 魔攻）（+10% 額外生命）護盾</shield>，持續3秒。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "蛋白飲：額外物防和魔防越高，治療護盾越強 [[c:ta-protein-text]]",
+      "sub": "*蛋白飲*：物防魔防 → *治療護盾* [[c:ta-protein-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "依回放紀錄重繪 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "迷人蝶影",
+          "text": "為友方英雄<healing>治療</healing>或賦予<shield>護盾</shield>時會收集你四周的<keyword>蝴蝶</keyword>。<br><br>收集7隻<keyword>蝴蝶</keyword>後，對敵方英雄造成傷害時，會放出所有蝴蝶，每隻蝴蝶造成<magicDamage>50–100（+10% 魔攻）（+1% 額外生命）（隨治療和護盾強度提高）魔法傷害</magicDamage>，後續命中造成75%傷害。 [[c:ta-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "蛋白飲",
+          "text": "根據額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，增加<healing>25%（每 100 額外物防 +35%）（每 100 額外魔防 +35%）治療量和護盾量</healing>。 [[c:ta-card-text]]",
+          "tags": [
+            "輔助",
+            "韌性"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "全部都給你",
+          "text": "對友軍使用時，你的<healing>治療</healing>和<shield>護盾</shield>效果提升30%。 [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "隊友"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "幻焰之誓",
+          "text": "增加 15%治療量和護盾量。獲得<spellName>幻焰之誓</spellName>召喚師技能。<br><br><rules><active>全神貫注</active><br>傳送到友軍身旁，抵達時獲得<shield>100–250（+100% 魔攻）（+10% 額外生命）護盾</shield>，持續3秒。</rules> [[c:ta-card-text]]",
+          "tags": [
+            "韌性",
+            "輔助"
+          ]
+        }
+      ],
+      "say": "wasfun 免費，Windows、Mac 都能用 [[c:ez-app]]",
+      "sub": "*免費*，去 *wasfun.lol* 下載 [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "免費",
+        "Windows／Mac",
+        "每張卡標評級",
+        "重骰機率",
+        "出裝進商店"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "結束時的六件裝，雄心之鋼、無盡絕望、荊棘之甲 [[c:ta-build]]",
+      "sub": "*雄心之鋼*、*無盡絕望*、*荊棘之甲* [[c:ta-build]]",
+      "from": 1.0,
+      "seconds": 5.5,
+      "build": {
+        "title": "結束時的六件裝 [[c:ta-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "img/3084_tank_t4_heartsteel.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "img/3121_fimbulwinter.png",
+            "name": "芬布爾之冬"
+          },
+          {
+            "image": "img/1033_base_t1_magicmantle.png",
+            "name": "抗魔斗篷"
+          },
+          {
+            "image": "img/3047_class_t2_ninjatabi.png",
+            "name": "鍍板鋼蓋"
+          },
+          {
+            "image": "img/2502_unendingdespair.png",
+            "name": "無盡絕望"
+          },
+          {
+            "image": "img/3075_tank_t3_thornmail.png",
+            "name": "荊棘之甲"
+          }
+        ]
+      },
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "給隊友的治療一萬三，護盾五千一 [[c:ta-teammates]]",
+      "sub": "隊友治療 *13,107*，護盾 *5,108* [[c:ta-teammates]]",
+      "from": 6.5,
+      "seconds": 6.4,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "十三分五十秒，第一個 [[c:ta-kill-timeline]]",
+      "sub": "*13:50* 第一個 [[c:ta-kill-timeline]]",
+      "from": 6.0,
+      "seconds": 6.0,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "總治療三萬九，是第二名的三點四倍 [[c:ta-teammates]]",
+      "sub": "總治療 *39,002*，第二名的 *3.42 倍* [[c:ta-teammates]]",
+      "from": 12.0,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "十六殺五死四十一助攻 [[c:ta-game]]",
+      "sub": "*16* / *5* / *41* [[c:ta-game]]",
+      "from": 18.5,
+      "seconds": 6.1
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "十四分零六秒，三殺 [[c:ta-kill-timeline]]",
+      "sub": "*14:06* *三殺* [[c:ta-kill-timeline]]",
+      "from": 24.6,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 0.9,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "主堡爆了。輔助拿這張，你會怎麼出？",
+      "sub": "你會*怎麼出*？",
+      "from": 29.0,
+      "seconds": 5.0
+    }
+  ]
+}

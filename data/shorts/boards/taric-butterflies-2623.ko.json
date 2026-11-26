@@ -1,0 +1,452 @@
+{
+  "header": [
+    "서포터 타릭 16킬 [[c:ta-game]]",
+    "황홀한 나비 [[c:ta-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+15%",
+  "guide": "/ko/augments/enchanting-butterflies",
+  "clip_starts": {
+    "taric-222.webm": 222.0,
+    "taric-636.webm": 636.0,
+    "taric-793.webm": 793.0,
+    "taric-821.webm": 821.0
+  },
+  "kills": {
+    "claim": "ta-kill-timeline",
+    "times": [
+      106.6,
+      200.0,
+      254.0,
+      256.6,
+      272.1,
+      351.3,
+      378.6,
+      457.8,
+      486.8,
+      612.9,
+      641.7,
+      654.0,
+      799.2,
+      830.1,
+      838.6,
+      846.4
+    ]
+  },
+  "caption_width": 16,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "서포터, 16킬 [[c:ta-game]]",
+      "sub": "*서포터*, *16*킬 [[c:ta-game]]",
+      "from": 28.9,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "img/taric_love_glamorus_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "열 명 중 최다, 4분 14초에 더블킬 [[c:ta-game]] [[c:ta-kill-timeline]]",
+      "sub": "*10*명 중 *최다*, *4:14* 더블킬 [[c:ta-kill-timeline]]",
+      "from": 33.0,
+      "seconds": 6.9
+    },
+    {
+      "kind": "cards",
+      "tag": "리플레이 기록으로 재구성 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "황홀한 나비",
+          "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> 7마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>50–100 (+10% 주문력) (+1% 추가 체력)(체력 회복 및 보호막 효과에 따라 증가)의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 75%의 피해를 입힙니다. [[c:ta-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "프로틴 음료",
+          "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>25%(추가 방어력 100당 +35%)(추가 마법 저항력 100당 +35%)의 체력 회복 및 보호막 효과</healing>를 얻습니다. [[c:ta-card-text]]",
+          "tags": [
+            "보조",
+            "저항"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "너만을 위해",
+          "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 30% 증가합니다. [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "아군"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "창공의 서약",
+          "text": "체력 회복 및 보호막 효과가 15% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 3초 동안 <shield>100–250 (+100% 주문력) (+10% 추가 체력)의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "보조"
+          ]
+        }
+      ],
+      "say": "증강 네 개, 핵심은 황홀한 나비 [[c:ta-augments]]",
+      "sub": "핵심: *황홀한 나비* [[c:ta-augments]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "리플레이 기록으로 재구성 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "황홀한 나비",
+          "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> 7마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>50–100 (+10% 주문력) (+1% 추가 체력)(체력 회복 및 보호막 효과에 따라 증가)의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 75%의 피해를 입힙니다. [[c:ta-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "프로틴 음료",
+          "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>25%(추가 방어력 100당 +35%)(추가 마법 저항력 100당 +35%)의 체력 회복 및 보호막 효과</healing>를 얻습니다. [[c:ta-card-text]]",
+          "tags": [
+            "보조",
+            "저항"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "너만을 위해",
+          "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 30% 증가합니다. [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "아군"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "창공의 서약",
+          "text": "체력 회복 및 보호막 효과가 15% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 3초 동안 <shield>100–250 (+100% 주문력) (+10% 추가 체력)의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "보조"
+          ]
+        }
+      ],
+      "say": "아군을 회복시키거나 보호막을 씌우면 나비가 모입니다 [[c:ta-butterfly-text]]",
+      "sub": "아군 회복/보호막 → *나비* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "리플레이 기록으로 재구성 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "황홀한 나비",
+          "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> 7마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>50–100 (+10% 주문력) (+1% 추가 체력)(체력 회복 및 보호막 효과에 따라 증가)의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 75%의 피해를 입힙니다. [[c:ta-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "프로틴 음료",
+          "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>25%(추가 방어력 100당 +35%)(추가 마법 저항력 100당 +35%)의 체력 회복 및 보호막 효과</healing>를 얻습니다. [[c:ta-card-text]]",
+          "tags": [
+            "보조",
+            "저항"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "너만을 위해",
+          "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 30% 증가합니다. [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "아군"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "창공의 서약",
+          "text": "체력 회복 및 보호막 효과가 15% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 3초 동안 <shield>100–250 (+100% 주문력) (+10% 추가 체력)의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "보조"
+          ]
+        }
+      ],
+      "say": "일곱 마리를 모으면 적에게 전부 날아갑니다 [[c:ta-butterfly-text]]",
+      "sub": "*7*마리 → *전부 발사* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "리플레이 기록으로 재구성 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "황홀한 나비",
+          "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> 7마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>50–100 (+10% 주문력) (+1% 추가 체력)(체력 회복 및 보호막 효과에 따라 증가)의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 75%의 피해를 입힙니다. [[c:ta-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "프로틴 음료",
+          "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>25%(추가 방어력 100당 +35%)(추가 마법 저항력 100당 +35%)의 체력 회복 및 보호막 효과</healing>를 얻습니다. [[c:ta-card-text]]",
+          "tags": [
+            "보조",
+            "저항"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "너만을 위해",
+          "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 30% 증가합니다. [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "아군"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "창공의 서약",
+          "text": "체력 회복 및 보호막 효과가 15% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 3초 동안 <shield>100–250 (+100% 주문력) (+10% 추가 체력)의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "보조"
+          ]
+        }
+      ],
+      "say": "피해량은 체력 회복 및 보호막 효과에 따라 커집니다 [[c:ta-butterfly-text]]",
+      "sub": "피해량: *회복·보호막* 비례 [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "리플레이 기록으로 재구성 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "황홀한 나비",
+          "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> 7마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>50–100 (+10% 주문력) (+1% 추가 체력)(체력 회복 및 보호막 효과에 따라 증가)의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 75%의 피해를 입힙니다. [[c:ta-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "프로틴 음료",
+          "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>25%(추가 방어력 100당 +35%)(추가 마법 저항력 100당 +35%)의 체력 회복 및 보호막 효과</healing>를 얻습니다. [[c:ta-card-text]]",
+          "tags": [
+            "보조",
+            "저항"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "너만을 위해",
+          "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 30% 증가합니다. [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "아군"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "창공의 서약",
+          "text": "체력 회복 및 보호막 효과가 15% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 3초 동안 <shield>100–250 (+100% 주문력) (+10% 추가 체력)의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "보조"
+          ]
+        }
+      ],
+      "say": "프로틴 음료, 추가 방어력과 마법 저항력만큼 회복과 보호막 강화 [[c:ta-protein-text]]",
+      "sub": "*프로틴 음료*: 방어력·마저 → *회복·보호막* [[c:ta-protein-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "리플레이 기록으로 재구성 [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "황홀한 나비",
+          "text": "아군 챔피언의 <healing>체력을 회복</healing>시키거나 <shield>보호막을 씌우면</shield> 주변에 <keyword>나비</keyword>가 모입니다. <br><br><keyword>나비</keyword> 7마리를 모은 후, 적 챔피언에게 피해를 입히면 모든 나비가 날아가 각각 <magicDamage>50–100 (+10% 주문력) (+1% 추가 체력)(체력 회복 및 보호막 효과에 따라 증가)의 마법 피해</magicDamage>를 입히며, 연달아 적중하면 75%의 피해를 입힙니다. [[c:ta-card-text]]",
+          "tags": [
+            "피해량"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "프로틴 음료",
+          "text": "추가 <scaleArmor>방어력</scaleArmor> 및 <scaleMR>마법 저항력</scaleMR>에 비례하여 <healing>25%(추가 방어력 100당 +35%)(추가 마법 저항력 100당 +35%)의 체력 회복 및 보호막 효과</healing>를 얻습니다. [[c:ta-card-text]]",
+          "tags": [
+            "보조",
+            "저항"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "너만을 위해",
+          "text": "아군에게 사용하는 <healing>체력 회복</healing> 및 <shield>보호막</shield> 효과가 30% 증가합니다. [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "아군"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "창공의 서약",
+          "text": "체력 회복 및 보호막 효과가 15% 증가합니다. <spellName>창공의 서약</spellName> 소환사 주문을 얻습니다.<br><br><rules><active>경계</active><br>아군에게 순간이동하고, 착지 후 3초 동안 <shield>100–250 (+100% 주문력) (+10% 추가 체력)의 피해를 흡수하는 보호막</shield>을 부여합니다.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "저항",
+            "보조"
+          ]
+        }
+      ],
+      "say": "wasfun은 무료, 윈도우와 맥 지원 [[c:ez-app]]",
+      "sub": "*무료*, *wasfun.lol* [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "무료",
+        "Windows / Mac",
+        "카드마다 평가",
+        "리롤 확률",
+        "상점에 빌드"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "최종 아이템, 강철심장, 끝없는 절망, 가시 갑옷 [[c:ta-build]]",
+      "sub": "*강철심장*, *끝없는 절망*, *가시 갑옷* [[c:ta-build]]",
+      "from": 1.0,
+      "seconds": 5.5,
+      "build": {
+        "title": "최종 아이템 6개 [[c:ta-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "img/3084_tank_t4_heartsteel.png",
+            "name": "강철심장"
+          },
+          {
+            "image": "img/3121_fimbulwinter.png",
+            "name": "종말의 겨울"
+          },
+          {
+            "image": "img/1033_base_t1_magicmantle.png",
+            "name": "마법무효화의 망토"
+          },
+          {
+            "image": "img/3047_class_t2_ninjatabi.png",
+            "name": "판금 장화"
+          },
+          {
+            "image": "img/2502_unendingdespair.png",
+            "name": "끝없는 절망"
+          },
+          {
+            "image": "img/3075_tank_t3_thornmail.png",
+            "name": "가시 갑옷"
+          }
+        ]
+      },
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "아군 회복 만 삼천, 보호막 오천백 [[c:ta-teammates]]",
+      "sub": "아군 회복 *13,107*, 보호막 *5,108* [[c:ta-teammates]]",
+      "from": 6.5,
+      "seconds": 6.4,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "13분 50초, 첫 번째 [[c:ta-kill-timeline]]",
+      "sub": "*13:50* 첫 번째 [[c:ta-kill-timeline]]",
+      "from": 6.0,
+      "seconds": 6.0,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "총 회복량 삼만 구천, 2위의 3.4배 [[c:ta-teammates]]",
+      "sub": "총 회복 *39,002*, 2위의 *3.42배* [[c:ta-teammates]]",
+      "from": 12.0,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "16킬 5데스 41어시스트 [[c:ta-game]]",
+      "sub": "*16* / *5* / *41* [[c:ta-game]]",
+      "from": 18.5,
+      "seconds": 6.1
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "14분 6초, 트리플킬 [[c:ta-kill-timeline]]",
+      "sub": "*14:06* *트리플킬* [[c:ta-kill-timeline]]",
+      "from": 24.6,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 0.9,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "넥서스 파괴. 서포터로 이 증강, 어떻게 가시겠어요?",
+      "sub": "*어떻게* 가시겠어요?",
+      "from": 29.0,
+      "seconds": 5.0
+    }
+  ]
+}

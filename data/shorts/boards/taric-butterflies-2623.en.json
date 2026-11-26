@@ -1,0 +1,452 @@
+{
+  "header": [
+    "SUPPORT TARIC, 16 KILLS [[c:ta-game]]",
+    "ENCHANTING BUTTERFLIES [[c:ta-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+0%",
+  "guide": "/augments/enchanting-butterflies",
+  "clip_starts": {
+    "taric-222.webm": 222.0,
+    "taric-636.webm": 636.0,
+    "taric-793.webm": 793.0,
+    "taric-821.webm": 821.0
+  },
+  "kills": {
+    "claim": "ta-kill-timeline",
+    "times": [
+      106.6,
+      200.0,
+      254.0,
+      256.6,
+      272.1,
+      351.3,
+      378.6,
+      457.8,
+      486.8,
+      612.9,
+      641.7,
+      654.0,
+      799.2,
+      830.1,
+      838.6,
+      846.4
+    ]
+  },
+  "caption_width": 40,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "A support. Sixteen kills. [[c:ta-game]]",
+      "sub": "*Support.* *16* kills. [[c:ta-game]]",
+      "from": 28.9,
+      "seconds": 4.1,
+      "sticker": {
+        "image": "img/taric_love_glamorus_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-222.webm",
+      "say": "Most of all ten players. Double kill at four fourteen. [[c:ta-game]] [[c:ta-kill-timeline]]",
+      "sub": "*Most* of all 10, *4:14* double [[c:ta-kill-timeline]]",
+      "from": 33.0,
+      "seconds": 6.9
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from the replay record [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting 7 <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>50–100 (+10% AP) (+1% bonus Health) (rises with Heal and Shield Power) Magic damage</magicDamage> with subsequent hits dealing 75% damage. [[c:ta-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "Protein Shake",
+          "text": "Gain <healing>25% (+35% per 100 bonus Armor) (+35% per 100 bonus Magic Resist) Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. [[c:ta-card-text]]",
+          "tags": [
+            "Utility",
+            "Resilience"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "All For You",
+          "text": "Your <healing>Heals</healing> and <shield>Shields</shield> are 30% stronger when used on an ally. [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Ally"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "Empyrean Promise",
+          "text": "Gain 15% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>100–250 (+100% AP) (+10% bonus Health) Shield</shield> for 3 seconds after landing.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Utility"
+          ]
+        }
+      ],
+      "say": "Four augments. The key one: Enchanting Butterflies. [[c:ta-augments]]",
+      "sub": "Key card: *Enchanting Butterflies* [[c:ta-augments]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from the replay record [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting 7 <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>50–100 (+10% AP) (+1% bonus Health) (rises with Heal and Shield Power) Magic damage</magicDamage> with subsequent hits dealing 75% damage. [[c:ta-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "Protein Shake",
+          "text": "Gain <healing>25% (+35% per 100 bonus Armor) (+35% per 100 bonus Magic Resist) Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. [[c:ta-card-text]]",
+          "tags": [
+            "Utility",
+            "Resilience"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "All For You",
+          "text": "Your <healing>Heals</healing> and <shield>Shields</shield> are 30% stronger when used on an ally. [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Ally"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "Empyrean Promise",
+          "text": "Gain 15% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>100–250 (+100% AP) (+10% bonus Health) Shield</shield> for 3 seconds after landing.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Utility"
+          ]
+        }
+      ],
+      "say": "Heal or shield an ally and butterflies gather around you. [[c:ta-butterfly-text]]",
+      "sub": "Heal/shield allies → *butterflies* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from the replay record [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting 7 <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>50–100 (+10% AP) (+1% bonus Health) (rises with Heal and Shield Power) Magic damage</magicDamage> with subsequent hits dealing 75% damage. [[c:ta-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "Protein Shake",
+          "text": "Gain <healing>25% (+35% per 100 bonus Armor) (+35% per 100 bonus Magic Resist) Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. [[c:ta-card-text]]",
+          "tags": [
+            "Utility",
+            "Resilience"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "All For You",
+          "text": "Your <healing>Heals</healing> and <shield>Shields</shield> are 30% stronger when used on an ally. [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Ally"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "Empyrean Promise",
+          "text": "Gain 15% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>100–250 (+100% AP) (+10% bonus Health) Shield</shield> for 3 seconds after landing.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Utility"
+          ]
+        }
+      ],
+      "say": "At seven, your next hit on an enemy fires them all. [[c:ta-butterfly-text]]",
+      "sub": "*7* → next hit *fires them all* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from the replay record [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting 7 <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>50–100 (+10% AP) (+1% bonus Health) (rises with Heal and Shield Power) Magic damage</magicDamage> with subsequent hits dealing 75% damage. [[c:ta-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "Protein Shake",
+          "text": "Gain <healing>25% (+35% per 100 bonus Armor) (+35% per 100 bonus Magic Resist) Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. [[c:ta-card-text]]",
+          "tags": [
+            "Utility",
+            "Resilience"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "All For You",
+          "text": "Your <healing>Heals</healing> and <shield>Shields</shield> are 30% stronger when used on an ally. [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Ally"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "Empyrean Promise",
+          "text": "Gain 15% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>100–250 (+100% AP) (+10% bonus Health) Shield</shield> for 3 seconds after landing.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Utility"
+          ]
+        }
+      ],
+      "say": "And the damage grows with heal and shield power. [[c:ta-butterfly-text]]",
+      "sub": "Damage grows with *heal & shield power* [[c:ta-butterfly-text]]",
+      "reveal": 0
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from the replay record [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting 7 <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>50–100 (+10% AP) (+1% bonus Health) (rises with Heal and Shield Power) Magic damage</magicDamage> with subsequent hits dealing 75% damage. [[c:ta-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "Protein Shake",
+          "text": "Gain <healing>25% (+35% per 100 bonus Armor) (+35% per 100 bonus Magic Resist) Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. [[c:ta-card-text]]",
+          "tags": [
+            "Utility",
+            "Resilience"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "All For You",
+          "text": "Your <healing>Heals</healing> and <shield>Shields</shield> are 30% stronger when used on an ally. [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Ally"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "Empyrean Promise",
+          "text": "Gain 15% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>100–250 (+100% AP) (+10% bonus Health) Shield</shield> for 3 seconds after landing.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Utility"
+          ]
+        }
+      ],
+      "say": "Protein Shake turns bonus armor and magic resist into heal and shield power. [[c:ta-protein-text]]",
+      "sub": "*Protein Shake*: resists → *heal & shield power* [[c:ta-protein-text]]",
+      "reveal": 1
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from the replay record [[c:ta-augments]]",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "<healing>Healing</healing> or <shield>Shielding</shield> allied champions gathers <keyword>Butterflies</keyword> around you. <br><br>After collecting 7 <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them each dealing <magicDamage>50–100 (+10% AP) (+1% bonus Health) (rises with Heal and Shield Power) Magic damage</magicDamage> with subsequent hits dealing 75% damage. [[c:ta-card-text]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "img/proteinshake_large.png",
+          "rarity": "prismatic",
+          "name": "Protein Shake",
+          "text": "Gain <healing>25% (+35% per 100 bonus Armor) (+35% per 100 bonus Magic Resist) Heal and Shield Power</healing> based on bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. [[c:ta-card-text]]",
+          "tags": [
+            "Utility",
+            "Resilience"
+          ]
+        },
+        {
+          "image": "img/allforyou_large.png",
+          "rarity": "gold",
+          "name": "All For You",
+          "text": "Your <healing>Heals</healing> and <shield>Shields</shield> are 30% stronger when used on an ally. [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Ally"
+          ]
+        },
+        {
+          "image": "img/empyreampromise_large.png",
+          "rarity": "prismatic",
+          "name": "Empyrean Promise",
+          "text": "Gain 15% Heal and Shield power. Gain <spellName>Empyrean Promise</spellName> as a Summoner Spell.<br><br><rules><active>Vigilance</active><br>Teleport to an ally and grant <shield>100–250 (+100% AP) (+10% bonus Health) Shield</shield> for 3 seconds after landing.</rules> [[c:ta-card-text]]",
+          "tags": [
+            "Resilience",
+            "Utility"
+          ]
+        }
+      ],
+      "say": "wasfun is free on Windows and Mac. [[c:ez-app]]",
+      "sub": "*Free* at *wasfun.lol* [[c:ez-app]]",
+      "reveal": 1,
+      "chips": [
+        "Free",
+        "Windows / Mac",
+        "A grade on every card",
+        "Reroll odds",
+        "Builds in the shop"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "Final items: Heartsteel, Unending Despair, Thornmail. [[c:ta-build]]",
+      "sub": "*Heartsteel*, *Unending Despair*, *Thornmail* [[c:ta-build]]",
+      "from": 1.0,
+      "seconds": 5.5,
+      "build": {
+        "title": "Final six items [[c:ta-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "img/3084_tank_t4_heartsteel.png",
+            "name": "Heartsteel"
+          },
+          {
+            "image": "img/3121_fimbulwinter.png",
+            "name": "Fimbulwinter"
+          },
+          {
+            "image": "img/1033_base_t1_magicmantle.png",
+            "name": "Null-Magic Mantle"
+          },
+          {
+            "image": "img/3047_class_t2_ninjatabi.png",
+            "name": "Plated Steelcaps"
+          },
+          {
+            "image": "img/2502_unendingdespair.png",
+            "name": "Unending Despair"
+          },
+          {
+            "image": "img/3075_tank_t3_thornmail.png",
+            "name": "Thornmail"
+          }
+        ]
+      },
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-793.webm",
+      "say": "Thirteen thousand healing and five thousand shielding on teammates. [[c:ta-teammates]]",
+      "sub": "Ally heals *13,107*, shields *5,108* [[c:ta-teammates]]",
+      "from": 6.5,
+      "seconds": 6.4,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "Thirteen fifty. Kill one. [[c:ta-kill-timeline]]",
+      "sub": "*13:50* kill one [[c:ta-kill-timeline]]",
+      "from": 6.0,
+      "seconds": 6.0,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "Thirty-nine thousand total healing. Three point four times second place. [[c:ta-teammates]]",
+      "sub": "Total heal *39,002*, *3.42×* second place [[c:ta-teammates]]",
+      "from": 12.0,
+      "seconds": 6.5
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "Sixteen, five, forty-one. [[c:ta-game]]",
+      "sub": "*16* / *5* / *41* [[c:ta-game]]",
+      "from": 18.5,
+      "seconds": 6.1
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "Fourteen oh six. Triple kill. [[c:ta-kill-timeline]]",
+      "sub": "*14:06* *triple kill* [[c:ta-kill-timeline]]",
+      "from": 24.6,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 0.9,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "taric-821.webm",
+      "say": "Nexus down. How would you build this on a support?",
+      "sub": "How would *you* build it?",
+      "from": 29.0,
+      "seconds": 5.0
+    }
+  ]
+}
