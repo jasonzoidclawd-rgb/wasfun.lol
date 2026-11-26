@@ -14,6 +14,24 @@ export interface ChangelogEntry {
 
 export const OVERLAY_CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.3.13",
+    date: "2026-11-26",
+    items: {
+      en: [
+        "If you open the overlay after champion select has ended, the shop's item sets are now written once the game is running, so the shop's Recommended tab is filled. A shop that was already open may need to be closed and opened again.",
+        "New tray item \"Build card in game\": show the in-game build card only at the shop (default), keep it on screen, or hide it.",
+      ],
+      "zh-TW": [
+        "如果在選角結束後才開啟覆蓋層，商店的出裝組合現在會在遊戲進行中寫入，商店的「建議」分頁就不會是空的。已經開著的商店可能要關掉再開一次。",
+        "系統匣新增「遊戲中出裝卡」選項：只在商店顯示（預設）、一直顯示在畫面上，或隱藏。",
+      ],
+      "zh-CN": [
+        "如果在选角结束后才开启覆盖层，商店的出装组合现在会在游戏进行中写入，商店的「建议」分页就不会是空的。已经开着的商店可能要关掉再开一次。",
+        "系统托盘新增「游戏中出装卡」选项：只在商店显示（默认）、一直显示在画面上，或隐藏。",
+      ],
+    },
+  },
+  {
     version: "0.3.12",
     date: "2026-11-22",
     items: {
