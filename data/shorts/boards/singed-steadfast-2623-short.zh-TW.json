@@ -1,0 +1,94 @@
+{
+  "header": [
+    "當辛吉德拿到 [[c:sg-game]]",
+    "亦加堅定 [[c:sg-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/steadfaster-presence",
+  "clip_starts": {
+    "singed-1892.webm": 1892.0,
+    "singed-1926.webm": 1926.0
+  },
+  "kills": {
+    "claim": "sg-kills",
+    "times": [
+      549.5,
+      556.4,
+      1900.2,
+      1903.2
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "from": 5.0,
+      "seconds": 3.2,
+      "say": "衝進人堆，三秒雙殺 [[c:sg-kills]]",
+      "sub": "衝進人堆，三秒*雙殺* [[c:sg-kills]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/classic/5127_caution_singed_inventory.accessories_16_15.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.4,
+      "say": "亦加堅定，韌性加百分之二十 [[c:steadfast-presence]]",
+      "sub": "亦加堅定：韌性 *+20%* [[c:steadfast-presence]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
+        "text": "韌性 +20%　物防魔防 +16% [[c:steadfast-presence]]",
+        "at": 0.2
+      },
+      "from": 8.2
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.4,
+      "say": "血掉到四成以下，直接翻倍 [[c:steadfast-presence]]",
+      "sub": "生命 *< 40%*：效果*翻倍* [[c:steadfast-presence]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_large.png",
+        "text": "韌性 +40%　物防魔防 +32% [[c:steadfast-presence]]",
+        "at": 0.0
+      },
+      "from": 11.6
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1892.webm",
+      "seconds": 3.1,
+      "say": "越殘越硬，再疊水星之靴三成 [[c:steadfast-presence]] [[c:sg-mercury-tenacity]]",
+      "sub": "越殘越硬＋水星之靴 *30%* [[c:steadfast-presence]] [[c:sg-mercury-tenacity]]",
+      "from": 15.0
+    },
+    {
+      "kind": "still",
+      "image": "panel-3205.png",
+      "seconds": 2.8,
+      "say": "三十二分鐘按住 C，韌性百分之八十一 [[c:sg-stats-panel-3205]]",
+      "sub": "32:05 按住 C：韌性 *81%* [[c:sg-stats-panel-3205]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "from": 10.8,
+      "say": "全隊一百零四殺，參與九十八殺 [[c:sg-involve]]",
+      "sub": "全隊 104 殺，參與 *98* [[c:sg-involve]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "singed-1926.webm",
+      "say": "這張增幅，你還會給誰？",
+      "sub": "這張增幅，你還會*給誰*？",
+      "seconds": 4.5
+    }
+  ]
+}
