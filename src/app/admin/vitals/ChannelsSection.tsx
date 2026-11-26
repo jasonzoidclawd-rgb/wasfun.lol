@@ -13,6 +13,7 @@ import {
 } from "@/lib/vitals/channels";
 import { addDays } from "@/lib/vitals/behavior";
 import styles from "./vitals.module.css";
+import { ownVisitsNote } from "./copy";
 
 const number = new Intl.NumberFormat("en");
 const usd = new Intl.NumberFormat("en", { style: "currency", currency: "USD" });
@@ -93,7 +94,7 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
     <p className={styles.note}>
       Audience numbers come from each platform, read twice a day on the Mac mini (scripts/sync_vitals_channels.py,
       {file ? ` last run ${when(file.generated_at)}` : " no reading yet: it runs after the next traffic report"}).
-      Clicks and visits come from {gaSource}: browsers that load Google Analytics only, owner visits included.
+      Clicks and visits come from {gaSource}: browsers that load Google Analytics only; {ownVisitsNote}.
       A dash means the number could not be read; it is never a zero.
     </p>
     <div className={`${styles.tableWrap} ${styles.textTable}`}><table>

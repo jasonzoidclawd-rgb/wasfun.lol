@@ -318,7 +318,7 @@ export async function loadSiteBehavior(days: 7 | 30 | 90, now = new Date()): Pro
       detailWindow(request, start, end),
       firstSeen(request, end).catch(() => new Map<string, string>()),
     ]);
-    const checks = await Promise.all(SITE_CHANGES.slice(-3).map((change) => checkChange(request, change, end, seen).catch(() => null)));
+    const checks = await Promise.all(SITE_CHANGES.slice(-4).map((change) => checkChange(request, change, end, seen).catch(() => null)));
     const augmentLinks = (detail?.links ?? []).filter((row) => pageTemplate(row.dimensionValues?.[0]?.value ?? "") === "augment");
     return {
       status: "ok", start, end, templates,

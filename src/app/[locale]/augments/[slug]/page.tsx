@@ -48,7 +48,7 @@ import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { GameText, hasUnfilledValues } from "@/components/augments/GameText";
 import { keywordLabels, resolveKeywordSlots, stripIconSlots, type GameTextKeywords } from "@/lib/augments/game-text";
 import { AugmentChampions, type AugmentChampionMeta } from "@/components/augments/AugmentChampions";
-import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadOfferedCounts, restrictedChampions, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
+import { bestPickRound, computeAugmentRoles, loadAugmentChampions, loadMostPlayedChampions, loadOfferedCounts, restrictedChampions, restrictedTo, type AugmentChampionsFeed, type RoleRow } from "@/lib/augments/augment-champions";
 import { AugmentEligibleChampions, type EligibleChampion, type MarkedAbility } from "@/components/augments/AugmentEligibleChampions";
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { AugmentGuide } from "@/components/augments/AugmentGuide";
@@ -407,6 +407,19 @@ export default async function AugmentDetailPage({
       }
     }
   }
+  // The first-screen next step: build plans of the champions that play it most
+  // (the provider's game counts, no rate shown; off with the kill switch).
+  // Only 8 of 100 augment views went on to another page (vitals, 2026-11-26).
+  const mostPlayed: { slug: string; name: string; icon: string }[] = [];
+  const mostPlayedSlugs = live && statId ? loadMostPlayedChampions(statId) : [];
+  if (mostPlayedSlugs.length) {
+    const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string })[] }>();
+    const bySlug = new Map(champions.map((c) => [c.slug, c]));
+    for (const slug of mostPlayedSlugs) {
+      const c = bySlug.get(slug);
+      if (c) mostPlayed.push({ slug, name: localizedName(c, locale), icon: c.icon });
+    }
+  }
   const whoBuildsLead = whoBuilds.length && whoBuilds.every((b) => b.withAugment) ? "whoBuildsLeadAugment" : whoBuilds.some((b) => b.withAugment) ? "whoBuildsLeadMixed" : "whoBuildsLead";
   // Questions and answers from the same numbers the header and "who should take it" show.
   const tq = await getTranslations("faq");
@@ -668,6 +681,29 @@ export default async function AugmentDetailPage({
               {live && <OverlayPromo from="augment" />}
             </div>
           </div>
+          {mostPlayed.length > 0 && (
+            <nav aria-labelledby="augment-next" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2" data-track-section="next">
+              <h2 id="augment-next" className="font-display text-[13px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+                {t("nextTitle", { name: augmentName })}
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {mostPlayed.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/champions/${c.slug}/plan`}
+                      prefetch={false}
+                      className="inline-flex min-h-11 items-center gap-2 border border-[var(--color-border-hover)] py-1 pl-1 pr-3 text-[14px] font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)]"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={c.icon} alt="" width={32} height={32} loading="lazy" className="size-8" />
+                      {t("nextPlan", { champion: c.name })}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <span className="text-[12.5px] text-[var(--color-text-muted)]">{t("nextSource", { source: getStatsProvider().name })}</span>
+            </nav>
+          )}
         </section>
 
         {/* Laptop and wider: how it works on the left (key points, the effect, its history); who takes it and what they

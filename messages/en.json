@@ -560,7 +560,10 @@
     "eligibleRule": "The game doesn't publish who can get it or which abilities count, so this list comes from games played, not from Riot's data.",
     "eligibleSpinNote": "Highlighted abilities are the ones whose Riot description says they spin ({marked} champions).",
     "eligibleWikiNote": "Abilities marked † are on the LoL Wiki's community list, and those marked ? are listed there as pending a test. None of them has been tested in game.",
-    "newSince": "New in {patch}"
+    "newSince": "New in {patch}",
+    "nextTitle": "Most played with {name}",
+    "nextPlan": "{champion} build plan",
+    "nextSource": "by games on {source}"
   },
   "items": {
     "title": "ARAM Mayhem Items",

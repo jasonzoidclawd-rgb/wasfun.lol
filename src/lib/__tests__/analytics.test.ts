@@ -4,6 +4,8 @@ import {
   isClickEvent,
   enableAnalytics,
   enableGoogleAnalytics,
+  INTERNAL_VISITOR_KEY,
+  markInternalVisitor,
   resetAnalyticsSenderForTests,
   setAnalyticsSenderForTests,
   track,
@@ -287,6 +289,78 @@ describe("site-behaviour events reach GA4 through the dataLayer", () => {
     expect(trackingAllowed()).toBe(false);
     expect(track("scroll_25")).toBe(false);
     expect(gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe("our own visits stay out of GA4 and Clarity", () => {
+  let stored: Record<string, string>;
+  let appended: { id?: string }[];
+
+  beforeEach(() => {
+    stored = {};
+    appended = [];
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => stored[key] ?? null,
+        setItem: (key: string, value: string) => { stored[key] = value; },
+      },
+    });
+    vi.stubGlobal("navigator", { webdriver: false });
+    vi.stubGlobal("document", {
+      createElement: () => ({}),
+      getElementById: (id: string) => appended.find((el) => el.id === id) ?? null,
+      head: { appendChild: (el: { id?: string }) => { appended.push(el); } },
+    });
+    vi.stubEnv("NEXT_PUBLIC_CLARITY_PROJECT_ID", "abc123xyz0");
+    vi.stubEnv("NEXT_PUBLIC_GTM_CONTAINER_ID", "GTM-TEST123");
+  });
+
+  afterEach(() => {
+    resetAnalyticsSenderForTests();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  test("an ordinary visitor is still measured", () => {
+    expect(enableGoogleAnalytics()).toBe(true);
+    expect(trackingAllowed()).toBe(true);
+  });
+
+  test("a browser the owner opened /admin/vitals in loads neither collector", () => {
+    markInternalVisitor();
+    expect(stored[INTERNAL_VISITOR_KEY]).toBe("1");
+    const sender = vi.fn();
+    setAnalyticsSenderForTests(sender);
+
+    expect(enableGoogleAnalytics()).toBe(false);
+    expect(enableAnalytics()).toBe(false);
+    expect(trackingAllowed()).toBe(false);
+    expect(track("scroll_25")).toBe(false);
+    expect(appended).toHaveLength(0);
+    expect(sender).not.toHaveBeenCalled();
+  });
+
+  test("an automated browser (Playwright, WebDriver) loads neither collector", () => {
+    vi.stubGlobal("navigator", { webdriver: true });
+    const sender = vi.fn();
+    setAnalyticsSenderForTests(sender);
+
+    expect(enableGoogleAnalytics()).toBe(false);
+    expect(trackingAllowed()).toBe(false);
+    expect(track("page_view")).toBe(false);
+    expect(appended).toHaveLength(0);
+    expect(sender).not.toHaveBeenCalled();
+  });
+
+  test("blocked storage never breaks the page or the mark", () => {
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: () => { throw new Error("blocked"); },
+        setItem: () => { throw new Error("blocked"); },
+      },
+    });
+    expect(() => markInternalVisitor()).not.toThrow();
+    expect(enableGoogleAnalytics()).toBe(true);
   });
 });
 

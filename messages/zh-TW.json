@@ -478,7 +478,10 @@
     "eligibleRule": "遊戲沒有公布誰拿得到、哪些技能算數；這份名單來自實際對局紀錄，不是 Riot 的資料。",
     "eligibleSpinNote": "亮色標出的技能，是 Riot 技能說明裡寫到「旋轉」的技能（{marked} 位英雄有）。",
     "eligibleWikiNote": "標 † 的技能列在 LoL Wiki 的社群清單上，標 ? 的是 Wiki 列為待測試；這些都還沒有在遊戲內實測。",
-    "newSince": "{patch} 新增"
+    "newSince": "{patch} 新增",
+    "nextTitle": "最常搭配 {name} 的英雄",
+    "nextPlan": "{champion} 出裝攻略",
+    "nextSource": "依 {source} 場數"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",

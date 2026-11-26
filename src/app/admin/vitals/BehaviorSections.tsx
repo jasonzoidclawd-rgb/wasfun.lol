@@ -10,6 +10,7 @@ import {
   type TemplateBehavior,
 } from "@/lib/vitals/behavior";
 import styles from "./vitals.module.css";
+import { ownVisitsNote } from "./copy";
 
 const number = new Intl.NumberFormat("en");
 const oneDecimal = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
@@ -69,7 +70,7 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
   return <section id="behavior">
     <h2>Site behaviour</h2>
     <p className={styles.note}>
-      GA4 · {reading.start} to {reading.end} · page views from browsers that load Google Analytics (blocked browsers are missing, share unknown); includes owner visits.
+      GA4 · {reading.start} to {reading.end} · page views from browsers that load Google Analytics (blocked browsers are missing, share unknown); {ownVisitsNote}.
       Rates are per page view with a 95% range. {mdd !== null
         ? `With ${number.format(augment!.views)} augment page views, two equal windows can only tell apart differences of about ${mdd} percentage points.`
         : "Augment pages have too few views to compare anything yet."}
