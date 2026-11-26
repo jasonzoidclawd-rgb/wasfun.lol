@@ -1,9 +1,13 @@
 import {
   GA_FIRST_DAY,
+  SITE_CHANGES,
+  addDays,
+  type Change,
   MIN_SAMPLE,
   detectableDifference,
   proportion,
   type BehaviorReading,
+  type ChangeCheck,
   type Cohort,
   type Rate,
   type RetentionReading,
@@ -35,29 +39,89 @@ const VERDICT = {
   thin: `Too few page views (under ${MIN_SAMPLE} on a side)`,
   "no-before": "No data before the change",
   "too-early": "Not live long enough",
+  "shown-only": "Shown only (not tested)",
 } as const;
 
+/**
+ * One row per full day since the change went live: that day's count and
+ * denominator, and the running total since day 1 with its 95% range and the
+ * test against the whole before window. A day under MIN_SAMPLE views is marked
+ * too few and is never read on its own.
+ */
+function DayByDay({ change, open }: { change: ChangeCheck; open: boolean }) {
+  if (change.days === null) return <p className={styles.note}>Day by day: GA4 did not return the daily rows this time (named gap, not zero).</p>;
+  if (!change.days.length) return <p className={styles.note}>Day by day: starts {change.live}, its first full day live.</p>;
+  return <details className={styles.releaseDetails} open={open}>
+    <summary>Day by day since {change.live} · {change.days.length} of 14 days · each day, then the running total since day 1 against before</summary>
+    <div className={styles.tableWrap}><table>
+      <thead><tr><th scope="col">Day</th><th scope="col">Views</th>
+        {change.metrics.map(({ metric }) => <th key={metric} scope="col" colSpan={2}>{metric}: that day · since day 1 (95%)</th>)}</tr></thead>
+      <tbody>{change.days.map((day) => <tr key={day.day} data-thin={day.thin || undefined}>
+        <th scope="row">{day.n} · {day.day}{day.thin ? " · too few to read" : ""}</th>
+        <td>{number.format(day.views)}</td>
+        {day.metrics.map((m) => [
+          <td key={`${m.metric}-d`}>{m.day.text}</td>,
+          <td key={`${m.metric}-s`}>{m.since.text} · {VERDICT[m.since.verdict]}</td>,
+        ])}
+      </tr>)}</tbody>
+    </table></div>
+  </details>;
+}
+
+export type StepStatus = { kind: "open" | "pending" | "measuring" | "measured"; text: string };
+export type NextStep = { key: string; observation: string; action: string | null; status: StepStatus };
+
+/**
+ * Where the change ledger stands on a suggestion: the newest row on the same
+ * template whose `addresses` names it. While that change waits to go live or is
+ * inside its 14-day reading, the advice is dropped so the page never asks for
+ * work that is already live.
+ */
+export function stepStatus(key: string, template: string, lastDay: string, ledger: Change[]): StepStatus {
+  const row = ledger.filter((c) => c.template === template && c.addresses?.includes(key)).sort((a, b) => a.live.localeCompare(b.live)).at(-1);
+  if (!row) return { kind: "open", text: "No change in the ledger addresses this yet." };
+  const end = addDays(row.live, 13);
+  const changed = `Changed ${row.shipped} (${row.id})`;
+  if (lastDay < row.live) return { kind: "pending", text: `${changed}; its first full day live is ${row.live}, so these numbers are from before it.` };
+  if (lastDay < end) {
+    const day = Math.round((Date.parse(lastDay) - Date.parse(row.live)) / 86400_000) + 1;
+    return { kind: "measuring", text: `${changed}; being measured until ${end} (day ${day} of 14), see "Did the last changes move anything?". On hold until then.` };
+  }
+  return { kind: "measured", text: `${changed}; its 14-day reading ended ${end}. Still below the bar, so open again.` };
+}
+
+const STATUS_LABEL = { open: "Open.", pending: "Done, not live yet.", measuring: "Done, measuring.", measured: "Measured." } as const;
+
 /** What to try next, from the augment funnel; heuristics, not measured effects. */
-export function nextSteps(reading: Extract<BehaviorReading, { status: "ok" }>): string[] {
+export function nextSteps(reading: Extract<BehaviorReading, { status: "ok" }>, ledger: Change[] = SITE_CHANGES): NextStep[] {
   const augment = reading.templates.find(({ template }) => template === "augment");
-  if (!augment || augment.views < MIN_SAMPLE) return [`Augment pages have ${augment?.views ?? 0} views in this range; suggestions start at ${MIN_SAMPLE}.`];
-  const steps: string[] = [];
+  if (!augment || augment.views < MIN_SAMPLE) {
+    return [{ key: "volume", observation: `Augment pages have ${augment?.views ?? 0} views in this range; suggestions start at ${MIN_SAMPLE}.`,
+      action: null, status: { kind: "open", text: "" } }];
+  }
+  const raw: Omit<NextStep, "status">[] = [];
   if (reading.detailAvailable && reading.augmentSections.length) {
     const answers = ["key-points", "who", "builds", "champions"].map((key) => ({
       key, rate: proportion(reading.augmentSections.find((s) => s.key === key)?.count ?? 0, augment.views),
     }));
     const weakest = answers.sort((a, b) => (a.rate.rate ?? 0) - (b.rate.rate ?? 0))[0];
-    steps.push(`Only ${pct(weakest.rate)} of augment page views had "${weakest.key}" on screen: move it up or link to it from the first screen.`);
+    raw.push({ key: `section:${weakest.key}`, observation: `Only ${pct(weakest.rate)} of augment page views had "${weakest.key}" on screen.`,
+      action: "Move it up or link to it from the first screen." });
   }
   const next = augment.events.internal_link ?? 0;
   if (next / augment.views < 0.2) {
-    steps.push(`${per100(next, augment.views)} clicks to another page per 100 augment views: most readers leave from here. Add a next step beside the key points and builds (a champion plan, a related augment).`);
+    raw.push({ key: "next_page", observation: `${per100(next, augment.views)} clicks to another page per 100 augment views: most readers leave from here.`,
+      action: "Add a next step beside the key points and builds (a champion plan, a related augment)." });
   }
   const half = share(augment, "scroll_50");
   if (half.rate !== null && half.rate < 0.3 && augment.events.scroll_50 !== undefined) {
-    steps.push(`Only ${pct(half)} scroll halfway: anything below the middle of an augment page is read by few; keep answers above it.`);
+    raw.push({ key: "scroll_50", observation: `Only ${pct(half)} scroll halfway: anything below the middle of an augment page is read by few.`,
+      action: "Keep answers above it." });
   }
-  return steps.slice(0, 3);
+  return raw.slice(0, 3).map((step) => {
+    const status = stepStatus(step.key, "augment", reading.end, ledger);
+    return { ...step, status, action: status.kind === "pending" || status.kind === "measuring" ? null : step.action };
+  });
 }
 
 export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
@@ -113,12 +177,15 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
     </div>
     <section className={styles.panel} aria-labelledby="behavior-next">
       <h3 id="behavior-next">What to try next (suggestions, not measured)</h3>
-      <ul className={styles.list}>{nextSteps(reading).map((step) => <li key={step}>{step}</li>)}</ul>
+      <ul className={styles.list}>{nextSteps(reading).map((step) => <li key={step.key} data-status={step.status.kind}>
+        {step.observation}{step.action ? ` ${step.action}` : ""}
+        {step.status.text ? <><br /><strong>{STATUS_LABEL[step.status.kind]}</strong> {step.status.text}</> : null}
+      </li>)}</ul>
     </section>
     <section className={styles.panel} aria-labelledby="behavior-changes">
       <h3 id="behavior-changes">Did the last changes move anything?</h3>
       <p className={styles.note}>From <code>src/lib/vitals/site-changes.json</code>: up to 14 days before the day a change shipped against up to 14 days from the next day. Engaged time is a mean GA4 only reports as a total, so it is shown, never tested.</p>
-      {reading.changes.length ? reading.changes.map((change) => <div key={change.id} className={styles.tableWrap}>
+      {reading.changes.length ? reading.changes.map((change, index) => <div key={change.id} className={styles.tableWrap}>
         <h4>{change.id} · {change.what} · {change.template}</h4>
         <table>
           <thead><tr><th scope="col">Metric</th><th scope="col">Before {change.window ? change.window.before.join(" to ") : ""}</th>
@@ -128,6 +195,7 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
             <td>{m.tested === false && m.verdict === "flat" ? "Shown only (not tested)" : VERDICT[m.verdict]}</td>
           </tr>)}</tbody>
         </table>
+        <DayByDay change={change} open={index === 0} />
       </div>) : <p>No changes in the ledger.</p>}
     </section>
   </section>;

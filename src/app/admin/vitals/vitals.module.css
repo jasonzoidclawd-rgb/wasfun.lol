@@ -93,3 +93,7 @@
 .subhead { font-size: 1.06rem; font-weight: 600; margin-block: 16px 4px; }
 .textTable table { min-width: 620px; }
 .textTable :is(th, td) { text-align: left; vertical-align: top; }
+.summary { border: 1px solid var(--edge); padding: 14px 18px; margin-top: 18px; }
+.summary ul { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 1.02rem; line-height: 1.5; }
+.summary li::before { content: "· "; color: var(--jade); }
+.summary .note { margin: 10px 0 0; }
