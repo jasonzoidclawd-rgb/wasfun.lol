@@ -1,0 +1,94 @@
+{
+  "header": [
+    "當卡特蓮娜拿到 [[c:kspin-game]]",
+    "一轉就贏 [[c:kspin-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/spin-to-win",
+  "clip_starts": {
+    "kat-566.webm": 566.0,
+    "kat-631.webm": 631.0
+  },
+  "kills": {
+    "claim": "kspin-kills",
+    "times": [
+      89.4,
+      92.9,
+      138.9,
+      170.3,
+      315.9,
+      361.4,
+      366.1,
+      374.2,
+      584.6,
+      586.5,
+      589.7,
+      649.3,
+      650.8,
+      653.6,
+      770.5,
+      776.1,
+      817.9,
+      829.9,
+      830.6
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 13.6,
+      "seconds": 5.0,
+      "say": "這場卡特十九殺，對英雄傷害全場最高 [[c:kspin-game]]",
+      "sub": "卡特：*19 殺*，英雄傷害第一 [[c:kspin-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 18.6,
+      "seconds": 5.0,
+      "say": "增幅拿到一轉就贏：旋轉技能多三成傷害 [[c:kspin-game]] [[c:spin-to-win]]",
+      "sub": "*一轉就贏*：旋轉技能 +30% 傷害 [[c:spin-to-win]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/spintowin_small.png",
+        "text": "旋轉技能 +30% 傷害、+30 技能加速 [[c:spin-to-win]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-566.webm",
+      "from": 23.6,
+      "seconds": 5.2,
+      "say": "大絕多五成，五秒三連殺 [[c:spin-to-win]] [[c:kspin-kills]]",
+      "sub": "大絕 *+50%*，5 秒三連殺 [[c:spin-to-win]] [[c:kspin-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 14.3,
+      "seconds": 4.0,
+      "say": "一分鐘後，再來一次 [[c:kspin-kills]]",
+      "sub": "一分鐘後，*再一次* [[c:kspin-kills]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 18.3,
+      "seconds": 4.5,
+      "say": "又是五秒內三連殺 [[c:kspin-kills]]",
+      "sub": "*5 秒內*，又是三連殺 [[c:kspin-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "kat-631.webm",
+      "from": 22.8,
+      "seconds": 4.9,
+      "say": "這張增幅，你還會給誰？",
+      "sub": "這張增幅，你還會*給誰*？"
+    }
+  ]
+}
