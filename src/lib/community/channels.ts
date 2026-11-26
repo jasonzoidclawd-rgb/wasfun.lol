@@ -3,10 +3,11 @@
  * the home page and listed as the Organization's sameAs. Each URL here was
  * opened before it was added (2026-11-26: the Discord invite answers as a
  * permanent invite to the WASFUN.LOL server; both YouTube handles and the
- * Instagram handle load their profile). Link by handle, never by display
- * name: a display name can change. A channel joins the list only once its
- * account exists, its URL opens and its handle is final: TikTok's handle is
- * still due to change, and there is no X account.
+ * Instagram handle load their profile; 2026-11-26 22:50Z: x.com/wasfun_lol
+ * loads the WASFUN.LOL profile, @wasfunlol on X belongs to someone else).
+ * Link by handle, never by display name: a display name can change. A channel
+ * joins the list only once its account exists, its URL opens and its handle
+ * is final: TikTok's handle is still due to change.
  */
 export const COMMUNITY_CHANNELS = [
   { channel: "discord", urls: { default: "https://discord.gg/aW7hDuS264" } },
@@ -20,13 +21,14 @@ export const COMMUNITY_CHANNELS = [
     },
   },
   { channel: "instagram", urls: { default: "https://www.instagram.com/wasfun.lol/" } },
+  { channel: "x", urls: { default: "https://x.com/wasfun_lol" } },
 ] as const satisfies readonly { channel: string; urls: { default: string } & Record<string, string> }[];
 
 export type CommunityChannel = (typeof COMMUNITY_CHANNELS)[number]["channel"];
 export const COMMUNITY_CHANNEL_IDS = COMMUNITY_CHANNELS.map((c) => c.channel) as readonly CommunityChannel[];
 
 /** Channel names are brands: the same word in every language. */
-export const CHANNEL_LABELS: Record<CommunityChannel, string> = { discord: "Discord", youtube: "YouTube", instagram: "Instagram" };
+export const CHANNEL_LABELS: Record<CommunityChannel, string> = { discord: "Discord", youtube: "YouTube", instagram: "Instagram", x: "X" };
 
 /** Where a `community_click` came from (`data-track-from`). */
 export const COMMUNITY_SOURCES = ["home", "footer"] as const;
