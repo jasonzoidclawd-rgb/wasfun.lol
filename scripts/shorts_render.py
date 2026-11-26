@@ -27,7 +27,8 @@ the footage for that scene, and "build": {"title", "items": [{"image", "name"}],
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
 "五連殺" announcement big) and holds; "punches": [{"at", "scale"}] bump into the footage for
-0.4 s with a small shake (a kill landing). "sticker": {"image", "at"} pops a sticker (a Riot
+0.4 s with a small shake (a kill landing). "transition": "whip" | "zoom" | "flash" (or
+{"kind", "seconds"}) carries the scene in from the scene before's last frame. "sticker": {"image", "at"} pops a sticker (a Riot
 emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
@@ -299,6 +300,18 @@ def card_row(count: int) -> tuple[int, list[int]]:
     return width, [gap + index * (width + gap) for index in range(count)]
 
 
+def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
+    """Icon side and (x, y offset) slots for a headline, preserving the current three-column spacing."""
+    side = 300 if count <= 3 else 220
+    slots = []
+    for row in range(0, count, 3):
+        per_row = min(3, count - row)
+        left = (W - (per_row * side + (per_row - 1) * 70)) // 2
+        slots += [(left + index * (side + 70), (row // 3) * (side + 110)) for index in range(per_row)]
+    return side, slots
+
+
+
 # Riot's own augment card from the ARAM: Mayhem pick screen (owner 2026-11-22: "make the cards look identical
 # to in game cards"). Sources, CommunityDragon 16.23: the layout is game/clientstates/gameplay/ux/lol/kiwi/
 # kiwiaugmentselection/uibase.cdtb.bin.json (a 1600x1200 screen; one card slot is 364x586 and its parts sit at
@@ -445,6 +458,57 @@ def banner_look(t: float, at: float) -> tuple[float, float] | None:
     scale = 1.6 - 0.6 * ease(k / 0.18)
     alpha = min(1.0, k / 0.08 + 0.25) * (1 - ease((k - (BANNER_SECONDS - 0.3)) / 0.3))
     return scale, alpha
+
+
+TRANSITION_SECONDS = 0.3  # a scene's "transition" (whip / zoom / flash) runs over its first 0.3 s
+TRANSITIONS = ("whip", "zoom", "flash")
+
+
+def transition_progress(scene: dict, t: float) -> tuple[str, float] | None:
+    """The kind of a scene's entry transition and how far it is (0..1) `t` seconds in; None when the
+    scene has none or it is over. "transition" is a kind, or {"kind", "seconds"}."""
+    spec = scene.get("transition")
+    if not spec:
+        return None
+    kind, seconds = (spec, TRANSITION_SECONDS) if isinstance(spec, str) else (spec["kind"], float(spec.get("seconds", TRANSITION_SECONDS)))
+    if kind not in TRANSITIONS:
+        raise SystemExit(f"unknown transition {kind!r}; use one of {', '.join(TRANSITIONS)}")
+    return None if t >= seconds else (kind, t / seconds)
+
+
+def transition_frame(prev, new, kind: str, k: float):
+    """One frame of a transition `k` (0..1) of the way from the scene before's last frame `prev` to the new
+    scene's frame `new`, both RGB and the same size. whip: the old picture slides out left as the new one
+    comes in from the right, smeared sideways mid-move; zoom: the old picture pushes in and dissolves into the
+    new one through a light flash; flash: a dip to white."""
+    from PIL import Image
+
+    if k <= 0:
+        return prev.copy()
+    if k >= 1:
+        return new.copy()
+    width, height = new.size
+    s = ease(k)
+    if kind == "whip":
+        shift = round(width * s)
+        out = Image.new("RGB", (width, height))
+        out.paste(prev, (-shift, 0))
+        out.paste(new, (width - shift, 0))
+        smear = math.sin(math.pi * k)
+        if smear > 0.05:
+            blurred = out.resize((max(1, width // 12), height), Image.BILINEAR).resize((width, height), Image.BILINEAR)
+            out = Image.blend(out, blurred, min(1.0, smear))
+        return out
+    white = Image.new("RGB", (width, height), (255, 255, 255))
+    if kind == "zoom":
+        grow = 1 + 0.35 * s
+        w, h = round(width * grow), round(height * grow)
+        left, top = (w - width) // 2, (h - height) // 2
+        pushed = prev.resize((w, h), Image.BILINEAR).crop((left, top, left + width, top + height))
+        return Image.blend(Image.blend(pushed, new, s), white, 0.45 * math.sin(math.pi * k))
+    if kind == "flash":
+        return Image.blend(prev, white, s * 2) if k < 0.5 else Image.blend(white, new, ease((k - 0.5) * 2))
+    raise SystemExit(f"unknown transition {kind!r}")
 
 
 def screen_timeline(taps: int) -> tuple[list[float], float, float]:
@@ -940,6 +1004,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             canvas.paste(picture, ((canvas.width - picture.width) // 2, (canvas.height - picture.height) // 2))
             plan["art"], plan["tag"] = canvas, STILL_TAG
         if scene.get("kind") == "clip":
+            if "seconds" in scene and seconds > float(scene["seconds"]):
+                # the footage plays on past the board's "seconds", so a multikill run checked by
+                # shorts_taste_check.py no longer matches what is on screen
+                print(f"WARN scene {index}: voice line {seconds:.2f} s runs past its seconds {scene['seconds']}", file=sys.stderr)
             seconds = max(seconds, float(scene.get("seconds", 0)))
             card = scene.get("card")
             if card:
@@ -974,7 +1042,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18), (0, 0)
                 plan["chosen_body"] = plan["chosen"].size
         elif scene.get("images"):
-            plan["icons"] = [art(ref).convert("RGBA").resize((300, 300)) for ref in scene["images"]]
+            side = icon_grid(len(scene["images"]))[0]
+            plan["icons"] = [art(ref).convert("RGBA").resize((side, side)) for ref in scene["images"]]
         seconds = max(seconds, 1.2)
         shown = spoken(scene.get("sub") or "") or text
         pages = [shown] if scene is scenes[-1] and board.get("end") else chunks(shown, int(board.get("caption_width", 13)))  # the end card's line stays whole
@@ -1165,7 +1234,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         for banner in scene.get("banners", []):
             look = banner_look(t, float(banner["at"]))
             if look:
-                image = banner_image(banner["text"])
+                image = banner_image(spoken(banner["text"]))
                 image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
                 frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
         card = scene.get("card")
@@ -1203,6 +1272,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                                stdin=subprocess.PIPE)
     frames = round(total * FPS)
     index, entered = 0, -1
+    shown_band = leaving = None
     for frame_no in range(frames):
         now = frame_no / FPS
         while index + 1 < len(plans) and now >= plans[index + 1]["start"]:
@@ -1241,14 +1311,24 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 stamp(frame, spoken(scene["app"]["note"]), left=True)
         elif plan.get("icons") and scene.get("kind") != "clip":
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
-            x, icon_y = (W - (len(icons) * 300 + (len(icons) - 1) * 40)) // 2, max(y + 60, 620) + int(40 * (1 - rise))
-            for icon, label in zip(icons, labels):
+            top = max(y + 60, 620) + int(40 * (1 - rise))
+            side, slots = icon_grid(len(icons))
+            for icon, label, (x, dy) in zip(icons, labels, slots):
+                icon_y = top + dy
                 frame.alpha_composite(icon, (x, icon_y))
                 if label:
-                    draw.text((x + 150, icon_y + 345), label, font=small, fill=WHITE + (int(255 * rise),), anchor="mm",
+                    face = small if draw.textlength(label, font=small) <= side + 60 else tiny
+                    draw.text((x + side // 2, icon_y + side + 45), label, font=face, fill=WHITE + (int(255 * rise),), anchor="mm",
                               stroke_width=4, stroke_fill=(0, 0, 0))
-                x += 340
         caption(draw, plan, t)
+        if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
+            leaving = shown_band
+        moving = transition_progress(scene, t) if index > 0 else None
+        if moving and leaving is not None:
+            region = (cx, cy, cx + cw, cy + ch) if header else (0, 0, W, H)
+            frame.paste(transition_frame(leaving, frame.convert("RGB").crop(region), *moving), region[:2])
+            draw = ImageDraw.Draw(frame)
+        shown_band = frame.convert("RGB").crop((cx, cy, cx + cw, cy + ch) if header else (0, 0, W, H))
         if header:  # a small mark in the footage's corner, like the studied channels' watermarks
             draw.text((cx + 24, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
         else:

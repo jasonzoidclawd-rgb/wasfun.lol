@@ -236,8 +236,9 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
       if (marked instanceof HTMLElement && isClickEvent(marked.dataset.track)) {
         // a <summary> counts only when it opens its <details>
         const details = marked.tagName === "SUMMARY" ? marked.parentElement : null;
-        const from = marked.dataset.trackFrom;
-        if (!(details instanceof HTMLDetailsElement && details.open)) track(marked.dataset.track, from ? { from } : undefined);
+        const { trackFrom: from, trackChannel: channel } = marked.dataset;
+        const properties = from || channel ? { ...(from ? { from } : {}), ...(channel ? { channel } : {}) } : undefined;
+        if (!(details instanceof HTMLDetailsElement && details.open)) track(marked.dataset.track, properties);
         return;
       }
       const anchor = target.closest("a");

@@ -112,8 +112,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Python test dependencies
-        run: python3 -m pip install pytest numpy opencc-python-reimplemented
+      - name: Install paused-pipeline Python dependencies
+        run: python3 -m pip install pytest numpy opencc-python-reimplemented pillow
 
       - name: Run paused-pipeline script tests
         run: cd scripts && python3 run_unit_tests.py --paused

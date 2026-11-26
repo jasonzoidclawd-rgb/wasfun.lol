@@ -57,3 +57,20 @@ never count as returning and retention is a lower bound.
 `npa=1`, Google signals off, consent default denied in the EEA, UK and
 Switzerland (`enableGoogleAnalytics`). The new events add no storage and no
 identifiers, so they need no consent step beyond what page views already have.
+
+## Channels (`/admin/vitals#channels`)
+
+WASFUN.LOL's own channels, Shorts, the project lead, the Android app and the
+donate button. `src/lib/vitals/channel-sources.json` lists the channels;
+`scripts/sync_vitals_channels.py` (traffic-report.yml, twice a day) reads
+Discord's invite API, each YouTube channel page and RSS feed, the lead's
+reports on the `project-lead` issue and the latest Android build into
+`/opt/wasfun/shared/vitals/channels.json`; a source that fails keeps its last
+reading and its error. Clicks out to a channel are GA4's outbound `click`
+(`linkUrl`); visits from a platform are GA4 `sessionSource`. YouTube
+subscribers need the optional `YOUTUBE_API_KEY` Actions secret; Instagram has
+no reading without the Graph API.
+Links we post that point back to the site carry
+`utm_source=<platform>&utm_medium=social&utm_campaign=wasfun-<what>` (the
+Shorts' descriptions use `wasfun-shorts`); the page counts sessions whose
+campaign starts with `wasfun-` as coming from our own posts.

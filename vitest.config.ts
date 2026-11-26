@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts", "overlay/src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "overlay/src/**/*.test.ts", "mcp/**/*.test.ts"],
     // The v3 score-pack suites are CPU-heavy; under parallel load light tests
     // can exceed the 5 s default without being slow themselves. With two CI
     // runners on one Mac, the heavy real-data tests reach 20 s too.

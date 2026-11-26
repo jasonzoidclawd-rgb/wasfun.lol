@@ -406,36 +406,20 @@ body:has([data-pick-screen]) .google-auto-placed { display: none !important; }
 @keyframes syn-sheen { 0%, 30% { transform: translateX(-120%) skewX(-18deg); } 85%, 100% { transform: translateX(280%) skewX(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .syn-sheen::after { animation: none; display: none; } }
 
-/* Donate mascot (src/components/ui/SealSprite.tsx): pixel-step motion only.
-   One unit inside the SVG is one grid pixel, so every move lands on the grid. */
-.seal-cap { animation: seal-breathe 3.4s steps(1, end) infinite; }
-.seal-eyes-open { animation: seal-blink-open 4.6s steps(1, end) infinite; }
-.seal-eyes-shut { opacity: 0; animation: seal-blink 4.6s steps(1, end) infinite; }
-.seal-eyes-happy { opacity: 0; }
-.seal-tail-a { animation: seal-wag-a 5.4s steps(1, end) infinite; }
-.seal-tail-b { opacity: 0; animation: seal-wag-b 5.4s steps(1, end) infinite; }
-.seal-heart { opacity: 0; animation: seal-heart 9s steps(1, end) infinite; }
-@keyframes seal-breathe { 0% { transform: translateY(0); } 55% { transform: translateY(1px); } }
-@keyframes seal-blink { 0%, 93% { opacity: 0; } 94%, 97% { opacity: 1; } 98% { opacity: 0; } }
-@keyframes seal-blink-open { 0%, 93% { opacity: 1; } 94%, 97% { opacity: 0; } 98% { opacity: 1; } }
-@keyframes seal-wag-a { 0%, 79% { opacity: 1; } 80% { opacity: 0; } 85% { opacity: 1; } 90% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes seal-wag-b { 0%, 79% { opacity: 0; } 80% { opacity: 1; } 85% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes seal-heart { 0%, 77% { opacity: 0; transform: translateY(0); } 78% { opacity: 1; transform: translateY(0); } 84% { opacity: 1; transform: translateY(-1px); } 90% { opacity: 1; transform: translateY(-2px); } 96% { opacity: 1; transform: translateY(-3px); } 100% { opacity: 0; } }
-/* Happy: hovered, focused, or the speech bubble is open. */
-.seal-host:is(:hover, :focus-visible, [data-happy]) :is(.seal-eyes-open, .seal-eyes-shut) { animation: none; opacity: 0; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-eyes-happy { opacity: 1; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-tail-a { animation: seal-flip 0.8s steps(1, end) infinite; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-tail-b { animation: seal-flip 0.8s steps(1, end) infinite reverse; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-heart { animation: seal-heart-pop 1.8s steps(1, end) infinite; }
-.seal-host:is(:hover, :focus-visible, [data-happy]) .seal-all { animation: seal-hop 0.4s steps(1, end) 1; }
-@keyframes seal-flip { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes seal-heart-pop { 0% { opacity: 1; transform: translateY(0); } 25% { opacity: 1; transform: translateY(-1px); } 50% { opacity: 1; transform: translateY(-2px); } 75% { opacity: 1; transform: translateY(-3px); } 90% { opacity: 0; } }
-@keyframes seal-hop { 0% { transform: translateY(-1px); } 50% { transform: translateY(0); } }
-/* A dark edge the width of the page background, so the free-standing seal reads over any content. */
-.seal-sticker { filter: drop-shadow(2px 0 0 #0b0a10) drop-shadow(-2px 0 0 #0b0a10) drop-shadow(0 -2px 0 #0b0a10) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)); }
+/* Donate mascot (src/components/ui/MummySprite.tsx): one sprite sheet, one frame shown at a time. */
+/* mascot:frames:start (written by scripts/draw_donate_mascot.py) */
+.mummy-sprite { display: block; flex-shrink: 0; width: 52px; height: 36px; background: url("./mascot/mummy-sheet.png") 0px 0 / 1872px 36px no-repeat; image-rendering: pixelated; animation: mm-idle 2640ms steps(1, end) infinite; }
+.mascot-host:is(:hover, :focus-visible, [data-happy]) .mummy-sprite { animation: mm-hope-in 380ms steps(1, end) forwards, mm-hope 1200ms steps(1, end) 380ms infinite; }
+@keyframes mm-idle { 0% { background-position: 0px 0; } 4.167% { background-position: -52px 0; } 8.333% { background-position: -104px 0; } 12.5% { background-position: -156px 0; } 16.667% { background-position: -208px 0; } 20.833% { background-position: -260px 0; } 25% { background-position: -312px 0; } 29.167% { background-position: -364px 0; } 33.333% { background-position: -416px 0; } 37.5% { background-position: -468px 0; } 41.667% { background-position: -468px 0; } 45.833% { background-position: -520px 0; } 50% { background-position: 0px 0; } 54.167% { background-position: -52px 0; } 58.333% { background-position: -572px 0; } 62.5% { background-position: -624px 0; } 66.667% { background-position: -676px 0; } 70.833% { background-position: -728px 0; } 75% { background-position: -780px 0; } 79.167% { background-position: -832px 0; } 83.333% { background-position: -884px 0; } 87.5% { background-position: -936px 0; } 91.667% { background-position: -988px 0; } 95.833% { background-position: -1040px 0; } }
+@keyframes mm-hope-in { 0% { background-position: -1092px 0; } 23.684% { background-position: -1144px 0; } 47.368% { background-position: -1196px 0; } 73.684% { background-position: -1248px 0; } }
+@keyframes mm-hope { 0% { background-position: -1300px 0; } 8.333% { background-position: -1352px 0; } 16.667% { background-position: -1404px 0; } 25% { background-position: -1456px 0; } 33.333% { background-position: -1508px 0; } 41.667% { background-position: -1560px 0; } 50% { background-position: -1612px 0; } 58.333% { background-position: -1664px 0; } 66.667% { background-position: -1716px 0; } 75% { background-position: -1716px 0; } 83.333% { background-position: -1768px 0; } 91.667% { background-position: -1820px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mummy-sprite, .mascot-host:is(:hover, :focus-visible, [data-happy]) .mummy-sprite { animation: none; }
+  .mascot-host:is(:hover, :focus-visible, [data-happy]) .mummy-sprite { background-position: -1716px 0; }
+}
+/* mascot:frames:end */
+/* A dark edge the width of the page background, so the free-standing mascot reads over any content. */
+.mascot-sticker { filter: drop-shadow(2px 0 0 #0b0a10) drop-shadow(-2px 0 0 #0b0a10) drop-shadow(0 -2px 0 #0b0a10) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)); }
 .donate-bubble { animation: donate-bubble 0.16s ease-out; transform-origin: bottom right; }
 @keyframes donate-bubble { 0% { opacity: 0; transform: translateY(6px) scale(0.96); } }
-@media (prefers-reduced-motion: reduce) {
-  .seal-sprite *, .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-sprite *, .donate-bubble { animation: none; }
-  .seal-host:is(:hover, :focus-visible, [data-happy]) .seal-heart { opacity: 1; }
-}
+@media (prefers-reduced-motion: reduce) { .donate-bubble { animation: none; } }

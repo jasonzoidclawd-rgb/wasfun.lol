@@ -133,7 +133,7 @@ describe("data publishers run normal CI before they push", () => {
   const CI_ONLY = new Set(["Detect what changed", "Record green CI for the deploy"]);
   // Paused pipelines' tests (scripts/run_unit_tests.py): their own CI job,
   // which neither a publish nor a deploy waits on.
-  const PAUSED_ONLY = new Set(["Run paused-pipeline script tests", "Run model tests"]);
+  const PAUSED_ONLY = new Set(["Install paused-pipeline Python dependencies", "Run paused-pipeline script tests", "Run model tests"]);
   const normalCi = [
     ...parseJobs(read("ci.yml"))
       .flat()

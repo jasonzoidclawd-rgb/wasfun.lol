@@ -1,6 +1,7 @@
 import { routing } from "@/i18n/routing";
 import { LOCALE_META } from "@/i18n/locales";
 import { localizedUrl } from "@/lib/site";
+import { CHANNEL_LABELS, COMMUNITY_CHANNELS } from "@/lib/community/channels";
 
 /**
  * Riot's own name for ARAM: Mayhem per site language, as Riot's localized
@@ -81,6 +82,10 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     link("Pick screen", "/pick", "grades the three augments a player was offered"),
     link("About", "/about"),
     "",
+    "## Community",
+    "",
+    ...communityChannelLines(),
+    "",
     "## Languages",
     "",
     `Every page exists in 13 languages. English has no prefix; the others add one: ${prefixes}.`,
@@ -103,4 +108,11 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     input.riotDisclaimer,
     "",
   ].join("\n");
+}
+
+/** WASFUN.LOL's own channels, one line per URL (YouTube has one per language). */
+function communityChannelLines(): string[] {
+  return COMMUNITY_CHANNELS.flatMap(({ channel, urls }) =>
+    [...new Set(Object.values(urls))].map((url) => `- [${CHANNEL_LABELS[channel]}](${url})`),
+  );
 }

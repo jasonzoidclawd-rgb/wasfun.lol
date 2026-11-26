@@ -1,0 +1,465 @@
+{
+  "header": [
+    "當莉莉亞拿到",
+    "雪地踱步＋別眨眼 [[c:li-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/ice-cold",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "kills": {
+    "claim": "li-kill-timeline",
+    "times": [
+      93.2,
+      193.9,
+      229.1,
+      241.9,
+      341.8,
+      378.9,
+      405.7,
+      605.3,
+      665.8,
+      701.4,
+      713.6,
+      769.0,
+      776.0,
+      779.5,
+      827.9,
+      850.4,
+      1052.3,
+      1058.7,
+      1506.9,
+      1534.4,
+      1540.8,
+      1650.4
+    ]
+  },
+  "clip_starts": {
+    "lillia-763.webm": 763.0,
+    "lillia-700.webm": 700.0,
+    "lillia-1046.webm": 1046.3,
+    "lillia-1500.webm": 1500.0,
+    "lillia-1528.webm": 1528.4,
+    "lillia-1645.webm": 1645.0
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "lillia-763.webm",
+      "from": 3.0,
+      "seconds": 2.8,
+      "say": "莉莉亞，十秒連殺三人 [[c:li-kills]]",
+      "sub": "*十秒*連殺*三人* [[c:li-kills]]",
+      "sticker": {
+        "image": "stickers/4910.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-763.webm",
+      "from": 5.8,
+      "seconds": 3.0,
+      "punches": [
+        {
+          "at": 0.2,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-763.webm",
+      "from": 8.8,
+      "seconds": 3.0,
+      "say": "控場時間，是第二名的二點五六倍 [[c:li-outliers]]",
+      "sub": "控場時間*第二名的 2.56 倍* [[c:li-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-763.webm",
+      "from": 11.8,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 1.7,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 1.7,
+          "sound": "sounds/lib/ann_DoubleKill.wav",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-763.webm",
+      "from": 15.0,
+      "seconds": 3.6,
+      "say": "整場二十二殺 [[c:li-game]]",
+      "sub": "整場 *22 殺* [[c:li-game]]",
+      "punches": [
+        {
+          "at": 1.5,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-763.webm",
+      "from": 18.6,
+      "seconds": 3.4,
+      "zoom": {
+        "at": 0.4,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "sound": "sounds/lib/ann_TripleKill.wav",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/adamant_large.png",
+          "rarity": "silver",
+          "name": "孤勇者",
+          "text": "附近每有一名敵方英雄，獲得<attackSpeed>%i:scaleAS%攻速</attackSpeed>、<scaleArmor>%i:scaleAR%物防</scaleArmor>和<scaleMR>%i:scaleMR%魔防</scaleMR>。  [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_large.png",
+          "rarity": "silver",
+          "name": "雪地踱步",
+          "text": "造成的<status>緩速</status>效果額外降低75<speed>跑速</speed>。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/poltergeist_large.png",
+          "rarity": "silver",
+          "name": "守護面紗",
+          "text": "每30秒獲得一道<attention>法術護盾</attention>，可阻擋下一個敵方技能。 [[c:li-card-text]]",
+          "tags": [
+            "輔助"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "B",
+          "A",
+          "A"
+        ],
+        "at": 0.4,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 1,
+      "say": "第三輪雪地踱步：緩速再多扣七十五跑速 [[c:li-offers]] [[c:li-augment-text]]",
+      "sub": "*雪地踱步*：緩速*再扣 75* 跑速 [[c:li-offers]] [[c:li-augment-text]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-700.webm",
+      "from": 4.0,
+      "seconds": 4.0,
+      "transition": "whip",
+      "say": "E 命中也會緩速 [[c:li-kit-text]]",
+      "sub": "*E* 命中也會*緩速* [[c:li-kit-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-700.webm",
+      "from": 8.0,
+      "seconds": 4.0,
+      "say": "緩速一沾上，再多扣七十五 [[c:li-augment-text]]",
+      "sub": "緩速*再扣 75* [[c:li-augment-text]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依外掛紀錄重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dontblink_large.png",
+          "rarity": "silver",
+          "name": "別眨眼",
+          "text": "每高出目標<speed>10跑速</speed>，傷害便增加1%。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/oceansoul_large.png",
+          "rarity": "silver",
+          "name": "海洋之魂",
+          "text": "獲得海洋之魂，對敵軍造成傷害後可增加大量<healing>生命</healing>及<scaleMana>魔力</scaleMana>回復。 [[c:li-card-text]]",
+          "tags": [
+            "韌性"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/nomananoproblem_large.png",
+          "rarity": "silver",
+          "name": "沒有魔力也沒問題",
+          "text": "你從道具獲得的<scaleMana>%i:scaleMana%魔力</scaleMana>會轉換<br>為<scaleAP>%i:scaleAP%魔攻</scaleAP>。<br><br>總<scaleAP>魔攻提升15%</scaleAP>。 [[c:li-card-text]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "app": {
+        "tiers": [
+          "S",
+          "A",
+          "S"
+        ],
+        "at": 0.3,
+        "note": "wasfun 外掛當場標的評級，11/20 資料 [[c:li-offers]]"
+      },
+      "reveal": 0,
+      "say": "第五輪別眨眼：比對手快越多，傷害越高 [[c:li-offers]] [[c:li-augment-text]]",
+      "sub": "別眨眼：*比對手快*，傷害就高 [[c:li-card-text]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1046.webm",
+      "from": 3.0,
+      "seconds": 2.9,
+      "transition": "whip",
+      "say": "每快十點跑速，傷害多百分之一 [[c:li-augment-text]]",
+      "sub": "每快 *10 跑速*，傷害 *+1%* [[c:li-augment-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1046.webm",
+      "from": 5.9,
+      "seconds": 3.0,
+      "punches": [
+        {
+          "at": 0.1,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1046.webm",
+      "from": 8.9,
+      "seconds": 3.0,
+      "say": "多扣七十五，等於多百分之七點五 [[c:li-blink-math]]",
+      "sub": "多扣 75 ＝ *多 7.5%* [[c:li-blink-math]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1046.webm",
+      "from": 11.9,
+      "seconds": 2.8,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.2,
+          "sound": "sounds/lib/ann_DoubleKill.wav",
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1046.webm",
+      "from": 14.7,
+      "seconds": 3.0,
+      "say": "整場大絕只放十二次 [[c:li-spells]]",
+      "sub": "大絕*只放 12 次* [[c:li-spells]]"
+    },
+    {
+      "images": [
+        "items/4633.png",
+        "items/3040.png",
+        "items/2503.png",
+        "items/6653.png",
+        "items/3116.png",
+        "items/4645.png"
+      ],
+      "labels": [
+        "峽谷製造者",
+        "熾天使的擁抱",
+        "黑焰火炬",
+        "黎安卓的折磨",
+        "瑞萊的冰晶節杖",
+        "黯影之炎"
+      ],
+      "say": "六格裝…鞋呢？ [[c:li-build]]",
+      "sub": "結束時*沒有鞋* [[c:li-build]]",
+      "hold": 1.2,
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1500.webm",
+      "from": 3.5,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "沒鞋，慢慢追… [[c:li-build]]",
+      "sub": "*沒鞋，慢慢追…* [[c:li-build]]",
+      "sfx": [
+        {
+          "at": 0.3,
+          "sound": "sounds/lib/fail_short.wav",
+          "volume": 0.4
+        }
+      ],
+      "bed": 0.4
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1528.webm",
+      "from": 3.0,
+      "seconds": 3.0,
+      "say": "瑞萊的冰晶節杖：技能就緩速 [[c:li-item-text]]",
+      "sub": "*冰晶節杖*：技能就*緩速* [[c:li-item-text]]",
+      "graphic": {
+        "image": "items/3116.png",
+        "text": "技能緩速 30% [[c:li-item-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1528.webm",
+      "from": 6.0,
+      "seconds": 3.0,
+      "punches": [
+        {
+          "at": 0.1,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1528.webm",
+      "from": 9.0,
+      "seconds": 3.0,
+      "say": "黎安卓的折磨：技能讓敵人燃燒 [[c:li-item-text]]",
+      "sub": "*黎安卓的折磨*：技能*燃燒* [[c:li-item-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1528.webm",
+      "from": 12.0,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "sound": "sounds/lib/ann_DoubleKill.wav",
+          "volume": 0.8
+        }
+      ],
+      "sticker": {
+        "image": "stickers/4913.png",
+        "at": 0.5
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1528.webm",
+      "from": 15.0,
+      "seconds": 3.0,
+      "say": "魔法傷害，第二名的一點七五倍 [[c:li-outliers]]",
+      "sub": "魔法傷害*第二名的 1.75 倍* [[c:li-outliers]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1645.webm",
+      "from": 2.4,
+      "seconds": 3.6,
+      "transition": "whip",
+      "say": "最後一殺，第二十二殺 [[c:li-kill-timeline]]",
+      "sub": "第 *22* 殺 [[c:li-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1645.webm",
+      "from": 6.0,
+      "seconds": 4.0,
+      "punches": [
+        {
+          "at": 0.0,
+          "scale": 1.1
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "lillia-1645.webm",
+      "from": 10.0,
+      "seconds": 5.8,
+      "say": "主堡，爆了！ [[c:li-game]]",
+      "sub": "主堡*爆了！* [[c:li-game]]",
+      "punches": [
+        {
+          "at": 5.4,
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "images": [
+        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/icecold_large.png"
+      ],
+      "labels": [
+        "雪地踱步"
+      ],
+      "say": "沒鞋靠緩速追，換你，敢不敢玩？ [[c:li-build]] [[c:li-augment-text]]",
+      "sub": "*換你敢不敢玩？* [[c:li-build]] [[c:li-augment-text]]",
+      "transition": "whip",
+      "sfx": [
+        {
+          "at": 2.2,
+          "sound": "sounds/lib/fail_end.wav",
+          "volume": 0.5
+        }
+      ]
+    }
+  ]
+}

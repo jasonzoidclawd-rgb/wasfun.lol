@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { donateHref } from "@/lib/donate/config";
-import { SealSprite } from "@/components/ui/SealSprite";
+import { MummySprite } from "@/components/ui/MummySprite";
 
 /** "ko-fi.com" from the tip-jar link, shown so the visitor knows where the link leaves to. */
 function hostOf(href: string): string {
@@ -14,7 +14,7 @@ function hostOf(href: string): string {
 /**
  * The header's Donate button, on every page from 1280 px up. Hidden
  * unless the owner turned the donate flag on and set an allowed link. The
- * label shows only from 1440 px: narrower, the seal alone keeps the header on
+ * label shows only from 1440 px: narrower, the mascot alone keeps the header on
  * the rows it already uses in every language (measured at 1024 and 1280 px).
  * Hover or keyboard focus opens a speech bubble with the joke; the bubble is
  * part of the link, so it costs no script and a click anywhere on it leaves
@@ -31,9 +31,9 @@ export function DonateButton() {
       rel="noopener noreferrer"
       aria-label={`${t("donate")}: ${t("donateHint")}`}
       data-donate=""
-      className="seal-host group relative hidden h-9 items-center gap-2 font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-rarity-gold)] outline-offset-4 hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)] xl:flex"
+      className="mascot-host group relative hidden h-9 items-center gap-2 font-display text-[15px] font-bold uppercase leading-none tracking-[.07em] text-[var(--color-rarity-gold)] outline-offset-4 hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)] xl:flex"
     >
-      <SealSprite />
+      <MummySprite />
       <span className="hidden whitespace-nowrap border-b-2 border-[var(--color-rarity-gold)] pb-1 pt-1.5 min-[1440px]:inline">{t("donate")}</span>
       <span
         aria-hidden="true"
@@ -53,12 +53,12 @@ export function DonateButton() {
 
 /**
  * Below 1280 px the header has no room left (360 px phones, and zh-TW / ko at
- * 1024 px), so the seal itself sits in the bottom corner on every page: on
+ * 1024 px), so the mascot itself sits in the bottom corner on every page: on
  * the top edge of the phone tab bar, or 16 px off the corner on tablets.
  * There is no label down here, so a tap first opens a speech bubble with the
  * joke and a clear link; a stray thumb never leaves the site. Escape, a tap
  * elsewhere, "maybe later" or moving to another page closes it. The More
- * sheet's backdrop covers the seal while the sheet is open.
+ * sheet's backdrop covers the mascot while the sheet is open.
  */
 export function DonateFloat() {
   const t = useTranslations("nav");
@@ -68,14 +68,14 @@ export function DonateFloat() {
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
   const root = useRef<HTMLDivElement>(null);
-  const seal = useRef<HTMLButtonElement>(null);
+  const mascot = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpenAt(null);
-      seal.current?.focus();
+      mascot.current?.focus();
     };
     const onDown = (e: PointerEvent) => {
       if (!root.current?.contains(e.target as Node)) setOpenAt(null);
@@ -94,7 +94,7 @@ export function DonateFloat() {
       ref={root}
       data-donate-float=""
       data-happy={open ? "" : undefined}
-      className="seal-host pointer-events-none fixed bottom-[calc(64px+env(safe-area-inset-bottom))] right-2 z-[49] flex flex-col items-end md:bottom-4 md:right-4 xl:hidden"
+      className="mascot-host pointer-events-none fixed bottom-[calc(64px+env(safe-area-inset-bottom))] right-2 z-[49] flex flex-col items-end md:bottom-4 md:right-4 xl:hidden"
     >
       {open && (
         <div
@@ -128,15 +128,15 @@ export function DonateFloat() {
         </div>
       )}
       <button
-        ref={seal}
+        ref={mascot}
         type="button"
         aria-expanded={open}
         aria-controls="donate-bubble"
         aria-label={`${t("donate")}: ${t("donateHint")}`}
         onClick={() => setOpenAt(open ? null : pathname)}
-        className="seal-sticker pointer-events-auto block px-2 pt-3 -outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)]"
+        className="mascot-sticker pointer-events-auto block px-2 pt-3 -outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--color-rarity-gold)]"
       >
-        <SealSprite />
+        <MummySprite />
       </button>
     </div>
   );

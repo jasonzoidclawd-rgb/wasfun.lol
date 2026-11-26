@@ -45,6 +45,12 @@ class ReplayClipTests(unittest.TestCase):
         ])
         self.assertEqual(rc.highlight_windows([], 2), [])
 
+    def test_multikill_windows_cover_the_run_up_and_the_last_banner(self):
+        # Only the target's own kills count: 306 and 315 (assist at 300 is not a kill) -> a double.
+        self.assertEqual(rc.kill_times(TIMELINE, 3), [95.0, 306.0, 315.0])
+        self.assertEqual(rc.multikill_windows(rc.kill_times(TIMELINE, 3)),
+                         [{"kills": [306.0, 315.0], "start": 300.0, "end": 322.0}])
+
     def test_recording_waits_for_an_idle_client(self):
         for phase in (None, "None", "EndOfGame"):
             self.assertTrue(rc.client_is_idle(phase))
@@ -93,9 +99,30 @@ class ReplayClipTests(unittest.TestCase):
             rows = rc.crawler_rows(path)
         self.assertEqual([game_id for game_id, _ in rows], ["42"])
 
-    def test_render_hides_every_name_surface(self):
-        for key in ("healthBarChampions", "interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
+    def test_render_hides_name_lists_but_keeps_health_bars(self):
+        # Jason 2026-11-25: without health bars "it's really hard to tell who's fighting who"
+        self.assertIs(rc.RENDER_SETTINGS["healthBarChampions"], True)
+        for key in ("interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
             self.assertIs(rc.RENDER_SETTINGS[key], False, key)
+
+    def test_player_names_over_health_bars_follow_game_cfg(self):
+        self.assertTrue(rc.summoner_names_shown("[HUD]\nShowSummonerNames=1\n"))
+        self.assertTrue(rc.summoner_names_shown("[HUD]\n"))
+        self.assertFalse(rc.summoner_names_shown("[HUD]\nShowSummonerNamesInScoreboard=1\nShowSummonerNames=0\n"))
+        self.assertTrue(rc.summoner_names_shown("[HUD]\nShowSummonerNames=0\nShowSummonerNames=1\n"))
+
+    def test_recording_fails_closed_without_explicit_name_hiding(self):
+        with self.assertRaisesRegex(SystemExit, "game.cfg was not found"):
+            rc.require_summoner_names_hidden(None)
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "game.cfg"
+            for text in ("[HUD]\n", "[HUD]\nShowSummonerNames=1\n",
+                         "[HUD]\nShowSummonerNames=0\nShowSummonerNames=1\n"):
+                cfg.write_text(text)
+                with self.assertRaisesRegex(SystemExit, "ShowSummonerNames=0"):
+                    rc.require_summoner_names_hidden(cfg)
+            cfg.write_text("[HUD]\nShowSummonerNames=0\n")
+            self.assertIsNone(rc.require_summoner_names_hidden(cfg))
 
     def test_announcements_and_the_hud_are_opt_in_and_names_stay_hidden(self):
         # Jason 2026-11-21: the penta needs the game's own announcement, and the build is read off the HUD
@@ -103,7 +130,7 @@ class ReplayClipTests(unittest.TestCase):
         shown = rc.render_settings(announce=True, hud=True)
         self.assertIs(shown["interfaceAnnounce"], True)
         self.assertIs(shown["interfaceFrames"], True)
-        for key in ("healthBarChampions", "interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
+        for key in ("interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
             self.assertIs(shown[key], False, key)
 
     def test_a_chosen_window_replaces_the_plan_and_gets_its_own_folder(self):

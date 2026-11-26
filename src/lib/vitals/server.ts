@@ -6,6 +6,7 @@ import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { readFile } from "node:fs/promises";
 import { readLiveActivity } from "./activity";
 import { loadRevenue } from "./revenue";
+import { loadChannels } from "./channels";
 import { readReports } from "./reports";
 import { adUnitId, adsensePublisherId } from "@/lib/ads/adsense";
 import { checkoutEnabled } from "@/lib/billing/config";
@@ -84,7 +85,7 @@ async function readHiddenGuides() {
 }
 
 export async function loadVitals(days: 7 | 30 | 90, country?: string) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, [behavior, retention]] = await Promise.all([
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, [behavior, retention], channels] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
@@ -95,8 +96,9 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
     loadGoogleAnalytics(days, country),
     readHiddenGuides().catch(() => null),
     loadBehaviorAndRetention(days),
+    loadChannels(days),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels, checkout: checkoutEnabled(), adsConfigured };
 }

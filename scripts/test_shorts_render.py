@@ -161,6 +161,29 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertTrue(700 < right - left < 800 and 0 <= left and right <= 1000 and 0 <= top and bottom <= 1000)
         self.assertEqual(render.punch_box(1.6, punches, 1000, 1000), (0, 0, 1000, 1000))  # back to the whole frame
 
+    def test_a_scene_transition_runs_only_at_its_start_and_only_when_asked(self):
+        # Jason 2026-11-25: the switch between gameplay (A-roll) and the card/build overlays (B-roll) needs transitions
+        self.assertIsNone(render.transition_progress({"kind": "clip"}, 0.0))  # old boards render unchanged
+        self.assertEqual(render.transition_progress({"transition": "whip"}, 0.0), ("whip", 0.0))
+        kind, k = render.transition_progress({"transition": {"kind": "zoom", "seconds": 0.4}}, 0.2)
+        self.assertEqual((kind, round(k, 3)), ("zoom", 0.5))
+        self.assertIsNone(render.transition_progress({"transition": "whip"}, render.TRANSITION_SECONDS))
+        with self.assertRaises(SystemExit):
+            render.transition_progress({"transition": "spin"}, 0.0)
+
+    def test_a_transition_starts_on_the_last_frame_and_ends_on_the_new_one(self):
+        from PIL import Image
+        prev, new = Image.new("RGB", (40, 20), (255, 0, 0)), Image.new("RGB", (40, 20), (0, 0, 255))
+        for kind in ("whip", "zoom", "flash"):
+            self.assertEqual(render.transition_frame(prev, new, kind, 0.0).tobytes(), prev.tobytes(), kind)
+            self.assertEqual(render.transition_frame(prev, new, kind, 1.0).tobytes(), new.tobytes(), kind)
+        # a whip slides the old picture out to the left while the new one comes in from the right
+        mid = render.transition_frame(prev, new, "whip", 0.5)
+        self.assertGreater(mid.getpixel((2, 10))[0], mid.getpixel((2, 10))[2])
+        self.assertGreater(mid.getpixel((37, 10))[2], mid.getpixel((37, 10))[0])
+        # a flash dips to white halfway
+        self.assertTrue(all(value > 200 for value in render.transition_frame(prev, new, "flash", 0.5).getpixel((20, 10))))
+
     def test_sound_effects_land_at_their_scene_time_in_the_film(self):
         # Jason 2026-11-21 docked v6 for having no sound effects or music
         scenes = [{"kind": "clip"}, {"kind": "clip", "sfx": [{"at": 0.6, "sound": "whoosh.wav", "volume": 0.8}]},
@@ -380,6 +403,16 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertLessEqual(xs[-1] + width, render.W)
             self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
         self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
+
+    def test_a_build_of_six_items_fits_the_width_and_clears_the_caption(self):
+        self.assertEqual(render.icon_grid(2)[0], 300)  # a pair keeps the large icons
+        for count in (1, 2, 3, 4, 6):
+            side, slots = render.icon_grid(count)
+            self.assertEqual(len(slots), count)
+            for x, dy in slots:
+                self.assertGreaterEqual(x, 0)
+                self.assertLessEqual(x + side, render.W)
+                self.assertLess(620 + dy + side + 45 + 30, 1330)  # label bottom stays above the headline caption
 
     def test_riot_card_text_keeps_the_games_colours_icons_and_breaks(self):
         # owner 2026-11-22: the cards should look identical to the game's; the text colours are Riot's stylesheet

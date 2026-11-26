@@ -1,0 +1,220 @@
+name: Android App Build
+
+# Builds the Android app in mobile/android (a Trusted Web Activity that opens
+# the live site) on the self-hosted Mac mini, then reads the APK back to check
+# that it opens the right site under the right package. Nothing is signed for
+# release, uploaded to Google Play or published. The first run installs JDK 17
+# and the Android SDK (command-line tools, one platform, one build-tools) for
+# the `ci` user, about 1 GB, reused by later runs. PR builds are copied to
+# /Users/Shared/wasfun-test-builds/android-pr-<n>/ (a separate folder, because
+# overlay-builds.yml empties pr-<n>/).
+#
+# Emulator smoke test (opt-in: the `android-smoke` label on a PR, or a manual
+# run): boots a headless Android emulator with Chrome, installs the APK, opens
+# the app and a deep link, and keeps screenshots next to the APK. The emulator
+# and its system image (about 3 GB) are removed again afterwards, because the
+# Mini's disk is shared with production.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - ".github/workflows/android-app.yml"
+      - "mobile/android/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android-app.yml"
+      - "mobile/android/**"
+
+concurrency:
+  group: android-app-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android app (debug APK)
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 45
+    env:
+      ANDROID_HOME: ${{ github.workspace }}/../.android-sdk
+      PLATFORM: platforms;android-36
+      BUILD_TOOLS: "36.0.0"
+      SMOKE: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'android-smoke') }}
+      SMOKE_IMAGE: system-images;android-35;google_apis_playstore;arm64-v8a
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5.0.1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK (first run only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$ANDROID_HOME"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            # Google's SDK index names the current command-line tools zip.
+            zip_name=$(curl -fsSL https://dl.google.com/android/repository/repository2-3.xml | /usr/bin/python3 -c '
+          import sys, xml.etree.ElementTree as ET
+          root = ET.fromstring(sys.stdin.read())
+          for pkg in root.iter("remotePackage"):
+              if pkg.get("path") != "cmdline-tools;latest":
+                  continue
+              for archive in pkg.iter("archive"):
+                  if archive.findtext("host-os") == "macosx":
+                      print(archive.find("complete").findtext("url"))
+                      sys.exit(0)
+          sys.exit("cmdline-tools;latest for macosx not in the SDK index")
+          ')
+            echo "command-line tools: $zip_name"
+            tmp=$(mktemp -d)
+            curl -fsSL -o "$tmp/tools.zip" "https://dl.google.com/android/repository/$zip_name"
+            unzip -q "$tmp/tools.zip" -d "$tmp"
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            rm -rf "$ANDROID_HOME/cmdline-tools/latest"
+            mv "$tmp/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            rm -rf "$tmp"
+          fi
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" --install "$PLATFORM" "build-tools;$BUILD_TOOLS" > /dev/null
+          "$sdkmanager" --list_installed | /usr/bin/grep -E "platforms|build-tools"
+          du -sh "$ANDROID_HOME"
+
+      - name: Build debug APK
+        working-directory: mobile/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon assembleDebug
+          ls -l app/build/outputs/apk/debug/
+
+      # Reads the built APK, not the source: the package, the launcher label
+      # and the URL the app opens must be the ones twa.json names.
+      - name: Inspect APK
+        working-directory: mobile/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          aapt2="$ANDROID_HOME/build-tools/$BUILD_TOOLS/aapt2"
+          read -r pkg host path label <<< "$(/usr/bin/python3 -c 'import json; t = json.load(open("twa.json")); print(t["packageId"], t["host"], t["launchPath"], t["launcherName"])')"
+          badging=$("$aapt2" dump badging "$apk")
+          echo "$badging" | /usr/bin/grep -E "^(package|application-label|launchable-activity|sdkVersion|targetSdkVersion)"
+          echo "$badging" | /usr/bin/grep -q "^package: name='$pkg'" || { echo "::error::package is not $pkg"; exit 1; }
+          echo "$badging" | /usr/bin/grep -q "^application-label:'$label'" || { echo "::error::launcher label is not $label"; exit 1; }
+          echo "$badging" | /usr/bin/grep -q "launchable-activity: name='com.google.androidbrowserhelper.trusted.LauncherActivity'" || { echo "::error::launcher is not the TWA LauncherActivity"; exit 1; }
+          tree=$("$aapt2" dump xmltree --file AndroidManifest.xml "$apk")
+          echo "$tree" | /usr/bin/grep -q "\"https://$host$path\"" || { echo "::error::DEFAULT_URL is not https://$host$path"; exit 1; }
+          echo "$tree" | /usr/bin/grep -q "\"$host\"" || { echo "::error::no https link filter for $host"; exit 1; }
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | /usr/bin/grep -E "Signer #1 certificate (DN|SHA-256)"
+          echo "::notice title=APK::$pkg opens https://$host$path ($(/usr/bin/stat -f %z "$apk") bytes, debug-signed)"
+
+      - name: Emulator smoke test
+        if: env.SMOKE == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          avdmanager="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$sdkmanager" --install emulator platform-tools "$SMOKE_IMAGE" > /dev/null
+          echo no | "$avdmanager" create avd -n wasfun-smoke -k "$SMOKE_IMAGE" -d pixel_7 --force > /dev/null
+          "$ANDROID_HOME/emulator/emulator" -avd wasfun-smoke -no-window -no-audio -no-snapshot -no-boot-anim \
+            -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          "$adb" wait-for-device
+          for i in $(seq 1 90); do
+            [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+            sleep 5
+          done
+          [ "$("$adb" shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 "$RUNNER_TEMP/emulator.log"; echo "::error::emulator did not boot"; exit 1; }
+          "$adb" shell settings put global window_animation_scale 0
+          "$adb" shell pm list packages | /usr/bin/grep -E "chrome|webview" || true
+          "$adb" shell dumpsys package com.android.chrome | /usr/bin/grep -m1 versionName || true
+          "$adb" install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          # A fresh emulator's Chrome shows its first-run screens, which a
+          # phone that already uses Chrome never does: skip them.
+          "$adb" shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+          "$adb" shell chmod 644 /data/local/tmp/chrome-command-line
+          "$adb" shell am set-debug-app --persistent com.android.chrome
+          "$adb" shell am force-stop com.android.chrome
+          skip_fre() {
+            for i in 1 2 3 4 5; do
+              top=$("$adb" shell dumpsys activity activities | /usr/bin/grep topResumedActivity || true)
+              case "$top" in *firstrun*) ;; *) return 0 ;; esac
+              "$adb" shell uiautomator dump /sdcard/ui.xml > /dev/null
+              point=$("$adb" exec-out cat /sdcard/ui.xml | /usr/bin/python3 -c '
+          import re, sys
+          ui = sys.stdin.read()
+          for label in ("Use without an account", "No thanks", "Accept & continue", "Skip", "Got it", "Done"):
+              m = re.search(r"text=\"" + re.escape(label) + r"\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", ui)
+              if m:
+                  x1, y1, x2, y2 = map(int, m.groups())
+                  print((x1 + x2) // 2, (y1 + y2) // 2, label)
+                  break
+          ')
+              echo "first-run screen: tap ${point:-nothing found}"
+              [ -n "$point" ] || return 0
+              "$adb" shell input tap $(echo "$point" | cut -d' ' -f1-2)
+              sleep 4
+            done
+          }
+          shots="$RUNNER_TEMP/smoke" && mkdir -p "$shots"
+          shot() {
+            "$adb" exec-out screencap -p > "$shots/$1.png"
+            "$adb" shell dumpsys activity activities | /usr/bin/grep -m2 -E "topResumedActivity|mResumedActivity" || true
+            # A small copy in the log, so a reviewer without access to the Mini can see it.
+            /usr/bin/sips -s format jpeg -s formatOptions 60 --resampleWidth 360 "$shots/$1.png" --out "$shots/$1-small.jpg" > /dev/null
+            echo "BEGIN-SHOT $1"; /usr/bin/base64 -b 4000 -i "$shots/$1-small.jpg"; echo "END-SHOT $1"
+          }
+          "$adb" shell am start -W -n lol.wasfun.app/com.google.androidbrowserhelper.trusted.LauncherActivity
+          sleep 10
+          skip_fre
+          sleep 20
+          shot 1-launch
+          "$adb" shell am start -W -a android.intent.action.VIEW -d "https://wasfun.lol/zh-TW/augments" lol.wasfun.app
+          sleep 5
+          skip_fre
+          sleep 20
+          shot 2-zh-TW-augments
+          "$adb" logcat -d | /usr/bin/grep -iE "TwaLauncher|TrustedWebActivity|androidbrowserhelper|FATAL" | tail -20 || true
+
+      - name: Remove emulator
+        if: always() && env.SMOKE == 'true'
+        shell: bash
+        run: |
+          "$ANDROID_HOME/platform-tools/adb" emu kill 2>/dev/null || true
+          sleep 5
+          pkill -f "qemu-system.*wasfun-smoke" 2>/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" delete avd -n wasfun-smoke 2>/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --uninstall "$SMOKE_IMAGE" emulator > /dev/null 2>&1 || true
+          rm -rf "$HOME/.android/avd/wasfun-smoke.avd" "$HOME/.android/avd/wasfun-smoke.ini"
+          du -sh "$ANDROID_HOME" 2>/dev/null || true
+
+      - name: Keep test build
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          shared="/Users/Shared/wasfun-test-builds/android-pr-$PR_NUMBER"
+          mkdir -p "$shared"
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk "$shared/wasfun-android-debug.apk"
+          echo "${HEAD_SHA:0:7}" > "$shared/commit.txt"
+          if [ -d "$RUNNER_TEMP/smoke" ]; then cp "$RUNNER_TEMP"/smoke/*.png "$shared/"; fi
+          chmod -R a+rX "$shared"
+          ls -l "$shared"
+          echo "::notice title=Test build::$shared/wasfun-android-debug.apk"

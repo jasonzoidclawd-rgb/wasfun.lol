@@ -8,6 +8,14 @@
       "what": "Augment pages: key points and builds on the first screen; key points on 7 more augments",
       "template": "augment",
       "metrics": ["scroll", "engaged_seconds"]
+    },
+    {
+      "id": "community links",
+      "shipped": "2026-11-26",
+      "live": "2026-11-27",
+      "what": "Home and footer link to the WASFUN.LOL Discord and the reader's YouTube channel",
+      "template": "home",
+      "metrics": ["next_page", "engaged_seconds"]
     }
   ]
 }

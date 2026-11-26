@@ -90,3 +90,6 @@
 .tableWrap h4 { margin-top: 12px; }
 .list { list-style: disc; padding-left: 1.2em; display: grid; gap: 6px; }
 .main section .panel, .main section > .pair { margin-top: 12px; }
+.subhead { font-size: 1.06rem; font-weight: 600; margin-block: 16px 4px; }
+.textTable table { min-width: 620px; }
+.textTable :is(th, td) { text-align: left; vertical-align: top; }

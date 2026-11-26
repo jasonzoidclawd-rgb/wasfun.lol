@@ -5,7 +5,7 @@ import { donateEnabled } from "@/lib/plans/flags";
  * http:// link, a look-alike domain) counts as unset, so the button never
  * sends a visitor somewhere unexpected.
  */
-const HOSTS = new Set([
+export const DONATE_HOSTS: ReadonlySet<string> = new Set([
   "ko-fi.com",
   "buymeacoffee.com",
   "www.buymeacoffee.com",
@@ -29,7 +29,7 @@ export function donateLink(value: string | undefined): string | null {
     return null;
   }
   if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
-  if (!HOSTS.has(url.hostname)) return null;
+  if (!DONATE_HOSTS.has(url.hostname)) return null;
   if (url.hostname === "github.com" && !/^\/sponsors\/[^/]+/.test(url.pathname)) return null;
   if (url.pathname === "/" || url.pathname === "") return null;
   return url.toString();

@@ -18,9 +18,11 @@ client. A replay is a finished game; the Replay API is Riot's own interface for
 filming replays. The games come from the TW crawler's local database
 (scripts/lcu_crawler.py), whose LCU reading of strangers' histories is the
 owner-accepted risk recorded there. Published clips must not show other
-players' names: the render settings below hide the champion health bars (the
-names sit on them), kill callouts, chat and scoreboard. Review the first clips
-by eye before posting anything.
+players' names: the render settings below hide kill callouts, chat and the
+scoreboard. Champion health bars stay on (Jason 2026-11-25: without them fights
+are "really hard to tell who's fighting who"); the name above each bar is the
+player's unless game.cfg has ShowSummonerNames=0, so `record` warns when it is 1.
+Review the first clips by eye before posting anything.
 
 Replays only play on the client's current patch, so a game must be recorded in
 the same patch it was played in.
@@ -52,6 +54,7 @@ from pathlib import Path
 from typing import Callable, Protocol
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shorts_taste_check import CHAIN_LEAD_S, CHAIN_TAIL_S, multikill_chains  # noqa: E402
 from lcu_crawler import (  # noqa: E402
     DEFAULT_STATE_DIR,
     LcuHttp,
@@ -79,12 +82,13 @@ LEAD_S = 8
 TAIL_S = 4
 MAX_CLIP_S = 40
 
-# Names sit on the champion health bars; callouts, chat and the scoreboard also
-# print names. Everything that can show another player's name is off.
+# Callouts, chat and the scoreboard print names: off. Health bars are on so a fight
+# shows who is on which team (Jason 2026-11-25); their name label follows game.cfg
+# ShowSummonerNames (see summoner_names_shown).
 RENDER_SETTINGS = {
     "cameraAttached": True,
     "cameraMode": "top",
-    "healthBarChampions": False,
+    "healthBarChampions": True,
     "interfaceAll": True,
     "interfaceAnnounce": False,
     "interfaceChat": False,
@@ -177,6 +181,25 @@ def takedown_times(timeline: dict, participant_id: int) -> list[float]:
                 if isinstance(stamp, (int, float)) and stamp >= 0:
                     times.append(stamp / 1000)
     return sorted(times)
+
+
+def kill_times(timeline: dict, participant_id: int) -> list[float]:
+    """Game seconds of every champion kill the participant made (not assists): the multikill banners."""
+    times = []
+    for frame in timeline.get("frames") or []:
+        for event in frame.get("events") or []:
+            stamp = event.get("timestamp")
+            if (event.get("type") == "CHAMPION_KILL" and event.get("killerId") == participant_id
+                    and isinstance(stamp, (int, float)) and stamp >= 0):
+                times.append(stamp / 1000)
+    return sorted(times)
+
+
+def multikill_windows(kills: list[float]) -> list[dict]:
+    """A recording window per multikill: the run-up before the first kill through the last banner,
+    with margin over what shorts_taste_check requires. Longer than MAX_CLIP_S: record it back to back."""
+    return [{"kills": chain, "start": round(chain[0] - CHAIN_LEAD_S - 3, 1), "end": round(chain[-1] + CHAIN_TAIL_S + 2, 1)}
+            for chain in multikill_chains(kills)]
 
 
 def highlight_windows(times: list[float], count: int, duration: float | None = None) -> list[dict]:
@@ -484,6 +507,22 @@ def find_game_cfg() -> Path | None:
     return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
 
 
+def summoner_names_shown(text: str) -> bool:
+    """True unless exactly one explicit ShowSummonerNames=0 setting is present."""
+    values = re.findall(r"(?mi)^\s*ShowSummonerNames\s*=\s*([01])\s*$", text)
+    return values != ["0"]
+
+
+def require_summoner_names_hidden(cfg: Path | None) -> None:
+    """Refuse to record with health bars unless the name-hiding setting is explicit."""
+    if cfg is None:
+        raise SystemExit("cannot verify player-name privacy: game.cfg was not found; "
+                         "refusing to record with champion health bars on")
+    if summoner_names_shown(cfg.read_text(errors="replace")):
+        raise SystemExit(f"{cfg} must contain exactly one ShowSummonerNames=0 setting; "
+                         "refusing to record with champion health bars on")
+
+
 def wait_for(check: Callable[[], bool], timeout: float, step: float = 2.0, sleep=time.sleep) -> bool:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -593,7 +632,10 @@ def cmd_record(args) -> int:
     if chosen:
         windows = [chosen]
     settings = render_settings(args.announce, args.hud)
-    plan = {"gameId": args.game, "champion": args.champion, "windows": windows, "render": settings}
+    if not args.dry_run and windows:
+        require_summoner_names_hidden(find_game_cfg())
+    plan = {"gameId": args.game, "champion": args.champion, "windows": windows,
+            "multikills": multikill_windows(kill_times(timeline, target["participantId"])), "render": settings}
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if args.dry_run or not windows:
         return 0
