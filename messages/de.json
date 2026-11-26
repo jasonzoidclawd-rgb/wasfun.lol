@@ -560,7 +560,10 @@
     "eligibleRule": "Das Spiel veröffentlicht nicht, wer es bekommen kann oder welche Fähigkeiten zählen. Diese Liste stammt aus gespielten Partien, nicht aus Riots Daten.",
     "eligibleSpinNote": "Hervorgehobene Fähigkeiten sind die, deren Riot-Beschreibung sagt, dass sie wirbeln ({marked} Champions).",
     "eligibleWikiNote": "Mit † markierte Fähigkeiten stehen auf der Community-Liste des LoL Wiki, mit ? markierte stehen dort als noch zu testen. Keine davon wurde im Spiel getestet.",
-    "newSince": "Neu in {patch}"
+    "newSince": "Neu in {patch}",
+    "nextTitle": "Am häufigsten mit {name} gespielt",
+    "nextPlan": "Build-Plan für {champion}",
+    "nextSource": "nach Spielen auf {source}"
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { computeAugmentChampions, computeAugmentRoles, offeredCounts, restrictedChampions, restrictedTo, type AugmentChampionsFeed } from "@/lib/augments/augment-champions";
+import { mostPlayedChampions } from "@/lib/augments/augment-champions";
 
 const feed = (rows: Record<string, { winRate: number; games: number; stages?: Record<string, { winRate: number; games: number }> }>): AugmentChampionsFeed => ({
   semantics: { "augments[].winRate": { status: "champion-specific" } },
@@ -117,5 +118,27 @@ describe("an augment by role", () => {
     const f = feed({ yi: { winRate: 61, games: 1000 }, zac: { winRate: 50, games: 1000 } });
     f.semantics = { "augments[].winRate": { status: "global-copy" } };
     expect(computeAugmentRoles(f, "Aug", 55, roleOf)).toEqual([]);
+  });
+});
+
+describe("most played champions (the augment page's next step)", () => {
+  const feed = (status = "champion-specific") => ({
+    semantics: { "augments[].winRate": { status } },
+    champions: {
+      jhin: { augments: [{ augmentId: "WeaponOfDestiny", winRate: 48, games: 9000 }] },
+      karthus: { augments: [{ augmentId: "WeaponOfDestiny", winRate: 55, games: 12000 }] },
+      vayne: { augments: [{ augmentId: "WeaponOfDestiny", winRate: 60, games: 500 }] },
+      teemo: { augments: [{ augmentId: "WeaponOfDestiny", winRate: 70, games: 120 }, { augmentId: "Other", games: 99999 }] },
+      zed: { augments: [{ augmentId: "WeaponOfDestiny", games: 7000 }] },
+    },
+  });
+
+  test("orders champions by games with the augment, never by win rate, above the data floor", () => {
+    expect(mostPlayedChampions(feed(), "WeaponOfDestiny", 3, 400)).toEqual(["karthus", "jhin", "zed"]);
+    expect(mostPlayedChampions(feed(), "WeaponOfDestiny", 9, 400)).toEqual(["karthus", "jhin", "zed", "vayne"]);
+  });
+
+  test("lists nobody when the feed's rows are not the champion's own", () => {
+    expect(mostPlayedChampions(feed("global"), "WeaponOfDestiny", 3, 400)).toEqual([]);
   });
 });

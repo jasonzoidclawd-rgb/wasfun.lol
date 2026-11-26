@@ -560,7 +560,10 @@
     "eligibleRule": "Gra nie podaje, kto może to dostać ani które umiejętności się liczą, więc ta lista pochodzi z rozegranych meczów, a nie z danych Riot.",
     "eligibleSpinNote": "Wyróżnione umiejętności to te, których opis Riot mówi, że wirują ({marked} bohaterów).",
     "eligibleWikiNote": "Umiejętności oznaczone † są na liście społeczności LoL Wiki, a oznaczone ? figurują tam jako czekające na test. Żadna nie została sprawdzona w grze.",
-    "newSince": "Nowość w {patch}"
+    "newSince": "Nowość w {patch}",
+    "nextTitle": "Najczęściej grani z {name}",
+    "nextPlan": "Plan buildu: {champion}",
+    "nextSource": "według gier na {source}"
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

@@ -33,6 +33,18 @@
         "next_page",
         "engaged_seconds"
       ]
+    },
+    {
+      "id": "augment next step",
+      "shipped": "2026-11-27",
+      "live": "2026-11-28",
+      "what": "Augment pages: the header ends with build-plan links for the three champions that play the augment most (provider game counts, no rate shown)",
+      "template": "augment",
+      "metrics": [
+        "next_page",
+        "section:next",
+        "engaged_seconds"
+      ]
     }
   ]
 }

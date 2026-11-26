@@ -560,7 +560,10 @@
     "eligibleRule": "Oyun kimin alabileceğini ya da hangi yeteneklerin sayıldığını açıklamıyor; bu liste Riot verisinden değil, oynanmış maçlardan geliyor.",
     "eligibleSpinNote": "Vurgulanan yetenekler, Riot açıklamasında döndüğü yazanlardır ({marked} şampiyon).",
     "eligibleWikiNote": "† işaretli yetenekler LoL Wiki'nin topluluk listesinde yer alır, ? işaretliler orada test bekliyor olarak geçer. Hiçbiri oyun içinde test edilmedi.",
-    "newSince": "{patch} ile yeni"
+    "newSince": "{patch} ile yeni",
+    "nextTitle": "{name} ile en çok oynananlar",
+    "nextPlan": "{champion} build planı",
+    "nextSource": "{source} maç sayısına göre"
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

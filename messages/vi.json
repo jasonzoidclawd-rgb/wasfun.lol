@@ -560,7 +560,10 @@
     "eligibleRule": "Trò chơi không công bố tướng nào nhận được hay kỹ năng nào được tính, nên danh sách này lấy từ các trận đã chơi, không phải dữ liệu của Riot.",
     "eligibleSpinNote": "Kỹ năng được làm nổi bật là kỹ năng mà mô tả của Riot nói là xoay ({marked} tướng).",
     "eligibleWikiNote": "Kỹ năng có dấu † nằm trong danh sách cộng đồng của LoL Wiki, dấu ? là kỹ năng Wiki ghi đang chờ kiểm tra. Chưa kỹ năng nào được kiểm tra trong trận.",
-    "newSince": "Mới ở {patch}"
+    "newSince": "Mới ở {patch}",
+    "nextTitle": "Chơi nhiều nhất với {name}",
+    "nextPlan": "Lối lên đồ {champion}",
+    "nextSource": "theo số trận trên {source}"
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",

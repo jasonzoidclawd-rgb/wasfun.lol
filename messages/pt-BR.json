@@ -560,7 +560,10 @@
     "eligibleRule": "O jogo não divulga quem pode recebê-lo nem quais habilidades contam, então esta lista vem de partidas jogadas, não dos dados da Riot.",
     "eligibleSpinNote": "As habilidades destacadas são as que a descrição da Riot diz que giram ({marked} campeões).",
     "eligibleWikiNote": "As habilidades com † estão na lista da comunidade da LoL Wiki, e as com ? aparecem lá como pendentes de teste. Nenhuma foi testada no jogo.",
-    "newSince": "Novo em {patch}"
+    "newSince": "Novo em {patch}",
+    "nextTitle": "Mais jogado com {name}",
+    "nextPlan": "Plano de build de {champion}",
+    "nextSource": "por partidas no {source}"
   },
   "items": {
     "title": "Itens do ARAM: Desordem",

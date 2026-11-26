@@ -478,7 +478,10 @@
     "eligibleRule": "誰が獲得できるか、どのスキルが対象かはゲーム側で公開されていません。このリストは Riot のデータではなく、実際の試合記録によるものです。",
     "eligibleSpinNote": "強調表示のスキルは、Riot のスキル説明に「回転」と書かれているものです（{marked} 体）。",
     "eligibleWikiNote": "† 付きのスキルは LoL Wiki のコミュニティ一覧に載っているもの、? 付きは Wiki で検証待ちとされているものです。どれもゲーム内では検証されていません。",
-    "newSince": "{patch} で新登場"
+    "newSince": "{patch} で新登場",
+    "nextTitle": "{name}を最も多く使うチャンピオン",
+    "nextPlan": "{champion} のビルドプラン",
+    "nextSource": "{source} の試合数順"
   },
   "items": {
     "title": "ランダムミッド：メイヘム アイテム",

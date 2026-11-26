@@ -221,3 +221,25 @@ export function computeAugmentRoles(
     })
     .sort((a, b) => b.wr - a.wr || b.champions - a.champions);
 }
+
+/**
+ * The champions that play an augment most, by the provider's game count with
+ * it (no rate is read or shown), for the augment page's first-screen next step:
+ * their build plans. Only when the feed's rows are each champion's own.
+ */
+export function mostPlayedChampions(feed: AugmentChampionsFeed, augmentId: string, count: number, minGames: number): string[] {
+  if (feed.semantics?.["augments[].winRate"]?.status !== "champion-specific") return [];
+  const rows: { slug: string; games: number }[] = [];
+  for (const [slug, champion] of Object.entries(feed.champions)) {
+    const row = champion.augments?.find((r) => r.augmentId === augmentId);
+    if (typeof row?.games === "number" && row.games >= minGames) rows.push({ slug, games: row.games });
+  }
+  return rows.sort((a, b) => b.games - a.games || a.slug.localeCompare(b.slug)).slice(0, count).map((r) => r.slug);
+}
+
+/** mostPlayedChampions from the build feed; nothing with the augment-stats kill switch on. */
+export function loadMostPlayedChampions(augmentId: string, count = 3): string[] {
+  if (!augmentStatsEnabled()) return [];
+  const feed = loadBuildFeed<AugmentChampionsFeed>();
+  return feed ? mostPlayedChampions(feed, augmentId, count, PICK_MIN_GAMES) : [];
+}
