@@ -24,10 +24,20 @@ jobs:
     runs-on: [self-hosted, macOS, wasfun-ci]
     timeout-minutes: 10
     steps:
+      # The runners share one work folder across workflows. A sparse checkout
+      # here (2026-11-27 03:46Z) left that folder holding only this script and
+      # broke every later CI job on the runner, so: a plain checkout, after
+      # undoing any sparse setting a past run left behind.
+      - name: Undo a sparse checkout left in the shared work folder
+        run: |
+          if [ -d .git ]; then
+            git sparse-checkout disable 2>/dev/null || true
+            git config --unset-all core.sparseCheckout 2>/dev/null || true
+            git config --unset-all core.sparseCheckoutCone 2>/dev/null || true
+            rm -f .git/info/sparse-checkout
+          fi
+
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: scripts/feedback_to_issues.mjs
-          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-node@v5.0.0
         with:
