@@ -166,9 +166,9 @@ function valueAt(messages: unknown, key: string): unknown {
 }
 
 // The whole catalog is about 34 KB gzipped in every page's Flight data (en,
-// 2026-11-27 build). Pages Google crawls in every language get a scoped copy.
-describe("crawled pages send a scoped catalog", () => {
-  for (const route of ["page.tsx", "champions/[slug]/plan/page.tsx", "champions/(list)/page.tsx", "augments/(list)/page.tsx", "items/(list)/page.tsx"]) {
+// 2026-11-27 build). Every page, crawled or not, gets a scoped copy.
+describe("no page sends the whole catalog", () => {
+  for (const route of routes(path.join(root, "app/[locale]")).map((file) => path.relative(path.join(root, "app/[locale]"), file))) {
     it(route, () => {
       expect(routeScope(path.join(root, "app/[locale]", route))).not.toBe("full");
     });
@@ -177,7 +177,10 @@ describe("crawled pages send a scoped catalog", () => {
     const messages = JSON.parse(readFileSync("messages/en.json", "utf8"));
     for (const scope of CLIENT_MESSAGE_SCOPES) {
       const scoped = clientMessages(messages, scope);
-      for (const unrelated of ["metadata", "privacy", "damageSim"]) expect(scoped, `${scope}: ${unrelated}`).not.toHaveProperty(unrelated);
+      for (const unrelated of ["metadata", "privacy", "damageSim"]) {
+        if (scope === unrelated) continue;
+        expect(scoped, `${scope}: ${unrelated}`).not.toHaveProperty(unrelated);
+      }
       expect(JSON.stringify(scoped).length, scope).toBeLessThan(JSON.stringify(messages).length / 2);
     }
   });

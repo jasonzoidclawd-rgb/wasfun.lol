@@ -25,7 +25,7 @@ export default async function FeedbackPage({ params }: { params: Promise<{ local
   const tn = await getTranslations("nav");
   const discord = communityLinks(locale).find((link) => link.channel === "discord")!.href;
   return (
-    <ClientMessages><section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
+    <ClientMessages scope="feedback"><section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
       <div className="bc-kicker">{tn("tools")}</div>
       <h1 className="mt-2.5 font-display text-[clamp(40px,7vw,84px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">
         {t("title")}

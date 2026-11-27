@@ -39,6 +39,14 @@ const SCOPE_KEYS = {
   championList: { tierList: null },
   augmentList: { augList: null, gameTooltip: null, pick: null },
   itemList: { items: null },
+  planPicker: { planMeter: ["filterChamps", "openedToday", "pickerLead", "pickerTitle"] },
+  feedback: { feedback: null },
+  account: {
+    member: ["currentGame", "savedEmpty", "savedExtraPick", "savedGame", "savedPick", "savedTitle"],
+    memberPage: null,
+  },
+  damageSim: { damageSim: null },
+  pick: { itemBuild: null, pick: null },
 } satisfies Record<string, Keys>;
 
 export type ClientMessageScope = keyof typeof SCOPE_KEYS;
