@@ -13,6 +13,7 @@
 
 use crate::calibration::Rect;
 use serde::Serialize;
+use std::time::{Duration, Instant};
 
 #[cfg(target_os = "macos")]
 mod macos;
@@ -73,6 +74,63 @@ pub fn plan_overlay(game: Option<&GameWindow>) -> OverlayPlan {
     }
 }
 
+/// How long the follow loops wait before looking at the window again. The
+/// overlay trails the window by up to this long when the player drags or
+/// resizes it, or switches to it, so it is short while the window is in front
+/// and the player can see the overlay, longer while it is behind something
+/// (a quick look is still wanted for the switch back), and a second when there
+/// is no window at all (League is not running; nothing to follow). One look
+/// took about 0.15 ms on the Mac mini with 13 windows on screen (Nov 27 2026,
+/// `measure_one_look` in `macos.rs`), so 50 ms is a fraction of a percent of a core.
+pub const POLL_FRONT: Duration = Duration::from_millis(50);
+pub const POLL_BEHIND: Duration = Duration::from_millis(250);
+pub const POLL_ABSENT: Duration = Duration::from_millis(1000);
+
+/// Even when the window has not moved, the overlay is put on top again this
+/// often (the game can raise itself above it, and the hide key shows it again
+/// by this route).
+pub const PLACE_REFRESH: Duration = Duration::from_millis(1000);
+
+/// The wait before the next look at `window`.
+pub fn poll_interval(window: Option<&GameWindow>) -> Duration {
+    match window {
+        Some(window) if window.foreground => POLL_FRONT,
+        Some(_) => POLL_BEHIND,
+        None => POLL_ABSENT,
+    }
+}
+
+/// Where a follow loop last put its overlay window and when, so that the
+/// operating system is asked to move it only when the game window moved (at
+/// once) or as a refresh, not on every fast look.
+#[derive(Default)]
+pub struct Placement {
+    last: Option<(Rect, Instant)>,
+}
+
+impl Placement {
+    /// Whether the window should be put on `rect` now: it is not where it was
+    /// last put, or that was a refresh ago.
+    pub fn due(&self, rect: &Rect, now: Instant) -> bool {
+        match &self.last {
+            Some((last, at)) => last != rect || now.saturating_duration_since(*at) >= PLACE_REFRESH,
+            None => true,
+        }
+    }
+
+    /// Records that the window was put on `rect` at `now` (also when the
+    /// attempt failed, so a failure is retried at the refresh pace, not every look).
+    pub fn placed(&mut self, rect: &Rect, now: Instant) {
+        self.last = Some((rect.clone(), now));
+    }
+
+    /// Records that the window is now hidden; true when it was shown before,
+    /// that is, when the window has to be hidden.
+    pub fn cleared(&mut self) -> bool {
+        self.last.take().is_some()
+    }
+}
+
 /// The in-game window right now, or `None` when it is absent or minimised.
 #[cfg(target_os = "windows")]
 pub fn find() -> Option<GameWindow> {
@@ -120,7 +178,8 @@ pub fn get_game_window_state() -> Option<GameWindowState> {
     }
 }
 
-/// Windows and macOS: follow the game window once a second.
+/// Windows and macOS: follow the game window (every `POLL_FRONT` while it is
+/// in front, see `poll_interval`).
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub fn start_follow_loop(app: tauri::AppHandle) {
     std::thread::spawn(move || follow_loop(app));
@@ -144,7 +203,6 @@ pub(crate) fn place(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), St
 
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 fn follow_loop(app: tauri::AppHandle) {
-    use std::time::Duration;
     use tauri::{Emitter, Manager};
 
     // Start hidden and click-through; the loop shows it over the game.
@@ -154,21 +212,29 @@ fn follow_loop(app: tauri::AppHandle) {
     }
 
     let mut last: Option<GameWindowState> = None;
+    let mut placement = Placement::default();
     loop {
         let game = find();
 
         if let Some(window) = app.get_webview_window("overlay") {
-            match plan_overlay(game.as_ref()) {
-                OverlayPlan::Show(_) if crate::visibility::is_hidden(&app) => {
-                    let _ = window.hide();
-                }
-                OverlayPlan::Show(rect) => {
+            // The hide key keeps the overlay off until pressed again.
+            let wanted = match plan_overlay(game.as_ref()) {
+                OverlayPlan::Show(rect) if !crate::visibility::is_hidden(&app) => Some(rect),
+                _ => None,
+            };
+            let now = Instant::now();
+            match wanted {
+                Some(rect) if placement.due(&rect, now) => {
                     if let Err(error) = place(&window, &rect) {
                         eprintln!("{error}");
                     }
+                    placement.placed(&rect, now);
                 }
-                OverlayPlan::Hide => {
-                    let _ = window.hide();
+                Some(_) => {}
+                None => {
+                    if placement.cleared() {
+                        let _ = window.hide();
+                    }
                 }
             }
         }
@@ -179,7 +245,7 @@ fn follow_loop(app: tauri::AppHandle) {
             last = Some(state);
         }
 
-        std::thread::sleep(Duration::from_millis(1000));
+        std::thread::sleep(poll_interval(game.as_ref()));
     }
 }
 
@@ -214,6 +280,50 @@ mod tests {
     #[test]
     fn hides_while_the_game_window_is_tiny() {
         assert_eq!(plan_overlay(Some(&window(300, 200, true))), OverlayPlan::Hide);
+    }
+
+    #[test]
+    fn looks_often_while_the_game_is_in_front_less_when_behind_and_rarely_when_absent() {
+        assert_eq!(poll_interval(Some(&window(1920, 1080, true))), POLL_FRONT);
+        assert_eq!(poll_interval(Some(&window(1920, 1080, false))), POLL_BEHIND);
+        assert_eq!(poll_interval(None), POLL_ABSENT);
+        assert!(POLL_FRONT < POLL_BEHIND && POLL_BEHIND < POLL_ABSENT);
+        // The overlay trails a move by at most one wait; it was a second before.
+        assert!(POLL_FRONT <= Duration::from_millis(50));
+    }
+
+    #[test]
+    fn moves_the_overlay_at_once_when_the_game_moves_and_refreshes_when_it_does_not() {
+        let rect = |x: i32| Rect { x, y: 50, width: 1920, height: 1080 };
+        let start = Instant::now();
+        let mut placement = Placement::default();
+
+        // Nothing placed yet.
+        assert!(placement.due(&rect(100), start));
+        placement.placed(&rect(100), start);
+
+        // Still, a moment later: left alone. Moved: placed at once.
+        assert!(!placement.due(&rect(100), start + POLL_FRONT));
+        assert!(placement.due(&rect(140), start + POLL_FRONT));
+
+        // Still after a refresh: put on top again.
+        assert!(!placement.due(&rect(100), start + PLACE_REFRESH - Duration::from_millis(1)));
+        assert!(placement.due(&rect(100), start + PLACE_REFRESH));
+    }
+
+    #[test]
+    fn hides_the_window_once_and_places_it_again_when_it_returns() {
+        let rect = Rect { x: 0, y: 0, width: 1920, height: 1080 };
+        let start = Instant::now();
+        let mut placement = Placement::default();
+        assert!(!placement.cleared(), "nothing was shown, nothing to hide");
+
+        placement.placed(&rect, start);
+        assert!(placement.cleared(), "it was shown, so it is hidden now");
+        assert!(!placement.cleared(), "hidden already: not hidden again on every look");
+
+        // Back in front at the same place a moment later: placed at once.
+        assert!(placement.due(&rect, start + POLL_FRONT));
     }
 
     #[test]

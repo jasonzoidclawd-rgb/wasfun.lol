@@ -181,6 +181,36 @@ pub fn place_overlay(window: &tauri::WebviewWindow, rect: &Rect) -> Result<(), S
 mod tests {
     use super::*;
 
+    /// What one look at the window list costs on this Mac, to choose how often
+    /// the follow loop may look: `cargo test --release measure_one_look --
+    /// --ignored --nocapture` on a desktop with the usual apps open. (Titles
+    /// are empty unless the terminal has Screen Recording; the cost differs little.)
+    #[test]
+    #[ignore = "a measurement on a real desktop, not a check"]
+    fn measure_one_look() {
+        use std::time::{Duration, Instant};
+
+        let own_pid = std::process::id() as i32;
+        let mut times: Vec<Duration> = Vec::new();
+        let mut listed = 0;
+        for _ in 0..300 {
+            let start = Instant::now();
+            let windows = on_screen_windows();
+            let _ = pick_game_window(&windows, own_pid);
+            let _ = pick_client_window(&windows, own_pid);
+            times.push(start.elapsed());
+            listed = windows.len();
+        }
+        times.sort();
+        let at = |part: usize| times[times.len() * part / 100];
+        println!(
+            "one look: {listed} windows listed, median {:?}, 90th {:?}, worst {:?}",
+            at(50),
+            at(90),
+            times[times.len() - 1]
+        );
+    }
+
     #[test]
     fn flips_y_to_the_appkit_origin() {
         let rect = Rect { x: 100, y: 50, width: 1280, height: 720 };
