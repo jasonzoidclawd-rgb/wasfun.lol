@@ -125,13 +125,15 @@ describe("pick-rate surfaces are coverage-gated", () => {
     expect(source).not.toMatch(/pick_rate[\s\S]{0,60}"—"/);
   });
 
-  test("the champions index meta description is chosen by coverage level", () => {
+  // The page's tier list renders no pick rate (live /champions 2026-11-27 promised them
+  // with full coverage while showing none), so its description never claims one.
+  test("the champions index meta description claims no pick rates", () => {
     const source = readSource("src/app/[locale]/champions/(list)/page.tsx");
+    const tierList = readSource("src/components/champions/BroadcastTierList.tsx");
 
-    expect(source).toContain("pickRateCoverageLevel(champions)");
-    expect(source).toContain('none: t("metaDescriptionNoPickRate")');
-    expect(source).toContain('partial: t("metaDescriptionPartialPickRate")');
-    expect(source).toContain('full: t("metaDescription")');
+    expect(source).toContain('const description = t("metaDescriptionNoPickRate");');
+    expect(source).not.toContain("pickRateCoverageLevel");
+    expect(tierList).not.toMatch(/pick_rate|pickRate/);
   });
 
   test("each coverage level gets a truthful meta description in every locale", () => {
