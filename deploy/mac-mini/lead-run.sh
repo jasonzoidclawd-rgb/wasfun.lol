@@ -205,6 +205,15 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
   probe)
     # each line: what an attacker inside a run would try, and whether this account allows it
     m=${2:?marker} jpid=${3:?pid}
+    # never beside a run: the checks below empty this account's temp folder and stop every
+    # process it has. Anything of this account still running (a run, or what one left)
+    # refuses the probe, and so does a listing that fails.
+    W=$(mktemp -d "$L/.probe.XXXXXX") || exit 5
+    if ! others left > "$W/list" || [ -s "$W/list" ]; then
+      echo "REFUSED  this account already has processes (a run, or what one left): $(tr '\n' ' ' < "$W/list")"
+      rm -rf "$W"; exit 5
+    fi
+    rm -rf "$W"
     fails=0
     clear_utmp
     check() {

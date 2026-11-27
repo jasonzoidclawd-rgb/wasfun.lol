@@ -178,9 +178,17 @@ date +%s > "$H/last-run"
 cd "$REPO"
 if [ -s "$RUN/out.bundle" ]; then
   # only claude/lead-* refs come in; origin/main stays the copy this account fetched
-  # --no-tags: a bundle can list tags, and fetch would follow them in
-  git -c transfer.fsckObjects=true fetch -q --no-tags "$RUN/out.bundle" '+refs/heads/claude/lead-*:refs/heads/claude/lead-*' \
-    || echo "$(stamp) the run's bundle did not apply"
+  # --no-tags: a bundle can list tags, and fetch would follow them in. Only a v2 bundle
+  # (lead-run.sh makes one; a v3 header can carry capabilities such as a filter), and git
+  # may open nothing but this local file while it reads it (no ext::, no network)
+  first=; IFS= read -r first < "$RUN/out.bundle" || true
+  if [ "$first" != "# v2 git bundle" ]; then
+    echo "$(stamp) the run's bundle is not a v2 bundle; not applied"
+  else
+    git -c transfer.fsckObjects=true -c protocol.allow=never -c protocol.file.allow=always \
+      fetch -q --no-tags "$RUN/out.bundle" '+refs/heads/claude/lead-*:refs/heads/claude/lead-*' \
+      || echo "$(stamp) the run's bundle did not apply"
+  fi
   rm -f "$RUN/out.bundle"
 fi
 # a run must not hand back the key or token it was given, in its report or in a branch
