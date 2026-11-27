@@ -87,10 +87,14 @@ SSD wear. Measured 2026-11-15: about 592 GB a day written (7.59 TB in 12.8
 days, SMART 4% used, so roughly 15% a year), about half of it unattributed.
 The builds the Mini runs are the lever it controls:
 
-- `deploy/mac-mini/build-lock.sh` gives `next build` one slot on the Mini. CI,
-  the deploy loop and the data refreshes wait for each other instead of
-  overlapping (overlap meant swap: 138 GB a day). A holder that died is taken
-  over; after an hour of waiting a build runs anyway, as it did before.
+- `deploy/mac-mini/build-lock.sh` gives every large build one slot on the Mini.
+  CI, the deploy loop, data refreshes and overlay Cargo builds wait for each
+  other instead of overlapping (overlap meant swap: 138 GB a day). A holder
+  that died is taken over. If the lock directory is unusable, the lock cannot
+  be created, or the hour-long wait expires, the wrapper exits 75 and never
+  runs unlocked. CI/data jobs fail visibly; the deploy loop records a waiting
+  result (not a failed commit), deletes its temporary release and retries on
+  its next five-minute pass.
 - `scripts/install-deps.sh` replaces `npm ci`: the same lockfile restores
   `node_modules` from an APFS clone (`cp -c`, nearly no writes) instead of
   writing 0.57 GB again. Cache: `~/.cache/wasfun/node-modules` for CI,
