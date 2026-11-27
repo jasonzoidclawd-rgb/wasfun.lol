@@ -129,13 +129,38 @@ Bash(npx vitest run *),Bash(npm test *),Bash(npx eslint *),Bash(npx tsc *)"
 DENY="Bash(git push *),Bash(git remote *),Bash(git config *),Bash(git add -A*),Bash(git add .),\
 Bash(git add --all*),Bash(git reset --hard *),Bash(gh *),Bash(curl *),Bash(wget *),Bash(ssh *),\
 Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
+# The allow list lets the run execute code it wrote (npm test, pytest), and that code runs as
+# this user: without a sandbox it could read gh's token or the API key and send them anywhere
+# (red-team finding F3, 2026-11-27). So every Bash command runs in Claude Code's sandbox: no
+# network, no reads of credentials, writes only to the clone, the run folder and TMPDIR, and
+# CLAUDE_CODE_SUBPROCESS_ENV_SCRUB keeps the API key / token out of their environment.
+# Checked 2026-11-27 with a headless canary run (Claude Code 2.1.328): gh config, a denied
+# key file, `gh auth token`, network, a write to ~ and an AWS-style env credential were all
+# blocked; git commit, node and writes in the clone and run folder worked.
+cat > "$H/bin/lead-settings.json" <<JSON
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "filesystem": {
+      "denyRead": ["$HOME/.config/gh", "$HOME/.ssh", "$HOME/Library/Keychains",
+                   "$H/anthropic-key", "$H/claude-token", "$H/bin", "/etc/wasfun"]
+    },
+    "network": { "allowedDomains": [] }
+  }
+}
+JSON
 
 set +e
 (
   cd "$REPO"
   env -u GH_TOKEN -u GITHUB_TOKEN GH_CONFIG_DIR="$H/no-gh" GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND=false \
     GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
+    CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 \
     claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project,local \
+      --settings "$H/bin/lead-settings.json" \
       --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
       --output-format json ${budget[@]+"${budget[@]}"} \
       > "$RUN/claude.json" 2> "$RUN/claude.err"
@@ -155,7 +180,16 @@ git checkout -q --detach origin/main 2>/dev/null || true
 git reset -q --hard origin/main; git clean -qfd
 rows=$($PL check --repo "$REPO" --open-prs "$open_prs" --max-open "$MAX_OPEN")
 prs=()
+# a branch that carries a credential this machine holds is never pushed
+secrets=()
+for s in "${ANTHROPIC_API_KEY:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}" "$(gh auth token 2>/dev/null)"; do
+  [ ${#s} -ge 20 ] && secrets+=(-e "$s")
+done
 for b in $($PL field "$rows" ok); do
+  if [ ${#secrets[@]} -gt 0 ] && git log -p --format= "origin/main..refs/heads/$b" | grep -qF "${secrets[@]}"; then
+    git update-ref "refs/lead-refused/$RUN_ID/$b" "refs/heads/$b" && git branch -qD "$b"
+    prs+=("\`$b\` NOT pushed: it contains a credential"); continue
+  fi
   if ! git push -q origin "refs/heads/$b:refs/heads/$b"; then prs+=("push of \`$b\` FAILED"); continue; fi
   if [ -z "$(gh pr list --head "$b" --state open --json number -q '.[].number')" ]; then
     title=$($PL pr-meta --prs "$RUN/prs.json" --branch "$b" --run-id "$RUN_ID" --body-out "$RUN/pr-body.md")
