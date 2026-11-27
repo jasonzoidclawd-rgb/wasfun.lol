@@ -14,8 +14,8 @@
       "text": "100 eşya hızı kazandırır; bu, eşyalar için %50 bekleme süresi azalmasına eşdeğerdir."
     },
     "ARAM_Archmage": {
-      "source": "3fb9dc5f61991a19",
-      "text": "Bir yetenek kullandığında rasgele seçilen başka bir yeteneğin bekleme süresi, kullanılan yeteneğin bekleme süresinin %30'u kadar iade edilir."
+      "source": "e822c302768329e9",
+      "text": "Bir yetenek kullandığında rasgele seçilen başka bir yeteneğin bekleme süresi, kullanılan yeteneğin temel bekleme süresinin %30'u kadar iade edilir."
     },
     "ARAM_BacktoBasics": {
       "source": "ede0450d34903fd2",
@@ -150,8 +150,8 @@
       "text": "İsabet eden normal saldırılar 5 saniye süren bir Yakma etkisi uygular; bu etki 「 saniyede hedefin azami canının %0,4'ü 」「 süre boyunca hedefin azami canının %2'si 」kadar ilave büyü hasarı verir. Bu Yakma etkisi sınırsız birikir ve her uygulamada yenilenir."
     },
     "ARAM_Firefox": {
-      "source": "0b1270ef77c5e5fd",
-      "text": "Ahri'nin Tilki Ateşi yeteneğinin değiştirilmiş bir halini otomatik olarak kullanırsın; 2 saniye içinde azalan %25 ilave hareket hızı kazanır ve 150 birim yarıçapta en fazla 2,5 saniye boyunca etrafında saat yönünde dönen 3 alev oluşturursun. Alevler 550 birim içindeki en yakın görünür rakiplere doğru uçarak 35 – 160 (seviyeye bağlı olarak) (+ %25 ilave saldırı gücü (+ %25 yetenek gücü) değişken hasar verir; aynı kullanımın sonraki alevlerinden isabet alan rakipler için bu hasar 「 10,5 – 48 (seviyeye bağlı olarak) (+ %7,5 ilave saldırı gücü (+ %7,5 yetenek gücü) 」「 asıl hasarın %30'u 」değerine düşer (7 saniye bekleme süresi)."
+      "source": "e4a7553c5c5ac1de",
+      "text": "Ahri'nin Tilki Ateşi yeteneğinin değiştirilmiş bir halini otomatik olarak kullanırsın; 2 saniye içinde azalan %25 ilave hareket hızı kazanır ve 150 birim yarıçapta en fazla 2,5 saniye boyunca etrafında saat yönünde dönen 3 alev oluşturursun. Alevler 550 birim içindeki en yakın görünür rakiplere doğru uçarak 45 – 200 (seviyeye bağlı olarak) (+ %25 ilave saldırı gücü (+ %40 yetenek gücü) değişken hasar verir; aynı kullanımın sonraki alevlerinden isabet alan rakipler için bu hasar 「 13,5 – 60 (seviyeye bağlı olarak) (+ %7,5 ilave saldırı gücü (+ %12 yetenek gücü) 」「 asıl hasarın %30'u 」değerine düşer (7 saniye bekleme süresi)."
     },
     "ARAM_FirstAidKit": {
       "source": "aa3712a3fd15c252",
@@ -238,8 +238,8 @@
       "text": "Ultini kullandığında tüm rakip şampiyonlara Zed'in Ölüm İşareti'ni uygularsın (8 saniye bekleme süresi). İşaret, etkilenen hedefe verdiğin tüm azaltma sonrası hasarın %40'ını depolar ve 5 saniye sonra patlayarak ona depolanan hasar kadar gerçek hasar verir."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "3aa87c2ce9e43086",
-      "text": "Yeteneklerin artık (%145 + ilave kritik vuruş hasarı) hasarla kritik vuruş yapabilir. Ayrıca %25 (+ her 100 yetenek gücü başına %4,5) kritik vuruş ihtimali kazanırsın. Mücevherli Eldiven ve Zafiyet birlikte donanımlıysa yalnızca kritik hasarı daha yüksek olan eklentinin kritik vuruş ihtimali hesaplanır (eşitse herhangi biri). Mücevherli Eldiven ile Zafiyet arasındaki etkileşim, kalıcı alan hasarı etkilerinde hatalı çalışabilir.(hata) Mücevherli Eldiven, zaten kritik vuruş yapabilen yeteneklerde etkisizdir."
+      "source": "484cfcb9108ef7a2",
+      "text": "Yeteneklerin artık (%145 + ilave kritik vuruş hasarı) hasarla kritik vuruş yapabilir. Ayrıca %25 (+ her 100 yetenek gücü başına %4,5) kritik vuruş ihtimali kazanırsın. Mücevherli Eldiven ve Mücevherli Bileklik birlikte donanımlıysa kritik vuruş ihtimalleri aynı anda hesaplanabilir; kritik vuruş hasarı çarpanları toplanarak birikir ve kesin sonuç yeteneği iki kez kritik vuruş yapabilir, böylece toplam hasar çarpanı (%100 + (2 × (%45 + ilave kritik vuruş hasarı))) olur. Mücevherli Eldiven ile Zafiyet arasındaki etkileşim, kalıcı alan hasarı etkilerinde hatalı çalışabilir.(hata) Mücevherli Eldiven, zaten kritik vuruş yapabilen yeteneklerde etkisizdir."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -350,8 +350,8 @@
       "text": "Bami'nin Alevi kazanırsın. Artık Alev Kusan'ın getirdiği eşya sınırına rağmen Donuk Işıltı ve Günateşi Kalkanı satın alabilirsin. Görev: Donuk Işıltı ve Günateşi Kalkanı'nı edin. Ödül: Görevini tamamladığında görev için edindiğin eşyalar Hiçlik Ateşi'ne dönüşür. Hiçlik Ateşi'ne sahipken Alev Kusan'ın eşya sınırı sana uygulanır. Bami'nin Alevi'ni kazandığında envanterindeki bir Yakut Kristal veya Işık Partikülü, sana hiç altın iade edilmeden yükseltileceği için kaybolur.(hata)"
     },
     "ARAM_Quest_WoogletsWitchcap": {
-      "source": "3dce106421b232e4",
-      "text": "Bir Aşırı Büyük Sopa kazanırsın. Görev: Rabadon'un Şapkası ve Zhonya'nın Kumsaati'ni edin. Ödül: Görevini tamamladığında görev için edindiğin eşyalar Wooglet'in Cadı Şapkası'na dönüşür. Wooglet'in Cadı Şapkası'nın Zaman Durdurma bekleme süresi 60 saniye olarak değiştirildi."
+      "source": "b68e2d465fbbe791",
+      "text": "Bir Aşırı Büyük Sopa kazanırsın. Görev: Rabadon'un Şapkası ve Zhonya'nın Kumsaati'ni edin. Ödül: Görevini tamamladığında görev için edindiğin eşyalar Wooglet'in Cadı Şapkası'na dönüşür. Wooglet'in Cadı Şapkası'nın Zaman Durdurma bekleme süresi 60 saniye olarak değiştirildi. Wooglet'in Cadı Şapkası, Kral Benim ile geliştirilemez."
     },
     "ARAM_Quickstep": {
       "source": "f9025b0c62ed59c5",
@@ -397,6 +397,10 @@
       "source": "75e7002a65c844f4",
       "text": "Bir rakip şampiyonu hareketsiz bırakmak veya yere saplamak sana 6 ilave saldırı gücü veya 10 yetenek gücü (değişken) kazandırır; bu etki sınırsız birikir (kullanım başına 5 saniye bekleme süresi). Katledildiğinde yüklerin %50'sini kaybedersin. Birimin ilave saldırı gücü ile yetenek gücü eşitse kazandırılan nitelik her zaman ilave saldırı gücü olur.(beklenmedik)"
     },
+    "ARAM_SlimeTime": {
+      "source": "5d6cc36cb83f070a",
+      "text": "Zac'in Maddenin Kararsız Hali yeteneğini otomatik olarak kullanırsın; etrafındaki 450 yarıçapa bir balçık patlaması salar ve isabet alan rakiplere 40 – 80 (seviyeye bağlı olarak) (+ hedefin azami canının %3 – %8'i (seviyeye bağlı olarak) (+ her 100 ilave saldırı gücü başına %1,5) (+ her 100 yetenek gücü başına %1,5)) büyü hasarı verirsin (6 saniye bekleme süresi). Ayrıca bir şampiyona isabet etmek yakındaki bir konuma doğru bir balçık topağı salgılar. Hem sen hem de rakip şampiyonlar topağın üzerinden geçerek onunla etkileşime girebilir; sen onu tüketerek azami canının %6 – %15'i (seviyeye bağlı olarak) kadar iyileşebilirsin, rakip ise etkiyi engellemek için onu yok edebilir."
+    },
     "ARAM_Snowday": {
       "source": "9587cf12519d2c3d",
       "text": "Kartopu %100 daha fazla hasar verir ve bekleme süresi 100 yetenek hızına eşdeğer şekilde azalır. Kartopu donanımlı değilse sihirdar büyülerinden birini Kartopu ile değiştirmen istenir."
@@ -418,8 +422,8 @@
       "text": "Dönme yeteneklerin %30 daha fazla hasar verir ve bekleme süreleri 30 yetenek hızına eşdeğer şekilde azalır. Hasar artışı ultiler için %50'ye çıkar. Geçerli yetenekler: Ahri'nin Tilki Ateşi ve Ruh Saldırısı, Amumu'nun Sinir Krizi, Ambessa'nın Paramparça, Darius'un Biçen Balta, Draven'ın Dönen Balta, Geri Dur ve Ölüm Pervanesi, Garen'in Yargı, Hecarim'in Galeyan, Jax'in Karşı Saldırı, Katarina'nın Açgözlü ve Ölüm Çiçeği, Kayn'ın Karanlık Hasat, Lillia'nın Çiçek Açtıran, Naafiri'nin Karnını Deş, Nocturne'ün Umbra Bıçakları, Rammus'un Güç Topu, Renekton'un Ezik Katili ve Kes Biç, Rek'Sai'nin Kraliçe'nin Gazabı, Riven'ın Kırık Kanatlar, Samira'nın Kılıç Girdabı ve Cehennem Tetiği, Sylas'ın Petrisit Patlaması, Wukong'un Burgaç, Tryndamere'in Biçerdöner, Xin Zhao'nun Hilal Koruması, Zed'in Gölge Darbesi. TEST BEKLEYENLER:: Akshan'ın İntikam Bumerangı ve Kahraman Sallanışı, Lillia'nın Dikkat Et! İik! ve Dönertohum, Poppy'nin Muhafızın Hükmü vb."
     },
     "ARAM_SpiritBomb": {
-      "source": "4e0576e610418898",
-      "text": "Kendine veya takım arkadaşlarına uyguladığın iyileştirme ve kalkanlar üstünde bir Ruh Bombası biriktirir. Toplamda 200 – 2000 (seviyeye bağlı olarak) iyileştirme ve kalkan sağladığında Ruh Bombası'nı 1,1 saniye içinde en yaralı dost şampiyonun üstüne fırlatırsın. Ruh Bombası çarptığında 475 yarıçapta patlar; alandaki dost şampiyonları eksik canlarının %5 – %15'i (seviyeye bağlı olarak) (+ her 100 yetenek gücü başına %3) kadar iyileştirir ve onlara 2 saniye boyunca mevcut canlarının %10 – %25'i (seviyeye bağlı olarak) (+ her 100 yetenek gücü başına %2) kadar hasar emen bir kalkan kazandırır. Bu etkiden gelen iyileştirme ve kalkanlar Ruh Bombası'nın tetiklenme koşuluna sayılmaz. Ruh Bombası'nın fırlatma menzili küreseldir; haritadaki canı en düşük takım arkadaşını hedef alır."
+      "source": "ea8fee58d42f2fda",
+      "text": "Kendine veya takım arkadaşlarına uyguladığın iyileştirme ve kalkanlar üstünde bir Ruh Bombası biriktirir. Toplamda 200 – 3000 (seviyeye bağlı olarak) iyileştirme ve kalkan sağladığında Ruh Bombası'nı 1,1 saniye içinde en yaralı dost şampiyonun üstüne fırlatırsın. Ruh Bombası çarptığında 475 yarıçapta patlar; alandaki dost şampiyonları eksik canlarının %12'si (+ her 100 yetenek gücü başına %2,5) kadar iyileştirir ve onlara 2 saniye boyunca mevcut canlarının %15'i (+ her 100 yetenek gücü başına %2) kadar hasar emen bir kalkan kazandırır. Bu etkiden gelen iyileştirme ve kalkanlar Ruh Bombası'nın tetiklenme koşuluna sayılmaz. Ruh Bombası'nın fırlatma menzili küreseldir; haritadaki canı en düşük takım arkadaşını hedef alır."
     },
     "ARAM_StackosaurusRex": {
       "source": "d724b925f7dc96ab",
@@ -446,8 +450,8 @@
       "text": "Şampiyonunun yeteneklerinden birini geliştirir; yetenek, rakip şampiyonlara verdiği azaltma sonrası hasarın %30'u kadar seni iyileştirir."
     },
     "ARAM_SymphonyofWar": {
-      "source": "4fcf25a8a25606cb",
-      "text": "Fatih ve Ölümcül Tempo anahtar rünlerini kazanırsın. Fatih: Yük başına değişken kuvvet 1,8 – 3,3 (seviyeye bağlı olarak) ilave saldırı gücü veya 3 – 5,5 (seviyeye bağlı olarak) yetenek gücü (değişken) olarak değiştirildi. İyileştirme, verilen hasarın (%10 / %8) kadarı olarak değiştirildi. Ölümcül Tempo: Yük başına ilave saldırı hızı (%13 – %18 / %8 – %12) (seviyeye bağlı olarak) olarak değiştirildi. Azami ilave saldırı hızı (%78 – %108 / %48 – %72) (seviyeye bağlı olarak) olarak değiştirildi. Kaldırıldı: Artık azami yükte normal saldırıları ilave değişken hasar veren bir ok fırlatacak şekilde güçlendirmez. Yeni Etki: Azami yükteyken 50 ilave saldırı menzili kazanırsın ve saldırı hızı sınırı 10'a çıkar."
+      "source": "d1f78e49d267df04",
+      "text": "Fatih ve Ölümcül Tempo anahtar rünlerini kazanırsın. Fatih: Yük başına değişken kuvvet 1,8 – 3,3 (seviyeye bağlı olarak) ilave saldırı gücü veya 3 – 5,5 (seviyeye bağlı olarak) yetenek gücü (değişken) olarak değiştirildi. İyileştirme, verilen hasarın (%10 / %8) kadarı olarak değiştirildi. Ölümcül Tempo: Yük başına ilave saldırı hızı (%13 – %18 / %8 – %12) (seviyeye bağlı olarak) olarak değiştirildi. Azami ilave saldırı hızı (%78 – %108 / %48 – %72) (seviyeye bağlı olarak) olarak değiştirildi."
     },
     "ARAM_TankEngine": {
       "source": "7325dce7a71c5cdf",
@@ -514,8 +518,8 @@
       "text": "Maceracının Pazubendi, Wooglet'in Cadı Şapkası ve Zhonya'nın Kumsaati'ni geliştirir: Zaman Durdurma seni tüm kitle kontrolü etkilerinden arındırır ve etkin etkisi sırasında hareket edebilmeni sağlar; bu süre boyunca %50 ilave hareket hızı da kazanırsın. Ayrıca Zhonya'nın Kumsaati'nin Zaman Durdurma bekleme süresi 45 saniyeye düşer. Kullanıcıyı arındırmasına rağmen, yetenek kullanımını engelleyen kitle kontrolü etkisi altındayken etkin özellik kullanılamaz."
     },
     "ARAM_Vulnerability": {
-      "source": "27cf1260c8b7c262",
-      "text": "Eşyaların ve zamanla hasar veren etkilerin verdiği hasar artık (%145 + ilave kritik vuruş hasarı) hasarla kritik vuruş yapabilir (kullanım başına 5 saniye bekleme süresi). Ayrıca %25 kritik vuruş ihtimali kazanırsın. Mücevherli Eldiven ve Zafiyet birlikte donanımlıysa yalnızca kritik hasarı daha yüksek olan eklentinin kritik vuruş ihtimali hesaplanır (eşitse herhangi biri). Mücevherli Eldiven ile Zafiyet arasındaki etkileşim, kalıcı alan hasarı etkilerinde hatalı çalışabilir.(hata) Eşya hasarının veya zamanla hasar veren etkinin kaynağı zaten kritik vuruş yapabiliyorsa Zafiyet etkisizdir."
+      "source": "306b51b6394b135f",
+      "text": "Eşyaların ve zamanla hasar veren etkilerin verdiği hasar artık (%145 + ilave kritik vuruş hasarı) hasarla kritik vuruş yapabilir (kullanım başına 5 saniye bekleme süresi). Ayrıca %25 kritik vuruş ihtimali kazanırsın. Zafiyet, Mücevherli Eldiven ve Mücevherli Bileklik ile aynı anda kritik vuruş hesaplayabilir. TEST BEKLİYOR: Her biriyle nasıl birikir? Toplanarak mı, çarpılarak mı? Mücevherli Eldiven ile Zafiyet arasındaki etkileşim, kalıcı alan hasarı etkilerinde hatalı çalışabilir.(hata) Eşya hasarının veya zamanla hasar veren etkinin kaynağı zaten kritik vuruş yapabiliyorsa Zafiyet etkisizdir."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -562,12 +566,12 @@
       "text": "Bir yetenek kullandıktan sonra 10 saniye içindeki bir sonraki normal saldırın isabet ettiğinde güçlenerek hedefe ve çevresindeki rakiplere 25 – 125 (seviyeye bağlı olarak) (+ %220 ilave zırh) ilave fiziksel hasar verir."
     },
     "BEES": {
-      "source": "af0129b4dc61d346",
-      "text": "Bir rakip şampiyona yetenek isabet ettirmek ona 1,1 saniyede ulaşan bir arı kovanı fırlatmana neden olur; kovan vardığında 425 yarıçapta patlayarak isabet ettiği rakip şampiyonları 2 saniyeliğine arı sürüsüyle sarar (15 – 10 (seviyeye bağlı olarak) saniye bekleme süresi). Arı sürüsü altındayken hedefler süre boyunca 「 75 – 140 (seviyeye bağlı olarak) (+ %150 ilave saldırı gücü) (+ %70 yetenek gücü) büyü hasarı 」「 her 0,5 saniyede 18,75 – 35 (seviyeye bağlı olarak) (+ %37,5 ilave saldırı gücü) (+ %17,5 yetenek gücü) büyü hasarı 」alır, her 0,5 saniyede %40 verimlilikle isabet etkilerine maruz kalır (toplam 4 kez) ve %20 yavaşlar."
+      "source": "910d05b095efc485",
+      "text": "Bir rakip şampiyona yetenek isabet ettirmek ona 1,1 saniyede ulaşan bir arı kovanı fırlatmana neden olur; kovan vardığında 425 yarıçapta patlayarak isabet ettiği rakip şampiyonları 2 saniyeliğine arı sürüsüyle sarar (15 – 10 (seviyeye bağlı olarak) saniye bekleme süresi). Arı sürüsü altındayken hedefler süre boyunca 「 75 – 140 (seviyeye bağlı olarak) (+ %150 ilave saldırı gücü) (+ %70 yetenek gücü) büyü hasarı 」「 her 0,5 saniyede 18,75 – 35 (seviyeye bağlı olarak) (+ %37,5 ilave saldırı gücü) (+ %17,5 yetenek gücü) büyü hasarı 」alır, her 0,5 saniyede %40 verimlilikle isabet etkilerine maruz kalır (toplam 4 kez) ve %20 yavaşlar. Bu eklentinin verdiği hasar kalıcı alan hasarı sayılır, bu yüzden büyü etkilerini tetikleyebilir."
     },
     "BigShot": {
-      "source": "119d8eaeb6f81fae",
-      "text": "Toplam saldırı hızının %75'ini, her %1 saldırı hızı başına %0,67 kritik vuruş hasarı oranında kritik vuruş hasarına dönüştürürsün. Ayrıca %25 ilave saldırı gücü ve %35 kritik vuruş hasarı kazanırsın. Bu etkiden kazanılan kritik vuruş hasarı yalnızca kritik vuruş yapan normal saldırılar için geçerlidir."
+      "source": "2369a4fe157b239b",
+      "text": "Toplam saldırı hızının %75'ini, her %1 saldırı hızı başına %0,67 kritik vuruş hasarı oranında kritik vuruş hasarına dönüştürürsün. Ayrıca %25 ilave saldırı gücü ve %35 kritik vuruş hasarı kazanırsın."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -582,8 +586,8 @@
       "text": "Şampiyonunun güçlendirilmiş normal saldırı etkisine sahip yeteneklerinden birini geliştirir; saldırıyı daha da güçlendirerek hedefe %30 daha fazla hasar vermesini ve yakındaki rakiplere hasarının %30'u kadar hasar vermesini sağlar."
     },
     "BouncingBees": {
-      "source": "289977bedf0b7b9a",
-      "text": "Bir yetenek kullandıktan sonra bir sonraki normal saldırın güçlenerek birincil hedeften onun 700 birim içindeki en yakın rakip şampiyona bir arı sektirir; arı vardığında tetikleyen saldırının hasarının %50 – %100'ü (seviyeye bağlı olarak) kadar hasar verir. Ayrıca sana rakip şampiyonlara belirli sayıda arı sektirmeni gerektiren görevler verilir. Üç görev kademesi vardır ve tamamlanan her kademe sana ilave saldırı gücü ve güçlendirilmiş saldırıda fazladan bir arı sekmesi kazandırır; bu sekme her seferinde yeni hedeften tekrarlanarak bir arı saldırısı zinciri oluşturur."
+      "source": "976451beed7c981a",
+      "text": "Bir yetenek kullandıktan sonra bir sonraki normal saldırın güçlenerek birincil hedeften onun 700 birim içindeki en yakın rakip şampiyona bir arı sektirir; arı vardığında tetikleyen saldırının hasarının %60'ı kadar hasar verir. Ayrıca sana rakip şampiyonlara belirli sayıda arı sektirmeni gerektiren görevler verilir. Üç görev kademesi vardır ve tamamlanan her kademe sana ilave saldırı gücü ve güçlendirilmiş saldırıda fazladan bir arı sekmesi kazandırır; bu sekme her seferinde yeni hedeften tekrarlanarak bir arı saldırısı zinciri oluşturur."
     },
     "BrassBlast": {
       "source": "14a2950f3a6870a6",
@@ -634,8 +638,8 @@
       "text": "Bir sihirdar büyünü Arş Hükümdarı'nın Güvencesi'nin Tetikte etkin özelliğiyle değiştirirsin. Ayrıca %15 iyileştirme ve kalkan gücü kazanırsın. Etkin - Tetikte: 0,25 saniyelik bir gecikmenin ardından hedef dost şampiyonun mevcut konumuna atılır ve 3 saniyeliğine 100 – 250 (seviyeye bağlı olarak) (+ %100 yetenek gücü) (+ %10 ilave can) kalkan kazanırsın. Vardığında takım arkadaşına da aynı kalkanı verirsin (20 saniye bekleme süresi; 2000 menzil)."
     },
     "EnchantingButterflies": {
-      "source": "b608dd498005f02e",
-      "text": "Bir dost şampiyonu iyileştirmek veya ona kalkan sağlamak, etrafında en fazla 7 olmak üzere bir Kelebek toplanmasını sağlar. 7 Kelebek topladıktan sonra bir rakip şampiyona verdiğin bir sonraki hasar tüm Kelebeklerini ona fırlatır; ilk Kelebek 50 – 100 (seviyeye bağlı olarak) (+ %10 yetenek gücü) (+ %1 ilave can) (+ her %1 iyileştirme ve kalkan gücü başına 3) büyü hasarı verir, sonraki tüm Kelebekler ise 「 %75 hasar 」「 37,5 – 75 (seviyeye bağlı olarak) (+ %7,5 yetenek gücü) (+ %0,75 ilave can) (+ her %1 iyileştirme ve kalkan gücü başına 2,25) büyü hasarı 」verir; toplam hasar 275 – 550 (seviyeye bağlı olarak) (+ %55 yetenek gücü) (+ %5,5 ilave can) (+ her %1 iyileştirme ve kalkan gücü başına 16,5) olur. Kelebekler etrafında 150 yarıçapta döner."
+      "source": "c2413aafb9746c21",
+      "text": "Bir dost şampiyonu iyileştirmek veya ona kalkan sağlamak, etrafında en fazla 7 olmak üzere bir Kelebek toplanmasını sağlar. Kelebeklerin varken bir rakip şampiyona verdiğin bir sonraki hasar topladığın tüm Kelebekleri ona fırlatır; ilk Kelebek 50 – 100 (seviyeye bağlı olarak) (+ %10 yetenek gücü) (+ %1 ilave can) (+ her %1 iyileştirme ve kalkan gücü başına 3) büyü hasarı verir, sonraki tüm Kelebekler ise 「 %75 hasar 」「 37,5 – 75 (seviyeye bağlı olarak) (+ %7,5 yetenek gücü) (+ %0,75 ilave can) (+ her %1 iyileştirme ve kalkan gücü başına 2,25) büyü hasarı 」verir; toplam hasar 275 – 550 (seviyeye bağlı olarak) (+ %55 yetenek gücü) (+ %5,5 ilave can) (+ her %1 iyileştirme ve kalkan gücü başına 16,5) olur. Kelebekler etrafında 150 yarıçapta döner."
     },
     "EndlessDecimation": {
       "source": "df71f41fed538405",
@@ -665,6 +669,10 @@
       "source": "de0d73938965843d",
       "text": "Eşya etkilerinin ve eklentilerinin verdiği hasar %45 artar."
     },
+    "Fortified": {
+      "source": "966ef2d3041f01ab",
+      "text": "İlave zırhın %25 artar. Ayrıca 20 ilave zırh kazanırsın."
+    },
     "Fruitify": {
       "source": "86476c8287da242c",
       "text": "Alt ettiğin rakip şampiyonlar öldükleri konuma 10 saniyeliğine 3 / 4 / 5 / 6 (seviyeye bağlı olarak) Bal Meyvesi düşürür. Sen ve dost şampiyonlar bir Bal Meyvesinin üstüne basarak onu tüketebilirsiniz; bu, azami canın %6'sı kadar iyileştirir ve azami mananın %6'sı ile birlikte 10 enerji ve Öfke (varsa) yeniler."
@@ -690,8 +698,8 @@
       "text": "Rakip şampiyonlara hasar veren normal saldırılar veya yetenekler 50 – 150 (seviyeye bağlı olarak) (+ %40 ilave saldırı gücü) (+ %20 yetenek gücü) ilave büyü hasarı verir ve sana 30 altın ile 1,5 saniyeliğine %25 ilave hareket hızı kazandırır (şampiyon başına 30 saniye bekleme süresi)."
     },
     "GroupHug": {
-      "source": "07ae98f4d406c624",
-      "text": "Şampiyonunun dost şampiyonları hedef alabilen ve iyileştirme veya kalkan etkisine sahip yeteneklerinden birini geliştirir; yeteneği kullanmak birincil hedefin 500 birim içindeki en yakın iki dost şampiyonu da hedef alır."
+      "source": "6a50d1de92a1814f",
+      "text": "Şampiyonunun dost şampiyonları hedef alabilen ve iyileştirme veya kalkan etkisine sahip yeteneklerinden birini geliştirir; yeteneği kullanmak birincil hedefin 600 birim içindeki en yakın iki dost şampiyonu da hedef alır."
     },
     "GrowthSpurt": {
       "source": "ab474713889ffaf3",
@@ -722,8 +730,8 @@
       "text": "Şampiyonunun süreye bağlı bir etkiye sahip yeteneklerinden birini geliştirir; yetenek, etkinin süresi boyunca %25 – %45 (seviyeye bağlı olarak) ilave hareket hızı kazandırır."
     },
     "JeweledBracelet": {
-      "source": "db328efb468adc44",
-      "text": "Kesin sonuç yeteneğin artık (%145 + ilave kritik vuruş hasarı) hasarla kritik vuruş yapabilir. Ayrıca %25 kritik vuruş ihtimali kazanırsın. Kesin sonuç yeteneğinin hasarı zaten kritik vuruş yapabiliyorsa Mücevherli Bileklik etkisizdir."
+      "source": "c66516c5e4314e01",
+      "text": "Kesin sonuç yeteneğin artık (%145 + ilave kritik vuruş hasarı) hasarla kritik vuruş yapabilir. Ayrıca %25 kritik vuruş ihtimali kazanırsın. Mücevherli Bileklik ve Mücevherli Eldiven birlikte donanımlıysa kritik vuruş ihtimalleri aynı anda hesaplanabilir; kritik vuruş hasarı çarpanları toplanarak birikir ve kesin sonuç yeteneği iki kez kritik vuruş yapabilir, böylece toplam hasar çarpanı (%100 + (2 × (%45 + ilave kritik vuruş hasarı))) olur. Kesin sonuç yeteneğinin hasarı zaten kritik vuruş yapabiliyorsa Mücevherli Bileklik etkisizdir."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -734,8 +742,8 @@
       "text": "Azami canlarının %40'ının altındaki rakip şampiyonlara doğru giderken %60 ilave hareket hızı kazanırsın."
     },
     "KingMe": {
-      "source": "0f3df43c5d71d795",
-      "text": "Rakip takımın, her ikisi de onların doğma noktasının yakınında bulunan geçidine veya Mancınığına ilk kez girdiğinde Kral olursun: rasgele bir prizmatik kademe eklenti kazanırsın ve envanterindeki ilk uygun efsanevi eşya geliştirilmiş niteliklerle yükseltilir. Eşyadaki geliştirilebilir tüm niteliklerin altın değeri tam olarak 1000 artar. Kral Benim, uygun bir efsanevi eşya bulmak için şampiyonun envanterindeki her eşya yuvasını (1-6 arası yuvalar) tarar ve bulunan ilk uygun eşyayı yükseltir."
+      "source": "35b2c4bfaf22bb47",
+      "text": "Rakip takımın, her ikisi de onların doğma noktasının yakınında bulunan geçidine veya Mancınığına ilk kez girdiğinde Kral olursun: rasgele bir prizmatik kademe eklenti kazanırsın ve envanterindeki ilk uygun efsanevi eşya geliştirilmiş niteliklerle yükseltilir. Eşyadaki geliştirilebilir tüm niteliklerin altın değeri tam olarak 1000 artar. Kral Benim, uygun bir efsanevi eşya bulmak için şampiyonun envanterindeki her eşya yuvasını (1-6 arası yuvalar) tarar ve bulunan ilk uygun eşyayı yükseltir. Kral Benim, Wooglet'in Cadı Şapkası'nı geliştiremez."
     },
     "LichBrain": {
       "source": "58d8109aa6abb43b",
@@ -765,6 +773,10 @@
       "source": "078b6c62218e25dc",
       "text": "Ultini kullanmak, kullanım anında sana 300 – 750 (seviyeye bağlı olarak) ilave can kazandırır ve ulti etkinken 350 birim içindeki rakipleri %50 yavaşlatır. Ayrıca bir rakip şampiyonu alt etmek kazanılan ilave canı kalıcı olarak 15 – 30 (seviyeye bağlı olarak) arttırır ve yavaşlatmanın yarıçapını genişletir; alt etme ultin etkinken yapıldıysa bu artış üç katına çıkar."
     },
+    "MysticGuard": {
+      "source": "f140ce76cc59d64a",
+      "text": "İlave büyü direncin %25 artar. Ayrıca 20 ilave büyü direnci kazanırsın."
+    },
     "NatureIsHealing": {
       "source": "e2df105b67286ae3",
       "text": "Bir çalı öbeğine girdiğinde 1,5 saniye boyunca 「 40 – 300 (seviyeye bağlı olarak) (+ eksik canının %15'i) 」「 her 0,25 saniyede 6,67 – 50 (seviyeye bağlı olarak) (+ eksik canının %2,5'i) 」iyileşirsin (çalı öbeği başına 20 saniye bekleme süresi)."
@@ -774,16 +786,16 @@
       "text": "Hasar verdikten sonraki 3 saniye içinde bir rakip şampiyonu alt etmek seni 1,5 saniyeliğine görünmez yapar; bu süre boyunca %40 ilave hareket hızı da kazanırsın. Saldırmak veya yetenek kullanmak gizlenmeyi anında sonlandırır."
     },
     "NoManaNoProblem": {
-      "source": "d84b717a8aefd13f",
-      "text": "Eşyalardan kazandığın tüm mana, eşyalardan gelen her 10 mana başına 0,8 yetenek gücü oranında yetenek gücüne dönüşür. Ayrıca yetenek gücün %15 artar."
+      "source": "3baab418a22aac8c",
+      "text": "Eşyalardan kazandığın tüm mana, eşyalardan gelen her 10 mana başına 1 yetenek gücü oranında yetenek gücüne dönüşür. Ayrıca yetenek gücün %15 artar."
     },
     "OminousPact": {
       "source": "3300d355f39ad3de",
       "text": "Yeteneklerini kullanmak artık mevcut canının %5'i kadar can bedeli gerektirir. Karşılığında eksik canına bağlı olarak yetenek gücü (%70 eksik canda en fazla 75 – 150 (seviyeye bağlı olarak)), %0 – %50 (eksik cana bağlı olarak) ilave hareket hızı ve %0 – %20 (eksik cana bağlı olarak) mutlak sömürü kazanırsın."
     },
     "OneHitWonder": {
-      "source": "533f506d49444a84",
-      "text": "Şampiyonunun yeteneklerinden birini, bekleme süresi artık yetenek hızından etkilenmeyecek şekilde değiştirir. Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 daha fazla hasar verir."
+      "source": "ff1fcf8721b7c494",
+      "text": "Şampiyonunun yeteneklerinden birinin bekleme süresi artık yetenek hızından etkilenmez. Bunun karşılığında o yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 daha fazla hasar verir. Yeteneğin bekleme süresi yine de temel yetenek hızıyla ve yeteneklere hız kazandıran eklentilerle (özel veya belirli yetenekler için) azaltılabilir; bu eklentiler şunlardır: Yağlı Ekmek/Peynirli Ekmek/Reçelli Ekmek, Atılgan, Sürat Peşinde, Pentakill: DOOM/HEAVY/POWER/THRASH ve Dön Kazan. Bu hız kaynakları hasar artışı oranına da sayılmaz."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -834,16 +846,16 @@
       "text": "Artık Hydra'nın getirdiği eşya sınırına rağmen Tiamat, İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra satın alabilirsin. Efsanevi kademe bir Hydra eşyası satın almak (Hızkesen hariç) sana ücretsiz bir Tiamat kazandırır. Görev: İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra'yı edin. Ödül: Görevini tamamladığında görev için edindiğin eşyalar Ultra Hydra'ya dönüşür. Ultra Hydra'ya sahipken Hydra'nın eşya sınırı sana uygulanır. Bu eklentiyle donanımlıyken Hydra eşyaları satılamaz. Bu eklentiyle donanımlıyken tüm Hydra eşyalarının pasif ve aktif etkileri artık eşsiz sayılmaz. Tiamat, İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra'nın Yarma pasif etkileri aynı anda tetiklenir; envanterde birden fazla Hydra eşyası varsa her saldırı birden fazla hasar alanı oluşturur. Aktif etkilerin bekleme süreleri ortak değildir; bir Hydra eşyasının aktif etkisini kullanmak diğerlerini beklemeye sokmaz."
     },
     "RISE": {
-      "source": "5b91f61274e7314d",
-      "text": "Ana yeteneğin bir rakip şampiyona son vuruşu yaparsa 5 saniyeliğine yeniden kullanılabilir hale gelir. Bu, ana yeteneğin ilk kullanımından itibaren en fazla 2 kez gerçekleşebilir; toplamda iki yeniden kullanım. Yeniden kullanım, ana yeteneğin ilk kullanıldığı haldeki aktif etkilerini taklit eder, ancak ayrıca bir önceki kullanımdan %25 daha fazla hasar verir."
+      "source": "82f067ff03d6e12e",
+      "text": "Bir rakip şampiyona kesin sonuç yeteneğinle hasar verdikten sonraki 3 saniye içinde onu öldürürsen kesin sonuç yeteneğin 5 saniyeliğine yeniden kullanılabilir hale gelir. Bu, kesin sonuç yeteneğinin ilk kullanımından itibaren en fazla 2 kez gerçekleşebilir; toplamda iki yeniden kullanım. Yeniden kullanım, kesin sonuç yeteneğinin ilk kullanıldığı haldeki aktif etkilerini taklit eder ama ayrıca önceki kullanımdan %25 daha fazla hasar verir."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
       "text": "Şampiyonunun yeteneklerinden birini geliştirir; yetenek %25 daha fazla hasar verir ve kullanıldığında seni baktığın yönün tersine 450 birim atar. Atılma hızı 1500'dür."
     },
     "Salvation": {
-      "source": "2471c825ddf02f05",
-      "text": "Azami canının %50'sinin altına düştüğünde, bulunduğun konumdan 1200 birim boyunca yayılan bir şok dalgası salarsın; dalga isabet ettiği rakiplere 100 – 500 (seviyeye bağlı olarak) (+ %125 ilave saldırı gücü) (+ %75 yetenek gücü) büyü hasarı verir, seni ve isabet ettiği dost şampiyonları 200 – 550 (seviyeye bağlı olarak) (+ %200 ilave saldırı gücü) (+ %120 yetenek gücü) iyileştirir (90 saniye bekleme süresi). Şok dalgasının ilk 600 birimi içinde isabet alan rakip şampiyonlar 450 – 100 (kat edilen mesafeye bağlı olarak) birim geri savrulur. Bu etki, azami canının %50'sinin altındayken hasar alındığında da tetiklenir."
+      "source": "dcf13aba0538a203",
+      "text": "Azami canının %50'sinin altına düştüğünde, bulunduğun konumdan 1200 birim boyunca yayılan bir şok dalgası salarsın; dalga isabet ettiği rakiplere 100 – 500 (seviyeye bağlı olarak) (+ %125 ilave saldırı gücü) (+ %75 yetenek gücü) büyü hasarı verir, seni ve isabet ettiği dost şampiyonları 200 – 550 (seviyeye bağlı olarak) (+ %200 ilave saldırı gücü) (+ %120 yetenek gücü) iyileştirir (70 saniye bekleme süresi). Şok dalgasının ilk 600 birimi içinde isabet alan rakip şampiyonlar 450 – 100 (kat edilen mesafeye bağlı olarak) birim geri savrulur. Bu etki, azami canının %50'sinin altındayken hasar alındığında da tetiklenir."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",
@@ -893,6 +905,10 @@
       "source": "e13ca33be90f64e1",
       "text": "Bir rakip şampiyon 450 birim içindeyken, 1,5 saniyelik bir gecikmenin ardından 800 birim içindeki tüm yakın rakip şampiyonlara yapışan Yapışkan Eller gönderirsin ve 4 saniyeliğine kendinle her hedef arasında bir bağ oluşur (30 saniye bekleme süresi). Bağlar sürdüğü müddetçe (950 bağ yarıçapı) bir sonraki normal saldırın güçlenerek bağlı tüm rakipleri sana doğru çeker; etkilenen hedeflere 50 – 150 (seviyeye bağlı olarak) (+ %15 ilave can) büyü hasarı verir ve çekme bittikten sonra onları 0,25 saniyeliğine sersemletir. Hedefler 450 birim çekilir; senden daha uzaktakiler için bu mesafe 350'ye düşer. Ayrıca çekilen her rakip için 2,5 saniye süren 100 – 300 (seviyeye bağlı olarak) (+ %70 ilave zırh) (+ %70 ilave büyü direnci) kalkan kazanırsın."
     },
+    "SteadfastPresence": {
+      "source": "65605223f4b2b680",
+      "text": "%20 kararlılık kazanırsın ve ilave zırhın ile ilave büyü direncin %16 artar. Canın azami canının %40'ının altındayken bu bonuslar ikiye katlanarak %40 kararlılık ve ilave zırh ile büyü direncinde %32 artış olur."
+    },
     "StillHere": {
       "source": "35e629553933f7d5",
       "text": "%0 – %200 (eksik canına bağlı olarak) ilave saldırı hızı ve %0 – %35 (eksik canına bağlı olarak) can çalma kazanırsın."
@@ -914,12 +930,12 @@
       "text": "Şampiyonunun yüzey şekli oluşturan yeteneklerinden birini geliştirir; yetenek, yüzey şeklinin yakınındaki rakiplere 20 – 180 (seviyeye bağlı olarak) (+ %20 yetenek gücü) büyü hasarı verir. Yetenek bir ultiyse bu hasar 「 %200 artar 」「 60 – 540 (seviyeye bağlı olarak) (+ %60 yetenek gücü) değerine çıkar 」. Bu eklentinin verdiği hasar alan hasarı sayılır, dolayısıyla büyü etkilerini tetikleyebilir."
     },
     "TheBoomAndTheBass": {
-      "source": "c24a36ffd110e213",
-      "text": "Bir yetenek kullandıktan sonra 6 saniye içindeki bir sonraki normal saldırın isabet ettiğinde güçlenerek %200 ilave saldırı hızı kazanır, (50 – 200 / 25 – 100) (seviyeye bağlı olarak) (+ (%50 / %25) ilave saldırı gücü) (+ (%30 / %15) yetenek gücü) ilave büyü hasarı verir ve sana 2 saniye içinde azalan %75 – %150 (seviyeye bağlı olarak) ilave hareket hızı kazandırır."
+      "source": "4f34453191273470",
+      "text": "Bir yetenek kullandıktan sonra 6 saniye içindeki bir sonraki normal saldırın isabet ettiğinde güçlenerek %200 ilave saldırı hızı kazanır, (50 – 175 / 25 – 87,5) (seviyeye bağlı olarak) (+ (%40 / %20) ilave saldırı gücü) (+ (%25 / %12,5) yetenek gücü) ilave büyü hasarı verir ve sana 2 saniye içinde azalan %75 – %150 (seviyeye bağlı olarak) ilave hareket hızı kazandırır."
     },
     "ThirdTimesTheHarm": {
-      "source": "967ae8d9668ed346",
-      "text": "Rakip şampiyonlara isabet eden normal saldırıların hedefe 4 saniyeliğine bir işaret uygular; işaret sonraki isabetlerde yenilenir. İşaretli hedefe isabet eden her üçüncü saldırı sana bir yük kazandırır ve hedefin azami canının (%6 / %3) kadarı (+ sahip olduğun yük başına (10 / 5)) ilave gerçek hasar verir."
+      "source": "f7e01bd1016bd824",
+      "text": "Rakip şampiyonlara isabet eden normal saldırıların hedefe 4 saniyeliğine bir işaret uygular; işaret sonraki isabetlerde yenilenir. İşaretli hedefe isabet eden her üçüncü saldırı sana kalıcı bir yük kazandırır ve hedefin azami canının (%6 / %3) kadarı (+ sahip olduğun yük başına (10 / 5)) ilave gerçek hasar verir. Bu etki sınırsız birikir."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
@@ -930,8 +946,8 @@
       "text": "Şampiyonunun yeteneklerinden birini geliştirir; yetenek bir rakip şampiyona hasar verdiğinde sana kalıcı olarak 2 / 3 (seviyeye bağlı olarak) ilave zırh veya ilave büyü direnci kazandırır; bu etki sınırsız birikir (kullanım başına hedef başına 5 saniye bekleme süresi). Kazandırılan direnç türü hedefin değişken türüne göre belirlenir: fiziksel için ilave zırh, büyü için ilave büyü direnci. Bu ilk eklentin değilse 20 ilave zırh ve ilave büyü direnci kazanırsın."
     },
     "Totentanz": {
-      "source": "53f077e56992f597",
-      "text": "Bir sihirdar büyünü Ölümle Dans ile değiştirirsin. Ölümle Dans: 6 saniyeliğine ölümle bir sözleşme yaparsın; altında yeraltı dünyasına açılan bir yarık açılır ve süre boyunca ona zincirlenirsin. Bu süre boyunca hasar görmez olursun ve 25 cana eşit bir asgari can eşiği kazanırsın. İlk saniye boyunca yerinden etmeye karşı bağışık olursun ve hiçbir eylem yapamazsın, ardından hedef yöne ışınlanırsın. Kalan süre boyunca azami canının %100 – %1'i (geçen saniyelere bağlı olarak) kadar bir can eşiğine maruz kalırsın. Her aralıkta mevcut canın eşiğin üzerindeyse eşiğin azami can oranına düşürülür. Süre bitmeden önce, hasar verdikten sonraki 3 saniye içinde bir şampiyonu alt edersen sözleşmen yerine gelir ve bu etki sona erer: Can eşiği kaldırılır, 250 – 1000 (seviyeye bağlı olarak) (+ her 1 zırh deşme başına 10) (+ her 1 sabit büyü nüfuzu başına 10) iyileşirsin, yarığın konumuna geri ışınlanırsın, yarık kapanır ve Ölümle Dans'ın mevcut bekleme süresi 20 saniye azalır. Aksi halde süre dolarsa sözleşmeni yerine getirememiş olursun ve yarığa sürüklenirsin; vardığında infaz edilirsin. Can eşiği hiçbir şekilde değiştirilemez veya aşılamaz. Yarığa doğru çekilme zorunlu bir yerinden etmedir. Yarığa çekilirken şampiyon hedef alınamaz ve hiçbir eylem yapamaz hale gelir."
+      "source": "6e6fe163346e108a",
+      "text": "Bir sihirdar büyünü Ölümle Dans ile değiştirirsin. Ölümle Dans: 6 saniyeliğine ölümle bir sözleşme yaparsın; altında yeraltı dünyasına açılan bir yarık açılır ve süre boyunca ona zincirlenirsin. Bu süre boyunca hasar görmez olursun ve 25 cana eşit bir asgari can eşiği kazanırsın. İlk saniye boyunca yerinden etmeye karşı bağışık olursun ve hiçbir eylem yapamazsın, ardından hedef yöne ışınlanırsın. Kalan süre boyunca azami canının %100 – %1'i (geçen saniyelere bağlı olarak) kadar bir can eşiğine maruz kalırsın. Her aralıkta mevcut canın eşiğin üzerindeyse eşiğin azami can oranına düşürülür. İlk saniyeden sonra, süre bitmeden önce, hasar verdikten sonraki 3 saniye içinde bir şampiyonu alt edersen sözleşmen yerine gelir ve bu etki sona erer: Can eşiği kaldırılır, 250 – 1000 (seviyeye bağlı olarak) (+ her 1 zırh deşme başına 10) (+ her 1 sabit büyü nüfuzu başına 10) iyileşirsin, yarığın konumuna geri ışınlanırsın, yarık kapanır ve Ölümle Dans'ın mevcut bekleme süresi 20 saniye azalır. Aksi halde süre dolarsa sözleşmeni yerine getirememiş olursun ve yarığa sürüklenirsin; vardığında infaz edilirsin. Can eşiği hiçbir şekilde değiştirilemez veya aşılamaz. Yarığa doğru çekilme zorunlu bir yerinden etmedir. Yarığa çekilirken şampiyon hedef alınamaz ve hiçbir eylem yapamaz hale gelir."
     },
     "TrustyWeapon": {
       "source": "11faa4966c9b5dfc",
@@ -958,8 +974,8 @@
       "text": "Vahşi Hydra'yı geliştirir: can çalma niteliği %20'ye çıkar ve Biç etkisi rakiplere isabet eden yeteneklerle de tetiklenir (yetenek başına 1 saniye bekleme süresi). Ayrıca 500 altın kazanırsın."
     },
     "Upgrade_Stormsurge": {
-      "source": "086a2d02859448b1",
-      "text": "Yıldırım Asası'nı geliştirir: Bora, gecikmesinin ardından ana hedefin etrafındaki alana (350 yarıçap) yıldırım düşürerek isabet alan rakiplere hedefin azami canının %10'u (+ her 100 yetenek gücü başına %2) kadar büyü hasarı verir. Patlamadan isabet alan rakip şampiyonlara da Bora uygulanır; böylece aynı gecikmenin ardından onların etrafındaki alana da yıldırım düşer. Bu ikincil hedeflerden gelen sonraki patlamalar isabet alan şampiyonlara Bora uygulamaz. Ayrıca 500 altın kazanırsın. Hedefin yıldırım düşmeden önce ölmesiyle oluşan Bora elektrik alanı bu eklentinin etkilerini uygulamaz."
+      "source": "f63c605a305b910c",
+      "text": "Yıldırım Asası'nı geliştirir: Bora, gecikmesinin ardından ana hedefin etrafındaki alana (350 yarıçap) yıldırım düşürerek isabet alan rakiplere hedefin azami canının %10'u (+ her 100 yetenek gücü başına %2) kadar büyü hasarı verir. Patlamadan isabet alan rakip şampiyonlara da Bora uygulanır; böylece aynı gecikmenin ardından onların etrafındaki alana da yıldırım düşer ve aynı hasarı verir. Bu ikincil hedeflerden gelen sonraki patlamalar isabet alan şampiyonlara Bora uygulamaz. Ayrıca 500 altın kazanırsın. Hedefin yıldırım düşmeden önce ölmesiyle oluşan Bora elektrik alanı bu eklentinin etkilerini uygulamaz. Eşya geliştirmesi kalıcıdır ve bu eklenti kaldırılsa veya değiştirilse bile kaybolmaz."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -990,8 +1006,8 @@
       "text": "%10 (+ her 100 yetenek gücü başına %3) mutlak sömürü kazanırsın."
     },
     "WeaponOfDestiny": {
-      "source": "9f03fdaf2fe6923c",
-      "text": "Bu eklentiyi edindiğinde envanterindeki ilk uygun efsanevi eşya Kaderin Silahı pasif etkisini kazanır. Kaderin Silahı: Hasar verdikten sonraki 3 saniye içinde bir rakip şampiyonu alt etmek, bu eşyadaki geliştirilebilir tüm niteliklerin altın değerini kalıcı olarak tam 200 arttırır; bu artış nitelikler arasında eşit olarak paylaştırılır. Bu eşya artık satılamaz. Kaderin Silahı, uygun bir efsanevi eşya bulmak için envanterindeki her eşya yuvasını (1-6 arası yuvalar) tarar ve pasif etkiyi bulunan ilk uygun eşyaya verir. Niteliklerin altın değeri ve eşya için arttırılabilecek uygun nitelikler: 1 puan yetenek hızı başına 50. 1 puan yetenek gücü başına 20. 1 puan saldırı gücü başına 33,3. %1 saldırı hızı başına 25. 1 puan zırh başına 20. 1 puan büyü direnci başına 20. %1 kritik vuruş ihtimali başına 40. %1 kritik vuruş hasarı başına 166,6. 1 puan zırh deşme başına 50. 1 puan sabit büyü nüfuzu başına 66,6. %1 yüzdelik zırh delme başına 66,6. %1 yüzdelik büyü nüfuzu başına 111,1. %1 can çalma başına 40. %1 mutlak sömürü başına 40. %1 yüzdelik hareket hızı başına 66,6. %1 iyileştirme ve kalkan gücü başına 50. 1 puan can başına 2,6. 1 puan mana başına 1. Wooglet'in Cadı Şapkası efsanevi eşya sayılmaz. Bunun yerine tamamlandığında geliştirmeler saklanır ve satın aldığın bir sonraki uygun eşyaya hemen uygulanır."
+      "source": "ebfb3af2702e9251",
+      "text": "Bu eklentiyi edindiğinde envanterindeki ilk uygun efsanevi eşya Kaderin Silahı pasif etkisini kazanır. Kaderin Silahı: Hasar verdikten sonraki 3 saniye içinde bir rakip şampiyonu alt etmek, bu eşyadaki geliştirilebilir tüm niteliklerin altın değerini kalıcı olarak tam 200 arttırır; bu artış nitelikler arasında eşit olarak paylaştırılır. Bu eşya artık satılamaz. Kaderin Silahı, uygun bir efsanevi eşya bulmak için envanterindeki her eşya yuvasını (1-6 arası yuvalar) tarar ve pasif etkiyi bulunan ilk uygun eşyaya verir. Niteliklerin altın değeri ve eşya için arttırılabilecek uygun nitelikler: 1 puan yetenek hızı başına 50. 1 puan yetenek gücü başına 20. 1 puan saldırı gücü başına 33,3. %1 saldırı hızı başına 25. 1 puan zırh başına 20. 1 puan büyü direnci başına 20. %1 kritik vuruş ihtimali başına 40. %1 kritik vuruş hasarı başına 166,6. 1 puan zırh deşme başına 50. 1 puan sabit büyü nüfuzu başına 66,6. %1 yüzdelik zırh delme başına 66,6. %1 yüzdelik büyü nüfuzu başına 111,1. %1 can çalma başına 40. %1 mutlak sömürü başına 40. %1 yüzdelik hareket hızı başına 66,6. %1 iyileştirme ve kalkan gücü başına 50. 1 puan can başına 2,6. 1 puan mana başına 1. Kaderin Silahı'nın Görev: Wooglet'in Cadı Şapkası eklentisiyle etkileşimi: Kaderin Silahı Rabadon'un Şapkası'nı veya Zhonya'nın Kumsaati'ni geliştirdikten sonra görev tamamlanırsa geliştirme Wooglet'in Cadı Şapkası'na aktarılır. Önceden geliştirilen eşyanın alt etme sayısı/nitelik geliştirmeleri korunur. Kaderin Silahı'nın Ultra Hydra eklentisiyle etkileşimi: Kaderin Silahı İtikatsız Hydra, Vahşi Hydra veya Haşmetli Hydra'yı geliştirdikten sonra görev tamamlanırsa geliştirme Ultra Hydra'ya aktarılır. Önceden geliştirilen eşyanın alt etme sayısı/nitelik geliştirmeleri korunur. Altın Spatula, Kaderin Silahı'nın pasif etkisi için uygun bir eşya değildir. Ancak Ultra Hydra, Hiçlik Ateşi ve Wooglet'in Cadı Şapkası efsanevi eşya olmasalar da uygun eşyalardır ve pasif etkiyi alabilirler. TEST BEKLİYOR: Günateşi Kalkanı / Donuk Işıltı önceden geliştirilmişken Kaderin Silahı'nın Görev: Icathia'nın Düşüşü tamamlanmasıyla etkileşimi."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",
