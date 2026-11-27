@@ -216,6 +216,36 @@ jobs:
             gh issue close "$existing" --comment "所有攻略重點都照常顯示。"
           fi
 
+      # A LoL Wiki edit drops that augment's translation from every non-English
+      # page (scripts/augment_wiki_translations.py), so those pages fall back
+      # to Riot's card text with no warning; 27 live augments sat that way in
+      # all 12 languages until 2026-11-27. One open "wiki-translation-drift"
+      # issue: a comment only when the list changes (its fingerprint), closed
+      # once every live augment is translated again. Reporting only.
+      - name: Report stale wiki translations
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/wiki-translation-drift.json"
+          md="$RUNNER_TEMP/wiki-translation-drift.md"
+          python3 scripts/augment_wiki_translations.py drift-report --json "$report" --markdown "$md"
+          count=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))['augments']))" "$report")
+          mark=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['fingerprint'])" "$report")
+          gh label create wiki-translation-drift --color FBCA04 --description "Live augments whose wiki text lost its translation" 2>/dev/null || true
+          existing=$(gh issue list --label wiki-translation-drift --state open --limit 1 --json number --jq '.[0].number')
+          if [ "$count" -gt 0 ]; then
+            cat "$md" >> "$GITHUB_STEP_SUMMARY"
+            if [ -z "$existing" ]; then
+              gh issue create --title "翻譯過期：live 增幅裝置的 Wiki 說明在部分語言沒有翻譯" --label wiki-translation-drift --body-file "$md"
+            elif ! gh issue view "$existing" --json body,comments --jq '[.body] + [.comments[].body] | join(" ")' | grep -q "wiki-translation-drift:$mark"; then
+              gh issue comment "$existing" --body-file "$md"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "所有 live 增幅裝置的 Wiki 說明在 12 種語言都有對得上的翻譯。"
+          fi
+
       - name: Report freshness and manage staleness issue
         id: freshness
         if: always()
