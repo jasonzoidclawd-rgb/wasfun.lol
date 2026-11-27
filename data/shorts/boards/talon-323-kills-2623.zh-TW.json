@@ -1,0 +1,201 @@
+{
+  "header": [
+    "當塔隆拿到 [[c:ex01-talon-augments]]",
+    "狂躁！ [[c:ex01-talon-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/get-excited",
+  "clip_starts": {
+    "talon-296.webm": 296.0,
+    "talon-1164.webm": 1164.0,
+    "talon-2138.webm": 2138.0,
+    "talon-3244.webm": 3244.0
+  },
+  "kills": {
+    "claim": "ex01-talon-kills",
+    "times": [
+      85.838,
+      120.15,
+      126.197,
+      153.829,
+      228.616,
+      314.066,
+      314.801,
+      317.849,
+      319.386,
+      448.95,
+      453.293,
+      494.776,
+      652.4,
+      698.5,
+      702.3,
+      821.5,
+      829.7,
+      905.1,
+      910.1,
+      931.3,
+      995.2,
+      1006.6,
+      1074.5,
+      1078.9,
+      1084.5,
+      1159.2,
+      1173.1,
+      1174.6,
+      1176.5,
+      1241.3,
+      1315.4,
+      1315.9,
+      1318.4,
+      1348.9,
+      1414.6,
+      1481.6,
+      1507.5,
+      1650.0,
+      1653.7,
+      1688.3,
+      1728.6,
+      1764.5,
+      1846.3,
+      2084.9,
+      2148.4,
+      2148.5,
+      2150.0,
+      2241.4,
+      2388.9,
+      2423.3,
+      2487.0,
+      2538.1,
+      2609.0,
+      2719.9,
+      2721.8,
+      2774.4,
+      2799.2,
+      2841.8,
+      2842.6,
+      2920.2,
+      2931.3,
+      2964.6,
+      3021.3,
+      3053.8,
+      3092.1,
+      3179.4,
+      3230.6,
+      3245.5
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 9.5,
+      "seconds": 5.5,
+      "say": "這場兩隊加起來，三百二十三殺 [[c:ex01-game]]",
+      "sub": "兩隊合計 *323 殺* [[c:ex01-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/talon/4698_lost_another_blade_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 15.0,
+      "seconds": 5.3,
+      "say": "塔隆一個人六十八殺 [[c:ex01-talon]]",
+      "sub": "塔隆一人 *68 殺* [[c:ex01-talon]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 20.3,
+      "seconds": 8.1,
+      "zoom": {
+        "at": 0.3,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 4.5,
+      "seconds": 5.5,
+      "transition": "whip",
+      "say": "增幅拿到狂躁！：參與擊殺，跑速加倍 [[c:ex01-talon-augments]] [[c:ex01-get-excited]]",
+      "sub": "*狂躁！*：參與擊殺 +100% 跑速 [[c:ex01-get-excited]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+        "text": "參與擊殺：+100% 跑速、+15% 攻速，4 秒 [[c:ex01-get-excited]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 10.0,
+      "seconds": 4.5,
+      "say": "攻速也多百分之十五，持續四秒 [[c:ex01-get-excited]]",
+      "sub": "+15% 攻速，持續 *4 秒* [[c:ex01-get-excited]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 14.5,
+      "seconds": 5.0,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 5.5,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "三十五分鐘，又是三殺 [[c:ex01-talon-kills]]",
+      "sub": "35 分鐘，又是*三殺* [[c:ex01-talon-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 10.5,
+      "seconds": 7.0,
+      "zoom": {
+        "at": 2.7,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 27.0,
+      "seconds": 5.5,
+      "transition": "whip",
+      "say": "最後一百八十七比一百三十六，拿下勝利 [[c:ex01-game]]",
+      "sub": "*187 比 136*，拿下勝利 [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 32.5,
+      "seconds": 4.5,
+      "say": "換作你，出裝怎麼選？",
+      "sub": "換作你，出裝*怎麼選*？"
+    }
+  ]
+}

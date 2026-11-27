@@ -1,0 +1,177 @@
+{
+  "header": [
+    "當汎拿到 [[c:ex07-vayne-build]]",
+    "拔劍吧 [[c:ex07-vayne-build]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/draw-your-sword",
+  "clip_starts": {
+    "vayne-112.webm": 112.0,
+    "vayne-452.webm": 452.0,
+    "vayne-1724.webm": 1724.0,
+    "vayne-1778.webm": 1778.0,
+    "vayne-1972.webm": 1972.0,
+    "vayne-2722.webm": 2722.0
+  },
+  "kills": {
+    "claim": "ex07-vayne-kills",
+    "times": [
+      121.744,
+      142.388,
+      216.251,
+      320.753,
+      391.32,
+      460.345,
+      461.414,
+      867.669,
+      921.388,
+      969.671,
+      1235.868,
+      1248.079,
+      1505.7,
+      1734.2,
+      1790.2,
+      1984.4
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 3.5,
+      "seconds": 6.0,
+      "say": "這場的汎，對英雄傷害七十五萬 [[c:ex07-game]]",
+      "sub": "對英雄傷害 *755,923* [[c:ex07-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/vayne/vayne_happy_taunt_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 9.5,
+      "seconds": 6.5,
+      "say": "全場最高，是第二名的一點五倍 [[c:ex07-game]]",
+      "sub": "全場第一，第二名的 *1.55 倍* [[c:ex07-game]]",
+      "zoom": {
+        "at": 2.7,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-112.webm",
+      "from": 4.0,
+      "seconds": 5.5,
+      "transition": "whip",
+      "say": "增幅拿到拔劍吧，射手直接變成近戰 [[c:ex07-vayne-build]] [[c:ex07-dys-text]]",
+      "sub": "*拔劍吧*：變成近戰英雄 [[c:ex07-dys-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
+        "text": "成為近戰：+24 攻擊、+24% 生命、+20% 攻速、+20% 吸血 [[c:ex07-dys-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-112.webm",
+      "from": 9.5,
+      "seconds": 5.0,
+      "say": "攻擊、生命、攻速、吸血，全部加 [[c:ex07-dys-text]]",
+      "sub": "攻擊、生命、攻速、吸血 *全部加* [[c:ex07-dys-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 4.0,
+      "seconds": 6.5,
+      "transition": "zoom",
+      "say": "結束時身上這六件 [[c:ex07-vayne-build]]",
+      "sub": "結束時的*六件裝* [[c:ex07-vayne-build]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ex07-vayne-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2512_adcallin.png",
+            "name": "獵魔弩箭"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1778.webm",
+      "from": 6.0,
+      "seconds": 7.0,
+      "transition": "whip",
+      "say": "其中三十八萬是真實傷害，第二名只有一萬六 [[c:ex07-game]]",
+      "sub": "真實傷害 *382,469*，第二名 16,021 [[c:ex07-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1972.webm",
+      "from": 6.0,
+      "seconds": 7.0,
+      "transition": "whip",
+      "say": "翻滾瞄準整場放了一百八十七次 [[c:ex07-vayne-dead]]",
+      "sub": "翻滾瞄準 *187* 次 [[c:ex07-vayne-dead]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 21.6,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "但也死了二十九次 [[c:ex07-game]]",
+      "sub": "但也*死了 29 次* [[c:ex07-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/spiritblossom/em_sb_vayne_inventory.png",
+        "at": 0.8
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 27.6,
+      "seconds": 5.0,
+      "say": "七十五萬傷害，這場還是輸了 [[c:ex07-game]]",
+      "sub": "75 萬傷害，*還是輸了* [[c:ex07-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 32.6,
+      "seconds": 3.0,
+      "say": "換作你，出裝怎麼選？",
+      "sub": "換作你，出裝*怎麼選*？"
+    }
+  ]
+}

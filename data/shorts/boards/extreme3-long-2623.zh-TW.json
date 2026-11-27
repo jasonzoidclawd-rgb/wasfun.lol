@@ -1,0 +1,450 @@
+{
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "kind": "title",
+      "clip": "talon-296.webm",
+      "from": 0,
+      "seconds": 4,
+      "title": "三場最誇張的大混戰",
+      "sub": "26.23 版本 [[c:ex01-game]]"
+    },
+    {
+      "kind": "title",
+      "clip": "talon-92.webm",
+      "from": 0,
+      "seconds": 3.5,
+      "title": "第一場：323 殺 [[c:ex01-game]]",
+      "sub": "54 分 41 秒 [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-92.webm",
+      "from": 3.5,
+      "seconds": 6,
+      "say": "兩隊合計三百二十三殺，打了五十四分鐘 [[c:ex01-game]]",
+      "sub": "兩隊合計 *323 殺* [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-92.webm",
+      "from": 22,
+      "seconds": 5,
+      "say": "塔隆一個人六十八殺，十人裡最多 [[c:ex01-talon]]",
+      "sub": "塔隆 *68 殺*，十人最多 [[c:ex01-talon]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-92.webm",
+      "from": 27,
+      "seconds": 12,
+      "zoom": {
+        "at": 4.0,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 9,
+      "seconds": 4.5,
+      "say": "開場五分鐘，四殺 [[c:ex01-talon-kills]]",
+      "sub": "5 分鐘，*四殺* [[c:ex01-talon-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 13.5,
+      "seconds": 15,
+      "zoom": {
+        "at": 7.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 0,
+      "seconds": 7.5,
+      "say": "增幅裡的狂躁！：參與擊殺，跑速多一倍、攻速多百分之十五，持續四秒 [[c:ex01-talon-augments]] [[c:ex01-get-excited]]",
+      "sub": "*狂躁！*：參與擊殺 +100% 跑速、+15% 攻速 [[c:ex01-get-excited]]",
+      "panel": {
+        "title": "塔隆的增幅 [[c:ex01-talon-augments]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+            "name": "狂躁！",
+            "text": "參與擊殺：+100% 跑速、+15% 攻速，4 秒 [[c:ex01-get-excited]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+            "name": "牙仙"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bluntforce_small.png",
+            "name": "蠻力重擊"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmuteprismatic_small.png",
+            "name": "質變：稜鏡"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "寶石手鍊"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 7.5,
+      "seconds": 13,
+      "zoom": {
+        "at": 8.0,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 4,
+      "seconds": 3.5,
+      "say": "三十五分鐘，又是三殺 [[c:ex01-talon-kills]]",
+      "sub": "35 分鐘，又是*三殺* [[c:ex01-talon-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 7.5,
+      "seconds": 11,
+      "zoom": {
+        "at": 5.6,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 1,
+      "seconds": 5.5,
+      "say": "同隊還有一位隊友五十九殺，傷害全場最高，也有一次四殺 [[c:ex01-gwen]]",
+      "sub": "隊友 *59 殺*，也有一次四殺 [[c:ex01-gwen]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 6.5,
+      "seconds": 15
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 22,
+      "seconds": 6,
+      "say": "最後一百八十七比一百三十六，擊殺多的這隊贏 [[c:ex01-game]]",
+      "sub": "*187 比 136* [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 28,
+      "seconds": 10
+    },
+    {
+      "kind": "title",
+      "clip": "vayne-112.webm",
+      "from": 0,
+      "seconds": 3.5,
+      "title": "第二場：75 萬傷害 [[c:ex07-game]]",
+      "sub": "45 分 58 秒 [[c:ex07-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-112.webm",
+      "from": 3.5,
+      "seconds": 7.5,
+      "say": "汎拿到增幅拔劍吧：射手直接變成近戰英雄 [[c:ex07-vayne-build]] [[c:ex07-dys-text]]",
+      "sub": "*拔劍吧*：變成近戰英雄 [[c:ex07-dys-text]]",
+      "panel": {
+        "title": "汎的增幅 [[c:ex07-vayne-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
+            "name": "拔劍吧",
+            "text": "成為近戰：+24 攻擊、+24% 生命、+20% 攻速、+20% 吸血、+20% 跑速，失去越多攻擊距離加越多 [[c:ex07-dys-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+            "name": "牙仙"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_small.png",
+            "name": "奧術公理"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/takeemdowndowndown_small.png",
+            "name": "全面擊潰"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-112.webm",
+      "from": 11,
+      "seconds": 8
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 3,
+      "seconds": 4,
+      "say": "七分半，雙殺 [[c:ex07-vayne-kills]]",
+      "sub": "*雙殺* [[c:ex07-vayne-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 7,
+      "seconds": 11,
+      "zoom": {
+        "at": 5.2,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 3,
+      "seconds": 7,
+      "say": "結束時身上的六件裝 [[c:ex07-vayne-build]]",
+      "sub": "結束時的*六件裝* [[c:ex07-vayne-build]]",
+      "panel": {
+        "title": "結束時的六件裝 [[c:ex07-vayne-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2512_adcallin.png",
+            "name": "獵魔弩箭"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 10,
+      "seconds": 8
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1778.webm",
+      "from": 4,
+      "seconds": 6,
+      "say": "對英雄傷害七十五萬五千，第二名四十八萬九千 [[c:ex07-game]]",
+      "sub": "*755,923*，第二名 489,210 [[c:ex07-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1778.webm",
+      "from": 10,
+      "seconds": 7,
+      "say": "其中真實傷害三十八萬，第二名只有一萬六 [[c:ex07-game]]",
+      "sub": "真實傷害 *382,469*，第二名 16,021 [[c:ex07-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1972.webm",
+      "from": 4,
+      "seconds": 5,
+      "say": "翻滾瞄準整場放了一百八十七次 [[c:ex07-vayne-dead]]",
+      "sub": "翻滾瞄準 *187* 次 [[c:ex07-vayne-dead]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1972.webm",
+      "from": 9,
+      "seconds": 9
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 18.1,
+      "seconds": 6.5,
+      "say": "但也死了二十九次，陣亡時間加起來將近十九分鐘 [[c:ex07-game]] [[c:ex07-vayne-dead]]",
+      "sub": "*死了 29 次*，陣亡將近 19 分鐘 [[c:ex07-vayne-dead]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 24.6,
+      "seconds": 11
+    },
+    {
+      "kind": "title",
+      "clip": "morgana-55.webm",
+      "from": 0,
+      "seconds": 3.5,
+      "title": "第三場：104 助攻 [[c:ex09-game]]",
+      "sub": "31 分 33 秒 [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 3.5,
+      "seconds": 5.5,
+      "say": "魔甘娜助攻一百零四次，全隊一百二十九殺，參與了一百一十五次 [[c:ex09-game]]",
+      "sub": "*104 助攻*，參與 115 / 129 殺 [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 9,
+      "seconds": 16,
+      "zoom": {
+        "at": 9.2,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-168.webm",
+      "from": 1.5,
+      "seconds": 5,
+      "say": "增幅土司和起司：E 多一百技能加速 [[c:ex09-build]] [[c:ex09-bread-text]]",
+      "sub": "*土司和起司*：E +100 技能加速 [[c:ex09-bread-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-168.webm",
+      "from": 6.5,
+      "seconds": 12,
+      "zoom": {
+        "at": 8.2,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-462.webm",
+      "from": 3,
+      "seconds": 8,
+      "say": "黑暗之盾放了七十九次，替隊友擋下三萬六千九百九十五傷害 [[c:ex09-shield]]",
+      "sub": "護盾擋下 *36,995* 傷害 [[c:ex09-shield]]",
+      "panel": {
+        "title": "魔甘娜的增幅 [[c:ex09-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandcheese_small.png",
+            "name": "土司和起司",
+            "text": "E 技能 +100 技能加速 [[c:ex09-bread-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalconduit_small.png",
+            "name": "煉獄使者",
+            "text": "技能附加燃燒；燃燒傷害英雄時，基礎技能冷卻縮短 0.08 秒 [[c:ex09-conduit-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/empyreampromise_small.png",
+            "name": "大家來抱抱"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/twinfire_small.png",
+            "name": "雙響炮"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1092.webm",
+      "from": 4,
+      "seconds": 6,
+      "say": "控制敵人九十一秒，全場最多 [[c:ex09-shield]]",
+      "sub": "控制 *91 秒*，全場最多 [[c:ex09-shield]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1440.webm",
+      "from": 4,
+      "seconds": 6,
+      "say": "對英雄傷害卻是十人中倒數第二 [[c:ex09-game]]",
+      "sub": "英雄傷害：*倒數第二* [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1855.webm",
+      "from": 4,
+      "seconds": 7,
+      "say": "終場助攻停在一百零四次 [[c:ex09-assists]]",
+      "sub": "終場助攻 *104* 次 [[c:ex09-assists]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1855.webm",
+      "from": 11,
+      "seconds": 5
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1855.webm",
+      "from": 35.5,
+      "seconds": 4.5,
+      "say": "換作你，出裝怎麼選？",
+      "sub": "換作你，出裝*怎麼選*？"
+    }
+  ]
+}
