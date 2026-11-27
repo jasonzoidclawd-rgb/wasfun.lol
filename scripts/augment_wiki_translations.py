@@ -148,6 +148,52 @@ def status(internal_dir: Path = INTERNAL_DATA_DIR) -> dict[str, dict[str, list[s
     return report
 
 
+def drift_report(augments: list[dict], translations: dict[str, dict[str, dict]] | None = None) -> dict:
+    """Live augments whose wiki text has no current translation in some locale.
+
+    A wiki edit drops the old translation from the site without telling anyone
+    (build_public_wiki_text), so Update Data posts this list to one issue
+    instead. `fingerprint` names the set, so an unchanged list is not reposted.
+    """
+    translations = load_translations() if translations is None else translations
+    rows = []
+    for augment in sorted(augments, key=lambda row: str(row.get("augmentId"))):
+        english = augment.get("wikiDescription")
+        if (augment.get("availability") or {}).get("status") != "confirmed_live":
+            continue
+        if not isinstance(english, str) or not english.strip():
+            continue
+        stale, missing = [], []
+        for code in SUFFIX_BY_CODE:
+            row = translations.get(code, {}).get(augment["augmentId"])
+            if not isinstance(row, dict):
+                missing.append(code)
+            elif row.get("source") != source_hash(english) or check_translation(english, row.get("text") or ""):
+                stale.append(code)
+        if stale or missing:
+            rows.append({"augmentId": augment["augmentId"], "slug": augment.get("slug"), "name": augment.get("name"), "stale": stale, "missing": missing})
+    key = json.dumps([[r["augmentId"], r["stale"], r["missing"]] for r in rows])
+    return {"augments": rows, "fingerprint": hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]}
+
+
+def drift_markdown(report: dict) -> str:
+    rows = report["augments"]
+    lines = [
+        f"<!-- wiki-translation-drift:{report['fingerprint']} -->",
+        f"有 {len(rows)} 個 live 增幅裝置的 LoL Wiki 說明，在部分語言沒有對得上的翻譯，這些語言的頁面只會顯示 Riot 卡片短句。",
+        "",
+        "| 增幅裝置 | 過期 | 缺翻譯 |",
+        "|---|---|---|",
+    ]
+    for row in rows:
+        lines.append(f"| {row['name']} (`{row['slug']}`) | {', '.join(row['stale']) or '-'} | {', '.join(row['missing']) or '-'} |")
+    lines += [
+        "",
+        "補法：依目前英文寫 draft，`python3 scripts/augment_wiki_translations.py check-draft <draft>`，通過後 `import-draft`（scripts/augment_wiki_translations.py 開頭有格式）。",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def check_draft(path: Path, internal_dir: Path = INTERNAL_DATA_DIR) -> int:
     draft = json.loads(path.read_text(encoding="utf-8"))
     wiki = _wiki_texts(internal_dir)
@@ -198,6 +244,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
+    drift = sub.add_parser("drift-report")
+    drift.add_argument("--json", type=Path, required=True)
+    drift.add_argument("--markdown", type=Path, required=True)
     for name in ("check-draft", "import-draft"):
         sub.add_parser(name).add_argument("path", type=Path)
     args = parser.parse_args()
@@ -205,6 +254,13 @@ def main() -> None:
         sys.exit(check_draft(args.path))
     if args.command == "import-draft":
         sys.exit(import_draft(args.path))
+    if args.command == "drift-report":
+        augments = json.loads((INTERNAL_DATA_DIR / "augments.json").read_text(encoding="utf-8"))["augments"]
+        report = drift_report(augments)
+        args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        args.markdown.write_text(drift_markdown(report) if report["augments"] else "", encoding="utf-8")
+        print(f"{len(report['augments'])} live augments with a stale or missing translation")
+        return
     for code, buckets in status().items():
         print(f"{code:6} " + "  ".join(f"{name} {len(ids)}" for name, ids in buckets.items()))
 

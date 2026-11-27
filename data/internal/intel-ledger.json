@@ -2052,6 +2052,108 @@
    ]
   },
   {
+   "id": "creator:erdeng-6b06aea9-attack-range-hotkey",
+   "bucket": "mechanism",
+   "kind": "setting",
+   "statement": "按住 C 再按 F10（影片畫面標 c+F10），可以讓自己的普攻距離圈一直顯示，適合抓不準距離的射手。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b06aea9000000001f0174c8",
+     "at": "0:25"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "repo 沒有客戶端熱鍵的資料",
+     "note": "我們的檔案無法比對；自訂遊戲按一次，看普攻範圍圈是否常駐，再對照熱鍵設定裡的名稱"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "我們的檔案無法比對；自訂遊戲按一次，看普攻範圍圈是否常駐，再對照熱鍵設定裡的名稱",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b06aea9-camera-side-offset",
+   "bucket": "mechanism",
+   "kind": "setting",
+   "statement": "選項→鏡頭的鏡頭偏移模式，從「固定鏡頭偏移」改成「依紅藍方鏡頭偏移」，畫面能看到更遠的地方。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b06aea9000000001f0174c8",
+     "at": "0:09"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "repo 沒有客戶端鏡頭設定的資料",
+     "note": "我們的檔案無法比對。依名稱這個選項是把鏡頭往敵方那側偏，不是拉遠鏡頭高度；「看更遠」只在敵方方向成立，待實機截圖比對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "我們的檔案無法比對。依名稱這個選項是把鏡頭往敵方那側偏，不是拉遠鏡頭高度；「看更遠」只在敵方方向成立，待實機截圖比對",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b06aea9-tear-rebuy-mana",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "站泉水的「居家辦公」打法沒魔力時，在商店反覆買女神之淚再撤回（或賣掉），幾秒內就能把魔力補滿。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b06aea9000000001f0174c8",
+     "at": "0:35"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3070 Tear of the Goddess: 240 Mana, cost 400",
+     "note": "每買一次多 240 最大魔力；賣掉或撤回時目前魔力怎麼算檔案沒寫，這決定招式成不成立。賣出每輪約花 120 金（7 折回收），撤回不花錢但可能整個還原。待驗 V63"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "每買一次多 240 最大魔力；賣掉或撤回時目前魔力怎麼算檔案沒寫，這決定招式成不成立。賣出每輪約花 120 金（7 折回收），撤回不花錢但可能整個還原。待驗 V63",
+   "predictions": [
+    {
+     "hypothesis": "買入加 240 目前魔力，賣出只降最大魔力",
+     "formula": "100 + 240",
+     "expected": 340
+    },
+    {
+     "hypothesis": "賣出同時扣掉 240 目前魔力",
+     "formula": "100 + 240 - 240",
+     "expected": 100
+    },
+    {
+     "hypothesis": "賣出時目前魔力按比例縮回",
+     "formula": "340 × 500 / 740",
+     "expected": 229.7
+    }
+   ],
+   "related": [
+    "kb:V63"
+   ]
+  },
+  {
    "id": "creator:fytzjy-8joSdzNDrHI-circle-of-death-omnivamp-partial",
    "bucket": "bug",
    "kind": "interaction",
@@ -2121,6 +2223,55 @@
    "gap": null,
    "test": null,
    "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-C0GTLNYe6CE-tenacity-stacking",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "韌性同來源相乘、不同來源（裝備、增幅、藥水）相加；水銀之靴 + 無盡飢渴 + 抗擊藥劑 + 亦加堅定，影片說常駐 99%、低於 40% 生命時 109% 韌性。",
+   "patch": "26.23",
+   "augment": "steadfaster-presence",
+   "champion": null,
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=C0GTLNYe6CE",
+     "at": "0:48"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3111 Mercury's Treads 30% Tenacity、2517 Endless Hunger 20%、2138 Elixir of Iron 25%、3053 Sterak's Gage 20%",
+     "note": "四個數字和影片一致；韌性怎麼疊檔案沒寫。照影片自己的規則（裝備 1-0.7×0.8=44% 再加 25% + 20%）常駐應是 89% 不是 99%，低血 109% 才對得上，所以「99%」連它自己的算法都不合。待驗 V64"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json steadfaster-presence wikiDescription",
+     "note": "20% 韌性，生命低於 40% 時 40%，和影片一致"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "四個數字和影片一致；韌性怎麼疊檔案沒寫。照影片自己的規則（裝備 1-0.7×0.8=44% 再加 25% + 20%）常駐應是 89% 不是 99%，低血 109% 才對得上，所以「99%」連它自己的算法都不合。待驗 V64",
+   "predictions": [
+    {
+     "hypothesis": "影片：裝備之間相乘，裝備、增幅、藥水之間相加",
+     "formula": "(1 - 0.7 × 0.8) + 0.25 + 0.20",
+     "expected": 89
+    },
+    {
+     "hypothesis": "所有來源一律相乘",
+     "formula": "1 - 0.7 × 0.8 × 0.75 × 0.8",
+     "expected": 66.4
+    },
+    {
+     "hypothesis": "所有來源一律相加",
+     "formula": "30 + 20 + 25 + 20",
+     "expected": 95
+    }
+   ],
    "related": []
   },
   {
@@ -2744,6 +2895,34 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-gKmAxg65G-Y-boom-bass-melee",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "低音轟鳴不只遠程能用，近戰英雄拿也有加成。",
+   "patch": "26.23",
+   "augment": "the-boom-and-the-bass",
+   "champion": null,
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=gKmAxg65G-Y",
+     "at": "1:59"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json the-boom-and-the-bass wikiDescription",
+     "note": "wiki 寫近戰／遠程兩組數值：額外魔法傷害 50–175 對 25–87.5、額外物攻係數 40% 對 20%、法強係數 25% 對 12.5%，近戰是遠程的兩倍；+200% 攻速與跑速兩邊相同。只有 wiki 這樣寫"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-y-ShkHNt4D0-arcane-axiom-no-refund",
    "bucket": "mechanism",
    "kind": "mechanic",
@@ -2917,6 +3096,116 @@
    "related": []
   },
   {
+   "id": "creator:pobe-AqWUw1N9bzE-purist-caster-additive",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "純粹 - 法師的「總冷卻再減 10%」和技能急速換算的冷卻縮減直接相加：500 急速 = 83.3%，加上 10% 變 93.3%（約等於 1400 急速），凱爾 R 因此幾乎沒有冷卻。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "kayle",
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=AqWUw1N9bzE",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json purist-caster wikiDescription",
+     "note": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json lux W cooldown [12, 11.5, 11, 10.5, 10]; kayle R [160, 120, 80]",
+     "note": "測試用拉克絲 W 1 級 12 秒：拉克絲沒有攻速被動，純粹 - 法師轉換的攻速是 0。凱爾 R 3 級 500 急速：相加 5.3 秒、相乘 12.0 秒。來源是置頂留言（t 0:00），韓文由我們讀，無母語校對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65",
+   "predictions": [
+    {
+     "hypothesis": "影片：10% 和急速的冷卻縮減相加",
+     "formula": "12 × (100/(100+100) − 0.10)",
+     "expected": 4.8
+    },
+    {
+     "hypothesis": "10% 乘在急速之後",
+     "formula": "12 × 100/(100+100) × 0.9",
+     "expected": 5.4
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:pobe-AqWUw1N9bzE-ult-bot-efficiency",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大絕電腦讓技能急速只作用在大絕、但效果 +50%（另給 100 急速），所以 334 急速就有 500 急速的效果；影片說它不會再另外算裝備上的「大絕急速」。",
+   "patch": "26.23",
+   "augment": "ult-bot",
+   "champion": "kayle",
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=AqWUw1N9bzE",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json ult-bot description_ko",
+     "note": "韓文說明：急速只作用於大絕、效果增加 50%、急速 +100；334 × 1.5 = 501。cdragon-augment-latest.json 沒有 ult-bot，我們的 availability 不是 confirmed_live，影片可能是舊版本，現在不能測；「不另算大絕急速」沒有檔案可對（缺口）。韓文由我們讀，無母語校對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:pobe-i0jHHC0ANow-archmage-rank1-e",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大法師把「剛放出技能的基礎冷卻」的 30% 返還給另一個隨機技能；伊澤瑞爾 E 只點 1 級（26 秒）時每次返還 7.8 秒，點高 E 基礎冷卻變短、返還也變少，所以影片 E 只點 1 級來讓 R 連發。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "ezreal",
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=i0jHHC0ANow",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+     "note": "30% 和影片一致"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json archmage wikiDescription",
+     "note": "wiki 寫 30% of the casted ability's base cooldown，返還給另一個隨機技能；「基礎」是否指未計急速前只有 wiki 這樣寫"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json ezreal E cooldown [26, 23, 20, 17, 14]",
+     "note": "26 × 0.3 = 7.8 秒，和置頂留言一致；來源是置頂留言（t 0:00），韓文由我們讀，無母語校對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:rainbow-flavor-y2E-C6-KRVs-archmage-haste-refund",
    "bucket": "exploit",
    "kind": "interaction",
@@ -3059,6 +3348,34 @@
    ],
    "label": "unverified",
    "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-4LcGab5m2CM-yone-core-build",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "永恩開局守護者之刃 + 長劍，核心出死亡之舞和破敗王者之刃，再補一雙鞋。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "yone",
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=4LcGab5m2CM",
+     "at": "0:57"
+    },
+    {
+     "kind": "aramkit",
+     "ref": "data/internal/champion-build-feed.json yone items.starting / builds.families",
+     "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但守護者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "partly",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -3235,6 +3552,62 @@
      "expected": 3.3
     }
    ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-ToNk79SatKI-shyvana-dragon-e-repeat",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "希瓦娜龍形態的 E 落地後會再爆一次，多打 40% 的傷害。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "shyvana",
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=ToNk79SatKI",
+     "at": "0:22"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "python3 scripts/cdragon_formulas.py champion shyvana --slot E: Calc_Multihit_Efficacy 0.4、RepeatExplosionDelay 0.25、DamageDragonMod 1.25",
+     "note": "檔案有 0.25 秒後的重複爆炸、效率 40%，另外龍形態 E 傷害 ×1.25；只有我們的檔案這樣寫"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-ToNk79SatKI-shyvana-one-hit-wonder-e",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "希瓦娜拿一片歌手綁 E，E 的傷害按技能急速百分比加成，急速堆高可以一個 E 秒後排。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": "shyvana",
+   "first_seen_at": "2026-11-26",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=ToNk79SatKI",
+     "at": "0:15"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+     "note": "wiki：選定技能不吃技能急速，改成每 10 急速 +7.5% 傷害（70 急速 = +52.5%）。重複爆炸那 40% 吃不吃加成檔案沒寫；cdragon-augment-latest.json 沒有一片歌手的數值（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
    "related": []
   },
   {
@@ -5505,6 +5878,83 @@
    "verdict": "open",
    "gap": "影片說每次彈跳都帶 E 被動；檔案沒寫彈跳帶不帶普攻附加傷害，結論適用其他普攻附加被動",
    "test": "自訂大混戰：瑟雷西 1 級、E 1 級、0 靈魂、不買裝，10 秒不普攻充滿鞭笞，讀彈跳總傷害（換回雙抗前）：61.6 = 帶、32.4 = 不帶",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V63",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "買女神之淚再賣掉／撤回，能不能刷回魔力（creator lead 6b06aea9000000001f0174c8 0:35）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V63"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說站泉水反覆買淚再撤回幾秒回滿魔力；檔案只有淚 +240 最大魔力，賣出或撤回時目前魔力怎麼算沒寫",
+   "test": "自訂大混戰：魔力用到 100/500，買淚後立刻賣掉讀目前魔力：340 = 賣出只降上限、100 = 連目前魔力一起扣、229.7 = 按比例縮；再用撤回做一次另記",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b06aea9000000001f0174c8",
+    "t": "0:35"
+   },
+   "related": [
+    "creator:erdeng-6b06aea9-tear-rebuy-mana"
+   ]
+  },
+  {
+   "id": "kb:V64",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "韌性怎麼疊：同來源相乘、不同來源相加，還是全部相乘（creator lead fytzjy C0GTLNYe6CE 0:48）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V64"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說裝備之間相乘、裝備／增幅／藥水之間相加，亦加堅定可堆到 109%；檔案只有各來源數值，沒寫怎麼疊",
+   "test": "自訂大混戰：亦加堅定 + 水銀之靴 + 無盡飢渴 + 抗擊藥劑，滿血讀屬性面板韌性：89 = 影片規則、66.4 = 全相乘、95 = 全相加",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V65",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "純粹 - 法師的「總冷卻 -10%」和技能急速相加還是相乘（creator lead pobe AqWUw1N9bzE 0:00 置頂留言）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V65"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 500 急速 83.3% + 10% = 93.3%（相加）；wiki 只寫總冷卻 -10%，cdragon 沒有這個增幅的數值",
+   "test": "自訂大混戰：拉克絲拿純粹 - 法師、不買攻速，面板急速剛好 100，讀 W 1 級冷卻：4.8 秒 = 相加、5.4 秒 = 相乘",
    "who": "J",
    "state": "開放",
    "lead": null,
