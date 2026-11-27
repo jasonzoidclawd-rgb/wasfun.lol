@@ -168,7 +168,34 @@ class RepoCheckTests(unittest.TestCase):
             self.sh("git", "commit", "-qm", "harmless on top", cwd=work)
             self.sh("git", "branch", "origin/main", "claude/lead-bad", cwd=work)
             self.sh("git", "tag", "origin/main", "claude/lead-bad", cwd=work)
-            planted = {r["branch"]: r for r in lead.check_repo(work, max_open=5)}
+            # names git would quote or fold: non-ASCII, another case, a rename out of deploy/
+            self.sh("git", "checkout", "-q", "--detach", "refs/remotes/origin/main", cwd=work)
+            os.makedirs(f"{work}/deploy")
+            Path(f"{work}/deploy/run.sh").write_text("echo\n")
+            self.sh("git", "add", "deploy/run.sh", cwd=work)
+            self.sh("git", "commit", "-qm", "deploy file", cwd=work)
+            self.sh("git", "push", "-q", "origin", "HEAD:main", cwd=work)
+            self.sh("git", "fetch", "-q", "origin", cwd=work)
+            for branch, change in (
+                ("claude/lead-unicode", lambda: Path(f"{work}/.github/workflows/é.yml").write_text("on: push\n")),
+                ("claude/lead-case", lambda: (os.makedirs(f"{work}/Deploy2", exist_ok=True),
+                                              Path(f"{work}/Deploy2/x").write_text("x\n"))),
+            ):
+                self.sh("git", "checkout", "-qb", branch, "refs/remotes/origin/main", cwd=work)
+                os.makedirs(f"{work}/.github/workflows", exist_ok=True)
+                change()
+                self.sh("git", "add", "-A", cwd=work)
+                self.sh("git", "commit", "-qm", branch, cwd=work)
+            self.sh("git", "checkout", "-qb", "claude/lead-rename", "refs/remotes/origin/main", cwd=work)
+            self.sh("git", "mv", "deploy/run.sh", "run.sh", cwd=work)
+            self.sh("git", "commit", "-qm", "move it out", cwd=work)
+            self.assertEqual(lead.protected_hits(["Deploy/mac-mini/x.sh", ".GitHub/workflows/a.yml"]),
+                             ["Deploy/mac-mini/x.sh", ".GitHub/workflows/a.yml"])
+            planted = {r["branch"]: r for r in lead.check_repo(work, max_open=9)}
+            self.assertFalse(planted["claude/lead-unicode"]["ok"])
+            self.assertTrue(planted["claude/lead-case"]["ok"])  # Deploy2/ is not deploy/
+            self.assertFalse(planted["claude/lead-rename"]["ok"])
+            self.assertIn("deploy/run.sh", "; ".join(planted["claude/lead-rename"]["problems"]))
             self.assertFalse(planted["claude/lead-sneaky"]["ok"])
             self.assertIn(".github/workflows/x.yml", "; ".join(planted["claude/lead-sneaky"]["problems"]))
 

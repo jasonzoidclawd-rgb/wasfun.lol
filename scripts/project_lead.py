@@ -66,9 +66,13 @@ Runner = Callable[[list[str]], str]
 
 
 def protected_hits(paths: Iterable[str]) -> list[str]:
+    # case-folded: the Mini's disk does not tell Deploy/ from deploy/; a control character
+    # in a path is refused outright
     hits = []
     for path in paths:
-        if any(path == p or path.startswith(p) for p in PROTECTED) or SECRET_NAME.search(path):
+        low = path.lower()
+        if (any(low == p.lower() or low.startswith(p.lower()) for p in PROTECTED)
+                or SECRET_NAME.search(low) or re.search(r"[\x00-\x1f\x7f]", path)):
             hits.append(path)
     return hits
 
@@ -271,7 +275,10 @@ def check_repo(repo: str, base: str = "refs/remotes/origin/main", open_prs: int 
             continue
         ref = f"refs/heads/{name}"
         ahead = int(git(repo, "rev-list", "--count", f"{base}..{ref}").strip())
-        changed = [p for p in git(repo, "diff", "--name-only", f"{base}...{ref}").splitlines() if p]
+        # every path as git stores it: unquoted (quotePath would wrap a non-ASCII one in
+        # quotes and escapes) and without rename folding (a move out of deploy/ names both)
+        changed = [p for p in git(repo, "-c", "core.quotePath=false", "diff", "--no-renames",
+                                  "--name-only", "-z", f"{base}...{ref}").split("\0") if p]
         remote = f"refs/remotes/origin/{name}"
         has_remote = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", remote],
                                     capture_output=True).returncode == 0
