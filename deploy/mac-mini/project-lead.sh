@@ -54,8 +54,8 @@ git checkout -q --detach refs/remotes/origin/main
 git reset -q --hard refs/remotes/origin/main
 git clean -qfd
 # local lead branches follow their pushed copy; a branch whose remote is gone was merged or closed
-for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/claude/lead-*'); do
-  if git rev-parse -q --verify "origin/$b" >/dev/null; then git branch -qf "$b" "origin/$b"
+for b in $(git for-each-ref --format='%(refname:lstrip=2)' 'refs/heads/claude/lead-*'); do
+  if git rev-parse -q --verify "refs/remotes/origin/$b" >/dev/null; then git branch -qf "$b" "refs/remotes/origin/$b"
   else git branch -qD "$b"; fi
 done
 
@@ -75,9 +75,10 @@ rm -f "$H/no-user-noted"
 # use main's copy, out of the model's reach (a rename, so a running copy is never rewritten)
 install_copy() { cp "$1" "$2.new" && chmod "$3" "$2.new" && mv -f "$2.new" "$2"; }
 mkdir -p "$H/bin"
-install_copy scripts/project_lead.py "$H/bin/project_lead.py" 644
-# (until main has lead-run.sh, keep the copies setup-lead-user.sh installed)
+# (until main has lead-run.sh, keep the copies setup-lead-user.sh installed: main's older
+# project_lead.py does not check what this one does)
 if [ -f deploy/mac-mini/lead-run.sh ]; then
+  install_copy scripts/project_lead.py "$H/bin/project_lead.py" 644
   install_copy deploy/mac-mini/project-lead.sh "$H/bin/project-lead.sh" 755
   install_copy deploy/mac-mini/lead-run.sh "$LBIN/lead-run.sh" 755
   install_copy deploy/mac-mini/project-lead.sb "$LBIN/project-lead.sb" 644
@@ -174,7 +175,8 @@ date +%s > "$H/last-run"
 cd "$REPO"
 if [ -s "$RUN/out.bundle" ]; then
   # only claude/lead-* refs come in; origin/main stays the copy this account fetched
-  git -c transfer.fsckObjects=true fetch -q "$RUN/out.bundle" '+refs/heads/claude/lead-*:refs/heads/claude/lead-*' \
+  # --no-tags: a bundle can list tags, and fetch would follow them in
+  git -c transfer.fsckObjects=true fetch -q --no-tags "$RUN/out.bundle" '+refs/heads/claude/lead-*:refs/heads/claude/lead-*' \
     || echo "$(stamp) the run's bundle did not apply"
   rm -f "$RUN/out.bundle"
 fi

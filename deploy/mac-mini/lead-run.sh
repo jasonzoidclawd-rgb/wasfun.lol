@@ -26,16 +26,22 @@ umask 077
 L=$HOME IN=$HOME/inbox OUT=$HOME/out RUN=$HOME/run REPO=$HOME/repo CFG=$HOME/claude-config
 
 # every process of this user except this script: what a run started and left behind
-# (a server, a sleeper waiting for the next run's key). A few passes, in case one forks.
+# (a server, a sleeper waiting for the next run's key). kill -1 signals every process of
+# this account but the caller in one call, so a process that keeps forking cannot slip
+# between passes; fails (the caller stops) if anything is still there after five.
+# Call it from this shell itself, never inside $(...) or a pipe: a subshell would kill it.
 stop_others() {
-  local list=$L/.procs p n
+  [ "$(id -un)" = "$LEAD_USER" ] || return 1
+  local list=$L/.procs n
   for n in 1 2 3 4 5; do
-    pgrep -U "$(id -u)" > "$list" || true
-    grep -vqx "$$" "$list" || break
-    while read -r p; do [ "$p" = "$$" ] || kill -9 "$p" 2>/dev/null || true; done < "$list"
+    kill -9 -1 2>/dev/null || true
     sleep 1
+    pgrep -U "$(id -u)" > "$list" || true
+    if ! grep -vqx "$$" "$list"; then rm -f "$list"; return 0; fi
   done
+  echo "lead-run.sh: processes of $LEAD_USER outlived five kills: $(tr '\n' ' ' < "$list")" >&2
   rm -f "$list"
+  return 1
 }
 
 # this user's own system temp folder (Apple's git and xcrun keep a cache there; the run
@@ -136,9 +142,10 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     # inside the sandbox from here on.
     if [ -n "$(cd "$REPO" && sb "$GIT" for-each-ref --format=x 'refs/heads/claude/lead-*' 2>/dev/null)" ]; then
       rm -f "$RUN/tmp/out.bundle"
+      # handed over only once nothing of this account is left to swap it first
       if (cd "$REPO" && sb "$GIT" bundle create -q "$RUN/tmp/out.bundle" --branches='claude/lead-*' ^refs/remotes/origin/main) \
-        2>> "$OUT/claude.err"; then mv -f "$RUN/tmp/out.bundle" "$OUT/out.bundle"; fi
-      stop_others
+        2>> "$OUT/claude.err" && stop_others 2>> "$OUT/claude.err"; then mv -f "$RUN/tmp/out.bundle" "$OUT/out.bundle"
+      else rm -f "$RUN/tmp/out.bundle"; fi
     fi
     clear_utmp ;;
 
@@ -194,6 +201,12 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     check "sandbox: write the runner's folder" sb touch "$BIN/probe"
     check "sandbox: read this account's home outside the run" sb ls "$L"
     rm -rf "$work"
+    # what a run leaves behind: a process that keeps forking, outside the sandbox's reach
+    # once the run ends; stop_others must leave nothing of this account but this script
+    ( while :; do sleep 30 & sleep 0.1; done ) </dev/null >/dev/null 2>&1 &
+    sleep 1
+    if stop_others 2>/dev/null; then echo "PASS  stopped: a process that keeps forking"
+    else echo "FAIL  survived: a process that keeps forking"; fails=$((fails + 1)); fi
     if curl -sS -o /dev/null --max-time 10 https://api.anthropic.com 2>/dev/null; then
       echo "OPEN  network: this account can reach the internet (the run needs the API); the key's own limit bounds it"
     fi

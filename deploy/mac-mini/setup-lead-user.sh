@@ -13,14 +13,14 @@
 #  - adds /etc/sudoers.d/wasfunlead: Jason's account, and only it, may start that one
 #    script as wasfunlead without a password (checked with visudo before it is installed)
 #  - puts wasfunlead on cron.deny and at.deny, so a run cannot leave a scheduled job
-#  - installs this checkout's project-lead.sh as the lead's check script
+#  - installs this checkout's project-lead.sh and project_lead.py as the lead's check
 # Undo: sudo rm /etc/sudoers.d/wasfunlead; sudo dscl . -delete /Users/wasfunlead;
 # sudo dscl . -delete /Groups/wasfunlead; sudo rm -rf /Users/wasfunlead /opt/wasfunlead
 # After an undo the lead stops (its check exits 7, "account is not set up") until this is
 # run again; the wasfunlead lines in cron.deny and at.deny stay and do nothing.
 # Note: run from a checkout that is not main, this installs that checkout's lead-run.sh,
-# project-lead.sb and project-lead.sh; the lead's first check after the branch merges
-# replaces them with main's.
+# project-lead.sb, project-lead.sh and project_lead.py; the lead's first check after the
+# branch merges replaces them with main's.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "run with sudo: sudo bash $0" >&2; exit 1; }
 OWNER=${SUDO_USER:-}
@@ -84,5 +84,6 @@ rm -f "$tmp"
 OH=$(dscl . -read "/Users/$OWNER" NFSHomeDirectory | awk '{print $2}')
 if [ -d "$OH/.wasfun-lead/bin" ]; then
   install -m 0755 -o "$OWNER" -g staff "$HERE/project-lead.sh" "$OH/.wasfun-lead/bin/project-lead.sh"
+  install -m 0644 -o "$OWNER" -g staff "$HERE/../../scripts/project_lead.py" "$OH/.wasfun-lead/bin/project_lead.py"
 fi
 echo "done. Check it: bash $HERE/setup-project-lead.sh --probe"
