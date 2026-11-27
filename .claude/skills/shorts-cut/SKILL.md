@@ -10,6 +10,10 @@ own words and date, and it overrides the older, contradictory sections of
 `docs/shorts/prompt-highlight-hook.zh-TW.md` (the table in taste.md lists which). The prompt doc still holds the
 detailed craft notes. This file is the checklist of what must hold every time.
 
+For titles, length, descriptions and closing questions per language (zh-TW, KR, EN, zh-CN/Bilibili), read
+`markets.md`. It is market data read on video pages on 2026-11-26, not Jason's words, and `taste.md` wins
+where the two disagree.
+
 ## Hard rules
 
 - Every number and mechanism line cites a `data/shorts/ledger.json` entry (`[[c:ID]]`) and is labelled one
