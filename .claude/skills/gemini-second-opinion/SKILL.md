@@ -33,6 +33,9 @@ agy -p "$(cat prompt.txt)" --model gemini-4-neon --sandbox \
 mode (it writes a plan and no answer). Record command, model, wall time and any quota line.
 2026-11-27 timings on Hydrogen (High): smoke test 10 s; 10-augment recompute 294 s / 189k
 tokens; one 4-language script review 259 s / 138k tokens; no quota message.
+Quota on Gemini 4 Neon (High), AI Pro: one Short script + board run took 658 s / 226k tokens
+and moved the 5-hour quota from 98% to 32% left (weekly 98% to 81%), so plan about one big
+job per 5-hour window.
 
 ## What a result counts as
 
@@ -50,7 +53,10 @@ tokens; one 4-language script review 259 s / 138k tokens; no quota message.
 
 Only what the job needs: public Riot/CommunityDragon URLs, public site text, scripts meant
 for publishing. No secrets, no personal data, no private repo files unless the job needs
-them, and the report names what was sent.
+them, and the report names what was sent. Before a match file goes in, strip every player
+identifier (Riot ID / game name + tag, PUUID, summoner id, account id) from ALL participants,
+Jason's own included: on 2026-11-27 an end-of-game stats file went to Gemini with his Riot ID,
+PUUID and summoner id still in it.
 
 ## Trial record
 
