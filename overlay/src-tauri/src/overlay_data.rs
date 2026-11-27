@@ -66,22 +66,39 @@ pub fn read_cache(dir: &Path) -> Option<Value> {
     serde_json::from_slice(&std::fs::read(path).ok()?).ok()
 }
 
-/// Save `payload` unless the saved copy is the same or newer. Ok(true) when
-/// written. The file is replaced whole (written aside, then renamed), so a
-/// crash leaves the old copy, never half of a new one.
+/// Save `payload` unless the saved copy is the same or newer. A saved copy that
+/// is not older still takes the payload's `withheld` (the site's kill switches
+/// flip without a new version): the payload itself at the same version, else the
+/// saved data with the new flags, so an offline start obeys the latest switch.
+/// Ok(true) when written. The file is replaced whole (written aside, then
+/// renamed), so a crash leaves the old copy, never half of a new one.
 pub fn write_cache(dir: &Path, payload: &Value) -> Result<bool, String> {
     if !looks_like_payload(payload) {
         return Err("Overlay data has an unexpected shape".to_string());
     }
-    let bytes = serde_json::to_vec(payload).map_err(|e| format!("Overlay data unwritable: {}", e))?;
-    if bytes.len() > MAX_BYTES {
-        return Err("Overlay data is too large".to_string());
-    }
     let _guard = WRITE_LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    let mut merged: Option<Value> = None;
     if let Some(existing) = read_cache(dir) {
         if !is_newer(payload, &existing) {
-            return Ok(false);
+            if payload.get("withheld") == existing.get("withheld") {
+                return Ok(false);
+            }
+            if version_of(payload) != version_of(&existing) {
+                let mut kept = existing;
+                match payload.get("withheld") {
+                    Some(flags) => kept["withheld"] = flags.clone(),
+                    None => {
+                        kept.as_object_mut().map(|o| o.remove("withheld"));
+                    }
+                }
+                merged = Some(kept);
+            }
         }
+    }
+    let bytes = serde_json::to_vec(merged.as_ref().unwrap_or(payload))
+        .map_err(|e| format!("Overlay data unwritable: {}", e))?;
+    if bytes.len() > MAX_BYTES {
+        return Err("Overlay data is too large".to_string());
     }
     std::fs::create_dir_all(dir).map_err(|e| format!("Overlay data folder failed: {}", e))?;
     let tmp: PathBuf = dir.join(format!("{}.tmp", CACHE_FILE));
@@ -166,6 +183,25 @@ mod tests {
         let newest = payload("26.22", "2026-11-04T20:00:00+00:00");
         assert!(write_cache(dir.path(), &newest).unwrap());
         assert_eq!(read_cache(dir.path()), Some(newest));
+    }
+
+    #[test]
+    fn a_flipped_switch_is_saved_without_a_new_version() {
+        let dir = tempfile::tempdir().unwrap();
+        let on = payload("26.22", "2026-11-04T10:00:00+00:00");
+        write_cache(dir.path(), &on).unwrap();
+        // same version, the switch turned off: the payload replaces the copy
+        let mut off = on.clone();
+        off["withheld"] = json!({ "augmentStats": true });
+        assert!(write_cache(dir.path(), &off).unwrap());
+        assert_eq!(read_cache(dir.path()), Some(off.clone()));
+        // an older download with the switch back on: the newer data stays, its flags go
+        let mut older_on = payload("26.21", "2026-11-03T10:00:00+00:00");
+        older_on["augments"] = json!([{ "slug": "old" }]);
+        assert!(write_cache(dir.path(), &older_on).unwrap());
+        assert_eq!(read_cache(dir.path()), Some(on.clone()));
+        // nothing changed: nothing written
+        assert!(!write_cache(dir.path(), &older_on).unwrap());
     }
 
     #[test]
