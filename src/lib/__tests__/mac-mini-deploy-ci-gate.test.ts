@@ -107,6 +107,16 @@ describe("Mac mini deploy waits for green CI", () => {
     expect(waiting).toContain("exit 0");
   });
 
+  test("a busy build slot waits without marking the green commit failed", () => {
+    const call = deploy.indexOf('if low bash "$rel/deploy/mac-mini/build-lock.sh" npm run build');
+    expect(call).toBeGreaterThan(0);
+    const after = deploy.slice(call, deploy.indexOf("unset NODE_OPTIONS", call));
+    expect(after).toContain('[ "$rc" -eq 75 ]');
+    expect(after).toContain('echo "$head" > "$STATE/waiting-sha"');
+    expect(after).toContain("exit 0");
+    expect(after).not.toContain("failed-sha");
+  });
+
   test("a head that CI has not finished does not starve the deploy of an older green commit", () => {
     // Merges every few minutes cancel each other's CI run, so the newest
     // commit that went green is usually not the head (production was 4 h
