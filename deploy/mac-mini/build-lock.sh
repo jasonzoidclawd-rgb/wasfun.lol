@@ -16,14 +16,15 @@
 # WASFUN_BUILD_LOCK_DIR      lock directory (default /Users/Shared/wasfun-build-lock)
 # WASFUN_BUILD_LOCK_WAIT     seconds to wait for the slot (default 3600)
 # WASFUN_BUILD_LOCK_POLL     seconds between tries (default 5)
-# WASFUN_BUILD_LOCK_ON_TIMEOUT  "run" (default: run anyway, as before this
-#                            script existed) or "fail" (exit 75)
+#
+# If the directory is unusable, the lock cannot be created, or the wait expires,
+# exits 75 without running the command. Running unlocked could fill the Mini's
+# SSD again by overlapping builds.
 set -u
 
 DIR=${WASFUN_BUILD_LOCK_DIR:-/Users/Shared/wasfun-build-lock}
 WAIT=${WASFUN_BUILD_LOCK_WAIT:-3600}
 POLL=${WASFUN_BUILD_LOCK_POLL:-5}
-ON_TIMEOUT=${WASFUN_BUILD_LOCK_ON_TIMEOUT:-run}
 LINK=$DIR/lock
 
 if [ $# -eq 0 ]; then
@@ -33,10 +34,10 @@ fi
 
 say() { printf 'build-lock: %s\n' "$*" >&2; }
 
-# A broken lock directory must never stop a build: run the command unlocked.
+# Never run an expensive command unless the shared lock is available.
 if ! mkdir -m 777 -p "$DIR" 2>/dev/null || [ ! -w "$DIR" ]; then
-  say "cannot use $DIR; running without the lock"
-  exec "$@"
+  say "cannot use $DIR; refusing to run without the lock"
+  exit 75
 fi
 
 TOKEN="$$:$(id -un):$(date +%s):$(basename "$1")"
@@ -75,8 +76,8 @@ while :; do
     # failing with no lock to blame, the directory is unusable; run unlocked.
     vanished=$((vanished + 1))
     if [ "$vanished" -gt 50 ]; then
-      say "cannot create $LINK; running without the lock"
-      break
+      say "cannot create $LINK after 50 attempts; refusing to run without the lock"
+      exit 75
     fi
     continue
   fi
@@ -88,9 +89,8 @@ while :; do
     continue
   fi
   if [ "$waited" -ge "$WAIT" ]; then
-    say "waited ${waited}s for $current; $ON_TIMEOUT"
-    if [ "$ON_TIMEOUT" = fail ]; then exit 75; fi
-    break
+    say "waited ${waited}s for $current; refusing to run without the lock"
+    exit 75
   fi
   if [ $((waited - announced)) -ge 60 ]; then
     say "waiting for the build slot held by $current (${waited}s so far)"
