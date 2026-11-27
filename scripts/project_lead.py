@@ -70,8 +70,9 @@ AGENT_NOTES = re.compile(
     r"|(claude(\.local)?|agents(\.override)?|gemini)\.md$|\.(cursorrules|windsurfrules|clinerules)$)")
 
 # and every other dot file or folder, at any depth: agents keep adding their own (.windsurf/,
-# .roo/, .continue/, an editor's tasks.json), so a hidden path is refused unless listed here
-HIDDEN_ALLOWED = frozenset({".gitignore", ".gitattributes"})
+# .roo/, .continue/, an editor's tasks.json), so a hidden path is refused unless listed here.
+# Not .gitattributes: `-diff` or `linguist-generated` would hide a file's diff in the PR Jason reads
+HIDDEN_ALLOWED = frozenset({".gitignore"})
 
 
 def _hidden(low: str) -> bool:
