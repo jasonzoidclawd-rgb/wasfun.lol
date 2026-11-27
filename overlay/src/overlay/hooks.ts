@@ -86,6 +86,17 @@ export function usePaintTime(decidedAt: number): number | null {
   return painted && painted.decidedAt === decidedAt ? painted.ms : null;
 }
 
+/** Whether two command answers are the same data (they come from JSON). */
+export function sameAnswer<T>(a: T | null, b: T | null): boolean {
+  if (a === b) return true;
+  if (a === null || b === null) return false;
+  try {
+    return JSON.stringify(a) === JSON.stringify(b);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Result of a Tauri command, called now and then while `enabled`. null while
  * disabled, before the first answer, and whenever the call fails or has nothing.
@@ -110,7 +121,8 @@ export function usePolledCommand<T>(
         // The game or client is not answering; try again next time.
       }
       if (cancelled) return;
-      setValue(next);
+      // The same answer keeps the same value, so the screen is not redrawn for it.
+      setValue((previous) => (sameAnswer(previous, next) ? previous : next));
       timer = setTimeout(poll, intervalMs);
     };
     void poll();

@@ -52,6 +52,23 @@ normal pipeline, and anything destructive. Recommend; never do.
   or this skill and its script; more than 10 commits or 40 files is refused too. If
   the right fix needs one of those, describe the change in the report for Jason.
 
+## Settled; do not raise again
+
+These were raised and answered. Leave them out of `需要 Jason：` unless state.md shows
+something new about them.
+
+- **Cloudflare `purge_everything` on every deploy stays** (#378, 2026-11-15). Each
+  release removes the previous build's JS chunks, so cached HTML from an older build
+  would break; and a deploy only happens when a web path changed, so there is no
+  "nothing changed" deploy to skip. The lever for step 1 is fewer publishes, which
+  #378 already did (one Update Data a day).
+- **Scheduled workflows start hours late.** GitHub creates the 22:00 UTC Update Data
+  run around 04:00-06:00 UTC; other schedules are late too, on and off the hour. It is
+  not a failure and moving the cron minute is not a known fix. Report it only when a
+  scheduled workflow has not run at all for more than 36 hours.
+- **Ads (step 3)**: AdSense is still in review; Jason supplies the ad unit ID and flips
+  the flag once it is approved. Mention ads only when state.md shows the approval.
+
 ## How to work
 
 - One change per run, the smallest that meets an observable success criterion; red
@@ -70,6 +87,7 @@ normal pipeline, and anything destructive. Recommend; never do.
 - `report.md`, always, in zh-TW for Jason, at most 8 lines: what you did and why it
   was the most valuable thing, what you ran to check it (labelled), then a
   `需要 Jason：` list of the decisions or hands-on steps only he can take (or `無`).
+  An item your last report already listed, with nothing new, is not repeated.
 - `prs.json`, when you made a new branch: a JSON list of
   `{"branch": "claude/lead-<slug>", "title": "...", "body": "..."}`. Title and body in
   English; the body says what changed, why, and how it was checked.

@@ -7,6 +7,7 @@ import {
   buildCardMode,
   buildCardShown,
   buildCardVisible,
+  lingersAfter,
   buildCardWanted,
   cardItemIds,
   gameIds,
@@ -158,5 +159,14 @@ describe("buildCardMode / buildCardShown", () => {
 
   it("hidden never shows", () => {
     for (const atShop of [true, false]) for (const inShop of [true, false]) expect(buildCardShown("hidden", atShop, inShop)).toBe(false);
+  });
+});
+
+describe("lingersAfter", () => {
+  it("lingers only when a wanted card stops being wanted", () => {
+    expect(lingersAfter(true, false)).toBe(true);
+    expect(lingersAfter(false, true)).toBe(false);
+    expect(lingersAfter(false, false)).toBe(false);
+    expect(lingersAfter(true, true)).toBe(false);
   });
 });

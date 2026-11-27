@@ -64,8 +64,16 @@ fn text(info: &WindowInfo, name: &NSString) -> String {
         .unwrap_or_default()
 }
 
-/// Every on-screen window, front to back.
+/// Every on-screen window, front to back. The follow threads are plain
+/// threads with no autorelease pool of their own, so the pool here is what
+/// lets the Objective-C objects one look touches go again; the loop looks
+/// twenty times a second while the game is in front.
 fn on_screen_windows() -> Vec<ListedWindow> {
+    objc2::rc::autoreleasepool(|_| list_windows())
+}
+
+/// One look at the window list, without a pool of its own.
+fn list_windows() -> Vec<ListedWindow> {
     let Some(list) = CGWindowListCopyWindowInfo(
         CGWindowListOption::OptionOnScreenOnly | CGWindowListOption::ExcludeDesktopElements,
         kCGNullWindowID,
@@ -209,6 +217,36 @@ mod tests {
             at(90),
             times[times.len() - 1]
         );
+    }
+
+    /// Whether the process grows over many looks, with the pool the loop uses
+    /// and without: `cargo test --release looks_do_not_grow_memory -- --ignored
+    /// --nocapture` on a desktop. The growth is read as the resident size
+    /// `ps` reports, so it is the whole process, not only these calls.
+    #[test]
+    #[ignore = "a measurement on a real desktop, not a check"]
+    fn looks_do_not_grow_memory() {
+        fn resident_kb() -> u64 {
+            let out = std::process::Command::new("ps")
+                .args(["-o", "rss=", "-p", &std::process::id().to_string()])
+                .output()
+                .expect("ps runs");
+            String::from_utf8_lossy(&out.stdout).trim().parse().unwrap_or(0)
+        }
+        const LOOKS: usize = 20_000;
+        for (name, pooled) in [("without a pool", false), ("with the pool", true)] {
+            // One look first, so one-time setup is not counted as growth.
+            let _ = if pooled { on_screen_windows() } else { list_windows() };
+            let before = resident_kb();
+            for _ in 0..LOOKS {
+                let _ = if pooled { on_screen_windows() } else { list_windows() };
+            }
+            let after = resident_kb();
+            println!(
+                "{name}: {LOOKS} looks, resident {before} KB -> {after} KB ({:+} KB)",
+                after as i64 - before as i64
+            );
+        }
     }
 
     #[test]

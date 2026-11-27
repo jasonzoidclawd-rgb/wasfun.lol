@@ -14,6 +14,24 @@ export interface ChangelogEntry {
 
 export const OVERLAY_CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.3.14",
+    date: "2026-11-27",
+    items: {
+      en: [
+        "The overlay now follows the game window and the League client window faster: it looks every 50 ms while the window is in front (it was every second for the game and every half second for champion select), and moves only when the window moved.",
+        "New tray item \"Report a problem or idea…\" opens the report form in your browser, in the language League is set to, with the overlay version filled in. The overlay itself sends nothing.",
+      ],
+      "zh-TW": [
+        "覆蓋層現在更快跟上遊戲視窗和 League 用戶端視窗：視窗在最前面時每 50 毫秒看一次（之前遊戲是每秒、選角是每半秒），而且只在視窗移動時才重新擺放。",
+        "系統匣新增「回報問題或建議…」，會在瀏覽器開啟回報表單，使用 League 設定的語言並帶入覆蓋層版本。覆蓋層本身不會傳送任何資料。",
+      ],
+      "zh-CN": [
+        "覆盖层现在更快跟上游戏窗口和 League 客户端窗口：窗口在最前面时每 50 毫秒看一次（之前游戏是每秒、选角是每半秒），而且只在窗口移动时才重新摆放。",
+        "系统托盘新增「反馈问题或建议…」，会在浏览器打开反馈表单，使用 League 设置的语言并带入覆盖层版本。覆盖层本身不会发送任何数据。",
+      ],
+    },
+  },
+  {
     version: "0.3.13",
     date: "2026-11-26",
     items: {
