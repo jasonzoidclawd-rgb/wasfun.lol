@@ -52,7 +52,7 @@ case "${1:-}" in
     exit 0 ;;
   --probe)
     # a process of this account with a marker in its environment: the lead must not see it
-    m=$(LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 16)
+    m=$(openssl rand -hex 8)  # (tr | head under pipefail exits 141)
     WASFUN_PROBE=$m sleep 300 &
     sp=$!
     rc=0

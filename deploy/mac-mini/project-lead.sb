@@ -49,12 +49,18 @@
   (subpath (string-append (param "REPO") "/.git/info"))
   (subpath (param "BIN")))
 
+;; nothing on this machine over the network: the live site (127.0.0.1:3300) and any
+;; other local server; the run needs only the API, which is not local
+(deny network-outbound
+  (remote ip "localhost:*"))
+
 ;; signals only to processes inside this sandbox: the runner and its watchdog are outside
 (deny signal)
 (allow signal (target same-sandbox))
 
 ;; sudo keeps the bootstrap of the session that called it (Jason's GUI session): no
-;; clipboard, Apple Events, app launching or window server
+;; clipboard, app launching or window server. These names do NOT stop Apple Events (Finder
+;; still answered with them and with (deny appleevent-send), red team 2026-11-27): open.
 (deny mach-lookup
   (global-name "com.apple.pasteboard.1")
   (global-name "com.apple.coreservices.appleevents")

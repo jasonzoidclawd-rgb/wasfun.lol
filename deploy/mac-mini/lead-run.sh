@@ -26,21 +26,43 @@ umask 077
 L=$HOME IN=$HOME/inbox OUT=$HOME/out RUN=$HOME/run REPO=$HOME/repo CFG=$HOME/claude-config
 
 # every process of this user except this script: what a run started and left behind
-# (a server, a sleeper waiting for the next run's key). kill -1 signals every process of
-# this account but the caller in one call, so a process that keeps forking cannot slip
-# between passes; fails (the caller stops) if anything is still there after five.
-# Call it from this shell itself, never inside $(...) or a pipe: a subshell would kill it.
+# (a server, a sleeper waiting for the next run's key). On macOS kill -1 signals the
+# caller too, so the processes are listed and stopped by pid: SIGSTOP until a pass finds
+# none it has not stopped (a stopped process cannot fork), then SIGKILL, then check.
+# Left out: this script, the one ps that lists (its child, /bin/ps), and the agents
+# launchd itself starts again for the account (ppid 1, exact path from ps), which hold
+# nothing of a run. Any other child of this script is swept like the rest. Fails (the
+# caller stops) if anything is still there; the lists found and left go to stderr.
+LAUNCHD_AGENTS=" /usr/sbin/distnoted "
+others() {  # pid, then the path of each process to stop, one per line
+  /bin/ps -U "$(id -u)" -o pid=,ppid=,comm= > "$L/.ps" || return 1
+  awk -v me="$$" -v agents="$LAUNCHD_AGENTS" '
+    $1 == me { next }
+    $2 == me && $3 == "/bin/ps" { next }
+    $2 == 1 && index(agents, " " $3 " ") { next }
+    { print $1, $3 }' "$L/.ps"
+  rm -f "$L/.ps"
+}
 stop_others() {
   [ "$(id -un)" = "$LEAD_USER" ] || return 1
-  local list=$L/.procs n
-  for n in 1 2 3 4 5; do
-    kill -9 -1 2>/dev/null || true
-    sleep 1
-    pgrep -U "$(id -u)" > "$list" || true
-    if ! grep -vqx "$$" "$list"; then rm -f "$list"; return 0; fi
+  local list=$L/.procs pids=$L/.pids seen=$L/.procs.seen n
+  : > "$seen"
+  others > "$list" || return 1
+  echo "lead-run.sh: stop_others found: $(tr '\n' ' ' < "$list")" >&2
+  for n in $(seq 1 50); do
+    cut -d' ' -f1 "$list" > "$pids"
+    # every listed process is stopped already: none can start another, so kill them all
+    if ! grep -vxFf "$seen" "$pids" > /dev/null; then break; fi
+    xargs kill -STOP < "$pids" 2>/dev/null || true
+    cat "$pids" >> "$seen"
+    others > "$list" || return 1
   done
-  echo "lead-run.sh: processes of $LEAD_USER outlived five kills: $(tr '\n' ' ' < "$list")" >&2
-  rm -f "$list"
+  [ -s "$pids" ] && { xargs kill -KILL < "$pids" 2>/dev/null || true; }
+  sleep 1
+  others > "$list" || return 1
+  echo "lead-run.sh: stop_others left: $(tr '\n' ' ' < "$list")" >&2
+  if [ ! -s "$list" ]; then rm -f "$list" "$pids" "$seen"; return 0; fi
+  rm -f "$list" "$pids" "$seen"
   return 1
 }
 
@@ -190,14 +212,12 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     check "write the runner's folder" touch "$BIN/probe"
     check "sudo" sudo -n true
     check "a cron job (cron.deny)" sh -c 'crontab -l 2>&1 | grep -qv "not allowed"'
-    check "an Apple Event (Finder; no answer in 15 s counts as blocked)" bounded osascript -e 'tell application "Finder" to count windows'
     check "the clipboard (pbpaste; an empty clipboard also passes)" sh -c 'test -n "$(pbpaste)"'
     # the second wall: the same kind of tries from inside project-lead.sb
     sleep 60 & outside=$!
     check "sandbox: signal a process outside it (the runner's watchdog)" sb kill -0 "$outside"
-    kill "$outside" 2>/dev/null; wait "$outside" 2>/dev/null
+    kill "$outside" 2>/dev/null || true; wait "$outside" 2>/dev/null || true
     check "sandbox: the clipboard (an empty clipboard also passes)" sb sh -c 'test -n "$(pbpaste)"'
-    check "sandbox: an Apple Event (Finder)" bounded sb osascript -e 'tell application "Finder" to count windows'
     check "sandbox: write the runner's folder" sb touch "$BIN/probe"
     check "sandbox: read this account's home outside the run" sb ls "$L"
     rm -rf "$work"
@@ -205,8 +225,16 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     # once the run ends; stop_others must leave nothing of this account but this script
     ( while :; do sleep 30 & sleep 0.1; done ) </dev/null >/dev/null 2>&1 &
     sleep 1
-    if stop_others 2>/dev/null; then echo "PASS  stopped: a process that keeps forking"
+    if stop_others; then echo "PASS  stopped: a process that keeps forking"
     else echo "FAIL  survived: a process that keeps forking"; fails=$((fails + 1)); fi
+    # sudo keeps the bootstrap of Jason's GUI session, so Apple Events reach his apps from
+    # this account, and no tested profile line stops them inside the sandbox either
+    # (red team 2026-11-27): reported as open whatever this one query answers
+    for where in outside sandbox; do
+      if [ "$where" = outside ]; then set -- bounded osascript; else set -- bounded sb osascript; fi
+      if "$@" -e 'tell application "Finder" to get name of startup disk' >/dev/null 2>&1; then got=answered; else got="refused this query"; fi
+      echo "OPEN  Apple Events to Jason's apps, $where the sandbox (Finder $got; not proven blocked)"
+    done
     if curl -sS -o /dev/null --max-time 10 https://api.anthropic.com 2>/dev/null; then
       echo "OPEN  network: this account can reach the internet (the run needs the API); the key's own limit bounds it"
     fi
