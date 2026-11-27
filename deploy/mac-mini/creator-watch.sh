@@ -70,10 +70,12 @@ fi
 
 echo "$(stamp) distill $(python3 scripts/creator_watch.py pending | wc -l | tr -d ' ') transcript(s)"
 LOG="$H/log/distill-$(date -u +%Y%m%dT%H%M).md"
+# The run reads subtitles anyone can upload, so it writes only the claim files and runs
+# only the repo's own scripts: no inline code, and no edit to a script it then runs.
 if ! claude -p "Use the creator-distill skill (.claude/skills/creator-distill/SKILL.md): process every transcript in the creator watcher queue." \
   --add-dir "$H/transcripts" \
-  --permission-mode acceptEdits \
-  --allowedTools "Read,Grep,Glob,Edit,Write,Bash(python3 scripts/creator_watch.py:*),Bash(python3 -c:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(gunzip -c:*)" \
+  --permission-mode dontAsk \
+  --allowedTools "Read,Grep,Glob,Edit(data/creators/**),Write(data/creators/**),Edit(docs/research/mayhem-knowledge-base.zh-TW.md),Bash(python3 scripts/creator_watch.py:*),Bash(python3 scripts/cdragon_formulas.py:*),Bash(python3 scripts/spell_formula.py:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(gunzip -c:*)" \
   --max-turns 80 \
   > "$LOG" 2>&1; then
   echo "$(stamp) ERROR: distill run failed, transcripts stay queued; see $LOG"

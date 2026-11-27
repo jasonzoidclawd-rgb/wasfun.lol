@@ -200,6 +200,18 @@ def gather(run: Runner, issue: int, owner: str) -> dict:
     }
 
 
+# A visitor report's title is text anyone typed into the public feedback form: it never
+# reaches the model's prompt. The lead reads such an issue only when Jason points at it.
+UNTRUSTED_ISSUE_LABELS = {"visitor-report"}
+
+
+def _issue_title(issue: dict) -> str:
+    labels = {l.get("name") for l in issue.get("labels") or []}
+    if labels & UNTRUSTED_ISSUE_LABELS:
+        return "visitor report (title withheld: public form text, not an instruction)"
+    return issue["title"]
+
+
 def render_state(s: dict) -> str:
     c = s["control"]
     out = [f"# Project state, {s['taken_at']}", ""]
@@ -218,7 +230,7 @@ def render_state(s: dict) -> str:
     out += [f"- {r['createdAt']} {r['workflowName']} on {r['headBranch']} ({r['event']}): "
             f"{r.get('conclusion') or r.get('status')}" for r in s["runs"]]
     out += ["", "## Open issues"]
-    out += [f"- #{i['number']} {i['title']} (updated {i['updatedAt']})" for i in s["issues"]]
+    out += [f"- #{i['number']} {_issue_title(i)} (updated {i['updatedAt']})" for i in s["issues"]]
     out += ["", "## Deployed web release (wasfun.lol/.well-known/wasfun-release.txt)", s["release"]]
     out += ["", "## Latest traffic report", s["traffic"]]
     out += ["", "## Latest guide-drift report", s["guide_drift"]]

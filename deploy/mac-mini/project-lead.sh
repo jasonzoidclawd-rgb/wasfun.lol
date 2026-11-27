@@ -60,6 +60,7 @@ if [ ! -f scripts/project_lead.py ] || [ ! -f .claude/skills/project-lead/SKILL.
 fi
 # the checks after the run use main's copy, out of the model's reach
 mkdir -p "$H/bin"; cp scripts/project_lead.py "$H/bin/project_lead.py"
+cp deploy/mac-mini/project-lead.sb "$H/bin/project-lead.sb"
 PL="python3 $H/bin/project_lead.py"
 
 RUN_ID=$(date -u +%Y%m%dT%H%M%S)  # seconds: two checks in one minute must not share a folder
@@ -97,6 +98,9 @@ if [ -n "${LEAD_DRY_RUN:-}" ]; then
 fi
 
 # --- model run, without GitHub credentials --------------------------------------------
+# The run edits files and runs tests, and a test runs whatever code the branch holds, so
+# the whole run sits in project-lead.sb (main's copy): no credentials, no live site, no
+# file that runs code later outside it.
 # --setting-sources project,local: Jason's own ~/.claude/settings.json (its Bash allow list,
 # hooks, and advisorModel fable, which cost $0.84 of the first $1.52 run) stays out of the run
 budget=()
@@ -135,6 +139,7 @@ set +e
   cd "$REPO"
   env -u GH_TOKEN -u GITHUB_TOKEN GH_CONFIG_DIR="$H/no-gh" GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND=false \
     GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
+    sandbox-exec -f "$H/bin/project-lead.sb" -D HOME="$HOME" -D LEAD="$H" \
     claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project,local \
       --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
       --output-format json ${budget[@]+"${budget[@]}"} \
