@@ -20,6 +20,15 @@ class BuildCatalog(unittest.TestCase):
         self.assertEqual(spells[1]["gameModes"], ["ARAM"])
         self.assertNotIn("icon", spells[1])
 
+    def test_a_locale_that_failed_keeps_its_previous_names(self):
+        english = [{"id": 4, "name": "Flash"}, {"id": 32, "name": "Mark"}]
+        previous = [{"id": "4", "name": "Flash", "name_ja": "フラッシュ", "name_ko": "옛 점멸"}]
+        # ja_jp did not load this run; ko_kr did, so its fresh name wins
+        spells = build_catalog(english, {"ko_kr": [{"id": 4, "name": "점멸"}]}, previous)
+        self.assertEqual(spells[0]["name_ja"], "フラッシュ")
+        self.assertEqual(spells[0]["name_ko"], "점멸")
+        self.assertNotIn("name_ja", spells[1])
+
     def test_a_non_list_fails(self):
         with self.assertRaises(ValueError):
             build_catalog({"spells": []}, {})
