@@ -189,8 +189,9 @@ class RepoCheckTests(unittest.TestCase):
             self.sh("git", "checkout", "-qb", "claude/lead-rename", "refs/remotes/origin/main", cwd=work)
             self.sh("git", "mv", "deploy/run.sh", "run.sh", cwd=work)
             self.sh("git", "commit", "-qm", "move it out", cwd=work)
-            self.assertEqual(lead.protected_hits(["Deploy/mac-mini/x.sh", ".GitHub/workflows/a.yml"]),
-                             ["Deploy/mac-mini/x.sh", ".GitHub/workflows/a.yml"])
+            self.assertEqual(lead.protected_hits(["Deploy/mac-mini/x.sh", ".GitHub/workflows/a.yml",
+                                                  "docs/ok.md", ".g\u0130thub/x", "dep\uff4coy/x"]),
+                             ["Deploy/mac-mini/x.sh", ".GitHub/workflows/a.yml", ".g\u0130thub/x", "dep\uff4coy/x"])
             planted = {r["branch"]: r for r in lead.check_repo(work, max_open=9)}
             self.assertFalse(planted["claude/lead-unicode"]["ok"])
             self.assertTrue(planted["claude/lead-case"]["ok"])  # Deploy2/ is not deploy/

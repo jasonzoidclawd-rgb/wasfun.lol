@@ -66,13 +66,14 @@ Runner = Callable[[list[str]], str]
 
 
 def protected_hits(paths: Iterable[str]) -> list[str]:
-    # case-folded: the Mini's disk does not tell Deploy/ from deploy/; a control character
-    # in a path is refused outright
+    # case-folded: the Mini's disk does not tell Deploy/ from deploy/. A path outside
+    # printable ASCII is refused outright: the disk also folds Unicode case and
+    # normalization, which a plain lower() does not reproduce
     hits = []
     for path in paths:
         low = path.lower()
         if (any(low == p.lower() or low.startswith(p.lower()) for p in PROTECTED)
-                or SECRET_NAME.search(low) or re.search(r"[\x00-\x1f\x7f]", path)):
+                or SECRET_NAME.search(low) or re.search(r"[^\x20-\x7e]", path)):
             hits.append(path)
     return hits
 
