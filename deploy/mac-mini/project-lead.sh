@@ -41,6 +41,9 @@ trap 'rmdir "$H/run.lock"' EXIT
 
 [ -s "$H/issue" ] || { echo "$(stamp) ERROR: no lead issue; run setup-project-lead.sh"; exit 2; }
 ISSUE=$(cat "$H/issue")
+# marks this script's own fixed notes on the issue: project_lead.py never reads one as
+# Jason's instruction (they are posted with his account)
+NOTE=$'\n\n<!-- wasfun-lead-note -->'
 
 # the Mini's disk is tight and a full disk fails CI and deploys: never be the one to fill it
 free_gb=$(df -g "$H" | awk 'NR==2 {print $4}')
@@ -66,7 +69,7 @@ fi
 if [ "$(L ping 2>/dev/null)" != ok ]; then
   echo "$(stamp) ERROR: the wasfunlead account is not set up; run: sudo bash deploy/mac-mini/setup-lead-user.sh"
   if [ ! -e "$H/no-user-noted" ]; then
-    gh issue comment "$ISSUE" --body "Project lead: runs are stopped until the lead's own macOS account exists. On the Mini run \`sudo bash deploy/mac-mini/setup-lead-user.sh\` from a checkout of main." >/dev/null && touch "$H/no-user-noted" || true
+    gh issue comment "$ISSUE" --body "Project lead: runs are stopped until the lead's own macOS account exists. On the Mini run \`sudo bash deploy/mac-mini/setup-lead-user.sh\` from a checkout of main.$NOTE" >/dev/null && touch "$H/no-user-noted" || true
   fi
   exit 7
 fi
@@ -118,7 +121,7 @@ if [ "$AUTH" = api ]; then
       "$spent" "$MAX_USD" "$MONTH_USD"; then
     echo "$(stamp) month cap: \$$spent of \$$MONTH_USD estimated; no run until next month"
     if [ ! -e "$H/cap-noted-$month" ]; then
-      gh issue comment "$ISSUE" --body "Project lead: this month's API cap is reached (estimated \$$spent of \$$MONTH_USD, $month UTC). No runs until next month. Change LEAD_MONTH_USD in ~/Library/LaunchAgents/lol.wasfun.lead.plist to raise it." >/dev/null || true
+      gh issue comment "$ISSUE" --body "Project lead: this month's API cap is reached (estimated \$$spent of \$$MONTH_USD, $month UTC). No runs until next month. Change LEAD_MONTH_USD in ~/Library/LaunchAgents/lol.wasfun.lead.plist to raise it.$NOTE" >/dev/null || true
       touch "$H/cap-noted-$month"
     fi
     rm -rf "$RUN"; exit 0
@@ -237,7 +240,7 @@ args=(--run "$RUN" --run-id "$RUN_ID" --meta "$meta" --branches "$rows")
 for p in ${prs[@]+"${prs[@]}"}; do args+=(--pr "$p"); done
 $PL report "${args[@]}" > "$RUN/comment.md"
 if has_secret < "$RUN/comment.md"; then
-  echo "This run's report held its API key or token and was not posted. Replace the key." > "$RUN/comment.md"
+  printf '<!-- wasfun-lead-report run=%s -->\nThis run'"'"'s report held its API key or token and was not posted. Replace the key.\n' "$RUN_ID" > "$RUN/comment.md"
 fi
 gh issue comment "$ISSUE" --body-file "$RUN/comment.md" >/dev/null
 # keep two weeks of run folders

@@ -34,6 +34,8 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 MARKER = "<!-- wasfun-lead-report"
+# project-lead.sh's own fixed notes on the issue (posted with Jason's account too)
+NOTE = "<!-- wasfun-lead-note -->"
 BRANCH_PREFIX = "claude/lead-"
 BRANCH_RE = re.compile(r"^claude/lead-[a-z0-9][a-z0-9-]{2,48}$")
 MAX_COMMITS = 10
@@ -48,8 +50,9 @@ PROTECTED = (
     "public/data/",
     "data/internal/",
     "supabase/",
-    ".claude/settings",
-    ".claude/skills/project-lead/",
+    # what the next run, or any agent, reads as its instructions and tools
+    ".claude/",
+    ".mcp.json",
     "scripts/project_lead.py",
     "scripts/test_project_lead.py",
     "scripts/update-data.sh",
@@ -61,6 +64,8 @@ PROTECTED = (
     "overlay/src-tauri/tauri.conf.json",
 )
 SECRET_NAME = re.compile(r"(^|/)(\.env[^/]*|[^/]*\.pem|[^/]*\.key|credentials[^/]*\.json)$")
+# instruction files any agent loads from the folder it works in, at any depth
+AGENT_NOTES = re.compile(r"(^|/)(claude(\.local)?|agents)\.md$")
 
 Runner = Callable[[list[str]], str]
 
@@ -73,7 +78,7 @@ def protected_hits(paths: Iterable[str]) -> list[str]:
     for path in paths:
         low = path.lower()
         if (any(low == p.lower() or low.startswith(p.lower()) for p in PROTECTED)
-                or SECRET_NAME.search(low) or re.search(r"[^\x20-\x7e]", path)):
+                or SECRET_NAME.search(low) or AGENT_NOTES.search(low) or re.search(r"[^\x20-\x7e]", path)):
             hits.append(path)
     return hits
 
@@ -108,7 +113,8 @@ def control(comments: list[dict], owner: str) -> dict:
     Instructions are Jason's comments posted after the latest lead report. The lead
     posts with Jason's account too, so reports are told apart by MARKER, not author.
     """
-    mine = [c for c in comments if (c.get("author") or {}).get("login") == owner]
+    mine = [c for c in comments if (c.get("author") or {}).get("login") == owner
+            and NOTE not in (c.get("body") or "")]
     last_report = max((c["createdAt"] for c in mine if is_report(c.get("body", ""))), default="")
     paused = False
     for c in sorted(mine, key=lambda c: c["createdAt"]):

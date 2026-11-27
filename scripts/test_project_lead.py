@@ -29,6 +29,17 @@ class GuardTests(unittest.TestCase):
             "supabase/migrations/x.sql", "config/.env.local",
         ])
 
+    def test_agent_instructions_are_protected(self):
+        # what the next run (or any agent) reads as instructions: a branch must not rewrite it
+        self.assertEqual(lead.protected_hits([
+            "CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/rules/pstack-models.md",
+            ".claude/agents/x.md", "overlay/CLAUDE.md", "src/lib/Agents.md", "CLAUDE.local.md",
+            "docs/claude-notes.md", "src/agents/index.ts",
+        ]), [
+            "CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/rules/pstack-models.md",
+            ".claude/agents/x.md", "overlay/CLAUDE.md", "src/lib/Agents.md", "CLAUDE.local.md",
+        ])
+
     def test_branch_rules(self):
         self.assertEqual(lead.check_branch("claude/lead-fix-sitemap", ["src/a.ts"], 2, True), [])
         self.assertTrue(lead.check_branch("main", ["src/a.ts"], 1, True))
@@ -74,6 +85,25 @@ class ControlTests(unittest.TestCase):
         self.assertFalse(ctl["paused"])
         self.assertEqual(ctl["inbox"], [])
 
+
+    def test_the_scripts_own_notes_are_never_instructions(self):
+        # project-lead.sh posts fixed notes with Jason's account (no account, month cap,
+        # a report withheld for a key): none is his instruction, none ends the inbox
+        rows = [
+            comment("2026-11-25T01:00:00Z", "請先修 sitemap"),
+            comment("2026-11-25T02:00:00Z", f"Project lead: runs are stopped\n\n{lead.NOTE}"),
+        ]
+        ctl = lead.control(rows, OWNER)
+        self.assertEqual([c["body"] for c in ctl["inbox"]], ["請先修 sitemap"])
+        sh = Path(__file__).resolve().parent.parent / "deploy/mac-mini/project-lead.sh"
+        text = sh.read_text()
+        self.assertIn(f"NOTE=$'\\n\\n{lead.NOTE}'", text)
+        posts = [l for l in text.splitlines() if "gh issue comment" in l]
+        self.assertTrue(posts)
+        for line in posts:
+            self.assertTrue('$NOTE"' in line or "--body-file" in line, line)
+        withheld = [l for l in sh.read_text().splitlines() if "was not posted" in l]
+        self.assertTrue(withheld and all("wasfun-lead-report run=" in l for l in withheld), withheld)
 
 class SnapshotTests(unittest.TestCase):
     def test_gather_and_render(self):

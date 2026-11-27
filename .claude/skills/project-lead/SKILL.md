@@ -48,8 +48,8 @@ normal pipeline, and anything destructive. Recommend; never do.
 - Paused work (CLAUDE.md "Paused (step 4)") stays paused unless his instruction asks.
 - Never edit another thread's branch or redo an open PR's work.
 - `project-lead.sh` refuses a branch that touches `.github/`, `deploy/`, `public/data/`,
-  `data/internal/`, `supabase/`, dependency manifests, `.claude/settings*`, secrets,
-  or this skill and its script; more than 10 commits or 40 files is refused too. If
+  `data/internal/`, `supabase/`, dependency manifests, `.claude/`, `.mcp.json`, any
+  `CLAUDE.md` or `AGENTS.md`, secrets, or its own script; more than 10 commits or 40 files is refused too. If
   the right fix needs one of those, describe the change in the report for Jason.
 
 ## Settled; do not raise again
