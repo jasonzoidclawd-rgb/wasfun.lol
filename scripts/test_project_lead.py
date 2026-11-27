@@ -34,10 +34,13 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(lead.protected_hits([
             "CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/rules/pstack-models.md",
             ".claude/agents/x.md", "overlay/CLAUDE.md", "src/lib/Agents.md", "CLAUDE.local.md",
-            "docs/claude-notes.md", "src/agents/index.ts",
+            "overlay/.claude/settings.json", "overlay/.mcp.json", "GEMINI.md", ".codex/config.toml",
+            ".cursor/rules/x.mdc", "docs/claude-notes.md", "src/agents/index.ts", "src/x.claude/a",
         ]), [
             "CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/rules/pstack-models.md",
             ".claude/agents/x.md", "overlay/CLAUDE.md", "src/lib/Agents.md", "CLAUDE.local.md",
+            "overlay/.claude/settings.json", "overlay/.mcp.json", "GEMINI.md", ".codex/config.toml",
+            ".cursor/rules/x.mdc",
         ])
 
     def test_branch_rules(self):
@@ -95,6 +98,9 @@ class ControlTests(unittest.TestCase):
         ]
         ctl = lead.control(rows, OWNER)
         self.assertEqual([c["body"] for c in ctl["inbox"]], ["請先修 sitemap"])
+        # a report that quotes the note is still a report: it ends the inbox
+        rows.append(comment("2026-11-25T03:00:00Z", f"{lead.MARKER} run=c -->\nsaw {lead.NOTE}"))
+        self.assertEqual(lead.control(rows, OWNER)["inbox"], [])
         sh = Path(__file__).resolve().parent.parent / "deploy/mac-mini/project-lead.sh"
         text = sh.read_text()
         self.assertIn(f"NOTE=$'\\n\\n{lead.NOTE}'", text)

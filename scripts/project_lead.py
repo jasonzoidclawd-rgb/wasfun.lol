@@ -50,9 +50,6 @@ PROTECTED = (
     "public/data/",
     "data/internal/",
     "supabase/",
-    # what the next run, or any agent, reads as its instructions and tools
-    ".claude/",
-    ".mcp.json",
     "scripts/project_lead.py",
     "scripts/test_project_lead.py",
     "scripts/update-data.sh",
@@ -64,8 +61,10 @@ PROTECTED = (
     "overlay/src-tauri/tauri.conf.json",
 )
 SECRET_NAME = re.compile(r"(^|/)(\.env[^/]*|[^/]*\.pem|[^/]*\.key|credentials[^/]*\.json)$")
-# instruction files any agent loads from the folder it works in, at any depth
-AGENT_NOTES = re.compile(r"(^|/)(claude(\.local)?|agents)\.md$")
+# what any agent (Claude Code, Codex, Gemini, Cursor) loads as instructions or tools from
+# the folder it works in, at any depth
+AGENT_NOTES = re.compile(
+    r"(^|/)(\.(claude|codex|gemini|cursor)/|\.mcp\.json$|(claude(\.local)?|agents|gemini)\.md$)")
 
 Runner = Callable[[list[str]], str]
 
@@ -107,19 +106,23 @@ def is_report(body: str) -> bool:
     return MARKER in (body or "")
 
 
+def is_note(body: str) -> bool:
+    return (body or "").rstrip().endswith(NOTE)
+
+
 def control(comments: list[dict], owner: str) -> dict:
     """Read Jason's comments on the lead issue: pause state and new instructions.
 
     Instructions are Jason's comments posted after the latest lead report. The lead
     posts with Jason's account too, so reports are told apart by MARKER, not author.
     """
-    mine = [c for c in comments if (c.get("author") or {}).get("login") == owner
-            and NOTE not in (c.get("body") or "")]
+    mine = [c for c in comments if (c.get("author") or {}).get("login") == owner]
     last_report = max((c["createdAt"] for c in mine if is_report(c.get("body", ""))), default="")
+    # what Jason wrote: neither a report nor one of project-lead.sh's fixed notes (a
+    # report counts as a report whatever text the run put in it)
+    words = [c for c in mine if not is_report(c.get("body", "")) and not is_note(c.get("body", ""))]
     paused = False
-    for c in sorted(mine, key=lambda c: c["createdAt"]):
-        if is_report(c.get("body", "")):
-            continue
+    for c in sorted(words, key=lambda c: c["createdAt"]):
         for line in (c.get("body") or "").splitlines():
             cmd = line.strip().lower()
             if cmd == "/lead pause":
@@ -127,13 +130,12 @@ def control(comments: list[dict], owner: str) -> dict:
             elif cmd == "/lead resume":
                 paused = False
     inbox = [
-        c for c in mine
-        if not is_report(c.get("body", "")) and c["createdAt"] > last_report
-        and not _only_commands(c.get("body", ""))
+        c for c in words
+        if c["createdAt"] > last_report and not _only_commands(c.get("body", ""))
     ]
     run_now = any(
         line.strip().lower() == "/lead run"
-        for c in mine if c["createdAt"] > last_report
+        for c in words if c["createdAt"] > last_report
         for line in (c.get("body") or "").splitlines()
     )
     return {"paused": paused, "inbox": inbox, "last_report_at": last_report, "run_now": run_now}
