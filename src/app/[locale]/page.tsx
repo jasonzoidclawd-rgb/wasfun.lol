@@ -181,7 +181,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     : null;
 
   return (
-    <ClientMessages><>
+    <ClientMessages scope="home"><>
       <section className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 pt-[clamp(36px,6vw,76px)]">
         <div className="min-w-0 flex-[1_1_560px]">
           {patch && <div className="bc-kicker">{t("kicker", { patch })}</div>}

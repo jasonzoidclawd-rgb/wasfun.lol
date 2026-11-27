@@ -44,7 +44,7 @@ export default async function ItemsPage({
   const data = await loadItemsData();
   if (!data) {
     return (
-      <ClientMessages><div className="py-20 text-center text-[var(--color-text-muted)]">
+      <ClientMessages scope="itemList"><div className="py-20 text-center text-[var(--color-text-muted)]">
         <p className="text-lg">{t("noResults")}</p>
       </div></ClientMessages>
     );
@@ -70,7 +70,7 @@ export default async function ItemsPage({
   });
 
   return (
-    <ClientMessages><ItemsClient
+    <ClientMessages scope="itemList"><ItemsClient
       rows={rows}
       header={
         <>

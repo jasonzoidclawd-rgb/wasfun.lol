@@ -114,7 +114,7 @@ export default async function ChampionPlanPage({ params }: { params: Promise<{ l
   const poolEmpty = !!plan && plan.columns.every((c) => c.rows.length === 0);
 
   return (
-    <ClientMessages><div>
+    <ClientMessages scope="plan"><div>
       <RememberChampion slug={slug} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="plan" />
       {plan && !poolEmpty ? (
