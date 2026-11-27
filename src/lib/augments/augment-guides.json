@@ -1684,6 +1684,381 @@
           "Chỉ tính Máu cộng thêm: Máu cơ bản tướng nhận được khi lên cấp không tăng SMPT."
         ]
       }
+    },
+    "king-me": {
+      "source": "35b2c4bfaf22bb47",
+      "basis": [
+        {
+          "tooltip": [
+            "The first time you take the enemy transport",
+            "with a Legendary Item"
+          ],
+          "wiki": [
+            "Upon entering the enemy team's gate or Catapult for the first time"
+          ]
+        },
+        {
+          "riot": {
+            "values:UpgradeTotalGoldValue": 1000
+          },
+          "tooltip": [
+            "gaining a random Prismatic Augment"
+          ],
+          "wiki": [
+            "The gold value of all upgradeable stats on the item is increased by exactly 1000",
+            "scans each item slot in the champion's inventory (from slots 1-6)"
+          ]
+        },
+        {
+          "wiki": [
+            "upgrading the first eligible item that is found",
+            "King Me cannot upgrade Wooglet's Witchcap"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "It triggers the first time you enter the enemy team's gate or Catapult near their spawn while holding a Legendary item.",
+          "When it triggers you gain a random Prismatic augment, and the first eligible Legendary item in slots 1 to 6 gets 1000 gold worth of extra stats.",
+          "Put the item you want upgraded in slot 1 before you go in; Wooglet's Witchcap can never be the one upgraded."
+        ],
+        "zh-TW": [
+          "第一次帶著傳說道具進入敵方出生點附近的大門或投石器時觸發。",
+          "觸發後獲得一個隨機稜鏡增幅裝置，並讓第 1 到 6 格中第一件符合條件的傳說道具多 1000 金的能力值。",
+          "進去前把想強化的道具放在第 1 格；烏莉特的法帽永遠不會被強化。"
+        ],
+        "zh-CN": [
+          "第一次带着传说装备进入敌方出生点附近的大门或投石车时触发。",
+          "触发后获得一个随机棱彩强化符文，并让第 1 到 6 格中第一件符合条件的传说装备多 1000 金币的属性。",
+          "进去前把想升级的装备放在第 1 格；沃格勒特的巫师帽永远不会被升级。"
+        ],
+        "ja": [
+          "レジェンダリーアイテムを持った状態で、敵の出撃地点近くのゲートかカタパルトに初めて入ると発動する。",
+          "発動するとランダムなプリズムオーグメントをひとつ獲得し、スロット1から6で最初に見つかった対象のレジェンダリーアイテムのステータスが1000ゴールド分増える。",
+          "入る前に強化したいアイテムをスロット1に置こう。ウーグレット ウィッチキャップは強化されない。"
+        ],
+        "ko": [
+          "전설급 아이템을 가진 채 적 생성 지점 근처의 관문이나 투석기에 처음 들어가면 발동합니다.",
+          "발동하면 무작위 프리즘 증강을 하나 얻고, 1~6번 칸에서 처음 찾은 조건에 맞는 전설급 아이템의 능력치가 1000골드만큼 늘어납니다.",
+          "들어가기 전에 강화하고 싶은 아이템을 1번 칸에 두세요. 우글렛의 마녀 모자는 강화되지 않습니다."
+        ],
+        "de": [
+          "Sie löst aus, wenn du zum ersten Mal mit einem legendären Gegenstand das Tor oder Katapult des Gegnerteams nahe dessen Basis betrittst.",
+          "Dann erhältst du eine zufällige prismatische Verstärkung, und der erste geeignete legendäre Gegenstand in den Plätzen 1 bis 6 erhält zusätzliche Werte im Wert von 1000 Gold.",
+          "Lege den Gegenstand, der verbessert werden soll, vorher in Platz 1; Wooglets Hexenhaube wird nie verbessert."
+        ],
+        "es": [
+          "Se activa la primera vez que entras en la puerta o la catapulta del equipo enemigo, cerca de su base, llevando un objeto legendario.",
+          "Al activarse obtienes un aumento prismático aleatorio, y el primer objeto legendario apto en las ranuras 1 a 6 gana estadísticas por valor de 1000 de oro.",
+          "Pon el objeto que quieras mejorar en la ranura 1 antes de entrar; el Sombrero de Wooglet nunca se mejora."
+        ],
+        "fr": [
+          "Il se déclenche la première fois que vous entrez dans la porte ou la catapulte de l'équipe ennemie, près de sa base, avec un objet légendaire.",
+          "Vous obtenez alors un augment prismatique aléatoire, et le premier objet légendaire éligible des emplacements 1 à 6 gagne des statistiques d'une valeur de 1000 PO.",
+          "Placez l'objet à améliorer dans l'emplacement 1 avant d'entrer ; la Coiffe de Wooglet n'est jamais améliorée."
+        ],
+        "pl": [
+          "Aktywuje się, gdy pierwszy raz wejdziesz z legendarnym przedmiotem do bramy lub katapulty wrogiej drużyny przy jej bazie.",
+          "Wtedy dostajesz losowe pryzmatyczne ulepszenie, a pierwszy pasujący legendarny przedmiot w slotach od 1 do 6 zyskuje statystyki warte 1000 sztuk złota.",
+          "Przed wejściem umieść przedmiot do ulepszenia w slocie 1; Wiedźmi Kapelusz Woogleta nigdy nie zostaje ulepszony."
+        ],
+        "pt-BR": [
+          "É ativado na primeira vez que você entra no portão ou na catapulta do time inimigo, perto da base dele, carregando um item Lendário.",
+          "Ao ativar, você ganha um aprimoramento Prismático aleatório, e o primeiro item Lendário elegível nos espaços 1 a 6 recebe atributos no valor de 1000 de Ouro.",
+          "Coloque o item que deseja aprimorar no espaço 1 antes de entrar; o Chapéu Mágico de Wooglet nunca é aprimorado."
+        ],
+        "ru": [
+          "Срабатывает, когда вы впервые входите в ворота или катапульту вражеской команды у ее базы, имея легендарный предмет.",
+          "При срабатывании вы получаете случайную призматическую аугментацию, а первый подходящий легендарный предмет в ячейках с 1 по 6 получает характеристики на 1000 золота.",
+          "Перед входом положите предмет, который хотите улучшить, в ячейку 1; Шляпа ведьмы никогда не улучшается."
+        ],
+        "tr": [
+          "Elinde efsanevi bir eşyayla rakip takımın üssü yakınındaki kapıya veya mancınığa ilk kez girdiğinde tetiklenir.",
+          "Tetiklendiğinde rastgele bir prizmatik eklenti kazanırsın ve 1 ile 6 arasındaki yuvalardaki ilk uygun efsanevi eşya 1000 altın değerinde ek nitelik kazanır.",
+          "Girmeden önce geliştirmek istediğin eşyayı 1. yuvaya koy; Wooglet'in Cadı Şapkası asla geliştirilmez."
+        ],
+        "vi": [
+          "Kích hoạt lần đầu bạn đi vào cổng hoặc máy bắn đá của đội địch gần nhà chính của họ khi đang có trang bị Huyền Thoại.",
+          "Khi kích hoạt, bạn nhận một Lõi Lăng Kính ngẫu nhiên, và trang bị Huyền Thoại đủ điều kiện đầu tiên ở ô 1 đến 6 được thêm chỉ số trị giá 1000 vàng.",
+          "Đặt món muốn nâng cấp vào ô số 1 trước khi vào; Mũ Phù Thủy Wooglet không bao giờ được nâng cấp."
+        ]
+      }
+    },
+    "pin-cushion": {
+      "source": "cb6f7bddee0459cf",
+      "basis": [
+        {
+          "wiki": [
+            "Upgrades one of your champion's abilities that has a duration-based effect",
+            "basic attacks during the ability's effect to apply Nail stacks against enemy champions"
+          ]
+        },
+        {
+          "wiki": [
+            "At the end of the ability's duration, or if you die, the stacks on all targets are consumed",
+            "dealing 20 – 60 (based on level) physical damage per Nail stack on the target",
+            "If this effect would deal lethal damage to the target, the stacks are consumed immediately"
+          ]
+        },
+        {
+          "wiki": [
+            "you gain 10 bonus movement speed per consumed stack for 3 seconds"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Upgrades one of your abilities that lasts for a duration: while it is active, your basic attacks put Nail stacks on enemy champions.",
+          "When the ability ends, or if you die, every target's Nails are consumed for 20 to 60 (by level) physical damage each; if that would kill, they are consumed at once.",
+          "Each consumed Nail also gives you 10 bonus movement speed for 3 seconds."
+        ],
+        "zh-TW": [
+          "升級一個有持續時間的技能：技能持續期間，你的普攻會在敵方英雄身上疊加釘子。",
+          "技能結束或你陣亡時，所有目標身上的釘子都會引爆，每根造成 20 到 60（依等級）物理傷害；若足以擊殺，會立刻引爆。",
+          "每引爆一根釘子，你也會獲得 10 額外移動速度，持續 3 秒。"
+        ],
+        "zh-CN": [
+          "升级一个有持续时间的技能：技能持续期间，你的普通攻击会在敌方英雄身上叠加钉子。",
+          "技能结束或你阵亡时，所有目标身上的钉子都会被消耗，每根造成 20 到 60（基于等级）物理伤害；若足以击杀，会立即消耗。",
+          "每消耗一根钉子，你也会获得 10 额外移动速度，持续 3 秒。"
+        ],
+        "ja": [
+          "効果時間のあるスキルをひとつアップグレードする。効果中の通常攻撃で敵チャンピオンに釘のスタックが付く。",
+          "スキルの効果が終わるか自分が倒されると、全対象の釘が消費され、釘ごとに20から60(レベルに応じて)の物理ダメージを与える。倒せるダメージならその場で消費される。",
+          "釘がひとつ消費されるごとに、増加移動速度10を3秒間得る。"
+        ],
+        "ko": [
+          "지속 시간이 있는 스킬 하나를 강화합니다. 스킬이 지속되는 동안 기본 공격이 적 챔피언에게 못 중첩을 쌓습니다.",
+          "스킬이 끝나거나 사망하면 모든 대상의 못이 소모되어 못 하나당 20~60(레벨에 따라)의 물리 피해를 입히며, 처치할 수 있으면 즉시 소모됩니다.",
+          "못이 하나 소모될 때마다 3초 동안 추가 이동 속도 10을 얻습니다."
+        ],
+        "de": [
+          "Verbessert eine deiner Fähigkeiten mit Wirkungsdauer: Solange sie aktiv ist, verteilen deine normalen Angriffe Nagel-Steigerungen auf gegnerische Champions.",
+          "Endet die Fähigkeit oder stirbst du, werden die Nägel aller Ziele verbraucht und verursachen je 20 bis 60 (abhängig von der Stufe) normalen Schaden; wäre das tödlich, werden sie sofort verbraucht.",
+          "Jeder verbrauchte Nagel gewährt dir außerdem 3 Sekunden lang 10 zusätzliches Lauftempo."
+        ],
+        "es": [
+          "Mejora una de tus habilidades con duración: mientras está activa, tus ataques básicos aplican acumulaciones de Clavo a los campeones enemigos.",
+          "Al terminar la habilidad, o si mueres, se consumen los Clavos de cada objetivo e infligen de 20 a 60 (según el nivel) de daño físico cada uno; si eso fuera letal, se consumen al instante.",
+          "Cada Clavo consumido también te da 10 de velocidad de movimiento adicional durante 3 segundos."
+        ],
+        "fr": [
+          "Améliore une de vos compétences à durée : tant qu'elle est active, vos attaques de base appliquent des cumuls de Clou aux champions ennemis.",
+          "À la fin de la compétence, ou si vous mourez, les Clous de chaque cible sont consommés et infligent chacun 20 à 60 (selon le niveau) dégâts physiques ; si cela devait tuer, ils sont consommés immédiatement.",
+          "Chaque Clou consommé vous donne aussi 10 de vitesse de déplacement bonus pendant 3 secondes."
+        ],
+        "pl": [
+          "Ulepsza jedną z twoich umiejętności o określonym czasie działania: gdy jest aktywna, podstawowe ataki nakładają na wrogich bohaterów ładunki Gwoździ.",
+          "Gdy umiejętność się skończy albo zginiesz, Gwoździe na każdym celu zostają zużyte i zadają po 20–60 pkt. obrażeń fizycznych (zależnie od poziomu); jeśli to by zabiło, zużywają się od razu.",
+          "Każdy zużyty Gwóźdź daje ci też 10 pkt. dodatkowej prędkości ruchu na 3 sek."
+        ],
+        "pt-BR": [
+          "Aprimora uma das suas habilidades com duração: enquanto ela está ativa, seus Ataques Básicos aplicam acúmulos de Prego em Campeões inimigos.",
+          "Quando a habilidade termina, ou se você morrer, os Pregos de cada alvo são consumidos e causam de 20 a 60 (com base no nível) de Dano Físico cada; se isso for letal, são consumidos na hora.",
+          "Cada Prego consumido também concede 10 de Velocidade de Movimento adicional por 3 segundos."
+        ],
+        "ru": [
+          "Улучшает одно ваше умение с длительностью: пока оно действует, автоатаки накладывают на вражеских чемпионов заряды Гвоздей.",
+          "Когда умение заканчивается или вы погибаете, Гвозди на всех целях расходуются и наносят по 20–60 (в зависимости от уровня) физического урона каждый; если это убьет цель, они расходуются сразу.",
+          "Каждый израсходованный Гвоздь также дает 10 доп. скорости передвижения на 3 сек."
+        ],
+        "tr": [
+          "Süreli etkisi olan bir yeteneğini geliştirir: etkin olduğu sürece temel saldırıların rakip şampiyonlara Çivi yükü koyar.",
+          "Yetenek bittiğinde ya da öldüğünde tüm hedeflerdeki Çiviler tüketilir ve her biri 20 ile 60 arası (seviyeye bağlı olarak) fiziksel hasar verir; bu öldürecekse hemen tüketilir.",
+          "Tüketilen her Çivi ayrıca 3 saniyeliğine 10 ilave hareket hızı verir."
+        ],
+        "vi": [
+          "Nâng cấp một kỹ năng có thời gian hiệu lực: trong lúc kỹ năng còn tác dụng, đòn đánh thường cộng dồn Đinh lên tướng địch.",
+          "Khi kỹ năng kết thúc hoặc bạn bị hạ gục, Đinh trên mọi mục tiêu bị tiêu hao, mỗi cây gây 20 đến 60 (theo cấp) sát thương vật lý; nếu đủ hạ gục thì tiêu hao ngay.",
+          "Mỗi cây Đinh bị tiêu hao còn cho bạn 10 Tốc Độ Di Chuyển cộng thêm trong 3 giây."
+        ]
+      }
+    },
+    "quest-steel-your-heart": {
+      "source": "097012d999bb4122",
+      "basis": [
+        {
+          "riot": {
+            "values:StackThreshold": 300
+          },
+          "wiki": [
+            "Quest: Obtain Heartsteel and accumulate over 300 bonus health from Colossal Consumption"
+          ]
+        },
+        {
+          "riot": {
+            "values:StackMultiplication": 3
+          },
+          "wiki": [
+            "increase the bonus health gained from Heartsteel's Colossal Consumption by 200%"
+          ]
+        },
+        {
+          "riot": {
+            "values:StackMultiplication": 3
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Quest: own Heartsteel and gain more than 300 bonus health from its stacking passive.",
+          "Reward: from then on, each Heartsteel stack gives 3 times the bonus health (200% more).",
+          "For example, a stack that would have given 10 bonus health gives 30 after the quest."
+        ],
+        "zh-TW": [
+          "任務：持有雄心之鋼，並從它的疊加被動累積超過 300 額外生命。",
+          "獎勵：之後雄心之鋼每次疊加給的額外生命變成 3 倍（多 200%）。",
+          "例如原本一次給 10 額外生命，完成任務後變成 30。"
+        ],
+        "zh-CN": [
+          "任务：持有心之钢，并从它的叠加被动累积超过 300 额外生命值。",
+          "奖励：之后心之钢每次叠加给的额外生命值变成 3 倍（多 200%）。",
+          "例如原本一次给 10 额外生命值，完成任务后变成 30。"
+        ],
+        "ja": [
+          "クエスト：心の鋼を持ち、そのスタック型パッシブで増加体力を300より多く得る。",
+          "報酬：以降、心の鋼のスタックごとに得る増加体力が3倍(200%増し)になる。",
+          "たとえば本来10の増加体力が得られるスタックなら、クエスト達成後は30になる。"
+        ],
+        "ko": [
+          "퀘스트: 강철심장을 보유하고 그 중첩 기본 지속 효과로 추가 체력을 300 넘게 쌓으세요.",
+          "보상: 이후 강철심장 중첩마다 얻는 추가 체력이 3배(200% 증가)가 됩니다.",
+          "예를 들어 원래 추가 체력 10을 주던 중첩은 퀘스트 완료 후 30을 줍니다."
+        ],
+        "de": [
+          "Aufgabe: Besitze Herzstahl und erhalte durch seine stapelnde Passive mehr als 300 zusätzliches Leben.",
+          "Belohnung: Danach gibt jede Herzstahl-Steigerung 3-mal so viel zusätzliches Leben (200 % mehr).",
+          "Eine Steigerung, die 10 zusätzliches Leben gegeben hätte, gibt nach der Aufgabe zum Beispiel 30."
+        ],
+        "es": [
+          "Misión: consigue Corazón de Acero y gana más de 300 de vida adicional con su pasiva acumulable.",
+          "Recompensa: a partir de entonces, cada acumulación de Corazón de Acero da 3 veces la vida adicional (un 200% más).",
+          "Por ejemplo, una acumulación que habría dado 10 de vida adicional da 30 tras la misión."
+        ],
+        "fr": [
+          "Quête : possédez Cœuracier et gagnez plus de 300 PV bonus grâce à son passif cumulable.",
+          "Récompense : ensuite, chaque cumul de Cœuracier donne 3 fois plus de PV bonus (200% de plus).",
+          "Par exemple, un cumul qui aurait donné 10 PV bonus en donne 30 après la quête."
+        ],
+        "pl": [
+          "Zadanie: zdobądź Stalowe Serce i zyskaj ponad 300 pkt. dodatkowego zdrowia z jego kumulującej się biernej umiejętności.",
+          "Nagroda: odtąd każdy ładunek Stalowego Serca daje 3 razy więcej dodatkowego zdrowia (o 200% więcej).",
+          "Na przykład ładunek, który dałby 10 pkt. dodatkowego zdrowia, po zadaniu daje 30 pkt."
+        ],
+        "pt-BR": [
+          "Missão: tenha Coração de Aço e ganhe mais de 300 de Vida adicional com o passivo acumulável dele.",
+          "Recompensa: a partir daí, cada acúmulo de Coração de Aço dá 3 vezes a Vida adicional (200% a mais).",
+          "Por exemplo, um acúmulo que daria 10 de Vida adicional passa a dar 30 após a missão."
+        ],
+        "ru": [
+          "Задание: получите Сердце стали и накопите более 300 доп. здоровья от его накапливаемого пассивного эффекта.",
+          "Награда: после этого каждый заряд Сердца стали дает в 3 раза больше доп. здоровья (на 200% больше).",
+          "Например, заряд, который дал бы 10 доп. здоровья, после задания дает 30."
+        ],
+        "tr": [
+          "Görev: Çelikyürek'e sahip ol ve biriken pasifinden 300'den fazla ilave can kazan.",
+          "Ödül: bundan sonra her Çelikyürek yükü 3 kat ilave can verir (%200 daha fazla).",
+          "Örneğin 10 ilave can verecek bir yük, görevden sonra 30 verir."
+        ],
+        "vi": [
+          "Nhiệm vụ: sở hữu Trái Tim Khổng Thần và nhận hơn 300 Máu cộng thêm từ nội tại cộng dồn của nó.",
+          "Phần thưởng: từ đó, mỗi lần cộng dồn của Trái Tim Khổng Thần cho gấp 3 lần Máu cộng thêm (nhiều hơn 200%).",
+          "Ví dụ, một lần cộng dồn lẽ ra cho 10 Máu cộng thêm sẽ cho 30 sau nhiệm vụ."
+        ]
+      }
+    },
+    "heavy-hitter": {
+      "source": "8748e18fa0a5b914",
+      "basis": [
+        {
+          "riot": {
+            "values:HealthPercent": 0.035
+          },
+          "tooltip": [
+            "Your Attacks deal additional"
+          ],
+          "wiki": [
+            "Basic attacks deal bonus physical damage equal to 3.5% of your maximum health"
+          ]
+        },
+        {
+          "riot": {
+            "values:HealthPercent": 0.035
+          }
+        },
+        {
+          "wiki": [
+            "3.5% of your maximum health"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every basic attack deals bonus physical damage equal to 3.5% of your maximum health.",
+          "At 4000 maximum health that is 140 bonus physical damage per attack, so health items raise your damage too.",
+          "It counts your whole maximum health, including the base health you gain by leveling, not only bonus health from items."
+        ],
+        "zh-TW": [
+          "每次普攻多造成等同你最大生命 3.5% 的物理傷害。",
+          "最大生命 4000 時，每次普攻多 140 物理傷害；所以生命道具也會提高你的傷害。",
+          "算的是全部最大生命，包括升級得到的基礎生命，不只是道具給的額外生命。"
+        ],
+        "zh-CN": [
+          "每次普通攻击额外造成等同你最大生命值 3.5% 的物理伤害。",
+          "最大生命值 4000 时，每次普通攻击多 140 物理伤害；所以生命值装备也会提高你的伤害。",
+          "计算的是全部最大生命值，包括升级获得的基础生命值，不只是装备给的额外生命值。"
+        ],
+        "ja": [
+          "通常攻撃のたびに、最大体力の3.5%に等しい追加物理ダメージを与える。",
+          "最大体力4000なら通常攻撃ごとに140の追加物理ダメージ。体力アイテムでダメージも上がる。",
+          "対象は最大体力全体で、アイテムの増加体力だけでなく、レベルアップで伸びる基本体力も含まれる。"
+        ],
+        "ko": [
+          "기본 공격마다 최대 체력의 3.5%만큼 추가 물리 피해를 입힙니다.",
+          "최대 체력이 4000이면 기본 공격마다 추가 물리 피해가 140이므로, 체력 아이템도 피해를 올려 줍니다.",
+          "아이템의 추가 체력만이 아니라 레벨업으로 오르는 기본 체력까지 포함한 최대 체력 전체가 계산됩니다."
+        ],
+        "de": [
+          "Jeder normale Angriff verursacht zusätzlichen normalen Schaden in Höhe von 3,5 % deines maximalen Lebens.",
+          "Bei 4000 maximalem Leben sind das 140 zusätzlicher normaler Schaden pro Angriff – Lebensgegenstände erhöhen also auch deinen Schaden.",
+          "Gezählt wird dein gesamtes maximales Leben, auch das Grundleben aus Stufenaufstiegen, nicht nur zusätzliches Leben aus Gegenständen."
+        ],
+        "es": [
+          "Cada ataque básico inflige daño físico adicional equivalente al 3.5% de tu vida máxima.",
+          "Con 4000 de vida máxima son 140 de daño físico adicional por ataque, así que los objetos de vida también suben tu daño.",
+          "Cuenta toda tu vida máxima, incluida la vida base que ganas al subir de nivel, no solo la vida adicional de objetos."
+        ],
+        "fr": [
+          "Chaque attaque de base inflige des dégâts physiques supplémentaires égaux à 3,5% de vos PV max.",
+          "Avec 4000 PV max, cela fait 140 dégâts physiques supplémentaires par attaque : les objets de PV augmentent donc aussi vos dégâts.",
+          "Tous vos PV max comptent, y compris les PV de base gagnés en montant de niveau, pas seulement les PV bonus des objets."
+        ],
+        "pl": [
+          "Każdy podstawowy atak zadaje dodatkowe obrażenia fizyczne równe 3,5% twojego maksymalnego zdrowia.",
+          "Przy 4000 pkt. maksymalnego zdrowia to 140 pkt. dodatkowych obrażeń fizycznych na atak, więc przedmioty na zdrowie podnoszą też obrażenia.",
+          "Liczy się całe maksymalne zdrowie, w tym podstawowe zdrowie z poziomów, a nie tylko dodatkowe zdrowie z przedmiotów."
+        ],
+        "pt-BR": [
+          "Cada Ataque Básico causa Dano Físico adicional igual a 3,5% da sua Vida máxima.",
+          "Com 4000 de Vida máxima, são 140 de Dano Físico adicional por ataque, então itens de Vida também aumentam seu dano.",
+          "Conta toda a sua Vida máxima, incluindo a Vida base ganha ao subir de nível, não só a Vida adicional dos itens."
+        ],
+        "ru": [
+          "Каждая автоатака наносит дополнительный физический урон, равный 3.5% максимального здоровья.",
+          "При 4000 максимального здоровья это 140 доп. физического урона за атаку, поэтому предметы на здоровье повышают и урон.",
+          "Учитывается все максимальное здоровье, включая базовое здоровье с уровней, а не только доп. здоровье от предметов."
+        ],
+        "tr": [
+          "Her temel saldırı, azami canının %3,5'i kadar ilave fiziksel hasar verir.",
+          "4000 azami canla bu, her saldırıda 140 ilave fiziksel hasar eder; yani can eşyaları hasarını da artırır.",
+          "Yalnızca eşyalardan gelen ilave can değil, seviye atlayarak kazandığın temel can dahil tüm azami canın sayılır."
+        ],
+        "vi": [
+          "Mỗi đòn đánh thường gây thêm sát thương vật lý bằng 3,5% Máu tối đa của bạn.",
+          "Với 4000 Máu tối đa, mỗi đòn đánh gây thêm 140 sát thương vật lý, nên trang bị Máu cũng tăng sát thương của bạn.",
+          "Tính toàn bộ Máu tối đa, kể cả Máu cơ bản tăng khi lên cấp, không chỉ Máu cộng thêm từ trang bị."
+        ]
+      }
     }
   }
 }
