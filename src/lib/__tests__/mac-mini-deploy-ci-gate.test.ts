@@ -14,6 +14,7 @@ const root = process.cwd();
 const deploy = readFileSync(path.join(root, "deploy/mac-mini/deploy.sh"), "utf-8");
 const mark = path.join(root, "deploy/mac-mini/mark-ci-green.sh");
 const ciGreen = /ci_green\(\) \{\n[\s\S]*?\n\}\n/.exec(deploy)![0];
+const shipTarget = /ship_target\(\) \{\n[\s\S]*?\n\}\n/.exec(deploy)![0];
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -38,7 +39,17 @@ function repo() {
   const green = (sha: string) =>
     sh(`CI_GREEN="$WASFUN_CI_GREEN_DIR"\n${ciGreen}\nci_green ${sha}`).status === 0;
   const record = (sha: string, kind = "full") => sh(`bash ${mark} ${sha} ${kind}`);
-  return { commit, green, record, sh };
+  // What the deploy would build when main is at `top`, `live` is serving and
+  // `bad` failed its last build; "" means it waits. Only web/ counts as web.
+  const target = (top: string, live = "", bad = "") =>
+    sh(
+      `CI_GREEN="$WASFUN_CI_GREEN_DIR"\nWEB_PATHS=(web)\n${ciGreen}\n${shipTarget}\nship_target "${top}" "${live}" "${bad}" || true`,
+    ).stdout.trim();
+  const commitIn = (file: string) => {
+    sh(`mkdir -p ${path.dirname(file)}`);
+    return commit(file);
+  };
+  return { commit, commitIn, green, record, sh, target };
 }
 
 describe("Mac mini deploy waits for green CI", () => {
@@ -94,6 +105,51 @@ describe("Mac mini deploy waits for green CI", () => {
     const waiting = deploy.slice(gate, deploy.indexOf("fi\n", deploy.indexOf("exit 0", gate)));
     expect(waiting).not.toContain("failed-sha");
     expect(waiting).toContain("exit 0");
+  });
+
+  test("a head that CI has not finished does not starve the deploy of an older green commit", () => {
+    // Merges every few minutes cancel each other's CI run, so the newest
+    // commit that went green is usually not the head (production was 4 h
+    // behind on 2026-11-27).
+    const r = repo();
+    const live = r.commitIn("web/live");
+    const green = r.commitIn("web/green");
+    r.record(green);
+    const head = r.commitIn("web/head");
+    expect(r.target(head, live)).toBe(green);
+  });
+
+  test("the older green commit is built only when it is new, web-facing and not failed", () => {
+    const r = repo();
+    const base = r.commitIn("web/base");
+    const doc = r.commitIn("docs/note");
+    r.record(doc);
+    const head = r.commitIn("web/head");
+    // nothing web-facing differs from what is live
+    expect(r.target(head, base)).toBe("");
+    const green = r.commitIn("web/green");
+    r.record(green);
+    const newest = r.commitIn("web/newest");
+    expect(r.target(newest, base)).toBe(green);
+    expect(r.target(newest, green)).toBe(""); // already live
+    expect(r.target(newest, base, green)).toBe(""); // its build failed
+    // never a step back: the green commit is older than what is live
+    expect(r.target(newest, newest)).toBe("");
+    expect(r.target(head, head)).toBe("");
+  });
+
+  test("an unrecorded head with no green ancestor waits", () => {
+    const r = repo();
+    const live = r.commitIn("web/live");
+    const head = r.commitIn("web/head");
+    expect(r.target(head, live)).toBe("");
+  });
+
+  test("the deploy builds the commit ship_target chose, not main's head", () => {
+    const gate = deploy.indexOf('! ci_green "$head"');
+    const after = deploy.slice(gate, deploy.indexOf('git archive "$head"'));
+    expect(after).toContain('ship_target "$head" "$deployed" "$failed"');
+    expect(after).toContain("head=$older");
   });
 
   test("ci.yml records a green push to main only after every test job", () => {
