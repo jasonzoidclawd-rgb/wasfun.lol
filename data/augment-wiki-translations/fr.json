@@ -14,8 +14,8 @@
       "text": "Vous octroie 100 d'accélération d'objet, ce qui équivaut à 50% de réduction des délais de récupération des objets."
     },
     "ARAM_Archmage": {
-      "source": "3fb9dc5f61991a19",
-      "text": "Chaque fois que vous lancez une compétence, le délai de récupération d'une autre compétence choisie au hasard est réduit de 30% du délai de récupération de la compétence lancée."
+      "source": "e822c302768329e9",
+      "text": "Chaque fois que vous lancez une compétence, le délai de récupération d'une autre compétence choisie au hasard est réduit de 30% du délai de récupération de base de la compétence lancée."
     },
     "ARAM_BacktoBasics": {
       "source": "ede0450d34903fd2",
@@ -150,8 +150,8 @@
       "text": "Les attaques de base à l'impact appliquent une Brûlure de 5 sec qui inflige des dégâts magiques bonus équivalents à「 0,4% des PV max de la cible par seconde. 」「 2% des PV max de la cible sur la durée. 」Cette Brûlure est cumulable à l'infini et se réinitialise à chaque application."
     },
     "ARAM_Firefox": {
-      "source": "0b1270ef77c5e5fd",
-      "text": "Lance automatiquement une version modifiée des Lucioles d'Ahri : vous gagnez 25% de vitesse de déplacement bonus qui diminue en 2 sec et invoquez 3 flammes qui orbitent autour de vous dans le sens des aiguilles d'une montre pendant 2,5 sec maximum, dans un rayon de 150 unités. Les flammes filent vers les ennemis visibles les plus proches à moins de 550 unités et infligent 35 – 160 (selon le niveau) (+ 25% des dégâts d'attaque bonus (+ 25% de la puissance) pts de dégâts adaptatifs, réduits à「 10,5 – 48 (selon le niveau) (+ 7,5% des dégâts d'attaque bonus (+ 7,5% de la puissance) 」「 30% des dégâts d'origine 」pour les ennemis touchés par les flammes suivantes du même lancement (délai de récupération de 7 sec)."
+      "source": "e4a7553c5c5ac1de",
+      "text": "Lance automatiquement une version modifiée des Lucioles d'Ahri : vous gagnez 25% de vitesse de déplacement bonus qui diminue en 2 sec et invoquez 3 flammes qui orbitent autour de vous dans le sens des aiguilles d'une montre pendant 2,5 sec maximum, dans un rayon de 150 unités. Les flammes filent vers les ennemis visibles les plus proches à moins de 550 unités et infligent 45 – 200 (selon le niveau) (+ 25% des dégâts d'attaque bonus (+ 40% de la puissance) pts de dégâts adaptatifs, réduits à「 13,5 – 60 (selon le niveau) (+ 7,5% des dégâts d'attaque bonus (+ 12% de la puissance) 」「 30% des dégâts d'origine 」pour les ennemis touchés par les flammes suivantes du même lancement (délai de récupération de 7 sec)."
     },
     "ARAM_FirstAidKit": {
       "source": "aa3712a3fd15c252",
@@ -238,8 +238,8 @@
       "text": "Lorsque vous lancez votre compétence ultime, vous appliquez la Marque de la mort de Zed à tous les champions ennemis (délai de récupération de 8 sec). La marque stocke 40% de tous les dégâts après réduction que vous infligez à la cible affectée et explose au bout de 5 sec, infligeant des dégâts bruts équivalents aux dégâts stockés contre elle."
     },
     "ARAM_JeweledGauntlet": {
-      "source": "3aa87c2ce9e43086",
-      "text": "Vos compétences peuvent désormais infliger des coups critiques infligeant (145% + dégâts de coup critique bonus) des dégâts. De plus, vous gagnez 25% (+ 4,5% par tranche de 100 pts de puissance) de chances de coup critique. Si Gantelet précieux et Vulnérabilité sont tous deux équipés, seules les chances de coup critique de l'augment ayant les dégâts critiques les plus élevés sont prises en compte (ou de l'un ou l'autre en cas d'égalité). L'interaction entre Gantelet précieux et Vulnérabilité peut ne pas fonctionner correctement avec les effets de dégâts de zone persistants.(bug) Gantelet précieux n'a aucun effet sur les compétences qui peuvent déjà infliger des coups critiques."
+      "source": "484cfcb9108ef7a2",
+      "text": "Vos compétences peuvent désormais infliger des coups critiques infligeant (145% + dégâts de coup critique bonus) des dégâts. De plus, vous gagnez 25% (+ 4,5% par tranche de 100 pts de puissance) de chances de coup critique. Si Gantelet précieux et Bracelet précieux sont tous deux équipés, leurs chances de coup critique peuvent être tirées simultanément : leurs modificateurs de dégâts critiques s'additionnent et la compétence ultime peut infliger deux coups critiques, pour un multiplicateur de dégâts total de (100% + (2 × (45% + dégâts de coup critique bonus))). L'interaction entre Gantelet précieux et Vulnérabilité peut ne pas fonctionner correctement avec les effets de dégâts de zone persistants.(bug) Gantelet précieux n'a aucun effet sur les compétences qui peuvent déjà infliger des coups critiques."
     },
     "ARAM_Juiced": {
       "source": "732ca622e75d9d80",
@@ -350,8 +350,8 @@
       "text": "Vous obtenez Cendres de Bami. Vous pouvez désormais acheter Rayonnement du vide et Égide solaire malgré la limite d'objets imposée par Immolation. Quête : obtenez Rayonnement du vide et Égide solaire. Récompense : une fois votre quête terminée, les objets obtenus pour la quête sont convertis en Immolation du Néant. Tant que vous possédez Immolation du Néant, la limite d'objets d'Immolation vous est imposée. Lorsque vous obtenez Cendres de Bami, vous perdez un Cristal de rubis ou une Poussière luisante de votre inventaire, car il est amélioré sans qu'aucune PO ne vous soit rendue.(bug)"
     },
     "ARAM_Quest_WoogletsWitchcap": {
-      "source": "3dce106421b232e4",
-      "text": "Vous obtenez une Baguette trop grosse. Quête : obtenez Coiffe de Rabadon et Sablier de Zhonya. Récompense : une fois votre quête terminée, les objets obtenus pour la quête sont convertis en Coiffe de Wooglet. Le délai de récupération de Stase de Coiffe de Wooglet passe à 60 sec."
+      "source": "b68e2d465fbbe791",
+      "text": "Vous obtenez une Baguette trop grosse. Quête : obtenez Coiffe de Rabadon et Sablier de Zhonya. Récompense : une fois votre quête terminée, les objets obtenus pour la quête sont convertis en Coiffe de Wooglet. Le délai de récupération de Stase de Coiffe de Wooglet passe à 60 sec. La Coiffe de Wooglet ne peut pas être améliorée par Jeu de la reine."
     },
     "ARAM_Quickstep": {
       "source": "f9025b0c62ed59c5",
@@ -397,6 +397,10 @@
       "source": "75e7002a65c844f4",
       "text": "Immobiliser ou clouer au sol un champion ennemi vous octroie 6 pts de dégâts d'attaque bonus ou 10 pts de puissance (adaptatif), cumulable à l'infini (délai de récupération de 5 sec par lancement). Vous perdez 50% de vos effets cumulés en cas de mort. Si les dégâts d'attaque bonus et la puissance de l'unité sont égaux, la statistique octroyée est toujours des dégâts d'attaque bonus.(inattendu)"
     },
+    "ARAM_SlimeTime": {
+      "source": "5d6cc36cb83f070a",
+      "text": "Lance automatiquement la Matière instable de Zac : vous libérez une giclée de bave dans un rayon de 450 autour de vous, infligeant 40 – 80 (selon le niveau) (+ 3% – 8% (selon le niveau) (+ 1,5% par tranche de 100 pts de dégâts d'attaque bonus) (+ 1,5% par tranche de 100 pts de puissance) des PV max de la cible) pts de dégâts magiques aux ennemis touchés (délai de récupération de 6 sec). De plus, toucher un champion projette un morceau de bave vers un emplacement proche. Vous et les champions ennemis pouvez interagir avec ce morceau en passant dessus : vous pouvez le consommer pour vous soigner de 6% – 15% (selon le niveau) de vos PV max, tandis qu'un ennemi peut le détruire pour vous priver de l'effet."
+    },
     "ARAM_Snowday": {
       "source": "9587cf12519d2c3d",
       "text": "Votre Boule de neige inflige 100% de dégâts supplémentaires et son délai de récupération est réduit comme avec 100 d'accélération de compétence. Si vous n'avez pas équipé Boule de neige, il vous sera proposé de remplacer l'un de vos sorts d'invocateur par Boule de neige."
@@ -418,8 +422,8 @@
       "text": "Vos compétences tournoyantes infligent 30% de dégâts supplémentaires et leur délai de récupération est réduit comme avec 30 d'accélération de compétence. L'amplification des dégâts passe à 50% pour les compétences ultimes. Compétences éligibles : Lucioles et Assaut spirituel d'Ahri, Colère d'Amumu, Lacération d'Ambessa, Décimation de Darius, Hache tournoyante, Division et Volée mortelle de Draven, Jugement de Garen, Carnage d'Hecarim, Contre-attaque de Jax, Voracité et Lotus mortel de Katarina, Moisson cruelle de Kayn, Frappe fleurie de Lillia, Éviscération de Naafiri, Lames d'ombre de Nocturne, Démolisseur de Rammus, Destruction des faibles et Tranche et coupe de Renekton, Courroux de la reine de Rek'Sai, Ailes brisées de Riven, Tourbillon de lame et Gâchette infernale de Samira, Volée de pétricite de Sylas, Cyclone de Wukong, Balafre de Tryndamere, Garde circulaire de Xin Zhao, Taillade des ombres de Zed. EN ATTENTE DE TEST : Vengerang et Envolée héroïque d'Akshan, Attention, désolée ! et Graine tournoyante de Lillia, Verdict de la gardienne de Poppy, etc."
     },
     "ARAM_SpiritBomb": {
-      "source": "4e0576e610418898",
-      "text": "Vos soins et boucliers sur vous-même ou sur vos alliés chargent un Genkidama au-dessus de vous. Une fois que vous avez soigné et protégé pour un total combiné de 200 – 2000 (selon le niveau), vous lancez le Genkidama sur le champion allié le plus blessé en 1,1 sec. À l'impact, le Genkidama explose dans un rayon de 475 : il soigne les champions alliés dans la zone à hauteur de 5% – 15% (selon le niveau) (+ 3% par tranche de 100 pts de puissance) de leurs PV manquants et leur octroie pendant 2 sec un bouclier qui absorbe des dégâts équivalents à 10% – 25% (selon le niveau) (+ 2% par tranche de 100 pts de puissance) de leurs PV actuels. Les soins et boucliers de cet effet ne comptent pas pour la condition de déclenchement du Genkidama. La portée de lancer du Genkidama est globale : il cible l'allié ayant le moins de PV sur la carte."
+      "source": "ea8fee58d42f2fda",
+      "text": "Vos soins et boucliers sur vous-même ou sur vos alliés chargent un Genkidama au-dessus de vous. Une fois que vous avez soigné et protégé pour un total combiné de 200 – 3000 (selon le niveau), vous lancez le Genkidama sur le champion allié le plus blessé en 1,1 sec. À l'impact, le Genkidama explose dans un rayon de 475 : il soigne les champions alliés dans la zone à hauteur de 12% (+ 2,5% par tranche de 100 pts de puissance) de leurs PV manquants et leur octroie pendant 2 sec un bouclier qui absorbe des dégâts équivalents à 15% (+ 2% par tranche de 100 pts de puissance) de leurs PV actuels. Les soins et boucliers de cet effet ne comptent pas pour la condition de déclenchement du Genkidama. La portée de lancer du Genkidama est globale : il cible l'allié ayant le moins de PV sur la carte."
     },
     "ARAM_StackosaurusRex": {
       "source": "d724b925f7dc96ab",
@@ -446,8 +450,8 @@
       "text": "Améliore une compétence de votre champion : la compétence vous soigne à hauteur de 30% des dégâts après réduction qu'elle inflige aux champions ennemis."
     },
     "ARAM_SymphonyofWar": {
-      "source": "4fcf25a8a25606cb",
-      "text": "Vous obtenez les runes fondamentales Conquérant et Tempo mortel. Conquérant : force adaptative par effet cumulé modifiée à 1,8 – 3,3 (selon le niveau) pts de dégâts d'attaque bonus ou 3 – 5,5 (selon le niveau) pts de puissance (adaptatif). Soins modifiés à ( 10% / 8%) des dégâts infligés. Tempo mortel : vitesse d'attaque bonus par effet cumulé modifiée à ( 13% – 18% / 8% – 12%) (selon le niveau). Vitesse d'attaque bonus maximale modifiée à ( 78% – 108% / 48% – 72%) (selon le niveau). Supprimé : au maximum d'effets cumulés, ne renforce plus les attaques de base pour tirer un éclair infligeant des dégâts adaptatifs bonus. Nouvel effet : au maximum d'effets cumulés, vous gagnez 50 de portée d'attaque bonus et le plafond de vitesse d'attaque passe à 10."
+      "source": "d1f78e49d267df04",
+      "text": "Vous obtenez les runes fondamentales Conquérant et Tempo mortel. Conquérant : force adaptative par effet cumulé modifiée à 1,8 – 3,3 (selon le niveau) pts de dégâts d'attaque bonus ou 3 – 5,5 (selon le niveau) pts de puissance (adaptatif). Soins modifiés à ( 10% / 8%) des dégâts infligés. Tempo mortel : vitesse d'attaque bonus par effet cumulé modifiée à ( 13% – 18% / 8% – 12%) (selon le niveau). Vitesse d'attaque bonus maximale modifiée à ( 78% – 108% / 48% – 72%) (selon le niveau)."
     },
     "ARAM_TankEngine": {
       "source": "7325dce7a71c5cdf",
@@ -514,8 +518,8 @@
       "text": "Améliore Protège-bras du savant, Coiffe de Wooglet et Sablier de Zhonya : Stase vous purge de tous les contrôles de foule et vous permet de vous déplacer pendant son effet actif, durant lequel vous gagnez aussi 50% de vitesse de déplacement bonus. De plus, le délai de récupération de Stase du Sablier de Zhonya est réduit à 45 sec. L'actif ne peut pas être utilisé tant que vous subissez un contrôle de foule qui empêche de lancer des sorts, bien qu'il purge l'utilisateur."
     },
     "ARAM_Vulnerability": {
-      "source": "27cf1260c8b7c262",
-      "text": "Les dégâts infligés par les objets et les effets de dégâts sur la durée peuvent désormais être critiques et infliger (145% + dégâts de coup critique bonus) des dégâts (délai de récupération de 5 sec par lancement). De plus, vous gagnez 25% de chances de coup critique. Si Gantelet précieux et Vulnérabilité sont tous deux équipés, seules les chances de coup critique de l'augment ayant les dégâts critiques les plus élevés sont prises en compte (ou de l'un ou l'autre en cas d'égalité). L'interaction entre Gantelet précieux et Vulnérabilité peut ne pas fonctionner correctement avec les effets de dégâts de zone persistants.(bug) Vulnérabilité n'a aucun effet si la source des dégâts de l'objet ou de l'effet de dégâts sur la durée peut déjà infliger des coups critiques."
+      "source": "306b51b6394b135f",
+      "text": "Les dégâts infligés par les objets et les effets de dégâts sur la durée peuvent désormais être critiques et infliger (145% + dégâts de coup critique bonus) des dégâts (délai de récupération de 5 sec par lancement). De plus, vous gagnez 25% de chances de coup critique. Vulnérabilité peut tirer un coup critique simultanément avec Gantelet précieux et Bracelet précieux. EN ATTENTE DE TEST : comment se cumule-t-il avec chacun d'eux ? De façon additive ou multiplicative ? L'interaction entre Gantelet précieux et Vulnérabilité peut ne pas fonctionner correctement avec les effets de dégâts de zone persistants.(bug) Vulnérabilité n'a aucun effet si la source des dégâts de l'objet ou de l'effet de dégâts sur la durée peut déjà infliger des coups critiques."
     },
     "ARAM_WeeWooWeeWoo": {
       "source": "a2f6bbd2ef15ece2",
@@ -562,12 +566,12 @@
       "text": "Après avoir lancé une compétence, votre prochaine attaque de base à l'impact dans les 10 sec est renforcée et inflige 25 – 125 (selon le niveau) (+ 220% de l'armure bonus) pts de dégâts physiques bonus à la cible et aux ennemis alentour."
     },
     "BEES": {
-      "source": "af0129b4dc61d346",
-      "text": "Toucher un champion ennemi avec une compétence vous fait lancer sur lui une ruche qui met 1,1 sec à arriver et qui, à son arrivée, explose dans un rayon de 425 et fait assaillir les champions ennemis touchés par des abeilles pendant 2 sec (délai de récupération de 15 – 10 (selon le niveau) sec). Tant qu'elles sont assaillies, les cibles subissent「 75 – 140 (selon le niveau) (+ 150% des dégâts d'attaque bonus) (+ 70% de la puissance) pts de dégâts magiques 」「 18,75 – 35 (selon le niveau) (+ 37,5% des dégâts d'attaque bonus) (+ 17,5% de la puissance) pts de dégâts magiques toutes les 0,5 sec 」sur la durée, subissent les effets à l'impact avec 40% d'efficacité toutes les 0,5 sec (4 fois au total) et sont ralenties de 20%."
+      "source": "910d05b095efc485",
+      "text": "Toucher un champion ennemi avec une compétence vous fait lancer sur lui une ruche qui met 1,1 sec à arriver et qui, à son arrivée, explose dans un rayon de 425 et fait assaillir les champions ennemis touchés par des abeilles pendant 2 sec (délai de récupération de 15 – 10 (selon le niveau) sec). Tant qu'elles sont assaillies, les cibles subissent「 75 – 140 (selon le niveau) (+ 150% des dégâts d'attaque bonus) (+ 70% de la puissance) pts de dégâts magiques 」「 18,75 – 35 (selon le niveau) (+ 37,5% des dégâts d'attaque bonus) (+ 17,5% de la puissance) pts de dégâts magiques toutes les 0,5 sec 」sur la durée, subissent les effets à l'impact avec 40% d'efficacité toutes les 0,5 sec (4 fois au total) et sont ralenties de 20%. Les dégâts de cet augment comptent comme des dégâts de zone persistants et peuvent donc déclencher des effets de sort."
     },
     "BigShot": {
-      "source": "119d8eaeb6f81fae",
-      "text": "Convertit 75% de votre vitesse d'attaque totale en dégâts de coup critique, à raison de 0,67% de dégâts de coup critique par tranche de 1% de vitesse d'attaque. De plus, vous gagnez 25% de dégâts d'attaque bonus et 35% de dégâts de coup critique. Les dégâts de coup critique octroyés par cet effet s'appliquent uniquement aux attaques de base qui infligent un coup critique."
+      "source": "2369a4fe157b239b",
+      "text": "Convertit 75% de votre vitesse d'attaque totale en dégâts de coup critique, à raison de 0,67% de dégâts de coup critique par tranche de 1% de vitesse d'attaque. De plus, vous gagnez 25% de dégâts d'attaque bonus et 35% de dégâts de coup critique."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -582,8 +586,8 @@
       "text": "Améliore une compétence de votre champion dotée d'un effet d'attaque de base renforcée : l'attaque est encore renforcée et inflige 30% de dégâts supplémentaires à la cible ainsi que 30% de ses dégâts aux ennemis proches."
     },
     "BouncingBees": {
-      "source": "289977bedf0b7b9a",
-      "text": "Après avoir lancé une compétence, votre prochaine attaque de base est renforcée et fait rebondir une abeille de la cible principale vers le champion ennemi le plus proche à moins de 700 unités d'elle, infligeant à son arrivée 50% – 100% (selon le niveau) des dégâts de l'attaque déclenchante. De plus, des quêtes vous sont attribuées, qui exigent de faire rebondir des abeilles sur des champions ennemis un certain nombre de fois. Il existe trois paliers de quête, et chaque palier terminé vous récompense avec des dégâts d'attaque bonus et un rebond d'abeille supplémentaire sur l'attaque renforcée, qui repart de la nouvelle cible à chaque rebond, formant une chaîne d'attaques d'abeilles."
+      "source": "976451beed7c981a",
+      "text": "Après avoir lancé une compétence, votre prochaine attaque de base est renforcée et fait rebondir une abeille de la cible principale vers le champion ennemi le plus proche à moins de 700 unités d'elle, infligeant à son arrivée 60% des dégâts de l'attaque déclenchante. De plus, des quêtes vous sont attribuées, qui exigent de faire rebondir des abeilles sur des champions ennemis un certain nombre de fois. Il existe trois paliers de quête, et chaque palier terminé vous récompense avec des dégâts d'attaque bonus et un rebond d'abeille supplémentaire sur l'attaque renforcée, qui repart de la nouvelle cible à chaque rebond, formant une chaîne d'attaques d'abeilles."
     },
     "BrassBlast": {
       "source": "14a2950f3a6870a6",
@@ -634,8 +638,8 @@
       "text": "Remplace un sort d'invocateur par l'actif Vigilance de Promesse empyréenne. De plus, vous gagnez 15% d'efficacité des soins et boucliers. Actif - Vigilance : après un délai de 0,25 sec, vous effectuez une ruée vers la position actuelle du champion allié ciblé et gagnez pendant 3 sec un bouclier de 100 – 250 (selon le niveau) (+ 100% de la puissance) (+ 10% des PV bonus) PV. À votre arrivée, l'allié reçoit le même bouclier (délai de récupération de 20 sec ; portée de 2000)."
     },
     "EnchantingButterflies": {
-      "source": "b608dd498005f02e",
-      "text": "Soigner un champion allié ou lui octroyer un bouclier rassemble un Papillon autour de vous, jusqu'à 7. Après avoir rassemblé 7 Papillons, votre prochaine occurrence de dégâts contre un champion ennemi lance sur lui tous vos Papillons : le premier inflige 50 – 100 (selon le niveau) (+ 10% de la puissance) (+ 1% des PV bonus) (+ 3 par tranche de 1% d'efficacité des soins et boucliers) pts de dégâts magiques et tous les Papillons suivants infligent「 75% des dégâts, 」「 37,5 – 75 (selon le niveau) (+ 7,5% de la puissance) (+ 0,75% des PV bonus) (+ 2,25 par tranche de 1% d'efficacité des soins et boucliers) pts de dégâts magiques, 」pour des dégâts totaux de 275 – 550 (selon le niveau) (+ 55% de la puissance) (+ 5,5% des PV bonus) (+ 16,5 par tranche de 1% d'efficacité des soins et boucliers). Les Papillons orbitent autour de vous dans un rayon de 150."
+      "source": "c2413aafb9746c21",
+      "text": "Soigner un champion allié ou lui octroyer un bouclier rassemble un Papillon autour de vous, jusqu'à 7. Tant que vous avez des Papillons, votre prochaine occurrence de dégâts contre un champion ennemi lance sur lui tous les Papillons rassemblés : le premier inflige 50 – 100 (selon le niveau) (+ 10% de la puissance) (+ 1% des PV bonus) (+ 3 par tranche de 1% d'efficacité des soins et boucliers) pts de dégâts magiques et tous les Papillons suivants infligent「 75% des dégâts, 」「 37,5 – 75 (selon le niveau) (+ 7,5% de la puissance) (+ 0,75% des PV bonus) (+ 2,25 par tranche de 1% d'efficacité des soins et boucliers) pts de dégâts magiques, 」pour des dégâts totaux de 275 – 550 (selon le niveau) (+ 55% de la puissance) (+ 5,5% des PV bonus) (+ 16,5 par tranche de 1% d'efficacité des soins et boucliers). Les Papillons orbitent autour de vous dans un rayon de 150."
     },
     "EndlessDecimation": {
       "source": "df71f41fed538405",
@@ -665,6 +669,10 @@
       "source": "de0d73938965843d",
       "text": "Augmente de 45% les dégâts infligés par les effets de vos objets et de vos augments."
     },
+    "Fortified": {
+      "source": "966ef2d3041f01ab",
+      "text": "Votre armure bonus augmente de 25%. De plus, vous gagnez 20 pts d'armure bonus."
+    },
     "Fruitify": {
       "source": "86476c8287da242c",
       "text": "Les champions ennemis à l'élimination desquels vous participez laissent tomber 3 / 4 / 5 / 6 (selon le niveau) fruits de miel à l'endroit de leur mort pendant 10 sec. Vous et les champions alliés pouvez marcher sur un fruit de miel pour le consommer, ce qui soigne de 6% des PV max et rend 6% du mana max ainsi que 10 pts d'énergie et de Fureur (le cas échéant)."
@@ -690,8 +698,8 @@
       "text": "Les attaques de base ou compétences qui infligent des dégâts aux champions ennemis infligent 50 – 150 (selon le niveau) (+ 40% des dégâts d'attaque bonus) (+ 20% de la puissance) pts de dégâts magiques bonus et vous octroient 30 PO ainsi que 25% de vitesse de déplacement bonus pendant 1,5 sec (délai de récupération de 30 sec par champion)."
     },
     "GroupHug": {
-      "source": "07ae98f4d406c624",
-      "text": "Améliore une compétence de votre champion pouvant cibler des champions alliés et dotée d'un effet de soin ou de bouclier : le lancement de la compétence cible aussi les deux champions alliés les plus proches à moins de 500 unités de la cible principale."
+      "source": "6a50d1de92a1814f",
+      "text": "Améliore une compétence de votre champion pouvant cibler des champions alliés et dotée d'un effet de soin ou de bouclier : le lancement de la compétence cible aussi les deux champions alliés les plus proches à moins de 600 unités de la cible principale."
     },
     "GrowthSpurt": {
       "source": "ab474713889ffaf3",
@@ -722,8 +730,8 @@
       "text": "Améliore une compétence de votre champion dotée d'un effet à durée : la compétence octroie 25% – 45% (selon le niveau) de vitesse de déplacement bonus pendant la durée de l'effet."
     },
     "JeweledBracelet": {
-      "source": "db328efb468adc44",
-      "text": "Votre compétence ultime peut désormais infliger des coups critiques infligeant (145% + dégâts de coup critique bonus) des dégâts. De plus, vous gagnez 25% de chances de coup critique. Bracelet précieux n'a aucun effet si les dégâts de la compétence ultime peuvent déjà infliger des coups critiques."
+      "source": "c66516c5e4314e01",
+      "text": "Votre compétence ultime peut désormais infliger des coups critiques infligeant (145% + dégâts de coup critique bonus) des dégâts. De plus, vous gagnez 25% de chances de coup critique. Si Bracelet précieux et Gantelet précieux sont tous deux équipés, leurs chances de coup critique peuvent être tirées simultanément : leurs modificateurs de dégâts critiques s'additionnent et la compétence ultime peut infliger deux coups critiques, pour un multiplicateur de dégâts total de (100% + (2 × (45% + dégâts de coup critique bonus))). Bracelet précieux n'a aucun effet si les dégâts de la compétence ultime peuvent déjà infliger des coups critiques."
     },
     "KeepGoing": {
       "source": "880ac10089d2be71",
@@ -734,8 +742,8 @@
       "text": "Vous gagnez 60% de vitesse de déplacement bonus en vous dirigeant vers les champions ennemis qui ont moins de 40% de leurs PV max."
     },
     "KingMe": {
-      "source": "0f3df43c5d71d795",
-      "text": "La première fois que vous entrez dans la porte ou la catapulte de l'équipe ennemie, toutes deux situées près de sa zone d'apparition, vous êtes couronné : vous gagnez un augment aléatoire de palier Prismatique, et le premier objet légendaire éligible de votre inventaire est amélioré avec de meilleures statistiques. La valeur en PO de toutes les statistiques améliorables de l'objet augmente d'exactement 1000. Jeu de la reine parcourt chaque emplacement de l'inventaire du champion (des emplacements 1 à 6) à la recherche d'un objet légendaire éligible et améliore le premier objet éligible trouvé."
+      "source": "35b2c4bfaf22bb47",
+      "text": "La première fois que vous entrez dans la porte ou la catapulte de l'équipe ennemie, toutes deux situées près de sa zone d'apparition, vous êtes couronné : vous gagnez un augment aléatoire de palier Prismatique, et le premier objet légendaire éligible de votre inventaire est amélioré avec de meilleures statistiques. La valeur en PO de toutes les statistiques améliorables de l'objet augmente d'exactement 1000. Jeu de la reine parcourt chaque emplacement de l'inventaire du champion (des emplacements 1 à 6) à la recherche d'un objet légendaire éligible et améliore le premier objet éligible trouvé. Jeu de la reine ne peut pas améliorer la Coiffe de Wooglet."
     },
     "LichBrain": {
       "source": "58d8109aa6abb43b",
@@ -765,6 +773,10 @@
       "source": "078b6c62218e25dc",
       "text": "Lancer votre compétence ultime vous octroie 300 – 750 (selon le niveau) PV bonus au lancement et ralentit de 50% les ennemis à moins de 350 unités de vous tant qu'elle est active. De plus, participer à l'élimination d'un champion ennemi augmente définitivement les PV bonus obtenus de 15 – 30 (selon le niveau) et agrandit le rayon du ralentissement ; ce bonus est triplé si la participation à l'élimination a eu lieu pendant que votre ultime était active."
     },
+    "MysticGuard": {
+      "source": "f140ce76cc59d64a",
+      "text": "Votre résistance magique bonus augmente de 25%. De plus, vous gagnez 20 pts de résistance magique bonus."
+    },
     "NatureIsHealing": {
       "source": "e2df105b67286ae3",
       "text": "Lorsque vous entrez dans des hautes herbes, vous êtes soigné de「 40 – 300 (selon le niveau) (+ 15% de vos PV manquants) 」「 6,67 – 50 (selon le niveau) (+ 2,5% de vos PV manquants) toutes les 0,25 sec 」en 1,5 sec (délai de récupération de 20 sec par zone de hautes herbes)."
@@ -774,16 +786,16 @@
       "text": "Participer à l'élimination d'un champion ennemi dans les 3 sec après lui avoir infligé des dégâts vous rend invisible pendant 1,5 sec, durant lesquelles vous gagnez aussi 40% de vitesse de déplacement bonus. Attaquer ou lancer des compétences met immédiatement fin à la furtivité."
     },
     "NoManaNoProblem": {
-      "source": "d84b717a8aefd13f",
-      "text": "Convertit tout le mana que vous obtenez grâce aux objets en puissance, à raison de 0,8 pt de puissance par tranche de 10 pts de mana issus des objets. De plus, votre puissance augmente de 15%."
+      "source": "3baab418a22aac8c",
+      "text": "Convertit tout le mana que vous obtenez grâce aux objets en puissance, à raison de 1 pt de puissance par tranche de 10 pts de mana issus des objets. De plus, votre puissance augmente de 15%."
     },
     "OminousPact": {
       "source": "3300d355f39ad3de",
       "text": "Lancer vos compétences coûte désormais 5% de vos PV actuels. En contrepartie, vous gagnez de la puissance selon vos PV manquants, jusqu'à 75 – 150 (selon le niveau) à 70% de PV manquants, 0% – 50% (selon les PV manquants) de vitesse de déplacement bonus et 0% – 20% (selon les PV manquants) d'omnivampirisme."
     },
     "OneHitWonder": {
-      "source": "533f506d49444a84",
-      "text": "Modifie l'une des compétences de votre champion afin que son délai de récupération ne soit plus affecté par l'accélération de compétence. En contrepartie, la compétence inflige désormais 7,5% de dégâts supplémentaires par tranche de 10 points d'accélération de compétence que vous possédez."
+      "source": "ff1fcf8721b7c494",
+      "text": "Le délai de récupération d'une des compétences de votre champion n'est plus affecté par l'accélération de compétence. En contrepartie, cette compétence inflige désormais 7,5% de dégâts en plus par tranche de 10 pts d'accélération de compétence que vous possédez. Le délai de récupération de la compétence peut toujours être réduit par l'accélération des compétences de base et par les augments qui confèrent de l'accélération aux compétences (de façon exclusive ou spécifique), notamment : Maîtrise du A/Maîtrise du E/Maîtrise du Z, Ruée des braves, Quête de hâte, Pentakill : DOOM/HEAVY/POWER/THRASH et Tourbilol. Ces mêmes sources d'accélération ne comptent pas non plus pour l'augmentation des dégâts."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -834,16 +846,16 @@
       "text": "Vous pouvez désormais acheter Tiamat, Hydre profane, Hydre vorace et Hydre titanesque malgré la limite d'objets imposée par Hydre. Acheter un objet Hydre de palier légendaire (sauf Estropieur) vous octroie gratuitement un Tiamat. Quête : obtenez Hydre profane, Hydre vorace et Hydre titanesque. Récompense : une fois votre quête terminée, les objets obtenus pour la quête sont convertis en Hydre ultra. Tant que vous possédez Hydre ultra, la limite d'objets d'Hydre vous est imposée. Les objets Hydre ne peuvent pas être vendus tant que vous possédez cet augment. Tant que vous possédez cet augment, les effets passifs et actifs de tous les objets Hydre ne sont plus considérés comme uniques. Les effets passifs Fendoir de Tiamat, Hydre profane, Hydre vorace et Hydre titanesque se déclenchent tous en même temps, ce qui crée plusieurs zones de dégâts à chaque attaque si vous possédez plusieurs objets Hydre. Les délais de récupération des effets actifs ne sont pas partagés ; activer l'effet actif d'un objet Hydre ne déclenche pas le délai de récupération des autres."
     },
     "RISE": {
-      "source": "5b91f61274e7314d",
-      "text": "Votre compétence ultime peut être réactivée pendant 5 sec si elle porte le coup de grâce à un champion ennemi. Cela peut se produire jusqu'à 2 fois depuis l'activation initiale de l'ultime, soit deux réactivations au total. La réactivation reproduit les effets actifs de l'ultime tel qu'il a été lancé initialement, mais inflige en plus 25% de dégâts supplémentaires par rapport au lancement précédent."
+      "source": "82f067ff03d6e12e",
+      "text": "Votre compétence ultime peut être relancée pendant 5 sec si vous tuez un champion ennemi dans les 3 sec après lui avoir infligé des dégâts avec elle. Cela peut se produire jusqu'à 2 fois à partir du lancement initial de l'ultime, soit deux relances au total. La relance reproduit les effets actifs de la compétence ultime tels qu'ils étaient lors du lancement initial, mais inflige aussi 25% de dégâts en plus que le lancement précédent."
     },
     "Recoil": {
       "source": "4e18d9b10fc0d679",
       "text": "Améliore une compétence de votre champion : elle inflige 25% de dégâts supplémentaires et, au lancement, vous fait effectuer une ruée de 450 unités dans la direction opposée à celle à laquelle vous faites face. La vitesse de la ruée est de 1500."
     },
     "Salvation": {
-      "source": "2471c825ddf02f05",
-      "text": "Lorsque vous passez sous 50% de vos PV max, vous libérez une onde de choc qui se propage depuis votre position sur 1200 unités, infligeant 100 – 500 (selon le niveau) (+ 125% des dégâts d'attaque bonus) (+ 75% de la puissance) pts de dégâts magiques aux ennemis touchés et soignant vous et les champions alliés touchés de 200 – 550 (selon le niveau) (+ 200% des dégâts d'attaque bonus) (+ 120% de la puissance) PV (délai de récupération de 90 sec). Les champions ennemis touchés dans les 600 premières unités de l'onde de choc sont repoussés de 450 – 100 (selon la distance parcourue) unités. Cet effet se déclenche quand même si vous subissez des dégâts alors que vous êtes déjà sous 50% de vos PV max."
+      "source": "dcf13aba0538a203",
+      "text": "Lorsque vous passez sous 50% de vos PV max, vous libérez une onde de choc qui se propage depuis votre position sur 1200 unités, infligeant 100 – 500 (selon le niveau) (+ 125% des dégâts d'attaque bonus) (+ 75% de la puissance) pts de dégâts magiques aux ennemis touchés et soignant vous et les champions alliés touchés de 200 – 550 (selon le niveau) (+ 200% des dégâts d'attaque bonus) (+ 120% de la puissance) PV (délai de récupération de 70 sec). Les champions ennemis touchés dans les 600 premières unités de l'onde de choc sont repoussés de 450 – 100 (selon la distance parcourue) unités. Cet effet se déclenche quand même si vous subissez des dégâts alors que vous êtes déjà sous 50% de vos PV max."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",
@@ -893,6 +905,10 @@
       "source": "e13ca33be90f64e1",
       "text": "Lorsqu'un champion ennemi est à moins de 450 unités de vous, après un délai de 1,5 sec, vous envoyez des Mains molles et claquantes qui s'accrochent à tous les champions ennemis proches à moins de 800 unités, formant un lien entre vous et chaque cible pendant 4 sec (délai de récupération de 30 sec). Tant que les liens persistent (rayon de lien de 950), votre prochaine attaque de base est renforcée et attire vers vous tous les ennemis liés, infligeant 50 – 150 (selon le niveau) (+ 15% des PV bonus) pts de dégâts magiques aux cibles affectées et les étourdissant pendant 0,25 sec à la fin de l'attraction. Les cibles sont attirées sur 450 unités, distance réduite à 350 pour les plus éloignées de vous. De plus, vous gagnez un bouclier de 100 – 300 (selon le niveau) (+ 70% de l'armure bonus) (+ 70% de la résistance magique bonus) PV pour chaque ennemi attiré, qui dure 2,5 sec."
     },
+    "SteadfastPresence": {
+      "source": "65605223f4b2b680",
+      "text": "Vous gagnez 20% de ténacité et votre armure bonus et votre résistance magique bonus augmentent de 16%. Tant que vous êtes sous 40% de vos PV max, ces bonus sont doublés : 40% de ténacité et 32% d'augmentation de l'armure et de la résistance magique bonus."
+    },
     "StillHere": {
       "source": "35e629553933f7d5",
       "text": "Vous gagnez 0% – 200% (selon vos PV manquants) de vitesse d'attaque bonus et 0% – 35% (selon vos PV manquants) de vol de vie."
@@ -914,12 +930,12 @@
       "text": "Améliore une compétence de votre champion qui crée du terrain : la compétence inflige 20 – 180 (selon le niveau) (+ 20% de la puissance) pts de dégâts magiques aux ennemis proches du terrain. Ces dégâts sont augmentés「 de 200% 」「 à 60 – 540 (selon le niveau) (+ 60% de la puissance) 」si la compétence est une ultime. Les dégâts infligés par cet augment comptent comme des dégâts de zone et peuvent donc déclencher les effets des sorts."
     },
     "TheBoomAndTheBass": {
-      "source": "c24a36ffd110e213",
-      "text": "Après avoir lancé une compétence, votre prochaine attaque de base à l'impact dans les 6 sec est renforcée : elle gagne 200% de vitesse d'attaque bonus, inflige ( 50 – 200 / 25 – 100) (selon le niveau) (+ ( 50% / 25%) des dégâts d'attaque bonus) (+ ( 30% / 15%) de la puissance) pts de dégâts magiques bonus et vous octroie 75% – 150% (selon le niveau) de vitesse de déplacement bonus qui diminue en 2 sec."
+      "source": "4f34453191273470",
+      "text": "Après avoir lancé une compétence, votre prochaine attaque de base à l'impact dans les 6 sec est renforcée : elle gagne 200% de vitesse d'attaque bonus, inflige ( 50 – 175 / 25 – 87,5) (selon le niveau) (+ ( 40% / 20%) des dégâts d'attaque bonus) (+ ( 25% / 12,5%) de la puissance) pts de dégâts magiques bonus et vous octroie 75% – 150% (selon le niveau) de vitesse de déplacement bonus qui diminue en 2 sec."
     },
     "ThirdTimesTheHarm": {
-      "source": "967ae8d9668ed346",
-      "text": "Vos attaques de base à l'impact contre les champions ennemis appliquent une marque à la cible pendant 4 sec, qui se réinitialise à chaque nouveau coup. Chaque troisième attaque qui touche la cible marquée vous octroie un effet cumulé et inflige des dégâts bruts bonus équivalents à ( 6% / 3%) des PV max de la cible (+ ( 10 / 5) par effet cumulé que vous possédez)."
+      "source": "f7e01bd1016bd824",
+      "text": "Vos attaques de base à l'impact contre les champions ennemis appliquent une marque à la cible pendant 4 sec, qui se réinitialise à chaque nouveau coup. Chaque troisième attaque qui touche la cible marquée vous octroie un effet cumulé permanent et inflige des dégâts bruts bonus équivalents à ( 6% / 3%) des PV max de la cible (+ ( 10 / 5) par effet cumulé que vous possédez). Cet effet se cumule à l'infini."
     },
     "TickleMonster": {
       "source": "0081e085925f2a23",
@@ -930,8 +946,8 @@
       "text": "Améliore une compétence de votre champion : lorsqu'elle inflige des dégâts à un champion ennemi, elle vous octroie de façon permanente 2 / 3 (selon le niveau) d'armure bonus ou de résistance magique bonus, cumulable à l'infini (délai de récupération de 5 sec par cible et par lancement). Le type de résistance octroyé dépend du type adaptatif de la cible : armure bonus pour les dégâts physiques et résistance magique bonus pour les dégâts magiques. Si ce n'est pas votre premier augment, vous gagnez 20 d'armure bonus et de résistance magique bonus."
     },
     "Totentanz": {
-      "source": "53f077e56992f597",
-      "text": "Remplace un sort d'invocateur par Danse avec la mort. Danse avec la mort : vous concluez un contrat avec la mort pendant 6 sec, ouvrant sous vous une faille vers l'au-delà à laquelle vous êtes enchaîné pendant la durée ; pendant ce temps, vous êtes aussi invulnérable et bénéficiez d'un seuil de PV minimum de 25 PV. Pendant la première seconde, vous êtes insensible aux déplacements forcés et incapable d'agir, puis vous effectuez un saut instantané dans la direction ciblée. Pendant le reste de la durée, vous subissez un plafond de PV égal à 100% – 1% (selon les secondes écoulées) de vos PV max. Si vos PV actuels dépassent ce plafond à chaque intervalle, ils sont réduits au ratio de PV max du plafond. Si vous participez à l'élimination d'un champion dans les 3 sec après lui avoir infligé des dégâts avant la fin de la durée, votre contrat est rempli et cet effet prend fin. Le plafond de PV est retiré, vous êtes soigné de 250 – 1000 (selon le niveau) (+ 10 par tranche de 1 pt de létalité) (+ 10 par tranche de 1 pt de pénétration magique fixe) PV, vous revenez par un saut instantané à l'emplacement de la faille, la faille se referme et le délai de récupération actuel de Danse avec la mort est réduit de 20 sec. Sinon, si la durée expire, vous échouez à remplir votre contrat et êtes entraîné dans la faille, où vous êtes exécuté à votre arrivée. Le plafond de PV ne peut être ni modifié ni dépassé par quelque moyen que ce soit. L'attraction vers la faille est un déplacement forcé. Pendant qu'il est entraîné dans la faille, le champion est impossible à cibler et incapable d'agir."
+      "source": "6e6fe163346e108a",
+      "text": "Remplace un sort d'invocateur par Danse avec la mort. Danse avec la mort : vous concluez un contrat avec la mort pendant 6 sec, ouvrant sous vous une faille vers l'au-delà à laquelle vous êtes enchaîné pendant la durée ; pendant ce temps, vous êtes aussi invulnérable et bénéficiez d'un seuil de PV minimum de 25 PV. Pendant la première seconde, vous êtes insensible aux déplacements forcés et incapable d'agir, puis vous effectuez un saut instantané dans la direction ciblée. Pendant le reste de la durée, vous subissez un plafond de PV égal à 100% – 1% (selon les secondes écoulées) de vos PV max. Si vos PV actuels dépassent ce plafond à chaque intervalle, ils sont réduits au ratio de PV max du plafond. Après la première seconde, si vous participez à l'élimination d'un champion dans les 3 sec après lui avoir infligé des dégâts avant la fin de la durée, votre contrat est rempli et cet effet prend fin. Le plafond de PV est retiré, vous êtes soigné de 250 – 1000 (selon le niveau) (+ 10 par tranche de 1 pt de létalité) (+ 10 par tranche de 1 pt de pénétration magique fixe) PV, vous revenez par un saut instantané à l'emplacement de la faille, la faille se referme et le délai de récupération actuel de Danse avec la mort est réduit de 20 sec. Sinon, si la durée expire, vous échouez à remplir votre contrat et êtes entraîné dans la faille, où vous êtes exécuté à votre arrivée. Le plafond de PV ne peut être ni modifié ni dépassé par quelque moyen que ce soit. L'attraction vers la faille est un déplacement forcé. Pendant qu'il est entraîné dans la faille, le champion est impossible à cibler et incapable d'agir."
     },
     "TrustyWeapon": {
       "source": "11faa4966c9b5dfc",
@@ -958,8 +974,8 @@
       "text": "Améliore Hydre vorace : son vol de vie passe à 20% et Fendoir déclenche son effet lorsque vos compétences touchent des ennemis (délai de récupération de 1 sec par compétence). De plus, vous gagnez 500 PO."
     },
     "Upgrade_Stormsurge": {
-      "source": "086a2d02859448b1",
-      "text": "Améliore Onde orageuse : après son délai, Rafale frappe la zone autour de la cible principale d'un éclair (rayon de 350), infligeant aux ennemis touchés des dégâts magiques équivalents à 10% (+ 2% par tranche de 100 pts de puissance) des PV max de la cible. Les champions ennemis touchés par l'explosion subissent aussi Rafale : après le même délai, un éclair frappe à son tour la zone autour d'eux. Les explosions suivantes de ces cibles secondaires n'appliquent pas Rafale aux champions touchés. De plus, vous gagnez 500 PO. Le champ électrique de Rafale, créé lorsque la cible meurt avant la frappe de l'éclair, n'applique pas les effets de cet augment."
+      "source": "f63c605a305b910c",
+      "text": "Améliore Onde orageuse : après son délai, Rafale frappe la zone autour de la cible principale d'un éclair (rayon de 350), infligeant aux ennemis touchés des dégâts magiques équivalents à 10% (+ 2% par tranche de 100 pts de puissance) des PV max de la cible. Les champions ennemis touchés par l'explosion subissent aussi Rafale : après le même délai, un éclair frappe à son tour la zone autour d'eux et inflige les mêmes dégâts. Les explosions suivantes de ces cibles secondaires n'appliquent pas Rafale aux champions touchés. De plus, vous gagnez 500 PO. Le champ électrique de Rafale, créé lorsque la cible meurt avant la frappe de l'éclair, n'applique pas les effets de cet augment. L'amélioration de l'objet est permanente et n'est pas perdue si cet augment est retiré ou remplacé."
     },
     "Upgrade_SunderedSky": {
       "source": "eb69ba384a7c442d",
@@ -990,8 +1006,8 @@
       "text": "Vous gagnez 10% (+ 3% par tranche de 100 pts de puissance) d'omnivampirisme."
     },
     "WeaponOfDestiny": {
-      "source": "9f03fdaf2fe6923c",
-      "text": "Lorsque vous obtenez cet augment, le premier objet légendaire éligible de votre inventaire reçoit l'effet passif Arme de la destinée. Arme de la destinée : participer à l'élimination d'un champion ennemi dans les 3 sec après lui avoir infligé des dégâts augmente définitivement la valeur en PO de toutes les statistiques améliorables de cet objet d'exactement 200, répartis équitablement entre elles. Cet objet ne peut plus être vendu. Arme de la destinée parcourt chaque emplacement de votre inventaire (des emplacements 1 à 6) à la recherche d'un objet légendaire éligible et octroie l'effet passif au premier objet éligible trouvé. Valeur en PO des statistiques et statistiques éligibles à l'augmentation pour l'objet : 50 par tranche de 1 point d'accélération de compétence. 20 par tranche de 1 point de puissance. 33,3 par tranche de 1 point de dégâts d'attaque. 25 par tranche de 1% de vitesse d'attaque. 20 par tranche de 1 point d'armure. 20 par tranche de 1 point de résistance magique. 40 par tranche de 1% de chances de coup critique. 166,6 par tranche de 1% de dégâts de coup critique. 50 par tranche de 1 point de létalité. 66,6 par tranche de 1 point de pénétration magique fixe. 66,6 par tranche de 1% de pénétration d'armure en pourcentage. 111,1 par tranche de 1% de pénétration magique en pourcentage. 40 par tranche de 1% de vol de vie. 40 par tranche de 1% d'omnivampirisme. 66,6 par tranche de 1% de vitesse de déplacement en pourcentage. 50 par tranche de 1% d'efficacité des soins et boucliers. 2,6 par tranche de 1 point de PV. 1 par tranche de 1 point de mana. La Coiffe de Wooglet n'est pas considérée comme un objet légendaire. À la place, une fois l'objet terminé, les améliorations sont stockées et appliquées immédiatement au prochain objet éligible que vous achetez."
+      "source": "ebfb3af2702e9251",
+      "text": "Lorsque vous obtenez cet augment, le premier objet légendaire éligible de votre inventaire reçoit l'effet passif Arme de la destinée. Arme de la destinée : participer à l'élimination d'un champion ennemi dans les 3 sec après lui avoir infligé des dégâts augmente définitivement la valeur en PO de toutes les statistiques améliorables de cet objet d'exactement 200, répartis équitablement entre elles. Cet objet ne peut plus être vendu. Arme de la destinée parcourt chaque emplacement de votre inventaire (des emplacements 1 à 6) à la recherche d'un objet légendaire éligible et octroie l'effet passif au premier objet éligible trouvé. Valeur en PO des statistiques et statistiques éligibles à l'augmentation pour l'objet : 50 par tranche de 1 point d'accélération de compétence. 20 par tranche de 1 point de puissance. 33,3 par tranche de 1 point de dégâts d'attaque. 25 par tranche de 1% de vitesse d'attaque. 20 par tranche de 1 point d'armure. 20 par tranche de 1 point de résistance magique. 40 par tranche de 1% de chances de coup critique. 166,6 par tranche de 1% de dégâts de coup critique. 50 par tranche de 1 point de létalité. 66,6 par tranche de 1 point de pénétration magique fixe. 66,6 par tranche de 1% de pénétration d'armure en pourcentage. 111,1 par tranche de 1% de pénétration magique en pourcentage. 40 par tranche de 1% de vol de vie. 40 par tranche de 1% d'omnivampirisme. 66,6 par tranche de 1% de vitesse de déplacement en pourcentage. 50 par tranche de 1% d'efficacité des soins et boucliers. 2,6 par tranche de 1 point de PV. 1 par tranche de 1 point de mana. Interaction d'Arme de la destinée avec l'augment Quête : Coiffe de Wooglet : si Arme de la destinée améliore la Coiffe de Rabadon ou le Sablier de Zhonya et que la quête est terminée ensuite, l'amélioration est transférée à la Coiffe de Wooglet. Le nombre d'éliminations/améliorations de statistiques de l'objet amélioré auparavant est conservé. Interaction d'Arme de la destinée avec l'augment Hydre ultra : si Arme de la destinée améliore l'Hydre profane, l'Hydre vorace ou l'Hydre titanesque et que la quête est terminée ensuite, l'amélioration est transférée à l'Hydre ultra. Le nombre d'éliminations/améliorations de statistiques de l'objet amélioré auparavant est conservé. La Spatule dorée n'est pas un objet éligible à l'effet passif d'Arme de la destinée. En revanche, l'Hydre ultra, l'Immolation du Néant et la Coiffe de Wooglet sont des objets éligibles et peuvent recevoir le passif bien qu'ils ne soient pas des objets légendaires. EN ATTENTE DE TEST : interaction d'Arme de la destinée avec l'achèvement de Quête : Chute d'Icathia lorsque l'Égide solaire / le Rayonnement du vide ont déjà été améliorés auparavant."
     },
     "YouSpinMeRightRound": {
       "source": "076a2ba7b5d5acb6",
