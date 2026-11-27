@@ -67,7 +67,7 @@ a checked-in snapshot only drifts.
 
 - Production runs on the Mac mini behind a Cloudflare Tunnel (`deploy/mac-mini/`,
   runbook `docs/operations/mac-mini-hosting.md`): a launchd loop checks `main`
-  every 5 minutes and rebuilds only when a web path changed and the head is green
+  every 5 minutes and rebuilds only when a web path changed and a commit is green (the head, else the newest green one on main)
   (`ci.yml` or a data publisher recorded it: `deploy/mac-mini/mark-ci-green.sh`;
   a forced deploy skips the wait). Vercel is not used
   (account blocked 2026-11-07). The Cloudflare cache rule text lives in

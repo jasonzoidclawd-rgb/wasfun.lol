@@ -178,7 +178,7 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file.
 | --- | --- |
 | Brand ids; new config is `WASFUN_*`, never new `MAYHEM_*` | `brand-identity.test.ts` |
 | New doc under `docs/` handoffs, plans, design, operations or pipeline gets a `docs/README.md` row | `docs-lifecycle.test.ts` (row exists, not that its status is true) |
-| Deploy only a green head | `deploy/mac-mini/mark-ci-green.sh`, `mac-mini-deploy-ci-gate.test.ts` |
+| Deploy only a green commit (the head, else the newest green one on main) | `deploy/mac-mini/mark-ci-green.sh`, `mac-mini-deploy-ci-gate.test.ts` |
 | Workflows that push run all of `ci.yml` first | `update-workflow-ordering.test.ts` |
 | Every job on self-hosted runners, never GitHub-hosted | nothing |
 | Merge only a PR with green CI; PRs open as drafts; stage explicit paths | nothing (process) |
