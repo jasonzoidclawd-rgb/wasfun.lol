@@ -7,6 +7,8 @@ if [ "${1:-}" = "--allow-write" ]; then export CODEMODE_ALLOW_WRITE=$2; shift 2;
 SCRIPT=${1:?usage: mcp/run [--allow-write Server.tool] <file.ts|->}
 mkdir -p "$MCP/workspace"
 if [ "$SCRIPT" = "-" ]; then SCRIPT="$MCP/workspace/_stdin.ts"; cat > "$SCRIPT"; fi
+SCRIPT=$(realpath "$SCRIPT")   # absolute, since the macOS branch runs node from inside mcp/
+case "$SCRIPT" in "$MCP"/*) ;; *) echo "mcp/run: script must live inside $MCP" >&2; exit 2 ;; esac
 STATE=${CODEMODE_STATE_DIR:-$HOME/.wasfun-codemode}; mkdir -p "$STATE"; chmod 700 "$STATE"
 SOCKDIR=$(mktemp -d); SOCK="$SOCKDIR/bridge.sock"
 node --no-warnings "$MCP/runtime/bridge.ts" "$SOCK" > "$SOCKDIR/bridge.out" 2>&1 &
