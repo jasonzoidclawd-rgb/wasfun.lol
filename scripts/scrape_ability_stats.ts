@@ -599,6 +599,9 @@ async function main() {
   writeFileSync(ABILITIES_PATH, JSON.stringify(abilities, null, 2) + "\n", "utf-8");
   console.log(`\nDone: ${enriched} enriched, ${failed} failed`);
   console.log(`Wrote ${ABILITIES_PATH}`);
+  // a champion that failed keeps its previous stats (carry_enrichment.py after step 10),
+  // and the lane reports degraded instead of passing as complete
+  if (failed > 0) process.exitCode = 1;
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });

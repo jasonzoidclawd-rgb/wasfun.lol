@@ -42,8 +42,8 @@ Riot's live patch — exits non-zero.
 | **statistics (6)** | arammayhem.com | roster, legacy `champions.json` (tier/WR/PR), `augment-winrate-feed.json`, `combos.json`, `meta.json` | statistics | **optional** — different clock | previous snapshot retained on failure |
 | base-stats (7) | Data Dragon | champion identities, base stats | catalog | required | all-or-nothing |
 | cdragon-entities (8) | CDragon | `abilities.json`, `items.json` | catalog | required | all-or-nothing |
-| ability-stats-enrich (9) | CDragon ability stats | `abilities.json` (enrich) | enrichment | **optional** | previous values retained |
-| item-passive-enrich (10) | LoL Wiki | `items.json` (enrich) | enrichment | **optional** | previous values retained |
+| ability-stats-enrich (9) | CDragon ability stats | `abilities.json` (enrich) | enrichment | **optional**; a champion that fails marks it degraded | previous values retained per ability (`carry_enrichment.py` after step 10) |
+| item-passive-enrich (10) | LoL Wiki | `items.json` (enrich) | enrichment | **optional** | previous values retained per item (`carry_enrichment.py` after step 10) |
 | locale-name-enrich (10b) | Data Dragon | localized names | catalog | **required** — step 8 rebuilds abilities/items English-only, so previous values are NOT retained | run aborts; nothing published |
 | **riot-patch-metadata (11)** | leagueoflegends.com patch notes | `patch-metadata.json` | structural | **required** — labels the catalog | all-or-nothing |
 | **cdragon-live (12)** | CDragon `latest` | `cdragon-*-latest.json`, `patch-events.json`, `champion-spell-numbers.json`, `augment-spell-calculations.json` (bin spell numbers and formula trees incl. passives; never diffed) | structural | **required** | atomic per branch |
