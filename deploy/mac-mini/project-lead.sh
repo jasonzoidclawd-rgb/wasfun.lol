@@ -117,9 +117,14 @@ else
   fi
 fi
 # (an API key is checked by the run itself: a bad key fails it and the report says so)
-# the run keeps its own Claude Code folder: it may write there, never in Jason's ~/.claude
-export CLAUDE_CONFIG_DIR="$H/claude-config"
-if [ "$AUTH" != api ] && ! claude auth status 2>/dev/null | grep -Eq 'loggedIn"?: *true'; then
+# the run keeps its own Claude Code folder: it may write there, never in Jason's ~/.claude.
+# A run can plant settings (an apiKeyHelper, hooks) in that folder, so nothing outside the
+# sandbox ever starts Claude Code with it: the login check runs sandboxed too.
+sandboxed() {
+  CLAUDE_CONFIG_DIR="$H/claude-config" npm_config_cache="$H/npm-cache" \
+    sandbox-exec -f "$H/bin/project-lead.sb" -D HOME="$HOME" -D LEAD="$H" -D REPO="$REPO" -D RUN="$RUN" "$@"
+}
+if [ "$AUTH" != api ] && ! (cd "$REPO" && sandboxed claude auth status 2>/dev/null) | grep -Eq 'loggedIn"?: *true'; then
   echo "$(stamp) ERROR: Claude Code is not logged in ($AUTH); run: bash deploy/mac-mini/setup-project-lead.sh --api-key (or --token)"
   exit 3
 fi
