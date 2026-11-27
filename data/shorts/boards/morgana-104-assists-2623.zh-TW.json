@@ -1,0 +1,171 @@
+{
+  "header": [
+    "當魔甘娜拿到 [[c:ex09-build]]",
+    "土司和起司 [[c:ex09-build]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/bread-and-cheese",
+  "clip_starts": {
+    "morgana-55.webm": 55.0,
+    "morgana-168.webm": 168.0,
+    "morgana-462.webm": 462.0,
+    "morgana-1092.webm": 1092.0,
+    "morgana-1855.webm": 1855.0
+  },
+  "kills": {
+    "claim": "ex09-assists",
+    "times": [
+      63.242,
+      73.237,
+      174.418,
+      179.196,
+      358.06,
+      518.819,
+      776.282,
+      964.103,
+      1194.548,
+      1416.402,
+      1677.179
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 3.7,
+      "seconds": 5.0,
+      "say": "這場魔甘娜，助攻一百零四次 [[c:ex09-game]]",
+      "sub": "助攻 *104* 次 [[c:ex09-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/starguardian/3943_star_guardian_morgana_emote_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 8.7,
+      "seconds": 5.0,
+      "say": "全隊一百二十九殺，參與了一百一十五次 [[c:ex09-game]]",
+      "sub": "全隊 129 殺，參與 *115* 次 [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 13.7,
+      "seconds": 4.3,
+      "say": "對英雄傷害卻是倒數第二 [[c:ex09-game]]",
+      "sub": "英雄傷害：*倒數第二* [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 18.0,
+      "seconds": 6.7,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-168.webm",
+      "from": 2.0,
+      "seconds": 5.5,
+      "transition": "whip",
+      "say": "增幅拿到土司和起司：E 多一百技能加速 [[c:ex09-build]] [[c:ex09-bread-text]]",
+      "sub": "*土司和起司*：E +100 技能加速 [[c:ex09-bread-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandcheese_small.png",
+        "text": "E 技能 +100 技能加速 [[c:ex09-bread-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-168.webm",
+      "from": 7.5,
+      "seconds": 4.0,
+      "say": "黑暗之盾整場放了七十九次 [[c:ex09-shield]]",
+      "sub": "黑暗之盾 *79* 次 [[c:ex09-shield]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-168.webm",
+      "from": 11.5,
+      "seconds": 6.2,
+      "say": "替隊友擋下將近三萬七千傷害 [[c:ex09-shield]]",
+      "sub": "護盾擋下 *36,995* 傷害 [[c:ex09-shield]]",
+      "zoom": {
+        "at": 3.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1092.webm",
+      "from": 4.0,
+      "seconds": 6.0,
+      "transition": "zoom",
+      "say": "控制敵人九十一秒，全場最多 [[c:ex09-shield]]",
+      "sub": "控制敵人 *91 秒*，全場最多 [[c:ex09-shield]]",
+      "build": {
+        "title": "結束時的六件裝 [[c:ex09-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2503_blackfiretorch64.png",
+            "name": "黑焰火炬"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3111_class_t2_mercurystreads.png",
+            "name": "水星之靴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/8010_bloodletterscurse.png",
+            "name": "血書詛咒"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1855.webm",
+      "from": 5.5,
+      "seconds": 4.5,
+      "transition": "whip",
+      "say": "終場助攻停在一百零四次 [[c:ex09-assists]]",
+      "sub": "終場助攻 *104* 次 [[c:ex09-assists]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-1855.webm",
+      "from": 35.5,
+      "seconds": 4.5,
+      "say": "然後拿下勝利。換作你，出裝怎麼選？ [[c:ex09-game]]",
+      "sub": "換作你，出裝*怎麼選*？"
+    }
+  ]
+}
