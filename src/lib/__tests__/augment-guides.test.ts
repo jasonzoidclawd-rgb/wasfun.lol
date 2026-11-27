@@ -33,6 +33,9 @@ describe("augment key points", () => {
       "weapon-of-destiny", "bees", "jeweled-bracelet", "jeweled-gauntlet", "stay-resolute",
       "crimson-cobalt", "enchanting-butterflies", "big-shot", "tank-it-or-leave-it",
       "upgrade-stormsurge", "mosh-monster", "spell-split",
+      "marksmage", "zealot", "tickle-monster", "ultra-hydra", "lich-brain",
+      "king-me", "pin-cushion", "quest-steel-your-heart", "heavy-hitter",
+      "vulnerability", "escapade", "sonic-boom", "infinite-recursion", "flashy", "firebrand", "dive-bomber", "erosion",
     ];
     for (const slug of slugs) {
       expect(guideEntries()[slug], slug).toBeDefined();

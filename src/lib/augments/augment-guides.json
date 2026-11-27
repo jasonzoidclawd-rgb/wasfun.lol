@@ -1209,6 +1209,1631 @@
           "Các lần trúng sau của cùng một lần thi triển lên cùng kẻ địch chỉ gây 30% sát thương; có thể Tái Kích Hoạt sau 0,15 giây."
         ]
       }
+    },
+    "marksmage": {
+      "source": "2cdcdfe3441cd3db",
+      "basis": [
+        {
+          "riot": {
+            "values:APRatio": 0.75
+          },
+          "tooltip": [
+            "Your Attacks deal an additional"
+          ],
+          "wiki": [
+            "Basic attacks deal bonus physical damage equal to 75% AP"
+          ]
+        },
+        {
+          "riot": {
+            "values:APRatio": 0.75
+          }
+        },
+        {
+          "tooltip": [
+            "physical damage</physicalDamage>"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every basic attack deals bonus physical damage equal to 75% of your AP.",
+          "With 200 AP that is 150 bonus physical damage on each attack, so every AP item you buy also raises your attack damage output.",
+          "The bonus damage is physical, not magic: enemy armor reduces it, and magic penetration does nothing for it."
+        ],
+        "zh-TW": [
+          "每次普攻都會多造成等同 75% 魔攻的物理傷害。",
+          "有 200 魔攻時，每次普攻多 150 物理傷害；所以每買一件魔攻道具，普攻傷害也跟著變高。",
+          "這份額外傷害是物理傷害，不是魔法傷害：會被敵人的物防減免，魔法穿透對它沒有作用。"
+        ],
+        "zh-CN": [
+          "每次普通攻击都会额外造成等同 75% 法术强度的物理伤害。",
+          "有 200 法术强度时，每次普通攻击多 150 物理伤害；所以每买一件法强装备，普攻伤害也会随之提高。",
+          "这份额外伤害是物理伤害，不是魔法伤害：会被敌人的护甲减免，法术穿透对它没有作用。"
+        ],
+        "ja": [
+          "通常攻撃のたびに、魔力の75%に等しい追加物理ダメージを与える。",
+          "魔力200なら通常攻撃ごとに150の追加物理ダメージ。魔力アイテムを買うたびに通常攻撃のダメージも上がる。",
+          "この追加ダメージは魔法ではなく物理ダメージなので、敵の物理防御で軽減され、魔法防御貫通は効かない。"
+        ],
+        "ko": [
+          "기본 공격마다 주문력의 75%만큼 추가 물리 피해를 입힙니다.",
+          "주문력이 200이면 기본 공격마다 추가 물리 피해가 150이므로, 주문력 아이템을 살 때마다 기본 공격 피해도 함께 오릅니다.",
+          "이 추가 피해는 마법 피해가 아니라 물리 피해라서 적의 방어력에 감소되며, 마법 관통력은 효과가 없습니다."
+        ],
+        "de": [
+          "Jeder normale Angriff verursacht zusätzlichen normalen Schaden in Höhe von 75 % deiner Fähigkeitsstärke.",
+          "Mit 200 Fähigkeitsstärke sind das 150 zusätzlicher normaler Schaden pro Angriff – jeder Gegenstand mit Fähigkeitsstärke erhöht also auch deinen Angriffsschaden-Output.",
+          "Der Zusatzschaden ist normaler Schaden, kein magischer: Gegnerische Rüstung verringert ihn, Magiedurchdringung wirkt nicht darauf."
+        ],
+        "es": [
+          "Cada ataque básico inflige daño físico adicional equivalente al 75% de tu poder de habilidad.",
+          "Con 200 de poder de habilidad son 150 de daño físico adicional por ataque, así que cada objeto de poder de habilidad también sube el daño de tus ataques.",
+          "El daño adicional es físico, no mágico: la armadura enemiga lo reduce y la penetración mágica no le afecta."
+        ],
+        "fr": [
+          "Chaque attaque de base inflige des dégâts physiques supplémentaires égaux à 75% de votre puissance.",
+          "Avec 200 de puissance, cela fait 150 dégâts physiques supplémentaires par attaque : chaque objet de puissance augmente aussi les dégâts de vos attaques.",
+          "Ces dégâts sont physiques, pas magiques : l'armure ennemie les réduit et la pénétration magique n'a aucun effet sur eux."
+        ],
+        "pl": [
+          "Każdy podstawowy atak zadaje dodatkowe obrażenia fizyczne równe 75% twojej mocy umiejętności.",
+          "Przy 200 pkt. mocy umiejętności to 150 pkt. dodatkowych obrażeń fizycznych przy każdym ataku, więc każdy przedmiot z mocą umiejętności podnosi też obrażenia ataków.",
+          "Dodatkowe obrażenia są fizyczne, a nie magiczne: zmniejsza je pancerz wroga, a przebicie odporności na magię na nie nie działa."
+        ],
+        "pt-BR": [
+          "Cada Ataque Básico causa Dano Físico adicional igual a 75% do seu Poder de Habilidade.",
+          "Com 200 de Poder de Habilidade, são 150 de Dano Físico adicional por ataque, então cada item de Poder de Habilidade também aumenta o dano dos seus ataques.",
+          "O dano adicional é físico, não mágico: a Armadura inimiga o reduz e a Penetração Mágica não tem efeito sobre ele."
+        ],
+        "ru": [
+          "Каждая автоатака наносит дополнительный физический урон, равный 75% силы умений.",
+          "При 200 силы умений это 150 доп. физического урона за атаку, поэтому каждый предмет на силу умений повышает и урон автоатак.",
+          "Дополнительный урон физический, а не магический: его снижает броня врага, а магическое пробивание на него не действует."
+        ],
+        "tr": [
+          "Her temel saldırı, yetenek gücünün %75'i kadar ilave fiziksel hasar verir.",
+          "200 yetenek gücüyle bu, her saldırıda 150 ilave fiziksel hasar demektir; yani aldığın her yetenek gücü eşyası saldırı hasarını da artırır.",
+          "İlave hasar büyü değil fiziksel hasardır: rakibin zırhı onu azaltır, büyü nüfuzunun ise ona etkisi yoktur."
+        ],
+        "vi": [
+          "Mỗi đòn đánh thường gây thêm sát thương vật lý bằng 75% SMPT của bạn.",
+          "Với 200 SMPT, mỗi đòn đánh gây thêm 150 sát thương vật lý, nên mỗi món SMPT bạn mua cũng làm đòn đánh mạnh hơn.",
+          "Sát thương cộng thêm này là vật lý, không phải phép: Giáp của địch giảm nó, còn Xuyên Kháng Phép không có tác dụng."
+        ]
+      }
+    },
+    "zealot": {
+      "source": "40a3577540cafa73",
+      "basis": [
+        {
+          "riot": {
+            "values:BaseAttackSpd": 0.35,
+            "values:BaseCritChance": 0.25
+          },
+          "wiki": [
+            "Gain 35% (+ 5% per 100 AP) bonus attack speed and 25% (+ 5% per 100 AP) critical strike chance"
+          ]
+        },
+        {
+          "riot": {
+            "values:ASAPRatio": 0.0005,
+            "values:CritAPRatio": 0.0005
+          }
+        },
+        {
+          "riot": {
+            "values:BaseAttackSpd": 0.35,
+            "values:BaseCritChance": 0.25,
+            "values:ASAPRatio": 0.0005,
+            "values:CritAPRatio": 0.0005
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Gain 35% bonus attack speed and 25% critical strike chance, even with no AP.",
+          "Each 100 AP adds another 5% attack speed and another 5% critical strike chance.",
+          "With 200 AP the augment gives 45% attack speed and 35% critical strike chance."
+        ],
+        "zh-TW": [
+          "即使沒有魔攻，也會獲得 35% 額外攻速與 25% 暴擊率。",
+          "每 100 魔攻再多 5% 攻速，以及 5% 暴擊率。",
+          "有 200 魔攻時，這個增幅裝置給 45% 攻速與 35% 暴擊率。"
+        ],
+        "zh-CN": [
+          "即使没有法术强度，也会获得 35% 额外攻击速度和 25% 暴击几率。",
+          "每 100 法术强度再多 5% 攻击速度，以及 5% 暴击几率。",
+          "有 200 法术强度时，这个强化符文给 45% 攻击速度和 35% 暴击几率。"
+        ],
+        "ja": [
+          "魔力がなくても、増加攻撃速度35%とクリティカル率25%を得る。",
+          "魔力100ごとに攻撃速度が5%、クリティカル率が5%さらに増える。",
+          "魔力200なら、このオーグメントで攻撃速度45%とクリティカル率35%を得る。"
+        ],
+        "ko": [
+          "주문력이 없어도 추가 공격 속도 35%와 치명타 확률 25%를 얻습니다.",
+          "주문력 100당 공격 속도 5%와 치명타 확률 5%가 더해집니다.",
+          "주문력이 200이면 이 증강으로 공격 속도 45%와 치명타 확률 35%를 얻습니다."
+        ],
+        "de": [
+          "Du erhältst 35 % zusätzliches Angriffstempo und 25 % kritische Trefferchance, auch ohne Fähigkeitsstärke.",
+          "Je 100 Fähigkeitsstärke kommen weitere 5 % Angriffstempo und weitere 5 % kritische Trefferchance hinzu.",
+          "Mit 200 Fähigkeitsstärke gibt die Verstärkung 45 % Angriffstempo und 35 % kritische Trefferchance."
+        ],
+        "es": [
+          "Obtienes un 35% de velocidad de ataque adicional y un 25% de probabilidad de impacto crítico, incluso sin poder de habilidad.",
+          "Cada 100 de poder de habilidad añade otro 5% de velocidad de ataque y otro 5% de probabilidad de impacto crítico.",
+          "Con 200 de poder de habilidad, el aumento da un 45% de velocidad de ataque y un 35% de probabilidad de impacto crítico."
+        ],
+        "fr": [
+          "Vous obtenez 35% de vitesse d'attaque bonus et 25% de chances de coup critique, même sans puissance.",
+          "Chaque tranche de 100 de puissance ajoute encore 5% de vitesse d'attaque et 5% de chances de coup critique.",
+          "Avec 200 de puissance, l'augment donne 45% de vitesse d'attaque et 35% de chances de coup critique."
+        ],
+        "pl": [
+          "Zyskujesz 35% dodatkowej prędkości ataku i 25% szansy na trafienie krytyczne, nawet bez mocy umiejętności.",
+          "Każde 100 pkt. mocy umiejętności dodaje kolejne 5% prędkości ataku i kolejne 5% szansy na trafienie krytyczne.",
+          "Przy 200 pkt. mocy umiejętności ulepszenie daje 45% prędkości ataku i 35% szansy na trafienie krytyczne."
+        ],
+        "pt-BR": [
+          "Você recebe 35% de Velocidade de Ataque adicional e 25% de Chance de Acerto Crítico, mesmo sem Poder de Habilidade.",
+          "Cada 100 de Poder de Habilidade adiciona mais 5% de Velocidade de Ataque e mais 5% de Chance de Acerto Crítico.",
+          "Com 200 de Poder de Habilidade, o aprimoramento concede 45% de Velocidade de Ataque e 35% de Chance de Acerto Crítico."
+        ],
+        "ru": [
+          "Вы получаете 35% доп. скорости атаки и 25% шанса критического удара даже без силы умений.",
+          "Каждые 100 силы умений добавляют еще 5% скорости атаки и еще 5% шанса критического удара.",
+          "При 200 силы умений аугментация дает 45% скорости атаки и 35% шанса критического удара."
+        ],
+        "tr": [
+          "Hiç yetenek gücün olmasa bile %35 ilave saldırı hızı ve %25 kritik vuruş ihtimali kazanırsın.",
+          "Her 100 yetenek gücü %5 saldırı hızı ve %5 kritik vuruş ihtimali daha ekler.",
+          "200 yetenek gücüyle eklenti %45 saldırı hızı ve %35 kritik vuruş ihtimali verir."
+        ],
+        "vi": [
+          "Nhận 35% Tốc Độ Đánh cộng thêm và 25% Tỉ Lệ Chí Mạng, kể cả khi không có SMPT.",
+          "Mỗi 100 SMPT cộng thêm 5% Tốc Độ Đánh và 5% Tỉ Lệ Chí Mạng.",
+          "Với 200 SMPT, lõi này cho 45% Tốc Độ Đánh và 35% Tỉ Lệ Chí Mạng."
+        ]
+      }
+    },
+    "tickle-monster": {
+      "source": "0081e085925f2a23",
+      "basis": [
+        {
+          "riot": {
+            "values:CalcASVal": 0.0175
+          },
+          "tooltip": [
+            "Attack Damage</scaleAD> is converted into"
+          ],
+          "wiki": [
+            "at a rate of 1.75% bonus attack speed per 1 bonus attack damage"
+          ]
+        },
+        {
+          "riot": {
+            "values:CalcASVal": 0.0175
+          },
+          "wiki": [
+            "Convert all of your bonus attack damage into bonus attack speed"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{8577d32c}.0.StartValue": 5,
+            "formulas:{8577d32c}.0.EndValue": 50
+          },
+          "tooltip": [
+            "bonus magic damage</magicDamage>"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "All of your bonus attack damage is converted into bonus attack speed: every 4 bonus attack damage becomes 7% attack speed.",
+          "For example, 40 bonus attack damage from items becomes 70% bonus attack speed instead.",
+          "Your basic attacks also deal 5 to 50 (by level) bonus magic damage on-hit."
+        ],
+        "zh-TW": [
+          "你所有的額外物攻都會轉換為額外攻速：每 4 點額外物攻變成 7% 攻速。",
+          "例如道具給的 40 額外物攻，會變成 70% 額外攻速。",
+          "普攻另外附帶 5 到 50（依等級）的命中魔法傷害。"
+        ],
+        "zh-CN": [
+          "你所有的额外攻击力都会转化为额外攻击速度：每 4 点额外攻击力变成 7% 攻击速度。",
+          "例如装备提供的 40 额外攻击力，会变成 70% 额外攻击速度。",
+          "普通攻击另外附带 5 到 50（基于等级）的攻击特效魔法伤害。"
+        ],
+        "ja": [
+          "増加攻撃力はすべて増加攻撃速度に変換され、増加攻撃力4ごとに攻撃速度7%になる。",
+          "たとえばアイテムの増加攻撃力40は、増加攻撃速度70%に変わる。",
+          "通常攻撃は通常攻撃時効果として5から50(レベルに応じて)の追加魔法ダメージも与える。"
+        ],
+        "ko": [
+          "추가 공격력이 모두 추가 공격 속도로 전환되며, 추가 공격력 4마다 공격 속도 7%가 됩니다.",
+          "예를 들어 아이템의 추가 공격력 40은 추가 공격 속도 70%가 됩니다.",
+          "기본 공격은 적중 시 5~50(레벨에 따라)의 추가 마법 피해도 입힙니다."
+        ],
+        "de": [
+          "Dein gesamter zusätzlicher Angriffsschaden wird in zusätzliches Angriffstempo umgewandelt: Je 4 zusätzlicher Angriffsschaden werden zu 7 % Angriffstempo.",
+          "Zum Beispiel werden 40 zusätzlicher Angriffsschaden aus Gegenständen stattdessen zu 70 % zusätzlichem Angriffstempo.",
+          "Deine normalen Angriffe verursachen außerdem bei Treffer 5 bis 50 (abhängig von der Stufe) zusätzlichen magischen Schaden."
+        ],
+        "es": [
+          "Todo tu daño de ataque adicional se convierte en velocidad de ataque adicional: cada 4 de daño de ataque adicional pasan a ser un 7% de velocidad de ataque.",
+          "Por ejemplo, 40 de daño de ataque adicional de objetos se convierten en un 70% de velocidad de ataque adicional.",
+          "Tus ataques básicos también infligen de 5 a 50 (según el nivel) de daño mágico adicional al impactar."
+        ],
+        "fr": [
+          "Tous vos dégâts d'attaque bonus sont convertis en vitesse d'attaque bonus : chaque tranche de 4 dégâts d'attaque bonus devient 7% de vitesse d'attaque.",
+          "Par exemple, 40 dégâts d'attaque bonus venant d'objets deviennent 70% de vitesse d'attaque bonus.",
+          "Vos attaques de base infligent aussi 5 à 50 (selon le niveau) dégâts magiques supplémentaires à l'impact."
+        ],
+        "pl": [
+          "Wszystkie twoje dodatkowe obrażenia od ataku zamieniają się w dodatkową prędkość ataku: każde 4 pkt. dodatkowych obrażeń od ataku dają 7% prędkości ataku.",
+          "Na przykład 40 pkt. dodatkowych obrażeń od ataku z przedmiotów staje się 70% dodatkowej prędkości ataku.",
+          "Twoje podstawowe ataki zadają też przy trafieniu od 5 do 50 (zależnie od poziomu) pkt. dodatkowych obrażeń magicznych."
+        ],
+        "pt-BR": [
+          "Todo o seu Dano de Ataque adicional é convertido em Velocidade de Ataque adicional: cada 4 de Dano de Ataque adicional viram 7% de Velocidade de Ataque.",
+          "Por exemplo, 40 de Dano de Ataque adicional vindos de itens viram 70% de Velocidade de Ataque adicional.",
+          "Seus Ataques Básicos também causam de 5 a 50 (com base no nível) de Dano Mágico adicional ao atingir."
+        ],
+        "ru": [
+          "Вся ваша доп. сила атаки превращается в доп. скорость атаки: каждые 4 доп. силы атаки дают 7% скорости атаки.",
+          "Например, 40 доп. силы атаки от предметов превращаются в 70% доп. скорости атаки.",
+          "Ваши автоатаки также наносят при попадании от 5 до 50 (в зависимости от уровня) доп. магического урона."
+        ],
+        "tr": [
+          "Tüm ilave saldırı gücün ilave saldırı hızına dönüşür: her 4 ilave saldırı gücü %7 saldırı hızı olur.",
+          "Örneğin eşyalardan gelen 40 ilave saldırı gücü bunun yerine %70 ilave saldırı hızı olur.",
+          "Temel saldırıların ayrıca isabet ettiğinde 5 ile 50 arası (seviyeye bağlı olarak) ilave büyü hasarı verir."
+        ],
+        "vi": [
+          "Toàn bộ SMCK cộng thêm của bạn chuyển thành Tốc Độ Đánh cộng thêm: cứ 4 SMCK cộng thêm thành 7% Tốc Độ Đánh.",
+          "Ví dụ, 40 SMCK cộng thêm từ trang bị sẽ thành 70% Tốc Độ Đánh cộng thêm.",
+          "Đòn đánh thường còn gây thêm 5 đến 50 (theo cấp) sát thương phép theo hiệu ứng đòn đánh."
+        ]
+      }
+    },
+    "ultra-hydra": {
+      "source": "fefded515f56d0da",
+      "basis": [
+        {
+          "wiki": [
+            "You can now purchase Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra in spite of the item limit imposed by Hydra",
+            "Purchasing a Legendary-tier Hydra item (excluding Stridebreaker) grants you a Tiamat for free"
+          ]
+        },
+        {
+          "wiki": [
+            "Quest: Obtain Profane Hydra, Ravenous Hydra, and Titanic Hydra",
+            "convert the items you obtained for the quest into Ultra Hydra",
+            "While you have Ultra Hydra, you will be imposed with Hydra's item limit"
+          ]
+        },
+        {
+          "wiki": [
+            "will all trigger at the same time",
+            "The cooldowns of the active effects are not shared",
+            "Hydra items cannot be sold while equipped with this augment"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "You can own Tiamat, Profane Hydra, Ravenous Hydra and Titanic Hydra at the same time, and each Legendary Hydra you buy (except Stridebreaker) comes with a free Tiamat.",
+          "Quest: own Profane Hydra, Ravenous Hydra and Titanic Hydra. They then merge into Ultra Hydra, and from then on the normal one-Hydra limit applies again.",
+          "Until then, the area damage of every Hydra you hold triggers on each attack, their actives keep separate cooldowns, and Hydra items cannot be sold."
+        ],
+        "zh-TW": [
+          "可以同時擁有海神之斧、瀆神九頭蛇、狂怒九頭蛇與泰坦九頭蛇；每買一件傳說九頭蛇道具（步履破壞者除外）都會免費送一把海神之斧。",
+          "任務：湊齊瀆神九頭蛇、狂怒九頭蛇與泰坦九頭蛇，它們會合成究極九頭蛇；之後就恢復只能帶一件九頭蛇的限制。",
+          "在那之前，身上每一件九頭蛇的範圍傷害都會在每次普攻時觸發，主動效果各自計算冷卻；九頭蛇道具也不能販售。"
+        ],
+        "zh-CN": [
+          "可以同时拥有提亚马特、亵渎九头蛇、贪欲九头蛇和巨型九头蛇；每买一件传说九头蛇装备（挺进破坏者除外）都会免费送一把提亚马特。",
+          "任务：集齐亵渎九头蛇、贪欲九头蛇和巨型九头蛇，它们会合成究极九头蛇；之后就恢复只能带一件九头蛇的限制。",
+          "在那之前，身上每一件九头蛇的范围伤害都会在每次普通攻击时触发，主动效果各自计算冷却；九头蛇装备也无法出售。"
+        ],
+        "ja": [
+          "ティアマット、プロフェイン ハイドラ、ラヴァナス ハイドラ、タイタン ハイドラを同時に持てる。レジェンダリーのハイドラ(ストライドブレイカーを除く)を買うたびにティアマットが無料で付いてくる。",
+          "クエスト：プロフェイン ハイドラ、ラヴァナス ハイドラ、タイタン ハイドラをそろえると、それらがウルトラハイドラに統合され、以降は通常どおりハイドラはひとつまでになる。",
+          "それまでは、持っているすべてのハイドラの範囲ダメージが通常攻撃のたびに発動し、発動効果のクールダウンは別々。ハイドラ系アイテムは売却できない。"
+        ],
+        "ko": [
+          "티아맷, 불경한 히드라, 굶주린 히드라, 거대한 히드라를 동시에 가질 수 있으며, 전설급 히드라(발걸음 분쇄기 제외)를 살 때마다 티아맷을 무료로 받습니다.",
+          "퀘스트: 불경한 히드라, 굶주린 히드라, 거대한 히드라를 모두 갖추면 울트라 히드라로 합쳐지고, 그 뒤로는 히드라를 하나만 가질 수 있는 제한이 다시 적용됩니다.",
+          "그전까지는 가진 모든 히드라의 범위 피해가 기본 공격마다 발동하고, 사용 효과의 재사용 대기시간도 따로 돌며, 히드라 아이템은 팔 수 없습니다."
+        ],
+        "de": [
+          "Du kannst Tiamat, Gottlose Hydra, Gefräßige Hydra und Titanische Hydra gleichzeitig besitzen, und jede legendäre Hydra, die du kaufst (außer Schikane), bringt eine kostenlose Tiamat mit.",
+          "Aufgabe: Besitze Gottlose Hydra, Gefräßige Hydra und Titanische Hydra. Sie verschmelzen dann zur Ultra-Hydra, und danach gilt wieder das normale Limit von einer Hydra.",
+          "Bis dahin löst der Flächenschaden jeder Hydra, die du trägst, bei jedem Angriff aus, ihre Aktiven haben getrennte Abklingzeiten und Hydra-Gegenstände können nicht verkauft werden."
+        ],
+        "es": [
+          "Puedes tener Tiamat, Hidra Profana, Hidra Voraz e Hidra Titánica a la vez, y cada Hidra legendaria que compres (excepto Rompeavances) trae una Tiamat gratis.",
+          "Misión: consigue Hidra Profana, Hidra Voraz e Hidra Titánica. Se fusionan en Ultra Hidra y, desde entonces, vuelve a aplicarse el límite normal de una sola Hidra.",
+          "Hasta entonces, el daño en área de cada Hidra que lleves se activa con cada ataque, sus activas tienen enfriamientos separados y los objetos de Hidra no se pueden vender."
+        ],
+        "fr": [
+          "Vous pouvez posséder Tiamat, Hydre profane, Hydre vorace et Hydre titanesque en même temps, et chaque Hydre légendaire achetée (sauf Estropieur) vous donne une Tiamat gratuite.",
+          "Quête : obtenez Hydre profane, Hydre vorace et Hydre titanesque. Elles fusionnent alors en Ultra Hydre, et la limite normale d'une seule Hydre s'applique de nouveau.",
+          "D'ici là, les dégâts de zone de chaque Hydre que vous portez se déclenchent à chaque attaque, leurs effets actifs ont des délais de récupération séparés et les objets Hydre ne peuvent pas être vendus."
+        ],
+        "pl": [
+          "Możesz mieć jednocześnie Tiamat, Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę, a każda kupiona legendarna Hydra (poza Łamaczem Falangi) daje darmowy Tiamat.",
+          "Zadanie: zdobądź Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę. Łączą się wtedy w Ultra Hydrę, a od tej chwili znów obowiązuje zwykły limit jednej Hydry.",
+          "Do tego czasu obrażenia obszarowe każdej twojej Hydry aktywują się przy każdym ataku, ich efekty użycia mają osobne czasy odnowienia, a przedmiotów Hydry nie można sprzedać."
+        ],
+        "pt-BR": [
+          "Você pode ter Tiamat, Hidra Profana, Hidra Raivosa e Hidra Titânica ao mesmo tempo, e cada Hidra Lendária comprada (exceto Quebrapassos) vem com uma Tiamat grátis.",
+          "Missão: tenha Hidra Profana, Hidra Raivosa e Hidra Titânica. Elas se fundem em Ultra Hidra e, a partir daí, volta a valer o limite normal de uma só Hidra.",
+          "Até lá, o dano em área de cada Hidra que você carrega é ativado a cada ataque, os efeitos ativos têm recargas separadas e os itens de Hidra não podem ser vendidos."
+        ],
+        "ru": [
+          "Можно одновременно иметь Тиамат, Нечестивую гидру, Ненасытную гидру и Титаническую гидру, а каждая купленная легендарная гидра (кроме Костолома) дает бесплатный Тиамат.",
+          "Задание: соберите Нечестивую гидру, Ненасытную гидру и Титаническую гидру. Они объединяются в Ультрагидру, после чего снова действует обычный предел в одну гидру.",
+          "До этого урон по области от каждой вашей гидры срабатывает при каждой атаке, у активных эффектов отдельные перезарядки, а предметы-гидры нельзя продать."
+        ],
+        "tr": [
+          "Tiamat, İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra'ya aynı anda sahip olabilirsin; satın aldığın her efsanevi Hydra (Hızkesen hariç) yanında bedava bir Tiamat getirir.",
+          "Görev: İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra'yı edin. Bunlar Ultra Hydra'da birleşir ve o andan itibaren normal tek Hydra sınırı yeniden geçerli olur.",
+          "O zamana kadar taşıdığın her Hydra'nın alan hasarı her saldırıda tetiklenir, aktif etkilerinin bekleme süreleri ayrıdır ve Hydra eşyaları satılamaz."
+        ],
+        "vi": [
+          "Bạn có thể sở hữu cùng lúc Rìu Tiamat, Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà, và mỗi món Mãng Xà Huyền Thoại bạn mua (trừ Chùy Phản Kích) đều tặng kèm một Rìu Tiamat.",
+          "Nhiệm vụ: sở hữu Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà. Chúng sẽ hợp thành Siêu Mãng Xà, và từ đó giới hạn chỉ một món Mãng Xà lại áp dụng.",
+          "Trước đó, sát thương diện rộng của mọi món Mãng Xà bạn mang đều kích hoạt mỗi đòn đánh, hiệu ứng kích hoạt hồi chiêu riêng, và không thể bán các món Mãng Xà."
+        ]
+      }
+    },
+    "lich-brain": {
+      "source": "58d8109aa6abb43b",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{00cdd620}.0.Number": 30,
+            "formulas:{00cdd620}.1.Coefficient": 0.04
+          },
+          "tooltip": [
+            "Ability Power</scaleAP>"
+          ],
+          "wiki": [
+            "Gain 30 (+ 4% bonus health) ability power"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{00cdd620}.0.Number": 30,
+            "formulas:{00cdd620}.1.Coefficient": 0.04
+          }
+        },
+        {
+          "wiki": [
+            "4% bonus health"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Gain 30 AP plus AP equal to 4% of your bonus health.",
+          "With 500 bonus health that is 50 AP in total, and every further 100 bonus health adds 4 AP.",
+          "Only bonus health counts: the base health your champion gains from leveling up adds nothing."
+        ],
+        "zh-TW": [
+          "獲得 30 魔攻，再加上等同 4% 額外生命的魔攻。",
+          "有 500 額外生命時總共是 50 魔攻；之後每多 100 額外生命，再多 4 魔攻。",
+          "只算額外生命：英雄升級得到的基礎生命不會增加魔攻。"
+        ],
+        "zh-CN": [
+          "获得 30 法术强度，再加上等同 4% 额外生命值的法术强度。",
+          "有 500 额外生命值时总共是 50 法术强度；之后每多 100 额外生命值，再多 4 法术强度。",
+          "只计算额外生命值：英雄升级获得的基础生命值不会增加法术强度。"
+        ],
+        "ja": [
+          "魔力30に加え、増加体力の4%に等しい魔力を得る。",
+          "増加体力500なら合計で魔力50。増加体力が100増えるごとに魔力が4増える。",
+          "対象は増加体力だけで、レベルアップで伸びる基本体力は魔力にならない。"
+        ],
+        "ko": [
+          "주문력 30에 더해 추가 체력의 4%만큼 주문력을 얻습니다.",
+          "추가 체력이 500이면 주문력은 총 50이고, 추가 체력 100마다 주문력이 4씩 늘어납니다.",
+          "추가 체력만 계산되며, 레벨업으로 오르는 기본 체력은 주문력을 늘리지 않습니다."
+        ],
+        "de": [
+          "Du erhältst 30 Fähigkeitsstärke plus Fähigkeitsstärke in Höhe von 4 % deines zusätzlichen Lebens.",
+          "Mit 500 zusätzlichem Leben sind das insgesamt 50 Fähigkeitsstärke, und je weitere 100 zusätzliches Leben bringen 4 Fähigkeitsstärke.",
+          "Nur zusätzliches Leben zählt: Das Grundleben, das dein Champion durch Stufenaufstiege erhält, bringt nichts."
+        ],
+        "es": [
+          "Obtienes 30 de poder de habilidad más poder de habilidad equivalente al 4% de tu vida adicional.",
+          "Con 500 de vida adicional son 50 de poder de habilidad en total, y cada 100 de vida adicional más suma 4 de poder de habilidad.",
+          "Solo cuenta la vida adicional: la vida base que tu campeón gana al subir de nivel no aporta nada."
+        ],
+        "fr": [
+          "Vous obtenez 30 de puissance, plus de la puissance égale à 4% de vos PV bonus.",
+          "Avec 500 PV bonus, cela fait 50 de puissance au total, et chaque tranche de 100 PV bonus supplémentaires ajoute 4 de puissance.",
+          "Seuls les PV bonus comptent : les PV de base que votre champion gagne en montant de niveau n'apportent rien."
+        ],
+        "pl": [
+          "Zyskujesz 30 pkt. mocy umiejętności plus moc umiejętności równą 4% twojego dodatkowego zdrowia.",
+          "Przy 500 pkt. dodatkowego zdrowia to łącznie 50 pkt. mocy umiejętności, a każde kolejne 100 pkt. dodatkowego zdrowia dodaje 4 pkt.",
+          "Liczy się tylko dodatkowe zdrowie: podstawowe zdrowie, które bohater zyskuje wraz z poziomami, nic nie daje."
+        ],
+        "pt-BR": [
+          "Você recebe 30 de Poder de Habilidade mais Poder de Habilidade igual a 4% da sua Vida adicional.",
+          "Com 500 de Vida adicional, são 50 de Poder de Habilidade no total, e cada 100 de Vida adicional a mais soma 4 de Poder de Habilidade.",
+          "Só a Vida adicional conta: a Vida base que seu Campeão ganha ao subir de nível não soma nada."
+        ],
+        "ru": [
+          "Вы получаете 30 силы умений плюс силу умений, равную 4% доп. здоровья.",
+          "При 500 доп. здоровья это всего 50 силы умений, а каждые следующие 100 доп. здоровья добавляют 4 силы умений.",
+          "Учитывается только доп. здоровье: базовое здоровье, которое чемпион получает с уровнями, ничего не дает."
+        ],
+        "tr": [
+          "30 yetenek gücü ve buna ek olarak ilave canının %4'ü kadar yetenek gücü kazanırsın.",
+          "500 ilave canla bu toplam 50 yetenek gücü eder; sonraki her 100 ilave can 4 yetenek gücü daha ekler.",
+          "Yalnızca ilave can sayılır: şampiyonunun seviye atlayarak kazandığı temel can hiçbir şey eklemez."
+        ],
+        "vi": [
+          "Nhận 30 SMPT, cộng thêm SMPT bằng 4% Máu cộng thêm của bạn.",
+          "Với 500 Máu cộng thêm, tổng cộng là 50 SMPT, và mỗi 100 Máu cộng thêm nữa cho thêm 4 SMPT.",
+          "Chỉ tính Máu cộng thêm: Máu cơ bản tướng nhận được khi lên cấp không tăng SMPT."
+        ]
+      }
+    },
+    "king-me": {
+      "source": "35b2c4bfaf22bb47",
+      "basis": [
+        {
+          "tooltip": [
+            "The first time you take the enemy transport",
+            "with a Legendary Item"
+          ],
+          "wiki": [
+            "Upon entering the enemy team's gate or Catapult for the first time"
+          ]
+        },
+        {
+          "riot": {
+            "values:UpgradeTotalGoldValue": 1000
+          },
+          "tooltip": [
+            "gaining a random Prismatic Augment"
+          ],
+          "wiki": [
+            "The gold value of all upgradeable stats on the item is increased by exactly 1000",
+            "scans each item slot in the champion's inventory (from slots 1-6)"
+          ]
+        },
+        {
+          "wiki": [
+            "upgrading the first eligible item that is found",
+            "King Me cannot upgrade Wooglet's Witchcap"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "It triggers the first time you enter the enemy team's gate or Catapult near their spawn while holding a Legendary item.",
+          "When it triggers you gain a random Prismatic augment, and the first eligible Legendary item in slots 1 to 6 gets 1000 gold worth of extra stats.",
+          "Put the item you want upgraded in slot 1 before you go in; Wooglet's Witchcap can never be the one upgraded."
+        ],
+        "zh-TW": [
+          "第一次帶著傳說道具進入敵方出生點附近的大門或投石器時觸發。",
+          "觸發後獲得一個隨機稜鏡增幅裝置，並讓第 1 到 6 格中第一件符合條件的傳說道具多 1000 金的能力值。",
+          "進去前把想強化的道具放在第 1 格；烏莉特的法帽永遠不會被強化。"
+        ],
+        "zh-CN": [
+          "第一次带着传说装备进入敌方出生点附近的大门或投石车时触发。",
+          "触发后获得一个随机棱彩强化符文，并让第 1 到 6 格中第一件符合条件的传说装备多 1000 金币的属性。",
+          "进去前把想升级的装备放在第 1 格；沃格勒特的巫师帽永远不会被升级。"
+        ],
+        "ja": [
+          "レジェンダリーアイテムを持った状態で、敵の出撃地点近くのゲートかカタパルトに初めて入ると発動する。",
+          "発動するとランダムなプリズムオーグメントをひとつ獲得し、スロット1から6で最初に見つかった対象のレジェンダリーアイテムのステータスが1000ゴールド分増える。",
+          "入る前に強化したいアイテムをスロット1に置こう。ウーグレット ウィッチキャップは強化されない。"
+        ],
+        "ko": [
+          "전설급 아이템을 가진 채 적 생성 지점 근처의 관문이나 투석기에 처음 들어가면 발동합니다.",
+          "발동하면 무작위 프리즘 증강을 하나 얻고, 1~6번 칸에서 처음 찾은 조건에 맞는 전설급 아이템의 능력치가 1000골드만큼 늘어납니다.",
+          "들어가기 전에 강화하고 싶은 아이템을 1번 칸에 두세요. 우글렛의 마녀 모자는 강화되지 않습니다."
+        ],
+        "de": [
+          "Sie löst aus, wenn du zum ersten Mal mit einem legendären Gegenstand das Tor oder Katapult des Gegnerteams nahe dessen Basis betrittst.",
+          "Dann erhältst du eine zufällige prismatische Verstärkung, und der erste geeignete legendäre Gegenstand in den Plätzen 1 bis 6 erhält zusätzliche Werte im Wert von 1000 Gold.",
+          "Lege den Gegenstand, der verbessert werden soll, vorher in Platz 1; Wooglets Hexenhaube wird nie verbessert."
+        ],
+        "es": [
+          "Se activa la primera vez que entras en la puerta o la catapulta del equipo enemigo, cerca de su base, llevando un objeto legendario.",
+          "Al activarse obtienes un aumento prismático aleatorio, y el primer objeto legendario apto en las ranuras 1 a 6 gana estadísticas por valor de 1000 de oro.",
+          "Pon el objeto que quieras mejorar en la ranura 1 antes de entrar; el Sombrero de Wooglet nunca se mejora."
+        ],
+        "fr": [
+          "Il se déclenche la première fois que vous entrez dans la porte ou la catapulte de l'équipe ennemie, près de sa base, avec un objet légendaire.",
+          "Vous obtenez alors un augment prismatique aléatoire, et le premier objet légendaire éligible des emplacements 1 à 6 gagne des statistiques d'une valeur de 1000 PO.",
+          "Placez l'objet à améliorer dans l'emplacement 1 avant d'entrer ; la Coiffe de Wooglet n'est jamais améliorée."
+        ],
+        "pl": [
+          "Aktywuje się, gdy pierwszy raz wejdziesz z legendarnym przedmiotem do bramy lub katapulty wrogiej drużyny przy jej bazie.",
+          "Wtedy dostajesz losowe pryzmatyczne ulepszenie, a pierwszy pasujący legendarny przedmiot w slotach od 1 do 6 zyskuje statystyki warte 1000 sztuk złota.",
+          "Przed wejściem umieść przedmiot do ulepszenia w slocie 1; Wiedźmi Kapelusz Woogleta nigdy nie zostaje ulepszony."
+        ],
+        "pt-BR": [
+          "É ativado na primeira vez que você entra no portão ou na catapulta do time inimigo, perto da base dele, carregando um item Lendário.",
+          "Ao ativar, você ganha um aprimoramento Prismático aleatório, e o primeiro item Lendário elegível nos espaços 1 a 6 recebe atributos no valor de 1000 de Ouro.",
+          "Coloque o item que deseja aprimorar no espaço 1 antes de entrar; o Chapéu Mágico de Wooglet nunca é aprimorado."
+        ],
+        "ru": [
+          "Срабатывает, когда вы впервые входите в ворота или катапульту вражеской команды у ее базы, имея легендарный предмет.",
+          "При срабатывании вы получаете случайную призматическую аугментацию, а первый подходящий легендарный предмет в ячейках с 1 по 6 получает характеристики на 1000 золота.",
+          "Перед входом положите предмет, который хотите улучшить, в ячейку 1; Шляпа ведьмы никогда не улучшается."
+        ],
+        "tr": [
+          "Elinde efsanevi bir eşyayla rakip takımın üssü yakınındaki kapıya veya mancınığa ilk kez girdiğinde tetiklenir.",
+          "Tetiklendiğinde rastgele bir prizmatik eklenti kazanırsın ve 1 ile 6 arasındaki yuvalardaki ilk uygun efsanevi eşya 1000 altın değerinde ek nitelik kazanır.",
+          "Girmeden önce geliştirmek istediğin eşyayı 1. yuvaya koy; Wooglet'in Cadı Şapkası asla geliştirilmez."
+        ],
+        "vi": [
+          "Kích hoạt lần đầu bạn đi vào cổng hoặc máy bắn đá của đội địch gần nhà chính của họ khi đang có trang bị Huyền Thoại.",
+          "Khi kích hoạt, bạn nhận một Lõi Lăng Kính ngẫu nhiên, và trang bị Huyền Thoại đủ điều kiện đầu tiên ở ô 1 đến 6 được thêm chỉ số trị giá 1000 vàng.",
+          "Đặt món muốn nâng cấp vào ô số 1 trước khi vào; Mũ Phù Thủy Wooglet không bao giờ được nâng cấp."
+        ]
+      }
+    },
+    "pin-cushion": {
+      "source": "cb6f7bddee0459cf",
+      "basis": [
+        {
+          "wiki": [
+            "Upgrades one of your champion's abilities that has a duration-based effect",
+            "basic attacks during the ability's effect to apply Nail stacks against enemy champions"
+          ]
+        },
+        {
+          "wiki": [
+            "At the end of the ability's duration, or if you die, the stacks on all targets are consumed",
+            "dealing 20 – 60 (based on level) physical damage per Nail stack on the target",
+            "If this effect would deal lethal damage to the target, the stacks are consumed immediately"
+          ]
+        },
+        {
+          "wiki": [
+            "you gain 10 bonus movement speed per consumed stack for 3 seconds"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Upgrades one of your abilities that lasts for a duration: while it is active, your basic attacks put Nail stacks on enemy champions.",
+          "When the ability ends, or if you die, every target's Nails are consumed for 20 to 60 (by level) physical damage each; if that would kill, they are consumed at once.",
+          "Each consumed Nail also gives you 10 bonus movement speed for 3 seconds."
+        ],
+        "zh-TW": [
+          "升級一個有持續時間的技能：技能持續期間，你的普攻會在敵方英雄身上疊加釘子。",
+          "技能結束或你陣亡時，所有目標身上的釘子都會引爆，每根造成 20 到 60（依等級）物理傷害；若足以擊殺，會立刻引爆。",
+          "每引爆一根釘子，你也會獲得 10 額外移動速度，持續 3 秒。"
+        ],
+        "zh-CN": [
+          "升级一个有持续时间的技能：技能持续期间，你的普通攻击会在敌方英雄身上叠加钉子。",
+          "技能结束或你阵亡时，所有目标身上的钉子都会被消耗，每根造成 20 到 60（基于等级）物理伤害；若足以击杀，会立即消耗。",
+          "每消耗一根钉子，你也会获得 10 额外移动速度，持续 3 秒。"
+        ],
+        "ja": [
+          "効果時間のあるスキルをひとつアップグレードする。効果中の通常攻撃で敵チャンピオンに釘のスタックが付く。",
+          "スキルの効果が終わるか自分が倒されると、全対象の釘が消費され、釘ごとに20から60(レベルに応じて)の物理ダメージを与える。倒せるダメージならその場で消費される。",
+          "釘がひとつ消費されるごとに、増加移動速度10を3秒間得る。"
+        ],
+        "ko": [
+          "지속 시간이 있는 스킬 하나를 강화합니다. 스킬이 지속되는 동안 기본 공격이 적 챔피언에게 못 중첩을 쌓습니다.",
+          "스킬이 끝나거나 사망하면 모든 대상의 못이 소모되어 못 하나당 20~60(레벨에 따라)의 물리 피해를 입히며, 처치할 수 있으면 즉시 소모됩니다.",
+          "못이 하나 소모될 때마다 3초 동안 추가 이동 속도 10을 얻습니다."
+        ],
+        "de": [
+          "Verbessert eine deiner Fähigkeiten mit Wirkungsdauer: Solange sie aktiv ist, verteilen deine normalen Angriffe Nagel-Steigerungen auf gegnerische Champions.",
+          "Endet die Fähigkeit oder stirbst du, werden die Nägel aller Ziele verbraucht und verursachen je 20 bis 60 (abhängig von der Stufe) normalen Schaden; wäre das tödlich, werden sie sofort verbraucht.",
+          "Jeder verbrauchte Nagel gewährt dir außerdem 3 Sekunden lang 10 zusätzliches Lauftempo."
+        ],
+        "es": [
+          "Mejora una de tus habilidades con duración: mientras está activa, tus ataques básicos aplican acumulaciones de Clavo a los campeones enemigos.",
+          "Al terminar la habilidad, o si mueres, se consumen los Clavos de cada objetivo e infligen de 20 a 60 (según el nivel) de daño físico cada uno; si eso fuera letal, se consumen al instante.",
+          "Cada Clavo consumido también te da 10 de velocidad de movimiento adicional durante 3 segundos."
+        ],
+        "fr": [
+          "Améliore une de vos compétences à durée : tant qu'elle est active, vos attaques de base appliquent des cumuls de Clou aux champions ennemis.",
+          "À la fin de la compétence, ou si vous mourez, les Clous de chaque cible sont consommés et infligent chacun 20 à 60 (selon le niveau) dégâts physiques ; si cela devait tuer, ils sont consommés immédiatement.",
+          "Chaque Clou consommé vous donne aussi 10 de vitesse de déplacement bonus pendant 3 secondes."
+        ],
+        "pl": [
+          "Ulepsza jedną z twoich umiejętności o określonym czasie działania: gdy jest aktywna, podstawowe ataki nakładają na wrogich bohaterów ładunki Gwoździ.",
+          "Gdy umiejętność się skończy albo zginiesz, Gwoździe na każdym celu zostają zużyte i zadają po 20–60 pkt. obrażeń fizycznych (zależnie od poziomu); jeśli to by zabiło, zużywają się od razu.",
+          "Każdy zużyty Gwóźdź daje ci też 10 pkt. dodatkowej prędkości ruchu na 3 sek."
+        ],
+        "pt-BR": [
+          "Aprimora uma das suas habilidades com duração: enquanto ela está ativa, seus Ataques Básicos aplicam acúmulos de Prego em Campeões inimigos.",
+          "Quando a habilidade termina, ou se você morrer, os Pregos de cada alvo são consumidos e causam de 20 a 60 (com base no nível) de Dano Físico cada; se isso for letal, são consumidos na hora.",
+          "Cada Prego consumido também concede 10 de Velocidade de Movimento adicional por 3 segundos."
+        ],
+        "ru": [
+          "Улучшает одно ваше умение с длительностью: пока оно действует, автоатаки накладывают на вражеских чемпионов заряды Гвоздей.",
+          "Когда умение заканчивается или вы погибаете, Гвозди на всех целях расходуются и наносят по 20–60 (в зависимости от уровня) физического урона каждый; если это убьет цель, они расходуются сразу.",
+          "Каждый израсходованный Гвоздь также дает 10 доп. скорости передвижения на 3 сек."
+        ],
+        "tr": [
+          "Süreli etkisi olan bir yeteneğini geliştirir: etkin olduğu sürece temel saldırıların rakip şampiyonlara Çivi yükü koyar.",
+          "Yetenek bittiğinde ya da öldüğünde tüm hedeflerdeki Çiviler tüketilir ve her biri 20 ile 60 arası (seviyeye bağlı olarak) fiziksel hasar verir; bu öldürecekse hemen tüketilir.",
+          "Tüketilen her Çivi ayrıca 3 saniyeliğine 10 ilave hareket hızı verir."
+        ],
+        "vi": [
+          "Nâng cấp một kỹ năng có thời gian hiệu lực: trong lúc kỹ năng còn tác dụng, đòn đánh thường cộng dồn Đinh lên tướng địch.",
+          "Khi kỹ năng kết thúc hoặc bạn bị hạ gục, Đinh trên mọi mục tiêu bị tiêu hao, mỗi cây gây 20 đến 60 (theo cấp) sát thương vật lý; nếu đủ hạ gục thì tiêu hao ngay.",
+          "Mỗi cây Đinh bị tiêu hao còn cho bạn 10 Tốc Độ Di Chuyển cộng thêm trong 3 giây."
+        ]
+      }
+    },
+    "quest-steel-your-heart": {
+      "source": "097012d999bb4122",
+      "basis": [
+        {
+          "riot": {
+            "values:StackThreshold": 300
+          },
+          "wiki": [
+            "Quest: Obtain Heartsteel and accumulate over 300 bonus health from Colossal Consumption"
+          ]
+        },
+        {
+          "riot": {
+            "values:StackMultiplication": 3
+          },
+          "wiki": [
+            "increase the bonus health gained from Heartsteel's Colossal Consumption by 200%"
+          ]
+        },
+        {
+          "riot": {
+            "values:StackMultiplication": 3
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Quest: own Heartsteel and gain more than 300 bonus health from its stacking passive.",
+          "Reward: from then on, each Heartsteel stack gives 3 times the bonus health (200% more).",
+          "For example, a stack that would have given 10 bonus health gives 30 after the quest."
+        ],
+        "zh-TW": [
+          "任務：持有雄心之鋼，並從它的疊加被動累積超過 300 額外生命。",
+          "獎勵：之後雄心之鋼每次疊加給的額外生命變成 3 倍（多 200%）。",
+          "例如原本一次給 10 額外生命，完成任務後變成 30。"
+        ],
+        "zh-CN": [
+          "任务：持有心之钢，并从它的叠加被动累积超过 300 额外生命值。",
+          "奖励：之后心之钢每次叠加给的额外生命值变成 3 倍（多 200%）。",
+          "例如原本一次给 10 额外生命值，完成任务后变成 30。"
+        ],
+        "ja": [
+          "クエスト：心の鋼を持ち、そのスタック型パッシブで増加体力を300より多く得る。",
+          "報酬：以降、心の鋼のスタックごとに得る増加体力が3倍(200%増し)になる。",
+          "たとえば本来10の増加体力が得られるスタックなら、クエスト達成後は30になる。"
+        ],
+        "ko": [
+          "퀘스트: 강철심장을 보유하고 그 중첩 기본 지속 효과로 추가 체력을 300 넘게 쌓으세요.",
+          "보상: 이후 강철심장 중첩마다 얻는 추가 체력이 3배(200% 증가)가 됩니다.",
+          "예를 들어 원래 추가 체력 10을 주던 중첩은 퀘스트 완료 후 30을 줍니다."
+        ],
+        "de": [
+          "Aufgabe: Besitze Herzstahl und erhalte durch seine stapelnde Passive mehr als 300 zusätzliches Leben.",
+          "Belohnung: Danach gibt jede Herzstahl-Steigerung 3-mal so viel zusätzliches Leben (200 % mehr).",
+          "Eine Steigerung, die 10 zusätzliches Leben gegeben hätte, gibt nach der Aufgabe zum Beispiel 30."
+        ],
+        "es": [
+          "Misión: consigue Corazón de Acero y gana más de 300 de vida adicional con su pasiva acumulable.",
+          "Recompensa: a partir de entonces, cada acumulación de Corazón de Acero da 3 veces la vida adicional (un 200% más).",
+          "Por ejemplo, una acumulación que habría dado 10 de vida adicional da 30 tras la misión."
+        ],
+        "fr": [
+          "Quête : possédez Cœuracier et gagnez plus de 300 PV bonus grâce à son passif cumulable.",
+          "Récompense : ensuite, chaque cumul de Cœuracier donne 3 fois plus de PV bonus (200% de plus).",
+          "Par exemple, un cumul qui aurait donné 10 PV bonus en donne 30 après la quête."
+        ],
+        "pl": [
+          "Zadanie: zdobądź Stalowe Serce i zyskaj ponad 300 pkt. dodatkowego zdrowia z jego kumulującej się biernej umiejętności.",
+          "Nagroda: odtąd każdy ładunek Stalowego Serca daje 3 razy więcej dodatkowego zdrowia (o 200% więcej).",
+          "Na przykład ładunek, który dałby 10 pkt. dodatkowego zdrowia, po zadaniu daje 30 pkt."
+        ],
+        "pt-BR": [
+          "Missão: tenha Coração de Aço e ganhe mais de 300 de Vida adicional com o passivo acumulável dele.",
+          "Recompensa: a partir daí, cada acúmulo de Coração de Aço dá 3 vezes a Vida adicional (200% a mais).",
+          "Por exemplo, um acúmulo que daria 10 de Vida adicional passa a dar 30 após a missão."
+        ],
+        "ru": [
+          "Задание: получите Сердце стали и накопите более 300 доп. здоровья от его накапливаемого пассивного эффекта.",
+          "Награда: после этого каждый заряд Сердца стали дает в 3 раза больше доп. здоровья (на 200% больше).",
+          "Например, заряд, который дал бы 10 доп. здоровья, после задания дает 30."
+        ],
+        "tr": [
+          "Görev: Çelikyürek'e sahip ol ve biriken pasifinden 300'den fazla ilave can kazan.",
+          "Ödül: bundan sonra her Çelikyürek yükü 3 kat ilave can verir (%200 daha fazla).",
+          "Örneğin 10 ilave can verecek bir yük, görevden sonra 30 verir."
+        ],
+        "vi": [
+          "Nhiệm vụ: sở hữu Trái Tim Khổng Thần và nhận hơn 300 Máu cộng thêm từ nội tại cộng dồn của nó.",
+          "Phần thưởng: từ đó, mỗi lần cộng dồn của Trái Tim Khổng Thần cho gấp 3 lần Máu cộng thêm (nhiều hơn 200%).",
+          "Ví dụ, một lần cộng dồn lẽ ra cho 10 Máu cộng thêm sẽ cho 30 sau nhiệm vụ."
+        ]
+      }
+    },
+    "heavy-hitter": {
+      "source": "8748e18fa0a5b914",
+      "basis": [
+        {
+          "riot": {
+            "values:HealthPercent": 0.035
+          },
+          "tooltip": [
+            "Your Attacks deal additional"
+          ],
+          "wiki": [
+            "Basic attacks deal bonus physical damage equal to 3.5% of your maximum health"
+          ]
+        },
+        {
+          "riot": {
+            "values:HealthPercent": 0.035
+          }
+        },
+        {
+          "wiki": [
+            "3.5% of your maximum health"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every basic attack deals bonus physical damage equal to 3.5% of your maximum health.",
+          "At 4000 maximum health that is 140 bonus physical damage per attack, so health items raise your damage too.",
+          "It counts your whole maximum health, including the base health you gain by leveling, not only bonus health from items."
+        ],
+        "zh-TW": [
+          "每次普攻多造成等同你最大生命 3.5% 的物理傷害。",
+          "最大生命 4000 時，每次普攻多 140 物理傷害；所以生命道具也會提高你的傷害。",
+          "算的是全部最大生命，包括升級得到的基礎生命，不只是道具給的額外生命。"
+        ],
+        "zh-CN": [
+          "每次普通攻击额外造成等同你最大生命值 3.5% 的物理伤害。",
+          "最大生命值 4000 时，每次普通攻击多 140 物理伤害；所以生命值装备也会提高你的伤害。",
+          "计算的是全部最大生命值，包括升级获得的基础生命值，不只是装备给的额外生命值。"
+        ],
+        "ja": [
+          "通常攻撃のたびに、最大体力の3.5%に等しい追加物理ダメージを与える。",
+          "最大体力4000なら通常攻撃ごとに140の追加物理ダメージ。体力アイテムでダメージも上がる。",
+          "対象は最大体力全体で、アイテムの増加体力だけでなく、レベルアップで伸びる基本体力も含まれる。"
+        ],
+        "ko": [
+          "기본 공격마다 최대 체력의 3.5%만큼 추가 물리 피해를 입힙니다.",
+          "최대 체력이 4000이면 기본 공격마다 추가 물리 피해가 140이므로, 체력 아이템도 피해를 올려 줍니다.",
+          "아이템의 추가 체력만이 아니라 레벨업으로 오르는 기본 체력까지 포함한 최대 체력 전체가 계산됩니다."
+        ],
+        "de": [
+          "Jeder normale Angriff verursacht zusätzlichen normalen Schaden in Höhe von 3,5 % deines maximalen Lebens.",
+          "Bei 4000 maximalem Leben sind das 140 zusätzlicher normaler Schaden pro Angriff – Lebensgegenstände erhöhen also auch deinen Schaden.",
+          "Gezählt wird dein gesamtes maximales Leben, auch das Grundleben aus Stufenaufstiegen, nicht nur zusätzliches Leben aus Gegenständen."
+        ],
+        "es": [
+          "Cada ataque básico inflige daño físico adicional equivalente al 3.5% de tu vida máxima.",
+          "Con 4000 de vida máxima son 140 de daño físico adicional por ataque, así que los objetos de vida también suben tu daño.",
+          "Cuenta toda tu vida máxima, incluida la vida base que ganas al subir de nivel, no solo la vida adicional de objetos."
+        ],
+        "fr": [
+          "Chaque attaque de base inflige des dégâts physiques supplémentaires égaux à 3,5% de vos PV max.",
+          "Avec 4000 PV max, cela fait 140 dégâts physiques supplémentaires par attaque : les objets de PV augmentent donc aussi vos dégâts.",
+          "Tous vos PV max comptent, y compris les PV de base gagnés en montant de niveau, pas seulement les PV bonus des objets."
+        ],
+        "pl": [
+          "Każdy podstawowy atak zadaje dodatkowe obrażenia fizyczne równe 3,5% twojego maksymalnego zdrowia.",
+          "Przy 4000 pkt. maksymalnego zdrowia to 140 pkt. dodatkowych obrażeń fizycznych na atak, więc przedmioty na zdrowie podnoszą też obrażenia.",
+          "Liczy się całe maksymalne zdrowie, w tym podstawowe zdrowie z poziomów, a nie tylko dodatkowe zdrowie z przedmiotów."
+        ],
+        "pt-BR": [
+          "Cada Ataque Básico causa Dano Físico adicional igual a 3,5% da sua Vida máxima.",
+          "Com 4000 de Vida máxima, são 140 de Dano Físico adicional por ataque, então itens de Vida também aumentam seu dano.",
+          "Conta toda a sua Vida máxima, incluindo a Vida base ganha ao subir de nível, não só a Vida adicional dos itens."
+        ],
+        "ru": [
+          "Каждая автоатака наносит дополнительный физический урон, равный 3.5% максимального здоровья.",
+          "При 4000 максимального здоровья это 140 доп. физического урона за атаку, поэтому предметы на здоровье повышают и урон.",
+          "Учитывается все максимальное здоровье, включая базовое здоровье с уровней, а не только доп. здоровье от предметов."
+        ],
+        "tr": [
+          "Her temel saldırı, azami canının %3,5'i kadar ilave fiziksel hasar verir.",
+          "4000 azami canla bu, her saldırıda 140 ilave fiziksel hasar eder; yani can eşyaları hasarını da artırır.",
+          "Yalnızca eşyalardan gelen ilave can değil, seviye atlayarak kazandığın temel can dahil tüm azami canın sayılır."
+        ],
+        "vi": [
+          "Mỗi đòn đánh thường gây thêm sát thương vật lý bằng 3,5% Máu tối đa của bạn.",
+          "Với 4000 Máu tối đa, mỗi đòn đánh gây thêm 140 sát thương vật lý, nên trang bị Máu cũng tăng sát thương của bạn.",
+          "Tính toàn bộ Máu tối đa, kể cả Máu cơ bản tăng khi lên cấp, không chỉ Máu cộng thêm từ trang bị."
+        ]
+      }
+    },
+    "vulnerability": {
+      "source": "306b51b6394b135f",
+      "basis": [
+        {
+          "riot": {
+            "values:CritDamage": 1.45,
+            "values:SpellIDCD": 5
+          },
+          "tooltip": [
+            "Your Item and damage over time effects can"
+          ],
+          "wiki": [
+            "(5 second cooldown per cast instance)"
+          ]
+        },
+        {
+          "riot": {
+            "values:CritChance": 0.25
+          }
+        },
+        {
+          "wiki": [
+            "Vulnerability has no effect if the source of the item damage or damage or time effect can already critically strike",
+            "Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Damage from items and from damage-over-time effects can critically strike for 145% plus your bonus critical strike damage, at most once every 5 seconds per cast.",
+          "You also gain 25% critical strike chance, which makes those effects crit more often.",
+          "It does nothing for damage that can already critically strike, and it can crit at the same time as Jeweled Gauntlet and Jeweled Bracelet."
+        ],
+        "zh-TW": [
+          "道具傷害與持續傷害效果可以暴擊，造成 145% 加上額外暴擊傷害的傷害；每次施放最多每 5 秒一次。",
+          "同時獲得 25% 暴擊率，讓這些效果更常暴擊。",
+          "原本就能暴擊的傷害不受影響；它也能和寶石手套、寶石手鍊同時觸發暴擊。"
+        ],
+        "zh-CN": [
+          "装备伤害和持续伤害效果可以暴击，造成 145% 加上额外暴击伤害的伤害；每次施放最多每 5 秒一次。",
+          "同时获得 25% 暴击几率，让这些效果更常暴击。",
+          "原本就能暴击的伤害不受影响；它也能和珠光护手、珠光手镯同时触发暴击。"
+        ],
+        "ja": [
+          "アイテムのダメージと継続ダメージ効果にクリティカルが発生し、145%+増加クリティカルダメージのダメージを与える。同じ発動につき5秒に一度まで。",
+          "クリティカル率も25%得られ、これらの効果のクリティカルが起きやすくなる。",
+          "もともとクリティカルが発生するダメージには効果がない。ジュエル ガントレットやジュエル ブレスレットと同時にクリティカルが発生することもある。"
+        ],
+        "ko": [
+          "아이템 피해와 지속 피해 효과가 치명타로 적중해 145% + 추가 치명타 피해량의 피해를 입힐 수 있으며, 시전마다 5초에 한 번까지입니다.",
+          "치명타 확률도 25% 얻어 이 효과들이 더 자주 치명타로 적중합니다.",
+          "원래 치명타가 적용되는 피해에는 효과가 없고, 보석 건틀릿·보석 팔찌와 동시에 치명타가 발생할 수 있습니다."
+        ],
+        "de": [
+          "Schaden von Gegenständen und von Schaden über Zeit kann kritisch treffen und 145 % plus deinen zusätzlichen kritischen Schaden verursachen, höchstens alle 5 Sekunden pro Wirken.",
+          "Du erhältst außerdem 25 % kritische Trefferchance, sodass diese Effekte öfter kritisch treffen.",
+          "Auf Schaden, der bereits kritisch treffen kann, wirkt sie nicht, und sie kann gleichzeitig mit Juwelenbesetzter Handschuh und Juwelenbesetztes Armband kritisch treffen."
+        ],
+        "es": [
+          "El daño de objetos y de efectos de daño con el tiempo puede ser crítico e infligir un 145% más tu daño crítico adicional, como mucho una vez cada 5 segundos por lanzamiento.",
+          "También obtienes un 25% de probabilidad de impacto crítico, así que esos efectos son críticos más a menudo.",
+          "No afecta al daño que ya puede ser crítico, y puede hacer crítico a la vez que Guantelete Deslumbrante y Brazalete Deslumbrante."
+        ],
+        "fr": [
+          "Les dégâts des objets et des effets de dégâts sur la durée peuvent être critiques et infliger 145% plus vos dégâts critiques bonus, au plus une fois toutes les 5 secondes par lancement.",
+          "Vous obtenez aussi 25% de chances de coup critique, ce qui rend ces effets critiques plus souvent.",
+          "Il n'a aucun effet sur les dégâts qui peuvent déjà être critiques, et il peut être critique en même temps que Gantelet précieux et Bracelet précieux."
+        ],
+        "pl": [
+          "Obrażenia z przedmiotów i efektów obrażeń rozłożonych w czasie mogą trafiać krytycznie, zadając 145% plus twoje dodatkowe obrażenia krytyczne, najwyżej raz na 5 sek. na użycie.",
+          "Dostajesz też 25% szansy na trafienie krytyczne, więc te efekty częściej trafiają krytycznie.",
+          "Nie działa na obrażenia, które już mogą trafiać krytycznie, i może trafić krytycznie razem z Brylantową Rękawicą i Brylantową Bransoletą."
+        ],
+        "pt-BR": [
+          "O dano de itens e de efeitos de dano ao longo do tempo pode ser crítico e causar 145% mais o seu Dano Crítico adicional, no máximo uma vez a cada 5 segundos por conjuração.",
+          "Você também recebe 25% de Chance de Acerto Crítico, então esses efeitos acertam crítico com mais frequência.",
+          "Não afeta o dano que já pode ser crítico, e pode acertar crítico junto com Manopla Adornada e Bracelete de Joias."
+        ],
+        "ru": [
+          "Урон от предметов и эффектов периодического урона может быть критическим и наносить 145% плюс ваш доп. критический урон, не чаще раза в 5 сек. за применение.",
+          "Вы также получаете 25% шанса критического удара, поэтому эти эффекты чаще наносят крит.",
+          "На урон, который уже может быть критическим, не действует, и может сработать вместе с Драгоценной перчаткой и Драгоценным браслетом."
+        ],
+        "tr": [
+          "Eşya hasarı ve zamana yayılan hasar etkileri kritik vurabilir ve %145 artı ilave kritik vuruş hasarın kadar hasar verir; her kullanımda en fazla 5 saniyede bir.",
+          "Ayrıca %25 kritik vuruş ihtimali kazanırsın, böylece bu etkiler daha sık kritik vurur.",
+          "Zaten kritik vurabilen hasara etkisi yoktur; Mücevherli Eldiven ve Mücevherli Bileklik ile aynı anda kritik vurabilir."
+        ],
+        "vi": [
+          "Sát thương từ trang bị và hiệu ứng sát thương theo thời gian có thể Chí Mạng, gây 145% cộng Sát Thương Chí Mạng cộng thêm của bạn, tối đa mỗi 5 giây một lần cho mỗi lần dùng.",
+          "Bạn cũng nhận 25% Tỉ Lệ Chí Mạng, nên các hiệu ứng này chí mạng thường xuyên hơn.",
+          "Không có tác dụng với sát thương vốn đã chí mạng được, và có thể chí mạng cùng lúc với Găng Bảo Thạch và Vòng Bảo Thạch."
+        ]
+      }
+    },
+    "escapade": {
+      "source": "4d0f3c50ede9a0b2",
+      "basis": [
+        {
+          "riot": {
+            "values:ConversionRate": 0.6
+          },
+          "tooltip": [
+            "Convert <scaleAP>Ability Power</scaleAP> to <scaleAD>Bonus Attack Damage</scaleAD>"
+          ],
+          "wiki": [
+            "Convert all of your ability power into bonus attack damage"
+          ]
+        },
+        {
+          "riot": {
+            "values:ADAmp": 0.15
+          },
+          "wiki": [
+            "increase your total attack damage by 15%"
+          ]
+        },
+        {
+          "riot": {
+            "values:ConversionRate": 0.6,
+            "values:ADAmp": 0.15
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "All of your AP is converted into bonus attack damage, at 0.6 bonus attack damage per 1 AP.",
+          "Your total attack damage is also increased by 15%.",
+          "For example, 100 AP from items becomes 60 bonus attack damage, before the 15% increase is applied."
+        ],
+        "zh-TW": [
+          "你所有的魔攻都會轉換為額外物攻：每 1 點魔攻換 0.6 額外物攻。",
+          "你的總物攻也會提高 15%。",
+          "例如道具給的 100 魔攻，會先變成 60 額外物攻，再套用那 15% 的提升。"
+        ],
+        "zh-CN": [
+          "你所有的法术强度都会转化为额外攻击力：每 1 点法术强度换 0.6 额外攻击力。",
+          "你的总攻击力也会提高 15%。",
+          "例如装备提供的 100 法术强度，会先变成 60 额外攻击力，再套用那 15% 的提升。"
+        ],
+        "ja": [
+          "魔力はすべて増加攻撃力に変換され、魔力1につき増加攻撃力0.6になる。",
+          "合計攻撃力も15%増える。",
+          "たとえばアイテムの魔力100は、まず増加攻撃力60になり、そこに15%の増加がかかる。"
+        ],
+        "ko": [
+          "주문력이 모두 추가 공격력으로 전환되며, 주문력 1당 추가 공격력 0.6입니다.",
+          "총 공격력도 15% 늘어납니다.",
+          "예를 들어 아이템의 주문력 100은 먼저 추가 공격력 60이 되고, 그다음 15% 증가가 적용됩니다."
+        ],
+        "de": [
+          "Deine gesamte Fähigkeitsstärke wird in zusätzlichen Angriffsschaden umgewandelt: 0,6 zusätzlicher Angriffsschaden pro 1 Fähigkeitsstärke.",
+          "Dein gesamter Angriffsschaden wird außerdem um 15 % erhöht.",
+          "Zum Beispiel werden 100 Fähigkeitsstärke aus Gegenständen zu 60 zusätzlichem Angriffsschaden, bevor die Erhöhung um 15 % greift."
+        ],
+        "es": [
+          "Todo tu poder de habilidad se convierte en daño de ataque adicional, a razón de 0.6 de daño de ataque adicional por cada 1 de poder de habilidad.",
+          "Tu daño de ataque total también aumenta un 15%.",
+          "Por ejemplo, 100 de poder de habilidad de objetos se convierten en 60 de daño de ataque adicional antes de aplicar el aumento del 15%."
+        ],
+        "fr": [
+          "Toute votre puissance est convertie en dégâts d'attaque bonus, à raison de 0,6 dégât d'attaque bonus par point (1) de puissance.",
+          "Vos dégâts d'attaque totaux augmentent aussi de 15%.",
+          "Par exemple, 100 de puissance venant d'objets deviennent 60 dégâts d'attaque bonus, avant l'augmentation de 15%."
+        ],
+        "pl": [
+          "Cała twoja moc umiejętności zamienia się w dodatkowe obrażenia od ataku: 0,6 pkt. dodatkowych obrażeń od ataku za 1 pkt. mocy umiejętności.",
+          "Twoje całkowite obrażenia od ataku rosną też o 15%.",
+          "Na przykład 100 pkt. mocy umiejętności z przedmiotów daje 60 pkt. dodatkowych obrażeń od ataku, zanim zostanie doliczony wzrost o 15%."
+        ],
+        "pt-BR": [
+          "Todo o seu Poder de Habilidade é convertido em Dano de Ataque adicional, a 0,6 de Dano de Ataque adicional por 1 de Poder de Habilidade.",
+          "Seu Dano de Ataque total também aumenta 15%.",
+          "Por exemplo, 100 de Poder de Habilidade de itens viram 60 de Dano de Ataque adicional, antes do aumento de 15%."
+        ],
+        "ru": [
+          "Вся ваша сила умений превращается в доп. силу атаки: 0.6 доп. силы атаки за 1 силы умений.",
+          "Ваша общая сила атаки также увеличивается на 15%.",
+          "Например, 100 силы умений от предметов дают 60 доп. силы атаки, а затем применяется увеличение на 15%."
+        ],
+        "tr": [
+          "Tüm yetenek gücün ilave saldırı gücüne dönüşür: her 1 yetenek gücü 0,6 ilave saldırı gücü olur.",
+          "Toplam saldırı gücün de %15 artar.",
+          "Örneğin eşyalardan gelen 100 yetenek gücü, %15 artış uygulanmadan önce 60 ilave saldırı gücü olur."
+        ],
+        "vi": [
+          "Toàn bộ SMPT của bạn chuyển thành SMCK cộng thêm, cứ 1 SMPT thành 0,6 SMCK cộng thêm.",
+          "Tổng SMCK của bạn cũng tăng 15%.",
+          "Ví dụ, 100 SMPT từ trang bị sẽ thành 60 SMCK cộng thêm, trước khi tính phần tăng 15%."
+        ]
+      }
+    },
+    "sonic-boom": {
+      "source": "dc61cbf582af0721",
+      "basis": [
+        {
+          "riot": {
+            "values:Radius": 450,
+            "formulas:Damage.0.StartValue": 30,
+            "formulas:Damage.0.EndValue": 150
+          },
+          "tooltip": [
+            "your ally deals <trueDamage>"
+          ],
+          "wiki": [
+            "Granting a buff, heal, or shield to your ally"
+          ]
+        },
+        {
+          "riot": {
+            "values:SlowAmount": -0.3
+          },
+          "wiki": [
+            "slows targets by 30% for 2 seconds"
+          ]
+        },
+        {
+          "riot": {
+            "values:ProcCooldown": 2
+          },
+          "tooltip": [
+            "second cooldown per cast"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Whenever you buff, heal or shield an ally, enemies within 450 units of that ally take 30 to 150 (by level) true damage.",
+          "Those enemies are also slowed by 30% for 2 seconds.",
+          "It can trigger at most once every 2 seconds."
+        ],
+        "zh-TW": [
+          "每當你給友方增益、治療或護盾，該友方 450 範圍內的敵人會受到 30 到 150（依等級）真實傷害。",
+          "這些敵人也會被緩速 30%，持續 2 秒。",
+          "每 2 秒最多觸發一次。"
+        ],
+        "zh-CN": [
+          "每当你为友方提供增益、治疗或护盾，该友方 450 范围内的敌人会受到 30 到 150（基于等级）真实伤害。",
+          "这些敌人也会被减速 30%，持续 2 秒。",
+          "每 2 秒最多触发一次。"
+        ],
+        "ja": [
+          "味方に強化効果、体力回復効果、シールドを与えるたび、その味方から450以内の敵に30から150(レベルに応じて)の確定ダメージを与える。",
+          "その敵には2秒間30%のスロウも与える。",
+          "発動は2秒に一度まで。"
+        ],
+        "ko": [
+          "아군에게 강화 효과, 체력 회복 또는 보호막을 줄 때마다 그 아군 주변 450 이내의 적이 30~150(레벨에 따라)의 고정 피해를 입습니다.",
+          "그 적들은 2초 동안 30% 둔화됩니다.",
+          "2초에 한 번까지만 발동합니다."
+        ],
+        "de": [
+          "Immer wenn du einen Verbündeten verstärkst, heilst oder abschirmst, erleiden Gegner im Umkreis von 450 um ihn 30 bis 150 (abhängig von der Stufe) absoluten Schaden.",
+          "Diese Gegner werden außerdem 2 Sekunden lang um 30 % verlangsamt.",
+          "Das kann höchstens alle 2 Sekunden auslösen."
+        ],
+        "es": [
+          "Cada vez que potencias, curas o proteges a un aliado, los enemigos a menos de 450 de ese aliado sufren de 30 a 150 (según el nivel) de daño verdadero.",
+          "Esos enemigos también se ralentizan un 30% durante 2 segundos.",
+          "Se puede activar como mucho una vez cada 2 segundos."
+        ],
+        "fr": [
+          "Chaque fois que vous renforcez, soignez ou protégez un allié, les ennemis à moins de 450 de cet allié subissent 30 à 150 (selon le niveau) dégâts bruts.",
+          "Ces ennemis sont aussi ralentis de 30% pendant 2 secondes.",
+          "L'effet se déclenche au plus une fois toutes les 2 secondes."
+        ],
+        "pl": [
+          "Za każdym razem, gdy wzmacniasz, leczysz lub osłaniasz sojusznika, wrogowie w promieniu 450 od niego otrzymują od 30 do 150 pkt. obrażeń nieuchronnych (zależnie od poziomu).",
+          "Ci wrogowie są też spowalniani o 30% na 2 sek.",
+          "Może się aktywować najwyżej raz na 2 sek."
+        ],
+        "pt-BR": [
+          "Sempre que você fortalece, cura ou protege um aliado, inimigos a até 450 dele sofrem de 30 a 150 (com base no nível) de Dano Verdadeiro.",
+          "Esses inimigos também sofrem 30% de Lentidão por 2 segundos.",
+          "Pode ser ativado no máximo uma vez a cada 2 segundos."
+        ],
+        "ru": [
+          "Каждый раз, когда вы усиливаете, лечите или защищаете щитом союзника, враги в радиусе 450 от него получают от 30 до 150 (в зависимости от уровня) чистого урона.",
+          "Эти враги также замедляются на 30% на 2 сек.",
+          "Срабатывает не чаще раза в 2 сек."
+        ],
+        "tr": [
+          "Bir dosta güçlendirme, iyileştirme veya kalkan verdiğinde, o dostun 450 yakınındaki rakipler 30 ile 150 arası (seviyeye bağlı olarak) gerçek hasar alır.",
+          "Bu rakipler ayrıca 2 saniyeliğine %30 yavaşlar.",
+          "En fazla 2 saniyede bir tetiklenebilir."
+        ],
+        "vi": [
+          "Mỗi khi bạn tăng sức mạnh, hồi máu hoặc tạo lá chắn cho đồng minh, kẻ địch trong phạm vi 450 quanh đồng minh đó chịu 30 đến 150 (theo cấp) sát thương chuẩn.",
+          "Những kẻ địch đó cũng bị làm chậm 30% trong 2 giây.",
+          "Chỉ kích hoạt tối đa mỗi 2 giây một lần."
+        ]
+      }
+    },
+    "infinite-recursion": {
+      "source": "b0392273fea7831c",
+      "basis": [
+        {
+          "riot": {
+            "values:StartingHaste": 60
+          },
+          "tooltip": [
+            "Ability Haste, plus"
+          ],
+          "wiki": [
+            "Gain 60 ability haste"
+          ]
+        },
+        {
+          "riot": {
+            "values:HastePerStack": 3
+          },
+          "wiki": [
+            "increased by 3 each time you score a champion takedown"
+          ]
+        },
+        {
+          "riot": {
+            "values:StartingHaste": 60,
+            "values:HastePerStack": 3
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Gain 60 ability haste as soon as you take it.",
+          "Each champion takedown adds 3 more ability haste.",
+          "After 10 takedowns that is 90 ability haste in total."
+        ],
+        "zh-TW": [
+          "拿到後立刻獲得 60 技能加速。",
+          "每次參與擊殺英雄，再多 3 技能加速。",
+          "參與擊殺 10 次後，總共是 90 技能加速。"
+        ],
+        "zh-CN": [
+          "拿到后立即获得 60 技能急速。",
+          "每次参与击杀英雄，再多 3 技能急速。",
+          "参与击杀 10 次后，总共是 90 技能急速。"
+        ],
+        "ja": [
+          "取った時点でスキルヘイストを60得る。",
+          "チャンピオンのキルまたはアシストごとにスキルヘイストがさらに3増える。",
+          "キルまたはアシストが10回なら、合計でスキルヘイスト90になる。"
+        ],
+        "ko": [
+          "얻는 즉시 스킬 가속을 60 얻습니다.",
+          "챔피언 처치 관여마다 스킬 가속이 3씩 더 늘어납니다.",
+          "처치 관여 10번이면 스킬 가속은 총 90입니다."
+        ],
+        "de": [
+          "Du erhältst sofort 60 Fähigkeitsbeschleunigung.",
+          "Jede Kill-Beteiligung an einem Champion bringt 3 weitere Fähigkeitsbeschleunigung.",
+          "Nach 10 Kill-Beteiligungen sind das insgesamt 90 Fähigkeitsbeschleunigung."
+        ],
+        "es": [
+          "Obtienes 60 de aceleración de habilidad en cuanto lo eliges.",
+          "Cada derribo de un campeón suma 3 de aceleración de habilidad más.",
+          "Tras 10 derribos son 90 de aceleración de habilidad en total."
+        ],
+        "fr": [
+          "Vous obtenez 60 d'accélération de compétence dès que vous le prenez.",
+          "Chaque élimination d'un champion ajoute 3 d'accélération de compétence.",
+          "Après 10 éliminations, cela fait 90 d'accélération de compétence au total."
+        ],
+        "pl": [
+          "Od razu zyskujesz 60 pkt. przyspieszenia umiejętności.",
+          "Każdy udział w zabójstwie bohatera dodaje kolejne 3 pkt.",
+          "Po 10 udziałach w zabójstwach to łącznie 90 pkt. przyspieszenia umiejętności."
+        ],
+        "pt-BR": [
+          "Você recebe 60 de Aceleração de Habilidade assim que escolhe.",
+          "Cada abate de Campeão soma mais 3 de Aceleração de Habilidade.",
+          "Depois de 10 abates, são 90 de Aceleração de Habilidade no total."
+        ],
+        "ru": [
+          "Вы сразу получаете 60 ускорения умений.",
+          "Каждое участие в убийстве чемпиона добавляет еще 3 ускорения умений.",
+          "После 10 участий в убийствах это всего 90 ускорения умений."
+        ],
+        "tr": [
+          "Alır almaz 60 yetenek hızı kazanırsın.",
+          "Her şampiyon alt etmesi 3 yetenek hızı daha ekler.",
+          "10 alt etmeden sonra toplam 90 yetenek hızı olur."
+        ],
+        "vi": [
+          "Nhận ngay 60 Điểm Hồi Kỹ Năng khi chọn.",
+          "Mỗi lần tham gia hạ gục tướng cho thêm 3 Điểm Hồi Kỹ Năng.",
+          "Sau 10 lần tham gia hạ gục, tổng cộng là 90 Điểm Hồi Kỹ Năng."
+        ]
+      }
+    },
+    "flashy": {
+      "source": "f7b27226609482ab",
+      "basis": [
+        {
+          "riot": {
+            "values:FlashAmmoTooltip": 3,
+            "values:FlashCooldown": 2
+          },
+          "wiki": [
+            "Your Flash now has 3 charges with a 2-second cooldown between casts"
+          ]
+        },
+        {
+          "riot": {
+            "values:AmmoRechargeTime": 120
+          },
+          "tooltip": [
+            "seconds, regain all charges"
+          ],
+          "wiki": [
+            "(120 seconds recharge time for all 3 charges)"
+          ]
+        },
+        {
+          "wiki": [
+            "If Flash is not equipped, you will be prompted to replace one of your summoner spells with Flash"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Your Flash holds 3 charges, with 2 seconds between casts.",
+          "The 3 charges come back all at once, on a 120-second recharge.",
+          "If you don't have Flash, you are asked to replace one of your summoner spells with it."
+        ],
+        "zh-TW": [
+          "你的閃現有 3 次充能，每次施放間隔 2 秒。",
+          "這 3 次充能會一次全部回來，充能時間 120 秒。",
+          "如果沒帶閃現，會要求你把一個召喚師技能換成閃現。"
+        ],
+        "zh-CN": [
+          "你的闪现有 3 层充能，每次施放间隔 2 秒。",
+          "这 3 层充能会一次全部恢复，充能时间 120 秒。",
+          "如果没带闪现，会要求你把一个召唤师技能换成闪现。"
+        ],
+        "ja": [
+          "フラッシュのチャージが3回になり、発動の間隔は2秒。",
+          "3回分のチャージは120秒のリチャージでまとめて戻る。",
+          "フラッシュを持っていない場合は、サモナースペルのひとつをフラッシュに入れ替えるよう求められる。"
+        ],
+        "ko": [
+          "점멸 충전이 3회가 되며, 사용 간격은 2초입니다.",
+          "3회 충전은 120초 재충전 후 한꺼번에 돌아옵니다.",
+          "점멸이 없으면 소환사 주문 하나를 점멸로 바꾸라는 안내가 나옵니다."
+        ],
+        "de": [
+          "Dein Blitz hat 3 Aufladungen, mit 2 Sekunden zwischen den Einsätzen.",
+          "Die 3 Aufladungen kehren gemeinsam zurück, nach einer Aufladezeit von 120 Sekunden.",
+          "Hast du Blitz nicht, wirst du aufgefordert, einen deiner Beschwörerzauber dagegen zu tauschen."
+        ],
+        "es": [
+          "Tu Destello tiene 3 cargas, con 2 segundos entre usos.",
+          "Las 3 cargas vuelven todas a la vez, con una recarga de 120 segundos.",
+          "Si no llevas Destello, se te pide reemplazar uno de tus hechizos de invocador por él."
+        ],
+        "fr": [
+          "Votre Saut éclair a 3 charges, avec 2 secondes entre deux utilisations.",
+          "Les 3 charges reviennent toutes ensemble, après 120 secondes de recharge.",
+          "Si vous n'avez pas Saut éclair, on vous demande de remplacer un de vos sorts d'invocateur par celui-ci."
+        ],
+        "pl": [
+          "Twój Błysk ma 3 ładunki, z 2 sek. odstępu między użyciami.",
+          "Wszystkie 3 ładunki wracają naraz, po 120 sek. odnawiania.",
+          "Jeśli nie masz Błysku, zostaniesz poproszony o zamianę na niego jednego z czarów przywoływacza."
+        ],
+        "pt-BR": [
+          "Seu Flash tem 3 cargas, com 2 segundos entre os usos.",
+          "As 3 cargas voltam todas juntas, com recarga de 120 segundos.",
+          "Se você não tiver Flash, será solicitado a trocar um dos seus Feitiços de Invocador por ele."
+        ],
+        "ru": [
+          "Ваша Вспышка получает 3 заряда, с интервалом 2 сек. между применениями.",
+          "Все 3 заряда восстанавливаются разом, за 120 сек.",
+          "Если у вас нет Вспышки, вам предложат заменить на нее одно из заклинаний призывателя."
+        ],
+        "tr": [
+          "Sıçrayış'ın 3 yük kazanır, kullanımlar arasında 2 saniye olur.",
+          "3 yükün hepsi birlikte, 120 saniyelik bir dolum süresinden sonra geri gelir.",
+          "Sıçrayış'ın yoksa sihirdar büyülerinden birini onunla değiştirmen istenir."
+        ],
+        "vi": [
+          "Tốc Biến của bạn có 3 lần dùng, cách nhau 2 giây.",
+          "Cả 3 lần dùng hồi lại cùng lúc, sau 120 giây.",
+          "Nếu không mang Tốc Biến, bạn sẽ được yêu cầu thay một phép bổ trợ bằng nó."
+        ]
+      }
+    },
+    "firebrand": {
+      "source": "d1aa93d6a6b219ed",
+      "basis": [
+        {
+          "riot": {
+            "values:PercentMaxHPDamagePer5Seconds": 0.02,
+            "values:BleedDuration": 5
+          },
+          "tooltip": [
+            "max Health magic damage"
+          ],
+          "wiki": [
+            "2% of the target's maximum health over the duration"
+          ]
+        },
+        {
+          "tooltip": [
+            "stacks infinitely"
+          ],
+          "wiki": [
+            "This Burn stacks infinitely and refreshes with each application"
+          ]
+        },
+        {
+          "riot": {
+            "values:PercentMaxHPDamagePer5Seconds": 0.02,
+            "values:BleedDuration": 5
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Your basic attacks apply a Burn that deals magic damage equal to 2% of the target's maximum health over 5 seconds.",
+          "The Burn stacks without limit, and each new attack refreshes it.",
+          "Against a target with 3000 maximum health, each stack deals 60 magic damage over its 5 seconds."
+        ],
+        "zh-TW": [
+          "普攻會附加燃燒，在 5 秒內造成等同目標最大生命 2% 的魔法傷害。",
+          "燃燒可以無限疊加，每次新的普攻都會刷新它。",
+          "對最大生命 3000 的目標，每層在 5 秒內造成 60 魔法傷害。"
+        ],
+        "zh-CN": [
+          "普通攻击会施加灼烧，在 5 秒内造成等同目标最大生命值 2% 的魔法伤害。",
+          "灼烧可以无限叠加，每次新的普通攻击都会刷新它。",
+          "对最大生命值 3000 的目标，每层在 5 秒内造成 60 魔法伤害。"
+        ],
+        "ja": [
+          "通常攻撃で炎上を付与し、5秒かけて対象の最大体力の2%の魔法ダメージを与える。",
+          "炎上は無制限にスタックし、新たな通常攻撃のたびに効果時間が更新される。",
+          "最大体力3000の対象なら、スタックごとに5秒間で60の魔法ダメージ。"
+        ],
+        "ko": [
+          "기본 공격이 화상을 남겨 5초 동안 대상 최대 체력의 2%만큼 마법 피해를 입힙니다.",
+          "화상은 제한 없이 중첩되며, 새 기본 공격마다 갱신됩니다.",
+          "최대 체력 3000인 대상에게는 중첩당 5초 동안 마법 피해 60입니다."
+        ],
+        "de": [
+          "Deine normalen Angriffe verursachen Verbrennung, die über 5 Sekunden magischen Schaden in Höhe von 2 % des maximalen Lebens des Ziels verursacht.",
+          "Die Verbrennung ist unbegrenzt stapelbar und wird durch jeden neuen Angriff erneuert.",
+          "Gegen ein Ziel mit 3000 maximalem Leben verursacht jede Steigerung in ihren 5 Sekunden 60 magischen Schaden."
+        ],
+        "es": [
+          "Tus ataques básicos aplican una Quemadura que inflige daño mágico equivalente al 2% de la vida máxima del objetivo durante 5 segundos.",
+          "La Quemadura se acumula sin límite y cada nuevo ataque la renueva.",
+          "Contra un objetivo con 3000 de vida máxima, cada acumulación inflige 60 de daño mágico en sus 5 segundos."
+        ],
+        "fr": [
+          "Vos attaques de base appliquent une Brûlure qui inflige des dégâts magiques égaux à 2% des PV max de la cible en 5 secondes.",
+          "La Brûlure se cumule sans limite et chaque nouvelle attaque la renouvelle.",
+          "Contre une cible à 3000 PV max, chaque cumul inflige 60 dégâts magiques en 5 secondes."
+        ],
+        "pl": [
+          "Twoje podstawowe ataki nakładają Podpalenie, które w ciągu 5 sek. zadaje obrażenia magiczne równe 2% maksymalnego zdrowia celu.",
+          "Podpalenie kumuluje się bez limitu, a każdy nowy atak je odnawia.",
+          "Przeciw celowi z 3000 pkt. maksymalnego zdrowia każdy ładunek zadaje 60 pkt. obrażeń magicznych w ciągu 5 sek."
+        ],
+        "pt-BR": [
+          "Seus Ataques Básicos aplicam uma Queimadura que causa Dano Mágico igual a 2% da Vida máxima do alvo ao longo de 5 segundos.",
+          "A Queimadura acumula sem limite, e cada novo ataque a renova.",
+          "Contra um alvo com 3000 de Vida máxima, cada acúmulo causa 60 de Dano Mágico em 5 segundos."
+        ],
+        "ru": [
+          "Ваши автоатаки накладывают Горение, которое за 5 сек. наносит магический урон, равный 2% максимального здоровья цели.",
+          "Горение складывается без предела, и каждая новая атака обновляет его.",
+          "Против цели с 3000 максимального здоровья каждый заряд наносит 60 магического урона за 5 сек."
+        ],
+        "tr": [
+          "Temel saldırıların, 5 saniye boyunca hedefin azami canının %2'si kadar büyü hasarı veren bir Yanık uygular.",
+          "Yanık sınırsız birikir ve her yeni saldırı onu yeniler.",
+          "3000 azami canı olan bir hedefe karşı her yük 5 saniyede 60 büyü hasarı verir."
+        ],
+        "vi": [
+          "Đòn đánh thường gây Thiêu Đốt, gây sát thương phép bằng 2% Máu tối đa của mục tiêu trong 5 giây.",
+          "Thiêu Đốt cộng dồn không giới hạn, và mỗi đòn đánh mới làm mới nó.",
+          "Với mục tiêu có 3000 Máu tối đa, mỗi cộng dồn gây 60 sát thương phép trong 5 giây."
+        ]
+      }
+    },
+    "dive-bomber": {
+      "source": "1d58344e093e456f",
+      "basis": [
+        {
+          "riot": {
+            "values:PercentMaxHPDamage": 0.2
+          },
+          "tooltip": [
+            "Explodes when you die"
+          ],
+          "wiki": [
+            "Upon death, you explode to deal true damage equal to 20% of the target's maximum health"
+          ]
+        },
+        {
+          "riot": {
+            "values:ExplosionRadius": 500
+          },
+          "wiki": [
+            "to enemies within 500 units"
+          ]
+        },
+        {
+          "riot": {
+            "values:PercentMaxHPDamage": 0.2
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "When you die, you explode, dealing true damage equal to 20% of each enemy's maximum health.",
+          "The explosion hits enemies within 500 units of you.",
+          "An enemy with 3000 maximum health takes 600 true damage from it."
+        ],
+        "zh-TW": [
+          "你陣亡時會爆炸，對每個敵人造成等同其最大生命 20% 的真實傷害。",
+          "爆炸範圍是你周圍 500 內的敵人。",
+          "最大生命 3000 的敵人會受到 600 真實傷害。"
+        ],
+        "zh-CN": [
+          "你阵亡时会爆炸，对每个敌人造成等同其最大生命值 20% 的真实伤害。",
+          "爆炸范围是你周围 500 内的敌人。",
+          "最大生命值 3000 的敌人会受到 600 真实伤害。"
+        ],
+        "ja": [
+          "倒されると爆発し、各敵にその最大体力の20%の確定ダメージを与える。",
+          "爆発は周囲500以内の敵に当たる。",
+          "最大体力3000の敵なら600の確定ダメージ。"
+        ],
+        "ko": [
+          "사망하면 폭발해 각 적에게 그 적 최대 체력의 20%만큼 고정 피해를 입힙니다.",
+          "폭발은 주변 500 이내의 적에게 적중합니다.",
+          "최대 체력이 3000인 적은 고정 피해 600을 입습니다."
+        ],
+        "de": [
+          "Wenn du stirbst, explodierst du und fügst jedem Gegner absoluten Schaden in Höhe von 20 % seines maximalen Lebens zu.",
+          "Die Explosion trifft Gegner im Umkreis von 500 um dich.",
+          "Ein Gegner mit 3000 maximalem Leben erleidet dadurch 600 absoluten Schaden."
+        ],
+        "es": [
+          "Al morir, explotas e infliges daño verdadero equivalente al 20% de la vida máxima de cada enemigo.",
+          "La explosión alcanza a los enemigos a menos de 500 de ti.",
+          "Un enemigo con 3000 de vida máxima sufre 600 de daño verdadero."
+        ],
+        "fr": [
+          "Quand vous mourez, vous explosez et infligez des dégâts bruts égaux à 20% des PV max de chaque ennemi.",
+          "L'explosion touche les ennemis à moins de 500 de vous.",
+          "Un ennemi à 3000 PV max subit 600 dégâts bruts."
+        ],
+        "pl": [
+          "Gdy giniesz, wybuchasz, zadając każdemu wrogowi obrażenia nieuchronne równe 20% jego maksymalnego zdrowia.",
+          "Wybuch trafia wrogów w promieniu 500 od ciebie.",
+          "Wróg z 3000 pkt. maksymalnego zdrowia otrzymuje 600 pkt. obrażeń nieuchronnych."
+        ],
+        "pt-BR": [
+          "Ao morrer, você explode e causa Dano Verdadeiro igual a 20% da Vida máxima de cada inimigo.",
+          "A explosão atinge inimigos a até 500 de você.",
+          "Um inimigo com 3000 de Vida máxima sofre 600 de Dano Verdadeiro."
+        ],
+        "ru": [
+          "Погибая, вы взрываетесь и наносите каждому врагу чистый урон, равный 20% его максимального здоровья.",
+          "Взрыв задевает врагов в радиусе 500 от вас.",
+          "Враг с 3000 максимального здоровья получает 600 чистого урона."
+        ],
+        "tr": [
+          "Öldüğünde patlar, her rakibe azami canının %20'si kadar gerçek hasar verirsin.",
+          "Patlama 500 yakınındaki rakiplere isabet eder.",
+          "3000 azami canı olan bir rakip 600 gerçek hasar alır."
+        ],
+        "vi": [
+          "Khi bị hạ gục, bạn phát nổ, gây sát thương chuẩn bằng 20% Máu tối đa của mỗi kẻ địch.",
+          "Vụ nổ trúng kẻ địch trong phạm vi 500 quanh bạn.",
+          "Kẻ địch có 3000 Máu tối đa chịu 600 sát thương chuẩn."
+        ]
+      }
+    },
+    "erosion": {
+      "source": "825a3f18d527b715",
+      "basis": [
+        {
+          "riot": {
+            "values:Shred": 0.015,
+            "values:ShredDuration": 4
+          },
+          "wiki": [
+            "Each instance of damage dealt to an enemy reduces their armor and magic resistance by 1.5% for 4 seconds"
+          ]
+        },
+        {
+          "riot": {
+            "values:MaxStacks": 20
+          },
+          "wiki": [
+            "stacking up to 20 times for a total of 30% resistances reduction"
+          ]
+        },
+        {
+          "tooltip": [
+            "<scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every instance of damage you deal to an enemy lowers their armor and magic resist by 1.5% for 4 seconds.",
+          "It stacks up to 20 times, for 30% less armor and magic resist.",
+          "Because both resistances drop, it helps your physical and your magic damage alike."
+        ],
+        "zh-TW": [
+          "你每次對敵人造成傷害，都會讓對方的物防和魔防降低 1.5%，持續 4 秒。",
+          "最多疊加 20 次，物防和魔防合計少 30%。",
+          "兩種抗性都會降低，所以物理和魔法傷害都受益。"
+        ],
+        "zh-CN": [
+          "你每次对敌人造成伤害，都会让对方的护甲和魔法抗性降低 1.5%，持续 4 秒。",
+          "最多叠加 20 次，护甲和魔法抗性共降低 30%。",
+          "两种抗性都会降低，所以物理和魔法伤害都受益。"
+        ],
+        "ja": [
+          "敵にダメージを与えるたび、その物理防御と魔法防御が4秒間1.5%低下する。",
+          "最大20回までスタックし、物理防御と魔法防御が30%低下する。",
+          "両方の防御が下がるので、物理ダメージにも魔法ダメージにも効く。"
+        ],
+        "ko": [
+          "적에게 피해를 입힐 때마다 그 적의 방어력과 마법 저항력이 4초 동안 1.5% 감소합니다.",
+          "최대 20번 중첩되어 방어력과 마법 저항력이 30% 줄어듭니다.",
+          "두 저항력이 모두 줄어들어 물리 피해와 마법 피해 모두에 도움이 됩니다."
+        ],
+        "de": [
+          "Jede Schadensinstanz an einem Gegner verringert seine Rüstung und Magieresistenz 4 Sekunden lang um 1,5 %.",
+          "Das ist bis zu 20-mal stapelbar, für 30 % weniger Rüstung und Magieresistenz.",
+          "Da beide Resistenzen sinken, hilft es deinem normalen wie deinem magischen Schaden."
+        ],
+        "es": [
+          "Cada instancia de daño que infliges a un enemigo reduce su armadura y resistencia mágica un 1.5% durante 4 segundos.",
+          "Se acumula hasta 20 veces, para un 30% menos de armadura y resistencia mágica.",
+          "Como bajan ambas resistencias, ayuda tanto a tu daño físico como a tu daño mágico."
+        ],
+        "fr": [
+          "Chaque instance de dégâts infligée à un ennemi réduit son armure et sa résistance magique de 1,5% pendant 4 secondes.",
+          "L'effet se cumule jusqu'à 20 fois, soit 30% d'armure et de résistance magique en moins.",
+          "Comme les deux résistances baissent, cela aide autant vos dégâts physiques que magiques."
+        ],
+        "pl": [
+          "Każda porcja obrażeń zadana wrogowi zmniejsza jego pancerz i odporność na magię o 1,5% na 4 sek.",
+          "Kumuluje się do 20 razy, co daje 30% mniej pancerza i odporności na magię.",
+          "Ponieważ spadają obie odporności, pomaga to zarówno obrażeniom fizycznym, jak i magicznym."
+        ],
+        "pt-BR": [
+          "Cada instância de dano que você causa a um inimigo reduz a Armadura e a Resistência Mágica dele em 1,5% por 4 segundos.",
+          "Acumula até 20 vezes, para 30% a menos de Armadura e Resistência Mágica.",
+          "Como as duas resistências caem, ajuda tanto o seu dano físico quanto o mágico."
+        ],
+        "ru": [
+          "Каждый экземпляр урона по врагу снижает его броню и сопротивление магии на 1.5% на 4 сек.",
+          "Складывается до 20 раз, что дает на 30% меньше брони и сопротивления магии.",
+          "Снижаются обе защиты, поэтому это помогает и физическому, и магическому урону."
+        ],
+        "tr": [
+          "Bir rakibe verdiğin her hasar örneği, onun zırhını ve büyü direncini 4 saniyeliğine %1,5 azaltır.",
+          "En fazla 20 kez birikir; bu da %30 daha az zırh ve büyü direnci demektir.",
+          "İki direnç de düştüğü için hem fiziksel hem büyü hasarına yarar."
+        ],
+        "vi": [
+          "Mỗi lần bạn gây sát thương lên kẻ địch, Giáp và Kháng Phép của chúng giảm 1,5% trong 4 giây.",
+          "Cộng dồn tối đa 20 lần, giảm tổng cộng 30% Giáp và Kháng Phép.",
+          "Vì cả hai loại kháng đều giảm, nó giúp cả sát thương vật lý lẫn sát thương phép."
+        ]
+      }
     }
   }
 }
