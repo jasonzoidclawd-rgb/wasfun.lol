@@ -79,7 +79,6 @@ import validate_stats_feeds
 ROOT = Path(__file__).resolve().parent.parent
 # The production switch: off until the owner turns the lane on (see the module docstring).
 LANE_SWITCH = "WASFUN_ARAMGG_LANE"
-ROSTER_PATH = ROOT / "public" / "data" / "champions.json"
 FEEDS = ("augment-stats-feed.json", "champion-build-feed.json")
 # validate_stats_feeds reads these alongside the two statistics feeds
 COMPANIONS = ("changed-augments.json", "augment-kit-tags.json")
@@ -372,7 +371,8 @@ def run_refresh(
             from augment_stats_identity import load_identity_context
             identity_ctx = load_identity_context()
         if roster is None:
-            roster = json.loads(ROSTER_PATH.read_text(encoding="utf-8"))["champions"]
+            # this run's champion list (step 8); public/data is exported only at the end
+            roster = json.loads((data_dir / "champions.json").read_text(encoding="utf-8"))["champions"]
         stats_feed, build_feed = build_feeds(batch, contract, fetched_at=fetched_at, identity_ctx=identity_ctx,
                                              roster=roster, dropped=dropped,
                                              normalizer_report=getattr(normalizer, "report", None))
