@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Les données de jeu proviennent d'arammayhem.com et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons.",
     "dataBody_aramgg": "Les données de jeu proviennent d'ARAMGG et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons.",
     "dataBody_aramkit": "Les données de jeu proviennent d'ARAMKit et de Data Dragon de Riot. Vous avez repéré une erreur ? Signalez-la-nous et nous la corrigerons.",
-    "dataBody_aramhex": "Les données du jeu proviennent d'AramHex et de Data Dragon de Riot. Une erreur ? Dites-le-nous, nous la corrigerons."
+    "dataBody_aramhex": "Les données du jeu proviennent d'AramHex et de Data Dragon de Riot. Une erreur ? Dites-le-nous, nous la corrigerons.",
+    "formIntro": "Le moyen le plus rapide de nous joindre est le formulaire :",
+    "formLink": "Aidez-nous à nous améliorer"
   },
   "privacy": {
     "title": "Confidentialité et utilisation des données",
@@ -1301,7 +1303,9 @@
     "s7Title": "Vos choix",
     "s7Body": "Modifiez vos choix publicitaires dans le message de consentement de Google (EEE, Royaume-Uni et Suisse) ou dans Mon centre publicitaire de Google (myadcenter.google.com), ou contactez-nous pour consulter ou supprimer vos données.",
     "s8Title": "Contact",
-    "s8Body": "Des questions sur la confidentialité ? Écrivez-nous à {email}."
+    "s8Body": "Des questions sur la confidentialité ? Écrivez-nous à {email}.",
+    "s9Title": "Signalements que vous envoyez",
+    "s9Body": "Quand vous envoyez un signalement avec le formulaire « Aidez-nous à nous améliorer », y compris depuis le menu de l'overlay, nous conservons votre texte, les captures d'écran, la page et la langue, la version de l'overlay, le patch du site à ce moment et le nom de votre navigateur, pour reproduire et corriger le problème. Nous ne conservons pas votre adresse IP et ne lions le signalement à aucun compte. Seule l'équipe wasfun.lol voit les signalements ; les captures sont supprimées après 14 jours."
   },
   "about": {
     "title": "À propos de wasfun.lol",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Aidez-nous à nous améliorer",
     "lead": "Vous avez trouvé un bug ou avez une idée ? Dites-le-nous ici. Nous lisons chaque message.",
-    "unavailable": "Le formulaire n'est pas encore ouvert. Écrivez-nous plutôt par e-mail :",
+    "unavailable": "Le formulaire ne fonctionne pas pour le moment. Dites-le-nous sur Discord :",
     "kindLabel": "De quoi s'agit-il ?",
     "kind_bug": "Quelque chose ne marche pas",
+    "kind_data": "Un chiffre ou un texte est faux",
     "kind_idea": "Une idée",
     "kind_other": "Autre chose",
     "messageLabel": "Votre message",
     "messagePlaceholder": "Ce que vous avez fait, ce que vous attendiez et ce qui s'est passé à la place.",
+    "dataHint": "Indiquez quel chiffre, la valeur attendue et où vous avez vu la bonne valeur (en jeu ou dans les notes de patch de Riot). Nous vérifions avec les données de Riot du patch actuel.",
+    "attached": "Envoyé avec ce signalement : la page {page}, votre langue et le patch actuel.",
+    "attachedOverlay": "Envoyé avec ce signalement : la version {version} de l'overlay, votre langue et le patch actuel.",
     "imagesLabel": "Captures d'écran (facultatif)",
     "imagesHelp": "Jusqu'à {count} images, {size} Mo chacune. PNG, JPEG ou WebP.",
     "addImages": "Ajouter des images",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Chaque image doit faire {size} Mo au maximum.",
     "errorTooMany": "Vous pouvez ajouter jusqu'à {count} images.",
     "errorRateLimited": "Trop de messages pour le moment. Réessayez plus tard.",
-    "errorGeneric": "Votre message n'a pas été envoyé. Réessayez ou écrivez à {email}.",
+    "errorGeneric": "Votre signalement n'a pas été envoyé. Réessayez, ou dites-le-nous sur Discord.",
     "thanksTitle": "Merci pour votre message",
     "thanksBody": "Nous lisons chaque message et nous en servons pour améliorer wasfun.lol.",
     "thanksHome": "Retour à l'accueil",
-    "thanksAnother": "Envoyer un autre message"
+    "thanksAnother": "Envoyer un autre message",
+    "reportLink": "Une erreur sur cette page ? Dites-le-nous"
   },
   "guides": {
     "title": "Guides",

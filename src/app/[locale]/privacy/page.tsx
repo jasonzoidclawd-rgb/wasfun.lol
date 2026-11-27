@@ -14,7 +14,8 @@ export async function generateMetadata({
   return pageMetadata({ locale, path: "/privacy", title: t("title") });
 }
 
-const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+// 9 (reports you send) comes before 8 (contact).
+const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 9, 8] as const;
 
 const GOOGLE_AD_SETTINGS_URL = "https://adssettings.google.com";
 

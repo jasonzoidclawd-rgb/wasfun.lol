@@ -1211,7 +1211,9 @@
     "dataBody_arammayhem": "게임 데이터는 arammayhem.com과 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
     "dataBody_aramgg": "게임 데이터는 ARAMGG와 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
     "dataBody_aramkit": "게임 데이터는 ARAMKit와 Riot의 Data Dragon에서 가져옵니다. 잘못된 부분을 발견하면 알려 주세요. 수정하겠습니다.",
-    "dataBody_aramhex": "게임 데이터는 AramHex와 Riot의 Data Dragon에서 가져옵니다. 잘못된 점을 발견하셨나요? 알려 주시면 수정하겠습니다."
+    "dataBody_aramhex": "게임 데이터는 AramHex와 Riot의 Data Dragon에서 가져옵니다. 잘못된 점을 발견하셨나요? 알려 주시면 수정하겠습니다.",
+    "formIntro": "가장 빠른 연락 방법은 제보 양식입니다:",
+    "formLink": "개선에 도움 주기"
   },
   "privacy": {
     "title": "개인정보 및 데이터 이용",
@@ -1233,7 +1235,9 @@
     "s7Title": "선택권",
     "s7Body": "광고 선택은 Google 동의 메시지(EEA, 영국, 스위스) 또는 Google 내 광고 센터(myadcenter.google.com)에서 바꿀 수 있으며, 데이터 열람이나 삭제는 문의해 주세요.",
     "s8Title": "문의",
-    "s8Body": "개인정보 관련 질문은 {email}로 연락 주세요."
+    "s8Body": "개인정보 관련 질문은 {email}로 연락 주세요.",
+    "s9Title": "보내 주신 제보",
+    "s9Body": "「개선에 도움 주기」 양식(오버레이 메뉴에서 연 경우 포함)으로 제보를 보내시면, 문제를 재현하고 고치기 위해 작성한 내용, 스크린샷, 페이지와 언어, 오버레이 버전, 당시 사이트의 패치, 브라우저 이름을 보관합니다. IP 주소는 저장하지 않으며 제보를 계정과 연결하지 않습니다. 제보는 wasfun.lol 팀만 볼 수 있고, 스크린샷은 14일 후 삭제됩니다."
   },
   "members": {
     "eyebrow": "멤버십",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "개선에 참여하기",
     "lead": "버그를 발견했거나 아이디어가 있나요? 여기에서 알려 주세요. 모든 제보를 읽습니다.",
-    "unavailable": "제보 양식이 아직 열리지 않았습니다. 대신 이메일로 보내 주세요:",
+    "unavailable": "지금은 제보 양식을 사용할 수 없습니다. 대신 Discord에서 알려 주세요:",
     "kindLabel": "제보 유형",
     "kind_bug": "고장 났어요",
+    "kind_data": "숫자나 문구가 틀렸어요",
     "kind_idea": "아이디어",
     "kind_other": "기타",
     "messageLabel": "제보 내용",
     "messagePlaceholder": "무엇을 했는지, 무엇을 기대했는지, 실제로 어떻게 됐는지 적어 주세요.",
+    "dataHint": "어떤 숫자인지, 예상한 값은 무엇인지, 올바른 값을 어디서 봤는지(게임 내 또는 Riot 패치 노트) 적어 주세요. 현재 패치의 Riot 데이터와 대조해 확인합니다.",
+    "attached": "이 제보에는 페이지 {page}, 사용 언어, 현재 패치가 함께 전송됩니다.",
+    "attachedOverlay": "이 제보에는 오버레이 버전 {version}, 사용 언어, 현재 패치가 함께 전송됩니다.",
     "imagesLabel": "스크린샷 (선택)",
     "imagesHelp": "최대 {count}장, 장당 {size}MB까지. PNG, JPEG, WebP 지원.",
     "addImages": "이미지 추가",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "이미지는 장당 {size}MB 이하여야 합니다.",
     "errorTooMany": "이미지는 최대 {count}장까지 추가할 수 있습니다.",
     "errorRateLimited": "지금은 제보가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
-    "errorGeneric": "제보가 전송되지 않았습니다. 다시 시도하거나 {email}로 이메일을 보내 주세요.",
+    "errorGeneric": "제보가 전송되지 않았습니다. 다시 시도하시거나 Discord에서 알려 주세요.",
     "thanksTitle": "제보해 주셔서 감사합니다",
     "thanksBody": "모든 제보를 읽고 wasfun.lol을 더 좋게 만드는 데 사용합니다.",
     "thanksHome": "홈으로",
-    "thanksAnother": "다른 제보 보내기"
+    "thanksAnother": "다른 제보 보내기",
+    "reportLink": "이 페이지에 틀린 내용이 있나요? 알려 주세요"
   },
   "guides": {
     "title": "공략 글",

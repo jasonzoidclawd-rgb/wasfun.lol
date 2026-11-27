@@ -7,7 +7,9 @@
 //! because a missing grant hides the overlay along with its status. The
 //! frontend writes the status line; the icon tooltip repeats it. Under "Check
 //! for updates" a second line says which version runs and what the last check
-//! found, so a check that finds nothing still answers.
+//! found, so a check that finds nothing still answers. "Report a problem or
+//! idea…" opens the site's report form in the player's browser, in the game's
+//! language and naming this version; the overlay itself sends nothing.
 
 use crate::settings::SettingsState;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
@@ -25,6 +27,7 @@ pub const TRAY_SHARING: &str = "sharing";
 pub const TRAY_SHARE_CARD: &str = "share-card";
 pub const TRAY_CHECK_UPDATES: &str = "check-updates";
 pub const TRAY_UPDATE_STATUS: &str = "update-status";
+pub const TRAY_FEEDBACK: &str = "feedback";
 pub const TRAY_QUIT: &str = "quit";
 #[cfg(target_os = "macos")]
 pub const TRAY_SCREEN_RECORDING: &str = "screen-recording";
@@ -33,6 +36,19 @@ pub const TRAY_SCREEN_RECORDING: &str = "screen-recording";
 #[cfg(target_os = "macos")]
 const SCREEN_RECORDING_SETTINGS: &str =
     "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture";
+
+/// The site's report form (src/app/[locale]/feedback); English has no prefix.
+fn feedback_url(language: Option<&str>, version: &str) -> String {
+    let prefix = match language {
+        None | Some("en") => String::new(),
+        Some(code) => format!("/{code}"),
+    };
+    let version: String = version
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+'))
+        .collect();
+    format!("{}{prefix}/feedback?source=overlay&version={version}", crate::member::DEFAULT_API_BASE)
+}
 
 pub const CHECK_FOR_UPDATES_EVENT: &str = "check-for-updates";
 pub const TOGGLE_DIAGNOSTICS_EVENT: &str = "toggle-diagnostics";
@@ -127,6 +143,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         false,
         None::<&str>,
     )?;
+    let feedback = MenuItem::with_id(app, TRAY_FEEDBACK, "Report a problem or idea…", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
@@ -145,6 +162,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &updates,
             &update_status,
             &PredefinedMenuItem::separator(app)?,
+            &feedback,
             &quit,
         ],
     )?;
@@ -278,6 +296,15 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
                 let _ = crate::share_card::open(&app);
             });
         }
+        TRAY_FEEDBACK => {
+            // Reading the client's language touches its settings file: off the event loop.
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                use tauri_plugin_opener::OpenerExt;
+                let url = feedback_url(crate::ocr::game_language(), &app.package_info().version.to_string());
+                let _ = app.opener().open_url(url, None::<&str>);
+            });
+        }
         TRAY_QUIT => app.exit(0),
         #[cfg(target_os = "macos")]
         TRAY_SCREEN_RECORDING => {
@@ -399,6 +426,22 @@ mod tests {
         assert_eq!(update_source_for(true, false), "store");
         assert_eq!(update_source_for(false, true), "release");
         assert_eq!(update_source_for(false, false), "local");
+    }
+
+    #[test]
+    fn the_report_form_opens_in_the_game_language_with_this_version() {
+        assert_eq!(
+            feedback_url(Some("zh-TW"), "0.3.12"),
+            "https://wasfun.lol/zh-TW/feedback?source=overlay&version=0.3.12"
+        );
+        assert_eq!(
+            feedback_url(Some("en"), "0.3.12"),
+            "https://wasfun.lol/feedback?source=overlay&version=0.3.12"
+        );
+        assert_eq!(
+            feedback_url(None, "0.3.12&x=<y>"),
+            "https://wasfun.lol/feedback?source=overlay&version=0.3.12xy"
+        );
     }
 
     #[test]

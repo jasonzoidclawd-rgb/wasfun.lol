@@ -24,7 +24,7 @@ export const CONTACT_EMAIL =
  */
 export const LEGAL_LAST_UPDATED = "2026-11-10";
 /** The privacy page changed after the terms did (Google Analytics added). */
-export const PRIVACY_LAST_UPDATED = "2026-11-21";
+export const PRIVACY_LAST_UPDATED = "2026-11-27";
 
 import { routing, type Locale } from "@/i18n/routing";
 

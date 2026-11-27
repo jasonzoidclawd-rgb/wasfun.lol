@@ -3,6 +3,7 @@ import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider"
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
@@ -28,6 +29,12 @@ export default async function ContactPage({
     <LegalArticle title={t("title")} intro={t("aboutBody")}>
       <LegalSection heading={t("contactTitle")}>
         <p>{t("contactBody")}</p>
+        <p className="mt-3">
+          {t("formIntro")}{" "}
+          <Link href="/feedback" className="font-medium text-[var(--color-neon-primary)] hover:underline">
+            {t("formLink")}
+          </Link>
+        </p>
         <p className="mt-3">
           <span className="text-[var(--color-text-muted)]">{t("emailLabel")}: </span>
           <a

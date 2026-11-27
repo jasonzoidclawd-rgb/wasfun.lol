@@ -1211,7 +1211,9 @@
     "dataBody_arammayhem": "ゲームデータは arammayhem.com と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。",
     "dataBody_aramgg": "ゲームデータは ARAMGG と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。",
     "dataBody_aramkit": "ゲームデータは ARAMKit と Riot の Data Dragon を出典としています。誤りを見つけたらお知らせください。修正します。",
-    "dataBody_aramhex": "ゲームデータは AramHex と Riot の Data Dragon から取得しています。誤りを見つけたらお知らせください。修正します。"
+    "dataBody_aramhex": "ゲームデータは AramHex と Riot の Data Dragon から取得しています。誤りを見つけたらお知らせください。修正します。",
+    "formIntro": "いちばん早い連絡方法は報告フォームです：",
+    "formLink": "改善にご協力ください"
   },
   "privacy": {
     "title": "プライバシーとデータの取り扱い",
@@ -1233,7 +1235,9 @@
     "s7Title": "あなたの選択",
     "s7Body": "広告の設定は、Google の同意メッセージ（EEA、英国、スイス）または Google の「マイ アド センター」（myadcenter.google.com）で変更できます。データの確認や削除はお問い合わせください。",
     "s8Title": "お問い合わせ",
-    "s8Body": "プライバシーに関するご質問は {email} までご連絡ください。"
+    "s8Body": "プライバシーに関するご質問は {email} までご連絡ください。",
+    "s9Title": "送信された報告",
+    "s9Body": "「改善にご協力ください」フォーム（オーバーレイのメニューから開いた場合を含む）で報告を送ると、問題を再現して直すために、書かれた内容、スクリーンショット、ページと言語、オーバーレイのバージョン、その時点のサイトのパッチ、ブラウザ名を保存します。IP アドレスは保存せず、報告をアカウントに結び付けることもありません。報告を見られるのは wasfun.lol チームだけで、スクリーンショットは 14 日後に削除します。"
   },
   "members": {
     "eyebrow": "メンバーシップ",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "改善にご協力ください",
     "lead": "不具合を見つけた、またはアイデアがある場合はこちらからお知らせください。すべての報告に目を通しています。",
-    "unavailable": "報告フォームはまだ公開されていません。代わりにメールでご連絡ください：",
+    "unavailable": "報告フォームは現在使えません。代わりに Discord でお知らせください：",
     "kindLabel": "報告の種類",
     "kind_bug": "不具合",
+    "kind_data": "数値や文章が間違っている",
     "kind_idea": "アイデア・提案",
     "kind_other": "その他",
     "messageLabel": "報告内容",
     "messagePlaceholder": "何をしたか、どうなると思ったか、実際に何が起きたか。",
+    "dataHint": "どの数値か、正しいと思う値、そしてその値をどこで見たか（ゲーム内や Riot のパッチノート）を書いてください。現在のパッチの Riot のデータと照らし合わせて確認します。",
+    "attached": "この報告には、ページ {page}、表示言語、現在のパッチが添付されます。",
+    "attachedOverlay": "この報告には、オーバーレイのバージョン {version}、表示言語、現在のパッチが添付されます。",
     "imagesLabel": "スクリーンショット（任意）",
     "imagesHelp": "最大 {count} 枚、1 枚 {size} MB まで。PNG・JPEG・WebP に対応。",
     "addImages": "画像を追加",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "画像は 1 枚 {size} MB 以下にしてください。",
     "errorTooMany": "画像は {count} 枚まで追加できます。",
     "errorRateLimited": "短時間に報告が多すぎます。しばらくしてからもう一度お試しください。",
-    "errorGeneric": "報告を送信できませんでした。もう一度お試しいただくか、{email} までメールでご連絡ください。",
+    "errorGeneric": "報告を送信できませんでした。もう一度お試しいただくか、Discord でお知らせください。",
     "thanksTitle": "ご報告ありがとうございます",
     "thanksBody": "いただいた報告はすべて読み、wasfun.lol の改善に役立てます。",
     "thanksHome": "ホームに戻る",
-    "thanksAnother": "別の報告を送る"
+    "thanksAnother": "別の報告を送る",
+    "reportLink": "このページに誤りがありますか？お知らせください"
   },
   "guides": {
     "title": "攻略記事",

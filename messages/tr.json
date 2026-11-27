@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Oyun verileri arammayhem.com ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
     "dataBody_aramgg": "Oyun verileri ARAMGG ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
     "dataBody_aramkit": "Oyun verileri ARAMKit ve Riot'un Data Dragon kaynağından alınır. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
-    "dataBody_aramhex": "Oyun verileri AramHex ve Riot'un Data Dragon kaynağından alınır. Bir hata mı gördün? Bize bildir, düzeltelim."
+    "dataBody_aramhex": "Oyun verileri AramHex ve Riot'un Data Dragon kaynağından alınır. Bir hata mı gördün? Bize bildir, düzeltelim.",
+    "formIntro": "Bize ulaşmanın en hızlı yolu bildirim formu:",
+    "formLink": "Gelişmemize yardım edin"
   },
   "privacy": {
     "title": "Gizlilik ve veri kullanımı",
@@ -1301,7 +1303,9 @@
     "s7Title": "Seçeneklerin",
     "s7Body": "Reklam tercihlerinizi Google'ın izin mesajında (AEA, Birleşik Krallık ve İsviçre) veya Google Reklam Merkezim'de (myadcenter.google.com) değiştirebilir ya da verilerinize erişmek veya silmek için bize ulaşabilirsiniz.",
     "s8Title": "İletişim",
-    "s8Body": "Gizlilikle ilgili soruların mı var? Bize şu adresten ulaş: {email}."
+    "s8Body": "Gizlilikle ilgili soruların mı var? Bize şu adresten ulaş: {email}.",
+    "s9Title": "Gönderdiğiniz bildirimler",
+    "s9Body": "\"Gelişmemize yardım edin\" formuyla, overlay menüsünden açtığınızda da dahil, bir bildirim gönderdiğinizde sorunu yeniden oluşturup düzeltmek için yazdıklarınızı, ekran görüntülerini, sayfayı ve dili, overlay sürümünü, sitenin o andaki yamasını ve tarayıcınızın adını saklarız. IP adresinizi saklamayız ve bildirimi bir hesaba bağlamayız. Bildirimleri yalnızca wasfun.lol ekibi görür; ekran görüntüleri 14 gün sonra silinir."
   },
   "about": {
     "title": "wasfun.lol hakkında",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Gelişmemize yardım et",
     "lead": "Bir hata mı buldun ya da bir fikrin mi var? Buradan bize yaz. Her bildirimi okuyoruz.",
-    "unavailable": "Bildirim formu henüz açık değil. Lütfen bunun yerine bize e-posta gönder:",
+    "unavailable": "Form şu anda çalışmıyor. Lütfen bize Discord'dan yazın:",
     "kindLabel": "Ne hakkında?",
     "kind_bug": "Bir şey bozuk",
+    "kind_data": "Bir sayı veya metin yanlış",
     "kind_idea": "Bir fikir",
     "kind_other": "Başka bir şey",
     "messageLabel": "Bildirimin",
     "messagePlaceholder": "Ne yaptın, ne bekledin ve bunun yerine ne oldu.",
+    "dataHint": "Hangi sayı olduğunu, beklediğiniz değeri ve doğru değeri nerede gördüğünüzü (oyunda ya da Riot'un yama notlarında) yazın. Güncel yamanın Riot verileriyle karşılaştırıyoruz.",
+    "attached": "Bu bildirimle gönderilenler: {page} sayfası, diliniz ve güncel yama.",
+    "attachedOverlay": "Bu bildirimle gönderilenler: overlay sürümü {version}, diliniz ve güncel yama.",
     "imagesLabel": "Ekran görüntüleri (isteğe bağlı)",
     "imagesHelp": "En fazla {count} görsel, her biri {size} MB. PNG, JPEG veya WebP.",
     "addImages": "Görsel ekle",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Her görsel en fazla {size} MB olmalı.",
     "errorTooMany": "En fazla {count} görsel ekleyebilirsin.",
     "errorRateLimited": "Şu anda çok fazla bildirim var. Lütfen daha sonra tekrar dene.",
-    "errorGeneric": "Bildirimin gönderilemedi. Tekrar dene ya da {email} adresine yaz.",
+    "errorGeneric": "Bildiriminiz gönderilemedi. Tekrar deneyin ya da bize Discord'dan yazın.",
     "thanksTitle": "Bildirimin için teşekkürler",
     "thanksBody": "Her bildirimi okuyor ve wasfun.lol'u daha iyi yapmak için kullanıyoruz.",
     "thanksHome": "Ana sayfaya dön",
-    "thanksAnother": "Başka bir bildirim gönder"
+    "thanksAnother": "Başka bir bildirim gönder",
+    "reportLink": "Bu sayfada bir yanlış mı var? Bize bildirin"
   },
   "guides": {
     "title": "Rehberler",

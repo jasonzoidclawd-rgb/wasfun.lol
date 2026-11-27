@@ -1211,7 +1211,9 @@
     "dataBody_arammayhem": "遊戲資料來源為 arammayhem.com 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
     "dataBody_aramgg": "遊戲資料來源為 ARAMGG 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
     "dataBody_aramkit": "遊戲資料來源為 ARAMKit 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
-    "dataBody_aramhex": "遊戲資料來源為 AramHex 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。"
+    "dataBody_aramhex": "遊戲資料來源為 AramHex 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
+    "formIntro": "最快聯絡我們的方式是回報表單：",
+    "formLink": "協助我們改善"
   },
   "privacy": {
     "title": "隱私權與資料使用",
@@ -1233,7 +1235,9 @@
     "s7Title": "你的選擇",
     "s7Body": "可在 Google 的同意訊息（歐洲經濟區、英國與瑞士）或 Google「我的廣告中心」（myadcenter.google.com）變更廣告選擇，或聯絡我們以存取或刪除你的資料。",
     "s8Title": "聯絡方式",
-    "s8Body": "有隱私權問題？請來信 {email}。"
+    "s8Body": "有隱私權問題？請來信 {email}。",
+    "s9Title": "你送出的回報",
+    "s9Body": "當你透過「協助我們改善」表單送出回報（包括從 overlay 選單開啟），我們會保存你寫的內容、截圖、頁面與語言、overlay 版本、網站當時的版本，以及你的瀏覽器名稱，用來重現並修正問題。我們不保存你的 IP 位址，也不把回報連到任何帳號。只有 wasfun.lol 團隊看得到回報；截圖在 14 天後刪除。"
   },
   "members": {
     "eyebrow": "會員",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "協助我們改善",
     "lead": "發現錯誤或有想法嗎？在這裡告訴我們，每一則回報我們都會看。",
-    "unavailable": "回報表單尚未開放，請先寄信給我們：",
+    "unavailable": "回報表單暫時無法使用，請到 Discord 告訴我們：",
     "kindLabel": "回報類型",
     "kind_bug": "有東西壞了",
+    "kind_data": "數字或文字有錯",
     "kind_idea": "建議或想法",
     "kind_other": "其他",
     "messageLabel": "回報內容",
     "messagePlaceholder": "你做了什麼、預期會怎樣、實際發生了什麼。",
+    "dataHint": "請寫出是哪個數字、你預期是多少，以及在哪裡看到正確的值（遊戲內或 Riot 公告）。我們會對照目前版本的 Riot 資料檢查。",
+    "attached": "這則回報會附上：頁面 {page}、你的語言和目前版本。",
+    "attachedOverlay": "這則回報會附上：overlay 版本 {version}、你的語言和目前版本。",
     "imagesLabel": "截圖（選填）",
     "imagesHelp": "最多 {count} 張，每張 {size} MB 以內，支援 PNG、JPEG、WebP。",
     "addImages": "加入圖片",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "每張圖片需在 {size} MB 以內。",
     "errorTooMany": "最多只能加入 {count} 張圖片。",
     "errorRateLimited": "目前回報太多次了，請稍後再試。",
-    "errorGeneric": "回報沒有送出，請再試一次，或寄信到 {email}。",
+    "errorGeneric": "回報沒有送出，請再試一次，或到 Discord 告訴我們。",
     "thanksTitle": "謝謝你的回報",
     "thanksBody": "每一則回報我們都會看，並用來讓 wasfun.lol 變得更好。",
     "thanksHome": "回到首頁",
-    "thanksAnother": "再送一則回報"
+    "thanksAnother": "再送一則回報",
+    "reportLink": "這頁有東西不對？告訴我們"
   },
   "guides": {
     "title": "攻略文章",

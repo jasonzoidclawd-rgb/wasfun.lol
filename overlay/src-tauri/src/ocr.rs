@@ -336,6 +336,14 @@ fn assess_card_reading(
     }
 }
 
+/// The site language matching the client's language, when it is one the game and the site share.
+pub fn game_language() -> Option<&'static str> {
+    client_locale_tag()
+        .as_deref()
+        .and_then(game_locale_from_tag)
+        .map(GameLocale::code)
+}
+
 /// The card reader's state for the client's current language.
 pub fn card_reading() -> CardReading {
     let client_locale = client_locale_tag();

@@ -2,9 +2,9 @@ import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FeedbackForm } from "@/components/feedback/FeedbackForm";
-import { feedbackEnabled } from "@/lib/feedback/github";
+import { feedbackEnabled } from "@/lib/feedback/store";
+import { communityLinks } from "@/lib/community/channels";
 import { pageMetadata } from "@/lib/seo/page-metadata";
-import { CONTACT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,14 +15,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /**
  * "Help us improve": the visitor's report form. Reports become issues in the
  * private repository (src/lib/feedback); the visitor sees only this page and
- * the thank-you page. Until the repository token is set, the page gives the
- * contact address instead of a form that could not send.
+ * the thank-you page. A server that cannot store reports shows the Discord
+ * invite instead of a form that could not send (hello@ has no mail server).
  */
 export default async function FeedbackPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("feedback");
   const tn = await getTranslations("nav");
+  const discord = communityLinks(locale).find((link) => link.channel === "discord")!.href;
   return (
     <ClientMessages><section className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
       <div className="bc-kicker">{tn("tools")}</div>
@@ -35,8 +36,8 @@ export default async function FeedbackPage({ params }: { params: Promise<{ local
       ) : (
         <p className="bc-card mt-8 max-w-[720px] p-6 text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
           {t("unavailable")}{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[var(--color-neon-primary)] hover:underline">
-            {CONTACT_EMAIL}
+          <a href={discord} rel="noopener" target="_blank" className="font-medium text-[var(--color-neon-primary)] hover:underline">
+            Discord
           </a>
         </p>
       )}
