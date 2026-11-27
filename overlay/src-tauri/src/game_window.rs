@@ -13,6 +13,7 @@
 
 use crate::calibration::Rect;
 use serde::Serialize;
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 #[cfg(target_os = "macos")]
@@ -131,6 +132,44 @@ impl Placement {
     }
 }
 
+/// How old the follow loop's last look may be for a caller that wants the
+/// window "now" (a screen scan, the foreground question). The loop looks every
+/// `POLL_FRONT` while the game is in front, so there it is always fresher than
+/// this; behind another window the loop is slower and the caller looks itself.
+pub const RECENT_LOOK: Duration = Duration::from_millis(100);
+
+/// The follow loop's last look, absent windows included.
+static LAST_LOOK: Mutex<Option<(Option<GameWindow>, Instant)>> = Mutex::new(None);
+
+/// `last` when it is not older than `max_age` at `now`.
+fn recent_look(
+    last: &Option<(Option<GameWindow>, Instant)>,
+    now: Instant,
+    max_age: Duration,
+) -> Option<Option<GameWindow>> {
+    match last {
+        Some((game, at)) if now.saturating_duration_since(*at) <= max_age => Some(game.clone()),
+        _ => None,
+    }
+}
+
+/// Records what the follow loop just saw.
+fn note_look(game: &Option<GameWindow>) {
+    if let Ok(mut last) = LAST_LOOK.lock() {
+        *last = Some((game.clone(), Instant::now()));
+    }
+}
+
+/// The in-game window now, from the follow loop's last look when that is at
+/// most `RECENT_LOOK` old, and from a look of its own otherwise.
+pub fn find_recent() -> Option<GameWindow> {
+    let recent = LAST_LOOK
+        .lock()
+        .ok()
+        .and_then(|last| recent_look(&last, Instant::now(), RECENT_LOOK));
+    recent.unwrap_or_else(find)
+}
+
 /// The in-game window right now, or `None` when it is absent or minimised.
 #[cfg(target_os = "windows")]
 pub fn find() -> Option<GameWindow> {
@@ -170,7 +209,7 @@ pub fn find_client() -> Option<GameWindow> {
 pub fn get_game_window_state() -> Option<GameWindowState> {
     #[cfg(any(target_os = "windows", target_os = "macos"))]
     {
-        Some(GameWindowState::of(find().as_ref()))
+        Some(GameWindowState::of(find_recent().as_ref()))
     }
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     {
@@ -215,6 +254,7 @@ fn follow_loop(app: tauri::AppHandle) {
     let mut placement = Placement::default();
     loop {
         let game = find();
+        note_look(&game);
 
         if let Some(window) = app.get_webview_window("overlay") {
             // The hide key keeps the overlay off until pressed again.
@@ -324,6 +364,28 @@ mod tests {
 
         // Back in front at the same place a moment later: placed at once.
         assert!(placement.due(&rect, start + POLL_FRONT));
+    }
+
+    #[test]
+    fn a_recent_look_is_reused_and_an_old_or_missing_one_is_not() {
+        let start = Instant::now();
+        let game = Some(window(1920, 1080, true));
+        let last = Some((game.clone(), start));
+
+        assert_eq!(recent_look(&last, start + POLL_FRONT, RECENT_LOOK), Some(game.clone()));
+        assert_eq!(recent_look(&last, start + RECENT_LOOK, RECENT_LOOK), Some(game));
+        assert_eq!(recent_look(&last, start + RECENT_LOOK + Duration::from_millis(1), RECENT_LOOK), None);
+        assert_eq!(recent_look(&None, start, RECENT_LOOK), None);
+
+        // "No window" is an answer too, not a reason to look again.
+        let absent = Some((None, start));
+        assert_eq!(recent_look(&absent, start + POLL_FRONT, RECENT_LOOK), Some(None));
+    }
+
+    #[test]
+    fn the_loop_looks_more_often_than_a_look_stays_recent() {
+        assert!(POLL_FRONT < RECENT_LOOK);
+        assert!(POLL_BEHIND > RECENT_LOOK, "behind another window callers look for themselves");
     }
 
     #[test]

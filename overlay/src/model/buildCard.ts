@@ -197,6 +197,14 @@ export function buildCardVisible(wanted: boolean, lastWantedAt: number, now: num
 }
 
 /**
+ * Whether the card lingers after a change of `wanted`: it does when it was
+ * wanted and no longer is (the linger then ends by a timer, not a clock).
+ */
+export function lingersAfter(wasWanted: boolean, wanted: boolean): boolean {
+  return wasWanted && !wanted;
+}
+
+/**
  * The player's choice for the in-game card (tray: "Build card in game"):
  * `auto` is the shop moments above, `always` keeps it up for the whole game,
  * `hidden` never shows it. The words are the ones the app sends

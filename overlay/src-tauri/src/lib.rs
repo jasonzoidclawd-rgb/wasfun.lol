@@ -423,7 +423,7 @@ async fn scan_pick_screen(
     read_cards: Option<bool>,
 ) -> Result<PickScreenScan, String> {
     let whole = std::time::Instant::now();
-    let game = game_window::find();
+    let game = game_window::find_recent();
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     if !game.as_ref().is_some_and(|game| game.foreground) {
         return Err("League of Legends is not the foreground application".to_string());
@@ -703,7 +703,7 @@ fn get_display_mode() -> display_mode::DisplayMode {
 fn is_league_foreground() -> bool {
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     {
-        game_window::find().is_some_and(|game| game.foreground)
+        game_window::find_recent().is_some_and(|game| game.foreground)
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
@@ -810,8 +810,9 @@ pub fn run() {
             // The tray is the only interface besides the overlay itself.
             tray::build(app.handle())?;
             detection::start_detection_loop(app.handle().clone());
-            // Have the card reader ready before the first pick of the first game.
-            std::thread::spawn(ocr::warm_up);
+            // The card reader is made ready when a Mayhem game is detected
+            // (detection.rs, from champion select on), minutes before the first
+            // pick, so it is not kept in memory from the start of the app.
             game_window::start_follow_loop(app.handle().clone());
             champ_select_window::start_follow_loop(app.handle().clone());
             collector::start_collection_loop(app.handle().clone());

@@ -58,3 +58,12 @@ windows = { version = "0.61", features = [
     "Win32_Storage_Packaging_Appx",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+# Smaller and slightly faster release builds. Thin LTO and one code-generation
+# unit let the compiler see across crates; strip drops the symbol tables.
+# Panics still unwind: a panic in a follow or collection thread ends that
+# thread, not the app.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
