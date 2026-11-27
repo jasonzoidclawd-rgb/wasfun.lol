@@ -107,7 +107,7 @@ export async function ChampionPerformance({
                 <div className="col-span-2 md:col-span-1">
                   <div className="relative h-7" aria-hidden="true">
                     <span className="absolute inset-x-0 top-1/2 h-px bg-[var(--color-border-hover)]" />
-                    <PerformanceTicks positions={stat.values.map(pos)} />
+                    <PerformanceTicks positions={stat.values.map((v) => Math.round(pos(v) * 100) / 100)} />
                     <span
                       className="absolute top-1/2 h-[22px] w-[3px] -translate-x-1/2 -translate-y-1/2 bg-[var(--color-neon-primary)] shadow-[0_0_10px_var(--color-neon-primary)]"
                       style={{ left: `${pos(stat.value)}%` }}
