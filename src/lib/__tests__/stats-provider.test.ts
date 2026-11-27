@@ -3,9 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { describeCatalogSource, describeStatsProvider, getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
 import { getCatalogStatsProvider } from "@/lib/data/catalog-provider";
+import { routing } from "@/i18n/routing";
 
 const ROOT = process.cwd();
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const LOCALES = routing.locales;
 const messages = (l: string) => JSON.parse(readFileSync(path.join(ROOT, "messages", `${l}.json`), "utf-8"));
 const feed = (provider: string | undefined) => ({ provenance: provider === undefined ? {} : { provider } });
 const build = (status: string | undefined) => ({ semantics: status ? { "augments[].winRate": { status } } : {} });

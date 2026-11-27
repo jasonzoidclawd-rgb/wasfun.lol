@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { loadMostPlayedChampions } from "@/lib/augments/augment-champions";
+import { routing } from "@/i18n/routing";
 
 const read = (f: string) => readFileSync(path.join(process.cwd(), f), "utf8");
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "vi", "tr", "pl"];
+const LOCALES = routing.locales;
 
 /**
  * Vitals 2026-11-21..25: 8.3 clicks to another page per 100 augment page views

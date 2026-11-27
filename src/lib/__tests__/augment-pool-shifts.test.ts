@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { computePoolShifts, undocumentedShifts, type PresenceFeed } from "@/lib/augments/pool-shifts";
+import { routing } from "@/i18n/routing";
 
 const feed = (patch: string, dataDate: string, ids: string[], provider = "aramkit"): PresenceFeed => ({
   patch,
@@ -88,7 +89,7 @@ describe("augments that joined or left games, by the statistics", () => {
   });
 
   test("every language labels it without claiming a removal, and the list renders it", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pl", "pt-BR", "ru", "tr", "vi"]) {
+    for (const locale of routing.locales) {
       const m = JSON.parse(readFileSync(path.join(process.cwd(), `messages/${locale}.json`), "utf8")).augList;
       for (const key of ["shiftBadge", "shiftJoined", "shiftLeft"]) expect(m[key], `${locale} augList.${key}`).toBeTruthy();
       expect(m.shiftJoined).toContain("{source}");

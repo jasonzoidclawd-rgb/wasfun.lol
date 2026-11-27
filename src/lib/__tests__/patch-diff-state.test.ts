@@ -3,8 +3,9 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { buildPatchDigest, patchChangeState } from "@/lib/patch-notes/digest";
 import type { PatchNote, PatchNotesData } from "@/lib/types";
+import { routing } from "@/i18n/routing";
 
-const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const locales = routing.locales;
 
 function readMessages(locale: string): Record<string, Record<string, string>> {
   return JSON.parse(
@@ -255,7 +256,7 @@ describe("patch diff state: render paths", () => {
 
     expect(home).not.toMatch(/MetaAtAGlance|changedAugmentCount|changed\.length\}/);
     expect(home).toContain('t("changedNone"');
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    for (const locale of routing.locales) {
       const m = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"));
       expect(m.home.changedNone, locale).toBeTruthy();
     }

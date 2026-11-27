@@ -2,8 +2,9 @@ import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentGuide, guideEntries, sourceHash } from "@/lib/augments/augment-guides";
+import { routing } from "@/i18n/routing";
 
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pl", "pt-BR", "ru", "tr", "vi"];
+const LOCALES = routing.locales;
 const numbers = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).sort();
 
 describe("augment key points", () => {

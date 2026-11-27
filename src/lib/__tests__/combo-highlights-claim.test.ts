@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { isConfirmedLive } from "@/lib/augments/availability";
+import { routing } from "@/i18n/routing";
 
-const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const locales = routing.locales;
 
 type ComboRecord = { champion: string; augment: string; tier: string };
 type CatalogAugment = { slug: string; name: string; availability?: { status?: string } };

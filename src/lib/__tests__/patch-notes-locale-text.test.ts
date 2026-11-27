@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { patchLocaleChain } from "@/i18n/locales";
 import { pickMetricText } from "@/lib/patch-notes/locale-text";
 import type { PatchLocale } from "@/lib/types";
+import { routing } from "@/i18n/routing";
 
 const description = {
   label: "description",
@@ -50,7 +51,7 @@ describe("pickMetricText", () => {
   });
 
   it("has the fold's label in every page language", () => {
-    for (const file of ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pt-BR", "ru", "tr", "vi", "pl"]) {
+    for (const file of routing.locales) {
       const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${file}.json`), "utf8"));
       expect(messages.patchNotes.textEnglishOnly, file).toBeTruthy();
       expect(messages.patchNotes.showEnglishText, file).toBeTruthy();

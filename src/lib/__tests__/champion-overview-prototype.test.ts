@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
+import { routing } from "@/i18n/routing";
 
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
@@ -59,7 +60,7 @@ describe("champion overview prototype convergence", () => {
   });
 
   test("ships the Overview copy in all five supported locales", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    for (const locale of routing.locales) {
       const messages = JSON.parse(read(`messages/${locale}.json`)) as {
         champion: Record<string, string>;
       };

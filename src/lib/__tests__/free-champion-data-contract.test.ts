@@ -10,6 +10,7 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { computeChampionAugmentTable, type ChampionStatsFeed } from "@/lib/champions/champion-stats-detail";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { buildItemIds, computeChampionBuilds, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { routing } from "@/i18n/routing";
 
 /**
  * The free Champion data contract, proved against the real current dataset.
@@ -22,7 +23,7 @@ import { buildItemIds, computeChampionBuilds, resolveBuildItems, type FeedBuilds
  */
 const ROOT = process.cwd();
 const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const LOCALES = routing.locales;
 const RARITIES = ["prismatic", "gold", "silver"] as const;
 
 // Champions with NO curated public S-tier combo teaser. Pool completeness must

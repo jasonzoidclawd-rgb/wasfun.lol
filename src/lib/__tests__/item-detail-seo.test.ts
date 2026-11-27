@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { buildItemDetailJsonLd } from "@/lib/seo/item-detail";
 import { localizedUrl } from "@/lib/site";
 import type { Item } from "@/lib/types";
+import { routing } from "@/i18n/routing";
 
 const ROOT = process.cwd();
 
@@ -155,7 +156,7 @@ describe("item detail structured data", () => {
       "tierBoots",
       "passiveStandardModeNote",
     ];
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    for (const locale of routing.locales) {
       const messages = JSON.parse(
         readFileSync(path.join(ROOT, `messages/${locale}.json`), "utf-8"),
       ) as { items: Record<string, string> };
