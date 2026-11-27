@@ -37,5 +37,9 @@ begin
 end
 $$;
 
+-- New tables made by postgres (migrations, the SQL editor) start without these grants.
+-- pg_default_acl on 2026-11-27 also has a supabase_admin entry for public with the same
+-- grants; postgres cannot change another role's defaults, so a table supabase_admin creates
+-- would still get them (the loop above clears it the next time this file runs).
 alter default privileges for role postgres in schema public
   revoke insert, update, delete, truncate, references, trigger on tables from anon, authenticated;

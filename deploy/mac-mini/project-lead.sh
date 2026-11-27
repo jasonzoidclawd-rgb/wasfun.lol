@@ -45,6 +45,19 @@ if [ "${free_gb:-0}" -lt "${LEAD_MIN_FREE_GB:-10}" ]; then
 fi
 
 cd "$REPO"
+# The model run may not touch the clone's .git/config or hooks (sandbox + deny rules below),
+# and this script's own git commands run with credentials: never run a hook, and stop if the
+# config changed since it was first seen.
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null \
+  GIT_CONFIG_KEY_1=core.fsmonitor GIT_CONFIG_VALUE_1=false
+check_git_config() {
+  local now; now=$(shasum -a 256 "$REPO/.git/config" | cut -d' ' -f1)
+  [ -s "$H/git-config.sha256" ] || echo "$now" > "$H/git-config.sha256"
+  if [ "$now" != "$(cat "$H/git-config.sha256")" ]; then
+    echo "$(stamp) ERROR: $REPO/.git/config changed; nothing runs until Jason checks it"; exit 7
+  fi
+}
+check_git_config
 git fetch -q --prune origin
 git checkout -q --detach origin/main
 git reset -q --hard origin/main
@@ -97,7 +110,7 @@ if [ -n "${LEAD_DRY_RUN:-}" ]; then
 fi
 
 # --- model run, without GitHub credentials --------------------------------------------
-# --setting-sources project,local: Jason's own ~/.claude/settings.json (its Bash allow list,
+# --setting-sources project: Jason's own ~/.claude/settings.json (its Bash allow list,
 # hooks, and advisorModel fable, which cost $0.84 of the first $1.52 run) stays out of the run
 budget=()
 t0=$(date +%s)
@@ -120,7 +133,10 @@ fi
 
 PROMPT="Use the project-lead skill (.claude/skills/project-lead/SKILL.md). Run folder: $RUN. \
 Read $RUN/state.md first. Open lead PRs waiting for review: $open_prs of at most $MAX_OPEN."
-ALLOW="Read,Grep,Glob,Edit,Write,TodoWrite,\
+# file tools reach only the clone and the run folder ("//" = an absolute path; Edit rules
+# cover Write too, and Claude Code ignores Write(path) rules)
+ALLOW="Read(/$REPO/**),Read(/$RUN/**),Edit(/$REPO/**),Edit(/$RUN/**),\
+Grep,Glob,TodoWrite,\
 Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git show *),Bash(git branch *),\
 Bash(git switch *),Bash(git checkout *),Bash(git add *),Bash(git commit *),Bash(git restore *),\
 Bash(git rev-parse *),Bash(git merge-base *),Bash(git grep *),Bash(ls *),Bash(wc *),Bash(jq *),\
@@ -128,15 +144,22 @@ Bash(python3 scripts/run_unit_tests.py *),Bash(python3 -m unittest *),Bash(pytho
 Bash(npx vitest run *),Bash(npm test *),Bash(npx eslint *),Bash(npx tsc *)"
 DENY="Bash(git push *),Bash(git remote *),Bash(git config *),Bash(git add -A*),Bash(git add .),\
 Bash(git add --all*),Bash(git reset --hard *),Bash(gh *),Bash(curl *),Bash(wget *),Bash(ssh *),\
-Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
+Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch,\
+Edit(/$REPO/.git/**),Edit(/$REPO/.claude/settings*)"
 # The allow list lets the run execute code it wrote (npm test, pytest), and that code runs as
 # this user: without a sandbox it could read gh's token or the API key and send them anywhere
 # (red-team finding F3, 2026-11-27). So every Bash command runs in Claude Code's sandbox: no
-# network, no reads of credentials, writes only to the clone, the run folder and TMPDIR, and
-# CLAUDE_CODE_SUBPROCESS_ENV_SCRUB keeps the API key / token out of their environment.
-# Checked 2026-11-27 with a headless canary run (Claude Code 2.1.328): gh config, a denied
-# key file, `gh auth token`, network, a write to ~ and an AWS-style env credential were all
-# blocked; git commit, node and writes in the clone and run folder worked.
+# network, no reads of credentials, writes only to the clone (not its .git/config or hooks),
+# the run folder and TMPDIR; CLAUDE_CODE_SUBPROCESS_ENV_SCRUB asks Claude Code to keep the API
+# key / token out of their environment. The file tools get the same limits as permission rules.
+# --setting-sources project only: an untracked .claude/settings.local.json left in the clone
+# must not add rules to the next run.
+# Measured 2026-11-27 with this command line in a scratch clone (Claude Code 2.1.328): the
+# Read tool on a denied key file, Write to ~, to $H/bin and to .git/hooks, and from a vitest
+# file: reading a denied key and gh's hosts.yml, writing .git/hooks, the network and an
+# AWS-style env credential were all blocked; Write in the clone and run folder, vitest,
+# git switch/add/commit worked. Not measured: the scrub of ANTHROPIC_API_KEY itself (the
+# canary logged in another way), so the pre-push scan below also looks for it.
 cat > "$H/bin/lead-settings.json" <<JSON
 {
   "sandbox": {
@@ -146,9 +169,15 @@ cat > "$H/bin/lead-settings.json" <<JSON
     "autoAllowBashIfSandboxed": false,
     "filesystem": {
       "denyRead": ["$HOME/.config/gh", "$HOME/.ssh", "$HOME/Library/Keychains",
-                   "$H/anthropic-key", "$H/claude-token", "$H/bin", "/etc/wasfun"]
+                   "$H/anthropic-key", "$H/claude-token", "$H/bin", "/etc/wasfun"],
+      "denyWrite": ["$REPO/.git/config", "$REPO/.git/hooks", "$REPO/.git/info",
+                    "$REPO/.claude/settings.json", "$REPO/.claude/settings.local.json"]
     },
     "network": { "allowedDomains": [] }
+  },
+  "permissions": {
+    "deny": ["Read(/$HOME/.config/gh/**)", "Read(/$HOME/.ssh/**)", "Read(/$HOME/Library/Keychains/**)",
+             "Read(/$H/anthropic-key)", "Read(/$H/claude-token)", "Read(/$H/bin/**)", "Read(//etc/wasfun/**)"]
   }
 }
 JSON
@@ -159,7 +188,7 @@ set +e
   env -u GH_TOKEN -u GITHUB_TOKEN GH_CONFIG_DIR="$H/no-gh" GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND=false \
     GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
     CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 \
-    claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project,local \
+    claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project \
       --settings "$H/bin/lead-settings.json" \
       --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
       --output-format json ${budget[@]+"${budget[@]}"} \
@@ -176,6 +205,7 @@ date +%s > "$H/last-run"
 
 # --- push what passes the checks, open draft PRs, report --------------------------------
 cd "$REPO"
+check_git_config
 git checkout -q --detach origin/main 2>/dev/null || true
 git reset -q --hard origin/main; git clean -qfd
 rows=$($PL check --repo "$REPO" --open-prs "$open_prs" --max-open "$MAX_OPEN")
@@ -186,7 +216,10 @@ for s in "${ANTHROPIC_API_KEY:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}" "$(gh auth toke
   [ ${#s} -ge 20 ] && secrets+=(-e "$s")
 done
 for b in $($PL field "$rows" ok); do
-  if [ ${#secrets[@]} -gt 0 ] && git log -p --format= "origin/main..refs/heads/$b" | grep -qF "${secrets[@]}"; then
+  # every object the push would send (blobs, trees, commit messages), not a rendered diff;
+  # grep reads to the end (no -q) so a SIGPIPE under pipefail cannot turn a hit into a pass
+  if [ ${#secrets[@]} -gt 0 ] && git rev-list --objects "origin/main..refs/heads/$b" | cut -d' ' -f1 \
+      | git cat-file --batch | grep -aF "${secrets[@]}" >/dev/null; then
     git update-ref "refs/lead-refused/$RUN_ID/$b" "refs/heads/$b" && git branch -qD "$b"
     prs+=("\`$b\` NOT pushed: it contains a credential"); continue
   fi
