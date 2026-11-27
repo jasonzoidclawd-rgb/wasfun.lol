@@ -1,10 +1,11 @@
 import type { ChampionBandRow, DamageShareRow, OfferRow, RecordRow } from "./build";
 
 /**
- * Reads the member-stats views (supabase/migrations/20261127_member_match_stats.sql)
- * with the service role. Server-only, and called only after the page's member
- * gate passed. Each view is read whole (a few thousand rows at most) and kept
- * for an hour per server process: the views scan the match store on every read.
+ * Reads the member-stats snapshots (materialized views recomputed daily by
+ * pg_cron, supabase/migrations/20261127_member_match_stats_snapshot.sql) with
+ * the service role. Server-only, and called only after the page's member gate
+ * passed. Each is read whole (a few thousand rows at most) and kept for an
+ * hour per server process.
  * A view that cannot be read is null, which the page shows as a gap, never as
  * zero rows.
  */

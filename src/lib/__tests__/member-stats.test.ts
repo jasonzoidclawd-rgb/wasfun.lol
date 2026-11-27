@@ -203,3 +203,24 @@ describe("contracts", () => {
     expect(records.replace(/--.*$/gm, "")).not.toMatch(/damage_taken|self_mitigated/);
   });
 });
+
+describe("daily snapshot", () => {
+  const sql = read("supabase/migrations/20261127_member_match_stats_snapshot.sql");
+  const code = sql.replace(/--.*$/gm, "");
+
+  test("the four views become service-role-only materialized views with the same names", () => {
+    const views = [...code.matchAll(/create materialized view public\.(\w+)/g)].map((m) => m[1]);
+    expect(views.sort()).toEqual(["member_augment_damage_share", "member_augment_offer_counts", "member_champion_bands", "member_match_records"]);
+    for (const view of views) {
+      expect(code).toContain(`drop view if exists public.${view};`);
+      expect(code).toContain(`revoke all on public.${view} from anon, authenticated;`);
+      expect(code).toContain(`refresh materialized view public.${view};`);
+    }
+    expect(code).not.toMatch(/\bwon\b|contributor_won|win/i);
+  });
+
+  test("the refresh runs from pg_cron once a day and no API role can call it", () => {
+    expect(code).toContain("revoke all on function public.refresh_member_stats() from public, anon, authenticated, service_role;");
+    expect(code).toMatch(/cron\.schedule\('member-stats-refresh', '23 3 \* \* \*', 'select public\.refresh_member_stats\(\)'\)/);
+  });
+});
