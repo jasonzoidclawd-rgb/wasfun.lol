@@ -10,6 +10,7 @@ import { RefreshVitals } from "./RefreshVitals";
 import { MarkInternalVisitor } from "./MarkInternalVisitor";
 import { BehaviorSection, RetentionSection } from "./BehaviorSections";
 import { ChannelsSection } from "./ChannelsSection";
+import { OverlayDataSection } from "./OverlayDataSection";
 import { DemographicsSection } from "./DemographicsSection";
 import { summarize } from "@/lib/vitals/summary";
 import type { RevenueReading } from "@/lib/vitals/revenue";
@@ -121,7 +122,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels, demographics } = await loadVitals(days, country);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels, demographics, overlayData } = await loadVitals(days, country);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -293,6 +294,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <div><dt>{copy.gradedDevices}</dt><dd>{show(activity.gradedDevices)}</dd></div>
           <div><dt>{copy.repeatDevices}</dt><dd>{show(activity.repeatDevices)}</dd></div>
         </dl>
+        <OverlayDataSection data={overlayData} />
         <details className={styles.releaseDetails}>
           <summary>{copy.downloadsTrend}</summary>
           <div className={styles.pair}>
