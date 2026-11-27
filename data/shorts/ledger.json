@@ -1305,15 +1305,15 @@
   },
   {
     "id": "ekko-game",
-    "text": "26.23 同一場大混戰（1305 秒，21:45）：艾克 21 殺 13 死 14 助攻，所屬隊伍獲勝並於 1305 秒結束比賽；增幅為巫妖思維、全面擊潰、法術逬裂、靈活轉換（欄位順序非選取順序；UNRESOLVED：法術逬裂強化哪一個艾克技能在資料中為 runtime 欄位，未確認）；終局六件裝備為暮夜與黎明、海克斯科技槍刃、黯影之炎、貪婪護脛、雷霆風暴、死亡之帽。UNRESOLVED：主堡實際爆破動畫秒數需看回放確認。",
+    "text": "26.23 同一場大混戰（1305 秒，21:45）：艾克 21 殺 13 死 14 助攻，所屬隊伍獲勝並於 1305 秒結束比賽；增幅為巫妖思維、全面擊潰、法術逬裂、靈活轉換（欄位順序非選取順序；UNRESOLVED：法術逬裂強化哪一個艾克技能在資料中為 runtime 欄位，未確認）；終局六件裝備為暮夜與黎明、海克斯科技槍刃、黯影之炎、貪婪護脛、雷霆風暴、死亡之帽。回放畫面實測：主堡爆破閃光約在 1304.8 秒（10 fps 抽格，含對時誤差約 ±0.2 秒），約 1307 秒出現「勝利」。",
     "source_kind": "owner_in_game",
-    "source_ref": "Replay file TW2-466606679.rofl (game version 16.23.841.8428) header statsJson, Ekko row: CHAMPIONS_KILLED 21, NUM_DEATHS 13, ASSISTS 14, WIN Win, TIME_PLAYED 1305, PLAYER_AUGMENT_1-4 3094/3116/2072/1205, ITEM0-5 2510/3146/4645/3008/4646/3089; /lol-match-history/v1/games/466606679: gameVersion 16.23.841.8428, gameMode KIWI, gameDuration 1305, Ekko win true; augment names from public/data/augments.json names (Riot stringtable), item names from the zh_TW client /lol-game-data/assets/v1/items.json. Nexus: the timeline has no nexus event (BUILDING_KILL only up to the second nexus turret at 1296.355 s); the nexus falls between 1296.4 and 1305 s, UNRESOLVED until the footage.",
+    "source_ref": "Replay file TW2-466606679.rofl (game version 16.23.841.8428) header statsJson, Ekko row: CHAMPIONS_KILLED 21, NUM_DEATHS 13, ASSISTS 14, WIN Win, TIME_PLAYED 1305, PLAYER_AUGMENT_1-4 3094/3116/2072/1205, ITEM0-5 2510/3146/4645/3008/4646/3089; /lol-match-history/v1/games/466606679: gameVersion 16.23.841.8428, gameMode KIWI, gameDuration 1305, Ekko win true; augment names from public/data/augments.json names (Riot stringtable), item names from the zh_TW client /lol-game-data/assets/v1/items.json. Nexus: the timeline has no nexus event (BUILDING_KILL only up to the second nexus turret at 1296.355 s); the nexus falls between 1296.4 and 1305 s, measured in the replay footage (.shorts-review/ekko-2623/466606679/rumble-camera-0442-0455Z/ekko-t1272-1310, 10 fps frames 32.4-33.6 s): explosion flash at clip 32.8 s = game ~1304.8 s. 片段對時：每段錄影的遊戲起點由兩種方法量出並互相吻合——遊戲公告橫幅出現秒數（2 fps 抽格）與腳本鏡頭關鍵格的平移速度（相位相關）：ekko-1084 起點 1083.5、ekko-1147 起點 1147.3、ekko-1272 起點 1272.0；結尾片段與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒）。",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   },
   {
     "id": "ekko-tank-outlier",
-    "text": "26.23 同一場大混戰：定位刺客的艾克總承傷 66,528 全場第一（第二名 51,457，1.29 倍），物理承傷 39,219 全場第一（第二名 19,257，2.04 倍），承受英雄傷害 58,556 全場第一（第二名 48,221，1.21 倍）。UNRESOLVED：尚未觀看回放，開場片段進場時血量與站位未確認。",
+    "text": "26.23 同一場大混戰：定位刺客的艾克總承傷 66,528 全場第一（第二名 51,457，1.29 倍），物理承傷 39,219 全場第一（第二名 19,257，2.04 倍），承受英雄傷害 58,556 全場第一（第二名 48,221，1.21 倍）。UNRESOLVED：已看回放，但畫面無法辨認哪條血條是艾克（Replay API 指定鏡頭跟隨無效、名稱隱藏），開場片段進場血量與站位仍未確認。",
     "source_kind": "owner_in_game",
     "source_ref": "python3 scripts/replay_clips.py outliers --rofl TW2-466606679.rofl --champion ekko (all ten header rows): TOTAL_DAMAGE_TAKEN value 66528 runnerUp 51457 times 1.29, PHYSICAL_DAMAGE_TAKEN value 39219 runnerUp 19257 times 2.04, TOTAL_DAMAGE_TAKEN_FROM_CHAMPIONS value 58556 runnerUp 48221 times 1.21; Replay file TW2-466606679.rofl header statsJson, Ekko row: TOTAL_DAMAGE_TAKEN 66528, PHYSICAL_DAMAGE_TAKEN 39219, TOTAL_DAMAGE_TAKEN_FROM_CHAMPIONS 58556. \"刺客\" (assassin): the zh_TW client champion-summary.json id 245 roles [\"assassin\",\"mage\"], read 2026-11-27. All ten rows of the replay header checked: Ekko is first in all three taken-damage stats.",
     "checked_at": "2026-11-27",
@@ -1321,9 +1321,9 @@
   },
   {
     "id": "ekko-solo-1097",
-    "text": "26.23 同一場大混戰 1097.639 秒（18:17）：艾克於座標 (9795, 9021) 擊殺一名敵人，assists 為空陣列（沒有隊友助攻的單殺）；6.6 秒後於 1104.236 秒陣亡。UNRESOLVED：尚未觀看回放畫面，交戰進場血量、是否殘血、敵我人數、誰追誰、施放技能，以及定格懸念的確切秒數與鏡頭焦點皆未確認。",
+    "text": "26.23 同一場大混戰 1097.639 秒（18:17）：艾克於座標 (9795, 9021) 擊殺一名敵人，assists 為空陣列（沒有隊友助攻的單殺）；6.6 秒後於 1104.236 秒陣亡。回放畫面實測：遊戲公告「艾克 擊殺了」一名敵人約在 1099.5 秒出現（排在「紅方防禦塔已被摧毀」公告之後）；定格選在 1091.0 秒（紅方防禦塔旁交戰），但該格無法辨認哪一位是艾克。1104.236 秒陣亡不在錄影內（錄影當機，搶救檔只到約 1103.8 秒）。UNRESOLVED：交戰進場血量、是否殘血、誰追誰、施放技能未確認。",
     "source_kind": "owner_in_game",
-    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27): t 1097.639 killer EKKO victim enemy ekko_role killer assists [] x 9795 y 9021; t 1104.236 killer enemy victim EKKO ekko_role victim.",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27): t 1097.639 killer EKKO victim enemy ekko_role killer assists [] x 9795 y 9021; t 1104.236 killer enemy victim EKKO ekko_role victim. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時：每段錄影的遊戲起點由兩種方法量出並互相吻合——遊戲公告橫幅出現秒數（2 fps 抽格）與腳本鏡頭關鍵格的平移速度（相位相關）：ekko-1084 起點 1083.5、ekko-1147 起點 1147.3、ekko-1272 起點 1272.0；結尾片段與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒）。",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   },
@@ -1345,9 +1345,9 @@
   },
   {
     "id": "ekko-quadra",
-    "text": "26.23 同一場大混戰 1153.101 至 1163.877 秒（19:13–19:23）：艾克在 10.78 秒內連拿四殺（前兩殺間隔 2.61 秒，其中 1155.707 秒無隊友助攻；第三殺 1161.371 秒、第四殺 1163.877 秒），全場共 1 次四殺；1169.364 秒陣亡並於 1169.464 秒再獲 1 次助攻。UNRESOLVED：尚未觀看回放畫面，四殺期間血量變化、誰追誰、使用技能與四殺遊戲公告出現確切秒數／位置皆未確認。",
+    "text": "26.23 同一場大混戰 1153.101 至 1163.877 秒（19:13–19:23）：艾克在 10.78 秒內連拿四殺（前兩殺間隔 2.61 秒，其中 1155.707 秒無隊友助攻；第三殺 1161.371 秒、第四殺 1163.877 秒），全場共 1 次四殺；1169.364 秒陣亡並於 1169.464 秒再獲 1 次助攻。回放畫面實測（2 fps 抽格）：遊戲公告「艾克 擊殺了」約 1153.3 秒、「雙殺」約 1155.8 秒、「三連殺」約 1161.8 秒、「四連殺」約 1164.3 秒，畫面上方中央；1169.8 秒前後出現以艾克為被擊殺者的「終止擊殺」。UNRESOLVED：四殺期間血量變化、誰追誰、使用技能未確認。",
     "source_kind": "owner_in_game",
-    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27) t 1153.101 / 1155.707 (assists []) / 1161.371 / 1163.877 killer EKKO, t 1169.364 victim EKKO, t 1169.464 assist EKKO; replay_clips.py record --game 466606679 --champion ekko --dry-run multikills[3] start 1147.1 end 1170.9; the TW2-466606679.rofl header Ekko row QUADRA_KILLS 1, LARGEST_MULTI_KILL 4.",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27) t 1153.101 / 1155.707 (assists []) / 1161.371 / 1163.877 killer EKKO, t 1169.364 victim EKKO, t 1169.464 assist EKKO; replay_clips.py record --game 466606679 --champion ekko --dry-run multikills[3] start 1147.1 end 1170.9; the TW2-466606679.rofl header Ekko row QUADRA_KILLS 1, LARGEST_MULTI_KILL 4. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時：每段錄影的遊戲起點由兩種方法量出並互相吻合——遊戲公告橫幅出現秒數（2 fps 抽格）與腳本鏡頭關鍵格的平移速度（相位相關）：ekko-1084 起點 1083.5、ekko-1147 起點 1147.3、ekko-1272 起點 1272.0；結尾片段與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒）。",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   },
@@ -1369,9 +1369,9 @@
   },
   {
     "id": "ekko-triple",
-    "text": "26.23 同一場大混戰 1284.552 至 1289.095 秒（21:24–21:29）：艾克於最後一波團戰在 4.54 秒內連拿三殺（前兩殺間隔 1.51 秒，座標從 (10721, 10969) 推進至 (11666, 11543)），全場共 2 次三殺；隨後於 1289.905 秒陣亡，隊伍於 1305 秒獲勝。UNRESOLVED：尚未觀看回放畫面，三殺期間血量、誰追誰、使用技能與三殺遊戲公告出現確切秒數／位置皆未確認。",
+    "text": "26.23 同一場大混戰 1284.552 至 1289.095 秒（21:24–21:29）：艾克於最後一波團戰在 4.54 秒內連拿三殺（前兩殺間隔 1.51 秒，座標從 (10721, 10969) 推進至 (11666, 11543)），全場共 2 次三殺；隨後於 1289.905 秒陣亡，隊伍於 1305 秒獲勝。回放畫面實測（2 fps 抽格）：艾克的「雙殺」公告約 1287.0 秒出現（排在另一名玩家的雙殺公告之後），「三連殺」約 1293.0 秒出現（排在「紅方防禦塔已被摧毀」之後），畫面上方中央；1289.905 秒陣亡在公告中未見。UNRESOLVED：三殺期間血量、誰追誰、使用技能未確認。",
     "source_kind": "owner_in_game",
-    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27) t 1284.552 / 1286.065 / 1289.095 killer EKKO, t 1289.905 victim EKKO, t 1305 game_end ekko_team_won true; replay_clips.py record --game 466606679 --champion ekko --dry-run multikills[4] start 1278.6 end 1296.1; the TW2-466606679.rofl header Ekko row TRIPLE_KILLS 2.",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27) t 1284.552 / 1286.065 / 1289.095 killer EKKO, t 1289.905 victim EKKO, t 1305 game_end ekko_team_won true; replay_clips.py record --game 466606679 --champion ekko --dry-run multikills[4] start 1278.6 end 1296.1; the TW2-466606679.rofl header Ekko row TRIPLE_KILLS 2. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時：每段錄影的遊戲起點由兩種方法量出並互相吻合——遊戲公告橫幅出現秒數（2 fps 抽格）與腳本鏡頭關鍵格的平移速度（相位相關）：ekko-1084 起點 1083.5、ekko-1147 起點 1147.3、ekko-1272 起點 1272.0；結尾片段與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒）。",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   },
@@ -1385,9 +1385,9 @@
   },
   {
     "id": "ekko-kills",
-    "text": "本片收錄艾克的 8 次親手擊殺時間（遊戲秒數）：1097.639（無助攻單殺）、1153.101、1155.707、1161.371、1163.877（四殺）、1284.552、1286.065、1289.095（三殺）。UNRESOLVED：各擊殺在錄影畫面中對應的遊戲公告實際彈出秒數需待錄影抽格核對。",
+    "text": "本片收錄艾克的 8 次親手擊殺時間（遊戲秒數）：1097.639（無助攻單殺）、1153.101、1155.707、1161.371、1163.877（四殺）、1284.552、1286.065、1289.095（三殺）。回放畫面實測公告秒數（2 fps）：1099.5（排隊延後）、1153.3、1155.8、1161.8、1164.3、1287.0（雙殺，1284.552 那一殺沒有單獨公告）、1293.0（三連殺，排隊延後）。",
     "source_kind": "owner_in_game",
-    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events with killer EKKO at t 1097.639, 1153.101, 1155.707, 1161.371, 1163.877, 1284.552, 1286.065, 1289.095.",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events with killer EKKO at t 1097.639, 1153.101, 1155.707, 1161.371, 1163.877, 1284.552, 1286.065, 1289.095. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時：每段錄影的遊戲起點由兩種方法量出並互相吻合——遊戲公告橫幅出現秒數（2 fps 抽格）與腳本鏡頭關鍵格的平移速度（相位相關）：ekko-1084 起點 1083.5、ekko-1147 起點 1147.3、ekko-1272 起點 1272.0；結尾片段與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒）。",
     "checked_at": "2026-11-27",
     "patch": "26.23"
   }

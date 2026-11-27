@@ -7,10 +7,11 @@
   "voice": "zh-TW-HsiaoChenNeural",
   "rate": "+15%",
   "clip_starts": {
-    "ekko-1084.webm": 1084.0,
+    "ekko-1084.webm": 1083.5,
     "ekko-freeze-1091.webm": 1091.0,
-    "ekko-1147.webm": 1147.1,
-    "ekko-1272.webm": 1272.0
+    "ekko-1147.webm": 1147.3,
+    "ekko-1272.webm": 1272.0,
+    "ekko-1272-end.webm": 1272.0
   },
   "kills": {
     "claim": "ekko-kills",
@@ -29,7 +30,7 @@
     {
       "kind": "clip",
       "clip": "ekko-1084.webm",
-      "from": 2.8,
+      "from": 3.3,
       "seconds": 2.2,
       "say": "刺客艾克，這場承傷全場第一 [[c:ekko-tank-outlier]]",
       "sub": "刺客艾克，*承傷 66,528* 全場第一 [[c:ekko-tank-outlier]]",
@@ -41,7 +42,7 @@
     {
       "kind": "clip",
       "clip": "ekko-1084.webm",
-      "from": 5.0,
+      "from": 5.5,
       "seconds": 2.0,
       "say": "十八分鐘這波，沒人助攻 [[c:ekko-solo-1097]]",
       "sub": "18 分鐘這波，*沒人助攻* [[c:ekko-solo-1097]]"
@@ -56,8 +57,8 @@
       "zoom": {
         "scale": 1.6,
         "focus": [
-          0.5,
-          0.5
+          0.37,
+          0.55
         ],
         "at": 0.0
       }
@@ -65,7 +66,7 @@
     {
       "kind": "clip",
       "clip": "ekko-1084.webm",
-      "from": 7.0,
+      "from": 7.5,
       "seconds": 3.2,
       "say": "暮夜與黎明：技能後普攻回血，多一次命中效果 [[c:ekko-item-dusk-dawn]]",
       "sub": "暮夜與黎明：技能後普攻*回血*＋額外命中效果 [[c:ekko-item-dusk-dawn]]",
@@ -87,7 +88,7 @@
     {
       "kind": "clip",
       "clip": "ekko-1084.webm",
-      "from": 10.2,
+      "from": 10.7,
       "seconds": 2.6,
       "say": "海克斯科技槍刃：百分之十全能吸血 [[c:ekko-item-gunblade]]",
       "sub": "海克斯科技槍刃：*10%* 全能吸血 [[c:ekko-item-gunblade]]",
@@ -108,15 +109,15 @@
     {
       "kind": "clip",
       "clip": "ekko-1084.webm",
-      "from": 12.8,
-      "seconds": 3.0,
+      "from": 13.3,
+      "seconds": 4.2,
       "sub": "沒有助攻，直接*單殺* [[c:ekko-solo-1097]]"
     },
     {
       "kind": "clip",
       "clip": "ekko-1147.webm",
-      "from": 2.9,
-      "seconds": 2.6,
+      "from": 2.6,
+      "seconds": 2.7,
       "say": "十九分鐘，團戰爆發 [[c:ekko-quadra]]",
       "sub": "19 分鐘，團戰*爆發* [[c:ekko-quadra]]",
       "transition": "whip"
@@ -124,14 +125,14 @@
     {
       "kind": "clip",
       "clip": "ekko-1147.webm",
-      "from": 5.5,
+      "from": 5.3,
       "seconds": 5.8,
       "sub": "三秒內*雙殺* [[c:ekko-quadra]]"
     },
     {
       "kind": "clip",
       "clip": "ekko-1147.webm",
-      "from": 11.3,
+      "from": 11.1,
       "seconds": 2.5,
       "say": "還沒停手，繼續殺 [[c:ekko-quadra]]",
       "sub": "還沒停手，*繼續殺* [[c:ekko-quadra]]"
@@ -139,14 +140,14 @@
     {
       "kind": "clip",
       "clip": "ekko-1147.webm",
-      "from": 13.8,
+      "from": 13.6,
       "seconds": 2.6,
       "sub": "三殺 [[c:ekko-quadra]]"
     },
     {
       "kind": "clip",
       "clip": "ekko-1147.webm",
-      "from": 16.4,
+      "from": 16.2,
       "seconds": 5.5,
       "sub": "十一秒內*四殺* [[c:ekko-quadra]]",
       "zoom": {
@@ -226,15 +227,15 @@
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 28.8,
+      "clip": "ekko-1272-end.webm",
+      "from": 32.3,
       "seconds": 1.7,
       "sub": "推爆主堡，拿下*勝利* [[c:ekko-game]]"
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 30.5,
+      "clip": "ekko-1272-end.webm",
+      "from": 34.0,
       "seconds": 2.5,
       "say": "艾克拿到全面擊潰，你會出槍刃嗎？",
       "sub": "艾克拿*全面擊潰*，你會出*槍刃*嗎？"
