@@ -1,0 +1,246 @@
+{
+  "header": [
+    "When Ekko gets [[c:ekko-game]]",
+    "Take'em Down Down Down [[c:ekko-game]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "clip_starts": {
+    "ekko-1084.webm": 1083.5,
+    "ekko-freeze-1089.webm": 1089.1,
+    "ekko-1147.webm": 1147.3,
+    "ekko-follow-1272.webm": 1271.9,
+    "ekko-1272-end.webm": 1272.0
+  },
+  "kills": {
+    "claim": "ekko-kills",
+    "times": [
+      1097.639,
+      1153.101,
+      1155.707,
+      1161.371,
+      1163.877,
+      1284.552,
+      1286.065,
+      1289.095
+    ]
+  },
+  "caption_width": 40,
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 0.6,
+      "seconds": 2.7,
+      "say": "Assassin Ekko took the most damage in the game. [[c:ekko-tank-outlier]]",
+      "sub": "Assassin Ekko: *66,528 taken*, most in game [[c:ekko-tank-outlier]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/pulsefire/em_pulsefire_ekko_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 3.3,
+      "seconds": 2.3,
+      "say": "Minute eighteen. No assists. [[c:ekko-solo-1097]]",
+      "sub": "18 min, *no assists* [[c:ekko-solo-1097]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-freeze-1089.webm",
+      "from": 0.0,
+      "seconds": 1.4,
+      "say": "Live, or die?",
+      "sub": "*Live*, or *die*?",
+      "zoom": {
+        "scale": 1.6,
+        "focus": [
+          0.3,
+          0.5
+        ],
+        "at": 0.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 5.6,
+      "seconds": 3.9,
+      "say": "Dusk and Dawn: after a spell, his next hit heals. [[c:ekko-item-dusk-dawn]]",
+      "sub": "Dusk and Dawn: attack after ability *heals*, extra on-hit [[c:ekko-item-dusk-dawn]]",
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2510.png",
+            "name": "Dusk and Dawn [[c:ekko-item-dusk-dawn]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3146.png",
+            "name": "Hextech Gunblade [[c:ekko-item-gunblade]]"
+          }
+        ]
+      },
+      "transition": "flash"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 9.5,
+      "seconds": 3.1,
+      "say": "Hextech Gunblade: ten percent omnivamp. [[c:ekko-item-gunblade]]",
+      "sub": "Hextech Gunblade: *10%* omnivamp [[c:ekko-item-gunblade]]",
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2510.png",
+            "name": "Dusk and Dawn [[c:ekko-item-dusk-dawn]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3146.png",
+            "name": "Hextech Gunblade [[c:ekko-item-gunblade]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 12.6,
+      "seconds": 4.9,
+      "sub": "No assists: a *solo kill* [[c:ekko-solo-1097]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 2.6,
+      "seconds": 2.7,
+      "say": "Minute nineteen: the fight breaks out. [[c:ekko-quadra]]",
+      "sub": "19 min, the fight *breaks out* [[c:ekko-quadra]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 5.3,
+      "seconds": 5.8,
+      "sub": "*Double kill* in 3 s [[c:ekko-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 11.1,
+      "seconds": 2.5,
+      "say": "He's not done. [[c:ekko-quadra]]",
+      "sub": "Not done, *keeps killing* [[c:ekko-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 13.6,
+      "seconds": 2.6,
+      "sub": "Triple [[c:ekko-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 16.2,
+      "seconds": 6.0,
+      "sub": "*Quadra kill* in 11 s [[c:ekko-quadra]]",
+      "zoom": {
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.2
+        ],
+        "at": 0.8
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-follow-1272.webm",
+      "from": 2.9,
+      "seconds": 2.8,
+      "say": "Take'em Down: hits and abilities stack to five. [[c:takeem-down]]",
+      "sub": "*Take'em Down*: attacks & abilities stack to 5 [[c:takeem-down]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/takeemdowndowndown_large.png",
+        "text": "5 stacks → 17% missing-health dmg [[c:takeem-down]]",
+        "at": 0.2
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-follow-1272.webm",
+      "from": 5.7,
+      "seconds": 3.4,
+      "say": "It bursts seventeen percent missing health, and heals. [[c:takeem-down]]",
+      "sub": "Bursts *17%* missing health, heals *67%* of it [[c:takeem-down]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/takeemdowndowndown_large.png",
+        "text": "Heals 67% of it (melee) [[c:takeem-down]]",
+        "at": 0.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-follow-1272.webm",
+      "from": 9.1,
+      "seconds": 3.0,
+      "say": "Omnivamp plus Take'em Down: the last fight. [[c:ekko-build-synergy]]",
+      "sub": "Omnivamp + *Take'em Down*: the last fight [[c:ekko-build-synergy]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-follow-1272.webm",
+      "from": 12.1,
+      "seconds": 5.5,
+      "sub": "*Double kill* in 2 s [[c:ekko-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-follow-1272.webm",
+      "from": 17.6,
+      "seconds": 6.5,
+      "sub": "*Triple kill* in 4.5 s [[c:ekko-triple]]",
+      "zoom": {
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.2
+        ],
+        "at": 3.5
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-follow-1272.webm",
+      "from": 24.1,
+      "seconds": 2.9,
+      "say": "Sixty-eight thousand damage: most in the game. [[c:ekko-endgame-stats]]",
+      "sub": "Damage *68,450*, most; healed *25,465* [[c:ekko-endgame-stats]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272-end.webm",
+      "from": 32.3,
+      "seconds": 1.7,
+      "sub": "Nexus down: *Victory* [[c:ekko-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272-end.webm",
+      "from": 34.0,
+      "seconds": 2.8,
+      "say": "Ekko with Take'em Down. Would you build Gunblade?",
+      "sub": "Ekko with *Take'em Down*: would you build *Gunblade*?"
+    }
+  ],
+  "guide": "/augments/takeem-down-down-down"
+}

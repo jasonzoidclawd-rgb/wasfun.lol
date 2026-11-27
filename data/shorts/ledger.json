@@ -1302,5 +1302,253 @@
     "source_ref": "The running client's /lol-match-history/v1/game-timelines/466586879 CHAMPION_KILL events with killerId 8 (Fiora), read 2026-11-27. Fiora died at 92.7, 156.1, 209.7, 253.0, 325.1, 367.7, 484.9, 539.3 s. Team kills 37, Fiora killer or assister in 30. Replay recordings read by one reader (not a second check): window 428–466 shows 菲歐拉 擊殺了 厄薩斯 about 446, 雙殺 about 451, 三連殺 about 457; window 600–639 shows 菲歐拉 擊殺了 雷茲 about 614, 雙殺 about 617, 三連殺 about 620, 四連殺 about 627 (banners trail the kill events by 0–3 s).",
     "checked_at": "2026-11-27",
     "patch": "26.23"
+  },
+  {
+    "id": "ekko-game",
+    "text": "26.23 同一場大混戰（1305 秒，21:45）：艾克 21 殺 13 死 14 助攻，所屬隊伍獲勝並於 1305 秒結束比賽；增幅為巫妖思維、全面擊潰、法術逬裂、靈活轉換（欄位順序非選取順序；UNRESOLVED：法術逬裂強化哪一個艾克技能在資料中為 runtime 欄位，未確認）；終局六件裝備為暮夜與黎明、海克斯科技槍刃、黯影之炎、貪婪護脛、雷霆風暴、死亡之帽。回放畫面實測：主堡爆破閃光約在 1304.8 秒（10 fps 抽格，含對時誤差約 ±0.2 秒），約 1307 秒出現「勝利」。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Replay file TW2-466606679.rofl (game version 16.23.841.8428) header statsJson, Ekko row: CHAMPIONS_KILLED 21, NUM_DEATHS 13, ASSISTS 14, WIN Win, TIME_PLAYED 1305, PLAYER_AUGMENT_1-4 3094/3116/2072/1205, ITEM0-5 2510/3146/4645/3008/4646/3089; /lol-match-history/v1/games/466606679: gameVersion 16.23.841.8428, gameMode KIWI, gameDuration 1305, Ekko win true; augment names from public/data/augments.json names (Riot stringtable), item names from the zh_TW client /lol-game-data/assets/v1/items.json. Nexus: the timeline has no nexus event (BUILDING_KILL only up to the second nexus turret at 1296.355 s); the nexus falls between 1296.4 and 1305 s, measured in the replay footage (.shorts-review/ekko-2623/466606679/rumble-camera-0442-0455Z/ekko-t1272-1310, 10 fps frames 32.4-33.6 s): explosion flash at clip 32.8 s = game ~1304.8 s. 片段對時（逐段）：ekko-1147 起點 1147.3——四次擊殺公告與以艾克為被擊殺者的「終止擊殺」公告（2 fps）把起點夾在 1147.21–1147.37，腳本鏡頭平移相關最佳值 1147.1（相關係數 0.61，弱），兩者差 0.2 秒以內；ekko-1084 起點 1083.5 只靠鏡頭平移相關（0.88），公告排在防禦塔公告之後，只給出下限 1081.6；ekko-1272（seqcam，v2 用）起點 1272.0 靠鏡頭平移相關（0.89），公告只給出下限 1271.1，相符；結尾片段 ekko-1272-end 與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒，相關 0.76）。v3 的 21:12–21:39 段改用跟隨鏡頭片段 ekko-follow-1272（.shorts-review/ekko-2623/466606679/follow/ekko-1272）：起點 1271.9——跟隨軌跡的鏡頭平移相關最佳 1271.8–1272.0（0.60），且鏡頭在片段 18.0 秒停住（軌跡在艾克 1289.905 秒陣亡後不再移動），兩者相符。",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-tank-outlier",
+    "text": "26.23 同一場大混戰：定位刺客的艾克總承傷 66,528 全場第一（第二名 51,457，1.29 倍），物理承傷 39,219 全場第一（第二名 19,257，2.04 倍），承受英雄傷害 58,556 全場第一（第二名 48,221，1.21 倍）。UNRESOLVED：已看回放，但畫面無法辨認哪條血條是艾克（Replay API 指定鏡頭跟隨無效、名稱隱藏），開場片段進場血量與站位仍未確認。",
+    "source_kind": "owner_in_game",
+    "source_ref": "python3 scripts/replay_clips.py outliers --rofl TW2-466606679.rofl --champion ekko (all ten header rows): TOTAL_DAMAGE_TAKEN value 66528 runnerUp 51457 times 1.29, PHYSICAL_DAMAGE_TAKEN value 39219 runnerUp 19257 times 2.04, TOTAL_DAMAGE_TAKEN_FROM_CHAMPIONS value 58556 runnerUp 48221 times 1.21; Replay file TW2-466606679.rofl header statsJson, Ekko row: TOTAL_DAMAGE_TAKEN 66528, PHYSICAL_DAMAGE_TAKEN 39219, TOTAL_DAMAGE_TAKEN_FROM_CHAMPIONS 58556. \"刺客\" (assassin): the zh_TW client champion-summary.json id 245 roles [\"assassin\",\"mage\"], read 2026-11-27. All ten rows of the replay header checked: Ekko is first in all three taken-damage stats.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-solo-1097",
+    "text": "26.23 同一場大混戰 1097.639 秒（18:17）：艾克於座標 (9795, 9021) 擊殺一名敵人，assists 為空陣列（沒有隊友助攻的單殺）；6.6 秒後於 1104.236 秒陣亡。回放畫面實測：遊戲公告「艾克 擊殺了」一名敵人約在 1099.5 秒出現（排在「紅方防禦塔已被摧毀」公告之後）；定格改在 1089.1 秒（與前後片段接續；原稿 1091.0 秒），畫面為紅方防禦塔旁交戰，但該格無法辨認哪一位是艾克。1104.236 秒陣亡不在錄影內（錄影當機，搶救檔只到約 1103.8 秒）。UNRESOLVED：交戰進場血量、是否殘血、誰追誰、施放技能未確認。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27): t 1097.639 killer EKKO victim enemy ekko_role killer assists [] x 9795 y 9021; t 1104.236 killer enemy victim EKKO ekko_role victim. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時（逐段）：ekko-1147 起點 1147.3——四次擊殺公告與以艾克為被擊殺者的「終止擊殺」公告（2 fps）把起點夾在 1147.21–1147.37，腳本鏡頭平移相關最佳值 1147.1（相關係數 0.61，弱），兩者差 0.2 秒以內；ekko-1084 起點 1083.5 只靠鏡頭平移相關（0.88），公告排在防禦塔公告之後，只給出下限 1081.6；ekko-1272（seqcam，v2 用）起點 1272.0 靠鏡頭平移相關（0.89），公告只給出下限 1271.1，相符；結尾片段 ekko-1272-end 與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒，相關 0.76）。v3 的 21:12–21:39 段改用跟隨鏡頭片段 ekko-follow-1272（.shorts-review/ekko-2623/466606679/follow/ekko-1272）：起點 1271.9——跟隨軌跡的鏡頭平移相關最佳 1271.8–1272.0（0.60），且鏡頭在片段 18.0 秒停住（軌跡在艾克 1289.905 秒陣亡後不再移動），兩者相符。",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-item-dusk-dawn",
+    "text": "暮夜與黎明提供 300 生命、60 魔攻、20 技能加速、20% 攻速；被動「魔法彎刀」（1.5 秒冷卻）：使用技能後，下一次普攻造成 10% 魔攻加 75% 基礎物攻的額外魔法傷害、治療自身 10% 魔攻加 3% 額外生命，並額外再附加一次命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json items id 2510 (Dusk and Dawn / 暮夜與黎明) tooltip_zh_TW stats & text: FlatHPPoolMod 300, FlatMagicDamageMod 60, AbilityHasteMod 20, PercentAttackSpeedMod 20, Spellblade Cooldown 1.5s, SpellbladeDamage 0.1 ap + 0.75 base_ad, SpellbladeHealing 0.1 ap + 0.03 bonus_health, applies On-Hit an additional time.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-item-gunblade",
+    "text": "海克斯科技槍刃提供 80 魔攻、40 物攻與 10% 全能吸血；主動「閃電霹靂」（60 秒冷卻）電擊目標敵方英雄，造成 175 至 253（依等級）加 30% 魔攻的魔法傷害，並在 1.5 秒內緩速 25%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json items id 3146 (Hextech Gunblade / 海克斯科技槍刃) tooltip_zh_TW stats & text: FlatMagicDamageMod 80, FlatPhysicalDamageMod 40, PercentOmnivampMod 10, Active Cooldown 60s, ActiveDamage lv [175, 253] + 0.3 ap, SlowAmount 25% for 1.5s.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-quadra",
+    "text": "26.23 同一場大混戰 1153.101 至 1163.877 秒（19:13–19:23）：艾克在 10.78 秒內連拿四殺（前兩殺間隔 2.61 秒，其中 1155.707 秒無隊友助攻；第三殺 1161.371 秒、第四殺 1163.877 秒），全場共 1 次四殺；1169.364 秒陣亡並於 1169.464 秒再獲 1 次助攻。回放畫面實測（2 fps 抽格）：遊戲公告「艾克 擊殺了」約 1153.3 秒、「雙殺」約 1155.8 秒、「三連殺」約 1161.8 秒、「四連殺」約 1164.3 秒，畫面上方中央；1169.8 秒前後出現以艾克為被擊殺者的「終止擊殺」。UNRESOLVED：四殺期間血量變化、誰追誰、使用技能未確認。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27) t 1153.101 / 1155.707 (assists []) / 1161.371 / 1163.877 killer EKKO, t 1169.364 victim EKKO, t 1169.464 assist EKKO; replay_clips.py record --game 466606679 --champion ekko --dry-run multikills[3] start 1147.1 end 1170.9; the TW2-466606679.rofl header Ekko row QUADRA_KILLS 1, LARGEST_MULTI_KILL 4. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時（逐段）：ekko-1147 起點 1147.3——四次擊殺公告與以艾克為被擊殺者的「終止擊殺」公告（2 fps）把起點夾在 1147.21–1147.37，腳本鏡頭平移相關最佳值 1147.1（相關係數 0.61，弱），兩者差 0.2 秒以內；ekko-1084 起點 1083.5 只靠鏡頭平移相關（0.88），公告排在防禦塔公告之後，只給出下限 1081.6；ekko-1272（seqcam，v2 用）起點 1272.0 靠鏡頭平移相關（0.89），公告只給出下限 1271.1，相符；結尾片段 ekko-1272-end 與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒，相關 0.76）。v3 的 21:12–21:39 段改用跟隨鏡頭片段 ekko-follow-1272（.shorts-review/ekko-2623/466606679/follow/ekko-1272）：起點 1271.9——跟隨軌跡的鏡頭平移相關最佳 1271.8–1272.0（0.60），且鏡頭在片段 18.0 秒停住（軌跡在艾克 1289.905 秒陣亡後不再移動），兩者相符。",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "takeem-down",
+    "text": "全面擊潰（金階增幅）：普攻和技能會對敵方英雄附加一層效果（持續 5 秒）並造成額外魔法傷害（近戰 5–30 加 15% 魔攻加 35% 額外物攻，每層再加 1–6 加 3% 魔攻加 7% 額外物攻）；對擁有 5 層的敵軍造成傷害時消耗這些層數，造成 17% 已損失生命的魔法傷害（近戰；遠程 8.5%），並回復等同於 67% 所造成傷害的生命（近戰；遠程 33.5%）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments TakeemDownDownDown (augment id 3116) (Take'em Down Down Down / 全面擊潰) tooltip_zh_TW: Stack_Duration 5s, Stacks_Max 5, Calc_Damage_Consume split [17%, 8.5%] missing Health magic damage, Calc_Healing split [67%, 33.5%] of damage dealt; split order is [melee, ranged] (scripts/game_tooltips.py); Ekko attackType melee in the zh_TW client /lol-game-data/assets/v1/champions/245.json.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-build-synergy",
+    "text": "我方對 Riot 說明文字的解讀（未驗證，連接不是 Riot 寫的）：全面擊潰 5 層提供 17% 已損失生命魔傷與 67% 造成傷害回血，搭配暮夜與黎明的普攻回血與額外一次命中效果，加上海克斯科技槍刃 10% 全能吸血（以及貪婪護脛 4% 全能吸血與參與擊殺疊層），能在團戰中同時撐高斬殺傷害與續航回血。資料中無法拆分個別裝備與增幅實際貢獻的回血與傷害數字，故標記為未驗證。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our reading connecting public/data/game-tooltips/zh-TW.json augment TakeemDownDownDown (3116) (全面擊潰) and items 2510 (暮夜與黎明), 3146 (海克斯科技槍刃), 3008 (貪婪護脛); per-source damage/healing breakdown is not present in the TW2-466606679.rofl header Ekko row.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-triple",
+    "text": "26.23 同一場大混戰 1284.552 至 1289.095 秒（21:24–21:29）：艾克於最後一波團戰在 4.54 秒內連拿三殺（前兩殺間隔 1.51 秒，座標從 (10721, 10969) 推進至 (11666, 11543)），全場共 2 次三殺；隨後於 1289.905 秒陣亡，隊伍於 1305 秒獲勝。回放畫面實測（2 fps 抽格）：艾克的「雙殺」公告約 1287.0 秒出現（排在另一名玩家的雙殺公告之後），「三連殺」約 1293.0 秒出現（排在「紅方防禦塔已被摧毀」之後），畫面上方中央；1289.905 秒陣亡在公告中未見。UNRESOLVED：三殺期間血量、誰追誰、使用技能未確認。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events (Ekko = participant 4; read 2026-11-27) t 1284.552 / 1286.065 / 1289.095 killer EKKO, t 1289.905 victim EKKO, t 1305 game_end ekko_team_won true; replay_clips.py record --game 466606679 --champion ekko --dry-run multikills[4] start 1278.6 end 1296.1; the TW2-466606679.rofl header Ekko row TRIPLE_KILLS 2. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時（逐段）：ekko-1147 起點 1147.3——四次擊殺公告與以艾克為被擊殺者的「終止擊殺」公告（2 fps）把起點夾在 1147.21–1147.37，腳本鏡頭平移相關最佳值 1147.1（相關係數 0.61，弱），兩者差 0.2 秒以內；ekko-1084 起點 1083.5 只靠鏡頭平移相關（0.88），公告排在防禦塔公告之後，只給出下限 1081.6；ekko-1272（seqcam，v2 用）起點 1272.0 靠鏡頭平移相關（0.89），公告只給出下限 1271.1，相符；結尾片段 ekko-1272-end 與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒，相關 0.76）。v3 的 21:12–21:39 段改用跟隨鏡頭片段 ekko-follow-1272（.shorts-review/ekko-2623/466606679/follow/ekko-1272）：起點 1271.9——跟隨軌跡的鏡頭平移相關最佳 1271.8–1272.0（0.60），且鏡頭在片段 18.0 秒停住（軌跡在艾克 1289.905 秒陣亡後不再移動），兩者相符。 跟隨鏡頭逐格（2026-11-27，follow/ekko-1272，鏡頭飛 /replay/sequence 關鍵影格，沿 /liveclientdata/playerlist 依 rawChampionName 讀到的艾克螢幕位置）：畫面中央那名藍方 18 級英雄在片段 12.8 與 14.3 秒（約 1284.7、1286.2 秒）頭上跳 +200 擊殺金，在 17.8 秒生命條歸零（約 1289.7 秒），與艾克的擊殺與陣亡時間一致，判定這段鏡頭跟著艾克（遊戲內實測，逐格目視）。同次重錄的 1083 與 1147 段沒有全程鎖住艾克（1147 段前約 12 秒鏡頭停住、中央沒人；1083 段有幾格中央是別的英雄），v3 未採用，仍用 seqcam 片段（鏡頭沿擊殺座標，不保證中央是艾克）。",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-endgame-stats",
+    "text": "26.23 同一場大混戰終局數據：艾克對英雄總傷害 68,450 全場第一（第二名 49,928，1.37 倍），對英雄魔法傷害 62,487 全場第一（第二名 40,785，1.53 倍），總承傷 66,528 全場第一（第二名 51,457），總治療量 25,465（僅治療 1 個單位即自身，其中地圖物件治療 2,276）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "python3 scripts/replay_clips.py outliers --rofl TW2-466606679.rofl --champion ekko (all ten header rows): TOTAL_DAMAGE_DEALT_TO_CHAMPIONS value 68450 runnerUp 49928 times 1.37, MAGIC_DAMAGE_DEALT_TO_CHAMPIONS value 62487 runnerUp 40785 times 1.53, TOTAL_DAMAGE_TAKEN value 66528 runnerUp 51457 times 1.29; Replay file TW2-466606679.rofl header statsJson, Ekko row: TOTAL_HEAL 25465, TOTAL_UNITS_HEALED 1, Missions_HealingFromLevelObjects 2276.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ekko-kills",
+    "text": "本片收錄艾克的 8 次親手擊殺時間（遊戲秒數）：1097.639（無助攻單殺）、1153.101、1155.707、1161.371、1163.877（四殺）、1284.552、1286.065、1289.095（三殺）。回放畫面實測公告秒數（2 fps）：1099.5（排隊延後）、1153.3、1155.8、1161.8、1164.3、1287.0（雙殺，1284.552 那一殺沒有單獨公告）、1293.0（三連殺，排隊延後）。",
+    "source_kind": "owner_in_game",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events with killer EKKO at t 1097.639, 1153.101, 1155.707, 1161.371, 1163.877, 1284.552, 1286.065, 1289.095. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時（逐段）：ekko-1147 起點 1147.3——四次擊殺公告與以艾克為被擊殺者的「終止擊殺」公告（2 fps）把起點夾在 1147.21–1147.37，腳本鏡頭平移相關最佳值 1147.1（相關係數 0.61，弱），兩者差 0.2 秒以內；ekko-1084 起點 1083.5 只靠鏡頭平移相關（0.88），公告排在防禦塔公告之後，只給出下限 1081.6；ekko-1272（seqcam，v2 用）起點 1272.0 靠鏡頭平移相關（0.89），公告只給出下限 1271.1，相符；結尾片段 ekko-1272-end 與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒，相關 0.76）。v3 的 21:12–21:39 段改用跟隨鏡頭片段 ekko-follow-1272（.shorts-review/ekko-2623/466606679/follow/ekko-1272）：起點 1271.9——跟隨軌跡的鏡頭平移相關最佳 1271.8–1272.0（0.60），且鏡頭在片段 18.0 秒停住（軌跡在艾克 1289.905 秒陣亡後不再移動），兩者相符。",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-game",
+    "text": "26.23 大混戰，同一場兩隊合計 323 殺（187 對 136），遊戲長度 54 分 41 秒，擊殺 187 的那隊獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: CHAMPIONS_KILLED summed per TEAM: 100 = 187, 200 = 136 (323); gameLength 3281026 ms; TEAM 100 rows WIN Win. The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: 325 CHAMPION_KILL events, 2 of them with killerId 0 (executions at 847 s and 1766 s), so 323 kills by players, matching the header. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon",
+    "text": "同一場，塔隆 68 殺 33 死 39 助攻，十人中擊殺最多（第二名 59 殺）；一次四殺、五次三殺、十三次雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: Talon row (TEAM 100) CHAMPIONS_KILLED 68, NUM_DEATHS 33, ASSISTS 39, QUADRA_KILLS 1, TRIPLE_KILLS 5, DOUBLE_KILLS 13, PENTA_KILLS 0; next most kills Gwen 59. The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: 68 events with killerId = Talon's participant 3. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-kills",
+    "text": "同一場，塔隆的四殺在 5 分 14 秒到 5 分 19 秒（314.1、314.8、317.8、319.4 秒），三殺在 19 分 33 秒到 19 分 36 秒（1173.1、1174.6、1176.5 秒），以及 35 分 48 秒到 35 分 50 秒（2148.4、2148.5、2150.0 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: CHAMPION_KILL events with killerId 3 (Talon), timestamps in ms / 1000. All 68: 85.8, 120.2, 126.2, 153.8, 228.6, 314.1, 314.8, 317.8, 319.4, 448.9, 453.3, 494.8, 652.4, 698.5, 702.3, 821.5, 829.7, 905.1, 910.1, 931.3, 995.2, 1006.6, 1074.5, 1078.9, 1084.5, 1159.2, 1173.1, 1174.6, 1176.5, 1241.3, 1315.4, 1315.9, 1318.4, 1348.9, 1414.6, 1481.6, 1507.5, 1650.0, 1653.7, 1688.3, 1728.6, 1764.5, 1846.3, 2084.9, 2148.4, 2148.5, 2150.0, 2241.4, 2388.9, 2423.3, 2487.0, 2538.1, 2609.0, 2719.9, 2721.8, 2774.4, 2799.2, 2841.8, 2842.6, 2920.2, 2931.3, 2964.6, 3021.3, 3053.8, 3092.1, 3179.4, 3230.6, 3245.5. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-augments",
+    "text": "同一場，塔隆的增幅裝置：牙仙、蠻力重擊、狂躁！、質變：稜鏡、寶石手鍊（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: Talon PLAYER_AUGMENT_1-5 = 2083, 1007, 1322, 1238, 3123, mapped by scripts/replay_clips.py site_augments to tooth-fairy, blunt-force, get-excited, transmute-prismatic, jeweled-bracelet; zh-TW names from public/data/augments.json name_zh_TW. Field order is not shown to be pick order. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-get-excited",
+    "text": "狂躁！（Riot 卡面）：參與擊殺時，獲得 100% 跑速和 15% 攻速，持續 4 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_GetExcited, read 2026-11-27: MSBuff 100, ASBuff 15, BuffDuration 4.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-gwen",
+    "text": "同一場，同隊的關 59 殺 27 死 64 助攻，對英雄傷害 421,184 全場最高，也有一次四殺（12 分 47 秒到 12 分 55 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: Gwen row (TEAM 100) CHAMPIONS_KILLED 59, NUM_DEATHS 27, ASSISTS 64, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 421184 (next Talon 330692), QUADRA_KILLS 1, GOLD_EARNED 67760. The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: Gwen (participant 1) kills at 767.7, 769.2, 770.4, 775.0 s. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-game",
+    "text": "26.23 大混戰，汎對英雄傷害 755,923 全場最高，是第二名（489,210）的 1.55 倍；其中真實傷害 382,469，是真實傷害第二名（16,021）的 23.9 倍；汎 16 殺 29 死 13 助攻，所屬隊伍落敗，遊戲長度 45 分 58 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 07_Vayne傷害75萬_TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Vayne row (TEAM 100) TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 755923, TRUE_DAMAGE_DEALT_TO_CHAMPIONS 382469, CHAMPIONS_KILLED 16, NUM_DEATHS 29, ASSISTS 13, WIN Fail; next highest champion damage 489210 (Poppy), next highest true damage 16021 (Ashe); gameLength 2757679 ms. Ratios 755923/489210 = 1.545 and 382469/16021 = 23.87 are our arithmetic. Which of her abilities dealt the true damage is not in the file. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-kills",
+    "text": "同一場，汎的擊殺時間（秒）：121.7、142.4、216.3、320.8、391.3、460.3、461.4、867.7、921.4、969.7、1235.9、1248.1、1505.7、1734.2、1790.2、1984.4；460.3–461.4 秒是雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465716874 CHAMPION_KILL events, read 2026-11-27: CHAMPION_KILL events with killerId 4 (Vayne). Header DOUBLE_KILLS 1, TRIPLE_KILLS 0. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-dead",
+    "text": "同一場，汎的陣亡時間合計 1,128 秒（18 分 48 秒），翻滾瞄準施放 187 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 07_Vayne傷害75萬_TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Vayne row TOTAL_TIME_SPENT_DEAD 1128, SPELL1_CAST 187 (Q, 翻滾瞄準 in public/data/abilities.json vayne Q name_zh_TW). The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-build",
+    "text": "同一場，汎的增幅裝置：拔劍吧、牙仙、奧術公理、全面擊潰；結束時六格裝備：傲慢、狂戰士護脛、殞落王者之劍、無盡之刃、多明尼克的問候、獵魔弩箭。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 07_Vayne傷害75萬_TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Vayne PLAYER_AUGMENT_1-4 = 1134, 2083, 3118, 3116 (site_augments: draw-your-sword, tooth-fairy, arcane-axiom, takeem-down-down-down); ITEM0-5 = 126697/3006/3153/3031/3036/2512 (slot order, purchase order unknown; ITEM6 220013 left out). zh-TW names from public/data/augments.json and public/data/items.json name_zh_TW. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-dys-text",
+    "text": "拔劍吧（Riot 卡面）：你成為近戰英雄。增加 24 物理攻擊、24% 生命、20% 攻速、20% 普攻吸血與 20% 跑速（失去越多攻擊距離，增加越多）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_DrawYourSword, read 2026-11-27: BonusAD 24, BonusHP 24 (%), BonusAS 20, BonusLifesteal 20, BonusMS 20; the scaling with range lost is stated, its formula is not.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-botrk-text",
+    "text": "殞落王者之劍（Riot 說明）：普攻造成敵軍當前生命 9%（近戰）／6%（遠程）的額外物理傷害（命中效果）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json items.3153, read 2026-11-27: passive 迷霧之刃 value split MeleeItemCalcValue|RangedItemCalcValue = 9% | 6%. Whether Draw Your Sword makes the item use the melee value is not stated by Riot; that link is our reading, unverified.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-silver-bolts",
+    "text": "汎的 W 神聖銀箭（Riot 技能說明）：對相同目標普攻或使用技能三次後，造成目標最大生命一定百分比的真實傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json profiles.vayne abilities W name_zh_TW 神聖銀箭, description_zh_TW, read 2026-11-27. That this ability dealt her 382,469 true damage is our reading, unverified (the replay header does not split damage by ability).",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-game",
+    "text": "26.23 大混戰，魔甘娜 11 殺 16 死 104 助攻，所屬隊伍獲勝，遊戲長度 31 分 33 秒；全隊 129 殺，她參與 115 次（89%）；對英雄傷害 52,215，十人中倒數第二。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 09_Morgana助攻104_TW2-465747846.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Morgana row (TEAM 200) CHAMPIONS_KILLED 11, NUM_DEATHS 16, ASSISTS 104, WIN Win, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 52215 (lowest JarvanIV 51078, all others higher); TEAM 200 CHAMPIONS_KILLED sum 129; gameLength 1893120 ms. 115/129 = 89.1% is our arithmetic. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-assists",
+    "text": "同一場，魔甘娜第 25 次助攻在 5 分 58 秒，第 50 次在 12 分 22 秒，第 75 次在 19 分 45 秒，第 100 次在 30 分 45 秒，第 104 次在 31 分 28 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465747846 CHAMPION_KILL events, read 2026-11-27: CHAMPION_KILL events whose assistingParticipantIds include 9 (Morgana): 104 events; the 25th at 358.0 s, 50th 741.8, 75th 1185.2, 100th 1844.6, 104th 1887.5. Kills by her (killerId 9): 63.2, 73.2, 174.4, 179.2, 358.1, 518.8, 776.3, 964.1, 1194.5, 1416.4, 1677.2. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-shield",
+    "text": "同一場，魔甘娜為隊友擋下 36,995 傷害的護盾，十人中只有她有；黑暗之盾施放 79 次；控制敵人時間 91 秒，全場最多（第二名 85）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 09_Morgana助攻104_TW2-465747846.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Morgana row TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES 36995, all nine other rows 0; SPELL3_CAST 79 (E, 黑暗之盾 in public/data/abilities.json morgana E name_zh_TW); TIME_CCING_OTHERS 91, next Veigar 85. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-build",
+    "text": "同一場，魔甘娜的增幅裝置：大家來抱抱、雙響炮、土司和起司、煉獄使者；結束時六格裝備：黑焰火炬、黎安卓的折磨、黯影之炎、水星之靴、死亡之帽、血書詛咒；召喚師技能是閃現和標記。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 09_Morgana助攻104_TW2-465747846.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Morgana PLAYER_AUGMENT_1-4 = 3149, 1415, 1151, 1045 (site_augments: group-hug, twin-fire, bread-and-cheese, infernal-conduit); ITEM0-5 = 2503/6653/4645/3111/3089/8010 (slot order, purchase order unknown). Client /lol-match-history/v1/games/465747846 participant 9 spell1Id 4 (Flash), spell2Id 32 (Mark). zh-TW names from public/data/augments.json and items.json name_zh_TW. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-bread-text",
+    "text": "土司和起司（Riot 卡面）：你的 E 技能獲得 100 技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_BreadAndCheese, read 2026-11-27: EAbilityHaste 100; the spell name is filled in game (live spellName), for Morgana her E 黑暗之盾.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-grouphug-text",
+    "text": "大家來抱抱（Riot 卡面）：用召喚師技能治療一名友方英雄或給他護盾時，會再對 2 名鄰近友方英雄施放一次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.GroupHug, read 2026-11-27: TargetToPick 2. Her summoner spells were Flash and Mark (ex09-build), neither heals nor shields, so by Riot's text this augment had nothing to copy; that conclusion is our reading, unverified in game.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-conduit-text",
+    "text": "煉獄使者（Riot 卡面）：技能附加可無限累加的燃燒；燃燒傷害敵方英雄時，基礎技能冷卻縮短 0.08 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_InfernalConduit, read 2026-11-27: BleedDuration 3, FlatCooldownRefundPerTick 0.08.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
   }
 ]

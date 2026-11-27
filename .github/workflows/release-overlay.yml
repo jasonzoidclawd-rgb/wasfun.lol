@@ -237,7 +237,7 @@ jobs:
             };
             process.stdout.write(JSON.stringify(override));
           ')"
-          if ! npx tauri build --runner cargo-xwin --target "$WINDOWS_TARGET" --config "$config" 2>&1 | tee tauri-build.log; then
+          if ! bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" npx tauri build --runner cargo-xwin --target "$WINDOWS_TARGET" --config "$config" 2>&1 | tee tauri-build.log; then
             echo "::error title=tauri build failed::$(grep -v '^\s*$' tauri-build.log | tail -n 1 | tr -d '\r')"
             grep -v '^\s*$' tauri-build.log | tail -n 40 | tr -d '\r' | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
@@ -316,7 +316,7 @@ jobs:
             };
             process.stdout.write(JSON.stringify(override));
           ')"
-          if ! npx tauri build --config "$config" 2>&1 | tee tauri-build-macos.log; then
+          if ! bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" npx tauri build --config "$config" 2>&1 | tee tauri-build-macos.log; then
             echo "::error title=tauri build (macOS) failed::$(grep -v '^\s*$' tauri-build-macos.log | tail -n 1 | tr -d '\r')"
             grep -v '^\s*$' tauri-build-macos.log | tail -n 40 | tr -d '\r' | while IFS= read -r line; do echo "::error::$line"; done
             exit 1

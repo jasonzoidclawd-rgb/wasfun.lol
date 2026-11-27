@@ -11,7 +11,7 @@ const ofTotal = (part: Count, total: Count) => part == null || total == null ? `
 
 /** What the match store cannot answer today, and why. */
 export const OVERLAY_DATA_GAPS = [
-  "Healing and shielding on teammates, and damage dealt by augments: the League client's match history has no such fields. They come only from saved replays (replay_stats.rs, PR #491), which reach players with the next Release Overlay run; until then every row is empty.",
+  "Healing and shielding on teammates, and damage dealt by augments: the League client's match history has no such fields. They come only from saved replays (replay_stats.rs, PR #491), so only overlays built with #491 send them; players get it with the next Release Overlay run.",
   "Four-card augment offers are not recorded as rounds (#404), so round counts miss those screens.",
   "Augment lists can hold roster-317x slugs, which are not augments; such a list still counts as filled here.",
   "Uploads do not mark which games are the owner's own play, so the owner's games cannot be separated from players' games.",
@@ -25,7 +25,9 @@ export function OverlayDataSection({ data }: { data: OverlayData }) {
     <summary>What the overlay has collected (match store)</summary>
     <p className={styles.note}>
       Live counts from Supabase telemetry_matches, telemetry_participants, telemetry_round_choices, telemetry_batches and devices,
-      {connected ? ` read ${timestamp.format(new Date(data.at))} (Taipei)` : " not read: Supabase is not configured on this server"}.
+      {connected ? ` read ${timestamp.format(new Date(data.at))} (Taipei) and reused for up to 10 minutes`
+        : data.status === "counting" ? ": still counting (it takes about 15 seconds); refresh in a minute"
+          : " not read: Supabase is not configured on this server or did not answer"}.
       Each number is an exact row count; a dash means it could not be read, never a zero. Win rates are not shown here.
     </p>
 

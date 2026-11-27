@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { comparePatches, readOverlayData, taipeiDays, versionCounts } from "./overlay-data";
+import { comparePatches, emptyOverlayData, limiter, overlayDataCache, readOverlayData, taipeiDays, versionCounts, type OverlayData } from "./overlay-data";
 
 afterEach(() => { vi.unstubAllEnvs(); });
 
@@ -70,4 +70,51 @@ test("reads exact counts, walks the patch list, pages devices, and leaves an unr
   expect(data.versions).toEqual([{ version: "0.3.12", devices: 2 }, { version: "not reported", devices: 1 }]);
   expect(heads).toContain("telemetry_batches?status=eq.quarantined");
   expect(heads).toContain("telemetry_round_choices?shown_tiers=not.is.null");
+});
+
+test("the limiter never runs more than n tasks at once and runs every task", async () => {
+  const slot = limiter(2);
+  let running = 0, most = 0;
+  const done = await Promise.all(Array.from({ length: 7 }, (_, i) => slot(async () => {
+    running++; most = Math.max(most, running);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    running--;
+    return i;
+  })));
+  expect(done).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  expect(most).toBe(2);
+});
+
+test("the cache reuses a fresh reading, shows a stale one while rereading, and says counting before the first", async () => {
+  const reading = (n: number, now: Date): OverlayData => ({ ...emptyOverlayData(now, "ok"), games: n });
+  let calls = 0;
+  let release: (() => void) | null = null;
+  const read = (now: Date) => new Promise<OverlayData>((resolve) => {
+    calls++;
+    const n = calls;
+    release = () => resolve(reading(n, now));
+  });
+  const load = overlayDataCache(read, { freshMs: 60_000, waitMs: 10 });
+  const t0 = new Date("2026-11-27T09:00:00Z");
+
+  expect((await load(t0)).status).toBe("counting");
+  release!();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect((await load(new Date(t0.getTime() + 1_000))).games).toBe(1);
+  expect(calls).toBe(1);
+
+  const later = new Date(t0.getTime() + 120_000);
+  expect((await load(later)).games).toBe(1);
+  expect(calls).toBe(2);
+  release!();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect((await load(later)).games).toBe(2);
+});
+
+test("a reading that is not complete is not kept", async () => {
+  let calls = 0;
+  const load = overlayDataCache(async (now) => { calls++; return emptyOverlayData(now, "not-connected"); }, { waitMs: 50 });
+  expect((await load()).status).toBe("not-connected");
+  await load();
+  expect(calls).toBe(2);
 });

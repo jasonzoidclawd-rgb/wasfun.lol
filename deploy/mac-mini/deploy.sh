@@ -142,13 +142,40 @@ ci_green() {
   done
   return 1
 }
+# When merges land faster than CI finishes, a newer push cancels the older
+# one's run (concurrency group), so the head is rarely the commit that went
+# green and "head must be green" starved the deploy for hours (2026-11-27:
+# production 4 h behind). ship_target picks the newest green commit on main's
+# first-parent line instead: never older than what is live, never one that
+# already failed, and only when a web path differs from what is live.
+ship_target() {
+  local top=$1 live=$2 bad=$3 c
+  for c in $(git rev-list --first-parent -n 40 "$top" 2>/dev/null); do
+    ci_green "$c" || continue
+    [ "$c" = "$live" ] && return 1
+    [ "$c" = "$bad" ] && return 1
+    if [ -n "$live" ] && git cat-file -e "$live^{commit}" 2>/dev/null; then
+      git merge-base --is-ancestor "$live" "$c" || return 1
+      git diff --quiet "$live" "$c" -- "${WEB_PATHS[@]}" && return 1
+    fi
+    echo "$c"
+    return 0
+  done
+  return 1
+}
 if ! $force && [ "${WASFUN_DEPLOY_REQUIRE_CI:-on}" != "off" ] && ! ci_green "$head"; then
-  if [ "$(cat "$STATE/waiting-sha" 2>/dev/null || true)" != "$head" ]; then
-    echo "$head" > "$STATE/waiting-sha"
-    log "main at ${head:0:12}: waiting for green CI before building (nothing in $CI_GREEN)"
-    printf '%s waiting %s: no green CI yet\n' "$(date -u +%FT%TZ)" "${head:0:12}" > "$STATE/last-result"
+  older=$(ship_target "$head" "$deployed" "$failed" || true)
+  if [ -n "$older" ]; then
+    log "main at ${head:0:12} has no green CI yet; building the newest green commit ${older:0:12}"
+    head=$older
+  else
+    if [ "$(cat "$STATE/waiting-sha" 2>/dev/null || true)" != "$head" ]; then
+      echo "$head" > "$STATE/waiting-sha"
+      log "main at ${head:0:12}: waiting for green CI before building (nothing in $CI_GREEN)"
+      printf '%s waiting %s: no green CI yet\n' "$(date -u +%FT%TZ)" "${head:0:12}" > "$STATE/last-result"
+    fi
+    exit 0
   fi
-  exit 0
 fi
 rm -f "$STATE/waiting-sha"
 

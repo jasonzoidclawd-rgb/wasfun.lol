@@ -133,6 +133,14 @@ class ReplayClipTests(unittest.TestCase):
         for key in ("interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
             self.assertIs(shown[key], False, key)
 
+    def test_the_team_kill_score_is_opt_in(self):
+        # the 323-kill game: the score bar shows the team kill count climbing (2026-11-27)
+        self.assertIs(rc.render_settings()["interfaceScore"], False)
+        shown = rc.render_settings(score=True)
+        self.assertIs(shown["interfaceScore"], True)
+        for key in ("interfaceChat", "interfaceKillCallouts", "interfaceScoreboard"):
+            self.assertIs(shown[key], False, key)
+
     def test_a_chosen_window_replaces_the_plan_and_gets_its_own_folder(self):
         self.assertEqual(rc.chosen_window(1586.0, 1626.0), {"start": 1586.0, "end": 1626.0, "takedowns": None})
         self.assertIsNone(rc.chosen_window(None, None))
@@ -346,6 +354,29 @@ class HoldKeyTests(unittest.TestCase):
             self.assertIn("Accessibility", str(stop.exception))
             self.assertEqual(run.call_args.args[0], [str(binary), "8", "0"])
 
+
+
+class DirectLaunchTest(unittest.TestCase):
+    def test_a_copied_game_folder_opens_the_replay_without_the_client(self):
+        base = Path("/copies/lol-16.23.841")
+        rofl = Path("/replays/TW2-1.rofl")
+        command = rc.direct_launch_command(base, rofl, "zh_TW")
+        self.assertEqual(command[0], str(base / "Game/LeagueofLegends.app/Contents/MacOS/LeagueofLegends"))
+        self.assertEqual(command[1], str(rofl))
+        self.assertIn(f"-GameBaseDir={base}", command)
+        self.assertIn("-Locale=zh_TW", command)
+        self.assertIn("-SkipBuild", command)
+
+    def test_the_copy_checks_its_own_game_cfg_for_hidden_names(self):
+        self.assertEqual(rc.game_cfg_for(Path("/copies/lol")), Path("/copies/lol/Config/game.cfg"))
+        self.assertEqual(rc.game_cfg_for(None), rc.find_game_cfg())
+
+    def test_the_replay_file_is_found_by_game_id(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "TW2-465716874.rofl").write_bytes(b"RIOT")
+            self.assertEqual(rc.rofl_for("465716874", Path(folder)), Path(folder) / "TW2-465716874.rofl")
+            with self.assertRaises(SystemExit):
+                rc.rofl_for("1", Path(folder))
 
 if __name__ == "__main__":
     unittest.main()

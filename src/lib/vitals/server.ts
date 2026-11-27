@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import { readLiveActivity } from "./activity";
 import { loadRevenue } from "./revenue";
 import { loadChannels } from "./channels";
-import { readOverlayData } from "./overlay-data";
+import { loadOverlayData } from "./overlay-data";
 import { readReports } from "./reports";
 import { adUnitId, adsensePublisherId } from "@/lib/ads/adsense";
 import { checkoutEnabled } from "@/lib/billing/config";
@@ -100,7 +100,7 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
     loadBehaviorAndRetention(days),
     loadChannels(days),
     loadDemographics(days),
-    readOverlayData(),
+    loadOverlayData(),
   ]);
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
