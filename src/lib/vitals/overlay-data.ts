@@ -3,8 +3,10 @@
  * (telemetry_matches / telemetry_participants / telemetry_round_choices, filled from
  * each upload by src/lib/telemetry/drain.ts). Owner-only; only counts leave this module,
  * never a game, a device or a player, and never a win rate (Riot policy risk).
- * Every count is read live from Supabase with PostgREST's exact count; a count that
- * cannot be read is null and shows as a gap, never as zero.
+ * Every count is read from Supabase with PostgREST's exact count; a count that
+ * cannot be read is null and shows as a gap, never as zero. Each participant count is
+ * a full scan (about 1 s on the 300k-row table), so reads run two at a time and the
+ * page shows a cached reading (loadOverlayData) instead of rescanning every refresh.
  */
 
 /** Participant columns the page reports a fill count for, with the PostgREST filter that means "has a value". */
@@ -26,7 +28,7 @@ export const BATCH_STATUSES = ["processed", "stored", "quarantined"] as const;
 
 export type Count = number | null;
 export type OverlayData = {
-  status: "ok" | "not-connected";
+  status: "ok" | "not-connected" | "counting";
   at: string;
   games: Count;
   bySource: { ownedHistory: Count; snowball: Count };
@@ -77,30 +79,51 @@ export function versionCounts(rows: { overlay_version: string | null }[]) {
 
 type Request = (path: string, params: URLSearchParams, method?: "GET" | "HEAD") => Promise<Response>;
 
+/** Every number a gap, with the reason in `status`. */
+export function emptyOverlayData(now: Date, status: OverlayData["status"]): OverlayData {
+  return {
+    status, at: now.toISOString(), games: null, bySource: { ownedHistory: null, snowball: null }, screenGames: null,
+    byPatch: null, days: taipeiDays(now, 14).map(({ day, partial }) => ({ day, games: null, partial })), participants: null,
+    fields: PARTICIPANT_FIELDS.map(({ column, label }) => ({ column, label, filled: null })),
+    rounds: { total: null, selected: null, graded: null },
+    batches: { processed: null, stored: null, quarantined: null }, uploaders: null, versions: null,
+  };
+}
+
+/** Runs at most `n` of the calls at once, in the order they were made. */
+export function limiter(n: number) {
+  let active = 0;
+  const waiting: (() => void)[] = [];
+  return async <T>(task: () => Promise<T>): Promise<T> => {
+    if (active >= n) await new Promise<void>((resolve) => waiting.push(resolve));
+    else active++;
+    try {
+      return await task();
+    } finally {
+      const next = waiting.shift();
+      if (next) next(); else active--;
+    }
+  };
+}
+
 export async function readOverlayData(now = new Date(), request?: Request): Promise<OverlayData> {
   const at = now.toISOString();
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const days = taipeiDays(now, 14);
-  const empty: OverlayData = {
-    status: "not-connected", at, games: null, bySource: { ownedHistory: null, snowball: null }, screenGames: null,
-    byPatch: null, days: days.map(({ day, partial }) => ({ day, games: null, partial })), participants: null,
-    fields: PARTICIPANT_FIELDS.map(({ column, label }) => ({ column, label, filled: null })),
-    rounds: { total: null, selected: null, graded: null },
-    batches: { processed: null, stored: null, quarantined: null }, uploaders: null, versions: null,
-  };
-  if (!request && (!base || !key)) return empty;
-  const signal = AbortSignal.timeout(10_000);
-  const send: Request = request ?? (async (path, params, method = "GET") => {
+  if (!request && (!base || !key)) return emptyOverlayData(now, "not-connected");
+  const slot = limiter(2);
+  const fetchOne: Request = request ?? (async (path, params, method = "GET") => {
     const url = new URL(path, base);
     url.search = params.toString();
     const response = await fetch(url, {
-      method, signal, cache: "no-store",
+      method, signal: AbortSignal.timeout(20_000), cache: "no-store",
       headers: { apikey: key!, Authorization: `Bearer ${key}`, ...(method === "HEAD" ? { Prefer: "count=exact" } : {}) },
     });
     if (!response.ok) throw new Error("Overlay data source unavailable");
     return response;
   });
+  const send: Request = (path, params, method) => slot(() => fetchOne(path, params, method));
 
   async function count(table: string, filters: [string, string][] = []): Promise<Count> {
     try {
@@ -198,3 +221,29 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
     uploaders: uploaderCount, versions: versionList,
   };
 }
+
+/**
+ * The page refreshes every 2 minutes; the full reading costs about 15 s of database scans.
+ * A reading younger than `freshMs` is reused; an older one is shown while a new one is
+ * read in the background; with none yet, the page waits up to `waitMs` and otherwise
+ * shows "counting". Only a complete reading ("ok") is kept.
+ */
+export function overlayDataCache(read: (now: Date) => Promise<OverlayData> = readOverlayData,
+  { freshMs = 10 * 60_000, waitMs = 4_000 } = {}) {
+  let kept: { value: OverlayData; at: number } | null = null;
+  let pending: Promise<OverlayData> | null = null;
+  return async function load(now = new Date()): Promise<OverlayData> {
+    if (kept && now.getTime() - kept.at < freshMs) return kept.value;
+    pending ??= read(now).then((value) => {
+      if (value.status === "ok") kept = { value, at: now.getTime() };
+      return value;
+    }).catch(() => emptyOverlayData(now, "not-connected")).finally(() => { pending = null; });
+    if (kept) return kept.value;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const waited = await Promise.race([pending, new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), waitMs); })]);
+    clearTimeout(timer);
+    return waited ?? emptyOverlayData(now, "counting");
+  };
+}
+
+export const loadOverlayData = overlayDataCache();
