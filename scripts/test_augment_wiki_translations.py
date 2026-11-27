@@ -7,6 +7,8 @@ from augment_wiki_translations import (
     TRANSLATIONS_DIR,
     build_public_wiki_text,
     check_translation,
+    drift_markdown,
+    drift_report,
     source_hash,
     status,
 )
@@ -54,6 +56,45 @@ class PublicWikiTextTest(unittest.TestCase):
             },
         )
         self.assertEqual(published, {"augments": {}})
+
+
+class DriftReportTest(unittest.TestCase):
+    def rows(self):
+        live = {"status": "confirmed_live"}
+        return [
+            {"augmentId": "WeaponOfDestiny", "slug": "weapon-of-destiny", "name": "Weapon of Destiny", "wikiDescription": ENGLISH, "availability": live},
+            {"augmentId": "BEES", "slug": "bees", "name": "BEES!!!", "wikiDescription": "Bees 3.", "availability": live},
+            {"augmentId": "OldOne", "slug": "old-one", "name": "Old One", "wikiDescription": "Gone 5.", "availability": {"status": "removed"}},
+        ]
+
+    def translations(self, wod_source):
+        current = {"source": source_hash("Bees 3."), "text": "蜜蜂 3。"}
+        return {
+            code: {"WeaponOfDestiny": {"source": wod_source, "text": ENGLISH}, "BEES": current}
+            for code in SUFFIX_BY_CODE
+        }
+
+    def test_live_augment_with_stale_or_missing_translation_is_listed(self):
+        translations = self.translations(source_hash("older wiki text"))
+        del translations["ja"]["WeaponOfDestiny"]
+        report = drift_report(self.rows(), translations)
+        self.assertEqual([row["augmentId"] for row in report["augments"]], ["WeaponOfDestiny"])
+        row = report["augments"][0]
+        self.assertEqual(row["missing"], ["ja"])
+        self.assertEqual(sorted(row["stale"] + row["missing"]), sorted(SUFFIX_BY_CODE))
+        self.assertIn("weapon-of-destiny", drift_markdown(report))
+        self.assertIn(report["fingerprint"], drift_markdown(report))
+
+    def test_nothing_to_report_when_every_live_translation_is_current(self):
+        report = drift_report(self.rows(), self.translations(source_hash(ENGLISH)))
+        self.assertEqual(report["augments"], [])
+
+    def test_fingerprint_moves_only_when_the_set_moves(self):
+        stale = self.translations(source_hash("older wiki text"))
+        first = drift_report(self.rows(), stale)["fingerprint"]
+        self.assertEqual(drift_report(self.rows(), stale)["fingerprint"], first)
+        del stale["ko"]["BEES"]
+        self.assertNotEqual(drift_report(self.rows(), stale)["fingerprint"], first)
 
 
 class CommittedTranslationsTest(unittest.TestCase):
