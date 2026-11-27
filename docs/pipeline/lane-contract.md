@@ -27,9 +27,13 @@ patch" number:
 | statistics | the promoted provider (ARAMKit first; `statistics.augment_stats.provider` in `pipeline-status.json`) | per provider release, lags the live game | `statistics-v3`, then step 18b |
 
 Statistics trailing the structural clock by a patch is the **normal** steady
-state, not an error. `check_data_freshness.py` reports it as
-`statistics_behind` and exits 0. Only `structural_stale` — our catalog behind
-Riot's live patch — exits non-zero.
+state, not an error. `check_data_freshness.py` asks the promoted provider for
+its newest release (never another site) and reports one patch behind as
+`statistics_recently_behind`, exit 0. It exits 2 on `structural_stale` (our
+catalog behind Riot's live patch), 3 on `statistics_stale` (more than one patch
+behind the provider or the game, or an observation past its age bound) and 1 on
+`unknown` (a clock it could not read). It runs after the publish step, so none
+of these blocks publishing.
 
 ## Lanes
 
