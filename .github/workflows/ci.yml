@@ -16,9 +16,13 @@ concurrency:
 permissions:
   contents: read
 
+# The project lead's pull requests (claude/lead-* branches, written by a model and
+# run here as tests) go to the runner of the separate user `cipr`, which holds no
+# secret any other workflow uses (scripts/setup-mac-runner.sh, RUNNER_POOL=pr).
+# Until that runner exists they wait in the queue; they never fall back to `ci`.
 jobs:
   test-and-lint:
-    runs-on: [self-hosted, macOS, wasfun-ci]
+    runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
       - name: Check out repository
@@ -80,7 +84,7 @@ jobs:
         run: npm run build
 
   python-pipeline-tests:
-    runs-on: [self-hosted, macOS, wasfun-ci]
+    runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
       - name: Check out repository
@@ -101,7 +105,7 @@ jobs:
   # Shown on every change, but neither the data publishers nor the deploy wait
   # on it (scripts/run_unit_tests.py says why).
   paused-pipeline-tests:
-    runs-on: [self-hosted, macOS, wasfun-ci]
+    runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
       - name: Check out repository

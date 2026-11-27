@@ -14,6 +14,17 @@
 # runner mac-mini-ci-2 in /Users/ci/actions-runner-2 with its own service
 # (lol.wasfun.ci-runner-2), same user and label, so two jobs run at once. It
 # never touches runner 1, which keeps its original names.
+#
+# The project lead's pull requests: RUNNER_POOL=pr bash setup-mac-runner.sh adds
+# runner mac-mini-ci-pr with the label wasfun-ci-pr as a separate user `cipr`,
+# with its own group (not staff) and its own tool cache, so a lead branch's
+# tests never run as `ci`, whose later jobs hold the release and data secrets
+# (ci.yml sends claude/lead-* pull requests there and nowhere else). Its
+# registration token comes from the owner's gh login and is never stored.
+# Undo: sudo launchctl bootout system/lol.wasfun.ci-pr-runner; remove
+# mac-mini-ci-pr under Settings -> Actions -> Runners; sudo rm
+# /Library/LaunchDaemons/lol.wasfun.ci-pr-runner.plist; sudo dscl . -delete
+# /Users/cipr; sudo dscl . -delete /Groups/cipr; sudo rm -rf /Users/cipr
 set -euo pipefail
 
 REPO="jasonzoidclawd-rgb/wasfun.lol"
@@ -25,8 +36,22 @@ if [[ "$N" == 1 ]]; then SUFFIX=""; else SUFFIX="-$N"; fi
 RUNNER_DIR="$CI_HOME/actions-runner$SUFFIX"
 RUNNER_NAME="mac-mini-ci$SUFFIX"
 LABEL="lol.wasfun.ci-runner$SUFFIX"
-PLIST="/Library/LaunchDaemons/$LABEL.plist"
+RUNNER_LABEL="wasfun-ci"
 TOOLCACHE="/Users/runner/hostedtoolcache"
+POOL="${RUNNER_POOL:-main}"
+case "$POOL" in
+  main) ;;
+  pr)
+    [[ "$N" == 1 ]] || { echo "RUNNER_POOL=pr has one runner; leave RUNNER_NUMBER unset" >&2; exit 1; }
+    CI_USER="cipr"; CI_HOME="/Users/$CI_USER"
+    RUNNER_DIR="$CI_HOME/actions-runner"; RUNNER_NAME="mac-mini-ci-pr"
+    LABEL="lol.wasfun.ci-pr-runner"; RUNNER_LABEL="wasfun-ci-pr"
+    # its own, so nothing it installs (pip packages land in the tool cache's
+    # Python) is run later by `ci`
+    TOOLCACHE="$CI_HOME/hostedtoolcache" ;;
+  *) echo "RUNNER_POOL must be main or pr" >&2; exit 1 ;;
+esac
+PLIST="/Library/LaunchDaemons/$LABEL.plist"
 
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
@@ -62,19 +87,52 @@ sudo pmset -a sleep 0 disksleep 0
 
 if id "$CI_USER" >/dev/null 2>&1; then
   say "User '$CI_USER' already exists"
+elif [[ "$POOL" == pr ]]; then
+  # sysadminctl would put it in staff, which may read the owner's home and ci's
+  # tool cache; give it a group of its own instead
+  say "Creating hidden user '$CI_USER' with its own group"
+  used=$( { dscl . -list /Users UniqueID; dscl . -list /Groups PrimaryGroupID; } | awk '{print $2}')
+  uid=""
+  for n in $(seq 401 499); do grep -qx "$n" <<<"$used" || { uid=$n; break; }; done
+  [[ -n "$uid" ]] || die "no free id between 401 and 499"
+  sudo dscl . -create "/Groups/$CI_USER"
+  sudo dscl . -create "/Groups/$CI_USER" PrimaryGroupID "$uid"
+  sudo dscl . -create "/Groups/$CI_USER" RealName "wasfun CI for lead PRs"
+  sudo dscl . -create "/Users/$CI_USER"
+  sudo dscl . -create "/Users/$CI_USER" UniqueID "$uid"
+  sudo dscl . -create "/Users/$CI_USER" PrimaryGroupID "$uid"
+  sudo dscl . -create "/Users/$CI_USER" UserShell /bin/bash
+  sudo dscl . -create "/Users/$CI_USER" NFSHomeDirectory "$CI_HOME"
+  sudo dscl . -create "/Users/$CI_USER" RealName "wasfun CI for lead PRs"
+  sudo dscl . -create "/Users/$CI_USER" Password '*'
+  sudo dscl . -create "/Users/$CI_USER" IsHidden 1
 else
   say "Creating standard user '$CI_USER' (hidden from the login screen)"
   sudo sysadminctl -addUser "$CI_USER" -fullName "wasfun CI" -home "$CI_HOME" \
     -password "$(openssl rand -base64 24)"
   sudo dscl . create "/Users/$CI_USER" IsHidden 1
 fi
-sudo createhomedir -c -u "$CI_USER" >/dev/null
-sudo chmod 700 "$CI_HOME"
+if [[ "$POOL" == pr ]]; then
+  CI_GROUP="$CI_USER"
+  sudo install -d -m 0700 -o "$CI_USER" -g "$CI_GROUP" "$CI_HOME"
+  dsmemberutil checkmembership -U "$CI_USER" -G staff | grep -q 'is a member' && die "'$CI_USER' is in staff; refusing"
+  for f in /usr/lib/cron/cron.deny /usr/lib/cron/at.deny; do
+    sudo touch "$f"; sudo grep -qx "$CI_USER" "$f" || echo "$CI_USER" | sudo tee -a "$f" >/dev/null
+  done
+else
+  CI_GROUP=staff
+  sudo createhomedir -c -u "$CI_USER" >/dev/null
+  sudo chmod 700 "$CI_HOME"
+fi
 id "$CI_USER" | grep -q '(admin)' && die "'$CI_USER' is an admin; make it a Standard user first"
 
 say "Preparing the Python tool cache that actions/setup-python expects"
-sudo mkdir -p "$TOOLCACHE"
-sudo chown -R "$CI_USER":staff /Users/runner
+if [[ "$POOL" == pr ]]; then
+  sudo -u "$CI_USER" mkdir -p "$TOOLCACHE"
+else
+  sudo mkdir -p "$TOOLCACHE"
+  sudo chown -R "$CI_USER":staff /Users/runner
+fi
 
 # actions/setup-python installs a missing Python with `sudo installer`, which
 # `ci` cannot run. So put each Python the workflows ask for into the tool cache
@@ -135,11 +193,11 @@ fi
 if sudo test -f "$RUNNER_DIR/.runner"; then
   say "Runner already registered"
 else
-  say "Registering the runner with GitHub (label wasfun-ci)"
+  say "Registering the runner with GitHub (label $RUNNER_LABEL)"
   token="$(gh api -X POST "repos/$REPO/actions/runners/registration-token" --jq .token)"
   sudo -u "$CI_USER" -H env PATH="$BREW_BIN:/usr/bin:/bin:/usr/sbin:/sbin" \
-    bash -c 'cd "$1" && ./config.sh --url "https://github.com/$2" --token "$3" --labels wasfun-ci --name "$4" --unattended --replace' \
-    _ "$RUNNER_DIR" "$REPO" "$token" "$RUNNER_NAME"
+    bash -c 'cd "$1" && ./config.sh --url "https://github.com/$2" --token "$3" --labels "$5" --name "$4" --unattended --replace' \
+    _ "$RUNNER_DIR" "$REPO" "$token" "$RUNNER_NAME" "$RUNNER_LABEL"
 fi
 
 say "Starting the runner at boot as '$CI_USER'"
