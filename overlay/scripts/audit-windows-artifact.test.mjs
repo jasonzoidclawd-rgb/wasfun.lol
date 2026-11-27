@@ -20,15 +20,11 @@ async function createOverlayFixture() {
 
   await writeJson(join(overlayRoot, "public", "data", "augments.json"), { augments: [] });
   await writeJson(join(overlayRoot, "public", "data", "champions.json"), { champions: [] });
-  await writeJson(join(overlayRoot, "public", "data", "combos.json"), { combos: [] });
-  await writeJson(join(overlayRoot, "public", "data", "pool-rules.json"), { rules: [] });
   await writeFile(join(overlayRoot, "public", "data", "abilities", "brand.json"), "{}");
 
   await writeFile(join(overlayRoot, "dist", "index.html"), "<script src=\"/assets/app.js\"></script>");
   await writeFile(join(overlayRoot, "dist", "data", "augments.json"), "{\"augments\":[]}");
   await writeFile(join(overlayRoot, "dist", "data", "champions.json"), "{\"champions\":[]}");
-  await writeFile(join(overlayRoot, "dist", "data", "combos.json"), "{\"combos\":[]}");
-  await writeFile(join(overlayRoot, "dist", "data", "pool-rules.json"), "{\"rules\":[]}");
   await writeFile(join(overlayRoot, "dist", "data", "abilities", "brand.json"), "{}");
   await writeFile(
     join(overlayRoot, "src-tauri", "capabilities", "default.json"),
@@ -68,6 +64,18 @@ describe("windows artifact audit", () => {
     await writeFile(join(overlayRoot, "dist", ".env"), "RIOT_API_KEY=RGAPI-secret");
 
     await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/forbidden/i);
+  });
+
+  test.each([
+    ["public", "data", "combos.json"],
+    ["public", "data", "pool-rules.json"],
+    ["dist", "data", "combos.json"],
+    ["dist", "data", "pool-rules.json"],
+  ])("rejects member-tier data in %s/%s/%s (the release repo is public)", async (...parts) => {
+    const overlayRoot = await createOverlayFixture();
+    await writeFile(join(overlayRoot, ...parts), "{}");
+
+    await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/member-tier/i);
   });
 
   test("rejects built renderer output without packaged public data", async () => {

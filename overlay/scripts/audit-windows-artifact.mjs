@@ -8,9 +8,19 @@ const __dirname = path.dirname(__filename);
 const REQUIRED_PUBLIC_DATA = [
   "augments.json",
   "champions.json",
-  "combos.json",
-  "pool-rules.json",
 ];
+
+// Member tier (AGENTS.md "Data Ladder"), and the installers are public
+// (wasfun.lol-releases): the full combos and the pool rules never ship.
+const MEMBER_TIER_DATA = ["combos.json", "pool-rules.json"];
+
+async function assertNoMemberTierData(root, label) {
+  for (const filename of MEMBER_TIER_DATA) {
+    if (await exists(path.join(root, filename))) {
+      throw new Error(`artifact audit failed: ${label}/${filename} is member-tier data`);
+    }
+  }
+}
 
 const TEXT_EXTENSIONS = new Set([
   ".css",
@@ -94,6 +104,7 @@ async function assertPublicData(overlayRoot) {
   }
 
   await assertAbilityData(publicDataRoot, "public/data");
+  await assertNoMemberTierData(publicDataRoot, "public/data");
 }
 
 async function assertAbilityData(root, label) {
@@ -136,6 +147,7 @@ async function assertBuiltRendererData(overlayRoot) {
     await assertJsonFile(path.join(distDataRoot, filename));
   }
   await assertAbilityData(distDataRoot, "dist/data");
+  await assertNoMemberTierData(distDataRoot, "dist/data");
 }
 
 async function assertTauriConfig(overlayRoot) {

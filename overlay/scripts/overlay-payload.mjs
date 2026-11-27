@@ -44,33 +44,6 @@ export function localizedNames(row) {
   );
 }
 
-export function normalizeLookupKey(value) {
-  return value
-    .toLowerCase()
-    .replace(/&amp;|&#38;|&/g, "and")
-    .replace(/[^a-z0-9]+/g, "");
-}
-
-export function buildAugmentSlugIndex(augments) {
-  const index = new Map();
-  const ambiguous = new Set();
-
-  for (const augment of augments) {
-    for (const value of [augment.slug, augment.name, augment.displayName].filter(Boolean)) {
-      const key = normalizeLookupKey(value);
-      if (ambiguous.has(key)) continue;
-      if (index.has(key) && index.get(key) !== augment.slug) {
-        ambiguous.add(key);
-        index.delete(key);
-      } else {
-        index.set(key, augment.slug);
-      }
-    }
-  }
-
-  return index;
-}
-
 export function normalizeAugmentSet(set, wikiSet) {
   const value = set ?? wikiSet;
   if (!value) return undefined;
@@ -110,17 +83,6 @@ export function compactAugment(augment) {
     wikiSet: augment.wikiSet,
     kit_tags: augment.kit_tags,
     flags: augment.flags,
-  };
-}
-
-export function compactCombo(combo, augmentSlugByKey) {
-  const augmentSlug = combo.augmentSlug ?? augmentSlugByKey.get(normalizeLookupKey(combo.augment));
-
-  return {
-    champion: combo.champion,
-    augment: combo.augment,
-    ...(augmentSlug ? { augmentSlug } : {}),
-    tier: combo.tier,
   };
 }
 
@@ -181,10 +143,9 @@ export function dataVersion(augmentsDoc) {
 
 /**
  * The data-only update: what the app needs to learn new augments, champions
- * and tiers without a new release. Combos and pool rules stay in the
- * installer on purpose: the full combo set and the pool rules' availability
- * and lifecycle are member-only (public-data-boundary.test.ts), so a public
- * URL must not carry them.
+ * and tiers without a new release. Neither it nor the installer carries the
+ * combos or pool rules: the full combo set and the pool rules' availability and
+ * lifecycle are member-only (public-data-boundary.test.ts).
  *
  * The augment win rate is an augment statistic: with the kill switch off it is
  * removed here (the tiers are already empty then).

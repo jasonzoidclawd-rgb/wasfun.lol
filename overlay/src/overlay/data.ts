@@ -1,7 +1,6 @@
 import type {
   ChampionBaseStats,
   ChampionTag,
-  PoolRules,
 } from "../scoring";
 import type { LocalizedNames } from "../model/names";
 import type { ChampionTiers } from "../model/presentation";
@@ -49,18 +48,9 @@ export interface OverlayChampion extends LocalizedNames {
   baseStats?: ChampionBaseStats;
 }
 
-export interface OverlayCombo {
-  champion: string;
-  augment: string;
-  augmentSlug?: string;
-  tier: string;
-}
-
 export interface OverlayData {
   augments: OverlayAugment[];
   champions: OverlayChampion[];
-  combos: OverlayCombo[];
-  poolRules: PoolRules;
   /** ARAMKit's tier per champion and augment, the grade each card shows. */
   tiers: ChampionTiers;
   /** What the site has told installed apps to stop showing (none when absent). */
@@ -85,18 +75,14 @@ export async function loadJson<T>(path: string): Promise<T> {
 
 /** The files the installer ships. */
 export async function loadBundledOverlayData(): Promise<OverlayData> {
-  const [augments, champions, combos, poolRules, tiers] = await Promise.all([
+  const [augments, champions, tiers] = await Promise.all([
     loadJson<{ augments: OverlayAugment[] }>("/data/augments.json"),
     loadJson<{ champions: OverlayChampion[] }>("/data/champions.json"),
-    loadJson<{ combos: OverlayCombo[] }>("/data/combos.json"),
-    loadJson<PoolRules>("/data/pool-rules.json"),
     loadJson<ChampionTiers>("/data/champion-tiers.json"),
   ]);
   return {
     augments: augments.augments,
     champions: champions.champions,
-    combos: combos.combos,
-    poolRules,
     tiers,
   };
 }

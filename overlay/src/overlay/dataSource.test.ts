@@ -22,8 +22,6 @@ const bundled = (patch = "26.21", scrapedAt = "2026-11-03T10:00:00+00:00") => ({
   data: {
     augments: [{ slug: "bundled-aug", name: "Bundled", rarity: "silver", win_rate: null, icon: "b.png" }],
     champions: [],
-    combos: [{ champion: "garen", augment: "Bundled", tier: "S" }],
-    poolRules: { disabled: [] } as unknown as OverlayData["poolRules"],
     tiers: { provider: null, patch: null, dataDate: null, champions: {} },
   } satisfies OverlayData,
 });
@@ -93,13 +91,11 @@ describe("loadOverlayData (what the app starts with)", () => {
     expect(loaded.data.augments[0].slug).toBe("bundled-aug");
   });
 
-  it("offline start: uses the cached update, keeping the bundled combos and pool rules", async () => {
+  it("offline start: uses the cached update", async () => {
     const loaded = await loadOverlayData(deps({ readCache: async () => update("26.22", "2026-11-04T10:00:00Z", "new-card") }));
     expect(loaded.source).toBe("cached");
     expect(loaded.version.patch).toBe("26.22");
     expect(loaded.data.augments[0].slug).toBe("new-card");
-    expect(loaded.data.combos).toEqual(bundled().data.combos);
-    expect(loaded.data.poolRules).toEqual(bundled().data.poolRules);
   });
 
   it("ignores a cache older than the bundle (a newer install)", async () => {
