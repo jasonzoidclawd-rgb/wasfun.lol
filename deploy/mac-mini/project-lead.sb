@@ -58,9 +58,10 @@
 (deny signal)
 (allow signal (target same-sandbox))
 
-;; sudo keeps the bootstrap of the session that called it (Jason's GUI session): no
-;; clipboard, app launching or window server. These names do NOT stop Apple Events (Finder
-;; still answered with them and with (deny appleevent-send), red team 2026-11-27): open.
+;; sudo keeps the bootstrap of the session that called it (Jason's GUI session). These
+;; four names stop the clipboard, Apple Events (no route to appleeventsd: the kernel logs
+;; this deny, red team 2026-11-27), app launching and the window server. A deny-list:
+;; other services in that session stay reachable.
 (deny mach-lookup
   (global-name "com.apple.pasteboard.1")
   (global-name "com.apple.coreservices.appleevents")

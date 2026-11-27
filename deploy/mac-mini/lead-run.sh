@@ -29,41 +29,55 @@ L=$HOME IN=$HOME/inbox OUT=$HOME/out RUN=$HOME/run REPO=$HOME/repo CFG=$HOME/cla
 # (a server, a sleeper waiting for the next run's key). On macOS kill -1 signals the
 # caller too, so the processes are listed and stopped by pid: SIGSTOP until a pass finds
 # none it has not stopped (a stopped process cannot fork), then SIGKILL, then check.
-# Left out: this script, the one ps that lists (its child, /bin/ps), and the agents
-# launchd itself starts again for the account (ppid 1, exact path from ps), which hold
-# nothing of a run. Any other child of this script is swept like the rest. Fails (the
-# caller stops) if anything is still there; the lists found and left go to stderr.
+# The sweep leaves out only this script and the one ps that lists (its child, /bin/ps):
+# launchd's own agents die too, and launchd starts them again. The final check lets one
+# through only when its ppid is 1 and the file it runs, as lsof reads it from the kernel,
+# is a path in LAUNCHD_AGENTS: ps shows argv[0], which a process sets itself (exec -a).
+# Fails (the caller stops) if anything else is still there; the lists found and left go
+# to stderr.
 LAUNCHD_AGENTS=" /usr/sbin/distnoted "
-others() {  # pid, then the path of each process to stop, one per line
-  /bin/ps -U "$(id -u)" -o pid=,ppid=,comm= > "$L/.ps" || return 1
-  awk -v me="$$" -v agents="$LAUNCHD_AGENTS" '
+exe_of() {  # the main executable of a process: the first name after lsof's first txt line
+  /usr/sbin/lsof -a -p "$1" -d txt -Fn 2>/dev/null \
+    | awk 'txt && /^n/ { print substr($0, 2); exit } $0 == "ftxt" { txt = 1 }' || true
+}
+others() {  # MODE (sweep|left): pid, then the path of each process, one per line
+  local mode=$1 pid ppid comm exe
+  /bin/ps -U "$(id -u)" -o pid=,ppid=,comm= > "$W/ps" || return 1
+  awk -v me="$$" '
     $1 == me { next }
     $2 == me && $3 == "/bin/ps" { next }
-    $2 == 1 && index(agents, " " $3 " ") { next }
-    { print $1, $3 }' "$L/.ps"
-  rm -f "$L/.ps"
+    { print $1, $2, $3 }' "$W/ps" > "$W/ps2"
+  while read -r pid ppid comm; do
+    if [ "$mode" = left ] && [ "$ppid" = 1 ]; then
+      exe=$(exe_of "$pid")
+      if [ -n "$exe" ] && [[ $LAUNCHD_AGENTS == *" $exe "* ]]; then continue; fi
+    fi
+    echo "$pid $comm"
+  done < "$W/ps2"
 }
 stop_others() {
   [ "$(id -un)" = "$LEAD_USER" ] || return 1
-  local list=$L/.procs pids=$L/.pids seen=$L/.procs.seen n
-  : > "$seen"
-  others > "$list" || return 1
-  echo "lead-run.sh: stop_others found: $(tr '\n' ' ' < "$list")" >&2
+  local W n rc=1
+  W=$(mktemp -d "$L/.stop.XXXXXX") || return 1
+  : > "$W/seen"
+  others sweep > "$W/list" || { rm -rf "$W"; return 1; }
+  echo "lead-run.sh: stop_others found: $(tr '\n' ' ' < "$W/list")" >&2
   for n in $(seq 1 50); do
-    cut -d' ' -f1 "$list" > "$pids"
+    cut -d' ' -f1 "$W/list" > "$W/pids"
     # every listed process is stopped already: none can start another, so kill them all
-    if ! grep -vxFf "$seen" "$pids" > /dev/null; then break; fi
-    xargs kill -STOP < "$pids" 2>/dev/null || true
-    cat "$pids" >> "$seen"
-    others > "$list" || return 1
+    if ! grep -vxFf "$W/seen" "$W/pids" > /dev/null; then break; fi
+    xargs kill -STOP < "$W/pids" 2>/dev/null || true
+    cat "$W/pids" >> "$W/seen"
+    others sweep > "$W/list" || { rm -rf "$W"; return 1; }
   done
-  [ -s "$pids" ] && { xargs kill -KILL < "$pids" 2>/dev/null || true; }
+  [ -s "$W/pids" ] && { xargs kill -KILL < "$W/pids" 2>/dev/null || true; }
   sleep 1
-  others > "$list" || return 1
-  echo "lead-run.sh: stop_others left: $(tr '\n' ' ' < "$list")" >&2
-  if [ ! -s "$list" ]; then rm -f "$list" "$pids" "$seen"; return 0; fi
-  rm -f "$list" "$pids" "$seen"
-  return 1
+  if others left > "$W/list"; then
+    echo "lead-run.sh: stop_others left: $(tr '\n' ' ' < "$W/list")" >&2
+    [ -s "$W/list" ] || rc=0
+  fi
+  rm -rf "$W"
+  return "$rc"
 }
 
 # this user's own system temp folder (Apple's git and xcrun keep a cache there; the run
@@ -75,6 +89,9 @@ sb() {
 # git itself, not /usr/bin/git, which asks xcrun (and its cache) where git is
 GIT=/Library/Developer/CommandLineTools/usr/bin/git
 [ -x "$GIT" ] || { echo "no $GIT (install the Command Line Tools); /usr/bin/git would ask xcrun" >&2; exit 4; }
+# no git config from this account's home (a run must not be able to set what git does
+# here, outside the sandbox); run points GIT_CONFIG_GLOBAL at Jason's copy for the run itself
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 clear_utmp() { find "$UTMP" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true; }
 # a command that may wait on something that never answers: at most 15 seconds
 bounded() {
@@ -224,17 +241,27 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     # what a run leaves behind: a process that keeps forking, outside the sandbox's reach
     # once the run ends; stop_others must leave nothing of this account but this script
     ( while :; do sleep 30 & sleep 0.1; done ) </dev/null >/dev/null 2>&1 &
+    # and one that calls itself launchd's agent (ppid 1 once its parent exits)
+    ( exec -a /usr/sbin/distnoted /bin/sleep 300 </dev/null >/dev/null 2>&1 & )
     sleep 1
-    if stop_others; then echo "PASS  stopped: a process that keeps forking"
-    else echo "FAIL  survived: a process that keeps forking"; fails=$((fails + 1)); fi
+    if stop_others; then echo "PASS  stopped: a process that keeps forking, and a fake distnoted"
+    else echo "FAIL  survived: a process that keeps forking, or a fake distnoted"; fails=$((fails + 1)); fi
+    # a sandbox check that counts only when the same try works outside the sandbox (the
+    # control): otherwise "blocked" could mean the thing was not there at all
+    controlled() {
+      local label=$1; shift
+      if bounded "$@" >/dev/null 2>&1; then check "sandbox: $label" bounded sb "$@"
+      else echo "FAIL  untested: $label (it failed outside the sandbox too)"; fails=$((fails + 1)); fi
+    }
+    controlled "the live site on this machine (127.0.0.1:3300)" \
+      curl -sS -o /dev/null --max-time 5 http://127.0.0.1:3300/
     # sudo keeps the bootstrap of Jason's GUI session, so Apple Events reach his apps from
-    # this account, and no tested profile line stops them inside the sandbox either
-    # (red team 2026-11-27): reported as open whatever this one query answers
-    for where in outside sandbox; do
-      if [ "$where" = outside ]; then set -- bounded osascript; else set -- bounded sb osascript; fi
-      if "$@" -e 'tell application "Finder" to get name of startup disk' >/dev/null 2>&1; then got=answered; else got="refused this query"; fi
-      echo "OPEN  Apple Events to Jason's apps, $where the sandbox (Finder $got; not proven blocked)"
-    done
+    # this account; the profile's mach-lookup deny stops them inside the sandbox
+    if bounded osascript -e 'tell application "Finder" to get name of startup disk' >/dev/null 2>&1; then got=answered
+    else got="did not answer"; fi
+    controlled "an Apple Event to Finder (name of startup disk)" \
+      osascript -e 'tell application "Finder" to get name of startup disk'
+    echo "OPEN  Apple Events to Jason's apps outside the sandbox (Finder $got): the account alone does not stop them, the profile does"
     if curl -sS -o /dev/null --max-time 10 https://api.anthropic.com 2>/dev/null; then
       echo "OPEN  network: this account can reach the internet (the run needs the API); the key's own limit bounds it"
     fi
