@@ -10,7 +10,7 @@
     "ekko-1084.webm": 1083.5,
     "ekko-freeze-1089.webm": 1089.1,
     "ekko-1147.webm": 1147.3,
-    "ekko-1272.webm": 1272.0,
+    "ekko-follow-1272.webm": 1271.9,
     "ekko-1272-end.webm": 1272.0
   },
   "kills": {
@@ -161,8 +161,8 @@
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 2.8,
+      "clip": "ekko-follow-1272.webm",
+      "from": 2.9,
       "seconds": 2.8,
       "say": "全面擊潰：普攻技能疊滿五層 [[c:takeem-down]]",
       "sub": "核心*全面擊潰*：普攻技能疊滿 5 層 [[c:takeem-down]]",
@@ -175,8 +175,8 @@
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 5.6,
+      "clip": "ekko-follow-1272.webm",
+      "from": 5.7,
       "seconds": 3.4,
       "say": "炸百分之十七已損失生命，六成七回血 [[c:takeem-down]]",
       "sub": "炸 *17%* 已損失生命，*67%* 轉成回血 [[c:takeem-down]]",
@@ -188,23 +188,23 @@
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 9.0,
+      "clip": "ekko-follow-1272.webm",
+      "from": 9.1,
       "seconds": 3.0,
       "say": "全能吸血搭全面擊潰，最後一波 [[c:ekko-build-synergy]]",
       "sub": "全能吸血搭*全面擊潰*，最後一波 [[c:ekko-build-synergy]]"
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 12.0,
+      "clip": "ekko-follow-1272.webm",
+      "from": 12.1,
       "seconds": 5.5,
       "sub": "兩秒內*雙殺* [[c:ekko-triple]]"
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 17.5,
+      "clip": "ekko-follow-1272.webm",
+      "from": 17.6,
       "seconds": 6.5,
       "sub": "四點五秒*三殺* [[c:ekko-triple]]",
       "zoom": {
@@ -218,8 +218,8 @@
     },
     {
       "kind": "clip",
-      "clip": "ekko-1272.webm",
-      "from": 24.0,
+      "clip": "ekko-follow-1272.webm",
+      "from": 24.1,
       "seconds": 2.9,
       "say": "傷害六萬八也是第一，回血兩萬五 [[c:ekko-endgame-stats]]",
       "sub": "傷害 *68,450* 第一，回血 *25,465* [[c:ekko-endgame-stats]]",
