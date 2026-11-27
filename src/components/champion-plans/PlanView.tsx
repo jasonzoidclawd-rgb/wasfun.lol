@@ -37,7 +37,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
   // One pick re-ranks each column by the champion's numbers at that pick; an
   // augment never taken at that pick is not offered there and drops out.
   const columns = useMemo(() => {
-    const collator = new Intl.Collator();
+    const collator = new Intl.Collator(locale);
     return plan.columns.map((col) => ({
       rarity: col.rarity,
       rows: col.rows
@@ -47,7 +47,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
         })
         .sort((a, b) => (pick ? comparePlanRows(a, b, plan.minGames, collator) : a.r.n - b.r.n)),
     }));
-  }, [plan, pick]);
+  }, [plan, pick, locale]);
   const chip = (active: boolean) =>
     `h-9 border px-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] transition-colors ${
       active
