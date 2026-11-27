@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   ANALYTICS_EVENTS,
@@ -377,5 +378,23 @@ describe("page templates", () => {
     expect(pageTemplate("/guides/aram-mayhem-4-0")).toBe("guide");
     expect(pageTemplate("/privacy")).toBe("other");
     expect(PAGE_TEMPLATES.at(-1)).toBe("other");
+  });
+});
+
+// The detail pages already 404 an unknown slug, so the open event is sent from the
+// page itself; the runtime used to download the whole augments.json (about 1.2 MB)
+// on every detail page only to confirm the slug.
+describe("detail open events", () => {
+  test("the analytics runtime downloads no data file", () => {
+    const runtime = readFileSync("src/components/analytics/AnalyticsRuntime.tsx", "utf8");
+    expect(runtime).not.toMatch(/\/data\//);
+    expect(runtime).not.toMatch(/\bfetch\(/);
+  });
+
+  test.each([
+    ["src/app/[locale]/champions/[slug]/champion-detail.tsx", '<EntityOpen event="champion_open" slug={champ.slug} />'],
+    ["src/app/[locale]/augments/[slug]/page.tsx", '<EntityOpen event="augment_open" slug={augment.slug} />'],
+  ])("%s sends its open event", (file, element) => {
+    expect(readFileSync(file, "utf8")).toContain(element);
   });
 });
