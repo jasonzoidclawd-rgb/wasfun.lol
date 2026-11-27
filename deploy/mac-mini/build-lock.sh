@@ -73,7 +73,7 @@ while :; do
   current=$(readlink "$LINK" 2>/dev/null || true)
   if [ -z "$current" ]; then
     # Released between our ln and readlink: try again at once. If ln keeps
-    # failing with no lock to blame, the directory is unusable; run unlocked.
+    # failing with no lock to blame, the directory is unusable; fail closed.
     vanished=$((vanished + 1))
     if [ "$vanished" -gt 50 ]; then
       say "cannot create $LINK after 50 attempts; refusing to run without the lock"
