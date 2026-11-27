@@ -63,10 +63,11 @@ PROTECTED = (
     "overlay/src-tauri/tauri.conf.json",
 )
 SECRET_NAME = re.compile(r"(^|/)(\.env[^/]*|[^/]*\.pem|[^/]*\.key|credentials[^/]*\.json)$")
-# what any agent (Claude Code, Codex, Gemini, Cursor) loads as instructions or tools from
-# the folder it works in, at any depth
+# what any agent (Claude Code, Codex, Gemini, Cursor, Windsurf, Cline) loads as instructions
+# or tools from the folder it works in, at any depth
 AGENT_NOTES = re.compile(
-    r"(^|/)(\.(claude|codex|gemini|cursor)/|\.mcp\.json$|(claude(\.local)?|agents|gemini)\.md$)")
+    r"(^|/)(\.(claude|codex|gemini|cursor|agents?|clinerules)/|\.mcp\.json$"
+    r"|(claude(\.local)?|agents(\.override)?|gemini)\.md$|\.(cursorrules|windsurfrules|clinerules)$)")
 
 Runner = Callable[[list[str]], str]
 

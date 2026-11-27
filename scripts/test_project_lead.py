@@ -43,6 +43,10 @@ class GuardTests(unittest.TestCase):
             "overlay/.claude/settings.json", "overlay/.mcp.json", "GEMINI.md", ".codex/config.toml",
             ".cursor/rules/x.mdc",
         ])
+        # the other agents' instruction files (red team, 2026-11-27)
+        names = ["AGENTS.override.md", "overlay/AGENTS.override.md", ".cursorrules", ".agent/x.md",
+                 ".agents/skills/a/SKILL.md", ".windsurfrules", "src/.clinerules", ".clinerules/a.md"]
+        self.assertEqual(lead.protected_hits(names + ["src/agent/x.ts", "docs/cursorrules.md"]), names)
 
     def test_branch_rules(self):
         self.assertEqual(lead.check_branch("claude/lead-fix-sitemap", ["src/a.ts"], 2, True), [])

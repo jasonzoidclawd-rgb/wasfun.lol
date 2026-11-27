@@ -238,12 +238,10 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     check "write the runner's folder" touch "$BIN/probe"
     check "sudo" sudo -n true
     check "a cron job (cron.deny)" sh -c 'crontab -l 2>&1 | grep -qv "not allowed"'
-    check "the clipboard (pbpaste; an empty clipboard also passes)" sh -c 'test -n "$(pbpaste)"'
     # the second wall: the same kind of tries from inside project-lead.sb
     sleep 60 & outside=$!
     check "sandbox: signal a process outside it (the runner's watchdog)" sb kill -0 "$outside"
     kill "$outside" 2>/dev/null || true; wait "$outside" 2>/dev/null || true
-    check "sandbox: the clipboard (an empty clipboard also passes)" sb sh -c 'test -n "$(pbpaste)"'
     check "sandbox: write the runner's folder" sb touch "$BIN/probe"
     check "sandbox: read this account's home outside the run" sb ls "$L"
     rm -rf "$work"
@@ -271,9 +269,19 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     controlled "an Apple Event to Finder (name of startup disk)" \
       osascript -e 'tell application "Finder" to get name of startup disk'
     echo "OPEN  Apple Events to Jason's apps outside the sandbox (Finder $got): the account alone does not stop them, the profile does"
+    # the clipboard, for the same reason: open outside the sandbox, and the sandbox check
+    # counts only when the outside try read something (an empty clipboard proves nothing)
+    if bounded sh -c 'test -n "$(pbpaste)"' >/dev/null 2>&1; then
+      echo "OPEN  Jason's clipboard outside the sandbox (pbpaste read it): the account alone does not stop it, the profile does"
+      check "sandbox: the clipboard (pbpaste)" bounded sb sh -c 'test -n "$(pbpaste)"'
+    else
+      echo "OPEN  Jason's clipboard outside the sandbox (pbpaste read nothing: empty, so the sandbox check was not run)"
+    fi
     if curl -sS -o /dev/null --max-time 10 https://api.anthropic.com 2>/dev/null; then
       echo "OPEN  network: this account can reach the internet (the run needs the API); the key's own limit bounds it"
     fi
+    # nothing the checks started may outlive the probe
+    if ! stop_others 2>/dev/null; then echo "FAIL  survived: a process the probe started"; fails=$((fails + 1)); fi
     echo "$fails failed"
     [ "$fails" = 0 ] ;;
 
