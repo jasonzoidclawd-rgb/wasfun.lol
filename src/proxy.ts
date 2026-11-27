@@ -175,5 +175,7 @@ export const config = {
     "/robots.txt",
     "/sitemap.xml",
     "/sitemaps/:path*",
+    // a patch note's version is dotted, so the page matcher skips it in every language too
+    "/:locale/patch-notes/:path*",
   ],
 };
