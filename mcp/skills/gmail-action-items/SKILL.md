@@ -22,3 +22,12 @@ console.table(r.rows);
 Read-only (`Gmail.search_threads`, `Gmail.get_thread`). Cost: one bridge call per page of 50 plus
 one per thread (about $0.001 to $0.004 each). `ACTION` is a keyword match, so it can miss an ask
 worded another way and can flag a notice that needs nothing; check the rows before acting.
+
+## Daily check
+
+`mcp/run mcp/skills/gmail-action-items/daily.ts` runs the standing source list (`DAILY_SOURCES`:
+AdSense, Search Console, Google Payments, YouTube, Play, Discord, TikTok, Meta, X, Reddit,
+Cloudflare, GitHub billing, Supabase, Anthropic billing) for mail since yesterday's UTC date and
+prints one JSON object: `since`, `rows`, `threads` per non-empty source, `empty` sources, `calls`.
+`DAYS=7` widens the window. A cloud scheduled task runs it each morning and tells Jason only
+about rows that need him. First run 2026-11-27: 17 calls, about 1 min 47 s.

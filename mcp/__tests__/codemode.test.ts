@@ -3,6 +3,7 @@ import { Vault } from "../runtime/pii.ts";
 import { isReadOnlySql, refusal } from "../runtime/policy.ts";
 import { oneLine, tsType } from "../runtime/generate.ts";
 import { searchTools, type ToolEntry } from "../search_tools.ts";
+import { sinceDate } from "../skills/gmail-action-items/daily.ts";
 
 describe("PII placeholders", () => {
   it("replaces emails, phones and header names, and maps them back only on detokenize", () => {
@@ -69,5 +70,12 @@ describe("search_tools", () => {
     expect(searchTools("gmail search", { catalog: cat }).map((t) => t.tool)).toEqual(["search_threads"]);
     expect(searchTools("tables", { catalog: cat }).map((t) => t.tool)).toEqual(["list_tables"]);
     expect(searchTools("nothing here", { catalog: cat })).toEqual([]);
+  });
+});
+
+describe("gmail-action-items daily", () => {
+  it("asks Gmail for mail after yesterday's UTC date", () => {
+    expect(sinceDate(new Date("2026-11-27T01:23:00Z"))).toBe("2026/11/26");
+    expect(sinceDate(new Date("2026-03-01T00:10:00Z"))).toBe("2026/02/28");
   });
 });
