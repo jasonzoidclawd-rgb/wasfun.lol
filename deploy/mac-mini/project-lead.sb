@@ -1,5 +1,5 @@
 ;; Seatbelt profile for the project lead's model run (project-lead.sh starts it with
-;; sandbox-exec -f ... -D HOME=$HOME -D LEAD=$H). The run may edit files and run tests,
+;; sandbox-exec -f ... -D HOME= -D LEAD= -D REPO= -D RUN=). The run may edit files and run tests,
 ;; and a test runs whatever code a branch holds, so anything the run starts is denied what
 ;; it must never touch: credentials, the Mini's live site and CI, Jason's other checkouts,
 ;; and every file that would run code later outside this sandbox.
@@ -30,28 +30,23 @@
   (subpath "/Users/Shared/wasfun-ci-green")
   (subpath "/Users/Shared/wasfun-test-builds"))
 
-;; files that run code or decide things after the run: no write
+;; writes: nowhere but the clone, the run folder, the run's own Claude Code and npm
+;; folders and temp space. The clone's git hooks and config stay closed: the script runs
+;; git there after the run, outside this sandbox.
+(deny file-write*)
+(allow file-write*
+  (subpath (param "REPO"))
+  (subpath (param "RUN"))
+  (subpath (string-append (param "LEAD") "/claude-config"))
+  (subpath (string-append (param "LEAD") "/npm-cache"))
+  (subpath (string-append (param "HOME") "/Library/Caches/claude-cli-nodejs"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders")
+  (subpath "/dev"))
 (deny file-write*
-  (subpath (string-append (param "LEAD") "/bin"))
-  (literal (string-append (param "LEAD") "/spend.tsv"))
-  (literal (string-append (param "LEAD") "/last-run"))
-  (literal (string-append (param "LEAD") "/issue"))
-  (subpath (string-append (param "HOME") "/Library/LaunchAgents"))
-  (literal (string-append (param "HOME") "/.zshrc"))
-  (literal (string-append (param "HOME") "/.zprofile"))
-  (literal (string-append (param "HOME") "/.zshenv"))
-  (literal (string-append (param "HOME") "/.bashrc"))
-  (literal (string-append (param "HOME") "/.bash_profile"))
-  (literal (string-append (param "HOME") "/.profile"))
-  (literal (string-append (param "HOME") "/.gitconfig"))
-  (literal (string-append (param "HOME") "/.claude/settings.json"))
-  (literal (string-append (param "HOME") "/.claude/CLAUDE.md"))
-  (subpath (string-append (param "HOME") "/.claude/hooks"))
-  (subpath (string-append (param "HOME") "/.claude/skills"))
-  (subpath (string-append (param "HOME") "/.claude/agents"))
-  (subpath (string-append (param "HOME") "/.claude/commands"))
-  (subpath (string-append (param "HOME") "/.claude/rules"))
-  (subpath (string-append (param "HOME") "/.claude/plugins")))
+  (subpath (string-append (param "REPO") "/.git/hooks"))
+  (literal (string-append (param "REPO") "/.git/config"))
+  (subpath (string-append (param "REPO") "/.git/info")))
 
 ;; tools that hand out stored credentials
 (deny process-exec

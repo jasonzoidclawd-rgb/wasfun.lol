@@ -27,7 +27,7 @@ MONTH_USD=${LEAD_MONTH_USD:-40}
 MODEL=${LEAD_MODEL:-opus}
 MAX_OPEN=${LEAD_MAX_OPEN:-2}
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
-mkdir -p "$H/log" "$H/runs" "$H/no-gh"
+mkdir -p "$H/log" "$H/runs" "$H/no-gh" "$H/claude-config" "$H/npm-cache"
 stamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 if ! mkdir "$H/run.lock" 2>/dev/null; then
@@ -117,6 +117,8 @@ else
   fi
 fi
 # (an API key is checked by the run itself: a bad key fails it and the report says so)
+# the run keeps its own Claude Code folder: it may write there, never in Jason's ~/.claude
+export CLAUDE_CONFIG_DIR="$H/claude-config"
 if [ "$AUTH" != api ] && ! claude auth status 2>/dev/null | grep -Eq 'loggedIn"?: *true'; then
   echo "$(stamp) ERROR: Claude Code is not logged in ($AUTH); run: bash deploy/mac-mini/setup-project-lead.sh --api-key (or --token)"
   exit 3
@@ -139,7 +141,8 @@ set +e
   cd "$REPO"
   env -u GH_TOKEN -u GITHUB_TOKEN GH_CONFIG_DIR="$H/no-gh" GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND=false \
     GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= \
-    sandbox-exec -f "$H/bin/project-lead.sb" -D HOME="$HOME" -D LEAD="$H" \
+    CLAUDE_CONFIG_DIR="$H/claude-config" npm_config_cache="$H/npm-cache" \
+    sandbox-exec -f "$H/bin/project-lead.sb" -D HOME="$HOME" -D LEAD="$H" -D REPO="$REPO" -D RUN="$RUN" \
     claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project,local \
       --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
       --output-format json ${budget[@]+"${budget[@]}"} \

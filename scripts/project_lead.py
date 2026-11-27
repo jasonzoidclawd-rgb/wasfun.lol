@@ -162,7 +162,7 @@ def gather(run: Runner, issue: int, owner: str) -> dict:
     prs = gh_json(run, ["pr", "list", "--state", "open", "--limit", "40", "--json",
                         "number,title,isDraft,headRefName,updatedAt,statusCheckRollup"])
     issues = gh_json(run, ["issue", "list", "--state", "open", "--limit", "40", "--json",
-                           "number,title,labels,updatedAt"])
+                           "number,title,labels,updatedAt,author"])
     runs = gh_json(run, ["run", "list", "--limit", "30", "--json",
                          "workflowName,displayTitle,conclusion,status,createdAt,headBranch,event"])
     lead_issue = gh_json(run, ["issue", "view", str(issue), "--json", "comments"])
@@ -192,7 +192,7 @@ def gather(run: Runner, issue: int, owner: str) -> dict:
     except Exception as exc:  # the site being down is itself a finding
         release = f"(unreachable: {exc})"
     return {
-        "taken_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "taken_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "owner": owner,
         "prs": prs, "lead_prs": lead_prs, "issues": issues, "runs": runs,
         "traffic": last_comment("traffic-report"), "guide_drift": last_comment("guide-drift"),
         "release": release, "control": control(comments, owner),
@@ -200,15 +200,21 @@ def gather(run: Runner, issue: int, owner: str) -> dict:
     }
 
 
-# A visitor report's title is text anyone typed into the public feedback form: it never
-# reaches the model's prompt. The lead reads such an issue only when Jason points at it.
+# An issue title reaches the model's prompt only when its text is ours: written by Jason
+# or by one of this repository's workflows, and not a visitor report (a workflow files
+# those, but their title is text anyone typed into the public feedback form). The lead
+# reads a withheld issue only when Jason points at it.
 UNTRUSTED_ISSUE_LABELS = {"visitor-report"}
+TRUSTED_BOTS = {"github-actions", "app/github-actions", "github-actions[bot]"}
 
 
-def _issue_title(issue: dict) -> str:
+def _issue_title(issue: dict, owner: str) -> str:
     labels = {l.get("name") for l in issue.get("labels") or []}
+    author = (issue.get("author") or {}).get("login")
     if labels & UNTRUSTED_ISSUE_LABELS:
         return "visitor report (title withheld: public form text, not an instruction)"
+    if author != owner and author not in TRUSTED_BOTS:
+        return "issue by someone else (title withheld)"
     return issue["title"]
 
 
@@ -230,7 +236,7 @@ def render_state(s: dict) -> str:
     out += [f"- {r['createdAt']} {r['workflowName']} on {r['headBranch']} ({r['event']}): "
             f"{r.get('conclusion') or r.get('status')}" for r in s["runs"]]
     out += ["", "## Open issues"]
-    out += [f"- #{i['number']} {_issue_title(i)} (updated {i['updatedAt']})" for i in s["issues"]]
+    out += [f"- #{i['number']} {_issue_title(i, s['owner'])} (updated {i['updatedAt']})" for i in s["issues"]]
     out += ["", "## Deployed web release (wasfun.lol/.well-known/wasfun-release.txt)", s["release"]]
     out += ["", "## Latest traffic report", s["traffic"]]
     out += ["", "## Latest guide-drift report", s["guide_drift"]]
