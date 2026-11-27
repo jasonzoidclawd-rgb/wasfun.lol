@@ -1,0 +1,211 @@
+{
+  "header": [
+    "兩隊狂殺 323 次 [[c:ex01-game]]",
+    "塔隆一人 68 殺 [[c:ex01-talon]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/get-excited",
+  "clip_starts": {
+    "talon-296.webm": 296.0,
+    "gwen-760.webm": 760.0,
+    "talon-2138.webm": 2138.0,
+    "talon-3244.webm": 3244.0
+  },
+  "kills": {
+    "claim": "ex01-talon-kills",
+    "times": [
+      85.838,
+      120.15,
+      126.197,
+      153.829,
+      228.616,
+      314.066,
+      314.801,
+      317.849,
+      319.386,
+      448.95,
+      453.293,
+      494.776,
+      652.4,
+      698.5,
+      702.3,
+      821.5,
+      829.7,
+      905.1,
+      910.1,
+      931.3,
+      995.2,
+      1006.6,
+      1074.5,
+      1078.9,
+      1084.5,
+      1159.2,
+      1173.1,
+      1174.6,
+      1176.5,
+      1241.3,
+      1315.4,
+      1315.9,
+      1318.4,
+      1348.9,
+      1414.6,
+      1481.6,
+      1507.5,
+      1650.0,
+      1653.7,
+      1688.3,
+      1728.6,
+      1764.5,
+      1846.3,
+      2084.9,
+      2148.4,
+      2148.5,
+      2150.0,
+      2241.4,
+      2388.9,
+      2423.3,
+      2487.0,
+      2538.1,
+      2609.0,
+      2719.9,
+      2721.8,
+      2774.4,
+      2799.2,
+      2841.8,
+      2842.6,
+      2920.2,
+      2931.3,
+      2964.6,
+      3021.3,
+      3053.8,
+      3092.1,
+      3179.4,
+      3230.6,
+      3245.5
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 14.5,
+      "seconds": 4.5,
+      "say": "五十四分鐘兩隊狂殺三百二十三次，開場五分鐘就爆四殺 [[c:ex01-game]] [[c:ex01-talon-kills]]",
+      "sub": "兩隊合計 *323 殺*，5 分鐘爆四殺 [[c:ex01-game]] [[c:ex01-talon-kills]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/talon/4698_lost_another_blade_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 19.0,
+      "seconds": 4.5,
+      "say": "塔隆整場六十八殺，十人裡最多，四殺一次三殺五次 [[c:ex01-talon]]",
+      "sub": "塔隆 *68 殺*，1 四殺 5 三殺 [[c:ex01-talon]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 23.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.4,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 4.5,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "能殺到三百二十三，不只靠一人，十二分半同隊隊友也轟出四殺 [[c:ex01-game]] [[c:ex01-gwen]]",
+      "sub": "12 分半，同隊隊友也*四殺* [[c:ex01-gwen]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 9.5,
+      "seconds": 5.5,
+      "say": "這位隊友五十九殺、對英雄傷害四十二萬一全場最高 [[c:ex01-gwen]]",
+      "sub": "隊友 *59 殺*，傷害 421,184 全場最高 [[c:ex01-gwen]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 15.0,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 7.0,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "三十五分鐘塔隆又三殺，增幅狂躁！參與擊殺跑速加倍攻速加一成五 [[c:ex01-talon-kills]] [[c:ex01-get-excited]]",
+      "sub": "*狂躁！*：參與擊殺 +100% 跑速 +15% 攻速 [[c:ex01-get-excited]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+        "text": "參與擊殺：+100% 跑速、+15% 攻速，持續 4 秒 [[c:ex01-get-excited]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 12.0,
+      "seconds": 6.5,
+      "zoom": {
+        "at": 1.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 27.5,
+      "seconds": 7.0,
+      "transition": "whip",
+      "say": "搭上寶石手鍊讓技能能暴擊、牙仙撿牙永久加物穿，最後一百八十七比一百三十六贏 [[c:ex01-talon-augments-text]] [[c:ex01-game]]",
+      "sub": "*187 比 136*，拿下勝利 [[c:ex01-game]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+        "text": "寶石手鍊：指定技能可暴擊；牙仙：暴擊撿牙永久加物穿 [[c:ex01-talon-augments-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 34.5,
+      "seconds": 5.0,
+      "say": "推爆主堡收尾。碰到狂躁！加寶石手鍊，塔隆會直接全攻收割嗎？ [[c:ex01-game]] [[c:ex01-talon-augments]]",
+      "sub": "*狂躁！＋寶石手鍊*，塔隆直接全攻收割嗎？ [[c:ex01-talon-augments]]"
+    }
+  ]
+}

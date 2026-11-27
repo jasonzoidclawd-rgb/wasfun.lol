@@ -1,0 +1,171 @@
+{
+  "header": [
+    "魔甘娜 104 助攻 [[c:ex09-game]]",
+    "傷害竟然倒數第二 [[c:ex09-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/bread-and-cheese",
+  "clip_starts": {
+    "jinx-97.webm": 97.0,
+    "draven-1098.webm": 1098.0,
+    "nexus-1878.webm": 1878.0
+  },
+  "kills": {
+    "claim": "ex09-assists",
+    "times": [
+      63.242,
+      73.237,
+      174.418,
+      179.196,
+      358.06,
+      518.819,
+      776.282,
+      964.103,
+      1194.548,
+      1416.402,
+      1677.179
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 0.5,
+      "seconds": 5.5,
+      "say": "魔甘娜這場一百零四次助攻，全隊一百二十九殺參與一百一十五次 [[c:ex09-game]]",
+      "sub": "*104 助攻*，參與 115 / 129 殺 [[c:ex09-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/starguardian/3943_star_guardian_morgana_emote_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 6.0,
+      "seconds": 5.5,
+      "say": "對英雄傷害五萬二卻是全場倒數第二，開場不到兩分鐘就幫隊友打出四殺 [[c:ex09-game]] [[c:ex09-jinx-quadra]]",
+      "sub": "傷害*倒數第二*，1 分 40 秒幫隊友四殺 [[c:ex09-game]] [[c:ex09-jinx-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 11.5,
+      "seconds": 5.5,
+      "say": "這波全場唯一四殺連同旁邊擊殺共五殺，魔甘娜全部拿到助攻 [[c:ex09-jinx-quadra]]",
+      "sub": "全場唯一*四殺*，這波 5 殺全助攻 [[c:ex09-jinx-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 17.0,
+      "seconds": 5.0,
+      "say": "靠的不是搶頭，是整場九十一秒全場最多的控制時間 [[c:ex09-shield]]",
+      "sub": "控制 *91 秒*，全場最多 [[c:ex09-shield]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 22.0,
+      "seconds": 6.5,
+      "zoom": {
+        "at": 2.0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-1098.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "土司和起司讓黑暗之盾多一百技能加速，煉獄使者燃燒敵人縮短基礎冷卻 [[c:ex09-bread-text]] [[c:ex09-conduit-text]]",
+      "sub": "*土司和起司* E +100 加速＋*煉獄使者*減冷卻 [[c:ex09-bread-text]] [[c:ex09-conduit-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandcheese_small.png",
+        "text": "土司和起司：E +100 技能加速；煉獄使者：燃燒每跳減冷卻 0.08 秒 [[c:ex09-bread-text]] [[c:ex09-conduit-text]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-1098.webm",
+      "from": 7.0,
+      "seconds": 5.5,
+      "say": "黑暗之盾放七十九次擋下將近三萬七千傷害，十八分鐘八殺雙三殺混戰再刷五助攻 [[c:ex09-shield]] [[c:ex09-clash-1102]]",
+      "sub": "護盾擋 *36,995* 傷，8 秒混戰再刷 5 助攻 [[c:ex09-shield]] [[c:ex09-clash-1102]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-1098.webm",
+      "from": 12.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "nexus-1878.webm",
+      "from": 4.0,
+      "seconds": 6.0,
+      "transition": "zoom",
+      "say": "全身出燃燒魔攻裝搭雙增幅，三十一分二十八秒收下第一百零四次助攻 [[c:ex09-build]] [[c:ex09-assists]]",
+      "sub": "31:28 第 *104 次助攻* [[c:ex09-assists]]",
+      "build": {
+        "title": "魔甘娜結束時的六件裝 [[c:ex09-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2503_blackfiretorch64.png",
+            "name": "黑焰火炬"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3111_class_t2_mercurystreads.png",
+            "name": "水星之靴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/8010_bloodletterscurse.png",
+            "name": "血書詛咒"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "nexus-1878.webm",
+      "from": 10.0,
+      "seconds": 5.0,
+      "say": "直推主堡拿下勝利。魔甘娜抽到土司和起司，會改走純護盾流還是全魔攻？ [[c:ex09-game]] [[c:ex09-bread-text]]",
+      "sub": "抽到*土司和起司*，走純護盾還是全魔攻？ [[c:ex09-bread-text]]"
+    }
+  ]
+}
