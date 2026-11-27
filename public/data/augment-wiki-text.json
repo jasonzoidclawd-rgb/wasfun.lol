@@ -70,6 +70,10 @@
       "tr": "Hasar verdikten sonraki 3 saniye içinde bir rakip şampiyonu alt etmek, ultinin toplam bekleme süresinin %15 – %30'unu (seviyeye bağlı olarak) iade eder.",
       "pl": "Zdobycie udziału w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń przywraca 15% – 30% (zależnie od poziomu) całkowitego czasu odnowienia twojej superumiejętności."
     },
+    "archmage": {
+      "zh_TW": "每當你施放一個技能時，另一個隨機選擇的技能會返還冷卻時間，返還量為所施放技能基礎冷卻時間的30%。",
+      "zh_CN": "每当你施放一个技能时，会使另一个随机选择的技能的冷却时间缩短，数额相当于所施放技能基础冷却时间的30%。"
+    },
     "armored-impact": {
       "zh_TW": "施放技能後，你在10秒內的下一次普攻命中時會被強化，對目標與周圍的敵軍造成25 – 125（根據等級）（+ 220%額外物防）額外物理傷害。",
       "zh_CN": "施放技能后，你在10秒内的下一次普攻命中时会得到强化，对目标及其周围的敌人造成25 – 125（基于等级）（+ 220%额外护甲）额外物理伤害。",
@@ -98,6 +102,10 @@
       "tr": "Şampiyon yeteneklerin %35 daha fazla hasar verir; 70 yetenek hızı kazanırsın ve tüm kaynaklardan gelen iyileştirme ve kalkanların %35 artar, ancak ultin kalıcı olarak mühürlenir.",
       "pl": "Umiejętności twojego bohatera zadają o 35% więcej obrażeń, a ty zyskujesz 70 jedn. przyspieszenia umiejętności oraz o 35% silniejsze leczenie i tarcze ze wszystkich źródeł, ale twoja superumiejętność zostaje trwale zablokowana."
     },
+    "bees": {
+      "zh_TW": "以技能命中敵方英雄時，你會朝其丟出一個飛行1.1秒的蜂巢，蜂巢抵達時會以425半徑爆炸，讓蜂群纏住被命中的敵方英雄2秒（冷卻時間15 – 10（根據等級）秒）。被蜂群纏住期間，目標在持續期間內受到「 75 – 140（根據等級）（+ 150%額外物攻）（+ 70%魔攻）魔法傷害 」「 每0.5秒18.75 – 35（根據等級）（+ 37.5%額外物攻）（+ 17.5%魔攻）魔法傷害 」，每0.5秒被附加一次40%效力的命中效果（總計4次），並被緩速20%。此增幅裝置造成的傷害視為持續性範圍傷害，因此可以觸發技能效果。",
+      "zh_CN": "用技能命中敌方英雄时，你会向其投掷一个飞行1.1秒的蜂巢，蜂巢落地时在425半径内爆炸，用蜜蜂围攻被命中的敌方英雄，持续2秒（15 – 10（基于等级）秒冷却时间）。被围攻期间，目标会在持续时间内受到「 75 – 140（基于等级）（+ 150%额外攻击力）（+ 70%法术强度）魔法伤害 」「 每0.5秒18.75 – 35（基于等级）（+ 37.5%额外攻击力）（+ 17.5%法术强度）魔法伤害 」，每0.5秒被施加一次效能为40%的攻击特效（共计4次），并被减速20%。该强化符文造成的伤害视为持续性范围伤害，因此可以触发法术效果。"
+    },
     "big-brain": {
       "zh_TW": "獲得一道護盾，吸收等同於300%魔攻的傷害，持續到被擊破為止。護盾會在復活時以及每70秒補滿。",
       "zh_CN": "获得一个护盾，吸收相当于300%法术强度的伤害，持续到被摧毁为止。重生时以及每70秒，护盾会重新补满。",
@@ -111,6 +119,10 @@
       "vi": "Nhận một Lá Chắn hấp thụ sát thương bằng 300% SMPT, tồn tại cho đến khi bị phá vỡ. Lá Chắn được làm đầy lại khi hồi sinh và mỗi 70 giây.",
       "tr": "Yetenek gücünün %300'ü kadar hasar emen ve yok edilene kadar süren bir kalkan kazanırsın. Kalkan dirildiğinde ve her 70 saniyede bir yenilenir.",
       "pl": "Zyskujesz tarczę, która pochłania obrażenia równe 300% mocy umiejętności i utrzymuje się aż do zniszczenia. Tarcza odnawia się po wskrzeszeniu i co 70 sek."
+    },
+    "big-shot": {
+      "zh_TW": "將你總攻速的75%轉換為暴擊傷害，比率為每1%攻速轉換為0.67%暴擊傷害。此外，你獲得25%額外物攻和35%暴擊傷害。",
+      "zh_CN": "将你75%的总攻击速度转化为暴击伤害，转化比率为每1%攻击速度转化为0.67%暴击伤害。此外，你获得25%额外攻击力和35%暴击伤害。"
     },
     "biggest-snowball-ever": {
       "zh_TW": "將你的「標記」升級為巨大的雪球，使其尺寸半徑增加，並可穿過非英雄單位。雪球命中目標時還會爆炸，對附近所有敵軍造成200 – 350（根據等級）（+ 100%額外物攻）（+ 60%魔攻）魔法傷害，將其擊飛0.75秒，並緩速20%，持續2秒。此外，你的「標記」冷卻時間縮短，效果等同於100技能加速。若你未攜帶「標記」，系統會提示你以「標記」取代一個召喚師技能。被雪球命中的非英雄單位會被暈眩1.25秒。",
@@ -181,6 +193,10 @@
       "vi": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng cường hóa Đòn Đánh, tăng cường thêm đòn đánh đó để gây thêm 30% sát thương lên mục tiêu và gây 30% sát thương của nó lên các kẻ địch ở gần.",
       "tr": "Şampiyonunun güçlendirilmiş normal saldırı etkisine sahip yeteneklerinden birini geliştirir; saldırıyı daha da güçlendirerek hedefe %30 daha fazla hasar vermesini ve yakındaki rakiplere hasarının %30'u kadar hasar vermesini sağlar.",
       "pl": "Ulepsza jedną z umiejętności twojego bohatera, która ma efekt wzmocnionego ataku podstawowego, dodatkowo usprawniając ten atak tak, że zadaje celowi o 30% więcej obrażeń, a pobliskim wrogom 30% swoich obrażeń."
+    },
+    "bouncing-bees": {
+      "zh_TW": "施放技能後，你的下一次普攻會被強化，從主要目標彈射一隻蜜蜂到其700單位內最近的敵方英雄，抵達時造成觸發攻擊傷害的60%。此外，你會被指派任務，要求你將蜜蜂彈射到敵方英雄身上一定次數。任務共有三個等級，每完成一個等級，你就會獲得額外物攻，且強化攻擊會額外彈射一次蜜蜂，每次彈射都會從新目標再次彈射，形成一連串的蜜蜂攻擊。",
+      "zh_CN": "施放技能后，你的下一次普攻会得到强化，使一只蜜蜂从主要目标弹跳至其700码内最近的敌方英雄，在抵达时造成相当于触发攻击伤害60%的伤害。此外，你会被分配任务，要求你使蜜蜂弹跳至敌方英雄一定次数。任务共有三个阶段，每完成一个阶段都会奖励你额外攻击力，并使强化攻击的蜜蜂额外弹跳一次，每次弹跳都会从新目标再次弹跳，形成一条蜜蜂攻击链。"
     },
     "brass-blast": {
       "zh_TW": "以銅管爆破取代一個召喚師技能。銅管爆破 - 主動：你在身前召喚一支巨大的號角並開始蓄力，最短0.25秒、最長2.5秒，在詠唱的前1.5秒內提升銅管爆破的距離、傷害與擊退距離。蓄力期間，你會被緩速10%，並可再次啟動此技能。若蓄力達到最長時間或被中斷，會自動重施。重施：延遲0.5秒後，吹響號角，朝目標方向以錐形範圍釋放音波，對命中的敵方英雄造成介於120 – 140（根據等級）（+ 70%額外物攻）（+ 50%魔攻）至200 – 600（根據等級）（+ 115%額外物攻）（+ 80%魔攻）的魔法傷害，並在0.75秒內將所有被命中的敵軍擊退最多500單位。若蓄力被中斷，會返還50%冷卻時間。銅管爆破預設使用快速施放，需按住主動鍵並在放開時重施。錐形範圍的初始半徑為700單位。擊退速度為1300。",
@@ -644,6 +660,10 @@
       "tr": "Artık 2000 birim içindeki rakip şampiyonların Zayıf Noktalarını saptayabilirsin; bunlar etraflarında belirli bir yönü gösteren bir yay olarak işaretlenir. Açıktaki Zayıf Noktasının yönüne dönükken bir hedefe normal saldırı veya yetenekle hasar vermek bu noktayı tüketir: hedefin azami canının %6'sı (+ Geçerken Alma yükü başına %1,5) kadar ilave gerçek hasar verir, seni 50 – 200 (seviyeye bağlı olarak) (+ eksik canın %5'i) iyileştirir ve 2 saniye içinde azalan %50 (+ Geçerken Alma yükü başına %5) ilave hareket hızı kazandırır. Bir hedefin Zayıf Noktasını tüketmek ayrıca 8 saniyeliğine bir Geçerken Alma yükü kazandırır; bu yük sonraki Zayıf Nokta tetiklemelerinde yenilenir ve belirli bir sayıya kadar birikir. Her Geçerken Alma yükü, tüketilen Zayıf Nokta hasarını ve ilave hareket hızını arttırır. Hedeflerdeki Zayıf Noktalar menzile girdiğin anda açığa çıkar ve sen katledilene kadar açıkta kalır. Bir hedefin Zayıf Noktası tüketildiğinde 4 saniye sonra onun üzerinde öncekinden farklı bir yönü gösteren yeni bir Zayıf Nokta saptarsın.",
       "pl": "Możesz teraz rozpoznawać Wrażliwe Punkty wrogich bohaterów w promieniu 2000 jedn., oznaczone łukiem wokół nich i skierowane w określoną stronę. Zadanie obrażeń celowi atakiem podstawowym lub umiejętnością, gdy jesteś zwrócony w kierunku jego odsłoniętego Wrażliwego Punktu, zużywa go, zadając dodatkowe obrażenia nieuchronne równe 6% (+ 1,5% za każdy ładunek Bicia w Przelocie) maksymalnego zdrowia celu, lecząc cię o 50 – 200 (zależnie od poziomu) (+ 5% brakującego zdrowia) pkt. zdrowia i zapewniając ci 50% (+ 5% za każdy ładunek Bicia w Przelocie) dodatkowej prędkości ruchu, która zanika w ciągu 2 sek. Zużycie Wrażliwego Punktu celu zapewnia ci także ładunek Bicia w Przelocie na 8 sek.; ładunki odnawiają się przy kolejnych aktywacjach Wrażliwych Punktów i kumulują się do określonej liczby razy. Każdy ładunek Bicia w Przelocie zwiększa obrażenia zużytego Wrażliwego Punktu i dodatkową prędkość ruchu. Wrażliwe Punkty celów zostają odsłonięte natychmiast, gdy znajdziesz się w zasięgu, i pozostają odsłonięte aż do twojej śmierci. Po zużyciu Wrażliwego Punktu celu po 4 sek. rozpoznajesz na nim nowy Wrażliwy Punkt, skierowany w inną stronę niż poprzedni."
     },
+    "enchanting-butterflies": {
+      "zh_TW": "治療友方英雄或賦予其護盾時，會有一隻蝴蝶聚集在你身邊，最多7隻。身上有蝴蝶時，你下一次對敵方英雄造成傷害時，會朝其放出所有收集到的蝴蝶，第一隻造成50 – 100（根據等級）（+ 10%魔攻）（+ 1%額外生命）（每1%治療與護盾強度 + 3）魔法傷害，之後的每隻蝴蝶造成「 75%傷害， 」「 37.5 – 75（根據等級）（+ 7.5%魔攻）（+ 0.75%額外生命）（每1%治療與護盾強度 + 2.25）魔法傷害， 」總傷害為275 – 550（根據等級）（+ 55%魔攻）（+ 5.5%額外生命）（每1%治療與護盾強度 + 16.5）。蝴蝶會以150半徑環繞你。",
+      "zh_CN": "治疗或为一名友方英雄提供护盾时，会使一只蝴蝶聚集在你身边，最多7只。拥有蝴蝶时，你对敌方英雄造成的下一次伤害会将你收集的所有蝴蝶射向对方，第一只造成50 – 100（基于等级）（+ 10%法术强度）（+ 1%额外生命值）（每1%治疗和护盾强度+ 3）魔法伤害，后续每只蝴蝶造成「 75%伤害， 」「 37.5 – 75（基于等级）（+ 7.5%法术强度）（+ 0.75%额外生命值）（每1%治疗和护盾强度+ 2.25）魔法伤害， 」总伤害为275 – 550（基于等级）（+ 55%法术强度）（+ 5.5%额外生命值）（每1%治疗和护盾强度+ 16.5）。蝴蝶会在你周围150半径内环绕。"
+    },
     "endless-decimation": {
       "zh_TW": "戰鬥中會自動施放強化版的達瑞斯「毀滅風暴」，蓄力1.25秒後在你周圍460半徑範圍內揮砍。揮砍對範圍內的敵軍造成100 – 400（根據等級）（+ 60%物攻）（+ 40%魔攻）物理傷害（冷卻時間8秒）。位於揮砍內圈240半徑內的敵軍受到「 50%傷害。 」「 50 – 200（根據等級）（+ 30%物攻）（+ 20%魔攻）物理傷害。 」此外，外圈邊緣每命中一名敵方英雄，你就會回復已損失生命的18%，且此效果的冷卻時間縮短10%，最低縮短至3秒。",
       "zh_CN": "在战斗状态下，自动施放强化版的诺克萨斯之手的大杀四方，蓄力1.25秒后在你周围460半径内挥砍。挥砍对区域内的敌人造成100 – 400（基于等级）（+ 60%攻击力）（+ 40%法术强度）物理伤害（8秒冷却时间）。位于挥砍240内圈半径内的敌人受到「 50%伤害。 」「 50 – 200（基于等级）（+ 30%攻击力）（+ 20%法术强度）物理伤害。 」此外，外缘每命中一名敌方英雄，你都会回复相当于你18%已损失生命值的生命值，且该效果的冷却时间缩短10%，最低缩短至3秒。",
@@ -770,6 +790,10 @@
       "tr": "İsabet eden normal saldırılar 5 saniye süren bir Yakma etkisi uygular; bu etki 「 saniyede hedefin azami canının %0,4'ü 」「 süre boyunca hedefin azami canının %2'si 」kadar ilave büyü hasarı verir. Bu Yakma etkisi sınırsız birikir ve her uygulamada yenilenir.",
       "pl": "Ataki podstawowe przy trafieniu nakładają Podpalenie trwające 5 sek., które zadaje dodatkowe obrażenia magiczne równe「 0,4% maksymalnego zdrowia celu na sekundę. 」「 2% maksymalnego zdrowia celu w czasie trwania. 」To Podpalenie kumuluje się bez ograniczeń i odnawia się przy każdym nałożeniu."
     },
+    "firefox": {
+      "zh_TW": "自動施放修改版的阿璃「魅火」，獲得在2秒內逐漸衰減的25%額外跑速，並召喚3團火焰，以150單位的半徑順時針環繞你最多2.5秒。火焰會飛向550單位內最近的可見敵軍，造成45 – 200（根據等級）（+ 25%額外物攻）（+ 40%魔攻）適性傷害；同一次施放中，被後續火焰命中的敵軍所受傷害降低為「 13.5 – 60（根據等級）（+ 7.5%額外物攻）（+ 12%魔攻） 」「 原始傷害的30% 」（冷卻時間7秒）。",
+      "zh_CN": "自动施放经过修改的九尾妖狐的妖异狐火，获得25%额外移动速度（在2秒内衰减），并召唤3团狐火，以150码的半径绕你顺时针旋转，最多持续2.5秒。狐火会飞向550码内最近的可见敌人，造成45 – 200（基于等级）（+ 25%额外攻击力）（+ 40%法术强度）自适应伤害；同一次施放中后续狐火命中的敌人所受伤害降低至「 13.5 – 60（基于等级）（+ 7.5%额外攻击力）（+ 12%法术强度） 」「 原伤害的30% 」（7秒冷却时间）。"
+    },
     "first-aid-kit": {
       "zh_TW": "獲得20%治療與護盾強度。",
       "zh_CN": "提供20%治疗和护盾强度。",
@@ -853,6 +877,10 @@
       "vi": "Tăng 45% sát thương gây ra bởi hiệu ứng trang bị và Lõi Nâng Cấp của bạn.",
       "tr": "Eşya etkilerinin ve eklentilerinin verdiği hasar %45 artar.",
       "pl": "Zwiększa obrażenia zadawane przez efekty twoich przedmiotów i ulepszenia o 45%."
+    },
+    "fortified": {
+      "zh_TW": "你的額外物防提升25%。此外，獲得20額外物防。",
+      "zh_CN": "使你的额外护甲提升25%。此外，获得20额外护甲。"
     },
     "from-beginning-to-end": {
       "zh_TW": "獲得靈魂收割與先發制人關鍵符文。靈魂收割：基礎傷害改為50 – 100（根據等級）。每個靈魂的傷害改為20。額外物攻係數改為35%額外物攻。魔攻係數改為25%魔攻。若這不是你的第一個增幅裝置，獲得8個靈魂。先發制人：基礎金錢從15提升至20（隨機單中覆寫數值）。額外傷害從7%提升至10%。",
@@ -1007,6 +1035,10 @@
       "vi": "Nhận 15% Hút Máu Toàn Phần.",
       "tr": "%15 mutlak sömürü kazanırsın.",
       "pl": "Zyskujesz 15% wszechwampiryzmu."
+    },
+    "group-hug": {
+      "zh_TW": "升級你英雄的其中一個可以指定友方英雄且具有治療或護盾效果的技能，使施放該技能時也會以主要目標600單位內最近的兩名友方英雄為目標。",
+      "zh_CN": "升级你英雄的一个可以友方英雄为目标且带有治疗或护盾效果的技能，强化该技能的施放，使其同时以主要目标600码内最近的两名友方英雄为目标。"
     },
     "growth-spurt": {
       "zh_TW": "以急遽成長取代一個召喚師技能。急遽成長：使自身變大，將400單位內的敵軍擊飛1秒。接下來7秒內，你獲得300（+ 20%最大生命）額外生命，且體型增加50%。",
@@ -1274,6 +1306,14 @@
       "tr": "Ultini kullandığında tüm rakip şampiyonlara Zed'in Ölüm İşareti'ni uygularsın (8 saniye bekleme süresi). İşaret, etkilenen hedefe verdiğin tüm azaltma sonrası hasarın %40'ını depolar ve 5 saniye sonra patlayarak ona depolanan hasar kadar gerçek hasar verir.",
       "pl": "Po użyciu superumiejętności nakładasz Znak Śmierci Zeda na wszystkich wrogich bohaterów (8 sek. czasu odnowienia). Znak przechowuje 40% wszystkich obrażeń po redukcji, które zadasz oznaczonemu celowi, i wybucha po 5 sek., zadając obrażenia nieuchronne równe przechowanym obrażeniom."
     },
+    "jeweled-bracelet": {
+      "zh_TW": "你的大絕現在可以暴擊，造成（145% + 額外暴擊傷害）傷害。此外，獲得25%暴擊率。若同時擁有寶石手鍊與寶石手套，兩者的暴擊率可以同時判定，暴擊傷害加成以加法疊加，並讓大絕可以暴擊兩次，總傷害倍率為（100% +（2 ×（45% + 額外暴擊傷害）））。若大絕的傷害本身就能暴擊，寶石手鍊不會產生效果。",
+      "zh_CN": "你的终极技能现在可以暴击，造成（145% + 额外暴击伤害）伤害。此外，获得25%暴击几率。如果同时拥有珠光手镯和珠光护手，两者的暴击几率可以同时判定，暴击伤害加成以加法叠加，并使终极技能可以暴击两次，总伤害倍率为（100% +（2 ×（45% + 额外暴击伤害）））。如果终极技能的伤害本身就能暴击，珠光手镯不会生效。"
+    },
+    "jeweled-gauntlet": {
+      "zh_TW": "你的技能現在可以暴擊，造成（145% + 額外暴擊傷害）傷害。此外，獲得25%（每100魔攻 + 4.5%）暴擊率。若同時擁有寶石手套與寶石手鍊，兩者的暴擊率可以同時判定，暴擊傷害加成以加法疊加，並讓大絕可以暴擊兩次，總傷害倍率為（100% +（2 ×（45% + 額外暴擊傷害）））。寶石手套與見縫插針之間的互動，在持續性範圍傷害效果上可能運作不正確。（錯誤）寶石手套對本身就能暴擊的技能沒有效果。",
+      "zh_CN": "你的技能现在可以暴击，造成（145% + 额外暴击伤害）伤害。此外，获得25%（每100法术强度+ 4.5%）暴击几率。如果同时拥有珠光护手和珠光手镯，两者的暴击几率可以同时判定，暴击伤害加成以加法叠加，并使终极技能可以暴击两次，总伤害倍率为（100% +（2 ×（45% + 额外暴击伤害）））。珠光护手与易损之间的交互在持续性范围伤害效果上可能表现异常。（漏洞）珠光护手对本身就能暴击的技能没有效果。"
+    },
     "juiced": {
       "zh_TW": "普攻敵方英雄時，命中時造成等同於你最大魔力（7% / 5.6%）的額外魔法傷害。此傷害可以暴擊，造成（100% + 30%）額外傷害。",
       "zh_CN": "对敌方英雄的普攻会附带攻击特效，造成相当于你（7% / 5.6%）最大法力值的额外魔法伤害。该伤害可以暴击，造成（100% + 30%）额外伤害。",
@@ -1301,6 +1341,10 @@
       "vi": "Nhận 60% Tốc Độ Di Chuyển cộng thêm khi di chuyển về phía các tướng địch có dưới 40% Máu tối đa.",
       "tr": "Azami canlarının %40'ının altındaki rakip şampiyonlara doğru giderken %60 ilave hareket hızı kazanırsın.",
       "pl": "Zyskujesz 60% dodatkowej prędkości ruchu, gdy poruszasz się w kierunku wrogich bohaterów mających mniej niż 40% maksymalnego zdrowia."
+    },
+    "king-me": {
+      "zh_TW": "首次進入敵方隊伍的傳送門或彈射器（兩者皆位於敵方出生點附近）時，你會被加冕為王，獲得一個隨機稜鏡級增幅裝置，且物品欄中第一件符合條件的傳說道具會升級並強化能力值。該道具所有可升級能力值的金錢價值正好增加1000。封我為王會依序檢查英雄物品欄的每個道具欄位（第1-6格），尋找符合條件的傳說道具，並升級找到的第一件符合條件的道具。封我為王無法升級烏莉特的法帽。",
+      "zh_CN": "首次进入敌方队伍的传送门或投石器时（两者都位于其出生点附近），你会被加冕为王，获得一个随机的棱彩阶强化符文，且物品栏中第一件符合条件的传说装备会被升级，获得提升过的属性。该装备上所有可升级属性的金币价值恰好提升1000。尊我为王会依次扫描英雄物品栏的每个格子（第1-6格），寻找符合条件的传说装备，并升级找到的第一件符合条件的装备。尊我为王无法升级沃格勒特的巫师帽。"
     },
     "leg-day": {
       "zh_TW": "獲得50額外跑速和50%緩速抗性。",
@@ -1526,6 +1570,10 @@
       "tr": "Rakip şampiyonlara belirli bir yeteneğin atışını belirli sayıda isabet ettirmeni gerektiren görevler verir (kullanım başına şampiyon başına en fazla 1 isabet sayılır). Altı görev kademesi vardır ve tamamlanan her kademe, yetenek kullanıldığında fırlatılan bir ek atış kazandırır. Ödül etkisi ayrıca yeteneğin tüm atışlarını bir koni içinde fırlatmasını sağlar. Aynı kullanımdan aynı rakibe yapılan sonraki atış isabetleri %30 hasar verir. Aşağıda belirtilen isabet gereksinimleri en az 1 olmak üzere aşağı yuvarlanarak tam sayıya çevrilir.",
       "pl": "Przydziela zadania wymagające trafienia wrogich bohaterów pociskiem określonej umiejętności określoną liczbę razy (liczy się maksymalnie 1 trafienie na bohatera na każde użycie). Istnieje sześć poziomów zadania, a każdy ukończony poziom nagradza cię dodatkowym pociskiem wystrzeliwanym przy użyciu umiejętności. Nagroda zmienia też umiejętność tak, że wystrzeliwuje ona wszystkie swoje pociski w stożku. Kolejne trafienia pocisków z tego samego użycia w tego samego wroga zadają 30% obrażeń. Wymagane liczby trafień podane poniżej są zaokrąglane w dół do liczb całkowitych, z wartością minimalną 1."
     },
+    "mystic-guard": {
+      "zh_TW": "你的額外魔防提升25%。此外，獲得20額外魔防。",
+      "zh_CN": "使你的额外魔法抗性提升25%。此外，获得20额外魔法抗性。"
+    },
     "mystic-punch": {
       "zh_TW": "普攻命中時會使你技能的剩餘冷卻時間縮短1.25秒。",
       "zh_CN": "普攻的攻击特效会使你技能的剩余冷却时间缩短1.25秒。",
@@ -1567,6 +1615,10 @@
       "vi": "Tham gia hạ gục một tướng địch trong vòng 3 giây sau khi gây sát thương lên họ sẽ khiến bạn Tàng Hình trong 1,5 giây, trong thời gian đó bạn cũng nhận 40% Tốc Độ Di Chuyển cộng thêm. Tấn công hoặc thi triển Kỹ Năng sẽ kết thúc trạng thái Tàng Hình ngay lập tức.",
       "tr": "Hasar verdikten sonraki 3 saniye içinde bir rakip şampiyonu alt etmek seni 1,5 saniyeliğine görünmez yapar; bu süre boyunca %40 ilave hareket hızı da kazanırsın. Saldırmak veya yetenek kullanmak gizlenmeyi anında sonlandırır.",
       "pl": "Zdobycie udziału w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń czyni cię niewidzialnym na 1,5 sek., podczas których zyskujesz też 40% dodatkowej prędkości ruchu. Atakowanie lub używanie umiejętności natychmiast kończy niewidzialność."
+    },
+    "no-mana-no-problem": {
+      "zh_TW": "將你從道具獲得的所有魔力轉換為魔攻，比率為每10點道具魔力轉換為1魔攻。此外，你的魔攻提升15%。",
+      "zh_CN": "将你从装备获得的所有法力值转化为法术强度，转化比率为每10装备法力值转化为1法术强度。此外，使你的法术强度提升15%。"
     },
     "ocean-soul": {
       "zh_TW": "獲得海洋之魂，其基礎治療量修改為100；若你已擁有海洋之魂，則改為獲得其他龍魂。",
@@ -1623,6 +1675,10 @@
       "vi": "Nhận 3 Linh Hồn Rồng ngẫu nhiên.",
       "tr": "Rasgele 3 ejder ruhu kazandırır.",
       "pl": "Zapewnia 3 losowe Dusze Smoków."
+    },
+    "one-hit-wonder": {
+      "zh_TW": "你英雄的其中一個技能，冷卻時間不再受技能加速影響。作為交換，你每擁有10點技能加速，該技能造成的傷害提升7.5%。該技能的冷卻時間仍可被基礎技能加速，以及會為技能提供加速的增幅裝置（不論是專屬或指定技能）縮短，包括以下增幅裝置：土司和奶油／起司／果醬、衝鋒、疾速追擊、Pentakill：DOOM／HEAVY／POWER／THRASH，以及一轉就贏。這些加速來源同樣不計入傷害提升的比率。",
+      "zh_CN": "你英雄的一个技能的冷却时间不再受技能急速影响。作为交换，你每拥有10点技能急速，该技能造成的伤害提升7.5%。该技能的冷却时间仍可被基础技能急速以及为技能提供急速的强化符文（无论是专属还是指定技能）缩短，包括以下强化符文：面包和黄油／奶酪／果酱、全凭身法、急速之追求、Pentakill：DOOM／HEAVY／POWER／THRASH，以及旋转至胜。这些急速来源同样不计入伤害提升的比率。"
     },
     "outlaws-grit": {
       "zh_TW": "衝刺或閃現時，獲得12額外物防和額外魔防，持續15秒，最多累加5次，總計60額外雙抗，再次觸發時會刷新持續時間。",
@@ -1890,6 +1946,10 @@
       "tr": "Görev: 18 kez rakip şampiyon alt et. Ödül: Görevini tamamladığında Altın Spatula'yı alırsın. Görev tamamlandığında envanterin doluysa eşya, envanterde bir yuva boşalır boşalmaz verilir. Altın Spatula: Saldırı gücü 90 olarak değiştirildi. Yetenek gücü 110 olarak değiştirildi. Saldırı hızı %40 olarak değiştirildi. Zırh 20 olarak değiştirildi. Büyü direnci 20 olarak değiştirildi. Hareket hızı %10 olarak değiştirildi. Kritik vuruş ihtimali %15 olarak değiştirildi. Can 200 olarak değiştirildi. Temel can yenilenmesi %50 olarak değiştirildi. Mana 200 olarak değiştirildi. Temel mana yenilenmesi %100 olarak değiştirildi. Can çalma %10 olarak değiştirildi. Benzersiz Pasif - Bir Şeyler Yapmak: Yanma yarıçapı 400 birim olarak değiştirildi. Artırılmış mana yenilenmesi %10 olarak değiştirildi. Artırılmış enerji yenilenmesi %20 olarak değiştirildi. Kaldırıldı: Artık her 0,25 saniyede bir yeteneklerinin kalan bekleme sürelerini 0,2 saniye azaltmaz.",
       "pl": "Zadanie: Zdobądź 18 udziałów w zabójstwach bohaterów. Nagroda: Po ukończeniu zadania otrzymujesz Złotą Szpatułkę. Jeśli w chwili ukończenia zadania twój ekwipunek jest pełny, przedmiot zostanie przyznany, gdy tylko zwolni się w nim miejsce. Złota Szpatułka: Obrażenia od ataku zmienione na 90. Moc umiejętności zmieniona na 110. Prędkość ataku zmieniona na 40%. Pancerz zmieniony na 20. Odporność na magię zmieniona na 20. Prędkość ruchu zmieniona na 10%. Szansa na trafienie krytyczne zmieniona na 15%. Zdrowie zmienione na 200. Podstawowa regeneracja zdrowia zmieniona na 50%. Mana zmieniona na 200. Podstawowa regeneracja many zmieniona na 100%. Kradzież życia zmieniona na 10%. Unikalne – Efekt bierny – Robienie Czegoś: Promień podpalenia zmieniony na 400 jedn. Zwiększona regeneracja many zmieniona na 10%. Zwiększona regeneracja energii zmieniona na 20%. Usunięto: Nie skraca już pozostałych czasów odnowienia twoich umiejętności o 0,2 sek. co 0,25 sek."
     },
+    "quest-wooglets-witchcap": {
+      "zh_TW": "獲得一根巨型魔棒。任務：取得死亡之帽和中婭沙漏。獎勵：完成任務後，將你為此任務取得的道具轉換為烏莉特的法帽。烏莉特的法帽的凝滯冷卻時間改為60秒。烏莉特的法帽無法被封我為王升級。",
+      "zh_CN": "获得一根无用大棒。任务：获得灭世者的死亡之帽和中娅沙漏。奖励：完成任务后，将你为任务获得的装备转化为沃格勒特的巫师帽。沃格勒特的巫师帽的【凝滞】冷却时间改为60秒。沃格勒特的巫师帽无法被尊我为王升级。"
+    },
     "quickstep": {
       "zh_TW": "升級你英雄的其中一個技能，使施放該技能時你會朝游標衝刺最多350單位。",
       "zh_CN": "升级你英雄的一个技能，强化该技能的施放，使你朝鼠标指针方向冲刺最多350码。",
@@ -1974,6 +2034,10 @@
       "tr": "Şampiyonunun süreye bağlı bir etkiye sahip yeteneklerinden birini geliştirir; yetenek sırasında isabet eden normal saldırılar yeteneğin kalan bekleme süresini 0,15 – 0,35 (seviyeye bağlı olarak) saniye azaltır.",
       "pl": "Ulepsza jedną z umiejętności twojego bohatera, której efekt trwa przez określony czas, sprawiając, że ataki podstawowe przy trafieniu w trakcie działania umiejętności skracają jej pozostały czas odnowienia o 0,15 – 0,35 (zależnie od poziomu) sek."
     },
+    "rise": {
+      "zh_TW": "若你在以大絕對敵方英雄造成傷害後3秒內擊殺對方，大絕會在5秒內獲得一次重施。從大絕初次施放起，這最多可發生2次，總共可重施兩次。重施會重現大絕初次施放時的主動效果，並且比前一次施放多造成25%傷害。",
+      "zh_CN": "如果你在用终极技能对敌方英雄造成伤害后的3秒内击杀该英雄，你的终极技能会在5秒内获得一次再次施放。从终极技能初次施放起，这最多可发生2次，总共可再次施放两次。再次施放会重现终极技能初次施放时的主动效果，并且比前一次施放多造成25%伤害。"
+    },
     "rite-of-ascension": {
       "zh_TW": "對敵方英雄造成傷害後3秒內參與擊殺對方，會使其留下持續8秒的精華。你可以普攻400單位內的精華來消耗它：你會蓄力1.25秒後閃現至精華位置，期間你無法被標記（防禦塔除外）、免疫位移且無法行動。消耗精華時，你會獲得在2秒內逐漸衰減的100%額外跑速，為自身回復75 – 300（根據等級）（+ 50%額外物攻）（+ 25%魔攻）生命，並重置基礎技能的冷卻時間。治療量會提升0% – 100%（根據你的已損失生命），最高治療量為150 – 600（根據等級）（+ 100%額外物攻）（+ 50%魔攻）。",
       "zh_CN": "在对敌方英雄造成伤害后的3秒内参与击杀该英雄，会使其留下持续8秒的【精华】。你可以普攻400码内的精华来将其消耗：使你在蓄力1.25秒后闪烁至其位置，在此期间你不可被选取（防御塔除外）、免疫位移效果且无法行动。消耗精华后，你获得100%额外移动速度（在2秒内衰减），为自己回复75 – 300（基于等级）（+ 50%额外攻击力）（+ 25%法术强度）生命值，并重置你基础技能的冷却时间。治疗量会提升0% – 100%（基于你的已损失生命值），最大治疗量为150 – 600（基于等级）（+ 100%额外攻击力）（+ 50%法术强度）。",
@@ -1987,6 +2051,10 @@
       "vi": "Tham gia hạ gục một tướng địch trong vòng 3 giây sau khi gây sát thương lên họ sẽ khiến họ để lại Tinh Hoa trong 8 giây. Bạn có thể dùng Đòn Đánh lên Tinh Hoa trong phạm vi 400 đơn vị để tiêu thụ nó: bạn dịch chuyển tới vị trí của nó sau khi vận lực trong 1,25 giây, trong thời gian đó bạn Không Thể Chọn Làm Mục Tiêu (trừ với trụ), miễn nhiễm hiệu ứng dịch chuyển cưỡng ép và không thể hành động. Khi tiêu thụ Tinh Hoa, bạn nhận 100% Tốc Độ Di Chuyển cộng thêm giảm dần trong 2 giây, hồi cho bản thân 75 – 300 (theo cấp) (+ 50% SMCK cộng thêm) (+ 25% SMPT) Máu, và đặt lại thời gian hồi chiêu của các Kỹ Năng Cơ Bản. Lượng hồi máu được tăng thêm 0% – 100% (theo Máu đã mất của bạn), tối đa 150 – 600 (theo cấp) (+ 100% SMCK cộng thêm) (+ 50% SMPT).",
       "tr": "Hasar verdikten sonraki 3 saniye içinde bir rakip şampiyonu alt etmek, onun 8 saniyeliğine geride Özünü bırakmasına neden olur. 400 birim içindeki Öze normal saldırı yaparak onu tüketebilirsin: 1,25 saniye hazırlandıktan sonra onun konumuna ışınlanırsın; bu süre boyunca hedef alınamaz (kuleler hariç), yerinden etmeye karşı bağışık olursun ve hiçbir eylem yapamazsın. Özü tükettiğinde 2 saniye içinde azalan %100 ilave hareket hızı kazanırsın, kendini 75 – 300 (seviyeye bağlı olarak) (+ %50 ilave saldırı gücü) (+ %25 yetenek gücü) iyileştirirsin ve temel yeteneklerinin bekleme süreleri sıfırlanır. İyileştirme %0 – %100 (eksik canına bağlı olarak) artar; azami iyileştirme 150 – 600 (seviyeye bağlı olarak) (+ %100 ilave saldırı gücü) (+ %50 yetenek gücü) olur.",
       "pl": "Zdobycie udziału w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń sprawia, że pozostawia on po sobie swoją Esencję na 8 sek. Możesz zaatakować atakiem podstawowym Esencję w promieniu 400 jedn., aby ją pochłonąć: po 1,25 sek. przygotowania migasz w jej położenie, a w tym czasie jesteś niemożliwy do obrania za cel (z wyjątkiem wież), odporny na przemieszczenia i nie możesz działać. Po pochłonięciu Esencji zyskujesz 100% dodatkowej prędkości ruchu, która zanika w ciągu 2 sek., leczysz się o 75 – 300 (zależnie od poziomu) (+ 50% dodatkowych obrażeń od ataku) (+ 25% mocy umiejętności) pkt. zdrowia i resetujesz czasy odnowienia swoich umiejętności podstawowych. Leczenie zwiększa się o 0% – 100% (zależnie od twojego brakującego zdrowia), maksymalnie do 150 – 600 (zależnie od poziomu) (+ 100% dodatkowych obrażeń od ataku) (+ 50% mocy umiejętności) pkt."
+    },
+    "salvation": {
+      "zh_TW": "生命降至最大生命的50%以下時，你會釋放一道從你所在位置向外擴散1200單位的衝擊波，對命中的敵軍造成100 – 500（根據等級）（+ 125%額外物攻）（+ 75%魔攻）魔法傷害，並為你與命中的友方英雄回復200 – 550（根據等級）（+ 200%額外物攻）（+ 120%魔攻）生命（冷卻時間70秒）。被衝擊波前600單位命中的敵方英雄會被擊退450 – 100（根據移動距離）單位。若在生命低於最大生命50%時受到傷害，此效果仍會觸發。",
+      "zh_CN": "在生命值降至50%最大生命值以下时，你会释放一道冲击波，从你的位置向外扩散1200码，对命中的敌人造成100 – 500（基于等级）（+ 125%额外攻击力）（+ 75%法术强度）魔法伤害，并为你和命中的友方英雄回复200 – 550（基于等级）（+ 200%额外攻击力）（+ 120%法术强度）生命值（70秒冷却时间）。在冲击波最初600码内被命中的敌方英雄会被击退450 – 100（基于飞行距离）码。如果在生命值低于50%最大生命值时受到伤害，该效果仍会触发。"
     },
     "sap-magic": {
       "zh_TW": "你的下一次普攻命中時會被強化，造成80 – 300（根據等級）（+ 5%額外生命）額外物理傷害，並為你回復50 – 250（根據等級）（+ 8%最大生命）生命（冷卻時間20秒）。施放技能會使此效果的冷卻時間縮短3秒。",
@@ -2156,6 +2224,10 @@
       "tr": "Bir rakip şampiyonu hareketsiz bırakmak veya yere saplamak sana 6 ilave saldırı gücü veya 10 yetenek gücü (değişken) kazandırır; bu etki sınırsız birikir (kullanım başına 5 saniye bekleme süresi). Katledildiğinde yüklerin %50'sini kaybedersin. Birimin ilave saldırı gücü ile yetenek gücü eşitse kazandırılan nitelik her zaman ilave saldırı gücü olur.(beklenmedik)",
       "pl": "Unieruchomienie lub uziemienie wrogiego bohatera zapewnia ci 6 pkt. dodatkowych obrażeń od ataku lub 10 pkt. mocy umiejętności (adaptacyjnie), które kumulują się bez ograniczeń (5 sek. czasu odnowienia na każde użycie). Przy śmierci tracisz 50% ładunków. Jeśli dodatkowe obrażenia od ataku i moc umiejętności jednostki są równe, zapewnianą statystyką są zawsze dodatkowe obrażenia od ataku. (nieoczekiwane)"
     },
+    "slime-time": {
+      "zh_TW": "自動施放札克的「自體爆破」，在你周圍450半徑內釋放一陣黏液，對命中的敵軍造成40 – 80（根據等級）（+ 目標最大生命的3% – 8%（根據等級）（每100額外物攻 + 1.5%）（每100魔攻 + 1.5%））魔法傷害（冷卻時間6秒）。此外，命中英雄時會朝附近位置分泌一團黏液。你與敵方英雄都可以走過黏液與其互動；你可以吸收它，回復你最大生命6% – 15%（根據等級）的生命，而敵軍可以摧毀它，使你無法獲得此效果。",
+      "zh_CN": "自动施放生化魔人的不稳定物质，在你周围450半径内释放一阵黏液，对命中的敌人造成40 – 80（基于等级）（+ 相当于目标3% – 8%（基于等级）（每100额外攻击力+ 1.5%）（每100法术强度+ 1.5%）最大生命值）魔法伤害（6秒冷却时间）。此外，命中英雄时会向附近位置分泌一团黏液。你和敌方英雄都可以通过走到黏液上与其互动；你可以吞噬它，回复相当于你6% – 15%（基于等级）最大生命值的生命值，而敌人可以摧毁它，使你无法获得该效果。"
+    },
     "snap-back": {
       "zh_TW": "升級你英雄的其中一個技能，使該技能可以重施。重施時，你會閃現回到最初施放該技能的位置並爆炸，對附近的敵軍造成100 – 300（根據等級）（+ 20%物攻）（+ 20%魔攻）魔法傷害。",
       "zh_CN": "升级你英雄的一个技能，为该技能提供一次再次施放。使用再次施放会使你闪烁回该技能的原始施放位置，并爆炸，对附近的敌人造成100 – 300（基于等级）（+ 20%攻击力）（+ 20%法术强度）魔法伤害。",
@@ -2324,6 +2396,10 @@
       "tr": "Dönme yeteneklerin %30 daha fazla hasar verir ve bekleme süreleri 30 yetenek hızına eşdeğer şekilde azalır. Hasar artışı ultiler için %50'ye çıkar. Geçerli yetenekler: Ahri'nin Tilki Ateşi ve Ruh Saldırısı, Amumu'nun Sinir Krizi, Ambessa'nın Paramparça, Darius'un Biçen Balta, Draven'ın Dönen Balta, Geri Dur ve Ölüm Pervanesi, Garen'in Yargı, Hecarim'in Galeyan, Jax'in Karşı Saldırı, Katarina'nın Açgözlü ve Ölüm Çiçeği, Kayn'ın Karanlık Hasat, Lillia'nın Çiçek Açtıran, Naafiri'nin Karnını Deş, Nocturne'ün Umbra Bıçakları, Rammus'un Güç Topu, Renekton'un Ezik Katili ve Kes Biç, Rek'Sai'nin Kraliçe'nin Gazabı, Riven'ın Kırık Kanatlar, Samira'nın Kılıç Girdabı ve Cehennem Tetiği, Sylas'ın Petrisit Patlaması, Wukong'un Burgaç, Tryndamere'in Biçerdöner, Xin Zhao'nun Hilal Koruması, Zed'in Gölge Darbesi. TEST BEKLEYENLER:: Akshan'ın İntikam Bumerangı ve Kahraman Sallanışı, Lillia'nın Dikkat Et! İik! ve Dönertohum, Poppy'nin Muhafızın Hükmü vb.",
       "pl": "Twoje wirujące umiejętności zadają o 30% więcej obrażeń, a ich czas odnowienia zostaje skrócony w stopniu odpowiadającym 30 jedn. przyspieszenia umiejętności. W przypadku superumiejętności wzmocnienie obrażeń wzrasta do 50%. Kwalifikujące się umiejętności: Ogniki i Widmowa Szarża (Ahri), Histeria (Amumu), Rozszarpanie (Ambessa), Zdziesiątkowanie (Darius), Wirujący Topór, Z Drogi! i Tornado Śmierci (Draven), Osąd (Garen), Szał (Hecarim), Kontratak (Jax), Chciwość i Lotos Śmierci (Katarina), Koszące Cięcie (Kayn), Kwitnące Ciosy (Lillia), Wypatroszenie (Naafiri), Ostrza Cieni (Nocturne), Kula Mocy (Rammus), Rzeź Niewiniątek i Rąb i Siecz (Renekton), Gniew Królowej (Rek'Sai), Połamane Skrzydła (Riven), Wirujące Ostrze i Piekielny Spust (Samira), Petrucytowa Eksplozja (Sylas), Cyklon (Wukong), Wirujące Cięcie (Tryndamere), Garda Półksiężyca (Xin Zhao), Cięcie Cienia (Zed). OCZEKUJĄCE NA TEST:: Bumerang Mściciela i Heroiczny Zamach (Akshan), Uważaj! Iip! i Wirujące Nasiono (Lillia), Osąd Strażniczki (Poppy) itd."
     },
+    "spirit-bomb": {
+      "zh_TW": "你對自身或友軍施放的治療與護盾，會在你頭上累積一顆靈魂炸彈。當你的治療與護盾總量達到200 – 3000（根據等級）時，你會在1.1秒內將靈魂炸彈拋向傷勢最重的友方英雄。靈魂炸彈落地時會在475半徑範圍內爆炸，為範圍內的友方英雄回復其已損失生命12%（每100魔攻 + 2.5%）的生命，並賦予持續2秒的護盾，吸收等同於其當前生命15%（每100魔攻 + 2%）的傷害。此效果的治療與護盾不計入靈魂炸彈的觸發條件。靈魂炸彈的拋擲距離為全地圖；它會以地圖上生命最低的友軍為目標。",
+      "zh_CN": "你对自己或友军施加的治疗和护盾会在你头顶积攒一颗灵魄炸弹。当你的治疗和护盾总量累计达到200 – 3000（基于等级）时，你会在1.1秒内将灵魄炸弹投掷到伤势最重的友方英雄身上。灵魄炸弹落地时会在475半径内爆炸，为区域内的友方英雄回复相当于其12%（每100法术强度+ 2.5%）已损失生命值的生命值，并为其提供持续2秒的护盾，吸收相当于其15%（每100法术强度+ 2%）当前生命值的伤害。该效果提供的治疗和护盾不计入灵魄炸弹的触发条件。灵魄炸弹的投掷范围为全图；它会以地图上生命值最低的友军为目标。"
+    },
     "squishy-slappy-grab": {
       "zh_TW": "當敵方英雄位於你450單位內時，延遲1.5秒後，你會甩出伸縮黏黏手掌，黏住800單位內所有附近的敵方英雄，在你與每個目標之間形成持續4秒的連結（冷卻時間30秒）。連結持續期間（連結半徑950），你的下一次普攻會被強化，將所有被連結的敵軍拉向你，對受影響的目標造成50 – 150（根據等級）（+ 15%額外生命）魔法傷害，並在拉扯結束後使其暈眩0.25秒。目標會被拉動450單位，距離你較遠的目標則降低為350。此外，每拉動一名敵軍，你就獲得100 – 300（根據等級）（+ 70%額外物防）（+ 70%額外魔防）護盾，持續2.5秒。",
       "zh_CN": "当有敌方英雄位于你450码内时，在1.5秒延迟后，你会放出【软弹啪叽之手】，抓住800码内所有附近的敌方英雄，在你与每个目标之间形成一条持续4秒的连线（30秒冷却时间）。连线存在期间（950连线半径），你的下一次普攻会得到强化，将所有被连线的敌人拉向你，对受影响的目标造成50 – 150（基于等级）（+ 15%额外生命值）魔法伤害，并在拉拽结束后将其晕眩0.25秒。目标会被拉动450码，距离你较远的目标则降低至350码。此外，你每拉动一名敌人，都会获得一个100 – 300（基于等级）（+ 70%额外护甲）（+ 70%额外魔法抗性）的护盾，持续2.5秒。",
@@ -2408,6 +2484,10 @@
       "tr": "Şampiyonunun yeteneklerinden birini geliştirir; yetenek bir rakip şampiyona hasar verdiğinde sana kalıcı olarak 2 / 3 (seviyeye bağlı olarak) ilave zırh veya ilave büyü direnci kazandırır; bu etki sınırsız birikir (kullanım başına hedef başına 5 saniye bekleme süresi). Kazandırılan direnç türü hedefin değişken türüne göre belirlenir: fiziksel için ilave zırh, büyü için ilave büyü direnci. Bu ilk eklentin değilse 20 ilave zırh ve ilave büyü direnci kazanırsın.",
       "pl": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że gdy zada obrażenia wrogiemu bohaterowi, trwale zapewnia ci 2 / 3 (zależnie od poziomu) pkt. dodatkowego pancerza lub dodatkowej odporności na magię; efekt kumuluje się bez ograniczeń (5 sek. czasu odnowienia na cel na każde użycie). Rodzaj zapewnianej odporności zależy od typu adaptacyjnego celu: dodatkowy pancerz dla fizycznego, a dodatkowa odporność na magię dla magicznego. Jeśli to nie jest twoje pierwsze ulepszenie, zyskujesz 20 pkt. dodatkowego pancerza i dodatkowej odporności na magię."
     },
+    "steadfaster-presence": {
+      "zh_TW": "獲得20%韌性，並使你的額外物防與額外魔防提升16%。生命低於最大生命的40%時，這些加成會加倍為40%韌性，以及提升32%的額外物防與魔防。",
+      "zh_CN": "获得20%韧性，并使你的额外护甲和额外魔法抗性提升16%。生命值低于40%最大生命值时，这些加成会翻倍，变为40%韧性，以及提升32%的额外护甲和魔法抗性。"
+    },
     "still-here": {
       "zh_TW": "獲得0% – 200%（根據你的已損失生命）額外攻速和0% – 35%（根據你的已損失生命）普攻吸血。",
       "zh_CN": "获得0% – 200%（基于你的已损失生命值）额外攻击速度和0% – 35%（基于你的已损失生命值）生命偷取。",
@@ -2449,6 +2529,10 @@
       "vi": "Sau khi lướt hoặc dịch chuyển, nhận một Lá Chắn tồn tại trong 2 giây, hấp thụ 65 – 290 (theo cấp) (+ 65% SMCK) (+ 26% SMPT) sát thương (5 giây hồi chiêu).",
       "tr": "Atıldıktan veya ışınlandıktan sonra 2 saniye süren ve 65 – 290 (seviyeye bağlı olarak) (+ %65 saldırı gücü) (+ %26 yetenek gücü) hasar emen bir kalkan kazanırsın (5 saniye bekleme süresi).",
       "pl": "Po wykonaniu doskoku lub mignięcia zyskujesz trwającą 2 sek. tarczę, która pochłania 65 – 290 (zależnie od poziomu) (+ 65% obrażeń od ataku) (+ 26% mocy umiejętności) pkt. obrażeń (5 sek. czasu odnowienia)."
+    },
+    "symphony-of-war": {
+      "zh_TW": "獲得征服者與致命節奏關鍵符文。征服者：每層的適性之力改為1.8 – 3.3（根據等級）額外物攻或3 – 5.5（根據等級）魔攻（適性）。治療量改為所造成傷害的（10% / 8%）。致命節奏：每層額外攻速改為（13% – 18% / 8% – 12%）（根據等級）。最大額外攻速改為（78% – 108% / 48% – 72%）（根據等級）。",
+      "zh_CN": "获得【征服者】和【致命节奏】基石符文。征服者：每层提供的适应之力改为1.8 – 3.3（基于等级）额外攻击力或3 – 5.5（基于等级）法术强度（自适应）。治疗量改为所造成伤害的（10% / 8%）。致命节奏：每层提供的额外攻击速度改为（13% – 18% / 8% – 12%）（基于等级）。最大额外攻击速度改为（78% – 108% / 48% – 72%）（基于等级）。"
     },
     "takeem-down-down-down": {
       "zh_TW": "普攻命中及技能命中敵方英雄時會施加一層持續5秒的堆層，再次施加時會刷新持續時間，最多累加5層，並造成（5 – 30 / 2.5 – 15）（根據等級）（+（35% / 17.5%）額外物攻）（+（15% / 7.5%）魔攻）額外魔法傷害，目標身上每層再額外造成（1 – 6 / 0.5 – 3）（根據等級）（+（7% / 3.5%）額外物攻）（+（3% / 1.5%）魔攻）魔法傷害。對目標施加第五層時會消耗所有層數，造成等同於目標已損失生命（17% / 8.5%）的額外魔法傷害，並為你回復所造成減免後傷害的（67% / 33.5%）。",
@@ -2534,6 +2618,14 @@
       "tr": "Şampiyonunun yeteneklerinden birini geliştirir; yeteneği kullanmak 450 birim içindeki tüm rakipleri 1,75 saniyeliğine korkutur (30 saniye bekleme süresi).",
       "pl": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że jej użycie przestrasza wszystkich wrogów w promieniu 450 jedn. od ciebie na 1,75 sek. (30 sek. czasu odnowienia)."
     },
+    "the-boom-and-the-bass": {
+      "zh_TW": "施放技能後，你在6秒內的下一次普攻命中時會被強化，獲得200%額外攻速，造成（50 – 175 / 25 – 87.5）（根據等級）（+（40% / 20%）額外物攻）（+（25% / 12.5%）魔攻）額外魔法傷害，並賦予你在2秒內逐漸衰減的75% – 150%（根據等級）額外跑速。",
+      "zh_CN": "施放技能后，你在6秒内的下一次普攻命中时会得到强化，获得200%额外攻击速度，造成（50 – 175 / 25 – 87.5）（基于等级）（+（40% / 20%）额外攻击力）（+（25% / 12.5%）法术强度）额外魔法伤害，并为你提供75% – 150%（基于等级）额外移动速度（在2秒内衰减）。"
+    },
+    "third-times-the-harm": {
+      "zh_TW": "你的普攻命中敵方英雄時會對目標施加持續4秒的標記，之後命中時會刷新持續時間。對被標記目標每第三次普攻命中會賦予你一層永久堆層，並造成等同於目標最大生命（6% / 3%）（你每擁有一層 +（10 / 5））的額外真實傷害。此效果可無限疊加。",
+      "zh_CN": "你对敌方英雄普攻的攻击特效会对目标施加一个持续4秒的标记，后续命中时刷新持续时间。对被标记目标的每第三次普攻命中会为你提供一层永久层数，并造成相当于目标（6% / 3%）最大生命值（你每拥有一层+（10 / 5））的额外真实伤害。该效果可无限叠加。"
+    },
     "thread-the-needle": {
       "zh_TW": "獲得18%物理穿透與魔法穿透。",
       "zh_CN": "提供18%护甲穿透和法术穿透。",
@@ -2589,6 +2681,10 @@
       "vi": "Khi bạn gây lượng sát thương sau giảm trừ lên một tướng địch bằng hoặc lớn hơn 25% Máu tối đa của họ trong vòng 2,5 giây, họ sẽ làm rơi một chiếc Răng xuống đất (4 giây hồi chiêu trên mỗi mục tiêu). Bạn có thể nhặt chiếc Răng này bằng cách đi qua nó, nhận một cộng dồn Hồ Sơ Nha Khoa. Với mỗi cộng dồn, bạn nhận 3 Sát Lực và Xuyên Kháng Phép cố định.",
       "tr": "Bir rakip şampiyona 2,5 saniye içinde azami canının %25'ine eşit veya daha fazla azaltma sonrası hasar verdiğinde yere bir Diş düşürür (hedef başına 4 saniye bekleme süresi). Bu Dişi üstünden geçerek toplayabilirsin; bu sana bir Diş Kayıtları yükü kazandırır. Her yük için 3 zırh deşme ve sabit büyü nüfuzu kazanırsın.",
       "pl": "Gdy w ciągu 2,5 sek. zadasz wrogiemu bohaterowi obrażenia po redukcji równe co najmniej 25% jego maksymalnego zdrowia, upuszcza on na ziemię Ząb (4 sek. czasu odnowienia na cel). Możesz podnieść Ząb, przechodząc po nim, co zapewnia ci ładunek Karty Dentystycznej. Za każdy ładunek zyskujesz 3 pkt. destrukcji i stałego przebicia odporności na magię."
+    },
+    "totentanz": {
+      "zh_TW": "以與死共舞取代一個召喚師技能。與死共舞：與死亡締結契約6秒，在你腳下開啟一道通往冥界的裂隙，並在持續期間將你以鎖鏈綁在裂隙上，期間你也處於無敵狀態，並獲得等同於25生命的最低生命門檻。在第一秒內，你會免疫位移且無法行動，之後閃現至目標位置。在剩餘持續時間內，你會被施加等同於你最大生命100% – 1%（根據經過的秒數）的生命門檻。每次判定時，若你的當前生命高於門檻，就會被降低至門檻的最大生命比例。第一秒過後，若你在持續時間結束前，於對英雄造成傷害後3秒內參與擊殺對方，你的契約便完成，此效果結束。生命門檻會被移除，你會回復250 – 1000（根據等級）（每1物理致命 + 10）（每1固定魔法穿透 + 10）生命，閃現回裂隙的位置，裂隙關閉，且與死共舞的當前冷卻時間縮短20秒。否則，若持續時間結束，你的契約即告失敗，你會被拖入裂隙，並在抵達時被處決。生命門檻無法以任何方式修改或超過。被拉向裂隙屬於強制位移。被拉入裂隙期間，該英雄無法被標記且無法行動。",
+      "zh_CN": "将一个召唤师技能替换为【与死共舞】。与死共舞：与死亡订立契约，持续6秒，在你脚下开启一道通往冥界的裂隙，并在持续期间将你锁链在裂隙上，在此期间你还会处于无敌状态，并获得一个相当于25生命值的最低生命值阈值。在第一秒内，你免疫位移效果且无法行动，之后闪烁至目标位置。在剩余的持续时间内，你会被施加一个相当于你最大生命值100% – 1%（基于已过秒数）的生命值上限。如果每次判定时你的当前生命值高于该上限，则会被降低至该上限的最大生命值比例。第一秒过后，如果你在持续时间结束前，在对一名英雄造成伤害后的3秒内参与击杀该英雄，你的契约就会达成，该效果结束。生命值上限会被移除，你会回复250 – 1000（基于等级）（每1穿甲+ 10）（每1固定法术穿透+ 10）生命值，闪烁回裂隙的位置，裂隙关闭，且与死共舞的当前冷却时间缩短20秒。否则，如果持续时间结束，你的契约就会失败，你会被拖入裂隙，并在抵达时被处决。该生命值上限无法通过任何方式修改或超过。被拉向裂隙属于强制位移。被拉入裂隙期间，英雄不可被选取且无法行动。"
     },
     "transmute-chaos": {
       "zh_TW": "獲得兩個完全隨機的增幅裝置，但不包含你目前選項中的另外兩個。",
@@ -2856,6 +2952,10 @@
       "tr": "Tüm Büyülükılıç eşyalarını geliştirir: pasif etki ayrıca hedefin azami canının %4'ü kadar ilave fiziksel hasar verir ve seni hedefin azami canının %3,5'i kadar iyileştirir. Ayrıca 250 altın kazanırsın.",
       "pl": "Ulepsza wszystkie przedmioty z Czaroostrzem, wzmacniając efekt bierny tak, że zadaje dodatkowe obrażenia fizyczne równe 4% maksymalnego zdrowia celu i leczy cię o 3,5% maksymalnego zdrowia celu. Dodatkowo zyskujesz 250 szt. złota."
     },
+    "upgrade-stormsurge": {
+      "zh_TW": "升級雷霆風暴，強化「暴風」，使其在延遲後以閃電轟擊主要目標周圍區域（半徑350），對命中的敵軍造成等同於目標最大生命10%（每100魔攻 + 2%）的魔法傷害。被爆炸命中的敵方英雄也會被施加暴風，使其周圍區域在相同延遲後同樣遭到閃電轟擊，造成相同傷害。這些次要目標引發的後續爆炸不會對命中的英雄施加暴風。此外，獲得500金錢。目標在閃電落下前死亡時，暴風產生的電場不會套用此增幅裝置的效果。道具升級為永久效果，即使此增幅裝置被移除或取代也不會失去。",
+      "zh_CN": "升级风暴狂涌，强化【风啸】，使其在延迟后以闪电打击主要目标周围的区域（350半径），对命中的敌人造成相当于目标10%（每100法术强度+ 2%）最大生命值的魔法伤害。被爆炸命中的敌方英雄也会被施加风啸，使闪电在相同延迟后同样打击他们周围的区域，造成相同的伤害。这些次要目标引发的后续爆炸不会对命中的英雄施加风啸。此外，获得500金币。目标在闪电打击前阵亡而产生的风啸电场不会施加该强化符文的效果。装备升级是永久的，即使该强化符文被移除或替换也不会失去。"
+    },
     "upgrade-sundered-sky": {
       "zh_TW": "升級突破天際，強化「光盾打擊」，使其治療的生命係數提升至你已損失生命的9%，且冷卻時間縮短為5秒。此外，獲得500金錢。",
       "zh_CN": "升级焚天，强化【光盾打击】，使其治疗的生命值加成系数提升至你已损失生命值的9%，冷却时间缩短至5秒。此外，获得500金币。",
@@ -2926,6 +3026,10 @@
       "tr": "Bami'nin Alevi kazanırsın. Artık Alev Kusan'ın getirdiği eşya sınırına rağmen Donuk Işıltı ve Günateşi Kalkanı satın alabilirsin. Görev: Donuk Işıltı ve Günateşi Kalkanı'nı edin. Ödül: Görevini tamamladığında görev için edindiğin eşyalar Hiçlik Ateşi'ne dönüşür. Hiçlik Ateşi'ne sahipken Alev Kusan'ın eşya sınırı sana uygulanır. Bami'nin Alevi'ni kazandığında envanterindeki bir Yakut Kristal veya Işık Partikülü, sana hiç altın iade edilmeden yükseltileceği için kaybolur.(hata)",
       "pl": "Zdobywasz Żar Bami. Możesz teraz kupić Głuchą Poświatę i Słoneczną Egidę mimo limitu przedmiotów narzuconego przez Pożogę. Zadanie: Zdobądź Głuchą Poświatę i Słoneczną Egidę. Nagroda: Po ukończeniu zadania przedmioty zdobyte na potrzeby zadania zamieniają się w Ofiarowanie Pustki. Gdy posiadasz Ofiarowanie Pustki, obowiązuje cię limit przedmiotów Pożogi. Po zdobyciu Żaru Bami tracisz Rubinowy Kryształ lub Lśniącą Cząstkę z ekwipunku, ponieważ zostaje on ulepszony bez zwrotu złota. (błąd)"
     },
+    "vulnerability": {
+      "zh_TW": "道具與持續傷害效果造成的傷害現在可以暴擊，造成（145% + 額外暴擊傷害）傷害（每次施放有5秒冷卻時間）。此外，獲得25%暴擊率。見縫插針可以與寶石手套及寶石手鍊同時判定暴擊。待測試：與兩者各自是以加法還是乘法疊加？寶石手套與見縫插針之間的互動，在持續性範圍傷害效果上可能運作不正確。（錯誤）若道具傷害或持續傷害效果的來源本身就能暴擊，見縫插針不會產生效果。",
+      "zh_CN": "装备和持续伤害效果造成的伤害现在可以暴击，造成（145% + 额外暴击伤害）伤害（每次施放有5秒冷却时间）。此外，获得25%暴击几率。易损可以与珠光护手和珠光手镯同时判定暴击。待测试：与两者分别是加法叠加还是乘法叠加？珠光护手与易损之间的交互在持续性范围伤害效果上可能表现异常。（漏洞）如果装备伤害或持续伤害效果的来源本身就能暴击，易损不会生效。"
+    },
     "warlock-juicebox": {
       "zh_TW": "獲得10%（每100魔攻 + 3%）全能吸血。",
       "zh_CN": "获得10%（每100法术强度+ 3%）全能吸血。",
@@ -2939,6 +3043,10 @@
       "vi": "Nhận 10% (+ 3% mỗi 100 SMPT) Hút Máu Toàn Phần.",
       "tr": "%10 (+ her 100 yetenek gücü başına %3) mutlak sömürü kazanırsın.",
       "pl": "Zyskujesz 10% (+ 3% za każde 100 pkt. mocy umiejętności) wszechwampiryzmu."
+    },
+    "weapon-of-destiny": {
+      "zh_TW": "取得此增幅裝置時，你物品欄中第一件符合條件的傳說道具會獲得命定武器被動效果。命定武器：對敵方英雄造成傷害後3秒內參與擊殺對方，會使此道具所有可升級能力值的金錢價值永久正好增加200，並平均分配給這些能力值。此道具無法再販售。命定武器會依序檢查你物品欄的每個道具欄位（第1-6格），尋找符合條件的傳說道具，並將被動效果賦予找到的第一件符合條件的道具。可提升的能力值及其金錢價值：每1點技能加速50。每1點魔攻20。每1點物攻33.3。每1%攻速25。每1點物防20。每1點魔防20。每1%暴擊率40。每1%暴擊傷害166.6。每1點物理致命50。每1點固定魔法穿透66.6。每1%百分比物理穿透66.6。每1%百分比魔法穿透111.1。每1%普攻吸血40。每1%全能吸血40。每1%百分比跑速66.6。每1%治療與護盾強度50。每1點生命2.6。每1點魔力1。命定武器與任務：烏莉特的法帽增幅裝置的互動：若命定武器升級了死亡之帽或中婭沙漏，之後才完成任務，升級會轉移到烏莉特的法帽，先前道具的參與擊殺次數／能力值升級會一併保留。命定武器與究極九頭蛇增幅裝置的互動：若命定武器升級了瀆神九頭蛇、狂怒九頭蛇或泰坦九頭蛇，之後才完成任務，升級會轉移到究極九頭蛇，先前道具的參與擊殺次數／能力值升級會一併保留。黃金鍋鏟不是命定武器被動效果的符合條件道具。不過究極九頭蛇、虛空獻祭與烏莉特的法帽雖然不是傳說道具，仍屬於符合條件的道具，可以獲得此被動效果。待測試：若日炎聖盾／虛偽光彩事先已被升級，命定武器與任務：伊卡西亞殞落完成時的互動。",
+      "zh_CN": "获得该强化符文时，你物品栏中第一件符合条件的传说装备会获得【命运之武器】被动效果。命运之武器：在对敌方英雄造成伤害后的3秒内参与击杀该英雄，会使该装备上所有可升级属性的金币价值永久提升恰好200，由这些属性平均分配。该装备无法再出售。命运之武器会依次扫描你物品栏的每个格子（第1-6格），寻找符合条件的传说装备，并将被动效果赋予找到的第一件符合条件的装备。该装备可提升的属性及其金币价值：每1点技能急速价值50。每1点法术强度价值20。每1点攻击力价值33.3。每1%攻击速度价值25。每1点护甲价值20。每1点魔法抗性价值20。每1%暴击几率价值40。每1%暴击伤害价值166.6。每1点穿甲价值50。每1点固定法术穿透价值66.6。每1%百分比护甲穿透价值66.6。每1%百分比法术穿透价值111.1。每1%生命偷取价值40。每1%全能吸血价值40。每1%百分比移动速度价值66.6。每1%治疗和护盾强度价值50。每1点生命值价值2.6。每1点法力值价值1。命运之武器与【任务：沃格勒特的巫师帽】强化符文的交互：如果命运之武器升级了灭世者的死亡之帽或中娅沙漏，之后才完成任务，升级会转移到沃格勒特的巫师帽上，之前装备的参与击杀次数／属性升级会一并保留。命运之武器与【终极九头蛇】强化符文的交互：如果命运之武器升级了亵渎九头蛇、贪欲九头蛇或巨型九头蛇，之后才完成任务，升级会转移到终极九头蛇上，之前装备的参与击杀次数／属性升级会一并保留。金铲铲不是命运之武器被动效果的符合条件装备。不过终极九头蛇、虚空献祭和沃格勒特的巫师帽虽然不是传说装备，仍属于符合条件的装备，可以获得该被动效果。待测试：如果日炎圣盾／璀璨回响事先已被升级，命运之武器与【任务：艾卡西亚的陷落】完成时的交互。"
     },
     "wee-woo-wee-woo": {
       "zh_TW": "面向鄰近的友方英雄時，獲得0% – 50%（根據目標友軍的已損失生命）額外跑速，不再面向他們後仍會持續2秒。你的治療與護盾效果也會提升0% – 50%（根據目標的已損失生命）。",
