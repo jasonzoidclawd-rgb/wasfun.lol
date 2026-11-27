@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Los datos del juego provienen de arammayhem.com y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos.",
     "dataBody_aramgg": "Los datos del juego provienen de ARAMGG y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos.",
     "dataBody_aramkit": "Los datos del juego provienen de ARAMKit y de Data Dragon de Riot. ¿Viste algo incorrecto? Avísanos y lo corregiremos.",
-    "dataBody_aramhex": "Los datos del juego provienen de AramHex y de Data Dragon de Riot. ¿Ves algún error? Avísanos y lo corregiremos."
+    "dataBody_aramhex": "Los datos del juego provienen de AramHex y de Data Dragon de Riot. ¿Ves algún error? Avísanos y lo corregiremos.",
+    "formIntro": "La forma más rápida de contactarnos es el formulario de reportes:",
+    "formLink": "Ayúdanos a mejorar"
   },
   "privacy": {
     "title": "Privacidad y uso de datos",
@@ -1301,7 +1303,9 @@
     "s7Title": "Tus opciones",
     "s7Body": "Cambia tus preferencias de anuncios en el mensaje de consentimiento de Google (EEE, Reino Unido y Suiza) o en Mi Centro de Anuncios de Google (myadcenter.google.com), o contáctanos para acceder a tus datos o eliminarlos.",
     "s8Title": "Contacto",
-    "s8Body": "¿Tienes preguntas sobre privacidad? Escríbenos a {email}."
+    "s8Body": "¿Tienes preguntas sobre privacidad? Escríbenos a {email}.",
+    "s9Title": "Reportes que nos envías",
+    "s9Body": "Cuando envías un reporte con el formulario «Ayúdanos a mejorar», también desde el menú del overlay, guardamos lo que escribiste, las capturas, la página y el idioma, la versión del overlay, el parche en el que estaba el sitio y el nombre de tu navegador, para reproducir y corregir el problema. No guardamos tu dirección IP ni vinculamos el reporte a una cuenta. Solo el equipo de wasfun.lol ve los reportes; las capturas se borran a los 14 días."
   },
   "about": {
     "title": "Acerca de wasfun.lol",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Ayúdanos a mejorar",
     "lead": "¿Encontraste un error o tienes una idea? Cuéntanos aquí. Leemos cada reporte.",
-    "unavailable": "El formulario aún no está abierto. Por ahora, escríbenos por correo:",
+    "unavailable": "El formulario no funciona en este momento. Cuéntanoslo en Discord:",
     "kindLabel": "¿De qué se trata?",
     "kind_bug": "Algo no funciona",
+    "kind_data": "Un número o texto está mal",
     "kind_idea": "Una idea",
     "kind_other": "Otra cosa",
     "messageLabel": "Tu reporte",
     "messagePlaceholder": "Qué hiciste, qué esperabas y qué pasó en su lugar.",
+    "dataHint": "Indica qué número, qué valor esperabas y dónde viste el valor correcto (en el juego o en las notas del parche de Riot). Lo comprobamos con los datos de Riot del parche actual.",
+    "attached": "Se envía con este reporte: la página {page}, tu idioma y el parche actual.",
+    "attachedOverlay": "Se envía con este reporte: la versión {version} del overlay, tu idioma y el parche actual.",
     "imagesLabel": "Capturas (opcional)",
     "imagesHelp": "Hasta {count} imágenes de {size} MB cada una. PNG, JPEG o WebP.",
     "addImages": "Añadir imágenes",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Cada imagen debe pesar {size} MB o menos.",
     "errorTooMany": "Puedes añadir hasta {count} imágenes.",
     "errorRateLimited": "Demasiados reportes por ahora. Inténtalo más tarde.",
-    "errorGeneric": "Tu reporte no se envió. Inténtalo de nuevo o escribe a {email}.",
+    "errorGeneric": "Tu reporte no se envió. Inténtalo de nuevo o cuéntanoslo en Discord.",
     "thanksTitle": "Gracias por tu reporte",
     "thanksBody": "Leemos cada reporte y lo usamos para mejorar wasfun.lol.",
     "thanksHome": "Volver al inicio",
-    "thanksAnother": "Enviar otro reporte"
+    "thanksAnother": "Enviar otro reporte",
+    "reportLink": "¿Algo está mal en esta página? Avísanos"
   },
   "guides": {
     "title": "Guías",

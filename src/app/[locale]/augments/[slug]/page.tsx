@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { augmentPageCarriesAds } from "@/lib/ads/adsense";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
+import { ReportLink } from "@/components/feedback/ReportLink";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -885,6 +886,7 @@ export default async function AugmentDetailPage({
         <div data-track-section="guides">
           <RelatedGuides about="augment" slug={augment.slug} locale={locale} className="mt-10 max-w-[720px] border-t border-[var(--color-border-default)] pt-8" />
         </div>
+        <ReportLink path={`/augments/${augment.slug}`} locale={locale} className="mt-8" />
         {augmentPageCarriesAds(augment.availability?.status) && (
           <div className="mt-10">
             <V3AdSlot slot="v3-augment" />

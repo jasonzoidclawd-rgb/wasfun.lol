@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Die Spieldaten stammen von arammayhem.com und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es.",
     "dataBody_aramgg": "Die Spieldaten stammen von ARAMGG und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es.",
     "dataBody_aramkit": "Die Spieldaten stammen von ARAMKit und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, und wir beheben es.",
-    "dataBody_aramhex": "Die Spieldaten stammen von AramHex und Riots Data Dragon. Etwas falsch? Sag uns Bescheid, wir korrigieren es."
+    "dataBody_aramhex": "Die Spieldaten stammen von AramHex und Riots Data Dragon. Etwas falsch? Sag uns Bescheid, wir korrigieren es.",
+    "formIntro": "Am schnellsten erreichst du uns über das Meldeformular:",
+    "formLink": "Hilf uns, besser zu werden"
   },
   "privacy": {
     "title": "Datenschutz & Datennutzung",
@@ -1301,7 +1303,9 @@
     "s7Title": "Deine Wahlmöglichkeiten",
     "s7Body": "Ändere deine Anzeigeneinstellungen in Googles Einwilligungsmeldung (EWR, Vereinigtes Königreich und Schweiz) oder in Googles „Mein Werbecenter“ (myadcenter.google.com), oder kontaktiere uns, um deine Daten einzusehen oder zu löschen.",
     "s8Title": "Kontakt",
-    "s8Body": "Fragen zum Datenschutz? Erreiche uns unter {email}."
+    "s8Body": "Fragen zum Datenschutz? Erreiche uns unter {email}.",
+    "s9Title": "Meldungen, die du sendest",
+    "s9Body": "Wenn du über das Formular „Hilf uns, besser zu werden“ eine Meldung sendest, auch über das Menü des Overlays, speichern wir deinen Text, Screenshots, Seite und Sprache, die Overlay-Version, den Patch der Website zu diesem Zeitpunkt und den Namen deines Browsers, um das Problem nachzustellen und zu beheben. Deine IP-Adresse speichern wir nicht, und wir verknüpfen die Meldung mit keinem Konto. Nur das wasfun.lol-Team sieht Meldungen; Screenshots werden nach 14 Tagen gelöscht."
   },
   "about": {
     "title": "Über wasfun.lol",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Hilf uns, besser zu werden",
     "lead": "Einen Fehler gefunden oder eine Idee? Sag es uns hier. Wir lesen jede Meldung.",
-    "unavailable": "Das Formular ist noch nicht freigeschaltet. Schreib uns bitte stattdessen eine E-Mail:",
+    "unavailable": "Das Formular funktioniert gerade nicht. Sag uns bitte auf Discord Bescheid:",
     "kindLabel": "Worum geht es?",
     "kind_bug": "Etwas ist kaputt",
+    "kind_data": "Eine Zahl oder ein Text ist falsch",
     "kind_idea": "Eine Idee",
     "kind_other": "Etwas anderes",
     "messageLabel": "Deine Meldung",
     "messagePlaceholder": "Was du gemacht hast, was du erwartet hast und was stattdessen passiert ist.",
+    "dataHint": "Schreib, welche Zahl es ist, welchen Wert du erwartet hast und wo du den richtigen Wert gesehen hast (im Spiel oder in Riots Patchnotes). Wir prüfen es mit Riots Daten für den aktuellen Patch.",
+    "attached": "Mit dieser Meldung gesendet: die Seite {page}, deine Sprache und der aktuelle Patch.",
+    "attachedOverlay": "Mit dieser Meldung gesendet: Overlay-Version {version}, deine Sprache und der aktuelle Patch.",
     "imagesLabel": "Screenshots (optional)",
     "imagesHelp": "Bis zu {count} Bilder, je {size} MB. PNG, JPEG oder WebP.",
     "addImages": "Bilder hinzufügen",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Jedes Bild darf höchstens {size} MB groß sein.",
     "errorTooMany": "Du kannst bis zu {count} Bilder hinzufügen.",
     "errorRateLimited": "Gerade kommen zu viele Meldungen an. Bitte versuch es später noch einmal.",
-    "errorGeneric": "Deine Meldung wurde nicht gesendet. Versuch es noch einmal oder schreib an {email}.",
+    "errorGeneric": "Deine Meldung wurde nicht gesendet. Versuch es erneut oder sag uns auf Discord Bescheid.",
     "thanksTitle": "Danke für deine Meldung",
     "thanksBody": "Wir lesen jede Meldung und machen wasfun.lol damit besser.",
     "thanksHome": "Zur Startseite",
-    "thanksAnother": "Noch eine Meldung senden"
+    "thanksAnother": "Noch eine Meldung senden",
+    "reportLink": "Stimmt auf dieser Seite etwas nicht? Sag es uns"
   },
   "guides": {
     "title": "Guides",

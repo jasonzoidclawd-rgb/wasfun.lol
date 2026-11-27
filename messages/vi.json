@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Dữ liệu game lấy từ arammayhem.com và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa.",
     "dataBody_aramgg": "Dữ liệu game lấy từ ARAMGG và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa.",
     "dataBody_aramkit": "Dữ liệu game lấy từ ARAMKit và Data Dragon của Riot. Thấy có gì sai? Hãy báo cho chúng tôi để sửa.",
-    "dataBody_aramhex": "Dữ liệu game lấy từ AramHex và Data Dragon của Riot. Thấy sai sót? Hãy báo cho chúng tôi để sửa."
+    "dataBody_aramhex": "Dữ liệu game lấy từ AramHex và Data Dragon của Riot. Thấy sai sót? Hãy báo cho chúng tôi để sửa.",
+    "formIntro": "Cách nhanh nhất để liên hệ là biểu mẫu báo cáo:",
+    "formLink": "Giúp chúng tôi cải thiện"
   },
   "privacy": {
     "title": "Quyền riêng tư & sử dụng dữ liệu",
@@ -1301,7 +1303,9 @@
     "s7Title": "Lựa chọn của bạn",
     "s7Body": "Đổi lựa chọn quảng cáo trong thông báo đồng ý của Google (EEA, Vương quốc Anh và Thụy Sĩ) hoặc trong Trung tâm quảng cáo của tôi của Google (myadcenter.google.com), hoặc liên hệ với chúng tôi để xem hay xóa dữ liệu của bạn.",
     "s8Title": "Liên hệ",
-    "s8Body": "Có câu hỏi về quyền riêng tư? Liên hệ chúng tôi tại {email}."
+    "s8Body": "Có câu hỏi về quyền riêng tư? Liên hệ chúng tôi tại {email}.",
+    "s9Title": "Báo cáo bạn gửi",
+    "s9Body": "Khi bạn gửi báo cáo qua biểu mẫu “Giúp chúng tôi cải thiện”, kể cả khi mở từ menu của overlay, chúng tôi lưu nội dung bạn viết, ảnh chụp màn hình, trang và ngôn ngữ, phiên bản overlay, phiên bản của trang lúc đó và tên trình duyệt của bạn để tái hiện và sửa lỗi. Chúng tôi không lưu địa chỉ IP và không gắn báo cáo với tài khoản nào. Chỉ đội ngũ wasfun.lol xem được báo cáo; ảnh chụp bị xóa sau 14 ngày."
   },
   "about": {
     "title": "Giới thiệu wasfun.lol",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Giúp chúng tôi cải thiện",
     "lead": "Bạn tìm thấy lỗi hay có ý tưởng? Hãy cho chúng tôi biết ở đây. Chúng tôi đọc mọi góp ý.",
-    "unavailable": "Biểu mẫu chưa mở. Vui lòng gửi email cho chúng tôi:",
+    "unavailable": "Biểu mẫu hiện không dùng được. Hãy báo cho chúng tôi trên Discord:",
     "kindLabel": "Nội dung về gì?",
     "kind_bug": "Có gì đó bị lỗi",
+    "kind_data": "Có số liệu hoặc nội dung sai",
     "kind_idea": "Ý tưởng",
     "kind_other": "Khác",
     "messageLabel": "Nội dung góp ý",
     "messagePlaceholder": "Bạn đã làm gì, bạn mong đợi điều gì và điều gì đã xảy ra.",
+    "dataHint": "Hãy ghi rõ số nào, giá trị bạn mong đợi và bạn thấy giá trị đúng ở đâu (trong game hoặc ghi chú bản cập nhật của Riot). Chúng tôi sẽ đối chiếu với dữ liệu Riot của phiên bản hiện tại.",
+    "attached": "Gửi kèm báo cáo này: trang {page}, ngôn ngữ của bạn và phiên bản hiện tại.",
+    "attachedOverlay": "Gửi kèm báo cáo này: phiên bản overlay {version}, ngôn ngữ của bạn và phiên bản hiện tại.",
     "imagesLabel": "Ảnh chụp màn hình (không bắt buộc)",
     "imagesHelp": "Tối đa {count} ảnh, mỗi ảnh {size} MB. PNG, JPEG hoặc WebP.",
     "addImages": "Thêm ảnh",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Mỗi ảnh tối đa {size} MB.",
     "errorTooMany": "Bạn có thể thêm tối đa {count} ảnh.",
     "errorRateLimited": "Hiện có quá nhiều góp ý. Vui lòng thử lại sau.",
-    "errorGeneric": "Góp ý chưa được gửi. Vui lòng thử lại hoặc gửi email tới {email}.",
+    "errorGeneric": "Báo cáo chưa được gửi. Hãy thử lại, hoặc báo cho chúng tôi trên Discord.",
     "thanksTitle": "Cảm ơn góp ý của bạn",
     "thanksBody": "Chúng tôi đọc mọi góp ý và dùng chúng để làm wasfun.lol tốt hơn.",
     "thanksHome": "Về trang chủ",
-    "thanksAnother": "Gửi góp ý khác"
+    "thanksAnother": "Gửi góp ý khác",
+    "reportLink": "Trang này có gì sai? Báo cho chúng tôi"
   },
   "guides": {
     "title": "Bài hướng dẫn",

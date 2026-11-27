@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Game data is sourced from arammayhem.com and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
     "dataBody_aramgg": "Game data is sourced from ARAMGG and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
     "dataBody_aramkit": "Game data is sourced from ARAMKit and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
-    "dataBody_aramhex": "Game data is sourced from AramHex and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it."
+    "dataBody_aramhex": "Game data is sourced from AramHex and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
+    "formIntro": "The fastest way to reach us is the report form:",
+    "formLink": "Help us improve"
   },
   "privacy": {
     "title": "Privacy & data use",
@@ -1301,7 +1303,9 @@
     "s7Title": "Your choices",
     "s7Body": "Change your ad choices in Google's consent message (EEA, UK and Switzerland) or in Google's My Ad Center (myadcenter.google.com), or contact us to access or delete your data.",
     "s8Title": "Contact",
-    "s8Body": "Privacy questions? Reach us at {email}."
+    "s8Body": "Privacy questions? Reach us at {email}.",
+    "s9Title": "Reports you send",
+    "s9Body": "When you send a report through the \"Help us improve\" form, including from the overlay's menu, we keep what you wrote, any screenshots, the page and language, the overlay version, the patch the site was on and your browser's name, so we can reproduce and fix the problem. We do not store your IP address or link the report to an account. Only the wasfun.lol team sees reports; screenshots are deleted after 14 days."
   },
   "about": {
     "title": "About wasfun.lol",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Help us improve",
     "lead": "Found a bug or have an idea? Tell us here. We read every report.",
-    "unavailable": "The report form is not open yet. Please email us instead:",
+    "unavailable": "The report form is not working right now. Please tell us on Discord instead:",
     "kindLabel": "What is it about?",
     "kind_bug": "Something is broken",
+    "kind_data": "A number or text is wrong",
     "kind_idea": "An idea",
     "kind_other": "Something else",
     "messageLabel": "Your report",
     "messagePlaceholder": "What you did, what you expected, and what happened instead.",
+    "dataHint": "Say which number, what you expected and where you saw the right value (in game or in Riot's patch notes). We check it against Riot's data for the current patch.",
+    "attached": "Sent with this report: the page {page}, your language and the current patch.",
+    "attachedOverlay": "Sent with this report: overlay version {version}, your language and the current patch.",
     "imagesLabel": "Screenshots (optional)",
     "imagesHelp": "Up to {count} images, {size} MB each. PNG, JPEG or WebP.",
     "addImages": "Add images",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Each image must be {size} MB or smaller.",
     "errorTooMany": "You can add up to {count} images.",
     "errorRateLimited": "Too many reports right now. Please try again later.",
-    "errorGeneric": "Your report did not go through. Please try again, or email {email}.",
+    "errorGeneric": "Your report did not go through. Please try again, or tell us on Discord.",
     "thanksTitle": "Thank you for your report",
     "thanksBody": "We read every report and use it to make wasfun.lol better.",
     "thanksHome": "Back to home",
-    "thanksAnother": "Send another report"
+    "thanksAnother": "Send another report",
+    "reportLink": "Something wrong on this page? Tell us"
   },
   "guides": {
     "title": "Guides",

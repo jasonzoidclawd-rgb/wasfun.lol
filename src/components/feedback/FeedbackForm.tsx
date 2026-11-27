@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { CONTACT_EMAIL } from "@/lib/site";
 import {
   FEEDBACK_KINDS,
   IMAGE_MAX_BYTES,
@@ -13,6 +12,7 @@ import {
   SOURCE_IMAGE_MAX_MB,
   type FeedbackKind,
 } from "@/lib/feedback/limits";
+import { readContext } from "@/lib/feedback/context";
 
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp"];
 // Long side of a shrunk screenshot: still readable, and three fit under the server's cap.
@@ -37,16 +37,29 @@ async function fitImage(file: File): Promise<Blob> {
 
 type Picked = { file: File; preview: string };
 
+const noSubscription = () => () => {};
+
 /** "Help us improve": what went wrong or what to add, with optional screenshots; success lands on the thank-you page. */
 export function FeedbackForm() {
   const t = useTranslations("feedback");
   const locale = useLocale();
   const router = useRouter();
-  const [kind, setKind] = useState<FeedbackKind>("bug");
+  const [chosenKind, setKind] = useState<FeedbackKind | null>(null);
   const [message, setMessage] = useState("");
   const [picked, setPicked] = useState<Picked[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  // The address that opened the form says what the report is about; the page itself stays static and cacheable.
+  const opened = useSyncExternalStore(
+    noSubscription,
+    () => `${window.location.href}\n${document.referrer}`,
+    () => "",
+  );
+  const { kind: linkedKind, context } = useMemo(() => {
+    const [href, referrer] = opened.split("\n");
+    return href ? readContext(href, referrer ?? "") : { kind: null, context: { page: null, source: "web" as const, version: null } };
+  }, [opened]);
+  const kind = chosenKind ?? linkedKind ?? "bug";
 
   // Previews are freed on removal and when the page goes; not on every change, while still shown.
   const previews = useRef<Picked[]>([]);
@@ -96,12 +109,9 @@ export function FeedbackForm() {
       body.set("message", message);
       body.set("locale", locale);
       body.set("website", String(new FormData(event.currentTarget).get("website") ?? ""));
-      try {
-        const from = document.referrer ? new URL(document.referrer) : null;
-        if (from && from.origin === window.location.origin) body.set("page", from.pathname + from.search);
-      } catch {
-        // no usable referrer: the report goes without a page
-      }
+      body.set("source", context.source);
+      if (context.page) body.set("page", context.page);
+      if (context.version) body.set("version", context.version);
       for (const [i, p] of picked.entries()) body.append("images", await fitImage(p.file), `screenshot-${i + 1}`);
 
       const response = await fetch("/api/feedback", { method: "POST", body });
@@ -109,9 +119,9 @@ export function FeedbackForm() {
         router.push("/feedback/thanks");
         return;
       }
-      setError(response.status === 429 ? t("errorRateLimited") : t("errorGeneric", { email: CONTACT_EMAIL }));
+      setError(response.status === 429 ? t("errorRateLimited") : t("errorGeneric"));
     } catch {
-      setError(t("errorGeneric", { email: CONTACT_EMAIL }));
+      setError(t("errorGeneric"));
     }
     setSending(false);
   };
@@ -146,6 +156,7 @@ export function FeedbackForm() {
           required
           className="bc-input h-auto min-h-[160px] resize-y py-3 text-[15.5px] leading-normal"
         />
+        {kind === "data" && <span className="text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("dataHint")}</span>}
       </label>
 
       <div className="flex flex-col gap-3">
@@ -188,7 +199,14 @@ export function FeedbackForm() {
       {/* Never shown: only a bot fills it in. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-      <p className="text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("privacyNote")}</p>
+      <p className="text-[13.5px] leading-normal text-[var(--color-text-muted)]">
+        {context.source === "overlay"
+          ? t("attachedOverlay", { version: context.version ?? "?" })
+          : context.page
+            ? t("attached", { page: context.page })
+            : null}{" "}
+        {t("privacyNote")}
+      </p>
 
       <div className="flex flex-col gap-3">
         <button

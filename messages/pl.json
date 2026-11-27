@@ -1279,7 +1279,9 @@
     "dataBody_arammayhem": "Dane gry pochodzą z arammayhem.com i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go.",
     "dataBody_aramgg": "Dane gry pochodzą z ARAMGG i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go.",
     "dataBody_aramkit": "Dane gry pochodzą z ARAMKit i Data Dragon od Riot. Zauważyłeś błąd? Daj nam znać, a poprawimy go.",
-    "dataBody_aramhex": "Dane gry pochodzą z AramHex i Data Dragon od Riot. Widzisz błąd? Daj nam znać, poprawimy go."
+    "dataBody_aramhex": "Dane gry pochodzą z AramHex i Data Dragon od Riot. Widzisz błąd? Daj nam znać, poprawimy go.",
+    "formIntro": "Najszybciej skontaktujesz się z nami przez formularz:",
+    "formLink": "Pomóż nam się ulepszyć"
   },
   "privacy": {
     "title": "Prywatność i wykorzystanie danych",
@@ -1301,7 +1303,9 @@
     "s7Title": "Twoje wybory",
     "s7Body": "Zmień ustawienia reklam w komunikacie Google o zgodę (EOG, Wielka Brytania i Szwajcaria) lub w Moim centrum reklam Google (myadcenter.google.com) albo skontaktuj się z nami, aby uzyskać dostęp do swoich danych lub je usunąć.",
     "s8Title": "Kontakt",
-    "s8Body": "Pytania dotyczące prywatności? Napisz do nas na {email}."
+    "s8Body": "Pytania dotyczące prywatności? Napisz do nas na {email}.",
+    "s9Title": "Zgłoszenia, które wysyłasz",
+    "s9Body": "Gdy wysyłasz zgłoszenie przez formularz „Pomóż nam się ulepszyć”, także z menu nakładki, zapisujemy Twój tekst, zrzuty ekranu, stronę i język, wersję nakładki, patch strony w tym momencie oraz nazwę przeglądarki, aby odtworzyć i naprawić problem. Nie zapisujemy Twojego adresu IP i nie łączymy zgłoszenia z kontem. Zgłoszenia widzi tylko zespół wasfun.lol; zrzuty ekranu usuwamy po 14 dniach."
   },
   "about": {
     "title": "O wasfun.lol",
@@ -1996,13 +2000,17 @@
   "feedback": {
     "title": "Pomóż nam się rozwijać",
     "lead": "Znalazłeś błąd albo masz pomysł? Napisz nam tutaj. Czytamy każde zgłoszenie.",
-    "unavailable": "Formularz nie jest jeszcze otwarty. Napisz do nas e-mailem:",
+    "unavailable": "Formularz chwilowo nie działa. Napisz do nas na Discordzie:",
     "kindLabel": "Czego dotyczy?",
     "kind_bug": "Coś nie działa",
+    "kind_data": "Liczba lub tekst są błędne",
     "kind_idea": "Pomysł",
     "kind_other": "Coś innego",
     "messageLabel": "Twoje zgłoszenie",
     "messagePlaceholder": "Co zrobiłeś, czego się spodziewałeś i co się stało zamiast tego.",
+    "dataHint": "Napisz, o którą liczbę chodzi, jakiej wartości się spodziewałeś i gdzie widziałeś poprawną (w grze lub w opisie patcha od Riot). Sprawdzimy to z danymi Riot dla bieżącego patcha.",
+    "attached": "Wraz ze zgłoszeniem wysyłamy: stronę {page}, Twój język i bieżący patch.",
+    "attachedOverlay": "Wraz ze zgłoszeniem wysyłamy: wersję nakładki {version}, Twój język i bieżący patch.",
     "imagesLabel": "Zrzuty ekranu (opcjonalnie)",
     "imagesHelp": "Do {count} obrazów, każdy do {size} MB. PNG, JPEG lub WebP.",
     "addImages": "Dodaj obrazy",
@@ -2016,11 +2024,12 @@
     "errorImageSize": "Każdy obraz może mieć najwyżej {size} MB.",
     "errorTooMany": "Możesz dodać najwyżej {count} obrazy.",
     "errorRateLimited": "Za dużo zgłoszeń naraz. Spróbuj ponownie później.",
-    "errorGeneric": "Zgłoszenie nie zostało wysłane. Spróbuj ponownie lub napisz na {email}.",
+    "errorGeneric": "Zgłoszenie nie zostało wysłane. Spróbuj ponownie albo napisz do nas na Discordzie.",
     "thanksTitle": "Dziękujemy za zgłoszenie",
     "thanksBody": "Czytamy każde zgłoszenie i dzięki nim ulepszamy wasfun.lol.",
     "thanksHome": "Wróć na stronę główną",
-    "thanksAnother": "Wyślij kolejne zgłoszenie"
+    "thanksAnother": "Wyślij kolejne zgłoszenie",
+    "reportLink": "Coś jest nie tak na tej stronie? Daj nam znać"
   },
   "guides": {
     "title": "Poradniki",

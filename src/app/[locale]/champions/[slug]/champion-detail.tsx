@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ReportLink } from "@/components/feedback/ReportLink";
 import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
@@ -619,6 +620,7 @@ export async function ChampionDetail({
       />
 
       <RelatedGuides about="champion" slug={slug} locale={locale} className="mt-12 max-w-[720px]" />
+      <ReportLink path={`/champions/${slug}`} locale={locale} className="mt-8" />
       </div>
     </div>
   );

@@ -10,24 +10,26 @@ import {
   sniffImage,
   type FeedbackDeps,
   type FeedbackReport,
+  type StoredReport,
 } from "../feedback/report";
+import { readContext } from "../feedback/context";
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0]);
 
 function fakeDeps(overrides: Partial<FeedbackDeps> = {}) {
-  const calls = { images: [] as string[], issues: [] as { title: string; body: string; labels: string[] }[] };
+  const calls = { images: [] as string[], issues: [] as StoredReport[] };
   const deps: FeedbackDeps = {
     enabled: () => true,
     countToday: async () => 0,
     putImage: async (path) => {
       calls.images.push(path);
-      return `https://github.com/owner/repo/blob/feedback-uploads/${path}?raw=true`;
+      return path;
     },
-    createIssue: async (issue) => {
-      calls.issues.push(issue);
-      return 1;
+    saveReport: async (report) => {
+      calls.issues.push(report);
     },
+    patches: async () => ({ game: "26.23", statistics: "26.22" }),
     now: () => Date.parse("2026-10-28T12:00:00Z"),
     ...overrides,
   };
@@ -46,21 +48,58 @@ const valid = { kind: "bug", message: "The augment page shows no win rates for A
 beforeEach(() => resetRateLimits());
 
 describe("handleFeedback", () => {
-  test("files one issue with the screenshots stored first", async () => {
+  test("stores one report with the screenshots stored first", async () => {
     const { deps, calls } = fakeDeps();
     const response = await handleFeedback(post(valid, [PNG, JPEG]), deps);
     expect(response.status).toBe(200);
     expect(calls.images).toHaveLength(2);
-    expect(calls.images[0]).toMatch(/^reports\/2026-10-28\/2026-10-28-[0-9a-f]{8}-1\.png$/);
+    expect(calls.images[0]).toMatch(/^2026-10-28\/2026-10-28-[0-9a-f]{8}-1\.png$/);
     expect(calls.images[1]).toMatch(/-2\.jpg$/);
     expect(calls.issues).toHaveLength(1);
-    expect(calls.issues[0].title).toBe("[Visitor Bug] The augment page shows no win rates for Ahri.");
-    expect(calls.issues[0].labels).toEqual(["visitor-report", "bug"]);
-    expect(calls.issues[0].body).toContain("![screenshot 2](https://github.com/owner/repo/blob/feedback-uploads/");
-    expect(calls.issues[0].body).toContain("- Page: `/zh-TW/augments`");
+    const stored = calls.issues[0];
+    expect(stored.image_paths).toEqual(calls.images);
+    expect(stored.source).toBe("web");
+    expect(stored.title).toBe("[Visitor Bug] The augment page shows no win rates for Ahri.");
+    expect(stored.labels).toEqual(["visitor-report", "bug"]);
+    expect(stored.body).toContain("- Page: https://wasfun.lol/zh-TW/augments");
+    expect(stored.body).toContain("- Language: zh-TW");
+    expect(stored.body).toContain("- Game patch on the site: 26.23 · statistics patch: 26.22");
   });
 
-  test("is off, and files nothing, until the token is set", async () => {
+  test("a wrong-data report carries the page, language and patch, and says to check Riot's data", async () => {
+    const { deps, calls } = fakeDeps();
+    const fields = { kind: "data", message: "Weapon of Destiny says 30% but the tooltip says 25%.", locale: "ko", page: "/ko/augments/weapon-of-destiny" };
+    expect((await handleFeedback(post(fields), deps)).status).toBe(200);
+    const stored = calls.issues[0];
+    expect(stored.kind).toBe("data");
+    expect(stored.labels).toEqual(["visitor-report", "data"]);
+    expect(stored.title).toBe("[Visitor Wrong data] Weapon of Destiny says 30% but the tooltip says 25%.");
+    expect(stored.body).toContain("- Page: https://wasfun.lol/ko/augments/weapon-of-destiny");
+    expect(stored.body).toContain("- Language: ko");
+    expect(stored.body).toContain("26.23");
+    expect(stored.body).toContain("CommunityDragon");
+  });
+
+  test("an overlay report names the overlay and its version, and drops a version that is not one", async () => {
+    const { deps, calls } = fakeDeps();
+    await handleFeedback(post({ ...valid, page: "", source: "overlay", version: "0.3.12" }), deps);
+    expect(calls.issues[0].labels).toEqual(["visitor-report", "bug", "overlay"]);
+    expect(calls.issues[0].title.startsWith("[Overlay Bug]")).toBe(true);
+    expect(calls.issues[0].body).toContain("- From: overlay 0.3.12");
+    await handleFeedback(post({ ...valid, source: "overlay", version: "<script>" }, [], "203.0.113.8"), deps);
+    expect(calls.issues[1].body).toContain("- From: overlay (version unknown)");
+    await handleFeedback(post({ ...valid, source: "admin", version: "0.3.12" }, [], "203.0.113.9"), deps);
+    expect(calls.issues[2].source).toBe("web");
+    expect(calls.issues[2].body).toContain("- From: website");
+  });
+
+  test("still stores the report when the patch cannot be read", async () => {
+    const { deps, calls } = fakeDeps({ patches: async () => Promise.reject(new Error("no file")) });
+    expect((await handleFeedback(post(valid), deps)).status).toBe(200);
+    expect(calls.issues[0].body).toContain("- Game patch on the site: unknown · statistics patch: unknown");
+  });
+
+  test("is off, and stores nothing, when the server cannot store reports", async () => {
     const { deps, calls } = fakeDeps({ enabled: () => false });
     expect((await handleFeedback(post(valid), deps)).status).toBe(503);
     expect(calls.issues).toHaveLength(0);
@@ -121,10 +160,10 @@ describe("handleFeedback", () => {
     expect(capped.calls.issues).toHaveLength(0);
   });
 
-  test("says the filing failed when GitHub does", async () => {
+  test("says the report did not go through when the store fails", async () => {
     const { deps } = fakeDeps({
-      createIssue: async () => {
-        throw new Error("GitHub answered 500");
+      saveReport: async () => {
+        throw new Error("Supabase answered 500");
       },
     });
     expect((await handleFeedback(post(valid), deps)).status).toBe(502);
@@ -145,12 +184,14 @@ describe("issueBody", () => {
     message: "Ping @jasonzoidclawd-rgb ``` </details> ![x](https://evil.example/t.png)",
     page: null,
     locale: "en",
+    source: "web",
+    appVersion: null,
     userAgent: "Mozilla/5.0",
     images: [],
   };
 
   test("quotes the visitor's text in a fence it cannot close", () => {
-    const body = issueBody(report, []);
+    const body = issueBody(report, { game: null, statistics: null });
     const fence = body.match(/^(`{4,})text$/m)?.[1];
     expect(fence).toBeDefined();
     expect(fence!.length).toBeGreaterThan(3);
@@ -165,5 +206,25 @@ describe("sniffImage", () => {
     expect(sniffImage(JPEG)).toBe("jpeg");
     expect(sniffImage(new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 "))).toBe("webp");
     expect(sniffImage(new TextEncoder().encode("GIF89a"))).toBeNull();
+  });
+});
+
+describe("readContext", () => {
+  test("takes the kind and page from the link that opened the form", () => {
+    const read = readContext("https://wasfun.lol/zh-TW/feedback?kind=data&from=%2Fzh-TW%2Faugments%2Fweapon-of-destiny", "");
+    expect(read.kind).toBe("data");
+    expect(read.context).toEqual({ page: "/zh-TW/augments/weapon-of-destiny", source: "web", version: null });
+  });
+
+  test("falls back to a same-site referrer and ignores another site's", () => {
+    expect(readContext("https://wasfun.lol/feedback", "https://wasfun.lol/champions/ahri").context.page).toBe("/champions/ahri");
+    expect(readContext("https://wasfun.lol/feedback", "https://evil.example/x").context.page).toBeNull();
+    expect(readContext("https://wasfun.lol/feedback?from=https://evil.example", "").context.page).toBeNull();
+    expect(readContext("https://wasfun.lol/feedback?kind=spam", "").kind).toBeNull();
+  });
+
+  test("an overlay link carries its version and no page", () => {
+    const read = readContext("https://wasfun.lol/ja/feedback?source=overlay&version=0.3.12", "");
+    expect(read.context).toEqual({ page: null, source: "overlay", version: "0.3.12" });
   });
 });

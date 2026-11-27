@@ -1,0 +1,41 @@
+name: Feedback to Issues
+
+# Files visitor reports (wasfun.lol/feedback and the overlay's tray, kept in
+# Supabase by POST /api/feedback) as issues labelled visitor-report in this
+# repository, with the workflow's own token: the site holds no GitHub token,
+# and this workflow can open issues but not write code.
+# scripts/feedback_to_issues.mjs; nothing to do is a few seconds' run.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: feedback-to-issues
+  cancel-in-progress: false
+
+jobs:
+  file:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/feedback_to_issues.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v5.0.0
+        with:
+          node-version: "22"
+
+      - name: File new reports
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/feedback_to_issues.mjs
