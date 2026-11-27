@@ -21,12 +21,13 @@ class GuardTests(unittest.TestCase):
             "src/app/page.tsx", ".github/workflows/ci.yml", "public/data/augments.json",
             "deploy/mac-mini/deploy.sh", "package.json", "scripts/project_lead.py",
             ".claude/skills/project-lead/SKILL.md", "supabase/migrations/x.sql", "config/.env.local",
-            "scripts/guide_drift.ts",
+            "scripts/guide_drift.ts", "overlay/src-tauri/Cargo.toml", "overlay/src-tauri/build.rs",
         ])
         self.assertEqual(hits, [
             ".github/workflows/ci.yml", "public/data/augments.json", "deploy/mac-mini/deploy.sh",
             "package.json", "scripts/project_lead.py", ".claude/skills/project-lead/SKILL.md",
-            "supabase/migrations/x.sql", "config/.env.local",
+            "supabase/migrations/x.sql", "config/.env.local", "overlay/src-tauri/Cargo.toml",
+            "overlay/src-tauri/build.rs",
         ])
 
     def test_agent_instructions_are_protected(self):

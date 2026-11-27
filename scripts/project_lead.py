@@ -58,6 +58,8 @@ PROTECTED = (
     "overlay/package.json",
     "overlay/package-lock.json",
     "overlay/src-tauri/Cargo.lock",
+    "overlay/src-tauri/Cargo.toml",
+    "overlay/src-tauri/build.rs",
     "overlay/src-tauri/tauri.conf.json",
 )
 SECRET_NAME = re.compile(r"(^|/)(\.env[^/]*|[^/]*\.pem|[^/]*\.key|credentials[^/]*\.json)$")
