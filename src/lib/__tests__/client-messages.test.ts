@@ -3,7 +3,7 @@ import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
-import { clientMessages, type ClientMessageScope } from "@/lib/i18n/client-messages";
+import { CLIENT_MESSAGE_SCOPES, clientMessages, type ClientMessageScope } from "@/lib/i18n/client-messages";
 
 describe("client translation payloads", () => {
   for (const locale of routing.locales) {
@@ -77,8 +77,8 @@ function routeScope(file: string): ClientMessageScope | "full" {
           else {
             if (!ts.isJsxAttribute(scope) || !scope.initializer || !ts.isStringLiteral(scope.initializer)) throw new Error(`Nonliteral ClientMessages scope: ${file}`);
             const value = scope.initializer.text;
-            if (value !== "shell" && value !== "champion" && value !== "augment") throw new Error(`Unknown scope: ${value}`);
-            scopes.add(value);
+            if (!(CLIENT_MESSAGE_SCOPES as readonly string[]).includes(value)) throw new Error(`Unknown scope: ${value}`);
+            scopes.add(value as ClientMessageScope);
           }
         } else scopes.add("shell");
       }
@@ -164,6 +164,24 @@ function requirements(entry: string): Requirement[] {
 function valueAt(messages: unknown, key: string): unknown {
   return key.split(".").reduce<unknown>((value, part) => value && typeof value === "object" ? (value as Record<string, unknown>)[part] : undefined, messages);
 }
+
+// The whole catalog is about 34 KB gzipped in every page's Flight data (en,
+// 2026-11-27 build). Pages Google crawls in every language get a scoped copy.
+describe("crawled pages send a scoped catalog", () => {
+  for (const route of ["page.tsx", "champions/[slug]/plan/page.tsx", "champions/(list)/page.tsx", "augments/(list)/page.tsx", "items/(list)/page.tsx"]) {
+    it(route, () => {
+      expect(routeScope(path.join(root, "app/[locale]", route))).not.toBe("full");
+    });
+  }
+  it("each scoped catalog leaves out unrelated namespaces", () => {
+    const messages = JSON.parse(readFileSync("messages/en.json", "utf8"));
+    for (const scope of CLIENT_MESSAGE_SCOPES) {
+      const scoped = clientMessages(messages, scope);
+      for (const unrelated of ["metadata", "privacy", "damageSim"]) expect(scoped, `${scope}: ${unrelated}`).not.toHaveProperty(unrelated);
+      expect(JSON.stringify(scoped).length, scope).toBeLessThan(JSON.stringify(messages).length / 2);
+    }
+  });
+});
 
 describe("reachable client translation coverage", () => {
   const entries = routes(path.join(root, "app/[locale]"))

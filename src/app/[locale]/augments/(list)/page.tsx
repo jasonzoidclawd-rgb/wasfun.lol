@@ -138,7 +138,7 @@ export default async function AugmentsPage({
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
 
   return (
-    <ClientMessages><BroadcastAugmentList
+    <ClientMessages scope="augmentList"><BroadcastAugmentList
       rows={rows}
       patch={patch}
       source={getStatsProvider().name}

@@ -122,7 +122,7 @@ export default async function ChampionsIndexPage({
   }));
 
   return (
-    <ClientMessages><BroadcastTierList
+    <ClientMessages scope="championList"><BroadcastTierList
       rows={rows}
       fromPatch={fromPatch}
       header={
