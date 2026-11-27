@@ -14,6 +14,24 @@ export interface ChangelogEntry {
 
 export const OVERLAY_CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.3.15",
+    date: "2026-11-27",
+    items: {
+      en: [
+        "Lighter when idle: the macOS overlay no longer grows in memory each time it looks at the game window, a look the follow loop just made is reused instead of listing the windows again, and the card reader is built only when a Mayhem game is detected.",
+        "The build card no longer redraws when nothing changed, and has no 2 Hz clock. The installer is smaller (thin LTO, stripped).",
+      ],
+      "zh-TW": [
+        "閒置時更輕：macOS 覆蓋層不再每次查看遊戲視窗就多佔一點記憶體；跟隨迴圈剛看過的結果會直接重用，不再重複列出視窗；卡片辨識只在偵測到 Mayhem 對局時才建立。",
+        "出裝卡在資料沒變時不再重繪，也沒有每秒兩次的時鐘。安裝檔更小（thin LTO、去除符號）。",
+      ],
+      "zh-CN": [
+        "空闲时更轻：macOS 覆盖层不再每次查看游戏窗口就多占一点内存；跟随循环刚看过的结果会直接复用，不再重复列出窗口；卡片识别只在检测到 Mayhem 对局时才创建。",
+        "出装卡在数据没变时不再重绘，也没有每秒两次的时钟。安装包更小（thin LTO、去除符号）。",
+      ],
+    },
+  },
+  {
     version: "0.3.14",
     date: "2026-11-27",
     items: {

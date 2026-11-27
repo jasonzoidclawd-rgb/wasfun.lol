@@ -104,7 +104,7 @@ jobs:
       - name: Build Windows installer
         working-directory: overlay
         run: >-
-          npx tauri build --runner cargo-xwin --target "$WINDOWS_TARGET"
+          bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" npx tauri build --runner cargo-xwin --target "$WINDOWS_TARGET"
           --config '{"bundle":{"targets":["nsis"],"createUpdaterArtifacts":false}}'
 
       - name: Audit packaged artifacts
@@ -130,7 +130,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npx tauri build --config '{"bundle":{"targets":["app"],"createUpdaterArtifacts":false}}'
+          bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" npx tauri build --config '{"bundle":{"targets":["app"],"createUpdaterArtifacts":false}}'
           bash ../scripts/mac-sign-app.sh "$(ls -d src-tauri/target/release/bundle/macos/*.app | head -n 1)"
 
       - name: Check macOS app
