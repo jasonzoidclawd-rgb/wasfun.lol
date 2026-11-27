@@ -7,8 +7,9 @@
 ;; one inside it. The run may edit files and run tests, and a test runs whatever code a
 ;; branch holds, so everything the run starts reads only its clone, its run folder, its own
 ;; Claude Code and npm folders and the programs in BIN, and writes only the first four.
-;; The API key is in the run's environment, so anything the run starts can read it; that
-;; key's own spending limit is what bounds it.
+;; The API key is in the run's environment and the network is open, so anything the run
+;; starts can read the key and send it out. What bounds that is the Anthropic account's own
+;; spend limit (set one in the Console), not LEAD_MONTH_USD, which counts only this script's runs.
 (version 1)
 (allow default)
 
@@ -47,6 +48,18 @@
   (literal (string-append (param "REPO") "/.git/config"))
   (subpath (string-append (param "REPO") "/.git/info"))
   (subpath (param "BIN")))
+
+;; signals only to processes inside this sandbox: the runner and its watchdog are outside
+(deny signal)
+(allow signal (target same-sandbox))
+
+;; sudo keeps the bootstrap of the session that called it (Jason's GUI session): no
+;; clipboard, Apple Events, app launching or window server
+(deny mach-lookup
+  (global-name "com.apple.pasteboard.1")
+  (global-name "com.apple.coreservices.appleevents")
+  (global-name "com.apple.coreservices.launchservicesd")
+  (global-name "com.apple.windowserver.active"))
 
 ;; the keychain: no tool that hands out stored credentials, and no direct request to
 ;; securityd (Security.framework) either

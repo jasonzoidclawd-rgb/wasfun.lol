@@ -150,9 +150,19 @@ L put prompt.txt < "$RUN/prompt.txt"
 L put gitconfig < "$RUN/gitconfig"
 L put in.bundle < "$RUN/in.bundle"
 rm -f "$RUN/in.bundle"
-set +e
-L run "$MODEL" "$MAX_USD" "${LEAD_TIMEOUT_MIN:-90}"
-set -e
+TMIN=${LEAD_TIMEOUT_MIN:-90}
+# lead-run.sh keeps the run's own time limit; this account cannot signal wasfunlead's
+# processes, so if that limit failed it stops them through lead-run.sh end, 5 minutes later
+L run "$MODEL" "$MAX_USD" "$TMIN" &
+rp=$!
+waited=0
+while ps -p "$rp" >/dev/null 2>&1; do
+  if [ "$waited" -ge $(( (TMIN + 5) * 60 )) ]; then
+    echo "$(stamp) run $RUN_ID went past its time limit; stopping it"; L end || true; break
+  fi
+  sleep 15; waited=$((waited + 15))
+done
+wait "$rp" || true
 for f in claude.json claude.err exit report.md prs.json out.bundle; do
   L get "$f" > "$RUN/$f" 2>/dev/null || rm -f "$RUN/$f"
 done
@@ -167,6 +177,25 @@ if [ -s "$RUN/out.bundle" ]; then
   git -c transfer.fsckObjects=true fetch -q "$RUN/out.bundle" '+refs/heads/claude/lead-*:refs/heads/claude/lead-*' \
     || echo "$(stamp) the run's bundle did not apply"
   rm -f "$RUN/out.bundle"
+fi
+# a run must not hand back the key or token it was given, in its report or in a branch
+# (this finds it only written out as is; the network is open, so it bounds nothing more)
+secret_file=$H/anthropic-key; [ "$AUTH" = api ] || secret_file=$H/claude-token
+secret=$(head -n 1 "$secret_file" | tr -d '\r\n')
+# (the pattern goes in through a pipe, never on a command line other accounts can list)
+has_secret() { [ -n "$secret" ] && grep -qF -f <(printf '%s\n' "$secret"); }
+leaked=""
+for f in report.md prs.json claude.json claude.err; do
+  if [ -f "$RUN/$f" ] && has_secret < "$RUN/$f"; then leaked="$leaked $f"; : > "$RUN/$f"; fi
+done
+for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/claude/lead-*'); do
+  if has_secret < <(git log -p "origin/main..$b"); then
+    leaked="$leaked $b"; git update-ref "refs/lead-refused/$RUN_ID/$b" "refs/heads/$b"; git branch -qD "$b"
+  fi
+done
+if [ -n "$leaked" ]; then
+  echo "$(stamp) the run wrote its key into:$leaked (emptied or refused)"
+  echo "This run wrote its API key or token into:$leaked. Those were emptied or refused and nothing from them was posted. Replace the key." > "$RUN/report.md"
 fi
 rows=$($PL check --repo "$REPO" --open-prs "$open_prs" --max-open "$MAX_OPEN")
 prs=()

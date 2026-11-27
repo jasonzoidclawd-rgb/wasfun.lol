@@ -6,10 +6,14 @@ import { describe, expect, test } from "vitest";
 // pull-request job runs. As user `ci` it could leave something behind for a
 // later job that holds the release or data secrets, so every job a pull request
 // starts either sends those branches to the `cipr` runner (label wasfun-ci-pr,
-// scripts/setup-mac-runner.sh RUNNER_POOL=pr) or skips them.
+// scripts/setup-mac-runner.sh RUNNER_POOL=pr) or skips them. The branch name
+// is a safe key because only Jason's account pushes claude/lead-* branches
+// (project-lead.sh, after its checks) and those branches cannot change
+// .github/ (PROTECTED in scripts/project_lead.py).
 const LEAD_RUNS_ON =
   "${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('[\"self-hosted\",\"macOS\",\"wasfun-ci-pr\"]') || fromJSON('[\"self-hosted\",\"macOS\",\"wasfun-ci\"]') }}";
-const SKIPS_LEAD = "if: ${{ !startsWith(github.head_ref, 'claude/lead-') }}";
+// head_ref on a pull request, ref_name on a manual run of a lead branch
+const SKIPS_LEAD = "if: ${{ !startsWith(github.head_ref || github.ref_name, 'claude/lead-') }}";
 const PUSH_ONLY = /^\s*if: github\.event_name == 'push'/m;
 
 function jobs(text: string): { name: string; body: string }[] {

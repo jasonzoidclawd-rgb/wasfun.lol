@@ -16,6 +16,11 @@
 #  - installs this checkout's project-lead.sh as the lead's check script
 # Undo: sudo rm /etc/sudoers.d/wasfunlead; sudo dscl . -delete /Users/wasfunlead;
 # sudo dscl . -delete /Groups/wasfunlead; sudo rm -rf /Users/wasfunlead /opt/wasfunlead
+# After an undo the lead stops (its check exits 7, "account is not set up") until this is
+# run again; the wasfunlead lines in cron.deny and at.deny stay and do nothing.
+# Note: run from a checkout that is not main, this installs that checkout's lead-run.sh,
+# project-lead.sb and project-lead.sh; the lead's first check after the branch merges
+# replaces them with main's.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "run with sudo: sudo bash $0" >&2; exit 1; }
 OWNER=${SUDO_USER:-}
@@ -25,6 +30,12 @@ LH=/Users/$U
 BIN=/opt/wasfunlead/bin
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
+# a user and group half made by an earlier run that stopped: remove them and start over
+if ! dscl . -read "/Users/$U" UniqueID >/dev/null 2>&1 || ! dscl . -read "/Users/$U" PrimaryGroupID >/dev/null 2>&1 \
+  || ! dscl . -read "/Groups/$U" PrimaryGroupID >/dev/null 2>&1; then
+  dscl . -delete "/Users/$U" 2>/dev/null || true
+  dscl . -delete "/Groups/$U" 2>/dev/null || true
+fi
 if ! dscl . -read "/Users/$U" >/dev/null 2>&1; then
   used=$( { dscl . -list /Users UniqueID; dscl . -list /Groups PrimaryGroupID; } | awk '{print $2}')
   id=""
@@ -47,6 +58,11 @@ if ! dscl . -read "/Users/$U" >/dev/null 2>&1; then
 fi
 gid=$(dscl . -read "/Users/$U" PrimaryGroupID | awk '{print $2}')
 [ "$gid" != 20 ] || { echo "$U is in staff; refusing" >&2; exit 1; }
+[ "$(dscl . -read "/Groups/$U" PrimaryGroupID | awk '{print $2}')" = "$gid" ] \
+  || { echo "group $U does not match the user's group; refusing" >&2; exit 1; }
+if dsmemberutil checkmembership -U "$U" -G staff | grep -q 'is a member'; then
+  echo "$U is in staff; refusing" >&2; exit 1
+fi
 
 install -d -m 0700 -o "$U" -g "$gid" "$LH"
 install -d -m 0755 -o root -g wheel /opt/wasfunlead

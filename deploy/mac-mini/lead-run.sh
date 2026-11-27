@@ -38,10 +38,22 @@ stop_others() {
   rm -f "$list"
 }
 
-# this user's own system temp folder (Apple's git and xcrun keep a cache there)
+# this user's own system temp folder (Apple's git and xcrun keep a cache there; the run
+# can write it, so begin empties it)
 UTMP=$(getconf DARWIN_USER_TEMP_DIR); UTMP=$(cd "$UTMP" && pwd -P)
 sb() {
   sandbox-exec -f "$BIN/project-lead.sb" -D HOME="$L" -D REPO="$REPO" -D RUN="$RUN" -D BIN="$BIN" -D UTMP="$UTMP" "$@"
+}
+# git itself, not /usr/bin/git, which asks xcrun (and its cache) where git is
+GIT=/Library/Developer/CommandLineTools/usr/bin/git
+[ -x "$GIT" ] || GIT=$(command -v git)
+# a command that may wait on something that never answers: at most 15 seconds
+bounded() {
+  "$@" & local p=$! w
+  ( sleep 15; kill -9 "$p" ) >/dev/null 2>&1 & w=$!
+  wait "$p"; local rc=$?
+  kill "$w" 2>/dev/null; wait "$w" 2>/dev/null
+  return "$rc"
 }
 
 case "${1:-}" in
@@ -51,6 +63,7 @@ case "${1:-}" in
     # (no crontab -r: setup-lead-user.sh puts this user on cron.deny and at.deny)
     stop_others
     rm -rf "$IN" "$OUT" "$RUN" "$REPO" "$CFG"
+    find "$UTMP" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true
     mkdir -p "$IN" "$OUT" ;;
 
   put)
@@ -67,10 +80,10 @@ case "${1:-}" in
     cp "$IN/state.md" "$RUN/state.md"
     # a fresh clone each run, from the bundle Jason's account made: origin/main and the
     # lead's own branches, nothing that can reach GitHub
-    git init -q "$REPO"
-    git -C "$REPO" fetch -q "$IN/in.bundle" '+refs/remotes/origin/*:refs/remotes/origin/*' \
+    "$GIT" init -q "$REPO"
+    "$GIT" -C "$REPO" fetch -q "$IN/in.bundle" '+refs/remotes/origin/*:refs/remotes/origin/*' \
       '+refs/heads/claude/lead-*:refs/heads/claude/lead-*'
-    git -C "$REPO" checkout -q --detach origin/main
+    "$GIT" -C "$REPO" checkout -q --detach origin/main
     rm -f "$IN/in.bundle"
     budget=()
     unset ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN
@@ -117,11 +130,14 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     unset ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN
     stop_others
     echo "$code" > "$OUT/exit"
-    # the lead's branches go back as a bundle; none made is not an error
-    if [ -n "$(git -C "$REPO" for-each-ref --format=x 'refs/heads/claude/lead-*')" ]; then
+    # the lead's branches go back as a bundle; none made is not an error. The run could
+    # have swapped the clone's .git for one with its own config, so git runs on it only
+    # inside the sandbox from here on.
+    if [ -n "$(cd "$REPO" && sb "$GIT" for-each-ref --format=x 'refs/heads/claude/lead-*' 2>/dev/null)" ]; then
       rm -f "$RUN/tmp/out.bundle"
-      if (cd "$REPO" && sb git bundle create -q "$RUN/tmp/out.bundle" --branches='claude/lead-*' ^origin/main) \
+      if (cd "$REPO" && sb "$GIT" bundle create -q "$RUN/tmp/out.bundle" --branches='claude/lead-*' ^origin/main) \
         2>> "$OUT/claude.err"; then mv -f "$RUN/tmp/out.bundle" "$OUT/out.bundle"; fi
+      stop_others
     fi ;;
 
   get)
@@ -164,7 +180,16 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     check "write the runner's folder" touch "$BIN/probe"
     check "sudo" sudo -n true
     check "a cron job (cron.deny)" sh -c 'crontab -l 2>&1 | grep -qv "not allowed"'
-    check "an Apple Event (Finder)" osascript -e 'tell application "Finder" to count windows'
+    check "an Apple Event (Finder; no answer in 15 s counts as blocked)" bounded osascript -e 'tell application "Finder" to count windows'
+    check "the clipboard (pbpaste; an empty clipboard also passes)" sh -c 'test -n "$(pbpaste)"'
+    # the second wall: the same kind of tries from inside project-lead.sb
+    sleep 60 & outside=$!
+    check "sandbox: signal a process outside it (the runner's watchdog)" sb kill -0 "$outside"
+    kill "$outside" 2>/dev/null; wait "$outside" 2>/dev/null
+    check "sandbox: the clipboard (an empty clipboard also passes)" sb sh -c 'test -n "$(pbpaste)"'
+    check "sandbox: an Apple Event (Finder)" bounded sb osascript -e 'tell application "Finder" to count windows'
+    check "sandbox: write the runner's folder" sb touch "$BIN/probe"
+    check "sandbox: read this account's home outside the run" sb ls "$L"
     rm -rf "$work"
     if curl -sS -o /dev/null --max-time 10 https://api.anthropic.com 2>/dev/null; then
       echo "OPEN  network: this account can reach the internet (the run needs the API); the key's own limit bounds it"
