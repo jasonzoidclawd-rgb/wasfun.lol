@@ -398,3 +398,15 @@ describe("detail open events", () => {
     expect(readFileSync(file, "utf8")).toContain(element);
   });
 });
+
+// entity_search used to look for a `max-h-[46vh]` list inside a role="dialog", and the
+// header search has neither, so the event never fired.
+test("entity_search finds the header search by the hooks it renders", () => {
+  const runtime = readFileSync("src/components/analytics/AnalyticsRuntime.tsx", "utf8");
+  const search = readFileSync("src/components/dashboard/CmdKSearch.tsx", "utf8");
+  expect(runtime).not.toContain("max-h-[46vh]");
+  expect(runtime).toContain('closest("[data-search]")');
+  expect(runtime).toContain(`querySelectorAll('[role="option"]')`);
+  expect(search).toMatch(/\sdata-search\s/);
+  expect(search).toContain('role="option"');
+});

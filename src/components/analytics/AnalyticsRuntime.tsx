@@ -20,28 +20,16 @@ const SCROLL_MARKS = [
 /** How long a `data-track-section` block must stay on screen to count as seen. */
 const SECTION_DWELL_MS = 1000;
 
-/** The block a link sits in: its `data-track-section`, "search" inside the search dialog, else "none". */
+/** The block a link sits in: its `data-track-section`, "search" inside the header search, else "none". */
 function sectionOf(element: Element): string {
   const block = element.closest<HTMLElement>("[data-track-section]");
   if (block?.dataset.trackSection) return block.dataset.trackSection;
-  const dialog = element.closest('[role="dialog"]');
-  return dialog instanceof HTMLElement && isCommandSearchDialog(dialog) ? "search" : "none";
+  return element.closest("[data-search]") ? "search" : "none";
 }
 
-function resultCount(dialog: HTMLElement): number {
-  const resultsList = Array.from(dialog.children).find((child) =>
-    typeof child.className === "string" && child.className.includes("max-h-[46vh]"),
-  );
-  if (!resultsList) return 0;
-
-  // Search rows contain spans; the localized no-results state is a plain div.
-  return Array.from(resultsList.children).filter((child) => child.querySelector("span")).length;
-}
-
-function isCommandSearchDialog(dialog: HTMLElement): boolean {
-  return Array.from(dialog.querySelectorAll("div")).some(
-    (element) => typeof element.className === "string" && element.className.includes("max-h-[46vh]"),
-  );
+/** Rows in the header search's results list (CmdKSearch renders each one as role="option"). */
+function resultCount(search: Element): number {
+  return search.querySelectorAll('[role="option"]').length;
 }
 
 function isSameOriginPath(href: string): string | null {
@@ -167,13 +155,12 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
     const onInput = (event: Event) => {
       const target = event.target;
       if (!(target instanceof HTMLInputElement)) return;
-      const dialog = target.closest('[role="dialog"]');
-      if (!(dialog instanceof HTMLElement)) return;
-      if (!isCommandSearchDialog(dialog)) return;
+      const search = target.closest("[data-search]");
+      if (!search) return;
 
       if (searchTimer !== null) window.clearTimeout(searchTimer);
       searchTimer = window.setTimeout(() => {
-        track("entity_search", { result_count: resultCount(dialog) });
+        track("entity_search", { result_count: resultCount(search) });
       }, 250);
     };
 
