@@ -26,5 +26,19 @@ for (const file of ["overlay-builds.yml", "release-overlay.yml"]) {
         expect(line, line).toMatch(/build-lock\.sh"?\s+npx tauri build/);
       }
     });
+
+    // 2026-11-27 17:10Z: the disk filled again while `cargo test` compiled the
+    // debug target (and a deploy build ran); three jobs died with ENOSPC. Any
+    // cargo run that writes a target/ directory takes the same slot.
+    test("cargo test and cargo xwin check run inside the lock too", () => {
+      const cargo = text
+        .split("\n")
+        .filter((line) => /^\s*(run:\s*)?(cargo test|cargo xwin check)\b/.test(line) || /build-lock\.sh"?\s+cargo\b/.test(line));
+      const bare = text
+        .split("\n")
+        .filter((line) => /^\s*run:\s*(cargo test|cargo xwin check)\b/.test(line));
+      expect(bare, bare.join("\n")).toEqual([]);
+      expect(cargo.length).toBeGreaterThanOrEqual(1);
+    });
   });
 }

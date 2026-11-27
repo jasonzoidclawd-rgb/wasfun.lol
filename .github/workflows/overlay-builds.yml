@@ -92,11 +92,11 @@ jobs:
 
       - name: Run Rust tests (macOS)
         working-directory: overlay/src-tauri
-        run: cargo test
+        run: bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" cargo test
 
       - name: Type-check Rust tests (Windows)
         working-directory: overlay/src-tauri
-        run: cargo xwin check --target "$WINDOWS_TARGET" --tests
+        run: bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" cargo xwin check --target "$WINDOWS_TARGET" --tests
 
       # Unsigned: updater artifacts need the signing key, which only
       # release-overlay.yml has. On a macOS host the CLI refuses
