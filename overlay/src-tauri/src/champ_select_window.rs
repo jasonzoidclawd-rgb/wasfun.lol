@@ -12,7 +12,7 @@
 //! the window's label.
 
 use crate::calibration::Rect;
-use crate::game_window::{plan_overlay, GameWindow, OverlayPlan};
+use crate::game_window::{plan_overlay, poll_interval, GameWindow, OverlayPlan, Placement};
 use std::time::Duration;
 
 pub const PANEL_WINDOW: &str = "champselect";
@@ -82,7 +82,8 @@ pub fn plan_panel(wanted: bool, client: Option<&GameWindow>, idle: Duration) -> 
     }
 }
 
-/// Windows and macOS: follow the League client's window twice a second.
+/// Windows and macOS: follow the League client's window (every `POLL_FRONT`
+/// while it is in front during champion select, see `poll_interval`).
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub fn start_follow_loop(app: tauri::AppHandle) {
     std::thread::spawn(move || follow_loop(app));
@@ -119,6 +120,7 @@ fn follow_loop(app: tauri::AppHandle) {
 
     let mut idle_since = Some(Instant::now());
     let mut retry_at = Instant::now();
+    let mut placement = Placement::default();
     loop {
         let latest = app.state::<DetectionState>().latest();
         let wanted = latest.is_mayhem && latest.phase == NormalizedGameflowPhase::ChampSelect;
@@ -150,7 +152,12 @@ fn follow_loop(app: tauri::AppHandle) {
                     Some(window) => Some(window),
                     // A failed build is tried again in a few seconds, not every tick.
                     None if Instant::now() >= retry_at => match create(&app) {
-                        Ok(window) => Some(window),
+                        Ok(window) => {
+                            // A new window starts hidden: it has to be placed
+                            // even where the last one was.
+                            placement.cleared();
+                            Some(window)
+                        }
                         Err(error) => {
                             eprintln!("Champion select panel failed to open: {error}");
                             retry_at = Instant::now() + Duration::from_secs(5);
@@ -160,23 +167,36 @@ fn follow_loop(app: tauri::AppHandle) {
                     None => None,
                 };
                 if let Some(window) = window {
-                    if let Err(error) = crate::game_window::place(&window, &rect) {
-                        eprintln!("{error}");
+                    let now = Instant::now();
+                    if placement.due(&rect, now) {
+                        if let Err(error) = crate::game_window::place(&window, &rect) {
+                            eprintln!("{error}");
+                        }
+                        placement.placed(&rect, now);
                     }
                 }
             }
             PanelPlan::Hide => {
-                if let Some(window) = window {
-                    let _ = window.hide();
+                if placement.cleared() {
+                    if let Some(window) = window {
+                        let _ = window.hide();
+                    }
                 }
             }
             PanelPlan::Close => {
+                placement.cleared();
                 if let Some(window) = window {
                     let _ = window.close();
                 }
             }
         }
-        std::thread::sleep(Duration::from_millis(500));
+        // Quick while the client is in front during champion select; the old
+        // half second where there is no client to follow or no champion select.
+        let wait = match (wanted, client.as_ref()) {
+            (true, Some(client)) => poll_interval(Some(client)),
+            _ => Duration::from_millis(500),
+        };
+        std::thread::sleep(wait);
     }
 }
 
