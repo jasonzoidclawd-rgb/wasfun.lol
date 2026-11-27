@@ -69,6 +69,15 @@ AGENT_NOTES = re.compile(
     r"(^|/)(\.(claude|codex|gemini|cursor|agents?|clinerules)/|\.mcp\.json$"
     r"|(claude(\.local)?|agents(\.override)?|gemini)\.md$|\.(cursorrules|windsurfrules|clinerules)$)")
 
+# and every other dot file or folder, at any depth: agents keep adding their own (.windsurf/,
+# .roo/, .continue/, an editor's tasks.json), so a hidden path is refused unless listed here
+HIDDEN_ALLOWED = frozenset({".gitignore", ".gitattributes"})
+
+
+def _hidden(low: str) -> bool:
+    return any(part.startswith(".") and part not in HIDDEN_ALLOWED for part in low.split("/"))
+
+
 Runner = Callable[[list[str]], str]
 
 
@@ -80,7 +89,7 @@ def protected_hits(paths: Iterable[str]) -> list[str]:
     for path in paths:
         low = path.lower()
         if (any(low == p.lower() or low.startswith(p.lower()) for p in PROTECTED)
-                or SECRET_NAME.search(low) or AGENT_NOTES.search(low) or re.search(r"[^\x20-\x7e]", path)):
+                or SECRET_NAME.search(low) or AGENT_NOTES.search(low) or _hidden(low) or re.search(r"[^\x20-\x7e]", path)):
             hits.append(path)
     return hits
 

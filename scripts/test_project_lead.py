@@ -47,6 +47,11 @@ class GuardTests(unittest.TestCase):
         names = ["AGENTS.override.md", "overlay/AGENTS.override.md", ".cursorrules", ".agent/x.md",
                  ".agents/skills/a/SKILL.md", ".windsurfrules", "src/.clinerules", ".clinerules/a.md"]
         self.assertEqual(lead.protected_hits(names + ["src/agent/x.ts", "docs/cursorrules.md"]), names)
+        # any other dot file or folder too, at any depth (an agent not named here, an editor's
+        # tasks.json), except the two git files a code change may need
+        hidden = [".windsurf/rules/a.md", ".roo/rules/a.md", ".continue/config.json", ".vscode/tasks.json",
+                  "src/.roomodes", ".github/copilot-instructions.md", "overlay/.idea/x.xml"]
+        self.assertEqual(lead.protected_hits(hidden + [".gitignore", "overlay/.gitattributes", "src/a.b.ts"]), hidden)
 
     def test_branch_rules(self):
         self.assertEqual(lead.check_branch("claude/lead-fix-sitemap", ["src/a.ts"], 2, True), [])
