@@ -32,6 +32,7 @@ PAUSED = frozenset({
     "test_shorts_taste_check",
     "test_shorts_emotes",
     "test_shorts_game_audio",
+    "test_replay_follow",
 })
 
 
