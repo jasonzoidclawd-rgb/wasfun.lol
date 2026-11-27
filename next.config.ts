@@ -3,8 +3,25 @@ import type { NextConfig } from "next";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+// Sent on every response. The 2026-11-27 red-team run found none of these on
+// any page, so /account and /admin/vitals could be framed by another site
+// (clickjacking). No full CSP: ads, GTM and Clarity load scripts from hosts
+// that change, and a wrong list would blank the page; frame-ancestors alone is
+// safe. HSTS without includeSubDomains or preload, so it can be undone.
+export const SECURITY_HEADERS = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+];
+
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   // Seconds a page may take to prerender (default 60). The Mac mini CI runs
   // two site builds at once, and under that load ordinary pages went past 60 s.
   staticPageGenerationTimeout: 180,
