@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { DecisionContext, DecisionResult } from "../contracts/decision";
 import { loadInternalDecisionData } from "../data/internal-loader";
 import type { DecisionEngineData, DecisionAugment } from "../decision/evaluate";
@@ -16,13 +15,6 @@ const FIXTURE_NAMES = [
   "all-weak-brand",
   "hard-trap-garen",
 ] as const;
-
-beforeAll(() => {
-  execFileSync(process.execPath, ["overlay/scripts/sync-data.mjs"], {
-    cwd: ROOT,
-    stdio: "pipe",
-  });
-});
 
 type OverlayChampion = {
   slug: string;

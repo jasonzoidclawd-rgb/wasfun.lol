@@ -1,7 +1,6 @@
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { PoolRules } from "../types";
 import { matchAugmentFrame } from "../../../overlay/src/augmentSelection";
 import type { ChampionTiers } from "../../../overlay/src/model/presentation";
@@ -24,13 +23,6 @@ import {
 } from "../../../overlay/src/scoring/offer-lookup";
 
 const ROOT = process.cwd();
-
-beforeAll(() => {
-  execFileSync(process.execPath, ["overlay/scripts/sync-data.mjs"], {
-    cwd: ROOT,
-    stdio: "pipe",
-  });
-});
 
 function readJson<T>(relativePath: string): T {
   return JSON.parse(readFileSync(path.join(ROOT, relativePath), "utf-8")) as T;
