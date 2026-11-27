@@ -79,8 +79,10 @@ pub fn plan_overlay(game: Option<&GameWindow>) -> OverlayPlan {
 /// resizes it, or switches to it, so it is short while the window is in front
 /// and the player can see the overlay, longer while it is behind something
 /// (a quick look is still wanted for the switch back), and a second when there
-/// is no window at all (League is not running; nothing to follow).
-pub const POLL_FRONT: Duration = Duration::from_millis(100);
+/// is no window at all (League is not running; nothing to follow). One look
+/// took about 0.15 ms on the Mac mini with 13 windows on screen (Nov 27 2026,
+/// `measure_one_look` in `macos.rs`), so 50 ms is a fraction of a percent of a core.
+pub const POLL_FRONT: Duration = Duration::from_millis(50);
 pub const POLL_BEHIND: Duration = Duration::from_millis(250);
 pub const POLL_ABSENT: Duration = Duration::from_millis(1000);
 
@@ -287,7 +289,7 @@ mod tests {
         assert_eq!(poll_interval(None), POLL_ABSENT);
         assert!(POLL_FRONT < POLL_BEHIND && POLL_BEHIND < POLL_ABSENT);
         // The overlay trails a move by at most one wait; it was a second before.
-        assert!(POLL_FRONT <= Duration::from_millis(100));
+        assert!(POLL_FRONT <= Duration::from_millis(50));
     }
 
     #[test]
