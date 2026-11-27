@@ -44,6 +44,13 @@ describe("the Pick screen as rendered", () => {
     for (const set of Object.values(payload.rarities)) for (const c of set) expect(["S", "A", "B", "C", "D"]).toContain(c.letter);
   }, 120_000);
 
+  test("every id in the DOM is unique", () => {
+    const { html } = render("lux");
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  }, 120_000);
+
   test("no ads and no ad scripts in the DOM", () => {
     const { html } = render("lux");
     expect(html).not.toMatch(/adsbygoogle|data-ad-|googlesyndication|AdSlot/i);
