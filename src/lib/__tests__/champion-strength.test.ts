@@ -175,7 +175,11 @@ describe("roles: what each champion brings a team", () => {
       readFileSync(path.join(process.cwd(), "public", "data", "champions.json"), "utf-8"),
     ) as ChampionsFile;
     const answer = computeChampionStrength(catalog, feed);
-    if (!answer.roleBaseline) return; // a gap release without profiles
+    if (!answer.roleBaseline) {
+      // only a gap release without profiles may lack them; ARAMKit carries profiles
+      expect((feed as { provenance?: { provider?: string } }).provenance?.provider).not.toBe("aramkit");
+      return;
+    }
     const withRoles = answer.champions.filter((champion) => champion.roles).length;
     expect(withRoles / answer.champions.length).toBeGreaterThan(0.9);
   });
@@ -190,7 +194,10 @@ describe("roles: what each champion brings a team", () => {
     const cached = createChampionStrengthDeps().feed?.() ?? null;
     expect(computeChampionStrength(catalog, cached)).toEqual(computeChampionStrength(catalog, full));
     const answer = computeChampionStrength(catalog, cached);
-    if (!answer.roleBaseline) return; // a gap release without profiles
+    if (!answer.roleBaseline) {
+      expect((full as { provenance?: { provider?: string } }).provenance?.provider).not.toBe("aramkit");
+      return;
+    }
     const withItems = answer.champions.filter((champion) => champion.roles?.items).length;
     expect(withItems / answer.champions.length).toBeGreaterThan(0.9);
   });

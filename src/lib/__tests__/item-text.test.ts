@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { localizedItemText, splitStat } from "@/lib/items/item-text";
@@ -21,12 +21,14 @@ describe("item stats and effects in the page language", () => {
     expect(page).toMatch(/const showNotes = englishPage &&/);
   });
 
-  test("the published file, once the lane has run, holds stats and effects per language", () => {
+  test("the published file holds stats and effects per language", () => {
     const file = path.join(root, "public", "data", "item-text.json");
-    if (!existsSync(file)) return; // written by the next data refresh
     const doc = JSON.parse(readFileSync(file, "utf-8")) as { items: Record<string, Record<string, { stats: string[]; effects: { name: string; text: string }[] }>> };
+    // a refresh that wrote no items, or no language, is a broken lane, not an empty pass
+    expect(Object.keys(doc.items).length).toBeGreaterThan(100);
     for (const [id, byLocale] of Object.entries(doc.items)) {
       expect(id).toMatch(/^\d+$/);
+      expect(Object.keys(byLocale).length, id).toBeGreaterThan(0);
       for (const text of Object.values(byLocale)) {
         expect(Array.isArray(text.stats)).toBe(true);
         expect(Array.isArray(text.effects)).toBe(true);
