@@ -1390,5 +1390,165 @@
     "source_ref": "The running client's /lol-match-history/v1/game-timelines/466606679 CHAMPION_KILL events with killer EKKO at t 1097.639, 1153.101, 1155.707, 1161.371, 1163.877, 1284.552, 1286.065, 1289.095. Replay footage check 2026-11-27 (.shorts-review/ekko-2623/466606679/seqcam, banners sampled at 2 fps): 片段對時（逐段）：ekko-1147 起點 1147.3——四次擊殺公告與以艾克為被擊殺者的「終止擊殺」公告（2 fps）把起點夾在 1147.21–1147.37，腳本鏡頭平移相關最佳值 1147.1（相關係數 0.61，弱），兩者差 0.2 秒以內；ekko-1084 起點 1083.5 只靠鏡頭平移相關（0.88），公告排在防禦塔公告之後，只給出下限 1081.6；ekko-1272（seqcam，v2 用）起點 1272.0 靠鏡頭平移相關（0.89），公告只給出下限 1271.1，相符；結尾片段 ekko-1272-end 與 ekko-1272 以遊戲音訊互相關對齊（差 0.00 秒，相關 0.76）。v3 的 21:12–21:39 段改用跟隨鏡頭片段 ekko-follow-1272（.shorts-review/ekko-2623/466606679/follow/ekko-1272）：起點 1271.9——跟隨軌跡的鏡頭平移相關最佳 1271.8–1272.0（0.60），且鏡頭在片段 18.0 秒停住（軌跡在艾克 1289.905 秒陣亡後不再移動），兩者相符。",
     "checked_at": "2026-11-27",
     "patch": "26.23"
+  },
+  {
+    "id": "ex01-game",
+    "text": "26.23 大混戰，同一場兩隊合計 323 殺（187 對 136），遊戲長度 54 分 41 秒，擊殺 187 的那隊獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: CHAMPIONS_KILLED summed per TEAM: 100 = 187, 200 = 136 (323); gameLength 3281026 ms; TEAM 100 rows WIN Win. The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: 325 CHAMPION_KILL events, 2 of them with killerId 0 (executions at 847 s and 1766 s), so 323 kills by players, matching the header. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon",
+    "text": "同一場，塔隆 68 殺 33 死 39 助攻，十人中擊殺最多（第二名 59 殺）；一次四殺、五次三殺、十三次雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: Talon row (TEAM 100) CHAMPIONS_KILLED 68, NUM_DEATHS 33, ASSISTS 39, QUADRA_KILLS 1, TRIPLE_KILLS 5, DOUBLE_KILLS 13, PENTA_KILLS 0; next most kills Gwen 59. The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: 68 events with killerId = Talon's participant 3. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-kills",
+    "text": "同一場，塔隆的四殺在 5 分 14 秒到 5 分 19 秒（314.1、314.8、317.8、319.4 秒），三殺在 19 分 33 秒到 19 分 36 秒（1173.1、1174.6、1176.5 秒），以及 35 分 48 秒到 35 分 50 秒（2148.4、2148.5、2150.0 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: CHAMPION_KILL events with killerId 3 (Talon), timestamps in ms / 1000. All 68: 85.8, 120.2, 126.2, 153.8, 228.6, 314.1, 314.8, 317.8, 319.4, 448.9, 453.3, 494.8, 652.4, 698.5, 702.3, 821.5, 829.7, 905.1, 910.1, 931.3, 995.2, 1006.6, 1074.5, 1078.9, 1084.5, 1159.2, 1173.1, 1174.6, 1176.5, 1241.3, 1315.4, 1315.9, 1318.4, 1348.9, 1414.6, 1481.6, 1507.5, 1650.0, 1653.7, 1688.3, 1728.6, 1764.5, 1846.3, 2084.9, 2148.4, 2148.5, 2150.0, 2241.4, 2388.9, 2423.3, 2487.0, 2538.1, 2609.0, 2719.9, 2721.8, 2774.4, 2799.2, 2841.8, 2842.6, 2920.2, 2931.3, 2964.6, 3021.3, 3053.8, 3092.1, 3179.4, 3230.6, 3245.5. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-augments",
+    "text": "同一場，塔隆的增幅裝置：牙仙、蠻力重擊、狂躁！、質變：稜鏡、寶石手鍊（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: Talon PLAYER_AUGMENT_1-5 = 2083, 1007, 1322, 1238, 3123, mapped by scripts/replay_clips.py site_augments to tooth-fairy, blunt-force, get-excited, transmute-prismatic, jeweled-bracelet; zh-TW names from public/data/augments.json name_zh_TW. Field order is not shown to be pick order. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-get-excited",
+    "text": "狂躁！（Riot 卡面）：參與擊殺時，獲得 100% 跑速和 15% 攻速，持續 4 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_GetExcited, read 2026-11-27: MSBuff 100, ASBuff 15, BuffDuration 4.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-gwen",
+    "text": "同一場，同隊的關 59 殺 27 死 64 助攻，對英雄傷害 421,184 全場最高，也有一次四殺（12 分 47 秒到 12 分 55 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 01_單場323殺_54分_TW2-464847347.rofl (game version 16.23.839.9929) header statsJson, read 2026-11-27: Gwen row (TEAM 100) CHAMPIONS_KILLED 59, NUM_DEATHS 27, ASSISTS 64, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 421184 (next Talon 330692), QUADRA_KILLS 1, GOLD_EARNED 67760. The running client's /lol-match-history/v1/game-timelines/464847347 CHAMPION_KILL events, read 2026-11-27: Gwen (participant 1) kills at 767.7, 769.2, 770.4, 775.0 s. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-game",
+    "text": "26.23 大混戰，汎對英雄傷害 755,923 全場最高，是第二名（489,210）的 1.55 倍；其中真實傷害 382,469，是真實傷害第二名（16,021）的 23.9 倍；汎 16 殺 29 死 13 助攻，所屬隊伍落敗，遊戲長度 45 分 58 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 07_Vayne傷害75萬_TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Vayne row (TEAM 100) TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 755923, TRUE_DAMAGE_DEALT_TO_CHAMPIONS 382469, CHAMPIONS_KILLED 16, NUM_DEATHS 29, ASSISTS 13, WIN Fail; next highest champion damage 489210 (Poppy), next highest true damage 16021 (Ashe); gameLength 2757679 ms. Ratios 755923/489210 = 1.545 and 382469/16021 = 23.87 are our arithmetic. Which of her abilities dealt the true damage is not in the file. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-kills",
+    "text": "同一場，汎的擊殺時間（秒）：121.7、142.4、216.3、320.8、391.3、460.3、461.4、867.7、921.4、969.7、1235.9、1248.1、1505.7、1734.2、1790.2、1984.4；460.3–461.4 秒是雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465716874 CHAMPION_KILL events, read 2026-11-27: CHAMPION_KILL events with killerId 4 (Vayne). Header DOUBLE_KILLS 1, TRIPLE_KILLS 0. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-dead",
+    "text": "同一場，汎的陣亡時間合計 1,128 秒（18 分 48 秒），翻滾瞄準施放 187 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 07_Vayne傷害75萬_TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Vayne row TOTAL_TIME_SPENT_DEAD 1128, SPELL1_CAST 187 (Q, 翻滾瞄準 in public/data/abilities.json vayne Q name_zh_TW). The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-build",
+    "text": "同一場，汎的增幅裝置：拔劍吧、牙仙、奧術公理、全面擊潰；結束時六格裝備：傲慢、狂戰士護脛、殞落王者之劍、無盡之刃、多明尼克的問候、獵魔弩箭。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 07_Vayne傷害75萬_TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Vayne PLAYER_AUGMENT_1-4 = 1134, 2083, 3118, 3116 (site_augments: draw-your-sword, tooth-fairy, arcane-axiom, takeem-down-down-down); ITEM0-5 = 126697/3006/3153/3031/3036/2512 (slot order, purchase order unknown; ITEM6 220013 left out). zh-TW names from public/data/augments.json and public/data/items.json name_zh_TW. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-dys-text",
+    "text": "拔劍吧（Riot 卡面）：你成為近戰英雄。增加 24 物理攻擊、24% 生命、20% 攻速、20% 普攻吸血與 20% 跑速（失去越多攻擊距離，增加越多）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_DrawYourSword, read 2026-11-27: BonusAD 24, BonusHP 24 (%), BonusAS 20, BonusLifesteal 20, BonusMS 20; the scaling with range lost is stated, its formula is not.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-botrk-text",
+    "text": "殞落王者之劍（Riot 說明）：普攻造成敵軍當前生命 9%（近戰）／6%（遠程）的額外物理傷害（命中效果）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json items.3153, read 2026-11-27: passive 迷霧之刃 value split MeleeItemCalcValue|RangedItemCalcValue = 9% | 6%. Whether Draw Your Sword makes the item use the melee value is not stated by Riot; that link is our reading, unverified.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-silver-bolts",
+    "text": "汎的 W 神聖銀箭（Riot 技能說明）：對相同目標普攻或使用技能三次後，造成目標最大生命一定百分比的真實傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/abilities.json profiles.vayne abilities W name_zh_TW 神聖銀箭, description_zh_TW, read 2026-11-27. That this ability dealt her 382,469 true damage is our reading, unverified (the replay header does not split damage by ability).",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-game",
+    "text": "26.23 大混戰，魔甘娜 11 殺 16 死 104 助攻，所屬隊伍獲勝，遊戲長度 31 分 33 秒；全隊 129 殺，她參與 115 次（89%）；對英雄傷害 52,215，十人中倒數第二。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 09_Morgana助攻104_TW2-465747846.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Morgana row (TEAM 200) CHAMPIONS_KILLED 11, NUM_DEATHS 16, ASSISTS 104, WIN Win, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 52215 (lowest JarvanIV 51078, all others higher); TEAM 200 CHAMPIONS_KILLED sum 129; gameLength 1893120 ms. 115/129 = 89.1% is our arithmetic. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-assists",
+    "text": "同一場，魔甘娜第 25 次助攻在 5 分 58 秒，第 50 次在 12 分 22 秒，第 75 次在 19 分 45 秒，第 100 次在 30 分 45 秒，第 104 次在 31 分 28 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/465747846 CHAMPION_KILL events, read 2026-11-27: CHAMPION_KILL events whose assistingParticipantIds include 9 (Morgana): 104 events; the 25th at 358.0 s, 50th 741.8, 75th 1185.2, 100th 1844.6, 104th 1887.5. Kills by her (killerId 9): 63.2, 73.2, 174.4, 179.2, 358.1, 518.8, 776.3, 964.1, 1194.5, 1416.4, 1677.2. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-shield",
+    "text": "同一場，魔甘娜為隊友擋下 36,995 傷害的護盾，十人中只有她有；黑暗之盾施放 79 次；控制敵人時間 91 秒，全場最多（第二名 85）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 09_Morgana助攻104_TW2-465747846.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Morgana row TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES 36995, all nine other rows 0; SPELL3_CAST 79 (E, 黑暗之盾 in public/data/abilities.json morgana E name_zh_TW); TIME_CCING_OTHERS 91, next Veigar 85. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-build",
+    "text": "同一場，魔甘娜的增幅裝置：大家來抱抱、雙響炮、土司和起司、煉獄使者；結束時六格裝備：黑焰火炬、黎安卓的折磨、黯影之炎、水星之靴、死亡之帽、血書詛咒；召喚師技能是閃現和標記。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file 09_Morgana助攻104_TW2-465747846.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-27: Morgana PLAYER_AUGMENT_1-4 = 3149, 1415, 1151, 1045 (site_augments: group-hug, twin-fire, bread-and-cheese, infernal-conduit); ITEM0-5 = 2503/6653/4645/3111/3089/8010 (slot order, purchase order unknown). Client /lol-match-history/v1/games/465747846 participant 9 spell1Id 4 (Flash), spell2Id 32 (Mark). zh-TW names from public/data/augments.json and items.json name_zh_TW. The signed-in account on the Mini (puuid 601b3fa3…) is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-bread-text",
+    "text": "土司和起司（Riot 卡面）：你的 E 技能獲得 100 技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_BreadAndCheese, read 2026-11-27: EAbilityHaste 100; the spell name is filled in game (live spellName), for Morgana her E 黑暗之盾.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-grouphug-text",
+    "text": "大家來抱抱（Riot 卡面）：用召喚師技能治療一名友方英雄或給他護盾時，會再對 2 名鄰近友方英雄施放一次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.GroupHug, read 2026-11-27: TargetToPick 2. Her summoner spells were Flash and Mark (ex09-build), neither heals nor shields, so by Riot's text this augment had nothing to copy; that conclusion is our reading, unverified in game.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-conduit-text",
+    "text": "煉獄使者（Riot 卡面）：技能附加可無限累加的燃燒；燃燒傷害敵方英雄時，基礎技能冷卻縮短 0.08 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_InfernalConduit, read 2026-11-27: BleedDuration 3, FlatCooldownRefundPerTick 0.08.",
+    "checked_at": "2026-11-27",
+    "patch": "26.23"
   }
 ]

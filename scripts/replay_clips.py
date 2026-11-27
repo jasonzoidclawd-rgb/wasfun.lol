@@ -106,13 +106,13 @@ RENDER_SETTINGS = {
 
 
 
-def render_settings(announce: bool = False, hud: bool = False) -> dict:
+def render_settings(announce: bool = False, hud: bool = False, score: bool = False) -> dict:
     """RENDER_SETTINGS, optionally with the game's own announcements ("PENTAKILL")
     and the team frames shown. On 16.23 the announcement carries champion portraits
     only; the team frames sit at the screen's left and right edges with champion
     names, outside the renderer's centre crop. Check a clip's frames for player
-    names before using it."""
-    return {**RENDER_SETTINGS, "interfaceAnnounce": announce, "interfaceFrames": hud}
+    names before using it. `score` shows the team kill score at the top."""
+    return {**RENDER_SETTINGS, "interfaceAnnounce": announce, "interfaceFrames": hud, "interfaceScore": score}
 
 
 def chosen_window(start: float | None, end: float | None) -> dict | None:
@@ -507,6 +507,26 @@ def find_game_cfg() -> Path | None:
     return next((path for path in GAME_CFG_PATHS if path.is_file()), None)
 
 
+def game_cfg_for(game_base: Path | None) -> Path | None:
+    """The game.cfg the replay will read: the copy's own when it runs from a copied folder."""
+    return game_base / "Config" / "game.cfg" if game_base else find_game_cfg()
+
+
+def rofl_for(game_id: str, folder: Path = REPLAY_DIR) -> Path:
+    found = sorted(folder.glob(f"*-{game_id}.rofl"))
+    if not found:
+        raise SystemExit(f"no replay file for game {game_id} in {folder}")
+    return found[0]
+
+
+def direct_launch_command(game_base: Path, rofl: Path, locale: str) -> list[str]:
+    """The arguments the client itself passes when it opens a replay (LeagueClient log
+    "Game args"), pointed at a copied game folder so a client update cannot replace it."""
+    binary = game_base / "Game" / "LeagueofLegends.app" / "Contents" / "MacOS" / "LeagueofLegends"
+    return [str(binary), str(rofl), f"-GameBaseDir={game_base}", f"-Locale={locale}", "-SkipBuild",
+            "-EnableCrashpad=true", "-UseMetal=1:1"]
+
+
 def summoner_names_shown(text: str) -> bool:
     """True unless exactly one explicit ShowSummonerNames=0 setting is present."""
     values = re.findall(r"(?mi)^\s*ShowSummonerNames\s*=\s*([01])\s*$", text)
@@ -616,24 +636,28 @@ def cmd_enable(args) -> int:
 
 
 def cmd_record(args) -> int:
-    lcu = lcu_client(args.lockfile)
+    game_base = Path(args.game_base) if args.game_base else None
+    if game_base and not (args.detail and args.timeline):
+        raise SystemExit("--game-base needs --detail and --timeline (saved match history JSON)")
+    lcu = None if game_base else lcu_client(args.lockfile)
     champions = load_champions()
     champion_id = next((cid for cid, slug in champions.items() if slug == args.champion), None)
     if champion_id is None:
         raise SystemExit(f"unknown champion slug {args.champion}")
-    detail = lcu.get(f"/lol-match-history/v1/games/{args.game}")
+    detail = json.loads(Path(args.detail).read_text()) if game_base else lcu.get(f"/lol-match-history/v1/games/{args.game}")
     target = participant_for(detail, champion_id)
     if not target:
         raise SystemExit(f"{args.champion} is not in game {args.game}")
-    timeline = lcu.get(f"/lol-match-history/v1/game-timelines/{args.game}")
+    timeline = (json.loads(Path(args.timeline).read_text()) if game_base
+                else lcu.get(f"/lol-match-history/v1/game-timelines/{args.game}"))
     windows = highlight_windows(takedown_times(timeline, target["participantId"]), args.windows,
                                 detail.get("gameDuration"))
     chosen = chosen_window(args.start, args.end)
     if chosen:
         windows = [chosen]
-    settings = render_settings(args.announce, args.hud)
+    settings = render_settings(args.announce, args.hud, args.score)
     if not args.dry_run and windows:
-        require_summoner_names_hidden(find_game_cfg())
+        require_summoner_names_hidden(game_cfg_for(game_base))
     plan = {"gameId": args.game, "champion": args.champion, "windows": windows,
             "multikills": multikill_windows(kill_times(timeline, target["participantId"])), "render": settings}
     print(json.dumps(plan, ensure_ascii=False, indent=2))
@@ -642,9 +666,18 @@ def cmd_record(args) -> int:
 
     holder = hold_key_binary(Path(args.out)) if args.hold_c else None
 
+    replay = LocalHttp(REPLAY_API)
+    def game_open() -> bool:
+        try:
+            return isinstance(replay.get("/replay/playback"), dict)
+        except (urllib.error.URLError, OSError):
+            return False
+
     # opening a replay takes over the game window: never while the owner is in a lobby, queue or game
-    phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
-    if not client_is_idle(phase):
+    phase = None if game_base else lcu.get("/lol-gameflow/v1/gameflow-phase")
+    if game_base and game_open():
+        raise SystemExit("another replay is open (port 2999 answers); try again when it is closed")
+    if not game_base and not client_is_idle(phase):
         raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
 
     # A replay opens full screen. Someone switching away from it mid-recording stalls
@@ -652,22 +685,28 @@ def cmd_record(args) -> int:
     if args.idle_seconds and user_idle_seconds() is not None:
         if not wait_for(lambda: (user_idle_seconds() or 0) >= args.idle_seconds, args.idle_wait, step=15.0):
             raise SystemExit(f"someone used this Mac throughout the last {args.idle_wait} s; nothing was recorded")
-        phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
-        if not client_is_idle(phase):
-            raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
+        if game_base and game_open():
+            raise SystemExit("another replay is open (port 2999 answers); try again when it is closed")
+        if not game_base:
+            phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
+            if not client_is_idle(phase):
+                raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
 
-    metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
-    state = (metadata() or {}).get("state")
-    if state not in READY_STATES:
-        if state not in WAIT_STATES:
-            raise SystemExit(f"replay state is {state!r}; only current-patch games can be replayed")
-        lcu.post(f"/lol-replays/v1/rofls/{args.game}/download", {"componentType": "replay-button_match-history"})
-        if not wait_for(lambda: (metadata() or {}).get("state") in READY_STATES, 300):
-            raise SystemExit("replay download did not finish in 5 minutes")
-    lcu.post(f"/lol-replays/v1/rofls/{args.game}/watch", {"componentType": "replay-button_match-history"})
+    if game_base:
+        subprocess.Popen(direct_launch_command(game_base, rofl_for(args.game), args.locale),
+                         cwd=str(game_base / "Game"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
+        state = (metadata() or {}).get("state")
+        if state not in READY_STATES:
+            if state not in WAIT_STATES:
+                raise SystemExit(f"replay state is {state!r}; only current-patch games can be replayed")
+            lcu.post(f"/lol-replays/v1/rofls/{args.game}/download", {"componentType": "replay-button_match-history"})
+            if not wait_for(lambda: (metadata() or {}).get("state") in READY_STATES, 300):
+                raise SystemExit("replay download did not finish in 5 minutes")
+        lcu.post(f"/lol-replays/v1/rofls/{args.game}/watch", {"componentType": "replay-button_match-history"})
 
-    replay = LocalHttp(REPLAY_API)
-    if not wait_for(lambda: isinstance(replay.get("/replay/playback"), dict), 180):
+    if not wait_for(game_open, 180):
         raise SystemExit("Replay API did not answer; run enable-replay-api and restart the client")
     players = replay.get("/liveclientdata/playerlist") or []
     name = selection_name(players, args.champion)
@@ -748,6 +787,7 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--to", dest="end", type=float)
     record.add_argument("--announce", action="store_true", help="show the game's own announcements (PENTAKILL)")
     record.add_argument("--hud", action="store_true", help="show the team frames at the screen's sides (portraits, levels, health)")
+    record.add_argument("--score", action="store_true", help="show the team kill score at the top of the screen")
     record.add_argument("--hold-c", action="store_true",
                         help="macOS: hold C through each clip, which shows the selected champion's stats panel")
     record.add_argument("--poll", action="store_true", help="ask the game for the recording state while it captures")
@@ -755,6 +795,11 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--idle-seconds", type=float, default=0,
                         help="macOS: wait until nobody has touched the keyboard or mouse for this long")
     record.add_argument("--idle-wait", type=float, default=3600, help="give up after waiting this many seconds")
+    record.add_argument("--game-base", help="open the replay from this copied LoL folder (Game/ and Config/) "
+                                            "without the client; needs --detail and --timeline")
+    record.add_argument("--detail", help="saved /lol-match-history/v1/games/<id> JSON (with --game-base)")
+    record.add_argument("--timeline", help="saved /lol-match-history/v1/game-timelines/<id> JSON (with --game-base)")
+    record.add_argument("--locale", default="zh_TW", help="game language with --game-base")
     args = parser.parse_args(argv)
     return {"probe": cmd_probe, "find": cmd_find, "outliers": cmd_outliers, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
 
