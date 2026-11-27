@@ -1,0 +1,244 @@
+{
+  "header": [
+    "當艾克拿到 [[c:ekko-game]]",
+    "全面擊潰 [[c:ekko-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "ekko-1084.webm": 1084.0,
+    "ekko-freeze-1091.webm": 1091.0,
+    "ekko-1147.webm": 1147.1,
+    "ekko-1272.webm": 1272.0
+  },
+  "kills": {
+    "claim": "ekko-kills",
+    "times": [
+      1097.639,
+      1153.101,
+      1155.707,
+      1161.371,
+      1163.877,
+      1284.552,
+      1286.065,
+      1289.095
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 2.8,
+      "seconds": 2.2,
+      "say": "刺客艾克，這場承傷全場第一 [[c:ekko-tank-outlier]]",
+      "sub": "刺客艾克，*承傷 66,528* 全場第一 [[c:ekko-tank-outlier]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/pulsefire/em_pulsefire_ekko_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 5.0,
+      "seconds": 2.0,
+      "say": "十八分鐘這波，沒人助攻 [[c:ekko-solo-1097]]",
+      "sub": "18 分鐘這波，*沒人助攻* [[c:ekko-solo-1097]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-freeze-1091.webm",
+      "from": 0.0,
+      "seconds": 1.4,
+      "say": "活，還是死？",
+      "sub": "*活*，還是*死*？",
+      "zoom": {
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "at": 0.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 7.0,
+      "seconds": 3.2,
+      "say": "暮夜與黎明：技能後普攻回血，多一次命中效果 [[c:ekko-item-dusk-dawn]]",
+      "sub": "暮夜與黎明：技能後普攻*回血*＋額外命中效果 [[c:ekko-item-dusk-dawn]]",
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2510.png",
+            "name": "暮夜與黎明 [[c:ekko-item-dusk-dawn]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3146.png",
+            "name": "海克斯科技槍刃 [[c:ekko-item-gunblade]]"
+          }
+        ]
+      },
+      "transition": "flash"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 10.2,
+      "seconds": 2.6,
+      "say": "海克斯科技槍刃：百分之十全能吸血 [[c:ekko-item-gunblade]]",
+      "sub": "海克斯科技槍刃：*10%* 全能吸血 [[c:ekko-item-gunblade]]",
+      "build": {
+        "title": "",
+        "items": [
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2510.png",
+            "name": "暮夜與黎明 [[c:ekko-item-dusk-dawn]]"
+          },
+          {
+            "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3146.png",
+            "name": "海克斯科技槍刃 [[c:ekko-item-gunblade]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1084.webm",
+      "from": 12.8,
+      "seconds": 3.0,
+      "sub": "沒有助攻，直接*單殺* [[c:ekko-solo-1097]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 2.9,
+      "seconds": 2.6,
+      "say": "十九分鐘，團戰爆發 [[c:ekko-quadra]]",
+      "sub": "19 分鐘，團戰*爆發* [[c:ekko-quadra]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 5.5,
+      "seconds": 5.8,
+      "sub": "三秒內*雙殺* [[c:ekko-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 11.3,
+      "seconds": 2.5,
+      "say": "還沒停手，繼續殺 [[c:ekko-quadra]]",
+      "sub": "還沒停手，*繼續殺* [[c:ekko-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 13.8,
+      "seconds": 2.6,
+      "sub": "三殺 [[c:ekko-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1147.webm",
+      "from": 16.4,
+      "seconds": 5.5,
+      "sub": "十一秒內*四殺* [[c:ekko-quadra]]",
+      "zoom": {
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.2
+        ],
+        "at": 0.8
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 4.4,
+      "seconds": 2.3,
+      "say": "全面擊潰：普攻技能疊滿五層 [[c:takeem-down]]",
+      "sub": "核心*全面擊潰*：普攻技能疊滿 5 層 [[c:takeem-down]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/takeemdowndowndown_large.png",
+        "text": "普攻／技能疊滿 5 層 → 17% 已損失生命魔傷 [[c:takeem-down]]",
+        "at": 0.2
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 6.7,
+      "seconds": 2.8,
+      "say": "炸百分之十七已損失生命，六成七回血 [[c:takeem-down]]",
+      "sub": "炸 *17%* 已損失生命，*67%* 轉成回血 [[c:takeem-down]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/takeemdowndowndown_large.png",
+        "text": "造成傷害 67% → 回復自身生命（近戰） [[c:takeem-down]]",
+        "at": 0.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 9.5,
+      "seconds": 2.4,
+      "say": "全能吸血搭全面擊潰，最後一波 [[c:ekko-build-synergy]]",
+      "sub": "全能吸血搭*全面擊潰*，最後一波 [[c:ekko-build-synergy]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 11.9,
+      "seconds": 4.6,
+      "sub": "兩秒內*雙殺* [[c:ekko-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 16.5,
+      "seconds": 5.7,
+      "sub": "四點五秒*三殺* [[c:ekko-triple]]",
+      "zoom": {
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.2
+        ],
+        "at": 0.9
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 26.2,
+      "seconds": 2.6,
+      "say": "傷害六萬八也是第一，回血兩萬五 [[c:ekko-endgame-stats]]",
+      "sub": "傷害 *68,450* 第一，回血 *25,465* [[c:ekko-endgame-stats]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 28.8,
+      "seconds": 1.7,
+      "sub": "推爆主堡，拿下*勝利* [[c:ekko-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ekko-1272.webm",
+      "from": 30.5,
+      "seconds": 2.5,
+      "say": "艾克拿到全面擊潰，你會出槍刃嗎？",
+      "sub": "艾克拿*全面擊潰*，你會出*槍刃*嗎？"
+    }
+  ],
+  "guide": "/zh-TW/augments/takeem-down-down-down"
+}
