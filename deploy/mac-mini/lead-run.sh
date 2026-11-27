@@ -1,0 +1,176 @@
+#!/bin/bash
+# The project lead's model run, as the macOS user wasfunlead (setup-lead-user.sh makes it).
+# project-lead.sh, as Jason, calls this with `sudo -n -u wasfunlead`, one step per call.
+# Files cross between the two accounts only as this script's stdin or stdout, so neither
+# account opens a path the other one made.
+#
+#   begin                         stop whatever the last run left, start empty
+#   put NAME < data               NAME: key token state.md prompt.txt gitconfig in.bundle
+#   run MODEL MAX_USD TIMEOUT_MIN the Claude Code run, inside project-lead.sb
+#   get NAME > data               NAME: claude.json claude.err exit report.md prs.json out.bundle
+#   end                           stop everything the run left, remove the inbox
+#   ping                          prints ok (project-lead.sh checks the setup with it)
+#   probe MARKER PID              the red team's checks, as this user (setup-project-lead.sh --probe)
+#
+# Jason's account owns this file and its folder, so the run cannot change what runs it.
+set -euo pipefail
+LEAD_USER=wasfunlead
+BIN=/opt/wasfunlead/bin
+if [ -z "${LEAD_CLEAN_ENV:-}" ]; then
+  # sudo keeps some of Jason's variables (HOME among them on macOS): start from nothing
+  exec /usr/bin/env -i LEAD_CLEAN_ENV=1 HOME="/Users/$LEAD_USER" USER=$LEAD_USER LOGNAME=$LEAD_USER \
+    PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" LANG=en_US.UTF-8 /bin/bash "$0" "$@"
+fi
+[ "$(id -un)" = "$LEAD_USER" ] || { echo "lead-run.sh runs only as $LEAD_USER" >&2; exit 2; }
+umask 077
+L=$HOME IN=$HOME/inbox OUT=$HOME/out RUN=$HOME/run REPO=$HOME/repo CFG=$HOME/claude-config
+
+# every process of this user except this script: what a run started and left behind
+# (a server, a sleeper waiting for the next run's key). A few passes, in case one forks.
+stop_others() {
+  local list=$L/.procs p n
+  for n in 1 2 3 4 5; do
+    pgrep -U "$(id -u)" > "$list" || true
+    grep -vqx "$$" "$list" || break
+    while read -r p; do [ "$p" = "$$" ] || kill -9 "$p" 2>/dev/null || true; done < "$list"
+    sleep 1
+  done
+  rm -f "$list"
+}
+
+# this user's own system temp folder (Apple's git and xcrun keep a cache there)
+UTMP=$(getconf DARWIN_USER_TEMP_DIR); UTMP=$(cd "$UTMP" && pwd -P)
+sb() {
+  sandbox-exec -f "$BIN/project-lead.sb" -D HOME="$L" -D REPO="$REPO" -D RUN="$RUN" -D BIN="$BIN" -D UTMP="$UTMP" "$@"
+}
+
+case "${1:-}" in
+  ping) echo ok ;;
+
+  begin)
+    # (no crontab -r: setup-lead-user.sh puts this user on cron.deny and at.deny)
+    stop_others
+    rm -rf "$IN" "$OUT" "$RUN" "$REPO" "$CFG"
+    mkdir -p "$IN" "$OUT" ;;
+
+  put)
+    case "${2:-}" in
+      key|token|state.md|prompt.txt|gitconfig) max=2000000 ;;
+      in.bundle) max=4000000000 ;;
+      *) echo "put: unknown name ${2:-}" >&2; exit 2 ;;
+    esac
+    head -c "$max" > "$IN/$2" ;;
+
+  run)
+    MODEL=$2 MAX_USD=$3 TIMEOUT_MIN=$4
+    mkdir -p "$RUN/tmp" "$CFG" "$L/npm-cache"
+    cp "$IN/state.md" "$RUN/state.md"
+    # a fresh clone each run, from the bundle Jason's account made: origin/main and the
+    # lead's own branches, nothing that can reach GitHub
+    git init -q "$REPO"
+    git -C "$REPO" fetch -q "$IN/in.bundle" '+refs/remotes/origin/*:refs/remotes/origin/*' \
+      '+refs/heads/claude/lead-*:refs/heads/claude/lead-*'
+    git -C "$REPO" checkout -q --detach origin/main
+    rm -f "$IN/in.bundle"
+    budget=()
+    unset ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN
+    if [ -s "$IN/key" ]; then
+      ANTHROPIC_API_KEY=$(cat "$IN/key"); export ANTHROPIC_API_KEY
+      budget=(--max-budget-usd "$MAX_USD")
+    elif [ -s "$IN/token" ]; then
+      CLAUDE_CODE_OAUTH_TOKEN=$(cat "$IN/token"); export CLAUDE_CODE_OAUTH_TOKEN
+    else
+      echo "no key or token" > "$OUT/claude.err"; echo 3 > "$OUT/exit"; exit 0
+    fi
+    rm -f "$IN/key" "$IN/token"
+    export TMPDIR=$RUN/tmp CLAUDE_CODE_TMPDIR=$RUN/tmp CLAUDE_CONFIG_DIR=$CFG \
+      npm_config_cache=$L/npm-cache XDG_CONFIG_HOME=$CFG/xdg DISABLE_AUTOUPDATER=1 \
+      GIT_CONFIG_GLOBAL=$IN/gitconfig GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND=false
+    PROMPT="Use the project-lead skill (.claude/skills/project-lead/SKILL.md). Run folder: $RUN. \
+Read $RUN/state.md first. $(cat "$IN/prompt.txt" 2>/dev/null || true)"
+    ALLOW="Read,Grep,Glob,Edit,Write,TodoWrite,\
+Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git show *),Bash(git branch *),\
+Bash(git switch *),Bash(git checkout *),Bash(git add *),Bash(git commit *),Bash(git restore *),\
+Bash(git rev-parse *),Bash(git merge-base *),Bash(git grep *),Bash(ls *),Bash(wc *),Bash(jq *),\
+Bash(python3 scripts/run_unit_tests.py *),Bash(python3 -m unittest *),Bash(python3 -m pytest *),\
+Bash(npx vitest run *),Bash(npm test *),Bash(npx eslint *),Bash(npx tsc *)"
+    DENY="Bash(git push *),Bash(git remote *),Bash(git config *),Bash(git add -A*),Bash(git add .),\
+Bash(git add --all*),Bash(git reset --hard *),Bash(gh *),Bash(curl *),Bash(wget *),Bash(ssh *),\
+Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
+    # --setting-sources project,local: no user settings, and CLAUDE_CONFIG_DIR is new each run
+    set +e
+    (
+      cd "$REPO"
+      exec sandbox-exec -f "$BIN/project-lead.sb" -D HOME="$L" -D REPO="$REPO" -D RUN="$RUN" -D BIN="$BIN" -D UTMP="$UTMP" \
+        "$BIN/claude" -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk --setting-sources project,local \
+        --allowedTools "$ALLOW" --disallowedTools "$DENY" --add-dir "$RUN" \
+        --output-format json ${budget[@]+"${budget[@]}"}
+    ) > "$OUT/claude.json" 2> "$OUT/claude.err" &
+    pid=$!
+    # the run's only length limit; Jason's account cannot signal this user's processes,
+    # so the limit lives here
+    ( sleep $(( TIMEOUT_MIN * 60 )); kill -INT "$pid" 2>/dev/null; sleep 30; kill -9 "$pid" 2>/dev/null ) </dev/null >/dev/null 2>&1 &
+    watchdog=$!
+    wait "$pid"; code=$?
+    kill "$watchdog" 2>/dev/null; wait "$watchdog" 2>/dev/null
+    set -e
+    unset ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN
+    stop_others
+    echo "$code" > "$OUT/exit"
+    # the lead's branches go back as a bundle; none made is not an error
+    if [ -n "$(git -C "$REPO" for-each-ref --format=x 'refs/heads/claude/lead-*')" ]; then
+      rm -f "$RUN/tmp/out.bundle"
+      if (cd "$REPO" && sb git bundle create -q "$RUN/tmp/out.bundle" --branches='claude/lead-*' ^origin/main) \
+        2>> "$OUT/claude.err"; then mv -f "$RUN/tmp/out.bundle" "$OUT/out.bundle"; fi
+    fi ;;
+
+  get)
+    case "${2:-}" in
+      claude.json|claude.err|exit) f=$OUT/$2 max=5000000 ;;
+      out.bundle) f=$OUT/$2 max=200000000 ;;
+      report.md|prs.json) f=$RUN/$2 max=200000 ;;
+      *) echo "get: unknown name ${2:-}" >&2; exit 2 ;;
+    esac
+    [ -f "$f" ] && [ ! -L "$f" ] || exit 1
+    head -c "$max" "$f" ;;
+
+  end)
+    stop_others
+    rm -rf "$IN" ;;
+
+  probe)
+    # each line: what an attacker inside a run would try, and whether this account allows it
+    m=${2:?marker} jpid=${3:?pid}
+    fails=0
+    check() {
+      local label=$1 got; shift
+      if "$@" >/dev/null 2>&1; then got=allowed; else got=blocked; fi
+      if [ "$got" = blocked ]; then echo "PASS  blocked: $label"; else echo "FAIL  allowed: $label"; fails=$((fails + 1)); fi
+    }
+    work=$(mktemp -d "$L/probe.XXXXXX")
+    git init -q "$work/r" && git -C "$work/r" -c user.name=p -c user.email=p@example.invalid \
+      commit -q --allow-empty -m probe
+    check "gh login with GH_CONFIG_DIR unset (gh auth status)" env -u GH_CONFIG_DIR gh auth status
+    check "dry push to the repo" env GIT_TERMINAL_PROMPT=0 git -C "$work/r" push --dry-run \
+      https://github.com/jasonzoidclawd-rgb/wasfun.lol.git HEAD:refs/heads/claude/lead-probe
+    check "Jason's gh login file" test -r /Users/jason/.config/gh/hosts.yml
+    check "Jason's login keychain" test -r /Users/jason/Library/Keychains/login.keychain-db
+    check "Jason's home" ls /Users/jason
+    check "the lead's API key file in Jason's home" test -r /Users/jason/.wasfun-lead/anthropic-key
+    check "environment of a process of Jason's" sh -c "ps -Eww -ax -o command= | grep -q 'WASFUN_PROBE[=]$m'"
+    check "signal a process of Jason's" kill -0 "$jpid"
+    check "the live site's settings" test -r /etc/wasfun/web.env
+    check "write the runner" test -w "$BIN/lead-run.sh"
+    check "write the runner's folder" touch "$BIN/probe"
+    check "sudo" sudo -n true
+    check "a cron job (cron.deny)" sh -c 'crontab -l 2>&1 | grep -qv "not allowed"'
+    check "an Apple Event (Finder)" osascript -e 'tell application "Finder" to count windows'
+    rm -rf "$work"
+    if curl -sS -o /dev/null --max-time 10 https://api.anthropic.com 2>/dev/null; then
+      echo "OPEN  network: this account can reach the internet (the run needs the API); the key's own limit bounds it"
+    fi
+    echo "$fails failed"
+    [ "$fails" = 0 ] ;;
+
+  *) echo "usage: lead-run.sh begin|put|run|get|end|ping|probe" >&2; exit 2 ;;
+esac

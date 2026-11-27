@@ -7,9 +7,11 @@
 #   bash deploy/mac-mini/setup-project-lead.sh --token     store a Claude Code token, for LEAD_AUTH=subscription
 #                                                          (reuses the creator watcher's if it has one)
 #   bash deploy/mac-mini/setup-project-lead.sh --dry-run   one check that reads GitHub, calls no model
+#   bash deploy/mac-mini/setup-project-lead.sh --probe     the red team's checks, run as the lead's account
 #   bash deploy/mac-mini/setup-project-lead.sh --uninstall unload the agent (keeps the clone and runs)
 #
-# Needs: git and gh logged in to the repo, Homebrew python3, Claude Code.
+# Needs: git and gh logged in to the repo, Homebrew python3, Claude Code, and the lead's own
+# macOS account (once, with sudo: deploy/mac-mini/setup-lead-user.sh).
 set -euo pipefail
 
 H=${WASFUN_LEAD_HOME:-$HOME/.wasfun-lead}
@@ -48,6 +50,15 @@ case "${1:-}" in
     printf '%s' "$KEY" > "$H/anthropic-key"; chmod 600 "$H/anthropic-key"
     echo "saved; runs bill this key, at most \$2 a run and \$40 a month (LEAD_MAX_USD, LEAD_MONTH_USD in $PLIST)"
     exit 0 ;;
+  --probe)
+    # a process of this account with a marker in its environment: the lead must not see it
+    m=$(LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 16)
+    WASFUN_PROBE=$m sleep 300 &
+    sp=$!
+    rc=0
+    sudo -n -u wasfunlead /opt/wasfunlead/bin/lead-run.sh probe "$m" "$sp" || rc=$?
+    kill "$sp" 2>/dev/null || true
+    exit "$rc" ;;
   --uninstall)
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
     rm -f "$PLIST"; echo "unloaded $LABEL (clone and runs kept in $H)"; exit 0 ;;

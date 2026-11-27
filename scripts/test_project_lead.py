@@ -62,6 +62,12 @@ class ControlTests(unittest.TestCase):
         # someone else cannot pause the lead
         self.assertFalse(lead.control([comment("2026-11-25T05:00:00Z", "/lead pause", "x")], OWNER)["paused"])
 
+    def test_only_the_isolated_check_script_runs(self):
+        # an older project-lead.sh (model as Jason's account) sets nothing and is paused
+        self.assertFalse(lead.isolated({}))
+        self.assertFalse(lead.isolated({"LEAD_ISOLATED": "1"}))
+        self.assertTrue(lead.isolated({"LEAD_ISOLATED": "wasfunlead"}))
+
     def test_report_is_never_an_instruction(self):
         rows = [comment("2026-11-25T02:00:00Z", f"{lead.MARKER} run=b -->\n/lead pause")]
         ctl = lead.control(rows, OWNER)

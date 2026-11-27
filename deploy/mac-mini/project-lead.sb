@@ -1,55 +1,62 @@
-;; Seatbelt profile for the project lead's model run (project-lead.sh starts it with
-;; sandbox-exec -f ... -D HOME= -D LEAD= -D REPO= -D RUN=). The run may edit files and run tests,
-;; and a test runs whatever code a branch holds, so anything the run starts is denied what
-;; it must never touch: credentials, the Mini's live site and CI, Jason's other checkouts,
-;; and every file that would run code later outside this sandbox.
-;; The API key reaches the run only through its environment; the key file stays closed.
+;; Seatbelt profile for the project lead's model run. lead-run.sh starts it as the macOS
+;; user wasfunlead with sandbox-exec -f ... -D HOME= -D REPO= -D RUN= -D BIN= -D UTMP=
+;; (UTMP: that user's own system temp folder, where Apple's git keeps a cache).
+;;
+;; The account is the main wall: wasfunlead has no GitHub login, no keychain, no sudo, and
+;; cannot read Jason's home or see his processes' environment. This profile is a second
+;; one inside it. The run may edit files and run tests, and a test runs whatever code a
+;; branch holds, so everything the run starts reads only its clone, its run folder, its own
+;; Claude Code and npm folders and the programs in BIN, and writes only the first four.
+;; The API key is in the run's environment, so anything the run starts can read it; that
+;; key's own spending limit is what bounds it.
 (version 1)
 (allow default)
 
-;; credentials and the live site: no read, no write
-(deny file-read* file-write*
-  (subpath (string-append (param "HOME") "/.ssh"))
-  (subpath (string-append (param "HOME") "/.config"))
-  (subpath (string-append (param "HOME") "/.aws"))
-  (literal (string-append (param "HOME") "/.netrc"))
-  (literal (string-append (param "HOME") "/.git-credentials"))
-  (subpath (string-append (param "HOME") "/.codex"))
-  (subpath (string-append (param "HOME") "/.gemini"))
-  (subpath (string-append (param "HOME") "/.antigravity"))
-  (subpath (string-append (param "HOME") "/.wasfun-creators"))
-  (subpath (string-append (param "HOME") "/Library/Keychains"))
-  (subpath (string-append (param "HOME") "/Desktop"))
-  (subpath (string-append (param "HOME") "/Documents"))
-  (subpath (string-append (param "HOME") "/Downloads"))
-  (literal (string-append (param "LEAD") "/anthropic-key"))
-  (literal (string-append (param "LEAD") "/claude-token"))
-  (subpath "/etc/wasfun")
-  (subpath "/opt/wasfun")
-  (subpath "/Users/ci")
-  (subpath "/Users/Shared/wasfun-ci-green")
-  (subpath "/Users/Shared/wasfun-test-builds"))
+;; reads under /Users and in the shared temp folders: only the run's own paths
+(deny file-read-data
+  (subpath "/Users")
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders"))
+(allow file-read-data
+  (subpath (param "REPO"))
+  (subpath (param "RUN"))
+  (subpath (string-append (param "HOME") "/claude-config"))
+  (subpath (string-append (param "HOME") "/npm-cache"))
+  (literal (string-append (param "HOME") "/inbox/gitconfig"))
+  (subpath (param "BIN"))
+  (subpath (param "UTMP")))
 
-;; writes: nowhere but the clone, the run folder, the run's own Claude Code and npm
-;; folders and temp space. The clone's git hooks and config stay closed: the script runs
-;; git there after the run, outside this sandbox.
+;; outside /Users: the live site's settings and code
+(deny file-read* file-write*
+  (subpath "/etc/wasfun")
+  (subpath "/opt/wasfun"))
+
+;; writes: nowhere but the clone, the run folder (its tmp is the run's TMPDIR) and the
+;; run's own Claude Code and npm folders. The clone's git hooks and config stay closed:
+;; lead-run.sh runs git there after the run.
 (deny file-write*)
 (allow file-write*
   (subpath (param "REPO"))
   (subpath (param "RUN"))
-  (subpath (string-append (param "LEAD") "/claude-config"))
-  (subpath (string-append (param "LEAD") "/npm-cache"))
-  (subpath (string-append (param "HOME") "/Library/Caches/claude-cli-nodejs"))
-  (subpath "/private/tmp")
-  (subpath "/private/var/folders")
+  (subpath (string-append (param "HOME") "/claude-config"))
+  (subpath (string-append (param "HOME") "/npm-cache"))
+  (subpath (param "UTMP"))
   (subpath "/dev"))
 (deny file-write*
   (subpath (string-append (param "REPO") "/.git/hooks"))
   (literal (string-append (param "REPO") "/.git/config"))
-  (subpath (string-append (param "REPO") "/.git/info")))
+  (subpath (string-append (param "REPO") "/.git/info"))
+  (subpath (param "BIN")))
 
-;; tools that hand out stored credentials
+;; the keychain: no tool that hands out stored credentials, and no direct request to
+;; securityd (Security.framework) either
 (deny process-exec
   (literal "/usr/bin/security")
   (literal "/opt/homebrew/bin/gh")
   (regex #"/git-credential-osxkeychain$"))
+(deny mach-lookup
+  (global-name "com.apple.SecurityServer")
+  (global-name "com.apple.securityd")
+  (global-name "com.apple.securityd.xpc")
+  (global-name "com.apple.security.agent")
+  (global-name "com.apple.security.authhost"))

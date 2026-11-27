@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -251,6 +252,13 @@ def git(repo: str, *args: str) -> str:
     return subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True, text=True).stdout
 
 
+def isolated(env) -> bool:
+    """The check script that runs the model as the wasfunlead account says so. An older
+    copy, which ran the model as Jason's own account, gets paused (a merge updates this
+    file each check, but not that script)."""
+    return env.get("LEAD_ISOLATED") == "wasfunlead"
+
+
 def check_repo(repo: str, base: str = "origin/main", open_prs: int = 0, max_open: int = 2) -> list[dict]:
     """Branches with commits the remote lacks. A new branch (no remote yet) also needs
     room under max_open, so unreviewed lead PRs cannot pile up."""
@@ -396,7 +404,11 @@ def main(argv: list[str] | None = None) -> int:
         (out / "state.md").write_text(render_state(state), encoding="utf-8")
         (out / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         ctl = state["control"]
-        print(json.dumps({"paused": ctl["paused"], "inbox": len(ctl["inbox"]), "run_now": ctl["run_now"],
+        stale = not isolated(os.environ)
+        if stale:
+            print("paused: this check script runs the model as Jason's own account; "
+                  "run sudo bash deploy/mac-mini/setup-lead-user.sh", file=sys.stderr)
+        print(json.dumps({"paused": ctl["paused"] or stale, "inbox": len(ctl["inbox"]), "run_now": ctl["run_now"],
                           "open_lead_prs": len(state["lead_prs"])}))
     elif args.cmd == "pr-meta":
         title, body = pr_meta(Path(args.prs), args.branch, args.run_id)
