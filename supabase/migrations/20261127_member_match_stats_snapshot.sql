@@ -4,20 +4,16 @@
 -- limit PostgREST gives the server (records took over 25 s on 2026-11-27);
 -- the owner chose a daily snapshot on 2026-11-27.
 --
--- Same names, same columns and the same definitions, so the page and its
--- reader are unchanged. They hold aggregates only (about three thousand
--- rows), service-role only as before. They are created empty; the first
+-- Same columns and definitions under `_daily` names, so nothing is dropped
+-- here; the live views stay until a later migration removes them. The
+-- snapshots hold aggregates only (about three thousand rows), service-role
+-- only as before. They are created empty; the first
 -- refresh fills them, and until then the page shows its gap note.
 --
 -- Comments below are kept from the first migration.
 
-drop view if exists public.member_champion_bands;
-drop view if exists public.member_augment_offer_counts;
-drop view if exists public.member_augment_damage_share;
-drop view if exists public.member_match_records;
-
 -- 1. A champion's per-minute numbers by patch, for "where does a game land".
-create materialized view public.member_champion_bands
+create materialized view public.member_champion_bands_daily
 as
 with rows as (
   select
@@ -43,7 +39,7 @@ from rows
 group by patch, champion_slug
 with no data;
 
-revoke all on public.member_champion_bands from anon, authenticated;
+revoke all on public.member_champion_bands_daily from anon, authenticated;
 
 -- 2. Three-card picks: how often a card was taken when a player saw it. Every
 -- card seen during a pick counts once, rerolled ones included
@@ -53,7 +49,7 @@ revoke all on public.member_champion_bands from anon, authenticated;
 -- because per augment and round the counts are too small to show.
 -- `devices` is how many overlays the rows came from, so one heavy player
 -- cannot pass for many.
-create materialized view public.member_augment_offer_counts
+create materialized view public.member_augment_offer_counts_daily
 as
 select
   o.patch,
@@ -71,14 +67,14 @@ where o.taken is not null
 group by grouping sets ((o.patch, o.augment_slug), (o.patch, o.round))
 with no data;
 
-revoke all on public.member_augment_offer_counts from anon, authenticated;
+revoke all on public.member_augment_offer_counts_daily from anon, authenticated;
 
 -- 3. Damage from augments: Riot's end-of-game count of the damage a player's
 -- augments dealt (augment_damage, read from saved replays) as a share of that
 -- player's damage to champions. Riot counts all of a player's augments
 -- together, so a row says "players who took this augment", never "this
 -- augment alone". Empty until overlays send replay numbers.
-create materialized view public.member_augment_damage_share
+create materialized view public.member_augment_damage_share_daily
 as
 with rows as (
   select m.patch, a.slug as augment_slug,
@@ -100,13 +96,13 @@ from rows
 group by patch, augment_slug
 with no data;
 
-revoke all on public.member_augment_damage_share from anon, authenticated;
+revoke all on public.member_augment_damage_share_daily from anon, authenticated;
 
 -- 4. Records by patch: the five highest games for each measure, each shown as
 -- its champion, its value and the game's length, nothing that names a game or
 -- a player. Measures whose top end holds counter artifacts (damage taken,
 -- self-mitigated) are not records.
-create materialized view public.member_match_records
+create materialized view public.member_match_records_daily
 as
 with player as (
   select m.patch, m.duration_seconds, p.champion_slug,
@@ -148,7 +144,7 @@ from ranked
 where place <= 5
 with no data;
 
-revoke all on public.member_match_records from anon, authenticated;
+revoke all on public.member_match_records_daily from anon, authenticated;
 
 -- Recompute all four, as the owner of the views (pg_cron runs it as postgres,
 -- outside PostgREST's time limit). Not callable through the API.
@@ -158,10 +154,10 @@ language sql
 security definer
 set search_path = public
 as $$
-  refresh materialized view public.member_champion_bands;
-  refresh materialized view public.member_augment_offer_counts;
-  refresh materialized view public.member_augment_damage_share;
-  refresh materialized view public.member_match_records;
+  refresh materialized view public.member_champion_bands_daily;
+  refresh materialized view public.member_augment_offer_counts_daily;
+  refresh materialized view public.member_augment_damage_share_daily;
+  refresh materialized view public.member_match_records_daily;
 $$;
 
 revoke all on function public.refresh_member_stats() from public, anon, authenticated, service_role;

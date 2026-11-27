@@ -138,7 +138,7 @@ describe("reader", () => {
   test("without Supabase settings every view is a gap (null)", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
-    expect(await readView("member_champion_bands")).toBeNull();
+    expect(await readView("member_champion_bands_daily")).toBeNull();
   });
 
   test("pages through a view and keeps it for the hour", async () => {
@@ -172,7 +172,7 @@ describe("reader", () => {
     vi.unstubAllGlobals();
     expect(rows.offers).toBeNull();
     expect(rows.damage).toBeNull();
-    expect(seen.sort()).toEqual(["/rest/v1/member_champion_bands", "/rest/v1/member_match_records"]);
+    expect(seen.sort()).toEqual(["/rest/v1/member_champion_bands_daily", "/rest/v1/member_match_records_daily"]);
   });
 });
 
@@ -208,11 +208,12 @@ describe("daily snapshot", () => {
   const sql = read("supabase/migrations/20261127_member_match_stats_snapshot.sql");
   const code = sql.replace(/--.*$/gm, "");
 
-  test("the four views become service-role-only materialized views with the same names", () => {
+  test("the four views get service-role-only daily snapshots, and the reader reads those", () => {
     const views = [...code.matchAll(/create materialized view public\.(\w+)/g)].map((m) => m[1]);
-    expect(views.sort()).toEqual(["member_augment_damage_share", "member_augment_offer_counts", "member_champion_bands", "member_match_records"]);
+    expect(views.sort()).toEqual(["member_augment_damage_share_daily", "member_augment_offer_counts_daily", "member_champion_bands_daily", "member_match_records_daily"]);
+    const reader = read("src/lib/member-stats/read.ts");
     for (const view of views) {
-      expect(code).toContain(`drop view if exists public.${view};`);
+      expect(reader).toContain(`"${view}"`);
       expect(code).toContain(`revoke all on public.${view} from anon, authenticated;`);
       expect(code).toContain(`refresh materialized view public.${view};`);
     }

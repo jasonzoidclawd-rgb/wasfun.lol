@@ -18,10 +18,10 @@ export type MemberStatsRows = {
 };
 
 const VIEWS = {
-  bands: "member_champion_bands",
-  offers: "member_augment_offer_counts",
-  damage: "member_augment_damage_share",
-  records: "member_match_records",
+  bands: "member_champion_bands_daily",
+  offers: "member_augment_offer_counts_daily",
+  damage: "member_augment_damage_share_daily",
+  records: "member_match_records_daily",
 } as const;
 
 const TTL_MS = 60 * 60 * 1000;
