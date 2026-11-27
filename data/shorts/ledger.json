@@ -1550,5 +1550,133 @@
     "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_InfernalConduit, read 2026-11-27: BleedDuration 3, FlatCooldownRefundPerTick 0.08.",
     "checked_at": "2026-11-27",
     "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-augments-text",
+    "text": "塔隆其餘增幅（Riot 卡面）：牙仙（暴擊敵軍掉落牙齒，撿起永久獲得物理致命和魔法穿透）、蠻力重擊（獲得 20% 物攻）、質變：稜鏡（獲得一件隨機稜鏡增幅裝置）、寶石手鍊（指定技能可以暴擊並提升暴擊率）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-464847347.json players[2] (Talon) augments[0,1,3,4].riot_text_zh_TW.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-items",
+    "text": "同一場，塔隆結束時六件裝備：The Collector（處決生命低於 5% 英雄）、Axiom Arc（敵軍 3 秒內死亡返還部分大絕冷卻）、Death's Dance（所受部分傷害轉為 3 秒流血，敵軍 3 秒內死亡淨化並回血）、Edge of Night（法術護盾）、Serpent's Fang、無盡之刃（+75 物攻、25% 暴擊率、30% 暴擊傷害）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-464847347.json players[2] (Talon) items[0..5].",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-talon-triple-1315",
+    "text": "同一場，塔隆在 21 分 55 秒到 21 分 58 秒中路打出三殺（1315.40、1315.87、1318.42 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-464847347.json champion_kills at t=1315.4, 1315.87, 1318.42 (killer Talon).",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex01-rengar-tank",
+    "text": "同一場，敵方一名坦克出裝英雄（雷葛爾）44 殺 43 死 22 助攻、兩次三殺（第一次在 2 分 40 秒到 2 分 54 秒：160.61、165.89、174.01 秒），結束時裝備為雄心之鋼、永恆絕望、賈克修、自然之力與兩件巨人腰帶；增幅含急遽成長（使體型瞬間變大、擊飛鄰近敵軍並賦予最大生命）與土司和奶油（Q 獲得 100 技能加速）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-464847347.json players[9] (Rengar) stats, items[0..5], augments[3..4], and champion_kills at t=160.61, 165.89, 174.01.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-augments-text",
+    "text": "汎其餘增幅（Riot 卡面）：牙仙（暴擊敵軍掉落牙齒，撿起永久獲得物理致命和魔法穿透）、奧術公理（遭受傷害的英雄在 3 秒內死亡時返還部分大絕冷卻）、全面擊潰（普攻和技能造成額外魔法傷害並疊層，滿層消耗造成已損失生命的魔法傷害並回復生命）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json players[3] (Vayne) augments[1..3].riot_text_zh_TW.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-items-text",
+    "text": "汎其餘裝備說明（Riot 文字）：獵魔弩箭（+30 大絕技能加速；施放大絕後下 3 次普攻提升 50% 攻速，若本來就會暴擊改為造成 15% 額外真實傷害）、多明尼克的問候（35% 物理穿透，對擁有額外生命的敵方英雄最多造成 15% 額外傷害）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json players[3] (Vayne) items[4..5].zh_TW_text.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-vayne-fight-1724",
+    "text": "同一場，28 分 44 秒到 28 分 54 秒（1724.15–1734.22 秒）中路十秒內出現 7 次擊殺；對面傷害第二名的坦克先於 1725.63、1732.08 秒雙殺，汎隨即在 1734.22 秒擊殺這名坦克。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json champion_kills at t=1724.15, 1725.63, 1728.2, 1728.34, 1728.71, 1732.08, 1734.22.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-poppy-boss",
+    "text": "同一場，對面傷害第二名的坦克（波比）53 殺 12 死 57 助攻、最高連殺 22、對英雄傷害 489,210，全坦裝備（含雄心之鋼、永恆絕望、振奮盔甲等）；增幅（Riot 卡面）：巨人（體型變大，+35% 生命及 +15% 適性之力）、心鋼起來（擁有 300 層以上雄心之鋼時堆層乘以 3 倍）、不可通行（獲得裂地衝擊與冰川增幅關鍵符文）、頂尖發明家（+100 道具加速，等同 50% 道具冷卻減免）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json players[9] (Poppy) stats, items[0..5], augments[0..3].",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-poppy-kills",
+    "text": "同一場，對面這名坦克在 24 分 00 秒到 24 分 16 秒打出三殺（1440.14 擊殺汎、1447.94、1456.49 秒），並在 43 分 49 秒到 43 分 52 秒中路雙殺（2629.26、2632.54 秒擊殺汎，兩殺皆僅由對面全魔攻射手助攻）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json champion_kills at t=1440.14, 1447.94, 1456.49, 2629.26, 2632.54.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-ashe-ap",
+    "text": "同一場，敵方一名射手（艾希）六格全出魔攻裝備（含死亡之帽、黯影之炎，以及提供 +20 大絕技能加速與大絕燃燒降魔防、硬控場 +20 技能加速與 7% 易傷標記、40% 魔穿、技能射出 6 發回音的魔攻裝），13 殺 9 死 77 助攻；陣亡 9 次（陣亡 235 秒）全場最少、控制敵人 306 秒全場最多（第二名 231 秒）、真實傷害 16,021 全場第二。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json players[7] (Ashe) stats and items[0..5]; next highest time_ccing_others is Alistar 231.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-ashe-augments",
+    "text": "同一場，這名全魔攻射手的增幅（Riot 卡面）：循環利用（增加 60 技能加速）、大法師（施放技能時，返還另一個隨機技能原冷卻時間 30%）、殺戮時間（施放大絕後標記所有敵軍並儲存對目標造成的傷害，倒數結束時引爆）、救贖（受到使自身生命低於門檻的傷害時釋放衝擊波傷害並擊退鄰近敵軍，同時治療周遭友方英雄）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json players[7] (Ashe) augments[0..3].riot_text_zh_TW.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex07-ashe-fights",
+    "text": "同一場，這名全魔攻射手在 34 分 35 秒到 34 分 44 秒中路參與團戰（2075.09 助攻、2081.86 親自擊殺、2083.63 助攻擊殺汎）；38 分 58 秒兩名隊友同秒陣亡後（2338.85 秒），與對面坦克兩人在 2340.82、2347.89（擊殺汎）、2360.08、2365.64 秒連收四名對手，四殺全有這名全魔攻射手的助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465716874.json champion_kills at t=2075.09, 2081.86, 2083.63 and t=2338.85, 2340.82, 2347.89, 2360.08, 2365.64.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-jinx-quadra",
+    "text": "同一場，1 分 40 秒到 2 分 00 秒（100.71、105.02、111.17、120.02 秒），魔甘娜同隊射手打出全場唯一一次四殺；連同 110.63 秒另一名隊友擊殺共 5 殺，魔甘娜全數拿到助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465747846.json players[7] (Jinx) quadra_kills=1 and champion_kills at t=100.71, 105.02, 110.63, 111.17, 120.02.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-clash-1102",
+    "text": "同一場，18 分 22 秒到 18 分 30 秒（1102.23–1110.43 秒）中路八秒內爆發 8 次擊殺：敵方先打出三殺（1102.57、1103.67、1108.73 秒），魔甘娜同隊 35 殺全場最多的射手隨即反打三殺（1105.51、1106.75、1110.43 秒），魔甘娜這波拿到 5 次助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465747846.json players[0] (Fiddlesticks), players[5] (Draven, champions_killed=35), and champion_kills at t=1102.23..1110.43.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-veigar-triple",
+    "text": "同一場，24 分 07 秒到 24 分 11 秒（1447.82、1450.73、1451.50 秒），魔甘娜同隊對英雄傷害全場最高的隊友（135,171）於 3.7 秒內打出三殺，三殺全由魔甘娜助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465747846.json players[9] (Veigar, total_damage_dealt_to_champions=135171) and champion_kills at t=1447.82, 1450.73, 1451.5.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "ex09-twinfire-text",
+    "text": "雙響炮（Riot 卡面）：造成技能傷害時，發射額外飛彈造成魔法傷害，並增加 25% 暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon job input game-465747846.json players[8] (Morgana) augments[1].riot_text_zh_TW.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
   }
 ]

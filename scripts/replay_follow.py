@@ -17,7 +17,7 @@ So the camera is flown instead:
    froze the game on 16.22).
 
     python3 scripts/replay_follow.py calibrate <gameId>
-    python3 scripts/replay_follow.py record <gameId> <champion> 296-330 1164-1186 [--score]
+    python3 scripts/replay_follow.py record <gameId> <champion> 296-330 1164-1186 [--score] [--at X,Z]
 """
 from __future__ import annotations
 
@@ -212,10 +212,15 @@ def cmd_record(args) -> int:
         call("/replay/render", {**rc.render_settings(True, False, args.score), "cameraAttached": False})
         for window in args.windows:
             start, end = (float(v) for v in window.split("-"))
-            hold(start - 8, end + 8, HIGH, rotation, cal["fov"])
-            grid, xs, zs, seen = smooth_track(play(start - 3, end + 3, target_point), to_ground, (HIGH["x"], HIGH["z"]), start - 3, end + 3)
             checks = []
-            for _ in range(3):
+            if args.at:  # a still camera on one ground point, e.g. a nexus the follow camera cannot see
+                x, z = (float(v) for v in args.at.split(","))
+                grid, xs, zs, seen = np.array([start - 3, end + 3]), np.array([x, x]), np.array([z, z]), 1.0
+            else:
+                hold(start - 8, end + 8, HIGH, rotation, cal["fov"])
+                grid, xs, zs, seen = smooth_track(play(start - 3, end + 3, target_point), to_ground, (HIGH["x"], HIGH["z"]),
+                                                  start - 3, end + 3)
+            for _ in range(0 if args.at else 3):
                 call("/replay/sequence", flight(grid, xs, zs, offset, rotation))
                 d = [(s[0] - CENTRE[0], s[1] - CENTRE[1]) for _, s in play(start, end, target_point) if s]
                 if not d:
@@ -267,6 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--score", action="store_true", help="show the team kill score")
     r.add_argument("--no-record", action="store_true", help="scan and check the centring only")
     r.add_argument("--group", action="store_true", help="follow the middle of all champions on screen instead")
+    r.add_argument("--at", help="hold the camera on ground point X,Z (timeline x,y) instead of following")
     r.add_argument("--calib", default="465747846", help="game whose calibration to use (same map)")
     args = ap.parse_args(argv)
     return cmd_calibrate(args) if args.cmd == "calibrate" else cmd_record(args)

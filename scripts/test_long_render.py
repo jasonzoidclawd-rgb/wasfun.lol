@@ -23,6 +23,15 @@ class LongRenderTest(unittest.TestCase):
         ]}
         self.assertEqual(lr.check_lines(board), ["B", "A", "C", "D", "E", "F"])
 
+    def test_the_music_bed_dips_under_each_voice_line_and_fades_at_the_end(self):
+        board = {"music": {"file": "m.wav", "volume": 0.3, "under_voice": 0.5},
+                 "scenes": [{"say": "A"}, {}]}
+        graph = lr.music_filter(board, [4.0, 6.0])
+        self.assertIn("atrim=0:10.000", graph)
+        self.assertIn("0.150", graph)  # 0.3 x 0.5 under the voice line
+        self.assertIn("afade=t=out:st=8.500", graph)
+        self.assertTrue(graph.endswith("[a]"))
+
 
 if __name__ == "__main__":
     unittest.main()

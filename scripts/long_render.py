@@ -6,6 +6,7 @@ A board is JSON: {"voice", "rate", "scenes": [...]}. Scene kinds:
   clip   {"clip", "from", "seconds"?, "say"?, "sub"?, "zoom"? {"at","scale","focus"},
           "panel"? {"title", "at", "items": [{"image","name","text"}]}, "sticker"? {"image","at"}}
   title  {"clip", "from", "seconds", "title", "sub"?}  darkened footage with a chapter title
+"music" {"file", "volume", "under_voice", "fade_out"} loops a bed under the whole video, as in Shorts.
 A scene with "say" lasts its voice line unless "seconds" is longer; the game sound sits
 about 15 dB under the voice and plays at full level in scenes without "say" (kill
 announcements, the nexus). Every line goes through the same ledger check as Shorts
@@ -187,14 +188,30 @@ def render_scene(index: int, scene: dict, board: dict, font: Path, base: Path, w
     return out
 
 
+def music_filter(board: dict, lengths: list[float]) -> str:
+    """The board's "music" {"file", "volume", "under_voice", "fade_out"} as a looped bed under the whole video,
+    dipped under each voice line the same way shorts_render.py does it, then mixed with the scenes' sound."""
+    music, total = board["music"], sum(lengths)
+    gains = sr.bed_expression(sr.bed_gains(board["scenes"], lengths, music))
+    return (f"[1:a]aresample=48000,atrim=0:{total:.3f},volume='{gains}':eval=frame{sr.bed_fade(total, music)}[bed];"
+            f"[0:a][bed]amix=inputs=2:normalize=0:duration=first,{sr.GAME_LOUDNESS}[a]")
+
+
 def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     parts = [render_scene(i, scene, board, font, base, work) for i, scene in enumerate(board["scenes"])]
     listing = work / "parts.txt"
     listing.write_text("".join(f"file '{part}'\n" for part in parts))
     joined = work / "joined.mp4"
     sr.run("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(joined))
-    sr.run("ffmpeg", "-y", "-v", "error", "-i", str(joined), "-c:v", "copy", "-af", sr.GAME_LOUDNESS, "-c:a", "aac",
-           "-b:a", "192k", str(out))
+    if board.get("music"):
+        lengths = [float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                         str(part)], capture_output=True, text=True, check=True).stdout) for part in parts]
+        audio = ["-stream_loop", "-1", "-i", str(sr.fetch(board["music"]["file"], work, base)),
+                 "-filter_complex", music_filter(board, lengths), "-map", "0:v", "-map", "[a]"]
+    else:
+        audio = ["-af", sr.GAME_LOUDNESS]
+    sr.run("ffmpeg", "-y", "-v", "error", "-i", str(joined), *audio, "-c:v", "copy", "-c:a", "aac",
+           "-b:a", "192k", "-ar", "48000", "-shortest", str(out))
 
 
 def main() -> int:

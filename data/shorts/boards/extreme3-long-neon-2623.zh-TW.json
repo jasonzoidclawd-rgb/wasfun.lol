@@ -1,0 +1,712 @@
+{
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "clip": "talon-296.webm",
+      "from": 0.0,
+      "seconds": 4.0,
+      "title": "三場最誇張的大混戰",
+      "sub": "26.23 版本・多視角重剪 [[c:ex01-game]]"
+    },
+    {
+      "kind": "title",
+      "clip": "talon-296.webm",
+      "from": 4.0,
+      "seconds": 3.5,
+      "title": "第一場：兩隊 323 殺 [[c:ex01-game]]",
+      "sub": "54 分 41 秒・187 比 136 [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "rengar-157.webm",
+      "from": 0.0,
+      "seconds": 6.0,
+      "say": "五十四分四十一秒，兩隊合計三百二十三殺，開場不到三分鐘就已經殺紅眼 [[c:ex01-game]] [[c:ex01-rengar-tank]]",
+      "sub": "兩隊合計 *323 殺*，54 分 41 秒 [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "rengar-157.webm",
+      "from": 6.0,
+      "seconds": 6.0,
+      "say": "對面這隻出雄心之鋼與永恆絕望的坦克竟然四十四殺，還先轟出三殺 [[c:ex01-rengar-tank]]",
+      "sub": "對面全坦 *44 殺*，2 分 40 秒先拿三殺 [[c:ex01-rengar-tank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "rengar-157.webm",
+      "from": 12.0,
+      "seconds": 5.5,
+      "say": "增幅拿急遽成長瞬間變大擊飛、土司和奶油讓 Q 技能多一百技能加速，但也死了四十三次 [[c:ex01-rengar-tank]]",
+      "sub": "*急遽成長＋土司和奶油*，44 殺 43 死 [[c:ex01-rengar-tank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "rengar-157.webm",
+      "from": 17.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.2,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 14.5,
+      "seconds": 4.5,
+      "say": "五分鐘輪到主角塔隆接管，中路一波團戰直接轟出四殺 [[c:ex01-talon-kills]]",
+      "sub": "5 分鐘，塔隆*中路四殺* [[c:ex01-talon-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 19.0,
+      "seconds": 4.5,
+      "say": "塔隆全場六十八殺十人最多，四殺一次、三殺五次、雙殺十三次 [[c:ex01-talon]]",
+      "sub": "塔隆 *68 殺*，1 四殺 5 三殺 13 雙殺 [[c:ex01-talon]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 23.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.4,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 4.5,
+      "seconds": 5.5,
+      "say": "十二分半，同隊另一名主力隊友也在中路清場轟出四殺 [[c:ex01-gwen]]",
+      "sub": "12 分半，同隊隊友也*轟出四殺* [[c:ex01-gwen]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 10.0,
+      "seconds": 5.0,
+      "say": "這位隊友五十九殺六十四助攻，對英雄傷害四十二萬一全場最高 [[c:ex01-gwen]]",
+      "sub": "隊友 *59 殺*，傷害 421,184 全場第一 [[c:ex01-gwen]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gwen-760.webm",
+      "from": 15.0,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1312.webm",
+      "from": 0.0,
+      "seconds": 7.5,
+      "say": "二十二分鐘中路再拿三殺，狂躁！參與擊殺跑速翻倍、寶石手鍊技能暴擊、牙仙撿牙加物穿 [[c:ex01-talon-triple-1315]] [[c:ex01-get-excited]] [[c:ex01-talon-augments-text]]",
+      "sub": "22 分中路*三殺*：狂躁！＋寶石手鍊＋牙仙 [[c:ex01-talon-triple-1315]] [[c:ex01-get-excited]]",
+      "panel": {
+        "title": "塔隆的五件增幅 [[c:ex01-talon-augments]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+            "name": "狂躁！",
+            "text": "參與擊殺：+100% 跑速、+15% 攻速，持續 4 秒 [[c:ex01-get-excited]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+            "name": "牙仙",
+            "text": "暴擊掉牙，撿起永久加物理致命與魔法穿透 [[c:ex01-talon-augments-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bluntforce_small.png",
+            "name": "蠻力重擊",
+            "text": "獲得 20% 物攻 [[c:ex01-talon-augments-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmuteprismatic_small.png",
+            "name": "質變：稜鏡",
+            "text": "獲得一件隨機稜鏡增幅裝置 [[c:ex01-talon-augments-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "寶石手鍊",
+            "text": "指定技能可以暴擊並提升暴擊率 [[c:ex01-talon-augments-text]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1312.webm",
+      "from": 7.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 0.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 7.0,
+      "seconds": 5.5,
+      "say": "三十五分鐘塔隆又是三殺，配無盡之刃與蠻力重擊加兩成物攻持續收割 [[c:ex01-talon-kills]] [[c:ex01-talon-items]] [[c:ex01-talon-augments-text]]",
+      "sub": "35 分鐘塔隆再拿*三殺* [[c:ex01-talon-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 12.5,
+      "seconds": 6.0,
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 24.0,
+      "seconds": 7.5,
+      "say": "整場足足打了五十四分四十一秒，最後塔隆這隊以一百八十七比一百三十六贏下血戰 [[c:ex01-game]]",
+      "sub": "*187 比 136*，拿下勝利 [[c:ex01-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 31.5,
+      "seconds": 8.0
+    },
+    {
+      "kind": "title",
+      "clip": "vayne-1720.webm",
+      "from": 0.0,
+      "seconds": 3.5,
+      "title": "第二場：汎 755,923 傷害 [[c:ex07-game]]",
+      "sub": "45 分 58 秒・75 萬傷害卻吞敗 [[c:ex07-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 5.0,
+      "seconds": 5.5,
+      "say": "汎拿拔劍吧變近戰加攻速生命吸血，七分半先拿雙殺，整場轟七十五萬五千傷害 [[c:ex07-dys-text]] [[c:ex07-vayne-kills]] [[c:ex07-game]]",
+      "sub": "*拔劍吧*變近戰，整場 *755,923* 傷害 [[c:ex07-dys-text]] [[c:ex07-game]]",
+      "panel": {
+        "title": "汎的四件增幅 [[c:ex07-vayne-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
+            "name": "拔劍吧",
+            "text": "成為近戰：+24 物攻、+24% 生命、+20% 攻速、吸血與跑速 [[c:ex07-dys-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+            "name": "牙仙",
+            "text": "暴擊掉牙，撿起永久加物理致命與魔法穿透 [[c:ex07-vayne-augments-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_small.png",
+            "name": "奧術公理",
+            "text": "受傷害敵軍 3 秒內死亡，返還部分大絕冷卻 [[c:ex07-vayne-augments-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/takeemdowndowndown_small.png",
+            "name": "全面擊潰",
+            "text": "普攻技能疊層，滿層造成已損失生命魔傷並回血 [[c:ex07-vayne-augments-text]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 10.5,
+      "seconds": 5.0,
+      "zoom": {
+        "at": 0.8,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1436.webm",
+      "from": 0.0,
+      "seconds": 7.5,
+      "say": "二十四分鐘看對面這隻巨坦，巨人加血、心鋼起來堆層變三倍 [[c:ex07-poppy-boss]]",
+      "sub": "對面巨坦：*巨人＋心鋼起來三倍堆層* [[c:ex07-poppy-boss]]",
+      "panel": {
+        "title": "對面巨坦的四件增幅 [[c:ex07-poppy-boss]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/goliath_small.png",
+            "name": "巨人",
+            "text": "體型變大，+35% 生命與 +15% 適性之力 [[c:ex07-poppy-boss]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_steelyourheart_small.png",
+            "name": "心鋼起來",
+            "text": "雄心之鋼達 300 層後堆層乘以 3 倍 [[c:ex07-poppy-boss]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/apexinventor_small.png",
+            "name": "頂尖發明家",
+            "text": "+100 道具加速（等同 50% 道具冷卻減免） [[c:ex07-poppy-boss]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/impassable_small.png",
+            "name": "不可通行",
+            "text": "獲得裂地衝擊與冰川增幅關鍵符文 [[c:ex07-poppy-boss]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1436.webm",
+      "from": 7.5,
+      "seconds": 7.5,
+      "say": "再搭頂尖發明家縮短一半道具冷卻，整場五十三殺、最高二十二連殺，傷害四十八萬九千排第二 [[c:ex07-poppy-boss]]",
+      "sub": "對面巨坦 *53 殺*、最高 22 連殺、489,210 傷害 [[c:ex07-poppy-boss]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1436.webm",
+      "from": 15.0,
+      "seconds": 6.0,
+      "say": "這波先收掉汎再連殺兩人直接三殺，整場硬得像副本頭目 [[c:ex07-poppy-kills]]",
+      "sub": "24 分鐘對面巨坦*中路三殺* [[c:ex07-poppy-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1436.webm",
+      "from": 21.0,
+      "seconds": 6.0,
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1720.webm",
+      "from": 2.5,
+      "seconds": 6.5,
+      "say": "汎出殞落王者之劍、多明尼克的問候與獵魔弩箭，大絕後暴擊再補一成五額外真傷 [[c:ex07-vayne-build]] [[c:ex07-botrk-text]] [[c:ex07-vayne-items-text]]",
+      "sub": "汎六件裝：殞落＋多明尼克＋*獵魔弩箭* [[c:ex07-vayne-build]]",
+      "panel": {
+        "title": "汎結束時的六件裝 [[c:ex07-vayne-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2512_adcallin.png",
+            "name": "獵魔弩箭"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1720.webm",
+      "from": 9.0,
+      "seconds": 5.5,
+      "say": "二十八分鐘十秒內爆發七殺，對面巨坦剛雙殺就被汎親手收掉 [[c:ex07-vayne-fight-1724]]",
+      "sub": "10 秒 7 殺，汎*親手收掉巨坦* [[c:ex07-vayne-fight-1724]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1720.webm",
+      "from": 14.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 0.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2070.webm",
+      "from": 2.0,
+      "seconds": 6.5,
+      "say": "對面還有這名全魔攻射手：六件全魔攻裝配循環利用加六十技能加速 [[c:ex07-ashe-ap]] [[c:ex07-ashe-augments]]",
+      "sub": "對面*六件全魔攻射手*，循環利用 +60 加速 [[c:ex07-ashe-ap]] [[c:ex07-ashe-augments]]",
+      "panel": {
+        "title": "對面全魔攻射手的增幅 [[c:ex07-ashe-augments]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itskillingtime_small.png",
+            "name": "殺戮時間",
+            "text": "施放大絕標記所有敵軍存傷害，倒數結束引爆 [[c:ex07-ashe-augments]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/recursion_small.png",
+            "name": "循環利用",
+            "text": "增加 60 技能加速 [[c:ex07-ashe-augments]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
+            "name": "大法師",
+            "text": "施放技能返還另一個隨機技能原冷卻 30% [[c:ex07-ashe-augments]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/salvation_small.png",
+            "name": "救贖",
+            "text": "低血量時釋放衝擊波擊退敵軍並治療友軍 [[c:ex07-ashe-augments]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2070.webm",
+      "from": 8.5,
+      "seconds": 5.5,
+      "say": "大法師施放技能返還冷卻、殺戮時間大絕標記引爆，整場控場三百零六秒全場第一 [[c:ex07-ashe-augments]] [[c:ex07-ashe-ap]]",
+      "sub": "控場 *306 秒*全場第一，77 助攻只死 9 次 [[c:ex07-ashe-ap]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2070.webm",
+      "from": 14.0,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2335.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "say": "三十九分鐘中路這波最關鍵：對面先在一秒內同時掉兩個人 [[c:ex07-ashe-fights]]",
+      "sub": "39 分鐘，對面先*同秒掉兩人* [[c:ex07-ashe-fights]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2335.webm",
+      "from": 8.0,
+      "seconds": 8.0,
+      "say": "結果這名只死九次的全魔攻射手搭上巨坦，兩人合作反手把汎和隊友一路收光 [[c:ex07-ashe-ap]] [[c:ex07-ashe-fights]]",
+      "sub": "全魔攻射手＋巨坦，*2 打 4 反收四人* [[c:ex07-ashe-fights]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2335.webm",
+      "from": 16.0,
+      "seconds": 8.0,
+      "say": "整波連收四名對手全都有這名射手的助攻，還打出全場第二高的一萬六千真傷 [[c:ex07-ashe-fights]] [[c:ex07-ashe-ap]]",
+      "sub": "4 殺全助攻，真傷 *16,021* 全場第二 [[c:ex07-ashe-ap]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2335.webm",
+      "from": 24.0,
+      "seconds": 6.5,
+      "say": "汎整場翻滾瞄準放了一百八十七次，還是沒能翻盤 [[c:ex07-vayne-dead]] [[c:ex07-game]]",
+      "sub": "翻滾瞄準 *187 次*仍沒能翻盤 [[c:ex07-vayne-dead]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2335.webm",
+      "from": 30.5,
+      "seconds": 6.0,
+      "zoom": {
+        "at": 1.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2625.webm",
+      "from": 1.0,
+      "seconds": 7.0,
+      "say": "四十三分五十秒再度被兩人聯手雙殺，汎全場陣亡二十九次、等復活快十九分鐘 [[c:ex07-poppy-kills]] [[c:ex07-game]] [[c:ex07-vayne-dead]]",
+      "sub": "汎*死 29 次*，陣亡時間快 19 分鐘 [[c:ex07-vayne-dead]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2625.webm",
+      "from": 8.0,
+      "seconds": 5.5,
+      "say": "傷害是第二名一點五五倍、真傷將近二十四倍，最後依然吞下敗仗 [[c:ex07-game]]",
+      "sub": "*755,923 傷害*，最終依然落敗 [[c:ex07-game]]"
+    },
+    {
+      "kind": "title",
+      "clip": "morgana-55.webm",
+      "from": 0.0,
+      "seconds": 3.5,
+      "title": "第三場：魔甘娜 104 助攻 [[c:ex09-game]]",
+      "sub": "31 分 33 秒・參與 89% 擊殺 [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 4.5,
+      "seconds": 6.0,
+      "say": "最後一場魔甘娜一百零四次助攻，全隊一百二十九殺參與了一百一十五次 [[c:ex09-game]]",
+      "sub": "*104 助攻*，參與 115 / 129 殺 [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 10.5,
+      "seconds": 7.5,
+      "say": "明明開局一分鐘自己先拿雙殺，整場對英雄傷害五萬二卻是十人中倒數第二 [[c:ex09-assists]] [[c:ex09-game]]",
+      "sub": "1 分鐘雙殺，總傷卻*倒數第二* [[c:ex09-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "morgana-55.webm",
+      "from": 18.0,
+      "seconds": 6.0,
+      "zoom": {
+        "at": 1.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "say": "一分四十秒，同隊射手打出全場唯一一次四殺 [[c:ex09-assists]] [[c:ex09-jinx-quadra]]",
+      "sub": "1 分 40 秒，同隊射手*全場唯一四殺* [[c:ex09-jinx-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 8.0,
+      "seconds": 7.5,
+      "say": "這波連同旁邊隊友收頭一共五殺，魔甘娜全部拿到助攻，助攻數一路狂飆 [[c:ex09-jinx-quadra]]",
+      "sub": "這波 *5 殺全助攻* [[c:ex09-jinx-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 15.5,
+      "seconds": 7.0,
+      "say": "整場控制敵人九十一秒全場第一，打到第六分鐘助攻就已經突破二十五次 [[c:ex09-shield]] [[c:ex09-assists]]",
+      "sub": "控制 *91 秒*全場第一，6 分鐘破 25 助攻 [[c:ex09-shield]] [[c:ex09-assists]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-97.webm",
+      "from": 22.5,
+      "seconds": 6.0,
+      "zoom": {
+        "at": 1.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-1098.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "say": "土司和起司讓黑暗之盾多一百技能加速，煉獄使者靠燃燒每次縮短基礎冷卻 [[c:ex09-bread-text]] [[c:ex09-conduit-text]]",
+      "sub": "*土司和起司* E +100 加速＋*煉獄使者*減冷卻 [[c:ex09-bread-text]] [[c:ex09-conduit-text]]",
+      "panel": {
+        "title": "魔甘娜的四件增幅 [[c:ex09-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/breadandcheese_small.png",
+            "name": "土司和起司",
+            "text": "E 黑暗之盾獲得 100 技能加速 [[c:ex09-bread-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalconduit_small.png",
+            "name": "煉獄使者",
+            "text": "技能附加燃燒；燃燒傷害英雄時基礎技能冷卻縮短 0.08 秒 [[c:ex09-conduit-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/empyreampromise_small.png",
+            "name": "大家來抱抱",
+            "text": "召喚師技能治療或護盾時再對 2 名鄰近友軍施放 [[c:ex09-grouphug-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/twinfire_small.png",
+            "name": "雙響炮",
+            "text": "技能傷害發射額外飛彈造魔傷，+25% 暴擊率 [[c:ex09-twinfire-text]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-1098.webm",
+      "from": 7.0,
+      "seconds": 5.5,
+      "say": "十八分半中路八殺混戰，敵人剛三殺，隊友三十五殺射手立刻反打三殺，魔甘娜再拿五助攻 [[c:ex09-clash-1102]]",
+      "sub": "8 秒 8 殺*雙三殺對轟*，魔甘娜再刷 5 助攻 [[c:ex09-clash-1102]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-1098.webm",
+      "from": 12.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "veigar-1443.webm",
+      "from": 1.5,
+      "seconds": 6.5,
+      "say": "二十四分鐘全場最高傷隊友三點七秒轟三殺，魔甘娜黑暗之盾放七十九次擋近三萬七傷害 [[c:ex09-veigar-triple]] [[c:ex09-shield]]",
+      "sub": "24 分隊友 *3.7 秒三殺*，護盾擋 *36,995* 傷 [[c:ex09-veigar-triple]] [[c:ex09-shield]]",
+      "panel": {
+        "title": "魔甘娜結束時的六件裝 [[c:ex09-build]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2503_blackfiretorch64.png",
+            "name": "黑焰火炬"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3111_class_t2_mercurystreads.png",
+            "name": "水星之靴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/8010_bloodletterscurse.png",
+            "name": "血書詛咒"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "veigar-1443.webm",
+      "from": 8.0,
+      "seconds": 6.0,
+      "zoom": {
+        "at": 0.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "nexus-1878.webm",
+      "from": 4.0,
+      "seconds": 6.0,
+      "say": "第三十一分二十八秒收下第一百零四次助攻，搭全魔攻燃燒裝一路推爆主堡獲勝 [[c:ex09-assists]] [[c:ex09-build]] [[c:ex09-game]]",
+      "sub": "31:28 第 *104 次助攻*，推爆主堡 [[c:ex09-assists]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "nexus-1878.webm",
+      "from": 10.0,
+      "seconds": 5.0,
+      "say": "這三場大混戰，最想親手玩到哪一套增幅？",
+      "sub": "這三場大混戰，最想玩哪一套*增幅*？"
+    }
+  ]
+}

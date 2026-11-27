@@ -86,6 +86,11 @@
       3245.5
     ]
   },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
   "scenes": [
     {
       "kind": "clip",

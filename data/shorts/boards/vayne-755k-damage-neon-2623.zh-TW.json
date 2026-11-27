@@ -1,0 +1,194 @@
+{
+  "header": [
+    "汎打 755,923 傷害 [[c:ex07-game]]",
+    "卻還是輸了？ [[c:ex07-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/draw-your-sword",
+  "clip_starts": {
+    "vayne-452.webm": 452.0,
+    "vayne-1720.webm": 1720.0,
+    "ashe-2070.webm": 2070.0,
+    "poppy-2625.webm": 2625.0
+  },
+  "kills": {
+    "claim": "ex07-vayne-kills",
+    "times": [
+      121.74,
+      142.39,
+      216.25,
+      320.75,
+      391.32,
+      460.35,
+      461.41,
+      867.67,
+      921.39,
+      969.67,
+      1235.87,
+      1248.08,
+      1505.73,
+      1734.22,
+      1790.15,
+      1984.39
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 5.0,
+      "seconds": 5.0,
+      "say": "汎打七十五萬五千傷害、真傷三十八萬二，卻輸了！增幅拔劍吧讓射手變近戰 [[c:ex07-game]] [[c:ex07-dys-text]]",
+      "sub": "*755,923 傷*卻吞敗！拔劍吧變近戰 [[c:ex07-game]] [[c:ex07-dys-text]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
+        "text": "成為近戰：+24 攻擊、+24% 生命、+20% 攻速、吸血與跑速 [[c:ex07-dys-text]]",
+        "at": 0.2
+      },
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/vayne/vayne_happy_taunt_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-452.webm",
+      "from": 10.0,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1720.webm",
+      "from": 2.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "變近戰加攻速、生命與吸血，再配殞落王者之劍跟獵魔弩箭 [[c:ex07-dys-text]] [[c:ex07-botrk-text]] [[c:ex07-vayne-items-text]]",
+      "sub": "近戰＋殞落＋*獵魔弩箭* [[c:ex07-vayne-build]]",
+      "build": {
+        "title": "汎結束時的六件裝 [[c:ex07-vayne-build]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2512_adcallin.png",
+            "name": "獵魔弩箭"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1720.webm",
+      "from": 8.5,
+      "seconds": 6.0,
+      "say": "二十八分鐘十秒內七殺大混戰，對面巨坦剛雙殺就被汎親手收掉 [[c:ex07-vayne-fight-1724]]",
+      "sub": "10 秒 7 殺，汎*親手收掉巨坦* [[c:ex07-vayne-fight-1724]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1720.webm",
+      "from": 14.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 0.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2070.webm",
+      "from": 2.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "可是對面有這位六件全魔攻裝的射手，循環利用加六十技能加速 [[c:ex07-ashe-ap]] [[c:ex07-ashe-augments]]",
+      "sub": "對面*全魔攻射手*，循環利用 +60 加速 [[c:ex07-ashe-ap]] [[c:ex07-ashe-augments]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itskillingtime_small.png",
+        "text": "殺戮時間：大絕標記所有敵軍存傷引爆；循環利用 +60 技能加速 [[c:ex07-ashe-augments]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2070.webm",
+      "from": 8.0,
+      "seconds": 6.0,
+      "say": "配殺戮時間放大絕標記引爆傷害，整場控場三百零六秒全場最多，只死九次 [[c:ex07-ashe-augments]] [[c:ex07-ashe-ap]]",
+      "sub": "控場 *306 秒*全場最多，只死 9 次 [[c:ex07-ashe-ap]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "ashe-2070.webm",
+      "from": 14.0,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 1.0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2625.webm",
+      "from": 1.0,
+      "seconds": 7.0,
+      "transition": "whip",
+      "say": "再加對面五十三殺巨坦拿心鋼起來堆層變三倍，汎死二十九次躺快十九分鐘終究吞敗 [[c:ex07-poppy-boss]] [[c:ex07-vayne-dead]] [[c:ex07-game]]",
+      "sub": "對面 *53 殺巨坦*，汎死 29 次躺快 19 分 [[c:ex07-poppy-boss]] [[c:ex07-vayne-dead]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_steelyourheart_small.png",
+        "text": "心鋼起來：300 層以上堆層乘以 3 倍；巨人：+35% 生命 [[c:ex07-poppy-boss]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2625.webm",
+      "from": 8.0,
+      "seconds": 5.5,
+      "say": "大混戰抽到拔劍吧，敢讓汎變近戰硬砍嗎？ [[c:ex07-dys-text]]",
+      "sub": "抽到*拔劍吧*，敢讓汎變近戰硬砍嗎？ [[c:ex07-dys-text]]"
+    }
+  ]
+}
