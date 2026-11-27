@@ -161,7 +161,9 @@ for minor in 3.11 3.12; do
   [[ "$actual" == "$expected" ]] || die "Python download checksum mismatch ($actual vs '$expected')"
   chmod 644 "$tmp/$pyball"
   dest="$TOOLCACHE/Python/$full/arm64"
-  sudo rm -rf "$TOOLCACHE/Python/$full"
+  # as the runner's user, not root: it owns this tree, and root following a link it
+  # planted there would delete somewhere else
+  sudo -u "$CI_USER" rm -rf "$TOOLCACHE/Python/$full"
   sudo -u "$CI_USER" mkdir -p "$dest"
   sudo -u "$CI_USER" tar xzf "$tmp/$pyball" -C "$dest" --strip-components 1
   sudo -u "$CI_USER" "$dest/bin/python" --version
@@ -195,9 +197,14 @@ if sudo test -f "$RUNNER_DIR/.runner"; then
 else
   say "Registering the runner with GitHub (label $RUNNER_LABEL)"
   token="$(gh api -X POST "repos/$REPO/actions/runners/registration-token" --jq .token)"
-  sudo -u "$CI_USER" -H env PATH="$BREW_BIN:/usr/bin:/bin:/usr/sbin:/sbin" \
-    bash -c 'cd "$1" && ./config.sh --url "https://github.com/$2" --token "$3" --labels "$5" --name "$4" --unattended --replace' \
-    _ "$RUNNER_DIR" "$REPO" "$token" "$RUNNER_NAME" "$RUNNER_LABEL"
+  # the token goes in on stdin and reaches config.sh as ACTIONS_RUNNER_INPUT_TOKEN, never on
+  # a command line: for its hour it can register a runner with any label, and every account
+  # on the Mini can list command lines (printf is a shell builtin, not a process)
+  printf '%s\n' "$token" | sudo -u "$CI_USER" -H env PATH="$BREW_BIN:/usr/bin:/bin:/usr/sbin:/sbin" \
+    bash -c 'IFS= read -r ACTIONS_RUNNER_INPUT_TOKEN && export ACTIONS_RUNNER_INPUT_TOKEN && cd "$1" &&
+      ./config.sh --url "https://github.com/$2" --labels "$4" --name "$3" --unattended --replace' \
+    _ "$RUNNER_DIR" "$REPO" "$RUNNER_NAME" "$RUNNER_LABEL"
+  unset token
 fi
 
 say "Starting the runner at boot as '$CI_USER'"

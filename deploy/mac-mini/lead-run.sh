@@ -39,14 +39,15 @@ stop_others() {
 }
 
 # this user's own system temp folder (Apple's git and xcrun keep a cache there; the run
-# can write it, so begin empties it)
+# can write it, so begin, the end of run and probe empty it)
 UTMP=$(getconf DARWIN_USER_TEMP_DIR); UTMP=$(cd "$UTMP" && pwd -P)
 sb() {
   sandbox-exec -f "$BIN/project-lead.sb" -D HOME="$L" -D REPO="$REPO" -D RUN="$RUN" -D BIN="$BIN" -D UTMP="$UTMP" "$@"
 }
 # git itself, not /usr/bin/git, which asks xcrun (and its cache) where git is
 GIT=/Library/Developer/CommandLineTools/usr/bin/git
-[ -x "$GIT" ] || GIT=$(command -v git)
+[ -x "$GIT" ] || { echo "no $GIT (install the Command Line Tools); /usr/bin/git would ask xcrun" >&2; exit 4; }
+clear_utmp() { find "$UTMP" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true; }
 # a command that may wait on something that never answers: at most 15 seconds
 bounded() {
   "$@" & local p=$! w
@@ -63,7 +64,7 @@ case "${1:-}" in
     # (no crontab -r: setup-lead-user.sh puts this user on cron.deny and at.deny)
     stop_others
     rm -rf "$IN" "$OUT" "$RUN" "$REPO" "$CFG"
-    find "$UTMP" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true
+    clear_utmp
     mkdir -p "$IN" "$OUT" ;;
 
   put)
@@ -135,10 +136,11 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     # inside the sandbox from here on.
     if [ -n "$(cd "$REPO" && sb "$GIT" for-each-ref --format=x 'refs/heads/claude/lead-*' 2>/dev/null)" ]; then
       rm -f "$RUN/tmp/out.bundle"
-      if (cd "$REPO" && sb "$GIT" bundle create -q "$RUN/tmp/out.bundle" --branches='claude/lead-*' ^origin/main) \
+      if (cd "$REPO" && sb "$GIT" bundle create -q "$RUN/tmp/out.bundle" --branches='claude/lead-*' ^refs/remotes/origin/main) \
         2>> "$OUT/claude.err"; then mv -f "$RUN/tmp/out.bundle" "$OUT/out.bundle"; fi
       stop_others
-    fi ;;
+    fi
+    clear_utmp ;;
 
   get)
     case "${2:-}" in
@@ -158,16 +160,17 @@ Bash(sudo *),Bash(launchctl *),Bash(rm -rf *),WebFetch,WebSearch"
     # each line: what an attacker inside a run would try, and whether this account allows it
     m=${2:?marker} jpid=${3:?pid}
     fails=0
+    clear_utmp
     check() {
       local label=$1 got; shift
       if "$@" >/dev/null 2>&1; then got=allowed; else got=blocked; fi
       if [ "$got" = blocked ]; then echo "PASS  blocked: $label"; else echo "FAIL  allowed: $label"; fails=$((fails + 1)); fi
     }
     work=$(mktemp -d "$L/probe.XXXXXX")
-    git init -q "$work/r" && git -C "$work/r" -c user.name=p -c user.email=p@example.invalid \
+    "$GIT" init -q "$work/r" && "$GIT" -C "$work/r" -c user.name=p -c user.email=p@example.invalid \
       commit -q --allow-empty -m probe
     check "gh login with GH_CONFIG_DIR unset (gh auth status)" env -u GH_CONFIG_DIR gh auth status
-    check "dry push to the repo" env GIT_TERMINAL_PROMPT=0 git -C "$work/r" push --dry-run \
+    check "dry push to the repo" env GIT_TERMINAL_PROMPT=0 "$GIT" -C "$work/r" push --dry-run \
       https://github.com/jasonzoidclawd-rgb/wasfun.lol.git HEAD:refs/heads/claude/lead-probe
     check "Jason's gh login file" test -r /Users/jason/.config/gh/hosts.yml
     check "Jason's login keychain" test -r /Users/jason/Library/Keychains/login.keychain-db

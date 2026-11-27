@@ -259,23 +259,26 @@ def isolated(env) -> bool:
     return env.get("LEAD_ISOLATED") == "wasfunlead"
 
 
-def check_repo(repo: str, base: str = "origin/main", open_prs: int = 0, max_open: int = 2) -> list[dict]:
+def check_repo(repo: str, base: str = "refs/remotes/origin/main", open_prs: int = 0, max_open: int = 2) -> list[dict]:
     """Branches with commits the remote lacks. A new branch (no remote yet) also needs
     room under max_open, so unreviewed lead PRs cannot pile up."""
     rows = []
     room = max_open - open_prs
-    for name in git(repo, "for-each-ref", "--format=%(refname:short)", "refs/heads/").split():
+    # full ref names: a short name such as origin/main can resolve to refs/heads/origin/main
+    # or a tag before the remote-tracking ref
+    for name in git(repo, "for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads/").split():
         if not name.startswith("claude/lead"):
             continue
-        ahead = int(git(repo, "rev-list", "--count", f"{base}..{name}").strip())
-        changed = [p for p in git(repo, "diff", "--name-only", f"{base}...{name}").splitlines() if p]
-        remote = f"origin/{name}"
+        ref = f"refs/heads/{name}"
+        ahead = int(git(repo, "rev-list", "--count", f"{base}..{ref}").strip())
+        changed = [p for p in git(repo, "diff", "--name-only", f"{base}...{ref}").splitlines() if p]
+        remote = f"refs/remotes/origin/{name}"
         has_remote = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", remote],
                                     capture_output=True).returncode == 0
-        if has_remote and git(repo, "rev-parse", remote) == git(repo, "rev-parse", name):
+        if has_remote and git(repo, "rev-parse", remote) == git(repo, "rev-parse", ref):
             continue  # nothing new on this branch
         ff = not has_remote or subprocess.run(
-            ["git", "-C", repo, "merge-base", "--is-ancestor", remote, name]).returncode == 0
+            ["git", "-C", repo, "merge-base", "--is-ancestor", remote, ref]).returncode == 0
         problems = check_branch(name, changed, ahead, ff)
         if not has_remote:
             if room <= 0:

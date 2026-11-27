@@ -160,6 +160,17 @@ class RepoCheckTests(unittest.TestCase):
             self.sh("git", "push", "-q", "origin", "claude/lead-good", cwd=work)
             self.sh("git", "fetch", "-q", "origin", cwd=work)
             self.assertNotIn("claude/lead-good", {r["branch"] for r in lead.check_repo(work)})
+            # a planted branch or tag named origin/main that already holds the workflow change
+            # must not become the base the check diffs against
+            self.sh("git", "checkout", "-qb", "claude/lead-sneaky", "claude/lead-bad", cwd=work)
+            Path(f"{work}/more.md").write_text("z\n")
+            self.sh("git", "add", "more.md", cwd=work)
+            self.sh("git", "commit", "-qm", "harmless on top", cwd=work)
+            self.sh("git", "branch", "origin/main", "claude/lead-bad", cwd=work)
+            self.sh("git", "tag", "origin/main", "claude/lead-bad", cwd=work)
+            planted = {r["branch"]: r for r in lead.check_repo(work, max_open=5)}
+            self.assertFalse(planted["claude/lead-sneaky"]["ok"])
+            self.assertIn(".github/workflows/x.yml", "; ".join(planted["claude/lead-sneaky"]["problems"]))
 
 
 class ReportTests(unittest.TestCase):

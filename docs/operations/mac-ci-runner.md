@@ -96,7 +96,10 @@ and `ci` is in staff.
    sudo -iu ci
    export PATH=/opt/homebrew/bin:$PATH
    # paste GitHub's "Download" commands here (mkdir actions-runner … tar xzf …)
-   ./config.sh --url https://github.com/jasonzoidclawd-rgb/wasfun.lol --token <TOKEN> --labels wasfun-ci --unattended
+   # the token as an environment variable, not --token: other accounts can list command lines
+   read -rs ACTIONS_RUNNER_INPUT_TOKEN && export ACTIONS_RUNNER_INPUT_TOKEN   # paste <TOKEN>, Enter
+   ./config.sh --url https://github.com/jasonzoidclawd-rgb/wasfun.lol --labels wasfun-ci --unattended
+   unset ACTIONS_RUNNER_INPUT_TOKEN
    exit
    ```
 6. Start it at boot as a background service owned by `ci` (back in the admin

@@ -50,8 +50,8 @@ fi
 
 cd "$REPO"
 git fetch -q --prune origin
-git checkout -q --detach origin/main
-git reset -q --hard origin/main
+git checkout -q --detach refs/remotes/origin/main
+git reset -q --hard refs/remotes/origin/main
 git clean -qfd
 # local lead branches follow their pushed copy; a branch whose remote is gone was merged or closed
 for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/claude/lead-*'); do
@@ -183,13 +183,24 @@ fi
 secret_file=$H/anthropic-key; [ "$AUTH" = api ] || secret_file=$H/claude-token
 secret=$(head -n 1 "$secret_file" | tr -d '\r\n')
 # (the pattern goes in through a pipe, never on a command line other accounts can list)
-has_secret() { [ -n "$secret" ] && grep -qF -f <(printf '%s\n' "$secret"); }
+has_secret() { [ -n "$secret" ] && grep -aqF -f <(printf '%s\n' "$secret"); }
+# a branch holds it in its name, a commit message or any file it adds, binary ones too;
+# a branch git cannot list counts as holding it
+branch_has_secret() {
+  local rc=0
+  if ! has_secret < <(printf '%s\n' "$1") \
+    && git rev-list --objects "refs/remotes/origin/main..refs/heads/$1" > "$RUN/scan.list" \
+    && cut -d' ' -f1 "$RUN/scan.list" | git cat-file --batch > "$RUN/scan.objects" \
+    && ! has_secret < "$RUN/scan.objects"; then rc=1; fi
+  rm -f "$RUN/scan.list" "$RUN/scan.objects"
+  return "$rc"
+}
 leaked=""
 for f in report.md prs.json claude.json claude.err; do
   if [ -f "$RUN/$f" ] && has_secret < "$RUN/$f"; then leaked="$leaked $f"; : > "$RUN/$f"; fi
 done
-for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/claude/lead-*'); do
-  if has_secret < <(git log -p "origin/main..$b"); then
+for b in $(git for-each-ref --format='%(refname:lstrip=2)' 'refs/heads/claude/lead-*'); do
+  if branch_has_secret "$b"; then
     leaked="$leaked $b"; git update-ref "refs/lead-refused/$RUN_ID/$b" "refs/heads/$b"; git branch -qD "$b"
   fi
 done
@@ -203,6 +214,7 @@ for b in $($PL field "$rows" ok); do
   if ! git push -q origin "refs/heads/$b:refs/heads/$b"; then prs+=("push of \`$b\` FAILED"); continue; fi
   if [ -z "$(gh pr list --head "$b" --state open --json number -q '.[].number')" ]; then
     title=$($PL pr-meta --prs "$RUN/prs.json" --branch "$b" --run-id "$RUN_ID" --body-out "$RUN/pr-body.md")
+    if has_secret < <(printf '%s\n' "$title"; cat "$RUN/pr-body.md"); then prs+=("PR for \`$b\` not opened: its text held the key"); continue; fi
     url=$(gh pr create --draft --head "$b" --base main --title "$title" --body-file "$RUN/pr-body.md" || true)
     if [ -n "$url" ]; then gh pr edit "$url" --add-assignee "$OWNER" >/dev/null 2>&1 || true; fi
     prs+=("draft PR: ${url:-FAILED to open for \`$b\`}")
@@ -222,6 +234,9 @@ fi
 args=(--run "$RUN" --run-id "$RUN_ID" --meta "$meta" --branches "$rows")
 for p in ${prs[@]+"${prs[@]}"}; do args+=(--pr "$p"); done
 $PL report "${args[@]}" > "$RUN/comment.md"
+if has_secret < "$RUN/comment.md"; then
+  echo "This run's report held its API key or token and was not posted. Replace the key." > "$RUN/comment.md"
+fi
 gh issue comment "$ISSUE" --body-file "$RUN/comment.md" >/dev/null
 # keep two weeks of run folders
 find "$H/runs" -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} + 2>/dev/null || true
