@@ -1209,6 +1209,481 @@
           "Các lần trúng sau của cùng một lần thi triển lên cùng kẻ địch chỉ gây 30% sát thương; có thể Tái Kích Hoạt sau 0,15 giây."
         ]
       }
+    },
+    "marksmage": {
+      "source": "2cdcdfe3441cd3db",
+      "basis": [
+        {
+          "riot": {
+            "values:APRatio": 0.75
+          },
+          "tooltip": [
+            "Your Attacks deal an additional"
+          ],
+          "wiki": [
+            "Basic attacks deal bonus physical damage equal to 75% AP"
+          ]
+        },
+        {
+          "riot": {
+            "values:APRatio": 0.75
+          }
+        },
+        {
+          "tooltip": [
+            "physical damage</physicalDamage>"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every basic attack deals bonus physical damage equal to 75% of your AP.",
+          "With 200 AP that is 150 bonus physical damage on each attack, so every AP item you buy also raises your attack damage output.",
+          "The bonus damage is physical, not magic: enemy armor reduces it, and magic penetration does nothing for it."
+        ],
+        "zh-TW": [
+          "每次普攻都會多造成等同 75% 魔攻的物理傷害。",
+          "有 200 魔攻時，每次普攻多 150 物理傷害；所以每買一件魔攻道具，普攻傷害也跟著變高。",
+          "這份額外傷害是物理傷害，不是魔法傷害：會被敵人的物防減免，魔法穿透對它沒有作用。"
+        ],
+        "zh-CN": [
+          "每次普通攻击都会额外造成等同 75% 法术强度的物理伤害。",
+          "有 200 法术强度时，每次普通攻击多 150 物理伤害；所以每买一件法强装备，普攻伤害也会随之提高。",
+          "这份额外伤害是物理伤害，不是魔法伤害：会被敌人的护甲减免，法术穿透对它没有作用。"
+        ],
+        "ja": [
+          "通常攻撃のたびに、魔力の75%に等しい追加物理ダメージを与える。",
+          "魔力200なら通常攻撃ごとに150の追加物理ダメージ。魔力アイテムを買うたびに通常攻撃のダメージも上がる。",
+          "この追加ダメージは魔法ではなく物理ダメージなので、敵の物理防御で軽減され、魔法防御貫通は効かない。"
+        ],
+        "ko": [
+          "기본 공격마다 주문력의 75%만큼 추가 물리 피해를 입힙니다.",
+          "주문력이 200이면 기본 공격마다 추가 물리 피해가 150이므로, 주문력 아이템을 살 때마다 기본 공격 피해도 함께 오릅니다.",
+          "이 추가 피해는 마법 피해가 아니라 물리 피해라서 적의 방어력에 감소되며, 마법 관통력은 효과가 없습니다."
+        ],
+        "de": [
+          "Jeder normale Angriff verursacht zusätzlichen normalen Schaden in Höhe von 75 % deiner Fähigkeitsstärke.",
+          "Mit 200 Fähigkeitsstärke sind das 150 zusätzlicher normaler Schaden pro Angriff – jeder Gegenstand mit Fähigkeitsstärke erhöht also auch deinen Angriffsschaden-Output.",
+          "Der Zusatzschaden ist normaler Schaden, kein magischer: Gegnerische Rüstung verringert ihn, Magiedurchdringung wirkt nicht darauf."
+        ],
+        "es": [
+          "Cada ataque básico inflige daño físico adicional equivalente al 75% de tu poder de habilidad.",
+          "Con 200 de poder de habilidad son 150 de daño físico adicional por ataque, así que cada objeto de poder de habilidad también sube el daño de tus ataques.",
+          "El daño adicional es físico, no mágico: la armadura enemiga lo reduce y la penetración mágica no le afecta."
+        ],
+        "fr": [
+          "Chaque attaque de base inflige des dégâts physiques supplémentaires égaux à 75% de votre puissance.",
+          "Avec 200 de puissance, cela fait 150 dégâts physiques supplémentaires par attaque : chaque objet de puissance augmente aussi les dégâts de vos attaques.",
+          "Ces dégâts sont physiques, pas magiques : l'armure ennemie les réduit et la pénétration magique n'a aucun effet sur eux."
+        ],
+        "pl": [
+          "Każdy podstawowy atak zadaje dodatkowe obrażenia fizyczne równe 75% twojej mocy umiejętności.",
+          "Przy 200 pkt. mocy umiejętności to 150 pkt. dodatkowych obrażeń fizycznych przy każdym ataku, więc każdy przedmiot z mocą umiejętności podnosi też obrażenia ataków.",
+          "Dodatkowe obrażenia są fizyczne, a nie magiczne: zmniejsza je pancerz wroga, a przebicie odporności na magię na nie nie działa."
+        ],
+        "pt-BR": [
+          "Cada Ataque Básico causa Dano Físico adicional igual a 75% do seu Poder de Habilidade.",
+          "Com 200 de Poder de Habilidade, são 150 de Dano Físico adicional por ataque, então cada item de Poder de Habilidade também aumenta o dano dos seus ataques.",
+          "O dano adicional é físico, não mágico: a Armadura inimiga o reduz e a Penetração Mágica não tem efeito sobre ele."
+        ],
+        "ru": [
+          "Каждая автоатака наносит дополнительный физический урон, равный 75% силы умений.",
+          "При 200 силы умений это 150 доп. физического урона за атаку, поэтому каждый предмет на силу умений повышает и урон автоатак.",
+          "Дополнительный урон физический, а не магический: его снижает броня врага, а магическое пробивание на него не действует."
+        ],
+        "tr": [
+          "Her temel saldırı, yetenek gücünün %75'i kadar ilave fiziksel hasar verir.",
+          "200 yetenek gücüyle bu, her saldırıda 150 ilave fiziksel hasar demektir; yani aldığın her yetenek gücü eşyası saldırı hasarını da artırır.",
+          "İlave hasar büyü değil fiziksel hasardır: rakibin zırhı onu azaltır, büyü nüfuzunun ise ona etkisi yoktur."
+        ],
+        "vi": [
+          "Mỗi đòn đánh thường gây thêm sát thương vật lý bằng 75% SMPT của bạn.",
+          "Với 200 SMPT, mỗi đòn đánh gây thêm 150 sát thương vật lý, nên mỗi món SMPT bạn mua cũng làm đòn đánh mạnh hơn.",
+          "Sát thương cộng thêm này là vật lý, không phải phép: Giáp của địch giảm nó, còn Xuyên Kháng Phép không có tác dụng."
+        ]
+      }
+    },
+    "zealot": {
+      "source": "40a3577540cafa73",
+      "basis": [
+        {
+          "riot": {
+            "values:BaseAttackSpd": 0.35,
+            "values:BaseCritChance": 0.25
+          },
+          "wiki": [
+            "Gain 35% (+ 5% per 100 AP) bonus attack speed and 25% (+ 5% per 100 AP) critical strike chance"
+          ]
+        },
+        {
+          "riot": {
+            "values:ASAPRatio": 0.0005,
+            "values:CritAPRatio": 0.0005
+          }
+        },
+        {
+          "riot": {
+            "values:BaseAttackSpd": 0.35,
+            "values:BaseCritChance": 0.25,
+            "values:ASAPRatio": 0.0005,
+            "values:CritAPRatio": 0.0005
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Gain 35% bonus attack speed and 25% critical strike chance, even with no AP.",
+          "Each 100 AP adds another 5% attack speed and another 5% critical strike chance.",
+          "With 200 AP the augment gives 45% attack speed and 35% critical strike chance."
+        ],
+        "zh-TW": [
+          "即使沒有魔攻，也會獲得 35% 額外攻速與 25% 暴擊率。",
+          "每 100 魔攻再多 5% 攻速，以及 5% 暴擊率。",
+          "有 200 魔攻時，這個增幅裝置給 45% 攻速與 35% 暴擊率。"
+        ],
+        "zh-CN": [
+          "即使没有法术强度，也会获得 35% 额外攻击速度和 25% 暴击几率。",
+          "每 100 法术强度再多 5% 攻击速度，以及 5% 暴击几率。",
+          "有 200 法术强度时，这个强化符文给 45% 攻击速度和 35% 暴击几率。"
+        ],
+        "ja": [
+          "魔力がなくても、増加攻撃速度35%とクリティカル率25%を得る。",
+          "魔力100ごとに攻撃速度が5%、クリティカル率が5%さらに増える。",
+          "魔力200なら、このオーグメントで攻撃速度45%とクリティカル率35%を得る。"
+        ],
+        "ko": [
+          "주문력이 없어도 추가 공격 속도 35%와 치명타 확률 25%를 얻습니다.",
+          "주문력 100당 공격 속도 5%와 치명타 확률 5%가 더해집니다.",
+          "주문력이 200이면 이 증강으로 공격 속도 45%와 치명타 확률 35%를 얻습니다."
+        ],
+        "de": [
+          "Du erhältst 35 % zusätzliches Angriffstempo und 25 % kritische Trefferchance, auch ohne Fähigkeitsstärke.",
+          "Je 100 Fähigkeitsstärke kommen weitere 5 % Angriffstempo und weitere 5 % kritische Trefferchance hinzu.",
+          "Mit 200 Fähigkeitsstärke gibt die Verstärkung 45 % Angriffstempo und 35 % kritische Trefferchance."
+        ],
+        "es": [
+          "Obtienes un 35% de velocidad de ataque adicional y un 25% de probabilidad de impacto crítico, incluso sin poder de habilidad.",
+          "Cada 100 de poder de habilidad añade otro 5% de velocidad de ataque y otro 5% de probabilidad de impacto crítico.",
+          "Con 200 de poder de habilidad, el aumento da un 45% de velocidad de ataque y un 35% de probabilidad de impacto crítico."
+        ],
+        "fr": [
+          "Vous obtenez 35% de vitesse d'attaque bonus et 25% de chances de coup critique, même sans puissance.",
+          "Chaque tranche de 100 de puissance ajoute encore 5% de vitesse d'attaque et 5% de chances de coup critique.",
+          "Avec 200 de puissance, l'augment donne 45% de vitesse d'attaque et 35% de chances de coup critique."
+        ],
+        "pl": [
+          "Zyskujesz 35% dodatkowej prędkości ataku i 25% szansy na trafienie krytyczne, nawet bez mocy umiejętności.",
+          "Każde 100 pkt. mocy umiejętności dodaje kolejne 5% prędkości ataku i kolejne 5% szansy na trafienie krytyczne.",
+          "Przy 200 pkt. mocy umiejętności ulepszenie daje 45% prędkości ataku i 35% szansy na trafienie krytyczne."
+        ],
+        "pt-BR": [
+          "Você recebe 35% de Velocidade de Ataque adicional e 25% de Chance de Acerto Crítico, mesmo sem Poder de Habilidade.",
+          "Cada 100 de Poder de Habilidade adiciona mais 5% de Velocidade de Ataque e mais 5% de Chance de Acerto Crítico.",
+          "Com 200 de Poder de Habilidade, o aprimoramento concede 45% de Velocidade de Ataque e 35% de Chance de Acerto Crítico."
+        ],
+        "ru": [
+          "Вы получаете 35% доп. скорости атаки и 25% шанса критического удара даже без силы умений.",
+          "Каждые 100 силы умений добавляют еще 5% скорости атаки и еще 5% шанса критического удара.",
+          "При 200 силы умений аугментация дает 45% скорости атаки и 35% шанса критического удара."
+        ],
+        "tr": [
+          "Hiç yetenek gücün olmasa bile %35 ilave saldırı hızı ve %25 kritik vuruş ihtimali kazanırsın.",
+          "Her 100 yetenek gücü %5 saldırı hızı ve %5 kritik vuruş ihtimali daha ekler.",
+          "200 yetenek gücüyle eklenti %45 saldırı hızı ve %35 kritik vuruş ihtimali verir."
+        ],
+        "vi": [
+          "Nhận 35% Tốc Độ Đánh cộng thêm và 25% Tỉ Lệ Chí Mạng, kể cả khi không có SMPT.",
+          "Mỗi 100 SMPT cộng thêm 5% Tốc Độ Đánh và 5% Tỉ Lệ Chí Mạng.",
+          "Với 200 SMPT, lõi này cho 45% Tốc Độ Đánh và 35% Tỉ Lệ Chí Mạng."
+        ]
+      }
+    },
+    "tickle-monster": {
+      "source": "0081e085925f2a23",
+      "basis": [
+        {
+          "riot": {
+            "values:CalcASVal": 0.0175
+          },
+          "tooltip": [
+            "Attack Damage</scaleAD> is converted into"
+          ],
+          "wiki": [
+            "at a rate of 1.75% bonus attack speed per 1 bonus attack damage"
+          ]
+        },
+        {
+          "riot": {
+            "values:CalcASVal": 0.0175
+          },
+          "wiki": [
+            "Convert all of your bonus attack damage into bonus attack speed"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{8577d32c}.0.StartValue": 5,
+            "formulas:{8577d32c}.0.EndValue": 50
+          },
+          "tooltip": [
+            "bonus magic damage</magicDamage>"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "All of your bonus attack damage is converted into bonus attack speed: every 4 bonus attack damage becomes 7% attack speed.",
+          "For example, 40 bonus attack damage from items becomes 70% bonus attack speed instead.",
+          "Your basic attacks also deal 5 to 50 (by level) bonus magic damage on-hit."
+        ],
+        "zh-TW": [
+          "你所有的額外物攻都會轉換為額外攻速：每 4 點額外物攻變成 7% 攻速。",
+          "例如道具給的 40 額外物攻，會變成 70% 額外攻速。",
+          "普攻另外附帶 5 到 50（依等級）的命中魔法傷害。"
+        ],
+        "zh-CN": [
+          "你所有的额外攻击力都会转化为额外攻击速度：每 4 点额外攻击力变成 7% 攻击速度。",
+          "例如装备提供的 40 额外攻击力，会变成 70% 额外攻击速度。",
+          "普通攻击另外附带 5 到 50（基于等级）的攻击特效魔法伤害。"
+        ],
+        "ja": [
+          "増加攻撃力はすべて増加攻撃速度に変換され、増加攻撃力4ごとに攻撃速度7%になる。",
+          "たとえばアイテムの増加攻撃力40は、増加攻撃速度70%に変わる。",
+          "通常攻撃は通常攻撃時効果として5から50(レベルに応じて)の追加魔法ダメージも与える。"
+        ],
+        "ko": [
+          "추가 공격력이 모두 추가 공격 속도로 전환되며, 추가 공격력 4마다 공격 속도 7%가 됩니다.",
+          "예를 들어 아이템의 추가 공격력 40은 추가 공격 속도 70%가 됩니다.",
+          "기본 공격은 적중 시 5~50(레벨에 따라)의 추가 마법 피해도 입힙니다."
+        ],
+        "de": [
+          "Dein gesamter zusätzlicher Angriffsschaden wird in zusätzliches Angriffstempo umgewandelt: Je 4 zusätzlicher Angriffsschaden werden zu 7 % Angriffstempo.",
+          "Zum Beispiel werden 40 zusätzlicher Angriffsschaden aus Gegenständen stattdessen zu 70 % zusätzlichem Angriffstempo.",
+          "Deine normalen Angriffe verursachen außerdem bei Treffer 5 bis 50 (abhängig von der Stufe) zusätzlichen magischen Schaden."
+        ],
+        "es": [
+          "Todo tu daño de ataque adicional se convierte en velocidad de ataque adicional: cada 4 de daño de ataque adicional pasan a ser un 7% de velocidad de ataque.",
+          "Por ejemplo, 40 de daño de ataque adicional de objetos se convierten en un 70% de velocidad de ataque adicional.",
+          "Tus ataques básicos también infligen de 5 a 50 (según el nivel) de daño mágico adicional al impactar."
+        ],
+        "fr": [
+          "Tous vos dégâts d'attaque bonus sont convertis en vitesse d'attaque bonus : chaque tranche de 4 dégâts d'attaque bonus devient 7% de vitesse d'attaque.",
+          "Par exemple, 40 dégâts d'attaque bonus venant d'objets deviennent 70% de vitesse d'attaque bonus.",
+          "Vos attaques de base infligent aussi 5 à 50 (selon le niveau) dégâts magiques supplémentaires à l'impact."
+        ],
+        "pl": [
+          "Wszystkie twoje dodatkowe obrażenia od ataku zamieniają się w dodatkową prędkość ataku: każde 4 pkt. dodatkowych obrażeń od ataku dają 7% prędkości ataku.",
+          "Na przykład 40 pkt. dodatkowych obrażeń od ataku z przedmiotów staje się 70% dodatkowej prędkości ataku.",
+          "Twoje podstawowe ataki zadają też przy trafieniu od 5 do 50 (zależnie od poziomu) pkt. dodatkowych obrażeń magicznych."
+        ],
+        "pt-BR": [
+          "Todo o seu Dano de Ataque adicional é convertido em Velocidade de Ataque adicional: cada 4 de Dano de Ataque adicional viram 7% de Velocidade de Ataque.",
+          "Por exemplo, 40 de Dano de Ataque adicional vindos de itens viram 70% de Velocidade de Ataque adicional.",
+          "Seus Ataques Básicos também causam de 5 a 50 (com base no nível) de Dano Mágico adicional ao atingir."
+        ],
+        "ru": [
+          "Вся ваша доп. сила атаки превращается в доп. скорость атаки: каждые 4 доп. силы атаки дают 7% скорости атаки.",
+          "Например, 40 доп. силы атаки от предметов превращаются в 70% доп. скорости атаки.",
+          "Ваши автоатаки также наносят при попадании от 5 до 50 (в зависимости от уровня) доп. магического урона."
+        ],
+        "tr": [
+          "Tüm ilave saldırı gücün ilave saldırı hızına dönüşür: her 4 ilave saldırı gücü %7 saldırı hızı olur.",
+          "Örneğin eşyalardan gelen 40 ilave saldırı gücü bunun yerine %70 ilave saldırı hızı olur.",
+          "Temel saldırıların ayrıca isabet ettiğinde 5 ile 50 arası (seviyeye bağlı olarak) ilave büyü hasarı verir."
+        ],
+        "vi": [
+          "Toàn bộ SMCK cộng thêm của bạn chuyển thành Tốc Độ Đánh cộng thêm: cứ 4 SMCK cộng thêm thành 7% Tốc Độ Đánh.",
+          "Ví dụ, 40 SMCK cộng thêm từ trang bị sẽ thành 70% Tốc Độ Đánh cộng thêm.",
+          "Đòn đánh thường còn gây thêm 5 đến 50 (theo cấp) sát thương phép theo hiệu ứng đòn đánh."
+        ]
+      }
+    },
+    "ultra-hydra": {
+      "source": "fefded515f56d0da",
+      "basis": [
+        {
+          "wiki": [
+            "You can now purchase Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra in spite of the item limit imposed by Hydra",
+            "Purchasing a Legendary-tier Hydra item (excluding Stridebreaker) grants you a Tiamat for free"
+          ]
+        },
+        {
+          "wiki": [
+            "Quest: Obtain Profane Hydra, Ravenous Hydra, and Titanic Hydra",
+            "convert the items you obtained for the quest into Ultra Hydra",
+            "While you have Ultra Hydra, you will be imposed with Hydra's item limit"
+          ]
+        },
+        {
+          "wiki": [
+            "will all trigger at the same time",
+            "The cooldowns of the active effects are not shared",
+            "Hydra items cannot be sold while equipped with this augment"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "You can own Tiamat, Profane Hydra, Ravenous Hydra and Titanic Hydra at the same time, and each Legendary Hydra you buy (except Stridebreaker) comes with a free Tiamat.",
+          "Quest: own Profane Hydra, Ravenous Hydra and Titanic Hydra. They then merge into Ultra Hydra, and from then on the normal one-Hydra limit applies again.",
+          "Until then, the area damage of every Hydra you hold triggers on each attack, their actives keep separate cooldowns, and Hydra items cannot be sold."
+        ],
+        "zh-TW": [
+          "可以同時擁有海神之斧、瀆神九頭蛇、狂怒九頭蛇與泰坦九頭蛇；每買一件傳說九頭蛇道具（步履破壞者除外）都會免費送一把海神之斧。",
+          "任務：湊齊瀆神九頭蛇、狂怒九頭蛇與泰坦九頭蛇，它們會合成究極九頭蛇；之後就恢復只能帶一件九頭蛇的限制。",
+          "在那之前，身上每一件九頭蛇的範圍傷害都會在每次普攻時觸發，主動效果各自計算冷卻；九頭蛇道具也不能販售。"
+        ],
+        "zh-CN": [
+          "可以同时拥有提亚马特、亵渎九头蛇、贪欲九头蛇和巨型九头蛇；每买一件传说九头蛇装备（挺进破坏者除外）都会免费送一把提亚马特。",
+          "任务：集齐亵渎九头蛇、贪欲九头蛇和巨型九头蛇，它们会合成究极九头蛇；之后就恢复只能带一件九头蛇的限制。",
+          "在那之前，身上每一件九头蛇的范围伤害都会在每次普通攻击时触发，主动效果各自计算冷却；九头蛇装备也无法出售。"
+        ],
+        "ja": [
+          "ティアマット、プロフェイン ハイドラ、ラヴァナス ハイドラ、タイタン ハイドラを同時に持てる。レジェンダリーのハイドラ(ストライドブレイカーを除く)を買うたびにティアマットが無料で付いてくる。",
+          "クエスト：プロフェイン ハイドラ、ラヴァナス ハイドラ、タイタン ハイドラをそろえると、それらがウルトラハイドラに統合され、以降は通常どおりハイドラはひとつまでになる。",
+          "それまでは、持っているすべてのハイドラの範囲ダメージが通常攻撃のたびに発動し、発動効果のクールダウンは別々。ハイドラ系アイテムは売却できない。"
+        ],
+        "ko": [
+          "티아맷, 불경한 히드라, 굶주린 히드라, 거대한 히드라를 동시에 가질 수 있으며, 전설급 히드라(발걸음 분쇄기 제외)를 살 때마다 티아맷을 무료로 받습니다.",
+          "퀘스트: 불경한 히드라, 굶주린 히드라, 거대한 히드라를 모두 갖추면 울트라 히드라로 합쳐지고, 그 뒤로는 히드라를 하나만 가질 수 있는 제한이 다시 적용됩니다.",
+          "그전까지는 가진 모든 히드라의 범위 피해가 기본 공격마다 발동하고, 사용 효과의 재사용 대기시간도 따로 돌며, 히드라 아이템은 팔 수 없습니다."
+        ],
+        "de": [
+          "Du kannst Tiamat, Gottlose Hydra, Gefräßige Hydra und Titanische Hydra gleichzeitig besitzen, und jede legendäre Hydra, die du kaufst (außer Schikane), bringt eine kostenlose Tiamat mit.",
+          "Aufgabe: Besitze Gottlose Hydra, Gefräßige Hydra und Titanische Hydra. Sie verschmelzen dann zur Ultra-Hydra, und danach gilt wieder das normale Limit von einer Hydra.",
+          "Bis dahin löst der Flächenschaden jeder Hydra, die du trägst, bei jedem Angriff aus, ihre Aktiven haben getrennte Abklingzeiten und Hydra-Gegenstände können nicht verkauft werden."
+        ],
+        "es": [
+          "Puedes tener Tiamat, Hidra Profana, Hidra Voraz e Hidra Titánica a la vez, y cada Hidra legendaria que compres (excepto Rompeavances) trae una Tiamat gratis.",
+          "Misión: consigue Hidra Profana, Hidra Voraz e Hidra Titánica. Se fusionan en Ultra Hidra y, desde entonces, vuelve a aplicarse el límite normal de una sola Hidra.",
+          "Hasta entonces, el daño en área de cada Hidra que lleves se activa con cada ataque, sus activas tienen enfriamientos separados y los objetos de Hidra no se pueden vender."
+        ],
+        "fr": [
+          "Vous pouvez posséder Tiamat, Hydre profane, Hydre vorace et Hydre titanesque en même temps, et chaque Hydre légendaire achetée (sauf Estropieur) vous donne une Tiamat gratuite.",
+          "Quête : obtenez Hydre profane, Hydre vorace et Hydre titanesque. Elles fusionnent alors en Ultra Hydre, et la limite normale d'une seule Hydre s'applique de nouveau.",
+          "D'ici là, les dégâts de zone de chaque Hydre que vous portez se déclenchent à chaque attaque, leurs effets actifs ont des délais de récupération séparés et les objets Hydre ne peuvent pas être vendus."
+        ],
+        "pl": [
+          "Możesz mieć jednocześnie Tiamat, Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę, a każda kupiona legendarna Hydra (poza Łamaczem Falangi) daje darmowy Tiamat.",
+          "Zadanie: zdobądź Bluźnierczą Hydrę, Krwiożerczą Hydrę i Kolosalną Hydrę. Łączą się wtedy w Ultra Hydrę, a od tej chwili znów obowiązuje zwykły limit jednej Hydry.",
+          "Do tego czasu obrażenia obszarowe każdej twojej Hydry aktywują się przy każdym ataku, ich efekty użycia mają osobne czasy odnowienia, a przedmiotów Hydry nie można sprzedać."
+        ],
+        "pt-BR": [
+          "Você pode ter Tiamat, Hidra Profana, Hidra Raivosa e Hidra Titânica ao mesmo tempo, e cada Hidra Lendária comprada (exceto Quebrapassos) vem com uma Tiamat grátis.",
+          "Missão: tenha Hidra Profana, Hidra Raivosa e Hidra Titânica. Elas se fundem em Ultra Hidra e, a partir daí, volta a valer o limite normal de uma só Hidra.",
+          "Até lá, o dano em área de cada Hidra que você carrega é ativado a cada ataque, os efeitos ativos têm recargas separadas e os itens de Hidra não podem ser vendidos."
+        ],
+        "ru": [
+          "Можно одновременно иметь Тиамат, Нечестивую гидру, Ненасытную гидру и Титаническую гидру, а каждая купленная легендарная гидра (кроме Костолома) дает бесплатный Тиамат.",
+          "Задание: соберите Нечестивую гидру, Ненасытную гидру и Титаническую гидру. Они объединяются в Ультрагидру, после чего снова действует обычный предел в одну гидру.",
+          "До этого урон по области от каждой вашей гидры срабатывает при каждой атаке, у активных эффектов отдельные перезарядки, а предметы-гидры нельзя продать."
+        ],
+        "tr": [
+          "Tiamat, İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra'ya aynı anda sahip olabilirsin; satın aldığın her efsanevi Hydra (Hızkesen hariç) yanında bedava bir Tiamat getirir.",
+          "Görev: İtikatsız Hydra, Vahşi Hydra ve Haşmetli Hydra'yı edin. Bunlar Ultra Hydra'da birleşir ve o andan itibaren normal tek Hydra sınırı yeniden geçerli olur.",
+          "O zamana kadar taşıdığın her Hydra'nın alan hasarı her saldırıda tetiklenir, aktif etkilerinin bekleme süreleri ayrıdır ve Hydra eşyaları satılamaz."
+        ],
+        "vi": [
+          "Bạn có thể sở hữu cùng lúc Rìu Tiamat, Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà, và mỗi món Mãng Xà Huyền Thoại bạn mua (trừ Chùy Phản Kích) đều tặng kèm một Rìu Tiamat.",
+          "Nhiệm vụ: sở hữu Mãng Xà Kích, Rìu Mãng Xà và Rìu Đại Mãng Xà. Chúng sẽ hợp thành Siêu Mãng Xà, và từ đó giới hạn chỉ một món Mãng Xà lại áp dụng.",
+          "Trước đó, sát thương diện rộng của mọi món Mãng Xà bạn mang đều kích hoạt mỗi đòn đánh, hiệu ứng kích hoạt hồi chiêu riêng, và không thể bán các món Mãng Xà."
+        ]
+      }
+    },
+    "lich-brain": {
+      "source": "58d8109aa6abb43b",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{00cdd620}.0.Number": 30,
+            "formulas:{00cdd620}.1.Coefficient": 0.04
+          },
+          "tooltip": [
+            "Ability Power</scaleAP>"
+          ],
+          "wiki": [
+            "Gain 30 (+ 4% bonus health) ability power"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{00cdd620}.0.Number": 30,
+            "formulas:{00cdd620}.1.Coefficient": 0.04
+          }
+        },
+        {
+          "wiki": [
+            "4% bonus health"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Gain 30 AP plus AP equal to 4% of your bonus health.",
+          "With 500 bonus health that is 50 AP in total, and every further 100 bonus health adds 4 AP.",
+          "Only bonus health counts: the base health your champion gains from leveling up adds nothing."
+        ],
+        "zh-TW": [
+          "獲得 30 魔攻，再加上等同 4% 額外生命的魔攻。",
+          "有 500 額外生命時總共是 50 魔攻；之後每多 100 額外生命，再多 4 魔攻。",
+          "只算額外生命：英雄升級得到的基礎生命不會增加魔攻。"
+        ],
+        "zh-CN": [
+          "获得 30 法术强度，再加上等同 4% 额外生命值的法术强度。",
+          "有 500 额外生命值时总共是 50 法术强度；之后每多 100 额外生命值，再多 4 法术强度。",
+          "只计算额外生命值：英雄升级获得的基础生命值不会增加法术强度。"
+        ],
+        "ja": [
+          "魔力30に加え、増加体力の4%に等しい魔力を得る。",
+          "増加体力500なら合計で魔力50。増加体力が100増えるごとに魔力が4増える。",
+          "対象は増加体力だけで、レベルアップで伸びる基本体力は魔力にならない。"
+        ],
+        "ko": [
+          "주문력 30에 더해 추가 체력의 4%만큼 주문력을 얻습니다.",
+          "추가 체력이 500이면 주문력은 총 50이고, 추가 체력 100마다 주문력이 4씩 늘어납니다.",
+          "추가 체력만 계산되며, 레벨업으로 오르는 기본 체력은 주문력을 늘리지 않습니다."
+        ],
+        "de": [
+          "Du erhältst 30 Fähigkeitsstärke plus Fähigkeitsstärke in Höhe von 4 % deines zusätzlichen Lebens.",
+          "Mit 500 zusätzlichem Leben sind das insgesamt 50 Fähigkeitsstärke, und je weitere 100 zusätzliches Leben bringen 4 Fähigkeitsstärke.",
+          "Nur zusätzliches Leben zählt: Das Grundleben, das dein Champion durch Stufenaufstiege erhält, bringt nichts."
+        ],
+        "es": [
+          "Obtienes 30 de poder de habilidad más poder de habilidad equivalente al 4% de tu vida adicional.",
+          "Con 500 de vida adicional son 50 de poder de habilidad en total, y cada 100 de vida adicional más suma 4 de poder de habilidad.",
+          "Solo cuenta la vida adicional: la vida base que tu campeón gana al subir de nivel no aporta nada."
+        ],
+        "fr": [
+          "Vous obtenez 30 de puissance, plus de la puissance égale à 4% de vos PV bonus.",
+          "Avec 500 PV bonus, cela fait 50 de puissance au total, et chaque tranche de 100 PV bonus supplémentaires ajoute 4 de puissance.",
+          "Seuls les PV bonus comptent : les PV de base que votre champion gagne en montant de niveau n'apportent rien."
+        ],
+        "pl": [
+          "Zyskujesz 30 pkt. mocy umiejętności plus moc umiejętności równą 4% twojego dodatkowego zdrowia.",
+          "Przy 500 pkt. dodatkowego zdrowia to łącznie 50 pkt. mocy umiejętności, a każde kolejne 100 pkt. dodatkowego zdrowia dodaje 4 pkt.",
+          "Liczy się tylko dodatkowe zdrowie: podstawowe zdrowie, które bohater zyskuje wraz z poziomami, nic nie daje."
+        ],
+        "pt-BR": [
+          "Você recebe 30 de Poder de Habilidade mais Poder de Habilidade igual a 4% da sua Vida adicional.",
+          "Com 500 de Vida adicional, são 50 de Poder de Habilidade no total, e cada 100 de Vida adicional a mais soma 4 de Poder de Habilidade.",
+          "Só a Vida adicional conta: a Vida base que seu Campeão ganha ao subir de nível não soma nada."
+        ],
+        "ru": [
+          "Вы получаете 30 силы умений плюс силу умений, равную 4% доп. здоровья.",
+          "При 500 доп. здоровья это всего 50 силы умений, а каждые следующие 100 доп. здоровья добавляют 4 силы умений.",
+          "Учитывается только доп. здоровье: базовое здоровье, которое чемпион получает с уровнями, ничего не дает."
+        ],
+        "tr": [
+          "30 yetenek gücü ve buna ek olarak ilave canının %4'ü kadar yetenek gücü kazanırsın.",
+          "500 ilave canla bu toplam 50 yetenek gücü eder; sonraki her 100 ilave can 4 yetenek gücü daha ekler.",
+          "Yalnızca ilave can sayılır: şampiyonunun seviye atlayarak kazandığı temel can hiçbir şey eklemez."
+        ],
+        "vi": [
+          "Nhận 30 SMPT, cộng thêm SMPT bằng 4% Máu cộng thêm của bạn.",
+          "Với 500 Máu cộng thêm, tổng cộng là 50 SMPT, và mỗi 100 Máu cộng thêm nữa cho thêm 4 SMPT.",
+          "Chỉ tính Máu cộng thêm: Máu cơ bản tướng nhận được khi lên cấp không tăng SMPT."
+        ]
+      }
     }
   }
 }
