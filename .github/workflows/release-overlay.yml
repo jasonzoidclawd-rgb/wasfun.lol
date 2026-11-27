@@ -158,7 +158,7 @@ jobs:
       - name: Run Rust tests
         if: steps.release.outputs.release == 'true'
         working-directory: overlay/src-tauri
-        run: cargo test
+        run: bash "$GITHUB_WORKSPACE/deploy/mac-mini/build-lock.sh" cargo test
 
       - name: Audit renderer artifacts
         if: steps.release.outputs.release == 'true'
