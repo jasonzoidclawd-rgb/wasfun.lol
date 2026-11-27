@@ -67,8 +67,20 @@ vanished=0
 while :; do
   waited=$SECONDS
   if ln -s "$TOKEN" "$LINK" 2>/dev/null; then
-    held=1
-    break
+    # BSD/macOS ln treats an existing directory at LINK as a destination
+    # directory and creates LINK/TOKEN. That is not the lock; verify the link
+    # itself before considering the slot acquired.
+    current=$(readlink "$LINK" 2>/dev/null || true)
+    if [ "$current" = "$TOKEN" ]; then
+      held=1
+      break
+    fi
+    nested=$LINK/$TOKEN
+    if [ "$(readlink "$nested" 2>/dev/null || true)" = "$TOKEN" ]; then
+      rm -f "$nested"
+    fi
+    say "cannot create $LINK as a lock symlink; refusing to run without the lock"
+    exit 75
   fi
   current=$(readlink "$LINK" 2>/dev/null || true)
   if [ -z "$current" ]; then
