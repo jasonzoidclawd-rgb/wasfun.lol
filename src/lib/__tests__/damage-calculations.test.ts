@@ -44,4 +44,32 @@ describe("computeDamageCalculation", () => {
     expect(result.targetArmor).toBe(120);
     expect(result.targetMR).toBe(75);
   });
+
+  test("penetration, crit and DPS follow the game's damage formulas", () => {
+    // worked by hand: armor 80 → ×(1 − 20%) = 64 → − 18 lethality = 46, so physical
+    // damage is ×100/146; magic resist 50 → ×(1 − 10%) = 45 → − 12 = 33, ×100/133.
+    // A crit is 200% base (the wiki's Critical strike page: back to 200% in V26.01)
+    // plus the 50% bonus; the average auto weighs it by the 25% crit chance.
+    const result = computeDamageCalculation(attackerStats, targetStats);
+    const auto = (200 * 100) / 146;
+
+    expect(result.effectiveArmor).toBe(46);
+    expect(result.armorMult).toBeCloseTo(100 / 146, 10);
+    expect(result.autoPhys).toBeCloseTo(auto, 10);
+    expect(result.critMult).toBe(2.5);
+    expect(result.critAutoPhys).toBeCloseTo(auto * 2.5, 10);
+    expect(result.avgAutoPhys).toBeCloseTo(auto * 1.375, 10);
+    expect(result.dps).toBeCloseTo(auto * 1.375 * 1.5, 10);
+    expect(result.effectiveMR).toBe(33);
+    expect(result.mrMult).toBeCloseTo(100 / 133, 10);
+  });
+
+  test("penetration never takes resistances below zero", () => {
+    const result = computeDamageCalculation({ ...attackerStats, lethality: 500, magicPenFlat: 500 }, targetStats);
+
+    expect(result.effectiveArmor).toBe(0);
+    expect(result.armorMult).toBe(1);
+    expect(result.effectiveMR).toBe(0);
+    expect(result.mrMult).toBe(1);
+  });
 });
