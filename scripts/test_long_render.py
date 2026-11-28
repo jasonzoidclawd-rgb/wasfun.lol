@@ -36,6 +36,29 @@ class LongRenderTest(unittest.TestCase):
             self.assertTrue(xs, "the focus square is not in the frame")
             self.assertLess(abs((xs[0] + xs[-1]) / 2 - lr.W / 2), 20)
 
+    def test_a_voiced_scene_is_captioned_with_its_line_unless_it_has_its_own_sub(self):
+        # Jason 2026-11-28: the long cut needs subtitles; only titles carried text before
+        self.assertEqual(lr.caption_text({"kind": "clip", "say": "A"}), "A")
+        # the first try paged the raw line and put "[[c:g1-talon-kills-qua" on screen (2026-11-28)
+        self.assertEqual(lr.caption_text({"kind": "clip", "say": "塔隆 *四連殺* [[c:g1-x]]。"}), "塔隆 四連殺。")
+        self.assertEqual(lr.caption_text({"kind": "clip", "say": "A", "sub": "B"}), "B")
+        self.assertIsNone(lr.caption_text({"kind": "clip"}))
+        self.assertIsNone(lr.caption_text({"kind": "title", "title": "T", "sub": "B", "say": "A"}))  # the title card shows it
+
+    def test_sound_effects_land_at_their_time_in_the_scene_sound(self):
+        filters, labels = lr.sfx_filters([{"at": 1.2, "sound": "a.wav", "volume": 0.5}, {"sound": "b.wav"}], 3)
+        self.assertEqual(filters[0], "[3:a]aresample=48000,volume=0.500,adelay=1200:all=1[x0]")
+        self.assertEqual(filters[1], "[4:a]aresample=48000,volume=1.000,adelay=0:all=1[x1]")
+        self.assertEqual(labels, ["x0", "x1"])
+        self.assertEqual(lr.mix_filter(["ga", "va", "x0"]), "[ga][va][x0]amix=inputs=3:normalize=0:duration=first[a]")
+        self.assertEqual(lr.mix_filter(["ga"]), "[ga]anull[a]")
+
+    def test_the_voice_bed_and_game_balance_matches_the_shorts(self):
+        # 2026-11-28: the long cut boosted the voice 6 dB over the Shorts' mix, so after loudness
+        # normalisation its music bed sat 6 dB lower; Jason asked for music on the long cut only
+        self.assertEqual(lr.VOICE_DB, 0)
+        self.assertAlmostEqual(10 ** (lr.UNDER_VOICE_DB / 20), lr.sr.GAME_UNDER_VOICE, delta=0.01)
+
     def test_every_line_a_viewer_reads_goes_through_the_ledger_check(self):
         board = {"scenes": [
             {"kind": "title", "title": "A", "sub": "B"},

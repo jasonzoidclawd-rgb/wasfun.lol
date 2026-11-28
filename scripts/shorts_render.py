@@ -84,6 +84,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
+CARD_NAME_SIZES = (50, 44, 38, 34, 30)  # card name sizes, largest first; a row shares one (2026-11-28)
 CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
 MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "
@@ -299,6 +300,17 @@ def card_row(count: int) -> tuple[int, list[int]]:
     width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
     gap = (W - count * width) // (count + 1)
     return width, [gap + index * (width + gap) for index in range(count)]
+
+
+def card_names(names: list[str], faces: list, width: float) -> tuple:
+    """One face for a whole row of card names, the largest (in order) that fits every name on at most two
+    lines broken only between words (Chinese may break anywhere), and each name's lines in it. Else the last face's wrap."""
+    for face in faces:
+        wrapped = [balanced(name, face.getlength, width) for name in names]
+        if all(len(lines) <= 2 and (" ".join(lines) == name or not name.isascii())
+               and all(face.getlength(line) <= width for line in lines) for name, lines in zip(names, wrapped)):
+            return face, wrapped
+    return faces[-1], [balanced(name, faces[-1].getlength, width) for name in names]
 
 
 def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
@@ -727,6 +739,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
     cache = work / "art"
     cache.mkdir(parents=True, exist_ok=True)
     huge, big, mid, small, tiny = (ImageFont.truetype(str(font), size) for size in (150, 96, 72, 50, 38))
+    name_faces = [ImageFont.truetype(str(font), size) for size in CARD_NAME_SIZES]
     headline_faces = [big] + [ImageFont.truetype(str(font), size) for size in (84, 72, 62)]
     measure = ImageDraw.Draw(Image.new("RGB", (8, 8)))
 
@@ -765,7 +778,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             y += box[3] - box[1] + 26
         return y
 
-    def card_image(card: dict, grow: float = 1.0):
+    def card_image(card: dict, grow: float = 1.0, row: list[str] | None = None):
         width, height = int(310 * grow), int(470 * grow)
         image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
@@ -773,8 +786,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         size = int(210 * grow)
         icon = art(card["image"]).convert("RGBA").resize((size, size))
         image.alpha_composite(icon, ((width - size) // 2, int(40 * grow)))
-        face = small if draw.textlength(card["name"], font=small) <= width - 30 else tiny
-        draw.text((width // 2, int(350 * grow)), card["name"], font=face, fill=WHITE, anchor="mm")
+        face, wrapped = card_names(row or [card["name"]], name_faces, width - 20)
+        lines = wrapped[(row or [card["name"]]).index(card["name"])]
+        draw.multiline_text((width // 2, int(350 * grow)), "\n".join(lines), font=face, fill=WHITE, anchor="mm", align="center", spacing=4)
         return image
 
     riot_faces: dict[tuple, ImageFont.FreeTypeFont] = {}
@@ -1067,10 +1081,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         elif scene.get("kind") == "cards":
             grow = card_row(len(scene["cards"]))[0] / 310
             plan["width"], plan["xs"] = card_row(len(scene["cards"]))
-            plan["cards"] = [card_image(card, grow) for card in scene["cards"]]
+            row = [card["name"] for card in scene["cards"]]
+            plan["cards"] = [card_image(card, grow, row) for card in scene["cards"]]
             plan["pads"], plan["body"] = [(0, 0)] * len(plan["cards"]), plan["cards"][0].size
             if "reveal" in scene:
-                plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18), (0, 0)
+                plan["chosen"], plan["chosen_pad"] = card_image(scene["cards"][scene["reveal"]], grow * 1.18, row), (0, 0)
                 plan["chosen_body"] = plan["chosen"].size
         elif scene.get("images"):
             side = icon_grid(len(scene["images"]))[0]

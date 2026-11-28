@@ -2158,5 +2158,29 @@
     "source_ref": "the Neon watch job input game-465747846.json:players[9].augments[0..3] (checked against the match file 2026-11-28)",
     "checked_at": "2026-11-28",
     "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-text-en",
+    "text": "Tooth Fairy: When you deal more than 25% of an enemy champion's Health in less than 2.5 seconds, they drop a Tooth; your Teeth give Lethality and Magic Penetration. Jeweled Bracelet: [an ability] can Critically Strike for 45% increased damage; gain 25% Critical Strike Chance. Blunt Force: Gain 20% Attack Damage. Get Excited!: Gain 100% Movement Speed and 15% Attack Speed for 4 seconds on takedown. The Collector: 50 Attack Damage, 10 Lethality, 25% Critical Strike Chance; your damage executes champions that are below 5% Health. Axiom Arc: 55 Attack Damage, 18 Lethality, 20 Ability Haste; when a champion that you damaged within 3 seconds dies, refund part of your Ultimate Ability's total cooldown. Infinity Edge: 75 Attack Damage, 25% Critical Strike Chance, 30% Critical Strike Damage. Death's Dance: part of damage taken is dealt to you over 3 seconds instead; when a champion that you damaged within 3 seconds dies, cleanse it and restore Health over 2 seconds. Edge of Night: 50 Attack Damage, 15 Lethality, 250 Health; grants a Spell Shield that blocks the next enemy Ability.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment and item tooltips in public/data/game-tooltips/en.json (CommunityDragon, structural patch 26.23), looked up by the augment and item ids in the Neon watch job input game-464847347.json players[2], read 2026-11-28.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-text-en",
+    "text": "Goliath: Become large, gaining 35% Health and 15% Adaptive Force. Steel Your Heart: QUEST: Possess Heartsteel with 300+ stacks. REWARD: Multiply your Heartsteel stacks by 3. Impassable: Gain the Aftershock and Glacial Augment Keystone Runes. Apex Inventor: Gain 100 Item Haste (equivalent to 50% Item CDR). Heartsteel: 900 Health; if an enemy champion is nearby for 3 seconds, your next Attack against them deals bonus physical damage and grants 10% of the damage as max Health; for each 1000 max Health, gain 3% increased size, up to 30%. Unending Despair: every 4 seconds while in combat with champions, deal magic damage to nearby enemy champions and heal for 250% of the damage dealt. Spirit Visage: Heals and Shields on you are increased by 25%. Thornmail: when struck by an Attack, deal magic damage to the attacker and apply 40% Wounds for 3 seconds if they are a champion.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment and item tooltips in public/data/game-tooltips/en.json (CommunityDragon, structural patch 26.23), looked up by the augment and item ids in the Neon watch job input game-465716874.json players[9], read 2026-11-28.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-text-en",
+    "text": "Group Hug: Healing or Shielding an allied champion with [an ability] casts that spell again on 2 other nearby allied champions. Twin Fire: On ability damage, fire missiles that deal magic damage each; gain 25% Critical Strike Chance. Bread and Cheese: Your [ability] gains 100 Ability Haste. Infernal Conduit: Your Abilities apply an infinitely stacking Burn; all your Burn effects lower your basic Ability Cooldowns when they damage enemy champions. Blackfire Torch: damaging Abilities deal bonus magic damage per second for 3 seconds. Liandry's Torment: damaging Abilities burn enemies for 2% max Health magic damage per second for 3 seconds. Shadowflame: magic and true damage Critically Strike enemies below 40% Health. Rabadon's Deathcap: increases your total Ability Power by 30%. Bloodletter's Curse: magic damage from abilities reduces champions' Magic Resist by 7.5% (stacks 4 times).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment and item tooltips in public/data/game-tooltips/en.json (CommunityDragon, structural patch 26.23), looked up by the augment and item ids in the Neon watch job input game-465747846.json players[8], read 2026-11-28.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
   }
 ]
