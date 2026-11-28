@@ -189,11 +189,14 @@ def title_image(scene: dict, font: Path, path: Path) -> Path:
 
     image = Image.new("RGBA", (W, H), (0, 0, 0, 120))
     draw = ImageDraw.Draw(image)
-    big, small = ImageFont.truetype(str(font), 120), ImageFont.truetype(str(font), 56)
     title = sr.spoken(scene["title"])
+    fits = lambda text, size: draw.textlength(text, font=ImageFont.truetype(str(font), size)) <= W - 160
+    big = ImageFont.truetype(str(font), next((size for size in range(120, 40, -4) if fits(title, size)), 40))
+    sub = sr.spoken(scene.get("sub") or "")
+    small = ImageFont.truetype(str(font), next((size for size in range(56, 24, -2) if fits(sub, size)), 24))
     draw.text((W / 2, H / 2 - 40), title, font=big, fill=GOLD + (255,), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0, 255))
     if scene.get("sub"):
-        draw.text((W / 2, H / 2 + 90), sr.spoken(scene["sub"]), font=small, fill=WHITE + (255,), anchor="mm",
+        draw.text((W / 2, H / 2 + 90), sub, font=small, fill=WHITE + (255,), anchor="mm",
                   stroke_width=4, stroke_fill=(0, 0, 0, 255))
     image.save(path)
     return path

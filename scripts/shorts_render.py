@@ -1109,7 +1109,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
             current = plan["subs"][-1][2]
         if current and not (plan["scene"].get("card") or plan["scene"].get("hook")):  # a card takes the caption's place
-            centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
+            y = 1400 if plan["scene"].get("kind") == "clip" else 1330
+            if plan["scene"].get("kind") == "cards":  # a wrapped line grows upward, clear of the corner tag
+                lines = balanced(current, lambda value: draw.textlength(value, font=mid), W - 120)
+                y -= (len(lines) - 1) * (draw.textbbox((0, 0), "國", font=mid)[3] + 26)
+            centered(draw, y, current, mid, WHITE, stroke=7, marks=plan["marks"])
 
     def place(frame, image, x: float, y: float) -> None:
         """alpha_composite that lets the image hang off the frame's edges."""

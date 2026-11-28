@@ -59,6 +59,20 @@ class LongRenderTest(unittest.TestCase):
         self.assertEqual(lr.VOICE_DB, 0)
         self.assertAlmostEqual(10 ** (lr.UNDER_VOICE_DB / 20), lr.sr.GAME_UNDER_VOICE, delta=0.01)
 
+    def test_a_long_title_and_sub_shrink_to_fit_the_frame(self):
+        from PIL import Image
+
+        font = Path("/System/Library/Fonts/STHeiti Medium.ttc")
+        if not font.exists():
+            self.skipTest("needs a CJK font")
+        with tempfile.TemporaryDirectory() as folder:
+            path = lr.title_image({"title": "第三章｜純坦墨菲特 46 殺 192,908 傷，六件防禦裝",
+                                   "sub": "剛普朗克 51,801 傷 ｜ 吉茵珂絲 57,864 傷 ｜ 墨菲特 192,908 傷 ｜ 薩科 252,761 傷"},
+                                  font, Path(folder) / "t.png")
+            image = Image.open(path).convert("RGBA")
+        edges = list(image.crop((0, 0, 60, lr.H)).getdata()) + list(image.crop((lr.W - 60, 0, lr.W, lr.H)).getdata())
+        self.assertLess(max(max(pixel[:3]) for pixel in edges), 60)
+
     def test_panel_text_wraps_between_characters_but_keeps_numbers_whole(self):
         lines = lr.panel_lines("900 生命、100% 基礎生命回復；每有1000最大生命，體型變大3%。", len, 9)
         self.assertEqual("".join(lines), "900 生命、100% 基礎生命回復；每有1000最大生命，體型變大3%。")

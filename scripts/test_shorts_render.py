@@ -344,6 +344,26 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertLess(max(max(pixel) for pixel in corner(None)), 60)
         self.assertGreater(max(min(pixel) for pixel in corner("依外掛紀錄重繪")), 200)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists(), "needs ffmpeg and a CJK font")
+    def test_a_wrapped_card_caption_grows_upward_clear_of_the_corner_tag(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            Image.new("RGB", (64, 64), (40, 90, 200)).save(work / "icon.png")
+            cards = [{"image": "icon.png", "name": name} for name in ("甲", "乙", "丙")]
+            scene = {"kind": "cards", "seconds": 1.5, "cards": cards, "tag": "依外掛紀錄重繪",
+                     "sub": "裝備出傲慢、蒐集者、奪魄之鐮"}
+            out = work / "out.mp4"
+            (work / "tmp").mkdir()
+            render.render({"header": ["一", "二"], "scenes": [scene]}, out, Path(CJK_FONT), work / "tmp", work)
+            still = work / "f.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
+            frame = Image.open(still).convert("RGB")
+        # the tag's row, left of the tag, stays dark: the caption's second line sits above it
+        self.assertLess(max(max(pixel) for pixel in frame.crop((40, 1450, 560, 1510)).getdata()), 60)
+        self.assertGreater(max(min(pixel) for pixel in frame.crop((40, 1250, 1040, 1440)).getdata()), 200)
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
                          and importlib.util.find_spec("PIL"), "needs ffmpeg, Pillow and a CJK font")
     def test_a_header_board_plays_the_clip_sound_under_a_fixed_title(self):
