@@ -55,7 +55,7 @@ The project lead (`deploy/mac-mini/project-lead.sh`) opens pull requests from
 release or data secrets. So `ci.yml` sends those pull requests to a third
 runner, `mac-mini-ci-pr` (label `wasfun-ci-pr`), which runs as the user `cipr`:
 its own group (not staff), its own tool cache, no secret any workflow uses.
-`overlay-builds.yml` and `android-app.yml` skip lead branches.
+`overlay-builds.yml` skips lead branches.
 `workflow-lead-pr-runner.test.ts` pins this. Until the runner exists, lead pull
 requests wait in the queue; they never fall back to `ci`. Setup, from the
 owner's account (asks for the Mac password):
