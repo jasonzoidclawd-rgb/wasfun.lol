@@ -2942,85 +2942,89 @@
       "basis": [
         {
           "wiki": [
-            "The cooldown of one of your champion's abilities is no longer affected by ability haste"
+            "The cooldown of one of your champion's abilities is no longer affected by ability haste",
+            "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+            "Dashing, Pursuit of Haste"
           ]
         },
         {
           "wiki": [
-            "that ability now deals 7.5% increased damage per 10 ability haste you have"
+            "that ability now deals 7.5% increased damage per 10 ability haste you have",
+            "These same sources of haste will also not count for the damage increase ratio"
           ]
         },
         {
           "wiki": [
-            "7.5% increased damage per 10 ability haste"
+            "7.5% increased damage per 10 ability haste",
+            "These same sources of haste will also not count for the damage increase ratio"
           ]
         }
       ],
       "points": {
         "en": [
-          "One of your abilities no longer gets a shorter cooldown from ability haste.",
-          "In return, that ability deals 7.5% more damage per 10 ability haste you have.",
-          "With 100 ability haste, that ability deals 75% more damage, so ability haste now adds to its damage instead of lowering its cooldown."
+          "Ability haste no longer shortens one of your abilities' cooldown. Basic ability haste and haste from augments such as Dashing or Pursuit of Haste still do.",
+          "In return, that ability deals 7.5% more damage per 10 ability haste you have; the haste that still shortens its cooldown does not count toward this.",
+          "With 100 ability haste, not counting that haste, the ability deals 75% more damage."
         ],
         "zh-TW": [
-          "你的其中一個技能，冷卻時間不再受技能加速縮短。",
-          "作為交換，你每有 10 技能加速，這個技能的傷害就提高 7.5%。",
-          "有 100 技能加速時，這個技能多造成 75% 傷害；技能加速對它來說變成加傷害，而不是減冷卻。"
+          "技能加速不再縮短你其中一個技能的冷卻；基本技能加速，以及衝鋒、疾速追擊這類增幅裝置給的加速仍然有效。",
+          "作為交換，你每有 10 技能加速，這個技能的傷害就提高 7.5%；仍能縮短它冷卻的那些加速不算在內。",
+          "不算那些加速、有 100 技能加速時，這個技能多造成 75% 傷害。"
         ],
         "zh-CN": [
-          "你的其中一个技能，冷却时间不再受技能急速缩短。",
-          "作为交换，你每有 10 技能急速，这个技能的伤害就提高 7.5%。",
-          "有 100 技能急速时，这个技能多造成 75% 伤害；技能急速对它来说变成加伤害，而不是减冷却。"
+          "技能急速不再缩短你其中一个技能的冷却；基础技能急速，以及全凭身法、急速之追求这类强化符文给的急速仍然有效。",
+          "作为交换，你每有 10 技能急速，这个技能的伤害就提高 7.5%；仍能缩短它冷却的那些急速不算在内。",
+          "不算那些急速、有 100 技能急速时，这个技能多造成 75% 伤害。"
         ],
         "ja": [
-          "スキルひとつのクールダウンが、スキルヘイストで短くならなくなる。",
-          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。",
-          "スキルヘイスト100なら、そのスキルのダメージは75%増える。スキルヘイストはクールダウン短縮ではなくダメージ増加として働く。"
+          "スキルヘイストでスキルひとつのクールダウンが短くならなくなる。通常スキルヘイストと、疾走や素早さの追求などのオーグメントによるヘイストは引き続き効く。",
+          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。クールダウンを短くするほうのヘイストはこれに数えない。",
+          "それらのヘイストを除いてスキルヘイスト100なら、そのスキルのダメージは75%増える。"
         ],
         "ko": [
-          "스킬 하나의 재사용 대기시간이 더 이상 스킬 가속으로 줄어들지 않습니다.",
-          "대신 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다.",
-          "스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어나므로, 스킬 가속이 재사용 대기시간 대신 피해량을 올려 줍니다."
+          "스킬 가속이 더 이상 스킬 하나의 재사용 대기시간을 줄이지 않습니다. 기본 스킬 가속과 돌진, 가속 추구 같은 증강이 주는 가속은 여전히 줄여 줍니다.",
+          "대신 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다. 재사용 대기시간을 계속 줄여 주는 가속은 여기에 포함되지 않습니다.",
+          "그런 가속을 빼고 스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어납니다."
         ],
         "de": [
-          "Eine deiner Fähigkeiten erhält durch Fähigkeitstempo keine kürzere Abklingzeit mehr.",
-          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden.",
-          "Mit 100 Fähigkeitstempo verursacht diese Fähigkeit 75 % mehr Schaden: Fähigkeitstempo erhöht bei ihr also den Schaden, statt die Abklingzeit zu verkürzen."
+          "Fähigkeitstempo verkürzt die Abklingzeit einer deiner Fähigkeiten nicht mehr. Fähigkeitstempo für Standardfähigkeiten und Tempo aus Augments wie Ungestüm oder Streben nach Hast wirken weiterhin.",
+          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden; das Tempo, das ihre Abklingzeit weiter verkürzt, zählt dabei nicht.",
+          "Mit 100 Fähigkeitstempo, dieses Tempo nicht mitgezählt, verursacht die Fähigkeit 75 % mehr Schaden."
         ],
         "es": [
-          "Una de tus habilidades ya no reduce su enfriamiento con la aceleración de habilidad.",
-          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas.",
-          "Con 100 de aceleración de habilidad, esa habilidad inflige un 75% más de daño, así que la aceleración le suma daño en vez de bajar su enfriamiento."
+          "La aceleración de habilidad ya no reduce el enfriamiento de una de tus habilidades. La aceleración de habilidades básicas y la de aumentos como Destellante o Buscando la Aceleración sí lo siguen reduciendo.",
+          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas; la aceleración que sigue reduciendo su enfriamiento no cuenta.",
+          "Con 100 de aceleración de habilidad, sin contar esa aceleración, la habilidad inflige un 75% más de daño."
         ],
         "fr": [
-          "Le délai de récupération d'une de vos compétences n'est plus réduit par l'accélération de compétence.",
-          "En échange, cette compétence inflige 7,5% de dégâts en plus par tranche de 10 d'accélération de compétence.",
-          "Avec 100 d'accélération de compétence, elle inflige 75% de dégâts en plus : l'accélération augmente ses dégâts au lieu de réduire son délai de récupération."
+          "L'accélération de compétence ne réduit plus le délai de récupération d'une de vos compétences. L'accélération des compétences de base et celle d'augments comme Ruée des braves ou Quête de hâte continuent de le réduire.",
+          "En échange, cette compétence inflige 7,5% de dégâts en plus par tranche de 10 d'accélération de compétence ; l'accélération qui réduit encore son délai ne compte pas.",
+          "Avec 100 d'accélération de compétence, sans compter celle-là, la compétence inflige 75% de dégâts en plus."
         ],
         "pl": [
-          "Czas odnowienia jednej z twoich umiejętności nie jest już skracany przez przyspieszenie umiejętności.",
-          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
-          "Przy 100 pkt. przyspieszenia umiejętności zadaje o 75% więcej obrażeń, więc przyspieszenie zwiększa jej obrażenia zamiast skracać czas odnowienia."
+          "Przyspieszenie umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności. Przyspieszenie podstawowych umiejętności i przyspieszenie z ulepszeń takich jak Skoczność czy Pogoń za Przyspieszeniem nadal go skraca.",
+          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności; przyspieszenie, które nadal skraca jej odnowienie, się nie liczy.",
+          "Przy 100 pkt. przyspieszenia umiejętności, nie licząc tamtego przyspieszenia, umiejętność zadaje o 75% więcej obrażeń."
         ],
         "pt-BR": [
-          "O Tempo de Recarga de uma das suas habilidades não é mais reduzido por Aceleração de Habilidade.",
-          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver.",
-          "Com 100 de Aceleração de Habilidade, ela causa 75% a mais de dano, então a Aceleração aumenta o dano dela em vez de reduzir a recarga."
+          "A Aceleração de Habilidade não reduz mais a recarga de uma das suas habilidades. A Aceleração de Habilidades Básicas e a de Aumentos como Avançar ou Busca por Aceleração continuam reduzindo.",
+          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver; a Aceleração que ainda reduz a recarga dela não conta.",
+          "Com 100 de Aceleração de Habilidade, sem contar essa Aceleração, a habilidade causa 75% a mais de dano."
         ],
         "ru": [
-          "Ускорение умений больше не сокращает перезарядку одного из ваших умений.",
-          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений.",
-          "При 100 ускорения умений оно наносит на 75% больше урона, так что ускорение повышает его урон, а не сокращает перезарядку."
+          "Ускорение умений больше не сокращает перезарядку одного из ваших умений. Ускорение обычных умений и ускорение от аугментов вроде «Стремительность» или «Жажда ускорения» по-прежнему ее сокращают.",
+          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений; ускорение, которое все еще сокращает его перезарядку, не учитывается.",
+          "При 100 ускорения умений без учета этого ускорения умение наносит на 75% больше урона."
         ],
         "tr": [
-          "Yeteneklerinden birinin bekleme süresi artık yetenek hızıyla kısalmaz.",
-          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir.",
-          "100 yetenek hızıyla bu yetenek %75 fazla hasar verir; yani yetenek hızı onun bekleme süresini kısaltmak yerine hasarını artırır."
+          "Yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltmaz. Temel yetenek hızı ve Atılgan ya da Sürat Peşinde gibi güçlendirmelerin verdiği hız hâlâ kısaltır.",
+          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir; bekleme süresini hâlâ kısaltan hız buna sayılmaz.",
+          "O hız sayılmadan 100 yetenek hızıyla yetenek %75 fazla hasar verir."
         ],
         "vi": [
-          "Một kỹ năng của bạn không còn được Điểm Hồi Kỹ Năng giảm thời gian hồi chiêu.",
-          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương.",
-          "Với 100 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 75% sát thương, nên Điểm Hồi Kỹ Năng tăng sát thương của nó thay vì giảm hồi chiêu."
+          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một kỹ năng của bạn. Điểm Hồi Kỹ Năng Cơ Bản và điểm hồi từ các lõi như Thân Thủ Lả Lướt hay Theo Đuổi Tốc Độ vẫn giảm được.",
+          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương; phần điểm hồi vẫn giảm hồi chiêu của nó không được tính.",
+          "Với 100 Điểm Hồi Kỹ Năng, không tính phần đó, kỹ năng gây thêm 75% sát thương."
         ]
       }
     },
