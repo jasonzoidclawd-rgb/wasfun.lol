@@ -1,0 +1,190 @@
+{
+  "header": [
+    "Jinx: *6 kills in 18.2 seconds* [[c:jx-kill-750-hexa]]",
+    "Weapon of Destiny + Get Excited! [[c:jx-aug-names]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "A triple kill 0.17 seconds after she died! Even better: six kills in 18 seconds![[c:jx-kill-821-triple]][[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 7.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Final items and augments (Riot game data)",
+      "seconds": 6.0,
+      "say": "Weapon of Destiny grows with takedowns, and she had 53. Get Excited! adds speed. Plus Transmute: Chaos and Shrink Ray.[[c:jx-stats]][[c:jx-aug-names]][[c:jx-aug-destiny-text]][[c:jx-aug-excited-text]]",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_small.png",
+          "name": "Weapon of Destiny",
+          "text": "Your first Legendary Item becomes the Weapon of Destiny, gaining increased stats for every earned champion takedown.[[c:jx-aug-destiny-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+          "name": "Get Excited!",
+          "text": "Increase Movement Speed and Attack Speed for 4 seconds on takedown.[[c:jx-aug-excited-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutechaos_small.png",
+          "name": "Transmute: Chaos",
+          "text": "Gain 2 random Augments.[[c:jx-aug-chaos-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shrinkray_small.png",
+          "name": "Shrink Ray"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_marksman_t3_runaans.png",
+          "name": "Runaan's Hurricane",
+          "text": "Attacks fire bolts at 2 additional enemies near the target. Each bolt deals physical damage and applies On-Hit effects.[[c:jx-item-runaan-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6672_marksman_t4_behemothslayer.png",
+          "name": "Kraken Slayer",
+          "text": "Every third Attack deals bonus physical damage On-Hit, increased based on their missing Health.[[c:jx-item-kraken-en]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-345.webm",
+      "from": 2.0,
+      "seconds": 2.9,
+      "say": "Five minutes in, she downs the enemy tank.[[c:jx-stats]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-345.webm",
+      "from": 4.9,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 2.5,
+      "seconds": 3.5,
+      "say": "Then: six kills in 18.2 seconds![[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 6.0,
+      "seconds": 4.9,
+      "say": "Runaan's Hurricane bolts plus Kraken Slayer's third hit: three down at once![[c:jx-item-runaan]][[c:jx-item-kraken]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 10.9,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 13.5,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 15.5,
+      "seconds": 4.4,
+      "say": "After the quadra, a rocket chases down the enemy marksman: penta kill![[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 19.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 23.0,
+      "seconds": 2.9,
+      "say": "The tank respawns and dies again: kill six![[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 25.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-1069.webm",
+      "from": 19.0,
+      "seconds": 3.9
+    }
+  ],
+  "end": {
+    "title": "Weapon of Destiny + Get Excited! [[c:jx-aug-names]]",
+    "say": "Weapon of Destiny and Get Excited! on Jinx. First item: Yun Tal Wildarrows or Kraken Slayer? Tell us below![[c:jx-aug-names]][[c:jx-items]]",
+    "line": "Yun Tal Wildarrows or Kraken Slayer? Tell us below![[c:jx-items]]"
+  }
+}

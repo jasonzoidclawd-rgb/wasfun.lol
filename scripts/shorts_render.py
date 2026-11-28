@@ -84,7 +84,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
-CARD_NAME_SIZES = (50, 44, 38, 34, 30)  # card name sizes, largest first; a row shares one (2026-11-28)
+CARD_NAME_SIZES = (50, 44, 38, 34, 30, 27, 24, 22, 20)  # card name sizes, largest first; a row shares one (2026-11-28; 27-20 so six cards keep whole words)
 CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
 MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "

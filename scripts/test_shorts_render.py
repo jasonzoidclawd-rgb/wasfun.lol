@@ -466,6 +466,16 @@ class ShortsRenderTests(unittest.TestCase):
                 self.assertEqual(" ".join(lines), name)  # breaks only between words
                 self.assertTrue(all(face.getlength(line) <= width for line in lines), (name, lines))
                 self.assertLessEqual(len(lines), 2)
+        # 2026-11-29 six-games EN: a row of six broke "Revoluti/on", "Decim/ation" and "Colle/ctor" mid-word
+        width6 = render.card_row(6)[0] - 20
+        for row in (["Shark Bait", "Ultimate Revolution", "Endless Decimation", "Flashy", "Hubris", "The Collector"],
+                    ["Back To Basics", "Big Shot", "Forged By The Master", "Double Tap", "Essence Reaver", "The Collector"],
+                    ["Armored Impact", "Lil' Extra Help", "The Boom and the Bass", "Ultimate Unstoppable", "Jak'Sho, The Protean", "Unending Despair"]):
+            face, wrapped = render.card_names(row, faces, width6)
+            for name, lines in zip(row, wrapped):
+                self.assertEqual(" ".join(lines), name)
+                self.assertTrue(all(face.getlength(line) <= width6 for line in lines), (name, lines))
+                self.assertLessEqual(len(lines), 2)
         face, wrapped = render.card_names(["斷頭台", "超級大腦", "聚寶盆"], faces, render.card_row(3)[0] - 20)
         self.assertEqual((face, wrapped), (faces[0], [["斷頭台"], ["超級大腦"], ["聚寶盆"]]))  # three cards: unchanged
 

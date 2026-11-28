@@ -1,0 +1,682 @@
+{
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "clip": "gangplank-943.webm",
+      "from": 0.0,
+      "seconds": 7.0,
+      "title": "ARAM Mayhem 26.23: four games [[c:gp-stats]][[c:jx-stats]][[c:mp-stats]][[c:sh-stats]]",
+      "sub": "Gangplank 51,801 dmg [[c:gp-stats]] | Jinx 57,864 dmg [[c:jx-stats]] | Malphite 192,908 dmg [[c:mp-stats]] | Shaco 252,761 dmg [[c:sh-stats]]",
+      "say": "Four wild ARAM Mayhem games from patch 26.23, from 51,801 damage up to 252,761. Every item and augment, broken down![[c:gp-stats]][[c:jx-stats]][[c:mp-stats]][[c:sh-stats]]"
+    },
+    {
+      "kind": "title",
+      "clip": "gangplank-943.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "title": "Chapter 1 | Gangplank 51,801 damage [[c:gp-stats]]",
+      "sub": "22/7/20, 40% ahead of second [[c:gp-stats]] | Back To Basics [[c:gp-aug-names]]",
+      "say": "Game one: Gangplank, 22 kills and a game-high 51,801 damage. Back To Basics means no ultimate. Built Essence Reaver, The Collector and Hubris.[[c:gp-stats]][[c:gp-aug-names]][[c:gp-aug-basics-text]][[c:gp-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 2.0,
+      "seconds": 7.9,
+      "say": "Seven minutes in, under the outer turret, a barrel chain takes two in four seconds: double kill![[c:gp-kill-428-double]]",
+      "panel": {
+        "title": "Gangplank's augments",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+            "name": "Back To Basics",
+            "text": "Gain increased Ability Damage, Healing, Shielding, and Ability Haste, but you cannot use your Ultimate Ability.[[c:gp-aug-basics-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+            "name": "Big Shot",
+            "text": ""
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/forgedbythemaster_small.png",
+            "name": "Forged By The Master",
+            "text": ""
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+            "name": "Double Tap",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 9.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "In their base, a barrel chain kills the enemy marksman![[c:gp-kill-948-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 5.9,
+      "seconds": 2.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 8.0,
+      "seconds": 4.9,
+      "say": "He turns on the enemy mage. The Collector executes below 5% Health![[c:gp-item-collector]][[c:gp-kill-948-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 12.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 15.4,
+      "seconds": 8.5,
+      "say": "Essence Reaver: after each ability, his next attack hits harder. The third enemy falls: an in-base triple kill![[c:gp-item-er]][[c:gp-kill-948-triple]]",
+      "panel": {
+        "title": "Gangplank's core items",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "Essence Reaver",
+            "text": "After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit.[[c:gp-item-er-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "The Collector",
+            "text": "Your damage executes champions that are below 5% Health.[[c:gp-item-collector-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "Hubris",
+            "text": "Gain temporary AD based on champion kills on kill.[[c:gp-item-hubris-en]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 23.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 4.5,
+      "seconds": 4.4,
+      "say": "One last kill, he's executed, and the enemy Nexus explodes![[c:gp-endgame-exec]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 8.9,
+      "seconds": 6.6
+    },
+    {
+      "kind": "title",
+      "clip": "jinx-745.webm",
+      "from": 0.0,
+      "seconds": 8.5,
+      "title": "Chapter 2 | Jinx: 6 kills in 18.2 seconds [[c:jx-kill-750-hexa]]",
+      "sub": "27/12/26, 57,864 damage [[c:jx-stats]] | Weapon of Destiny + Get Excited! [[c:jx-aug-names]]",
+      "say": "Game two: Jinx, 27 kills and 57,864 damage. Augments: Weapon of Destiny, Get Excited!, Transmute: Chaos, Shrink Ray. Core: Runaan's Hurricane and Kraken Slayer.[[c:jx-stats]][[c:jx-aug-names]][[c:jx-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-681.webm",
+      "from": 1.8,
+      "seconds": 4.1,
+      "say": "A double kill in 0.4 seconds, at low health![[c:jx-kill-686-double]]",
+      "panel": {
+        "title": "Jinx's augments",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_small.png",
+            "name": "Weapon of Destiny",
+            "text": "Your first Legendary Item becomes the Weapon of Destiny, gaining increased stats for every earned champion takedown.[[c:jx-aug-destiny-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+            "name": "Get Excited!",
+            "text": "Increase Movement Speed and Attack Speed for 4 seconds on takedown.[[c:jx-aug-excited-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutechaos_small.png",
+            "name": "Transmute: Chaos",
+            "text": "Gain 2 random Augments.[[c:jx-aug-chaos-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shrinkray_small.png",
+            "name": "Shrink Ray",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-681.webm",
+      "from": 5.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 2.5,
+      "seconds": 3.5,
+      "say": "Then the peak: six kills in 18.2 seconds![[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 6.0,
+      "seconds": 4.9,
+      "say": "Runaan's Hurricane bolts plus Kraken Slayer's third hit: three down at once![[c:jx-item-runaan]][[c:jx-item-kraken]]",
+      "panel": {
+        "title": "Jinx's core items",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_marksman_t3_runaans.png",
+            "name": "Runaan's Hurricane",
+            "text": "Attacks fire bolts at 2 additional enemies near the target. Each bolt deals physical damage and applies On-Hit effects.[[c:jx-item-runaan-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6672_marksman_t4_behemothslayer.png",
+            "name": "Kraken Slayer",
+            "text": "Every third Attack deals bonus physical damage On-Hit, increased based on their missing Health.[[c:jx-item-kraken-en]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 10.9,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 13.5,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 15.5,
+      "seconds": 4.4,
+      "say": "After the quadra, a rocket chases down the enemy marksman: penta kill![[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 19.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 23.0,
+      "seconds": 2.9,
+      "say": "The tank respawns and dies again: kill six![[c:jx-kill-750-hexa]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 25.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "Under a minute later, a triple kill, 0.17 seconds after she died![[c:jx-kill-821-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 7.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-1069.webm",
+      "from": 19.0,
+      "seconds": 3.9
+    },
+    {
+      "kind": "title",
+      "clip": "malphite-1298.webm",
+      "from": 1.0,
+      "seconds": 8.5,
+      "title": "Chapter 3 | Full-tank Malphite: 46 kills, 192,908 damage [[c:mp-stats]][[c:mp-items]]",
+      "sub": "46/16/33, best streak 13 [[c:mp-stats]] | Six defensive items [[c:mp-items]]",
+      "say": "Game three: Malphite, 46 kills and 192,908 damage with six defensive items. Augments: The Boom and the Bass, Ultimate Unstoppable, Armored Impact, Lil' Extra Help.[[c:mp-stats]][[c:mp-items]][[c:mp-aug-names]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "His ult lands: a double kill in 0.2 seconds, solo![[c:mp-kill-879]]",
+      "panel": {
+        "title": "Malphite's augments",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_small.png",
+            "name": "The Boom and the Bass",
+            "text": "After casting an Ability, your next Attack is faster, deals bonus magic damage, and grants you decaying Move Speed.[[c:mp-aug-boom-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
+            "name": "Ultimate Unstoppable",
+            "text": "After using your Ultimate, you become immune to crowd control for 3 seconds. (8 second Cooldown).[[c:mp-aug-ult-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/armoredimpact_small.png",
+            "name": "Armored Impact",
+            "text": ""
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "Lil' Extra Help",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 5.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 2.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 4.0,
+      "seconds": 3.9,
+      "say": "At 21 minutes, his 13-kill streak starts with the enemy mage.[[c:mp-kill-1306-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 7.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 10.4,
+      "seconds": 2.5,
+      "say": "Then the support and assassin, together![[c:mp-kill-1306-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 12.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 16.0,
+      "seconds": 4.9,
+      "say": "He chases the fourth for a quadra kill, and survives until 29 minutes![[c:mp-kill-1306-quadra]]",
+      "panel": {
+        "title": "Malphite's core tank items",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6665_tank_t4_jakshotheprotean.png",
+            "name": "Jak'Sho, The Protean",
+            "text": "After 5 seconds of champion combat, increase your bonus Armor and Magic Resist by 30% until end of combat.[[c:mp-item-jaksho-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+            "name": "Unending Despair",
+            "text": "Every 4 seconds while in combat with champions, deal magic damage to nearby enemy champions and heal for 250% of the damage dealt.[[c:mp-item-unending-en]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 20.9,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "At the enemy Nexus, another solo double kill![[c:mp-kill-1410-double]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 5.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-2012.webm",
+      "from": 14.8,
+      "seconds": 4.9
+    },
+    {
+      "kind": "title",
+      "clip": "shaco-2108.webm",
+      "from": 0.0,
+      "seconds": 8.5,
+      "title": "Chapter 4 | Shaco: 66 kills, 252,761 damage [[c:sh-stats]]",
+      "sub": "66/19/36, 6 triple kills [[c:sh-stats]] | Shark Bait + Ultimate Revolution [[c:sh-aug-names]]",
+      "say": "Game four: Shaco, 66 kills in 39 minutes and a game-high 252,761 damage. Hubris, The Collector, Essence Reaver, with Shark Bait, Ultimate Revolution, Endless Decimation and Flashy.[[c:sh-stats]][[c:sh-items]][[c:sh-aug-names]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 3.0,
+      "seconds": 3.9,
+      "say": "At 13 minutes, the famous one: he picks off the enemy marksman.[[c:sh-kill-804-postmortem]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 6.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 8.9,
+      "seconds": 6.0,
+      "say": "He dies, the Shark Bait shark chomps nearby enemies: two more kills while dead, a triple![[c:sh-aug-shark-text]][[c:sh-kill-804-postmortem]]",
+      "panel": {
+        "title": "Shaco's augments",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fishbait_small.png",
+            "name": "Shark Bait",
+            "text": "A few seconds after death, a shark chomps all nearby enemies. You can move after death to aim the shark attack.[[c:sh-aug-shark-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_small.png",
+            "name": "Ultimate Revolution",
+            "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).[[c:sh-aug-ultrev-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/endlessdecimate_small.png",
+            "name": "Endless Decimation",
+            "text": "While in combat, Autocast a circular axe that deals physical damage. Enemies on the outer edge take additional damage and heal you.[[c:sh-aug-decimation-text-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/flashy_small.png",
+            "name": "Flashy",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 14.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "At 32 minutes, outside the inhibitor turret: a solo triple kill in 5.4 seconds![[c:sh-kill-1922-solo-triple]]",
+      "panel": {
+        "title": "Shaco's core items",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "Hubris",
+            "text": "Gain temporary AD based on champion kills on kill.[[c:gp-item-hubris-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "Essence Reaver",
+            "text": "After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit.[[c:gp-item-er-en]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 7.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 9.9,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 18.0,
+      "seconds": 2.9,
+      "say": "35 minutes: one more solo kill at the Nexus![[c:sh-kill-2113-chain]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 20.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 3.1,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2342.webm",
+      "from": 10.5,
+      "seconds": 5.3
+    },
+    {
+      "kind": "title",
+      "clip": "shaco-2342.webm",
+      "from": 0.0,
+      "seconds": 10.0,
+      "title": "Which build would you try first?",
+      "sub": "Full-tank Malphite [[c:mp-items]] | Back To Basics Gangplank [[c:gp-aug-names]] | Weapon of Destiny Jinx [[c:jx-aug-names]] | Crit Hubris Shaco [[c:sh-items]]",
+      "say": "Full-tank Malphite, Back To Basics Gangplank, Weapon of Destiny Jinx, or crit Hubris Shaco: which would you try first? Tell us in the comments, and check the link for full 26.23 item and augment data![[c:mp-items]][[c:gp-aug-names]][[c:jx-aug-names]][[c:sh-items]]"
+    }
+  ]
+}

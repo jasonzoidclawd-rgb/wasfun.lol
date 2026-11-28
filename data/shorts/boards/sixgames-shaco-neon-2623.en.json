@@ -1,0 +1,162 @@
+{
+  "header": [
+    "Shaco: *66 kills, 252,761 damage* [[c:sh-stats]]",
+    "Solo triple kill in 5.4 seconds [[c:sh-kill-1922-solo-triple]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "66 kills, the game's top damage, and a solo triple kill in 5.4 seconds![[c:sh-stats]][[c:sh-kill-1922-solo-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 7.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 9.9,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Final items and augments (Riot game data)",
+      "seconds": 6.5,
+      "say": "Items: Hubris, The Collector, Essence Reaver and more. Augments: Shark Bait, Ultimate Revolution, Endless Decimation, Flashy.[[c:sh-items]][[c:sh-aug-names]]",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fishbait_small.png",
+          "name": "Shark Bait",
+          "text": "A few seconds after death, a shark chomps all nearby enemies. You can move after death to aim the shark attack.[[c:sh-aug-shark-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_small.png",
+          "name": "Ultimate Revolution",
+          "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).[[c:sh-aug-ultrev-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/endlessdecimate_small.png",
+          "name": "Endless Decimation",
+          "text": "While in combat, Autocast a circular axe that deals physical damage. Enemies on the outer edge take additional damage and heal you.[[c:sh-aug-decimation-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/flashy_small.png",
+          "name": "Flashy"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+          "name": "Hubris",
+          "text": "Gain temporary AD based on champion kills on kill.[[c:gp-item-hubris-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+          "name": "The Collector",
+          "text": "Your damage executes champions that are below 5% Health.[[c:gp-item-collector-en]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 3.0,
+      "seconds": 3.9,
+      "say": "At 13 minutes, he picks off the enemy marksman.[[c:sh-kill-804-postmortem]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 6.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 8.9,
+      "seconds": 6.0,
+      "say": "He dies, the Shark Bait shark chomps nearby enemies: two more kills while dead, a triple![[c:sh-aug-shark-text]][[c:sh-kill-804-postmortem]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 14.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 18.0,
+      "seconds": 2.9,
+      "say": "A solo kill at the Nexus, over 50,000 damage ahead![[c:sh-kill-2113-chain]][[c:sh-stats]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 20.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 3.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2342.webm",
+      "from": 10.5,
+      "seconds": 5.3
+    }
+  ],
+  "end": {
+    "title": "Shark Bait + Ultimate Revolution [[c:sh-aug-names]]",
+    "say": "Shark Bait and Ultimate Revolution on Shaco. Crit Hubris build or AP box build? Tell us below![[c:sh-aug-names]][[c:sh-items]]",
+    "line": "Crit Hubris or AP boxes? Tell us below![[c:sh-items]]"
+  }
+}

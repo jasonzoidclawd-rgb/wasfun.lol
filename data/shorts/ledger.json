@@ -2902,5 +2902,197 @@
     "source_ref": "the Neon six-games job input game-466513477.json champion_kills t=988.97, 990.57 (killer=execution); game_length_s=996.4 (recomputed from the match file 2026-11-28)",
     "checked_at": "2026-11-28",
     "patch": "26.23"
+  },
+  {
+    "id": "gp-aug-basics-text-en",
+    "text": "Back To Basics: Gain increased Ability Damage, Healing, Shielding, and Ability Haste, but you cannot use your Ultimate Ability.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: cherry_backtobasics_summary",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-aug-names-en",
+    "text": "Gangplank's four augments: Back To Basics, Big Shot, Forged By The Master, Double Tap.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-466513477.json players[participant=5].augments[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-item-er-en",
+    "text": "Essence Reaver: After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 3508 Spellblade",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-item-collector-en",
+    "text": "The Collector: Your damage executes champions that are below 5% Health.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 6676 Death",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-item-hubris-en",
+    "text": "Hubris: Gain temporary AD based on champion kills on kill.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 126697 Eminence (the Mayhem Hubris in the match file)",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-items-en",
+    "text": "Gangplank's final items: Essence Reaver, The Collector, Mercury's Treads, Infinity Edge, Hubris.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-466513477.json players[participant=5].items[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-chaos-text-en",
+    "text": "Transmute: Chaos: Gain 2 random Augments.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: cherry_transmutechaos_tooltip, @AugmentsToGrantToolTipOnly@ = 2 as in Riot's zh_TW text (jx-aug-chaos-text)",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-destiny-text-en",
+    "text": "Weapon of Destiny: Your first Legendary Item becomes the Weapon of Destiny, gaining increased stats for every earned champion takedown.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: kiwi_augment_weaponofdestiny_description",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-excited-text-en",
+    "text": "Get Excited!: Increase Movement Speed and Attack Speed for 4 seconds on takedown.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: kiwi_getexcited_summary, @BuffDuration@ = 4 as in Riot's zh_TW text (jx-aug-excited-text)",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-names-en",
+    "text": "Jinx's four augments: Transmute: Chaos, Weapon of Destiny, Shrink Ray, Get Excited!.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-464663233.json players[participant=9].augments[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-item-kraken-en",
+    "text": "Kraken Slayer: Every third Attack deals bonus physical damage On-Hit, increased based on their missing Health.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 6672 Bring It Down",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-item-runaan-en",
+    "text": "Runaan's Hurricane: Attacks fire bolts at 2 additional enemies near the target. Each bolt deals physical damage and applies On-Hit effects.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 3085 Wind's Fury",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-items-en",
+    "text": "Jinx's final items: Yun Tal Wildarrows, Runaan's Hurricane, Kraken Slayer, Blade of The Ruined King, Lord Dominik's Regards, Berserker's Greaves.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-464663233.json players[participant=9].items[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-aug-boom-text-en",
+    "text": "The Boom and the Bass: After casting an Ability, your next Attack is faster, deals bonus magic damage, and grants you decaying Move Speed.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: kiwi_augment_theboomandthebass_description",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-aug-ult-text-en",
+    "text": "Ultimate Unstoppable: After using your Ultimate, you become immune to crowd control for 3 seconds. (8 second Cooldown).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: cherry_ultimateunstoppable_tooltip, @UnstoppableDuration@ = 3 and @Cooldown@ = 8 as in Riot's zh_TW text (mp-aug-ult-text)",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-aug-names-en",
+    "text": "Malphite's four augments: Armored Impact, Lil' Extra Help, The Boom and the Bass, Ultimate Unstoppable.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-465962271.json players[participant=6].augments[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-item-jaksho-en",
+    "text": "Jak'Sho, The Protean: After 5 seconds of champion combat, increase your bonus Armor and Magic Resist by 30% until end of combat.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 6665 Voidborn Resilience",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-item-unending-en",
+    "text": "Unending Despair: Every 4 seconds while in combat with champions, deal magic damage to nearby enemy champions and heal for 250% of the damage dealt.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US item tooltip, CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/default/v1/items.json, read 2026-11-29: id 2502 Anguish",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-items-en",
+    "text": "Malphite's six final items, all defensive: Thornmail, Randuin's Omen, Frozen Heart, Plated Steelcaps, Jak'Sho, The Protean, Unending Despair.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-465962271.json players[participant=6].items[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-decimation-text-en",
+    "text": "Endless Decimation: While in combat, Autocast a circular axe that deals physical damage. Enemies on the outer edge take additional damage and heal you.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: kiwi_endlessdecimation_summary",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-names-en",
+    "text": "Shaco's four augments: Flashy, Shark Bait, Ultimate Revolution, Endless Decimation.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-465968110.json players[participant=7].augments[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-shark-text-en",
+    "text": "Shark Bait: A few seconds after death, a shark chomps all nearby enemies. You can move after death to aim the shark attack.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: kiwi_fishbait_summary",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-ultrev-text-en",
+    "text": "Ultimate Revolution: Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US augment text, CommunityDragon 16.23 game/en_us/data/menu/en_us/lol.stringtable.json (the games are patch 26.23 = game 16.23), read 2026-11-29: kiwi_ultimaterevolution_summary, @Cooldown@ = 75 as in Riot's zh_TW text (sh-aug-ultrev-text)",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-items-en",
+    "text": "Shaco's final items: Hubris, The Collector, Essence Reaver, Infinity Edge, Lord Dominik's Regards, Gluttonous Greaves.",
+    "source_kind": "riot_game_data",
+    "source_ref": "en_US names in the Neon six-games job input game-465968110.json players[participant=7].items[].en",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
   }
 ]

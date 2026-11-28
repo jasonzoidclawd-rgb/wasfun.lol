@@ -1,0 +1,168 @@
+{
+  "header": [
+    "Full-tank Malphite: *46 kills, 192,908 damage* [[c:mp-stats]][[c:mp-items]]",
+    "Quadra kill + 13-kill streak [[c:mp-kill-1306-quadra]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "Six tank items, zero damage items, and 46 kills![[c:mp-stats]][[c:mp-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 5.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Final items and augments (Riot game data)",
+      "seconds": 6.5,
+      "say": "The Boom and the Bass adds magic damage after abilities. Ultimate Unstoppable blocks crowd control after his ult. Plus Armored Impact and Lil' Extra Help.[[c:mp-items]][[c:mp-aug-names]][[c:mp-aug-boom-text]][[c:mp-aug-ult-text]]",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_small.png",
+          "name": "The Boom and the Bass",
+          "text": "After casting an Ability, your next Attack is faster, deals bonus magic damage, and grants you decaying Move Speed.[[c:mp-aug-boom-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
+          "name": "Ultimate Unstoppable",
+          "text": "After using your Ultimate, you become immune to crowd control for 3 seconds. (8 second Cooldown).[[c:mp-aug-ult-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/armoredimpact_small.png",
+          "name": "Armored Impact"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "name": "Lil' Extra Help"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6665_tank_t4_jakshotheprotean.png",
+          "name": "Jak'Sho, The Protean",
+          "text": "After 5 seconds of champion combat, increase your bonus Armor and Magic Resist by 30% until end of combat.[[c:mp-item-jaksho-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+          "name": "Unending Despair",
+          "text": "Every 4 seconds while in combat with champions, deal magic damage to nearby enemy champions and heal for 250% of the damage dealt.[[c:mp-item-unending-en]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "His ult lands: a double kill in 0.2 seconds, solo![[c:mp-kill-879]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 5.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 2.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 4.0,
+      "seconds": 3.9,
+      "say": "At 21 minutes, his 13-kill streak starts with the enemy mage.[[c:mp-kill-1306-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 7.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 10.4,
+      "seconds": 2.5,
+      "say": "Then the support and assassin, together![[c:mp-kill-1306-quadra]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 12.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 16.0,
+      "seconds": 4.9,
+      "say": "He chases the fourth for a quadra kill, over 30,000 damage ahead of second![[c:mp-kill-1306-quadra]][[c:mp-stats]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 20.9,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-2012.webm",
+      "from": 14.8,
+      "seconds": 4.9
+    }
+  ],
+  "end": {
+    "title": "Armored Impact + The Boom and the Bass [[c:mp-aug-names]]",
+    "say": "Armored Impact and The Boom and the Bass on Malphite. Six tank items or full magic damage? Tell us below![[c:mp-aug-names]][[c:mp-items]]",
+    "line": "Six tank items or full magic damage? Tell us below![[c:mp-items]]"
+  }
+}

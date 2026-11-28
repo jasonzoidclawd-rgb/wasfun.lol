@@ -1,0 +1,174 @@
+{
+  "header": [
+    "Gangplank gives up his ultimate: *51,801 damage* [[c:gp-stats]][[c:gp-aug-basics-text]]",
+    "In-base triple kill with Back To Basics [[c:gp-aug-names]][[c:gp-kill-948-triple]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 2.0,
+      "seconds": 7.9,
+      "say": "No ultimate with Back To Basics, yet Gangplank deals a game-high 51,801 damage, 40% more than second place![[c:gp-stats]][[c:gp-aug-basics-text]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 9.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Final items and augments (Riot game data)",
+      "seconds": 5.5,
+      "say": "Back To Basics: stronger abilities, no ultimate. Built Essence Reaver, The Collector, Infinity Edge and Hubris.[[c:gp-aug-names]][[c:gp-aug-basics-text]][[c:gp-items]]",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+          "name": "Back To Basics",
+          "text": "Gain increased Ability Damage, Healing, Shielding, and Ability Haste, but you cannot use your Ultimate Ability.[[c:gp-aug-basics-text-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+          "name": "Big Shot"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/forgedbythemaster_small.png",
+          "name": "Forged By The Master"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+          "name": "Double Tap"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+          "name": "Essence Reaver",
+          "text": "After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit.[[c:gp-item-er-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+          "name": "The Collector",
+          "text": "Your damage executes champions that are below 5% Health.[[c:gp-item-collector-en]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-813.webm",
+      "from": 2.5,
+      "seconds": 2.4,
+      "say": "13 minutes in, an enemy fighter falls.[[c:gp-kills-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-813.webm",
+      "from": 4.9,
+      "seconds": 2.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "In their base, a barrel chain kills the enemy marksman![[c:gp-kill-948-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 5.9,
+      "seconds": 2.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 8.0,
+      "seconds": 4.9,
+      "say": "He turns on the enemy mage. The Collector executes champions below 5% Health![[c:gp-item-collector]][[c:gp-kill-948-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 12.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 15.4,
+      "seconds": 8.5,
+      "say": "Essence Reaver adds bonus damage after each ability. The third enemy falls for a triple kill. 22 kills, 7 deaths![[c:gp-item-er]][[c:gp-kill-948-triple]][[c:gp-stats]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 23.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 5.0,
+      "seconds": 3.9,
+      "say": "One last kill, he's executed, and the Nexus explodes![[c:gp-endgame-exec]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 8.9,
+      "seconds": 6.0
+    }
+  ],
+  "end": {
+    "title": "Back To Basics: no ultimate [[c:gp-aug-basics-text]]",
+    "say": "Back To Basics means no ultimate. Would you take it on Gangplank? Tell us in the comments![[c:gp-aug-basics-text]]",
+    "line": "Would you take it? Tell us in the comments!"
+  }
+}
