@@ -45,8 +45,8 @@ jobs:
           echo "== tool cache entries"
           /bin/ls -la "${RUNNER_TOOL_CACHE:-/nonexistent}" 2>&1 | /usr/bin/sed 's/^/     /'
           echo "== other Java on this machine"
-          /usr/libexec/java_home -V 2>&1 | /usr/bin/sed 's/^/     /'
-          /usr/bin/which -a java javac gradle sdkmanager adb 2>&1 | /usr/bin/sed 's/^/     /'
+          /usr/libexec/java_home -V 2>&1 | /usr/bin/sed 's/^/     /' || true
+          /usr/bin/which -a java javac gradle sdkmanager adb 2>&1 | /usr/bin/sed 's/^/     /' || true
           echo "== Gradle projects that used ~/.gradle (project caches name their root)"
           /bin/ls "$HOME/.gradle/caches" 2>&1 | /usr/bin/sed 's/^/     /'
           /usr/bin/find "$HOME/.gradle" -maxdepth 3 -name '*.lock' -newermt 2026-11-27 2>/dev/null | /usr/bin/head -20 | /usr/bin/sed 's/^/     recent lock: /'
