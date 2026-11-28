@@ -9,14 +9,15 @@ export default defineConfig({
   },
   test: {
     // These suites read the same generated overlay data directory. Generate it once
-    // before Vitest starts workers; per-file beforeAll hooks race while sync-data
-    // removes and rewrites that shared directory.
+    // before Vitest forks parallel test workers; per-file beforeAll hooks race while
+    // sync-data removes and rewrites that shared directory.
     globalSetup: ["./scripts/vitest-global-setup.mjs"],
     environment: "node",
     include: ["src/**/*.test.ts", "overlay/src/**/*.test.ts", "mcp/**/*.test.ts"],
-    // The v3 score-pack suites are CPU-heavy; under parallel load light tests
-    // can exceed the 5 s default without being slow themselves. With two CI
-    // runners on one Mac, the heavy real-data tests reach 20 s too.
+    // The score-pack and overlay-engine suites are CPU-heavy. This repo runs two
+    // self-hosted Actions agents on one Mac mini, so the default worker count lets
+    // independent test files saturate the same CPU and makes unrelated tests time out.
+    maxWorkers: 2,
     testTimeout: 60_000,
     // next-intl's middleware imports "next/server" without the .js that Node's
     // ESM loader needs; run it through Vite's resolver (proxy-locale-cache.test.ts).
