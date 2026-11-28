@@ -32,3 +32,11 @@ export const deviceLinkEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFU
  * src/lib/donate/config.ts.
  */
 export const donateEnabled = (): boolean => process.env.NEXT_PUBLIC_WASFUN_DONATE !== "off";
+
+/**
+ * Gear affiliate links on /about (owner decision 2026-11-28: a 60-day test).
+ * Off until the owner has their Amazon / Shopee links in src/lib/affiliate/gear.json
+ * and sets this to "on"; Riot counts it as monetisation, the same owner-accepted
+ * risk as Donate.
+ */
+export const affiliateEnabled = (): boolean => on(process.env.NEXT_PUBLIC_WASFUN_AFFILIATE);

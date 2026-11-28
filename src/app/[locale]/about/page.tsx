@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { GearLinks } from "@/components/legal/GearLinks";
 
 export async function generateMetadata({
   params,
@@ -32,6 +33,7 @@ export default async function AboutPage({
       <LegalSection heading={t("disclaimerTitle")}>
         <p>{tf("riotDisclaimer")}</p>
       </LegalSection>
+      <GearLinks locale={locale} />
       <LegalSection heading={t("contactTitle")}>
         <p>{t("contactBody")}</p>
         <p className="mt-3">
