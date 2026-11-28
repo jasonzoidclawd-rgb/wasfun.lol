@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -114,19 +115,55 @@ def caption_image(text: str, marks: list[str], face, path: Path) -> Path:
     return path
 
 
+PANEL_W, PANEL_ICON, PANEL_PAD = 700, 76, 26
+PANEL_ROOM = H - 170 - 40  # the box stays between the top margin and the caption line
+PANEL_TOKEN = re.compile(r"[0-9A-Za-z.%+/-]+|.", re.S)
+
+
+def panel_lines(text: str, measure, width: float) -> list[str]:
+    """Lines no wider than `width`, broken between characters (zh-TW text has spaces only
+    inside stat lists), keeping a number like 1000 or 25% whole and never starting a line
+    with a space or a closing mark."""
+    lines, line = [], ""
+    for token in PANEL_TOKEN.findall(text):
+        if line and measure(line + token) > width and token not in sr.CLOSERS and token != " ":
+            lines.append(line)
+            line = ""
+        if line or token != " ":
+            line += token
+    return lines + [line] if line else lines
+
+
+def panel_rows(panel: dict, font: Path) -> tuple[list[tuple[dict, list[str], int]], int]:
+    """Each item with its wrapped text and row height, and the box height; a panel taller
+    than the room above the caption is refused instead of running off the frame."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    text_face = ImageFont.truetype(str(font), 28)
+    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    rows = []
+    for item in panel.get("items", []):
+        text = sr.spoken(item.get("text", ""))
+        lines = panel_lines(text, lambda value: probe.textlength(value, font=text_face),
+                            PANEL_W - PANEL_ICON - 3 * PANEL_PAD) if text else []
+        rows.append((item, lines, max(PANEL_ICON, 46 + 36 * len(lines))))
+    box_h = PANEL_PAD * 2 + 64 + sum(h + 18 for _, _, h in rows)
+    if box_h > PANEL_ROOM:
+        raise ValueError(f"panel {panel.get('title')!r} is {box_h}px tall; the frame has room for {PANEL_ROOM}px")
+    return rows, box_h
+
+
+def panel_height(panel: dict, font: Path) -> int:
+    return panel_rows(panel, font)[1]
+
+
 def panel_image(panel: dict, font: Path, base: Path, cache: Path, path: Path) -> Path:
     """A dark box at the right: title, then one row per item (icon, gold name, Riot effect text)."""
     from PIL import Image, ImageDraw, ImageFont
 
     title_face, name_face, text_face = (ImageFont.truetype(str(font), size) for size in (44, 36, 28))
-    box_w, icon, pad = 700, 76, 26
-    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    rows = []
-    for item in panel.get("items", []):
-        text = sr.spoken(item.get("text", ""))
-        lines = sr.greedy(text, lambda value: probe.textlength(value, font=text_face), box_w - icon - 3 * pad) if text else []
-        rows.append((item, lines, max(icon, 46 + 36 * len(lines))))
-    box_h = pad * 2 + 64 + sum(h + 18 for _, _, h in rows)
+    box_w, icon, pad = PANEL_W, PANEL_ICON, PANEL_PAD
+    rows, box_h = panel_rows(panel, font)
     image = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     left, top = W - box_w - 50, max(40, (H - 170 - box_h) // 2)
     ImageDraw.Draw(image).rounded_rectangle((left, top, left + box_w, top + box_h), 22, fill=(8, 10, 22, 215),

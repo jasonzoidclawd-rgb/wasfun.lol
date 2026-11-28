@@ -28,7 +28,18 @@
       "clip": "talon-296.webm",
       "from": 17.85,
       "seconds": 4.95,
-      "say": "增幅牙仙在暴擊時掉落牙齒，撿起永久加物理致命與魔穿 [[c:g1-talon-aug-tooth]]。"
+      "say": "增幅牙仙在暴擊時掉落牙齒，撿起永久加物理致命與魔穿 [[c:g1-talon-aug-tooth]]。",
+      "panel": {
+        "title": "塔隆增幅選擇",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+            "name": "牙仙",
+            "text": "暴擊敵軍會掉落牙齒。撿起牙齒會永久獲得物理致命和魔法穿透。 [[c:g1-talon-panel-aug-tooth-fairy]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -63,7 +74,28 @@
       "clip": "gwen-760.webm",
       "from": 9.8,
       "seconds": 5.0,
-      "say": "關拿了自始至終、颱風、轟鳴低音與魔法樹液四張增幅 [[c:g1-gwen-augs]]。"
+      "say": "關拿了自始至終、颱風、轟鳴低音與魔法樹液四張增幅 [[c:g1-gwen-augs]]。",
+      "panel": {
+        "title": "關增幅選擇",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/frombeginningtoend_small.png",
+            "name": "自始至終",
+            "text": "獲得先發制人及靈魂收割關鍵符文。 [[c:g1-gwen-panel-aug-from-beginning-to-end]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
+            "name": "颱風",
+            "text": "普攻會朝額外一名目標射出飛彈，造成較低傷害，並附加命中效果。 [[c:g1-gwen-panel-aug-typhoon]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_small.png",
+            "name": "轟鳴低音",
+            "text": "施放技能後，下一次普攻速度更快，造成額外魔法傷害，並獲得逐漸衰減的跑速。 [[c:g1-gwen-panel-aug-the-boom-and-the-bass]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -84,7 +116,28 @@
       "clip": "gwen-760.webm",
       "from": 18.0,
       "seconds": 4.3,
-      "say": "關全場五十九殺、五萬六千六百七十點真實傷害 [[c:g1-gwen-stats]]。"
+      "say": "關全場五十九殺、五萬六千六百七十點真實傷害 [[c:g1-gwen-stats]]。",
+      "panel": {
+        "title": "關核心出裝",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4633_mage_t4_riftmaker.png",
+            "name": "峽谷製造者",
+            "text": "70 魔法攻擊、350 生命、15 技能加速；虛空腐化：與敵方英雄戰鬥時，每秒額外造成2%傷害，上限為8%。達到最大效果時，獲得全能吸血。虛空注入：增加等同於2%額外生命的魔法攻擊。 [[c:g1-gwen-panel-item-4633]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎",
+            "text": "110 魔法攻擊、15 魔法穿透；燼滅之華：魔法傷害與真實傷害可對生命低於40%的敵軍暴擊，造成20%額外傷害。 [[c:g1-gwen-panel-item-4645]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽",
+            "text": "130 魔法攻擊；魔法心血：總魔法攻擊提升30%。 [[c:g1-gwen-panel-item-3089]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -98,7 +151,28 @@
       "clip": "talon-1164.webm",
       "from": 9.65,
       "seconds": 3.35,
-      "say": "裝備帶蒐集者、公理圓弧與無盡之刃 [[c:g1-talon-item-collector]][[c:g1-talon-item-axiom]][[c:g1-talon-item-ie]]。"
+      "say": "裝備帶蒐集者、公理弧刃與無盡之刃 [[c:g1-talon-item-collector]][[c:g1-talon-item-axiom]][[c:g1-talon-item-ie]]。",
+      "panel": {
+        "title": "塔隆核心裝備",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者",
+            "text": "50 物理攻擊、10物理致命、25% 暴擊率；死亡：你造成的傷害會處決生命低於5%的英雄。賦稅：擊殺英雄可額外獲得25金錢。 [[c:g1-talon-panel-item-6676]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "公理弧刃",
+            "text": "55 物理攻擊、18物理致命、20 技能加速；瞬息萬變：遭受你傷害的英雄在3秒內死亡時，返還大絕總冷卻時間的一部分。 [[c:g1-talon-panel-item-6696]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃",
+            "text": "75 物理攻擊、25% 暴擊率、30%暴擊傷害 [[c:g1-talon-panel-item-3031]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -126,7 +200,23 @@
       "clip": "talon-2138.webm",
       "from": 5.65,
       "seconds": 7.15,
-      "say": "三十五分鐘草叢再收三連殺 [[c:g1-talon-kills-t2]]，死亡之舞轉化流血並回血，夜色緣界提供法術護盾 [[c:g1-talon-item-dd]][[c:g1-talon-item-eon]]。"
+      "say": "三十五分鐘草叢再收三連殺 [[c:g1-talon-kills-t2]]，死亡之舞轉化流血並回血，夜色緣界提供法術護盾 [[c:g1-talon-item-dd]][[c:g1-talon-item-eon]]。",
+      "panel": {
+        "title": "塔隆生存裝備",
+        "at": 2.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6333_fighter_t3_deathsdance.png",
+            "name": "死亡之舞",
+            "text": "60 物理攻擊、50 物理防禦、15 技能加速；無視痛苦：所受傷害的一定比例改為持續3秒的流血傷害。違抗：若敵方英雄受到傷害後在3秒內死亡，則淨化無視痛苦的剩餘傷害，並在2秒內回復生命。 [[c:g1-talon-panel-item-6333]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3814_assassin_t3_edgeofnight.png",
+            "name": "夜色緣界",
+            "text": "50 物理攻擊、15物理致命、250 生命；無效：獲得法術護盾，可阻擋下一次敵方技能。 [[c:g1-talon-panel-item-3814]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -177,7 +267,18 @@
       "clip": "vayne-452.webm",
       "from": 2.25,
       "seconds": 9.55,
-      "say": "七分半先看汎的視角：增幅拔劍吧讓汎變為近戰並提升物攻、生命、攻速、吸血與跑速 [[c:g2-vayne-aug-dys]]，這波拿下全場唯一雙殺 [[c:g2-vayne-double]]。"
+      "say": "七分半先看汎的視角：增幅拔劍吧讓汎變為近戰並提升物攻、生命、攻速、吸血與跑速 [[c:g2-vayne-aug-dys]]，這波拿下全場唯一雙殺 [[c:g2-vayne-double]]。",
+      "panel": {
+        "title": "汎增幅選擇",
+        "at": 1.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
+            "name": "拔劍吧",
+            "text": "變為近戰並增加物攻、生命、攻速、吸血以及跑速(成長幅度取決於你犧牲的距離)。 [[c:g2-vayne-panel-aug-draw-your-sword]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -205,7 +306,28 @@
       "clip": "poppy-1435.webm",
       "from": 8.15,
       "seconds": 6.85,
-      "say": "心鋼起來在雄心之鋼達三百層以上時直接乘以三倍 [[c:g2-poppy-aug-steel]]，頂尖發明家提供一百道具加速 [[c:g2-poppy-aug-apex]]。"
+      "say": "心鋼起來在雄心之鋼達三百層以上時直接乘以三倍 [[c:g2-poppy-aug-steel]]，頂尖發明家提供一百道具加速 [[c:g2-poppy-aug-apex]]。",
+      "panel": {
+        "title": "波比增幅選擇",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/goliath_small.png",
+            "name": "巨人",
+            "text": "體型變大，增加35%生命及15%適性之力。 [[c:g2-poppy-panel-aug-goliath]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_steelyourheart_small.png",
+            "name": "心鋼起來",
+            "text": "任務：擁有300層以上的雄心之鋼。 獎勵：雄心之鋼堆層乘以3倍。 [[c:g2-poppy-panel-aug-quest-steel-your-heart]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/apexinventor_small.png",
+            "name": "頂尖發明家",
+            "text": "獲得100道具加速(等同於50%道具冷卻時間減免)。 道具加速會縮短所有道具技能的冷卻時間。 [[c:g2-poppy-panel-aug-apex-inventor]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -240,7 +362,7 @@
       "clip": "vayne-1724.webm",
       "from": 27.22,
       "seconds": 12.65,
-      "say": "二十九分鐘畫面中巨型波比正面推進：雄心之鋼永久疊最大生命與體型 [[c:g2-poppy-item-hs]]，絕望之境每四秒造成魔傷並回血傷害量兩百五十趴 [[c:g2-poppy-item-ud]]，振奮盔甲增加二十五趴治療 [[c:g2-poppy-item-sv]]。"
+      "say": "二十九分鐘畫面中巨型波比正面推進：雄心之鋼永久疊最大生命與體型 [[c:g2-poppy-item-hs]]，無盡絕望每四秒造成魔傷並回血傷害量兩百五十趴 [[c:g2-poppy-item-ud]]，振奮盔甲增加二十五趴治療 [[c:g2-poppy-item-sv]]。"
     },
     {
       "kind": "clip",
@@ -254,21 +376,63 @@
       "clip": "ashe-1958.webm",
       "from": 10.5,
       "seconds": 10.5,
-      "say": "艾希增幅拿了大法師、循環利用、殺戮時間與救贖，大法師施放技能時返還另一個隨機技能三成原始冷卻 [[c:g2-ashe-augs]]。"
+      "say": "艾希增幅拿了大法師、循環利用、殺戮時間與救贖，大法師施放技能時返還另一個隨機技能三成原始冷卻 [[c:g2-ashe-augs]]。",
+      "panel": {
+        "title": "艾希增幅選擇",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
+            "name": "大法師",
+            "text": "施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的30%。 [[c:g2-ashe-panel-aug-archmage]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/recursion_small.png",
+            "name": "循環利用",
+            "text": "增加60技能加速。 [[c:g2-ashe-panel-aug-recursion]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/itskillingtime_small.png",
+            "name": "殺戮時間",
+            "text": "施放大絕後，標記所有敵軍，並儲存你對目標造成的傷害。倒數結束時，引爆傷害。 [[c:g2-ashe-panel-aug-its-killing-time]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
       "clip": "ashe-1958.webm",
       "from": 21.0,
       "seconds": 11.0,
-      "say": "出裝全是魔攻：盧登的夥伴、黯影之炎、惡意、死亡之帽、帝王命令與虛空之杖 [[c:g2-ashe-items]]，控場累計三百零六秒全場最高 [[c:g2-ashe-stats]]。"
+      "say": "出裝全是魔攻：盧登回音、黯影之炎、惡意、死亡之帽、帝王命令與虛空之杖 [[c:g2-ashe-items]]，控場累計三百零六秒全場最高 [[c:g2-ashe-stats]]。"
     },
     {
       "kind": "clip",
       "clip": "ashe-2220.webm",
       "from": 18.0,
       "seconds": 6.5,
-      "say": "三十七分鐘繼續從艾希視角看，連續兩次助攻波比拿下雙殺 [[c:g2-ashe-2220]]。"
+      "say": "三十七分鐘繼續從艾希視角看，連續兩次助攻波比拿下雙殺 [[c:g2-ashe-2220]]。",
+      "panel": {
+        "title": "艾希全魔攻出裝",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3118_malignance.png",
+            "name": "惡意",
+            "text": "90 魔法攻擊、600 魔力、15 技能加速；輕藐：增加20大絕技能加速。仇恨酸霧：大絕對英雄造成傷害時可燃燒地面3秒，每秒造成魔法傷害，並降低其魔法防禦。 [[c:g2-ashe-panel-item-3118]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4005_enchanter_t4_imperialmandate.png",
+            "name": "帝王命令",
+            "text": "60 魔法攻擊、15 技能加速、150% 基礎魔力回復；控制：你的硬控場效果技能會獲得20技能加速。指令：當你硬控場敵方英雄時，將他們標記為7%易傷，持續4秒。 [[c:g2-ashe-panel-item-4005]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽",
+            "text": "130 魔法攻擊；魔法心血：總魔法攻擊提升30%。 [[c:g2-ashe-panel-item-3089]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -296,7 +460,35 @@
       "clip": "poppy-2337.webm",
       "from": 0.0,
       "seconds": 11.0,
-      "say": "三十九分鐘回到波比視角：二十五秒內連拿四次擊殺 [[c:g2-poppy-rampage]]，荊棘之甲同時提供反傷與四十趴重創 [[c:g2-poppy-item-thorn]]。"
+      "say": "三十九分鐘回到波比視角：二十五秒內連拿四次擊殺 [[c:g2-poppy-rampage]]，荊棘之甲同時提供反傷與四十趴重創 [[c:g2-poppy-item-thorn]]。",
+      "panel": {
+        "title": "波比坦裝核心",
+        "at": 1.0,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
+            "name": "荊棘之甲",
+            "text": "150 生命、75 物理防禦；荊棘：受到普攻攻擊時，對攻擊者造成魔法傷害；若目標是英雄則另外附加40%重創效果，持續3秒。 [[c:g2-poppy-panel-item-3075]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+            "name": "無盡絕望",
+            "text": "400 生命、50 物理防禦、15 技能加速；悲痛：與敵方英雄戰鬥時，每4秒對鄰近敵方英雄造成魔法傷害，並回復所造成傷害250%的生命。 [[c:g2-poppy-panel-item-2502]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png",
+            "name": "振奮盔甲",
+            "text": "400 生命、50 魔法防禦、10 技能加速、100% 基礎生命回復；無限活力：自身受到的治療與護盾效果增加25% [[c:g2-poppy-panel-item-3065]]"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "at": 7.8,
+          "sound": "sounds/vo-poppy/214d69c78dd74c00/559466185.wav",
+          "volume": 0.75
+        }
+      ]
     },
     {
       "kind": "clip",
@@ -317,7 +509,14 @@
       "clip": "poppy-2337.webm",
       "from": 14.0,
       "seconds": 14.5,
-      "say": "波比全場累計十六次雙殺、最高二十二次連續擊殺 [[c:g2-poppy-spree]]，總傷害來到四十八萬九千兩百一十 [[c:g2-poppy-dmg]]。"
+      "say": "波比全場累計十六次雙殺、最高二十二次連續擊殺 [[c:g2-poppy-spree]]，總傷害來到四十八萬九千兩百一十 [[c:g2-poppy-dmg]]。",
+      "sfx": [
+        {
+          "at": 7.35,
+          "sound": "sounds/vo-poppy/214d69c78dd74c00/375164712.wav",
+          "volume": 0.75
+        }
+      ]
     },
     {
       "kind": "clip",
@@ -331,7 +530,14 @@
           0.5,
           0.219
         ]
-      }
+      },
+      "sfx": [
+        {
+          "at": 2.8,
+          "sound": "sounds/vo-poppy/214d69c78dd74c00/4498299.wav",
+          "volume": 0.75
+        }
+      ]
     },
     {
       "kind": "clip",
@@ -361,7 +567,18 @@
       "clip": "morgana-55.webm",
       "from": 10.6,
       "seconds": 7.2,
-      "say": "魔甘娜開局拿下雙殺 [[c:g3-morg-d1]]，另兩張增幅是土司和起司一百技能加速與煉獄使者燃燒減冷卻 [[c:g3-morg-aug-cheese]][[c:g3-morg-aug-infernal]]。"
+      "say": "魔甘娜開局拿下雙殺 [[c:g3-morg-d1]]，另兩張增幅是土司和起司一百技能加速與煉獄使者燃燒減冷卻 [[c:g3-morg-aug-cheese]][[c:g3-morg-aug-infernal]]。",
+      "panel": {
+        "title": "魔甘娜增幅選擇",
+        "at": 2.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalconduit_small.png",
+            "name": "煉獄使者",
+            "text": "技能附加可累加的燃燒，此效果會持續造成傷害。 你施加的燃燒效果可縮短基礎技能冷卻時間。 [[c:g3-morgana-panel-aug-infernal-conduit]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -389,14 +606,42 @@
       "clip": "jinx-97.webm",
       "from": 0.5,
       "seconds": 11.0,
-      "say": "緊接著一分四十秒切到隊友吉茵珂絲視角：二十秒內連斬四人完成四連殺，四次擊殺全都有魔甘娜助攻 [[c:g3-jinx-quadra]]。"
+      "say": "緊接著一分四十秒切到隊友吉茵珂絲視角：二十秒內連斬四人完成四連殺，四次擊殺全都有魔甘娜助攻 [[c:g3-jinx-quadra]]。",
+      "panel": {
+        "title": "吉茵珂絲增幅選擇",
+        "at": 3.0,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+            "name": "雙刀流",
+            "text": "普攻會射出一道箭矢，施加命中效果但威力減弱。增加10%總攻速。 [[c:g3-jinx-panel-aug-dual-wield]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/lightemup_small.png",
+            "name": "亮起來！",
+            "text": "每第4次普攻發射4枚飛彈，造成魔法傷害。命中效果 [[c:g3-jinx-panel-aug-light-em-up]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/criticalrhythm_small.png",
+            "name": "暴擊節奏",
+            "text": "普攻暴擊時會累加攻速。 增加 25%暴擊率。 [[c:g3-jinx-panel-aug-critical-rhythm]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
       "clip": "jinx-97.webm",
       "from": 11.5,
       "seconds": 11.5,
-      "say": "吉茵珂絲全場三十三殺、六十助攻、總傷害十萬八千一百六十二，拿下七次雙殺、一次三連殺與一次四連殺 [[c:g3-jinx-stats]]。"
+      "say": "吉茵珂絲全場三十三殺、六十助攻、總傷害十萬八千一百六十二，拿下七次雙殺、一次三連殺與一次四連殺 [[c:g3-jinx-stats]]。",
+      "sfx": [
+        {
+          "at": 9.4,
+          "sound": "sounds/vo-morgana/43ece9fd7e6003b0/778858343.wav",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "kind": "clip",
@@ -431,7 +676,28 @@
       "clip": "veigar-1442.webm",
       "from": 2.5,
       "seconds": 7.55,
-      "say": "二十四分鐘改切維迦視角：不到四秒連收三殺完成三連殺，三次擊殺同樣全有魔甘娜助攻 [[c:g3-veigar-triple]]。"
+      "say": "二十四分鐘改切維迦視角：不到四秒連收三殺完成三連殺，三次擊殺同樣全有魔甘娜助攻 [[c:g3-veigar-triple]]。",
+      "panel": {
+        "title": "維迦爆發裝備",
+        "at": 0.8,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽",
+            "text": "130 魔法攻擊；魔法心血：總魔法攻擊提升30%。 [[c:g3-veigar-panel-item-3089]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎",
+            "text": "110 魔法攻擊、15 魔法穿透；燼滅之華：魔法傷害與真實傷害可對生命低於40%的敵軍暴擊，造成20%額外傷害。 [[c:g3-veigar-panel-item-4645]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虛空之杖",
+            "text": "95 魔法攻擊、40% 魔法穿透 [[c:g3-veigar-panel-item-3135]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -459,7 +725,28 @@
       "clip": "morgana-1855.webm",
       "from": 0.8,
       "seconds": 8.0,
-      "say": "三十一分鐘終局推進，魔甘娜出滿黑炎火炬、黎安卓的折磨、黯影之炎、死亡之帽與血咒之書 [[c:g3-morg-items]]。"
+      "say": "三十一分鐘終局推進，魔甘娜出滿黑焰火炬、黎安卓的折磨、黯影之炎、死亡之帽與血書詛咒 [[c:g3-morg-items]]。",
+      "panel": {
+        "title": "魔甘娜魔攻出裝",
+        "at": 4.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2503_blackfiretorch64.png",
+            "name": "黑焰火炬",
+            "text": "80 魔法攻擊、600 魔力、20 技能加速；厄夜灼炎：傷害性技能造成額外魔法傷害，持續3秒。黑焰：每有一位敵方英雄、史詩或大型野怪遭受厄夜灼炎燃燒，你便提升4%魔攻。 [[c:g3-morgana-panel-item-2503]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
+            "name": "黎安卓的折磨",
+            "text": "60 魔法攻擊、300 生命；折磨：傷害性技能時會燃燒敵軍，使其每秒受到2%最大生命的魔法傷害，持續3秒。受苦：與敵方英雄戰鬥時，每秒增加2%傷害，上限為6%。 [[c:g3-morgana-panel-item-6653]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/8010_bloodletterscurse.png",
+            "name": "血書詛咒",
+            "text": "65 魔法攻擊、400 生命、15 技能加速；惡毒腐蝕：以技能或被動對英雄造成魔法傷害，會降低其魔防7.5%，持續6秒。(最多累加4次)。 [[c:g3-morgana-panel-item-8010]]"
+          }
+        ]
+      }
     },
     {
       "kind": "clip",
@@ -480,7 +767,14 @@
       "clip": "morgana-1855.webm",
       "from": 11.5,
       "seconds": 6.0,
-      "say": "終局壓進藍方高地，直逼主堡 [[c:g3-len]]。"
+      "say": "終局壓進藍方高地，直逼主堡 [[c:g3-len]]。",
+      "sfx": [
+        {
+          "at": 3.6,
+          "sound": "sounds/vo-morgana/43ece9fd7e6003b0/565006595.wav",
+          "volume": 0.75
+        }
+      ]
     },
     {
       "kind": "clip",
