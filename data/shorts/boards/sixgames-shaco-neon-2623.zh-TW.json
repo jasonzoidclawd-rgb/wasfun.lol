@@ -1,0 +1,147 @@
+{
+  "header": [
+    "薩科 *66 殺 252,761 傷* [[c:sh-stats]]",
+    "5.4 秒 0 助攻三連殺 [[c:sh-kill-1922-solo-triple]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "全場六十六殺、二十五萬二千七百六十一全場最高傷！薩科五點四秒零助攻直接三連殺[[c:sh-stats]][[c:sh-kill-1922-solo-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 7.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 9.9,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "結算裝備與增幅（Riot 遊戲資料）",
+      "seconds": 6.5,
+      "say": "裝備出傲慢、蒐集者、奪魄之鐮、無盡之刃與多明尼克的問候；增幅配鯊魚誘餌、終極革新、無盡屠滅跟閃光俠[[c:sh-items]][[c:sh-aug-names]]。",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fishbait_small.png",
+          "name": "鯊魚誘餌",
+          "text": "死亡後幾秒內，鯊魚會撕咬所有鄰近敵軍。你在死亡後可以透過移動瞄準鯊魚攻擊。[[c:sh-aug-shark-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_small.png",
+          "name": "終極革新",
+          "text": "施放大絕後重置其冷卻時間(冷卻時間75秒，或在死亡時重置)。[[c:sh-aug-ultrev-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/endlessdecimate_small.png",
+          "name": "無盡屠滅",
+          "text": "戰鬥時，自動施放圓形斧擊，造成物理傷害。外圈的敵軍會受到額外傷害，並讓你回復生命。[[c:sh-aug-decimation-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/flashy_small.png",
+          "name": "閃光俠"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+          "name": "傲慢",
+          "text": "擊殺時，根據擊殺英雄數暫時獲得物攻。[[c:sh-item-hubris]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+          "name": "蒐集者",
+          "text": "你造成的傷害會處決生命低於5%的英雄。[[c:sh-item-collector]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 3.0,
+      "seconds": 3.9,
+      "say": "十三分鐘這波超扯，先單收對面射手[[c:sh-kill-804-postmortem]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 6.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 8.9,
+      "seconds": 6.0,
+      "say": "薩科倒地後，鯊魚誘餌讓鯊魚撕咬鄰近敵軍，死亡狀態再連拿兩殺完成三連殺[[c:sh-aug-shark-text]][[c:sh-kill-804-postmortem]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 14.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 18.0,
+      "seconds": 2.9,
+      "say": "後期直衝主堡前再拿零助攻單殺，傷害甩開第二名五萬多[[c:sh-kill-2113-chain]][[c:sh-stats]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 20.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 3.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2342.webm",
+      "from": 10.5,
+      "seconds": 5.3
+    }
+  ],
+  "end": {
+    "title": "鯊魚誘餌＋終極革新 [[c:sh-aug-names]]",
+    "say": "薩科抽到鯊魚誘餌配終極革新，你會走暴擊傲慢流還是法傷盒子流？留言說說！[[c:sh-aug-names]][[c:sh-items]]",
+    "line": "暴擊傲慢流還是法傷盒子流？留言說說！[[c:sh-items]]"
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "clip": "gangplank-943.webm",
+      "from": 0.0,
+      "seconds": 7.0,
+      "title": "ARAM Mayhem 26.23 四場對局實錄 [[c:gp-stats]][[c:jx-stats]][[c:mp-stats]][[c:sh-stats]]",
+      "sub": "剛普朗克 51,801 傷 [[c:gp-stats]] ｜ 吉茵珂絲 57,864 傷 [[c:jx-stats]] ｜ 墨菲特 192,908 傷 [[c:mp-stats]] ｜ 薩科 252,761 傷 [[c:sh-stats]]",
+      "say": "二六點二三版本四場超扯對局一次看：從五萬一千八百零一傷，一路飆到五萬七千八百六十四、十九萬二千九百零八，最後衝上二十五萬二千七百六十一傷，每場裝備與增幅選擇全部拆開給大家看[[c:gp-stats]][[c:jx-stats]][[c:mp-stats]][[c:sh-stats]]！"
+    },
+    {
+      "kind": "title",
+      "clip": "gangplank-943.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "title": "第一章｜剛普朗克 51,801 傷 [[c:gp-stats]]",
+      "sub": "22/7/20、領先第二名四成 [[c:gp-stats]] ｜ 基本功夫 [[c:gp-aug-names]]",
+      "say": "第一場剛普朗克，二十二殺七死二十助攻、全場最高五萬一千八百零一傷，領先第二名四成。增幅拿基本功夫直接放棄大絕，搭狂暴一擊、大師鑄造、雙重命中；裝備選奪魄之鐮、蒐集者、水星之靴、無盡之刃與傲慢[[c:gp-stats]][[c:gp-aug-names]][[c:gp-aug-basics-text]][[c:gp-items]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 2.0,
+      "seconds": 7.9,
+      "say": "七分鐘外塔下先來一波火藥桶連爆，四秒內連收兩人拿下雙殺[[c:gp-kill-428-double]]。",
+      "panel": {
+        "title": "剛普朗克增幅選擇",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+            "name": "基本功夫",
+            "text": "增加技能傷害、治療、護盾，並獲得技能加速，但無法使用大絕。[[c:gp-aug-basics-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+            "name": "狂暴一擊",
+            "text": ""
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/forgedbythemaster_small.png",
+            "name": "大師鑄造",
+            "text": ""
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+            "name": "雙重命中",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 9.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "十五分半壓進敵方高地，連環火藥桶一炸直接收掉對面射手[[c:gp-kill-948-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 5.9,
+      "seconds": 2.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 8.0,
+      "seconds": 4.9,
+      "say": "轉身貼臉硬拚對面法師，蒐集者處決低於百分之五生命的敵人[[c:gp-item-collector]][[c:gp-kill-948-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 12.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 15.4,
+      "seconds": 8.5,
+      "say": "奪魄之鐮放完技能下一次普攻再帶額外物傷，連收第三人拿下高地三連殺[[c:gp-item-er]][[c:gp-kill-948-triple]]！",
+      "panel": {
+        "title": "剛普朗克核心裝備",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "奪魄之鐮",
+            "text": "使用技能後，下一次普攻造成額外物理傷害，並獲得魔力命中效果。[[c:gp-item-er]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者",
+            "text": "你造成的傷害會處決生命低於5%的英雄。[[c:gp-item-collector]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢",
+            "text": "擊殺時，根據擊殺英雄數暫時獲得物攻。[[c:gp-item-hubris]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 23.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 4.5,
+      "seconds": 4.4,
+      "say": "收下最後一殺後遭到處決，敵方主堡緊接著炸裂[[c:gp-endgame-exec]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 8.9,
+      "seconds": 6.6
+    },
+    {
+      "kind": "title",
+      "clip": "jinx-745.webm",
+      "from": 0.0,
+      "seconds": 8.5,
+      "title": "第二章｜吉茵珂絲 18.2 秒 6 連殺 [[c:jx-kill-750-hexa]]",
+      "sub": "27/12/26、57,864 傷 [[c:jx-stats]] ｜ 命定武器＋狂躁！ [[c:jx-aug-names]]",
+      "say": "第二場吉茵珂絲，二十七殺十二死二十六助攻、五萬七千八百六十四傷，全場參與五十三次擊殺。增幅選命定武器、狂躁！、質變：大混亂與縮小光線；裝備為雲陶狂箭、芮蘭颶風箭、海妖殺手、殞落王者之劍、多明尼克的問候與狂戰士護脛[[c:jx-stats]][[c:jx-aug-names]][[c:jx-items]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-681.webm",
+      "from": 1.8,
+      "seconds": 4.1,
+      "say": "十一分半先打出一波零點四秒瞬收雙殺，低血量照樣反點前排[[c:jx-kill-686-double]]。",
+      "panel": {
+        "title": "吉茵珂絲增幅選擇",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_small.png",
+            "name": "命定武器",
+            "text": "你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。[[c:jx-aug-destiny-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+            "name": "狂躁！",
+            "text": "參與擊殺時，增加跑速和攻速，持續4秒。[[c:jx-aug-excited-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutechaos_small.png",
+            "name": "質變：大混亂",
+            "text": "獲得2件隨機增幅裝置。[[c:jx-aug-chaos-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shrinkray_small.png",
+            "name": "縮小光線",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-681.webm",
+      "from": 5.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 2.5,
+      "seconds": 3.5,
+      "say": "十二分半迎來全場最高潮，十八點二秒內連砍六殺[[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 6.0,
+      "seconds": 4.9,
+      "say": "芮蘭颶風箭兩支分裂箭加上海妖殺手每三下額外傷，瞬間清掉三人[[c:jx-item-runaan]][[c:jx-item-kraken]]！",
+      "panel": {
+        "title": "吉茵珂絲核心裝備",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_marksman_t3_runaans.png",
+            "name": "芮蘭颶風箭",
+            "text": "普攻會發射2支分裂箭攻擊目標附近的敵軍。 每支分裂箭造成物理傷害並附加命中效果。[[c:jx-item-runaan]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6672_marksman_t4_behemothslayer.png",
+            "name": "海妖殺手",
+            "text": "每三下普攻額外造成物理傷害命中效果，傷害量會根據目標已損失的生命增加。[[c:jx-item-kraken]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 10.9,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 13.5,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.5,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 15.5,
+      "seconds": 4.4,
+      "say": "四連殺後火箭遠距追擊對面射手，直接收下五殺[[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 19.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 23.0,
+      "seconds": 2.9,
+      "say": "連剛復活重返戰場的對面坦克一起收掉，完成稀有的六連殺[[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 25.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "隔不到一分鐘再來一波，倒地零點一七秒後仍把第三顆頭帶走拿三連殺[[c:jx-kill-821-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 7.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-1069.webm",
+      "from": 19.0,
+      "seconds": 3.9
+    },
+    {
+      "kind": "title",
+      "clip": "malphite-1298.webm",
+      "from": 1.0,
+      "seconds": 8.5,
+      "title": "第三章｜純坦墨菲特 46 殺 192,908 傷 [[c:mp-stats]][[c:mp-items]]",
+      "sub": "46/16/33、最高 13 連殺 [[c:mp-stats]] ｜ 六件防禦裝 [[c:mp-items]]",
+      "say": "第三場墨菲特直接跳到十九萬二千九百零八傷、四十六殺十六死三十三助攻，領先第二名三萬多，最高十三連殺。六件裝備全是荊棘之甲、蘭頓之兆、冰霜之心、鍍板鋼蓋、千變萬化之賈克修與無盡絕望；增幅配轟鳴低音、無敵大絕、裝甲衝擊與小小助力[[c:mp-stats]][[c:mp-items]][[c:mp-aug-names]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "十四分鐘大絕一撞進場，零點二秒零助攻直接雙殺[[c:mp-kill-879]]！",
+      "panel": {
+        "title": "墨菲特增幅選擇",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_small.png",
+            "name": "轟鳴低音",
+            "text": "施放技能後，下一次普攻速度更快，造成額外魔法傷害，並獲得逐漸衰減的跑速。[[c:mp-aug-boom-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
+            "name": "無敵大絕",
+            "text": "使用大絕後會免疫控場效果3秒(冷卻時間8秒)。[[c:mp-aug-ult-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/armoredimpact_small.png",
+            "name": "裝甲衝擊",
+            "text": ""
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "小小助力",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 5.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 2.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 4.0,
+      "seconds": 3.9,
+      "say": "二十一分鐘開啟十三連殺，先在中線單收對面法師[[c:mp-kill-1306-quadra]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 7.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 10.4,
+      "seconds": 2.5,
+      "say": "下一刻同時收掉對面輔助跟刺客[[c:mp-kill-1306-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 12.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 16.0,
+      "seconds": 4.9,
+      "say": "追進場內再收第四人完成四連殺，一路活到二十九分鐘才倒地[[c:mp-kill-1306-quadra]]！",
+      "panel": {
+        "title": "墨菲特核心坦裝",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6665_tank_t4_jakshotheprotean.png",
+            "name": "千變萬化之賈克修",
+            "text": "與英雄進行戰鬥5秒後，增加30%額外物理防禦與魔法防禦，持續到戰鬥結束。[[c:mp-item-jaksho]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+            "name": "無盡絕望",
+            "text": "與敵方英雄戰鬥時，每4秒對鄰近敵方英雄造成魔法傷害，並回復所造成傷害250%的生命。[[c:mp-item-unending]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 20.9,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "推進到主堡旁，同一瞬間零助攻再度同刻雙殺[[c:mp-kill-1410-double]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 5.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-2012.webm",
+      "from": 14.8,
+      "seconds": 4.9
+    },
+    {
+      "kind": "title",
+      "clip": "shaco-2108.webm",
+      "from": 0.0,
+      "seconds": 8.5,
+      "title": "第四章｜薩科 66 殺 252,761 傷 [[c:sh-stats]]",
+      "sub": "66/19/36、6 次三殺 [[c:sh-stats]] ｜ 鯊魚誘餌＋終極革新 [[c:sh-aug-names]]",
+      "say": "壓軸第四場薩科，三十九分鐘砍下六十六殺十九死三十六助攻，全場最高二十五萬二千七百六十一傷，甩開第二名五萬多。裝備選傲慢、蒐集者、奪魄之鐮、無盡之刃、多明尼克的問候與貪婪護脛；增幅拿鯊魚誘餌、終極革新、無盡屠滅與閃光俠[[c:sh-stats]][[c:sh-items]][[c:sh-aug-names]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 3.0,
+      "seconds": 3.9,
+      "say": "十三分鐘這波堪稱名場面，先單收對面射手[[c:sh-kill-804-postmortem]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 6.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 8.9,
+      "seconds": 6.0,
+      "say": "薩科倒地後，鯊魚誘餌讓鯊魚撕咬鄰近敵軍，死亡狀態連收兩顆頭完成三連殺[[c:sh-aug-shark-text]][[c:sh-kill-804-postmortem]]！",
+      "panel": {
+        "title": "薩科增幅選擇",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/fishbait_small.png",
+            "name": "鯊魚誘餌",
+            "text": "死亡後幾秒內，鯊魚會撕咬所有鄰近敵軍。你在死亡後可以透過移動瞄準鯊魚攻擊。[[c:sh-aug-shark-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_small.png",
+            "name": "終極革新",
+            "text": "施放大絕後重置其冷卻時間(冷卻時間75秒，或在死亡時重置)。[[c:sh-aug-ultrev-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/endlessdecimate_small.png",
+            "name": "無盡屠滅",
+            "text": "戰鬥時，自動施放圓形斧擊，造成物理傷害。外圈的敵軍會受到額外傷害，並讓你回復生命。[[c:sh-aug-decimation-text]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/flashy_small.png",
+            "name": "閃光俠",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-798.webm",
+      "from": 14.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "三十二分鐘高地塔外更誇張，五點四秒零助攻直接三連殺[[c:sh-kill-1922-solo-triple]]！",
+      "panel": {
+        "title": "薩科核心裝備",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢",
+            "text": "擊殺時，根據擊殺英雄數暫時獲得物攻。[[c:sh-item-hubris]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "奪魄之鐮",
+            "text": "使用技能後，下一次普攻造成額外物理傷害，並獲得魔力命中效果。[[c:sh-item-er]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 7.9,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-1917.webm",
+      "from": 9.9,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 18.0,
+      "seconds": 2.9,
+      "say": "三十五分鐘直衝主堡底座前再補一記零助攻單殺清場[[c:sh-kill-2113-chain]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2108.webm",
+      "from": 20.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 3.1,
+        "scale": 2.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-2342.webm",
+      "from": 10.5,
+      "seconds": 5.3
+    },
+    {
+      "kind": "title",
+      "clip": "shaco-2342.webm",
+      "from": 0.0,
+      "seconds": 10.0,
+      "title": "下一場你最想先試哪一套？",
+      "sub": "純坦墨菲特 [[c:mp-items]] ｜ 基本功夫剛普朗克 [[c:gp-aug-names]] ｜ 命定武器吉茵珂絲 [[c:jx-aug-names]] ｜ 暴擊傲慢薩科 [[c:sh-items]]",
+      "say": "這四套裡，六件純坦墨菲特、基本功夫剛普朗克、命定武器吉茵珂絲與暴擊傲慢薩科，下一場你最想先試哪一套？留言說說，也記得點資訊欄網站查二六點二三版本完整裝備與增幅資料！[[c:mp-items]][[c:gp-aug-names]][[c:jx-aug-names]][[c:sh-items]]"
+    }
+  ]
+}

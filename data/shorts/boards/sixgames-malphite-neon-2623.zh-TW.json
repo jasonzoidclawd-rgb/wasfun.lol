@@ -1,0 +1,153 @@
+{
+  "header": [
+    "純坦墨菲特 *46 殺 192,908 傷* [[c:mp-stats]][[c:mp-items]]",
+    "四連殺＋13 連殺 [[c:mp-kill-1306-quadra]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "全身六件純防禦裝，一件輸出裝都沒出，墨菲特照樣砍四十六殺、全場最高十九萬二千九百零八傷[[c:mp-stats]][[c:mp-items]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1405.webm",
+      "from": 5.9,
+      "seconds": 5.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "結算裝備與增幅（Riot 遊戲資料）",
+      "seconds": 6.5,
+      "say": "六件坦裝配轟鳴低音與無敵大絕：放招後普攻加速帶額外魔傷，開大免疫控場三秒，再加裝甲衝擊與小小助力[[c:mp-items]][[c:mp-aug-names]][[c:mp-aug-boom-text]][[c:mp-aug-ult-text]]。",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_small.png",
+          "name": "轟鳴低音",
+          "text": "施放技能後，下一次普攻速度更快，造成額外魔法傷害，並獲得逐漸衰減的跑速。[[c:mp-aug-boom-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimateunstoppable_small.png",
+          "name": "無敵大絕",
+          "text": "使用大絕後會免疫控場效果3秒(冷卻時間8秒)。[[c:mp-aug-ult-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/armoredimpact_small.png",
+          "name": "裝甲衝擊"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "name": "小小助力"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6665_tank_t4_jakshotheprotean.png",
+          "name": "千變萬化之賈克修",
+          "text": "與英雄進行戰鬥5秒後，增加30%額外物理防禦與魔法防禦，持續到戰鬥結束。[[c:mp-item-jaksho]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+          "name": "無盡絕望",
+          "text": "與敵方英雄戰鬥時，每4秒對鄰近敵方英雄造成魔法傷害，並回復所造成傷害250%的生命。[[c:mp-item-unending]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "十四分鐘大絕一砸進場，零點二秒零助攻直接雙殺[[c:mp-kill-879]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-874.webm",
+      "from": 5.9,
+      "seconds": 5.6,
+      "zoom": {
+        "at": 2.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 4.0,
+      "seconds": 3.9,
+      "say": "二十一分鐘開啟十三連殺，先在橋中單收對面法師[[c:mp-kill-1306-quadra]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 7.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 10.4,
+      "seconds": 2.5,
+      "say": "接著同一刻直接帶走對面輔助跟刺客[[c:mp-kill-1306-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 12.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 16.0,
+      "seconds": 4.9,
+      "say": "追上去收掉第四人拿四連殺，全場傷害足足贏過第二名三萬多[[c:mp-kill-1306-quadra]][[c:mp-stats]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-1298.webm",
+      "from": 20.9,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "malphite-2012.webm",
+      "from": 14.8,
+      "seconds": 4.9
+    }
+  ],
+  "end": {
+    "title": "裝甲衝擊＋轟鳴低音 [[c:mp-aug-names]]",
+    "say": "墨菲特拿到裝甲衝擊跟轟鳴低音，你會出六件全坦還是全法傷？留言說說！[[c:mp-aug-names]][[c:mp-items]]",
+    "line": "六件全坦還是全法傷？留言說說！[[c:mp-items]]"
+  }
+}

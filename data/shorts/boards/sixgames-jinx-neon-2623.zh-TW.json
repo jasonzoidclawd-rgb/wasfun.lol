@@ -1,0 +1,172 @@
+{
+  "header": [
+    "吉茵珂絲 18.2 秒 *6 連殺* [[c:jx-kill-750-hexa]]",
+    "命定武器＋狂躁！ [[c:jx-aug-names]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 2.0,
+      "seconds": 5.9,
+      "say": "人倒地零點一七秒後照樣收頭拿三連殺！這場吉茵珂絲更狂的是十八秒連砍六殺[[c:jx-kill-821-triple]][[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-816.webm",
+      "from": 7.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "結算裝備與增幅（Riot 遊戲資料）",
+      "seconds": 6.0,
+      "say": "命定武器讓第一個傳說道具隨參與擊殺加能力值，全場參與五十三次擊殺；再配狂躁！參與擊殺加跑速攻速四秒，跟質變：大混亂和縮小光線[[c:jx-stats]][[c:jx-aug-names]][[c:jx-aug-destiny-text]][[c:jx-aug-excited-text]]。",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_small.png",
+          "name": "命定武器",
+          "text": "你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。[[c:jx-aug-destiny-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+          "name": "狂躁！",
+          "text": "參與擊殺時，增加跑速和攻速，持續4秒。[[c:jx-aug-excited-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/transmutechaos_small.png",
+          "name": "質變：大混亂",
+          "text": "獲得2件隨機增幅裝置。[[c:jx-aug-chaos-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/shrinkray_small.png",
+          "name": "縮小光線"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3085_marksman_t3_runaans.png",
+          "name": "芮蘭颶風箭",
+          "text": "普攻會發射2支分裂箭攻擊目標附近的敵軍。 每支分裂箭造成物理傷害並附加命中效果。[[c:jx-item-runaan]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6672_marksman_t4_behemothslayer.png",
+          "name": "海妖殺手",
+          "text": "每三下普攻額外造成物理傷害命中效果，傷害量會根據目標已損失的生命增加。[[c:jx-item-kraken]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-345.webm",
+      "from": 2.0,
+      "seconds": 2.9,
+      "say": "五分多鐘先在中線收掉對面坦克，開始一路累積參與擊殺[[c:jx-stats]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-345.webm",
+      "from": 4.9,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 2.5,
+      "seconds": 3.5,
+      "say": "十二分半正片開始，十八點二秒連拿六殺[[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 6.0,
+      "seconds": 4.9,
+      "say": "芮蘭颶風箭兩支分裂箭配海妖殺手每三下額外傷，瞬間收掉三個[[c:jx-item-runaan]][[c:jx-item-kraken]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 10.9,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 13.5,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0.5,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 15.5,
+      "seconds": 4.4,
+      "say": "四連殺後一發火箭追擊遠處的對面射手收下五殺[[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 19.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 23.0,
+      "seconds": 2.9,
+      "say": "還沒完，對面坦克剛復活回來再收掉拿第六殺[[c:jx-kill-750-hexa]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-745.webm",
+      "from": 25.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "jinx-1069.webm",
+      "from": 19.0,
+      "seconds": 3.9
+    }
+  ],
+  "end": {
+    "title": "命定武器＋狂躁！ [[c:jx-aug-names]]",
+    "say": "吉茵珂絲拿到命定武器跟狂躁！，第一件你會先出雲陶狂箭還是海妖殺手？留言告訴大家！[[c:jx-aug-names]][[c:jx-items]]",
+    "line": "雲陶狂箭還是海妖殺手？留言告訴大家！[[c:jx-items]]"
+  }
+}

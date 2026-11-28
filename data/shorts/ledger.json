@@ -2462,5 +2462,445 @@
     "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 8010 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
     "checked_at": "2026-11-28",
     "patch": "26.23"
+  },
+  {
+    "id": "mp-stats",
+    "text": "墨菲特（對戰 465962271，紅隊勝，對局時間 2032.3 秒）：46 殺 16 死 33 助攻，對英雄總傷害 192,908（全場最高；第二名為 162,488），最高連殺 13、最高多殺 4（11 次雙殺、2 次三殺、1 次四殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json game_length_s; players[participant=6] & players[participant=9].total_damage_dealt_to_champions (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-kills-timeline",
+    "text": "墨菲特全場 46 次擊殺時間軸（秒）：83.69, 144.25, 202.04, 214.1, 253.15, 263.04, 352.39, 354.1, 405.69, 418.78, 467.84, 475.04, 607.33, 616.14, 622.99, 667.8, 684.31, 783.88, 798.99, 815.4, 879.98, 880.18, 966.78, 968.28, 1041.96, 1044.57, 1150.53, 1243.08, 1306.41, 1310.83, 1310.83, 1317.27, 1363.78, 1363.78, 1410.83, 1410.83, 1481.24, 1648.09, 1719.23, 1732.78, 1792.07, 1861.69, 1885.43, 1975.29, 1994.48, 1995.82。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json champion_kills[killer=Malphite].t (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-items",
+    "text": "墨菲特最終裝備六件皆為防禦向裝備：荊棘之甲、蘭頓之兆、冰霜之心、鍍板鋼蓋、千變萬化之賈克修、無盡絕望。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].items[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-item-thornmail",
+    "text": "荊棘之甲：受到普攻攻擊時，對攻擊者造成魔法傷害；若目標是英雄則另外附加40%重創效果，持續3秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].items[id=3075].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-item-jaksho",
+    "text": "千變萬化之賈克修：與英雄進行戰鬥5秒後，增加30%額外物理防禦與魔法防禦，持續到戰鬥結束。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].items[id=6665].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-item-unending",
+    "text": "無盡絕望：與敵方英雄戰鬥時，每4秒對鄰近敵方英雄造成魔法傷害，並回復所造成傷害250%的生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].items[id=2502].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-aug-names",
+    "text": "墨菲特四張增幅裝置：裝甲衝擊、小小助力、轟鳴低音、無敵大絕。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].augments[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-aug-boom-text",
+    "text": "轟鳴低音：施放技能後，下一次普攻速度更快，造成額外魔法傷害，並獲得逐漸衰減的跑速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].augments[game_id=3078].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-aug-ult-text",
+    "text": "無敵大絕：使用大絕後會免疫控場效果3秒(冷卻時間8秒)。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json players[participant=6].augments[game_id=1112].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-kill-352",
+    "text": "墨菲特於 352.39 秒與 354.10 秒連拿兩次擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json champion_kills t=352.39, 354.1 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-kill-879",
+    "text": "墨菲特於 879.98 秒與 880.18 秒（間隔 0.20 秒）在無隊友助攻下連拿兩次擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json champion_kills t=879.98, 880.18 (assists=[]) (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-kill-1306-quadra",
+    "text": "墨菲特於 1306.41、1310.83（同刻兩殺）、1317.27 秒完成四殺，並自 1255.02 秒陣亡後一路活到 1794.42 秒，連拿 13 次擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json champion_kills t=1255.02..1794.42 (Malphite kills 1306.41..1792.07) (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-kill-1410-double",
+    "text": "墨菲特於 1410.83 秒同一時間點在無隊友助攻下同時取得兩次擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json champion_kills t=1410.83 (x2, assists=[]) (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "mp-kill-1994",
+    "text": "墨菲特於 1994.48 秒與 1995.82 秒拿下雙殺，紅隊於 2032.3 秒贏得對局。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465962271.json champion_kills t=1994.48, 1995.82; game_length_s=2032.3 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-stats",
+    "text": "吉茵珂絲（對戰 464663233，紅隊勝，對局時間 1093.8 秒）：27 殺 12 死 26 助攻（參與 53 次擊殺），對英雄總傷害 57,864，最高多殺 6（5 次雙殺、2 次三殺、1 次四殺、1 次五殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json game_length_s; players[participant=9] (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-kills-timeline",
+    "text": "吉茵珂絲全場 27 次擊殺時間軸（秒）：124.26, 219.96, 234.79, 350.37, 461.61, 495.46, 545.99, 599.69, 601.43, 686.0, 686.4, 750.55, 753.66, 754.39, 757.0, 762.88, 768.79, 821.08, 822.22, 823.29, 901.36, 969.92, 1032.71, 1044.33, 1074.8, 1075.43, 1089.84。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json champion_kills[killer=Jinx].t (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-items",
+    "text": "吉茵珂絲最終裝備：雲陶狂箭、芮蘭颶風箭、海妖殺手、殞落王者之劍、多明尼克的問候、狂戰士護脛。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].items[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-item-runaan",
+    "text": "芮蘭颶風箭：普攻會發射2支分裂箭攻擊目標附近的敵軍。 每支分裂箭造成物理傷害並附加命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].items[id=3085].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-item-kraken",
+    "text": "海妖殺手：每三下普攻額外造成物理傷害命中效果，傷害量會根據目標已損失的生命增加。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].items[id=6672].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-item-yuntal",
+    "text": "雲陶狂箭：使用普攻時，永久獲得暴擊率，最高可達25%。對敵方英雄使用普攻時，獲得30%攻擊速度，持續6秒(冷卻時間30秒)。 使用普攻會減少此冷卻時間1秒，暴擊時減免增至2秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].items[id=3032].zh_TW_text.effects (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-names",
+    "text": "吉茵珂絲四張增幅裝置：質變：大混亂、命定武器、縮小光線、狂躁！。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].augments[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-chaos-text",
+    "text": "質變：大混亂：獲得2件隨機增幅裝置。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].augments[game_id=1243].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-destiny-text",
+    "text": "命定武器：你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].augments[game_id=3081].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-aug-excited-text",
+    "text": "狂躁！：參與擊殺時，增加跑速和攻速，持續4秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json players[participant=9].augments[game_id=1322].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-kill-686-double",
+    "text": "吉茵珂絲於 686.00 秒與 686.40 秒（間隔 0.40 秒）拿下雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json champion_kills t=686.0, 686.4 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-kill-750-hexa",
+    "text": "吉茵珂絲於 750.55、753.66、754.39、757.00、762.88、768.79 秒（全程 18.24 秒）連拿 6 次擊殺（五殺後再擊殺同一名復活重返戰場的敵方前排）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json champion_kills t=750.55, 753.66, 754.39, 757.0, 762.88, 768.79 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-kill-821-triple",
+    "text": "吉茵珂絲於 821.08、822.22 秒連拿兩殺，823.12 秒陣亡，0.17 秒後的 823.29 秒再取得第 3 殺完成三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json champion_kills t=821.08, 822.22, 823.12, 823.29 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "jx-endgame",
+    "text": "紅隊於 1093.8 秒推毀主堡獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-464663233.json game_length_s=1093.8; players[participant=9].win=Win (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-stats",
+    "text": "薩科（對戰 465968110，紅隊勝，對局時間 2357.7 秒）：66 殺 19 死 36 助攻，對英雄總傷害 252,761（全場最高；第二名為 202,567），最高連殺 11、15 次雙殺、6 次三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json game_length_s; players[participant=7] & players[participant=6].total_damage_dealt_to_champions (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-kills-timeline",
+    "text": "薩科全場 66 次擊殺時間軸（秒）：129.44, 176.85, 232.0, 243.83, 250.88, 334.19, 368.06, 444.7, 454.95, 476.06, 518.6, 523.94, 533.83, 580.28, 581.86, 612.66, 624.36, 694.02, 699.29, 794.24, 804.6, 810.66, 812.66, 887.38, 888.38, 967.7, 971.31, 1029.21, 1104.29, 1106.24, 1113.74, 1196.17, 1226.63, 1240.2, 1363.8, 1386.16, 1396.54, 1463.85, 1470.63, 1476.4, 1491.3, 1514.47, 1534.16, 1564.55, 1618.82, 1799.55, 1808.32, 1844.47, 1848.39, 1862.16, 1908.31, 1922.18, 1923.98, 1927.61, 2021.31, 2024.98, 2032.41, 2045.93, 2097.16, 2113.92, 2118.78, 2129.02, 2160.71, 2212.53, 2219.99, 2322.64。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json champion_kills[killer=Shaco].t (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-items",
+    "text": "薩科最終裝備：傲慢、蒐集者、奪魄之鐮、無盡之刃、多明尼克的問候、貪婪護脛。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].items[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-item-hubris",
+    "text": "傲慢：擊殺時，根據擊殺英雄數暫時獲得物攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].items[id=126697].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-item-collector",
+    "text": "蒐集者：你造成的傷害會處決生命低於5%的英雄。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].items[id=6676].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-item-er",
+    "text": "奪魄之鐮：使用技能後，下一次普攻造成額外物理傷害，並獲得魔力命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].items[id=3508].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-names",
+    "text": "薩科四張增幅裝置：閃光俠、鯊魚誘餌、終極革新、無盡屠滅。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].augments[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-shark-text",
+    "text": "鯊魚誘餌：死亡後幾秒內，鯊魚會撕咬所有鄰近敵軍。你在死亡後可以透過移動瞄準鯊魚攻擊。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].augments[game_id=2032].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-ultrev-text",
+    "text": "終極革新：施放大絕後重置其冷卻時間(冷卻時間75秒，或在死亡時重置)。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].augments[game_id=1088].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-aug-decimation-text",
+    "text": "無盡屠滅：戰鬥時，自動施放圓形斧擊，造成物理傷害。外圈的敵軍會受到額外傷害，並讓你回復生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json players[participant=7].augments[game_id=2091].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-kill-232",
+    "text": "薩科於 232.00 秒在無隊友助攻下取得前期單殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json champion_kills t=232.0 (assists=[]) (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-kill-804-postmortem",
+    "text": "薩科於 804.60 秒單殺一名敵人，809.16 秒陣亡，接著於死亡狀態在 810.66 秒與 812.66 秒連拿兩殺完成三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json champion_kills t=804.6, 809.16, 810.66, 812.66 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-kill-1922-solo-triple",
+    "text": "薩科於 1922.18、1923.98、1927.61 秒（5.43 秒內）在全程 0 助攻下完成三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json champion_kills t=1922.18, 1923.98, 1927.61 (assists=[]) (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-kill-2113-chain",
+    "text": "薩科於 2113.92、2118.78、2129.02 秒（15.10 秒內）連續拿下三次 0 助攻擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json champion_kills t=2113.92, 2118.78, 2129.02 (assists=[]) (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "sh-endgame",
+    "text": "紅隊於 2357.7 秒贏得對局。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-465968110.json game_length_s=2357.7; players[participant=7].win=Win (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-stats",
+    "text": "剛普朗克（對戰 466513477，藍隊勝，對局時間 996.4 秒）：22 殺 7 死 20 助攻，對英雄總傷害 51,801（全場最高；第二名為 36,989），最高連殺 8、4 次雙殺、1 次三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json game_length_s; players[participant=5] & players[participant=2].total_damage_dealt_to_champions (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-kills-timeline",
+    "text": "剛普朗克全場 22 次擊殺時間軸（秒）：90.21, 103.32, 155.22, 246.72, 273.23, 328.49, 339.86, 402.7, 408.19, 428.54, 432.22, 456.18, 501.67, 505.68, 583.97, 657.29, 750.71, 818.07, 948.07, 955.7, 964.69, 988.97。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json champion_kills[killer=Gangplank].t (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-items",
+    "text": "剛普朗克最終裝備：奪魄之鐮、蒐集者、水星之靴、無盡之刃、傲慢。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json players[participant=5].items[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-item-er",
+    "text": "奪魄之鐮：使用技能後，下一次普攻造成額外物理傷害，並獲得魔力命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json players[participant=5].items[id=3508].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-item-collector",
+    "text": "蒐集者：你造成的傷害會處決生命低於5%的英雄。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json players[participant=5].items[id=6676].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-item-hubris",
+    "text": "傲慢：擊殺時，根據擊殺英雄數暫時獲得物攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json players[participant=5].items[id=126697].zh_TW_text.effects[0].text (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-aug-names",
+    "text": "剛普朗克四張增幅裝置：基本功夫、狂暴一擊、大師鑄造、雙重命中。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json players[participant=5].augments[].zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-aug-basics-text",
+    "text": "基本功夫：增加技能傷害、治療、護盾，並獲得技能加速，但無法使用大絕。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json players[participant=5].augments[game_id=1004].riot_text_zh_TW (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-kill-402-double",
+    "text": "剛普朗克於 402.70 秒與 408.19 秒拿下雙殺，開啟 8 連殺起點。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json champion_kills t=402.7, 408.19; largest_killing_spree=8 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-kill-428-double",
+    "text": "剛普朗克於 428.54 秒與 432.22 秒連拿雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json champion_kills t=428.54, 432.22 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-kill-948-triple",
+    "text": "剛普朗克於 948.07、955.70、964.69 秒在高地攻堅中完成三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json champion_kills t=948.07, 955.7, 964.69 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp-endgame-exec",
+    "text": "剛普朗克於 988.97 秒再拿最後一次擊殺，990.57 秒遭到處決（execution），藍隊於 996.4 秒推爆主堡獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon six-games job input game-466513477.json champion_kills t=988.97, 990.57 (killer=execution); game_length_s=996.4 (recomputed from the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
   }
 ]

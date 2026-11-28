@@ -1,0 +1,159 @@
+{
+  "header": [
+    "剛普朗克自廢大絕 *51,801 傷* [[c:gp-stats]][[c:gp-aug-basics-text]]",
+    "基本功夫高地三連殺 [[c:gp-aug-names]][[c:gp-kill-948-triple]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 2.0,
+      "seconds": 7.9,
+      "say": "拿基本功夫直接放棄大絕，剛普朗克還是轟出全場最高五萬一千八百零一傷害，領先第二名四成[[c:gp-stats]][[c:gp-aug-basics-text]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-423.webm",
+      "from": 9.9,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "結算裝備與增幅（Riot 遊戲資料）",
+      "seconds": 5.5,
+      "say": "基本功夫增加技能傷害、治療、護盾與技能加速但不能開大絕，搭狂暴一擊、大師鑄造、雙重命中，裝備出奪魄之鐮、蒐集者、無盡之刃跟傲慢[[c:gp-aug-names]][[c:gp-aug-basics-text]][[c:gp-items]]。",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/backtobasics_small.png",
+          "name": "基本功夫",
+          "text": "增加技能傷害、治療、護盾，並獲得技能加速，但無法使用大絕。[[c:gp-aug-basics-text]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+          "name": "狂暴一擊"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/forgedbythemaster_small.png",
+          "name": "大師鑄造"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+          "name": "雙重命中"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+          "name": "奪魄之鐮",
+          "text": "使用技能後，下一次普攻造成額外物理傷害，並獲得魔力命中效果。[[c:gp-item-er]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+          "name": "蒐集者",
+          "text": "你造成的傷害會處決生命低於5%的英雄。[[c:gp-item-collector]]"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-813.webm",
+      "from": 2.5,
+      "seconds": 2.4,
+      "say": "十三分半前線推進，再收對面戰士延續節奏[[c:gp-kills-timeline]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-813.webm",
+      "from": 4.9,
+      "seconds": 2.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 2.0,
+      "seconds": 3.9,
+      "say": "十五分半壓進高地，連環火藥桶一炸先收對面射手[[c:gp-kill-948-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 5.9,
+      "seconds": 2.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 8.0,
+      "seconds": 4.9,
+      "say": "轉身貼臉硬拚對面法師，蒐集者處決生命低於百分之五的敵人[[c:gp-item-collector]][[c:gp-kill-948-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 12.9,
+      "seconds": 2.5,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 15.4,
+      "seconds": 8.5,
+      "say": "奪魄之鐮技能後普攻帶額外物傷，連第三名敵人一起收掉拿三連殺，全場二十二殺七死[[c:gp-item-er]][[c:gp-kill-948-triple]][[c:gp-stats]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-943.webm",
+      "from": 23.9,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [0.5, 0.219]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 5.0,
+      "seconds": 3.9,
+      "say": "最後再補一殺並遭到處決，主堡直接炸裂[[c:gp-endgame-exec]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "gangplank-983.webm",
+      "from": 8.9,
+      "seconds": 6.0
+    }
+  ],
+  "end": {
+    "title": "基本功夫不能開大絕 [[c:gp-aug-basics-text]]",
+    "say": "剛普朗克看到基本功夫不能開大絕，你敢不敢直接點下去？留言說說！[[c:gp-aug-basics-text]]",
+    "line": "你敢不敢直接點下去？留言說說！"
+  }
+}
