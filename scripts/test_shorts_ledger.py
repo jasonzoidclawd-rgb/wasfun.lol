@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -136,3 +137,43 @@ class ShortsLedgerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CardNameTests(unittest.TestCase):
+    """2026-11-28: three uploaded zh Shorts showed item cards named 公理圓弧, 黑炎火炬 and 絕望之境; Riot's
+    zh-TW names are 公理弧刃, 黑焰火炬 and 無盡絕望. Every icon card a board shows must carry a name the
+    site's Riot data has for an item, augment or champion in the board's language."""
+
+    FIELD = {"en": "name", "zh-TW": "name_zh_TW", "zh-CN": "name_zh_CN", "ko": "name_ko"}
+    # Items a quest turns into are not in public/data/items.json. Names from CommunityDragon 16.23 items.json
+    # (default, zh_tw, zh_cn, ko_kr), ids 3042 Muramana, 3040 Seraph's Embrace, 3121 Fimbulwinter; read 2026-11-28.
+    TRANSFORMED = {"en": {"Muramana", "Seraph's Embrace", "Fimbulwinter"},
+                   "zh-TW": {"終極魔劍", "熾天使的擁抱", "芬布爾之冬"},
+                   "zh-CN": {"魔切", "炽天使之拥", "末日寒冬"},
+                   "ko": {"무라마나", "대천사의 포옹", "종말의 겨울"}}
+
+    def riot_names(self, field):
+        names = set()
+        for file, key in (("items.json", "items"), ("augments.json", "augments"), ("champions.json", "champions")):
+            data = json.loads((ROOT / "public/data" / file).read_text())
+            names |= {row.get(field) for row in (data[key] if isinstance(data, dict) else data) if row.get(field)}
+        return names
+
+    def cards(self, node):
+        if isinstance(node, dict):
+            if "image" in node and "name" in node:
+                yield re.sub(r"\s*\[\[c:[^\]]+\]\]", "", node["name"]).strip()
+            for value in node.values():
+                yield from self.cards(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from self.cards(value)
+
+    def test_every_card_name_is_a_riot_name(self):
+        wrong = []
+        for board in sorted((ROOT / "data/shorts/boards").glob("*.json")):
+            lang = board.name.rsplit(".", 2)[-2]
+            names = self.riot_names(self.FIELD[lang]) | self.TRANSFORMED[lang]
+            wrong += [f"{board.name}: {name}" for name in self.cards(json.loads(board.read_text())) if name not in names]
+        self.maxDiff = None
+        self.assertEqual(wrong, [])

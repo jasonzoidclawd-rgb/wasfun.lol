@@ -1577,7 +1577,7 @@
   },
   {
     "id": "ex01-rengar-tank",
-    "text": "同一場，敵方一名坦克出裝英雄（雷葛爾）44 殺 43 死 22 助攻、兩次三殺（第一次在 2 分 40 秒到 2 分 54 秒：160.61、165.89、174.01 秒），結束時裝備為雄心之鋼、永恆絕望、賈克修、自然之力與兩件巨人腰帶；增幅含急遽成長（使體型瞬間變大、擊飛鄰近敵軍並賦予最大生命）與土司和奶油（Q 獲得 100 技能加速）。",
+    "text": "同一場，敵方一名坦克出裝英雄（雷葛爾）44 殺 43 死 22 助攻、兩次三殺（第一次在 2 分 40 秒到 2 分 54 秒：160.61、165.89、174.01 秒），結束時裝備為雄心之鋼、無盡絕望、賈克修、自然之力與兩件巨人腰帶；增幅含急遽成長（使體型瞬間變大、擊飛鄰近敵軍並賦予最大生命）與土司和奶油（Q 獲得 100 技能加速）。",
     "source_kind": "riot_game_data",
     "source_ref": "the Neon job input game-464847347.json players[9] (Rengar) stats, items[0..5], augments[3..4], and champion_kills at t=160.61, 165.89, 174.01.",
     "checked_at": "2026-11-28",
@@ -1609,7 +1609,7 @@
   },
   {
     "id": "ex07-poppy-boss",
-    "text": "同一場，對面傷害第二名的坦克（波比）53 殺 12 死 57 助攻、最高連殺 22、對英雄傷害 489,210，全坦裝備（含雄心之鋼、永恆絕望、振奮盔甲等）；增幅（Riot 卡面）：巨人（體型變大，+35% 生命及 +15% 適性之力）、心鋼起來（擁有 300 層以上雄心之鋼時堆層乘以 3 倍）、不可通行（獲得裂地衝擊與冰川增幅關鍵符文）、頂尖發明家（+100 道具加速，等同 50% 道具冷卻減免）。",
+    "text": "同一場，對面傷害第二名的坦克（波比）53 殺 12 死 57 助攻、最高連殺 22、對英雄傷害 489,210，全坦裝備（含雄心之鋼、無盡絕望、振奮盔甲等）；增幅（Riot 卡面）：巨人（體型變大，+35% 生命及 +15% 適性之力）、心鋼起來（擁有 300 層以上雄心之鋼時堆層乘以 3 倍）、不可通行（獲得裂地衝擊與冰川增幅關鍵符文）、頂尖發明家（+100 道具加速，等同 50% 道具冷卻減免）。",
     "source_kind": "riot_game_data",
     "source_ref": "the Neon job input game-465716874.json players[9] (Poppy) stats, items[0..5], augments[0..3].",
     "checked_at": "2026-11-28",
@@ -1785,7 +1785,7 @@
   },
   {
     "id": "g1-talon-item-axiom",
-    "text": "裝備「公理圓弧」：55 物理攻擊、18 物理致命、20 技能加速；遭受傷害的英雄在 3 秒內死亡時，返還大絕總冷卻時間的一部分。",
+    "text": "裝備「公理弧刃」：55 物理攻擊、18 物理致命、20 技能加速；遭受傷害的英雄在 3 秒內死亡時，返還大絕總冷卻時間的一部分。",
     "source_kind": "riot_game_data",
     "source_ref": "the Neon watch job input game-464847347.json:players[2].items[1] (checked against the match file 2026-11-28)",
     "checked_at": "2026-11-28",
@@ -1945,7 +1945,7 @@
   },
   {
     "id": "g2-poppy-item-ud",
-    "text": "裝備「絕望之境」：400 生命、50 物理防禦、15 技能加速；與敵方英雄戰鬥時每 4 秒對鄰近敵方造成魔法傷害，並回復所造成傷害 250% 的生命。",
+    "text": "裝備「無盡絕望」：400 生命、50 物理防禦、15 技能加速；與敵方英雄戰鬥時每 4 秒對鄰近敵方造成魔法傷害，並回復所造成傷害 250% 的生命。",
     "source_kind": "riot_game_data",
     "source_ref": "the Neon watch job input game-465716874.json:players[9].items[3] (checked against the match file 2026-11-28)",
     "checked_at": "2026-11-28",
@@ -1985,7 +1985,7 @@
   },
   {
     "id": "g2-ashe-items",
-    "text": "艾希全魔攻出裝：盧登的夥伴、黯影之炎、惡意（增加 20 大絕技能加速，大絕燃燒地面 3 秒並降魔防）、死亡之帽（總魔攻升 30%）、帝王命令（硬控場技能獲 20 技能加速、標記敵人 7% 易傷 4 秒）、虛空之杖（40% 魔穿）。",
+    "text": "艾希全魔攻出裝：盧登回音、黯影之炎、惡意（增加 20 大絕技能加速，大絕燃燒地面 3 秒並降魔防）、死亡之帽（總魔攻升 30%）、帝王命令（硬控場技能獲 20 技能加速、標記敵人 7% 易傷 4 秒）、虛空之杖（40% 魔穿）。",
     "source_kind": "riot_game_data",
     "source_ref": "the Neon watch job input game-465716874.json:players[7].items[0..5] (checked against the match file 2026-11-28)",
     "checked_at": "2026-11-28",
@@ -2113,7 +2113,7 @@
   },
   {
     "id": "g3-morg-items",
-    "text": "魔甘娜出裝：黑炎火炬（技能灼燒 3 秒，每名燃燒英雄升 4% 魔攻）、黎安卓的折磨（每秒燒 2% 最大生命魔傷 3 秒）、黯影之炎（魔傷與真傷對生命低於 40% 敵軍暴擊額外造成 20% 傷害）、死亡之帽（總魔攻提升 30%）、血咒之書（技能或被動降敵魔防 7.5%，最多 4 層）。",
+    "text": "魔甘娜出裝：黑焰火炬（技能灼燒 3 秒，每名燃燒英雄升 4% 魔攻）、黎安卓的折磨（每秒燒 2% 最大生命魔傷 3 秒）、黯影之炎（魔傷與真傷對生命低於 40% 敵軍暴擊額外造成 20% 傷害）、死亡之帽（總魔攻提升 30%）、血書詛咒（技能或被動降敵魔防 7.5%，最多 4 層）。",
     "source_kind": "riot_game_data",
     "source_ref": "the Neon watch job input game-465747846.json:players[8].items[0..5] (checked against the match file 2026-11-28)",
     "checked_at": "2026-11-28",
@@ -2180,6 +2180,286 @@
     "text": "Group Hug: Healing or Shielding an allied champion with [an ability] casts that spell again on 2 other nearby allied champions. Twin Fire: On ability damage, fire missiles that deal magic damage each; gain 25% Critical Strike Chance. Bread and Cheese: Your [ability] gains 100 Ability Haste. Infernal Conduit: Your Abilities apply an infinitely stacking Burn; all your Burn effects lower your basic Ability Cooldowns when they damage enemy champions. Blackfire Torch: damaging Abilities deal bonus magic damage per second for 3 seconds. Liandry's Torment: damaging Abilities burn enemies for 2% max Health magic damage per second for 3 seconds. Shadowflame: magic and true damage Critically Strike enemies below 40% Health. Rabadon's Deathcap: increases your total Ability Power by 30%. Bloodletter's Curse: magic damage from abilities reduces champions' Magic Resist by 7.5% (stacks 4 times).",
     "source_kind": "riot_game_data",
     "source_ref": "Riot's en_US augment and item tooltips in public/data/game-tooltips/en.json (CommunityDragon, structural patch 26.23), looked up by the augment and item ids in the Neon watch job input game-465747846.json players[8], read 2026-11-28.",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-panel-aug-tooth-fairy",
+    "text": "增幅「牙仙」：暴擊敵軍會掉落牙齒。撿起牙齒會永久獲得物理致命和魔法穿透。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].augments[0].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-panel-aug-from-beginning-to-end",
+    "text": "增幅「自始至終」：獲得先發制人及靈魂收割關鍵符文。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[0].augments[0].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-panel-aug-typhoon",
+    "text": "增幅「颱風」：普攻會朝額外一名目標射出飛彈，造成較低傷害，並附加命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[0].augments[1].riot_text_zh_TW; {{ Item_Keyword_OnHit }} filled with messages/zh-TW.json gameText.keywordOnHit 「命中效果」 (as src/lib/augments/game-text.ts)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-panel-aug-the-boom-and-the-bass",
+    "text": "增幅「轟鳴低音」：施放技能後，下一次普攻速度更快，造成額外魔法傷害，並獲得逐漸衰減的跑速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[0].augments[2].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-panel-item-4633",
+    "text": "「峽谷製造者」：70 魔法攻擊、350 生命、15 技能加速；虛空腐化：與敵方英雄戰鬥時，每秒額外造成2%傷害，上限為8%。達到最大效果時，獲得全能吸血。虛空注入：增加等同於2%額外生命的魔法攻擊。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 4633 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-panel-item-4645",
+    "text": "「黯影之炎」：110 魔法攻擊、15 魔法穿透；燼滅之華：魔法傷害與真實傷害可對生命低於40%的敵軍暴擊，造成20%額外傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 4645 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-panel-item-3089",
+    "text": "「死亡之帽」：130 魔法攻擊；魔法心血：總魔法攻擊提升30%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3089 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-panel-item-6676",
+    "text": "「蒐集者」：50 物理攻擊、10物理致命、25% 暴擊率；死亡：你造成的傷害會處決生命低於5%的英雄。賦稅：擊殺英雄可額外獲得25金錢。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 6676 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-panel-item-6696",
+    "text": "「公理弧刃」：55 物理攻擊、18物理致命、20 技能加速；瞬息萬變：遭受你傷害的英雄在3秒內死亡時，返還大絕總冷卻時間的一部分。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 6696 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-panel-item-3031",
+    "text": "「無盡之刃」：75 物理攻擊、25% 暴擊率、30%暴擊傷害",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3031 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-panel-item-6333",
+    "text": "「死亡之舞」：60 物理攻擊、50 物理防禦、15 技能加速；無視痛苦：所受傷害的一定比例改為持續3秒的流血傷害。違抗：若敵方英雄受到傷害後在3秒內死亡，則淨化無視痛苦的剩餘傷害，並在2秒內回復生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 6333 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-panel-item-3814",
+    "text": "「夜色緣界」：50 物理攻擊、15物理致命、250 生命；無效：獲得法術護盾，可阻擋下一次敵方技能。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3814 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-vayne-panel-aug-draw-your-sword",
+    "text": "增幅「拔劍吧」：變為近戰並增加物攻、生命、攻速、吸血以及跑速(成長幅度取決於你犧牲的距離)。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[3].augments[0].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-panel-aug-goliath",
+    "text": "增幅「巨人」：體型變大，增加35%生命及15%適性之力。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[0].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-panel-aug-quest-steel-your-heart",
+    "text": "增幅「心鋼起來」：任務：擁有300層以上的雄心之鋼。 獎勵：雄心之鋼堆層乘以3倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[1].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-panel-aug-apex-inventor",
+    "text": "增幅「頂尖發明家」：獲得100道具加速(等同於50%道具冷卻時間減免)。 道具加速會縮短所有道具技能的冷卻時間。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[3].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-panel-aug-archmage",
+    "text": "增幅「大法師」：施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的30%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[7].augments[0].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-panel-aug-recursion",
+    "text": "增幅「循環利用」：增加60技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[7].augments[2].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-panel-aug-its-killing-time",
+    "text": "增幅「殺戮時間」：施放大絕後，標記所有敵軍，並儲存你對目標造成的傷害。倒數結束時，引爆傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[7].augments[3].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-panel-item-3118",
+    "text": "「惡意」：90 魔法攻擊、600 魔力、15 技能加速；輕藐：增加20大絕技能加速。仇恨酸霧：大絕對英雄造成傷害時可燃燒地面3秒，每秒造成魔法傷害，並降低其魔法防禦。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3118 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-panel-item-4005",
+    "text": "「帝王命令」：60 魔法攻擊、15 技能加速、150% 基礎魔力回復；控制：你的硬控場效果技能會獲得20技能加速。指令：當你硬控場敵方英雄時，將他們標記為7%易傷，持續4秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 4005 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-panel-item-3089",
+    "text": "「死亡之帽」：130 魔法攻擊；魔法心血：總魔法攻擊提升30%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3089 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-panel-item-3075",
+    "text": "「荊棘之甲」：150 生命、75 物理防禦；荊棘：受到普攻攻擊時，對攻擊者造成魔法傷害；若目標是英雄則另外附加40%重創效果，持續3秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3075 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-panel-item-2502",
+    "text": "「無盡絕望」：400 生命、50 物理防禦、15 技能加速；悲痛：與敵方英雄戰鬥時，每4秒對鄰近敵方英雄造成魔法傷害，並回復所造成傷害250%的生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 2502 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-panel-item-3065",
+    "text": "「振奮盔甲」：400 生命、50 魔法防禦、10 技能加速、100% 基礎生命回復；無限活力：自身受到的治療與護盾效果增加25%",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3065 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morgana-panel-aug-infernal-conduit",
+    "text": "增幅「煉獄使者」：技能附加可累加的燃燒，此效果會持續造成傷害。 你施加的燃燒效果可縮短基礎技能冷卻時間。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].augments[3].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-jinx-panel-aug-dual-wield",
+    "text": "增幅「雙刀流」：普攻會射出一道箭矢，施加命中效果但威力減弱。增加10%總攻速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[7].augments[0].riot_text_zh_TW; {{ Item_Keyword_OnHit }} filled with messages/zh-TW.json gameText.keywordOnHit 「命中效果」 (as src/lib/augments/game-text.ts)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-jinx-panel-aug-light-em-up",
+    "text": "增幅「亮起來！」：每第4次普攻發射4枚飛彈，造成魔法傷害。命中效果",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[7].augments[1].riot_text_zh_TW; {{ Item_Keyword_OnHit }} filled with messages/zh-TW.json gameText.keywordOnHit 「命中效果」 (as src/lib/augments/game-text.ts)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-jinx-panel-aug-critical-rhythm",
+    "text": "增幅「暴擊節奏」：普攻暴擊時會累加攻速。 增加 25%暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[7].augments[2].riot_text_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-veigar-panel-item-3089",
+    "text": "「死亡之帽」：130 魔法攻擊；魔法心血：總魔法攻擊提升30%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3089 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-veigar-panel-item-4645",
+    "text": "「黯影之炎」：110 魔法攻擊、15 魔法穿透；燼滅之華：魔法傷害與真實傷害可對生命低於40%的敵軍暴擊，造成20%額外傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 4645 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-veigar-panel-item-3135",
+    "text": "「虛空之杖」：95 魔法攻擊、40% 魔法穿透",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3135 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morgana-panel-item-2503",
+    "text": "「黑焰火炬」：80 魔法攻擊、600 魔力、20 技能加速；厄夜灼炎：傷害性技能造成額外魔法傷害，持續3秒。黑焰：每有一位敵方英雄、史詩或大型野怪遭受厄夜灼炎燃燒，你便提升4%魔攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 2503 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morgana-panel-item-6653",
+    "text": "「黎安卓的折磨」：60 魔法攻擊、300 生命；折磨：傷害性技能時會燃燒敵軍，使其每秒受到2%最大生命的魔法傷害，持續3秒。受苦：與敵方英雄戰鬥時，每秒增加2%傷害，上限為6%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 6653 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morgana-panel-item-8010",
+    "text": "「血書詛咒」：65 魔法攻擊、400 生命、15 技能加速；惡毒腐蝕：以技能或被動對英雄造成魔法傷害，會降低其魔防7.5%，持續6秒。(最多累加4次)。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 8010 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
     "checked_at": "2026-11-28",
     "patch": "26.23"
   }
