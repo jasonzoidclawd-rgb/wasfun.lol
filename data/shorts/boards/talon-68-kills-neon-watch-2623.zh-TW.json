@@ -1,0 +1,186 @@
+{
+  "header": [
+    "塔隆 54 分鐘 *68 殺* [[c:g1-talon-kda]]",
+    "牙仙＋寶石手鍊 [[c:g1-talon-aug-tooth]] [[c:g1-talon-aug-bracelet]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "talon-296.webm": 296,
+    "talon-1164.webm": 1164,
+    "talon-2138.webm": 2138,
+    "talon-3244.webm": 3244
+  },
+  "kills": {
+    "claim": "g1-talon-kills-all",
+    "times": [
+      314.07,
+      314.8,
+      317.85,
+      319.39,
+      1173.08,
+      1174.64,
+      1176.48,
+      2148.39,
+      2148.45,
+      2150.01
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 15.0,
+      "seconds": 3.5,
+      "say": "開場五分鐘，塔隆四連殺直接上演 [[c:g1-talon-kills-quadra]]。",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/talon/4698_lost_another_blade_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 18.5,
+      "seconds": 4.3,
+      "say": "增幅牙仙，暴擊敵軍掉落牙齒，撿起永久獲得物理致命和魔穿 [[c:g1-talon-aug-tooth]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 22.8,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 26.0,
+      "seconds": 3.0,
+      "say": "還有寶石手鍊，指定技能可以暴擊並提升暴擊率 [[c:g1-talon-aug-bracelet]]。",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+        "text": "牙仙 [[c:g1-talon-aug-tooth]]＋寶石手鍊 [[c:g1-talon-aug-bracelet]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "cards",
+      "seconds": 4.0,
+      "tag": "Riot 遊戲資料",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bluntforce_small.png",
+          "name": "蠻力重擊"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+          "name": "狂躁！"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+          "name": "蒐集者"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+          "name": "公理圓弧"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+          "name": "無盡之刃"
+        }
+      ],
+      "say": "蠻力重擊給二十趴物攻 [[c:g1-talon-aug-blunt]]，狂躁在參與擊殺後加跑速和攻速四秒 [[c:g1-talon-aug-excited]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 6.0,
+      "seconds": 4.5,
+      "say": "十九分鐘主堡前交火 [[c:g1-talon-kills-t1]]，蒐集者處決生命低於五趴的英雄 [[c:g1-talon-item-collector]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 10.5,
+      "seconds": 3.3,
+      "say": "公理圓弧在受傷英雄三秒內死亡時返還大絕冷卻 [[c:g1-talon-item-axiom]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 13.8,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 17.0,
+      "seconds": 4.5,
+      "say": "無盡之刃給七十五物攻、二十五趴暴擊率與三十趴暴傷 [[c:g1-talon-item-ie]]，畫面跳出消滅敵隊。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 7.0,
+      "seconds": 5.8,
+      "say": "三十五分鐘草叢進場 [[c:g1-talon-kills-t2]]，死亡之舞把部分傷害轉成流血，夜色緣界帶法術護盾 [[c:g1-talon-item-dd]][[c:g1-talon-item-eon]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 12.8,
+      "seconds": 2.7,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 15.5,
+      "seconds": 2.0,
+      "say": "全場十三次雙殺、五次三連殺 [[c:g1-talon-multi]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 33.5,
+      "seconds": 4.0,
+      "say": "五十四分四十一秒 [[c:g1-len]]，塔隆全場六十八殺、總傷三十三萬零六百九十二 [[c:g1-talon-kda]][[c:g1-talon-dmg]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 37.5,
+      "seconds": 3.2,
+      "say": "大亂鬥拿到牙仙加寶石手鍊，會走暴擊致命流還是半坦？留言分享！"
+    }
+  ]
+}

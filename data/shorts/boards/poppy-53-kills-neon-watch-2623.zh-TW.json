@@ -1,0 +1,169 @@
+{
+  "header": [
+    "波比 *53 殺* 22 連殺 [[c:g2-poppy-kda]] [[c:g2-poppy-spree]]",
+    "巨人＋心鋼起來 [[c:g2-poppy-aug-goliath]] [[c:g2-poppy-aug-steel]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "poppy-1435.webm": 1435,
+    "vayne-1724.webm": 1724,
+    "poppy-2686.webm": 2686,
+    "vayne-2722.webm": 2722
+  },
+  "kills": {
+    "claim": "g2-poppy-kills-all",
+    "times": [
+      1440.14,
+      1447.94,
+      1456.49,
+      2690.9,
+      2691.87
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 2.0,
+      "seconds": 4.5,
+      "say": "四十五分鐘大亂鬥 [[c:g2-len]]，波比全場五十三殺、總傷四十八萬九千兩百一十 [[c:g2-poppy-kda]][[c:g2-poppy-dmg]]！",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/preseason/em_poppy_preseason_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 6.5,
+      "seconds": 5.5,
+      "say": "增幅巨人把體型變大，增加三十五趴生命與十五趴適性之力 [[c:g2-poppy-aug-goliath]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 12.0,
+      "seconds": 5.5,
+      "say": "還有心鋼起來，三百層以上雄心之鋼堆層直接乘以三倍 [[c:g2-poppy-aug-steel]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 17.5,
+      "seconds": 4.0,
+      "say": "二十四分鐘波比這波連續擊殺三人 [[c:g2-poppy-triple]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 21.5,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 24.5,
+      "seconds": 2.5,
+      "say": "同時帶了不可通行，拿到裂地衝擊與冰川增幅 [[c:g2-poppy-aug-impassable]]。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 4.5,
+      "tag": "Riot 遊戲資料",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/apexinventor_small.png",
+          "name": "頂尖發明家"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+          "name": "雄心之鋼"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+          "name": "絕望之境"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png",
+          "name": "振奮盔甲"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
+          "name": "荊棘之甲"
+        }
+      ],
+      "say": "頂尖發明家給一百道具加速，等同五十趴道具冷卻減免 [[c:g2-poppy-aug-apex]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 29.0,
+      "seconds": 3.8,
+      "say": "雄心之鋼每千點最大生命加三趴體型，普攻永久疊血量 [[c:g2-poppy-item-hs]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 32.8,
+      "seconds": 4.2,
+      "say": "絕望之境每四秒造成魔傷並回血傷害量兩百五十趴 [[c:g2-poppy-item-ud]]，振奮盔甲再增二十五趴治療 [[c:g2-poppy-item-sv]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2686.webm",
+      "from": 1.5,
+      "seconds": 4.5,
+      "say": "四十四分鐘收尾雙殺 [[c:g2-poppy-double-end]]，荊棘之甲反傷並附加四十趴重創 [[c:g2-poppy-item-thorn]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2686.webm",
+      "from": 6.0,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 1.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2686.webm",
+      "from": 9.0,
+      "seconds": 3.5,
+      "say": "波比全場最高連殺二十二次，只死十二次、五十七次助攻 [[c:g2-poppy-spree]][[c:g2-poppy-kda]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 31.0,
+      "seconds": 3.2,
+      "say": "敵方近戰射手總傷七十五萬五千九百二十三 [[c:g2-vayne-stats]]，最後紅隊拿下勝利 [[c:g2-poppy-kda]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 34.2,
+      "seconds": 3.6,
+      "say": "抽到巨人加心鋼起來，第一件會先出雄心之鋼還是絕望之境？留言討論！"
+    }
+  ]
+}

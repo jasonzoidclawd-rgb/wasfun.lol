@@ -1678,5 +1678,485 @@
     "source_ref": "the Neon job input game-465747846.json players[8] (Morgana) augments[1].riot_text_zh_TW.",
     "checked_at": "2026-11-28",
     "patch": "26.23"
+  },
+  {
+    "id": "g1-len",
+    "text": "比賽時長 3281.0 秒（54 分 41 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:game_length_s (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-kda",
+    "text": "塔隆全場 68 擊殺、33 死亡、39 助攻，所屬藍隊（隊伍 100）獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].(champions_killed,num_deaths,assists,win) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-dmg",
+    "text": "塔隆對英雄造成 330,692 總傷害，其中 12,113 為真實傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].(total_damage_dealt_to_champions,true_damage_dealt_to_champions) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-multi",
+    "text": "塔隆全場 13 次雙殺、5 次三連殺、1 次四連殺，最高連殺 9 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].(double_kills,triple_kills,quadra_kills,largest_multi_kill,largest_killing_spree) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-kills-quadra",
+    "text": "塔隆於 314.07、314.80、317.85、319.39 秒連續擊殺 4 名敵人完成四連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:champion_kills[t=314.07,314.8,317.85,319.39] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-kills-t1",
+    "text": "塔隆於 1173.08、1174.64、1176.48 秒連續擊殺 3 名敵人完成三連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:champion_kills[t=1173.08,1174.64,1176.48] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-kills-t2",
+    "text": "塔隆於 2148.39、2148.45、2150.01 秒連續擊殺 3 名敵人完成三連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:champion_kills[t=2148.39,2148.45,2150.01] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-kills-all",
+    "text": "塔隆於 314.07–3245.50 秒間的關鍵擊殺時間點（四連殺與兩次三連殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:champion_kills[killer=Talon] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-aug-tooth",
+    "text": "增幅「牙仙」：暴擊敵軍會掉落牙齒。撿起牙齒會永久獲得物理致命和魔法穿透。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].augments[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-aug-blunt",
+    "text": "增幅「蠻力重擊」：獲得 20% 物攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].augments[1] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-aug-excited",
+    "text": "增幅「狂躁！」：參與擊殺時，增加跑速和攻速，持續 4 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].augments[2] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-aug-bracelet",
+    "text": "增幅「寶石手鍊」：指定技能可以暴擊，並提升暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].augments[4] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-item-collector",
+    "text": "裝備「蒐集者」：50 物理攻擊、10 物理致命、25% 暴擊率；傷害會處決生命低於 5% 的英雄，擊殺英雄額外獲 25 金錢。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].items[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-item-axiom",
+    "text": "裝備「公理圓弧」：55 物理攻擊、18 物理致命、20 技能加速；遭受傷害的英雄在 3 秒內死亡時，返還大絕總冷卻時間的一部分。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].items[1] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-item-dd",
+    "text": "裝備「死亡之舞」：60 物理攻擊、50 物理防禦、15 技能加速；所受傷害一定比例改為持續 3 秒流血，敵方英雄受傷後 3 秒內死亡則淨化剩餘流血並在 2 秒內回復生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].items[2] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-item-eon",
+    "text": "裝備「夜色緣界」：50 物理攻擊、15 物理致命、250 生命；獲得法術護盾，可阻擋下一次敵方技能。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].items[3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-talon-item-ie",
+    "text": "裝備「無盡之刃」：75 物理攻擊、25% 暴擊率、30% 暴擊傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[2].items[5] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-stats",
+    "text": "關全場 59 擊殺、27 死亡、64 助攻，對英雄造成 421,184 總傷害（含 56,670 真實傷害），拿下 15 次雙殺、6 次三連殺、1 次四連殺，最高連殺 10 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-quadra",
+    "text": "關於 767.72、769.16、770.42、775.01 秒連續擊殺 4 名敵人完成四連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:champion_kills[t=767.72,769.16,770.42,775.01] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g1-gwen-augs",
+    "text": "關增幅含「自始至終」（獲得先發制人及靈魂收割關鍵符文）、「颱風」（普攻朝額外目標射出飛彈並附加命中效果）、「轟鳴低音」（施放技能後下次普攻速度更快、額外魔法傷害並獲逐漸衰減跑速）與「魔法樹液」（定時下次普攻額外物傷並回血，施放技能縮短冷卻）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-464847347.json:players[0].augments[0..3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-len",
+    "text": "比賽時長 2757.7 秒（45 分 58 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:game_length_s (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-kda",
+    "text": "波比全場 53 擊殺、12 死亡、57 助攻，所屬紅隊（隊伍 200）獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].(champions_killed,num_deaths,assists,win) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-dmg",
+    "text": "波比對英雄造成 489,210 總傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].total_damage_dealt_to_champions (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-spree",
+    "text": "波比全場最高連殺 22 次，拿下 16 次雙殺、1 次三連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].(largest_killing_spree,double_kills,triple_kills,largest_multi_kill) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-triple",
+    "text": "波比於 1440.14、1447.94、1456.49 秒連續擊殺 3 名敵人完成三連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[t=1440.14,1447.94,1456.49] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-rampage",
+    "text": "波比於 2340.82、2347.89、2360.08、2365.64 秒 25 秒內連拿 4 次擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[t=2340.82,2347.89,2360.08,2365.64] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-double-end",
+    "text": "波比於 2690.90、2691.87 秒完成雙殺，收尾 22 連殺紀錄。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[t=2690.9,2691.87] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-kills-all",
+    "text": "波比關鍵擊殺時間點（三連殺與終局雙殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[killer=Poppy] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-aug-goliath",
+    "text": "增幅「巨人」：體型變大，增加 35% 生命及 15% 適性之力。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-aug-steel",
+    "text": "增幅「心鋼起來」：任務擁有 300 層以上的雄心之鋼，獎勵為雄心之鋼堆層乘以 3 倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[1] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-aug-impassable",
+    "text": "增幅「不可通行」：獲得裂地衝擊與冰川增幅關鍵符文。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[2] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-aug-apex",
+    "text": "增幅「頂尖發明家」：獲得 100 道具加速（等同於 50% 道具冷卻時間減免），縮短所有道具技能冷卻時間。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].augments[3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-item-hs",
+    "text": "裝備「雄心之鋼」：900 生命、100% 基礎生命回復；敵方在附近數秒後下次普攻造成 70 加 6% 最大生命額外物傷，並永久增加等同傷害量 10% 的最大生命；每 1000 最大生命體型變大 3%（上限 30%）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].items[5] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-item-ud",
+    "text": "裝備「絕望之境」：400 生命、50 物理防禦、15 技能加速；與敵方英雄戰鬥時每 4 秒對鄰近敵方造成魔法傷害，並回復所造成傷害 250% 的生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].items[3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-item-sv",
+    "text": "裝備「振奮盔甲」：400 生命、50 魔法防禦、10 技能加速；自身受到的治療與護盾效果增加 25%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].items[4] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-poppy-item-thorn",
+    "text": "裝備「荊棘之甲」：150 生命、75 物理防禦；受到普攻對攻擊者造成魔法傷害並對英雄附加 40% 重創效果 3 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[9].items[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-stats",
+    "text": "艾希全場 13 擊殺、9 死亡、77 助攻，總傷害 184,985，控場時間 306 秒（全場最高），死亡數 9 次為全場最少，紅隊獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[7] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-augs",
+    "text": "艾希增幅含「大法師」（施放技能時返還另一個隨機技能原始冷卻時間的 30%）、「循環利用」（增加 60 技能加速）、「殺戮時間」（施放大絕後標記所有敵軍並儲存傷害，倒數結束引爆）與「救贖」（低血觸發衝擊波擊退敵軍並治療周遭友軍）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[7].augments[0..3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-items",
+    "text": "艾希全魔攻出裝：盧登的夥伴、黯影之炎、惡意（增加 20 大絕技能加速，大絕燃燒地面 3 秒並降魔防）、死亡之帽（總魔攻升 30%）、帝王命令（硬控場技能獲 20 技能加速、標記敵人 7% 易傷 4 秒）、虛空之杖（40% 魔穿）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[7].items[0..5] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-1958",
+    "text": "艾希於 1961.74、1979.38 秒拿下兩次擊殺，並於 1964.15、1987.84 秒送出助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[t=1961.74,1964.15,1979.38,1987.84] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-ashe-2220",
+    "text": "艾希於 2225.10 秒擊殺敵方，並於 2241.53、2244.54 秒連續助攻波比完成雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[t=2225.1,2241.53,2244.54] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-vayne-stats",
+    "text": "汎全場 16 擊殺、29 死亡、13 助攻，對英雄總傷害 755,923（含 382,469 真實傷害），所屬藍隊落敗。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-vayne-aug-dys",
+    "text": "汎增幅「拔劍吧」：變為近戰並增加物攻、生命、攻速、吸血以及跑速（成長幅度取決於犧牲的距離）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:players[3].augments[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g2-vayne-double",
+    "text": "汎於 460.35、461.41 秒拿下單場唯一一次雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465716874.json:champion_kills[t=460.35,461.41] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-len",
+    "text": "比賽時長 1893.1 秒（31 分 33 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:game_length_s (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-kda",
+    "text": "魔甘娜全場 11 擊殺、16 死亡、104 助攻，所屬紅隊（隊伍 200）獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].(champions_killed,num_deaths,assists,win) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-shield",
+    "text": "魔甘娜對隊友總護盾量 36,995，控場時間 91 秒，對英雄總傷害 52,215。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].(total_damage_shielded_on_teammates,time_ccing_others,total_damage_dealt_to_champions) (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-d1",
+    "text": "魔甘娜於 63.24、73.24 秒拿下雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:champion_kills[t=63.24,73.24] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-d2",
+    "text": "魔甘娜於 174.42、179.20 秒再度拿下雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:champion_kills[t=174.42,179.2] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-kills-all",
+    "text": "魔甘娜兩次雙殺時間點：63.24、73.24 秒與 174.42、179.20 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:champion_kills[killer=Morgana] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-aug-hug",
+    "text": "增幅「大家來抱抱」：以指定技能治療一名友方英雄或賦予其護盾時，會再度為 2 名鄰近友方英雄施放。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].augments[0] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-aug-twin",
+    "text": "增幅「雙響炮」：造成技能傷害時發射額外魔法傷害飛彈，並增加 25% 暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].augments[1] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-aug-cheese",
+    "text": "增幅「土司和起司」：指定技能獲得 100 技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].augments[2] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-aug-infernal",
+    "text": "增幅「煉獄使者」：技能附加可累加的燃燒持續造成傷害，施加的燃燒效果可縮短基礎技能冷卻時間。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].augments[3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-morg-items",
+    "text": "魔甘娜出裝：黑炎火炬（技能灼燒 3 秒，每名燃燒英雄升 4% 魔攻）、黎安卓的折磨（每秒燒 2% 最大生命魔傷 3 秒）、黯影之炎（魔傷與真傷對生命低於 40% 敵軍暴擊額外造成 20% 傷害）、死亡之帽（總魔攻提升 30%）、血咒之書（技能或被動降敵魔防 7.5%，最多 4 層）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[8].items[0..5] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-jinx-stats",
+    "text": "吉茵珂絲全場 33 擊殺、18 死亡、60 助攻，總傷害 108,162，拿下 7 次雙殺、1 次三連殺、1 次四連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[7] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-jinx-quadra",
+    "text": "吉茵珂絲於 100.71、105.02、111.17、120.02 秒連斬 4 人完成四連殺，4 次擊殺皆有魔甘娜助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:champion_kills[t=100.71,105.02,111.17,120.02] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-veigar-stats",
+    "text": "維迦全場 33 擊殺、14 死亡、73 助攻，對英雄總傷害 135,171（全場最高），拿下 5 次雙殺、1 次三連殺，最高連殺 7 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[9] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-veigar-triple",
+    "text": "維迦於 1447.82、1450.73、1451.50 秒連拿 3 殺完成三連殺，3 次擊殺皆有魔甘娜助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:champion_kills[t=1447.82,1450.73,1451.5] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
+  },
+  {
+    "id": "g3-veigar-augs",
+    "text": "維迦增幅含「三連射」（指定技能額外鎖定前方 2 名敵軍）、「因心成體」（增加魔力一半的最大生命）、「腳程加速」（獲得技能加速 70% 的跑速）、「靈光一閃」（增加相當於 30% 魔攻的技能加速）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the Neon watch job input game-465747846.json:players[9].augments[0..3] (checked against the match file 2026-11-28)",
+    "checked_at": "2026-11-28",
+    "patch": "26.23"
   }
 ]
