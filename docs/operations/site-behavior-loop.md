@@ -60,11 +60,11 @@ identifiers, so they need no consent step beyond what page views already have.
 
 ## Channels (`/admin/vitals#channels`)
 
-WASFUN.LOL's own channels, Shorts, the project lead, the Android app and the
+WASFUN.LOL's own channels, Shorts, the project lead and the
 donate button. `src/lib/vitals/channel-sources.json` lists the channels;
 `scripts/sync_vitals_channels.py` (traffic-report.yml, twice a day) reads
 Discord's invite API, each YouTube channel page and RSS feed, the lead's
-reports on the `project-lead` issue and the latest Android build into
+reports on the `project-lead` issue into
 `/opt/wasfun/shared/vitals/channels.json`; a source that fails keeps its last
 reading and its error. Clicks out to a channel are GA4's outbound `click`
 (`linkUrl`); visits from a platform are GA4 `sessionSource`. YouTube

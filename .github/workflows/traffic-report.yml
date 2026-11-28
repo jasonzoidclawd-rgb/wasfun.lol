@@ -28,7 +28,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-      actions: read # the channels step reads the latest Android build
     env:
       GH_TOKEN: ${{ github.token }}
       CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
@@ -74,7 +73,7 @@ jobs:
       - name: Refresh private dashboard report history
         run: python3 scripts/sync_vitals_reports.py
 
-      # Discord, YouTube, the project lead's reports and the Android build for /admin/vitals
+      # Discord, YouTube and the project lead's reports for /admin/vitals
       # #channels. Runs even when the report failed; a source that fails keeps its last reading.
       - name: Refresh private dashboard channel readings
         if: ${{ !cancelled() }}

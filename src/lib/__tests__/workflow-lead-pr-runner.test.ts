@@ -37,7 +37,7 @@ describe("the project lead's pull requests never run as ci", () => {
   const rows = onPullRequest.flatMap(({ file, text }) => jobs(text).map((j) => ({ file, ...j })));
 
   test("the pull-request workflows are the ones this test knows", () => {
-    expect(onPullRequest.map((w) => w.file).sort()).toEqual(["android-app.yml", "ci.yml", "overlay-builds.yml"]);
+    expect(onPullRequest.map((w) => w.file).sort()).toEqual(["ci.yml", "overlay-builds.yml"]);
   });
 
   test.each(rows.map((r) => [`${r.file} ${r.name}`, r] as const))("%s routes or skips lead branches", (_, r) => {

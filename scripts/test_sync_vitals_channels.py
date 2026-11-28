@@ -8,7 +8,7 @@ import os
 import unittest
 
 from sync_vitals_channels import (
-    OWNER, add_history, collect, parse_android_runs, parse_channel_page, parse_discord, parse_feed,
+    OWNER, add_history, collect, parse_channel_page, parse_discord, parse_feed,
     parse_lead_comments, parse_youtube_statistics, readers_for, SOURCES,
 )
 
@@ -88,13 +88,6 @@ class Parsers(unittest.TestCase):
         self.assertIsNone(run["cost_usd"])
         self.assertFalse(run["billed"])
 
-    def test_android_latest_run(self):
-        self.assertIsNone(parse_android_runs({"workflow_runs": []}))
-        run = parse_android_runs({"workflow_runs": [{"status": "completed", "conclusion": "success", "updated_at": "t",
-                                                     "head_sha": "bbcf021aaaaaaaaaa", "html_url": "u", "event": "push"}]})
-        self.assertEqual(run, {"status": "completed", "conclusion": "success", "at": "t", "sha": "bbcf021aaaaa",
-                               "url": "u", "event": "push"})
-
 
 class Collect(unittest.TestCase):
     def test_failed_source_keeps_its_previous_reading_and_records_the_error(self):
@@ -128,7 +121,7 @@ class Collect(unittest.TestCase):
 
     def test_readers_cover_every_live_channel_that_can_be_read(self):
         channels = json.loads(SOURCES.read_text(encoding="utf-8"))["channels"]
-        self.assertEqual(sorted(readers_for(channels)), ["android", "discord", "lead", "youtube-en", "youtube-zh"])
+        self.assertEqual(sorted(readers_for(channels)), ["discord", "lead", "youtube-en", "youtube-zh"])
 
 
 if __name__ == "__main__":

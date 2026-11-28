@@ -26,7 +26,7 @@ describe("workflow token permissions", () => {
 
   test("workflows that run pull request code can only read the repository", () => {
     const prWorkflows = workflows.filter(({ text }) => /^ {2}pull_request(_target)?:/m.test(text));
-    expect(prWorkflows.map((w) => w.name).sort()).toEqual(["android-app.yml", "ci.yml", "overlay-builds.yml"]);
+    expect(prWorkflows.map((w) => w.name).sort()).toEqual(["ci.yml", "overlay-builds.yml"]);
     for (const { name, text } of prWorkflows) {
       expect(topLevel(text), name).toMatch(/contents: read/);
       expect(text, name).not.toMatch(/: write\b/);
