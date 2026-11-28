@@ -11,7 +11,6 @@ import { localizedName } from "@/lib/i18n/localized-name";
 import { BroadcastTierList, type TierRow } from "@/components/champions/BroadcastTierList";
 import { loadChampionChanges } from "@/lib/champions/broadcast-rows";
 import { readPatchClocks } from "@/lib/data/clocks";
-import { pickRateCoverageLevel } from "@/lib/champions/pick-rate-coverage";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { statisticsPatchTitle } from "@/lib/seo/patch-title";
 import { loadBuildFeed } from "@/lib/data/build-feed";
@@ -72,17 +71,9 @@ export async function generateMetadata({
   const route = "/champions";
   // ranked from statistics, so it carries the statistics patch like the tier lists
   const title = await statisticsPatchTitle(locale, t("metaTitle"));
-  // The description advertises which statistics the page carries, so it is
-  // chosen from what the roster actually holds. Promising pick rates to search
-  // engines and AI crawlers while publishing none is the same false claim the
-  // Pick% column made, with a longer half-life — and under partial coverage,
-  // denying them would hide values the page really does render.
-  const { champions } = await readChampions();
-  const description = {
-    none: t("metaDescriptionNoPickRate"),
-    partial: t("metaDescriptionPartialPickRate"),
-    full: t("metaDescription"),
-  }[pickRateCoverageLevel(champions)];
+  // The description names only what the page shows: the tier list carries tiers and
+  // win rates but no pick rates, whatever the roster holds.
+  const description = t("metaDescriptionNoPickRate");
   return pageMetadata({ locale, path: route, title, description });
 }
 

@@ -74,7 +74,7 @@ describe("the collector's file", () => {
       "youtube-en": { at: "2026-11-26T04:07:00Z", handle: "wasfunlol_en" },
       lead: { at: "2026-11-26T04:07:00Z", issue: 471, runs: [] },
     },
-    errors: { android: { at: "2026-11-26T04:07:00Z", error: "CalledProcessError" } },
+    errors: { lead: { at: "2026-11-26T04:07:00Z", error: "CalledProcessError" } },
     history: [{ day: "2026-11-19", discord_members: 1 }, { day: "2026-11-20" }, "junk"],
   });
 
@@ -83,7 +83,7 @@ describe("the collector's file", () => {
     expect(youtubeOf(file, "youtube-zh")?.entries[0].views).toBe(196);
     expect(youtubeOf(file, "youtube-en")).toBeNull();
     expect(leadOf(file)?.issue).toBe(471);
-    expect(file?.errors.android.error).toBe("CalledProcessError");
+    expect(file?.errors.lead.error).toBe("CalledProcessError");
     expect(file?.history).toHaveLength(2);
     expect(readChannelsFile({ sources: {} })).toBeNull();
     expect(readChannelsFile(null)).toBeNull();

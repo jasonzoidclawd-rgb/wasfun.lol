@@ -235,7 +235,18 @@ export WASFUN_NODE_MODULES_CACHE="$SHARED/node-modules-cache"
 low bash "$rel/scripts/install-deps.sh" --include=dev --no-audit --no-fund >"$STATE/build.log" 2>&1 || fail "npm ci (see $STATE/build.log)"
 # One `next build` at a time on this Mac, shared with CI and the data refreshes
 # (deploy/mac-mini/build-lock.sh): overlapping builds push it into swap.
-low bash "$rel/deploy/mac-mini/build-lock.sh" npm run build >> "$STATE/build.log" 2>&1 || fail "npm run build (see $STATE/build.log)"
+if low bash "$rel/deploy/mac-mini/build-lock.sh" npm run build >> "$STATE/build.log" 2>&1; then
+  :
+else
+  rc=$?
+  if [ "$rc" -eq 75 ]; then
+    log "build slot unavailable; leaving $head green and retrying on the next deploy loop"
+    echo "$head" > "$STATE/waiting-sha"
+    printf '%s waiting %s: build slot unavailable\n' "$(date -u +%FT%TZ)" "${head:0:12}" > "$STATE/last-result"
+    exit 0
+  fi
+  fail "npm run build (see $STATE/build.log)"
+fi
 unset NODE_OPTIONS
 log "built in $(( $(date +%s) - started ))s"
 

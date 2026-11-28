@@ -38,6 +38,8 @@ permissions:
 jobs:
   build-overlay:
     name: Build overlay (Windows + macOS)
+    # not for the project lead's branches: these builds run as `ci` (see ci.yml)
+    if: ${{ !startsWith(github.head_ref || github.ref_name, 'claude/lead-') }}
     runs-on: [self-hosted, macOS, wasfun-ci]
     timeout-minutes: 90
     env:
@@ -123,6 +125,19 @@ jobs:
           version="$(node -p 'require("./overlay/src-tauri/tauri.conf.json").version')"
           node overlay/scripts/pack-msix.mjs --exe "$exe" --version "$version" --out "$RUNNER_TEMP/wasfun.app_x64.msix"
 
+      # The Windows cross-build and the macOS Rust tests leave large artifacts in
+      # the persistent self-hosted runner workspace. Keep the installer outside
+      # target/, then clear Rust outputs before the macOS release build to avoid
+      # filling the Mini's disk halfway through rustc.
+      - name: Free Rust build space before macOS bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          setup="$(find "overlay/src-tauri/target/$WINDOWS_TARGET/release/bundle/nsis" -maxdepth 1 -name '*-setup.exe' -print -quit)"
+          [ -n "$setup" ] && [ -f "$setup" ] || { echo "::error title=Overlay build::Windows installer missing before cleanup"; exit 1; }
+          cp "$setup" "$RUNNER_TEMP/wasfun-windows-setup.exe"
+          cargo clean --manifest-path overlay/src-tauri/Cargo.toml
+
       # Signed with wasfun's own certificate, not ad hoc: an ad hoc signature
       # changes with every build and macOS then forgets Screen Recording.
       - name: Build macOS app
@@ -159,8 +174,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/test-builds"
           rm -rf "$out" && mkdir -p "$out"
-          setup="$(ls overlay/src-tauri/target/$WINDOWS_TARGET/release/bundle/nsis/*-setup.exe | head -n 1)"
-          cp "$setup" "$out/"
+          cp "$RUNNER_TEMP/wasfun-windows-setup.exe" "$out/"
           app="$(ls -d overlay/src-tauri/target/release/bundle/macos/*.app | head -n 1)"
           ditto -c -k --keepParent "$app" "$out/$(basename "$app" .app)_aarch64.zip"
           shared="/Users/Shared/wasfun-test-builds/pr-$PR_NUMBER"

@@ -8,12 +8,6 @@ import { analyticsAllowed, enableAnalytics, enableGoogleAnalytics, isClickEvent,
 import { pageTemplate, pathWithoutLocale } from "@/lib/page-template";
 import { useEffect, useRef } from "react";
 
-type EntityDetail = {
-  kind: "champion" | "augment";
-  slug: string;
-  event: "champion_open" | "augment_open";
-};
-
 const withoutLocale = pathWithoutLocale;
 
 /** Scroll marks below GA4's own 90% `scroll` event, each sent once per page view. */
@@ -26,41 +20,16 @@ const SCROLL_MARKS = [
 /** How long a `data-track-section` block must stay on screen to count as seen. */
 const SECTION_DWELL_MS = 1000;
 
-/** The block a link sits in: its `data-track-section`, "search" inside the search dialog, else "none". */
+/** The block a link sits in: its `data-track-section`, "search" inside the header search, else "none". */
 function sectionOf(element: Element): string {
   const block = element.closest<HTMLElement>("[data-track-section]");
   if (block?.dataset.trackSection) return block.dataset.trackSection;
-  const dialog = element.closest('[role="dialog"]');
-  return dialog instanceof HTMLElement && isCommandSearchDialog(dialog) ? "search" : "none";
+  return element.closest("[data-search]") ? "search" : "none";
 }
 
-function detailFromPath(pathname: string): EntityDetail | null {
-  const parts = withoutLocale(pathname).split("/").filter(Boolean);
-  if (parts.length !== 2) return null;
-
-  if (parts[0] === "champions") {
-    return { kind: "champion", slug: parts[1], event: "champion_open" };
-  }
-  if (parts[0] === "augments") {
-    return { kind: "augment", slug: parts[1], event: "augment_open" };
-  }
-  return null;
-}
-
-function resultCount(dialog: HTMLElement): number {
-  const resultsList = Array.from(dialog.children).find((child) =>
-    typeof child.className === "string" && child.className.includes("max-h-[46vh]"),
-  );
-  if (!resultsList) return 0;
-
-  // Search rows contain spans; the localized no-results state is a plain div.
-  return Array.from(resultsList.children).filter((child) => child.querySelector("span")).length;
-}
-
-function isCommandSearchDialog(dialog: HTMLElement): boolean {
-  return Array.from(dialog.querySelectorAll("div")).some(
-    (element) => typeof element.className === "string" && element.className.includes("max-h-[46vh]"),
-  );
+/** Rows in the header search's results list (CmdKSearch renders each one as role="option"). */
+function resultCount(search: Element): number {
+  return search.querySelectorAll('[role="option"]').length;
 }
 
 function isSameOriginPath(href: string): string | null {
@@ -81,7 +50,6 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
   const locale = useLocale();
   const pathname = usePathname();
   const lastPageView = useRef<string | null>(null);
-  const trackedEntity = useRef<string | null>(null);
 
   useEffect(() => {
     if (consent !== "denied") enableGoogleAnalytics();
@@ -95,38 +63,6 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
     lastPageView.current = pageKey;
     enableAnalytics();
     track("page_view");
-  }, [consent, locale, pathname]);
-
-  useEffect(() => {
-    if (consent === "denied" || !analyticsAllowed()) return;
-    const detail = detailFromPath(pathname);
-    if (!detail) return;
-
-    const detailKey = `${locale}:${detail.event}:${detail.slug}`;
-    if (trackedEntity.current === detailKey) return;
-    let cancelled = false;
-
-    void fetch(`/data/${detail.kind === "champion" ? "champions" : "augments"}.json`, {
-      cache: "force-cache",
-    })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((payload: unknown) => {
-        if (cancelled || !payload || typeof payload !== "object") return;
-        const rows = (payload as Record<string, unknown>)[detail.kind === "champion" ? "champions" : "augments"];
-        if (!Array.isArray(rows) || !rows.some((row) => (
-          row && typeof row === "object" && (row as { slug?: unknown }).slug === detail.slug
-        ))) {
-          return;
-        }
-
-        trackedEntity.current = detailKey;
-        track(detail.event, { slug: detail.slug });
-      })
-      .catch(() => undefined);
-
-    return () => {
-      cancelled = true;
-    };
   }, [consent, locale, pathname]);
 
   // How far down the page the reader scrolls. Only a real scroll counts, so a
@@ -219,13 +155,12 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
     const onInput = (event: Event) => {
       const target = event.target;
       if (!(target instanceof HTMLInputElement)) return;
-      const dialog = target.closest('[role="dialog"]');
-      if (!(dialog instanceof HTMLElement)) return;
-      if (!isCommandSearchDialog(dialog)) return;
+      const search = target.closest("[data-search]");
+      if (!search) return;
 
       if (searchTimer !== null) window.clearTimeout(searchTimer);
       searchTimer = window.setTimeout(() => {
-        track("entity_search", { result_count: resultCount(dialog) });
+        track("entity_search", { result_count: resultCount(search) });
       }, 250);
     };
 
@@ -250,7 +185,7 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
       if (!path.startsWith("/api/") && !anchor.hasAttribute("hreflang")) {
         track("internal_link", { from: pageTemplate(window.location.pathname), to: pageTemplate(path), section: sectionOf(anchor) });
       }
-      if (detailFromPath(window.location.pathname)?.kind === "augment") {
+      if (/^\/augments\/[^/]+$/.test(withoutLocale(window.location.pathname))) {
         track("augment_internal_link", { to: path.split("/")[1] || "home" });
         const guide = anchor.closest<HTMLElement>("[data-augment-guide]");
         if (guide && /^\/champions\/[a-z0-9-]+\/plan$/.test(path)) {

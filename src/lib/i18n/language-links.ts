@@ -11,13 +11,18 @@ export type LanguageLink = {
   href: string;
 };
 
+/** Where switching language from this page goes: the page itself, or for a guide the guide list. */
+export function languageSwitchPath(pathname: string): string {
+  return GUIDE_PAGE.test(pathname) ? "/guides" : pathname || "/";
+}
+
 /**
  * The same page in every language, as plain links. The language menu is a set
  * of buttons, so without these no page links to another language and a
  * crawler can reach the other twelve only through hreflang or the sitemap.
  */
 export function languageLinks(pathname: string): LanguageLink[] {
-  const path = GUIDE_PAGE.test(pathname) ? "/guides" : pathname || "/";
+  const path = languageSwitchPath(pathname);
   return routing.locales.map((locale) => {
     const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
     return { locale, path, href: `${prefix}${path === "/" ? "" : path}` || "/" };

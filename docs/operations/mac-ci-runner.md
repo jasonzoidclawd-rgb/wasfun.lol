@@ -47,6 +47,26 @@ once can slow a game on the same Mac. Undo: `sudo launchctl bootout
 system/lol.wasfun.ci-runner-2` and remove `mac-mini-ci-2` under Settings →
 Actions → Runners.
 
+## The runner for the project lead's pull requests (2026-11-27)
+
+The project lead (`deploy/mac-mini/project-lead.sh`) opens pull requests from
+`claude/lead-*` branches whose code a model wrote, and CI runs that code. As
+`ci` it could leave something in `ci`'s home for a later job that holds the
+release or data secrets. So `ci.yml` sends those pull requests to a third
+runner, `mac-mini-ci-pr` (label `wasfun-ci-pr`), which runs as the user `cipr`:
+its own group (not staff), its own tool cache, no secret any workflow uses.
+`overlay-builds.yml` skips lead branches.
+`workflow-lead-pr-runner.test.ts` pins this. Until the runner exists, lead pull
+requests wait in the queue; they never fall back to `ci`. Setup, from the
+owner's account (asks for the Mac password):
+
+```bash
+RUNNER_POOL=pr bash scripts/setup-mac-runner.sh
+```
+
+This covers lead-written code only. Other pull requests still run as `ci`,
+and `ci` is in staff.
+
 ## Setup by hand (once, about 10 minutes, from the owner's admin account)
 
 1. Keep the Mac awake: System Settings → Energy → turn on "Prevent automatic
@@ -76,7 +96,10 @@ Actions → Runners.
    sudo -iu ci
    export PATH=/opt/homebrew/bin:$PATH
    # paste GitHub's "Download" commands here (mkdir actions-runner … tar xzf …)
-   ./config.sh --url https://github.com/jasonzoidclawd-rgb/wasfun.lol --token <TOKEN> --labels wasfun-ci --unattended
+   # the token as an environment variable, not --token: other accounts can list command lines
+   read -rs ACTIONS_RUNNER_INPUT_TOKEN && export ACTIONS_RUNNER_INPUT_TOKEN   # paste <TOKEN>, Enter
+   ./config.sh --url https://github.com/jasonzoidclawd-rgb/wasfun.lol --labels wasfun-ci --unattended
+   unset ACTIONS_RUNNER_INPUT_TOKEN
    exit
    ```
 6. Start it at boot as a background service owned by `ci` (back in the admin

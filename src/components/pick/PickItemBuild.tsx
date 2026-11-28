@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Delta } from "@/components/ui/broadcast";
@@ -51,6 +51,8 @@ export function PickItemBuild({
   const tb = useTranslations("bc");
   const [fi, setFi] = useState(0);
   const [ci, setCi] = useState(0);
+  // PickScreen renders this twice (one per layout), so the heading id must be unique
+  const headingId = useId();
   const family = builds.families[fi] ?? null;
   const shown = family ? family.cores.slice(0, CORES) : [];
   const most = family?.cores.find((c) => c.mostBuilt);
@@ -114,11 +116,11 @@ export function PickItemBuild({
     // Game counts are not shown here; the rates are the provider's own (rendered-HTML lint exception).
     <section
       data-provider-counts=""
-      aria-labelledby="pick-items"
+      aria-labelledby={headingId}
       className="border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4"
     >
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h2 id="pick-items" className="bc-label">
+        <h2 id={headingId} className="bc-label">
           {tp("items")}
         </h2>
         <span className={SUB}>{source}</span>

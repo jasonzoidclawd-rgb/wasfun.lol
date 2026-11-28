@@ -117,6 +117,7 @@ describe("data publishers run normal CI before they push", () => {
     "Run Rust tests (macOS)",
     "Type-check Rust tests (Windows)",
     "Build Windows installer",
+    "Free Rust build space before macOS bundle",
     "Audit packaged artifacts",
     "Pack Microsoft Store package",
     "Build macOS app",

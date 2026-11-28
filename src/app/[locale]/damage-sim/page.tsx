@@ -301,10 +301,10 @@ export default async function DamageSimPage({
       });
     }
   }
-  calcItems.sort((a, b) => a.name.localeCompare(b.name));
+  calcItems.sort((a, b) => a.name.localeCompare(b.name, locale));
 
   return (
-    <ClientMessages><div className="py-8 max-w-5xl space-y-10">
+    <ClientMessages scope="damageSim"><div className="py-8 max-w-5xl space-y-10">
 
       {/* ─── Header ─── */}
       <div>

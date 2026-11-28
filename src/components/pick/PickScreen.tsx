@@ -309,9 +309,9 @@ export function PickScreen({
   ) : null;
 
   const grid = (
-    <section aria-labelledby="pick-grid" className="rounded-[var(--radius-card)] border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4">
+    <section aria-labelledby="pick-grid-title" className="rounded-[var(--radius-card)] border border-[var(--color-border-default)] bg-[var(--color-bg-card)] p-4">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="pick-grid" className="text-lg font-bold">{t("tapPrompt")}</h2>
+        <h2 id="pick-grid-title" className="text-lg font-bold">{t("tapPrompt")}</h2>
         <span className="text-xs text-[var(--color-text-muted)]">{t("fixedOrder")}</span>
       </div>
       <div role="tablist" className="mb-3 flex border-b border-[var(--color-border-default)]">

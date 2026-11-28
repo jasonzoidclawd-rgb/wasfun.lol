@@ -501,6 +501,9 @@ def main() -> None:
 
     updated = 0
     skipped = 0
+    # items whose page could not be fetched keep no wiki keys, so carry_enrichment.py
+    # can tell them from an item the wiki really has no text for
+    not_fetched: set[int] = set()
 
     for item in targets:
         item_id   = item.get("id")
@@ -522,6 +525,7 @@ def main() -> None:
         if not html:
             print("SKIP (not found on wiki)")
             skipped += 1
+            not_fetched.add(id(item))
             time.sleep(1)
             continue
 
@@ -558,14 +562,15 @@ def main() -> None:
 
     # ── Step 3: normalize all items to a unified data structure ──────────
     # Ensures every item has consistent fields (empty arrays for missing data)
-    # so the frontend doesn't need to handle absent vs. undefined fields.
+    # so the frontend doesn't need to handle absent vs. undefined fields; an item
+    # whose page failed this run is left without wiki keys (see not_fetched).
     normalized = 0
     for item in all_items + mayhem_exclusive:
         changed = False
-        if "wikiPassives" not in item:
+        if "wikiPassives" not in item and id(item) not in not_fetched:
             item["wikiPassives"] = []
             changed = True
-        if "wikiNotes" not in item:
+        if "wikiNotes" not in item and id(item) not in not_fetched:
             item["wikiNotes"] = []
             changed = True
         if "recipe" not in item:

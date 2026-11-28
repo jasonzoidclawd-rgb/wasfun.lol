@@ -216,7 +216,7 @@ class DataFreshnessTests(unittest.TestCase):
         out = StringIO()
         err = StringIO()
 
-        def noisy_fetch():
+        def noisy_fetch(*_):
             print("Fetching https://example.test/search-index.json ...")
             return "26.13"
 
@@ -447,3 +447,27 @@ class V3LaneTests(unittest.TestCase):
     def test_missing_observation_date_is_not_healthy(self):
         r = self.run_main({"fetchedAt": "2026-09-10T22:00:00+00:00"}, self.feed())
         self.assertEqual(r["status"], "statistics_stale")
+
+
+class UpstreamProviderTests(unittest.TestCase):
+    """The statistics clock asks the provider whose feed we published, never another site."""
+
+    def ask(self, provider):
+        import tempfile
+        import check_data_freshness as cdf
+        asked = []
+        readers = {name: (lambda name=name: asked.append(name) or "26.23") for name in ("aramkit", "aramhex", "aramgg")}
+        with tempfile.TemporaryDirectory() as d:
+            feed = {"provenance": {"provider": provider}} if provider else {}
+            Path(d, "augment-stats-feed.json").write_text(json.dumps(feed))
+            with patch.dict(cdf.PROVIDER_RELEASE_PATCH, readers, clear=True), \
+                    patch("check_data_freshness.fetch", side_effect=AssertionError("asked arammayhem.com")):
+                return cdf.fetch_upstream_patch(Path(d)), asked
+
+    def test_each_promoted_provider_is_asked_for_its_own_release(self):
+        for provider in ("aramkit", "aramhex", "aramgg"):
+            self.assertEqual(self.ask(provider), ("26.23", [provider]))
+
+    def test_an_unknown_provider_is_a_gap_not_another_sites_patch(self):
+        with self.assertRaisesRegex(RuntimeError, "no release check for statistics provider 'newsite'"):
+            self.ask("newsite")

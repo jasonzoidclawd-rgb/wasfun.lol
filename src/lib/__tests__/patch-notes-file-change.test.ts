@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileChangeKey } from "@/lib/patch-notes/file-change";
+import { routing } from "@/i18n/routing";
 
 const fixed = { en: "Removed in the CommunityDragon snapshot." };
 
@@ -27,7 +28,7 @@ describe("file change sentences", () => {
   });
 
   test("every page language has the three sentences", () => {
-    for (const file of ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pt-BR", "ru", "tr", "vi", "pl"]) {
+    for (const file of routing.locales) {
       const messages = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${file}.json`), "utf8"));
       for (const key of ["fileAdded", "fileRemoved", "fileChanged"]) {
         expect(messages.patchNotes[key], `${file} ${key}`).toBeTruthy();

@@ -967,12 +967,67 @@ mod tests {
         assert!(matches!(outcome, Ok(Err(_))), "the read must fail on its own: {outcome:?}");
     }
 
+    /// The requests in `source` that go to this machine (the client, which takes
+    /// its password, or the game's Live Client API) and are not a plain GET:
+    /// each `.post(` / `.put(` / `.patch(` / `.delete(` / `.request(` call whose
+    /// statement names 127.0.0.1 or the client's password, and each HTTP method
+    /// other than GET named anywhere. A file's `mod tests` is not overlay code.
+    fn local_writes(name: &str, source: &str) -> Vec<String> {
+        let code = source.split("#[cfg(test)]\nmod tests").next().unwrap_or(source);
+        let mut found = Vec::new();
+        for call in [".post(", ".put(", ".patch(", ".delete(", ".request("] {
+            for (at, _) in code.match_indices(call) {
+                let statement = &code[at..code[at..].find(';').map_or(code.len(), |end| at + end)];
+                if statement.contains("127.0.0.1") || statement.contains("basic_auth(\"riot\"") {
+                    found.push(format!("{name} {call}"));
+                }
+            }
+        }
+        for (at, _) in code.match_indices("Method::") {
+            let method: String = code[at + 8..].chars().take_while(char::is_ascii_uppercase).collect();
+            if method != "GET" {
+                found.push(format!("{name} Method::{method}"));
+            }
+        }
+        found
+    }
+
     /// Compliance pin: the one thing the overlay writes to the client is the
     /// local player's item-set list, and the read-only gate never opens it.
+    /// Every other request the overlay's code sends to the client or the game
+    /// is a GET (read from the source of every file, so a new write anywhere
+    /// fails here).
     #[test]
     fn the_only_client_write_is_the_item_set_list() {
         assert_eq!(item_sets_path(4242), "/lol-item-sets/v1/item-sets/4242/sets");
         assert!(!is_allowed_gameflow_path(&item_sets_path(4242)));
+
+        fn read_sources(dir: &std::path::Path, out: &mut Vec<(String, String)>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    read_sources(&path, out);
+                } else if path.extension().is_some_and(|ext| ext == "rs") {
+                    let name = path.file_name().unwrap().to_string_lossy().into_owned();
+                    out.push((name, std::fs::read_to_string(&path).unwrap()));
+                }
+            }
+        }
+        let mut sources = Vec::new();
+        read_sources(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut sources);
+        assert!(sources.len() > 20, "read the overlay's sources");
+        let mut writes: Vec<String> = sources
+            .iter()
+            .flat_map(|(name, source)| local_writes(name, source))
+            .collect();
+        writes.sort();
+        // item_sets_request (the one `.request(`, to the item-set path only) and its
+        // one PUT, in put_item_sets
+        assert_eq!(writes, ["lcu.rs .request(", "lcu.rs Method::PUT"]);
+
+        // the scan sees a write in another file, and a server POST is not one
+        let added = "async fn f(c: &LeagueClientCredentials) {\n    client\n        .post(format!(\"https://127.0.0.1:{}/lol-lobby/v2/lobby\", c.port))\n        .basic_auth(\"riot\", Some(&c.auth_token))\n        .send();\n}\nfn g() { client.post(api_endpoint_from_env(PATH)?).send(); cache.put(1, x); }\n";
+        assert_eq!(local_writes("lobby.rs", added), ["lobby.rs .post("]);
     }
 
     /// Compliance pin: the player's own summoner id is read from one GET path,

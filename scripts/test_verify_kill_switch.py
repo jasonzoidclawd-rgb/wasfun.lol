@@ -79,6 +79,17 @@ class DetectorTests(unittest.TestCase):
         self.assertEqual(detect_marker(both), ["grade letter chip"])
         self.assertEqual(detect_marker(rsc.replace("champion", "option")), ["grade letter chip"])
 
+    def test_fingerprint_in_comma_decimal_locales(self):
+        # de/fr/es/pt/tr/vi/ru/pl print rates with a comma (formatDecimal); tr puts % first
+        for text in ("<p>Tank Engine · Siegrate 60,1 %</p>", "<p>Tank Engine 60,10%</p>",
+                     "<p>Tank Engine kazanma %60,1</p>", "<p>Tank Engine\u00a060,1\u202f%</p>"):
+            self.assertTrue(detect_fingerprint(page_text(text, "text/html"), FINGERPRINTS), text)
+        self.assertFalse(detect_fingerprint(page_text("<p>Tank Engine 160,1 % 60,15 %</p>", "text/html"), FINGERPRINTS))
+
+    def test_the_top_grade_s_plus_counts_in_a_payload(self):
+        self.assertTrue(detect_marker('{"letter":"S+"}'))
+        self.assertTrue(detect_marker('self.__next_f.push([1,"{\\"letter\\":\\"S+\\"}"])'))
+
 
 if __name__ == "__main__":
     unittest.main()

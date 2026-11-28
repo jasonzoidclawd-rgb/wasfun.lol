@@ -91,7 +91,8 @@ describe("Google Identity Services auth", () => {
   });
 
   test("Google sign-in copy exists in every locale message file", async () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    const { routing } = await import("@/i18n/routing");
+    for (const locale of routing.locales) {
       const messages = JSON.parse(
         await readFile(path.join(process.cwd(), `messages/${locale}.json`), "utf-8"),
       ) as { auth: { signIn?: Record<string, string> } };

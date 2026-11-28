@@ -33,6 +33,7 @@ META=$DATA_DIR/meta.json
 mkdir -p "$DATA_DIR"
 OLD_PATCH=$(python3 -c "import json; print(json.load(open('$META'))['patch'])" 2>/dev/null || echo "unknown")
 AUGMENT_SNAPSHOT=$(mktemp -t mayhem-augment-snapshot.XXXXXX)
+ENRICH_SNAPSHOT=$(mktemp -d -t mayhem-enrich-snapshot.XXXXXX)
 PIPELINE_COMPLETED=0
 
 step() { printf "\n\033[1;36m▶ %s\033[0m\n" "$1"; }
@@ -183,6 +184,7 @@ PY
 on_pipeline_exit() {
   local code=$1
   rm -f "$AUGMENT_SNAPSHOT"
+  rm -rf "$ENRICH_SNAPSHOT"
   if [ "$PIPELINE_COMPLETED" -ne 1 ]; then
     write_pipeline_status failed "exited with code ${code} before completing required gates" || true
   fi
@@ -254,6 +256,11 @@ step "7b/19 LoL Wiki  →  per-champion ARAM + Mayhem balance (enrich)"
 run_lane mode-balance optional python3 scripts/scrape_mode_balance.py
 
 step "8/19  CommunityDragon  →  internal abilities/items"
+# step 8 rebuilds both files without what steps 9 and 10 add; the copies let
+# carry_enrichment.py put back what those lanes do not write again
+for f in abilities.json items.json; do
+  if [ -f "$DATA_DIR/$f" ]; then cp "$DATA_DIR/$f" "$ENRICH_SNAPSHOT/$f"; fi
+done
 python3 scripts/scrape_community_dragon.py
 
 step "8b/19 CommunityDragon  →  internal summoner-spells.json (names for the provider's spell pairs)"
@@ -264,6 +271,7 @@ run_lane ability-stats-enrich optional npx --yes tsx scripts/scrape_ability_stat
 
 step "10/19 LoL Wiki item passives  →  internal items.json (enrich)"
 run_lane item-passive-enrich optional python3 scripts/enrich_wiki.py
+python3 scripts/carry_enrichment.py "$ENRICH_SNAPSHOT"
 
 step "10b/19 Data Dragon  →  localized champion, ability & item names (enrich)"
 # Required, not enrichment: step 8 has just rebuilt abilities/items with English

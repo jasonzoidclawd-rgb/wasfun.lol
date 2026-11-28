@@ -13,8 +13,9 @@ import {
   normalizePatchObjectType,
 } from "@/lib/patch-notes/labels";
 import type { ChangeKind, PatchNote } from "@/lib/types";
+import { routing } from "@/i18n/routing";
 
-const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const locales = routing.locales;
 
 function readMessages(locale: string): Record<string, unknown> {
   return JSON.parse(

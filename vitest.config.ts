@@ -8,6 +8,10 @@ export default defineConfig({
     },
   },
   test: {
+    // These suites read the same generated overlay data directory. Generate it once
+    // before Vitest starts workers; per-file beforeAll hooks race while sync-data
+    // removes and rewrites that shared directory.
+    globalSetup: ["./scripts/vitest-global-setup.mjs"],
     environment: "node",
     include: ["src/**/*.test.ts", "overlay/src/**/*.test.ts", "mcp/**/*.test.ts"],
     // The v3 score-pack suites are CPU-heavy; under parallel load light tests

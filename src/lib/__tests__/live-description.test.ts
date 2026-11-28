@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { fitTail, leadSentence, leadSentences, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
+import { routing } from "@/i18n/routing";
 
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "tr", "pl", "vi"];
+const LOCALES = routing.locales;
 const messages = (locale: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf-8"));
 

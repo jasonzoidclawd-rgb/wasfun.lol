@@ -185,7 +185,7 @@ export default async function AccountPage({
   ];
 
   return (
-    <ClientMessages><div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
+    <ClientMessages scope="account"><div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
       {returned === "success" && signedIn && (
         <div role="status" className="mb-8 border border-[oklch(0.74_0.19_295_/_0.55)] bg-[var(--color-bg-card)] px-6 py-5">
           <div className="bc-kicker">

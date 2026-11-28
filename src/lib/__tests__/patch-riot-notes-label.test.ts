@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
+import { routing } from "@/i18n/routing";
 
 const read = (f: string) => readFileSync(path.join(process.cwd(), f), "utf8");
 
@@ -12,7 +13,7 @@ const read = (f: string) => readFileSync(path.join(process.cwd(), f), "utf8");
  */
 describe("augment file changes Riot's notes left out", () => {
   test("every language has both labels, and neither claims a buff, a nerf or a removal", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pl", "pt-BR", "ru", "tr", "vi"]) {
+    for (const locale of routing.locales) {
       const m = JSON.parse(read(`messages/${locale}.json`)).patchNotes;
       for (const key of ["riotNotListed", "riotBugfixOnly"]) {
         expect(m[key], `${locale} patchNotes.${key}`).toBeTruthy();

@@ -14,7 +14,6 @@
     { "id": "youtube", "name": "YouTube", "sources": ["youtube.com", "m.youtube.com", "youtube", "com.google.android.youtube"] },
     { "id": "instagram", "name": "Instagram", "sources": ["instagram.com", "l.instagram.com", "instagram", "com.instagram.android"] },
     { "id": "tiktok", "name": "TikTok", "sources": ["tiktok.com", "tiktok", "com.zhiliaoapp.musically"] },
-    { "id": "x", "name": "X", "sources": ["x.com", "t.co", "twitter.com", "x", "twitter"] },
-    { "id": "android-app", "name": "WASFUN.LOL Android app", "sources": ["android-app", "lol.wasfun.app", "android-app://lol.wasfun.app"] }
+    { "id": "x", "name": "X", "sources": ["x.com", "t.co", "twitter.com", "x", "twitter"] }
   ]
 }

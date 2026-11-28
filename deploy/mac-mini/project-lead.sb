@@ -1,0 +1,82 @@
+;; Seatbelt profile for the project lead's model run. lead-run.sh starts it as the macOS
+;; user wasfunlead with sandbox-exec -f ... -D HOME= -D REPO= -D RUN= -D BIN= -D UTMP=
+;; (UTMP: that user's own system temp folder, where Apple's git keeps a cache).
+;;
+;; The account is the main wall: wasfunlead has no GitHub login, no keychain, no sudo, and
+;; cannot read Jason's home or see his processes' environment. This profile is a second
+;; one inside it. The run may edit files and run tests, and a test runs whatever code a
+;; branch holds, so everything the run starts reads only its clone, its run folder, its own
+;; Claude Code and npm folders and the programs in BIN, and writes only the first four.
+;; The API key is in the run's environment and the network is open, so anything the run
+;; starts can read the key and send it out. What bounds that is the Anthropic account's own
+;; spend limit (set one in the Console), not LEAD_MONTH_USD, which counts only this script's runs.
+(version 1)
+(allow default)
+
+;; reads under /Users and in the shared temp folders: only the run's own paths
+(deny file-read-data
+  (subpath "/Users")
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders"))
+(allow file-read-data
+  (subpath (param "REPO"))
+  (subpath (param "RUN"))
+  (subpath (string-append (param "HOME") "/claude-config"))
+  (subpath (string-append (param "HOME") "/npm-cache"))
+  (literal (string-append (param "HOME") "/inbox/gitconfig"))
+  (subpath (param "BIN"))
+  (subpath (param "UTMP")))
+
+;; outside /Users: the live site's settings and code
+(deny file-read* file-write*
+  (subpath "/etc/wasfun")
+  (subpath "/opt/wasfun"))
+
+;; writes: nowhere but the clone, the run folder (its tmp is the run's TMPDIR) and the
+;; run's own Claude Code and npm folders. The clone's git hooks and config stay closed:
+;; lead-run.sh runs git there after the run.
+(deny file-write*)
+(allow file-write*
+  (subpath (param "REPO"))
+  (subpath (param "RUN"))
+  (subpath (string-append (param "HOME") "/claude-config"))
+  (subpath (string-append (param "HOME") "/npm-cache"))
+  (subpath (param "UTMP"))
+  (subpath "/dev"))
+(deny file-write*
+  (subpath (string-append (param "REPO") "/.git/hooks"))
+  (literal (string-append (param "REPO") "/.git/config"))
+  (subpath (string-append (param "REPO") "/.git/info"))
+  (subpath (param "BIN")))
+
+;; nothing on this machine over the network: the live site (127.0.0.1:3300) and any
+;; other local server; the run needs only the API, which is not local
+(deny network-outbound
+  (remote ip "localhost:*"))
+
+;; signals only to processes inside this sandbox: the runner and its watchdog are outside
+(deny signal)
+(allow signal (target same-sandbox))
+
+;; sudo keeps the bootstrap of the session that called it (Jason's GUI session). These
+;; four names stop the clipboard, Apple Events (no route to appleeventsd: the kernel logs
+;; this deny, red team 2026-11-27), app launching and the window server. A deny-list:
+;; other services in that session stay reachable.
+(deny mach-lookup
+  (global-name "com.apple.pasteboard.1")
+  (global-name "com.apple.coreservices.appleevents")
+  (global-name "com.apple.coreservices.launchservicesd")
+  (global-name "com.apple.windowserver.active"))
+
+;; the keychain: no tool that hands out stored credentials, and no direct request to
+;; securityd (Security.framework) either
+(deny process-exec
+  (literal "/usr/bin/security")
+  (literal "/opt/homebrew/bin/gh")
+  (regex #"/git-credential-osxkeychain$"))
+(deny mach-lookup
+  (global-name "com.apple.SecurityServer")
+  (global-name "com.apple.securityd")
+  (global-name "com.apple.securityd.xpc")
+  (global-name "com.apple.security.agent")
+  (global-name "com.apple.security.authhost"))

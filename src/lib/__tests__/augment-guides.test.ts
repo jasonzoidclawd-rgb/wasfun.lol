@@ -2,8 +2,9 @@ import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentGuide, guideEntries, sourceHash } from "@/lib/augments/augment-guides";
+import { routing } from "@/i18n/routing";
 
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pl", "pt-BR", "ru", "tr", "vi"];
+const LOCALES = routing.locales;
 const numbers = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).sort();
 
 describe("augment key points", () => {
@@ -70,17 +71,13 @@ describe("augment key points", () => {
     for (const [slug] of entries) expect(slugs.has(slug), slug).toBe(true);
   });
 
-  test("a guide without a per-point basis shows only while the whole wiki text it was written from is current", () => {
-    const legacy = entries.find(([, e]) => !e.basis);
+  test("every guide records the hash of the wiki text it was written from; an augment without one shows nothing", () => {
+    // every entry carries a per-point basis (next test), so the whole-text hash no
+    // longer gates any guide; it stays as the record of the text each was written from
     const wiki = "Some wiki text.";
     expect(sourceHash(`  ${wiki}\n`)).toBe(sourceHash(wiki));
     expect(augmentGuide("no-such-augment", { wiki, riot: null }, "en")).toBeNull();
     for (const [, entry] of entries) expect(entry.source).toMatch(/^[0-9a-f]{16}$/);
-    if (!legacy) return;
-    const [slug] = legacy;
-    // bound to another text: hidden
-    expect(augmentGuide(slug, { wiki, riot: null }, "en")).toBeNull();
-    expect(augmentGuide(slug, { wiki: null, riot: null }, "en")).toBeNull();
   });
 
   test("every guide carries a per-point basis (CLAUDE.md: add a basis to new entries)", () => {

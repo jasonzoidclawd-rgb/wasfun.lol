@@ -111,6 +111,18 @@ class Lane(unittest.TestCase):
     def feed(self, name):
         return json.loads((self.dir / name).read_text(encoding="utf-8"))
 
+    def test_the_roster_is_the_champion_list_this_run_wrote(self):
+        # step 8 writes champions.json into the data folder; the public copy is only
+        # exported at the end, so a new champion is missing from it until the next day
+        (self.dir / "champions.json").write_text(json.dumps({"champions": ROSTER}), encoding="utf-8")
+        lane.run_refresh(FakeClient(), FakeNormalizer(fixture_batch()), self.contract, data_dir=self.dir,
+                         identity_ctx=IDENTITY, now=lambda: NOW, checkpoint=lambda s: None)
+        self.assertEqual(self.feed("augment-stats-feed.json")["provenance"]["provider"], "aramgg")
+        (self.dir / "champions.json").write_text(json.dumps({"champions": []}), encoding="utf-8")
+        with self.assertRaises(Exception):
+            lane.run_refresh(FakeClient(), FakeNormalizer(fixture_batch()), self.contract, data_dir=self.dir,
+                             identity_ctx=IDENTITY, now=lambda: NOW, checkpoint=lambda s: None)
+
     def test_clean_refresh_promotes_both_feeds_and_snapshots(self):
         summary = self.refresh()
         stats, build = self.feed("augment-stats-feed.json"), self.feed("champion-build-feed.json")

@@ -1,5 +1,4 @@
-import { buildChampionPool } from "../scoring";
-import type { AbilityProfile, ComboTier } from "../scoring";
+import type { AbilityProfile } from "../scoring";
 import {
   buildOverlayAugmentLookup,
   normalizeAugmentNameForLookup,
@@ -8,7 +7,6 @@ import {
 import { allNames, namesFor } from "../model/names";
 import type { ChampionRates, LiveAugment } from "../model/reroll";
 import { normalizeChampionName, resolveKnownChampionSlug } from "../championResolve";
-import type { DecisionEngineData } from "../decision/evaluate";
 import type { OverlayAugment, OverlayData } from "./data";
 import type { LivePlayerData } from "./types";
 
@@ -16,7 +14,6 @@ import type { LivePlayerData } from "./types";
 export interface ChampionEngine {
   /** Card-name text (any shipped language) to the augment it names. */
   nameLookup: OverlayAugmentLookup;
-  decisionData: DecisionEngineData;
 }
 
 /** Live Client champion name (any shipped language) to a catalog slug. */
@@ -195,52 +192,15 @@ export function buildChampionEngine(
   const champion = data.champions.find((entry) => entry.slug === championSlug);
   if (!champion || abilityProfile === undefined) return null;
 
-  const comboTiers = new Map<string, ComboTier>(
-    data.combos
-      .filter((combo) => combo.champion === championSlug)
-      .map((combo) => [
-        combo.augmentSlug ?? combo.augment.replace(/ /g, "-"),
-        combo.tier as ComboTier,
-      ]),
-  );
-
-  const poolData = buildChampionPool(
-    championSlug,
-    data.augments,
-    {
-      win_rate: champion.win_rate,
-      tags: champion.tags,
-      kit_tags: champion.kit_tags,
-      baseStats: champion.baseStats,
-    },
-    abilityProfile ?? undefined,
-    comboTiers,
-    data.poolRules,
-  );
-
-  // Pool scores win over fallback scores, but real offers outside the
-  // predicted pool still match.
+  // Without the combos and pool rules (member tier, not shipped) every offer is
+  // scored by the fallback; the lookup maps the same names to the same augments
+  // (overlay-engine.test.ts), and nothing shown reads the score.
   const nameLookup = buildOverlayAugmentLookup({
     allAugments: data.augments,
     championWinRate: champion.win_rate,
-    comboTiers,
-    poolData,
+    poolData: null,
     abilityProfile: abilityProfile ?? undefined,
   });
 
-  return {
-    nameLookup,
-    decisionData: {
-      champion: {
-        slug: champion.slug,
-        winRate: champion.win_rate,
-        kitTags: champion.kit_tags ?? [],
-        abilityProfile: abilityProfile ?? undefined,
-        baseStats: champion.baseStats,
-      },
-      augments: data.augments as DecisionEngineData["augments"],
-      poolRules: data.poolRules,
-      comboTiers: Object.fromEntries(comboTiers),
-    },
-  };
+  return { nameLookup };
 }
