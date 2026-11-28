@@ -5,7 +5,9 @@ import {
   championItems,
   championRoles,
   computeChampionStrength,
+  createChampionStrengthDeps,
   handleChampionStrength,
+  slimRolesFeed,
   STRENGTH_LIMIT,
   type ChampionsFile,
   type RolesFeed,
@@ -173,8 +175,40 @@ describe("roles: what each champion brings a team", () => {
       readFileSync(path.join(process.cwd(), "public", "data", "champions.json"), "utf-8"),
     ) as ChampionsFile;
     const answer = computeChampionStrength(catalog, feed);
-    if (!answer.roleBaseline) return; // a gap release without profiles
+    if (!answer.roleBaseline) {
+      // only a gap release without profiles may lack them; ARAMKit carries profiles
+      expect((feed as { provenance?: { provider?: string } }).provenance?.provider).not.toBe("aramkit");
+      return;
+    }
     const withRoles = answer.champions.filter((champion) => champion.roles).length;
     expect(withRoles / answer.champions.length).toBeGreaterThan(0.9);
+  });
+
+  test("the server's cached feed keeps the builds, so teammates' item lists survive", () => {
+    const full = JSON.parse(
+      readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"),
+    ) as RolesFeed;
+    const catalog = JSON.parse(
+      readFileSync(path.join(process.cwd(), "public", "data", "champions.json"), "utf-8"),
+    ) as ChampionsFile;
+    const cached = createChampionStrengthDeps().feed?.() ?? null;
+    expect(computeChampionStrength(catalog, cached)).toEqual(computeChampionStrength(catalog, full));
+    const answer = computeChampionStrength(catalog, cached);
+    if (!answer.roleBaseline) {
+      expect((full as { provenance?: { provider?: string } }).provenance?.provider).not.toBe("aramkit");
+      return;
+    }
+    const withItems = answer.champions.filter((champion) => champion.roles?.items).length;
+    expect(withItems / answer.champions.length).toBeGreaterThan(0.9);
+  });
+
+  test("slimming a feed changes no champion's roles", () => {
+    const builds = {
+      items: [{ item: "3031", extra: 1 }, { item: "6333" }],
+      families: [{ key: "crit", pickRate: 64, games: 9, cores: [{ items: ["3031"], winRate: 51 }] }],
+      slots: { "1": [{ item: "6333", pickRate: 21 }], "5": [{ item: "1", pickRate: 90 }] },
+    };
+    const feed: RolesFeed = { champions: { hecarim: { pickRate: 1, profile: profile(), builds } } };
+    expect(computeChampionStrength(file, slimRolesFeed(feed))).toEqual(computeChampionStrength(file, feed));
   });
 });

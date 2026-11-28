@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import type { AugmentStats } from "@/lib/augments/broadcast-stats";
 import { buildChampionPlan } from "@/lib/champion-plans/build";
 import type { PickPayload } from "@/lib/score/pick-payload";
+import { routing } from "@/i18n/routing";
 
 const ROOT = process.cwd();
 
@@ -174,7 +175,7 @@ describe("champion plan full public WR/PR", () => {
   });
 
   test("all five locales explain that WR/PR stay public", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    for (const locale of routing.locales) {
       const messages = JSON.parse(readFileSync(path.join(ROOT, `messages/${locale}.json`), "utf8")) as {
         planMeter: Record<string, string>;
       };

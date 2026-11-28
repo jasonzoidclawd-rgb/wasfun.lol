@@ -10,6 +10,7 @@ import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { computeChampionAugmentTable, type ChampionStatsFeed } from "@/lib/champions/champion-stats-detail";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { buildItemIds, computeChampionBuilds, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
+import { routing } from "@/i18n/routing";
 
 /**
  * The free Champion data contract, proved against the real current dataset.
@@ -22,7 +23,7 @@ import { buildItemIds, computeChampionBuilds, resolveBuildItems, type FeedBuilds
  */
 const ROOT = process.cwd();
 const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const LOCALES = routing.locales;
 const RARITIES = ["prismatic", "gold", "silver"] as const;
 
 // Champions with NO curated public S-tier combo teaser. Pool completeness must
@@ -40,6 +41,7 @@ const { augments } = JSON.parse(read("public/data/augments.json")) as {
 };
 
 const buildFeed = JSON.parse(read("data/internal/champion-build-feed.json")) as {
+  provenance?: { provider?: string };
   semantics: Record<string, { status: string; rowsEqualToGlobal?: number; rowsCompared?: number }>;
   champions: Record<string, { augments?: { augmentId?: string; winRate?: number; appearanceRate?: number; games?: number; stages?: Record<string, unknown> }[]; builds?: FeedBuilds }>;
 };
@@ -366,7 +368,11 @@ describe("free champion data contract", () => {
   test("every champion has its own item builds once the feed carries them, with every item in the catalog", () => {
     const items = JSON.parse(read("public/data/items.json"));
     const withBuilds = champions.filter((c) => buildFeed.champions[c.slug]?.builds);
-    if (withBuilds.length === 0) return; // the refresh has not mapped builds yet
+    if (withBuilds.length === 0) {
+      // only a provider without builds (a gap lane) may leave them out; ARAMKit carries them
+      expect(buildFeed.provenance?.provider).not.toBe("aramkit");
+      return;
+    }
     const seen = new Map<string, string>();
     const failures: string[] = [];
     const familyNames = LOCALES.map((locale) => [locale, JSON.parse(read(`messages/${locale}.json`)).itemBuild?.family ?? {}] as const);

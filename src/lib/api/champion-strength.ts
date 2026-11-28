@@ -270,6 +270,40 @@ export function handleChampionStrength(request: Request, deps: ChampionStrengthD
   });
 }
 
+/**
+ * The feed cut down to what `computeRoles` reads: pick rate, profile, and of
+ * `builds` only the fields `championItems` reads (finished items, family
+ * cores with their pick rate, slots 1-3).
+ */
+export function slimRolesFeed(full: RolesFeed): RolesFeed {
+  const slimBuilds = (builds: unknown) => {
+    const root = record(builds);
+    if (!root) return undefined;
+    const slots = record(root.slots);
+    return {
+      items: list(root.items).map((row) => ({ item: record(row)?.item })),
+      families: list(root.families).map((family) => ({
+        pickRate: record(family)?.pickRate,
+        cores: list(record(family)?.cores).map((core) => ({ items: list(record(core)?.items) })),
+      })),
+      slots: Object.fromEntries(
+        ["1", "2", "3"].map((slot) => [
+          slot,
+          list(slots?.[slot]).map((row) => ({ item: record(row)?.item, pickRate: record(row)?.pickRate })),
+        ]),
+      ),
+    };
+  };
+  return {
+    champions: Object.fromEntries(
+      Object.entries(full.champions ?? {}).map(([slug, row]) => [
+        slug,
+        { pickRate: row?.pickRate, profile: row?.profile ?? null, builds: slimBuilds(row?.builds) },
+      ]),
+    ),
+  };
+}
+
 /** The profiles read from the build feed, once per server instance; undefined until read. */
 let rolesFeed: RolesFeed | null | undefined;
 
@@ -289,18 +323,12 @@ export function createChampionStrengthDeps(): ChampionStrengthDeps {
       if (rolesFeed !== undefined) return rolesFeed;
       try {
         // The deployment's files never change, so the 40 MB feed is read once,
-        // kept as just the profiles.
-        const full = JSON.parse(
-          readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"),
-        ) as RolesFeed;
-        rolesFeed = {
-          champions: Object.fromEntries(
-            Object.entries(full.champions ?? {}).map(([slug, row]) => [
-              slug,
-              { pickRate: row?.pickRate, profile: row?.profile ?? null },
-            ]),
-          ),
-        };
+        // kept as just what `computeRoles` reads.
+        rolesFeed = slimRolesFeed(
+          JSON.parse(
+            readFileSync(path.join(process.cwd(), "data", "internal", "champion-build-feed.json"), "utf-8"),
+          ) as RolesFeed,
+        );
       } catch {
         rolesFeed = null;
       }

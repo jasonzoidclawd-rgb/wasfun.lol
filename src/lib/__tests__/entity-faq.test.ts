@@ -3,9 +3,10 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { bestPickRound } from "@/lib/augments/augment-champions";
 import { buildFaqJsonLd, longDate } from "@/lib/seo/faq";
+import { routing } from "@/i18n/routing";
 
 const read = (file: string) => readFileSync(path.join(process.cwd(), file), "utf8");
-const LOCALES = ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "tr", "pl", "vi"];
+const LOCALES = routing.locales;
 
 describe("entity FAQ", () => {
   test("FAQPage JSON-LD carries the rendered questions and answers word for word", () => {

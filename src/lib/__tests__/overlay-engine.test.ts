@@ -1,16 +1,12 @@
-import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { PoolRules } from "../types";
 import { matchAugmentFrame } from "../../../overlay/src/augmentSelection";
-import { DEFAULT_MODEL_CONFIG } from "../../../overlay/src/decision/model-config";
-import { GRADE_TOKENS, runLocalInference } from "../../../overlay/src/model/inference";
 import type { ChampionTiers } from "../../../overlay/src/model/presentation";
 import type {
   OverlayAugment,
   OverlayChampion,
-  OverlayCombo,
   OverlayData,
 } from "../../../overlay/src/overlay/data";
 import {
@@ -19,19 +15,14 @@ import {
   makeChampionResolver,
 } from "../../../overlay/src/overlay/engine";
 import { offerSlots } from "../../../overlay/src/overlay/offer";
+import { buildChampionPool, type AbilityProfile, type ComboTier } from "../../../overlay/src/scoring";
 import {
+  buildOverlayAugmentLookup,
   matchAugmentName,
   normalizeAugmentNameForLookup,
 } from "../../../overlay/src/scoring/offer-lookup";
 
 const ROOT = process.cwd();
-
-beforeAll(() => {
-  execFileSync(process.execPath, ["overlay/scripts/sync-data.mjs"], {
-    cwd: ROOT,
-    stdio: "pipe",
-  });
-});
 
 function readJson<T>(relativePath: string): T {
   return JSON.parse(readFileSync(path.join(ROOT, relativePath), "utf-8")) as T;
@@ -43,14 +34,12 @@ function packagedData(): OverlayData {
       .augments,
     champions: readJson<{ champions: OverlayChampion[] }>("overlay/public/data/champions.json")
       .champions,
-    combos: readJson<{ combos: OverlayCombo[] }>("overlay/public/data/combos.json").combos,
-    poolRules: readJson<PoolRules>("overlay/public/data/pool-rules.json"),
     tiers: readJson<ChampionTiers>("overlay/public/data/champion-tiers.json"),
   };
 }
 
 describe("overlay engine on the packaged data", () => {
-  test("reads three card names and grades them with the bundled model, no sign-in", () => {
+  test("reads three card names with the packaged data, no sign-in", () => {
     const data = packagedData();
     const resolve = makeChampionResolver(data);
     const champion = data.champions.find((entry) => entry.slug === "garen") ?? data.champions[0];
@@ -74,30 +63,48 @@ describe("overlay engine on the packaged data", () => {
     );
     expect(matched.map((card) => card.augment.slug)).toEqual(offered.map((a) => a.slug));
     expect(offerSlots(matched)).toEqual(offered.map((augment) => augment.slug));
+  });
 
-    const result = runLocalInference(
-      {
-        championSlug: champion.slug,
-        round: 1,
-        screenRarity: "gold",
-        mode: "competitive",
-        ownedAugmentSlugs: [],
-        currentItemIds: [],
-        plannedItemIds: [],
-        offeredAugmentSlugs: offered.map((augment) => augment.slug),
-        rerollsRemaining: 1,
-        goldenRerollAvailable: false,
-      },
-      engine!.decisionData,
-      DEFAULT_MODEL_CONFIG,
-    );
-
-    expect(result.candidates.map((entry) => entry.augmentSlug).sort()).toEqual(
-      offered.map((augment) => augment.slug).sort(),
-    );
-    for (const candidate of result.candidates) {
-      expect(GRADE_TOKENS[candidate.grade]).toBeDefined();
+  // The installer no longer ships the combos and pool rules (member tier). They only ever
+  // set the score fields of the name lookup, which nothing the overlay shows reads; which
+  // augment a card name resolves to must be the same with or without them.
+  test("resolves every card name to the same augment as with the combos and pool rules", () => {
+    const data = packagedData();
+    const combos = readJson<{ combos: Array<{ champion: string; augmentSlug: string; tier: string }> }>(
+      "data/internal/combos.json",
+    ).combos;
+    const poolRules = readJson<PoolRules>("data/internal/pool-rules.json");
+    const slugs = (lookup: Map<string, { slug: string }>) =>
+      [...lookup.entries()].map(([key, augment]) => `${key}\t${augment.slug}`).sort();
+    let compared = 0;
+    for (const champion of data.champions) {
+      const profilePath = `overlay/public/data/abilities/${champion.slug}.json`;
+      const profile = existsSync(path.join(ROOT, profilePath)) ? readJson<AbilityProfile>(profilePath) : null;
+      const comboTiers = new Map(
+        combos
+          .filter((combo) => combo.champion === champion.slug)
+          .map((combo) => [combo.augmentSlug, combo.tier as ComboTier]),
+      );
+      const withPool = buildOverlayAugmentLookup({
+        allAugments: data.augments,
+        championWinRate: champion.win_rate,
+        comboTiers,
+        poolData: buildChampionPool(
+          champion.slug,
+          data.augments,
+          { win_rate: champion.win_rate, tags: champion.tags, kit_tags: champion.kit_tags, baseStats: champion.baseStats },
+          profile ?? undefined,
+          comboTiers,
+          poolRules,
+        ),
+        abilityProfile: profile ?? undefined,
+      });
+      const engine = buildChampionEngine(data, champion.slug, profile);
+      expect(slugs(engine!.nameLookup), champion.slug).toEqual(slugs(withPool));
+      compared += 1;
     }
+    expect(compared).toBe(data.champions.length);
+    expect(compared).toBeGreaterThan(150);
   });
 
   test("lists OCR bias names in every shipped language", () => {

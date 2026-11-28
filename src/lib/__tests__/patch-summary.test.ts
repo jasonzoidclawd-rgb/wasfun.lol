@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
+import { routing } from "@/i18n/routing";
 
 const forbiddenSummaryTerms = [
   "oracleScore",
@@ -190,7 +191,7 @@ describe("public patch summary", () => {
   });
 
   test("patch summary copy exists in every locale message file", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    for (const locale of routing.locales) {
       const messages = JSON.parse(
         readFileSync(path.join(process.cwd(), `messages/${locale}.json`), "utf8"),
       ) as { augments: Record<string, string>; items: Record<string, string> };

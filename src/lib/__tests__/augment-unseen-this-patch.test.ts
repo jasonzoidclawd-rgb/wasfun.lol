@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { unseenThisPatch } from "@/lib/augments/availability";
+import { routing } from "@/i18n/routing";
 
 const live = { availability: { status: "confirmed_live" } };
 const read = (f: string) => readFileSync(path.join(process.cwd(), f), "utf8");
@@ -34,7 +35,7 @@ describe("catalog-live augment with no games in this patch's statistics", () => 
   });
 
   test("every language says it without claiming a removal", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko", "de", "es", "fr", "pl", "pt-BR", "ru", "tr", "vi"]) {
+    for (const locale of routing.locales) {
       const m = JSON.parse(read(`messages/${locale}.json`));
       for (const key of ["metaUnseen", "tabNotInGames"]) expect(m.augList[key], `${locale} augList.${key}`).toBeTruthy();
       expect(m.tiers.detailUnseen, `${locale} tiers.detailUnseen`).toBeTruthy();

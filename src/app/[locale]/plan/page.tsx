@@ -18,6 +18,6 @@ export default async function PlanPickerPage({ params }: { params: Promise<{ loc
   setRequestLocale(locale);
   const { champions } = await readChampionsFile<{ champions: (LocalizedNameRecord & { slug: string; icon: string; tier?: string | null })[] }>();
   return (
-    <ClientMessages><PlanPicker champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), en: c.name, icon: c.icon, tier: c.tier ?? null }))} /></ClientMessages>
+    <ClientMessages scope="planPicker"><PlanPicker champions={champions.map((c) => ({ slug: c.slug, name: localizedName(c, locale), en: c.name, icon: c.icon, tier: c.tier ?? null }))} /></ClientMessages>
   );
 }

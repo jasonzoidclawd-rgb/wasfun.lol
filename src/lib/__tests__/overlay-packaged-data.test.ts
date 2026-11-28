@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { DecisionContext, DecisionResult } from "../contracts/decision";
 import { loadInternalDecisionData } from "../data/internal-loader";
 import type { DecisionEngineData, DecisionAugment } from "../decision/evaluate";
@@ -16,13 +15,6 @@ const FIXTURE_NAMES = [
   "all-weak-brand",
   "hard-trap-garen",
 ] as const;
-
-beforeAll(() => {
-  execFileSync(process.execPath, ["overlay/scripts/sync-data.mjs"], {
-    cwd: ROOT,
-    stdio: "pipe",
-  });
-});
 
 type OverlayChampion = {
   slug: string;
@@ -60,10 +52,10 @@ function loadPackagedOverlayDecisionData(championSlug: string): DecisionEngineDa
   const augments = readJson<{ augments: DecisionAugment[] }>(
     "overlay/public/data/augments.json",
   ).augments;
-  const combos = readJson<{ combos: OverlayCombo[] }>(
-    "overlay/public/data/combos.json",
-  ).combos;
-  const poolRules = readJson<PoolRules>("overlay/public/data/pool-rules.json");
+  // The combos and pool rules are not packaged; the internal ones stand in, so this
+  // still checks that the packaged champions and augments keep every field inference reads.
+  const combos = readJson<{ combos: OverlayCombo[] }>("data/internal/combos.json").combos;
+  const poolRules = readJson<PoolRules>("data/internal/pool-rules.json");
   const abilityProfile = readJson<DecisionEngineData["champion"]["abilityProfile"]>(
     `overlay/public/data/abilities/${championSlug}.json`,
   );
@@ -85,6 +77,13 @@ function loadPackagedOverlayDecisionData(championSlug: string): DecisionEngineDa
 }
 
 describe("packaged overlay decision data", () => {
+  // The installer is public (wasfun.lol-releases) and the overlay shows nothing that reads
+  // them: the full combos and the pool rules are member tier (AGENTS.md "Data Ladder").
+  test("ships neither the combos nor the pool rules", () => {
+    expect(existsSync(path.join(ROOT, "overlay/public/data/combos.json"))).toBe(false);
+    expect(existsSync(path.join(ROOT, "overlay/public/data/pool-rules.json"))).toBe(false);
+  });
+
   test("keeps website public data sanitized but packages member decision fields for overlay", () => {
     const internalAugments = readJson<{ augments: DecisionAugment[] }>(
       "data/internal/augments.json",
@@ -95,12 +94,6 @@ describe("packaged overlay decision data", () => {
     const overlayAugments = readJson<{ augments: DecisionAugment[] }>(
       "overlay/public/data/augments.json",
     ).augments;
-    const internalCombos = readJson<{ combos: OverlayCombo[] }>(
-      "data/internal/combos.json",
-    ).combos;
-    const overlayCombos = readJson<{ combos: OverlayCombo[] }>(
-      "overlay/public/data/combos.json",
-    ).combos;
 
     expect(publicAugments.every((augment) => !("win_rate" in augment))).toBe(true);
 
@@ -121,10 +114,6 @@ describe("packaged overlay decision data", () => {
       name_ja: internalSample?.name_ja,
       name_ko: internalSample?.name_ko,
     });
-    expect(overlayCombos).toHaveLength(internalCombos.length);
-    expect(new Set(overlayCombos.map((combo) => combo.tier))).toEqual(
-      new Set(internalCombos.map((combo) => combo.tier)),
-    );
   });
 
   test.each(FIXTURE_NAMES)(

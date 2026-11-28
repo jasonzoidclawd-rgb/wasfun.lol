@@ -39,6 +39,8 @@ permissions:
 jobs:
   build-android:
     name: Build Android app (debug APK)
+    # not for the project lead's branches: these builds run as `ci` (see ci.yml)
+    if: ${{ !startsWith(github.head_ref || github.ref_name, 'claude/lead-') }}
     runs-on: [self-hosted, macOS, wasfun-ci]
     timeout-minutes: 45
     env:

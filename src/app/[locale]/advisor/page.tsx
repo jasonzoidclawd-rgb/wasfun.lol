@@ -101,7 +101,7 @@ export default async function AdvisorPage({
       name: localizedName(champion, locale),
       icon: champion.icon,
     }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
 
   // only augments the game can offer now: a retired one only ever scores "excluded"
   const augmentOptions: AdvisorAugmentOption[] = augments.filter(isConfirmedLive).map((augment) => ({

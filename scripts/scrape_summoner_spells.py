@@ -12,8 +12,8 @@ Usage:
 Output:
     data/internal/summoner-spells.json  — {"spells": [{id, name, name_<suffix>, …, icon, gameModes}]}
 
-A locale that fails to load leaves its names out (pages fall back to English);
-an English list that fails to load or reads empty exits 1 and keeps the
+A locale that fails to load keeps its names from the previous file (a spell the
+previous file lacks has no name in it, and pages fall back to English); an English list that fails to load or reads empty exits 1 and keeps the
 previous file.
 """
 
@@ -37,15 +37,22 @@ def spells_url(locale: str) -> str:
     return f"{CDRAGON_GLOBAL}{locale}/v1/summoner-spells.json"
 
 
-def build_catalog(english: object, localized: dict[str, object]) -> list[dict]:
+def build_catalog(english: object, localized: dict[str, object], previous: object = None) -> list[dict]:
     """CommunityDragon rows → catalog rows, by Riot spell key. Rows without a positive
-    id or a name are skipped; a locale's row only adds its name."""
+    id or a name are skipped; a locale's row only adds its name. A locale that did not
+    load this run takes its names from `previous` (the last file's spells)."""
     if not isinstance(english, list):
         raise ValueError("summoner-spells.json: not a list")
     names = {
         field: {str(r.get("id")): r.get("name") for r in rows if isinstance(r, dict) and r.get("name")}
         for field, rows in ((LOCALES[loc], rows) for loc, rows in localized.items() if isinstance(rows, list))
     }
+    failed = [field for loc, field in LOCALES.items() if field not in names]
+    before = {str(r.get("id")): r for r in previous or [] if isinstance(r, dict)}
+    for field in failed:
+        kept = {sid: r[field] for sid, r in before.items() if isinstance(r.get(field), str) and r[field]}
+        if kept:
+            names[field] = kept
     out = []
     for row in english:
         if not isinstance(row, dict) or not isinstance(row.get("id"), int) or row["id"] <= 0 or not row.get("name"):
@@ -73,8 +80,12 @@ def main() -> int:
         try:
             localized[loc] = fetch_json(spells_url(loc))
         except Exception as exc:
-            print(f"summoner spells: {loc} failed ({exc}); English names only for it", file=sys.stderr)
-    spells = build_catalog(english, localized)
+            print(f"summoner spells: {loc} failed ({exc}); its previous names kept", file=sys.stderr)
+    try:
+        previous = json.loads(OUT.read_text(encoding="utf-8")).get("spells")
+    except (OSError, ValueError, AttributeError):
+        previous = None
+    spells = build_catalog(english, localized, previous)
     if not spells:
         print("summoner spells: the English list read empty; previous catalog kept", file=sys.stderr)
         return 1

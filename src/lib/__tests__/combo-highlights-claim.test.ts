@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { isConfirmedLive } from "@/lib/augments/availability";
+import { routing } from "@/i18n/routing";
 
-const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const locales = routing.locales;
 
 type ComboRecord = { champion: string; augment: string; tier: string };
 type CatalogAugment = { slug: string; name: string; availability?: { status?: string } };
@@ -107,24 +108,5 @@ describe("withdrawn augments never reach a suggestion surface", () => {
     expect(source).toContain('"changed-augments.json"');
     expect(source).toContain("readChanged(patch)");
     expect(source).not.toMatch(/AugmentSpotlight|ComboHighlights|TierMiniGrid|HeroMover|readCombosFile|combos\.json/);
-  });
-
-  test("a disabled augment is dropped from the highlight list", () => {
-    const augments = [
-      { slug: "live-one", name: "Live One", availability: { status: "confirmed_live" } },
-      { slug: "off-one", name: "Off One", availability: { status: "disabled" } },
-    ];
-    const byName = new Map(augments.map((a) => [a.name, a]));
-    const combos: ComboRecord[] = [
-      { champion: "brand", augment: "Off One", tier: "S" },
-      { champion: "garen", augment: "Live One", tier: "S" },
-    ];
-
-    const kept = combos.filter((combo) => {
-      const augment = byName.get(combo.augment);
-      return augment?.availability?.status === "confirmed_live";
-    });
-
-    expect(kept.map((c) => c.augment)).toEqual(["Live One"]);
   });
 });

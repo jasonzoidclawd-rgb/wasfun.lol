@@ -69,6 +69,7 @@ import { getStatsProvider } from "@/lib/data/stats-provider";
 import { augmentTooltip, championTooltips, type TooltipValue } from "@/lib/game-tooltips/data";
 import { abilityTerms, mentioningAbilities, wikiAbilityList, wikiNamedAbilities, type AbilityText } from "@/lib/augments/ability-mentions";
 import { GameTooltip } from "@/components/game/GameTooltip";
+import { EntityOpen } from "@/components/analytics/EntityOpen";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -565,6 +566,7 @@ export default async function AugmentDetailPage({
   return (
     <ClientMessages scope="augment"><>
       <JsonLd data={augmentJsonLd} />
+      <EntityOpen event="augment_open" slug={augment.slug} />
       <div className="pb-[72px]" data-augment-guide={augment.slug}>
         {/* ─── Header (Broadcast): chrome rarity icon, name, kit, the stat box ─── */}
         <section className="pt-6" data-track-section="header">

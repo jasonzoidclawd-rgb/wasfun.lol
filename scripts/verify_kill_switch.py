@@ -57,6 +57,7 @@ AUGMENT_KEYS = {"augmentId", "augmentSlug", "augment_id"}
 WINDOW = 200
 RATE_KEY = (r"(?:(?:win_?rate|winrate|pick_?rate|pickrate|appearance_?rate|appearancerate)[\\\"']*\s*[:=]\s*[\\\"']*"
             r"|\\?\"(?:w|wr|p|pr)\\?\"\s*:\s*)")  # quoted short keys; RSC payloads escape the quotes
+OVERLAY_DATA = "/api/overlay/data"
 STATS_APIS = (
     ("POST", "/api/decision/evaluate"),
     ("POST", "/api/decision/champion-matrix"),
@@ -125,7 +126,7 @@ def load_fingerprints() -> list[tuple[str, list[str]]]:
 # Champion letters are the exception: they grade champions' own win rates, not
 # augment statistics, so the switch leaves them on. They are marked
 # data-grade-kind="champion" and reach client components as `grade`, not `letter`.
-LETTER_PROP = re.compile(r'\\*"letter\\*"\s*:\s*\\*"[SABCD]\\*"')
+LETTER_PROP = re.compile(r'\\*"letter\\*"\s*:\s*\\*"(?:S\+|[SABCD])\\*"')
 CHIP = re.compile(r'data-grade(?!-kind)\\*"?\s*[=:]\s*\\*"[SABCD]')
 CHAMPION_KIND = re.compile(r'^.{0,40}?data-grade-kind\\*"?\s*[=:]\s*\\*"champion', re.S)
 
@@ -181,7 +182,11 @@ def detect_fingerprint(text: str, fingerprints) -> list[str]:
             window = text[i + len(name) : i + len(name) + WINDOW]
             for value in values:
                 number = re.escape(value) + r"(?![\d])"
-                if re.search(r"(?<![\d.])" + number + r"\s*%", window) or re.search(RATE_KEY + number, window):
+                # eight locales print a comma decimal ("60,1 %"), Turkish puts % first ("%60,1")
+                comma = re.escape(value.replace(".", ",")) + r"(?![\d])"
+                if (re.search(r"(?<![\d.])" + number + r"\s*%", window) or re.search(RATE_KEY + number, window)
+                        or re.search(r"(?<![\d,])" + comma + r"\s*%", window)
+                        or re.search(r"%" + comma, window)):
                     hits.append(f"fingerprint {name!r} {value}")
                     break
             start = i + len(name)
@@ -220,7 +225,18 @@ def api_urls(base: str) -> list[str]:
         names = resources.keys() if isinstance(resources, dict) else resources
         urls += [urljoin(base, f"/api/v1/{name}") for name in names if isinstance(name, str)]
     urls += [urljoin(base, f"/data/{p.name}") for p in sorted(PUBLIC_DATA.glob("*.json"))]
+    # what the overlay downloads: its augments carry win_rate next to slug and name
+    urls.append(urljoin(base, OVERLAY_DATA))
     return urls
+
+
+def overlay_withheld(body: str) -> bool | None:
+    """The overlay data's own flag: true when it tells overlays to clear tiers and rates."""
+    try:
+        flags = json.loads(body).get("withheld") or {}
+    except (ValueError, AttributeError):
+        return None
+    return flags.get("augmentStats") is True
 
 
 def scan(url: str, fingerprints) -> dict:
@@ -262,6 +278,8 @@ def main(argv=None) -> int:
     for method, path in STATS_APIS:
         status, _, body = fetch(urljoin(args.base, path), method)
         api_checks.append({"api": f"{method} {path}", "status": status, "body": body[:120]})
+    status, _, body = fetch(urljoin(args.base, OVERLAY_DATA))
+    withheld = overlay_withheld(body) if status == 200 else None
 
     old = []
     if args.old_paths:
@@ -279,6 +297,7 @@ def main(argv=None) -> int:
         "fetched": {"pages": len(pages), "apiAndData": len(targets) - len(pages), "scripts": len(scripts)},
         "detections": [{"url": r["url"], "hits": r["hits"][:5]} for r in hits],
         "statsApis": api_checks,
+        "overlayWithheld": withheld,
         "serverErrors": [r["url"] for r in failed_fetch],
         "oldPathsChecked": len(old),
         "notFound": not_found,
@@ -287,13 +306,13 @@ def main(argv=None) -> int:
     if failed_fetch or not_found:
         ok = False
     elif args.expect == "off":
-        ok = not hits and all(c["status"] == 503 for c in api_checks)
+        ok = not hits and all(c["status"] == 503 for c in api_checks) and withheld is True
     else:
-        ok = bool(hits)
+        ok = bool(hits) and withheld is False
     report["verdict"] = "pass" if ok else "fail"
     if args.report:
         args.report.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("fetched", "statsApis", "oldPathsChecked", "verdict")}, indent=1))
+    print(json.dumps({k: report[k] for k in ("fetched", "statsApis", "overlayWithheld", "oldPathsChecked", "verdict")}, indent=1))
     for u in not_found[:20]:
         print(f"  404: {u}")
     for r in hits[:20]:

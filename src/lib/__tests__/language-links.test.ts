@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { routing } from "@/i18n/routing";
-import { languageLinks } from "@/lib/i18n/language-links";
+import { languageLinks, languageSwitchPath } from "@/lib/i18n/language-links";
 
 describe("footer language links", () => {
   test("one plain link per language, to the same page, on the URL the sitemap and canonical use", () => {
@@ -25,5 +27,18 @@ describe("footer language links", () => {
     expect(links.find((link) => link.locale === "ja")?.href).toBe("/ja/guides");
     // the list itself exists everywhere
     expect(languageLinks("/guides").find((link) => link.locale === "ja")?.href).toBe("/ja/guides");
+  });
+});
+
+describe("the navbar's language menu", () => {
+  // A guide in English only had no German page, and the menu sent readers to
+  // /de/guides/dr-mundo-bees, a 404 (Neon audit A5).
+  test("switches through the same paths as the footer links", () => {
+    const navbar = readFileSync(path.join(process.cwd(), "src/components/ui/Navbar.tsx"), "utf-8");
+    expect(navbar).toContain("languageSwitchPath(pathname)");
+    expect(navbar).not.toMatch(/router\.replace\(`\$\{pathname\}/);
+    expect(languageSwitchPath("/guides/dr-mundo-bees")).toBe("/guides");
+    expect(languageSwitchPath("/champions/ahri")).toBe("/champions/ahri");
+    expect(languageSwitchPath("")).toBe("/");
   });
 });

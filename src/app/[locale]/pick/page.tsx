@@ -22,5 +22,5 @@ export default async function PickIndex({ params }: { params: Promise<{ locale: 
   const list = champions
     .map((c) => ({ slug: c.slug, name: localizedName(c, locale), icon: icons.champion(c.slug), tier: c.tier ?? null }))
     .sort((a, b) => collator.compare(a.name, b.name));
-  return <ClientMessages><PickChooser champions={list} /></ClientMessages>;
+  return <ClientMessages scope="pick"><PickChooser champions={list} /></ClientMessages>;
 }

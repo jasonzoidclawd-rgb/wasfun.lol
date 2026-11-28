@@ -8,6 +8,7 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 import type { ChampionRow } from "../score/engine";
 import { championMovers, criticalZ, patchDataState } from "../score/movers";
+import { routing } from "@/i18n/routing";
 
 const row = (winRate: number, pickRate: number, prev: { patch: string; winRate: number } | null): ChampionRow => ({
   winRate,
@@ -79,7 +80,7 @@ describe("moved since last patch", () => {
   });
 
   test("the empty and predates states never say nothing changed, in every locale", () => {
-    for (const locale of ["en", "zh-TW", "zh-CN", "ja", "ko"]) {
+    for (const locale of routing.locales) {
       const home = JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf-8")).home;
       expect(home.movedNone, locale).toEqual(expect.any(String));
       expect(home.movedPredates, locale).toEqual(expect.any(String));

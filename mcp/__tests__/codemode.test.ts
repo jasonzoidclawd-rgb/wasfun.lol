@@ -1,3 +1,7 @@
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { Vault } from "../runtime/pii.ts";
 import { isReadOnlySql, refusal } from "../runtime/policy.ts";
@@ -77,5 +81,40 @@ describe("gmail-action-items daily", () => {
   it("asks Gmail for mail after yesterday's UTC date", () => {
     expect(sinceDate(new Date("2026-11-27T01:23:00Z"))).toBe("2026/11/26");
     expect(sinceDate(new Date("2026-03-01T00:10:00Z"))).toBe("2026/02/28");
+  });
+});
+
+describe("mcp/run on macOS", () => {
+  // Stub node and sandbox-exec so the wrapper's own path handling runs without the bridge's servers.
+  const run = (script: string) => {
+    const root = path.resolve(__dirname, "../..");
+    const stub = mkdtempSync(path.join(tmpdir(), "mcp-run-"));
+    mkdirSync(path.join(stub, "bin"));
+    writeFileSync(path.join(stub, "bin", "node"),
+      '#!/bin/sh\ncase "$2" in *bridge.ts) echo ready; exec sleep 5 ;; esac\n[ -f "$2" ] && echo "RAN $2" || { echo "ENOENT $2" >&2; exit 1; }\n', { mode: 0o755 });
+    writeFileSync(path.join(stub, "bin", "sandbox-exec"),
+      '#!/bin/sh\nwhile [ "$1" != /usr/bin/env ]; do shift; done\nexec "$@"\n', { mode: 0o755 });
+    try {
+      return spawnSync(path.join(root, "mcp/run"), [script], {
+        cwd: root, encoding: "utf8",
+        env: { PATH: `${stub}/bin:/usr/bin:/bin`, HOME: process.env.HOME, TMPDIR: tmpdir(), CODEMODE_STATE_DIR: path.join(stub, "state") },
+      });
+    } finally { rmSync(stub, { recursive: true, force: true }); }
+  };
+
+  it.skipIf(process.platform !== "darwin")("runs the documented repo-root path and refuses a script outside mcp/", () => {
+    const root = path.resolve(__dirname, "../..");
+    const ws = path.join(root, "mcp/workspace");
+    mkdirSync(ws, { recursive: true });
+    const file = path.join(ws, "_run_path_test.ts");
+    writeFileSync(file, "");
+    try {
+      const ok = run("mcp/workspace/_run_path_test.ts");
+      expect(ok.stderr).not.toMatch(/ENOENT/);
+      expect(ok.stdout.trim()).toBe(`RAN ${file}`);
+      const out = run("package.json");
+      expect(out.status).toBe(2);
+      expect(out.stderr).toMatch(/must live inside/);
+    } finally { rmSync(file, { force: true }); }
   });
 });

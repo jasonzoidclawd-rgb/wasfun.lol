@@ -2,8 +2,7 @@
 // an earlier one, or what the installer shipped. Pure; the reads and the
 // download are passed in (data.ts wires them to the app's commands).
 //
-// Only augments, champions and tiers are downloaded. The combos and pool rules
-// stay as installed: the site does not publish them (they are member-only).
+// Augments, champions and tiers, the same three files the installer ships.
 
 import type { ChampionTiers } from "../model/presentation";
 import type { OverlayAugment, OverlayChampion, OverlayData, Withheld } from "./data";
@@ -233,7 +232,6 @@ export async function refreshOverlayData(
   } catch {
     // Not saved: this run still uses it; the next offline start uses the older copy.
   }
-  // The combos and pool rules are the installer's, which `current` still carries.
   return { status: "updated", loaded: { data: withUpdate(current.data, fresh), version: fresh.version, source: "fresh" } };
 }
 

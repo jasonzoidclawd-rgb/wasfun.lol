@@ -218,11 +218,61 @@ def load_published_patch(meta_path: Path) -> str | None:
     return patch if isinstance(patch, str) else None
 
 
-def fetch_upstream_patch() -> str | None:
+def _aramkit_release_patch() -> str:
+    from aramkit_client import AramkitHttpClient
+    from aramkit_normalize import release
+
+    return release(AramkitHttpClient().fetch_version_payload())["patch"]
+
+
+def _aramhex_release_patch() -> str:
+    from aramhex_client import AramhexHttpClient
+    from aramhex_normalize import release
+
+    return release(AramhexHttpClient().fetch_version_payload())["patch"]
+
+
+def _aramgg_release_patch() -> str:
+    # config.json is ARAMGG's free endpoint; the key is still required to call it.
+    from aramgg_adapter_contract import CONFIRMED_CONTRACT
+    from aramgg_client import AramggHttpClient
+    from aramgg_normalize import AramggNormalizer
+
+    client = AramggHttpClient(CONFIRMED_CONTRACT, credit_budget=0)
+    return AramggNormalizer().release_patch(client.fetch_version_payload())
+
+
+# The newest release each promoted provider has published, asked of that provider.
+PROVIDER_RELEASE_PATCH = {
+    "aramkit": _aramkit_release_patch,
+    "aramhex": _aramhex_release_patch,
+    "aramgg": _aramgg_release_patch,
+}
+
+
+def _legacy_scrape_patch() -> str | None:
     search_index = json.loads(fetch("/search-index.json"))
     tier_html = fetch("/tier-list/")
     augments_html = fetch("/augments/")
     return resolve_upstream_patch(search_index, [tier_html, augments_html])
+
+
+def fetch_upstream_patch(internal_dir: Path = INTERNAL_DIR) -> str | None:
+    """The newest patch the provider of the published augment feed has released.
+
+    Another site's patch says nothing about this provider, so a provider with no
+    release check is a gap (unknown), never answered from arammayhem.com. The
+    legacy scrape is asked only when it is the published provider (or no
+    provider has ever been promoted).
+    """
+    feeds = load_v3_feeds(internal_dir)
+    provider = ((feeds.get("augment-stats-feed") or {}).get("provenance") or {}).get("provider")
+    if provider in (None, "arammayhem.com"):
+        return _legacy_scrape_patch()
+    reader = PROVIDER_RELEASE_PATCH.get(provider)
+    if reader is None:
+        raise RuntimeError(f"no release check for statistics provider {provider!r}")
+    return reader()
 
 
 def main() -> None:
@@ -257,7 +307,7 @@ def main() -> None:
         args.published_patch,
     )
     upstream_statistics = attempt(
-        "upstream_error", fetch_upstream_patch, args.upstream_patch
+        "upstream_error", lambda: fetch_upstream_patch(args.internal_dir), args.upstream_patch
     )
     published_structural = attempt(
         "published_structural_error",

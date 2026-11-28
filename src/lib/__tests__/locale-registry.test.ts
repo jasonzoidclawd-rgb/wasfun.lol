@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, test } from "vitest";
 import registry from "@/i18n/locales.json";
 import { routing } from "@/i18n/routing";
@@ -32,5 +34,24 @@ describe("locale registry", () => {
     expect(patchLocaleChain("en")).toEqual(["en"]);
     expect(patchLocaleChain("xx")).toEqual(["en"]);
     expect(siteLocaleFor("pt-br")).toBe("pt-BR");
+  });
+
+  test("no other file keeps its own list of the site's languages (AGENTS.md: only src/i18n/locales.json)", () => {
+    // a list that starts like the registry's; a copy was left at the first five
+    // languages when the other eight were added, so its checks skipped them
+    const list = /\[\s*"en",\s*"zh-TW",\s*"zh-CN",\s*"ja",\s*"ko"/;
+    // the overlay draws in these five languages only (its own scope, not a copy);
+    // two tests hold a hand-written pattern per language for those five
+    const ownLists = new Set([
+      "src/lib/api/overlay-builds.ts",
+      "src/lib/__tests__/membership-copy-truth.test.ts",
+      "src/lib/__tests__/pick-rate-coverage.test.ts",
+    ]);
+    const files = (readdirSync(path.join(process.cwd(), "src"), { recursive: true }) as string[])
+      .map((file) => path.join("src", file).split(path.sep).join("/"))
+      .filter((file) => /\.tsx?$/.test(file) && file !== "src/i18n/routing.ts");
+    expect(files.length).toBeGreaterThan(100);
+    const copies = files.filter((file) => !ownLists.has(file) && list.test(readFileSync(file, "utf-8")));
+    expect(copies).toEqual([]);
   });
 });

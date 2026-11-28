@@ -26,8 +26,7 @@ import { loadAugmentTagIndex, metaFor } from "@/lib/augments/tag-meta";
 import { loadAugmentStats } from "@/lib/augments/broadcast-stats";
 import { recentAugmentGroups } from "@/lib/augments/recent";
 import { NewAugments } from "@/components/augments/NewAugments";
-import { DeltaHead, TierLabel } from "@/components/ui/broadcast";
-import { shortMonthDay } from "@/lib/i18n/short-date";
+import { TierLabel } from "@/components/ui/broadcast";
 import { isConfirmedLive } from "@/lib/augments/availability";
 import { championMovers, patchDataState, type Mover } from "@/lib/score/movers";
 import { estimateVolume } from "@/lib/score/volume";
@@ -146,7 +145,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const byId = new Map(augmentsFile.augments.filter((a) => a.augmentId).map((a) => [a.augmentId as string, a]));
   const changeList = readChanged(patch);
   const augStats = loadAugmentStats();
-  const deltaTitle = augStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augStats.previousDate, locale) }) : null;
   // each changed augment's tag carries its letter, WR and PR (null: stats off)
   const tagIndex = loadAugmentTagIndex();
   // Stats observed before the patch went live can't describe the changed augments yet.
@@ -288,16 +286,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {t("patchNotesLink")}
               </Link>
             </div>
-            {augStats && changed.length > 0 && (
-              <div className="grid grid-cols-[36px_minmax(0,1fr)_96px] gap-x-3.5 border-b border-[var(--color-border-hover)] pb-2 pt-1.5 md:grid-cols-[36px_minmax(0,1fr)_120px]">
-                <span />
-                <span />
-                <span className="bc-label grid grid-cols-[minmax(0,1fr)_38px] gap-x-2 md:grid-cols-[minmax(0,1fr)_48px]">
-                  <span className="text-right text-[var(--color-text-primary)]">{tb("wr")}</span>
-                  <DeltaHead title={deltaTitle} />
-                </span>
-              </div>
-            )}
             {changed.length === 0 ? (
               <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">{t("changedNone", { patch })}</p>
             ) : (

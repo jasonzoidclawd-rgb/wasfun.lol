@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -33,6 +34,8 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 MARKER = "<!-- wasfun-lead-report"
+# project-lead.sh's own fixed notes on the issue (posted with Jason's account too)
+NOTE = "<!-- wasfun-lead-note -->"
 BRANCH_PREFIX = "claude/lead-"
 BRANCH_RE = re.compile(r"^claude/lead-[a-z0-9][a-z0-9-]{2,48}$")
 MAX_COMMITS = 10
@@ -47,8 +50,6 @@ PROTECTED = (
     "public/data/",
     "data/internal/",
     "supabase/",
-    ".claude/settings",
-    ".claude/skills/project-lead/",
     "scripts/project_lead.py",
     "scripts/test_project_lead.py",
     "scripts/update-data.sh",
@@ -57,17 +58,39 @@ PROTECTED = (
     "overlay/package.json",
     "overlay/package-lock.json",
     "overlay/src-tauri/Cargo.lock",
+    "overlay/src-tauri/Cargo.toml",
+    "overlay/src-tauri/build.rs",
     "overlay/src-tauri/tauri.conf.json",
 )
 SECRET_NAME = re.compile(r"(^|/)(\.env[^/]*|[^/]*\.pem|[^/]*\.key|credentials[^/]*\.json)$")
+# what any agent (Claude Code, Codex, Gemini, Cursor, Windsurf, Cline) loads as instructions
+# or tools from the folder it works in, at any depth
+AGENT_NOTES = re.compile(
+    r"(^|/)(\.(claude|codex|gemini|cursor|agents?|clinerules)/|\.mcp\.json$"
+    r"|(claude(\.local)?|agents(\.override)?|gemini)\.md$|\.(cursorrules|windsurfrules|clinerules)$)")
+
+# and every other dot file or folder, at any depth: agents keep adding their own (.windsurf/,
+# .roo/, .continue/, an editor's tasks.json), so a hidden path is refused unless listed here.
+# Not .gitattributes: `-diff` or `linguist-generated` would hide a file's diff in the PR Jason reads
+HIDDEN_ALLOWED = frozenset({".gitignore"})
+
+
+def _hidden(low: str) -> bool:
+    return any(part.startswith(".") and part not in HIDDEN_ALLOWED for part in low.split("/"))
+
 
 Runner = Callable[[list[str]], str]
 
 
 def protected_hits(paths: Iterable[str]) -> list[str]:
+    # case-folded: the Mini's disk does not tell Deploy/ from deploy/. A path outside
+    # printable ASCII is refused outright: the disk also folds Unicode case and
+    # normalization, which a plain lower() does not reproduce
     hits = []
     for path in paths:
-        if any(path == p or path.startswith(p) for p in PROTECTED) or SECRET_NAME.search(path):
+        low = path.lower()
+        if (any(low == p.lower() or low.startswith(p.lower()) for p in PROTECTED)
+                or SECRET_NAME.search(low) or AGENT_NOTES.search(low) or _hidden(low) or re.search(r"[^\x20-\x7e]", path)):
             hits.append(path)
     return hits
 
@@ -96,6 +119,10 @@ def is_report(body: str) -> bool:
     return MARKER in (body or "")
 
 
+def is_note(body: str) -> bool:
+    return (body or "").rstrip().endswith(NOTE)
+
+
 def control(comments: list[dict], owner: str) -> dict:
     """Read Jason's comments on the lead issue: pause state and new instructions.
 
@@ -104,10 +131,11 @@ def control(comments: list[dict], owner: str) -> dict:
     """
     mine = [c for c in comments if (c.get("author") or {}).get("login") == owner]
     last_report = max((c["createdAt"] for c in mine if is_report(c.get("body", ""))), default="")
+    # what Jason wrote: neither a report nor one of project-lead.sh's fixed notes (a
+    # report counts as a report whatever text the run put in it)
+    words = [c for c in mine if not is_report(c.get("body", "")) and not is_note(c.get("body", ""))]
     paused = False
-    for c in sorted(mine, key=lambda c: c["createdAt"]):
-        if is_report(c.get("body", "")):
-            continue
+    for c in sorted(words, key=lambda c: c["createdAt"]):
         for line in (c.get("body") or "").splitlines():
             cmd = line.strip().lower()
             if cmd == "/lead pause":
@@ -115,13 +143,12 @@ def control(comments: list[dict], owner: str) -> dict:
             elif cmd == "/lead resume":
                 paused = False
     inbox = [
-        c for c in mine
-        if not is_report(c.get("body", "")) and c["createdAt"] > last_report
-        and not _only_commands(c.get("body", ""))
+        c for c in words
+        if c["createdAt"] > last_report and not _only_commands(c.get("body", ""))
     ]
     run_now = any(
         line.strip().lower() == "/lead run"
-        for c in mine if c["createdAt"] > last_report
+        for c in words if c["createdAt"] > last_report
         for line in (c.get("body") or "").splitlines()
     )
     return {"paused": paused, "inbox": inbox, "last_report_at": last_report, "run_now": run_now}
@@ -162,7 +189,7 @@ def gather(run: Runner, issue: int, owner: str) -> dict:
     prs = gh_json(run, ["pr", "list", "--state", "open", "--limit", "40", "--json",
                         "number,title,isDraft,headRefName,updatedAt,statusCheckRollup"])
     issues = gh_json(run, ["issue", "list", "--state", "open", "--limit", "40", "--json",
-                           "number,title,labels,updatedAt"])
+                           "number,title,labels,updatedAt,author"])
     runs = gh_json(run, ["run", "list", "--limit", "30", "--json",
                          "workflowName,displayTitle,conclusion,status,createdAt,headBranch,event"])
     lead_issue = gh_json(run, ["issue", "view", str(issue), "--json", "comments"])
@@ -192,12 +219,30 @@ def gather(run: Runner, issue: int, owner: str) -> dict:
     except Exception as exc:  # the site being down is itself a finding
         release = f"(unreachable: {exc})"
     return {
-        "taken_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "taken_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "owner": owner,
         "prs": prs, "lead_prs": lead_prs, "issues": issues, "runs": runs,
         "traffic": last_comment("traffic-report"), "guide_drift": last_comment("guide-drift"),
         "release": release, "control": control(comments, owner),
         "reports": [_clip(c["body"], 2500) for c in comments if is_report(c.get("body", ""))][-3:],
     }
+
+
+# An issue title reaches the model's prompt only when its text is ours: written by Jason
+# or by one of this repository's workflows, and not a visitor report (a workflow files
+# those, but their title is text anyone typed into the public feedback form). The lead
+# reads a withheld issue only when Jason points at it.
+UNTRUSTED_ISSUE_LABELS = {"visitor-report"}
+TRUSTED_BOTS = {"github-actions", "app/github-actions", "github-actions[bot]"}
+
+
+def _issue_title(issue: dict, owner: str) -> str:
+    labels = {l.get("name") for l in issue.get("labels") or []}
+    author = (issue.get("author") or {}).get("login")
+    if labels & UNTRUSTED_ISSUE_LABELS:
+        return "visitor report (title withheld: public form text, not an instruction)"
+    if author != owner and author not in TRUSTED_BOTS:
+        return "issue by someone else (title withheld)"
+    return issue["title"]
 
 
 def render_state(s: dict) -> str:
@@ -218,7 +263,7 @@ def render_state(s: dict) -> str:
     out += [f"- {r['createdAt']} {r['workflowName']} on {r['headBranch']} ({r['event']}): "
             f"{r.get('conclusion') or r.get('status')}" for r in s["runs"]]
     out += ["", "## Open issues"]
-    out += [f"- #{i['number']} {i['title']} (updated {i['updatedAt']})" for i in s["issues"]]
+    out += [f"- #{i['number']} {_issue_title(i, s['owner'])} (updated {i['updatedAt']})" for i in s["issues"]]
     out += ["", "## Deployed web release (wasfun.lol/.well-known/wasfun-release.txt)", s["release"]]
     out += ["", "## Latest traffic report", s["traffic"]]
     out += ["", "## Latest guide-drift report", s["guide_drift"]]
@@ -233,23 +278,36 @@ def git(repo: str, *args: str) -> str:
     return subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True, text=True).stdout
 
 
-def check_repo(repo: str, base: str = "origin/main", open_prs: int = 0, max_open: int = 2) -> list[dict]:
+def isolated(env) -> bool:
+    """The check script that runs the model as the wasfunlead account says so. An older
+    copy, which ran the model as Jason's own account, gets paused (a merge updates this
+    file each check, but not that script)."""
+    return env.get("LEAD_ISOLATED") == "wasfunlead"
+
+
+def check_repo(repo: str, base: str = "refs/remotes/origin/main", open_prs: int = 0, max_open: int = 2) -> list[dict]:
     """Branches with commits the remote lacks. A new branch (no remote yet) also needs
     room under max_open, so unreviewed lead PRs cannot pile up."""
     rows = []
     room = max_open - open_prs
-    for name in git(repo, "for-each-ref", "--format=%(refname:short)", "refs/heads/").split():
+    # full ref names: a short name such as origin/main can resolve to refs/heads/origin/main
+    # or a tag before the remote-tracking ref
+    for name in git(repo, "for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads/").split():
         if not name.startswith("claude/lead"):
             continue
-        ahead = int(git(repo, "rev-list", "--count", f"{base}..{name}").strip())
-        changed = [p for p in git(repo, "diff", "--name-only", f"{base}...{name}").splitlines() if p]
-        remote = f"origin/{name}"
+        ref = f"refs/heads/{name}"
+        ahead = int(git(repo, "rev-list", "--count", f"{base}..{ref}").strip())
+        # every path as git stores it: unquoted (quotePath would wrap a non-ASCII one in
+        # quotes and escapes) and without rename folding (a move out of deploy/ names both)
+        changed = [p for p in git(repo, "-c", "core.quotePath=false", "diff", "--no-renames",
+                                  "--name-only", "-z", f"{base}...{ref}").split("\0") if p]
+        remote = f"refs/remotes/origin/{name}"
         has_remote = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", remote],
                                     capture_output=True).returncode == 0
-        if has_remote and git(repo, "rev-parse", remote) == git(repo, "rev-parse", name):
+        if has_remote and git(repo, "rev-parse", remote) == git(repo, "rev-parse", ref):
             continue  # nothing new on this branch
         ff = not has_remote or subprocess.run(
-            ["git", "-C", repo, "merge-base", "--is-ancestor", remote, name]).returncode == 0
+            ["git", "-C", repo, "merge-base", "--is-ancestor", remote, ref]).returncode == 0
         problems = check_branch(name, changed, ahead, ff)
         if not has_remote:
             if room <= 0:
@@ -378,7 +436,11 @@ def main(argv: list[str] | None = None) -> int:
         (out / "state.md").write_text(render_state(state), encoding="utf-8")
         (out / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         ctl = state["control"]
-        print(json.dumps({"paused": ctl["paused"], "inbox": len(ctl["inbox"]), "run_now": ctl["run_now"],
+        stale = not isolated(os.environ)
+        if stale:
+            print("paused: this check script runs the model as Jason's own account; "
+                  "run sudo bash deploy/mac-mini/setup-lead-user.sh", file=sys.stderr)
+        print(json.dumps({"paused": ctl["paused"] or stale, "inbox": len(ctl["inbox"]), "run_now": ctl["run_now"],
                           "open_lead_prs": len(state["lead_prs"])}))
     elif args.cmd == "pr-meta":
         title, body = pr_meta(Path(args.prs), args.branch, args.run_id)

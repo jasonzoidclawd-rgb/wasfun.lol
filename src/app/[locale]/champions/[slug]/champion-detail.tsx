@@ -37,6 +37,7 @@ import {
   type TailoredHighlight,
 } from "@/components/champions/PoolConstructionSection";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { EntityOpen } from "@/components/analytics/EntityOpen";
 import { EntityFaq } from "@/components/seo/EntityFaq";
 import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { readPatchClocks } from "@/lib/data/clocks";
@@ -512,6 +513,7 @@ export async function ChampionDetail({
   return (
     <div>
       <JsonLd data={championJsonLd} />
+      <EntityOpen event="champion_open" slug={champ.slug} />
       <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
       <ChampionModeBalance

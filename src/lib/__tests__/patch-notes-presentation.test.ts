@@ -16,8 +16,9 @@ import {
   patchEntityName,
 } from "@/lib/patch-notes/entity-index";
 import { pbePatchVersion } from "@/lib/patch-notes/pbe";
+import { routing } from "@/i18n/routing";
 
-const locales = ["en", "zh-TW", "zh-CN", "ja", "ko"] as const;
+const locales = routing.locales;
 
 describe("patch metric labels", () => {
   test("CDragon field paths resolve to named fields and ability slots", () => {
