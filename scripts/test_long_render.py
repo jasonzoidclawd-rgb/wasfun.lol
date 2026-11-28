@@ -1,3 +1,4 @@
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -18,6 +19,7 @@ class LongRenderTest(unittest.TestCase):
         self.assertIn("(t-1.500)/0.3", z)
         self.assertTrue(x.startswith("min(max("))
 
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
     def test_the_zoom_lands_on_its_focus_in_a_real_render(self):
         # 2026-11-28: crop read the frame size from before the push in, so every zoom showed the top-left
         # corner and the kill banner (focus x 0.5) sat cut off at the right edge.
