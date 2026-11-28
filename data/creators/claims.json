@@ -3631,11 +3631,38 @@
   "status": "partly",
   "evidence": [
    {
+    "source_kind": "riot_notes",
+    "ref": "docs/research/mayhem-knowledge-base.zh-TW.md 26.22 改動「其他 [RIOT]：赫克林技能加速 10 → 0」",
+    "note": "Riot 26.22 大亂鬥改動只寫赫克林技能加速 10 → 0，沒寫拿掉傷害或治療加成；所以是拿掉一部分，不是整個 buff"
+   },
+   {
     "source_kind": "wiki",
     "ref": "data/internal/champion-mode-balance.json hecarim (wiki ARAM: Mayhem 'List of mode overrides' rev 4096362)",
-    "note": "大亂鬥只把一般隨機單中路給的 +10 技能急速改成 0；造成傷害 1.05、承受傷害 0.9、治療 1.2 都還在，所以不是整個 buff 拿掉。哪一版改的，我們 11/24 起的檔案都一樣，看不出來"
+    "note": "大亂鬥只把一般隨機單中路給的 +10 技能急速改成 0；造成傷害 1.05、承受傷害 0.9、治療 1.2 都還在，所以不是整個 buff 拿掉。wiki 現在的數值和 Riot 26.22 公告一致"
    }
   ],
+  "patch": "26.23",
+  "checked_at": "2026-11-28"
+ },
+ {
+  "id": "dahan-BV1sTsm6gE8V-wod-tear-fixed",
+  "creator": "dahan",
+  "video_id": "BV1sTsm6gE8V",
+  "url": "https://www.bilibili.com/video/BV1sTsm6gE8V",
+  "t": "0:00",
+  "claim": "「命定武器先綁眼淚裝、變形後轉到第 1 格」這招已經被修掉：現在眼淚裝變形後，命定武器留在變形後的那件上（留言）。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "docs/research/mayhem-knowledge-base.zh-TW.md 26.22 改動表 命定武器",
+    "note": "Riot 26.22 寫命定武器「另有 bug 修正」，但修了什麼的原文我們沒有，所以對不上是不是這個；影片本身還在教舊的轉移技巧（和 erdeng-6af96b01-wod-tear-transfer、xianyanbao-e3cpL_FY_Ac-wod-tear-transfer 同一招），留言說已修。同一個測試就是 V29：第 1 格升級 = 還能轉，眼淚裝變形後那件升級 = 已修"
+   }
+  ],
+  "not_formula": "命定武器留在哪件裝備上是位置，不是數值；看哪件裝備升級即可判定",
   "patch": "26.23",
   "checked_at": "2026-11-28"
  }
