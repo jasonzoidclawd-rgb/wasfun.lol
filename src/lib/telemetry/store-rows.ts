@@ -35,6 +35,9 @@ export interface StoreParticipantRow {
   time_ccing_others: number | null;
   gold_earned: number | null;
   champ_level: number | null;
+  // Only on rows that sent it, so a database without the column still takes
+  // older uploads (migration 20261128_telemetry_largest_crit.sql).
+  largest_critical_strike?: number;
 }
 
 export interface StoreRoundRow {
@@ -96,6 +99,9 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         time_ccing_others: participant.stats.timeCcingOthers ?? null,
         gold_earned: participant.stats.goldEarned ?? null,
         champ_level: participant.stats.champLevel ?? null,
+        ...(participant.stats.largestCriticalStrike === undefined
+          ? {}
+          : { largest_critical_strike: participant.stats.largestCriticalStrike }),
       });
     }
     for (const round of match.contributorRounds ?? []) {

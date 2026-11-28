@@ -70,6 +70,10 @@ pub struct SafeStats {
     pub gold_earned: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub champ_level: Option<u64>,
+    /// The game page's one crit number: the biggest single critical strike.
+    /// There is no total crit damage on the page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub largest_critical_strike: Option<u64>,
 }
 
 /// One augment screen the contributor saw, as the overlay read it. Only the
@@ -279,6 +283,7 @@ fn sanitize_participant(
             time_ccing_others: optional_u64(stats, "timeCCingOthers"),
             gold_earned: optional_u64(stats, "goldEarned"),
             champ_level: optional_u64(stats, "champLevel").filter(|level| *level > 0),
+            largest_critical_strike: optional_u64(stats, "largestCriticalStrike"),
         },
     })
 }
@@ -431,6 +436,7 @@ mod tests {
         stats["timeCCingOthers"] = json!(41);
         stats["goldEarned"] = json!(15500);
         stats["champLevel"] = json!(18);
+        stats["largestCriticalStrike"] = json!(4794);
         let safe = sanitize_match(&raw, &catalog(), MatchSource::Snowball, None).unwrap();
         let row = serde_json::to_value(&safe.participants[1].stats).unwrap();
         assert_eq!(
@@ -446,13 +452,15 @@ mod tests {
                 "damageShieldedOnTeammates": 4000,
                 "timeCcingOthers": 41,
                 "goldEarned": 15500,
-                "champLevel": 18
+                "champLevel": 18,
+                "largestCriticalStrike": 4794
             })
         );
         // A row without them sends none: no invented zeros.
         let bare = serde_json::to_value(&safe.participants[2].stats).unwrap();
         assert!(bare.get("damageTaken").is_none());
         assert!(bare.get("champLevel").is_none());
+        assert!(bare.get("largestCriticalStrike").is_none());
     }
 
     #[test]

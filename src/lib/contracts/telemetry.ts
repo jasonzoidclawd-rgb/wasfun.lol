@@ -32,6 +32,8 @@ export interface SafeMatchExport {
       timeCcingOthers?: number;
       goldEarned?: number;
       champLevel?: number;
+      /** The biggest single critical strike; the game page has no total crit damage. */
+      largestCriticalStrike?: number;
     };
   }>;
   /**
