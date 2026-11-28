@@ -1,10 +1,14 @@
 name: Android Cleanup (one-off)
 
-# Step 1 of 2, inventory only: lists what the scrapped Android build (#468) may
-# have left on the Mac mini, with sizes, creation dates and contents, and what
-# else on the machine could be using it. Nothing is deleted here. Step 2 deletes
-# only the exact paths this inventory shows were made for the Android build, and
-# the same pull request then deletes this file.
+# Step 2 of 2: deletes from the Mac mini only the exact paths that step 1's
+# inventory (runs 46093533563 and 46093609912, 2026-11-28) showed the scrapped Android build
+# (#468) made. Every one was created 2026-11-25 20:40-21:05 UTC by the Android
+# build's first runs and is owned by ci; the runners hold only wasfun.lol, the
+# tool cache's other entries (node, Python) date from October, no other Java is
+# installed (/usr/bin/java is the macOS stub), ~/.gradle holds only Gradle 8.14.3, the TWA's wrapper version, last used by main's Android App Build at 01:18 UTC, and no Android, Gradle or Java process was running.
+# ~/.android/debug.keystore (the build tools' automatic debug key; no release
+# key was ever made) is kept for the owner to decide on. A path created before
+# 2026-11-25 is kept and reported. The same pull request then deletes this file.
 
 on:
   pull_request:
@@ -15,40 +19,53 @@ permissions:
   contents: read
 
 jobs:
-  inventory:
-    name: List Android build leftovers (no deletes)
+  cleanup:
+    name: Remove Android build leftovers (exact paths)
     runs-on: [self-hosted, macOS, wasfun-ci]
     timeout-minutes: 15
     steps:
-      - name: Inventory
+      - name: Remove and measure
         shell: bash
         run: |
           set -uo pipefail
-          echo "user: $(id -un) · home: $HOME · runner: ${RUNNER_NAME:-?} · tool cache: ${RUNNER_TOOL_CACHE:-unset}"
-          echo "free on /: $(( $(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}') / 1024 )) MB"
-          show() { # exact path
+          [ "$(id -un)" = ci ] || { echo "::error::expected user ci, got $(id -un)"; exit 1; }
+          since=$(/bin/date -j -u -f "%Y-%m-%d %H:%M:%S" "2026-11-25 00:00:00" +%s)
+          free_mb() { echo $(( $(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}') / 1024 )); }
+          before=$(free_mb)
+          total=0
+          echo "free before: ${before} MB"
+          /usr/bin/pkill -u ci -x adb 2>/dev/null || true
+          /usr/bin/pkill -u ci -f "GradleDaemon" 2>/dev/null || true
+          remove() { # one exact path
             local path=$1
-            if [ ! -e "$path" ]; then echo "== absent  $path"; return; fi
-            echo "== present $path · $(/usr/bin/du -sk "$path" 2>/dev/null | /usr/bin/awk '{print $1}') KB · created $(/usr/bin/stat -f %SB -t %FT%T "$path") · modified $(/usr/bin/stat -f %Sm -t %FT%T "$path") · owner $(/usr/bin/stat -f %Su "$path")"
-            [ -d "$path" ] && /bin/ls -la "$path" | /usr/bin/sed 's/^/     /' | /usr/bin/head -40
+            if [ ! -e "$path" ]; then echo "absent   $path"; return; fi
+            local kb born
+            kb=$(/usr/bin/du -sk "$path" 2>/dev/null | /usr/bin/awk '{print $1}')
+            born=$(/usr/bin/stat -f %B "$path")
+            if [ "$born" -lt "$since" ]; then
+              echo "KEPT     $path (${kb} KB, created $(/bin/date -u -r "$born" +%FT%TZ), before the Android build)"
+              return
+            fi
+            if /bin/rm -rf "$path"; then echo "removed  $path (${kb} KB)"; total=$((total + kb)); else echo "FAILED   $path (${kb} KB)"; fi
           }
-          show /Users/ci/actions-runner/_work/wasfun.lol/.android-sdk
-          show /Users/ci/actions-runner-2/_work/wasfun.lol/.android-sdk
-          show "$HOME/.android"
-          show "$HOME/.gradle"
-          show "$HOME/.gradle/caches"
-          show "$HOME/.gradle/wrapper/dists"
-          show "${RUNNER_TOOL_CACHE:-/nonexistent}/Java_Temurin-Hotspot_jdk"
-          show /Users/Shared/wasfun-test-builds/android-pr-468
-          echo "== runner work folders (other repositories would show here)"
-          /bin/ls -d /Users/ci/actions-runner*/_work/*/ 2>&1 | /usr/bin/sed 's/^/     /'
-          echo "== tool cache entries"
-          /bin/ls -la "${RUNNER_TOOL_CACHE:-/nonexistent}" 2>&1 | /usr/bin/sed 's/^/     /'
-          echo "== other Java on this machine"
-          /usr/libexec/java_home -V 2>&1 | /usr/bin/sed 's/^/     /' || true
-          /usr/bin/which -a java javac gradle sdkmanager adb 2>&1 | /usr/bin/sed 's/^/     /' || true
-          echo "== Gradle projects that used ~/.gradle (project caches name their root)"
-          /bin/ls "$HOME/.gradle/caches" 2>&1 | /usr/bin/sed 's/^/     /'
-          /usr/bin/find "$HOME/.gradle" -maxdepth 3 -name '*.lock' -newermt 2026-11-27 2>/dev/null | /usr/bin/head -20 | /usr/bin/sed 's/^/     recent lock: /'
-          echo "== running Android, Gradle or Java processes (process names only; no arguments)"
-          /bin/ps -axo user,pid,etime,comm | /usr/bin/grep -Ei 'adb|qemu-system|gradle|java' | /usr/bin/grep -v grep | /usr/bin/sed 's/^/     /' || echo "     none"
+          remove /Users/ci/actions-runner/_work/wasfun.lol/.android-sdk
+          remove /Users/ci/actions-runner-2/_work/wasfun.lol/.android-sdk
+          remove /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk
+          remove /Users/ci/.gradle
+          remove /Users/ci/.android/cache
+          remove /Users/ci/.android/avd
+          remove /Users/ci/.android/bin
+          remove /Users/ci/.android/cli
+          remove /Users/ci/.android/adbkey
+          remove /Users/ci/.android/adbkey.pub
+          remove /Users/ci/.android/analytics.settings
+          remove /Users/ci/.android/debug.keystore.lock
+          remove /Users/ci/.android/emu-last-feature-flags.protobuf
+          remove /Users/ci/.android/emu-update-last-check.ini
+          remove /Users/ci/.android/modem-nv-ram-5554
+          remove /Users/Shared/wasfun-test-builds/android-pr-468
+          echo "left in /Users/ci/.android:"; /bin/ls -la /Users/ci/.android | /usr/bin/sed 's/^/     /'
+          after=$(free_mb)
+          echo "free before: ${before} MB · after: ${after} MB · freed: $((after - before)) MB (other jobs on the Mini can move this)"
+          echo "sum of removed paths (du): $((total / 1024)) MB"
+          echo "::notice title=Android cleanup::removed $((total / 1024)) MB by du; free space moved $((after - before)) MB"
