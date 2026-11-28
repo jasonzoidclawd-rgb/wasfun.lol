@@ -2834,6 +2834,405 @@
           "Vì cả hai loại kháng đều giảm, nó giúp cả sát thương vật lý lẫn sát thương phép."
         ]
       }
+    },
+    "no-mana-no-problem": {
+      "source": "3baab418a22aac8c",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{8e5ab46a}.0.Number": 10,
+            "formulas:{f717dc88}.0.Number": 1
+          },
+          "tooltip": [
+            "from your items is converted into"
+          ],
+          "wiki": [
+            "at a rate of 1 ability power per 10 mana from items"
+          ]
+        },
+        {
+          "riot": {
+            "values:APAmp": 0.15
+          },
+          "tooltip": [
+            "Increase your total"
+          ],
+          "wiki": [
+            "increase your ability power by 15%"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{8e5ab46a}.0.Number": 10,
+            "formulas:{f717dc88}.0.Number": 1,
+            "values:APAmp": 0.15
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "All the mana you get from items is converted into AP, at 1 AP per 10 mana.",
+          "Your total AP is also increased by 15%.",
+          "For example, 500 mana from items becomes 50 AP, before the 15% increase is applied."
+        ],
+        "zh-TW": [
+          "道具給的魔力會全部轉換為魔攻：每 10 魔力換 1 魔攻。",
+          "你的總魔攻也會提高 15%。",
+          "例如道具給的 500 魔力，會先變成 50 魔攻，再套用那 15% 的提升。"
+        ],
+        "zh-CN": [
+          "装备提供的法力值会全部转化为法术强度：每 10 法力值换 1 法术强度。",
+          "你的总法术强度也会提高 15%。",
+          "例如装备提供的 500 法力值，会先变成 50 法术强度，再套用那 15% 的提升。"
+        ],
+        "ja": [
+          "アイテムから得たマナはすべて魔力に変換され、マナ10につき魔力1になる。",
+          "合計魔力も15%増える。",
+          "たとえばアイテムのマナ500は、まず魔力50になり、そこに15%の増加がかかる。"
+        ],
+        "ko": [
+          "아이템으로 얻은 마나가 모두 주문력으로 전환되며, 마나 10당 주문력 1입니다.",
+          "총 주문력도 15% 늘어납니다.",
+          "예를 들어 아이템의 마나 500은 먼저 주문력 50이 되고, 그다음 15% 증가가 적용됩니다."
+        ],
+        "de": [
+          "Das gesamte Mana aus Gegenständen wird in Fähigkeitsstärke umgewandelt: 1 Fähigkeitsstärke pro 10 Mana.",
+          "Deine gesamte Fähigkeitsstärke wird außerdem um 15 % erhöht.",
+          "Zum Beispiel werden 500 Mana aus Gegenständen zu 50 Fähigkeitsstärke, bevor die Erhöhung um 15 % greift."
+        ],
+        "es": [
+          "Todo el maná que obtienes de objetos se convierte en poder de habilidad, a razón de 1 de poder de habilidad por cada 10 de maná.",
+          "Tu poder de habilidad total también aumenta un 15%.",
+          "Por ejemplo, 500 de maná de objetos se convierten en 50 de poder de habilidad antes de aplicar el aumento del 15%."
+        ],
+        "fr": [
+          "Tout le mana venant de vos objets est converti en puissance, à raison de 1 de puissance pour 10 de mana.",
+          "Votre puissance totale augmente aussi de 15%.",
+          "Par exemple, 500 de mana venant d'objets deviennent 50 de puissance, avant l'augmentation de 15%."
+        ],
+        "pl": [
+          "Cała mana z przedmiotów zamienia się w moc umiejętności: 1 pkt. mocy umiejętności za 10 pkt. many.",
+          "Twoja całkowita moc umiejętności rośnie też o 15%.",
+          "Na przykład 500 pkt. many z przedmiotów daje 50 pkt. mocy umiejętności, zanim zostanie doliczony wzrost o 15%."
+        ],
+        "pt-BR": [
+          "Todo o Mana que você recebe de itens é convertido em Poder de Habilidade, a 1 de Poder de Habilidade a cada 10 de Mana.",
+          "Seu Poder de Habilidade total também aumenta 15%.",
+          "Por exemplo, 500 de Mana de itens viram 50 de Poder de Habilidade, antes do aumento de 15%."
+        ],
+        "ru": [
+          "Вся мана от предметов превращается в силу умений: 1 силы умений за каждые 10 маны.",
+          "Ваша общая сила умений также увеличивается на 15%.",
+          "Например, 500 маны от предметов дают 50 силы умений, а затем применяется увеличение на 15%."
+        ],
+        "tr": [
+          "Eşyalardan gelen tüm mana yetenek gücüne dönüşür: her 10 mana 1 yetenek gücü olur.",
+          "Toplam yetenek gücün de %15 artar.",
+          "Örneğin eşyalardan gelen 500 mana, %15 artış uygulanmadan önce 50 yetenek gücü olur."
+        ],
+        "vi": [
+          "Toàn bộ Năng Lượng từ trang bị chuyển thành SMPT, cứ 10 Năng Lượng thành 1 SMPT.",
+          "Tổng SMPT của bạn cũng tăng 15%.",
+          "Ví dụ, 500 Năng Lượng từ trang bị sẽ thành 50 SMPT, trước khi tính phần tăng 15%."
+        ]
+      }
+    },
+    "one-hit-wonder": {
+      "source": "ff1fcf8721b7c494",
+      "basis": [
+        {
+          "wiki": [
+            "The cooldown of one of your champion's abilities is no longer affected by ability haste"
+          ]
+        },
+        {
+          "wiki": [
+            "that ability now deals 7.5% increased damage per 10 ability haste you have"
+          ]
+        },
+        {
+          "wiki": [
+            "7.5% increased damage per 10 ability haste"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "One of your abilities no longer gets a shorter cooldown from ability haste.",
+          "In return, that ability deals 7.5% more damage per 10 ability haste you have.",
+          "With 100 ability haste, that ability deals 75% more damage, so ability haste now adds to its damage instead of lowering its cooldown."
+        ],
+        "zh-TW": [
+          "你的其中一個技能，冷卻時間不再受技能加速縮短。",
+          "作為交換，你每有 10 技能加速，這個技能的傷害就提高 7.5%。",
+          "有 100 技能加速時，這個技能多造成 75% 傷害；技能加速對它來說變成加傷害，而不是減冷卻。"
+        ],
+        "zh-CN": [
+          "你的其中一个技能，冷却时间不再受技能急速缩短。",
+          "作为交换，你每有 10 技能急速，这个技能的伤害就提高 7.5%。",
+          "有 100 技能急速时，这个技能多造成 75% 伤害；技能急速对它来说变成加伤害，而不是减冷却。"
+        ],
+        "ja": [
+          "スキルひとつのクールダウンが、スキルヘイストで短くならなくなる。",
+          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。",
+          "スキルヘイスト100なら、そのスキルのダメージは75%増える。スキルヘイストはクールダウン短縮ではなくダメージ増加として働く。"
+        ],
+        "ko": [
+          "스킬 하나의 재사용 대기시간이 더 이상 스킬 가속으로 줄어들지 않습니다.",
+          "대신 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다.",
+          "스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어나므로, 스킬 가속이 재사용 대기시간 대신 피해량을 올려 줍니다."
+        ],
+        "de": [
+          "Eine deiner Fähigkeiten erhält durch Fähigkeitstempo keine kürzere Abklingzeit mehr.",
+          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden.",
+          "Mit 100 Fähigkeitstempo verursacht diese Fähigkeit 75 % mehr Schaden: Fähigkeitstempo erhöht bei ihr also den Schaden, statt die Abklingzeit zu verkürzen."
+        ],
+        "es": [
+          "Una de tus habilidades ya no reduce su enfriamiento con la aceleración de habilidad.",
+          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas.",
+          "Con 100 de aceleración de habilidad, esa habilidad inflige un 75% más de daño, así que la aceleración le suma daño en vez de bajar su enfriamiento."
+        ],
+        "fr": [
+          "Le délai de récupération d'une de vos compétences n'est plus réduit par l'accélération de compétence.",
+          "En échange, cette compétence inflige 7,5% de dégâts en plus par tranche de 10 d'accélération de compétence.",
+          "Avec 100 d'accélération de compétence, elle inflige 75% de dégâts en plus : l'accélération augmente ses dégâts au lieu de réduire son délai de récupération."
+        ],
+        "pl": [
+          "Czas odnowienia jednej z twoich umiejętności nie jest już skracany przez przyspieszenie umiejętności.",
+          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "Przy 100 pkt. przyspieszenia umiejętności zadaje o 75% więcej obrażeń, więc przyspieszenie zwiększa jej obrażenia zamiast skracać czas odnowienia."
+        ],
+        "pt-BR": [
+          "O Tempo de Recarga de uma das suas habilidades não é mais reduzido por Aceleração de Habilidade.",
+          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver.",
+          "Com 100 de Aceleração de Habilidade, ela causa 75% a mais de dano, então a Aceleração aumenta o dano dela em vez de reduzir a recarga."
+        ],
+        "ru": [
+          "Ускорение умений больше не сокращает перезарядку одного из ваших умений.",
+          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений.",
+          "При 100 ускорения умений оно наносит на 75% больше урона, так что ускорение повышает его урон, а не сокращает перезарядку."
+        ],
+        "tr": [
+          "Yeteneklerinden birinin bekleme süresi artık yetenek hızıyla kısalmaz.",
+          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir.",
+          "100 yetenek hızıyla bu yetenek %75 fazla hasar verir; yani yetenek hızı onun bekleme süresini kısaltmak yerine hasarını artırır."
+        ],
+        "vi": [
+          "Một kỹ năng của bạn không còn được Điểm Hồi Kỹ Năng giảm thời gian hồi chiêu.",
+          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương.",
+          "Với 100 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 75% sát thương, nên Điểm Hồi Kỹ Năng tăng sát thương của nó thay vì giảm hồi chiêu."
+        ]
+      }
+    },
+    "double-time": {
+      "source": "2b086abdb2afa256",
+      "basis": [
+        {
+          "riot": {
+            "values:DamageWindowSeconds": 4,
+            "formulas:{aa7499cd}.0.Coefficient": 0.1
+          },
+          "tooltip": [
+            "Damaging an enemy champion with 2 separate Abilities within"
+          ],
+          "wiki": [
+            "causes the second ability to deal bonus magic damage equal to 10% maximum mana"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:ManaGain.0.Number": 25,
+            "values:ManaGainCD": 4
+          },
+          "tooltip": [
+            "second Cooldown Per Target"
+          ],
+          "wiki": [
+            "permanently increase your maximum mana by 25",
+            "(4 second cooldown per target)"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{aa7499cd}.0.Coefficient": 0.1
+          }
+        }
+      ],
+      "points": {
+        "en": [
+          "Hit an enemy champion with 2 different abilities within 4 seconds, and the later hit deals bonus magic damage equal to 10% of your maximum mana.",
+          "Each trigger also adds 25 maximum mana for good, so the damage keeps growing; it can trigger once every 4 seconds per target.",
+          "With 2000 maximum mana, each trigger deals 200 bonus magic damage, so mana items raise its damage too."
+        ],
+        "zh-TW": [
+          "4 秒內用 2 個不同技能命中同一個敵方英雄，後面那一下會多造成等同你最大魔力 10% 的魔法傷害。",
+          "每次觸發還會永久增加 25 最大魔力，所以傷害會越來越高；對同一目標每 4 秒最多觸發一次。",
+          "最大魔力 2000 時，每次觸發多造成 200 魔法傷害；所以魔力道具也會提高它的傷害。"
+        ],
+        "zh-CN": [
+          "4 秒内用 2 个不同技能命中同一个敌方英雄，后面那一下会额外造成等同你最大法力值 10% 的魔法伤害。",
+          "每次触发还会永久增加 25 最大法力值，所以伤害会越来越高；对同一目标每 4 秒最多触发一次。",
+          "最大法力值 2000 时，每次触发额外造成 200 魔法伤害；所以法力值装备也会提高它的伤害。"
+        ],
+        "ja": [
+          "4秒以内に異なるスキル2つで同じ敵チャンピオンにダメージを与えると、後のスキルが最大マナの10%の追加魔法ダメージを与える。",
+          "発動するたびに最大マナも恒久的に25増えるので、ダメージは伸び続ける。同じ対象への発動は4秒ごと。",
+          "最大マナ2000なら、発動ごとに200の追加魔法ダメージ。マナアイテムでダメージも上がる。"
+        ],
+        "ko": [
+          "4초 안에 서로 다른 스킬 2개로 같은 적 챔피언에게 피해를 입히면, 나중에 맞힌 스킬이 최대 마나의 10%만큼 추가 마법 피해를 입힙니다.",
+          "발동할 때마다 최대 마나도 영구적으로 25 늘어나 피해량이 계속 커집니다. 같은 대상에게는 4초마다 발동할 수 있습니다.",
+          "최대 마나가 2000이면 발동마다 추가 마법 피해가 200이므로, 마나 아이템도 피해를 올려 줍니다."
+        ],
+        "de": [
+          "Triffst du einen gegnerischen Champion innerhalb von 4 Sekunden mit 2 verschiedenen Fähigkeiten, verursacht der spätere Treffer zusätzlichen magischen Schaden in Höhe von 10 % deines maximalen Manas.",
+          "Jede Auslösung erhöht außerdem dein maximales Mana dauerhaft um 25, sodass der Schaden weiter wächst; pro Ziel ist sie alle 4 Sekunden möglich.",
+          "Bei 2000 maximalem Mana verursacht jede Auslösung 200 zusätzlichen magischen Schaden – Managegenstände erhöhen also auch den Schaden."
+        ],
+        "es": [
+          "Si golpeas a un campeón enemigo con 2 habilidades distintas en 4 segundos, el golpe posterior inflige daño mágico adicional equivalente al 10% de tu maná máximo.",
+          "Cada activación también suma 25 de maná máximo de forma permanente, así que el daño sigue creciendo; puede activarse cada 4 segundos por objetivo.",
+          "Con 2000 de maná máximo, cada activación inflige 200 de daño mágico adicional, así que los objetos de maná también suben su daño."
+        ],
+        "fr": [
+          "Si vous touchez un champion ennemi avec 2 compétences différentes en 4 secondes, le coup suivant inflige des dégâts magiques supplémentaires égaux à 10% de votre mana max.",
+          "Chaque déclenchement ajoute aussi 25 de mana max de façon permanente, donc les dégâts continuent de grimper ; il peut se déclencher toutes les 4 secondes par cible.",
+          "Avec 2000 de mana max, chaque déclenchement inflige 200 dégâts magiques supplémentaires : les objets de mana augmentent donc aussi ses dégâts."
+        ],
+        "pl": [
+          "Gdy trafisz wrogiego bohatera 2 różnymi umiejętnościami w ciągu 4 sek., późniejsze trafienie zadaje dodatkowe obrażenia magiczne równe 10% twojej maksymalnej many.",
+          "Każda aktywacja na stałe dodaje też 25 pkt. maksymalnej many, więc obrażenia wciąż rosną; na jednym celu może się aktywować co 4 sek.",
+          "Przy 2000 pkt. maksymalnej many każda aktywacja zadaje 200 pkt. dodatkowych obrażeń magicznych, więc przedmioty z maną też podnoszą obrażenia."
+        ],
+        "pt-BR": [
+          "Ao atingir um Campeão inimigo com 2 habilidades diferentes em 4 segundos, o acerto seguinte causa Dano Mágico adicional igual a 10% do seu Mana máximo.",
+          "Cada ativação também soma 25 de Mana máximo permanentemente, então o dano continua crescendo; pode ativar a cada 4 segundos por alvo.",
+          "Com 2000 de Mana máximo, cada ativação causa 200 de Dano Mágico adicional, então itens de Mana também aumentam o dano."
+        ],
+        "ru": [
+          "Если за 4 сек. попасть по вражескому чемпиону 2 разными умениями, второе попадание нанесет доп. магический урон, равный 10% вашей максимальной маны.",
+          "Каждое срабатывание также навсегда добавляет 25 максимальной маны, так что урон продолжает расти; по одной цели эффект срабатывает раз в 4 сек.",
+          "При 2000 максимальной маны каждое срабатывание наносит 200 доп. магического урона, поэтому предметы на ману повышают и урон."
+        ],
+        "tr": [
+          "Bir rakip şampiyona 4 saniye içinde 2 farklı yetenekle isabet edersen, sonraki isabet azami manının %10'u kadar ilave büyü hasarı verir.",
+          "Her tetiklenme ayrıca kalıcı olarak 25 azami mana ekler, yani hasar büyümeye devam eder; aynı hedefte 4 saniyede bir tetiklenebilir.",
+          "2000 azami manayla her tetiklenme 200 ilave büyü hasarı verir; yani mana eşyaları hasarını da artırır."
+        ],
+        "vi": [
+          "Đánh trúng một tướng địch bằng 2 kỹ năng khác nhau trong 4 giây, đòn sau sẽ gây thêm sát thương phép bằng 10% Năng Lượng tối đa của bạn.",
+          "Mỗi lần kích hoạt còn vĩnh viễn tăng 25 Năng Lượng tối đa, nên sát thương ngày càng cao; mỗi mục tiêu kích hoạt được mỗi 4 giây.",
+          "Với 2000 Năng Lượng tối đa, mỗi lần kích hoạt gây thêm 200 sát thương phép, nên trang bị Năng Lượng cũng tăng sát thương của nó."
+        ]
+      }
+    },
+    "third-times-the-harm": {
+      "source": "f7e01bd1016bd824",
+      "basis": [
+        {
+          "riot": {
+            "values:Mark_Duration": 4
+          },
+          "tooltip": [
+            "Every third consecutive Attack against an enemy champion within",
+            "grants you a stack and deals"
+          ],
+          "wiki": [
+            "apply a mark to the target for 4 seconds, refreshing on subsequent hits",
+            "grants you a permanent stack"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Damage.0.Number": 0.06,
+            "formulas:Calc_Damage.RangedMultiplier.Number": 0.5,
+            "formulas:{05d32a8f}.0.Number": 10,
+            "formulas:{05d32a8f}.RangedMultiplier.Number": 0.5
+          },
+          "tooltip": [
+            "max Health true damage"
+          ],
+          "wiki": [
+            "( 6% / 3%) of the target's maximum health (+ ( 10 / 5) per stack you have)"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Damage.0.Number": 0.06,
+            "formulas:{05d32a8f}.0.Number": 10
+          },
+          "wiki": [
+            "This effect stacks infinitely"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Each time you land 3 basic attacks in a row on the same enemy champion, each within 4 seconds of the last, the last one deals bonus true damage and gives you a permanent stack.",
+          "That hit deals true damage equal to 6% of the target's maximum health plus 10 per stack you have; ranged champions deal 3% plus 5 per stack.",
+          "Stacks have no cap: with 30 stacks, a melee champion's hit deals 6% of maximum health plus 300 true damage."
+        ],
+        "zh-TW": [
+          "對同一個敵方英雄連續普攻 3 次（每次間隔不超過 4 秒），最後那一下會多造成真實傷害，並給你一層永久疊加。",
+          "那一下造成等同目標最大生命 6% 的真實傷害，每有一層再加 10；遠程英雄則是 3%，每層加 5。",
+          "疊加沒有上限：有 30 層時，近戰英雄那一下造成最大生命 6% 再加 300 的真實傷害。"
+        ],
+        "zh-CN": [
+          "对同一个敌方英雄连续普通攻击 3 次（每次间隔不超过 4 秒），最后那一下会额外造成真实伤害，并给你一层永久叠加。",
+          "那一下造成等同目标最大生命值 6% 的真实伤害，每有一层再加 10；远程英雄则是 3%，每层加 5。",
+          "叠加没有上限：有 30 层时，近战英雄那一下造成最大生命值 6% 再加 300 的真实伤害。"
+        ],
+        "ja": [
+          "同じ敵チャンピオンに通常攻撃を3回連続で当てると(間隔はそれぞれ4秒以内)、最後の攻撃が追加の確定ダメージを与え、スタックを恒久的にひとつ得る。",
+          "そのダメージは対象の最大体力の6%に、スタックごとに10を足した確定ダメージ。遠隔攻撃チャンピオンは3%とスタックごとに5。",
+          "スタックに上限はない。30スタックなら、近接チャンピオンの一撃は最大体力の6%に300を足した確定ダメージになる。"
+        ],
+        "ko": [
+          "같은 적 챔피언에게 기본 공격을 3번 연속으로 맞히면(각각 4초 안에), 마지막 공격이 추가 고정 피해를 입히고 영구 중첩을 하나 얻습니다.",
+          "그 공격은 대상 최대 체력의 6%에 중첩당 10을 더한 고정 피해를 입힙니다. 원거리 챔피언은 3%에 중첩당 5입니다.",
+          "중첩에는 상한이 없습니다. 30중첩이면 근접 챔피언의 공격은 최대 체력의 6%에 300을 더한 고정 피해를 입힙니다."
+        ],
+        "de": [
+          "Triffst du denselben gegnerischen Champion mit 3 normalen Angriffen in Folge, jeweils innerhalb von 4 Sekunden, verursacht der letzte zusätzlichen absoluten Schaden und gibt dir eine dauerhafte Steigerung.",
+          "Dieser Treffer verursacht absoluten Schaden in Höhe von 6 % des maximalen Lebens des Ziels plus 10 pro Steigerung; Fernkämpfer verursachen 3 % plus 5 pro Steigerung.",
+          "Die Steigerungen sind unbegrenzt: Mit 30 Steigerungen verursacht der Treffer eines Nahkämpfers 6 % des maximalen Lebens plus 300 absoluten Schaden."
+        ],
+        "es": [
+          "Cada vez que aciertas 3 ataques básicos seguidos al mismo campeón enemigo, cada uno en menos de 4 segundos tras el anterior, el último inflige daño verdadero adicional y te da una acumulación permanente.",
+          "Ese golpe inflige daño verdadero equivalente al 6% de la vida máxima del objetivo más 10 por cada acumulación que tengas; los campeones a distancia infligen un 3% más 5 por acumulación.",
+          "Las acumulaciones no tienen límite: con 30, el golpe de un campeón cuerpo a cuerpo inflige un 6% de la vida máxima más 300 de daño verdadero."
+        ],
+        "fr": [
+          "Chaque fois que vous placez 3 attaques de base d'affilée sur le même champion ennemi, chacune à moins de 4 secondes de la précédente, la dernière inflige des dégâts bruts supplémentaires et vous donne un cumul permanent.",
+          "Ce coup inflige des dégâts bruts égaux à 6% des PV max de la cible plus 10 par cumul ; les champions à distance infligent 3% plus 5 par cumul.",
+          "Les cumuls n'ont pas de limite : avec 30 cumuls, le coup d'un champion de mêlée inflige 6% des PV max plus 300 dégâts bruts."
+        ],
+        "pl": [
+          "Gdy trafisz tego samego wrogiego bohatera 3 podstawowymi atakami z rzędu, każdym w ciągu 4 sek. od poprzedniego, ostatni zadaje dodatkowe obrażenia nieuchronne i daje ci stały ładunek.",
+          "To trafienie zadaje obrażenia nieuchronne równe 6% maksymalnego zdrowia celu plus 10 za każdy twój ładunek; bohaterowie dystansowi zadają 3% plus 5 za ładunek.",
+          "Ładunki nie mają limitu: przy 30 ładunkach trafienie bohatera walczącego wręcz zadaje 6% maksymalnego zdrowia plus 300 pkt. obrażeń nieuchronnych."
+        ],
+        "pt-BR": [
+          "Sempre que você acerta 3 Ataques Básicos seguidos no mesmo Campeão inimigo, cada um em até 4 segundos do anterior, o último causa Dano Verdadeiro adicional e concede um acúmulo permanente.",
+          "Esse acerto causa Dano Verdadeiro igual a 6% da Vida máxima do alvo mais 10 por acúmulo que você tiver; Campeões de longo alcance causam 3% mais 5 por acúmulo.",
+          "Os acúmulos não têm limite: com 30 acúmulos, o acerto de um Campeão corpo a corpo causa 6% da Vida máxima mais 300 de Dano Verdadeiro."
+        ],
+        "ru": [
+          "Каждый раз, когда вы попадаете 3 автоатаками подряд по одному и тому же вражескому чемпиону, каждая не позже 4 сек. после предыдущей, последняя наносит доп. чистый урон и дает вам постоянный заряд.",
+          "Этот удар наносит чистый урон, равный 6% максимального здоровья цели плюс 10 за каждый ваш заряд; чемпионы дальнего боя наносят 3% плюс 5 за заряд.",
+          "Заряды не ограничены: при 30 зарядах удар чемпиона ближнего боя наносит 6% максимального здоровья плюс 300 чистого урона."
+        ],
+        "tr": [
+          "Aynı rakip şampiyona art arda 3 temel saldırı isabet ettirdiğinde, her biri öncekinden en fazla 4 saniye sonra olmak üzere, sonuncusu ilave gerçek hasar verir ve sana kalıcı bir yük kazandırır.",
+          "Bu isabet, hedefin azami canının %6'sı artı sahip olduğun her yük için 10 gerçek hasar verir; menzilli şampiyonlar %3 artı yük başına 5 verir.",
+          "Yüklerin sınırı yoktur: 30 yükle yakın dövüş şampiyonunun isabeti azami canın %6'sı artı 300 gerçek hasar verir."
+        ],
+        "vi": [
+          "Mỗi khi bạn đánh trúng cùng một tướng địch 3 đòn đánh thường liên tiếp, mỗi đòn cách đòn trước không quá 4 giây, đòn cuối gây thêm sát thương chuẩn và cho bạn một cộng dồn vĩnh viễn.",
+          "Đòn đó gây sát thương chuẩn bằng 6% Máu tối đa của mục tiêu cộng 10 cho mỗi cộng dồn bạn có; tướng đánh xa gây 3% cộng 5 mỗi cộng dồn.",
+          "Cộng dồn không giới hạn: với 30 cộng dồn, đòn của tướng cận chiến gây 6% Máu tối đa cộng 300 sát thương chuẩn."
+        ]
+      }
     }
   }
 }
