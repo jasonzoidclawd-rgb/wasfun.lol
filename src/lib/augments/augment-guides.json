@@ -3237,6 +3237,308 @@
           "Cộng dồn không giới hạn: với 30 cộng dồn, đòn của tướng cận chiến gây 6% Máu tối đa cộng 300 sát thương chuẩn."
         ]
       }
+    },
+    "dont-change-the-channel": {
+      "source": "4430950da68eef49",
+      "basis": [
+        {
+          "wiki": [
+            "For every second that you channel an ability, you gain a 50 – 200 (based on level)"
+          ]
+        },
+        {
+          "wiki": [
+            "(+ 50% AD) (+ 25% AP) (+ 10% bonus health) shield."
+          ]
+        },
+        {
+          "wiki": [
+            "The shield quickly decays once you stop channeling."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every second you channel an ability grants a shield of 50 to 200 based on level, so longer channels build more protection.",
+          "Each shield also scales with 50% AD, 25% AP, and 10% bonus health, letting AD, AP, and health builds all increase it.",
+          "The shield quickly decays once you stop channeling, so it absorbs damage during the channel rather than carrying into a later fight."
+        ],
+        "zh-TW": [
+          "每秒詠唱技能都會依等級獲得 50 至 200 護盾，因此詠唱越久累積的防護越多。",
+          "每次護盾還會受 50% 物理攻擊、25% 魔攻與 10% 額外生命加成，讓物理、魔攻與生命裝備都能提高護盾量。",
+          "停止詠唱後護盾會迅速衰減，所以它主要在詠唱期間吸收傷害，而不會留到後續戰鬥。"
+        ],
+        "zh-CN": [
+          "每秒引导技能都会随等级获得 50 至 200 护盾值，因此引导时间越长累积的防护越多。",
+          "每次护盾还会受 50% 攻击力、25% 法术强度和 10% 额外生命值加成，让各类出装都能提高护盾量。",
+          "停止引导后护盾会迅速衰减，因此它主要在引导期间吸收伤害，而不会持续到后续交战。"
+        ],
+        "ja": [
+          "スキルを詠唱する毎秒、レベルに応じて50から200のシールドを獲得するため、長く詠唱するほど防御が厚くなる。",
+          "シールドは攻撃力の50%、魔力の25%、増加体力の10%でも増えるため、どのビルドでもシールド量を伸ばせる。",
+          "詠唱をやめるとシールドは素早く減衰するため、戦闘後に残すのではなく詠唱中のダメージ吸収に役立つ。"
+        ],
+        "ko": [
+          "스킬에 정신 집중을 할 때마다 매초 레벨에 따라 50~200의 보호막을 얻어 길게 집중할수록 방어가 커집니다.",
+          "보호막은 공격력의 50%, 주문력의 25%, 추가 체력의 10%만큼 추가로 늘어나 다양한 빌드에서 모두 커집니다.",
+          "정신 집중이 끝나면 보호막이 빠르게 사라지므로 이후 교전보다 정신 집중 중 피해를 막는 용도로 활용하세요."
+        ],
+        "es": [
+          "Cada segundo que canalizas una habilidad obtienes un escudo de 50 a 200 según el nivel, por lo que las canalizaciones largas dan más protección.",
+          "Cada escudo también escala con un 50% de DA, un 25% de PH y un 10% de vida adicional, así que cualquier configuración de esos atributos lo aumenta.",
+          "El escudo decae rápidamente en cuanto dejas de canalizar, de modo que absorbe daño durante la canalización en lugar de durar para después."
+        ],
+        "pt-BR": [
+          "Cada segundo canalizando uma habilidade concede um Escudo de 50 a 200 com base no nível, então canalizações mais longas acumulam mais proteção.",
+          "Cada Escudo também escala com 50% de DdA, 25% de PdH e 10% de Vida adicional, permitindo que diferentes combinações de itens o aumentem.",
+          "O Escudo decai rapidamente assim que você para de canalizar, absorvendo dano durante a canalização em vez de durar para uma luta depois."
+        ],
+        "de": [
+          "Für jede Sekunde, die du eine Fähigkeit kanalisierst, erhältst du stufenabhängig einen Schild von 50 bis 200, sodass längere Kanalisierungen mehr Schutz aufbauen.",
+          "Jeder Schild skaliert außerdem mit 50 % Angriffsschaden, 25 % Fähigkeitsstärke und 10 % zusätzlichem Leben, wodurch alle drei Bauweisen ihn vergrößern.",
+          "Der Schild fällt schnell ab, sobald du die Kanalisierung beendest, und fängt daher Schaden während der Kanalisierung statt für spätere Kämpfe ab."
+        ],
+        "fr": [
+          "Chaque seconde passée à canaliser une compétence octroie un bouclier de 50 à 200 selon le niveau, si bien que les longues canalisations renforcent votre protection.",
+          "Chaque bouclier augmente aussi avec 50% de vos dégâts d'attaque, 25% de votre puissance et 10% de vos PV bonus, quel que soit votre équipement.",
+          "Le bouclier décroît rapidement dès que vous arrêtez de canaliser, il absorbe donc les dégâts pendant la canalisation plutôt qu'après."
+        ],
+        "ru": [
+          "Каждую секунду подготовки умения вы получаете щит прочностью от 50 до 200 в зависимости от уровня, поэтому долгая подготовка дает больше защиты.",
+          "Каждый щит дополнительно усиливается на 50% от силы атаки, 25% от силы умений и 10% от дополнительного здоровья, увеличиваясь в разных сборках.",
+          "Щит быстро ослабевает после окончания подготовки, поэтому поглощает урон во время применения умения, а не в последующем бою."
+        ],
+        "vi": [
+          "Mỗi giây bạn Vận Sức một kỹ năng sẽ nhận Lá Chắn từ 50 đến 200 theo cấp, nên vận sức càng lâu thì lượng bảo vệ càng lớn.",
+          "Mỗi Lá Chắn còn tăng thêm theo 50% Sức Mạnh Công Kích, 25% Sức Mạnh Phép Thuật và 10% Máu cộng thêm để nhiều lối lên đồ đều hưởng lợi.",
+          "Lá Chắn giảm nhanh ngay khi bạn ngừng Vận Sức, nên tác dụng chính là chắn sát thương trong lúc vận sức chứ không giữ sang giao tranh sau."
+        ],
+        "tr": [
+          "Bir yetenek için yoğunlaşırken geçen her saniye seviyeye bağlı olarak 50 ila 200 kalkan kazandırır, bu yüzden uzun yoğunlaşmalar daha fazla koruma sağlar.",
+          "Her kalkan ayrıca %50 saldırı gücü, %25 yetenek gücü ve %10 ilave can ile ölçeklendiğinden bu nitelikleri kasan tüm dizilimler kalkanı büyütür.",
+          "Yoğunlaşmayı bıraktığın anda kalkan hızla azalır, bu nedenle sonraki çatışmalardan çok yoğunlaşma sırasında gelen hasarı emmek için işe yarar."
+        ],
+        "pl": [
+          "Za każdą sekundę przygotowywania umiejętności otrzymujesz tarczę o wartości od 50 do 200 zależnie od poziomu, więc dłuższe przygotowania dają więcej ochrony.",
+          "Każda tarcza skaluje się dodatkowo z 50% obrażeń od ataku, 25% mocy umiejętności i 10% dodatkowego zdrowia, dzięki czemu rośnie w różnych zestawach przedmiotów.",
+          "Tarcza szybko zanika po zakończeniu przygotowywania umiejętności, więc pochłania obrażenia w jego trakcie, a nie w późniejszej walce."
+        ]
+      }
+    },
+    "armored-impact": {
+      "source": "d222b0b74ad1bb55",
+      "basis": [
+        {
+          "riot": {
+            "values:Cooldown": 10.0
+          },
+          "tooltip": [
+            "After casting an Ability, your next Attack deals",
+            "bonus physical damage to nearby enemies."
+          ],
+          "wiki": [
+            "After casting an ability, your next basic attack on-hit within 10 seconds is empowered",
+            "to the target and surrounding enemies."
+          ]
+        },
+        {
+          "riot": {
+            "formulas:ArmorDamage.1.StartValue": 25.0,
+            "formulas:ArmorDamage.1.EndValue": 125.0,
+            "values:ArmorPercent": 2.2
+          },
+          "wiki": [
+            "25 – 125 (based on level) (+ 220% bonus armor) bonus physical damage"
+          ]
+        },
+        {
+          "riot": {
+            "values:AOEScalePercentPerArmor": 0.005
+          },
+          "tooltip": [
+            "to nearby enemies."
+          ],
+          "wiki": [
+            "to the target and surrounding enemies."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "After casting an ability, your next basic attack on-hit within 10 seconds deals bonus physical damage to the target and nearby enemies, with a 10-second cooldown.",
+          "The empowered hit deals 25 to 125 bonus physical damage based on level plus 220% of your bonus armor, so building armor items directly raises the burst.",
+          "The area hit by the bonus damage grows by 0.5% per point of armor."
+        ],
+        "zh-TW": [
+          "施放技能後，10 秒內的下一次普攻命中時會對目標與鄰近敵軍造成額外物理傷害，冷卻時間為 10 秒。",
+          "這次強化普攻會依等級造成 25 至 125 加上 220% 額外物理防禦的額外物理傷害，出物防裝備能直接提高爆發。",
+          "每點物防使額外傷害的範圍擴大 0.5%。"
+        ],
+        "zh-CN": [
+          "施放技能后，10 秒内的下一次普通攻击命中时会对目标和附近敌人造成额外物理伤害，冷却时间为 10 秒。",
+          "这次强化普攻会随等级造成 25 至 125 加上 220% 额外护甲的额外物理伤害，堆叠护甲装备能直接提升爆发。",
+          "每点护甲使额外伤害的范围扩大 0.5%。"
+        ],
+        "ja": [
+          "スキル使用後、10秒以内の次の通常攻撃が命中すると対象と周囲の敵に追加物理ダメージを与え、クールダウンは10秒となる。",
+          "この強化攻撃はレベルに応じて25から125に加え増加物理防御の220%の追加物理ダメージを与えるため、物理防御を積むほど火力が伸びる。",
+          "追加ダメージの範囲は物理防御ごとに0.5%広がる。"
+        ],
+        "ko": [
+          "스킬 사용 후 10초 안에 적중하는 다음 기본 공격은 대상과 주변 적에게 추가 물리 피해를 입히며, 재사용 대기시간은 10초입니다.",
+          "강화된 공격은 레벨에 따라 25~125에 추가 방어력의 220%를 더한 추가 물리 피해를 입혀 방어력 아이템이 곧바로 피해량을 높입니다.",
+          "추가 피해 범위는 방어력당 0.5%씩 넓어집니다."
+        ],
+        "es": [
+          "Tras lanzar una habilidad, tu siguiente ataque básico al impacto en un plazo de 10 segundos inflige daño físico adicional al objetivo y enemigos cercanos, con 10 segundos de enfriamiento.",
+          "El golpe potenciado inflige de 25 a 125 de daño físico adicional según el nivel más un 220% de tu armadura adicional, así que comprar armadura aumenta el daño directamente.",
+          "El área del daño adicional aumenta un 0.5% por cada punto de armadura."
+        ],
+        "pt-BR": [
+          "Após conjurar uma Habilidade, seu próximo Ataque básico ao contato em até 10 segundos causa Dano Físico adicional ao alvo e inimigos próximos, com 10 segundos de Tempo de Recarga.",
+          "O golpe fortalecido causa de 25 a 125 de Dano Físico adicional com base no nível mais 220% da sua Armadura adicional, então comprar Armadura aumenta esse dano diretamente.",
+          "A área do Dano Físico adicional aumenta 0,5% por ponto de Armadura."
+        ],
+        "de": [
+          "Nach dem Einsatz einer Fähigkeit fügt dein nächster normaler Angriff bei Treffern innerhalb von 10 Sekunden dem Ziel und Gegnern in der Nähe zusätzlichen normalen Schaden zu, bei 10 Sekunden Abklingzeit.",
+          "Der verstärkte Treffer verursacht stufenabhängig 25 bis 125 zusätzlichen normalen Schaden plus 220 % deiner zusätzlichen Rüstung, sodass Rüstungsgegenstände den Schaden direkt steigern.",
+          "Der Bereich des zusätzlichen Schadens wächst um 0,5 % pro Punkt Rüstung."
+        ],
+        "fr": [
+          "Après l'utilisation d'une compétence, votre prochaine attaque de base à l'impact dans les 10 secondes inflige des dégâts physiques bonus à la cible et aux ennemis proches, avec 10 secondes de délai de récupération.",
+          "Ce coup renforcé inflige 25 à 125 pts de dégâts physiques bonus selon le niveau plus 220% de votre armure bonus, donc accumuler de l'armure augmente directement les dégâts.",
+          "La zone des dégâts bonus s'agrandit de 0,5% par point d'armure."
+        ],
+        "ru": [
+          "После применения умения ваша следующая автоатака при попадании в течение 10 сек. наносит доп. физ. урон цели и врагам поблизости, а перезарядка составляет 10 сек.",
+          "Усиленный удар наносит от 25 до 125 дополнительного физического урона в зависимости от уровня плюс 220% от вашей дополнительной брони, поэтому предметы на броню напрямую усиливают урон.",
+          "Область дополнительного урона увеличивается на 0,5% за каждую единицу брони."
+        ],
+        "vi": [
+          "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp trúng đích trong 10 giây gây sát thương vật lý cộng thêm lên mục tiêu và kẻ địch ở gần, với 10 giây hồi chiêu.",
+          "Đòn đánh cường hóa gây 25 đến 125 sát thương vật lý cộng thêm theo cấp cộng 220% Giáp cộng thêm, nên lên trang bị Giáp sẽ tăng thẳng lượng dồn sát thương.",
+          "Phạm vi sát thương cộng thêm tăng 0,5% cho mỗi điểm Giáp."
+        ],
+        "tr": [
+          "Yetenek kullandıktan sonraki 10 saniye içinde isabet eden sonraki saldırın hedefe ve yakınındaki rakiplere ilave fiziksel hasar verir ve 10 saniye bekleme süresine sahiptir.",
+          "Güçlenen vuruş seviyeye bağlı olarak 25 ila 125 ilave fiziksel hasara ek olarak ilave zırhının %220 kadarını vurur, böylece zırh eşyaları anlık hasarı doğrudan artırır.",
+          "İlave hasarın alanı her zırh puanı başına %0,5 büyür."
+        ],
+        "pl": [
+          "Po użyciu umiejętności twój następny atak podstawowy przy trafieniu w ciągu 10 sek. zadaje dodatkowe obrażenia fizyczne celowi i pobliskim wrogom, z 10-sekundowym czasem odnowienia.",
+          "Wzmocnione uderzenie zadaje od 25 do 125 pkt. dodatkowych obrażeń fizycznych zależnie od poziomu plus 220% twojego dodatkowego pancerza, więc przedmioty z pancerzem bezpośrednio podnoszą obrażenia.",
+          "Obszar dodatkowych obrażeń rośnie o 0,5% za każdy punkt pancerza."
+        ]
+      }
+    },
+    "the-boom-and-the-bass": {
+      "source": "4f34453191273470",
+      "basis": [
+        {
+          "riot": {
+            "values:Charge_Duration": 6.0,
+            "formulas:Calc_Attack_Speed.0.Number": 2.0
+          },
+          "tooltip": [
+            "After casting an Ability, your next Attack within @Charge_Duration@ seconds is faster, deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>"
+          ],
+          "wiki": [
+            "After casting an ability, your next basic attack on-hit within 6 seconds is empowered to gain 200% bonus attack speed"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Damage.0.StartValue": 50.0,
+            "formulas:Calc_Damage.0.EndValue": 175.0,
+            "formulas:Calc_Damage.1.Coefficient": 0.4,
+            "formulas:Calc_Damage.2.Coefficient": 0.25,
+            "formulas:Calc_Damage.RangedMultiplier.Number": 0.5
+          },
+          "wiki": [
+            "deal ( 50 – 175 / 25 – 87.5) (based on level) (+ ( 40% / 20%) bonus AD) (+ ( 25% / 12.5%) AP) bonus magic damage"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Move_Speed.0.StartValue": 0.75,
+            "formulas:Calc_Move_Speed.0.EndValue": 1.5,
+            "values:Move_Speed_Duration": 2.0
+          },
+          "tooltip": [
+            "grants you <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds."
+          ],
+          "wiki": [
+            "grant you 75% – 150% (based on level) bonus movement speed decaying over 2 seconds."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "After casting an ability, your next basic attack within 6 seconds gains 200% bonus attack speed and deals bonus magic damage on-hit.",
+          "Melee champions deal 50 to 175 bonus magic damage based on level plus 40% bonus AD and 25% AP, while ranged champions deal 50% of that damage.",
+          "The empowered attack also grants 75% to 150% bonus movement speed based on level, decaying over 2 seconds to help you chase or reposition between spells."
+        ],
+        "zh-TW": [
+          "施放技能後，6 秒內的下一次普攻會獲得 200% 額外攻速，並在命中時造成額外魔法傷害。",
+          "近戰英雄依等級造成 50 至 175 加上 40% 額外物理攻擊與 25% 魔攻的額外魔法傷害，而遠程英雄僅造成其中 50% 的傷害。",
+          "這次強化普攻還會依等級提供 75% 至 150% 額外跑速並在 2 秒內逐漸衰減，方便你在技能之間追擊或調整站位。"
+        ],
+        "zh-CN": [
+          "施放技能后，6 秒内的下一次普通攻击会获得 200% 额外攻击速度，并在命中时造成额外魔法伤害。",
+          "近战英雄随等级造成 50 至 175 加上 40% 额外攻击力和 25% 法术强度的额外魔法伤害，而远程英雄只造成其中 50% 的伤害。",
+          "这次强化攻击还会随等级提供 75% 至 150% 额外移动速度并在 2 秒内持续衰减，便于你在技能衔接间追击或调整位置。"
+        ],
+        "ja": [
+          "スキル使用後、6秒以内の次の通常攻撃は増加攻撃速度が200%増え、通常攻撃時効果として追加魔法ダメージを与える。",
+          "近接チャンピオンはレベルに応じて50から175に加え増加攻撃力の40%と魔力の25%の追加魔法ダメージを与え、遠隔チャンピオンはその50%になる。",
+          "強化された通常攻撃はさらにレベルに応じて75%から150%の増加移動速度を付与し、2秒かけて徐々に減衰するため追撃や位置取りに役立つ。"
+        ],
+        "ko": [
+          "스킬을 사용한 뒤 6초 안의 다음 기본 공격은 추가 공격 속도 200%를 얻고 적중 시 추가 마법 피해를 입힙니다.",
+          "근접 챔피언은 레벨에 따라 50~175에 추가 공격력의 40%와 주문력의 25%를 더한 추가 마법 피해를 입히며, 원거리 챔피언은 그 50%만 적용됩니다.",
+          "강화된 공격은 또한 레벨에 따라 75%~150%의 추가 이동 속도를 주며 2초에 걸쳐 점차 원래대로 돌아와 추격이나 자리 잡기에 유용합니다."
+        ],
+        "es": [
+          "Tras lanzar una habilidad, tu siguiente ataque básico en los próximos 6 segundos gana un 200% de velocidad de ataque adicional e inflige daño mágico adicional al impacto.",
+          "Los campeones cuerpo a cuerpo infligen de 50 a 175 de daño mágico adicional según el nivel más 40% de DA adicional y 25% de PH, mientras que los de distancia infligen el 50%.",
+          "El ataque potenciado también otorga entre un 75% y un 150% de velocidad de movimiento adicional según el nivel, que decae durante 2 segundos para perseguir o reposicionarte."
+        ],
+        "pt-BR": [
+          "Após conjurar uma Habilidade, seu próximo Ataque básico em até 6 segundos recebe 200% de Velocidade de Ataque adicional e causa Dano Mágico adicional ao contato.",
+          "Campeões corpo a corpo causam de 50 a 175 de Dano Mágico adicional com base no nível mais 40% de DdA adicional e 25% de PdH, enquanto campeões à distância causam 50% disso.",
+          "O ataque fortalecido também concede de 75% a 150% de Velocidade de Movimento adicional com base no nível, decaindo ao longo de 2 segundos para perseguir ou se reposicionar."
+        ],
+        "de": [
+          "Nach dem Einsatz einer Fähigkeit erhält dein nächster normaler Angriff innerhalb von 6 Sekunden 200 % zusätzliches Angriffstempo und verursacht bei Treffern zusätzlichen magischen Schaden.",
+          "Nahkämpfer verursachen stufenabhängig 50 bis 175 zusätzlichen magischen Schaden plus 40 % zusätzlichen Angriffsschaden und 25 % Fähigkeitsstärke, Fernkämpfer hingegen nur 50 % davon.",
+          "Der verstärkte Angriff gewährt zudem stufenabhängig 75 % bis 150 % zusätzliches Lauftempo, das über 2 Sekunden abfällt und dir beim Verfolgen oder Umpositionieren hilft."
+        ],
+        "fr": [
+          "Après avoir lancé une compétence, votre prochaine attaque de base dans les 6 secondes gagne 200% de vitesse d'attaque bonus et inflige des dégâts magiques bonus à l'impact.",
+          "Les champions de mêlée infligent 50 à 175 pts de dégâts magiques bonus selon le niveau plus 40% de dégâts d'attaque bonus et 25% de puissance, contre 50% de ces dégâts à distance.",
+          "L'attaque renforcée octroie aussi 75% à 150% de vitesse de déplacement bonus selon le niveau, décroissant sur 2 secondes pour poursuivre ou vous replacer entre deux sorts."
+        ],
+        "ru": [
+          "После применения умения ваша следующая автоатака в течение 6 сек. получает 200% дополнительной скорости атаки и наносит дополнительный магический урон при попадании.",
+          "Чемпионы ближнего боя наносят от 50 до 175 доп. маг. урона в зависимости от уровня плюс 40% от доп. силы атаки и 25% от силы умений, а дальнего боя — 50% от этого урона.",
+          "Усиленная автоатака также дает от 75% до 150% дополнительной скорости передвижения в зависимости от уровня, ослабевающей за 2 сек. и помогающей преследовать или менять позицию."
+        ],
+        "vi": [
+          "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp trong 6 giây nhận 200% Tốc Độ Đánh cộng thêm và gây sát thương phép cộng thêm trên đòn đánh.",
+          "Tướng cận chiến gây 50 đến 175 sát thương phép cộng thêm theo cấp cộng 40% Sức Mạnh Công Kích cộng thêm và 25% Sức Mạnh Phép Thuật, còn tướng đánh xa gây 50% lượng đó.",
+          "Đòn đánh cường hóa còn cho 75% đến 150% Tốc Độ Di Chuyển cộng thêm theo cấp, giảm dần trong 2 giây để bạn truy đuổi hoặc chọn lại vị trí giữa các lần tung chiêu."
+        ],
+        "tr": [
+          "Bir yetenek kullandıktan sonraki 6 saniye içindeki sonraki saldırın %200 ilave saldırı hızı kazanır ve isabet halinde ilave büyü hasarı verir.",
+          "Yakın dövüşçü şampiyonlar seviyeye bağlı olarak 50 ila 175 ilave büyü hasarına ek olarak %40 ilave saldırı gücü ve %25 yetenek gücü vururken, menzilli şampiyonlar bunun %50 kadarını verir.",
+          "Güçlenen saldırı ayrıca seviyeye bağlı olarak %75 ila %150 ilave hareket hızı kazandırır ve 2 saniye boyunca azalarak yetenekler arasında takip etmene veya konum almana yardım eder."
+        ],
+        "pl": [
+          "Po użyciu umiejętności twój następny atak podstawowy w ciągu 6 sek. zyskuje 200% dodatkowej prędkości ataku i zadaje dodatkowe obrażenia magiczne przy trafieniu.",
+          "Bohaterowie walczący w zwarciu zadają od 50 do 175 pkt. dodatkowych obrażeń magicznych zależnie od poziomu plus 40% dodatkowych obrażeń od ataku i 25% mocy umiejętności, a walczący z dystansu 50% tej wartości.",
+          "Wzmocniony atak zapewnia też od 75% do 150% dodatkowej prędkości ruchu zależnie od poziomu, zanikającej przez 2 sek., co ułatwia pościg lub zmianę pozycji między zaklęciami."
+        ]
+      }
     }
   }
 }
