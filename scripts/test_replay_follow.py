@@ -32,6 +32,20 @@ class ReplayFollowTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             rf.smooth_track([(1.0, None)] * 10, rf.np.eye(3), (0.0, 0.0), 1.0, 2.0)
 
+    def test_a_moved_scan_camera_puts_the_ground_point_at_screen_centre(self):
+        to_ground = rf.np.linalg.inv(rf.np.array([[0.08, 0.01, 950.0], [0.0, -0.07, 800.0], [0.0, 0.00001, 1.0]]))
+        ox, oz = rf.centre_origin(to_ground, (2500.0, 2600.0))
+        gx, gz = rf.apply_h(to_ground, *rf.CENTRE)
+        self.assertAlmostEqual(gx + ox, 2500.0, delta=0.01)
+        self.assertAlmostEqual(gz + oz, 2600.0, delta=0.01)
+
+    def test_window_fights_are_the_champions_own_kills_deaths_and_assists(self):
+        ev = lambda ms, k, v, a, x: {"type": "CHAMPION_KILL", "timestamp": ms, "killerId": k, "victimId": v,
+                                     "assistingParticipantIds": a, "position": {"x": x, "y": x}}
+        timeline = {"frames": [{"events": [ev(9000, 3, 7, [], 100), ev(12000, 6, 3, [], 200), ev(13000, 1, 8, [3], 300),
+                                           ev(14000, 1, 8, [], 900), ev(40000, 3, 8, [], 999)]}]}
+        self.assertEqual(rf.fight_points(timeline, 3, 10.0, 20.0), [(200.0, 200.0), (300.0, 300.0)])
+
     def test_the_flight_keeps_height_rotation_and_offset(self):
         body = rf.flight([5.0, 5.1], [1000.0, 1010.0], [2000.0, 2000.0], offset=(0.0, -1130.0),
                          rotation={"x": 0.0, "y": 56.0, "z": 0.0})

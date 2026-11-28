@@ -84,6 +84,20 @@ def smooth_track(rows: list, to_ground: np.ndarray, origin: tuple, t0: float, t1
     return grid, xs, zs, len(pts) / max(1, len(rows))
 
 
+def centre_origin(to_ground: np.ndarray, ground_xy: tuple) -> tuple[float, float]:
+    """The high camera's (x, z) that puts a ground point at screen centre. Moving the camera without
+    turning it keeps the calibration, so the scan can look at a corner the map-wide view misses."""
+    cx, cz = apply_h(to_ground, *CENTRE)
+    return ground_xy[0] - cx, ground_xy[1] - cz
+
+
+def fight_points(timeline: dict, pid: int, t0: float, t1: float) -> list:
+    """Where the champion killed, died or assisted between t0 and t1 (seconds), from Riot's timeline."""
+    return [(float(e["position"]["x"]), float(e["position"]["y"])) for f in timeline["frames"] for e in f["events"]
+            if e["type"] == "CHAMPION_KILL" and t0 * 1000 <= e["timestamp"] <= t1 * 1000
+            and pid in (e["killerId"], e["victimId"], *e.get("assistingParticipantIds", []))]
+
+
 def _key(time_: float, value) -> dict:
     return {"time": float(time_), "value": value, "blend": "linear"}
 
@@ -196,6 +210,9 @@ def cmd_record(args) -> int:
     out.mkdir(parents=True, exist_ok=True)
     target = rc._key(args.champion)
     offset = list(OFFSET)
+    timeline = json.loads((WORK / f"timeline-{args.game}.json").read_text())
+    keys = champion_keys_by_participant(json.loads((WORK / f"detail-{args.game}.json").read_text()))
+    pid = next((p for p, k in keys.items() if target in k), None)
 
     def target_point():
         if args.group:  # the middle of every champion on screen: the fight, e.g. at the nexus
@@ -218,8 +235,18 @@ def cmd_record(args) -> int:
                 grid, xs, zs, seen = np.array([start - 3, end + 3]), np.array([x, x]), np.array([z, z]), 1.0
             else:
                 hold(start - 8, end + 8, HIGH, rotation, cal["fov"])
-                grid, xs, zs, seen = smooth_track(play(start - 3, end + 3, target_point), to_ground, (HIGH["x"], HIGH["z"]),
-                                                  start - 3, end + 3)
+                try:
+                    grid, xs, zs, seen = smooth_track(play(start - 3, end + 3, target_point), to_ground, (HIGH["x"], HIGH["z"]),
+                                                      start - 3, end + 3)
+                except SystemExit:  # off the map-wide view (the base corners): scan again over its fights
+                    pts = fight_points(timeline, pid, start - 3, end + 3) if pid else []
+                    if not pts:
+                        raise
+                    ox, oz = centre_origin(to_ground, tuple(np.mean(np.array(pts), axis=0)))
+                    print(window, "rescan centred on", len(pts), "fights", flush=True)
+                    hold(start - 8, end + 8, {**HIGH, "x": ox, "z": oz}, rotation, cal["fov"])
+                    grid, xs, zs, seen = smooth_track(play(start - 3, end + 3, target_point), to_ground, (ox, oz),
+                                                      start - 3, end + 3)
             for _ in range(0 if args.at else 3):
                 call("/replay/sequence", flight(grid, xs, zs, offset, rotation))
                 d = [(s[0] - CENTRE[0], s[1] - CENTRE[1]) for _, s in play(start, end, target_point) if s]
