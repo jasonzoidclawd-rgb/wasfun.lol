@@ -2,7 +2,6 @@ import {
   CHANNELS,
   OUR_CAMPAIGN_PREFIX,
   REFERRERS,
-  androidOf,
   discordOf,
   discordSince,
   leadMonth,
@@ -39,7 +38,6 @@ export const GAPS = [
   "Discord messages and active members over time: the invite API gives only member and online counts. Needs a bot token with the server's insights permission.",
   "X followers and post views: the collector has no X reader yet, so nothing is read there.",
   "TikTok, Reddit: no account to read (TikTok's handle is due to change, Reddit is not created).",
-  "Android installs: the app is not on Google Play, so there is no install count anywhere.",
   "Clicks from our YouTube descriptions: the links there are plain text, not clickable, until each channel completes YouTube's one-time verification in YouTube Studio (seen on both Shorts, 2026-11-26).",
 ];
 
@@ -88,8 +86,6 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
   const month = new Date().toISOString().slice(0, 7);
   const leadNow = lead ? leadMonth(lead.runs, month) : null;
   const lastRun = lead?.runs.at(-1);
-  const android = androidOf(file);
-  const appVisits = ga?.arrivals["android-app"];
 
   return <section id="channels">
     <h2>Channels</h2>
@@ -148,16 +144,6 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
         </dl> : <p>No reading of the lead&apos;s reports yet.</p>}
         <p className={styles.note}>From the run reports on issue #{lead?.issue ?? "—"} (<Readout at={lead?.at} error={file?.errors.lead} />).
           Costs are Claude Code&apos;s own estimates per run, not the Anthropic invoice; the cap is the setup default, the Mini&apos;s installed value is not read.</p>
-      </section>
-      <section className={styles.panel} aria-labelledby="app-panel">
-        <h3 id="app-panel">Android app</h3>
-        <dl className={styles.rows}>
-          <div><dt>Google Play</dt><dd>Not published</dd></div>
-          <div><dt>Latest build on main</dt><dd>{android?.latest ? <a href={android.latest.url ?? undefined}>{android.latest.conclusion ?? android.latest.status} · {when(android.latest.at)}</a> : "—"}</dd></div>
-          <div><dt>Sessions from the app · {days}d</dt><dd>{ga ? number.format(appVisits?.sessions ?? 0) : "—"}</dd></div>
-        </dl>
-        <p className={styles.note}>Build: GitHub Actions android-app.yml (<Readout at={android?.at} error={file?.errors.android} />).
-          App sessions count GA4 sources android-app / lol.wasfun.app; unverified that the app reports itself that way.</p>
       </section>
       <section className={styles.panel} aria-labelledby="donate-panel">
         <h3 id="donate-panel">Donate button</h3>

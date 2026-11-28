@@ -1,0 +1,56 @@
+name: Android Cleanup (one-off)
+
+# Removes from the Mac mini what only the scrapped Android build put there
+# (#468): the Android SDK under each runner's work folder, the ci user's
+# ~/.android and ~/.gradle, the Temurin JDK that setup-java cached, and the
+# android-pr-468 test build. A folder outside the runner work folders is
+# removed only when it was created on or after 2026-11-25, the day the Android
+# build first ran, so anything older is reported and left alone. This file is
+# deleted again in the same pull request once it has run.
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/android-cleanup.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    name: Remove Android build leftovers
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 15
+    steps:
+      - name: Remove and measure
+        shell: bash
+        run: |
+          set -uo pipefail
+          echo "user: $(id -un) · home: $HOME · tool cache: ${RUNNER_TOOL_CACHE:-unset}"
+          before=$(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}')
+          since=$(/bin/date -j -f "%Y-%m-%d %H:%M:%S" "2026-11-25 00:00:00" +%s)
+          /usr/bin/pkill -u "$(id -u)" -f "platform-tools/adb" 2>/dev/null || true
+          /usr/bin/pkill -u "$(id -u)" -f "qemu-system" 2>/dev/null || true
+          /usr/bin/pkill -u "$(id -u)" -f "GradleDaemon" 2>/dev/null || true
+          remove() { # path, whether its creation date must be checked
+            local path=$1 guard=$2
+            if [ ! -e "$path" ]; then echo "absent   $path"; return; fi
+            local kb born
+            kb=$(/usr/bin/du -sk "$path" 2>/dev/null | /usr/bin/awk '{print $1}')
+            born=$(/usr/bin/stat -f %B "$path")
+            if [ "$guard" = yes ] && [ "$born" -lt "$since" ]; then
+              echo "KEPT     $path (${kb} KB, created $(/bin/date -r "$born" +%F), before the Android build)"
+              return
+            fi
+            if /bin/rm -rf "$path"; then echo "removed  $path (${kb} KB)"; else echo "FAILED   $path (${kb} KB)"; fi
+          }
+          for runner in "$HOME"/actions-runner*; do
+            remove "$runner/_work/wasfun.lol/.android-sdk" no
+          done
+          remove "$HOME/.android" yes
+          remove "$HOME/.gradle" yes
+          remove "${RUNNER_TOOL_CACHE:-/nonexistent}/Java_Temurin-Hotspot_jdk" yes
+          remove "/Users/Shared/wasfun-test-builds/android-pr-468" no
+          after=$(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}')
+          echo "free before: $((before / 1024)) MB · after: $((after / 1024)) MB · freed: $(((after - before) / 1024)) MB"
+          echo "::notice title=Android cleanup::freed $(((after - before) / 1024)) MB"
