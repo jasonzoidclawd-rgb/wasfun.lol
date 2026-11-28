@@ -77,6 +77,13 @@ class ReplayClipTests(unittest.TestCase):
                     "riotIdGameName": "Blue", "summonerName": "Blue#TW2"}]
         self.assertEqual(rc.selection_name(players, "ezreal"), "Blue#TW2")
 
+    def test_raw_champion_reads_both_raw_name_forms(self):
+        # Seraphine's replay row says Character_Seraphine_Name, not ..._displayname_Seraphine (measured 2026-11-28)
+        self.assertEqual(rc.raw_champion("game_character_displayname_TwistedFate"), "twistedfate")
+        self.assertEqual(rc.raw_champion("Character_Seraphine_Name"), "seraphine")
+        players = [{"championName": "瑟菈紛", "rawChampionName": "Character_Seraphine_Name", "summonerName": "S"}]
+        self.assertEqual(rc.selection_name(players, "seraphine"), "S")
+
     def test_rank_games_filters_by_augment_and_sorts_by_takedowns(self):
         rows = [("1", export("rumble", ["bees"], 5, 10)),
                 ("2", export("rumble", ["bees", "goliath"], 12, 20)),

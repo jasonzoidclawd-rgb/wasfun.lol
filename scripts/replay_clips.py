@@ -359,13 +359,20 @@ def _key(name: object) -> str:
     return "".join(ch for ch in str(name or "").lower() if ch.isalnum())
 
 
+def raw_champion(raw: object) -> str:
+    """The English champion id in a playerlist rawChampionName, keyed: "game_character_displayname_Ezreal"
+    and "Character_Seraphine_Name" (both seen in 16.23 replays)."""
+    raw = str(raw or "")
+    match = re.fullmatch(r"Character_(.+)_Name", raw)
+    return _key(match.group(1) if match else raw.rsplit("_", 1)[-1])
+
+
 def selection_name(players: list[dict], champion: str) -> str | None:
     """Replay API /liveclientdata/playerlist -> the name the camera follows.
     `champion` is a slug or a display name ("twistedfate" ~ "Twisted Fate")."""
     for player in players:
-        # championName is localized ("伊澤瑞爾" in a zh-TW client); rawChampionName ends in the English id
-        raw = str(player.get("rawChampionName") or "").rsplit("_", 1)[-1]
-        if _key(champion) in (_key(player.get("championName")), _key(raw)):
+        # championName is localized ("伊澤瑞爾" in a zh-TW client); rawChampionName holds the English id
+        if _key(champion) in (_key(player.get("championName")), raw_champion(player.get("rawChampionName"))):
             # 16.23: only summonerName sticks (GET /replay/render echoes it and attaches the camera);
             # riotIdGameName and riotId came back empty (2026-11-22)
             return player.get("summonerName") or player.get("riotIdGameName") or player.get("riotId")

@@ -102,7 +102,7 @@ def hold(t0: float, t1: float, pos: dict, rotation: dict, fov: float) -> None:
 
 
 def champion_key(player: dict) -> str:
-    return rc._key(str(player.get("rawChampionName", "")).rsplit("_", 1)[-1])
+    return rc.raw_champion(player.get("rawChampionName"))
 
 
 def screen_points() -> dict:
