@@ -4,7 +4,8 @@ companion to shorts_render.py, which only makes vertical Shorts.
 
 A board is JSON: {"voice", "rate", "scenes": [...]}. Scene kinds:
   clip   {"clip", "from", "seconds"?, "say"?, "sub"?, "zoom"? {"at","scale","focus"},
-          "panel"? {"title", "at", "items": [{"image","name","text"}]}, "sticker"? {"image","at"}}
+          "panel"? {"title", "at", "items": [{"image","name","text"}]}, "sticker"? {"image","at"},
+          "sfx"? [{"at", "sound", "volume"}]}  captioned with "sub", else with its "say" line
   title  {"clip", "from", "seconds", "title", "sub"?}  darkened footage with a chapter title
 "music" {"file", "volume", "under_voice", "fade_out"} loops a bed under the whole video, as in Shorts.
 A scene with "say" lasts its voice line unless "seconds" is longer; the game sound sits
@@ -29,6 +30,7 @@ import shorts_render as sr  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 UNDER_VOICE_DB = -15
+VOICE_DB = 0  # the Shorts' voice level: +6 dB here sank the music bed 6 dB under theirs (2026-11-28)
 CAPTION_CHARS = 22
 GOLD, WHITE = (255, 214, 92), (255, 255, 255)
 
@@ -72,12 +74,36 @@ def scene_length(scene: dict, voice_seconds: float | None) -> float:
     return round(max(float(scene.get("seconds", 0)), spoken_for), 3)
 
 
-def caption_image(text: str, face, path: Path) -> Path:
+def caption_text(scene: dict) -> str | None:
+    """What a scene's caption reads: its own "sub", else its voice line. A title scene shows its sub on the card."""
+    if scene.get("kind") == "title":
+        return None
+    return sr.spoken(scene.get("sub") or scene.get("say") or "") or None
+
+
+def sfx_filters(cues: list[dict], first_input: int) -> tuple[list[str], list[str]]:
+    """One filter per "sfx" cue (inputs from `first_input` on, in order): the sound at "volume", delayed to "at"."""
+    filters, labels = [], []
+    for n, cue in enumerate(cues):
+        delay = round(float(cue.get("at", 0)) * 1000)
+        filters.append(f"[{first_input + n}:a]aresample=48000,volume={float(cue.get('volume', 1.0)):.3f},"
+                       f"adelay={delay}:all=1[x{n}]")
+        labels.append(f"x{n}")
+    return filters, labels
+
+
+def mix_filter(labels: list[str]) -> str:
+    """The scene's game sound (first label, which sets the length) mixed with its voice and sound effects as [a]."""
+    if len(labels) == 1:
+        return f"[{labels[0]}]anull[a]"
+    return "".join(f"[{label}]" for label in labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first[a]"
+
+
+def caption_image(text: str, marks: list[str], face, path: Path) -> Path:
     from PIL import Image, ImageDraw
 
     image = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    marks = sr.marked(text)
     line = sr.spoken(text)
     width = sum(draw.textlength(part, font=face) for part, _ in sr.segments(line, marks))
     x, y = (W - width) / 2, H - 150
@@ -148,11 +174,13 @@ def render_scene(index: int, scene: dict, board: dict, font: Path, base: Path, w
     overlays: list[tuple[Path, float, float]] = []
     if scene["kind"] == "title":
         overlays.append((title_image(scene, font, work / f"t{index}.png"), 0, seconds))
-    elif scene.get("sub"):
+    elif caption_text(scene):
         face = ImageFont.truetype(str(font), 64)
-        pages = sr.chunks(scene["sub"], board.get("caption_width", CAPTION_CHARS))
-        for page_index, (start, end, page) in enumerate(sr.timed(pages, seconds)):
-            overlays.append((caption_image(page, face, work / f"c{index}_{page_index}.png"), start, end))
+        pages = sr.chunks(caption_text(scene), board.get("caption_width", CAPTION_CHARS))
+        marks = sr.marked(scene.get("sub") or scene.get("say", ""))
+        said = sr.length(voice_file) if voice_file and not scene.get("sub") else seconds
+        for page_index, (start, end, page) in enumerate(sr.timed(pages, said)):
+            overlays.append((caption_image(page, marks, face, work / f"c{index}_{page_index}.png"), start, end))
     if scene.get("panel"):
         at = float(scene["panel"].get("at", 0))
         overlays.append((panel_image(scene["panel"], font, base, work, work / f"p{index}.png"), at, seconds))
@@ -182,12 +210,17 @@ def render_scene(index: int, scene: dict, board: dict, font: Path, base: Path, w
         last = f"o{n}"
     game = UNDER_VOICE_DB if voice_file else 0
     graph.append(f"[0:a]aresample=48000,volume={game}dB,apad,atrim=0:{seconds:.3f}[ga]")
+    sounds = ["ga"]
     if voice_file:
         inputs += ["-i", str(voice_file)]
-        graph.append(f"[{len(overlays) + 1}:a]aresample=48000,adelay=150:all=1,volume=6dB[va]")
-        graph.append("[ga][va]amix=inputs=2:normalize=0:duration=first[a]")
-    else:
-        graph.append("[ga]anull[a]")
+        graph.append(f"[{len(overlays) + 1}:a]aresample=48000,adelay=150:all=1,volume={VOICE_DB}dB[va]")
+        sounds.append("va")
+    cues = scene.get("sfx", [])
+    for cue in cues:
+        inputs += ["-i", str(sr.fetch(cue["sound"], work, base))]
+    filters, labels = sfx_filters(cues, len(overlays) + 1 + (1 if voice_file else 0))
+    graph += filters
+    graph.append(mix_filter(sounds + labels))
     out = work / f"scene{index:03d}.mp4"
     sr.run("ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(graph), "-map", f"[{last}]", "-map", "[a]",
            "-t", f"{seconds:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",

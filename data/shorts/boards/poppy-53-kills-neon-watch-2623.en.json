@@ -1,0 +1,170 @@
+{
+  "header": [
+    "Poppy: *53 kills*, 22 streak [[c:g2-poppy-kda]] [[c:g2-poppy-spree]]",
+    "Goliath + Steel Your Heart [[c:g2-poppy-text-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "clip_starts": {
+    "poppy-1435.webm": 1435,
+    "vayne-1724.webm": 1724,
+    "poppy-2686.webm": 2686,
+    "vayne-2722.webm": 2722
+  },
+  "kills": {
+    "claim": "g2-poppy-kills-all",
+    "times": [
+      1440.14,
+      1447.94,
+      1456.49,
+      2690.9,
+      2691.87
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 0.68,
+      "seconds": 5.91,
+      "say": "45 minutes. Poppy: 53 kills, 489,210 damage! [[c:g2-len]] [[c:g2-poppy-kda]] [[c:g2-poppy-dmg]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/preseason/em_poppy_preseason_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 6.59,
+      "seconds": 5.34,
+      "say": "Goliath: become large, gaining 35% Health and 15% Adaptive Force. [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 11.93,
+      "seconds": 5.2,
+      "say": "Steel Your Heart: reach 300 Heartsteel stacks, and they get multiplied by 3. [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 17.13,
+      "seconds": 4.0,
+      "say": "Minute twenty-four: Poppy takes three in a row. [[c:g2-poppy-triple]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 21.13,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-1435.webm",
+      "from": 24.13,
+      "seconds": 3.7,
+      "say": "Impassable adds Aftershock and Glacial Augment. [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "cards",
+      "seconds": 4.5,
+      "tag": "Riot game data",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/apexinventor_small.png",
+          "name": "Apex Inventor"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+          "name": "Heartsteel"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+          "name": "Unending Despair"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png",
+          "name": "Spirit Visage"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
+          "name": "Thornmail"
+        }
+      ],
+      "say": "Apex Inventor: 100 Item Haste, like 50% item cooldown reduction. [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 28.35,
+      "seconds": 4.45,
+      "say": "Heartsteel: attacks grant permanent max Health, and she grows with it. [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-1724.webm",
+      "from": 32.8,
+      "seconds": 6.2,
+      "say": "Unending Despair heals 250% of its damage. Spirit Visage adds 25% more. [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2686.webm",
+      "from": 1.4,
+      "seconds": 4.6,
+      "say": "Minute forty-four, a closing double. Thornmail applies 40% Wounds. [[c:g2-poppy-double-end]] [[c:g2-poppy-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2686.webm",
+      "from": 6.0,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 1.5,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "poppy-2686.webm",
+      "from": 9.0,
+      "seconds": 4.9,
+      "say": "Best killing spree: 22. Only 12 deaths, 57 assists. [[c:g2-poppy-spree]] [[c:g2-poppy-kda]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 27.22,
+      "seconds": 6.12,
+      "say": "Enemy melee marksman: 755,923 damage. Red side wins. [[c:g2-vayne-stats]] [[c:g2-poppy-kda]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "vayne-2722.webm",
+      "from": 33.34,
+      "seconds": 4.56,
+      "say": "Goliath and Steel Your Heart. Heartsteel first, or Unending Despair? What would you pick?"
+    }
+  ],
+  "guide": "/augments/goliath"
+}

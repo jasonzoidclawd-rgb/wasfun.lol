@@ -1,0 +1,187 @@
+{
+  "header": [
+    "Talon: *68 kills* in 54 min [[c:g1-talon-kda]] [[c:g1-len]]",
+    "Tooth Fairy + Jeweled Bracelet [[c:g1-talon-text-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "clip_starts": {
+    "talon-296.webm": 296,
+    "talon-1164.webm": 1164,
+    "talon-2138.webm": 2138,
+    "talon-3244.webm": 3244
+  },
+  "kills": {
+    "claim": "g1-talon-kills-all",
+    "times": [
+      314.07,
+      314.8,
+      317.85,
+      319.39,
+      1173.08,
+      1174.64,
+      1176.48,
+      2148.39,
+      2148.45,
+      2150.01
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 14.2,
+      "seconds": 3.5,
+      "say": "Five minutes in, Talon gets a quadra kill. [[c:g1-talon-kills-quadra]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/talon/4698_lost_another_blade_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 17.7,
+      "seconds": 5.1,
+      "say": "Tooth Fairy: burst a champion for a quarter of their Health, and they drop a Tooth for Lethality. [[c:g1-talon-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 22.8,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-296.webm",
+      "from": 26.0,
+      "seconds": 3.94,
+      "say": "Jeweled Bracelet: abilities can crit. 25% Crit Chance. [[c:g1-talon-text-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_small.png",
+        "text": "Tooth Fairy + Jeweled Bracelet [[c:g1-talon-text-en]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "cards",
+      "seconds": 5.0,
+      "tag": "Riot game data",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/bluntforce_small.png",
+          "name": "Blunt Force"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/getexcited_small.png",
+          "name": "Get Excited!"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+          "name": "The Collector"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+          "name": "Axiom Arc"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+          "name": "Infinity Edge"
+        }
+      ],
+      "say": "Blunt Force: 20% Attack Damage. Get Excited!: speed on every takedown. [[c:g1-talon-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 4.3,
+      "seconds": 4.5,
+      "say": "Minute nineteen, a triple. The Collector executes below 5% Health. [[c:g1-talon-kills-t1]] [[c:g1-talon-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 8.8,
+      "seconds": 3.9,
+      "say": "Axiom Arc: if a champion you hit dies, Ultimate cooldown comes back. [[c:g1-talon-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 12.7,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-1164.webm",
+      "from": 15.9,
+      "seconds": 5.95,
+      "say": "Infinity Edge: 75 Attack Damage, 25% Crit Chance, 30% Crit Damage. [[c:g1-talon-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 6.65,
+      "seconds": 6.15,
+      "say": "Minute thirty-five, another triple from the brush. Death's Dance and Edge of Night keep him alive. [[c:g1-talon-kills-t2]] [[c:g1-talon-text-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 12.8,
+      "seconds": 2.7,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-2138.webm",
+      "from": 15.5,
+      "seconds": 2.7,
+      "say": "13 double kills and 5 triples. [[c:g1-talon-multi]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 29.89,
+      "seconds": 5.4,
+      "say": "68 kills and 330,692 damage to champions. [[c:g1-talon-kda]] [[c:g1-talon-dmg]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "talon-3244.webm",
+      "from": 35.29,
+      "seconds": 5.4,
+      "say": "Tooth Fairy and Jeweled Bracelet. Full crit, or half tank? What would you pick?"
+    }
+  ],
+  "guide": "/augments/tooth-fairy"
+}

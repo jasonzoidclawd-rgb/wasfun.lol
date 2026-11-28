@@ -432,6 +432,23 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
         self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
 
+    def test_a_card_name_fits_its_card(self):
+        # 2026-11-28 EN cut: five cards in a row clipped "Blunt Force" and "Get Excited!" at both edges;
+        # the first fix sized each card on its own and the row came out ragged (30 px next to 50 px)
+        from PIL import ImageFont
+        faces = [ImageFont.truetype(CJK_FONT, size) for size in render.CARD_NAME_SIZES]
+        width = render.card_row(5)[0] - 20  # the margin card_image leaves
+        for row in (["Blunt Force", "Get Excited!", "The Collector", "Axiom Arc", "Infinity Edge"],
+                    ["Group Hug", "Twin Fire", "Bread and Cheese", "Infernal Conduit", "Blackfire Torch"],
+                    ["Apex Inventor", "Heartsteel", "Unending Despair", "Spirit Visage", "Thornmail"]):
+            face, wrapped = render.card_names(row, faces, width)
+            for name, lines in zip(row, wrapped):
+                self.assertEqual(" ".join(lines), name)  # breaks only between words
+                self.assertTrue(all(face.getlength(line) <= width for line in lines), (name, lines))
+                self.assertLessEqual(len(lines), 2)
+        face, wrapped = render.card_names(["斷頭台", "超級大腦", "聚寶盆"], faces, render.card_row(3)[0] - 20)
+        self.assertEqual((face, wrapped), (faces[0], [["斷頭台"], ["超級大腦"], ["聚寶盆"]]))  # three cards: unchanged
+
     def test_a_build_of_six_items_fits_the_width_and_clears_the_caption(self):
         self.assertEqual(render.icon_grid(2)[0], 300)  # a pair keeps the large icons
         for count in (1, 2, 3, 4, 6):
