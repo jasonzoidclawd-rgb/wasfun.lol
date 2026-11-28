@@ -1,4 +1,4 @@
-"""Read WASFUN.LOL's channels, the project lead's runs and the Android build for /admin/vitals.
+"""Read WASFUN.LOL's channels, and the project lead's runs for /admin/vitals.
 
 Runs in traffic-report.yml on the Mac mini after the traffic report (00:07 and 12:07 Taipei)
 and writes /opt/wasfun/shared/vitals/channels.json, which src/lib/vitals/channels.ts reads.
@@ -11,7 +11,6 @@ Every reading is from the platform itself, with the time it was read:
 - Project lead: its report comments on the open `project-lead` issue (run id, Claude Code's
   own cost estimate, exit code), only comments that carry the lead's marker and were written
   by the repository owner.
-- Android app: the latest android-app.yml run on main.
 
 A source that fails keeps its previous reading (with its own read time) and records the
 error, so the page can say "last read X, latest attempt failed" instead of showing a zero.
@@ -121,15 +120,6 @@ def parse_lead_comments(comments: list[dict]) -> list[dict]:
     return sorted(runs, key=lambda run: run["run"])
 
 
-def parse_android_runs(data: dict) -> dict | None:
-    runs = data.get("workflow_runs") or []
-    if not runs:
-        return None
-    run = runs[0]
-    return {"status": run.get("status"), "conclusion": run.get("conclusion"), "at": run.get("updated_at"),
-            "sha": (run.get("head_sha") or "")[:12], "url": run.get("html_url"), "event": run.get("event")}
-
-
 def add_history(history: list[dict], day: str, point: dict) -> list[dict]:
     """One point per UTC day (the latest reading of that day wins), at most HISTORY_DAYS."""
     kept = [row for row in history if isinstance(row, dict) and row.get("day") != day]
@@ -167,11 +157,6 @@ def read_lead() -> dict:
     pages = json.loads(subprocess.check_output(
         ["gh", "api", "--paginate", "--slurp", f"repos/{REPO}/issues/{number}/comments?per_page=100"], text=True))
     return {"issue": number, "runs": parse_lead_comments([c for page in pages for c in page])}
-
-
-def read_android() -> dict:
-    data = gh_json(f"repos/{REPO}/actions/workflows/android-app.yml/runs?branch=main&per_page=1")
-    return {"latest": parse_android_runs(data)}
 
 
 def collect(previous: dict, readers: dict[str, Callable[[], dict]], at: str) -> dict:
@@ -212,7 +197,6 @@ def readers_for(channels: list[dict]) -> dict[str, Callable[[], dict]]:
         elif channel.get("read") == "youtube":
             readers[channel["id"]] = lambda c=channel: read_youtube(c)
     readers["lead"] = read_lead
-    readers["android"] = read_android
     return readers
 
 

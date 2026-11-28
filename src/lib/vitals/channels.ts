@@ -6,9 +6,9 @@ import sources from "./channel-sources.json";
 
 /**
  * /admin/vitals #channels: WASFUN.LOL's own channels, the Shorts on them, the project
- * lead, the Android app and the donate button. Two kinds of source, never mixed:
+ * lead and the donate button. Two kinds of source, never mixed:
  * - the collector's file (scripts/sync_vitals_channels.py, twice a day on the Mini):
- *   Discord's invite API, YouTube's channel page and RSS feed, GitHub (lead reports, Android build);
+ *   Discord's invite API, YouTube's channel page and RSS feed, GitHub (lead reports);
  * - GA4, read live: outbound clicks from the site to each channel, and sessions that arrived
  *   from each platform.
  * Anything neither can read is a named gap, never a zero.
@@ -119,7 +119,6 @@ export type LeadRun = {
   auth: string | null; exit: number | null; turns: number | null; minutes: number | null; reported: boolean;
 };
 export type LeadReading = { at: string; issue: number; runs: LeadRun[] };
-export type AndroidReading = { at: string; latest: { status: string | null; conclusion: string | null; at: string | null; sha: string; url: string | null } | null };
 export type HistoryPoint = { day: string; discord_members?: number; youtube_feed_views?: Record<string, number>; youtube_subscribers?: Record<string, number> };
 
 export type ChannelsFile = {
@@ -153,11 +152,6 @@ export function youtubeOf(file: ChannelsFile | null, id: string): YouTubeReading
 export function leadOf(file: ChannelsFile | null): LeadReading | null {
   const l = file?.sources.lead;
   return isObject(l) && isTime(l.at) && typeof l.issue === "number" && Array.isArray(l.runs) ? l as LeadReading : null;
-}
-
-export function androidOf(file: ChannelsFile | null): AndroidReading | null {
-  const a = file?.sources.android;
-  return isObject(a) && isTime(a.at) ? a as AndroidReading : null;
 }
 
 /** Runs and billed API dollars (Claude Code's own estimates) in one UTC month, from the lead's reports. */
