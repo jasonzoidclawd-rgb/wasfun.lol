@@ -52,6 +52,7 @@ const STYLE_BOUNDS: Record<StyleField, [number, number]> = {
   timeCcingOthers: [0, 36_000],
   goldEarned: [0, 500_000],
   champLevel: [1, 30],
+  largestCriticalStrike: [0, 1_000_000],
 };
 
 /** The play-style numbers that were sent; undefined when one is not a plausible whole number. */

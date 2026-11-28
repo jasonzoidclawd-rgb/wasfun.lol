@@ -92,6 +92,17 @@ describe("toStoreRows", () => {
     });
   });
 
+  test("keeps the largest critical strike, and leaves its column out when no row sent it", () => {
+    const sent = match();
+    sent.participants[0].stats = { ...sent.participants[0].stats, largestCriticalStrike: 4794 };
+    const rows = toStoreRows([sent], BATCH_ID).participants;
+    expect(rows[0]).toMatchObject({ largest_critical_strike: 4794 });
+    // Older overlays never send it: those rows must not name the column, so a
+    // database without the 20261128 migration still takes their uploads.
+    expect(rows[1]).not.toHaveProperty("largest_critical_strike");
+    expect(toStoreRows([match()], BATCH_ID).participants[0]).not.toHaveProperty("largest_critical_strike");
+  });
+
   test("keeps the grade each card showed and which grade table it came from", () => {
     const rows = toStoreRows(
       [
@@ -268,6 +279,18 @@ describe("match store migration", () => {
 
   test("no identity column", () => {
     expect(sql).not.toMatch(/puuid|riot_id|summoner|device_id|user_id|contributor_id/i);
+  });
+});
+
+describe("largest critical strike migration", () => {
+  const sql = readFileSync(
+    path.join(process.cwd(), "supabase", "migrations", "20261128_telemetry_largest_crit.sql"),
+    "utf-8",
+  );
+
+  test("adds one nullable column and touches nothing else", () => {
+    expect(sql).toMatch(/alter table public\.telemetry_participants\s+add column if not exists largest_critical_strike integer;/);
+    expect(sql).not.toMatch(/not null|drop |delete |update /i);
   });
 });
 

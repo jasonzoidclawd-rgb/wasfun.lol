@@ -219,6 +219,7 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       timeCcingOthers: 41,
       goldEarned: 15500,
       champLevel: 18,
+      largestCriticalStrike: 4794,
     };
     sent.participants[0].stats = { ...sent.participants[0].stats, ...extras };
     const result = parseBatch([sent]);
@@ -250,6 +251,8 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       { champLevel: 0 },
       { champLevel: 31 },
       { timeCcingOthers: 100_000 },
+      { largestCriticalStrike: -1 },
+      { largestCriticalStrike: 5_000_000 },
     ];
     for (const extra of bad) {
       const sent = validMatch();
