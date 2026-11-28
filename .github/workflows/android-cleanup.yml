@@ -1,12 +1,10 @@
 name: Android Cleanup (one-off)
 
-# Removes from the Mac mini what only the scrapped Android build put there
-# (#468): the Android SDK under each runner's work folder, the ci user's
-# ~/.android and ~/.gradle, the Temurin JDK that setup-java cached, and the
-# android-pr-468 test build. A folder outside the runner work folders is
-# removed only when it was created on or after 2026-11-25, the day the Android
-# build first ran, so anything older is reported and left alone. This file is
-# deleted again in the same pull request once it has run.
+# Step 1 of 2, inventory only: lists what the scrapped Android build (#468) may
+# have left on the Mac mini, with sizes, creation dates and contents, and what
+# else on the machine could be using it. Nothing is deleted here. Step 2 deletes
+# only the exact paths this inventory shows were made for the Android build, and
+# the same pull request then deletes this file.
 
 on:
   pull_request:
@@ -17,40 +15,40 @@ permissions:
   contents: read
 
 jobs:
-  cleanup:
-    name: Remove Android build leftovers
+  inventory:
+    name: List Android build leftovers (no deletes)
     runs-on: [self-hosted, macOS, wasfun-ci]
     timeout-minutes: 15
     steps:
-      - name: Remove and measure
+      - name: Inventory
         shell: bash
         run: |
           set -uo pipefail
-          echo "user: $(id -un) · home: $HOME · tool cache: ${RUNNER_TOOL_CACHE:-unset}"
-          before=$(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}')
-          since=$(/bin/date -j -f "%Y-%m-%d %H:%M:%S" "2026-11-25 00:00:00" +%s)
-          /usr/bin/pkill -u "$(id -u)" -f "platform-tools/adb" 2>/dev/null || true
-          /usr/bin/pkill -u "$(id -u)" -f "qemu-system" 2>/dev/null || true
-          /usr/bin/pkill -u "$(id -u)" -f "GradleDaemon" 2>/dev/null || true
-          remove() { # path, whether its creation date must be checked
-            local path=$1 guard=$2
-            if [ ! -e "$path" ]; then echo "absent   $path"; return; fi
-            local kb born
-            kb=$(/usr/bin/du -sk "$path" 2>/dev/null | /usr/bin/awk '{print $1}')
-            born=$(/usr/bin/stat -f %B "$path")
-            if [ "$guard" = yes ] && [ "$born" -lt "$since" ]; then
-              echo "KEPT     $path (${kb} KB, created $(/bin/date -r "$born" +%F), before the Android build)"
-              return
-            fi
-            if /bin/rm -rf "$path"; then echo "removed  $path (${kb} KB)"; else echo "FAILED   $path (${kb} KB)"; fi
+          echo "user: $(id -un) · home: $HOME · runner: ${RUNNER_NAME:-?} · tool cache: ${RUNNER_TOOL_CACHE:-unset}"
+          echo "free on /: $(( $(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}') / 1024 )) MB"
+          show() { # exact path
+            local path=$1
+            if [ ! -e "$path" ]; then echo "== absent  $path"; return; fi
+            echo "== present $path · $(/usr/bin/du -sk "$path" 2>/dev/null | /usr/bin/awk '{print $1}') KB · created $(/usr/bin/stat -f %SB -t %FT%T "$path") · modified $(/usr/bin/stat -f %Sm -t %FT%T "$path") · owner $(/usr/bin/stat -f %Su "$path")"
+            [ -d "$path" ] && /bin/ls -la "$path" | /usr/bin/sed 's/^/     /' | /usr/bin/head -40
           }
-          for runner in "$HOME"/actions-runner*; do
-            remove "$runner/_work/wasfun.lol/.android-sdk" no
-          done
-          remove "$HOME/.android" yes
-          remove "$HOME/.gradle" yes
-          remove "${RUNNER_TOOL_CACHE:-/nonexistent}/Java_Temurin-Hotspot_jdk" yes
-          remove "/Users/Shared/wasfun-test-builds/android-pr-468" no
-          after=$(/bin/df -k / | /usr/bin/tail -1 | /usr/bin/awk '{print $4}')
-          echo "free before: $((before / 1024)) MB · after: $((after / 1024)) MB · freed: $(((after - before) / 1024)) MB"
-          echo "::notice title=Android cleanup::freed $(((after - before) / 1024)) MB"
+          show /Users/ci/actions-runner/_work/wasfun.lol/.android-sdk
+          show /Users/ci/actions-runner-2/_work/wasfun.lol/.android-sdk
+          show "$HOME/.android"
+          show "$HOME/.gradle"
+          show "$HOME/.gradle/caches"
+          show "$HOME/.gradle/wrapper/dists"
+          show "${RUNNER_TOOL_CACHE:-/nonexistent}/Java_Temurin-Hotspot_jdk"
+          show /Users/Shared/wasfun-test-builds/android-pr-468
+          echo "== runner work folders (other repositories would show here)"
+          /bin/ls -d /Users/ci/actions-runner*/_work/*/ 2>&1 | /usr/bin/sed 's/^/     /'
+          echo "== tool cache entries"
+          /bin/ls -la "${RUNNER_TOOL_CACHE:-/nonexistent}" 2>&1 | /usr/bin/sed 's/^/     /'
+          echo "== other Java on this machine"
+          /usr/libexec/java_home -V 2>&1 | /usr/bin/sed 's/^/     /'
+          /usr/bin/which -a java javac gradle sdkmanager adb 2>&1 | /usr/bin/sed 's/^/     /'
+          echo "== Gradle projects that used ~/.gradle (project caches name their root)"
+          /bin/ls "$HOME/.gradle/caches" 2>&1 | /usr/bin/sed 's/^/     /'
+          /usr/bin/find "$HOME/.gradle" -maxdepth 3 -name '*.lock' -newermt 2026-11-27 2>/dev/null | /usr/bin/head -20 | /usr/bin/sed 's/^/     recent lock: /'
+          echo "== running Android, Gradle or Java processes"
+          /bin/ps -axo user,pid,etime,command | /usr/bin/grep -Ei 'adb|qemu-system|gradle|java' | /usr/bin/grep -v grep | /usr/bin/sed 's/^/     /' || echo "     none"
