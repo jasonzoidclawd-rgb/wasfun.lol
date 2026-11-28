@@ -406,7 +406,7 @@
         ],
         "vi": [
           "Đánh trúng tướng địch bằng kỹ năng sẽ ném một tổ ong khiến bầy ong bu lấy tướng địch trong bán kính 425 trong 2 giây, mỗi 15 đến 10 giây (theo cấp).",
-          "Bầy ong gây 75 đến 140 sát thương phép (+150% SMCK cộng thêm, +70% Sức Mạnh Phép Thuật) trong 2 giây và làm chậm 20%.",
+          "Bầy ong gây 75 đến 140 sát thương phép (+150% Sức Mạnh Công Kích cộng thêm, +70% Sức Mạnh Phép Thuật) trong 2 giây và làm chậm 20%.",
           "Ong gây hiệu ứng Trên Đòn Đánh với 40% hiệu quả 4 lần, nên trang bị có hiệu ứng Trên Đòn Đánh nhận thêm giá trị từ mỗi bầy ong."
         ]
       }
@@ -603,7 +603,7 @@
         ],
         "vi": [
           "Nâng cấp một kỹ năng của bạn: tướng địch chịu sát thương từ kỹ năng đó bị đánh dấu trong 4 giây.",
-          "Đòn đánh thường tiếp theo vào mục tiêu bị đánh dấu sẽ tiêu thụ dấu, gây 100 đến 250 sát thương phép cộng thêm (theo cấp), +70% SMCK cộng thêm và +35% Sức Mạnh Phép Thuật.",
+          "Đòn đánh thường tiếp theo vào mục tiêu bị đánh dấu sẽ tiêu thụ dấu, gây 100 đến 250 sát thương phép cộng thêm (theo cấp), +70% Sức Mạnh Công Kích cộng thêm và +35% Sức Mạnh Phép Thuật.",
           "Đòn đánh đó cũng giảm thời gian hồi hiện tại của kỹ năng đã nâng cấp đi 65% tổng thời gian hồi."
         ]
       }
@@ -808,7 +808,7 @@
         ],
         "vi": [
           "Chuyển 75% Tốc Độ Đánh tổng của bạn thành Sát Thương Chí Mạng.",
-          "Bạn cũng nhận 25% SMCK cộng thêm.",
+          "Bạn cũng nhận 25% Sức Mạnh Công Kích cộng thêm.",
           "Bạn cũng nhận 35% Sát Thương Chí Mạng."
         ]
       }
@@ -1492,8 +1492,8 @@
           "Normal saldırıların ayrıca isabet halinde 5 ile 50 arası (seviyeye bağlı olarak) ilave büyü hasarı verir."
         ],
         "vi": [
-          "Toàn bộ SMCK cộng thêm của bạn chuyển thành Tốc Độ Đánh cộng thêm: cứ 4 SMCK cộng thêm thành 7% Tốc Độ Đánh.",
-          "Ví dụ, 40 SMCK cộng thêm từ trang bị sẽ thành 70% Tốc Độ Đánh cộng thêm.",
+          "Toàn bộ Sức Mạnh Công Kích cộng thêm của bạn chuyển thành Tốc Độ Đánh cộng thêm: cứ 4 Sức Mạnh Công Kích cộng thêm thành 7% Tốc Độ Đánh.",
+          "Ví dụ, 40 Sức Mạnh Công Kích cộng thêm từ trang bị sẽ thành 70% Tốc Độ Đánh cộng thêm.",
           "Đòn đánh thường còn gây thêm 5 đến 50 (theo cấp) sát thương phép Trên Đòn Đánh."
         ]
       }
@@ -2246,9 +2246,9 @@
           "Örneğin eşyalardan gelen 100 yetenek gücü, %15 artış uygulanmadan önce 60 ilave saldırı gücü olur."
         ],
         "vi": [
-          "Toàn bộ Sức Mạnh Phép Thuật của bạn chuyển thành SMCK cộng thêm, cứ 1 Sức Mạnh Phép Thuật thành 0,6 SMCK cộng thêm.",
-          "Tổng SMCK của bạn cũng tăng 15%.",
-          "Ví dụ, 100 Sức Mạnh Phép Thuật từ trang bị sẽ thành 60 SMCK cộng thêm, trước khi tính phần tăng 15%."
+          "Toàn bộ Sức Mạnh Phép Thuật của bạn chuyển thành Sức Mạnh Công Kích cộng thêm, cứ 1 Sức Mạnh Phép Thuật thành 0,6 Sức Mạnh Công Kích cộng thêm.",
+          "Tổng Sức Mạnh Công Kích của bạn cũng tăng 15%.",
+          "Ví dụ, 100 Sức Mạnh Phép Thuật từ trang bị sẽ thành 60 Sức Mạnh Công Kích cộng thêm, trước khi tính phần tăng 15%."
         ]
       }
     },
