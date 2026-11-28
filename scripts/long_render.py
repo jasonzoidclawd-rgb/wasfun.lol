@@ -56,7 +56,15 @@ def zoom_expr(zoom: dict | None) -> tuple[str, str, str] | None:
     at, scale = float(zoom.get("at", 0)), float(zoom.get("scale", 1.6))
     fx, fy = zoom.get("focus", [0.5, 0.5])
     z = f"(1+{scale - 1:.4f}*min(max((t-{at:.3f})/0.3,0),1))"
-    return z, f"min(max({fx:.4f}*iw-{W / 2},0),iw-{W})", f"min(max({fy:.4f}*ih-{H / 2},0),ih-{H})"
+    # crop keeps the frame size it saw first (before the push in), so its iw/ih are stale: size from z
+    return (z, f"min(max({fx:.4f}*{W}*{z}-{W / 2},0),{W}*{z}-{W})",
+            f"min(max({fy:.4f}*{H}*{z}-{H / 2},0),{H}*{z}-{H})")
+
+
+def zoom_graph(zoom: dict, src: str, dst: str) -> str:
+    """The filter that pushes [src] in to the zoom and crops it back to W x H as [dst]."""
+    z, x, y = zoom_expr(zoom)
+    return f"[{src}]scale=w='{W}*{z}':h='{H}*{z}':eval=frame,crop={W}:{H}:x='{x}':y='{y}'[{dst}]"
 
 
 def scene_length(scene: dict, voice_seconds: float | None) -> float:
@@ -167,8 +175,7 @@ def render_scene(index: int, scene: dict, board: dict, font: Path, base: Path, w
     zoom = zoom_expr(scene.get("zoom"))
     last = "v0"
     if zoom:
-        z, x, y = zoom
-        graph.append(f"[v0]scale=w='{W}*{z}':h='{H}*{z}':eval=frame,crop={W}:{H}:x='{x}':y='{y}'[vz]")
+        graph.append(zoom_graph(scene["zoom"], "v0", "vz"))
         last = "vz"
     for n, (_, start, end) in enumerate(overlays, start=1):
         graph.append(f"[{last}][{n}:v]overlay=0:0:enable='between(t,{start:.3f},{end:.3f})'[o{n}]")

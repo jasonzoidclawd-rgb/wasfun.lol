@@ -1,4 +1,7 @@
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 import long_render as lr
 
@@ -13,8 +16,23 @@ class LongRenderTest(unittest.TestCase):
         self.assertIsNone(lr.zoom_expr(None))
         z, x, y = lr.zoom_expr({"at": 1.5, "scale": 3.0, "focus": [0.5, 0.219]})
         self.assertIn("(t-1.500)/0.3", z)
-        self.assertTrue(x.startswith("min(max(") and x.endswith(f"iw-{lr.W})"))
-        self.assertTrue(y.endswith(f"ih-{lr.H})"))
+        self.assertTrue(x.startswith("min(max("))
+
+    def test_the_zoom_lands_on_its_focus_in_a_real_render(self):
+        # 2026-11-28: crop read the frame size from before the push in, so every zoom showed the top-left
+        # corner and the kill banner (focus x 0.5) sat cut off at the right edge.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "f.png"
+            box = f"drawbox=x={int(0.5 * lr.W) - 40}:y={int(0.219 * lr.H) - 40}:w=80:h=80:c=white:t=fill"
+            graph = f"[0:v]{box}[v0];" + lr.zoom_graph({"at": 0.2, "scale": 2.0, "focus": [0.5, 0.219]}, "v0", "vz")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={lr.W}x{lr.H}:r=30:d=1",
+                            "-filter_complex", graph, "-map", "[vz]", "-ss", "0.8", "-frames:v", "1", str(out)], check=True)
+            from PIL import Image
+            picture = Image.open(out).convert("L")
+            xs = [x for x in range(picture.width) if picture.getpixel((x, int(0.219 * 2 * lr.H))) > 200]
+            self.assertEqual(picture.size, (lr.W, lr.H))
+            self.assertTrue(xs, "the focus square is not in the frame")
+            self.assertLess(abs((xs[0] + xs[-1]) / 2 - lr.W / 2), 20)
 
     def test_every_line_a_viewer_reads_goes_through_the_ledger_check(self):
         board = {"scenes": [
