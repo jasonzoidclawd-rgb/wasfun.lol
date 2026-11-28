@@ -2883,7 +2883,7 @@
         "zh-CN": [
           "装备提供的法力值会全部转化为法术强度：每 10 法力值换 1 法术强度。",
           "你的总法术强度也会提高 15%。",
-          "例如装备提供的 500 法力值，会先变成 50 法术强度，再套用那 15% 的提升。"
+          "例如装备提供的 500 法力值，会先变成 50 法术强度，再应用这 15% 的提升。"
         ],
         "ja": [
           "アイテムから得たマナはすべて魔力に変換され、マナ10につき魔力1になる。",
@@ -2921,7 +2921,7 @@
           "Por exemplo, 500 de Mana de itens viram 50 de Poder de Habilidade, antes do aumento de 15%."
         ],
         "ru": [
-          "Вся мана от предметов превращается в силу умений: 1 силы умений за каждые 10 маны.",
+          "Вся мана от предметов преобразуется в силу умений: 1 ед. силы умений за каждые 10 маны.",
           "Ваша общая сила умений также увеличивается на 15%.",
           "Например, 500 маны от предметов дают 50 силы умений, а затем применяется увеличение на 15%."
         ],
@@ -2931,9 +2931,9 @@
           "Örneğin eşyalardan gelen 500 mana, %15 artış uygulanmadan önce 50 yetenek gücü olur."
         ],
         "vi": [
-          "Toàn bộ Năng Lượng từ trang bị chuyển thành SMPT, cứ 10 Năng Lượng thành 1 SMPT.",
-          "Tổng SMPT của bạn cũng tăng 15%.",
-          "Ví dụ, 500 Năng Lượng từ trang bị sẽ thành 50 SMPT, trước khi tính phần tăng 15%."
+          "Toàn bộ Năng Lượng từ trang bị chuyển thành Sức Mạnh Phép Thuật, cứ 10 Năng Lượng thành 1 Sức Mạnh Phép Thuật.",
+          "Tổng Sức Mạnh Phép Thuật của bạn cũng tăng 15%.",
+          "Ví dụ, 500 Năng Lượng từ trang bị sẽ thành 50 Sức Mạnh Phép Thuật, trước khi tính phần tăng 15%."
         ]
       }
     },
@@ -2978,7 +2978,7 @@
         ],
         "ja": [
           "スキルヘイストでスキルひとつのクールダウンが短くならなくなる。通常スキルヘイストと、疾走や素早さの追求などのオーグメントによるヘイストは引き続き効く。",
-          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。クールダウンを短くするほうのヘイストはこれに数えない。",
+          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。引き続きクールダウンを短くするヘイストはこれに含まれない。",
           "それらのヘイストを除いてスキルヘイスト100なら、そのスキルのダメージは75%増える。"
         ],
         "ko": [
@@ -2987,7 +2987,7 @@
           "그런 가속을 빼고 스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어납니다."
         ],
         "de": [
-          "Fähigkeitstempo verkürzt die Abklingzeit einer deiner Fähigkeiten nicht mehr. Fähigkeitstempo für Standardfähigkeiten und Tempo aus Augments wie Ungestüm oder Streben nach Hast wirken weiterhin.",
+          "Fähigkeitstempo verkürzt die Abklingzeit einer deiner Fähigkeiten nicht mehr. Fähigkeitstempo für Standardfähigkeiten und Tempo aus Augmentierungen wie Ungestüm oder Streben nach Hast verkürzen sie weiterhin.",
           "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden; das Tempo, das ihre Abklingzeit weiter verkürzt, zählt dabei nicht.",
           "Mit 100 Fähigkeitstempo, dieses Tempo nicht mitgezählt, verursacht die Fähigkeit 75 % mehr Schaden."
         ],
@@ -2997,32 +2997,32 @@
           "Con 100 de aceleración de habilidad, sin contar esa aceleración, la habilidad inflige un 75% más de daño."
         ],
         "fr": [
-          "L'accélération de compétence ne réduit plus le délai de récupération d'une de vos compétences. L'accélération des compétences de base et celle d'augments comme Ruée des braves ou Quête de hâte continuent de le réduire.",
-          "En échange, cette compétence inflige 7,5% de dégâts en plus par tranche de 10 d'accélération de compétence ; l'accélération qui réduit encore son délai ne compte pas.",
+          "L'accélération de compétence ne réduit plus le délai de récupération d'une de vos compétences. L'accélération des compétences de base et celle d'optimisations comme Ruée des braves ou Quête de hâte continuent de le réduire.",
+          "En échange, cette compétence inflige 7,5% de dégâts en plus pour 10 d'accélération de compétence ; l'accélération qui réduit encore son délai de récupération ne compte pas.",
           "Avec 100 d'accélération de compétence, sans compter celle-là, la compétence inflige 75% de dégâts en plus."
         ],
         "pl": [
-          "Przyspieszenie umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności. Przyspieszenie podstawowych umiejętności i przyspieszenie z ulepszeń takich jak Skoczność czy Pogoń za Przyspieszeniem nadal go skraca.",
-          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności; przyspieszenie, które nadal skraca jej odnowienie, się nie liczy.",
+          "Przyspieszenie umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności. Przyspieszenie podstawowych umiejętności i przyspieszenie z ulepszeń takich jak Skoczność czy Pogoń za Przyspieszeniem nadal go skracają.",
+          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności; przyspieszenie, które nadal skraca jej czas odnowienia, nie wlicza się do tego.",
           "Przy 100 pkt. przyspieszenia umiejętności, nie licząc tamtego przyspieszenia, umiejętność zadaje o 75% więcej obrażeń."
         ],
         "pt-BR": [
-          "A Aceleração de Habilidade não reduz mais a recarga de uma das suas habilidades. A Aceleração de Habilidades Básicas e a de Aumentos como Avançar ou Busca por Aceleração continuam reduzindo.",
-          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver; a Aceleração que ainda reduz a recarga dela não conta.",
+          "A Aceleração de Habilidade não reduz mais o Tempo de Recarga de uma das suas habilidades. A Aceleração de Habilidades Básicas e a de Aprimoramentos como Avançar ou Busca por Aceleração continuam reduzindo.",
+          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver; a Aceleração que ainda reduz o Tempo de Recarga dela não conta.",
           "Com 100 de Aceleração de Habilidade, sem contar essa Aceleração, a habilidade causa 75% a mais de dano."
         ],
         "ru": [
-          "Ускорение умений больше не сокращает перезарядку одного из ваших умений. Ускорение обычных умений и ускорение от аугментов вроде «Стремительность» или «Жажда ускорения» по-прежнему ее сокращают.",
+          "Ускорение умений больше не сокращает перезарядку одного из ваших умений. Ускорение обычных умений и ускорение от аугментаций вроде «Стремительность» или «Жажда ускорения» по-прежнему ее сокращают.",
           "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений; ускорение, которое все еще сокращает его перезарядку, не учитывается.",
           "При 100 ускорения умений без учета этого ускорения умение наносит на 75% больше урона."
         ],
         "tr": [
-          "Yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltmaz. Temel yetenek hızı ve Atılgan ya da Sürat Peşinde gibi güçlendirmelerin verdiği hız hâlâ kısaltır.",
-          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir; bekleme süresini hâlâ kısaltan hız buna sayılmaz.",
+          "Yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltmaz. Temel yetenek hızı ve Atılgan ya da Sürat Peşinde gibi eklentilerin verdiği hız hâlâ kısaltır.",
+          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir; bekleme süresini hâlâ kısaltan hız buna dahil edilmez.",
           "O hız sayılmadan 100 yetenek hızıyla yetenek %75 fazla hasar verir."
         ],
         "vi": [
-          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một kỹ năng của bạn. Điểm Hồi Kỹ Năng Cơ Bản và điểm hồi từ các lõi như Thân Thủ Lả Lướt hay Theo Đuổi Tốc Độ vẫn giảm được.",
+          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn. Điểm Hồi Kỹ Năng Cơ Bản và điểm hồi từ các lõi nâng cấp như Thân Thủ Lả Lướt hay Theo Đuổi Tốc Độ vẫn giảm được.",
           "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương; phần điểm hồi vẫn giảm hồi chiêu của nó không được tính.",
           "Với 100 Điểm Hồi Kỹ Năng, không tính phần đó, kỹ năng gây thêm 75% sát thương."
         ]
@@ -3099,7 +3099,7 @@
           "Con 2000 de maná máximo, cada activación inflige 200 de daño mágico adicional, así que los objetos de maná también suben su daño."
         ],
         "fr": [
-          "Si vous touchez un champion ennemi avec 2 compétences différentes en 4 secondes, le coup suivant inflige des dégâts magiques supplémentaires égaux à 10% de votre mana max.",
+          "Si vous touchez un champion ennemi avec 2 compétences différentes en 4 secondes, le second coup inflige des dégâts magiques supplémentaires égaux à 10% de votre mana max.",
           "Chaque déclenchement ajoute aussi 25 de mana max de façon permanente, donc les dégâts continuent de grimper ; il peut se déclencher toutes les 4 secondes par cible.",
           "Avec 2000 de mana max, chaque déclenchement inflige 200 dégâts magiques supplémentaires : les objets de mana augmentent donc aussi ses dégâts."
         ],
@@ -3109,7 +3109,7 @@
           "Przy 2000 pkt. maksymalnej many każda aktywacja zadaje 200 pkt. dodatkowych obrażeń magicznych, więc przedmioty z maną też podnoszą obrażenia."
         ],
         "pt-BR": [
-          "Ao atingir um Campeão inimigo com 2 habilidades diferentes em 4 segundos, o acerto seguinte causa Dano Mágico adicional igual a 10% do seu Mana máximo.",
+          "Ao atingir um Campeão inimigo com 2 habilidades diferentes em 4 segundos, o segundo acerto causa Dano Mágico adicional igual a 10% do seu Mana máximo.",
           "Cada ativação também soma 25 de Mana máximo permanentemente, então o dano continua crescendo; pode ativar a cada 4 segundos por alvo.",
           "Com 2000 de Mana máximo, cada ativação causa 200 de Dano Mágico adicional, então itens de Mana também aumentam o dano."
         ],
@@ -3119,13 +3119,13 @@
           "При 2000 максимальной маны каждое срабатывание наносит 200 доп. магического урона, поэтому предметы на ману повышают и урон."
         ],
         "tr": [
-          "Bir rakip şampiyona 4 saniye içinde 2 farklı yetenekle isabet edersen, sonraki isabet azami manının %10'u kadar ilave büyü hasarı verir.",
-          "Her tetiklenme ayrıca kalıcı olarak 25 azami mana ekler, yani hasar büyümeye devam eder; aynı hedefte 4 saniyede bir tetiklenebilir.",
+          "Bir rakip şampiyona 4 saniye içinde 2 farklı yetenek isabet ettirirsen, ikinci isabet azami mananın %10'u kadar ilave büyü hasarı verir.",
+          "Her tetiklenme ayrıca kalıcı olarak 25 azami mana ekler, yani hasar artmaya devam eder; aynı hedefte 4 saniyede bir tetiklenebilir.",
           "2000 azami manayla her tetiklenme 200 ilave büyü hasarı verir; yani mana eşyaları hasarını da artırır."
         ],
         "vi": [
           "Đánh trúng một tướng địch bằng 2 kỹ năng khác nhau trong 4 giây, đòn sau sẽ gây thêm sát thương phép bằng 10% Năng Lượng tối đa của bạn.",
-          "Mỗi lần kích hoạt còn vĩnh viễn tăng 25 Năng Lượng tối đa, nên sát thương ngày càng cao; mỗi mục tiêu kích hoạt được mỗi 4 giây.",
+          "Mỗi lần kích hoạt còn vĩnh viễn tăng 25 Năng Lượng tối đa, nên sát thương ngày càng cao; hiệu ứng có thể kích hoạt một lần mỗi 4 giây trên mỗi mục tiêu.",
           "Với 2000 Năng Lượng tối đa, mỗi lần kích hoạt gây thêm 200 sát thương phép, nên trang bị Năng Lượng cũng tăng sát thương của nó."
         ]
       }
@@ -3222,12 +3222,12 @@
           "Os acúmulos não têm limite: com 30 acúmulos, o acerto de um Campeão corpo a corpo causa 6% da Vida máxima mais 300 de Dano Verdadeiro."
         ],
         "ru": [
-          "Каждый раз, когда вы попадаете 3 автоатаками подряд по одному и тому же вражескому чемпиону, каждая не позже 4 сек. после предыдущей, последняя наносит доп. чистый урон и дает вам постоянный заряд.",
+          "Каждый раз, когда вы попадаете 3 автоатаками подряд по одному и тому же вражескому чемпиону (каждая не позже 4 сек. после предыдущей), последняя наносит доп. чистый урон и дает вам постоянный заряд.",
           "Этот удар наносит чистый урон, равный 6% максимального здоровья цели плюс 10 за каждый ваш заряд; чемпионы дальнего боя наносят 3% плюс 5 за заряд.",
           "Заряды не ограничены: при 30 зарядах удар чемпиона ближнего боя наносит 6% максимального здоровья плюс 300 чистого урона."
         ],
         "tr": [
-          "Aynı rakip şampiyona art arda 3 temel saldırı isabet ettirdiğinde, her biri öncekinden en fazla 4 saniye sonra olmak üzere, sonuncusu ilave gerçek hasar verir ve sana kalıcı bir yük kazandırır.",
+          "Aynı rakip şampiyona art arda 3 normal saldırı isabet ettirdiğinde, her biri öncekinden en fazla 4 saniye sonra olmak üzere, sonuncusu ilave gerçek hasar verir ve sana kalıcı bir yük kazandırır.",
           "Bu isabet, hedefin azami canının %6'sı artı sahip olduğun her yük için 10 gerçek hasar verir; menzilli şampiyonlar %3 artı yük başına 5 verir.",
           "Yüklerin sınırı yoktur: 30 yükle yakın dövüş şampiyonunun isabeti azami canın %6'sı artı 300 gerçek hasar verir."
         ],
