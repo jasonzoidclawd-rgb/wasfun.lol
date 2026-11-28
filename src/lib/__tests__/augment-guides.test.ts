@@ -37,6 +37,8 @@ describe("augment key points", () => {
       "marksmage", "zealot", "tickle-monster", "ultra-hydra", "lich-brain",
       "king-me", "pin-cushion", "quest-steel-your-heart", "heavy-hitter",
       "vulnerability", "escapade", "sonic-boom", "infinite-recursion", "flashy", "firebrand", "dive-bomber", "erosion",
+      // searched in Korea (GSC 11/20-26), no key points until now
+      "no-mana-no-problem", "one-hit-wonder", "double-time", "third-times-the-harm",
     ];
     for (const slug of slugs) {
       expect(guideEntries()[slug], slug).toBeDefined();
