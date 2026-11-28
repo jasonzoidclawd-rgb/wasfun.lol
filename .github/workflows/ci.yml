@@ -84,6 +84,7 @@ jobs:
         run: npm run build
 
   python-pipeline-tests:
+    needs: [test-and-lint]
     runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
@@ -101,10 +102,11 @@ jobs:
       - name: Run script unit tests
         run: cd scripts && python3 run_unit_tests.py
 
-  # Paused pipelines (CLAUDE.md step 4: short video, creators, model work).
-  # Shown on every change, but neither the data publishers nor the deploy wait
-  # on it (scripts/run_unit_tests.py says why).
+  # These jobs share the Mac mini with the Node/Vitest suite. Run them after it
+  # (and after each other) rather than competing for the same CPU and causing
+  # load-dependent Vitest timeouts. They remain required CI checks.
   paused-pipeline-tests:
+    needs: [python-pipeline-tests]
     runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
