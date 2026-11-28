@@ -69,7 +69,7 @@
           "Un objeto de dos estadísticas como el Báculo del Vacío gana unos 5 de PH y un 0.9% de penetración mágica por derribo, y ya no se puede vender."
         ],
         "fr": [
-          "Avant de choisir l’augment, placez l’objet légendaire éligible que vous voulez améliorer dans l’emplacement 1.",
+          "Avant de choisir l’optimisation, placez l’objet légendaire éligible que vous voulez améliorer dans l’emplacement 1.",
           "Chaque élimination dans les 3 sec après vos dégâts ajoute 200 PO de statistiques à un objet, réparties à parts égales entre ses statistiques : moins l'objet a de statistiques, plus chacune augmente.",
           "Un objet à deux statistiques comme le Bâton du vide gagne environ 5 de puissance et 0,9% de pénétration magique par élimination, et il ne peut plus être vendu."
         ],
@@ -94,9 +94,9 @@
           "Hiçlik Değneği gibi iki nitelikli bir eşya her alt etmede yaklaşık 5 yetenek gücü ve %0,9 büyü nüfuzu kazanır ve artık satılamaz."
         ],
         "vi": [
-          "Trước khi chọn lõi, hãy đặt trang bị Huyền Thoại đủ điều kiện mà bạn muốn nâng cấp vào ô số 1.",
+          "Trước khi chọn Nâng Cấp, hãy đặt trang bị Huyền Thoại đủ điều kiện mà bạn muốn nâng cấp vào ô số 1.",
           "Mỗi lần tham gia hạ gục trong 3 giây sau khi gây sát thương, một trang bị nhận thêm chỉ số trị giá 200 vàng, chia đều cho từng chỉ số: trang bị càng ít chỉ số thì mỗi chỉ số tăng càng nhiều.",
-          "Món hai chỉ số như Trượng Hư Vô nhận khoảng 5 SMPT và 0,9% Xuyên Kháng Phép mỗi lần tham gia hạ gục, và không thể bán món này nữa."
+          "Món hai chỉ số như Trượng Hư Vô nhận khoảng 5 Sức Mạnh Phép Thuật và 0,9% Xuyên Kháng Phép mỗi lần tham gia hạ gục, và không thể bán món này nữa."
         ]
       }
     },
@@ -159,7 +159,7 @@
         ],
         "de": [
           "Der Schaden einer Fähigkeit kann kritisch treffen und verursacht dann 145 % Schaden plus deinen zusätzlichen kritischen Trefferschaden.",
-          "Du erhältst außerdem 25 % Chance auf kritische Treffer, und kritische Trefferchance von Gegenständen erhöht auch die Krit-Rate dieser Fähigkeit.",
+          "Du erhältst außerdem 25 % Chance auf kritische Treffer, und die Chance auf kritische Treffer von Gegenständen erhöht auch die Krit-Rate dieser Fähigkeit.",
           "Nur eine Fähigkeit wird aufgewertet; mit Juwelenbesetzter Handschuh (prismatisch) kann jede Fähigkeit kritisch treffen."
         ],
         "es": [
@@ -273,7 +273,7 @@
         "fr": [
           "Chaque fois que la compétence améliorée inflige des dégâts à un champion ennemi, vous gagnez définitivement 2 à 3 d'armure ou de résistance magique (selon le niveau), sans limite.",
           "Le type adaptatif de la cible détermine la résistance gagnée : armure pour le type physique, résistance magique pour le type magique. Chaque lancement compte une fois par cible toutes les 5 secondes.",
-          "Pris tôt, il a plus de temps pour se cumuler ; pris comme augment suivant, il donne aussi 20 d'armure et 20 de résistance magique d'un coup."
+          "Prise tôt, elle a plus de temps pour se cumuler ; prise comme optimisation suivante, elle donne aussi 20 d'armure et 20 de résistance magique d'un coup."
         ],
         "pl": [
           "Za każdym razem, gdy ulepszona umiejętność zada obrażenia wrogiemu bohaterowi, trwale zyskujesz od 2 do 3 pkt. pancerza lub odporności na magię (zależnie od poziomu), bez limitu.",
@@ -298,7 +298,7 @@
         "vi": [
           "Mỗi lần kỹ năng được nâng cấp gây sát thương lên tướng địch, bạn vĩnh viễn nhận 2 đến 3 Giáp hoặc Kháng Phép (theo cấp), không giới hạn.",
           "Loại thích ứng của mục tiêu quyết định chỉ số nhận được: vật lý cho Giáp, phép cho Kháng Phép. Mỗi lần dùng kỹ năng chỉ tính một lần trên cùng mục tiêu mỗi 5 giây.",
-          "Lấy sớm thì có nhiều thời gian cộng dồn hơn; nếu không phải Lõi Nâng Cấp đầu tiên, còn nhận ngay 20 Giáp và 20 Kháng Phép."
+          "Lấy sớm thì có nhiều thời gian cộng dồn hơn; nếu không phải Nâng Cấp đầu tiên, còn nhận ngay 20 Giáp và 20 Kháng Phép."
         ]
       }
     },
@@ -406,7 +406,7 @@
         ],
         "vi": [
           "Đánh trúng tướng địch bằng kỹ năng sẽ ném một tổ ong khiến bầy ong bu lấy tướng địch trong bán kính 425 trong 2 giây, mỗi 15 đến 10 giây (theo cấp).",
-          "Bầy ong gây 75 đến 140 sát thương phép (+150% SMCK cộng thêm, +70% SMPT) trong 2 giây và làm chậm 20%.",
+          "Bầy ong gây 75 đến 140 sát thương phép (+150% SMCK cộng thêm, +70% Sức Mạnh Phép Thuật) trong 2 giây và làm chậm 20%.",
           "Ong gây hiệu ứng Trên Đòn Đánh với 40% hiệu quả 4 lần, nên trang bị có hiệu ứng Trên Đòn Đánh nhận thêm giá trị từ mỗi bầy ong."
         ]
       }
@@ -465,7 +465,7 @@
         ],
         "de": [
           "Alle deine Fähigkeiten können kritisch treffen und verursachen dann 145 % Schaden plus deinen zusätzlichen kritischen Trefferschaden.",
-          "Du erhältst 25 % kritische Trefferchance plus 4,5 % pro 100 Fähigkeitsstärke – mit 400 Fähigkeitsstärke treffen deine Fähigkeiten schon ohne Gegenstände in 43 % der Fälle kritisch.",
+          "Du erhältst 25 % Chance auf kritische Treffer plus 4,5 % pro 100 Fähigkeitsstärke – mit 400 Fähigkeitsstärke treffen deine Fähigkeiten schon ohne Gegenstände in 43 % der Fälle kritisch.",
           "Fähigkeiten, die bereits kritisch treffen können, behalten ihre eigenen Regeln für kritische Treffer."
         ],
         "es": [
@@ -500,7 +500,7 @@
         ],
         "vi": [
           "Mọi kỹ năng của bạn có thể Chí Mạng, gây 145% sát thương cộng Sát Thương Chí Mạng cộng thêm của bạn.",
-          "Nhận 25% Tỉ Lệ Chí Mạng cộng 4,5% mỗi 100 SMPT: với 400 SMPT, kỹ năng chí mạng 43% số lần khi chưa tính trang bị.",
+          "Nhận 25% Tỉ Lệ Chí Mạng cộng 4,5% mỗi 100 Sức Mạnh Phép Thuật: với 400 Sức Mạnh Phép Thuật, kỹ năng chí mạng 43% số lần khi chưa tính trang bị.",
           "Các kỹ năng vốn có thể chí mạng vẫn dùng cơ chế chí mạng riêng."
         ]
       }
@@ -598,12 +598,12 @@
         ],
         "tr": [
           "Yeteneklerinden birini geliştirir: hasar verdiği rakip şampiyonlar 4 saniye boyunca işaretlenir.",
-          "İşaretli bir hedefe bir sonraki temel saldırın işareti tüketir ve 100 ile 250 arası (seviyeye bağlı olarak) ilave büyü hasarı verir; +ilave saldırı gücünün %70'i ve +yetenek gücünün %35'i.",
+          "İşaretli bir hedefe bir sonraki normal saldırın işareti tüketir ve 100 ile 250 arası (seviyeye bağlı olarak) ilave büyü hasarı verir; +ilave saldırı gücünün %70'i ve +yetenek gücünün %35'i.",
           "Bu vuruş ayrıca geliştirilen yeteneğin mevcut bekleme süresini toplam bekleme süresinin %65'i kadar azaltır."
         ],
         "vi": [
           "Nâng cấp một kỹ năng của bạn: tướng địch chịu sát thương từ kỹ năng đó bị đánh dấu trong 4 giây.",
-          "Đòn đánh thường tiếp theo vào mục tiêu bị đánh dấu sẽ tiêu thụ dấu, gây 100 đến 250 sát thương phép cộng thêm (theo cấp), +70% SMCK cộng thêm và +35% SMPT.",
+          "Đòn đánh thường tiếp theo vào mục tiêu bị đánh dấu sẽ tiêu thụ dấu, gây 100 đến 250 sát thương phép cộng thêm (theo cấp), +70% SMCK cộng thêm và +35% Sức Mạnh Phép Thuật.",
           "Đòn đánh đó cũng giảm thời gian hồi hiện tại của kỹ năng đã nâng cấp đi 65% tổng thời gian hồi."
         ]
       }
@@ -711,8 +711,8 @@
         ],
         "vi": [
           "Hồi Máu hoặc tạo Lá Chắn cho đồng minh sẽ thu hút một con bướm quanh bạn, tối đa 7.",
-          "Lần gây sát thương tiếp theo lên tướng địch sẽ phóng toàn bộ bướm đã thu hút vào mục tiêu: đủ 7 con gây tổng cộng 275 đến 550 sát thương phép (theo cấp), +55% SMPT, +5,5% Máu cộng thêm và +16,5 mỗi 1% Sức mạnh Hồi máu và Lá chắn.",
-          "Con bướm đầu tiên gây 50 đến 100 (+10% SMPT, +1% Máu cộng thêm, +3 mỗi 1% Sức mạnh Hồi máu và Lá chắn), mỗi con sau đó gây 75% mức đó."
+          "Lần gây sát thương tiếp theo lên tướng địch sẽ phóng toàn bộ bướm đã thu hút vào mục tiêu: đủ 7 con gây tổng cộng 275 đến 550 sát thương phép (theo cấp), +55% Sức Mạnh Phép Thuật, +5,5% Máu cộng thêm và +16,5 mỗi 1% Sức mạnh Hồi máu và Lá chắn.",
+          "Con bướm đầu tiên gây 50 đến 100 (+10% Sức Mạnh Phép Thuật, +1% Máu cộng thêm, +3 mỗi 1% Sức mạnh Hồi máu và Lá chắn), mỗi con sau đó gây 75% mức đó."
         ]
       }
     },
@@ -983,7 +983,7 @@
         "fr": [
           "Améliore Onde orageuse : Rafale frappe d'un éclair, après son délai, la zone autour de la cible principale (rayon de 350) et inflige des dégâts magiques égaux à 10% (+2% par tranche de 100 de puissance) des PV max de la cible.",
           "Les champions ennemis touchés sont aussi marqués par Rafale et frappés de la même façon après le même délai ; les explosions de ces cibles secondaires n'appliquent pas Rafale de nouveau.",
-          "Vous gagnez aussi 500 PO, et l'amélioration de l'objet est définitive : elle n'est pas perdue si l'augment est retiré ou remplacé."
+          "Vous gagnez aussi 500 PO, et l'amélioration de l'objet est définitive : elle n'est pas perdue si l'optimisation est retirée ou remplacée."
         ],
         "pl": [
           "Ulepsza Przepływ Burzy: Nawałnica po opóźnieniu uderza piorunem w obszar wokół głównego celu (promień 350) i zadaje obrażenia magiczne równe 10% (+2% za każde 100 pkt. mocy umiejętności) maksymalnego zdrowia celu.",
@@ -1006,9 +1006,9 @@
           "Ayrıca 500 Altın kazandırır ve eşya geliştirmesi kalıcıdır: eklenti kaldırılsa veya değiştirilse de kaybolmaz."
         ],
         "vi": [
-          "Nâng cấp Quyền Trượng Bão Tố: Gió Giật sau thời gian trễ sẽ giáng sét xuống khu vực quanh mục tiêu chính (bán kính 350), gây sát thương phép bằng 10% (+2% mỗi 100 SMPT) Máu tối đa của mục tiêu.",
+          "Nâng cấp Quyền Trượng Bão Tố: Gió Giật sau thời gian trễ sẽ giáng sét xuống khu vực quanh mục tiêu chính (bán kính 350), gây sát thương phép bằng 10% (+2% mỗi 100 Sức Mạnh Phép Thuật) Máu tối đa của mục tiêu.",
           "Tướng địch trúng đòn cũng bị Gió Giật đánh dấu và bị giáng sét theo cách tương tự sau cùng thời gian trễ; vụ nổ từ các mục tiêu phụ này không đánh dấu Gió Giật thêm nữa.",
-          "Nhận thêm 500 Vàng, và nâng cấp trang bị là vĩnh viễn: không mất khi Lõi Nâng Cấp bị gỡ hoặc thay thế."
+          "Nhận thêm 500 Vàng, và nâng cấp trang bị là vĩnh viễn: không mất khi Nâng Cấp bị gỡ hoặc thay thế."
         ]
       }
     },
@@ -1297,8 +1297,8 @@
           "İlave hasar büyü değil fiziksel hasardır: rakibin zırhı onu azaltır, büyü nüfuzunun ise ona etkisi yoktur."
         ],
         "vi": [
-          "Mỗi đòn đánh thường gây thêm sát thương vật lý bằng 75% SMPT của bạn.",
-          "Với 200 SMPT, mỗi đòn đánh gây thêm 150 sát thương vật lý, nên mỗi món SMPT bạn mua cũng làm đòn đánh mạnh hơn.",
+          "Mỗi đòn đánh thường gây thêm sát thương vật lý bằng 75% Sức Mạnh Phép Thuật của bạn.",
+          "Với 200 Sức Mạnh Phép Thuật, mỗi đòn đánh gây thêm 150 sát thương vật lý, nên mỗi món Sức Mạnh Phép Thuật bạn mua cũng làm đòn đánh mạnh hơn.",
           "Sát thương cộng thêm này là vật lý, không phải phép: Giáp của địch giảm nó, còn Xuyên Kháng Phép không có tác dụng."
         ]
       }
@@ -1369,7 +1369,7 @@
         "fr": [
           "Vous obtenez 35% de vitesse d'attaque bonus et 25% de chances de coup critique, même sans puissance.",
           "Chaque tranche de 100 de puissance ajoute encore 5% de vitesse d'attaque et 5% de chances de coup critique.",
-          "Avec 200 de puissance, l'augment donne 45% de vitesse d'attaque et 35% de chances de coup critique."
+          "Avec 200 de puissance, l'optimisation donne 45% de vitesse d'attaque et 35% de chances de coup critique."
         ],
         "pl": [
           "Zyskujesz 35% dodatkowej prędkości ataku i 25% szansy na trafienie krytyczne, nawet bez mocy umiejętności.",
@@ -1392,9 +1392,9 @@
           "200 yetenek gücüyle eklenti %45 saldırı hızı ve %35 kritik vuruş ihtimali verir."
         ],
         "vi": [
-          "Nhận 35% Tốc Độ Đánh cộng thêm và 25% Tỉ Lệ Chí Mạng, kể cả khi không có SMPT.",
-          "Mỗi 100 SMPT cộng thêm 5% Tốc Độ Đánh và 5% Tỉ Lệ Chí Mạng.",
-          "Với 200 SMPT, lõi này cho 45% Tốc Độ Đánh và 35% Tỉ Lệ Chí Mạng."
+          "Nhận 35% Tốc Độ Đánh cộng thêm và 25% Tỉ Lệ Chí Mạng, kể cả khi không có Sức Mạnh Phép Thuật.",
+          "Mỗi 100 Sức Mạnh Phép Thuật cộng thêm 5% Tốc Độ Đánh và 5% Tỉ Lệ Chí Mạng.",
+          "Với 200 Sức Mạnh Phép Thuật, Nâng Cấp này cho 45% Tốc Độ Đánh và 35% Tỉ Lệ Chí Mạng."
         ]
       }
     },
@@ -1679,9 +1679,9 @@
           "Yalnızca ilave can sayılır: şampiyonunun seviye atlayarak kazandığı temel can hiçbir şey eklemez."
         ],
         "vi": [
-          "Nhận 30 SMPT, cộng thêm SMPT bằng 4% Máu cộng thêm của bạn.",
-          "Với 500 Máu cộng thêm, tổng cộng là 50 SMPT, và mỗi 100 Máu cộng thêm nữa cho thêm 4 SMPT.",
-          "Chỉ tính Máu cộng thêm: Máu cơ bản tướng nhận được khi lên cấp không tăng SMPT."
+          "Nhận 30 Sức Mạnh Phép Thuật, cộng thêm Sức Mạnh Phép Thuật bằng 4% Máu cộng thêm của bạn.",
+          "Với 500 Máu cộng thêm, tổng cộng là 50 Sức Mạnh Phép Thuật, và mỗi 100 Máu cộng thêm nữa cho thêm 4 Sức Mạnh Phép Thuật.",
+          "Chỉ tính Máu cộng thêm: Máu cơ bản tướng nhận được khi lên cấp không tăng Sức Mạnh Phép Thuật."
         ]
       }
     },
@@ -1863,7 +1863,7 @@
           "Каждый израсходованный Гвоздь также дает 10 доп. скорости передвижения на 3 сек."
         ],
         "tr": [
-          "Süreli etkisi olan bir yeteneğini geliştirir: etkin olduğu sürece temel saldırıların rakip şampiyonlara Çivi yükü uygular.",
+          "Süreli etkisi olan bir yeteneğini geliştirir: etkin olduğu sürece normal saldırıların rakip şampiyonlara Çivi yükü uygular.",
           "Yetenek bittiğinde ya da öldüğünde tüm hedeflerdeki Çiviler tüketilir ve her biri 20 ile 60 arası (seviyeye bağlı olarak) fiziksel hasar verir; bu öldürecekse hemen tüketilir.",
           "Tüketilen her Çivi ayrıca 3 saniyeliğine 10 ilave hareket hızı verir."
         ],
@@ -2049,7 +2049,7 @@
           "Учитывается все максимальное здоровье, включая базовое здоровье с уровней, а не только доп. здоровье от предметов."
         ],
         "tr": [
-          "Her temel saldırı, azami canının %3,5'i kadar ilave fiziksel hasar verir.",
+          "Her normal saldırı, azami canının %3,5'i kadar ilave fiziksel hasar verir.",
           "4000 azami canla bu, her saldırıda 140 ilave fiziksel hasar eder; yani can eşyaları hasarını da artırır.",
           "Yalnızca eşyalardan gelen ilave can değil, seviye atlayarak kazandığın temel can dahil tüm azami canın sayılır."
         ],
@@ -2246,9 +2246,9 @@
           "Örneğin eşyalardan gelen 100 yetenek gücü, %15 artış uygulanmadan önce 60 ilave saldırı gücü olur."
         ],
         "vi": [
-          "Toàn bộ SMPT của bạn chuyển thành SMCK cộng thêm, cứ 1 SMPT thành 0,6 SMCK cộng thêm.",
+          "Toàn bộ Sức Mạnh Phép Thuật của bạn chuyển thành SMCK cộng thêm, cứ 1 Sức Mạnh Phép Thuật thành 0,6 SMCK cộng thêm.",
           "Tổng SMCK của bạn cũng tăng 15%.",
-          "Ví dụ, 100 SMPT từ trang bị sẽ thành 60 SMCK cộng thêm, trước khi tính phần tăng 15%."
+          "Ví dụ, 100 Sức Mạnh Phép Thuật từ trang bị sẽ thành 60 SMCK cộng thêm, trước khi tính phần tăng 15%."
         ]
       }
     },
@@ -2409,7 +2409,7 @@
           "처치 관여 10번이면 스킬 가속은 총 90입니다."
         ],
         "de": [
-          "Sobald du es wählst, erhältst du 60 Fähigkeitstempo.",
+          "Sobald du sie wählst, erhältst du 60 Fähigkeitstempo.",
           "Jede Vollstreckung eines Champions gewährt 3 weiteres Fähigkeitstempo.",
           "Nach 10 Vollstreckungen sind das insgesamt 90 Fähigkeitstempo."
         ],
@@ -3022,7 +3022,7 @@
           "O hız sayılmadan 100 yetenek hızıyla yetenek %75 fazla hasar verir."
         ],
         "vi": [
-          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn. Điểm Hồi Kỹ Năng Cơ Bản và điểm hồi từ các lõi nâng cấp như Thân Thủ Lả Lướt hay Theo Đuổi Tốc Độ vẫn giảm được.",
+          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn. Điểm Hồi Kỹ Năng Cơ Bản và điểm hồi từ các Nâng Cấp như Thân Thủ Lả Lướt hay Theo Đuổi Tốc Độ vẫn giảm được.",
           "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương; phần điểm hồi vẫn giảm hồi chiêu của nó không được tính.",
           "Với 100 Điểm Hồi Kỹ Năng, không tính phần đó, kỹ năng gây thêm 75% sát thương."
         ]
