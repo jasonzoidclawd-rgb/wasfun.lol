@@ -31,8 +31,8 @@
     {
       "kind": "clip",
       "clip": "morgana-55.webm",
-      "from": 5.0,
-      "seconds": 4.5,
+      "from": 4.35,
+      "seconds": 5.05,
       "say": "三十一分鐘 [[c:g3-len]]，魔甘娜一百零四助攻、隊友護盾三萬六千九百九十五 [[c:g3-morg-kda]][[c:g3-morg-shield]]！",
       "sticker": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/starguardian/3943_star_guardian_morgana_emote_inventory.png",
@@ -42,15 +42,15 @@
     {
       "kind": "clip",
       "clip": "morgana-55.webm",
-      "from": 9.5,
+      "from": 9.4,
       "seconds": 5.0,
       "say": "增幅大家來抱抱，幫友軍上護盾時會再替兩名鄰近隊友施放 [[c:g3-morg-aug-hug]]。"
     },
     {
       "kind": "clip",
       "clip": "morgana-55.webm",
-      "from": 14.5,
-      "seconds": 3.3,
+      "from": 14.4,
+      "seconds": 3.4,
       "say": "開局一分鐘出頭，魔甘娜先收下第一波雙殺 [[c:g3-morg-d1]]。"
     },
     {
@@ -71,28 +71,28 @@
       "kind": "clip",
       "clip": "morgana-55.webm",
       "from": 20.4,
-      "seconds": 4.1,
+      "seconds": 4.65,
       "say": "雙響炮在技能命中時射出額外魔傷飛彈並加二十五趴暴擊率 [[c:g3-morg-aug-twin]]。"
     },
     {
       "kind": "clip",
       "clip": "morgana-168.webm",
-      "from": 3.0,
-      "seconds": 4.5,
+      "from": 2.6,
+      "seconds": 4.75,
       "say": "不到三分鐘再進場 [[c:g3-morg-d2]]，土司和起司讓指定技能拿到一百技能加速 [[c:g3-morg-aug-cheese]]。"
     },
     {
       "kind": "clip",
       "clip": "morgana-168.webm",
-      "from": 7.5,
-      "seconds": 4.5,
+      "from": 7.35,
+      "seconds": 4.55,
       "say": "煉獄使者幫技能加上可累加燃燒，還能縮短基礎技能冷卻 [[c:g3-morg-aug-infernal]]。"
     },
     {
       "kind": "clip",
       "clip": "morgana-168.webm",
-      "from": 12.0,
-      "seconds": 2.8,
+      "from": 11.9,
+      "seconds": 2.9,
       "say": "黑炎火炬與黎安卓的折磨雙燃燒出裝 [[c:g3-morg-items]]。"
     },
     {
@@ -111,7 +111,7 @@
     },
     {
       "kind": "cards",
-      "seconds": 3.8,
+      "seconds": 3.95,
       "tag": "Riot 遊戲資料",
       "cards": [
         {
@@ -148,21 +148,21 @@
       "kind": "clip",
       "clip": "morgana-1855.webm",
       "from": 14.5,
-      "seconds": 3.0,
+      "seconds": 3.15,
       "say": "終局最後一波推進，全隊壓進藍方高地 [[c:g3-len]]。"
     },
     {
       "kind": "clip",
       "clip": "nexus-1878.webm",
-      "from": 8.0,
-      "seconds": 4.0,
+      "from": 4.05,
+      "seconds": 5.55,
       "say": "十一殺、十六死、一百零四助攻 [[c:g3-morg-kda]]，五萬兩千兩百一十五傷害收下勝利 [[c:g3-morg-shield]]。"
     },
     {
       "kind": "clip",
       "clip": "nexus-1878.webm",
-      "from": 12.0,
-      "seconds": 3.5,
+      "from": 9.6,
+      "seconds": 5.25,
       "say": "魔甘娜拿到大家來抱抱，會出純魔攻燃燒還是純輔助裝？留言說！"
     }
   ]
