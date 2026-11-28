@@ -84,24 +84,36 @@ describe("build-lock.sh: one build at a time", () => {
     expect(result.stderr).toContain("taking over");
   });
 
-  test("a live holder is not taken over: wait, then fail or run as configured", async () => {
+  test("a live holder is not taken over and a timeout fails closed", async () => {
     const dir = tmp("lock");
+    const marker = path.join(dir, "command-ran");
     const holder = run(dir, "sleep 4");
     await new Promise((resolve) => setTimeout(resolve, 700));
-    const failed = await run(dir, "true", {
-      WASFUN_BUILD_LOCK_WAIT: "1",
-      WASFUN_BUILD_LOCK_ON_TIMEOUT: "fail",
-    });
-    expect(failed.code).toBe(75);
-    const ran = await run(dir, "exit 3", { WASFUN_BUILD_LOCK_WAIT: "1" });
-    expect(ran.code).toBe(3); // default: run anyway, exactly as before the lock existed
+    const blocked = await run(dir, `echo ran > ${marker}`, { WASFUN_BUILD_LOCK_WAIT: "1" });
+    expect(blocked.code).toBe(75);
+    expect(blocked.stderr).toContain("refusing to run without the lock");
+    expect(existsSync(marker)).toBe(false);
     expect((await holder).code).toBe(0);
   }, 20_000);
 
-  test("an unusable lock directory never blocks a build", async () => {
+  test("an unusable lock directory fails closed", async () => {
     const dir = tmp("lock");
+    const marker = path.join(dir, "command-ran");
     writeFileSync(path.join(dir, "locks"), "a file where the directory should be");
-    expect((await run(dir, "exit 0")).code).toBe(0);
+    const result = await run(dir, `echo ran > ${marker}`);
+    expect(result.code).toBe(75);
+    expect(result.stderr).toContain("cannot use");
+    expect(existsSync(marker)).toBe(false);
+  });
+
+  test("a lock path that cannot be created fails closed", async () => {
+    const dir = tmp("lock");
+    const marker = path.join(dir, "command-ran");
+    mkdirSync(path.join(dir, "locks", "lock"), { recursive: true });
+    const result = await run(dir, `echo ran > ${marker}`);
+    expect(result.code).toBe(75);
+    expect(result.stderr).toContain("cannot create");
+    expect(existsSync(marker)).toBe(false);
   });
 });
 
