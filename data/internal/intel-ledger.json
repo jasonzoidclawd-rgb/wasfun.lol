@@ -13,6 +13,34 @@
  ],
  "rows": [
   {
+   "id": "creator:aram-snowball-W20aUr8K7aw-karthus-r-10s",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "尤里卡卡爾瑟斯把技能急速堆到 500，在泉水每 10 秒放一次大絕（標題）。",
+   "patch": "26.23",
+   "augment": "eureka",
+   "champion": "karthus",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=W20aUr8K7aw",
+     "at": "0:00"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json karthus R cooldown_coefficients",
+     "note": "大絕 3 級冷卻 160 秒；只有 500 急速是 160 × 100/600 = 26.7 秒。要 10 秒得有 1,500 急速作用在大絕（160 × 100/1600），影片其他的大絕急速來源畫面沒交代：方向對、數字對不上。韓文由我們讀，無母語校對"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:erdeng-6ad35287-keybinds",
    "bucket": "mechanism",
    "kind": "setting",
@@ -2154,6 +2182,184 @@
    ]
   },
   {
+   "id": "creator:erdeng-6b07e467-pin-cushion-nail-damage",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "針插每一層釘子最高 60 傷害。",
+   "patch": "26.23",
+   "augment": "pin-cushion",
+   "champion": null,
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b07e467000000001c032f45",
+     "at": "0:12"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json pin-cushion wikiDescription",
+     "note": "wiki：每層 20-60（隨等級）物理傷害，最高 60 相同；cdragon 沒有這張的數值，只有 wiki 一個來源"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b07e467-pin-cushion-nails-per-damage",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "針插的釘子層數不是一次普攻一層，而是技能期間每打出 70 傷害疊一層；所以華爾克 Q 這種打最大生命百分比的招，對高血量坦克一兩下就能疊出幾十層（影片：兩拳 58 層）。",
+   "patch": "26.23",
+   "augment": "pin-cushion",
+   "champion": "warwick",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b07e467000000001c032f45",
+     "at": "0:14"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json pin-cushion wikiDescription",
+     "note": "wiki 寫技能期間「普攻」施加釘子層數、每層 20-60 物理傷害，沒寫一次普攻疊幾層，也沒寫 Q 這類技能傷害算不算；cdragon-augment-latest.json 沒有這張（Overkill）的數值：缺口。影片說華爾克是放 Q 時存釘子，和 wiki 的「普攻」不同，見 V66"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫技能期間「普攻」施加釘子層數、每層 20-60 物理傷害，沒寫一次普攻疊幾層，也沒寫 Q 這類技能傷害算不算；cdragon-augment-latest.json 沒有這張（Overkill）的數值：缺口。影片說華爾克是放 Q 時存釘子，和 wiki 的「普攻」不同，見 V66",
+   "predictions": [
+    {
+     "hypothesis": "wiki：一次普攻一層",
+     "formula": "1",
+     "expected": 1
+    },
+    {
+     "hypothesis": "影片：每 70 傷害一層",
+     "formula": "floor(350 / 70)",
+     "expected": 5
+    }
+   ],
+   "related": [
+    "kb:V66"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b07e467-warwick-q-percent-scales-ad",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "華爾克 Q 的最大生命百分比傷害會隨攻擊力提高。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "warwick",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b07e467000000001c032f45",
+     "at": "0:31"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json WarwickQ (scripts/cdragon_formulas.py champion warwick --slot Q)",
+     "note": "TargetPercentHPDamage 只隨技能等級（5-11 欄位），攻擊力（ADRatio 1.2）和法強（APRatio 1.0）是另外加的固定部分，沒有任何「百分比隨攻擊力」的算式"
+    }
+   ],
+   "label": "official",
+   "verdict": "contradicted",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0935c7-yuumi-circle-augments",
+   "bucket": "meta",
+   "kind": "opinion",
+   "statement": "死亡循環悠咪配大師鑄造、蛋白飲、巨人、坦克引擎、暴擊治療、急救箱任一張都很強。",
+   "patch": "26.23",
+   "augment": "circle-of-death",
+   "champion": "yuumi",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0935c700000000260248c1",
+     "at": "0:41"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0935c7-yuumi-circle-build",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "死亡循環悠咪先出心之鋼和狂徒（心之鋼 900 生命），第三件振奮盔甲加回血；死亡循環是魔法傷害，所以要補虛空之杖。",
+   "patch": "26.23",
+   "augment": "circle-of-death",
+   "champion": "yuumi",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0935c700000000260248c1",
+     "at": "0:21"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3084 / 3083 / 3065; cdragon-augment-latest.json circleof-death tooltip",
+     "note": "心之鋼 900 生命相同；狂徒要 2000 額外生命：心之鋼 900 + 狂徒 1000 + 狂徒「裝備生命 12%」228 = 2128，兩件出完被動就會開（我們算的）；振奮盔甲治療 +25%；死亡循環 tooltip 是 magicdamage。都只是我們的檔案"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0935c7-yuumi-warmog-attached",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "悠咪附身在隊友身上不會受傷，所以狂徒（8 秒沒受傷才回血）的被動一直有效，回血不斷觸發死亡循環的傷害。",
+   "patch": "26.23",
+   "augment": "circle-of-death",
+   "champion": "yuumi",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0935c700000000260248c1",
+     "at": "0:14"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 3083 Warmog's Armor",
+     "note": "狂徒被動：額外生命 2000 以上、8 秒內沒受傷才回血；附身中的悠咪會不會被範圍傷害打到、算不算受傷，檔案沒寫：缺口，見 V67"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "狂徒被動：額外生命 2000 以上、8 秒內沒受傷才回血；附身中的悠咪會不會被範圍傷害打到、算不算受傷，檔案沒寫：缺口，見 V67",
+   "predictions": null,
+   "related": [
+    "kb:V67"
+   ]
+  },
+  {
    "id": "creator:fytzjy-8joSdzNDrHI-circle-of-death-omnivamp-partial",
    "bucket": "bug",
    "kind": "interaction",
@@ -2923,6 +3129,73 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-tAfxLD4GNA4-alistar-qw-loop-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大法師亞歷斯塔把技能急速堆到 186，Q、W 就能互相刷新；拿到純粹 - 法師只要 123 急速。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "alistar",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=tAfxLD4GNA4",
+     "at": "0:19"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json alistar Q/W; public/data/augments.json purist-caster wikiDescription",
+     "note": "186 急速：10 × 100/286 = 3.50 秒。123 急速 + 純粹 - 法師：若總冷卻 -10% 和急速相加，10 × (100/223 − 0.10) = 3.48 秒，和 186 幾乎一樣，影片的兩個數字正是用相加算的；若相乘，10 × 0.9 × 100/223 = 4.04 秒。同一條規則見 V65，量一次就定"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "186 急速：10 × 100/286 = 3.50 秒。123 急速 + 純粹 - 法師：若總冷卻 -10% 和急速相加，10 × (100/223 − 0.10) = 3.48 秒，和 186 幾乎一樣，影片的兩個數字正是用相加算的；若相乘，10 × 0.9 × 100/223 = 4.04 秒。同一條規則見 V65，量一次就定",
+   "predictions": [
+    {
+     "hypothesis": "總冷卻 -10% 與急速相加（影片）",
+     "formula": "10 × (100/223 − 0.10)",
+     "expected": 3.48
+    },
+    {
+     "hypothesis": "相乘",
+     "formula": "10 × 0.9 × 100/223",
+     "expected": 4.04
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-tAfxLD4GNA4-archmage-refund",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大法師：每放一招，退還另一招「這招基礎冷卻 30%」的冷卻；亞歷斯塔 Q、W 滿級冷卻 10 秒，所以每放一招退 3 秒。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "alistar",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=tAfxLD4GNA4",
+     "at": "0:10"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent; cdragon-champion-latest.json alistar Q/W cooldown_coefficients",
+     "note": "RefundPercent 0.3；亞歷斯塔 Q、W 第 5 級冷卻 10 秒，0.3 × 10 = 3 秒相同。wiki 寫退的是「隨機另一招」，影片說的 Q、W 互刷只在退到對方時成立（E、R 也可能被抽到）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-y-ShkHNt4D0-arcane-axiom-no-refund",
    "bucket": "mechanism",
    "kind": "mechanic",
@@ -3093,6 +3366,73 @@
    "gap": "需要遊戲內實測",
    "test": "tooltip 只寫「用大絕造成傷害」就變形，沒有排除任何英雄，pool-rules 也沒限制誰能拿；這幾隻的大絕傷害算不算「大絕」是缺口（可能是傷害來源標記不同）。待驗 V48",
    "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:ningjing-kitty-SzTYafPuYy4-get-jinxed-recall-turn",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "騎罪惡快感！火箭時按 B 回城也能讓火箭轉向；有些造型回城固定朝自家泉水（只能轉一次），有些朝面向反方向（可一直轉）（留言）。",
+   "patch": "26.23",
+   "augment": "get-jinxed",
+   "champion": null,
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=SzTYafPuYy4",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json get-jinxed wikiDescription",
+     "note": "wiki 只寫火箭朝游標慢慢轉向；影片本身說伊羅旖 Q、E 能轉向，和 erdeng-6af577b9-get-jinxed-turn 同一件事。回城轉向與造型差別沒有檔案：見 V69"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 只寫火箭朝游標慢慢轉向；影片本身說伊羅旖 Q、E 能轉向，和 erdeng-6af577b9-get-jinxed-turn 同一件事。回城轉向與造型差別沒有檔案：見 V69",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:pobe-0J3fpy836lg-shadow-runner-shaco-double",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "薩科 Q 瞬移後再出手破隱身，飛影跑法可能觸發兩次（瞬移一次、離開隱身一次）（留言提問）。",
+   "patch": "26.23",
+   "augment": "shadow-runner",
+   "champion": "shaco",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=0J3fpy836lg",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_ShadowRunner tooltip / MSAmount / BuffDuration",
+     "note": "位移、閃現、傳送或離開隱身後 +300 跑速 2 秒；兩次觸發是刷新還是疊加，檔案沒寫：缺口，見 V68。韓文由我們讀，無母語校對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "位移、閃現、傳送或離開隱身後 +300 跑速 2 秒；兩次觸發是刷新還是疊加，檔案沒寫：缺口，見 V68。韓文由我們讀，無母語校對",
+   "predictions": [
+    {
+     "hypothesis": "第二次只刷新時間",
+     "formula": "300",
+     "expected": 300
+    },
+    {
+     "hypothesis": "兩次疊加",
+     "formula": "300 + 300",
+     "expected": 600
+    }
+   ],
    "related": []
   },
   {
@@ -3732,6 +4072,57 @@
    "verdict": "open",
    "gap": "需要遊戲內實測",
    "test": "同 V29（二等饼干也講過）：wiki 只寫烏莉特法帽的轉移規則，沒寫眼淚裝；照 V29 的自訂遊戲測",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-jfSAcKXRQdE-ethereal-weapon-pool",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "173 隻英雄裡有 132 隻能抽到幻影武器。",
+   "patch": "26.23",
+   "augment": "ethereal-weapon",
+   "champion": null,
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=jfSAcKXRQdE",
+     "at": "0:13"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json (26.23, dataDate 2026-11-25) champions[].augments ARAM_EtherealWeapon",
+     "note": "173 隻英雄中 132 隻有 ARAM_EtherealWeapon 的列，數字相同；這是 ARAMKit 有人拿過的統計，不是 Riot 的池子規則，pool-rules.json 沒有這張的限制"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-jfSAcKXRQdE-ethereal-weapon-winrate",
+   "bucket": "meta",
+   "kind": "winrate",
+   "statement": "幻影武器只有 33 隻英雄拿了勝率上升，人馬只升 0.3%；人馬拿鼓聲暴起、將他們放倒更好。",
+   "patch": "26.23",
+   "augment": "ethereal-weapon",
+   "champion": "hecarim",
+   "first_seen_at": "2026-11-27",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=jfSAcKXRQdE",
+     "at": "0:15"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
+   "gap": null,
+   "test": null,
    "predictions": null,
    "related": []
   },
@@ -5955,6 +6346,112 @@
    "verdict": "open",
    "gap": "影片說 500 急速 83.3% + 10% = 93.3%（相加）；wiki 只寫總冷卻 -10%，cdragon 沒有這個增幅的數值",
    "test": "自訂大混戰：拉克絲拿純粹 - 法師、不買攻速，面板急速剛好 100，讀 W 1 級冷卻：4.8 秒 = 相加、5.4 秒 = 相乘",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V66",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "針插的釘子怎麼疊：一次普攻一層，還是每 70 傷害一層（creator lead 6b07e467000000001c032f45 0:14）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V66"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說華爾克 Q 對坦克兩下就疊 58 層；wiki 只寫技能期間普攻疊層、每層 20-60，cdragon 沒有這張的數值。量出來就知道針插配百分比傷害英雄值不值得",
+   "test": "自訂大混戰：拿針插，技能期間對機器人普攻一次，讀這下傷害 D（約 350）和目標身上的層數：1 = 一次一層（wiki）、5 = 每 70 傷害一層（影片）；再用華爾克 Q 打一次看 Q 算不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b07e467000000001c032f45",
+    "t": "0:14"
+   },
+   "related": [
+    "creator:erdeng-6b07e467-pin-cushion-nails-per-damage"
+   ]
+  },
+  {
+   "id": "kb:V67",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "悠咪附身時算不算「受傷」：狂徒被動會不會斷（creator lead 6b0935c700000000260248c1 0:14）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V67"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片的死亡循環悠咪靠狂徒 8 秒沒受傷持續回血；附身中被範圍傷害打到算不算受傷，檔案沒寫",
+   "test": "自訂大混戰：悠咪心之鋼 + 狂徒（額外生命 2128 > 2000），附身隊友走進敵方塔或範圍技能裡 10 秒，看狂徒回血綠字有沒有中斷",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b0935c700000000260248c1",
+    "t": "0:14"
+   },
+   "related": [
+    "creator:erdeng-6b0935c7-yuumi-warmog-attached"
+   ]
+  },
+  {
+   "id": "kb:V68",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "飛影跑法兩次觸發是刷新還是疊加（creator lead pobe 0J3fpy836lg 留言）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V68"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "薩科 Q 瞬移、再破隱身可能各觸發一次；tooltip 只寫 +300 跑速 2 秒。結論適用所有「位移後再破隱」的英雄",
+   "test": "自訂大混戰：薩科拿飛影跑法，Q 後 2 秒內普攻破隱，讀面板跑速比 Q 前多多少：300 = 刷新、600 = 疊加",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V69",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "騎罪惡快感！火箭時回城能不能轉向，和造型有沒有關（creator lead ningjing-kitty SzTYafPuYy4 留言）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V69"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "留言說按 B 也能轉，有的造型固定朝泉水（只能轉一次）、有的朝反方向（可一直轉）；和 erdeng-6af577b9 的 Q／E、跳舞轉向同一類",
+   "test": "自訂大混戰：用預設造型和另一個造型各騎一次火箭，起飛後按 B，看火箭方向",
    "who": "J",
    "state": "開放",
    "lead": null,
