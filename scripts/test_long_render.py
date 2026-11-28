@@ -59,6 +59,23 @@ class LongRenderTest(unittest.TestCase):
         self.assertEqual(lr.VOICE_DB, 0)
         self.assertAlmostEqual(10 ** (lr.UNDER_VOICE_DB / 20), lr.sr.GAME_UNDER_VOICE, delta=0.01)
 
+    def test_panel_text_wraps_between_characters_but_keeps_numbers_whole(self):
+        lines = lr.panel_lines("900 生命、100% 基礎生命回復；每有1000最大生命，體型變大3%。", len, 9)
+        self.assertEqual("".join(lines), "900 生命、100% 基礎生命回復；每有1000最大生命，體型變大3%。")
+        self.assertIn("100% 基礎生命", lines[1])  # the stat line no longer breaks at its spaces
+        for line in lines:
+            self.assertNotIn(line[0], lr.sr.CLOSERS + " ")
+        self.assertTrue(any("1000" in line for line in lines))
+
+    def test_a_panel_too_tall_for_the_frame_is_refused(self):
+        font = Path("/System/Library/Fonts/STHeiti Medium.ttc")
+        if not font.exists():
+            self.skipTest("no CJK font")
+        long = {"name": "X", "text": "很長的道具說明文字。" * 30}
+        with self.assertRaises(ValueError):
+            lr.panel_height({"title": "T", "items": [long, long]}, font)
+        self.assertLess(lr.panel_height({"title": "T", "items": [{"name": "X", "text": "短"}]}, font), lr.PANEL_ROOM)
+
     def test_every_line_a_viewer_reads_goes_through_the_ledger_check(self):
         board = {"scenes": [
             {"kind": "title", "title": "A", "sub": "B"},
