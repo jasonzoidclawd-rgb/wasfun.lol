@@ -2630,5 +2630,29 @@
     "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal ITEM0 to ITEM6 = 3042, 3036, 3508, 3031, 2517, 3008, 220013. Names by id from public/data/items.json (3036, 3508, 3031, 2517, 3008); 3042 is absent there, so its name and stats are from Riot's 16.23 item data, raw.communitydragon.org/16.23/plugins/rcp-be-lol-game-data/global/default/v1/items.json id 3042 (name Muramana, built from nothing: it is the upgraded Manamune, item 3004), read 2026-11-29. 220013 is the Poro snack slot. Crit chance from the items' en_US text in public/data/game-tooltips/en.json. When each item was bought, and when Manamune became Muramana, is not in the match data.",
     "checked_at": "2026-11-29",
     "patch": "26.23"
+  },
+  {
+    "id": "ez30-footage-en",
+    "text": "English (en_US) replay recording of the Ezreal game, made 2026-11-29; what the frames show, in game seconds, read from frames sampled twice a second (each second is within half a second). Last triple (kills 1191.33, 1192.1, 1195.63): 'Ezreal has slain' banner 1191.0 to 1193.0, 'DOUBLE KILL!' with Ezreal's portrait 1194.0 to 1196.0, 'TRIPLE KILL!' 1196.5 to 1198.5. First pair (124.26, 133.51): kill banner 126.5 to 128.5 (queued behind two other kill banners), 'DOUBLE KILL!' 133.5 to 135.5, then 'SHUT DOWN!' with Ezreal on the right, the side of the champion killed, 137.5 to 139.5. Second pair (233.09, 236.1): 'SHUT DOWN!' with Ezreal's portrait on the left 234.0 to 236.0 and again from 239.5; a teammate's 'SHUT DOWN!' sits between them 236.5 to 238.5; no 'DOUBLE KILL!' banner is drawn for this pair. Third pair (505.74, 507.94): 'Ezreal is on a rampage!' 505.5 to 507.0, 'DOUBLE KILL!' 508.0 to 510.5. Fourth pair (674.37, 682.87): kill banner 674.0 to 676.5, 'DOUBLE KILL!' 685.5 to 687.5, then 'Blue team destroyed the first turret!' with Ezreal's portrait from 688.0. Fifth pair (870.57, 878.15): kill banner 870.5 to 872.5, 'DOUBLE KILL!' 878.0 to 880.0. Run of three (889.29, 896.14, 901.92): 'Ezreal is on a killing spree!' 889.0 to 891.0, 'DOUBLE KILL!' 896.0 to 898.0, 'TRIPLE KILL!' 903.0 to 905.0, 'ACE!' 906.0 to 908.5. Sixth pair (975.61, 983.06): kill banner 975.5 to 977.5; the 'DOUBLE KILL!' at 978.0 to 980.5 carries a teammate's portrait and is not Ezreal's; 'SHUT DOWN!' with Ezreal's portrait on the left 983.5 to 985.5; a reconnect notice appears from 989.0. Base defence, fixed camera: 'destroyed a blue inhibitor!' 1081.5 to 1084.0, 'A red inhibitor has respawned!' 1084.5 to 1087.0, 'Ezreal has slain' banners 1087.5 to 1089.5 (kill 1085.75) and 1099.0 to 1101.0 (kill 1098.07). Ending, fixed camera on the red nexus: 'Red turret destroyed!' until 1222.0, the nexus explodes from about 1235.0; Ezreal is not in frame (dead since 1199.97). Banners name champions only; player names are switched off.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Clips recorded 2026-11-29 with scripts/replay_follow.py record 467198836 ezreal <windows> --calib 465962271 --locale en_US in the 16.23.841 game copy (windows 112-150, 212-250, 478-516, 662-700, 858-896, 880-918, 962-1000, 1180-1218 following Ezreal; 1072-1110 and 1200-1237 with a fixed camera, --at; .shorts-review/extreme3/clips-follow-en_US/467198836/). Frames cut with ffmpeg at 2 per second, banner area x 630-1290, y 185-305 of the 1920x1080 frame; banner second = window start + clip second. Whose portrait a banner carries was read at full resolution. Kill and death seconds are Riot's timeline (ez30-kills, ez30-deaths). This is our reading of our own recording of the owner's game, not a measurement of any game number.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-running",
+    "text": "Same game, Ezreal's running kill count, counted from his kill times: the first kill is at 124.26 (2 minutes 4 seconds); 2 kills after 133.51; 3 after 233.09; 4 after 236.1, so 4 kills before the 4-minute mark; 11 after 486.85; 13 after 507.94; 16 after 674.37; 17 after 682.87; 19 after 878.15; 20 after 889.29; 21 after 896.14; 22 after 901.92; 23 after 923.49; 24 after 975.61; 25 after 983.06; 26 after 1085.75; 27 after 1098.07; 30 after 1195.63. He dies 4.18 seconds after his second kill (133.51, death at 137.69). The third and fourth kills are 3.01 seconds apart. Four deaths by 345.46 (5 minutes 45 seconds). Kills 9 to 17 (428.88 to 682.87) all fall between the deaths at 345.46 and 738.85: nine kills without dying. Kill 18 is at 870.57 (14 minutes 30 seconds); kills 18 to 22 take 31.35 seconds.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Counted 2026-11-29 from the kill and death lists in ez30-kills and ez30-deaths (Riot's match timeline for TW2-467198836); the counts and differences are our arithmetic. Nine kills between two deaths equals LARGEST_KILLING_SPREE 9 in the replay file's stats (ez30-game): two sources agree on the nine.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-buildings",
+    "text": "Same game: Ezreal is on the blue team. Buildings destroyed, in seconds: 685.7 the red team's outer turret, by Ezreal, the first building destroyed in the game; 827.1 red inner turret; 832.6 red inhibitor, by Ezreal; 962.2 blue outer turret; 1007.2 a red nexus turret; 1076.0 blue inner turret; 1081.4 blue inhibitor; 1205.5 red inhibitor; 1220.0 a red nexus turret. The game ends at 1238.5 with the red nexus destroyed (a blue win).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-467198836, BUILDING_KILL events (teamId, buildingType, towerType, killerId), and the match detail's participant 4 (championId 81 Ezreal, teamId 100), read 2026-11-29 from the running client; only those keys were read, no player names. Blue = team 100, red = team 200. Win and game length from ez30-game.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
   }
 ]
