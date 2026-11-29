@@ -21,6 +21,13 @@ export interface TelemetryDeps {
     overlayVersion: string;
     consentVersion: number;
   }): Promise<{ deviceToken: string }>;
+  /**
+   * Keep the device's reported overlay version and last-seen time current. The
+   * version is first stored at registration and an install updates itself
+   * afterwards, so without this the stored version only says what the install
+   * first opted in with. Best effort: a failure never fails an upload.
+   */
+  recordDeviceVersion?(deviceId: string, overlayVersion: string): Promise<void>;
   /** Games this device had accepted in the last 24 hours. */
   gamesInLastDay(deviceId: string): Promise<number>;
   /** The secret game ids are stored under (game-id.ts); null when unset. Defaults to the environment. */
@@ -183,6 +190,22 @@ function unwrapEnvelope(raw: unknown): unknown {
 
 let warnedUnkeyed = false;
 
+// The overlay's HTTP client names itself `wasfun-overlay/<package version>`
+// (overlay/src-tauri/src/lib.rs USER_AGENT); same shape as the register check.
+const OVERLAY_USER_AGENT = /^wasfun-overlay\/([0-9A-Za-z.+-]{1,32})$/;
+
+async function refreshDeviceVersion(request: Request, deviceId: string, deps: TelemetryDeps): Promise<void> {
+  if (!deps.recordDeviceVersion) return;
+  const version = OVERLAY_USER_AGENT.exec(request.headers.get("user-agent") ?? "")?.[1];
+  if (!version) return;
+  try {
+    await deps.recordDeviceVersion(deviceId, version);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    console.error(`telemetry: device version write failed: ${message.slice(0, 80) || "unknown"}`);
+  }
+}
+
 export async function handleTelemetryUpload(request: Request, deps: TelemetryDeps): Promise<Response> {
   const auth = request.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
@@ -191,6 +214,7 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
     return Response.json({ error: "lookup-failed" }, { status: 503, headers: { "Retry-After": "60" } });
   }
   if (!device) return json({ error: "unauthenticated device" }, 401);
+  await refreshDeviceVersion(request, device.deviceId, deps);
 
   const body = await readTextWithLimit(request, MAX_BODY_BYTES, { gzip: true });
   if (!body.ok) return json({ error: body.error }, body.status);
