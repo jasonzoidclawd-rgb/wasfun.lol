@@ -2558,5 +2558,13 @@
     "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: augments.ARAM_ScopierWeapons (\"Gain {split: 150 | 100.05} Attack Range.\"). The wiki says 200 / 100, which disagrees. GAP: read the number off the in-game card.",
     "checked_at": "2026-11-29",
     "patch": "26.23"
+  },
+  {
+    "id": "jh96-deaths",
+    "text": "Same game, Jhin's death times in seconds: 108.05, 224.84, 333.25, 490.24, 631.09, 747.78, 804.78, 913.25, 981.37, 1054.95, 1137.48, 1225.8, 1293.17, 1342.02, 1447.94, 1513.43, 1577.56, 1645.5, 1732.08, 1801.08, 1894.66, 1964.15, 2081.86, 2241.53, 2360.08, 2487.83, 2559.91, 2629.26, 2691.87 (29 deaths). His first death is 22 seconds after his first kill (85.77). His last kill (2560.01) is timed 0.1 seconds after his own death at 2559.91.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-465716874, CHAMPION_KILL events with Jhin as victim (the sanitized copy made 2026-11-28, champion names only, no player identifiers). The count of 29 matches NUM_DEATHS in the replay file's end-of-game stats. Not measured in game by us.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
   }
 ]
