@@ -330,6 +330,10 @@ def compose_report(run_id: str, report: str, meta: dict, branches: list[dict], p
         else:
             lines.append(f"- NOT pushed `{b['branch']}`: " + "; ".join(b["problems"]))
     lines += [f"- {p}" for p in prs]
+    denied = [str(d) for d in meta.get("denied") or []]
+    if denied:
+        lines.append(f"- refused by the run's allow-list ({len(denied)} calls): "
+                     + "; ".join(f"`{d}`" for d in denied[:5]) + (" ..." if len(denied) > 5 else ""))
     bits = [f"{k} {meta[k]}" for k in ("model", "auth", "num_turns", "duration_min", "exit") if k in meta]
     if "total_cost_usd" in meta:
         bits.append(f"cost estimate ${meta['total_cost_usd']:.2f}"
@@ -378,6 +382,16 @@ def month_spend(ledger: Path, month: str) -> float:
     return round(total, 4)
 
 
+def _denied(row: dict) -> str:
+    """One tool call the run's allow-list refused (Claude Code's permission_denials), on one
+    line: a refused call has more than once been reported as "Bash is blocked"."""
+    what = row.get("tool_input")
+    if isinstance(what, dict):
+        what = what.get("command") or json.dumps(what, ensure_ascii=False)
+    text = " ".join(f"{row.get('tool_name') or '?'}: {what or ''}".split()).replace("`", "'")
+    return text if len(text) <= 160 else text[:157] + "..."
+
+
 def run_meta(result_file: Path, model: str, auth: str, code: int, started: float, now: float) -> dict:
     out = {"model": model, "auth": auth, "exit": code, "duration_min": round((now - started) / 60)}
     try:
@@ -387,6 +401,9 @@ def run_meta(result_file: Path, model: str, auth: str, code: int, started: float
             why = res.get("result") or res.get("subtype") or ""
             if why:
                 out["error"] = " ".join(str(why).split())[:300]
+        denied = [_denied(row) for row in res.get("permission_denials") or [] if isinstance(row, dict)]
+        if denied:
+            out["denied"] = denied
     except (OSError, ValueError, TypeError):
         pass
     return out
