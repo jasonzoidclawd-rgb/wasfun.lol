@@ -2462,5 +2462,109 @@
     "source_ref": "CommunityDragon 16.23.8418428 (game patch 26.23) plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 8010 description, tags stripped, read 2026-11-28; name: public/data/items.json name_zh_TW",
     "checked_at": "2026-11-28",
     "patch": "26.23"
+  },
+  {
+    "id": "jh96-crit",
+    "text": "ARAM Mayhem 26.23: Jhin's largest critical strike in this game was 4,396, the highest of the ten players; the next highest was 1,771, so 4,396 is 2.48 times the next.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: LARGEST_CRITICAL_STRIKE per player = Jhin 4396, Vayne 1771, Pyke 1619, Ezreal 1489, Kayn 1343, Shyvana 1331, Hwei 288, Ashe 71, Poppy 54, Alistar 0. 4396/1771 = 2.482 is our arithmetic. The stat is one number for the whole game: which second it landed in, on whom, and whether it was a basic attack or an ability is not in the file. The replay does not draw damage numbers (three clips checked 2026-11-29 with floatingText on), so the hit cannot be pointed at on screen. The signed-in account on the Mini is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-game",
+    "text": "Same game: Jhin finished with 21 kills, 29 deaths and 32 assists and dealt 314,096 damage to champions; his team lost; the game lasted 45 minutes 57 seconds.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Jhin row (TEAM 100) CHAMPIONS_KILLED 21, NUM_DEATHS 29, ASSISTS 32, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 314096, WIN Fail; gameLength 2757679 ms. The signed-in account on the Mini is not one of the ten players, so this is Riot's game record, not the owner's own play.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-hits",
+    "text": "Same game: Jhin's largest single ability hit was 5,586 and his largest basic attack was 4,240; he cast Curtain Call 72 times and spent 1,150 seconds (19 minutes 10 seconds) dead.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Jhin row LARGEST_ABILITY_DAMAGE 5586, LARGEST_ATTACK_DAMAGE 4240, SPELL4_CAST 72, TOTAL_TIME_SPENT_DEAD 1150. What each LARGEST_* stat counts (before or after armor, on champions or on anything) is not documented in the file; no line may say which ability or which target.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-kills",
+    "text": "Same game, Jhin's kill times in seconds: 85.77, 133.44, 275.99, 398.64, 454.17, 536.67, 550.31, 563.0, 567.38, 679.72, 848.19, 851.97, 901.92, 1117.15, 1189.41, 1274.05, 1392.41, 1728.34, 2068.88, 2224.0, 2560.01. Two double kills: 563.0 to 567.38 and 848.19 to 851.97. Four kills between 536.67 and 567.38.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-465716874, CHAMPION_KILL events with Jhin as killer (the sanitized copy made 2026-11-28 from the running client's /lol-match-history/v1/game-timelines/465716874, no player names). Header DOUBLE_KILLS 2, TRIPLE_KILLS 0. A double kill is two kills within 10 seconds (the gaps 536.67 to 550.31 and 550.31 to 563.0 are longer).",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-build",
+    "text": "Same game, Jhin's augments: Bouncing Bees, Scopier Weapons, BEES!!!, Jeweled Bracelet. Items at the end: The Collector, Gluttonous Greaves, Infinity Edge, Lord Dominik's Regards, Blade of The Ruined King, Serpent's Fang.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Jhin PLAYER_AUGMENT_1-4 = 3048, 1071, 3086, 3123 (mapped through data/internal/augments.json cdragon.rosterId by site_augments: bouncing-bees, scopier-weapons, bees, jeweled-bracelet); ITEM0-5 = 6676/3008/3031/3036/3153/6695 (slot order; ITEM6 220013 left out). English names from public/data/augments.json and public/data/items.json. The order the augments were picked in and when is not in the file.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-passive-en",
+    "text": "Whisper (Jhin's passive): his hand cannon fires 4 times before reloading. The 4th shot always critically strikes and deals an additional 15% / 20% / 25% (level 1 / 6 / 11) of the target's missing health as physical damage. Jhin gains bonus Attack Damage that scales with his level, bonus Attack Speed and Critical Strike Chance. His critical strikes deal 25% less damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: spells.jhin.P (MaxAmmo 4, FourthShotExecutePercent 15/20/25 at levels 1/6/11, TotalADPercent scaling with level, bonus_attack_speed and crit_chance, CritReductionPercent 25). Ability name from public/data/abilities.json. The size of the bonus Attack Damage is not quoted.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-r-en",
+    "text": "Curtain Call (Jhin's ultimate): he sets up and fires 4 super shots; each deals more physical damage the more health the first champion hit is missing. The fourth shot critically strikes for 200% damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: spells.jhin.R (4 shots, DamageCalc to MaxIncreaseCalc by percentage missing health, FourthShotMultiplier 200). Ability name from public/data/abilities.json.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-crit-items-en",
+    "text": "The Collector: 50 Attack Damage, 10 Lethality, 25% Critical Strike Chance; your damage executes champions below 5% Health. Infinity Edge: 75 Attack Damage, 25% Critical Strike Chance, 30% Critical Strike Damage. Lord Dominik's Regards: 35 Attack Damage, 35% Armor Penetration, 25% Critical Strike Chance; up to 15% bonus damage against champions based on their bonus Health.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: items 6676, 3031, 3036 (stats and passive text).",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-bracelet-en",
+    "text": "Jeweled Bracelet (gold augment): one of the champion's abilities can critically strike for 45% increased damage, and you gain 25% Critical Strike Chance.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: augments.JeweledBracelet (\"<SpellName> can Critically Strike for 45% increased damage. Gain 25% Critical Strike Chance.\"). GAP: the ability named on the card is filled in live per champion and is not in our data; the wiki says the ultimate and that the augment does nothing extra when the ultimate can already crit (wiki, not checked). No line may name the ability or say how it combines with Curtain Call's own fourth-shot crit. No card is redrawn for this augment, because the in-game card names the ability.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-crit-chance",
+    "text": "Critical Strike Chance on this build, added up from Riot's numbers: The Collector 25% + Infinity Edge 25% + Lord Dominik's Regards 25% + Jeweled Bracelet 25% = 100% (our arithmetic, not read in game).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our arithmetic from the numbers in jh96-crit-items-en and jh96-bracelet-en; final items and augments from jh96-build. The replay never shows the stats panel for another player, so the in-game value was not read. When each piece was bought or picked is not known, so this is the end-of-game build only.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-bees-en",
+    "text": "Bouncing Bees (prismatic augment): after using an ability, your next attack bounces to the nearest enemy. Quest: bounce attacks onto enemy champions. Reward: +30 AD and an extra bounce per quest level. BEES!!! (gold augment): every 15 to 10 seconds (by level), your next ability hit on an enemy champion throws a beehive; it explodes and bees swarm nearby enemy champions, slowing them by 20% and dealing magic damage over 2 seconds; bees apply On-Hit effects at 40% effectiveness.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: augments.BouncingBees (ADPerMilestone 30) and augments.BEES (Calc_Cooldown 15 to 10 by level, Calc_Slow 20%, Damage_Duration 2, Calc_OnHit_Efficacy 40%). Rarity from public/data/augments.json. How many quest levels this Jhin finished is not in the replay file.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-scopier-gap",
+    "text": "Scopier Weapons (gold augment): gain Attack Range. Riot's text carries two values, 150 and 100.05, and does not say which a ranged champion gets; the amount is not quoted anywhere in the cut and no card is redrawn.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-11-29: augments.ARAM_ScopierWeapons (\"Gain {split: 150 | 100.05} Attack Range.\"). The wiki says 200 / 100, which disagrees. GAP: read the number off the in-game card.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-deaths",
+    "text": "Same game, Jhin's death times in seconds: 108.05, 224.84, 333.25, 490.24, 631.09, 747.78, 804.78, 913.25, 981.37, 1054.95, 1137.48, 1225.8, 1293.17, 1342.02, 1447.94, 1513.43, 1577.56, 1645.5, 1732.08, 1801.08, 1894.66, 1964.15, 2081.86, 2241.53, 2360.08, 2487.83, 2559.91, 2629.26, 2691.87 (29 deaths). His first death is 22 seconds after his first kill (85.77). His last kill (2560.01) is timed 0.1 seconds after his own death at 2559.91.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-465716874, CHAMPION_KILL events with Jhin as victim (the sanitized copy made 2026-11-28, champion names only, no player identifiers). The count of 29 matches NUM_DEATHS in the replay file's end-of-game stats. Not measured in game by us.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
   }
 ]
