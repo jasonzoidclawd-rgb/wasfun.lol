@@ -40,6 +40,19 @@ class ReplayFollowTest(unittest.TestCase):
         self.assertEqual(body["fieldOfView"][0]["value"], rf.FOV)
         self.assertEqual(body["cameraRotation"][-1]["value"]["y"], 56.0)
 
+    def test_the_replay_opens_in_the_locale_asked_for(self):
+        from pathlib import Path
+        from unittest import mock
+
+        with mock.patch.object(rf.subprocess, "Popen") as popen, \
+                mock.patch.object(rf.rc, "rofl_for", return_value=Path("/r/TW2-1.rofl")), \
+                mock.patch.object(rf.rc, "wait_for", return_value=True), \
+                mock.patch.object(rf.time, "sleep"):
+            rf.launch("1", "en_US")
+            rf.launch("1")
+        self.assertIn("-Locale=en_US", popen.call_args_list[0].args[0])
+        self.assertIn("-Locale=zh_TW", popen.call_args_list[1].args[0])
+
 
 if __name__ == "__main__":
     unittest.main()

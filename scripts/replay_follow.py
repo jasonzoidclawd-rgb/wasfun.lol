@@ -17,7 +17,7 @@ So the camera is flown instead:
    froze the game on 16.22).
 
     python3 scripts/replay_follow.py calibrate <gameId>
-    python3 scripts/replay_follow.py record <gameId> <champion> 296-330 1164-1186 [--score] [--at X,Z]
+    python3 scripts/replay_follow.py record <gameId> <champion> 296-330 1164-1186 [--score] [--at X,Z] [--locale en_US]
 """
 from __future__ import annotations
 
@@ -125,8 +125,8 @@ def champion_keys_by_participant(detail: dict) -> dict:
     return {p["participantId"]: by_id.get(p["championId"], set()) for p in detail["participants"]}
 
 
-def launch(game: str) -> subprocess.Popen:
-    proc = subprocess.Popen(rc.direct_launch_command(BASE, rc.rofl_for(game), "zh_TW"), cwd=str(BASE / "Game"),
+def launch(game: str, locale: str = "zh_TW") -> subprocess.Popen:
+    proc = subprocess.Popen(rc.direct_launch_command(BASE, rc.rofl_for(game), locale), cwd=str(BASE / "Game"),
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not rc.wait_for(lambda: _answers(), 180):
         proc.kill()
@@ -156,7 +156,7 @@ def play(t0: float, t1: float, sample) -> list:
 def cmd_calibrate(args) -> int:
     timeline = json.loads((WORK / f"timeline-{args.game}.json").read_text())
     keys = champion_keys_by_participant(json.loads((WORK / f"detail-{args.game}.json").read_text()))
-    proc = launch(args.game)
+    proc = launch(args.game, args.locale)
     try:
         rotation = call("/replay/render")["cameraRotation"]
         ground, screen = [], []
@@ -192,7 +192,8 @@ def cmd_record(args) -> int:
     cal = json.loads((WORK / f"calib-{args.calib}.json").read_text())["high"]
     to_ground, rotation = np.linalg.inv(np.array(cal["H"])), cal["rot"]
     rc.require_summoner_names_hidden(rc.game_cfg_for(BASE))
-    out = WORK / "clips-follow" / args.game
+    # another language gets its own folder, so it never replaces the zh_TW clip of the same window
+    out = WORK / ("clips-follow" if args.locale == "zh_TW" else f"clips-follow-{args.locale}") / args.game
     out.mkdir(parents=True, exist_ok=True)
     target = rc._key(args.champion)
     offset = list(OFFSET)
@@ -207,7 +208,7 @@ def cmd_record(args) -> int:
                 return (x, y) if x < 1e6 else None  # dead, or invisible (Vayne's Tumble in Final Hour)
 
     report = []
-    proc = launch(args.game)
+    proc = launch(args.game, args.locale)
     try:
         call("/replay/render", {**rc.render_settings(True, False, args.score), "cameraAttached": False})
         for window in args.windows:
@@ -274,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--group", action="store_true", help="follow the middle of all champions on screen instead")
     r.add_argument("--at", help="hold the camera on ground point X,Z (timeline x,y) instead of following")
     r.add_argument("--calib", default="465747846", help="game whose calibration to use (same map)")
+    for p in (c, r):
+        p.add_argument("--locale", default="zh_TW", help="game language, e.g. en_US (its files must be in the copy)")
     args = ap.parse_args(argv)
     return cmd_calibrate(args) if args.cmd == "calibrate" else cmd_record(args)
 
