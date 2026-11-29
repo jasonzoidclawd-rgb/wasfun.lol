@@ -92,15 +92,7 @@
       "seconds": 8.6,
       "transition": "flash",
       "say": "Rewind. Kill number one, two minutes in. [[c:ez30-running]]",
-      "sub": "Rewind. Kill *#1* at 2:04 [[c:ez30-running]]",
-      "zoom": {
-        "at": 5.5,
-        "scale": 1.9,
-        "focus": [
-          0.5,
-          0.22
-        ]
-      }
+      "sub": "Rewind. Kill *#1* at 2:04 [[c:ez30-running]]"
     },
     {
       "kind": "clip",
@@ -295,7 +287,7 @@
       "sub": "*From Downtown*: hit from *600+* away, delayed explosion [[c:ez30-running]] [[c:ez30-augments-en]]",
       "graphic": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questbangbang_small.png",
-        "text": "600+ away: explosion [[c:ez30-augments-en]]",
+        "text": "delayed damaging explosion [[c:ez30-augments-en]]",
         "at": 0.4
       }
     },
