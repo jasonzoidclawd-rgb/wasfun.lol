@@ -2625,9 +2625,9 @@
   },
   {
     "id": "ez30-build",
-    "text": "Ezreal's items when the game ended: Lord Dominik's Regards, Essence Reaver, Infinity Edge, Endless Hunger, Gluttonous Greaves, and item 3042 (35 Attack Damage and 1,000 Mana in Riot's stats; Manamune, item 3004, has 35 and 500). Essence Reaver, Infinity Edge and Lord Dominik's Regards each give 25% critical strike chance. GAP: item 3042 has no name keyed by id in our data, so the cut does not name it until the name is read off the in-game item bar.",
+    "text": "Ezreal's items when the game ended: Muramana, Lord Dominik's Regards, Essence Reaver, Infinity Edge, Endless Hunger, Gluttonous Greaves. Muramana gives 35 Attack Damage, 1,000 Mana and 15 Ability Haste, and 2% of maximum Mana as bonus Attack Damage. Essence Reaver, Infinity Edge and Lord Dominik's Regards each give 25% critical strike chance.",
     "source_kind": "riot_game_data",
-    "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal ITEM0 to ITEM6 = 3042, 3036, 3508, 3031, 2517, 3008, 220013. Names by id from public/data/items.json (3036, 3508, 3031, 2517, 3008; 3042 is absent there); 220013 is the Poro snack slot. Stats and crit chance from the items' en_US text in public/data/game-tooltips/en.json. When each item was bought is not in the match data.",
+    "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal ITEM0 to ITEM6 = 3042, 3036, 3508, 3031, 2517, 3008, 220013. Names by id from public/data/items.json (3036, 3508, 3031, 2517, 3008); 3042 is absent there, so its name and stats are from Riot's 16.23 item data, raw.communitydragon.org/16.23/plugins/rcp-be-lol-game-data/global/default/v1/items.json id 3042 (name Muramana, built from nothing: it is the upgraded Manamune, item 3004), read 2026-11-29. 220013 is the Poro snack slot. Crit chance from the items' en_US text in public/data/game-tooltips/en.json. When each item was bought, and when Manamune became Muramana, is not in the match data.",
     "checked_at": "2026-11-29",
     "patch": "26.23"
   }
