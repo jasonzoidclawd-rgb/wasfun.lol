@@ -287,6 +287,11 @@ def cmd_record(args) -> int:
                 grid, xs, zs, _ = smooth_track([(t, None if s == DEAD else s) for t, s in rows], np.eye(3), (0.0, 0.0),
                                                start - 3, end + 3)
                 seen = seen_share(rows)
+            # the champion's level and items as the scan ended (about end + 3 s): the match timeline of a
+            # Mayhem game has no item events, so this is the only dated record of the build
+            state = next(({"time": call("/replay/playback")["time"], "level": p.get("level"),
+                           "items": [i.get("itemID") for i in p.get("items", [])]}
+                          for p in call("/liveclientdata/playerlist") if champion_key(p) == target), None)
             for _ in range(0 if args.at else 3):
                 call("/replay/sequence", flight(grid, xs, zs, offset, rotation))
                 d = [(s[0] - CENTRE[0], s[1] - CENTRE[1]) for _, s in play(start, end, target_point) if s]
@@ -319,7 +324,7 @@ def cmd_record(args) -> int:
                     subprocess.run(rc.salvage_command(stuck, clip_dir / stuck.name.replace(".webm.tmp", "-salvaged.webm")), check=False)
                 clips = [str(p) for p in sorted(clip_dir.glob("*.webm"))]
                 print(window, "recorded", len(clips), flush=True)
-            report.append({"window": window, "scan_seen": seen, "centre_check": checks, "offset": offset[:], "clips": clips,
+            report.append({"window": window, "scan_seen": seen, "centre_check": checks, "offset": offset[:], "clips": clips, "state": state,
                            "track": {"t": grid.tolist(), "x": xs.round().tolist(), "z": zs.round().tolist()}})
     finally:
         proc.kill()
