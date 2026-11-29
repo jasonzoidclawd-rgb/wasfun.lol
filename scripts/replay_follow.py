@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import socket
 import ssl
 import subprocess
 import sys
@@ -55,7 +56,13 @@ _ctx = ssl._create_unverified_context()
 def call(path: str, body: dict | None = None):
     req = urllib.request.Request(API + path, data=None if body is None else json.dumps(body).encode(),
                                  method="GET" if body is None else "POST", headers={"Content-Type": "application/json"})
-    return json.loads(urllib.request.urlopen(req, context=_ctx, timeout=5).read() or b"null")
+    for tries_left in (3, 2, 1, 0):
+        try:
+            return json.loads(urllib.request.urlopen(req, context=_ctx, timeout=15).read() or b"null")
+        except socket.timeout:  # the replay is busy (a seek back, a clip being closed), not gone
+            if not tries_left:
+                raise
+            time.sleep(2)
 
 
 def fit_h(ground: list, screen: list) -> np.ndarray:
