@@ -3665,5 +3665,400 @@
   "not_formula": "命定武器留在哪件裝備上是位置，不是數值；看哪件裝備升級即可判定",
   "patch": "26.23",
   "checked_at": "2026-11-28"
+ },
+ {
+  "id": "erdeng-6b0a8943-gp-ult-jeweled-crit-8x",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0a894300000000250115ed",
+  "url": "https://www.xiaohongshu.com/explore/6b0a894300000000250115ed",
+  "t": "0:19",
+  "claim": "船長拿寶石手套、寶石手鍊和狂暴一擊，再出無盡，大招每一波都能暴擊，總共約 8 倍傷害。",
+  "champion": "gangplank",
+  "augment": "jeweled-bracelet",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-bracelet / jeweled-gauntlet wikiDescription",
+    "note": "wiki：兩張一起拿時暴擊可同時判定、暴傷用加法疊，總倍率 100% + 2 ×（45% + 額外暴傷）。無盡 +30%、狂暴一擊 +35% 加上攻速轉換 x：加法 = 3.2 + 2x，要到 8 倍需 x = 2.4（240% 額外暴傷，攻速要極高）；相乘 = (2.10 + x)²，x = 0.73 就到 8 倍。8 倍只在相乘時才說得通，和 V22 同一題；V72 用船長測"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_JeweledGauntlet / JeweledBracelet / BigShot; cdragon-item-latest.json 3031; cdragon-champion-latest.json GangplankR",
+    "note": "兩張 CritDamage 1.45、各 +25% 暴擊率（手套另加每 100 AP 4.5%）；狂暴一擊 +35% 暴傷、攻速 75% 以每 1% 換 0.67% 暴傷；無盡 +30% 暴傷 +25% 暴擊；船長大招 12 波、每波 40/70/100 + 0.1 AP 魔法傷害。缺口：持續範圍的大招每一波能不能被寶石暴擊，我們的檔案沒寫（wiki 對持續範圍傷害另有註記）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "大招波次不會被寶石暴擊",
+    "formula": "最大波 ÷ 最小波 = 1",
+    "expected": 1.0
+   },
+   {
+    "hypothesis": "照 wiki：兩次暴擊加法疊",
+    "formula": "1 + 2 × (0.45 + 0.30)",
+    "expected": 2.5
+   },
+   {
+    "hypothesis": "照影片：兩次暴擊相乘",
+    "formula": "1.75 × 1.75",
+    "expected": 3.06
+   }
+  ],
+  "measure": "V72：船長只出無盡、拿寶石手鍊 + 寶石手套（不拿狂暴一擊），大招放在木樁上，讀最大一波 ÷ 最小一波",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "erdeng-6b0a8943-gp-crit-ult-build",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0a894300000000250115ed",
+  "url": "https://www.xiaohongshu.com/explore/6b0a894300000000250115ed",
+  "t": "0:21",
+  "claim": "寶石大招流船長的出裝：公理圓弧、殘疫、無盡之刃、獵魔人弩箭、視界專注，加一件沒辨認出的 2700 金裝。",
+  "champion": "gangplank",
+  "augment": "jeweled-gauntlet",
+  "kind": "build",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 6696 / 3118 / 3031 / 2512 / 4628; public/data/items.json icon",
+    "note": "影片裝備欄沒寫名字，用圖示對 CommunityDragon 圖示加價格辨認：6696 公理圓弧 2750（大招急速退還）、3118 殘疫 2700（+20 大招急速）、3031 無盡 3500（+25% 暴擊 +30% 暴傷）、2512 獵魔人弩箭 2650（+25% 暴擊、+30 大招急速）、4628 視界專注 2700。第 5 格紫綠圖示像蛻生但標 2700（蛻生 3000），沒辨認出：缺口。算出來（未驗證）：無盡 + 弩箭 + 兩張寶石暴擊率合計 100%，大招每一波都會暴擊；是否最好用沒驗過"
+   }
+  ],
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "erdeng-6b0a8943-gp-archmage-barrel-ult-loop",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0a894300000000250115ed",
+  "url": "https://www.xiaohongshu.com/explore/6b0a894300000000250115ed",
+  "t": "0:32",
+  "claim": "船長拿大法師，再加無限循環或靈光一閃堆高技能急速，火藥桶和大招會互相刷新冷卻，大招幾乎能一直放。",
+  "champion": "gangplank",
+  "augment": "archmage",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json archmage / infinite-recursion / eureka wikiDescription",
+    "note": "大法師退的是「隨機另一招」，不是固定 E、R 互刷。無限循環 +60 急速、每次參與擊殺 +3；靈光一閃 = 30% AP 轉急速。退的是基礎還是急速後冷卻看 V31"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json gangplank; data/internal/cdragon-champion-latest.json GangplankE",
+    "note": "算出來（未驗證）：大招 3 級基礎冷卻 120 秒，放一次給別招退 36 秒；Q 4.5 秒每放一次退 1.35 秒、W 5 級 14 秒退 4.2 秒，各只有 1/3 機會落在大招上。火藥桶是充能技，我們只有 CooldownBetweenBarrels 0.5 秒，充能時間沒有（缺口，和 V41 同一題）：用 0.5 秒算每放一桶只退 0.15 秒，桶子刷不了大招"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "大法師退「基礎」冷卻",
+    "formula": "Q 4.5 × 0.3",
+    "expected": 1.35
+   },
+   {
+    "hypothesis": "大法師退急速後冷卻（面板 100 急速）",
+    "formula": "4.5 × 100/(100+100) × 0.3",
+    "expected": 0.68
+   }
+  ],
+  "measure": "V31 / V41：船長拿大法師、面板急速 100，大招冷卻中連放 Q，退到大招時記大招冷卻跳掉幾秒（1.35 = 基礎、0.68 = 急速後）；再放火藥桶記一次（≈ 0.3 × 充能秒數 = 用充能時間、0.15 = 用 0.5 秒施放冷卻）",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "erdeng-6b0a8943-gp-archmage-build",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0a894300000000250115ed",
+  "url": "https://www.xiaohongshu.com/explore/6b0a894300000000250115ed",
+  "t": "0:39",
+  "claim": "無限大招流船長的出裝：殘疫、蛻生、滅世者的死亡之帽、影焰、視界專注、蘭德里的折磨。",
+  "champion": "gangplank",
+  "augment": "archmage",
+  "kind": "build",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3118 / 3137 / 3089 / 4645 / 4628 / 6653",
+    "note": "圖示 + 價格對過 CommunityDragon 26.23：殘疫 2700（15 急速 +20 大招急速）、蛻生 3000（20 急速）、死帽 3500、影焰 3200、視界專注 2700（25 急速）、蘭德里 3000，六件都和影片裝備欄的價格一致。裝備急速合計 60 + 20 大招急速（我們算的）；是否最好用沒驗過"
+   }
+  ],
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "fytzjy-WGmIEdTGp8w-big-shot-as-conversion",
+  "creator": "fytzjy",
+  "video_id": "WGmIEdTGp8w",
+  "url": "https://www.youtube.com/watch?v=WGmIEdTGp8w",
+  "t": "0:12",
+  "claim": "狂暴一擊：+35% 暴擊傷害、+25% 額外攻擊力，並把「額外攻速」的 75% 以每 1% 攻速換約 0.7% 暴傷轉成暴擊傷害。",
+  "champion": null,
+  "augment": "big-shot",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BigShot",
+    "note": "Calc_Bonus_Crit_Damage 0.35、Calc_Bonus_AD 0.25、Calc_Percent_AS_To_Convert 0.75、ConversionCritNum 0.0067（影片的 0.7 是 0.67 四捨五入）。tooltip 只寫「你攻速的 75%」，沒說額外還是總攻速"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json big-shot wikiDescription",
+    "note": "wiki 寫的是「總攻速」的 75%，影片說「攻速加成」的 75%，兩者在 0 額外攻速時就不同：缺口，V73"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "照 wiki：換的是總攻速",
+    "formula": "35 + 0.75 × 62.5 × 0.67",
+    "expected": 66.4
+   },
+   {
+    "hypothesis": "照影片：換的是額外攻速",
+    "formula": "35 + 0.75 × 0 × 0.67",
+    "expected": 35.0
+   }
+  ],
+  "measure": "V73：伊澤瑞爾 1 級、不買裝、不帶加攻速的符文（基礎攻速 0.625、額外攻速 0），拿狂暴一擊後讀面板的額外暴擊傷害（66.4 = 總攻速、35 = 額外攻速）",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "fytzjy-WGmIEdTGp8w-big-shot-crit-build",
+  "creator": "fytzjy",
+  "video_id": "WGmIEdTGp8w",
+  "url": "https://www.youtube.com/watch?v=WGmIEdTGp8w",
+  "t": "0:53",
+  "claim": "狂暴一擊的出裝：育恩塔爾荒野箭、無盡之刃、多米尼克領主的致意、獵魔人弩箭、海克斯注力剛壁、無窮飢渴；前四件剛好湊滿 100% 暴擊。",
+  "champion": null,
+  "augment": "big-shot",
+  "kind": "build",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3032 / 3031 / 3036 / 2512 / 3073 / 2517",
+    "note": "荒野箭（疊到 25%）、無盡 25%、多米尼克 25%、弩箭 25% = 100% 暴擊（我們算的）；弩箭與剛壁各 +30 大招急速、弩箭在本來就會暴擊的普攻改加 15% 真實傷害、剛壁放大後加攻速、無窮飢渴依額外攻擊力給急速，都和影片說法一致。「大穿甲」當成多米尼克（25% 暴擊才湊得到 100%）、「鋼臂」當成海克斯注力剛壁是我們的對照，沒看到裝備欄。是否最好用沒驗過"
+   }
+  ],
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "xianyanbao-7YxjCWg1WqE-thresh-bees-flay",
+  "creator": "xianyanbao",
+  "video_id": "7YxjCWg1WqE",
+  "url": "https://www.youtube.com/watch?v=7YxjCWg1WqE",
+  "t": "0:22",
+  "claim": "瑟雷西拿小蜜蜂！！！時，蜜蜂 4 跳都會帶 E 被動鞭笞：第一跳是滿額（靈魂 ×1.7 + 攻擊力加成），後三跳是最低值（靈魂 ×1.7），而且不吃蜜蜂 40% 攻擊特效的折扣。",
+  "champion": "thresh",
+  "augment": "bees",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BEES; cdragon-champion-latest.json ThreshE",
+    "note": "小蜜蜂 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "照影片：蜜蜂帶的鞭笞是全額",
+    "formula": "第一跳鞭笞 ÷ 普攻鞭笞 = 1",
+    "expected": 1.0
+   },
+   {
+    "hypothesis": "蜜蜂的鞭笞吃 40% 攻擊特效效果",
+    "formula": "0.4 × 普攻鞭笞",
+    "expected": 0.4
+   },
+   {
+    "hypothesis": "蜜蜂不會觸發鞭笞",
+    "formula": "0",
+    "expected": 0.0
+   }
+  ],
+  "measure": "V74：瑟雷西 E 1 級、不普攻 10 秒充滿鞭笞，用 Q 命中機器人觸發蜂巢，讀蜜蜂第一跳多出的魔法傷害；再等 10 秒普攻同一個機器人讀鞭笞，兩者相除",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "xianyanbao-7YxjCWg1WqE-bees-damage-scaling",
+  "creator": "xianyanbao",
+  "video_id": "7YxjCWg1WqE",
+  "url": "https://www.youtube.com/watch?v=7YxjCWg1WqE",
+  "t": "0:48",
+  "claim": "小蜜蜂！！！的傷害是魔法傷害，但吃攻擊力加成，也吃法強。",
+  "champion": null,
+  "augment": "bees",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BEES Calc_Damage",
+    "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致；只是我們的檔案"
+   }
+  ],
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "xianyanbao-res_k4zEU3A-elise-w-e-cooldown",
+  "creator": "xianyanbao",
+  "video_id": "res_k4zEU3A",
+  "url": "https://www.youtube.com/watch?v=res_k4zEU3A",
+  "t": "0:23",
+  "claim": "伊莉絲的 W 滿級冷卻 12 秒，人形 E（盤纏蛛絲）1 級也是 12 秒，所以 E 只點 1 級、W 點滿。",
+  "champion": "elise",
+  "augment": "archmage",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json elise",
+    "note": "W 每一級都是 12 秒（不只滿級），E 12/11.5/11/10.5/10，1 級 12 秒、暈眩 1.6 秒（CDragon BaseStunDuration），和影片一致；只是我們的檔案"
+   }
+  ],
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "xianyanbao-res_k4zEU3A-elise-archmage-e-rank1",
+  "creator": "xianyanbao",
+  "video_id": "res_k4zEU3A",
+  "url": "https://www.youtube.com/watch?v=res_k4zEU3A",
+  "t": "0:12",
+  "claim": "伊莉絲拿大法師、技能急速堆到約 200，E 只點 1 級，靠大法師退冷卻就能一直用繭暈人。",
+  "champion": "elise",
+  "augment": "archmage",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json archmage wikiDescription; public/data/abilities.json elise",
+    "note": "算出來（未驗證）：退基礎冷卻時 E 1 級每放一次給隨機另一招退 3.6 秒（5 級 3 秒），點 1 級才有道理；退急速後冷卻時 200 急速下只退 1.2 秒，點幾級差不多。200 急速下繭冷卻 4 秒、暈 1.6 秒，「一直暈」還要別招的退還剛好落在 E 上（隨機）。基礎還是急速後看 V31"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "大法師退「基礎」冷卻",
+    "formula": "12 × 0.3",
+    "expected": 3.6
+   },
+   {
+    "hypothesis": "大法師退急速後冷卻（200 急速）",
+    "formula": "12 × 100/300 × 0.3",
+    "expected": 1.2
+   }
+  ],
+  "measure": "V31：伊莉絲拿大法師、面板急速 200，Q 在冷卻時放 1 級 E，讀 Q（或 W）冷卻跳掉幾秒",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "pobe-1MZ4XAiUo8w-wukong-q-bouncing-bees",
+  "creator": "pobe",
+  "video_id": "1MZ4XAiUo8w",
+  "url": "https://www.youtube.com/watch?v=1MZ4XAiUo8w",
+  "t": "0:00",
+  "claim": "悟空拿彈跳蜜蜂時，Q 強化的那一下普攻傷害會整個彈給下一個敵人。",
+  "champion": "monkeyking",
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription; cdragon-champion-latest.json MonkeyKingDoubleAttack",
+    "note": "標題與卡面字幕：強化普攻的傷害「原樣」彈出去（韓文由我們讀，無母語校對）。wiki 寫彈跳 = 觸發那次普攻傷害的 60%；悟空 Q 是放技能後的下一次普攻，剛好就是觸發彈跳的那下，但 Q 的額外傷害（1 級 20 + 0.5 額外攻擊力）算不算進「那次普攻的傷害」檔案沒寫：V75。同類問題 V58、V62"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "照標題：整發原樣彈出",
+    "formula": "彈跳 ÷ 主目標 = 1",
+    "expected": 1.0
+   },
+   {
+    "hypothesis": "照 wiki：整發（含 Q 額外傷害）的 60%",
+    "formula": "0.6 × (66 + 20) ÷ (66 + 20)",
+    "expected": 0.6
+   },
+   {
+    "hypothesis": "只彈普通普攻那段的 60%",
+    "formula": "0.6 × 66 ÷ (66 + 20)",
+    "expected": 0.46
+   }
+  ],
+  "measure": "V75：悟空 1 級（攻擊力 66）、Q 1 級、不買裝，對兩個並排同護甲的敵方機器人放 Q 打其中一個，讀彈跳傷害 ÷ 主目標傷害",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "aram-snowball-xArbBCH3cLs-bouncing-bees-tower",
+  "creator": "aram-snowball",
+  "video_id": "xArbBCH3cLs",
+  "url": "https://www.youtube.com/watch?v=xArbBCH3cLs",
+  "t": "0:00",
+  "claim": "普攻防禦塔也會讓彈跳蜜蜂彈出去（留言）。",
+  "champion": null,
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "wiki 寫蜜蜂從「主目標」彈到 700 內最近的敵方英雄，沒說塔算不算主目標；和 V27 同一題，這是留言的說法（韓文由我們讀，無母語校對），19 分鐘影片本身的語音沒讀（缺口）"
+   }
+  ],
+  "not_formula": "彈不彈得出去是有或沒有，V27 看塔下的敵方機器人有沒有被蜜蜂打到即可",
+  "checked_at": "2026-11-29"
+ },
+ {
+  "id": "midu-dzg-BV1SD17zcEBu-jeweled-multiplicative",
+  "creator": "midu-dzg",
+  "video_id": "BV1SD17zcEBu",
+  "url": "https://www.bilibili.com/video/BV1SD17zcEBu",
+  "t": "0:00",
+  "claim": "寶石手套和寶石手鍊的暴傷不是加在一起，而是分開相乘：基礎傷害 × 手套增傷 × 手鍊增傷；有人實測瑟菈紛大招約 2.7 倍（留言）。",
+  "champion": "seraphine",
+  "augment": "jeweled-bracelet",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-bracelet / jeweled-gauntlet wikiDescription",
+    "note": "wiki 寫加法：100% + 2 ×（45% + 額外暴傷）。2.7 倍兩種都湊得出來：相乘要 19% 額外暴傷、加法要 40%，留言沒說裝備，所以分不出來。實測是別人做的、我們沒看到，和 V22 / V72 同一題；影片本身沒字幕，語音沒讀（缺口）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "照 wiki：加法",
+    "formula": "1 + 2 × (0.45 + 0.30)",
+    "expected": 2.5
+   },
+   {
+    "hypothesis": "照留言：相乘",
+    "formula": "1.75 × 1.75",
+    "expected": 3.06
+   }
+  ],
+  "measure": "V22：只出無盡（+30% 暴傷）、拿兩張寶石，對同一木樁放大，暴擊兩次那下 ÷ 沒暴擊那下",
+  "checked_at": "2026-11-29"
  }
 ]
