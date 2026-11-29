@@ -42,6 +42,15 @@ export function createTelemetryDeps(): TelemetryDeps {
       return { deviceToken };
     },
 
+    recordDeviceVersion: async (deviceId, overlayVersion) => {
+      const service = createServiceClient();
+      const { error } = await service
+        .from("devices")
+        .update({ overlay_version: overlayVersion, last_seen_at: new Date().toISOString() })
+        .eq("id", deviceId);
+      if (error) throw new Error(`device version write failed: ${error.message}`);
+    },
+
     gamesInLastDay: async (deviceId) => {
       const service = createServiceClient();
       const since = new Date(Date.now() - 24 * 3600_000).toISOString();
