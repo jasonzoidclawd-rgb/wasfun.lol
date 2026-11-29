@@ -66,7 +66,7 @@
         "es": [
           "Antes de elegir el aumento, pon el objeto legendario válido que quieras mejorar en la ranura 1.",
           "Cada derribo en los 3 segundos tras dañar al enemigo añade 200 de oro en estadísticas a un objeto, repartido a partes iguales: cuantas menos estadísticas tenga el objeto, más crece cada una.",
-          "Un objeto de dos estadísticas como el Báculo del Vacío gana unos 5 de PH y un 0.9% de penetración mágica por derribo, y ya no se puede vender."
+          "Un objeto de dos estadísticas como el Báculo del Vacío gana unos 5 de Poder de Habilidad y un 0.9% de penetración mágica por derribo, y ya no se puede vender."
         ],
         "fr": [
           "Avant de choisir l’optimisation, placez l’objet légendaire éligible que vous voulez améliorer dans l’emplacement 1.",
@@ -81,7 +81,7 @@
         "pt-BR": [
           "Antes de escolher o aprimoramento, coloque o item lendário elegível que quer melhorar no espaço 1.",
           "Cada eliminação em até 3 segundos após causar dano adiciona 200 de ouro em atributos a um item, divididos igualmente entre seus atributos: quanto menos atributos o item tem, mais cada um cresce.",
-          "Um item de dois atributos como o Cajado do Vazio ganha cerca de 5 de PdH e 0,9% de Penetração Mágica por eliminação, e não pode mais ser vendido."
+          "Um item de dois atributos como o Cajado do Vazio ganha cerca de 5 de Poder de Habilidade e 0,9% de Penetração Mágica por eliminação, e não pode mais ser vendido."
         ],
         "ru": [
           "Прежде чем выбрать аугментацию, положите подходящий легендарный предмет, который хотите усилить, в ячейку 1.",
@@ -376,7 +376,7 @@
         ],
         "es": [
           "Golpear a un campeón enemigo con una habilidad lanza una colmena que envuelve en abejas a los campeones enemigos en un radio de 425 durante 2 segundos, cada 15 a 10 segundos (según el nivel).",
-          "El enjambre inflige de 75 a 140 de daño mágico (+150% del daño de ataque adicional, +70% del PH) en esos 2 segundos y ralentiza un 20%.",
+          "El enjambre inflige de 75 a 140 de daño mágico (+150% del daño de ataque adicional, +70% del Poder de Habilidad) en esos 2 segundos y ralentiza un 20%.",
           "Las abejas aplican efectos al impacto con un 40% de eficacia 4 veces, así que los objetos con efectos al impacto rinden más en cada enjambre."
         ],
         "fr": [
@@ -391,7 +391,7 @@
         ],
         "pt-BR": [
           "Atingir um Campeão inimigo com uma habilidade arremessa uma colmeia que envolve os Campeões inimigos num raio de 425 em abelhas por 2 segundos, a cada 15 a 10 segundos (com base no nível).",
-          "O enxame causa de 75 a 140 de Dano Mágico (+150% do Dano de Ataque adicional, +70% do PdH) nos 2 segundos e causa 20% de Lentidão.",
+          "O enxame causa de 75 a 140 de Dano Mágico (+150% do Dano de Ataque adicional, +70% do Poder de Habilidade) nos 2 segundos e causa 20% de Lentidão.",
           "As abelhas aplicam efeitos de contato com 40% de eficácia 4 vezes, então itens com efeitos de contato rendem mais a cada enxame."
         ],
         "ru": [
@@ -470,7 +470,7 @@
         ],
         "es": [
           "Todas tus habilidades pueden asestar golpes críticos que infligen un 145% del daño más tu daño de golpe crítico adicional.",
-          "Ganas un 25% de probabilidad de crítico más un 4.5% por cada 100 de PH: con 400 de PH tus habilidades asestan golpes críticos un 43% de las veces sin contar objetos.",
+          "Ganas un 25% de probabilidad de crítico más un 4.5% por cada 100 de Poder de Habilidad: con 400 de Poder de Habilidad tus habilidades asestan golpes críticos un 43% de las veces sin contar objetos.",
           "Las habilidades que ya pueden asestar golpes críticos conservan sus propias reglas de crítico."
         ],
         "fr": [
@@ -485,7 +485,7 @@
         ],
         "pt-BR": [
           "Todas as suas habilidades podem causar Acerto Crítico, causando 145% de dano mais seu Dano de Acerto Crítico adicional.",
-          "Você recebe 25% de Chance de Acerto Crítico mais 4,5% a cada 100 de PdH: com 400 de PdH suas habilidades dão crítico 43% das vezes sem contar itens.",
+          "Você recebe 25% de Chance de Acerto Crítico mais 4,5% a cada 100 de Poder de Habilidade: com 400 de Poder de Habilidade suas habilidades dão crítico 43% das vezes sem contar itens.",
           "Habilidades que já podem causar acertos críticos mantêm suas próprias regras de crítico."
         ],
         "ru": [
@@ -573,7 +573,7 @@
         ],
         "es": [
           "Mejora una de tus habilidades: los campeones enemigos a los que dañe quedan marcados durante 4 segundos.",
-          "Tu siguiente ataque básico contra un objetivo marcado consume la marca e inflige de 100 a 250 de daño mágico adicional (según el nivel), +70% del daño de ataque adicional y +35% del PH.",
+          "Tu siguiente ataque básico contra un objetivo marcado consume la marca e inflige de 100 a 250 de daño mágico adicional (según el nivel), +70% del daño de ataque adicional y +35% del Poder de Habilidad.",
           "Ese golpe también reduce el enfriamiento actual de la habilidad mejorada en un 65% de su enfriamiento total."
         ],
         "fr": [
@@ -588,7 +588,7 @@
         ],
         "pt-BR": [
           "Aprimora uma das suas habilidades: Campeões inimigos que sofrerem dano dela ficam marcados por 4 segundos.",
-          "Seu próximo ataque básico contra um alvo marcado consome a marca e causa de 100 a 250 de Dano Mágico adicional (com base no nível), +70% do Dano de Ataque adicional e +35% do PdH.",
+          "Seu próximo ataque básico contra um alvo marcado consome a marca e causa de 100 a 250 de Dano Mágico adicional (com base no nível), +70% do Dano de Ataque adicional e +35% do Poder de Habilidade.",
           "Esse golpe também reduz o Tempo de Recarga atual da habilidade aprimorada em 65% do Tempo de Recarga total."
         ],
         "ru": [
@@ -681,8 +681,8 @@
         ],
         "es": [
           "Curar u otorgar escudos a un aliado reúne una Mariposa a tu alrededor, hasta 7.",
-          "Tu siguiente daño a un campeón enemigo lanza todas las Mariposas reunidas hacia él: con las 7, de 275 a 550 de daño mágico en total (según el nivel), +55% del PH, +5.5% de la vida adicional y +16.5 por cada 1% de poder de curación y escudos.",
-          "La primera Mariposa inflige de 50 a 100 (+10% del PH, +1% de la vida adicional, +3 por cada 1% de poder de curación y escudos) y cada una de las siguientes inflige el 75% de eso."
+          "Tu siguiente daño a un campeón enemigo lanza todas las Mariposas reunidas hacia él: con las 7, de 275 a 550 de daño mágico en total (según el nivel), +55% del Poder de Habilidad, +5.5% de la vida adicional y +16.5 por cada 1% de poder de curación y escudos.",
+          "La primera Mariposa inflige de 50 a 100 (+10% del Poder de Habilidad, +1% de la vida adicional, +3 por cada 1% de poder de curación y escudos) y cada una de las siguientes inflige el 75% de eso."
         ],
         "fr": [
           "Soigner ou octroyer un bouclier à un allié rassemble un papillon autour de vous, jusqu'à 7.",
@@ -696,8 +696,8 @@
         ],
         "pt-BR": [
           "Curar ou conceder Escudo a um aliado reúne uma Borboleta ao seu redor, até 7.",
-          "Seu próximo dano a um Campeão inimigo dispara todas as Borboletas reunidas contra ele: com as 7, de 275 a 550 de Dano Mágico no total (com base no nível), +55% do PdH, +5,5% da Vida adicional e +16,5 a cada 1% de Poder de Cura e Escudo.",
-          "A primeira Borboleta causa de 50 a 100 (+10% do PdH, +1% da Vida adicional, +3 a cada 1% de Poder de Cura e Escudo) e cada uma das seguintes causa 75% disso."
+          "Seu próximo dano a um Campeão inimigo dispara todas as Borboletas reunidas contra ele: com as 7, de 275 a 550 de Dano Mágico no total (com base no nível), +55% do Poder de Habilidade, +5,5% da Vida adicional e +16,5 a cada 1% de Poder de Cura e Escudo.",
+          "A primeira Borboleta causa de 50 a 100 (+10% do Poder de Habilidade, +1% da Vida adicional, +3 a cada 1% de Poder de Cura e Escudo) e cada uma das seguintes causa 75% disso."
         ],
         "ru": [
           "При лечении союзника или наложении на него щита вокруг вас появляется бабочка, до 7.",
@@ -976,7 +976,7 @@
           "Du erhältst außerdem 500 Gold, und die Gegenstandsaufwertung ist dauerhaft: Sie geht nicht verloren, wenn die Augmentierung entfernt oder ersetzt wird."
         ],
         "es": [
-          "Mejora Descarga Tormentosa: Aguacero golpea con un rayo, tras su retraso, el área alrededor del objetivo principal (radio de 350) e inflige daño mágico igual al 10% (+2% por cada 100 de PH) de la vida máxima del objetivo.",
+          "Mejora Descarga Tormentosa: Aguacero golpea con un rayo, tras su retraso, el área alrededor del objetivo principal (radio de 350) e inflige daño mágico igual al 10% (+2% por cada 100 de Poder de Habilidad) de la vida máxima del objetivo.",
           "Los campeones enemigos alcanzados también reciben Aguacero y son golpeados del mismo modo tras el mismo retraso; las explosiones de esos objetivos secundarios no vuelven a aplicar Aguacero.",
           "También otorga 500 de oro, y la mejora del objeto es permanente: no se pierde si se quita o se reemplaza el aumento."
         ],
@@ -991,7 +991,7 @@
           "Zyskujesz też 500 szt. złota, a ulepszenie przedmiotu jest trwałe: nie przepada po usunięciu lub zastąpieniu ulepszenia."
         ],
         "pt-BR": [
-          "Aprimora Ápice da Tempestade: Dilúvio atinge com um raio, após seu atraso, a área ao redor do alvo principal (raio de 350), causando Dano Mágico igual a 10% (+2% a cada 100 de PdH) da Vida máxima do alvo.",
+          "Aprimora Ápice da Tempestade: Dilúvio atinge com um raio, após seu atraso, a área ao redor do alvo principal (raio de 350), causando Dano Mágico igual a 10% (+2% a cada 100 de Poder de Habilidade) da Vida máxima do alvo.",
           "Campeões inimigos atingidos também recebem Dilúvio e são atingidos do mesmo modo após o mesmo atraso; as explosões desses alvos secundários não aplicam Dilúvio de novo.",
           "Também concede 500 de ouro, e o aprimoramento do item é permanente: não se perde se o Aprimoramento for removido ou substituído."
         ],
@@ -3235,6 +3235,305 @@
           "Mỗi khi bạn đánh trúng cùng một tướng địch 3 đòn đánh thường liên tiếp, mỗi đòn cách đòn trước không quá 4 giây, đòn cuối gây thêm sát thương chuẩn và cho bạn một cộng dồn vĩnh viễn.",
           "Đòn đó gây sát thương chuẩn bằng 6% Máu tối đa của mục tiêu cộng 10 cho mỗi cộng dồn bạn có; tướng đánh xa gây 3% cộng 5 mỗi cộng dồn.",
           "Cộng dồn không giới hạn: với 30 cộng dồn, đòn của tướng cận chiến gây 6% Máu tối đa cộng 300 sát thương chuẩn."
+        ]
+      }
+    },
+    "dont-change-the-channel": {
+      "source": "4430950da68eef49",
+      "basis": [
+        {
+          "wiki": [
+            "For every second that you channel an ability, you gain a 50 – 200 (based on level)"
+          ]
+        },
+        {
+          "wiki": [
+            "(+ 50% AD) (+ 25% AP) (+ 10% bonus health) shield."
+          ]
+        },
+        {
+          "wiki": [
+            "The shield quickly decays once you stop channeling."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Every second you channel an ability grants a shield of 50 to 200 based on level, so longer channels build more protection.",
+          "Each shield also scales with 50% AD, 25% AP, and 10% bonus health, letting AD, AP, and health builds all increase it.",
+          "The shield quickly decays once you stop channeling, so it absorbs damage during the channel rather than carrying into a later fight."
+        ],
+        "zh-TW": [
+          "每秒詠唱技能都會依等級獲得 50 至 200 護盾，因此詠唱越久累積的防護越多。",
+          "每次護盾還會受 50% 物攻、25% 魔攻與 10% 額外生命加成，讓物攻、魔攻與生命裝備都能提高護盾量。",
+          "停止詠唱後護盾會迅速衰減，所以它主要在詠唱期間吸收傷害，而不會留到後續戰鬥。"
+        ],
+        "zh-CN": [
+          "每秒引导技能都会随等级获得 50 至 200 护盾值，因此引导时间越长累积的防护越多。",
+          "每次护盾还会受 50% 攻击力、25% 法术强度和 10% 额外生命值加成，让攻击力、法术强度和生命值出装都能提高护盾量。",
+          "停止引导后护盾会迅速衰减，因此它主要在引导期间吸收伤害，而不会持续到后续交战。"
+        ],
+        "ja": [
+          "スキルを詠唱する毎秒、レベルに応じて50から200のシールドを獲得するため、長く詠唱するほど防御が厚くなる。",
+          "シールドは攻撃力の50%、魔力の25%、増加体力の10%でも増えるため、攻撃力、魔力、体力ビルドのいずれでもシールド量を伸ばせる。",
+          "詠唱をやめるとシールドは素早く減衰するため、戦闘後に残すのではなく詠唱中のダメージ吸収に役立つ。"
+        ],
+        "ko": [
+          "스킬에 정신 집중을 할 때마다 매초 레벨에 따라 50~200의 보호막을 얻어 길게 집중할수록 방어가 커집니다.",
+          "보호막은 공격력의 50%, 주문력의 25%, 추가 체력의 10%만큼 추가로 늘어나 공격력, 주문력, 체력 빌드에서 모두 커집니다.",
+          "정신 집중이 끝나면 보호막이 빠르게 사라지므로 이후 교전보다 정신 집중 중 피해를 막는 용도로 활용하세요."
+        ],
+        "es": [
+          "Cada segundo que canalizas una habilidad obtienes un escudo de 50 a 200 según el nivel, por lo que las canalizaciones largas dan más protección.",
+          "Cada escudo también escala con un 50% de Daño de Ataque, un 25% de Poder de Habilidad y un 10% de vida adicional, así que cualquier configuración de esos atributos lo aumenta.",
+          "El escudo decae rápidamente en cuanto dejas de canalizar, de modo que absorbe daño durante la canalización en lugar de durar para después."
+        ],
+        "pt-BR": [
+          "Cada segundo canalizando uma habilidade concede um Escudo de 50 a 200 com base no nível, então canalizações mais longas acumulam mais proteção.",
+          "Cada Escudo também escala com 50% de Dano de Ataque, 25% de Poder de Habilidade e 10% de Vida adicional, permitindo que builds de Dano de Ataque, Poder de Habilidade e Vida o aumentem.",
+          "O Escudo decai rapidamente assim que você para de canalizar, absorvendo dano durante a canalização em vez de durar para uma luta depois."
+        ],
+        "de": [
+          "Für jede Sekunde, die du eine Fähigkeit kanalisierst, erhältst du stufenabhängig einen Schild von 50 bis 200, sodass längere Kanalisierungen mehr Schutz aufbauen.",
+          "Jeder Schild skaliert außerdem mit 50 % Angriffsschaden, 25 % Fähigkeitsstärke und 10 % zusätzlichem Leben, wodurch alle drei Bauweisen ihn vergrößern.",
+          "Der Schild fällt schnell ab, sobald du die Kanalisierung beendest, und fängt daher Schaden während der Kanalisierung statt für spätere Kämpfe ab."
+        ],
+        "fr": [
+          "Chaque seconde passée à canaliser une compétence octroie un bouclier de 50 à 200 selon le niveau, si bien que les longues canalisations renforcent votre protection.",
+          "Chaque bouclier augmente aussi avec 50% de vos dégâts d'attaque, 25% de votre puissance et 10% de vos PV bonus, de sorte que les builds dégâts d'attaque, puissance et PV peuvent tous l'augmenter.",
+          "Le bouclier décroît rapidement dès que vous arrêtez de canaliser, il absorbe donc les dégâts pendant la canalisation plutôt qu'après."
+        ],
+        "ru": [
+          "Каждую секунду подготовки умения вы получаете щит прочностью от 50 до 200 в зависимости от уровня, поэтому долгая подготовка дает больше защиты.",
+          "Каждый щит дополнительно усиливается на 50% от силы атаки, 25% от силы умений и 10% от доп. здоровья, увеличиваясь в сборках на силу атаки, силу умений и здоровье.",
+          "Щит быстро ослабевает после окончания подготовки, поэтому поглощает урон во время применения умения, а не в последующем бою."
+        ],
+        "vi": [
+          "Mỗi giây bạn Vận Sức một kỹ năng sẽ nhận Lá Chắn từ 50 đến 200 theo cấp, nên vận sức càng lâu thì lượng bảo vệ càng lớn.",
+          "Mỗi Lá Chắn còn tăng thêm theo 50% Sức Mạnh Công Kích, 25% Sức Mạnh Phép Thuật và 10% Máu cộng thêm, giúp các lối lên đồ Sức Mạnh Công Kích, Sức Mạnh Phép Thuật và Máu đều có thể tăng lượng Lá Chắn.",
+          "Lá Chắn giảm nhanh ngay khi bạn ngừng Vận Sức, nên tác dụng chính là chắn sát thương trong lúc vận sức chứ không giữ sang giao tranh sau."
+        ],
+        "tr": [
+          "Bir yetenek için yoğunlaşırken geçen her saniye seviyeye bağlı olarak 50 ila 200 kalkan kazandırır, bu yüzden uzun yoğunlaşmalar daha fazla koruma sağlar.",
+          "Her kalkan ayrıca %50 saldırı gücü, %25 yetenek gücü ve %10 ilave can ile ölçeklendiğinden bu nitelikleri kasan tüm dizilimler kalkanı büyütür.",
+          "Yoğunlaşmayı bıraktığın anda kalkan hızla azalır, bu nedenle sonraki çatışmalardan çok yoğunlaşma sırasında gelen hasarı emmek için işe yarar."
+        ],
+        "pl": [
+          "Za każdą sekundę przygotowywania umiejętności otrzymujesz tarczę o wartości od 50 do 200 zależnie od poziomu, więc dłuższe przygotowania dają więcej ochrony.",
+          "Każda tarcza skaluje się dodatkowo z 50% obrażeń od ataku, 25% mocy umiejętności i 10% dodatkowego zdrowia, dzięki czemu rośnie w zestawach przedmiotów pod obrażenia od ataku, moc umiejętności i zdrowie.",
+          "Tarcza szybko zanika po zakończeniu przygotowywania umiejętności, więc pochłania obrażenia w jego trakcie, a nie w późniejszej walce."
+        ]
+      }
+    },
+    "armored-impact": {
+      "source": "d222b0b74ad1bb55",
+      "basis": [
+        {
+          "tooltip": [
+            "After casting an Ability, your next Attack deals",
+            "bonus physical damage to nearby enemies."
+          ],
+          "wiki": [
+            "After casting an ability, your next basic attack on-hit within 10 seconds is empowered",
+            "to the target and surrounding enemies."
+          ]
+        },
+        {
+          "riot": {
+            "formulas:ArmorDamage.1.StartValue": 25.0,
+            "formulas:ArmorDamage.1.EndValue": 125.0,
+            "values:ArmorPercent": 2.2
+          },
+          "wiki": [
+            "25 – 125 (based on level) (+ 220% bonus armor) bonus physical damage"
+          ]
+        },
+        {
+          "riot": {
+            "values:AOEScalePercentPerArmor": 0.005
+          },
+          "tooltip": [
+            "to nearby enemies."
+          ],
+          "wiki": [
+            "to the target and surrounding enemies."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "After casting an ability, your next basic attack on-hit within 10 seconds deals bonus physical damage to the target and nearby enemies.",
+          "The empowered hit deals 25 to 125 bonus physical damage based on level plus 220% of your bonus armor, so building armor items directly raises the burst.",
+          "The area hit by the bonus damage grows by 0.5% per point of armor."
+        ],
+        "zh-TW": [
+          "施放技能後，10 秒內的下一次普攻命中時會對目標與鄰近敵軍造成額外物理傷害。",
+          "這次強化普攻會依等級造成 25 至 125 加上 220% 額外物防的額外物理傷害，出物防裝備能直接提高爆發。",
+          "每點物防使額外傷害的範圍擴大 0.5%。"
+        ],
+        "zh-CN": [
+          "施放技能后，10 秒内的下一次普通攻击命中时会对目标和附近敌人造成额外物理伤害。",
+          "这次强化普攻会随等级造成 25 至 125 加上 220% 额外护甲的额外物理伤害，堆叠护甲装备能直接提升爆发。",
+          "每点护甲使额外伤害的范围扩大 0.5%。"
+        ],
+        "ja": [
+          "スキル使用後、10秒以内の次の通常攻撃が命中すると対象と周囲の敵に追加物理ダメージを与える。",
+          "この強化攻撃はレベルに応じて25から125に加え増加物理防御の220%の追加物理ダメージを与えるため、物理防御を積むほど火力が伸びる。",
+          "追加ダメージの範囲は物理防御ごとに0.5%広がる。"
+        ],
+        "ko": [
+          "스킬 사용 후 10초 안에 적중하는 다음 기본 공격은 대상과 주변 적에게 추가 물리 피해를 입힙니다.",
+          "강화된 공격은 레벨에 따라 25~125에 추가 방어력의 220%를 더한 추가 물리 피해를 입혀 방어력 아이템이 곧바로 피해량을 높입니다.",
+          "추가 피해 범위는 방어력당 0.5%씩 넓어집니다."
+        ],
+        "es": [
+          "Tras lanzar una habilidad, tu siguiente ataque básico al impacto en un plazo de 10 segundos inflige daño físico adicional al objetivo y enemigos cercanos.",
+          "El golpe potenciado inflige de 25 a 125 de daño físico adicional según el nivel más un 220% de tu armadura adicional, así que comprar armadura aumenta el daño directamente.",
+          "El área del daño adicional aumenta un 0.5% por cada punto de armadura."
+        ],
+        "pt-BR": [
+          "Após conjurar uma Habilidade, seu próximo Ataque básico ao contato em até 10 segundos causa Dano Físico adicional ao alvo e inimigos próximos.",
+          "O golpe fortalecido causa de 25 a 125 de Dano Físico adicional com base no nível mais 220% da sua Armadura adicional, então comprar Armadura aumenta esse dano diretamente.",
+          "A área do Dano Físico adicional aumenta 0,5% por ponto de Armadura."
+        ],
+        "de": [
+          "Nach dem Einsatz einer Fähigkeit fügt dein nächster normaler Angriff bei Treffern innerhalb von 10 Sekunden dem Ziel und Gegnern in der Nähe zusätzlichen normalen Schaden zu.",
+          "Der verstärkte Treffer verursacht stufenabhängig 25 bis 125 zusätzlichen normalen Schaden plus 220 % deiner zusätzlichen Rüstung, sodass Rüstungsgegenstände den Schaden direkt steigern.",
+          "Der Bereich des zusätzlichen Schadens wächst um 0,5 % pro Punkt Rüstung."
+        ],
+        "fr": [
+          "Après l'utilisation d'une compétence, votre prochaine attaque de base à l'impact dans les 10 secondes inflige des dégâts physiques bonus à la cible et aux ennemis proches.",
+          "Ce coup renforcé inflige 25 à 125 pts de dégâts physiques bonus selon le niveau plus 220% de votre armure bonus, donc accumuler de l'armure augmente directement les dégâts.",
+          "La zone des dégâts bonus s'agrandit de 0,5% par point d'armure."
+        ],
+        "ru": [
+          "После применения умения ваша следующая автоатака при попадании в течение 10 сек. наносит доп. физ. урон цели и врагам поблизости.",
+          "Усиленный удар наносит от 25 до 125 дополнительного физического урона в зависимости от уровня плюс 220% от вашей доп. брони, поэтому предметы на броню напрямую усиливают урон.",
+          "Область дополнительного урона увеличивается на 0,5% за каждую единицу брони."
+        ],
+        "vi": [
+          "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp trúng đích trong 10 giây gây sát thương vật lý cộng thêm lên mục tiêu và kẻ địch ở gần.",
+          "Đòn đánh cường hóa gây 25 đến 125 sát thương vật lý cộng thêm theo cấp cộng 220% Giáp cộng thêm, nên lên trang bị Giáp sẽ tăng thẳng lượng dồn sát thương.",
+          "Phạm vi sát thương cộng thêm tăng 0,5% cho mỗi điểm Giáp."
+        ],
+        "tr": [
+          "Yetenek kullandıktan sonraki 10 saniye içinde isabet eden sonraki saldırın hedefe ve yakınındaki rakiplere ilave fiziksel hasar verir.",
+          "Güçlenen vuruş seviyeye bağlı olarak 25 ila 125 ilave fiziksel hasara ek olarak ilave zırhının %220 kadarını vurur, böylece zırh eşyaları anlık hasarı doğrudan artırır.",
+          "İlave hasarın alanı her zırh puanı başına %0,5 büyür."
+        ],
+        "pl": [
+          "Po użyciu umiejętności twój następny atak podstawowy przy trafieniu w ciągu 10 sek. zadaje dodatkowe obrażenia fizyczne celowi i pobliskim wrogom.",
+          "Wzmocnione uderzenie zadaje od 25 do 125 pkt. dodatkowych obrażeń fizycznych zależnie od poziomu plus 220% twojego dodatkowego pancerza, więc przedmioty z pancerzem bezpośrednio podnoszą obrażenia.",
+          "Obszar dodatkowych obrażeń rośnie o 0,5% za każdy punkt pancerza."
+        ]
+      }
+    },
+    "the-boom-and-the-bass": {
+      "source": "4f34453191273470",
+      "basis": [
+        {
+          "riot": {
+            "values:Charge_Duration": 6.0,
+            "formulas:Calc_Attack_Speed.0.Number": 2.0
+          },
+          "tooltip": [
+            "After casting an Ability, your next Attack within @Charge_Duration@ seconds is faster, deals <magicDamage>@Calc_Damage@ magic damage</magicDamage> <OnHit>%i:OnHit% On-Hit</OnHit>"
+          ],
+          "wiki": [
+            "After casting an ability, your next basic attack on-hit within 6 seconds is empowered to gain 200% bonus attack speed"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Damage.0.StartValue": 50.0,
+            "formulas:Calc_Damage.0.EndValue": 175.0,
+            "formulas:Calc_Damage.1.Coefficient": 0.4,
+            "formulas:Calc_Damage.2.Coefficient": 0.25,
+            "formulas:Calc_Damage.RangedMultiplier.Number": 0.5
+          },
+          "wiki": [
+            "deal ( 50 – 175 / 25 – 87.5) (based on level) (+ ( 40% / 20%) bonus AD) (+ ( 25% / 12.5%) AP) bonus magic damage"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:Calc_Move_Speed.0.StartValue": 0.75,
+            "formulas:Calc_Move_Speed.0.EndValue": 1.5,
+            "values:Move_Speed_Duration": 2.0
+          },
+          "tooltip": [
+            "grants you <speed>@Calc_Move_Speed@ Move Speed</speed> decaying over @Move_Speed_Duration@ seconds."
+          ],
+          "wiki": [
+            "grant you 75% – 150% (based on level) bonus movement speed decaying over 2 seconds."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "After casting an ability, your next basic attack within 6 seconds gains 200% bonus attack speed and deals bonus magic damage on-hit.",
+          "Melee champions deal 50 to 175 bonus magic damage based on level plus 40% bonus AD and 25% AP, while ranged champions deal 50% of that damage.",
+          "The empowered attack also grants 75% to 150% bonus movement speed based on level, decaying over 2 seconds to help you chase or reposition between spells."
+        ],
+        "zh-TW": [
+          "施放技能後，6 秒內的下一次普攻會獲得 200% 額外攻速，並在命中時造成額外魔法傷害。",
+          "近戰英雄依等級造成 50 至 175 加上 40% 額外物攻與 25% 魔攻的額外魔法傷害，而遠程英雄僅造成其中 50% 的傷害。",
+          "這次強化普攻還會依等級提供 75% 至 150% 額外跑速並在 2 秒內逐漸衰減，方便你在技能之間追擊或調整站位。"
+        ],
+        "zh-CN": [
+          "施放技能后，6 秒内的下一次普通攻击会获得 200% 额外攻击速度，并在命中时造成额外魔法伤害。",
+          "近战英雄随等级造成 50 至 175 加上 40% 额外攻击力和 25% 法术强度的额外魔法伤害，而远程英雄只造成其中 50% 的伤害。",
+          "这次强化攻击还会随等级提供 75% 至 150% 额外移动速度并在 2 秒内持续衰减，便于你在技能衔接间追击或调整位置。"
+        ],
+        "ja": [
+          "スキル使用後、6秒以内の次の通常攻撃は増加攻撃速度が200%増え、通常攻撃時効果として追加魔法ダメージを与える。",
+          "近接チャンピオンはレベルに応じて50から175に加え増加攻撃力の40%と魔力の25%の追加魔法ダメージを与え、遠隔チャンピオンはその50%になる。",
+          "強化された通常攻撃はさらにレベルに応じて75%から150%の増加移動速度を付与し、2秒かけて徐々に減衰するため追撃や位置取りに役立つ。"
+        ],
+        "ko": [
+          "스킬을 사용한 뒤 6초 안의 다음 기본 공격은 추가 공격 속도 200%를 얻고 적중 시 추가 마법 피해를 입힙니다.",
+          "근접 챔피언은 레벨에 따라 50~175에 추가 공격력의 40%와 주문력의 25%를 더한 추가 마법 피해를 입히며, 원거리 챔피언은 그 50%만 적용됩니다.",
+          "강화된 공격은 또한 레벨에 따라 75%~150%의 추가 이동 속도를 주며 2초에 걸쳐 점차 원래대로 돌아와 추격이나 자리 잡기에 유용합니다."
+        ],
+        "es": [
+          "Tras lanzar una habilidad, tu siguiente ataque básico en los próximos 6 segundos gana un 200% de velocidad de ataque adicional e inflige daño mágico adicional al impacto.",
+          "Los campeones cuerpo a cuerpo infligen de 50 a 175 de daño mágico adicional según el nivel más 40% de Daño de Ataque adicional y 25% de Poder de Habilidad, mientras que los de distancia infligen el 50%.",
+          "El ataque potenciado también otorga entre un 75% y un 150% de velocidad de movimiento adicional según el nivel, que decae durante 2 segundos para perseguir o reposicionarte."
+        ],
+        "pt-BR": [
+          "Após conjurar uma Habilidade, seu próximo Ataque básico em até 6 segundos recebe 200% de Velocidade de Ataque adicional e causa Dano Mágico adicional ao contato.",
+          "Campeões corpo a corpo causam de 50 a 175 de Dano Mágico adicional com base no nível mais 40% de Dano de Ataque adicional e 25% de Poder de Habilidade, enquanto campeões à distância causam 50% disso.",
+          "O ataque fortalecido também concede de 75% a 150% de Velocidade de Movimento adicional com base no nível, decaindo ao longo de 2 segundos para perseguir ou se reposicionar."
+        ],
+        "de": [
+          "Nach dem Einsatz einer Fähigkeit erhält dein nächster normaler Angriff innerhalb von 6 Sekunden 200 % zusätzliches Angriffstempo und verursacht bei Treffern zusätzlichen magischen Schaden.",
+          "Nahkämpfer verursachen stufenabhängig 50 bis 175 zusätzlichen magischen Schaden plus 40 % zusätzlichen Angriffsschaden und 25 % Fähigkeitsstärke, Fernkämpfer hingegen nur 50 % davon.",
+          "Der verstärkte Angriff gewährt zudem stufenabhängig 75 % bis 150 % zusätzliches Lauftempo, das über 2 Sekunden abfällt und dir beim Verfolgen oder Umpositionieren hilft."
+        ],
+        "fr": [
+          "Après avoir lancé une compétence, votre prochaine attaque de base dans les 6 secondes gagne 200% de vitesse d'attaque bonus et inflige des dégâts magiques bonus à l'impact.",
+          "Les champions de mêlée infligent 50 à 175 pts de dégâts magiques bonus selon le niveau plus 40% de dégâts d'attaque bonus et 25% de puissance, contre 50% de ces dégâts à distance.",
+          "L'attaque renforcée octroie aussi 75% à 150% de vitesse de déplacement bonus selon le niveau, décroissant sur 2 secondes pour poursuivre ou vous replacer entre deux sorts."
+        ],
+        "ru": [
+          "После применения умения ваша следующая автоатака в течение 6 сек. получает 200% дополнительной скорости атаки и наносит дополнительный магический урон при попадании.",
+          "Чемпионы ближнего боя наносят от 50 до 175 доп. маг. урона в зависимости от уровня плюс 40% от доп. силы атаки и 25% от силы умений, а дальнего боя — 50% от этого урона.",
+          "Усиленная автоатака также дает от 75% до 150% дополнительной скорости передвижения в зависимости от уровня, ослабевающей за 2 сек. и помогающей преследовать или менять позицию."
+        ],
+        "vi": [
+          "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp trong 6 giây nhận 200% Tốc Độ Đánh cộng thêm và gây sát thương phép cộng thêm trên đòn đánh.",
+          "Tướng cận chiến gây 50 đến 175 sát thương phép cộng thêm theo cấp cộng 40% Sức Mạnh Công Kích cộng thêm và 25% Sức Mạnh Phép Thuật, còn tướng đánh xa gây 50% lượng đó.",
+          "Đòn đánh cường hóa còn cho 75% đến 150% Tốc Độ Di Chuyển cộng thêm theo cấp, giảm dần trong 2 giây để bạn truy đuổi hoặc chọn lại vị trí giữa các lần tung chiêu."
+        ],
+        "tr": [
+          "Bir yetenek kullandıktan sonraki 6 saniye içindeki sonraki saldırın %200 ilave saldırı hızı kazanır ve isabet halinde ilave büyü hasarı verir.",
+          "Yakın dövüşçü şampiyonlar seviyeye bağlı olarak 50 ila 175 ilave büyü hasarına ek olarak %40 ilave saldırı gücü ve %25 yetenek gücü vururken, menzilli şampiyonlar bunun %50 kadarını verir.",
+          "Güçlenen saldırı ayrıca seviyeye bağlı olarak %75 ila %150 ilave hareket hızı kazandırır ve 2 saniye boyunca azalarak yetenekler arasında takip etmene veya konum almana yardım eder."
+        ],
+        "pl": [
+          "Po użyciu umiejętności twój następny atak podstawowy w ciągu 6 sek. zyskuje 200% dodatkowej prędkości ataku i zadaje dodatkowe obrażenia magiczne przy trafieniu.",
+          "Bohaterowie walczący w zwarciu zadają od 50 do 175 pkt. dodatkowych obrażeń magicznych zależnie od poziomu plus 40% dodatkowych obrażeń od ataku i 25% mocy umiejętności, a walczący z dystansu 50% tej wartości.",
+          "Wzmocniony atak zapewnia też od 75% do 150% dodatkowej prędkości ruchu zależnie od poziomu, zanikającej przez 2 sek., co ułatwia pościg lub zmianę pozycji między zaklęciami."
         ]
       }
     }
