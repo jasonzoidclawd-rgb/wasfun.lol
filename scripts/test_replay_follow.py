@@ -40,6 +40,29 @@ class ReplayFollowTest(unittest.TestCase):
         self.assertEqual(body["fieldOfView"][0]["value"], rf.FOV)
         self.assertEqual(body["cameraRotation"][-1]["value"]["y"], 56.0)
 
+    def test_a_scan_is_turned_into_ground_points_for_its_own_camera_position(self):
+        rows = [(1.0, (10.0, 20.0)), (1.5, None), (2.0, rf.DEAD)]
+        self.assertEqual(rf.to_ground_rows(rows, rf.np.eye(3), (1000.0, 2000.0)),
+                         [(1.0, (1010.0, 2020.0)), (1.5, None), (2.0, rf.DEAD)])
+
+    def test_a_stretch_out_of_view_points_at_the_nearest_sighting(self):
+        unseen = [(t / 2, None) for t in range(0, 20)]  # 0 to 9.5 s: below the frame
+        seen = [(10.0 + t / 2, (100.0 + t, 50.0)) for t in range(0, 20)]
+        self.assertEqual(rf.gap_edge(unseen + seen), (100.0, 50.0))
+        self.assertEqual(rf.gap_edge(seen + [(20.0 + t / 2, None) for t in range(0, 20)]), (119.0, 50.0))
+
+    def test_a_dead_champion_or_a_blink_is_not_a_gap_to_chase(self):
+        seen = [(t / 2, (5.0, 5.0)) for t in range(0, 20)]
+        dead = [(10.0 + t / 2, rf.DEAD) for t in range(0, 40)]
+        blink = [(30.0 + t / 2, None) for t in range(0, 4)]  # 2 s unseen: Vayne's Tumble, a bush
+        self.assertIsNone(rf.gap_edge(seen + dead + blink))
+        self.assertIsNone(rf.gap_edge([(1.0, None)] * 30))  # never seen: nothing to aim at
+
+    def test_a_second_scan_fills_what_the_first_could_not_see(self):
+        first = [(t / 2, None) for t in range(0, 20)] + [(10.0, (1.0, 1.0))]
+        second = [(t / 2, (2.0, 2.0)) for t in range(0, 20)]
+        self.assertIsNone(rf.gap_edge(sorted(first + second, key=lambda r: r[0])))
+
     def test_the_replay_opens_in_the_locale_asked_for(self):
         from pathlib import Path
         from unittest import mock

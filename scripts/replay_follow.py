@@ -10,7 +10,9 @@ So the camera is flown instead:
    screenPositionCenter of every champion is paired with its timeline world position, and a
    homography from the ground to the screen is fitted.
 2. scan: the same high camera; the champion's screenPositionCenter is sampled through the
-   window and mapped back to the ground, then smoothed.
+   window and mapped back to the ground, then smoothed. The high camera does not see the
+   whole lane, so a stretch where the champion is alive but out of view is scanned again
+   with the camera moved over the nearest sighting.
 3. verify: the normal camera flies along the track while the champion's distance from the
    screen centre is measured (the game's own number for that champion).
 4. record: the same flight with the recording on and no polling (polling during a capture
@@ -44,6 +46,8 @@ CAM_Y, FOV = 1492.27, 50.0  # the replay's default camera height and field of vi
 OFFSET = (0.0, -1130.0)  # camera behind the champion so it sits at screen centre (measured)
 CENTRE = (960.0, 540.0)
 STEP = 0.1  # seconds between camera keyframes
+DEAD = "dead"  # a scan sample of a champion that is dead: absent, but not out of view
+GAP_S = 4.0  # alive and unseen this long means out of the high camera's view, not a blink
 
 _ctx = ssl._create_unverified_context()
 
@@ -82,6 +86,48 @@ def smooth_track(rows: list, to_ground: np.ndarray, origin: tuple, t0: float, t1
         pad = lambda v: np.concatenate([np.full(window, v[0]), v, np.full(window, v[-1])])
         xs, zs = np.convolve(pad(xs), kernel, "valid"), np.convolve(pad(zs), kernel, "valid")
     return grid, xs, zs, len(pts) / max(1, len(rows))
+
+
+def to_ground_rows(rows: list, to_ground: np.ndarray, origin: tuple) -> list:
+    """(game time, screen point | None | DEAD) from a high camera at `origin` -> the same rows
+    with ground points, so scans from different camera positions can be merged."""
+    return [(t, s if s is None or s == DEAD else tuple(float(v) for v in np.add(apply_h(to_ground, *s), origin)))
+            for t, s in rows]
+
+
+def _half_second_bins(rows: list) -> dict:
+    bins: dict = {}
+    for t, s in rows:
+        b = int(t * 2)
+        if s is not None and s != DEAD:
+            bins[b] = s
+        elif not isinstance(bins.get(b), tuple):
+            bins[b] = DEAD if s == DEAD or bins.get(b) == DEAD else None
+    return bins
+
+
+def gap_edge(rows: list) -> tuple | None:
+    """The ground sighting next to the longest stretch (GAP_S or more) in which the champion
+    was alive but not seen; None when there is no such stretch or no sighting to aim at."""
+    bins = _half_second_bins(rows)
+    best: list = []
+    run: list = []
+    for b in sorted(bins) + [None]:
+        if b is not None and bins[b] is None and (not run or b == run[-1] + 1):
+            run.append(b)
+            continue
+        best = run if len(run) > len(best) else best
+        run = [b] if b is not None and bins[b] is None else []
+    sighted = [b for b in bins if isinstance(bins[b], tuple)]
+    if len(best) < GAP_S * 2 or not sighted:
+        return None
+    return bins[min(sorted(sighted), key=lambda b: min(abs(b - best[0]), abs(b - best[-1])))]
+
+
+def seen_share(rows: list) -> float:
+    """Share of the half seconds scanned in which the champion was sighted."""
+    bins = _half_second_bins(rows)
+    return sum(isinstance(v, tuple) for v in bins.values()) / max(1, len(bins))
 
 
 def _key(time_: float, value) -> dict:
@@ -153,6 +199,23 @@ def play(t0: float, t1: float, sample) -> list:
     return rows
 
 
+def scan(t0: float, t1: float, sample, to_ground: np.ndarray, rotation: dict, fov: float) -> list:
+    """Ground sightings of the champion through the window, from up to three high-camera
+    positions (measured 2026-11-29: Jhin firing Curtain Call from his own base was below the
+    frame for 25 s of a 44 s scan, and the camera sat still through two of his kills)."""
+    origin, rows = (HIGH["x"], HIGH["z"]), []
+    centre = apply_h(to_ground, *CENTRE)  # where the screen centre lands, relative to the camera
+    for _ in range(3):
+        hold(t0 - 5, t1 + 5, {**HIGH, "x": origin[0], "z": origin[1]}, rotation, fov)
+        rows = sorted(rows + to_ground_rows(play(t0, t1, sample), to_ground, origin), key=lambda r: r[0])
+        edge = gap_edge(rows)
+        moved = edge and (edge[0] - centre[0], edge[1] - centre[1])
+        if not moved or moved == origin:
+            break
+        origin = moved
+    return rows
+
+
 def cmd_calibrate(args) -> int:
     timeline = json.loads((WORK / f"timeline-{args.game}.json").read_text())
     keys = champion_keys_by_participant(json.loads((WORK / f"detail-{args.game}.json").read_text()))
@@ -198,12 +261,14 @@ def cmd_record(args) -> int:
     target = rc._key(args.champion)
     offset = list(OFFSET)
 
-    def target_point():
+    def target_point(with_dead: bool = False):
         if args.group:  # the middle of every champion on screen: the fight, e.g. at the nexus
             seen = list(screen_points().values())
             return tuple(np.median(np.array(seen), axis=0)) if seen else None
         for p in call("/liveclientdata/playerlist"):
             if champion_key(p) == target:
+                if with_dead and p.get("isDead"):
+                    return DEAD
                 x, y = (float(v) for v in str(p.get("screenPositionCenter", "0,0")).split(","))
                 return (x, y) if x < 1e6 else None  # dead, or invisible (Vayne's Tumble in Final Hour)
 
@@ -218,9 +283,10 @@ def cmd_record(args) -> int:
                 x, z = (float(v) for v in args.at.split(","))
                 grid, xs, zs, seen = np.array([start - 3, end + 3]), np.array([x, x]), np.array([z, z]), 1.0
             else:
-                hold(start - 8, end + 8, HIGH, rotation, cal["fov"])
-                grid, xs, zs, seen = smooth_track(play(start - 3, end + 3, target_point), to_ground, (HIGH["x"], HIGH["z"]),
-                                                  start - 3, end + 3)
+                rows = scan(start - 3, end + 3, lambda: target_point(True), to_ground, rotation, cal["fov"])
+                grid, xs, zs, _ = smooth_track([(t, None if s == DEAD else s) for t, s in rows], np.eye(3), (0.0, 0.0),
+                                               start - 3, end + 3)
+                seen = seen_share(rows)
             for _ in range(0 if args.at else 3):
                 call("/replay/sequence", flight(grid, xs, zs, offset, rotation))
                 d = [(s[0] - CENTRE[0], s[1] - CENTRE[1]) for _, s in play(start, end, target_point) if s]
