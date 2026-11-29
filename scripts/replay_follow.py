@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import socket
 import ssl
 import subprocess
 import sys
@@ -56,13 +55,7 @@ _ctx = ssl._create_unverified_context()
 def call(path: str, body: dict | None = None):
     req = urllib.request.Request(API + path, data=None if body is None else json.dumps(body).encode(),
                                  method="GET" if body is None else "POST", headers={"Content-Type": "application/json"})
-    for tries_left in (3, 2, 1, 0):
-        try:
-            return json.loads(urllib.request.urlopen(req, context=_ctx, timeout=15).read() or b"null")
-        except socket.timeout:  # the replay is busy (a seek back, a clip being closed), not gone
-            if not tries_left:
-                raise
-            time.sleep(2)
+    return json.loads(urllib.request.urlopen(req, context=_ctx, timeout=5).read() or b"null")
 
 
 def fit_h(ground: list, screen: list) -> np.ndarray:
@@ -314,7 +307,7 @@ def cmd_record(args) -> int:
                 offset[0] -= mx / 0.65
                 offset[1] -= my / 0.45  # +z moves the champion down the screen (measured)
             print(window, "scan seen", round(seen, 2), "centre check", checks, flush=True)
-            clips = []
+            clips, stuck = [], None
             if not args.no_record:
                 call("/replay/sequence", flight(grid, xs, zs, offset, rotation))
                 clip_dir = out / f"{args.champion}-t{int(start)}-{int(end)}"
@@ -333,6 +326,9 @@ def cmd_record(args) -> int:
                 print(window, "recorded", len(clips), flush=True)
             report.append({"window": window, "scan_seen": seen, "centre_check": checks, "offset": offset[:], "clips": clips, "state": state,
                            "track": {"t": grid.tolist(), "x": xs.round().tolist(), "z": zs.round().tolist()}})
+            if stuck:  # a frozen game answers nothing more (measured 2026-11-29: four of four); the rest need a new launch
+                print(window, "the replay froze: the windows after it were not tried", flush=True)
+                break
     finally:
         proc.kill()
         (out / f"follow-{args.champion}-{int(time.time())}.json").write_text(json.dumps(report))

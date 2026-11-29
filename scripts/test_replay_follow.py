@@ -77,20 +77,5 @@ class ReplayFollowTest(unittest.TestCase):
         self.assertIn("-Locale=zh_TW", popen.call_args_list[1].args[0])
 
 
-    def test_a_slow_answer_is_asked_again_not_treated_as_a_dead_replay(self):
-        import socket
-        from unittest import mock
-
-        answer = mock.Mock(read=mock.Mock(return_value=b'{"time": 5}'))
-        with mock.patch.object(rf.urllib.request, "urlopen", side_effect=[socket.timeout(), socket.timeout(), answer]) as urlopen, \
-                mock.patch.object(rf.time, "sleep"):
-            self.assertEqual(rf.call("/replay/playback"), {"time": 5})
-        self.assertEqual(urlopen.call_count, 3)
-        with mock.patch.object(rf.urllib.request, "urlopen", side_effect=socket.timeout()), \
-                mock.patch.object(rf.time, "sleep"):
-            with self.assertRaises(socket.timeout):  # still silent after every try: a real stop
-                rf.call("/replay/playback")
-
-
 if __name__ == "__main__":
     unittest.main()
