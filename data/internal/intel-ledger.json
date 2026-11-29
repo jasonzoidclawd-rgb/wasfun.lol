@@ -41,6 +41,34 @@
    "related": []
   },
   {
+   "id": "creator:dahan-BV1sTsm6gE8V-wod-tear-fixed",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "「命定武器先綁眼淚裝、變形後轉到第 1 格」這招已經被修掉：現在眼淚裝變形後，命定武器留在變形後的那件上（留言）。",
+   "patch": "26.23",
+   "augment": "weapon-of-destiny",
+   "champion": null,
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1sTsm6gE8V",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:riot_notes",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md 26.22 改動表 命定武器",
+     "note": "Riot 26.22 寫命定武器「另有 bug 修正」，但修了什麼的原文我們沒有，所以對不上是不是這個；影片本身還在教舊的轉移技巧（和 erdeng-6af96b01-wod-tear-transfer、xianyanbao-e3cpL_FY_Ac-wod-tear-transfer 同一招），留言說已修。同一個測試就是 V29：第 1 格升級 = 還能轉，眼淚裝變形後那件升級 = 已修"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "Riot 26.22 寫命定武器「另有 bug 修正」，但修了什麼的原文我們沒有，所以對不上是不是這個；影片本身還在教舊的轉移技巧（和 erdeng-6af96b01-wod-tear-transfer、xianyanbao-e3cpL_FY_Ac-wod-tear-transfer 同一招），留言說已修。同一個測試就是 V29：第 1 格升級 = 還能轉，眼淚裝變形後那件升級 = 已修",
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:erdeng-6ad35287-keybinds",
    "bucket": "mechanism",
    "kind": "setting",
@@ -3129,6 +3157,34 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-nn_5x4CtcWQ-mystic-punch-refund",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "祕術拳擊：普攻命中讓所有技能剩餘冷卻各少 1.25 秒，配犽宿這種 Q 帶攻擊特效、冷卻又短的英雄最順。",
+   "patch": "26.23",
+   "augment": "mystic-punch",
+   "champion": "yasuo",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=nn_5x4CtcWQ",
+     "at": "1:19"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch values.CooldownRefund",
+     "note": "CooldownRefund = 1.25，相同；同一列還有 MinCDR 0.5，tooltip 是空的，這個 0.5 管什麼（最短冷卻？）檔案沒寫（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-tAfxLD4GNA4-alistar-qw-loop-haste",
    "bucket": "mechanism",
    "kind": "number",
@@ -3186,6 +3242,118 @@
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent; cdragon-champion-latest.json alistar Q/W cooldown_coefficients",
      "note": "RefundPercent 0.3；亞歷斯塔 Q、W 第 5 級冷卻 10 秒，0.3 × 10 = 3 秒相同。wiki 寫退的是「隨機另一招」，影片說的 Q、W 互刷只在退到對方時成立（E、R 也可能被抽到）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-xZ8_sB1kUyE-annie-tibbers-hp-ratios",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "安妮大絕召喚的提伯斯，生命值除了基礎值，還吃 150% 額外生命和 50% 法強。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "annie",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=xZ8_sB1kUyE",
+     "at": "0:21"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/champion-spell-numbers.json annie AnnieR calculations.TibbersTotalHP",
+     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-xZ8_sB1kUyE-annie-tibbers-lifetime",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "提伯斯召喚出來持續 45 秒，所以把大絕冷卻壓到 45 秒左右就能一直有熊。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "annie",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=xZ8_sB1kUyE",
+     "at": "1:06"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/champion-spell-numbers.json annie AnnieR values.TibbersLifetime",
+     "note": "TibbersLifetime = 45.0，相同；冷卻壓到多少要看出裝急速，影片沒給數字"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-xZ8_sB1kUyE-ethereal-weapon-tibbers-heartsteel",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "安妮拿幻影武器，提伯斯在旁邊燒就能幫安妮白疊心之鋼，不用自己普攻。",
+   "patch": "26.23",
+   "augment": "ethereal-weapon",
+   "champion": "annie",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=xZ8_sB1kUyE",
+     "at": "0:58"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json ethereal-weapon wikiDescription; data/internal/cdragon-item-latest.json 3084 Heartsteel",
+     "note": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出心之鋼那一下，檔案沒寫：見 V71"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出心之鋼那一下，檔案沒寫：見 V71",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-xZ8_sB1kUyE-minionmancer-tibbers-hp",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "士兵術師讓提伯斯這類召喚物多 40% 生命。",
+   "patch": "26.23",
+   "augment": "minionmancer",
+   "champion": null,
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=xZ8_sB1kUyE",
+     "at": "0:50"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json minionmancer wikiDescription",
+     "note": "wiki 寫召喚物傷害 +40%、額外生命和體型 +40%，相同；cdragon 這張的 MinionAmp 沒在我們的增幅檔裡（缺口）"
     }
    ],
    "label": "unverified",
@@ -3365,6 +3533,39 @@
    "verdict": "open",
    "gap": "需要遊戲內實測",
    "test": "tooltip 只寫「用大絕造成傷害」就變形，沒有排除任何英雄，pool-rules 也沒限制誰能拿；這幾隻的大絕傷害算不算「大絕」是缺口（可能是傷害來源標記不同）。待驗 V48",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:midu-dzg-BV17T1xzYE6p-hecarim-mayhem-buff",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "人馬在大亂鬥的 buff 被拿掉了（留言）。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "hecarim",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV17T1xzYE6p",
+     "at": "0:00"
+    },
+    {
+     "kind": "riot_notes",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md 26.22 改動「其他 [RIOT]：赫克林技能加速 10 → 0」",
+     "note": "Riot 26.22 大亂鬥改動只寫赫克林技能加速 10 → 0，沒寫拿掉傷害或治療加成；所以是拿掉一部分，不是整個 buff"
+    },
+    {
+     "kind": "wiki",
+     "ref": "data/internal/champion-mode-balance.json hecarim (wiki ARAM: Mayhem 'List of mode overrides' rev 4096362)",
+     "note": "大亂鬥只把一般隨機單中路給的 +10 技能急速改成 0；造成傷害 1.05、承受傷害 0.9、治療 1.2 都還在，所以不是整個 buff 拿掉。wiki 現在的數值和 Riot 26.22 公告一致"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
    "predictions": null,
    "related": []
   },
@@ -4121,6 +4322,101 @@
    ],
    "label": "unverified",
    "verdict": "dropped",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-kntYBkcK0NQ-one-hit-wonder-75-per-100",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "一片歌手綁定的技能每 100 技能急速多 75% 傷害、冷卻不再吃急速；線性疊，面板急速到 500 再撿急速碎片還是一直加。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": "pantheon",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=kntYBkcK0NQ",
+     "at": "0:14"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+     "note": "wiki 寫每 10 急速 +7.5% 傷害（= 每 100 急速 +75%），沒有上限或遞減的說法，相同；cdragon 增幅檔沒有這張（缺口）。和 xianyanbao-ToNk79SatKI-shyvana-one-hit-wonder-e 同一張卡，這列多了具體數字"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-kntYBkcK0NQ-one-hit-wonder-eureka-back-to-basics",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "靈光一閃和基本功夫的急速是直接作用在技能上，所以不會讓一片歌手加傷害，而是讓那個技能轉得更快。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": "pantheon",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=kntYBkcK0NQ",
+     "at": "1:15"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder, eureka, back-to-basics wikiDescription",
+     "note": "wiki 的一片歌手例外清單（麵包系列、衝刺、追速、Pentakill 系列、轉轉轉）沒有靈光一閃和基本功夫，照 wiki 它們的急速應該是加傷害、不減冷卻，和影片相反；我們沒有遊戲內的證據哪邊對：見 V70"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 的一片歌手例外清單（麵包系列、衝刺、追速、Pentakill 系列、轉轉轉）沒有靈光一閃和基本功夫，照 wiki 它們的急速應該是加傷害、不減冷卻，和影片相反；我們沒有遊戲內的證據哪邊對：見 V70",
+   "predictions": [
+    {
+     "hypothesis": "照 wiki：靈光一閃的急速只加一片歌手傷害",
+     "formula": "Q 冷卻 11；傷害 × (1 + 0.075 × 60/10)",
+     "expected": 11
+    },
+    {
+     "hypothesis": "照影片：靈光一閃的急速減一片歌手技能冷卻、不加傷害",
+     "formula": "11 × 100 / (100 + 60)",
+     "expected": 6.88
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-kntYBkcK0NQ-one-hit-wonder-shojin",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "一片歌手綁定的技能冷卻雖然不吃急速，青龍刀的「基礎技能急速」還是能減它的冷卻。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": "pantheon",
+   "first_seen_at": "2026-11-28",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=kntYBkcK0NQ",
+     "at": "0:33"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription; data/internal/cdragon-item-latest.json 3161 Spear of Shojin",
+     "note": "wiki 寫冷卻仍會被基礎技能急速減少；青龍刀 26.23 給 25 基礎技能急速，相同。只對 Q/W/E 有用，綁大絕不適用"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -5310,7 +5606,7 @@
    "label": "unverified",
    "verdict": "open",
    "gap": "影片的「先綁眼淚裝再轉」技巧；wiki 只寫烏莉特法帽的轉移規則",
-   "test": "自訂遊戲：魔切放第 3 格、另一件傳說裝放第 1 格，魔切變形後拿一次擊殺，看哪件升級（第 1 格升 1 次 = 會轉）",
+   "test": "自訂遊戲：魔切放第 3 格、另一件傳說裝放第 1 格，魔切變形後拿一次擊殺，看哪件升級（第 1 格升 1 次 = 會轉；變形後的魔切升級 = 已修，B 站留言說改版後已修：creator lead dahan BV1sTsm6gE8V）",
    "who": "J",
    "state": "開放",
    "lead": {
@@ -6478,6 +6774,54 @@
    "test": "Mini 讀正式服 26.22 KIWI 清單逐張對；等 ARAMKit 下一次發布再比。名單（2026-11-07）：Spirit Bomb、Forged By The Master、Tooth Fairy、Yowch, My Coins!、Endless Decimation、Shark Bait、Nature is Healing、Hellbent、Shark Tempest、Snowblast、Surge Field、Devil on Your Shoulder、Guilty Pleasure、Orbital Laser、Pat On The Back、Perseverance、Quantum Computing、Slow Cooker、Squishy Slappy Grab、Upgrade Mikael's Blessing、Fully Automated、ReEnergize、Snap Back、Virtuous Cycle、Dust To Diamonds、Do or Die、Don't Stop Cleavin'、Doran's Biggest Fan、Drink Up、Time Warp: Heartsteel、Haste Makes Waste、Stabby Stabby、Upgrade: Deathfire Grasp、Upgrade: Innervating Locket、Upgrade: Zz'Rot Portal、Reload",
    "who": "M、AK",
    "state": "開放；增幅池串負責",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V70",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "靈光一閃、基本功夫的急速對一片歌手是加傷害還是減冷卻（creator lead xianyanbao kntYBkcK0NQ 1:15）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-29",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V70"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說這兩張的急速直接作用在技能上、只減冷卻不加傷害；wiki 的例外清單沒列這兩張，照 wiki 應該是加傷害、不減冷卻，兩邊相反",
+   "test": "自訂大混戰：潘森一片歌手綁 Q、不買急速裝，法強剛好 200 時拿靈光一閃（+60 急速），讀 1 級 Q 冷卻：11 秒 = wiki、6.88 秒 = 影片；再比對機器人的 Q 傷害 ×1.45 或 ×1.00",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V71",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "提伯斯的光環燒傷配幻影武器，能不能替安妮送出心之鋼那一下（creator lead fytzjy xZ8_sB1kUyE 0:58）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-29",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V71"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說幻影武器讓熊幫安妮白疊心之鋼；心之鋼寫的是「下一次普攻」，提伯斯燒傷算不算安妮的技能、吃不吃幻影武器，檔案沒寫",
+   "test": "自訂大混戰：安妮帶心之鋼 + 幻影武器，放熊後安妮不普攻、只站在敵方機器人旁 30 秒，看最大生命有沒有跳、心之鋼層數有沒有增加",
+   "who": "J",
+   "state": "開放",
    "lead": null,
    "related": []
   },
