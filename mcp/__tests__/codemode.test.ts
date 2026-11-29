@@ -8,6 +8,7 @@ import { isReadOnlySql, refusal } from "../runtime/policy.ts";
 import { oneLine, tsType } from "../runtime/generate.ts";
 import { searchTools, type ToolEntry } from "../search_tools.ts";
 import { sinceDate } from "../skills/gmail-action-items/daily.ts";
+import { actionLine } from "../skills/gmail-action-items/index.ts";
 
 describe("PII placeholders", () => {
   it("replaces emails, phones and header names, and maps them back only on detokenize", () => {
@@ -116,5 +117,12 @@ describe("mcp/run on macOS", () => {
       expect(out.status).toBe(2);
       expect(out.stderr).toMatch(/must live inside/);
     } finally { rmSync(file, { force: true }); }
+  });
+});
+
+describe("gmail-action-items filter", () => {
+  it("ignores footer boilerplate but keeps a real ask", () => {
+    expect(actionLine("Join us in Vegas", "Big event soon.\n101 Townsend Street cloudflare.com · Privacy policy · Unsubscribe")).toBeUndefined();
+    expect(actionLine("Account notice", "Please verify your domain ownership by Friday.")).toBe("Please verify your domain ownership by Friday.");
   });
 });
