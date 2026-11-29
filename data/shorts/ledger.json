@@ -2566,5 +2566,29 @@
     "source_ref": "Riot's match timeline for TW2-465716874, CHAMPION_KILL events with Jhin as victim (the sanitized copy made 2026-11-28, champion names only, no player identifiers). The count of 29 matches NUM_DEATHS in the replay file's end-of-game stats. Not measured in game by us.",
     "checked_at": "2026-11-29",
     "patch": "26.23"
+  },
+  {
+    "id": "jh96-sprees",
+    "text": "Same game, from Riot's end-of-game stats: Jhin had 2 double kills and no triple kill, 3 killing sprees with a largest spree of 4 kills, and his longest time alive was 135 seconds (2 minutes 15 seconds).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Jhin row DOUBLE_KILLS 2, TRIPLE_KILLS 0, LARGEST_MULTI_KILL 2, KILLING_SPREES 3, LARGEST_KILLING_SPREE 4, LONGEST_TIME_SPENT_LIVING 135. Riot's own match record, not measured by us.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-build-dated",
+    "text": "Same game, Jhin's level and items read from the replay at the end of each recorded window. At 291 s (4:51): level 7, The Collector finished. At 519 s (8:39): level 11, The Collector, Gluttonous Greaves and Infinity Edge. At 651 s (10:51): level 13, The Collector, Infinity Edge and Lord Dominik's Regards, so all three crit items. At 879 s (14:39): level 16. At 1,069 s (17:49): level 18. Each reading says the item was finished by that second; the exact second it was bought is not known.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Measured 2026-11-29 while replaying TW2-465716874 in the 16.23.841 game copy: scripts/replay_follow.py reads the game's own /liveclientdata/playerlist at the end of each window and stores level and item ids as `state` in follow-jhin-*.json (.shorts-review/extreme3/clips-follow-en_US/465716874/). Readings: 291.07 s level 7 items 6676, 1001, 1038, 220013; 481.06 s level 11 same plus 1037, 1018; 519.03 s level 11 items 6676, 3008, 3031, 1018, 1036, 220013; 613.07 s level 13 same; 651.05 s level 13 items 6676, 3008, 3031, 3036, 220013; 879.08 s level 16; 1069.04 s level 18 items 6676, 3008, 3031, 3036, 3072, 6695, 220013. Item names for 6676, 3008, 3031, 3036 from public/data/items.json (3072 is Bloodthirster there; it is in the 1,069 s reading but not in the end build). Windows 60-250 s stored no state (recorded before the field existed). GAP: id 220013 is not in public/data/items.json and is not mentioned in the cut; when each augment was picked is not in this data.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-footage-en",
+    "text": "English (en_US) replay recording of this game, made 2026-11-29; what the frames show, in game seconds, read from frames sampled twice a second. First kill (85.77): 'Jhin has slain' banner 86.0 to 88.0. First death (108.05): 'has slain Jhin!' banner from 108.0. Kill at 454.17: banner 454.0 to 456.0. Kill at 550.31: Jhin is channelling Curtain Call, banner from 551.0 (queued behind another champion's spree banner). First double kill: kill banner 564.5 to 566.5, then 'DOUBLE KILL!' with Jhin's portrait 567.5 to 569.5. Second pair (848.19 and 851.97): Jhin stands beside his own team's turret with the 'CHANNELING' label, kill banner 848.0 to 850.5, then 'SHUT DOWN!' with Jhin's portrait 852.0 to 854.0; no 'DOUBLE KILL!' banner is drawn for this pair. 'Jhin is on a killing spree!' 903.5 to 906.0. Death at 913.25: 'has slain Jhin!' banner at 913.5. Damage numbers are never drawn in a replay recording, so no frame shows the 4,396. Player names are switched off.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Clips recorded 2026-11-29 with scripts/replay_follow.py record 465716874 jhin <windows> --calib 465962271 --locale en_US in the 16.23.841 game copy (windows 60-98, 98-136, 440-478, 534-572, 550-588, 838-876, 876-914; .shorts-review/extreme3/clips-follow-en_US/465716874/). Frames cut with ffmpeg at 2 per second, banner area x 650-1270, y 190-300 of the 1920x1080 frame; banner second = window start + clip second. Kill and death seconds are Riot's timeline (jh96-kills, jh96-deaths). The banner's right-hand portrait and name show the champion killed; the cut never says those names. The first 2 s of a recorded clip can carry a banner left from the recorder's scan pass (seen in 876-914), so no scene uses a clip's first 3 s.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
   }
 ]

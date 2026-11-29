@@ -1,0 +1,133 @@
+{
+  "header": [
+    "Jhin crits for",
+    "4,396 [[c:jh96-crit]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/jeweled-bracelet",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/jh-t60-98.webm": 60.0,
+    "clips/jh-t98-136.webm": 98.0,
+    "clips/jh-t440-478.webm": 440.0,
+    "clips/jh-t534-572.webm": 534.0,
+    "clips/jh-t550-588.webm": 550.0,
+    "clips/jh-t838-876.webm": 838.0,
+    "clips/jh-t876-914.webm": 876.0
+  },
+  "kills": {
+    "claim": "jh96-kills",
+    "times": [85.77, 133.44, 275.99, 398.64, 454.17, 536.67, 550.31, 563.0, 567.38, 679.72, 848.19, 851.97, 901.92, 1117.15, 1189.41, 1274.05, 1392.41, 1728.34, 2068.88, 2224.0, 2560.01]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t534-572.webm",
+      "from": 16.9,
+      "seconds": 3.8,
+      "say": "This Jhin landed a crit for four thousand three hundred ninety-six this game?! [[c:jh96-crit]]",
+      "sub": "Biggest crit this game: *4,396?!* [[c:jh96-crit]]",
+      "zoom": {"at": 0.6, "scale": 1.25, "focus": [0.4, 0.4]},
+      "sticker": {"image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/jhin/4689_artistic_perfection_inventory.png", "at": 1.2}
+    },
+    {
+      "images": ["https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jhin/hud/icons2d/jhin_p.png"],
+      "labels": ["Whisper"],
+      "say": "Rewind. Jhin's fourth shot always crits. Crit chance turns into attack damage, but every crit deals twenty-five percent less. [[c:jh96-passive-en]]",
+      "sub": "*4th shot always crits*. Crits deal *25% less* [[c:jh96-passive-en]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t60-98.webm",
+      "from": 22.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "The first kill comes a minute and a half in. [[c:jh96-kills]]",
+      "sub": "First kill at *1:25* [[c:jh96-kills]]",
+      "zoom": {"at": 4.0, "scale": 2.2, "focus": [0.5, 0.22]}
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t98-136.webm",
+      "from": 7.0,
+      "seconds": 5.0,
+      "transition": "flash",
+      "say": "Twenty-two seconds later, dead. [[c:jh96-deaths]]",
+      "sub": "*22 seconds* later: dead [[c:jh96-deaths]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t440-478.webm",
+      "from": 11.0,
+      "seconds": 5.5,
+      "transition": "whip",
+      "say": "The Collector is done before minute five: twenty-five percent crit chance. [[c:jh96-build-dated]] [[c:jh96-crit-items-en]]",
+      "sub": "*The Collector* before 5:00: *25% crit* [[c:jh96-build-dated]] [[c:jh96-crit-items-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t550-588.webm",
+      "from": 9.0,
+      "seconds": 7.0,
+      "transition": "whip",
+      "say": "Infinity Edge follows before minute nine. [[c:jh96-build-dated]]",
+      "sub": "*Infinity Edge* before 9:00 [[c:jh96-build-dated]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t550-588.webm",
+      "from": 16.0,
+      "seconds": 7.0,
+      "say": "Double kill. Four kills in thirty-one seconds. [[c:jh96-kills]] [[c:jh96-footage-en]]",
+      "sub": "*Double kill*: 4 kills in *31 s* [[c:jh96-kills]] [[c:jh96-footage-en]]",
+      "zoom": {"at": 1.6, "scale": 2.4, "focus": [0.5, 0.22]}
+    },
+    {
+      "images": ["items/6676.png", "items/3031.png", "items/3036.png"],
+      "labels": ["The Collector", "Infinity Edge", "Lord Dominik's Regards"],
+      "say": "Lord Dominik's Regards makes three crit items before minute eleven. Twenty-five percent crit chance each. [[c:jh96-build-dated]] [[c:jh96-crit-items-en]]",
+      "sub": "3 crit items by *10:51*, *25%* each [[c:jh96-build-dated]] [[c:jh96-crit-items-en]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t838-876.webm",
+      "from": 6.0,
+      "seconds": 6.5,
+      "transition": "whip",
+      "say": "Curtain Call, fired from beside his own turret. The fourth shot crits for two hundred percent. [[c:jh96-r-en]] [[c:jh96-footage-en]]",
+      "sub": "*Curtain Call*: 4th shot crits for *200%* [[c:jh96-r-en]] [[c:jh96-footage-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jhin/hud/icons2d/jhin_r.png",
+        "text": "4 shots, more damage the lower the target [[c:jh96-r-en]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t838-876.webm",
+      "from": 12.5,
+      "seconds": 7.0,
+      "say": "Two kills in four seconds. [[c:jh96-kills]]",
+      "sub": "*2 kills* in under 4 s [[c:jh96-kills]]",
+      "zoom": {"at": 1.6, "scale": 2.4, "focus": [0.5, 0.22]}
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t876-914.webm",
+      "from": 33.8,
+      "seconds": 4.1,
+      "transition": "flash",
+      "say": "A minute later, dead again. [[c:jh96-deaths]] [[c:jh96-kills]]",
+      "sub": "A minute later: *dead again* [[c:jh96-deaths]] [[c:jh96-kills]]"
+    }
+  ]
+}
