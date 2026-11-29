@@ -25,8 +25,11 @@ async function allThreads(query: string, max: number): Promise<NonNullable<Searc
 }
 
 // First body line that asks for an action, trimmed; the subject when the body has none.
-function actionLine(subject: string, body: string): string | undefined {
-  const lines = body.split(/\r?\n|(?<=[.!?])\s+/).map((l) => l.replace(/\s+/g, " ").trim()).filter((l) => l.length > 12 && l.length < 400 && !/^https?:\/\//.test(l));
+// Footer lines ("Privacy policy · Unsubscribe") are boilerplate, not an ask.
+const FOOTER = /unsubscribe|privacy policy|manage (?:your )?(?:email )?preferences/i;
+
+export function actionLine(subject: string, body: string): string | undefined {
+  const lines = body.split(/\r?\n|(?<=[.!?])\s+/).map((l) => l.replace(/\s+/g, " ").trim()).filter((l) => l.length > 12 && l.length < 400 && !/^https?:\/\//.test(l) && !FOOTER.test(l));
   const hit = lines.find((l) => ACTION.test(l));
   if (hit) return hit.length > 140 ? `${hit.slice(0, 137)}...` : hit;
   return ACTION.test(subject) ? `(subject) ${subject}` : undefined;
