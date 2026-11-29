@@ -1,6 +1,7 @@
 """Offline checks for the project lead's guardrails (no network, no model)."""
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 import tempfile
@@ -286,6 +287,44 @@ class MetaTests(unittest.TestCase):
             self.assertEqual(meta["error"], "Invalid API key · Fix it")
             body = lead.compose_report("r", "", meta, [], [])
             self.assertIn("Claude Code said: Invalid API key", body)
+
+    def test_refused_tool_calls_reach_the_report(self):
+        # run 20261129T000000 wrote "Bash was blocked" after one refused call; the report
+        # must show which call the allow-list refused, so nobody has to open the Mini
+        with tempfile.TemporaryDirectory() as root:
+            res = Path(root) / "claude.json"
+            res.write_text(json.dumps({"num_turns": 7, "permission_denials": [
+                {"tool_name": "Bash", "tool_input": {"command": "git log -1 origin/main &&\npython3 -c `x`"}},
+                {"tool_name": "WebFetch", "tool_input": {"url": "https://example.invalid/" + "a" * 400}},
+                "not a row"]}))
+            meta = lead.run_meta(res, "opus", "api", 0, 0, 60)
+            self.assertEqual(meta["denied"][0], "Bash: git log -1 origin/main && python3 -c 'x'")
+            self.assertEqual(len(meta["denied"]), 2)
+            self.assertLessEqual(len(meta["denied"][1]), 170)
+            body = lead.compose_report("r", "report", meta, [], [])
+            self.assertIn("- refused by the run's allow-list (2 calls): "
+                          "`Bash: git log -1 origin/main && python3 -c 'x'`", body)
+            # no refusals, no line
+            res.write_text(json.dumps({"num_turns": 7, "permission_denials": []}))
+            meta = lead.run_meta(res, "opus", "api", 0, 0, 60)
+            self.assertNotIn("denied", meta)
+            self.assertNotIn("allow-list", lead.compose_report("r", "report", meta, [], []))
+
+
+class SkillTests(unittest.TestCase):
+    def test_the_skill_names_every_bash_form_the_runner_allows(self):
+        # the model learns what Bash may run only from the skill; the runner's list is the
+        # truth (deploy/mac-mini/lead-run.sh ALLOW), so the two must not drift
+        root = Path(__file__).resolve().parent.parent
+        runner = (root / "deploy/mac-mini/lead-run.sh").read_text(encoding="utf-8")
+        allow = runner.split('ALLOW="', 1)[1].split('"', 1)[0]
+        forms = re.findall(r"Bash\(([^)]*?) \*\)", allow)
+        self.assertGreater(len(forms), 15)
+        skill = (root / ".claude/skills/project-lead/SKILL.md").read_text(encoding="utf-8")
+        missing = [f for f in forms if f"`{f}`" not in skill]
+        self.assertEqual(missing, [])
+        # and the rule that run 20261129T000000 broke: one refused call is not "Bash is blocked"
+        self.assertIn("refuses that one call", skill)
 
 
 class SpendTests(unittest.TestCase):

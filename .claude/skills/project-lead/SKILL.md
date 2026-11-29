@@ -76,6 +76,18 @@ something new about them.
   test first (CLAUDE.md "Working Rules").
 - New work: `git switch -c claude/lead-<short-slug> origin/main`. Stage explicit
   paths, never `git add -A` or `git add .`. Commit with a plain message saying why.
+- Bash runs what the runner allows: `git status`, `git diff`, `git log`, `git show`,
+  `git branch`, `git switch`, `git checkout`, `git add`, `git commit`, `git restore`,
+  `git rev-parse`, `git merge-base`, `git grep`, `ls`, `wc`, `jq`,
+  `python3 scripts/run_unit_tests.py`, `python3 -m unittest`, `python3 -m pytest`,
+  `npx vitest run`, `npm test`, `npx eslint`, `npx tsc`. Other ways to run code are
+  refused (`python3 -c ...`, a script not listed), and so is `git -C <path> ...`: this
+  clone is already the working folder. One refused part refuses the whole call, so never
+  join a listed command to an unlisted one with `&&` or `;`. To read a file or one JSON
+  field use Read or `jq`, not `python3 -c`.
+- A refusal refuses that one call, not Bash. Run the listed part again on its own. Write
+  that something could not be run only after its plain form was refused too, and then
+  name the command, so Jason can decide whether the runner should allow it.
 - Tests: `python3 scripts/run_unit_tests.py` and single Python test modules run here.
   Run `npx vitest run <files>`, `npx eslint <paths>` or `npx tsc` only when
   `node_modules` exists (`ls node_modules`); otherwise say CI on the PR will run them.
