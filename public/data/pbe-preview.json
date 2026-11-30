@@ -4,7 +4,7 @@
   "lane": "preview",
   "status": "fresh",
   "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
-  "observed_at": "2026-11-29T03:00:09.664794Z",
+  "observed_at": "2026-11-30T03:17:42.773233Z",
   "events": [
     {
       "entity_type": "augment",
@@ -46,7 +46,7 @@
         }
       },
       "after": {},
-      "detected_at": "2026-11-29T03:00:09.664794Z",
+      "detected_at": "2026-11-30T03:17:42.773233Z",
       "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -92,7 +92,7 @@
           "DelayTime": 0.25
         }
       },
-      "detected_at": "2026-11-29T03:00:09.664794Z",
+      "detected_at": "2026-11-30T03:17:42.773233Z",
       "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
@@ -134,7 +134,7 @@
         "pool.enabled": true,
         "pool.listed": true
       },
-      "detected_at": "2026-11-29T03:00:09.664794Z",
+      "detected_at": "2026-11-30T03:17:42.773233Z",
       "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,

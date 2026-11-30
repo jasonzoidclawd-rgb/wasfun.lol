@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-16.24.8420984+branch.main.content.beta",
-  "observed_at": "2026-11-29T03:00:09.664794Z",
+  "observed_at": "2026-11-30T03:17:42.773233Z",
   "status": "fresh",
   "events": [
     {
@@ -33,7 +33,7 @@
         "target_branch": "pbe",
         "target_version": "16.24.8420984+branch.main.content.beta"
       },
-      "detected_at": "2026-11-29T03:00:09.664794Z",
+      "detected_at": "2026-11-30T03:17:42.773233Z",
       "entity_type": "augment",
       "fields_changed": [],
       "is_hotfix": false,
@@ -48,7 +48,7 @@
       "first_seen_cycle": "pbe-cycle-16.24.8416789+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.24.8420984+branch.main.content.beta",
-      "last_seen_at": "2026-11-29T03:00:09.664794Z"
+      "last_seen_at": "2026-11-30T03:17:42.773233Z"
     },
     {
       "after": {
@@ -710,7 +710,7 @@
         "target_branch": "pbe",
         "target_version": "16.24.8420984+branch.main.content.beta"
       },
-      "detected_at": "2026-11-29T03:00:09.664794Z",
+      "detected_at": "2026-11-30T03:17:42.773233Z",
       "entity_type": "augment",
       "fields_changed": [],
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.png",
@@ -726,7 +726,7 @@
       "first_seen_cycle": "pbe-cycle-16.24.8416789+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-16.24.8420984+branch.main.content.beta",
-      "last_seen_at": "2026-11-29T03:00:09.664794Z"
+      "last_seen_at": "2026-11-30T03:17:42.773233Z"
     },
     {
       "after": {
@@ -2641,7 +2641,7 @@
         "target_branch": "pbe",
         "target_version": "16.24.8420984+branch.main.content.beta"
       },
-      "detected_at": "2026-11-29T03:00:09.664794Z",
+      "detected_at": "2026-11-30T03:17:42.773233Z",
       "entity_type": "augment",
       "fields_changed": [
         "pool.enabled",
@@ -2671,7 +2671,7 @@
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
       "observed_cycles": 8,
       "last_seen_cycle": "pbe-cycle-16.24.8420984+branch.main.content.beta",
-      "last_seen_at": "2026-11-29T03:00:09.664794Z"
+      "last_seen_at": "2026-11-30T03:17:42.773233Z"
     },
     {
       "after": {
