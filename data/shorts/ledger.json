@@ -2566,5 +2566,93 @@
     "source_ref": "Riot's match timeline for TW2-465716874, CHAMPION_KILL events with Jhin as victim (the sanitized copy made 2026-11-28, champion names only, no player identifiers). The count of 29 matches NUM_DEATHS in the replay file's end-of-game stats. Not measured in game by us.",
     "checked_at": "2026-11-29",
     "patch": "26.23"
+  },
+  {
+    "id": "jh96-sprees",
+    "text": "Same game, from Riot's end-of-game stats: Jhin had 2 double kills and no triple kill, 3 killing sprees with a largest spree of 4 kills, and his longest time alive was 135 seconds (2 minutes 15 seconds).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-465716874.rofl (game version 16.23.840.6595) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Jhin row DOUBLE_KILLS 2, TRIPLE_KILLS 0, LARGEST_MULTI_KILL 2, KILLING_SPREES 3, LARGEST_KILLING_SPREE 4, LONGEST_TIME_SPENT_LIVING 135. Riot's own match record, not measured by us.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-build-dated",
+    "text": "Same game, Jhin's level and items read from the replay at the end of each recorded window. At 291 s (4:51): level 7, The Collector finished. At 519 s (8:39): level 11, The Collector, Gluttonous Greaves and Infinity Edge. At 651 s (10:51): level 13, The Collector, Infinity Edge and Lord Dominik's Regards, so all three crit items. At 879 s (14:39): level 16. At 1,069 s (17:49): level 18. Each reading says the item was finished by that second; the exact second it was bought is not known.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Measured 2026-11-29 while replaying TW2-465716874 in the 16.23.841 game copy: scripts/replay_follow.py reads the game's own /liveclientdata/playerlist at the end of each window and stores level and item ids as `state` in follow-jhin-*.json (.shorts-review/extreme3/clips-follow-en_US/465716874/). Readings: 291.07 s level 7 items 6676, 1001, 1038, 220013; 481.06 s level 11 same plus 1037, 1018; 519.03 s level 11 items 6676, 3008, 3031, 1018, 1036, 220013; 613.07 s level 13 same; 651.05 s level 13 items 6676, 3008, 3031, 3036, 220013; 879.08 s level 16; 1069.04 s level 18 items 6676, 3008, 3031, 3036, 3072, 6695, 220013. Item names for 6676, 3008, 3031, 3036 from public/data/items.json (3072 is Bloodthirster there; it is in the 1,069 s reading but not in the end build). Windows 60-250 s stored no state (recorded before the field existed). GAP: id 220013 is not in public/data/items.json and is not mentioned in the cut; when each augment was picked is not in this data.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "jh96-footage-en",
+    "text": "English (en_US) replay recording of this game, made 2026-11-29; what the frames show, in game seconds, read from frames sampled twice a second. First kill (85.77): 'Jhin has slain' banner 86.0 to 88.0. First death (108.05): 'has slain Jhin!' banner from 108.0. Kill at 454.17: banner 454.0 to 456.0. Kill at 550.31: Jhin is channelling Curtain Call, banner from 551.0 (queued behind another champion's spree banner). First double kill: kill banner 564.5 to 566.5, then 'DOUBLE KILL!' with Jhin's portrait 567.5 to 569.5. Second pair (848.19 and 851.97): Jhin stands beside his own team's turret with the 'CHANNELING' label, kill banner 848.0 to 850.5, then 'SHUT DOWN!' with Jhin's portrait 852.0 to 854.0; no 'DOUBLE KILL!' banner is drawn for this pair. 'Jhin is on a killing spree!' 903.5 to 906.0. Death at 913.25: 'has slain Jhin!' banner at 913.5. No damage number is drawn in any of these recordings (gold, heal, mana-cost, level-up and status text are), none appeared in a test recording of 838-876 with the whole spectator interface on and Jhin selected for its first 9 s, and none in a second test of 839-877 with Jhin kept selected through both kills, so no frame shows the 4,396. Player names are switched off.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Clips recorded 2026-11-29 with scripts/replay_follow.py record 465716874 jhin <windows> --calib 465962271 --locale en_US in the 16.23.841 game copy (windows 60-98, 98-136, 440-478, 534-572, 550-588, 838-876, 876-914; .shorts-review/extreme3/clips-follow-en_US/465716874/). Frames cut with ffmpeg at 2 per second, banner area x 650-1270, y 190-300 of the 1920x1080 frame; banner second = window start + clip second. Kill and death seconds are Riot's timeline (jh96-kills, jh96-deaths). The banner's right-hand portrait and name show the champion killed; the cut never says those names. The first 2 s of a recorded clip can carry a banner left from the recorder's scan pass (seen in 876-914), so no scene uses a clip's first 3 s. Interface test: same command with interfaceFrames, interfaceReplay, interfaceMinimap and selectionName posted to /replay/render as the capture started; frames read at 3 to 4 per second over clip seconds 1 to 15.5; the selection dropped at clip second 10, before both kills. Second test (839-877): selectionName re-posted every 0.3 s; the /replay/render echo reported a selection at every 5 s mark through second 35; frames read at 4 per second over clip seconds 7.5 to 13.5, which hold both kills.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-game",
+    "text": "ARAM Mayhem 26.23, a game the owner played on 2026-11-29 (20 minutes 38 seconds, a win): Ezreal finished 30 kills, 8 deaths, 21 assists, level 18, with 102,385 damage to champions, the highest of the ten players (next highest 68,807). 8 double kills, 2 triple kills, no quadra or penta kill; largest killing spree 9; largest critical strike 1,276 (next highest in the game 630). His 30 kills are the most in the game (next highest 16).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal CHAMPIONS_KILLED 30, NUM_DEATHS 8, ASSISTS 21, LEVEL 18, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 102385 (others 68807, 46566, 42875, 39602, 32925, 27463, 23800, 12084, 10804), DOUBLE_KILLS 8, TRIPLE_KILLS 2, QUADRA_KILLS 0, PENTA_KILLS 0, LARGEST_KILLING_SPREE 9, LARGEST_CRITICAL_STRIKE 1276 (next 630), WIN Win; gameLength 1238.5 s. Kills of the other nine: 16, 15, 10, 10, 9, 8, 5, 4, 0. That the owner played Ezreal is his own statement (thread message 2026-11-29 16:42 Taipei); no player name was read.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-kills",
+    "text": "Same game, Ezreal's kill times in seconds: 124.26, 133.51, 233.09, 236.1, 276.39, 319.19, 332.29, 342.59, 428.88, 472.11, 486.85, 505.74, 507.94, 575.01, 605.3, 674.37, 682.87, 870.57, 878.15, 889.29, 896.14, 901.92, 923.49, 975.61, 983.06, 1085.75, 1098.07, 1191.33, 1192.1, 1195.63. Kills at most 10 seconds apart form six pairs (124.26 to 133.51, 233.09 to 236.1, 505.74 to 507.94, 674.37 to 682.87, 870.57 to 878.15, 975.61 to 983.06) and two runs of three (889.29 to 901.92 and 1191.33 to 1195.63). Five kills between 870.57 and 901.92. The last three kills come 43 seconds before the game ends.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-467198836, CHAMPION_KILL events with Ezreal as killer, read 2026-11-29 from the running client's /lol-match-history/v1/game-timelines/467198836 (saved outside the repo; no player names read). Six pairs plus two runs of three is 8 double kills and 2 triple kills by Riot's counting, which matches DOUBLE_KILLS 8 and TRIPLE_KILLS 2 in the replay file's stats (two sources agree). 1238.5 - 1195.63 = 42.9 is our arithmetic. The timeline has only CHAMPION_KILL and BUILDING_KILL events.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-deaths",
+    "text": "Same game, Ezreal's death times in seconds: 137.69, 195.3, 277.39, 345.46, 738.85, 924.43, 1014.2, 1199.97. No death between 345.46 and 738.85. The last death is 4 seconds after his last kill.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-467198836, CHAMPION_KILL events with Ezreal as victim, read 2026-11-29 from the running client. 1199.97 - 1195.63 = 4.34 is our arithmetic.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-augments-en",
+    "text": "Ezreal's four augments in this game: Bouncing Bees (prismatic), From Downtown (gold), One Hit Wonder (gold), Shadow Runner (silver). Riot's English text. Bouncing Bees: after using an ability, your next attack bounces to the nearest enemy; quest: bounce attacks onto enemy champions; reward: +30 AD and an extra bounce per quest level. From Downtown: Snipe (damage enemies over 600 distance away) enemy champions to cause a delayed damaging explosion at their location; Snipe more enemies to increase the size of the explosion. One Hit Wonder: one named ability's damage is increased by 75% per 100 Ability Haste, but it no longer benefits from Ability Haste. Shadow Runner: after using a Dash, Blink, or Teleport ability or exiting Stealth, gain 300 Movement Speed for 2 seconds. GAP: which ability One Hit Wonder named for Ezreal is a live value not in our data; the order and time the augments were picked is not in the match data.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal PLAYER_AUGMENT_1 to 4 = 3048, 2103, 3060, 1073, mapped through data/internal/augments.json cdragon.rosterId (the stat order is not proven to be the pick order). Card text: Riot's en_US text in public/data/game-tooltips/en.json augments.BouncingBees, ARAM_BangBang, OneHitWonder (its ability name is a live 'spellName' value), ARAM_ShadowRunner. Rarities from data/internal/augments.json.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-build",
+    "text": "Ezreal's items when the game ended: Muramana, Lord Dominik's Regards, Essence Reaver, Infinity Edge, Endless Hunger, Gluttonous Greaves. Muramana gives 35 Attack Damage, 1,000 Mana and 15 Ability Haste, and 2% of maximum Mana as bonus Attack Damage. Essence Reaver, Infinity Edge and Lord Dominik's Regards each give 25% critical strike chance.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal ITEM0 to ITEM6 = 3042, 3036, 3508, 3031, 2517, 3008, 220013. Names by id from public/data/items.json (3036, 3508, 3031, 2517, 3008); 3042 is absent there, so its name and stats are from Riot's 16.23 item data, raw.communitydragon.org/16.23/plugins/rcp-be-lol-game-data/global/default/v1/items.json id 3042 (name Muramana, built from nothing: it is the upgraded Manamune, item 3004), read 2026-11-29. 220013 is the Poro snack slot. Crit chance from the items' en_US text in public/data/game-tooltips/en.json. When each item was bought, and when Manamune became Muramana, is not in the match data.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-footage-en",
+    "text": "English (en_US) replay recording of the Ezreal game, made 2026-11-29; what the frames show, in game seconds, read from frames sampled twice a second (each second is within half a second). Last triple (kills 1191.33, 1192.1, 1195.63): 'Ezreal has slain' banner 1191.0 to 1193.0, 'DOUBLE KILL!' with Ezreal's portrait 1194.0 to 1196.0, 'TRIPLE KILL!' 1196.5 to 1198.5. First pair (124.26, 133.51): kill banner 126.5 to 128.5 (queued behind two other kill banners), 'DOUBLE KILL!' 133.5 to 135.5, then 'SHUT DOWN!' with Ezreal on the right, the side of the champion killed, 137.5 to 139.5. Second pair (233.09, 236.1): 'SHUT DOWN!' with Ezreal's portrait on the left 234.0 to 236.0 and again from 239.5; a teammate's 'SHUT DOWN!' sits between them 236.5 to 238.5; no 'DOUBLE KILL!' banner is drawn for this pair. Third pair (505.74, 507.94): 'Ezreal is on a rampage!' 505.5 to 507.0, 'DOUBLE KILL!' 508.0 to 510.5. Fourth pair (674.37, 682.87): kill banner 674.0 to 676.5, 'DOUBLE KILL!' 685.5 to 687.5, then 'Blue team destroyed the first turret!' with Ezreal's portrait from 688.0. Fifth pair (870.57, 878.15): kill banner 870.5 to 872.5, 'DOUBLE KILL!' 878.0 to 880.0. Run of three (889.29, 896.14, 901.92): 'Ezreal is on a killing spree!' 889.0 to 891.0, 'DOUBLE KILL!' 896.0 to 898.0, 'TRIPLE KILL!' 903.0 to 905.0, 'ACE!' 906.0 to 908.5. Sixth pair (975.61, 983.06): kill banner 975.5 to 977.5; the 'DOUBLE KILL!' at 978.0 to 980.5 carries a teammate's portrait and is not Ezreal's; 'SHUT DOWN!' with Ezreal's portrait on the left 983.5 to 985.5; a reconnect notice appears from 989.0. Base defence, fixed camera: 'destroyed a blue inhibitor!' 1081.5 to 1084.0, 'A red inhibitor has respawned!' 1084.5 to 1087.0, 'Ezreal has slain' banners 1087.5 to 1089.5 (kill 1085.75) and 1099.0 to 1101.0 (kill 1098.07). Ending, fixed camera on the red nexus: 'Red turret destroyed!' until 1222.0, the nexus explodes from about 1235.0; Ezreal is not in frame (dead since 1199.97). Banners name champions only; player names are switched off.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Clips recorded 2026-11-29 with scripts/replay_follow.py record 467198836 ezreal <windows> --calib 465962271 --locale en_US in the 16.23.841 game copy (windows 112-150, 212-250, 478-516, 662-700, 858-896, 880-918, 962-1000, 1180-1218 following Ezreal; 1072-1110 and 1200-1237 with a fixed camera, --at; .shorts-review/extreme3/clips-follow-en_US/467198836/). Frames cut with ffmpeg at 2 per second, banner area x 630-1290, y 185-305 of the 1920x1080 frame; banner second = window start + clip second. Whose portrait a banner carries was read at full resolution. Kill and death seconds are Riot's timeline (ez30-kills, ez30-deaths). This is our reading of our own recording of the owner's game, not a measurement of any game number.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-running",
+    "text": "Same game, Ezreal's running kill count, counted from his kill times: the first kill is at 124.26 (2 minutes 4 seconds); 2 kills after 133.51; 3 after 233.09; 4 after 236.1, so 4 kills before the 4-minute mark; 11 after 486.85; 13 after 507.94; 16 after 674.37; 17 after 682.87; 19 after 878.15; 20 after 889.29; 21 after 896.14; 22 after 901.92; 23 after 923.49; 24 after 975.61; 25 after 983.06; 26 after 1085.75; 27 after 1098.07; 30 after 1195.63. He dies 4.18 seconds after his second kill (133.51, death at 137.69). The third and fourth kills are 3.01 seconds apart. Four deaths by 345.46 (5 minutes 45 seconds). Kills 9 to 17 (428.88 to 682.87) all fall between the deaths at 345.46 and 738.85: nine kills without dying. Kill 18 is at 870.57 (14 minutes 30 seconds); kills 18 to 22 take 31.35 seconds.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Counted 2026-11-29 from the kill and death lists in ez30-kills and ez30-deaths (Riot's match timeline for TW2-467198836); the counts and differences are our arithmetic. Nine kills between two deaths equals LARGEST_KILLING_SPREE 9 in the replay file's stats (ez30-game): two sources agree on the nine.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-buildings",
+    "text": "Same game: Ezreal is on the blue team. Buildings destroyed, in seconds: 685.7 the red team's outer turret, by Ezreal, the first building destroyed in the game; 827.1 red inner turret; 832.6 red inhibitor, by Ezreal; 962.2 blue outer turret; 1007.2 a red nexus turret; 1076.0 blue inner turret; 1081.4 blue inhibitor; 1205.5 red inhibitor; 1220.0 a red nexus turret. The game ends at 1238.5 with the red nexus destroyed (a blue win).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for TW2-467198836, BUILDING_KILL events (teamId, buildingType, towerType, killerId), and the match detail's participant 4 (championId 81 Ezreal, teamId 100), read 2026-11-29 from the running client; only those keys were read, no player names. Blue = team 100, red = team 200. Win and game length from ez30-game.",
+    "checked_at": "2026-11-29",
+    "patch": "26.23"
   }
 ]
