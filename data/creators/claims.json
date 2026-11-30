@@ -4060,5 +4060,226 @@
   ],
   "measure": "V22：只出無盡（+30% 暴傷）、拿兩張寶石，對同一木樁放大，暴擊兩次那下 ÷ 沒暴擊那下",
   "checked_at": "2026-11-29"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-karthus-archmage-pool",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "0:03",
+  "claim": "卡爾瑟斯的增幅池已經拿掉大法師，想靠大法師無限大絕玩不了。",
+  "champion": "karthus",
+  "augment": "archmage",
+  "kind": "pool",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/stats-snapshots/2026-11-20..2026-11-27/champion-build-feed.json.gz karthus augments",
+    "note": "26.23 的 6 份快照（11/20、21、22、24、25、27）卡爾瑟斯的增幅表都沒有大法師；同一份表艾希有（162,053 場）。表上沒有不等於從池子拿掉"
+   },
+   {
+    "source_kind": "riot_notes",
+    "ref": "public/data/patch-notes.json",
+    "note": "Riot 公告沒有提到大法師或卡爾瑟斯的增幅池；data/internal/pool-rules.json 也沒有逐英雄排除。缺口：要開局刷卡才能確認"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-karthus-r-500ah",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "0:05",
+  "claim": "就算技能急速堆到 500，卡爾瑟斯的大絕冷卻還是有 20 多秒。",
+  "champion": "karthus",
+  "augment": null,
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json karthus R cooldown_coefficients",
+    "note": "大絕 3 級冷卻 160 秒，500 急速：160 × 100/600 = 26.7 秒，和影片「20 多秒」一致（算法同 aram-snowball-W20aUr8K7aw-karthus-r-10s）。只是 Riot 數值代公式，沒有實測"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-ashe-archmage-winrate",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "0:10",
+  "claim": "艾希就算拿到大法師玩無限大絕，勝率也才 60%。",
+  "champion": "ashe",
+  "augment": "archmage",
+  "kind": "winrate",
+  "patch": "26.23",
+  "status": "dropped",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json ashe augments ARAM_Archmage",
+    "note": "勝率不收。對照：ARAMKit 26.23（11/27）艾希大法師 55.12%（162,053 場），是艾希增幅表第 1 名，不是影片說的倒數"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-gp-r-one-shot-mundo",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "0:39",
+  "claim": "船長拿寶石手套、寶石手鍊、狂暴一擊和易損，大絕一發能秒萬血蒙多。",
+  "champion": "gangplank",
+  "augment": "jeweled-bracelet",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json GangplankR; cdragon-augment-latest.json JeweledBracelet / BigShot",
+    "note": "能不能秒萬血取決於大絕每一波能不能被兩張寶石暴擊、暴傷加法還是相乘，就是 V72（erdeng-6b0a8943-gp-ult-jeweled-crit-8x）那一題；畫面字幕寫「秒杀万血蒙多」，沒拍到傷害數字"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-loss-pity-mechanism",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "0:52",
+  "claim": "輸了會觸發「觸底反彈」機制，下一場玩誰都順。",
+  "champion": null,
+  "augment": null,
+  "kind": "mechanic",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "public/data/patch-notes.json",
+    "note": "Riot 公告沒有「輸了下一場補償」的機制，我們的資料也沒有；自訂遊戲測不出（要連續排隊對局）。沒有來源"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-ezreal-r-40k",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "0:57",
+  "claim": "伊澤瑞爾一發大絕能打出 4 萬傷害。",
+  "champion": "ezreal",
+  "augment": "jeweled-bracelet",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "wrong",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/spell_formula.py champion ezreal R Damage --rank 3 (data/internal/champion-spell-numbers.json, Kiwi)",
+    "note": "大混戰 3 級大絕 = 850 + 1.1 × 額外攻擊 + 1.2 AP；1,000 額外攻擊是 1,950。就算兩張寶石加暴傷裝備把倍率拉到 4 倍，4 萬也要約 8,300 額外攻擊，差一個數量級。同一段畫面只看到 2,224、3,362 兩跳（字幕寫「4W」）"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-ezreal-winrate",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "1:03",
+  "claim": "伊澤瑞爾勝率只有 48%，是因為玩法太多、和增幅搭不起來。",
+  "champion": "ezreal",
+  "augment": null,
+  "kind": "winrate",
+  "patch": "26.23",
+  "status": "dropped",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json ezreal winRate",
+    "note": "勝率不收。對照：ARAMKit 26.23 伊澤瑞爾 47.27%（2,882,161 場）"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-ie-first-crit-offers",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "1:14",
+  "claim": "開局先出無盡，系統會認出你偏好暴擊，比較容易刷到寶石手套、寶石手鍊。",
+  "champion": "ezreal",
+  "augment": "jeweled-bracelet",
+  "kind": "pool",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_notes",
+    "ref": "public/data/patch-notes.json",
+    "note": "Riot 公告沒說增幅出現率會看身上的裝備；GAME_MECHANICS.md §4 第 3 點同一說法（Gemini 說買反曲弓會改權重）也標未驗證。V79"
+   }
+  ],
+  "not_formula": "這是出現機率，不是公式：要比較先出無盡和不出時寶石兩張的出現率，一場只有幾次刷卡，要大量開局樣本（V79）",
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-crown-endless-hunger-haste",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "1:34",
+  "claim": "王冠給的大量攻擊力，能透過無窮飢渴無上限地縮短德萊文的冷卻。",
+  "champion": "draven",
+  "augment": "heavy-is-the-crown",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/items.json 222517 wikiPassives",
+    "note": "無窮飢渴（大混戰）：技能急速 5 +（近戰 13% / 遠程 10%）額外攻擊，wiki 沒寫上限。德萊文 1,000 額外攻擊 → 105 急速，大絕 3 級 80 秒 → 80 × 100/205 = 39 秒：會一直變短，但說不上「無限」"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 2517; cdragon-augment-latest.json HeavyIsTheCrown",
+    "note": "Riot 檔案只寫「依額外攻擊給技能急速」，HasteFromAD 的值我們抓不到（tooltip gap）。王冠另有 InitialAHIncrease 10、AHPerTakedown 8，卡面沒寫。缺口"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-5kPmvc7p868-draven-r-no-crit-mundo",
+  "creator": "fytzjy",
+  "video_id": "5kPmvc7p868",
+  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
+  "t": "1:38",
+  "claim": "後期攻擊力上千，德萊文不暴擊一發大絕也能秒萬血蒙多。",
+  "champion": "draven",
+  "augment": "heavy-is-the-crown",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/spell_formula.py champion draven R RCalculatedDamage / RPassiveTrueDamage --rank 3 (Kiwi); public/data/champion-mode-balance.json",
+    "note": "大混戰 3 級每次 400 + 1.5 × 額外攻擊；1,000 額外攻擊 = 1,900，來回兩次 3,800，× 德萊文造成 1.05 × 蒙多承受 1.05 = 4,190（護甲前）。另有被動層數換的真實傷害，要層數輸入，我們沒有：缺口。要到 1 萬得靠約 5,800 的層數真傷或暴擊；1:39 畫面一跳 1,835"
+   }
+  ],
+  "checked_at": "2026-11-30"
  }
 ]
