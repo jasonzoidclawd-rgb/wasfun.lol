@@ -13,7 +13,8 @@ import { aliasesForPage } from "@/lib/aliases/load-aliases";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { localizedName, nativeDescription, type LocalizedDescriptionRecord, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
-import { translatedWikiText } from "@/lib/augments/wiki-text";
+import { shownWikiText } from "@/lib/augments/wiki-text";
+import { withShownWiki } from "@/lib/augments/wiki-contradictions";
 import { linkedHrefs, markWikiEntities, wikiMatcher } from "@/lib/augments/wiki-entities";
 import { entityLinks } from "@/lib/augments/wiki-entity-links";
 import { WikiText } from "@/components/augments/WikiText";
@@ -154,8 +155,11 @@ export async function generateMetadata({
   const tChamp = await getTranslations({ locale, namespace: "champion" });
   const augmentsData = await loadAugmentsData();
   const augments = augmentsData.augments;
-  const augment = augments.find((a) => a.slug === slug);
-  if (!augment) notFound();
+  const found = augments.find((a) => a.slug === slug);
+  if (!found) notFound();
+  // the key points check their own wiki sentences; everything else shows the wiki text only while Riot's tooltip agrees
+  const rawWiki = found.wikiDescription;
+  const augment = withShownWiki(found);
 
   const name = localizedName(augment, locale);
   const rarity = {
@@ -168,7 +172,7 @@ export async function generateMetadata({
   const aliases = aliasesForPage("augments", augment.slug, locale);
   const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
   const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
-  const guide = augment.availability?.status === "confirmed_live" ? augmentGuide(slug, { wiki: augment.wikiDescription, riot: riotAugmentRecord(augment.augmentId) }, locale) : null;
+  const guide = augment.availability?.status === "confirmed_live" ? augmentGuide(slug, { wiki: rawWiki, riot: riotAugmentRecord(augment.augmentId) }, locale) : null;
   const lead = guide?.[0] ?? augmentEffectLead(augment, locale, keywords);
   const description = withAliases(
     sentences(
@@ -189,7 +193,7 @@ export async function generateMetadata({
  * has no slot the client would fill. Never English prose on another locale.
  */
 function augmentEffectLead(augment: AugmentRecord, locale: string, keywords: GameTextKeywords): string | null {
-  const wiki = locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale);
+  const wiki = shownWikiText(augment, locale);
   if (wiki) return leadSentence(wiki, locale) || null;
   const card = leadSentence(resolveKeywordSlots(stripIconSlots(nativeDescription(augment, locale)), keywords), locale);
   return card && !hasUnfilledValues(card, keywords) ? card : null;
@@ -201,7 +205,7 @@ function augmentEffectLead(augment: AugmentRecord, locale: string, keywords: Gam
  * in it is left for the client to fill (else its first sentence, on the same condition).
  */
 function augmentEffectAnswer(augment: AugmentRecord, locale: string, keywords: GameTextKeywords): string | null {
-  const wiki = locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale);
+  const wiki = shownWikiText(augment, locale);
   const answer = leadSentences(wiki || resolveKeywordSlots(stripIconSlots(nativeDescription(augment, locale)), keywords), locale);
   // card text with a number only the client fills: its first sentence still answers when it has none
   return answer && !hasUnfilledValues(answer, keywords) ? answer : augmentEffectLead(augment, locale, keywords);
@@ -265,8 +269,11 @@ export default async function AugmentDetailPage({
 
   const augmentsData = await loadAugmentsData();
   const augments = augmentsData.augments;
-  const augment = augments.find((a) => a.slug === slug);
-  if (!augment) notFound();
+  const found = augments.find((a) => a.slug === slug);
+  if (!found) notFound();
+  // the key points check their own wiki sentences; everything else shows the wiki text only while Riot's tooltip agrees
+  const rawWiki = found.wikiDescription;
+  const augment = withShownWiki(found);
 
   const augmentName = localizedName(augment, locale);
   const rarityLabel: Record<AugmentRarity, string> = {
@@ -311,7 +318,7 @@ export default async function AugmentDetailPage({
     // when no number in it is left for the client to fill; never English prose
     // on another locale, never a raw "@BaseMinionAdd@".
     description:
-      (locale === "en" ? augment.wikiDescription : translatedWikiText(augment.slug, locale)) ||
+      shownWikiText(augment, locale) ||
       augmentEffectAnswer(augment, locale, gameTextKeywords) ||
       t("metaDetailDescription", {
         name: augmentName,
@@ -488,7 +495,7 @@ export default async function AugmentDetailPage({
   const currentChange = changes.find((c) => c.patch === clocks.structuralPatch) ?? null;
   // The wiki's full text translated into this language, when a current
   // translation exists; otherwise Riot's in-game card text.
-  const wikiTranslation = translatedWikiText(augment.slug, locale);
+  const wikiTranslation = locale === "en" ? "" : shownWikiText(augment, locale);
   // wiki-style entities: a translation links only what the English wiki text of this augment links
   const enWiki = augment.wikiDescription ? markWikiEntities(augment.wikiDescription, wikiMatcher("en", await entityLinks("en"))) : null;
   const wikiParts =
@@ -499,7 +506,7 @@ export default async function AugmentDetailPage({
         : null;
   const description = wikiTranslation || nativeDescription(augment, locale);
   // hand-written key points, each shown only while the Riot values and texts it rests on are current
-  const guide = augmentGuide(augment.slug, { wiki: augment.wikiDescription, riot: riotAugmentRecord(augment.augmentId) }, locale);
+  const guide = augmentGuide(augment.slug, { wiki: rawWiki, riot: riotAugmentRecord(augment.augmentId) }, locale);
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange

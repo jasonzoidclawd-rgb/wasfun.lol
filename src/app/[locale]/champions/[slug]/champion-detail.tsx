@@ -229,7 +229,7 @@ export async function ChampionDetail({
   const champName = localizedName(champ, locale);
   // localized text keeps Riot's template markers: drop icons, fill keywords, "?" for unfilled values
   const localizedAugmentDescription = (augment: AugmentData): string =>
-    plainGameText(localizedDescription(augment, locale) || augment.wikiDescription || augment.description || "", gameTextKeywords);
+    plainGameText(localizedDescription(augment, locale), gameTextKeywords);
   const displayAugment = (augment: AugmentData): AugmentData => {
     const description = localizedAugmentDescription(augment);
     return {

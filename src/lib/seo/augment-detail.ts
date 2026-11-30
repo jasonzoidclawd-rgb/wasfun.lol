@@ -1,4 +1,5 @@
 import { WEBSITE_ID, isoDate } from "@/lib/seo/site-graph";
+import { shownWikiDescription } from "@/lib/augments/wiki-contradictions";
 
 type PublicAugmentSeoRecord = {
   slug: string;
@@ -37,7 +38,7 @@ export function buildAugmentDetailJsonLd(
 ): Record<string, unknown> {
   const description =
     options.description?.trim() ||
-    augment.wikiDescription?.trim() ||
+    shownWikiDescription(augment)?.trim() ||
     `${options.name} augment details for League of Legends ARAM: Mayhem.`;
   const termId = `${options.url}#augment`;
   const properties = [

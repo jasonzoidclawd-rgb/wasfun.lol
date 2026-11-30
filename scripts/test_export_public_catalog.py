@@ -107,6 +107,17 @@ class PublicAugmentTextTests(unittest.TestCase):
         add_public_localized_augment_descriptions(upgrade)
         self.assertEqual(upgrade["description"], "Gain Mikael's Blessing.")
 
+    def test_english_card_text_stands_in_for_a_wiki_text_riot_contradicts(self):
+        fragment = "your next instance of damage against an enemy champion fires all of your collected Butterflies"
+        row = {"slug": "enchanting-butterflies", "wikiDescription": f"Gain Butterflies; {fragment}.",
+               "effectTextByLocale": {"en": {"desc": "After collecting 7 Butterflies, damaging an enemy champion fires all of them."}}}
+        add_public_localized_augment_descriptions(row)
+        self.assertEqual(row["description"], "After collecting 7 Butterflies, damaging an enemy champion fires all of them.")
+        edited = {**row, "wikiDescription": "After collecting 7 Butterflies, your next hit fires them."}
+        edited.pop("description")
+        add_public_localized_augment_descriptions(edited)
+        self.assertNotIn("description", edited)
+
 
 class PublicAugmentCatalogTests(unittest.TestCase):
     def test_placeholders_and_win_rate_coverage_stay_out(self):
