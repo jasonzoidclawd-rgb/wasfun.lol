@@ -2,13 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { augmentItemNames } from "../model/augmentItems";
 import { comboFor } from "../model/combos";
+import { cardDirection, heldDirection, type CardDirection } from "../model/direction";
 import { allNames, displayName } from "../model/names";
 import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
 import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
-import { Badge, type BadgeCombo, type BadgeSwap } from "./Badge";
+import { Badge, type BadgeCombo, type BadgeDirection, type BadgeSwap } from "./Badge";
 import { BuildCardView } from "./BuildCard";
 import { buildCard, buildCardShown, cardItemIds } from "../model/buildCard";
 import { useBuildCardMode } from "./useBuildCardMode";
@@ -62,7 +63,7 @@ import { useEarlierCards } from "./useEarlierCards";
 import { useItemSetImport } from "./useItemSetImport";
 import { useItemSetSwitch } from "./useItemSetSwitch";
 import { useTakenAugments } from "./useTakenAugments";
-import { shopChampionAfter } from "../model/itemSet";
+import { nameLocale, shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
 import "./overlay.css";
 
@@ -287,7 +288,29 @@ export default function Overlay() {
   // The player's tray choice: at the shop (default), kept on screen, or hidden.
   const cardMode = useBuildCardMode();
   const cardShown = buildCardShown(cardMode, cardVisible, buildInShop);
-  const itemIcons = useItemIcons(card ? cardItemIds(card) : []);
+  // The play direction each offered card leads to (the build its games made,
+  // the one the shop switches to once it is taken), against the taken
+  // augments', with its core and the live augments leading the same way.
+  const held = useMemo(() => heldDirection(fetched?.builds ?? null, takenSlugs), [fetched, takenSlugs]);
+  const directions = useMemo(() => {
+    const out = new Map<string, CardDirection>();
+    const builds = fetched?.builds ?? null;
+    if (!builds) return out;
+    const pickRates = Object.fromEntries(Object.entries(fetched?.augments ?? {}).map(([slug, rate]) => [slug, rate.pr]));
+    const live = new Set((fetched?.live ?? []).map((augment) => augment.slug));
+    const exclude = new Set([
+      ...takenSlugs,
+      ...scan.cards.map((offered) => offered.augment.slug),
+      ...(live.size ? Object.keys(builds.augments).filter((slug) => !live.has(slug)) : []),
+    ]);
+    for (const offered of scan.cards) {
+      const found = cardDirection(builds, offered.augment.slug, held, navigator.language, pickRates, exclude);
+      if (found) out.set(offered.augment.slug, found);
+    }
+    return out;
+  }, [fetched, takenSlugs, scan.cards, held]);
+  const directionItemIds = useMemo(() => [...directions.values()].flatMap((found) => found.core), [directions]);
+  const itemIcons = useItemIcons(card ? [...cardItemIds(card), ...directionItemIds] : directionItemIds);
 
   const positions = useMemo(() => badgePositions(viewport, scan.cardCount), [viewport, scan.cardCount]);
   const rates = fetched?.augments ?? null;
@@ -337,6 +360,19 @@ export default function Overlay() {
   const itemsFor = (slug: string): string[] => {
     const tags = data?.augments.find((augment) => augment.slug === slug)?.kit_tags ?? [];
     return augmentItemNames(fetched?.builds ?? null, tags, navigator.language);
+  };
+
+  // A card's direction as its badge draws it: items and partners named in the player's language.
+  const directionFor = (slug: string): BadgeDirection | null => {
+    const found = directions.get(slug);
+    const builds = fetched?.builds;
+    if (!found || !builds) return null;
+    const code = nameLocale(navigator.language);
+    const core = found.core.flatMap((id) => {
+      const name = builds.items[id]?.names[code] ?? builds.items[id]?.names.en;
+      return name ? [{ id, name, icon: itemIcons.get(id) ?? null }] : [];
+    });
+    return { ...found, core, partners: found.partners.map(augmentName) };
   };
 
   // The site's current tiers once fetched; the ones bundled at build time until then.
@@ -397,6 +433,7 @@ export default function Overlay() {
               swap={swap}
               combo={comboOf(card.augment.slug)}
               items={itemsFor(card.augment.slug)}
+              direction={directionFor(card.augment.slug)}
               fresh={freshSlugs.has(card.augment.slug)}
               position={position}
             />
