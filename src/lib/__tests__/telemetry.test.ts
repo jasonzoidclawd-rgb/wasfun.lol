@@ -220,6 +220,13 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       goldEarned: 15500,
       champLevel: 18,
       largestCriticalStrike: 4794,
+      doubleKills: 4,
+      tripleKills: 1,
+      quadraKills: 0,
+      pentaKills: 0,
+      physicalDamageToChampions: 3027,
+      magicDamageToChampions: 47284,
+      trueDamageToChampions: 0,
     };
     sent.participants[0].stats = { ...sent.participants[0].stats, ...extras };
     const result = parseBatch([sent]);
@@ -253,6 +260,11 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       { timeCcingOthers: 100_000 },
       { largestCriticalStrike: -1 },
       { largestCriticalStrike: 5_000_000 },
+      { pentaKills: -1 },
+      { doubleKills: 2.5 },
+      { quadraKills: 5_000 },
+      { magicDamageToChampions: 50_000_000 },
+      { trueDamageToChampions: "0" },
     ];
     for (const extra of bad) {
       const sent = validMatch();

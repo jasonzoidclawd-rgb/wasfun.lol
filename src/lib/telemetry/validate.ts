@@ -53,6 +53,13 @@ const STYLE_BOUNDS: Record<StyleField, [number, number]> = {
   goldEarned: [0, 500_000],
   champLevel: [1, 30],
   largestCriticalStrike: [0, 1_000_000],
+  doubleKills: [0, 1_000],
+  tripleKills: [0, 1_000],
+  quadraKills: [0, 1_000],
+  pentaKills: [0, 1_000],
+  physicalDamageToChampions: [0, 10_000_000],
+  magicDamageToChampions: [0, 10_000_000],
+  trueDamageToChampions: [0, 10_000_000],
 };
 
 /** The play-style numbers that were sent; undefined when one is not a plausible whole number. */

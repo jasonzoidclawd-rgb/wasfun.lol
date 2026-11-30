@@ -74,6 +74,23 @@ pub struct SafeStats {
     /// There is no total crit damage on the page.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub largest_critical_strike: Option<u64>,
+    /// How many double, triple, quadra and penta kills the player scored.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub double_kills: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub triple_kills: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quadra_kills: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub penta_kills: Option<u64>,
+    /// `damage_to_champions` split by damage type; the three add up to it
+    /// (give or take rounding) on the client's game page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub physical_damage_to_champions: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub magic_damage_to_champions: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub true_damage_to_champions: Option<u64>,
 }
 
 /// One augment screen the contributor saw, as the overlay read it. Only the
@@ -284,6 +301,13 @@ fn sanitize_participant(
             gold_earned: optional_u64(stats, "goldEarned"),
             champ_level: optional_u64(stats, "champLevel").filter(|level| *level > 0),
             largest_critical_strike: optional_u64(stats, "largestCriticalStrike"),
+            double_kills: optional_u64(stats, "doubleKills"),
+            triple_kills: optional_u64(stats, "tripleKills"),
+            quadra_kills: optional_u64(stats, "quadraKills"),
+            penta_kills: optional_u64(stats, "pentaKills"),
+            physical_damage_to_champions: optional_u64(stats, "physicalDamageDealtToChampions"),
+            magic_damage_to_champions: optional_u64(stats, "magicDamageDealtToChampions"),
+            true_damage_to_champions: optional_u64(stats, "trueDamageDealtToChampions"),
         },
     })
 }
@@ -437,6 +461,15 @@ mod tests {
         stats["goldEarned"] = json!(15500);
         stats["champLevel"] = json!(18);
         stats["largestCriticalStrike"] = json!(4794);
+        // Key names as the Mini's TW client returned them for game 465923362
+        // (16.23, read 2026-11-30).
+        stats["doubleKills"] = json!(4);
+        stats["tripleKills"] = json!(1);
+        stats["quadraKills"] = json!(0);
+        stats["pentaKills"] = json!(0);
+        stats["physicalDamageDealtToChampions"] = json!(3027);
+        stats["magicDamageDealtToChampions"] = json!(47284);
+        stats["trueDamageDealtToChampions"] = json!(0);
         let safe = sanitize_match(&raw, &catalog(), MatchSource::Snowball, None).unwrap();
         let row = serde_json::to_value(&safe.participants[1].stats).unwrap();
         assert_eq!(
@@ -453,7 +486,14 @@ mod tests {
                 "timeCcingOthers": 41,
                 "goldEarned": 15500,
                 "champLevel": 18,
-                "largestCriticalStrike": 4794
+                "largestCriticalStrike": 4794,
+                "doubleKills": 4,
+                "tripleKills": 1,
+                "quadraKills": 0,
+                "pentaKills": 0,
+                "physicalDamageToChampions": 3027,
+                "magicDamageToChampions": 47284,
+                "trueDamageToChampions": 0
             })
         );
         // A row without them sends none: no invented zeros.
@@ -461,6 +501,8 @@ mod tests {
         assert!(bare.get("damageTaken").is_none());
         assert!(bare.get("champLevel").is_none());
         assert!(bare.get("largestCriticalStrike").is_none());
+        assert!(bare.get("pentaKills").is_none());
+        assert!(bare.get("magicDamageToChampions").is_none());
     }
 
     #[test]

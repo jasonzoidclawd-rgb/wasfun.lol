@@ -103,6 +103,43 @@ describe("toStoreRows", () => {
     expect(toStoreRows([match()], BATCH_ID).participants[0]).not.toHaveProperty("largest_critical_strike");
   });
 
+  test("keeps multikills and the damage split, and leaves their columns out when no row sent them", () => {
+    const sent = match();
+    const extras = {
+      doubleKills: 4,
+      tripleKills: 1,
+      quadraKills: 0,
+      pentaKills: 0,
+      physicalDamageToChampions: 3027,
+      magicDamageToChampions: 47284,
+      trueDamageToChampions: 0,
+    };
+    sent.participants[0].stats = { ...sent.participants[0].stats, ...extras };
+    const rows = toStoreRows([sent], BATCH_ID).participants;
+    expect(rows[0]).toMatchObject({
+      double_kills: 4,
+      triple_kills: 1,
+      quadra_kills: 0,
+      penta_kills: 0,
+      physical_damage_to_champions: 3027,
+      magic_damage_to_champions: 47284,
+      true_damage_to_champions: 0,
+    });
+    // Older overlays never send them: those rows must not name the columns, so
+    // a database without the 20261130 migration still takes their uploads.
+    for (const column of [
+      "double_kills",
+      "triple_kills",
+      "quadra_kills",
+      "penta_kills",
+      "physical_damage_to_champions",
+      "magic_damage_to_champions",
+      "true_damage_to_champions",
+    ]) {
+      expect(rows[1]).not.toHaveProperty(column);
+    }
+  });
+
   test("keeps the grade each card showed and which grade table it came from", () => {
     const rows = toStoreRows(
       [
@@ -290,6 +327,29 @@ describe("largest critical strike migration", () => {
 
   test("adds one nullable column and touches nothing else", () => {
     expect(sql).toMatch(/alter table public\.telemetry_participants\s+add column if not exists largest_critical_strike integer;/);
+    expect(sql).not.toMatch(/not null|drop |delete |update /i);
+  });
+});
+
+describe("multikill and damage split migration", () => {
+  const sql = readFileSync(
+    path.join(process.cwd(), "supabase", "migrations", "20261130_telemetry_multikills_damage_split.sql"),
+    "utf-8",
+  );
+
+  test("adds seven nullable columns and touches nothing else", () => {
+    for (const column of [
+      "double_kills",
+      "triple_kills",
+      "quadra_kills",
+      "penta_kills",
+      "physical_damage_to_champions",
+      "magic_damage_to_champions",
+      "true_damage_to_champions",
+    ]) {
+      expect(sql).toMatch(new RegExp(`add column if not exists ${column} integer[,;]`));
+    }
+    expect(sql).toMatch(/alter table public\.telemetry_participants\s/);
     expect(sql).not.toMatch(/not null|drop |delete |update /i);
   });
 });

@@ -1,0 +1,972 @@
+{
+ "id": "shaco-ad-vs-ap-2623",
+ "question": "AD 小丑還是 AP 小丑：誰傷害高、誰死得多（依遊戲長度）",
+ "label": "未驗證",
+ "label_note": "Every number here is ours only: one SQL query over our own telemetry tables and our own AD/AP rule. No second implementation, no official source, no in-game measurement. Correlation, not cause.",
+ "checked_at": "2026-11-30",
+ "patch": "26.23",
+ "source": "Supabase telemetry_participants joined to telemetry_matches (project krmyzbcoifdpgrszcfun), champion_slug='shaco', patch='26.23'. 4,367 rows, one per game; 96% of matches have source 'snowball'. 'snowball' is scripts/lcu_crawler.py walking one TW account's history and friends list (scripts/aggregate_lcu_games.py sampling note), so the sample is mostly the TW server and clustered around that account's network; telemetry_matches has no region column, so the other 4% (overlay uploads) have no known region.",
+ "denominator": {
+  "rows": 4367,
+  "AD": 2560,
+  "AP": 1727,
+  "mixed": 54,
+  "none": 26
+ },
+ "method": {
+  "item_classes": "CommunityDragon item data data/internal/cdragon-item-latest.json (16.23.8418428). An item is AP when its <stats> list Ability Power; AD when it lists Attack Damage, Critical Strike, Lethality, Armor Penetration or Attack Speed and no Ability Power; items with both, boots and everything else count for neither.",
+  "build_class": "AP gold / (AP gold + AD gold) over the end-of-game items: >= 0.6 is AP, AD gold share >= 0.6 is AD, else mixed; no AP or AD item is none (excluded, median damage 0).",
+  "per_minute": "each row's value scaled by its own game length (duration_seconds), then averaged.",
+  "buckets": "game length <15, 15-18, 18-21, 21-24, 24+ minutes.",
+  "won_check": "deaths per 10 min split by won, used only to check the gap is not a win-rate artifact, never shown: wins AD 5.86 vs AP 4.12, losses AD 7.03 vs AP 5.44."
+ },
+ "duration_seconds_quantiles": {
+  "p10": 806,
+  "p25": 984,
+  "p50": 1155,
+  "p75": 1354,
+  "p90": 1553
+ },
+ "items_in_query": {
+  "6676": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "The Collector",
+   "stats": "50 Attack Damage 10 Lethality 25% Critical Strike Chance"
+  },
+  "3031": {
+   "class": "ad",
+   "cost": 3500,
+   "name_en": "Infinity Edge",
+   "stats": "75 Attack Damage 25% Critical Strike Chance 30% Critical Strike Damage"
+  },
+  "6699": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Voltaic Cyclosword",
+   "stats": "55 Attack Damage 10 Lethality 10 Ability Haste"
+  },
+  "6653": {
+   "class": "ap",
+   "cost": 3000,
+   "name_en": "Liandry's Torment",
+   "stats": "60 Ability Power 300 Health"
+  },
+  "3036": {
+   "class": "ad",
+   "cost": 3300,
+   "name_en": "Lord Dominik's Regards",
+   "stats": "35 Attack Damage 35% Armor Penetration 25% Critical Strike Chance"
+  },
+  "4645": {
+   "class": "ap",
+   "cost": 3200,
+   "name_en": "Shadowflame",
+   "stats": "110 Ability Power 15 Magic Penetration"
+  },
+  "126697": {
+   "class": "ad",
+   "cost": 2950,
+   "name_en": "Hubris",
+   "stats": "55 Attack Damage 18 Lethality 10 Ability Haste"
+  },
+  "3089": {
+   "class": "ap",
+   "cost": 3500,
+   "name_en": "Rabadon's Deathcap",
+   "stats": "130 Ability Power"
+  },
+  "2503": {
+   "class": "ap",
+   "cost": 2800,
+   "name_en": "Blackfire Torch",
+   "stats": "80 Ability Power 600 Mana 20 Ability Haste"
+  },
+  "6655": {
+   "class": "ap",
+   "cost": 2750,
+   "name_en": "Luden's Echo",
+   "stats": "100 Ability Power 600 Mana 10 Ability Haste"
+  },
+  "3508": {
+   "class": "ad",
+   "cost": 3050,
+   "name_en": "Essence Reaver",
+   "stats": "50 Attack Damage 20 Ability Haste 25% Critical Strike Chance"
+  },
+  "3118": {
+   "class": "ap",
+   "cost": 2700,
+   "name_en": "Malignance",
+   "stats": "90 Ability Power 600 Mana 15 Ability Haste"
+  },
+  "4646": {
+   "class": "ap",
+   "cost": 2800,
+   "name_en": "Stormsurge",
+   "stats": "90 Ability Power 15 Magic Penetration 6% Move Speed"
+  },
+  "3142": {
+   "class": "ad",
+   "cost": 2800,
+   "name_en": "Youmuu's Ghostblade",
+   "stats": "55 Attack Damage 18 Lethality 4% Move Speed"
+  },
+  "3135": {
+   "class": "ap",
+   "cost": 3000,
+   "name_en": "Void Staff",
+   "stats": "95 Ability Power 40% Magic Penetration"
+  },
+  "3165": {
+   "class": "ap",
+   "cost": 2850,
+   "name_en": "Morellonomicon",
+   "stats": "75 Ability Power 350 Health 15 Ability Haste"
+  },
+  "6695": {
+   "class": "ad",
+   "cost": 2500,
+   "name_en": "Serpent's Fang",
+   "stats": "55 Attack Damage 15 Lethality"
+  },
+  "1058": {
+   "class": "ap",
+   "cost": 1200,
+   "name_en": "Needlessly Large Rod",
+   "stats": "65 Ability Power"
+  },
+  "1036": {
+   "class": "ad",
+   "cost": 350,
+   "name_en": "Long Sword",
+   "stats": "10 Attack Damage"
+  },
+  "3814": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Edge of Night",
+   "stats": "50 Attack Damage 15 Lethality 250 Health"
+  },
+  "3134": {
+   "class": "ad",
+   "cost": 1000,
+   "name_en": "Serrated Dirk",
+   "stats": "20 Attack Damage 10 Lethality"
+  },
+  "1018": {
+   "class": "ad",
+   "cost": 600,
+   "name_en": "Cloak of Agility",
+   "stats": "15% Critical Strike Chance"
+  },
+  "3095": {
+   "class": "ad",
+   "cost": 3200,
+   "name_en": "Stormrazor",
+   "stats": "50 Attack Damage 25% Attack Speed 25% Critical Strike Chance"
+  },
+  "3179": {
+   "class": "ad",
+   "cost": 2800,
+   "name_en": "Umbral Glaive",
+   "stats": "60 Attack Damage 18 Lethality 15 Ability Haste"
+  },
+  "226668": {
+   "class": "ad",
+   "cost": 6000,
+   "name_en": "Ultra Hydra",
+   "stats": "200 Attack Damage 25 Ability Haste 25 Lethality 1000 Health 15% Omnivamp"
+  },
+  "1038": {
+   "class": "ad",
+   "cost": 1300,
+   "name_en": "B. F. Sword",
+   "stats": "40 Attack Damage"
+  },
+  "1052": {
+   "class": "ap",
+   "cost": 400,
+   "name_en": "Amplifying Tome",
+   "stats": "20 Ability Power"
+  },
+  "3157": {
+   "class": "ap",
+   "cost": 3250,
+   "name_en": "Zhonya's Hourglass",
+   "stats": "105 Ability Power 50 Armor"
+  },
+  "1037": {
+   "class": "ad",
+   "cost": 875,
+   "name_en": "Pickaxe",
+   "stats": "25 Attack Damage"
+  },
+  "3033": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Mortal Reminder",
+   "stats": "35 Attack Damage 30% Armor Penetration 25% Critical Strike Chance"
+  },
+  "6694": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Serylda's Grudge",
+   "stats": "45 Attack Damage 35% Armor Penetration 15 Ability Haste"
+  },
+  "3046": {
+   "class": "ad",
+   "cost": 2650,
+   "name_en": "Phantom Dancer",
+   "stats": "65% Attack Speed 25% Critical Strike Chance 10% Move Speed"
+  },
+  "3072": {
+   "class": "ad",
+   "cost": 3400,
+   "name_en": "Bloodthirster",
+   "stats": "80 Attack Damage 15% Life Steal"
+  },
+  "228002": {
+   "class": "ap",
+   "cost": 6000,
+   "name_en": "Wooglet's Witchcap",
+   "stats": "300 Ability Power 50 Armor 20 Ability Haste"
+  },
+  "3153": {
+   "class": "ad",
+   "cost": 3200,
+   "name_en": "Blade of The Ruined King",
+   "stats": "40 Attack Damage 25% Attack Speed 10% Life Steal"
+  },
+  "6698": {
+   "class": "ad",
+   "cost": 2850,
+   "name_en": "Profane Hydra",
+   "stats": "55 Attack Damage 18 Lethality 10 Ability Haste"
+  },
+  "3035": {
+   "class": "ad",
+   "cost": 1450,
+   "name_en": "Last Whisper",
+   "stats": "20 Attack Damage 18% Armor Penetration"
+  },
+  "3145": {
+   "class": "ap",
+   "cost": 1100,
+   "name_en": "Hextech Alternator",
+   "stats": "45 Ability Power"
+  },
+  "4005": {
+   "class": "ap",
+   "cost": 2400,
+   "name_en": "Imperial Mandate",
+   "stats": "60 Ability Power 15 Ability Haste 150% Base Mana Regen"
+  },
+  "3137": {
+   "class": "ap",
+   "cost": 3000,
+   "name_en": "Cryptbloom",
+   "stats": "75 Ability Power 30% Magic Penetration 20 Ability Haste"
+  },
+  "6696": {
+   "class": "ad",
+   "cost": 2750,
+   "name_en": "Axiom Arc",
+   "stats": "55 Attack Damage 18 Lethality 20 Ability Haste"
+  },
+  "3916": {
+   "class": "ap",
+   "cost": 800,
+   "name_en": "Oblivion Orb",
+   "stats": "25 Ability Power"
+  },
+  "4630": {
+   "class": "ap",
+   "cost": 1100,
+   "name_en": "Blighting Jewel",
+   "stats": "25 Ability Power 13% Magic Penetration"
+  },
+  "3802": {
+   "class": "ap",
+   "cost": 1200,
+   "name_en": "Lost Chapter",
+   "stats": "40 Ability Power 300 Mana 10 Ability Haste"
+  },
+  "2020": {
+   "class": "ad",
+   "cost": 1337,
+   "name_en": "The Brutalizer",
+   "stats": "25 Attack Damage 10 Ability Haste 5 Lethality"
+  },
+  "3100": {
+   "class": "ap",
+   "cost": 2900,
+   "name_en": "Lich Bane",
+   "stats": "100 Ability Power 6% Move Speed 10 Ability Haste"
+  },
+  "2508": {
+   "class": "ap",
+   "cost": 900,
+   "name_en": "Fated Ashes",
+   "stats": "30 Ability Power"
+  },
+  "3078": {
+   "class": "ad",
+   "cost": 3333,
+   "name_en": "Trinity Force",
+   "stats": "36 Attack Damage 30% Attack Speed 333 Health 15 Ability Haste"
+  },
+  "2517": {
+   "class": "ad",
+   "cost": 3100,
+   "name_en": "Endless Hunger",
+   "stats": "65 Attack Damage 5% Omnivamp 20% Tenacity"
+  },
+  "6675": {
+   "class": "ad",
+   "cost": 2650,
+   "name_en": "Navori Flickerblade",
+   "stats": "40% Attack Speed 25% Critical Strike Chance 4% Move Speed"
+  },
+  "3133": {
+   "class": "ad",
+   "cost": 1050,
+   "name_en": "Caulfield's Warhammer",
+   "stats": "20 Attack Damage 10 Ability Haste"
+  },
+  "3040": {
+   "class": "ap",
+   "cost": 2900,
+   "name_en": "Seraph's Embrace",
+   "stats": "70 Ability Power 1000 Mana 25 Ability Haste"
+  },
+  "6670": {
+   "class": "ad",
+   "cost": 1300,
+   "name_en": "Noonquiver",
+   "stats": "15 Attack Damage 20% Critical Strike Chance"
+  },
+  "2512": {
+   "class": "ad",
+   "cost": 2650,
+   "name_en": "Fiendhunter Bolts",
+   "stats": "45% Attack Speed 25% Critical Strike Chance 4% Move Speed"
+  },
+  "3032": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Yun Tal Wildarrows",
+   "stats": "50 Attack Damage 45% Attack Speed 0% Critical Strike Chance"
+  },
+  "3116": {
+   "class": "ap",
+   "cost": 2600,
+   "name_en": "Rylai's Crystal Scepter",
+   "stats": "65 Ability Power 400 Health"
+  },
+  "3147": {
+   "class": "ap",
+   "cost": 1300,
+   "name_en": "Haunting Guise",
+   "stats": "30 Ability Power 200 Health"
+  },
+  "6333": {
+   "class": "ad",
+   "cost": 3300,
+   "name_en": "Death's Dance",
+   "stats": "60 Attack Damage 50 Armor 15 Ability Haste"
+  },
+  "3042": {
+   "class": "ad",
+   "cost": 2900,
+   "name_en": "Muramana",
+   "stats": "35 Attack Damage 1000 Mana 15 Ability Haste"
+  },
+  "3074": {
+   "class": "ad",
+   "cost": 3300,
+   "name_en": "Ravenous Hydra",
+   "stats": "65 Attack Damage 15 Ability Haste 12% Life Steal"
+  },
+  "1026": {
+   "class": "ap",
+   "cost": 850,
+   "name_en": "Blasting Wand",
+   "stats": "45 Ability Power"
+  },
+  "8010": {
+   "class": "ap",
+   "cost": 2900,
+   "name_en": "Bloodletter's Curse",
+   "stats": "65 Ability Power 400 Health 15 Ability Haste"
+  },
+  "1053": {
+   "class": "ad",
+   "cost": 900,
+   "name_en": "Vampiric Scepter",
+   "stats": "15 Attack Damage 7% Life Steal"
+  },
+  "6673": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Immortal Shieldbow",
+   "stats": "55 Attack Damage 25% Critical Strike Chance"
+  },
+  "4004": {
+   "class": "ad",
+   "cost": 2800,
+   "name_en": "Spectral Cutlass",
+   "stats": "50 Attack Damage 15 Lethality 4% Move Speed"
+  },
+  "3156": {
+   "class": "ad",
+   "cost": 3100,
+   "name_en": "Maw of Malmortius",
+   "stats": "60 Attack Damage 15 Ability Haste 40 Magic Resist"
+  },
+  "3094": {
+   "class": "ad",
+   "cost": 2650,
+   "name_en": "Rapid Firecannon",
+   "stats": "35% Attack Speed 25% Critical Strike Chance 4% Move Speed"
+  },
+  "1042": {
+   "class": "ad",
+   "cost": 250,
+   "name_en": "Dagger",
+   "stats": "10% Attack Speed"
+  },
+  "6690": {
+   "class": "ad",
+   "cost": 775,
+   "name_en": "Rectrix",
+   "stats": "15 Attack Damage 4% Move Speed"
+  },
+  "4629": {
+   "class": "ap",
+   "cost": 3000,
+   "name_en": "Cosmic Drive",
+   "stats": "70 Ability Power 350 Health 25 Ability Haste 4% Move Speed"
+  },
+  "3113": {
+   "class": "ap",
+   "cost": 900,
+   "name_en": "Aether Wisp",
+   "stats": "30 Ability Power 4% Move Speed"
+  },
+  "6672": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Kraken Slayer",
+   "stats": "45 Attack Damage 40% Attack Speed 4% Move Speed"
+  },
+  "3123": {
+   "class": "ad",
+   "cost": 800,
+   "name_en": "Executioner's Calling",
+   "stats": "15 Attack Damage"
+  },
+  "3086": {
+   "class": "ad",
+   "cost": 1200,
+   "name_en": "Zeal",
+   "stats": "15% Attack Speed 15% Critical Strike Chance 4% Move Speed"
+  },
+  "4633": {
+   "class": "ap",
+   "cost": 3100,
+   "name_en": "Riftmaker",
+   "stats": "70 Ability Power 350 Health 15 Ability Haste"
+  },
+  "6610": {
+   "class": "ad",
+   "cost": 3100,
+   "name_en": "Sundered Sky",
+   "stats": "40 Attack Damage 400 Health 10 Ability Haste"
+  },
+  "3102": {
+   "class": "ap",
+   "cost": 3000,
+   "name_en": "Banshee's Veil",
+   "stats": "105 Ability Power 40 Magic Resist"
+  },
+  "3108": {
+   "class": "ap",
+   "cost": 850,
+   "name_en": "Fiendish Codex",
+   "stats": "25 Ability Power 10 Ability Haste"
+  },
+  "3077": {
+   "class": "ad",
+   "cost": 1200,
+   "name_en": "Tiamat",
+   "stats": "25 Attack Damage"
+  },
+  "6609": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Chempunk Chainsword",
+   "stats": "45 Attack Damage 450 Health 15 Ability Haste"
+  },
+  "4628": {
+   "class": "ap",
+   "cost": 2700,
+   "name_en": "Horizon Focus",
+   "stats": "75 Ability Power 25 Ability Haste"
+  },
+  "6657": {
+   "class": "ap",
+   "cost": 2600,
+   "name_en": "Rod of Ages",
+   "stats": "45 Ability Power 350 Health 500 Mana"
+  },
+  "3073": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Experimental Hexplate",
+   "stats": "40 Attack Damage 20% Attack Speed 450 Health"
+  },
+  "3003": {
+   "class": "ap",
+   "cost": 2900,
+   "name_en": "Archangel's Staff",
+   "stats": "70 Ability Power 600 Mana 25 Ability Haste"
+  },
+  "6692": {
+   "class": "ad",
+   "cost": 2900,
+   "name_en": "Eclipse",
+   "stats": "60 Attack Damage 15 Ability Haste"
+  },
+  "3004": {
+   "class": "ad",
+   "cost": 2900,
+   "name_en": "Manamune",
+   "stats": "35 Attack Damage 500 Mana 15 Ability Haste"
+  },
+  "2523": {
+   "class": "ad",
+   "cost": 2800,
+   "name_en": "Hexoptics C44",
+   "stats": "55 Attack Damage 25% Critical Strike Chance"
+  },
+  "3091": {
+   "class": "ad",
+   "cost": 2800,
+   "name_en": "Wit's End",
+   "stats": "50% Attack Speed 45 Magic Resist 20% Tenacity"
+  },
+  "2501": {
+   "class": "ad",
+   "cost": 3300,
+   "name_en": "Overlord's Bloodmail",
+   "stats": "40 Attack Damage 550 Health"
+  },
+  "3144": {
+   "class": "ad",
+   "cost": 600,
+   "name_en": "Scout's Slingshot",
+   "stats": "20% Attack Speed"
+  },
+  "2021": {
+   "class": "ad",
+   "cost": 1150,
+   "name_en": "Tunneler",
+   "stats": "15 Attack Damage 250 Health"
+  },
+  "3071": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Black Cleaver",
+   "stats": "45 Attack Damage 400 Health 20 Ability Haste"
+  },
+  "4003": {
+   "class": "ad",
+   "cost": 1600,
+   "name_en": "Lifeline",
+   "stats": "25 Attack Damage 5 Lethality 4% Move Speed"
+  },
+  "2420": {
+   "class": "ap",
+   "cost": 1600,
+   "name_en": "Seeker's Armguard",
+   "stats": "40 Ability Power 25 Armor"
+  },
+  "3161": {
+   "class": "ad",
+   "cost": 3100,
+   "name_en": "Spear of Shojin",
+   "stats": "45 Attack Damage 450 Health"
+  },
+  "3302": {
+   "class": "ad",
+   "cost": 3000,
+   "name_en": "Terminus",
+   "stats": "30 Attack Damage 35% Attack Speed"
+  },
+  "2421": {
+   "class": "ap",
+   "cost": 1600,
+   "name_en": "Shattered Armguard",
+   "stats": "40 Ability Power 25 Armor"
+  },
+  "3155": {
+   "class": "ad",
+   "cost": 1300,
+   "name_en": "Hexdrinker",
+   "stats": "25 Attack Damage 25 Magic Resist"
+  },
+  "3039": {
+   "class": "ad",
+   "cost": 2900,
+   "name_en": "Atma's Reckoning",
+   "stats": "700 Health 20% Critical Strike Chance 10 Ability Haste"
+  },
+  "3139": {
+   "class": "ad",
+   "cost": 3200,
+   "name_en": "Mercurial Scimitar",
+   "stats": "50 Attack Damage 35 Magic Resist 10% Life Steal"
+  },
+  "3152": {
+   "class": "ap",
+   "cost": 2650,
+   "name_en": "Hextech Rocketbelt",
+   "stats": "60 Ability Power 350 Health 10 Ability Haste"
+  },
+  "3748": {
+   "class": "ad",
+   "cost": 3300,
+   "name_en": "Titanic Hydra",
+   "stats": "40 Attack Damage 600 Health"
+  }
+ },
+ "top_items_share_of_class_rows": {
+  "AD": [
+   [
+    "220013",
+    87.9
+   ],
+   [
+    "6676",
+    87.5
+   ],
+   [
+    "3031",
+    83.3
+   ],
+   [
+    "6699",
+    66.6
+   ],
+   [
+    "3036",
+    45.3
+   ],
+   [
+    "126697",
+    42.0
+   ],
+   [
+    "3006",
+    33.8
+   ],
+   [
+    "3508",
+    19.9
+   ],
+   [
+    "3142",
+    16.7
+   ]
+  ],
+  "AP": [
+   [
+    "220013",
+    85.6
+   ],
+   [
+    "6653",
+    77.5
+   ],
+   [
+    "4645",
+    65.1
+   ],
+   [
+    "3089",
+    58.9
+   ],
+   [
+    "2503",
+    58.4
+   ],
+   [
+    "3020",
+    52.3
+   ],
+   [
+    "6655",
+    40.4
+   ],
+   [
+    "3118",
+    26.6
+   ],
+   [
+    "4646",
+    24.4
+   ],
+   [
+    "3135",
+    20.5
+   ]
+  ]
+ },
+ "sql": "with items(id,k,cost) as (values ('6676','ad',3000),('3031','ad',3500),('6699','ad',3000),('6653','ap',3000),('3036','ad',3300),('4645','ap',3200),('126697','ad',2950),('3089','ap',3500),('2503','ap',2800),('6655','ap',2750),('3508','ad',3050),('3118','ap',2700),('4646','ap',2800),('3142','ad',2800),('3135','ap',3000),('3165','ap',2850),('6695','ad',2500),('1058','ap',1200),('1036','ad',350),('3814','ad',3000),('3134','ad',1000),('1018','ad',600),('3095','ad',3200),('3179','ad',2800),('226668','ad',6000),('1038','ad',1300),('1052','ap',400),('3157','ap',3250),('1037','ad',875),('3033','ad',3000),('6694','ad',3000),('3046','ad',2650),('3072','ad',3400),('228002','ap',6000),('3153','ad',3200),('6698','ad',2850),('3035','ad',1450),('3145','ap',1100),('4005','ap',2400),('3137','ap',3000),('6696','ad',2750),('3916','ap',800),('4630','ap',1100),('3802','ap',1200),('2020','ad',1337),('3100','ap',2900),('2508','ap',900),('3078','ad',3333),('2517','ad',3100),('6675','ad',2650),('3133','ad',1050),('3040','ap',2900),('6670','ad',1300),('2512','ad',2650),('3032','ad',3000),('3116','ap',2600),('3147','ap',1300),('6333','ad',3300),('3042','ad',2900),('3074','ad',3300),('1026','ap',850),('8010','ap',2900),('1053','ad',900),('6673','ad',3000),('4004','ad',2800),('3156','ad',3100),('3094','ad',2650),('1042','ad',250),('6690','ad',775),('4629','ap',3000),('3113','ap',900),('6672','ad',3000),('3123','ad',800),('3086','ad',1200),('4633','ap',3100),('6610','ad',3100),('3102','ap',3000),('3108','ap',850),('3077','ad',1200),('6609','ad',3000),('4628','ap',2700),('6657','ap',2600),('3073','ad',3000),('3003','ap',2900),('6692','ad',2900),('3004','ad',2900),('2523','ad',2800),('3091','ad',2800),('2501','ad',3300),('3144','ad',600),('2021','ad',1150),('3071','ad',3000),('4003','ad',1600),('2420','ap',1600),('3161','ad',3100),('3302','ad',3000),('2421','ap',1600),('3155','ad',1300),('3039','ad',2900),('3139','ad',3200),('3152','ap',2650),('3748','ad',3300)),\np as (\n  select tp.deaths, tp.kills, tp.assists, tp.damage_to_champions dmg, tp.damage_taken, m.duration_seconds dur,\n    coalesce((select sum(i.cost) from unnest(tp.item_ids) x join items i on i.id=x and i.k='ap'),0) ap_gold,\n    coalesce((select sum(i.cost) from unnest(tp.item_ids) x join items i on i.id=x and i.k='ad'),0) ad_gold\n  from telemetry_participants tp join telemetry_matches m using (game_hash)\n  where tp.champion_slug='shaco' and m.patch='26.23'\n),\nc as (select *, case when ap_gold+ad_gold=0 then 'none' when ap_gold::float/(ap_gold+ad_gold)>=0.6 then 'AP' when ad_gold::float/(ap_gold+ad_gold)>=0.6 then 'AD' else 'mixed' end cls,\n  case when dur<900 then '1 <15' when dur<1080 then '2 15-18' when dur<1260 then '3 18-21' when dur<1440 then '4 21-24' else '5 24+' end b from p)\nselect cls, b, count(*) n, round(avg(dmg)) avg_dmg, percentile_cont(0.5) within group (order by dmg) med_dmg, round(avg(deaths)::numeric,2) avg_deaths, round(avg(kills)::numeric,2) avg_kills, round(avg(assists)::numeric,2) avg_ast, round(avg(damage_taken)) avg_taken, round(avg(dmg*60.0/dur)) dmg_per_min, round(stddev(dmg*60.0/dur)) sd_dmg_per_min, round(avg(deaths*600.0/dur)::numeric,2) deaths_per_10min, round(stddev(deaths*600.0/dur)::numeric,2) sd_deaths_per_10min, round(avg(kills*600.0/dur)::numeric,2) kills_per_10min, round(avg(assists*600.0/dur)::numeric,2) assists_per_10min\nfrom c group by grouping sets ((cls,b),(cls)) order by cls, b nulls first",
+ "rows": [
+  {
+   "cls": "AD",
+   "b": null,
+   "n": 2560,
+   "avg_dmg": 41755,
+   "med_dmg": 36318.5,
+   "avg_deaths": 12.62,
+   "avg_kills": 17.63,
+   "avg_ast": 16.3,
+   "avg_taken": 35177,
+   "dmg_per_min": 2018,
+   "sd_dmg_per_min": 939,
+   "deaths_per_10min": 6.5,
+   "sd_deaths_per_10min": 1.81,
+   "kills_per_10min": 8.95,
+   "assists_per_10min": 8.47
+  },
+  {
+   "cls": "AD",
+   "b": "1 <15",
+   "n": 423,
+   "avg_dmg": 14979,
+   "med_dmg": 14073,
+   "avg_deaths": 7.51,
+   "avg_kills": 9.25,
+   "avg_ast": 10.05,
+   "avg_taken": 15611,
+   "dmg_per_min": 1216,
+   "sd_dmg_per_min": 647,
+   "deaths_per_10min": 6.21,
+   "sd_deaths_per_10min": 2.88,
+   "kills_per_10min": 7.82,
+   "assists_per_10min": 8.43
+  },
+  {
+   "cls": "AD",
+   "b": "2 15-18",
+   "n": 572,
+   "avg_dmg": 29357,
+   "med_dmg": 27796.5,
+   "avg_deaths": 11.22,
+   "avg_kills": 14.84,
+   "avg_ast": 14.57,
+   "avg_taken": 27725,
+   "dmg_per_min": 1761,
+   "sd_dmg_per_min": 693,
+   "deaths_per_10min": 6.74,
+   "sd_deaths_per_10min": 1.68,
+   "kills_per_10min": 8.92,
+   "assists_per_10min": 8.76
+  },
+  {
+   "cls": "AD",
+   "b": "3 18-21",
+   "n": 667,
+   "avg_dmg": 39713,
+   "med_dmg": 37754,
+   "avg_deaths": 12.9,
+   "avg_kills": 17.42,
+   "avg_ast": 17.03,
+   "avg_taken": 34682,
+   "dmg_per_min": 2041,
+   "sd_dmg_per_min": 751,
+   "deaths_per_10min": 6.64,
+   "sd_deaths_per_10min": 1.53,
+   "kills_per_10min": 8.96,
+   "assists_per_10min": 8.78
+  },
+  {
+   "cls": "AD",
+   "b": "4 21-24",
+   "n": 468,
+   "avg_dmg": 52832,
+   "med_dmg": 50523,
+   "avg_deaths": 14.18,
+   "avg_kills": 21.06,
+   "avg_ast": 18.99,
+   "avg_taken": 42679,
+   "dmg_per_min": 2354,
+   "sd_dmg_per_min": 840,
+   "deaths_per_10min": 6.33,
+   "sd_deaths_per_10min": 1.44,
+   "kills_per_10min": 9.39,
+   "assists_per_10min": 8.48
+  },
+  {
+   "cls": "AD",
+   "b": "5 24+",
+   "n": 430,
+   "avg_dmg": 75701,
+   "med_dmg": 69102.5,
+   "avg_deaths": 17.39,
+   "avg_kills": 26.18,
+   "avg_ast": 20.69,
+   "avg_taken": 56921,
+   "dmg_per_min": 2750,
+   "sd_dmg_per_min": 1088,
+   "deaths_per_10min": 6.41,
+   "sd_deaths_per_10min": 1.21,
+   "kills_per_10min": 9.61,
+   "assists_per_10min": 7.66
+  },
+  {
+   "cls": "AP",
+   "b": null,
+   "n": 1727,
+   "avg_dmg": 41904,
+   "med_dmg": 37309,
+   "avg_deaths": 9.48,
+   "avg_kills": 11.22,
+   "avg_ast": 25.89,
+   "avg_taken": 31026,
+   "dmg_per_min": 2026,
+   "sd_dmg_per_min": 852,
+   "deaths_per_10min": 4.79,
+   "sd_deaths_per_10min": 1.74,
+   "kills_per_10min": 5.7,
+   "assists_per_10min": 13.21
+  },
+  {
+   "cls": "AP",
+   "b": "1 <15",
+   "n": 251,
+   "avg_dmg": 16179,
+   "med_dmg": 15914,
+   "avg_deaths": 5.38,
+   "avg_kills": 6.63,
+   "avg_ast": 15.68,
+   "avg_taken": 13736,
+   "dmg_per_min": 1288,
+   "sd_dmg_per_min": 655,
+   "deaths_per_10min": 4.33,
+   "sd_deaths_per_10min": 2.45,
+   "kills_per_10min": 5.49,
+   "assists_per_10min": 12.82
+  },
+  {
+   "cls": "AP",
+   "b": "2 15-18",
+   "n": 405,
+   "avg_dmg": 29854,
+   "med_dmg": 28222,
+   "avg_deaths": 8.34,
+   "avg_kills": 9.84,
+   "avg_ast": 22.94,
+   "avg_taken": 24151,
+   "dmg_per_min": 1791,
+   "sd_dmg_per_min": 659,
+   "deaths_per_10min": 5.02,
+   "sd_deaths_per_10min": 1.77,
+   "kills_per_10min": 5.9,
+   "assists_per_10min": 13.8
+  },
+  {
+   "cls": "AP",
+   "b": "3 18-21",
+   "n": 435,
+   "avg_dmg": 40331,
+   "med_dmg": 38271,
+   "avg_deaths": 9.33,
+   "avg_kills": 11.17,
+   "avg_ast": 25.83,
+   "avg_taken": 29900,
+   "dmg_per_min": 2070,
+   "sd_dmg_per_min": 704,
+   "deaths_per_10min": 4.8,
+   "sd_deaths_per_10min": 1.55,
+   "kills_per_10min": 5.74,
+   "assists_per_10min": 13.3
+  },
+  {
+   "cls": "AP",
+   "b": "4 21-24",
+   "n": 327,
+   "avg_dmg": 51595,
+   "med_dmg": 48691,
+   "avg_deaths": 10.68,
+   "avg_kills": 12.54,
+   "avg_ast": 29.71,
+   "avg_taken": 36685,
+   "dmg_per_min": 2307,
+   "sd_dmg_per_min": 830,
+   "deaths_per_10min": 4.77,
+   "sd_deaths_per_10min": 1.51,
+   "kills_per_10min": 5.61,
+   "assists_per_10min": 13.3
+  },
+  {
+   "cls": "AP",
+   "b": "5 24+",
+   "n": 309,
+   "avg_dmg": 70554,
+   "med_dmg": 64978,
+   "avg_deaths": 13.25,
+   "avg_kills": 15.42,
+   "avg_ast": 34.12,
+   "avg_taken": 49681,
+   "dmg_per_min": 2575,
+   "sd_dmg_per_min": 903,
+   "deaths_per_10min": 4.86,
+   "sd_deaths_per_10min": 1.39,
+   "kills_per_10min": 5.65,
+   "assists_per_10min": 12.53
+  },
+  {
+   "cls": "mixed",
+   "b": null,
+   "n": 54,
+   "avg_dmg": 34709,
+   "med_dmg": 31710.5,
+   "avg_deaths": 12.2,
+   "avg_kills": 13.46,
+   "avg_ast": 20.91,
+   "avg_taken": 37334,
+   "dmg_per_min": 1653,
+   "sd_dmg_per_min": 641,
+   "deaths_per_10min": 6.01,
+   "sd_deaths_per_10min": 1.74,
+   "kills_per_10min": 6.66,
+   "assists_per_10min": 10.18
+  },
+  {
+   "cls": "none",
+   "b": null,
+   "n": 26,
+   "avg_dmg": 3980,
+   "med_dmg": 0,
+   "avg_deaths": 1.77,
+   "avg_kills": 1.69,
+   "avg_ast": 3.58,
+   "avg_taken": 4105,
+   "dmg_per_min": 270,
+   "sd_dmg_per_min": 559,
+   "deaths_per_10min": 1.11,
+   "sd_deaths_per_10min": 2.97,
+   "kills_per_10min": 1.33,
+   "assists_per_10min": 2.77
+  }
+ ],
+ "caveats": [
+  "24+ minute damage-per-minute gap (2,750 vs 2,575) is about 2 standard errors; the video does not lean on it.",
+  "Group sizes are shown as row counts in the method note only; they are not pick rates of the whole player base. Item shares (top_items_share_of_class_rows) are kept here as data and are not shown in the video.",
+  "Mostly TW server, snowball-sampled: not a random sample of all players."
+ ]
+}
