@@ -80,6 +80,8 @@ export function replyEmail({ id, locale, reply }) {
       "",
       `Your report's page: ${statusUrl(id, locale)}`,
       "",
+      "Replies to this email are not read. To add something, send a new report at https://wasfun.lol/feedback",
+      "",
       `You get this because you left this address on the wasfun.lol report form. We use it only for this report and delete it ${CONTACT_DAYS} days after you sent it.`,
     ].join("\n"),
   };

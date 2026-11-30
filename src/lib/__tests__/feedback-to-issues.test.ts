@@ -102,6 +102,9 @@ describe("reporterReply", () => {
     expect(mail.text.startsWith("Fixed.\n")).toBe(true);
     expect(mail.text).toContain("https://wasfun.lol/feedback/r/2026-11-30-4b3320fd");
     expect(mail.text).toContain("90 days");
+    // wasfun.lol has no inbox (no MX), so the email must not invite a reply.
+    expect(mail.text).toContain("Replies to this email are not read");
+    expect(mail.text).toContain("https://wasfun.lol/feedback");
   });
 });
 
