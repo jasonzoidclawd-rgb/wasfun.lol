@@ -4182,12 +4182,12 @@
   "augment": "jeweled-bracelet",
   "kind": "number",
   "patch": "26.23",
-  "status": "wrong",
+  "status": "unverified",
   "evidence": [
    {
     "source_kind": "riot_game_data",
     "ref": "scripts/spell_formula.py champion ezreal R Damage --rank 3 (data/internal/champion-spell-numbers.json, Kiwi)",
-    "note": "大混戰 3 級大絕 = 850 + 1.1 × 額外攻擊 + 1.2 AP；1,000 額外攻擊是 1,950。就算兩張寶石加暴傷裝備把倍率拉到 4 倍，4 萬也要約 8,300 額外攻擊，差一個數量級。同一段畫面只看到 2,224、3,362 兩跳（字幕寫「4W」）"
+    "note": "大混戰 3 級大絕 = 850 + 1.1 × 額外攻擊 + 1.2 AP；1,000 額外攻擊是 1,950。就算兩張寶石加暴傷裝備把倍率拉到 4 倍，4 萬也要約 8,300 額外攻擊，差一個數量級。同一段畫面只看到 2,224、3,362 兩跳（字幕寫「4W」）。只是我們把 Riot 數值代進自己的公式，和影片對不上，沒有遊戲內實測，所以標未驗證、不算推翻"
    }
   ],
   "checked_at": "2026-11-30"
