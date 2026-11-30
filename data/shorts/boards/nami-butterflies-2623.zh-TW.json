@@ -38,15 +38,15 @@
       "kind": "clip",
       "clip": "clips/na-t671-709.webm",
       "from": 7.5,
-      "seconds": 5.0,
+      "seconds": 5.2,
       "say": "迷人蝶影：治療隊友收集蝴蝶，集滿七隻，打到敵人全部射出 [[c:ta-butterfly-text]]",
       "sub": "*迷人蝶影*：治療隊友 → 集滿 *7* 隻 → *全部射出* [[c:ta-butterfly-text]]"
     },
     {
       "kind": "clip",
       "clip": "clips/na-t671-709.webm",
-      "from": 12.5,
-      "seconds": 3.0,
+      "from": 12.7,
+      "seconds": 2.8,
       "zoom": {
         "scale": 3.0,
         "focus": [
@@ -60,22 +60,22 @@
       "kind": "clip",
       "clip": "clips/na-t671-709.webm",
       "from": 15.5,
-      "seconds": 5.5,
+      "seconds": 5.8,
       "say": "慈悲之擊：技能治療隊友後，下一次普攻多三百距離、七十五趴攻速 [[c:na-mercy-text]]",
       "sub": "*慈悲之擊*：下一次普攻 *+300* 距離、*+75%* 攻速 [[c:na-mercy-text]]"
     },
     {
       "kind": "clip",
       "clip": "clips/na-t671-709.webm",
-      "from": 21.0,
-      "seconds": 3.0,
+      "from": 21.3,
+      "seconds": 2.7,
       "zoom": {
         "scale": 3.0,
         "focus": [
           0.5,
           0.219
         ],
-        "at": 0.5
+        "at": 0.3
       }
     },
     {
@@ -107,8 +107,8 @@
     {
       "kind": "clip",
       "clip": "clips/na-t1486-1524.webm",
-      "from": 30.0,
-      "seconds": 5.0,
+      "from": 32.0,
+      "seconds": 5.8,
       "transition": "whip",
       "say": "主堡爆了。輔助拿到迷人蝶影，你第一件出什麼？",
       "sub": "你第一件*出什麼*？"
