@@ -2734,5 +2734,69 @@
     "source_ref": "owner's message in the project thread 2026-11-30 10:41 Taipei; Riot match timeline and end-of-game stats for TW2-467198836 (.shorts-review/extreme3/timeline-467198836.json, detail-467198836.json; champion ids, times and augment ids only); our en_US recording clips-follow-en_US/467198836/ezreal-t1072-1110; CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json (particle asset lists)",
     "checked_at": "2026-11-30",
     "patch": "26.23"
+  },
+  {
+    "id": "gp35-game",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466030768.rofl (game version 16.23.841.3489) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Gangplank CHAMPIONS_KILLED 35, NUM_DEATHS 7, ASSISTS 16, LEVEL 18, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 125937 (highest other player 62133), TRUE_DAMAGE_DEALT_TO_CHAMPIONS 30581, DOUBLE_KILLS 10, TRIPLE_KILLS 3, QUADRA_KILLS 0, LARGEST_KILLING_SPREE 10, LARGEST_CRITICAL_STRIKE 2898 (highest other 2091), WIN Win, TEAM 100, SPELL1_CAST 158, SPELL4_CAST 15; header gameLength 1358865 ms. Highest-other comparisons are our max over the nine other rows.",
+    "text": "ARAM Mayhem 26.23, game 466030768 (22 minutes 38 seconds, Gangplank's team won): Gangplank finished 35 kills, 7 deaths, 16 assists, level 18, with 125,937 damage to champions, about twice the next player (62,133). 10 double kills, 3 triple kills, no quadra; largest critical strike 2,898 (next highest 2,091). He cast his ultimate 15 times and Q 158 times. Most kills in the game (next highest 20).",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-kills",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for 466030768 (/lol-match-history/v1/game-timelines/466030768 from the running client, read 2026-11-30); Gangplank is participant 5 (championId 41, teamId 100) in /lol-match-history/v1/games/466030768. Not the logged-in account's game (a crawled replay); no account fields are used. CHAMPION_KILL events with killerId 5.",
+    "text": "Same game, Gangplank's kill times in seconds: 93.592, 97.167, 270.156, 331.376, 333.817, 385.656, 403.007, 443.143, 454.025, 541.39, 621.434, 623.04, 660.65, 676.595, 681.942, 757.958, 757.958, 761.972, 828.031, 837.088, 914.807, 953.847, 998.194, 1001.772, 1035.562, 1150.297, 1210.838, 1212.475, 1214.384, 1224.611, 1243.838, 1252.993, 1332.573, 1335.715, 1336.216. Two kills land in the same millisecond at 757.958. Runs of three within 10 seconds: 757.958 to 761.972, 1210.838 to 1214.384, 1332.573 to 1336.216 (the last three kills, 22 seconds before the game ends).",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-deaths",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for 466030768 (/lol-match-history/v1/game-timelines/466030768 from the running client, read 2026-11-30); Gangplank is participant 5 (championId 41, teamId 100) in /lol-match-history/v1/games/466030768. Not the logged-in account's game (a crawled replay); no account fields are used. CHAMPION_KILL events with victimId 5.",
+    "text": "Same game, Gangplank's death times in seconds: 271.826, 337.26, 543.295, 688.536, 843.705, 955.188, 1264.398. No death in the last 94 seconds.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-buildings",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for 466030768 (/lol-match-history/v1/game-timelines/466030768 from the running client, read 2026-11-30); Gangplank is participant 5 (championId 41, teamId 100) in /lol-match-history/v1/games/466030768. Not the logged-in account's game (a crawled replay); no account fields are used. BUILDING_KILL events (teamId is the side that lost the building, killerId); game end from the replay header gameLength 1358865 ms and the match detail gameDuration 1358.",
+    "text": "Same game: Gangplank is on the blue team. Buildings destroyed, in seconds: 775.5 red outer turret; 833.0 blue outer turret; 905.9 red inner turret; 918.0 red inhibitor; 1042.4 a red nexus turret; 1232.5 red inhibitor, by Gangplank. The game ends at 1358.9 with the blue team's win.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-home",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's match timeline for 466030768 (/lol-match-history/v1/game-timelines/466030768 from the running client, read 2026-11-30); Gangplank is participant 5 (championId 41, teamId 100) in /lol-match-history/v1/games/466030768. Not the logged-in account's game (a crawled replay); no account fields are used. participantFrames['5'].position at frame timestamps 1020.271, 1080.283, 1320.363, 1358.999 and frame 0 (877, 868); kill positions from the CHAMPION_KILL events. Distances are our arithmetic (straight line in map units). The frames are one minute apart, so where he was at the kill second itself is not in the timeline.",
+    "text": "Same game, from Riot's timeline positions: Gangplank's position is (936, 1060) at 1020.3 s and (950, 1089) at 1080.3 s, next to his team's starting point (877, 868); his kill at 1035.6 s is at (11704, 11350), 14,894 map units from (936, 1060). He is again at (936, 1060) at 1320.4 s and at 1359.0 s; his last three kills (1332.6, 1335.7, 1336.2 s) are at (8941, 8765), (9421, 8749) and (8897, 8711), 11,042 to 11,451 units away. Our reading, not a timeline fact: those four kills were made from near his own base.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-augments-zh",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466030768.rofl (game version 16.23.841.3489) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Gangplank PLAYER_AUGMENT_1-4 = 3123, 3018, 1336, 1048, mapped by scripts/replay_clips.py site_augments to jeweled-bracelet, big-shot, upgrade-infinity-edge, jeweled-gauntlet. Whether the field order is pick order is not shown anywhere (see ta-augments). Names: public/data/augments.json names.zh_tw; rarity: same file. Card text: public/data/game-tooltips/zh-TW.json augments ARAM_JeweledGauntlet (CritDamageTooltip 45, CritGranted 25 + 0.045 AP), JeweledBracelet (SpellName is filled in the game: which ability is not in the file or the replay header), BigShot (35, 25, 75, 0.67), ARAM_Upgrade_IE (CritChanceToDamage 50), read 2026-11-30.",
+    "text": "同一場，剛普朗克的四個增幅（選擇順序不明）。寶石手套（稜鏡）：你的技能可以造成暴擊，造成45%額外傷害。增加25%（+每100魔攻4.5%）暴擊率。寶石手鍊（金色）：「某一個技能」可以造成暴擊，造成45%額外傷害。提升25%暴擊率（是哪個技能，遊戲檔和重播檔都沒寫）。狂暴一擊（稜鏡）：獲得35%暴擊傷害和25%額外物攻；75%攻速轉換為暴擊傷害（1%攻速轉換為0.67%暴擊傷害）。升級無盡之刃（金色）：獲得500金錢；持有無盡之刃時，暴擊會造成隨機額外暴擊傷害，此傷害最高提升至暴擊率的50%。",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-build-zh",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466030768.rofl (game version 16.23.841.3489) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Gangplank ITEM0-5 = 3031, 126697, 3118, 3508, 6676, 6696 (ITEM6 220013 is not a shop item in public/data/items.json and is left out). zh-TW names: public/data/items.json name_zh_TW; effects: public/data/item-text.json items 3118 and 6696 zh_TW, read 2026-11-30.",
+    "text": "剛普朗克遊戲結束時的六件裝備：無盡之刃、傲慢、惡意、奪魄之鐮、蒐集者、公理弧刃。惡意：90 魔法攻擊；「輕藐」增加20大絕技能加速；「仇恨酸霧」大絕對英雄造成傷害時可燃燒地面3秒，每秒造成魔法傷害，並降低其魔法防禦。公理弧刃：「瞬息萬變」遭受你傷害的英雄在3秒內死亡時，返還大絕總冷卻時間的一部分。",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-r-zh",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json spells.gangplank.R (ZoneDuration 8, TotalWavesTooltip 12, OneWaveDamage 40/70/100 + 0.1 AP, levelUp 冷卻時間 160/140/120) read 2026-11-30; ability name 加農炮幕 from data/internal/abilities.json profiles.gangplank R name_zh_TW.",
+    "text": "剛普朗克的大絕是加農炮幕。Riot 繁中原文：剛普朗克指示海盜船在8秒內對地圖上的任何地點發射12波大砲。每波造成30%緩速，持續0.5秒，並造成40 / 70 / 100（+10%魔攻）魔法傷害。冷卻時間依等級 160 / 140 / 120 秒。",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
   }
 ]
