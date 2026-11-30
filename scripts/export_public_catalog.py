@@ -133,6 +133,17 @@ def fill_value_slots(text: str, values: object, locale_key: str) -> str:
 # (who, when and from which game version: the file's own header). Refreshed by
 # a new blind run, never by hand; a value the game data moved since is masked.
 SLOT_CROSSCHECK_PATH = ROOT / "data" / "crosschecks" / "augment-description-slots.json"
+# LoL Wiki text Riot's own tooltip contradicts; pages hide it (src/lib/augments/wiki-contradictions.ts).
+WIKI_CONTRADICTIONS_PATH = ROOT / "src" / "lib" / "augments" / "wiki-contradictions.json"
+
+
+def wiki_contradicted(augment: dict, path: Path = WIKI_CONTRADICTIONS_PATH) -> bool:
+    """True while the English wiki text still carries a fragment Riot's tooltip contradicts."""
+    wiki = augment.get("wikiDescription")
+    if not isinstance(wiki, str) or not wiki:
+        return False
+    entries = (read_optional_json(path).get("augments") or {}).get(augment.get("slug"), [])
+    return any(isinstance(e, dict) and e.get("wiki") and e["wiki"] in wiki for e in entries)
 
 
 def _same_value(ours: object, agreed: object) -> bool:
@@ -202,8 +213,9 @@ def add_public_localized_augment_descriptions(augment: dict, values: object = No
 
     # English pages read the wiki text; 17 live augments (Orbital Laser, 26.21)
     # had none and rendered an empty Effect section. Riot's English card text
-    # fills the gap until the wiki catches up.
-    if not augment.get("wikiDescription") and not augment.get("description"):
+    # fills the gap until the wiki catches up, and stands in for a wiki text
+    # Riot's tooltip contradicts, which pages do not show.
+    if (not augment.get("wikiDescription") or wiki_contradicted(augment)) and not augment.get("description"):
         english = card_text("en")
         if english:
             augment["description"] = english

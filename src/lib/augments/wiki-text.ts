@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { localeMeta } from "@/i18n/locales";
+import { shownWikiDescription } from "./wiki-contradictions";
 
 interface WikiTextFile {
   augments?: Record<string, Record<string, string>>;
@@ -37,4 +38,15 @@ export function translatedWikiText(slug: string, locale: string): string {
   const suffix = localeMeta(locale)?.suffix;
   if (!suffix) return "";
   return loadWikiText().augments?.[slug]?.[suffix] ?? "";
+}
+
+/**
+ * The wiki text a page in `locale` shows: the English text on English pages,
+ * else its translation; "" while Riot's tooltip contradicts the English text,
+ * since every translation is made from it (src/lib/augments/wiki-contradictions.json).
+ */
+export function shownWikiText(record: { slug: string; wikiDescription?: string | null }, locale: string): string {
+  const english = shownWikiDescription(record);
+  if (!english) return "";
+  return localeMeta(locale)?.suffix ? translatedWikiText(record.slug, locale) : english;
 }

@@ -1,4 +1,5 @@
 import { localeMeta } from "@/i18n/locales";
+import { shownWikiDescription } from "@/lib/augments/wiki-contradictions";
 
 export interface LocalizedNameRecord {
   name: string;
@@ -9,6 +10,8 @@ export interface LocalizedNameRecord {
 }
 
 export interface LocalizedDescriptionRecord {
+  /** an augment's slug: its wiki text is not shown while Riot's tooltip contradicts it */
+  slug?: string | null;
   description?: string | null;
   wikiDescription?: string | null;
   description_zh_TW?: string | null;
@@ -35,7 +38,7 @@ export function localizedName(record: LocalizedNameRecord, locale: string): stri
 }
 
 export function localizedDescription(record: LocalizedDescriptionRecord, locale: string): string {
-  return nativeDescription(record, locale) || record.description || record.wikiDescription || "";
+  return nativeDescription(record, locale) || record.description || shownWikiDescription(record) || "";
 }
 
 /**
@@ -44,6 +47,6 @@ export function localizedDescription(record: LocalizedDescriptionRecord, locale:
  * Use it where English prose must not stand in for a missing translation.
  */
 export function nativeDescription(record: LocalizedDescriptionRecord, locale: string): string {
-  if (!localeMeta(locale)?.suffix) return record.description || record.wikiDescription || "";
+  if (!localeMeta(locale)?.suffix) return record.description || shownWikiDescription(record) || "";
   return localizedField(record, "description", locale) || "";
 }

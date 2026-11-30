@@ -1,0 +1,87 @@
+{
+  "_about": "LoL Wiki augment text that Riot's own tooltip contradicts (owner rule 2026-11-17, Jason 2026-11-30). While the English wiki text still carries a listed fragment, the site shows no wiki text for that augment in any language and English pages use Riot's card text instead (src/lib/augments/wiki-contradictions.ts, scripts/export_public_catalog.py). `wiki` is verbatim from the wiki text; `riot` is Riot's English tooltip with its numbers filled in (public/data/game-tooltips/en.json). In game: untested unless `inGame` says otherwise. Not listed: Earthwake, whose wiki 0.75 s matches Riot's own card text while Riot's tooltip says 1 second (Riot disagrees with itself).",
+  "augments": {
+    "big-brain": [
+      {
+        "wiki": "Shield is replenished upon respawn and every 70 seconds.",
+        "riot": "Resets on death or 70 seconds after depletion."
+      }
+    ],
+    "dawnbringers-resolve": [
+      {
+        "wiki": "30% of your maximum health",
+        "riot": "heal for 35% max Health over 3 seconds"
+      }
+    ],
+    "enchanting-butterflies": [
+      {
+        "wiki": "your next instance of damage against an enemy champion fires all of your collected Butterflies",
+        "riot": "After collecting 7 Butterflies, damaging an enemy champion fires all of them"
+      }
+    ],
+    "infernal-conduit": [
+      {
+        "wiki": "(+ 4.6% bonus AD) (+ 2% AP) bonus magic damage per second",
+        "riot": "2-20 (+2.8% bonus AD) (+1.2% AP) magic damage per second for 3 seconds",
+        "note": "The 2-20 base matches; the AD and AP ratios do not (Riot 0.028 / 0.012 per second)."
+      }
+    ],
+    "mercys-strike": [
+      {
+        "wiki": "empowering the ability's cast to enhance your next basic attack",
+        "riot": "After healing or shielding your ally with [ability], your next basic attack gains"
+      },
+      {
+        "wiki": "deals bonus magic damage equal to 3% (+ 2% per 10% heal and shield power)",
+        "riot": "an additional 2.5% (+2% per 10% heal and shield power) max Health magic damage"
+      }
+    ],
+    "ok-boomerang": [
+      {
+        "wiki": "(10 second cooldown)",
+        "riot": "Autocast a boomerang at a nearby enemy every 7 seconds"
+      }
+    ],
+    "pressure-cooker": [
+      {
+        "wiki": "within 300 units for 3 seconds",
+        "riot": "dealing 0.5% max Health magic damage per second for 2 seconds"
+      }
+    ],
+    "scopier-weapons": [
+      {
+        "wiki": "Gain ( 200 / 100) bonus attack range.",
+        "riot": "Gain 150 (melee) / 100 (ranged) Attack Range."
+      }
+    ],
+    "stuck-in-here-with-me": [
+      {
+        "wiki": "you taunt all enemies within the aura for 2 seconds and gain 50% damage reduction for the same duration",
+        "riot": "gain 50% damage reduction for 2 seconds, after which you Taunt enemies inside for 2 seconds"
+      }
+    ],
+    "swift-and-safe": [
+      {
+        "wiki": "(+ 65% AD) (+ 26% AP) damage",
+        "riot": "65-290 (+65% bonus AD) (+26% AP) Shield",
+        "note": "Riot's record scales the shield with stat 2 under mStatFormula 2, which scripts/spell_formula.py reads as bonus AD; that reading is ours."
+      }
+    ],
+    "upgrade-collector": [
+      {
+        "wiki": "each time you kill an enemy champion",
+        "riot": "Executing enemies with The Collector's Passive increases execute threshold by 0.5%"
+      },
+      {
+        "wiki": "Taxes to generate a further 25 (total 50) from kills",
+        "riot": "grant additional 50 Gold"
+      }
+    ],
+    "warlock-juicebox": [
+      {
+        "wiki": "Gain 10% (+ 3% per 100 AP) omnivamp.",
+        "riot": "Gain 10% (+3.5% per 100 AP) Omnivamp."
+      }
+    ]
+  }
+}

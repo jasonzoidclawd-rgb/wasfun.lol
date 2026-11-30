@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentGuide, guideEntries, sourceHash } from "@/lib/augments/augment-guides";
 import { routing } from "@/i18n/routing";
+import { wikiContradictionEntries } from "@/lib/augments/wiki-contradictions";
 
 const LOCALES = routing.locales;
 const numbers = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).sort();
@@ -94,6 +95,14 @@ describe("augment key points", () => {
         const size = Object.keys(b.riot ?? {}).length + (b.tooltip?.length ?? 0) + (b.wiki?.length ?? 0);
         expect(size, `${slug} point ${i + 1}`).toBeGreaterThan(0);
       });
+    }
+  });
+
+  // Wiki sentences Riot's own tooltip contradicts (src/lib/augments/wiki-contradictions.json): a point follows Riot there.
+  test("no point rests on a wiki sentence Riot's tooltip contradicts", () => {
+    for (const [slug, list] of Object.entries(wikiContradictionEntries())) {
+      const wiki = (entries.find(([s]) => s === slug)?.[1].basis ?? []).flatMap((b) => b.wiki ?? []);
+      for (const { wiki: fragment } of list) expect(wiki.some((w) => w.includes(fragment) || fragment.includes(w)), slug).toBe(false);
     }
   });
 });
