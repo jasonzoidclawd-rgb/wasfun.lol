@@ -3246,5 +3246,45 @@
     "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467452130 skarner <window> --score --calib 465962271 --locale en_US, one window per launch, copied to .shorts-review/skarner-2623/media/clips/sk-t*-en.webm. 676-704 sampled at 1 fps: frames 0-8 match the zh_TW clip picture for picture and the kill banner appears at 8 s in both, so starts agree within about 1 s. Banners name champions, not players.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "sk-comp",
+    "text": "同一場（467452130），對面紅方五隻英雄是鄂爾、趙信、墨菲特、布郎姆、納帝魯斯，五隻在 Riot 的英雄分類裡都有「坦克」標籤（趙信是鬥士兼坦克）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-12-01 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428; saved to .shorts-review/extreme3/detail-467452130.json): participants 6-10 teamId 200 championId 516, 5, 54, 201, 111. Names and Riot class tags from public/data/champions.json (name_zh_TW, tags: Ornn [tank], Xin Zhao [fighter, tank], Malphite [tank, mage], Braum [tank, support], Nautilus [tank, support]). Riot's tags describe the champion, not how each player built.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-comp-en",
+    "text": "Same game (467452130): the red team was Ornn, Xin Zhao, Malphite, Braum and Nautilus, and all five carry Riot's Tank tag (Xin Zhao is Fighter and Tank).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-12-01 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428; saved to .shorts-review/extreme3/detail-467452130.json): participants 6-10 teamId 200 championId 516, 5, 54, 201, 111; tags from public/data/champions.json. The tags describe the champion, not each player's build.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-tank",
+    "text": "同一場（467452130），史加納在 Riot 分類是坦克兼鬥士；他承受的傷害 95,415、自身減免的傷害 163,818，都是藍方五人最多（第二名都是辛吉德：87,550、101,261）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-12-01 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428; saved to .shorts-review/extreme3/detail-467452130.json): participant 5 (championId 72, teamId 100) totalDamageTaken 95415, damageSelfMitigated 163818; teammates 1-4: totalDamageTaken 33591, 87550, 35426, 25920; damageSelfMitigated 20895, 101261, 31417, 19268. Tags [tank, fighter] from public/data/champions.json. Not the most of ten: every red player took more than 82,000.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-dominik",
+    "text": "多明尼克的問候（Riot 說明）：巨人殺手，對擁有額外生命的敵方英雄造成 15% 額外傷害，在對方額外生命達到 1500 時造成最大傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/item-text.json items 3036 zh_TW effects read 2026-12-01 (巨人殺手). Skarner ended the game with it (sk-build); purchase time is not in the data.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-dominik-en",
+    "text": "Lord Dominik's Regards (Giant Slayer): deal up to 15% bonus damage against champions based on their bonus Health; the maximum is reached at 1500 bonus Health.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/items.json 3036 description, Riot en_US text, read 2026-12-01. Purchase time is not in the data.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]

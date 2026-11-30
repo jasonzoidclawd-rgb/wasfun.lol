@@ -1,0 +1,122 @@
+{
+  "header": [
+    "POV: you're the main tank [[c:sk-tank]]",
+    "*Enemy team: 5 tanks* [[c:sk-comp-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/quest-steel-your-heart",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/sk-t676-704-en.webm": 676.0,
+    "clips/sk-t1294-1306-en.webm": 1294.0
+  },
+  "kills": {
+    "claim": "sk-kills",
+    "times": [
+      683.9,
+      686.7,
+      695.7
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704-en.webm",
+      "from": 0.5,
+      "seconds": 4.0,
+      "build": {
+        "title": "Enemy team",
+        "items": [
+          {
+            "image": "champs/516.png"
+          },
+          {
+            "image": "champs/5.png"
+          },
+          {
+            "image": "champs/54.png"
+          },
+          {
+            "image": "champs/201.png"
+          },
+          {
+            "image": "champs/111.png"
+          }
+        ]
+      },
+      "say": "You're the main tank, and the enemy team is five tanks. [[c:sk-tank]] [[c:sk-comp-en]]",
+      "sub": "Enemy team: *five tanks* [[c:sk-comp-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704-en.webm",
+      "from": 4.5,
+      "seconds": 5.0,
+      "say": "So Skarner eats them: three kills in twelve seconds. [[c:sk-kills]] [[c:sk-footage-en]]",
+      "sub": "*3 kills* in *12 s* [[c:sk-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704-en.webm",
+      "from": 9.5,
+      "seconds": 6.0,
+      "graphic": {
+        "image": "items/3036.png",
+        "text": "Up to +15% damage vs bonus Health [[c:sk-dominik-en]]",
+        "at": 0.3
+      },
+      "say": "He has Lord Dominik's Regards: up to fifteen percent more damage against bonus health. [[c:sk-dominik-en]] [[c:sk-build]]",
+      "sub": "*Dominik's*: more bonus health, more damage [[c:sk-dominik-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704-en.webm",
+      "from": 15.5,
+      "seconds": 5.0,
+      "graphic": {
+        "image": "img/quest_steelyourheart_large.png",
+        "text": "Heartsteel 300+ stacks: ×3 [[c:sk-quest-en]]",
+        "at": 0.3
+      },
+      "say": "Plus Steel Your Heart: three hundred Heartsteel stacks, then triple them. [[c:sk-quest-en]]",
+      "sub": "*Steel Your Heart*: 300+ stacks, *×3* [[c:sk-quest-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704-en.webm",
+      "from": 20.5,
+      "seconds": 4.5,
+      "say": "Twenty-two kills, and the most damage to champions in the game. [[c:sk-game]]",
+      "sub": "*22 kills*, *most damage* in the game [[c:sk-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t1294-1306-en.webm",
+      "from": 6.0,
+      "seconds": 5.5,
+      "transition": "whip"
+    },
+    {
+      "images": [
+        "items/3084.png",
+        "items/3036.png",
+        "items/2501.png"
+      ],
+      "labels": [
+        "Heartsteel",
+        "Lord Dominik's Regards",
+        "Overlord's Bloodmail"
+      ],
+      "transition": "zoom",
+      "say": "Main tank against five tanks: which one do you buy first? Tell me in the comments. [[c:sk-build]]",
+      "sub": "Five tanks: which one *first*? [[c:sk-build]]"
+    }
+  ]
+}

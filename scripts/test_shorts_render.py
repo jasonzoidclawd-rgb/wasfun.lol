@@ -572,14 +572,17 @@ class ShortsRenderTests(unittest.TestCase):
         room = 476
         for text in ("Bloodmail: 2.5% bonus Health as AD", "狂霸血甲：額外生命 2.5% 變攻擊",
                      "Outer edge heals 18% Missing Health", "Damaged enemy dies within 3 s: stats grow"):
-            face, lines = render.graphic_lines(text, faces, measure, room)
+            face, lines = render.fit_lines(text, faces, measure, room)
             self.assertLessEqual(len(lines), 2, text)
             self.assertEqual("".join(lines).replace(" ", ""), text.replace(" ", ""), text)
             for line in lines:
                 self.assertLessEqual(measure.textlength(line, font=face), room, text)
-        self.assertEqual(render.graphic_lines("Goliath", faces, measure, room)[1], ["Goliath"])
+        self.assertEqual(render.fit_lines("Goliath", faces, measure, room)[1], ["Goliath"])
         with self.assertRaises(ValueError):
-            render.graphic_lines("word " * 60, faces, measure, room)
+            render.fit_lines("word " * 60, faces, measure, room)
+        side = render.icon_grid(3)[0]  # an item name under its icon stays within its own column
+        face, lines = render.fit_lines("Lord Dominik's Regards", (faces[1], faces[2], faces[2]), measure, side + 60)
+        self.assertTrue(all(measure.textlength(line, font=face) <= side + 60 for line in lines))
 
     def test_everything_drawn_stays_clear_of_the_shorts_player(self):
         # Jason 2026-11-30 (iPhone screenshot of a published Short): the title sat under the back/search buttons, the

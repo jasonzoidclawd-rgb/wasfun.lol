@@ -198,7 +198,7 @@ def balanced(text: str, measure, width: float) -> list[str]:
     return lines
 
 
-def graphic_lines(text: str, faces: tuple, measure, room: float) -> tuple:
+def fit_lines(text: str, faces: tuple, measure, room: float) -> tuple:
     """The face and lines for a graphic's result text: one line in the two larger faces,
     then two lines, then the smallest face. Text that fits none of them is an error, so
     it is never drawn past the panel."""
@@ -973,7 +973,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
         text = spoken(graphic.get("text", ""))
         room = SAFE_RIGHT - SAFE_LEFT - 80 - (icon.width + 36 + 130 + 28)
-        face, lines = graphic_lines(text, (mid, small, tiny), measure, room)
+        face, lines = fit_lines(text, (mid, small, tiny), measure, room)
         text_width = int(max(measure.textlength(line, font=face) for line in lines))
         total = icon.width + 36 + 130 + 28 + text_width
         image = Image.new("RGBA", (min(SAFE_RIGHT - SAFE_LEFT, total + 80), 240), (0, 0, 0, 0))
@@ -1411,13 +1411,17 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             top = max(y + 60, 620) + int(40 * (1 - rise))
             side, slots = icon_grid(len(icons))
+            # one face for the whole row: the smallest any of its names needs
+            label_faces = (small, tiny, tiny) if all(fit_lines(label, (small, tiny, tiny), draw, side + 60)[0] is small
+                                                    for label in labels if label) else (tiny, tiny, tiny)
             for icon, label, (x, dy) in zip(icons, labels, slots):
                 icon_y = top + dy
                 frame.alpha_composite(icon, (x, icon_y))
-                if label:
-                    face = small if draw.textlength(label, font=small) <= side + 60 else tiny
-                    draw.text((x + side // 2, icon_y + side + 45), label, font=face, fill=WHITE + (int(255 * rise),), anchor="mm",
-                              stroke_width=4, stroke_fill=(0, 0, 0))
+                if label:  # a long name wraps under its own icon instead of running into the next one
+                    face, lines = fit_lines(label, label_faces, draw, side + 60)
+                    for row, line in enumerate(lines):
+                        draw.text((x + side // 2, icon_y + side + 45 + row * int(face.size * 1.15)), line, font=face,
+                                  fill=WHITE + (int(255 * rise),), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
         caption(draw, plan, t)
         if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
             leaving = shown_band

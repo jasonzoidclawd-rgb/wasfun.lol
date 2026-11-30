@@ -1,0 +1,121 @@
+{
+  "header": [
+    "POV：你是主坦 [[c:sk-tank]]",
+    "*對面五隻全坦克* [[c:sk-comp]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/quest-steel-your-heart",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/sk-t676-704.webm": 676.0,
+    "clips/sk-t1294-1306.webm": 1294.0
+  },
+  "kills": {
+    "claim": "sk-kills",
+    "times": [
+      683.9,
+      686.7,
+      695.7
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 0.5,
+      "seconds": 4.0,
+      "build": {
+        "title": "對面",
+        "items": [
+          {
+            "image": "champs/516.png"
+          },
+          {
+            "image": "champs/5.png"
+          },
+          {
+            "image": "champs/54.png"
+          },
+          {
+            "image": "champs/201.png"
+          },
+          {
+            "image": "champs/111.png"
+          }
+        ]
+      },
+      "say": "你是隊上的主坦，結果對面五隻全是坦克 [[c:sk-tank]] [[c:sk-comp]]",
+      "sub": "對面：*五隻全坦克* [[c:sk-comp]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 4.5,
+      "seconds": 5.0,
+      "say": "那就硬吃：史加納十二秒連殺三隻 [[c:sk-kills]] [[c:sk-footage]]",
+      "sub": "*12 秒*連殺*三隻* [[c:sk-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 9.5,
+      "seconds": 6.0,
+      "graphic": {
+        "image": "items/3036.png",
+        "text": "額外生命越多，傷害最多 +15% [[c:sk-dominik]]",
+        "at": 0.3
+      },
+      "say": "身上有多明尼克的問候：對方額外生命越多，傷害最多多百分之十五 [[c:sk-dominik]] [[c:sk-build]]",
+      "sub": "*多明尼克*：額外生命越多，傷害越高 [[c:sk-dominik]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 15.5,
+      "seconds": 5.0,
+      "graphic": {
+        "image": "img/quest_steelyourheart_large.png",
+        "text": "雄心之鋼 300 層 → 層數 ×3 [[c:sk-quest]]",
+        "at": 0.3
+      },
+      "say": "再加心鋼起來：雄心之鋼疊到三百層，層數乘三倍 [[c:sk-quest]]",
+      "sub": "*心鋼起來*：300 層以上，*×3* [[c:sk-quest]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 20.5,
+      "seconds": 4.5,
+      "say": "整場二十二殺，對英雄傷害十人最多 [[c:sk-game]]",
+      "sub": "*22 殺*，傷害*十人最多* [[c:sk-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t1294-1306.webm",
+      "from": 6.0,
+      "seconds": 5.5,
+      "transition": "whip"
+    },
+    {
+      "images": [
+        "items/3084.png",
+        "items/3036.png",
+        "items/2501.png"
+      ],
+      "labels": [
+        "雄心之鋼",
+        "多明尼克的問候",
+        "狂霸血甲"
+      ],
+      "transition": "zoom",
+      "say": "主坦遇到五隻坦克，你第一件出哪個？留言告訴我 [[c:sk-build]]",
+      "sub": "遇到五坦，*第一件*出哪個？ [[c:sk-build]]"
+    }
+  ]
+}
