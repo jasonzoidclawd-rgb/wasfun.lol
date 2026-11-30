@@ -49,6 +49,11 @@ export interface BinSpell {
   cooldownTime?: number[];
   cooldownTimeModeOverride?: ModeBlock<"value", number[]>;
   "{f9c2333e}"?: ModeBlock<"value", number[]>;
+  /** Charge spells: how many charges, and how long one takes to come back. */
+  mMaxAmmo?: number[];
+  mAmmoRechargeTime?: number[];
+  /** Per-mode recharge lists (Bard W: 18 s on the Rift, 10 s in Mayhem). */
+  "{b08bc498}"?: ModeBlock<"value", number[]>;
   mClientData?: {
     mTooltipData?: {
       mLists?: {
@@ -358,14 +363,31 @@ export function spellObject<T>(bin: Record<string, T>, spellName: string): T | u
  * spell has one (26.23: 32 spells, Ashe W 18/17/16/15/14 where the Rift has
  * 18/14.5/11/7.5/4; Garen W, K'Sante W and Thresh W match Riot's 26.20 notes),
  * else the Rift's. The bins print the override field as the hash {f9c2333e}.
+ *
+ * A charge spell (more than one charge) is held back by its recharge time, not
+ * by cooldownTime, which there is only the lock between two casts (26.23: Ashe E
+ * 5 s against a charge every 90-50 s, Jhin E 2 s against 24-14 s). Its list is the
+ * longer of the two at each rank, so LeBlanc R (45/35/25 s, charges back after
+ * 5 s) keeps its own cooldown. The recharge list has its own mode overrides
+ * (printed as {b08bc498}; Bard W 18 s on the Rift, 10 s in Mayhem).
  */
 export function mayhemCooldown(spell: BinSpell | undefined): number[] | undefined {
-  for (const overrides of [spell?.cooldownTimeModeOverride, spell?.["{f9c2333e}"]]) {
-    for (const [mode, block] of Object.entries(overrides ?? {})) {
-      if (MAYHEM.has(mode) && block?.value?.length) return block.value;
-    }
+  const cooldown = castCooldown(spell);
+  const recharge = mayhemList(spell?.["{b08bc498}"]) ?? spell?.mAmmoRechargeTime;
+  if (!recharge?.length || !(spell?.mMaxAmmo ?? []).some((charges) => charges > 1)) return cooldown;
+  const ranks = Math.max(recharge.length, cooldown?.length ?? 0);
+  return Array.from({ length: ranks }, (_, i) => Math.max(cooldown?.[i] ?? 0, recharge[i] ?? 0));
+}
+
+function castCooldown(spell: BinSpell | undefined): number[] | undefined {
+  return mayhemList(spell?.cooldownTimeModeOverride) ?? mayhemList(spell?.["{f9c2333e}"]) ?? spell?.cooldownTime;
+}
+
+function mayhemList(overrides: ModeBlock<"value", number[]> | undefined): number[] | undefined {
+  for (const [mode, block] of Object.entries(overrides ?? {})) {
+    if (MAYHEM.has(mode) && block?.value?.length) return block.value;
   }
-  return spell?.cooldownTime;
+  return undefined;
 }
 
 export type LevelUpNumbers = { baseDamage?: number[]; ratios: AbilityRatios };
