@@ -2990,5 +2990,61 @@
     "source_ref": "Recorded 2026-11-30/12-01 with scripts/replay_follow.py record 467440521 swain <windows> --score --calib 465962271 in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467440521/, copied to .shorts-review/giantswain-2623/media/clips/sw-t<start>-<end>.webm). Clip starts checked against the game's kill banners one second after each timeline kill (928.4, 930.3, 932.6 in the 925 clip; 1063.6-1074.3 in the 1062 clip; 1201.2 at clip 7 s and 1232.2 at clip 38 s in the 1194 clip; 1236.7 in the 1234 clip; 1365.0, 1371.2, 1374.9 in the 1356 clip) and the in-game clock (17:52 at clip 10 s of the 1062 clip). 1234 clip: 雙殺 banner from clip 19.5 s, 消滅敵隊 at clip 23.0 s. 1244-1262 recorded 2026-12-01 (sw-t1244-1262.webm, 17.96 s): in-game clock 20:58 at clip 14.0 s, kill banner around clip 8-9.5 s (1252.5 kill), 消滅敵隊 from clip 13.0 to 16.5 s at frame position x 0.51, y 0.195. 1194 clip sampled at 1 fps: green heal numbers +1550 near clip 9 s and +1364 near 35 s float over the giant champion; whether every one is Swain's own heal is not certain. Frame 0 of each follow clip shows the last frame of the scan pass, so scenes start at 0.5 s or later. The 1238 frame shows both blue nexus turrets standing although the timeline records both destroyed (1051.2, 1105.0 s): whether Mayhem rebuilds them is a gap, so the video makes no turret claim. Player names off.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "gn-game",
+    "text": "26.23 大混戰（遊戲 467452130，Jason 玩辛吉德、在藍方），對面（紅方）的納帝魯斯 16 殺 12 死 21 助攻，18 級，輸了；遊戲長度 21 分 46 秒，藍方獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 10 championId 111 teamId 200, kills 16, deaths 12, assists 21, champLevel 18, win false, largestMultiKill 2, totalDamageTaken 88184 (not the most of ten, so the video makes no damage claim). Jason is participant 2 (championId 27, team 100, win). zh-TW names 納帝魯斯 (111) and 辛吉德 (27) from CommunityDragon latest global/zh_tw/v1/champion-summary.json. The timeline holds 16 CHAMPION_KILL events with killerId 10, 12 with victimId 10 and 21 with 10 among the assists, equal to the stats, so none is missing.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-augments",
+    "text": "同一場（467452130），納帝魯斯的四個增幅裝置：坦克引擎、痛打一頓、亦加堅定、大鬧一場（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 10 playerAugment1-4 = 1353, 1136, 3263, 3004. Matched through data/internal/augments.json cdragon.rosterId (1353 tank-engine, 1136 slap-around, 3263 steadfaster-presence, 3004 get-jinxed) and public/data/augments.json name_zh_TW (坦克引擎, 痛打一頓, 亦加堅定, 大鬧一場), all confirmed_live. Field order is not shown to be pick order.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-tank",
+    "text": "坦克引擎（Riot 說明）：參與擊殺時獲得一層堆層，每層增加 5% 體型和 5% 最大生命；死亡時失去 65% 堆層。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_TankEngine read 2026-12-01 (16.23 game files): SizeIncrement 5, MaxHPIncrement 5, PercentOfStacksLost 65; public/data/augments.json tank-engine description_zh_TW 參與擊殺時獲得一層堆層，可增加體型和最大生命。死亡時失去層數。 Rarity gold. Icon CommunityDragon latest tank_engine_large.png. How many stacks Nautilus held at any moment is not in the data (rounding of 65% is not documented), so the video states no stack count or size.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-streak",
+    "text": "同一場（467452130），納帝魯斯在遊戲 971.7 秒（16:11）陣亡後，連續參與 11 次擊殺（5 殺 6 助攻）沒有陣亡，直到 1187.7 秒（19:47）才再倒下。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: victimId 10 at 971693 and 1187693 ms with no victimId 10 event between; CHAMPION_KILL events with killerId 10 or 10 among the assists in between at 973164, 976605, 978977 (assists), 1050179, 1070922 (kills), 1087725 (assist), 1108652, 1131804, 1140361 (kills), 1157123, 1167932 (assists) ms: 11 events.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-buildings",
+    "text": "同一場（467452130），藍方的外塔（382.2 秒）、二塔（1144.9 秒）和水晶兵營（1181.2 秒），最後一擊都是納帝魯斯。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: BUILDING_KILL killerId 10, teamId 100, MID_LANE: OUTER_TURRET 382180 ms, INNER_TURRET 1144880 ms, INHIBITOR_BUILDING 1181213 ms. The replay shows the banner 「納帝魯斯 摧毀了藍方水晶兵營！」 at clip 29.2 s of gn-t1152-1192 (1181.2 s). 二塔 is players' word for the inner turret.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-kills",
+    "text": "同一場（467452130），Jason 的辛吉德自己的擊殺在遊戲 168.4、212.5、237.1、302.9、578.0、789.3、995.4、1085.0 秒；影片用的片段（1152–1192、1294–1306 秒）裡沒有辛吉德的擊殺。納帝魯斯在 1152–1192 秒參與的兩次擊殺（1157.1、1167.9 秒）是助攻，不是連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: CHAMPION_KILL killerId 2 at the listed seconds; none inside the two windows, so the board's kills.times is empty. Nautilus's largestMultiKill is 2 and none of his kills falls inside the windows.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-footage",
+    "text": "同一場（467452130）的繁中回放錄影，畫面上看到的：1152–1192 秒，紅方一隻比周圍英雄大很多的納帝魯斯在藍方水晶兵營旁打，1181.2 秒跳出「納帝魯斯 摧毀了藍方水晶兵營！」，約 1187.7 秒跳出終止擊殺公告；1294–1306 秒紅方主堡塔倒下、紅方主堡爆炸。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-30 with scripts/replay_follow.py record 467452130 nautilus 1152-1192 --at 3300,3400 and 1294-1306 --at 10750,10650 (fixed cameras; the follow scan found no track) --score --calib 465962271 in the 16.23.841 game copy, copied to .shorts-review/nautilus-2623/media/clips/gn-t1152-1192.webm (39.95 s) and gn-t1294-1306.webm (11.89 s, salvaged after the replay froze). Start of the first clip checked by the inhibitor banner at clip 29.2 s (timeline 1181.2 s) and the 19:41 clock, and the shutdown banner at about clip 35.5-36 s (death 1187.7 s). Second clip: nexus turret banner about clip 3 s (1297.1 s), red nexus explodes about clip 8.5-11.5 s. Frame 0 of each clip is the scan's last frame, so scenes start at 0.5 s or later. The map renders purple in this replay. Player names off.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]
