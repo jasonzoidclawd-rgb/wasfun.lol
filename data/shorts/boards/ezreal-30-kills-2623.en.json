@@ -1,0 +1,365 @@
+{
+  "header": [
+    "Ezreal gets",
+    "30 KILLS [[c:ez30-game]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/bouncing-bees",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/ez-t1180-1218.webm": 1180.0,
+    "clips/ez-t112-150.webm": 112.0,
+    "clips/ez-t212-250.webm": 212.0,
+    "clips/ez-t478-516.webm": 478.0,
+    "clips/ez-t662-700.webm": 662.0,
+    "clips/ez-t858-896.webm": 858.0,
+    "clips/ez-t880-918.webm": 880.0,
+    "clips/ez-t962-1000.webm": 962.0,
+    "clips/ez-t1072-1110.webm": 1072.0,
+    "clips/ez-t1200-1237.webm": 1200.0
+  },
+  "kills": {
+    "claim": "ez30-kills",
+    "times": [
+      124.26,
+      133.51,
+      233.09,
+      236.1,
+      276.39,
+      319.19,
+      332.29,
+      342.59,
+      428.88,
+      472.11,
+      486.85,
+      505.74,
+      507.94,
+      575.01,
+      605.3,
+      674.37,
+      682.87,
+      870.57,
+      878.15,
+      889.29,
+      896.14,
+      901.92,
+      923.49,
+      975.61,
+      983.06,
+      1085.75,
+      1098.07,
+      1191.33,
+      1192.1,
+      1195.63
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 8.33,
+      "seconds": 5.0,
+      "say": "Thirty kills on Ezreal. One game. [[c:ez30-game]]",
+      "sub": "*30 kills* on Ezreal. One game. [[c:ez30-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 13.33,
+      "seconds": 7.4,
+      "say": "This triple kill is twenty-eight, twenty-nine and thirty. [[c:ez30-kills]] [[c:ez30-footage-en]]",
+      "sub": "*Triple kill*: kills 28, 29 and *30* [[c:ez30-kills]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 0.4,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t112-150.webm",
+      "from": 9.26,
+      "seconds": 8.6,
+      "transition": "flash",
+      "say": "Rewind. Kill number one, two minutes in. [[c:ez30-running]]",
+      "sub": "Rewind. Kill *#1* at 2:04 [[c:ez30-running]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t112-150.webm",
+      "from": 17.86,
+      "seconds": 10.2,
+      "say": "Double kill. Four seconds later, shut down. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*Double kill*. Dead *4 s* later [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 3.3,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t212-250.webm",
+      "from": 18.09,
+      "seconds": 6.2,
+      "transition": "whip",
+      "say": "A shutdown makes three. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "A *shutdown* makes *3* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 3.6,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t212-250.webm",
+      "from": 24.29,
+      "seconds": 6.2,
+      "say": "Three seconds later, another one. Four kills before minute four. [[c:ez30-running]]",
+      "sub": "Another shutdown: *4 kills* before 4:00 [[c:ez30-running]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t478-516.webm",
+      "from": 24.74,
+      "seconds": 10.2,
+      "transition": "whip",
+      "say": "Four deaths in the first six minutes. Then a rampage, and a double kill: thirteen. [[c:ez30-deaths]] [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "4 deaths by 6:00. Then a *rampage*: *13 kills* [[c:ez30-deaths]] [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 2.5,
+        "scale": 1.9,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t662-700.webm",
+      "from": 9.37,
+      "seconds": 12.0,
+      "transition": "whip",
+      "say": "Nine kills in a row without dying. [[c:ez30-running]] [[c:ez30-game]]",
+      "sub": "*9 kills* without dying [[c:ez30-running]] [[c:ez30-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t662-700.webm",
+      "from": 21.37,
+      "seconds": 4.5,
+      "say": "Double kill: seventeen. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*Double kill*: *17* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 1.8,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t662-700.webm",
+      "from": 25.87,
+      "seconds": 3.0,
+      "say": "And the first turret of the game. [[c:ez30-buildings]] [[c:ez30-footage-en]]",
+      "sub": "The *first turret* of the game [[c:ez30-buildings]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t858-896.webm",
+      "from": 9.57,
+      "seconds": 8.0,
+      "transition": "whip",
+      "say": "Minute fourteen. Five kills in thirty-one seconds. [[c:ez30-running]]",
+      "sub": "14:30. *5 kills* in *31 seconds* [[c:ez30-running]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t858-896.webm",
+      "from": 17.57,
+      "seconds": 4.9,
+      "say": "Double kill. Nineteen. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*Double kill*: *19* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 2.1,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t858-896.webm",
+      "from": 22.47,
+      "seconds": 2.68
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t880-918.webm",
+      "from": 3.15,
+      "seconds": 11.5,
+      "say": "The prismatic augment this game: Bouncing Bees. After an ability, the next attack bounces to the nearest enemy. [[c:ez30-augments-en]]",
+      "sub": "*Bouncing Bees*: after an ability, the next attack *bounces* [[c:ez30-augments-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+        "text": "next attack bounces [[c:ez30-augments-en]]",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t880-918.webm",
+      "from": 14.65,
+      "seconds": 5.0,
+      "say": "Twenty. Double kill: twenty-one. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*20*. Double kill: *21* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t880-918.webm",
+      "from": 19.65,
+      "seconds": 9.2,
+      "say": "One more. Triple kill: twenty-two. Ace. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*Triple kill*: *22*. Ace [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t962-1000.webm",
+      "from": 10.61,
+      "seconds": 9.4,
+      "transition": "whip",
+      "say": "Twenty-three kills in. Another augment, From Downtown: hit a champion from over six hundred units away for a delayed explosion. [[c:ez30-running]] [[c:ez30-augments-en]]",
+      "sub": "*From Downtown*: hit from *600+* away, delayed explosion [[c:ez30-running]] [[c:ez30-augments-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questbangbang_small.png",
+        "text": "delayed damaging explosion [[c:ez30-augments-en]]",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t962-1000.webm",
+      "from": 20.01,
+      "seconds": 3.9,
+      "say": "Twenty-four. Shutdown: twenty-five. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*24*. Shutdown: *25* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 1.7,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t962-1000.webm",
+      "from": 23.91,
+      "seconds": 2.4
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1072-1110.webm",
+      "from": 10.75,
+      "seconds": 8.0,
+      "transition": "whip",
+      "say": "The inhibitor falls. Twenty-six, then twenty-seven, then the triple from the start. [[c:ez30-running]] [[c:ez30-buildings]]",
+      "sub": "Inhibitor down. *26*, *27*, then the triple [[c:ez30-running]] [[c:ez30-buildings]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1200-1237.webm",
+      "from": 27.5,
+      "seconds": 9.4,
+      "transition": "whip",
+      "say": "Thirty kills. A hundred and two thousand damage; next best, sixty-eight thousand. What's your kill record? [[c:ez30-game]]",
+      "sub": "*102,385* damage. Next: 68,807. What's *your* kill record? [[c:ez30-game]]",
+      "build": {
+        "title": "Final build [[c:ez30-build]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/16.23/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3042_marksman_t3_muramana.png",
+            "name": "Muramana"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "Lord Dominik's Regards"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "Essence Reaver"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "Infinity Edge"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2517_adfighteromnivamp.png",
+            "name": "Endless Hunger"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+            "name": "Gluttonous Greaves"
+          }
+        ],
+        "at": 0.3
+      }
+    }
+  ]
+}
