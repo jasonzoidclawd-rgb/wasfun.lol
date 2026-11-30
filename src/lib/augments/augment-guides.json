@@ -630,8 +630,10 @@
             "formulas:{96606d80}.0.Number": 7
           },
           "wiki": [
-            "your next instance of damage against an enemy champion fires all of your collected Butterflies at them",
             "for a total damage of 275 – 550 (based on level) (+ 55% AP) (+ 5.5% bonus health) (+ 16.5 per 1% heal and shield power)"
+          ],
+          "tooltip": [
+            "After collecting @MaxButterfly@ <keyword>Butterflies</keyword>, damaging an enemy champion fires all of them"
           ]
         },
         {
@@ -651,67 +653,67 @@
       "points": {
         "en": [
           "Healing or shielding an ally gathers a Butterfly around you, up to 7.",
-          "Your next damage to an enemy champion fires every collected Butterfly at them: with all 7, 275 to 550 magic damage in total (by level), +55% AP, +5.5% bonus health and +16.5 per 1% heal and shield power.",
+          "After collecting 7 Butterflies, damaging an enemy champion fires all of them at it: 275 to 550 magic damage in total (by level), +55% AP, +5.5% bonus health and +16.5 per 1% heal and shield power.",
           "The first Butterfly deals 50 to 100 (+10% AP, +1% bonus health, +3 per 1% heal and shield power); each later one deals 75% of that."
         ],
         "zh-TW": [
           "為友方英雄治療或賦予護盾時，會有一隻蝴蝶聚集在你身邊，最多 7 隻。",
-          "你下一次對敵方英雄造成傷害時，會把收集到的所有蝴蝶射向對方：7 隻齊全時共造成 275 到 550（依等級）魔法傷害，+55% 魔攻、+5.5% 額外生命、每 1% 治療和護盾強度 +16.5。",
+          "收集滿 7 隻蝴蝶後，對敵方英雄造成傷害時會把牠們全部射向對方：共造成 275 到 550（依等級）魔法傷害，+55% 魔攻、+5.5% 額外生命、每 1% 治療和護盾強度 +16.5。",
           "第一隻蝴蝶造成 50 到 100（+10% 魔攻、+1% 額外生命、每 1% 治療和護盾強度 +3）；之後每一隻造成其 75%。"
         ],
         "zh-CN": [
           "为友方英雄提供治疗或护盾时，会有一只蝴蝶聚集在你身边，最多 7 只。",
-          "你下一次对敌方英雄造成伤害时，会将收集到的所有蝴蝶射向对方：7 只齐全时共造成 275 到 550（基于等级）魔法伤害，+55% 法术强度、+5.5% 额外生命值、每 1% 治疗和护盾强度 +16.5。",
+          "收集满 7 只蝴蝶后，对敌方英雄造成伤害时会将它们全部射向对方：共造成 275 到 550（基于等级）魔法伤害，+55% 法术强度、+5.5% 额外生命值、每 1% 治疗和护盾强度 +16.5。",
           "第一只蝴蝶造成 50 到 100（+10% 法术强度、+1% 额外生命值、每 1% 治疗和护盾强度 +3）；之后每一只造成其 75%。"
         ],
         "ja": [
           "味方のチャンピオンに体力回復効果かシールド効果を与えると、自分の周りに蝶が集まる。最大7匹。",
-          "次に敵チャンピオンにダメージを与えると、集めた蝶がすべて放たれる。7匹そろっていれば合計275から550(レベルに応じて)の魔法ダメージ(+魔力の55%、+増加体力の5.5%、回復効果およびシールド量1%ごとに+16.5)。",
+          "蝶を7匹集めると、敵チャンピオンにダメージを与えた際にすべてが放たれる。合計275から550(レベルに応じて)の魔法ダメージ(+魔力の55%、+増加体力の5.5%、回復効果およびシールド量1%ごとに+16.5)。",
           "最初の蝶は50から100(+魔力の10%、+増加体力の1%、回復効果およびシールド量1%ごとに+3)のダメージを与え、以降の蝶はその75%を与える。"
         ],
         "ko": [
           "아군 챔피언의 체력을 회복시키거나 보호막을 씌우면 나비가 주변에 모입니다. 최대 7마리입니다.",
-          "다음에 적 챔피언에게 피해를 입히면 모은 나비가 모두 날아갑니다. 7마리가 모두 모였다면 총 275~550(레벨에 따라)의 마법 피해(+주문력의 55%, +추가 체력의 5.5%, 체력 회복 및 보호막 1%당 +16.5)를 입힙니다.",
+          "나비 7마리를 모은 후 적 챔피언에게 피해를 입히면 모든 나비가 날아갑니다. 총 275~550(레벨에 따라)의 마법 피해(+주문력의 55%, +추가 체력의 5.5%, 체력 회복 및 보호막 1%당 +16.5)를 입힙니다.",
           "첫 번째 나비는 50~100(+주문력의 10%, +추가 체력의 1%, 체력 회복 및 보호막 1%당 +3)의 피해를 입히고, 이후 나비는 각각 그 75%를 입힙니다."
         ],
         "de": [
           "Wenn du einen Verbündeten heilst oder ihm einen Schild gewährst, sammelt sich ein Schmetterling um dich, bis zu 7.",
-          "Dein nächster Schaden an einem gegnerischen Champion lässt alle gesammelten Schmetterlinge auf ihn los: mit allen 7 insgesamt 275 bis 550 magischer Schaden (abhängig von der Stufe), +55 % Fähigkeitsstärke, +5,5 % zusätzliches Leben und +16,5 pro 1 % Heil- und Schildkraft.",
+          "Nachdem du 7 Schmetterlinge gesammelt hast, lässt Schaden an einem gegnerischen Champion alle auf ihn los: insgesamt 275 bis 550 magischer Schaden (abhängig von der Stufe), +55 % Fähigkeitsstärke, +5,5 % zusätzliches Leben und +16,5 pro 1 % Heil- und Schildkraft.",
           "Der erste Schmetterling verursacht 50 bis 100 (+10 % Fähigkeitsstärke, +1 % zusätzliches Leben, +3 pro 1 % Heil- und Schildkraft), jeder weitere 75 % davon."
         ],
         "es": [
           "Curar u otorgar escudos a un aliado reúne una Mariposa a tu alrededor, hasta 7.",
-          "Tu siguiente daño a un campeón enemigo lanza todas las Mariposas reunidas hacia él: con las 7, de 275 a 550 de daño mágico en total (según el nivel), +55% del Poder de Habilidad, +5.5% de la vida adicional y +16.5 por cada 1% de poder de curación y escudos.",
+          "Tras reunir 7 Mariposas, infligir daño a un campeón enemigo las lanza todas hacia él: de 275 a 550 de daño mágico en total (según el nivel), +55% del Poder de Habilidad, +5.5% de la vida adicional y +16.5 por cada 1% de poder de curación y escudos.",
           "La primera Mariposa inflige de 50 a 100 (+10% del Poder de Habilidad, +1% de la vida adicional, +3 por cada 1% de poder de curación y escudos) y cada una de las siguientes inflige el 75% de eso."
         ],
         "fr": [
           "Soigner ou octroyer un bouclier à un allié rassemble un papillon autour de vous, jusqu'à 7.",
-          "Vos prochains dégâts sur un champion ennemi lancent tous les papillons rassemblés sur lui : avec les 7, 275 à 550 dégâts magiques au total (selon le niveau), +55% de la puissance, +5,5% des PV bonus et +16,5 par tranche de 1% d'efficacité des soins et boucliers.",
+          "Après avoir rassemblé 7 papillons, infliger des dégâts à un champion ennemi les lance tous sur lui : 275 à 550 dégâts magiques au total (selon le niveau), +55% de la puissance, +5,5% des PV bonus et +16,5 par tranche de 1% d'efficacité des soins et boucliers.",
           "Le premier papillon inflige 50 à 100 (+10% de la puissance, +1% des PV bonus, +3 par tranche de 1% d'efficacité des soins et boucliers), chacun des suivants 75% de ce montant."
         ],
         "pl": [
           "Leczenie lub nakładanie tarczy na sojusznika zbiera wokół ciebie motyla, maksymalnie 7.",
-          "Twoje następne obrażenia zadane wrogiemu bohaterowi wystrzeliwują w niego wszystkie zebrane motyle: przy wszystkich 7 łącznie 275–550 pkt. obrażeń magicznych (zależnie od poziomu), +55% mocy umiejętności, +5,5% dodatkowego zdrowia i +16,5 za każde 1% siły leczenia i tarcz.",
+          "Po zebraniu 7 motyli zadanie obrażeń wrogiemu bohaterowi wystrzeliwuje w niego wszystkie: łącznie 275–550 pkt. obrażeń magicznych (zależnie od poziomu), +55% mocy umiejętności, +5,5% dodatkowego zdrowia i +16,5 za każde 1% siły leczenia i tarcz.",
           "Pierwszy motyl zadaje 50–100 pkt. (+10% mocy umiejętności, +1% dodatkowego zdrowia, +3 za każde 1% siły leczenia i tarcz), każdy kolejny 75% tej wartości."
         ],
         "pt-BR": [
           "Curar ou conceder Escudo a um aliado reúne uma Borboleta ao seu redor, até 7.",
-          "Seu próximo dano a um Campeão inimigo dispara todas as Borboletas reunidas contra ele: com as 7, de 275 a 550 de Dano Mágico no total (com base no nível), +55% do Poder de Habilidade, +5,5% da Vida adicional e +16,5 a cada 1% de Poder de Cura e Escudo.",
+          "Depois de reunir 7 Borboletas, causar dano a um Campeão inimigo dispara todas contra ele: de 275 a 550 de Dano Mágico no total (com base no nível), +55% do Poder de Habilidade, +5,5% da Vida adicional e +16,5 a cada 1% de Poder de Cura e Escudo.",
           "A primeira Borboleta causa de 50 a 100 (+10% do Poder de Habilidade, +1% da Vida adicional, +3 a cada 1% de Poder de Cura e Escudo) e cada uma das seguintes causa 75% disso."
         ],
         "ru": [
           "При лечении союзника или наложении на него щита вокруг вас появляется бабочка, до 7.",
-          "Ваш следующий урон по вражескому чемпиону выпускает в него всех собранных бабочек: при всех 7 суммарно от 275 до 550 магического урона (в зависимости от уровня), +55% силы умений, +5,5% доп. здоровья и +16,5 за каждый 1% эффективности лечения и щитов.",
+          "Собрав 7 бабочек, при нанесении урона вражескому чемпиону вы выпускаете в него их всех: суммарно от 275 до 550 магического урона (в зависимости от уровня), +55% силы умений, +5,5% доп. здоровья и +16,5 за каждый 1% эффективности лечения и щитов.",
           "Первая бабочка наносит от 50 до 100 (+10% силы умений, +1% доп. здоровья, +3 за каждый 1% эффективности лечения и щитов), каждая следующая — 75% от этого."
         ],
         "tr": [
           "Bir takım arkadaşını iyileştirmek veya ona kalkan sağlamak etrafında bir kelebek biriktirir, en fazla 7.",
-          "Bir rakip şampiyona vereceğin bir sonraki hasar, toplanan tüm kelebekleri ona gönderir: 7'si de varsa toplam 275 ile 550 arası (seviyeye bağlı olarak) büyü hasarı; +yetenek gücünün %55'i, +ilave canın %5,5'i ve her %1 iyileştirme ve kalkan gücü başına +16,5.",
+          "7 kelebek topladıktan sonra bir rakip şampiyona hasar vermek hepsini ona gönderir: toplam 275 ile 550 arası (seviyeye bağlı olarak) büyü hasarı; +yetenek gücünün %55'i, +ilave canın %5,5'i ve her %1 iyileştirme ve kalkan gücü başına +16,5.",
           "İlk kelebek 50 ile 100 arası hasar verir (+yetenek gücünün %10'u, +ilave canın %1'i, her %1 iyileştirme ve kalkan gücü başına +3); sonraki her kelebek bunun %75'ini verir."
         ],
         "vi": [
           "Hồi Máu hoặc tạo Lá Chắn cho đồng minh sẽ thu hút một con bướm quanh bạn, tối đa 7.",
-          "Lần gây sát thương tiếp theo lên tướng địch sẽ phóng toàn bộ bướm đã thu hút vào mục tiêu: đủ 7 con gây tổng cộng 275 đến 550 sát thương phép (theo cấp), +55% Sức Mạnh Phép Thuật, +5,5% Máu cộng thêm và +16,5 mỗi 1% Sức mạnh Hồi máu và Lá chắn.",
+          "Sau khi thu hút đủ 7 con bướm, gây sát thương lên tướng địch sẽ phóng toàn bộ chúng vào mục tiêu: tổng cộng 275 đến 550 sát thương phép (theo cấp), +55% Sức Mạnh Phép Thuật, +5,5% Máu cộng thêm và +16,5 mỗi 1% Sức mạnh Hồi máu và Lá chắn.",
           "Con bướm đầu tiên gây 50 đến 100 (+10% Sức Mạnh Phép Thuật, +1% Máu cộng thêm, +3 mỗi 1% Sức mạnh Hồi máu và Lá chắn), mỗi con sau đó gây 75% mức đó."
         ]
       }
