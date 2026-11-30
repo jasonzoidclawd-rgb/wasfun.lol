@@ -7,7 +7,7 @@ import list from "./wiki-contradictions.json";
  * made from the same English. A wiki edit that drops the fragment brings the
  * text back on its own. Scoring keeps reading the raw text.
  */
-export type WikiContradiction = { wiki: string; riot: string };
+export type WikiContradiction = { wiki: string; riot: string; note?: string };
 
 const ENTRIES = (list as unknown as { augments: Record<string, WikiContradiction[]> }).augments;
 

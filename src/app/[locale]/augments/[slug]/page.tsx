@@ -536,7 +536,7 @@ export default async function AugmentDetailPage({
   if (terms) {
     type Ability = LocalizedNameRecord & { key: string; description?: string; description_zh_TW?: string };
     const { profiles } = await readAbilitiesFile<{ profiles: Record<string, { abilities?: Ability[] }> }>();
-    const wikiList = wikiAbilityList(augment.wikiDescription);
+    const wikiList = wikiAbilityList(rawWiki);
     const plain = (parts: unknown[] | undefined) =>
       (parts ?? []).map((p) => (typeof p === "string" ? p : " ")).join("").replace(/<[^>]+>/g, " ");
     eligible = eligible.map((c) => {
