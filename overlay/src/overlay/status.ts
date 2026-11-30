@@ -75,7 +75,7 @@ function panelNote(panel: PanelState | null | undefined): string {
     case "clientNotFound":
       return " · panel hidden: League's window not found";
     case "hiddenByPlayer":
-      return " · panel hidden (Home key)";
+      return " · panel hidden (hide key)";
     default:
       return "";
   }

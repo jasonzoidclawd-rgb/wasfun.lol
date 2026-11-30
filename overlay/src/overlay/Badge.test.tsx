@@ -153,4 +153,57 @@ describe("Badge", () => {
     expect(html({ rate: null, items: ["冰霜之心"] })).toContain("冰霜之心");
     expect(html({ items: [] })).not.toContain("出裝");
   });
+
+  const direction = (over: Record<string, unknown> = {}) => ({
+    key: "crit",
+    name: "暴擊",
+    same: null,
+    share: 71.2,
+    usual: 62.4,
+    core: [
+      { id: "3031", name: "無盡之刃", icon: "data:image/png;base64,AA" },
+      { id: "3508", name: "斬星之刃", icon: null },
+    ],
+    partners: ["終極型態", "雙刀流"],
+    ...over,
+  });
+
+  it("names the card's play direction, marked when it stays on or leaves the player's", () => {
+    const first = html({ direction: direction() });
+    expect(first).toContain("方向");
+    expect(first).toContain("暴擊");
+    expect(first).not.toContain("direction-mark");
+    const same = html({ direction: direction({ same: true }) });
+    expect(same).toContain("stat direction same");
+    expect(same).toContain("同手上");
+    const other = html({ rate: null, direction: direction({ key: "tank", name: "坦克", same: false }) });
+    expect(other).toContain("stat direction other");
+    expect(other).toContain("換方向");
+    expect(html()).not.toContain("方向");
+  });
+
+  it("makes the case in shares of games, never a win rate, and leaves out an unknown usual share", () => {
+    expect(html({ rate: null, direction: direction() })).toContain("拿它的 71.2% 這樣出・平常 62.4%");
+    const noUsual = html({ rate: null, direction: direction({ usual: null }) });
+    expect(noUsual).toContain("拿它的 71.2% 這樣出<");
+    expect(noUsual).not.toContain("平常");
+    expect(html({ rate: null, direction: direction() })).not.toContain("WR");
+  });
+
+  it("draws the direction's core as icons, initials when the client has none, and names it", () => {
+    const markup = html({ direction: direction() });
+    expect(markup).toContain('src="data:image/png;base64,AA"');
+    expect(markup).toContain(">斬星<");
+    expect(markup).toContain("無盡之刃 › 斬星之刃");
+  });
+
+  it("names the other augments leading the same way, and nothing when there are none", () => {
+    expect(html({ direction: direction() })).toContain("同路</span> <span class=\"direction-partner-names\">終極型態・雙刀流");
+    expect(html({ direction: direction({ partners: [] }) })).not.toContain("同路");
+  });
+
+  it("lets the direction's core stand in for the items line, so a card never suggests two builds", () => {
+    expect(html({ items: ["冰霜之心"], direction: direction() })).not.toContain("冰霜之心");
+    expect(html({ items: ["冰霜之心"], direction: direction({ core: [] }) })).toContain("冰霜之心");
+  });
 });

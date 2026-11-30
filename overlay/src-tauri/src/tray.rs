@@ -19,6 +19,7 @@ use tauri::{AppHandle, Emitter, Manager, Wry};
 pub const TRAY_STATUS: &str = "status";
 pub const TRAY_SETUP: &str = "setup";
 pub const TRAY_VISIBILITY: &str = "visibility";
+pub const TRAY_HIDE_KEY: &str = "hide-key";
 pub const TRAY_DIAGNOSTICS: &str = "diagnostics";
 pub const TRAY_ITEM_SETS: &str = "item-sets";
 pub const TRAY_TEAMMATES: &str = "teammates";
@@ -68,6 +69,9 @@ struct TeammatesSwitch(CheckMenuItem<Wry>);
 /// The tray's build card line, whose text names the mode a click leaves.
 struct BuildCardSwitch(MenuItem<Wry>);
 
+/// The line that picks the hide key, kept to change its text after a click.
+struct HideKeySwitch(MenuItem<Wry>);
+
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
     status: MenuItem<Wry>,
@@ -90,10 +94,21 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let status = MenuItem::with_id(app, TRAY_STATUS, IDLE_STATUS, false, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
     let setup = MenuItem::with_id(app, TRAY_SETUP, "Setup guide…", true, None::<&str>)?;
+    let hide_key = crate::visibility::key_in_force(
+        crate::visibility::KEY_CHOICE_ON,
+        &app.state::<SettingsState>().get().hide_key,
+    );
     let visibility = MenuItem::with_id(
         app,
         TRAY_VISIBILITY,
-        crate::visibility::menu_label(false),
+        crate::visibility::menu_label(false, hide_key),
+        true,
+        None::<&str>,
+    )?;
+    let hide_key_switch = MenuItem::with_id(
+        app,
+        TRAY_HIDE_KEY,
+        crate::visibility::key_menu_label(hide_key),
         true,
         None::<&str>,
     )?;
@@ -166,6 +181,11 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             &quit,
         ],
     )?;
+    // Off until membership exists (`visibility::KEY_CHOICE_ON`); right after
+    // the hide line, before the Mac-only line is put in above both.
+    if crate::visibility::KEY_CHOICE_ON {
+        menu.insert(&hide_key_switch, 4)?;
+    }
     #[cfg(target_os = "macos")]
     menu.insert(
         &MenuItem::with_id(
@@ -195,6 +215,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     app.manage(ItemSetsSwitch(item_sets));
     app.manage(TeammatesSwitch(teammates));
     app.manage(BuildCardSwitch(build_card));
+    app.manage(HideKeySwitch(hide_key_switch));
     app.manage(crate::visibility::ToggleItem(visibility));
     Ok(())
 }
@@ -230,6 +251,16 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             });
         }
         TRAY_VISIBILITY => crate::visibility::toggle(app),
+        TRAY_HIDE_KEY => {
+            // Home → End → Page Up → Page Down → Ctrl+Shift+H → Home. Nothing
+            // changes (line included) if the choice cannot be saved.
+            if let Some(next) = crate::visibility::change_key(app) {
+                let _ = app
+                    .state::<HideKeySwitch>()
+                    .0
+                    .set_text(crate::visibility::key_menu_label(next));
+            }
+        }
         TRAY_DIAGNOSTICS => {
             let _ = app.emit(TOGGLE_DIAGNOSTICS_EVENT, ());
         }

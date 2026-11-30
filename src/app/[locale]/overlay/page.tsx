@@ -214,6 +214,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
             <ul className="mt-3.5 space-y-2.5 text-[15px] leading-normal text-[var(--color-text-secondary)]" role="list">
               <li>• {t("setupBorderless")}</li>
               <li>• {t("setupFront")}</li>
+              <li>• {t("setupHideKey")}</li>
               <li>• {t("setupSmartScreen")}</li>
             </ul>
           </section>

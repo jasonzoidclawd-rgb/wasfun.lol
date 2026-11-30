@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEv
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import {
+  EMAIL_MAX,
+  EMAIL_PATTERN,
   FEEDBACK_KINDS,
   IMAGE_MAX_BYTES,
   MAX_IMAGES,
@@ -39,13 +41,20 @@ type Picked = { file: File; preview: string };
 
 const noSubscription = () => () => {};
 
-/** "Help us improve": what went wrong or what to add, with optional screenshots; success lands on the thank-you page. */
-export function FeedbackForm() {
+/**
+ * "Help us improve": what went wrong or what to add, with optional screenshots;
+ * success lands on the thank-you page, which links to the report's own page.
+ * `offerEmail` adds an optional email field for replies; `offerPublic` adds a
+ * box, ticked by default, to also post the text as a public GitHub issue.
+ */
+export function FeedbackForm({ offerEmail = false, offerPublic = false }: { offerEmail?: boolean; offerPublic?: boolean } = {}) {
   const t = useTranslations("feedback");
   const locale = useLocale();
   const router = useRouter();
   const [chosenKind, setKind] = useState<FeedbackKind | null>(null);
   const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [postPublicly, setPostPublicly] = useState(true);
   const [picked, setPicked] = useState<Picked[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -101,6 +110,10 @@ export function FeedbackForm() {
       setError(t("errorTooShort", { min: MESSAGE_MIN }));
       return;
     }
+    if (offerEmail && email.trim() && !EMAIL_PATTERN.test(email.trim())) {
+      setError(t("errorEmail"));
+      return;
+    }
     setSending(true);
     setError(null);
     try {
@@ -112,14 +125,19 @@ export function FeedbackForm() {
       body.set("source", context.source);
       if (context.page) body.set("page", context.page);
       if (context.version) body.set("version", context.version);
+      if (offerEmail && email.trim()) body.set("email", email.trim());
+      if (offerPublic && postPublicly) body.set("public", "on");
       for (const [i, p] of picked.entries()) body.append("images", await fitImage(p.file), `screenshot-${i + 1}`);
 
       const response = await fetch("/api/feedback", { method: "POST", body });
       if (response.ok) {
-        router.push("/feedback/thanks");
+        const sent = (await response.json().catch(() => ({}))) as { id?: unknown };
+        const id = typeof sent.id === "string" ? sent.id : null;
+        router.push(id ? `/feedback/thanks?r=${encodeURIComponent(id)}` : "/feedback/thanks");
         return;
       }
-      setError(response.status === 429 ? t("errorRateLimited") : t("errorGeneric"));
+      const failed = (await response.json().catch(() => ({}))) as { error?: unknown };
+      setError(response.status === 429 ? t("errorRateLimited") : failed.error === "bad-email" ? t("errorEmail") : t("errorGeneric"));
     } catch {
       setError(t("errorGeneric"));
     }
@@ -196,6 +214,36 @@ export function FeedbackForm() {
         )}
       </div>
 
+      {offerEmail && (
+        <label className="flex flex-col gap-3">
+          <span className="bc-label">{t("emailLabel")}</span>
+          <input
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            maxLength={EMAIL_MAX}
+            autoComplete="email"
+            className="bc-input max-w-[420px]"
+          />
+          <span className="text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("emailHelp")}</span>
+        </label>
+      )}
+
+      {offerPublic && (
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={postPublicly}
+            onChange={(event) => setPostPublicly(event.target.checked)}
+            className="mt-1 h-4 w-4 accent-[var(--color-neon-primary)]"
+          />
+          <span className="flex flex-col gap-1">
+            <span className="text-[15px] text-[var(--color-text-primary)]">{t("publicLabel")}</span>
+            <span className="text-[13.5px] leading-normal text-[var(--color-text-muted)]">{t("publicHelp")}</span>
+          </span>
+        </label>
+      )}
+
       {/* Never shown: only a bot fills it in. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
@@ -205,7 +253,7 @@ export function FeedbackForm() {
           : context.page
             ? t("attached", { page: context.page })
             : null}{" "}
-        {t("privacyNote")}
+        {offerPublic && postPublicly ? t("privacyNotePublic") : t("privacyNote")}
       </p>
 
       <div className="flex flex-col gap-3">

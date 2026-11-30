@@ -23,6 +23,68 @@ export function feedbackEnabled(): boolean {
   return process.env.WASFUN_FEEDBACK !== "off" && config() !== null;
 }
 
+/**
+ * The form's optional email field. Off until replies can be sent (the
+ * workflow's RESEND_API_KEY and FEEDBACK_EMAIL_FROM) and the privacy page
+ * says so, which it does whenever this is on.
+ */
+export function feedbackEmailEnabled(): boolean {
+  return process.env.WASFUN_FEEDBACK_EMAIL === "on";
+}
+
+/**
+ * The form's "post publicly" box (ticked by default, the visitor can untick
+ * it). Off until the workflow can open issues in the public repository
+ * (secret PUBLIC_ISSUES_TOKEN).
+ */
+export function feedbackPublicEnabled(): boolean {
+  return process.env.WASFUN_FEEDBACK_PUBLIC === "on";
+}
+
+/** One reply the team marked for the reporter (scripts/feedback_to_issues.mjs). */
+export interface ReportReply {
+  at: string;
+  body: string;
+}
+
+/** What the status page shows: no visitor text, only the team's side. */
+export interface ReportStatus {
+  id: string;
+  receivedAt: string;
+  state: "open" | "closed";
+  publicIssueUrl: string | null;
+  replies: ReportReply[];
+}
+
+/** The status row for one report, or null when there is none (or the store is off). */
+export async function readReportStatus(id: string): Promise<ReportStatus | null> {
+  if (!config()) return null;
+  const response = await supabase(
+    `/rest/v1/feedback_status?id=eq.${encodeURIComponent(id)}&select=id,received_at,state,public_issue_url,replies`,
+  );
+  const rows = (await response.json()) as {
+    id: string;
+    received_at: string;
+    state: string;
+    public_issue_url: string | null;
+    replies: unknown;
+  }[];
+  const row = rows[0];
+  if (!row) return null;
+  const replies = Array.isArray(row.replies)
+    ? row.replies
+        .filter((reply): reply is ReportReply => typeof reply?.at === "string" && typeof reply?.body === "string")
+        .map(({ at, body }) => ({ at, body }))
+    : [];
+  return {
+    id: row.id,
+    receivedAt: row.received_at,
+    state: row.state === "closed" ? "closed" : "open",
+    publicIssueUrl: typeof row.public_issue_url === "string" && row.public_issue_url.startsWith("https://github.com/") ? row.public_issue_url : null,
+    replies,
+  };
+}
+
 async function supabase(path: string, init: RequestInit & { headers?: Record<string, string> } = {}): Promise<Response> {
   const settings = config();
   if (!settings) throw new Error("feedback store not configured");
@@ -67,6 +129,25 @@ export function createFeedbackDeps(): FeedbackDeps {
         body: JSON.stringify(report),
       });
     },
+
+    saveStatus: async ({ id, locale }) => {
+      await supabase("/rest/v1/feedback_status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ id, locale }),
+      });
+    },
+
+    saveContact: async ({ id, email }) => {
+      await supabase("/rest/v1/feedback_contacts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ id, email }),
+      });
+    },
+
+    emailEnabled: feedbackEmailEnabled,
+    publicEnabled: feedbackPublicEnabled,
 
     patches: async () => {
       const clocks = await readPatchClocks();

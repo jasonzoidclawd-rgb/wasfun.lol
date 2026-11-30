@@ -1727,7 +1727,7 @@
    {
     "hypothesis": "大法師用 0.5 秒施放冷卻當基礎冷卻",
     "formula": "0.3 × 0.5 ÷ T（T 為十幾秒時 < 0.02）",
-    "expected": 0.0
+    "expected": 0
    }
   ]
  },
@@ -3694,7 +3694,7 @@
    {
     "hypothesis": "大招波次不會被寶石暴擊",
     "formula": "最大波 ÷ 最小波 = 1",
-    "expected": 1.0
+    "expected": 1
    },
    {
     "hypothesis": "照 wiki：兩次暴擊加法疊",
@@ -3824,7 +3824,7 @@
    {
     "hypothesis": "照影片：換的是額外攻速",
     "formula": "35 + 0.75 × 0 × 0.67",
-    "expected": 35.0
+    "expected": 35
    }
   ],
   "measure": "V73：伊澤瑞爾 1 級、不買裝、不帶加攻速的符文（基礎攻速 0.625、額外攻速 0），拿狂暴一擊後讀面板的額外暴擊傷害（66.4 = 總攻速、35 = 額外攻速）",
@@ -3874,7 +3874,7 @@
    {
     "hypothesis": "照影片：蜜蜂帶的鞭笞是全額",
     "formula": "第一跳鞭笞 ÷ 普攻鞭笞 = 1",
-    "expected": 1.0
+    "expected": 1
    },
    {
     "hypothesis": "蜜蜂的鞭笞吃 40% 攻擊特效效果",
@@ -3884,7 +3884,7 @@
    {
     "hypothesis": "蜜蜂不會觸發鞭笞",
     "formula": "0",
-    "expected": 0.0
+    "expected": 0
    }
   ],
   "measure": "V74：瑟雷西 E 1 級、不普攻 10 秒充滿鞭笞，用 Q 命中機器人觸發蜂巢，讀蜜蜂第一跳多出的魔法傷害；再等 10 秒普攻同一個機器人讀鞭笞，兩者相除",
@@ -3989,7 +3989,7 @@
    {
     "hypothesis": "照標題：整發原樣彈出",
     "formula": "彈跳 ÷ 主目標 = 1",
-    "expected": 1.0
+    "expected": 1
    },
    {
     "hypothesis": "照 wiki：整發（含 Q 額外傷害）的 60%",
@@ -4062,224 +4062,315 @@
   "checked_at": "2026-11-29"
  },
  {
-  "id": "fytzjy-5kPmvc7p868-karthus-archmage-pool",
+  "id": "fytzjy-JX1-K7voUx0-one-hit-wonder-death-explosion",
   "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "0:03",
-  "claim": "卡爾瑟斯的增幅池已經拿掉大法師，想靠大法師無限大絕玩不了。",
-  "champion": "karthus",
-  "augment": "archmage",
-  "kind": "pool",
+  "video_id": "JX1-K7voUx0",
+  "url": "https://www.youtube.com/watch?v=JX1-K7voUx0",
+  "t": "0:29",
+  "claim": "一片歌手的增傷也會加到自爆炸彈客（陣亡時打目標 20% 最大生命真傷）和小丑學院的陣亡爆炸：每 130 技能急速約翻倍，三張一起時急速 160 左右自爆就能打掉滿血。",
+  "champion": null,
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
   "patch": "26.23",
-  "status": "unverified",
+  "status": "needs_test",
   "evidence": [
    {
-    "source_kind": "aramkit",
-    "ref": "data/internal/stats-snapshots/2026-11-20..2026-11-27/champion-build-feed.json.gz karthus augments",
-    "note": "26.23 的 6 份快照（11/20、21、22、24、25、27）卡爾瑟斯的增幅表都沒有大法師；同一份表艾希有（162,053 場）。表上沒有不等於從池子拿掉"
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+    "note": "wiki：只有綁定的那招每 10 急速 +7.5%，沒說陣亡爆炸算不算（缺口）。cdragon dive-bomber PercentMaxHPDamage 0.2；小丑學院 wiki 25%。影片的數字跟「全部傷害都吃」的算法一致：130 急速 ×1.975、500 急速 0.2×4.75 = 95%（不是滿血，影片說滿血偏多）、45%×2.2 = 99%。一片歌手不在 cdragon-augment-latest.json（缺口）。和 V76 同一題"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "只加綁定技能",
+    "formula": "0.20",
+    "expected": 0.2
    },
    {
-    "source_kind": "riot_notes",
-    "ref": "public/data/patch-notes.json",
-    "note": "Riot 公告沒有提到大法師或卡爾瑟斯的增幅池；data/internal/pool-rules.json 也沒有逐英雄排除。缺口：要開局刷卡才能確認"
+    "hypothesis": "增傷加到所有傷害（影片說的 bug）",
+    "formula": "0.20 × (1 + 0.075 × 130 / 10)",
+    "expected": 0.395
    }
   ],
+  "measure": "V76：130 技能急速、拿一片歌手 + 自爆炸彈客，死在敵方機器人旁，爆炸傷害 ÷ 機器人最大生命",
   "checked_at": "2026-11-30"
  },
  {
-  "id": "fytzjy-5kPmvc7p868-karthus-r-500ah",
+  "id": "fytzjy-JX1-K7voUx0-one-hit-wonder-item-damage",
   "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "0:05",
-  "claim": "就算技能急速堆到 500，卡爾瑟斯的大絕冷卻還是有 20 多秒。",
-  "champion": "karthus",
-  "augment": null,
-  "kind": "number",
-  "patch": "26.23",
-  "status": "unverified",
-  "evidence": [
-   {
-    "source_kind": "riot_game_data",
-    "ref": "data/internal/cdragon-champion-latest.json karthus R cooldown_coefficients",
-    "note": "大絕 3 級冷卻 160 秒，500 急速：160 × 100/600 = 26.7 秒，和影片「20 多秒」一致（算法同 aram-snowball-W20aUr8K7aw-karthus-r-10s）。只是 Riot 數值代公式，沒有實測"
-   }
-  ],
-  "checked_at": "2026-11-30"
- },
- {
-  "id": "fytzjy-5kPmvc7p868-ashe-archmage-winrate",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "0:10",
-  "claim": "艾希就算拿到大法師玩無限大絕，勝率也才 60%。",
-  "champion": "ashe",
-  "augment": "archmage",
-  "kind": "winrate",
-  "patch": "26.23",
-  "status": "dropped",
-  "evidence": [
-   {
-    "source_kind": "aramkit",
-    "ref": "data/internal/champion-build-feed.json ashe augments ARAM_Archmage",
-    "note": "勝率不收。對照：ARAMKit 26.23（11/27）艾希大法師 55.12%（162,053 場），是艾希增幅表第 1 名，不是影片說的倒數"
-   }
-  ],
-  "checked_at": "2026-11-30"
- },
- {
-  "id": "fytzjy-5kPmvc7p868-gp-r-one-shot-mundo",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "0:39",
-  "claim": "船長拿寶石手套、寶石手鍊、狂暴一擊和見縫插針，大絕一發能秒萬血蒙多。",
-  "champion": "gangplank",
-  "augment": "jeweled-bracelet",
-  "kind": "number",
-  "patch": "26.23",
-  "status": "unverified",
-  "evidence": [
-   {
-    "source_kind": "riot_game_data",
-    "ref": "data/internal/cdragon-champion-latest.json GangplankR; cdragon-augment-latest.json JeweledBracelet / BigShot",
-    "note": "能不能秒萬血取決於大絕每一波能不能被兩張寶石暴擊、暴傷加法還是相乘，就是 V72（erdeng-6b0a8943-gp-ult-jeweled-crit-8x）那一題；畫面字幕寫「秒杀万血蒙多」，沒拍到傷害數字"
-   }
-  ],
-  "checked_at": "2026-11-30"
- },
- {
-  "id": "fytzjy-5kPmvc7p868-loss-pity-mechanism",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "0:52",
-  "claim": "輸了會觸發「觸底反彈」機制，下一場玩誰都順。",
+  "video_id": "JX1-K7voUx0",
+  "url": "https://www.youtube.com/watch?v=JX1-K7voUx0",
+  "t": "0:53",
+  "claim": "一片歌手的增傷被錯算到裝備傷害上：每 100 技能急速裝備造成的傷害也 +75%，所以法師出黑焰火炬加蘭德里，戰士刺客出九頭蛇、三相之力。",
   "champion": null,
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+    "note": "wiki 只寫綁定技能吃增傷，裝備傷害算不算沒寫（缺口），和 V76 同一題"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "裝備傷害不吃",
+    "formula": "1.0",
+    "expected": 1
+   },
+   {
+    "hypothesis": "裝備傷害也吃（影片說的 bug）",
+    "formula": "1 + 0.075 × 100 / 10",
+    "expected": 1.75
+   }
+  ],
+  "measure": "V76：100 技能急速，蘭德里燒傷同一跳在拿一片歌手前後各讀一次，後 ÷ 前",
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-JX1-K7voUx0-one-hit-wonder-serpents-fang",
+  "creator": "fytzjy",
+  "video_id": "JX1-K7voUx0",
+  "url": "https://www.youtube.com/watch?v=JX1-K7voUx0",
+  "t": "1:14",
+  "claim": "毒蛇之牙的破盾也吃一片歌手增傷，超過護盾的部分會直接扣血；400 急速增傷 300%，一下就能清掉 4000 護盾再多打 4000。",
+  "champion": null,
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 6695 / 226695 Serpent's Fang description",
+    "note": "Shield Reaver 的百分比在我們的物品文字裡是空的（缺口），影片說 50%。400 急速 = 1 + 0.075 × 40 = 4 倍，和 wiki 的一片歌手算法一致；破盾吃不吃、溢出會不會扣血沒有資料，和 V76 同一題"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "破盾不吃增傷",
+    "formula": "0.5",
+    "expected": 0.5
+   },
+   {
+    "hypothesis": "破盾吃增傷且溢出扣血",
+    "formula": "0.5 × (1 + 0.075 × 200 / 10)",
+    "expected": 1.25
+   }
+  ],
+  "measure": "V76：200 技能急速、毒蛇之牙，打有護盾的敵方：（護盾消失量 + 多扣的血）÷ 原護盾",
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-KoJNBT1wHkQ-draven-r-damage",
+  "creator": "fytzjy",
+  "video_id": "KoJNBT1wHkQ",
+  "url": "https://www.youtube.com/watch?v=KoJNBT1wHkQ",
+  "t": "0:24",
+  "claim": "德萊文大招 3 級一趟 400 基礎傷害 + 150% 額外攻擊力，飛出去再飛回來兩趟，合計 800 + 300% 額外攻擊力。",
+  "champion": "draven",
   "augment": null,
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json draven DravenRCast RBaseDamage / RCoefficient",
+    "note": "3 級 RBaseDamage 400、RCoefficient 1.5（額外攻擊力），一趟數字相同。檔案還有每穿過一個敵人 -5%、最低 50%（RDamageReductionPerHit、RMinDamagePercent），所以 800 + 300% 只對第一個被打中的；另有被動層數換的真傷 RPassiveTrueDamage"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "fytzjy-KoJNBT1wHkQ-draven-spin-to-win",
+  "creator": "fytzjy",
+  "video_id": "KoJNBT1wHkQ",
+  "url": "https://www.youtube.com/watch?v=KoJNBT1wHkQ",
+  "t": "0:34",
+  "claim": "德萊文的 Q、E、R 都算一轉就贏的旋轉技能，大招的增傷是 50%。",
+  "champion": "draven",
+  "augment": "spin-to-win",
   "kind": "mechanic",
   "patch": "26.23",
   "status": "unverified",
   "evidence": [
    {
-    "source_kind": "riot_notes",
-    "ref": "public/data/patch-notes.json",
-    "note": "Riot 公告沒有「輸了下一場補償」的機制，我們的資料也沒有；自訂遊戲測不出（要連續排隊對局）。沒有來源"
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json spin-to-win wikiDescription; data/internal/cdragon-augment-latest.json spin-to-win formulas",
+    "note": "wiki 名單有迴旋飛斧、給我閃！、迴轉死神；cdragon SpinDamageAmp 0.3、大招那格 0.5，數字相同"
    }
   ],
   "checked_at": "2026-11-30"
  },
  {
-  "id": "fytzjy-5kPmvc7p868-ezreal-r-40k",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "0:57",
-  "claim": "伊澤瑞爾一發大絕能打出 4 萬傷害。",
-  "champion": "ezreal",
-  "augment": "jeweled-bracelet",
-  "kind": "number",
-  "patch": "26.23",
-  "status": "unverified",
-  "evidence": [
-   {
-    "source_kind": "riot_game_data",
-    "ref": "scripts/spell_formula.py champion ezreal R Damage --rank 3 (data/internal/champion-spell-numbers.json, Kiwi)",
-    "note": "大混戰 3 級大絕 = 850 + 1.1 × 額外攻擊 + 1.2 AP；1,000 額外攻擊是 1,950。就算兩張寶石加暴傷裝備把倍率拉到 4 倍，4 萬也要約 8,300 額外攻擊，差一個數量級。同一段畫面只看到 2,224、3,362 兩跳（字幕寫「4W」）。只是我們把 Riot 數值代進自己的公式，和影片對不上，沒有遊戲內實測，所以標未驗證、不算推翻"
-   }
-  ],
-  "checked_at": "2026-11-30"
- },
- {
-  "id": "fytzjy-5kPmvc7p868-ezreal-winrate",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "1:03",
-  "claim": "伊澤瑞爾勝率只有 48%，是因為玩法太多、和增幅搭不起來。",
-  "champion": "ezreal",
-  "augment": null,
-  "kind": "winrate",
-  "patch": "26.23",
-  "status": "dropped",
-  "evidence": [
-   {
-    "source_kind": "aramkit",
-    "ref": "data/internal/champion-build-feed.json ezreal winRate",
-    "note": "勝率不收。對照：ARAMKit 26.23 伊澤瑞爾 47.27%（2,882,161 場）"
-   }
-  ],
-  "checked_at": "2026-11-30"
- },
- {
-  "id": "fytzjy-5kPmvc7p868-ie-first-crit-offers",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "1:14",
-  "claim": "開局先出無盡，系統會認出你偏好暴擊，比較容易刷到寶石手套、寶石手鍊。",
-  "champion": "ezreal",
-  "augment": "jeweled-bracelet",
-  "kind": "pool",
+  "id": "xianyanbao-q__c8RIMVVc-aurelionsol-siphon-e",
+  "creator": "xianyanbao",
+  "video_id": "q__c8RIMVVc",
+  "url": "https://www.youtube.com/watch?v=q__c8RIMVVc",
+  "t": "0:05",
+  "claim": "翱銳龍獸的虹吸綁在 Q（星光吐息），但 E（宇宙奇點）打到英雄的傷害也會觸發 30% 回血；E 是範圍、放了不用管，回血像抽血泵。",
+  "champion": "aurelionsol",
+  "augment": "siphon",
+  "kind": "interaction",
   "patch": "26.23",
   "status": "needs_test",
   "evidence": [
    {
-    "source_kind": "riot_notes",
-    "ref": "public/data/patch-notes.json",
-    "note": "Riot 公告沒說增幅出現率會看身上的裝備；GAME_MECHANICS.md §4 第 3 點同一說法（Gemini 說買反曲弓會改權重）也標未驗證。V79"
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json siphon wikiDescription; public/data/abilities.json aurelionsol Q name_zh_CN 星河冲荡",
+    "note": "卡面寫綁定的那招打英雄回 30%，影片畫面的卡面綁的是 Q；E 會不會也觸發沒有資料（缺口），V77"
    }
   ],
-  "not_formula": "這是出現機率，不是公式：要比較先出無盡和不出時寶石兩張的出現率，一場只有幾次刷卡，要大量開局樣本（V79）",
+  "predictions": [
+   {
+    "hypothesis": "只有綁定的 Q 回血",
+    "formula": "0",
+    "expected": 0
+   },
+   {
+    "hypothesis": "E 也觸發",
+    "formula": "0.30 × E 傷害",
+    "expected": 0.3
+   }
+  ],
+  "measure": "V77：虹吸綁 Q，只用 E 打敵方機器人 5 秒，回血量 ÷ E 造成的傷害",
   "checked_at": "2026-11-30"
  },
  {
-  "id": "fytzjy-5kPmvc7p868-crown-endless-hunger-haste",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "1:34",
-  "claim": "沉重王冠給的大量攻擊力，能透過無盡飢渴無上限地縮短德萊文的冷卻。",
-  "champion": "draven",
-  "augment": "heavy-is-the-crown",
+  "id": "xianyanbao-q__c8RIMVVc-aurelionsol-fey-magic-e",
+  "creator": "xianyanbao",
+  "video_id": "q__c8RIMVVc",
+  "url": "https://www.youtube.com/watch?v=q__c8RIMVVc",
+  "t": "0:16",
+  "claim": "翱銳龍獸 E 的傷害也能觸發妖精魔法把敵人變小動物，不只大絕。",
+  "champion": "aurelionsol",
+  "augment": "fey-magic",
   "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json fey-magic wikiDescription",
+    "note": "wiki 寫只有大絕的傷害會變形；和 fytzjy 的烏迪爾 W 觸發同類（別的技能觸發），V77 一起測"
+   }
+  ],
+  "not_formula": "變不變形是有或沒有，V77 看只用 E 打到的機器人有沒有變成小動物",
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "xianyanbao-fJdZI5yk-1Q-hand-of-baron-pool",
+  "creator": "xianyanbao",
+  "video_id": "fJdZI5yk-1Q",
+  "url": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+  "t": "0:03",
+  "claim": "173 隻英雄全部抽得到巴龍之爪。",
+  "champion": null,
+  "augment": "hand-of-baron",
+  "kind": "pool",
   "patch": "26.23",
   "status": "unverified",
   "evidence": [
    {
-    "source_kind": "wiki",
-    "ref": "public/data/items.json 222517 wikiPassives",
-    "note": "無盡飢渴（大混戰）：技能急速 5 +（近戰 13% / 遠程 10%）額外攻擊，wiki 沒寫上限。德萊文 1,000 額外攻擊 → 105 急速，大絕 3 級 80 秒 → 80 × 100/205 = 39 秒：會一直變短，但說不上「無限」"
-   },
-   {
-    "source_kind": "riot_game_data",
-    "ref": "data/internal/cdragon-item-latest.json 2517; cdragon-augment-latest.json HeavyIsTheCrown",
-    "note": "Riot 檔案只寫「依額外攻擊給技能急速」，HasteFromAD 的值我們抓不到（tooltip gap）。王冠另有 InitialAHIncrease 10、AHPerTakedown 8，卡面沒寫。缺口"
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json (26.23, dataDate 2026-11-27) champions[].augments HandOfBaron",
+    "note": "173 隻英雄每隻都有 HandOfBaron 的列；pool-rules.json 沒有這張的限制。這是 ARAMKit 有人拿過的統計，不是 Riot 的池子規則"
    }
   ],
   "checked_at": "2026-11-30"
  },
  {
-  "id": "fytzjy-5kPmvc7p868-draven-r-no-crit-mundo",
-  "creator": "fytzjy",
-  "video_id": "5kPmvc7p868",
-  "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
-  "t": "1:38",
-  "claim": "後期攻擊力上千，德萊文不暴擊一發大絕也能秒萬血蒙多。",
-  "champion": "draven",
-  "augment": "heavy-is-the-crown",
+  "id": "xianyanbao-fJdZI5yk-1Q-augment-count",
+  "creator": "xianyanbao",
+  "video_id": "fJdZI5yk-1Q",
+  "url": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+  "t": "0:38",
+  "claim": "海鬥目前一共有 234 張增幅。",
+  "champion": null,
+  "augment": null,
   "kind": "number",
   "patch": "26.23",
   "status": "unverified",
   "evidence": [
    {
-    "source_kind": "riot_game_data",
-    "ref": "scripts/spell_formula.py champion draven R RCalculatedDamage / RPassiveTrueDamage --rank 3 (Kiwi); public/data/champion-mode-balance.json",
-    "note": "大混戰 3 級每次 400 + 1.5 × 額外攻擊；1,000 額外攻擊 = 1,900，來回兩次 3,800，× 德萊文造成 1.05 × 蒙多承受 1.05 = 4,190（護甲前）。另有被動層數換的真實傷害，要層數輸入，我們沒有：缺口。要到 1 萬得靠約 5,800 的層數真傷或暴擊；1:39 畫面一跳 1,835"
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json (26.23) distinct augmentId; public/data/augments.json availability",
+    "note": "ARAMKit 26.23 出現過的增幅剛好 234 種；我們的 augments.json 標 confirmed_live 的是 260 張，差 26 張還沒對過是哪些（缺口）"
    }
   ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "xianyanbao-fJdZI5yk-1Q-hand-of-baron-fourth-pick",
+  "creator": "xianyanbao",
+  "video_id": "fJdZI5yk-1Q",
+  "url": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+  "t": "0:00",
+  "claim": "巴龍之爪只會在第四次選增幅時出現（留言）。",
+  "champion": null,
+  "augment": "hand-of-baron",
+  "kind": "pool",
+  "patch": "26.23",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json (26.23, dataDate 2026-11-27) HandOfBaron stages",
+    "note": "幾乎對：第 4 次 662,763 筆、第 3 次 25,533 筆（約 3.7%），17 隻英雄的 availableStages 還列了第 2 次但沒有筆數。是 ARAMKit 的統計，不是 Riot 規則"
+   }
+  ],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "xianyanbao-fJdZI5yk-1Q-hand-of-baron-winrate",
+  "creator": "xianyanbao",
+  "video_id": "fJdZI5yk-1Q",
+  "url": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+  "t": "0:10",
+  "claim": "巴龍之爪是目前最強的增幅，誰拿都是正收益、勝率高，選取率卻只有 0.1%。",
+  "champion": null,
+  "augment": "hand-of-baron",
+  "kind": "winrate",
+  "patch": "26.23",
+  "status": "dropped",
+  "evidence": [],
+  "checked_at": "2026-11-30"
+ },
+ {
+  "id": "aram-snowball-iyOm9zGc10I-skarner-crimson-cobalt-ethereal",
+  "creator": "aram-snowball",
+  "video_id": "iyOm9zGc10I",
+  "url": "https://www.youtube.com/watch?v=iyOm9zGc10I",
+  "t": "0:00",
+  "claim": "斯卡納拿血色鈷石綁 W（壁壘波動）再拿幻影武器，技能帶出的攻擊特效也能引爆標記、退 W 冷卻，所以能一直放 W（標題與留言）。",
+  "champion": "skarner",
+  "augment": "crimson-cobalt",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json crimson-cobalt / ethereal-weapon wikiDescription; data/internal/cdragon-augment-latest.json",
+    "note": "wiki 寫「下一次普攻」引爆、退總冷卻 65%（cdragon Calc_Cooldown_Refund 0.65）；幻影武器讓技能帶攻擊特效，算不算「普攻」沒資料（缺口）。幻影武器卡面寫每目標 1 秒、cdragon Cooldown 是 1.5（不一致，缺口）。韓文由我們讀，無母語校對；14 分鐘影片的語音沒讀（缺口）。V78"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "只有普攻能引爆",
+    "formula": "0",
+    "expected": 0
+   },
+   {
+    "hypothesis": "技能的攻擊特效也能引爆",
+    "formula": "0.65",
+    "expected": 0.65
+   }
+  ],
+  "measure": "V78：W 打中機器人上標記，W 冷卻中用 E 撞同一個機器人（不普攻），W 冷卻少掉的秒數 ÷ W 總冷卻",
   "checked_at": "2026-11-30"
  }
 ]

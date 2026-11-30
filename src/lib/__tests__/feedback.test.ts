@@ -13,12 +13,18 @@ import {
   type StoredReport,
 } from "../feedback/report";
 import { readContext } from "../feedback/context";
+import { REPORT_ID_PATTERN, reportStatusPath } from "../feedback/limits";
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0]);
 
 function fakeDeps(overrides: Partial<FeedbackDeps> = {}) {
-  const calls = { images: [] as string[], issues: [] as StoredReport[] };
+  const calls = {
+    images: [] as string[],
+    issues: [] as StoredReport[],
+    statuses: [] as { id: string; locale: string | null }[],
+    contacts: [] as { id: string; email: string }[],
+  };
   const deps: FeedbackDeps = {
     enabled: () => true,
     countToday: async () => 0,
@@ -29,6 +35,14 @@ function fakeDeps(overrides: Partial<FeedbackDeps> = {}) {
     saveReport: async (report) => {
       calls.issues.push(report);
     },
+    saveStatus: async (status) => {
+      calls.statuses.push(status);
+    },
+    saveContact: async (contact) => {
+      calls.contacts.push(contact);
+    },
+    emailEnabled: () => false,
+    publicEnabled: () => false,
     patches: async () => ({ game: "26.23", statistics: "26.22" }),
     now: () => Date.parse("2026-10-28T12:00:00Z"),
     ...overrides,
@@ -177,6 +191,85 @@ describe("handleFeedback", () => {
   });
 });
 
+describe("reply channels (status page, email, public issue)", () => {
+  test("answers with the report's id and keeps a status row for its page", async () => {
+    const { deps, calls } = fakeDeps();
+    const response = await handleFeedback(post(valid), deps);
+    const answer = (await response.json()) as { id: string };
+    expect(answer.id).toMatch(REPORT_ID_PATTERN);
+    expect(calls.statuses).toEqual([{ id: answer.id, locale: "zh-TW" }]);
+    expect(calls.issues[0].id).toBe(answer.id);
+    expect(reportStatusPath(answer.id)).toBe(`/feedback/r/${answer.id}`);
+  });
+
+  test("while the form offers neither, an email or a public tick is ignored and the row has no public fields", async () => {
+    const { deps, calls } = fakeDeps();
+    await handleFeedback(post({ ...valid, email: "a@example.com", public: "on" }), deps);
+    expect(calls.contacts).toEqual([]);
+    expect(calls.issues[0]).not.toHaveProperty("public");
+    expect(calls.issues[0]).not.toHaveProperty("public_body");
+    expect(calls.issues[0].body).toContain("Posted publicly: no · email for replies: none");
+  });
+
+  test("keeps a valid email apart from the report, refuses a malformed one, and never writes it into the issue", async () => {
+    const { deps, calls } = fakeDeps({ emailEnabled: () => true });
+    const response = await handleFeedback(post({ ...valid, email: " player@example.com " }), deps);
+    const { id } = (await response.json()) as { id: string };
+    expect(calls.contacts).toEqual([{ id, email: "player@example.com" }]);
+    expect(calls.issues[0].body).not.toContain("player@example.com");
+    expect(calls.issues[0].body).toContain("email for replies: given");
+
+    resetRateLimits();
+    const bad = fakeDeps({ emailEnabled: () => true });
+    const refused = await handleFeedback(post({ ...valid, email: "not an address" }), bad.deps);
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toEqual({ error: "bad-email" });
+    expect(bad.calls.issues).toEqual([]);
+  });
+
+  test("a report to post publicly carries a public text without the browser, screenshots, email or id", async () => {
+    const { deps, calls } = fakeDeps({ emailEnabled: () => true, publicEnabled: () => true });
+    const request = new Request("https://wasfun.lol/api/feedback", {
+      method: "POST",
+      body: (() => {
+        const form = new FormData();
+        for (const [key, value] of Object.entries({ ...valid, email: "p@example.com", public: "on" })) form.set(key, value);
+        form.append("images", new Blob([PNG as BlobPart]), "shot.png");
+        return form;
+      })(),
+      headers: { "x-forwarded-for": "203.0.113.9", "user-agent": "SecretBrowser/1.0" },
+    });
+    const { id } = (await (await handleFeedback(request, deps)).json()) as { id: string };
+    const stored = calls.issues[0];
+    expect(stored.public).toBe(true);
+    expect(stored.public_body).toContain("The augment page shows no win rates for Ahri.");
+    expect(stored.public_body).toContain("- Page: https://wasfun.lol/zh-TW/augments");
+    for (const secret of ["SecretBrowser", "p@example.com", id, "screenshot", "supabase"]) expect(stored.public_body).not.toContain(secret);
+    expect(stored.body).toContain("Posted publicly: yes");
+  });
+
+  test("an unticked box keeps the report private", async () => {
+    const { deps, calls } = fakeDeps({ publicEnabled: () => true });
+    await handleFeedback(post(valid), deps);
+    expect(calls.issues[0]).not.toHaveProperty("public");
+  });
+
+  test("a status row or contact that cannot be stored does not fail the report", async () => {
+    const { deps, calls } = fakeDeps({
+      emailEnabled: () => true,
+      saveStatus: async () => {
+        throw new Error("no table");
+      },
+      saveContact: async () => {
+        throw new Error("no table");
+      },
+    });
+    const response = await handleFeedback(post({ ...valid, email: "a@example.com" }), deps);
+    expect(response.status).toBe(200);
+    expect(calls.issues).toHaveLength(1);
+  });
+});
+
 describe("issueBody", () => {
   const report: FeedbackReport = {
     id: "2026-10-28-abcd1234",
@@ -188,6 +281,8 @@ describe("issueBody", () => {
     appVersion: null,
     userAgent: "Mozilla/5.0",
     images: [],
+    email: null,
+    public: false,
   };
 
   test("quotes the visitor's text in a fence it cannot close", () => {

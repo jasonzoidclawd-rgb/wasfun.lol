@@ -156,7 +156,7 @@ describe("statusLine", () => {
       "Champion select · pick your champion · panel hidden: League's window not found",
     );
     expect(line({ window: "hiddenByPlayer", view: "read" })).toBe(
-      "Champion select · pick your champion · panel hidden (Home key)",
+      "Champion select · pick your champion · panel hidden (hide key)",
     );
     expect(line({ window: "shown", view: "readFailed" })).toBe(
       "Champion select · pick your champion · panel: champion select unreadable",
