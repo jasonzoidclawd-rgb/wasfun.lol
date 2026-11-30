@@ -2918,5 +2918,77 @@
     "source_ref": "public/data/game-tooltips/zh-TW.json augments.BEES read 2026-11-30 (16.23 game files): Calc_Cooldown lv [15, 10]; Calc_Slow 20%; Damage_Duration 2; Calc_OnHit_Efficacy 40%; Calc_Damage lv [75, 140] + 70% AP + 150% bonus AD (the damage numbers are not said in the video).",
     "checked_at": "2026-11-30",
     "patch": "26.23"
+  },
+  {
+    "id": "gs-game",
+    "text": "26.23 大混戰（另一場，遊戲 467440521），斯溫 11 殺 8 死 49 助攻，18 級，獲勝，遊戲長度 23 分 23 秒；承受傷害 295,768、治療量 226,590，兩項都是十人最多（第二名分別是 157,295 和 105,435）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467440521.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-01 with scripts/replay_clips.py read_rofl: Swain row (TEAM 100) CHAMPIONS_KILLED 11, NUM_DEATHS 8, ASSISTS 49, LEVEL 18, WIN Win, TOTAL_DAMAGE_TAKEN 295768, TOTAL_HEAL 226590; gameLength 1403584 ms; next-most TOTAL_DAMAGE_TAKEN among the other nine rows 157295, next-most TOTAL_HEAL 105435. Same numbers in the running client's /lol-match-history/v1/games/467440521 (gameMode KIWI, gameDuration 1403, gameVersion 16.23.841.8428), participant 2 championId 50 (totalDamageTaken 295768, totalHeal 226590). TOTAL_HEAL is Riot's healing-done counter; whether all of it went to Swain himself is not in the data, so the video says 治療量, not 回血. zh-TW name 斯溫 from CommunityDragon latest global/zh_tw/v1/champion-summary.json id 50.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-augments",
+    "text": "同一場（467440521），斯溫的四個增幅裝置：頂尖發明家、巨人、史萊姆時間、無盡屠滅（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467440521.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-01 with scripts/replay_clips.py read_rofl: Swain PLAYER_AUGMENT_1-4 = 1002, 1041, 3262, 2091 (same in the running client's /lol-match-history/v1/games/467440521 (gameMode KIWI, gameDuration 1403, gameVersion 16.23.841.8428) playerAugment1-4). Numbers matched to names through data/internal/augments.json cdragon.rosterId (1002 ARAM_ApexInventor, 1041 ARAM_Goliath, 3262 ARAM_SlimeTime, 2091 EndlessDecimation) and public/data/augments.json name_zh_TW (頂尖發明家, 巨人, 史萊姆時間, 無盡屠滅), all four availability confirmed_live. Field order is not shown to be pick order, so no rounds are claimed.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-goliath",
+    "text": "巨人（Riot 說明）：體型變大，增加 35% 生命及 15% 適性之力。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_Goliath read 2026-12-01 (16.23 game files): HealthAmp 35, AFAmp 15; public/data/augments.json goliath description_zh_TW 體型變大，增加35%生命及15%適性之力。 Rarity prismatic. Icon CommunityDragon latest assets/ux/cherry/augments/icons/goliath_large.png. Not checked on the pick screen in game.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-endless",
+    "text": "無盡屠滅（Riot 說明）：戰鬥中自動施放圓形斧擊，每 8 秒一次；外圍的敵軍受到更多傷害，並為你治療 18% 已損失生命；外圍每命中一名敵軍，冷卻縮短 10%，最多縮至 3 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.EndlessDecimation read 2026-12-01 (16.23 game files): Cooldown 8, FullDamage lv [100, 400] + 60% AD + 40% AP, BaseHealPercent 18, cooldown -10% per outer hit to a minimum of 3 s. Whether the 18% heal is per enemy hit or per swing is not spelled out in the text; the video says 外圈打中就回復. Icon CommunityDragon latest assets/ux/cherry/augments/icons/endlessdecimate_large.png. Not measured in game. Short card text: public/data/augments.json endless-decimation description_zh_TW 戰鬥時，自動施放圓形斧擊，造成物理傷害。外圈的敵軍會受到額外傷害，並讓你回復生命。 (rarity gold).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-deaths",
+    "text": "同一場（467440521），斯溫 8 次陣亡，最後一次在遊戲 958.4 秒（15:58）；之後到遊戲結束（1403.6 秒）約 445 秒、7 分多鐘，沒有再陣亡，包括 1194 到 1234 秒這 40 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL events with victimId 2 (Swain) at 141278, 203514, 294267, 367767, 576199, 737823, 845961, 958440 ms: 8 events, equal to NUM_DEATHS 8 in the rofl stats, so none is missing. Game end: gameLength 1403584 ms (rofl). 1403.6 - 958.4 = 445.2 s, our arithmetic. The rofl's LONGEST_TIME_SPENT_LIVING for Swain is 186 s, which does not count this last 445 s stretch; why is not documented (gap), so the video claims only what the death events show.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-kills",
+    "text": "同一場（467440521），斯溫自己的 11 殺在遊戲 94.1、134.6、286.4、353.1、355.4、413.1、416.9、483.7、614.2、862.2、1073.0 秒，其中 353.1–355.4 和 413.1–416.9 是兩次雙殺。這支影片用的片段（925–961、1194–1234、1244–1262、1396–1404 秒）裡沒有斯溫自己的擊殺，所以兩次雙殺和其他 9 殺都不在片中。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL events with killerId 2 (Swain) at 94121, 134559, 286409, 353090, 355375, 413122, 416878, 483681, 614176, 862182, 1072980 ms (11 events = CHAMPIONS_KILLED 11 in the rofl stats). Double kills: two kills within 10 s (the rule in scripts/shorts_taste_check.py). The board's kills.times lists the kills inside the shown windows, which is none.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-ace",
+    "text": "同一場（467440521），遊戲 1232.2 到 1252.5 秒，斯溫這隊殺了對面五個不同的人（20.3 秒），斯溫助攻其中 4 個。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL by team 100 at 1232.2 (4->8, assists 2,3), 1234.1 (4->6, assists 3,5), 1236.7 (3->9, assists 2,4,5), 1249.2 (1->7, assists 2,3,5), 1252.5 (1->10, assists 2,3,5); victims 8, 6, 9, 7, 10 are all five participants of team 200; no team 200 kill in between. 1252.5 - 1232.2 = 20.3 s, our arithmetic.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-end",
+    "text": "同一場（467440521）最後，斯溫這隊在 1365.0 到 1374.9 秒殺了對面 4 人，1395.7 和 1398.2 秒拆掉兩座主堡塔，1403.6 秒遊戲結束，斯溫這隊獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL by team 100 at 1365.0, 1371.2, 1371.8, 1374.9 s; BUILDING_KILL NEXUS_TURRET teamId 200 at 1395735 and 1398173 ms; gameLength 1403584 ms and WIN for team 100 in the rofl stats.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-footage",
+    "text": "同一場（467440521）的繁中（zh_TW）回放錄影，畫面上看到的：1194–1234 秒鏡頭跟著長出大翅膀、體型很大的斯溫，大部分畫面旁邊都有紅色血條的對手，畫面一直跳出綠色回血數字（例如 +1550、+1364）；925–961 秒那段在 958.4 秒左右斯溫倒下；1244–1262 秒那段出現擊殺公告和「消滅敵隊」公告；1396–1404 秒主堡爆炸。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-30/12-01 with scripts/replay_follow.py record 467440521 swain <windows> --score --calib 465962271 in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467440521/, copied to .shorts-review/giantswain-2623/media/clips/sw-t<start>-<end>.webm). Clip starts checked against the game's kill banners one second after each timeline kill (928.4, 930.3, 932.6 in the 925 clip; 1063.6-1074.3 in the 1062 clip; 1201.2 at clip 7 s and 1232.2 at clip 38 s in the 1194 clip; 1236.7 in the 1234 clip; 1365.0, 1371.2, 1374.9 in the 1356 clip) and the in-game clock (17:52 at clip 10 s of the 1062 clip). 1234 clip: 雙殺 banner from clip 19.5 s, 消滅敵隊 at clip 23.0 s. 1244-1262 recorded 2026-12-01 (sw-t1244-1262.webm, 17.96 s): in-game clock 20:58 at clip 14.0 s, kill banner around clip 8-9.5 s (1252.5 kill), 消滅敵隊 from clip 13.0 to 16.5 s at frame position x 0.51, y 0.195. 1194 clip sampled at 1 fps: green heal numbers +1550 near clip 9 s and +1364 near 35 s float over the giant champion; whether every one is Swain's own heal is not certain. Frame 0 of each follow clip shows the last frame of the scan pass, so scenes start at 0.5 s or later. The 1238 frame shows both blue nexus turrets standing although the timeline records both destroyed (1051.2, 1105.0 s): whether Mayhem rebuilds them is a gap, so the video makes no turret claim. Player names off.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]
