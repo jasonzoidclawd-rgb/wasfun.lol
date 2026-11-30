@@ -221,4 +221,31 @@ describe("mayhemCooldown (the cooldown list ARAM: Mayhem uses)", () => {
     expect(mayhemCooldown({ cooldownTime: rift })).toEqual(rift);
     expect(mayhemCooldown({})).toBeUndefined();
   });
+
+  // Charge spells (26.23 bins, CommunityDragon): cooldownTime is only the lock
+  // between two casts; a charge comes back after mAmmoRechargeTime.
+  it("gives a charge spell its recharge time, not the lock between casts", () => {
+    // Ashe E: 5 s between casts, a charge every 90/80/70/60/50 s.
+    expect(mayhemCooldown({
+      cooldownTime: [5, 5, 5, 5, 5, 5, 5],
+      mMaxAmmo: [2, 2, 2, 2, 2, 2, 2],
+      mAmmoRechargeTime: [100, 90, 80, 70, 60, 50, 50],
+    })).toEqual([100, 90, 80, 70, 60, 50, 50]);
+    // Gangplank E has no cooldownTime at all.
+    expect(mayhemCooldown({
+      mMaxAmmo: [3, 3, 3, 3, 3, 3, 3],
+      mAmmoRechargeTime: [18, 17, 16, 15, 14, 13, 13],
+    })).toEqual([18, 17, 16, 15, 14, 13, 13]);
+  });
+
+  it("keeps the longer cooldown when a charge spell's own cooldown is the real one", () => {
+    // LeBlanc R: 45/35/25 s, charges back after 5 s. Warwick W: 80..40 s, 3 s.
+    expect(mayhemCooldown({
+      cooldownTime: [45, 45, 35, 25, 25, 25, 25],
+      mMaxAmmo: [2, 2, 2, 2, 2, 2, 2],
+      mAmmoRechargeTime: [5, 5, 5, 5, 5, 5, 5],
+    })).toEqual([45, 45, 35, 25, 25, 25, 25]);
+    // One charge is no charge system: the cast cooldown stands.
+    expect(mayhemCooldown({ cooldownTime: [8, 8], mMaxAmmo: [1, 1], mAmmoRechargeTime: [30, 30] })).toEqual([8, 8]);
+  });
 });

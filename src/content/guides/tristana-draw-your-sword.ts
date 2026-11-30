@@ -15,6 +15,7 @@ import type { Guide } from "@/lib/guides/catalog";
 export const tristanaDrawYourSword: Guide = {
   slug: "tristana-draw-your-sword",
   published: "2026-11-11",
+  updated: "2026-11-30",
   patch: "26.22",
   translations: {
     en: {
@@ -44,7 +45,7 @@ Her kit already works up close. Rocket Jump carries her 900 units and slows the 
 
 ## Why the infinite jump falls short
 
-{{augment:archmage}} refunds 30% of a cast's cooldown, but to another ability chosen at random, so most refunds miss Rocket Jump. {{augment:infinite-recursion}} gives 60 ability haste, plus 3 per takedown: at rank 5, Rocket Jump's 14 seconds become about 8.75. That's a lot more jumps, but jumps are not the damage. Neither card gives her the stats that Draw Your Sword does.
+{{augment:archmage}} refunds 30% of a cast's cooldown to another ability chosen at random. {{augment:infinite-recursion}} gives 60 ability haste, plus 3 per takedown: at rank 5, Rocket Jump's 14 seconds become about 8.75. That's a lot more jumps, but jumps are not the damage. Neither card gives her the stats that Draw Your Sword does.
 
 {{combo:tristana:archmage}}
 
@@ -82,7 +83,7 @@ Offered three cards? [Open the Pick screen for Tristana](/pick/tristana), tap th
 
 ## 無限跳為什麼不如預期
 
-{{augment:archmage}} 會返還這次施放冷卻的 30%，但返還給「隨機另一個技能」，所以大多不會落在火箭跳躍上。{{augment:infinite-recursion}} 給 60 技能加速，每次參與擊殺再加 3：火箭跳躍 5 級的 14 秒會變成約 8.75 秒。跳得更多次，但跳躍本身不是傷害來源，這兩張也都沒有拔劍吧那些能力值。
+{{augment:archmage}} 會把這次施放冷卻的 30% 返還給「隨機另一個技能」。{{augment:infinite-recursion}} 給 60 技能加速，每次參與擊殺再加 3：火箭跳躍 5 級的 14 秒會變成約 8.75 秒。跳得更多次，但跳躍本身不是傷害來源，這兩張也都沒有拔劍吧那些能力值。
 
 {{combo:tristana:archmage}}
 
