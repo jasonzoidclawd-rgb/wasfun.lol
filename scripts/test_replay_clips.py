@@ -228,6 +228,14 @@ class RoflScanTests(unittest.TestCase):
             rows += rc.rofl_players(path.stem.rsplit("-", 1)[-1], version, meta, self.AUGMENTS)
         return rows
 
+    def test_a_pentakill_upgrade_row_is_named_not_printed_as_a_number(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rofl(folder, "TW2-462221665.rofl", "16.23.834.8910", [player("TahmKench", 3, 1, [1353, 3170, 3176])])
+            row = self.scan(folder)[0]
+        self.assertEqual(
+            row["augments"],
+            ["tank-engine", "Pentakill upgrade: HEAVY [Q]", "Pentakill upgrade (no ability chosen)"])
+
     def test_a_replay_file_gives_patch_champion_augments_and_score(self):
         with tempfile.TemporaryDirectory() as folder:
             rofl(folder, "TW2-462221664.rofl", "16.22.834.8910", [player("TahmKench", 37, 4, [1353, 1390, 9999])])
