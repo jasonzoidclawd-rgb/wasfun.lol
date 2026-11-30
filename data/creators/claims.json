@@ -73,7 +73,7 @@
   "video_id": "6af577b90000000009021c63",
   "url": "https://www.xiaohongshu.com/explore/6af577b90000000009021c63",
   "t": "0:20",
-  "claim": "「罪惡快感！」的火箭朝英雄面向前進；用會讓英雄轉身的技能（如俄洛依 Q、E）或跳舞動作，能讓火箭瞬間掉頭。",
+  "claim": "「大鬧一場」的火箭朝英雄面向前進；用會讓英雄轉身的技能（如俄洛依 Q、E）或跳舞動作，能讓火箭瞬間掉頭。",
   "champion": "illaoi",
   "augment": "get-jinxed",
   "kind": "interaction",
@@ -155,7 +155,7 @@
   "video_id": "6aeed79c000000001a026e06",
   "url": "https://www.xiaohongshu.com/explore/6aeed79c000000001a026e06",
   "t": "0:28",
-  "claim": "小蜜蜂的蜂群在 2 秒內每 0.5 秒以 40% 效果套用攻擊特效，共 4 次，等於攻擊特效傷害 ×1.6；影片以烏迪爾覺醒 Q 的 12% 最大生命物理傷害變成 19.2% 為例。",
+  "claim": "蜜蜂來襲的蜂群在 2 秒內每 0.5 秒以 40% 效果套用攻擊特效，共 4 次，等於攻擊特效傷害 ×1.6；影片以烏迪爾覺醒 Q 的 12% 最大生命物理傷害變成 19.2% 為例。",
   "champion": "udyr",
   "augment": "bees",
   "kind": "number",
@@ -181,7 +181,7 @@
   "video_id": "6aeed79c000000001a026e06",
   "url": "https://www.xiaohongshu.com/explore/6aeed79c000000001a026e06",
   "t": "0:11",
-  "claim": "雪球（標記）命中敵方英雄也會觸發小蜜蜂；烏迪爾先開覺醒 Q 再丟雪球，蜂群和閃電一起打出爆發。",
+  "claim": "雪球（標記）命中敵方英雄也會觸發蜜蜂來襲；烏迪爾先開覺醒 Q 再丟雪球，蜂群和閃電一起打出爆發。",
   "champion": "udyr",
   "augment": "bees",
   "kind": "interaction",
@@ -191,7 +191,7 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/cdragon-augment-latest.json BEES tooltip",
-    "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
+    "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿蜜蜂來襲，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
    }
   ],
   "checked_at": "2026-11-15",
@@ -421,7 +421,7 @@
   "video_id": "6af2cc8a000000002b038476",
   "url": "https://www.xiaohongshu.com/explore/6af2cc8a000000002b038476",
   "t": "0:18",
-  "claim": "每隻蝴蝶的傷害含每 1% 治療與護盾強度 +3 點（基礎 50-100 隨等級）；禁忌雕像每個 8%，出兩個 +48、六個 +144。",
+  "claim": "每隻蝴蝶的傷害含每 1% 治療與護盾強度 +3 點（基礎 50-100 隨等級）；禁忌之像每個 8%，出兩個 +48、六個 +144。",
   "champion": null,
   "augment": "enchanting-butterflies",
   "kind": "number",
@@ -766,7 +766,7 @@
   "video_id": "6af96b01000000002b0056ad",
   "url": "https://www.xiaohongshu.com/explore/6af96b01000000002b0056ad",
   "t": "0:48",
-  "claim": "終極九頭蛇（任務獎勵）也能成為命定武器。",
+  "claim": "究極九頭蛇（任務獎勵）也能成為命定武器。",
   "champion": null,
   "augment": "weapon-of-destiny",
   "kind": "mechanic",
@@ -1823,7 +1823,7 @@
   "video_id": "GsoniQSNkvM",
   "url": "https://www.youtube.com/watch?v=GsoniQSNkvM",
   "t": "0:45",
-  "claim": "塔姆一定要出心之鋼：心之鋼讓他變大，被動傷害也跟著變高。",
+  "claim": "塔姆一定要出雄心之鋼：雄心之鋼讓他變大，被動傷害也跟著變高。",
   "champion": "tahmkench",
   "kind": "mechanic",
   "status": "partly",
@@ -1831,7 +1831,7 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchPassive TotalDamage; scripts/spell_formula.py champion tahmkench P TotalDamage",
-    "note": "方向對、原因不對：被動傷害公式是等級成長 + 4% 額外生命（另加 AP × 每 100 額外生命 1.25%），裡面沒有體型。心之鋼加的是生命，傷害是因為生命變多才升：18 級、0 AP 時額外生命 0 → 60、2000 → 140（spell_formula 算出，未在遊戲內量過）。"
+    "note": "方向對、原因不對：被動傷害公式是等級成長 + 4% 額外生命（另加 AP × 每 100 額外生命 1.25%），裡面沒有體型。雄心之鋼加的是生命，傷害是因為生命變多才升：18 級、0 AP 時額外生命 0 → 60、2000 → 140（spell_formula 算出，未在遊戲內量過）。"
    }
   ],
   "patch": "26.23",
@@ -1843,7 +1843,7 @@
   "video_id": "GsoniQSNkvM",
   "url": "https://www.youtube.com/watch?v=GsoniQSNkvM",
   "t": "0:47",
-  "claim": "塔姆體型越大（心之鋼疊越多），Q 舌頭的距離越長。",
+  "claim": "塔姆體型越大（雄心之鋼疊越多），Q 舌頭的距離越長。",
   "champion": "tahmkench",
   "kind": "interaction",
   "status": "needs_test",
@@ -1851,10 +1851,10 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchQ (no range value); data/internal/cdragon-item-latest.json 223084 Heartsteel Goliath",
-    "note": "缺口：我們的檔案沒有塔姆 Q 的施放距離，心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43"
+    "note": "缺口：我們的檔案沒有塔姆 Q 的施放距離，雄心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43"
    }
   ],
-  "measure": "自訂大混戰：塔姆 Q 1 級、不買心之鋼時往後退到 Q 剛好打不到敵方機器人的位置做記號；買心之鋼並把總生命疊到 4000 以上後，站回記號放 Q 10 次，數打中幾次",
+  "measure": "自訂大混戰：塔姆 Q 1 級、不買雄心之鋼時往後退到 Q 剛好打不到敵方機器人的位置做記號；買雄心之鋼並把總生命疊到 4000 以上後，站回記號放 Q 10 次，數打中幾次",
   "predictions": [
    {
     "hypothesis": "Q 距離固定，不隨體型變",
@@ -2041,7 +2041,7 @@
   "checked_at": "2026-11-24",
   "id": "erdeng-6b03ec8f-mundo-circle-build",
   "t": "0:18",
-  "claim": "死亡循環蒙多的核心裝是心之鋼和狂徒，再補振奮盔甲（自身治療 +25%）和深淵面具（附近敵方英雄多受 12% 魔法傷害）。",
+  "claim": "死亡循環蒙多的核心裝是雄心之鋼和狂徒，再補振奮盔甲（自身治療 +25%）和深淵面具（附近敵方英雄多受 12% 魔法傷害）。",
   "champion": "drmundo",
   "augment": "circle-of-death",
   "kind": "build",
@@ -2315,7 +2315,7 @@
   "checked_at": "2026-11-24",
   "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-stealth",
   "t": "0:12",
-  "claim": "騎「罪惡快感！」火箭時如果自己處於隱身（伊芙琳被動不受傷、不放技能 4 秒），火箭也跟著隱身；穿過燭光 E 變成小鬼也有類似效果。",
+  "claim": "騎「大鬧一場」火箭時如果自己處於隱身（伊芙琳被動不受傷、不放技能 4 秒），火箭也跟著隱身；穿過燭光 E 變成小鬼也有類似效果。",
   "champion": "evelynn",
   "augment": "get-jinxed",
   "kind": "interaction",
@@ -2328,7 +2328,7 @@
    }
   ],
   "not_formula": "對面看不看得到火箭是是或否；用第二個帳號或觀戰視角看即可",
-  "measure": "自訂大混戰（兩個帳號或觀戰）：伊芙琳拿罪惡快感！，遠處起飛等 4 秒，看敵方視角有沒有看到火箭"
+  "measure": "自訂大混戰（兩個帳號或觀戰）：伊芙琳拿大鬧一場，遠處起飛等 4 秒，看敵方視角有沒有看到火箭"
  },
  {
   "creator": "xianyanbao",
@@ -2338,7 +2338,7 @@
   "checked_at": "2026-11-24",
   "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-crit",
   "t": "0:45",
-  "claim": "有寶石手套讓技能能暴擊時，「罪惡快感！」火箭的傷害也會暴擊，所以可以出無盡加傷。",
+  "claim": "有寶石手套讓技能能暴擊時，「大鬧一場」火箭的傷害也會暴擊，所以可以出無盡加傷。",
   "augment": "get-jinxed",
   "kind": "interaction",
   "status": "needs_test",
@@ -2349,7 +2349,7 @@
     "note": "寶石手套寫的是「技能」能暴擊，火箭是召喚師技能欄位的增幅技能，算不算是缺口。待驗 V52"
    }
   ],
-  "measure": "自訂大混戰：拿寶石手套 + 罪惡快感！，0 法強（暴擊率 25%），對敵方機器人飛滿 2000 距離撞 20 次，數出現暴擊字樣的次數",
+  "measure": "自訂大混戰：拿寶石手套 + 大鬧一場，0 法強（暴擊率 25%），對敵方機器人飛滿 2000 距離撞 20 次，數出現暴擊字樣的次數",
   "predictions": [
    {
     "hypothesis": "火箭吃寶石手套暴擊",
@@ -2371,7 +2371,7 @@
   "checked_at": "2026-11-24",
   "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-forged",
   "t": "1:02",
-  "claim": "大師鑄造會讓「罪惡快感！」火箭的傷害直接 +45%。",
+  "claim": "大師鑄造會讓「大鬧一場」火箭的傷害直接 +45%。",
   "augment": "forged-by-the-master",
   "kind": "interaction",
   "status": "needs_test",
@@ -2437,7 +2437,7 @@
   "checked_at": "2026-11-24",
   "id": "xianyanbao-l2e96Hy0nyM-get-jinxed-physical",
   "t": "1:08",
-  "claim": "「罪惡快感！」火箭是物理傷害，物理穿透（例如牙仙的穿甲）能直接讓它更痛。",
+  "claim": "「大鬧一場」火箭是物理傷害，物理穿透（例如牙仙的穿甲）能直接讓它更痛。",
   "augment": "get-jinxed",
   "kind": "mechanic",
   "status": "unverified",
@@ -3030,7 +3030,7 @@
   "checked_at": "2026-11-26",
   "id": "xianyanbao-4LcGab5m2CM-yone-core-build",
   "t": "0:57",
-  "claim": "永恩開局守護者之刃 + 長劍，核心出死亡之舞和破敗王者之刃，再補一雙鞋。",
+  "claim": "永恩開局保衛者之刃 + 長劍，核心出死亡之舞和破敗王者之刃，再補一雙鞋。",
   "champion": "yone",
   "augment": null,
   "kind": "build",
@@ -3039,7 +3039,7 @@
    {
     "source_kind": "aramkit",
     "ref": "data/internal/champion-build-feed.json yone items.starting / builds.families",
-    "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但守護者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
+    "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但保衛者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
    }
   ]
  },
@@ -3238,7 +3238,7 @@
   "video_id": "6b0935c700000000260248c1",
   "url": "https://www.xiaohongshu.com/explore/6b0935c700000000260248c1",
   "t": "0:21",
-  "claim": "死亡循環悠咪先出心之鋼和狂徒（心之鋼 900 生命），第三件振奮盔甲加回血；死亡循環是魔法傷害，所以要補虛空之杖。",
+  "claim": "死亡循環悠咪先出雄心之鋼和狂徒（雄心之鋼 900 生命），第三件振奮盔甲加回血；死亡循環是魔法傷害，所以要補虛空之杖。",
   "champion": "yuumi",
   "augment": "circle-of-death",
   "kind": "build",
@@ -3247,7 +3247,7 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/cdragon-item-latest.json 3084 / 3083 / 3065; cdragon-augment-latest.json circleof-death tooltip",
-    "note": "心之鋼 900 生命相同；狂徒要 2000 額外生命：心之鋼 900 + 狂徒 1000 + 狂徒「裝備生命 12%」228 = 2128，兩件出完被動就會開（我們算的）；振奮盔甲治療 +25%；死亡循環 tooltip 是 magicdamage。都只是我們的檔案"
+    "note": "雄心之鋼 900 生命相同；狂徒要 2000 額外生命：雄心之鋼 900 + 狂徒 1000 + 狂徒「裝備生命 12%」228 = 2128，兩件出完被動就會開（我們算的）；振奮盔甲治療 +25%；死亡循環 tooltip 是 magicdamage。都只是我們的檔案"
    }
   ],
   "patch": "26.23",
@@ -3420,7 +3420,7 @@
   "video_id": "SzTYafPuYy4",
   "url": "https://www.youtube.com/watch?v=SzTYafPuYy4",
   "t": "0:00",
-  "claim": "騎罪惡快感！火箭時按 B 回城也能讓火箭轉向；有些造型回城固定朝自家泉水（只能轉一次），有些朝面向反方向（可一直轉）（留言）。",
+  "claim": "騎大鬧一場火箭時按 B 回城也能讓火箭轉向；有些造型回城固定朝自家泉水（只能轉一次），有些朝面向反方向（可一直轉）（留言）。",
   "champion": null,
   "augment": "get-jinxed",
   "kind": "interaction",
@@ -3505,7 +3505,7 @@
   "video_id": "xZ8_sB1kUyE",
   "url": "https://www.youtube.com/watch?v=xZ8_sB1kUyE",
   "t": "0:58",
-  "claim": "安妮拿幻影武器，提伯斯在旁邊燒就能幫安妮白疊心之鋼，不用自己普攻。",
+  "claim": "安妮拿幻影武器，提伯斯在旁邊燒就能幫安妮白疊雄心之鋼，不用自己普攻。",
   "champion": "annie",
   "augment": "ethereal-weapon",
   "kind": "interaction",
@@ -3514,10 +3514,10 @@
    {
     "source_kind": "wiki",
     "ref": "public/data/augments.json ethereal-weapon wikiDescription; data/internal/cdragon-item-latest.json 3084 Heartsteel",
-    "note": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出心之鋼那一下，檔案沒寫：見 V71"
+    "note": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），雄心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出雄心之鋼那一下，檔案沒寫：見 V71"
    }
   ],
-  "not_formula": "有沒有觸發心之鋼是有無，看最大生命有沒有跳就能判定",
+  "not_formula": "有沒有觸發雄心之鋼是有無，看最大生命有沒有跳就能判定",
   "patch": "26.23",
   "checked_at": "2026-11-28"
  },
@@ -3776,7 +3776,7 @@
   "video_id": "6b0a894300000000250115ed",
   "url": "https://www.xiaohongshu.com/explore/6b0a894300000000250115ed",
   "t": "0:39",
-  "claim": "無限大招流船長的出裝：殘疫、蛻生、滅世者的死亡之帽、影焰、視界專注、蘭德里的折磨。",
+  "claim": "無限大招流船長的出裝：殘疫、蛻生、滅世者的死亡之帽、黯影之炎、視界專注、蘭德里的折磨。",
   "champion": "gangplank",
   "augment": "archmage",
   "kind": "build",
@@ -3786,7 +3786,7 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/cdragon-item-latest.json 3118 / 3137 / 3089 / 4645 / 4628 / 6653",
-    "note": "圖示 + 價格對過 CommunityDragon 26.23：殘疫 2700（15 急速 +20 大招急速）、蛻生 3000（20 急速）、死帽 3500、影焰 3200、視界專注 2700（25 急速）、蘭德里 3000，六件都和影片裝備欄的價格一致。裝備急速合計 60 + 20 大招急速（我們算的）；是否最好用沒驗過"
+    "note": "圖示 + 價格對過 CommunityDragon 26.23：殘疫 2700（15 急速 +20 大招急速）、蛻生 3000（20 急速）、死帽 3500、黯影之炎 3200、視界專注 2700（25 急速）、蘭德里 3000，六件都和影片裝備欄的價格一致。裝備急速合計 60 + 20 大招急速（我們算的）；是否最好用沒驗過"
    }
   ],
   "checked_at": "2026-11-29"
@@ -3836,7 +3836,7 @@
   "video_id": "WGmIEdTGp8w",
   "url": "https://www.youtube.com/watch?v=WGmIEdTGp8w",
   "t": "0:53",
-  "claim": "狂暴一擊的出裝：育恩塔爾荒野箭、無盡之刃、多米尼克領主的致意、獵魔人弩箭、海克斯注力剛壁、無窮飢渴；前四件剛好湊滿 100% 暴擊。",
+  "claim": "狂暴一擊的出裝：育恩塔爾荒野箭、無盡之刃、多米尼克領主的致意、獵魔人弩箭、海克斯注力剛壁、無盡飢渴；前四件剛好湊滿 100% 暴擊。",
   "champion": null,
   "augment": "big-shot",
   "kind": "build",
@@ -3846,7 +3846,7 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/cdragon-item-latest.json 3032 / 3031 / 3036 / 2512 / 3073 / 2517",
-    "note": "荒野箭（疊到 25%）、無盡 25%、多米尼克 25%、弩箭 25% = 100% 暴擊（我們算的）；弩箭與剛壁各 +30 大招急速、弩箭在本來就會暴擊的普攻改加 15% 真實傷害、剛壁放大後加攻速、無窮飢渴依額外攻擊力給急速，都和影片說法一致。「大穿甲」當成多米尼克（25% 暴擊才湊得到 100%）、「鋼臂」當成海克斯注力剛壁是我們的對照，沒看到裝備欄。是否最好用沒驗過"
+    "note": "荒野箭（疊到 25%）、無盡 25%、多米尼克 25%、弩箭 25% = 100% 暴擊（我們算的）；弩箭與剛壁各 +30 大招急速、弩箭在本來就會暴擊的普攻改加 15% 真實傷害、剛壁放大後加攻速、無盡飢渴依額外攻擊力給急速，都和影片說法一致。「大穿甲」當成多米尼克（25% 暴擊才湊得到 100%）、「鋼臂」當成海克斯注力剛壁是我們的對照，沒看到裝備欄。是否最好用沒驗過"
    }
   ],
   "checked_at": "2026-11-29"
@@ -3857,7 +3857,7 @@
   "video_id": "7YxjCWg1WqE",
   "url": "https://www.youtube.com/watch?v=7YxjCWg1WqE",
   "t": "0:22",
-  "claim": "瑟雷西拿小蜜蜂！！！時，蜜蜂 4 跳都會帶 E 被動鞭笞：第一跳是滿額（靈魂 ×1.7 + 攻擊力加成），後三跳是最低值（靈魂 ×1.7），而且不吃蜜蜂 40% 攻擊特效的折扣。",
+  "claim": "瑟雷西拿蜜蜂來襲！！！時，蜜蜂 4 跳都會帶 E 被動鞭笞：第一跳是滿額（靈魂 ×1.7 + 攻擊力加成），後三跳是最低值（靈魂 ×1.7），而且不吃蜜蜂 40% 攻擊特效的折扣。",
   "champion": "thresh",
   "augment": "bees",
   "kind": "interaction",
@@ -3867,7 +3867,7 @@
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/cdragon-augment-latest.json BEES; cdragon-champion-latest.json ThreshE",
-    "note": "小蜜蜂 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅"
+    "note": "蜜蜂來襲 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅"
    }
   ],
   "predictions": [
@@ -3896,7 +3896,7 @@
   "video_id": "7YxjCWg1WqE",
   "url": "https://www.youtube.com/watch?v=7YxjCWg1WqE",
   "t": "0:48",
-  "claim": "小蜜蜂！！！的傷害是魔法傷害，但吃攻擊力加成，也吃法強。",
+  "claim": "蜜蜂來襲！！！的傷害是魔法傷害，但吃攻擊力加成，也吃法強。",
   "champion": null,
   "augment": "bees",
   "kind": "number",
@@ -4135,7 +4135,7 @@
   "video_id": "5kPmvc7p868",
   "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
   "t": "0:39",
-  "claim": "船長拿寶石手套、寶石手鍊、狂暴一擊和易損，大絕一發能秒萬血蒙多。",
+  "claim": "船長拿寶石手套、寶石手鍊、狂暴一擊和見縫插針，大絕一發能秒萬血蒙多。",
   "champion": "gangplank",
   "augment": "jeweled-bracelet",
   "kind": "number",
@@ -4241,7 +4241,7 @@
   "video_id": "5kPmvc7p868",
   "url": "https://www.youtube.com/watch?v=5kPmvc7p868",
   "t": "1:34",
-  "claim": "王冠給的大量攻擊力，能透過無窮飢渴無上限地縮短德萊文的冷卻。",
+  "claim": "沉重王冠給的大量攻擊力，能透過無盡飢渴無上限地縮短德萊文的冷卻。",
   "champion": "draven",
   "augment": "heavy-is-the-crown",
   "kind": "interaction",
@@ -4251,7 +4251,7 @@
    {
     "source_kind": "wiki",
     "ref": "public/data/items.json 222517 wikiPassives",
-    "note": "無窮飢渴（大混戰）：技能急速 5 +（近戰 13% / 遠程 10%）額外攻擊，wiki 沒寫上限。德萊文 1,000 額外攻擊 → 105 急速，大絕 3 級 80 秒 → 80 × 100/205 = 39 秒：會一直變短，但說不上「無限」"
+    "note": "無盡飢渴（大混戰）：技能急速 5 +（近戰 13% / 遠程 10%）額外攻擊，wiki 沒寫上限。德萊文 1,000 額外攻擊 → 105 急速，大絕 3 級 80 秒 → 80 × 100/205 = 39 秒：會一直變短，但說不上「無限」"
    },
    {
     "source_kind": "riot_game_data",
