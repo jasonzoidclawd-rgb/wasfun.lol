@@ -3,7 +3,8 @@ name: Feedback to Issues
 # Files visitor reports (wasfun.lol/feedback and the overlay's tray, kept in
 # Supabase by POST /api/feedback) as issues labelled visitor-report in this
 # repository, with the workflow's own token: the site holds no GitHub token,
-# and this workflow can open issues but not write code.
+# and this workflow can open issues but not write code. It also passes the
+# team's `Reply:` comments on to the reporter (status page, public issue, email).
 # scripts/feedback_to_issues.mjs; nothing to do is a few seconds' run.
 
 on:
@@ -43,9 +44,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: File new reports
+      # Then passes `Reply:` comments on to each report's status page, and, where
+      # the secret exists, to its public issue (PUBLIC_ISSUES_TOKEN: a
+      # fine-grained token for PUBLIC_ISSUES_REPO with Issues read/write only)
+      # and by email (RESEND_API_KEY + variable FEEDBACK_EMAIL_FROM).
+      - name: File new reports and pass replies on
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          PUBLIC_ISSUES_TOKEN: ${{ secrets.PUBLIC_ISSUES_TOKEN }}
+          PUBLIC_ISSUES_REPO: ${{ vars.PUBLIC_ISSUES_REPO || 'jasonzoidclawd-rgb/wasfun.lol-releases' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          FEEDBACK_EMAIL_FROM: ${{ vars.FEEDBACK_EMAIL_FROM }}
         run: node scripts/feedback_to_issues.mjs

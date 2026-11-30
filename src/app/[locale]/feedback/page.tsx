@@ -2,7 +2,7 @@ import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FeedbackForm } from "@/components/feedback/FeedbackForm";
-import { feedbackEnabled } from "@/lib/feedback/store";
+import { feedbackEmailEnabled, feedbackEnabled, feedbackPublicEnabled } from "@/lib/feedback/store";
 import { communityLinks } from "@/lib/community/channels";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -32,7 +32,7 @@ export default async function FeedbackPage({ params }: { params: Promise<{ local
       </h1>
       <p className="bc-lead mt-4 max-w-[640px]">{t("lead")}</p>
       {feedbackEnabled() ? (
-        <FeedbackForm />
+        <FeedbackForm offerEmail={feedbackEmailEnabled()} offerPublic={feedbackPublicEnabled()} />
       ) : (
         <p className="bc-card mt-8 max-w-[720px] p-6 text-[15.5px] leading-normal text-[var(--color-text-secondary)]">
           {t("unavailable")}{" "}

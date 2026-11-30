@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import { checkRateLimit, clientAddress } from "../api/rate-limit";
 import { readBytesWithLimit } from "../api/request-body";
 import {
+  EMAIL_MAX,
+  EMAIL_PATTERN,
   FEEDBACK_KINDS,
   FEEDBACK_SOURCES,
   IMAGE_MAX_BYTES,
@@ -25,8 +27,13 @@ export * from "./limits";
  * Body: multipart form data — `kind` (bug | data | idea | other), `message`,
  * optional `page` (the site path the report is about), `locale`, `source`
  * (web | overlay), `version` (the overlay's version), up to MAX_IMAGES
- * `images`, and `website`, a field people never see: a value there is a bot,
- * answered as a success and dropped.
+ * `images`, optional `email` (kept only while the form offers it, to send
+ * this report's replies), `public` ("on" to also post the report's text as a
+ * public GitHub issue, only while the form offers it), and `website`, a field
+ * people never see: a value there is a bot, answered as a success and dropped.
+ *
+ * The answer carries the report's id; the thank-you page links the visitor to
+ * /feedback/r/<id>, where the team's replies appear (feedback_status).
  *
  * The server adds the game and statistics patch the site showed at that
  * moment, so a wrong-number report can be checked against Riot's data for the
@@ -58,6 +65,10 @@ export interface FeedbackReport {
   appVersion: string | null;
   userAgent: string | null;
   images: FeedbackImage[];
+  /** Given only while the form offers the field; used only to send this report's replies. */
+  email: string | null;
+  /** The visitor chose to post the report's text publicly (only while the form offers it). */
+  public: boolean;
 }
 
 /** The patches the site was on when the report came in (src/lib/data/clocks.ts). */
@@ -75,6 +86,10 @@ export interface StoredReport {
   body: string;
   labels: string[];
   image_paths: string[];
+  /** Set only for a report to post publicly, so a row without it stores even before the 20261130 migration. */
+  public?: true;
+  /** What may be posted publicly. */
+  public_body?: string;
 }
 
 export interface FeedbackDeps {
@@ -86,6 +101,14 @@ export interface FeedbackDeps {
   putImage(path: string, image: FeedbackImage): Promise<string>;
   /** Keep the report until the workflow files it. */
   saveReport(report: StoredReport): Promise<void>;
+  /** The row the status page reads: the report's day and language, no visitor text. */
+  saveStatus(status: { id: string; locale: string | null }): Promise<void>;
+  /** Keep the email address for this report's replies. */
+  saveContact(contact: { id: string; email: string }): Promise<void>;
+  /** The form offers the optional email field (WASFUN_FEEDBACK_EMAIL=on). */
+  emailEnabled(): boolean;
+  /** The form offers posting the report publicly (WASFUN_FEEDBACK_PUBLIC=on). */
+  publicEnabled(): boolean;
   patches(): Promise<ReportPatches>;
   now?: () => number;
 }
@@ -110,7 +133,11 @@ export function sniffImage(bytes: Uint8Array): ImageType | null {
 
 type Parsed = { ok: true; report: FeedbackReport; bot: boolean } | { ok: false; status: number; error: string };
 
-export async function parseFeedback(request: Request, now: number): Promise<Parsed> {
+export async function parseFeedback(
+  request: Request,
+  now: number,
+  offers: { email: boolean; public: boolean } = { email: false, public: false },
+): Promise<Parsed> {
   const read = await readBytesWithLimit(request, BODY_MAX_BYTES);
   if (!read.ok) return read.status === 413 ? { ok: false, status: 413, error: "too-large" } : { ok: false, status: 400, error: "bad-form" };
 
@@ -151,9 +178,18 @@ export async function parseFeedback(request: Request, now: number): Promise<Pars
     images.push({ type, bytes });
   }
 
+  const rawEmail = offers.email ? String(form.get("email") ?? "").trim() : "";
+  if (rawEmail && (rawEmail.length > EMAIL_MAX || !EMAIL_PATTERN.test(rawEmail))) return { ok: false, status: 400, error: "bad-email" };
+  const email = rawEmail || null;
+  const isPublic = offers.public && String(form.get("public") ?? "") === "on";
+
   const id = `${new Date(now).toISOString().slice(0, 10)}-${randomBytes(4).toString("hex")}`;
   const userAgent = request.headers.get("user-agent")?.slice(0, 300) ?? null;
-  return { ok: true, bot, report: { id, kind: kind as FeedbackKind, source, message, page, locale, appVersion, userAgent, images } };
+  return {
+    ok: true,
+    bot,
+    report: { id, kind: kind as FeedbackKind, source, message, page, locale, appVersion, userAgent, images, email, public: isPublic },
+  };
 }
 
 /** A fence longer than any backtick run inside, so visitor text can never close it and turn into markup or @mentions. */
@@ -187,6 +223,9 @@ export function issueBody(report: FeedbackReport, patches: ReportPatches, siteUr
     `- Language: ${report.locale ?? "unknown"}`,
     `- Page: ${report.page ? `${siteUrl}${report.page.replace(/[`\s]/g, "")}` : "unknown"}`,
     `- Game patch on the site: ${patches.game ?? "unknown"} · statistics patch: ${patches.statistics ?? "unknown"}`,
+    `- Posted publicly: ${report.public ? "yes (the text only)" : "no"} · email for replies: ${report.email ? "given" : "none"}`,
+    "",
+    `To answer the reporter, start a comment with \`Reply:\`. Only such comments reach them: on their report's page${report.public ? ", the public issue" : ""}${report.email ? " and by email" : ""}.`,
   ];
   if (report.kind === "data") {
     lines.push(
@@ -199,6 +238,29 @@ export function issueBody(report: FeedbackReport, patches: ReportPatches, siteUr
   return lines.join("\n");
 }
 
+/**
+ * The text of the public issue, for a report the visitor chose to post: what
+ * they wrote and what the form said it sends (page, language, overlay version,
+ * patch). Never the screenshots, the browser line, the email or the report's
+ * id (which opens its status page).
+ */
+export function publicIssueBody(report: FeedbackReport, patches: ReportPatches, siteUrl = "https://wasfun.lol"): string {
+  const source = report.source === "overlay" ? `overlay ${report.appVersion ?? "(version unknown)"}` : "website";
+  return [
+    `Posted from the wasfun.lol "Help us improve" form by a visitor who chose to make it public. The team's replies appear below.`,
+    "",
+    `- Kind: ${report.kind}`,
+    `- From: ${source}`,
+    `- Language: ${report.locale ?? "unknown"}`,
+    `- Page: ${report.page ? `${siteUrl}${report.page.replace(/[`\s]/g, "")}` : "unknown"}`,
+    `- Game patch on the site: ${patches.game ?? "unknown"}`,
+    "",
+    "### Report",
+    "",
+    fenced(report.message),
+  ].join("\n");
+}
+
 export async function handleFeedback(request: Request, deps: FeedbackDeps): Promise<Response> {
   if (!deps.enabled()) return json({ error: "not-configured" }, 503);
   const now = deps.now?.() ?? Date.now();
@@ -206,7 +268,7 @@ export async function handleFeedback(request: Request, deps: FeedbackDeps): Prom
   const verdict = checkRateLimit(`feedback:${clientAddress(request)}`, { ...FEEDBACK_LIMIT, now });
   if (!verdict.allowed) return json({ error: "rate-limited" }, 429);
 
-  const parsed = await parseFeedback(request, now);
+  const parsed = await parseFeedback(request, now, { email: deps.emailEnabled(), public: deps.publicEnabled() });
   if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
   if (parsed.bot) return json({ ok: true }, 200);
   const { report } = parsed;
@@ -227,8 +289,14 @@ export async function handleFeedback(request: Request, deps: FeedbackDeps): Prom
       body: issueBody(report, patches),
       labels: issueLabels(report),
       image_paths: paths,
+      ...(report.public ? { public: true as const, public_body: publicIssueBody(report, patches) } : {}),
     });
-    return json({ ok: true }, 200);
+    // The report is kept: a missing status page or address is logged, not a failed send.
+    await deps.saveStatus({ id: report.id, locale: report.locale }).catch((error) => console.error("feedback: status row", error));
+    if (report.email) {
+      await deps.saveContact({ id: report.id, email: report.email }).catch((error) => console.error("feedback: contact row", error));
+    }
+    return json({ ok: true, id: report.id }, 200);
   } catch (error) {
     console.error("feedback: storing the report failed", error);
     return json({ error: "upstream" }, 502);
