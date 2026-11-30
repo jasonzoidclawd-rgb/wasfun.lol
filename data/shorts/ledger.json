@@ -2800,6 +2800,22 @@
     "patch": "26.23"
   },
   {
+    "id": "gp35-running",
+    "text": "Same game, Gangplank's running kill count, counted from his kill times (gp35-kills): kills 1 and 2 at 93.6 and 97.2 (1:33 to 1:37); 4 and 5 at 331.4 and 333.8 (5:31), then he dies at 337.3; 11 and 12 at 621.4 and 623.0 (10:21); 14 and 15 at 676.6 and 681.9 (11:17), death at 688.5; 16 and 17 at 758.0 (the same millisecond) and 18 at 762.0 (12:38); 19 and 20 at 828.0 and 837.1 (13:48), death at 843.7; 23 and 24 at 998.2 and 1001.8 (16:38); 25 at 1035.6 (17:16); 27 to 29 at 1210.8 to 1214.4 (20:11); 31 and 32 at 1243.8 and 1253.0 (20:44), death at 1264.4, his last; 33 to 35 at 1332.6 to 1336.2 (22:13). The game ends at 1358.9 (22:39). Multikills by our grouping (each kill within 10 s of the one before, the rule in scripts/shorts_taste_check.py): 10.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Counted 2026-11-30 from the kill and death lists in gp35-kills and gp35-deaths (Riot's match timeline for 466030768); the counts, minute:second conversions and groupings are our arithmetic. Ten groups equals DOUBLE_KILLS 10 in the replay header (gp35-game) only by count; whether Riot's own double/triple tally groups them the same way is not shown.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-footage",
+    "source_kind": "riot_game_data",
+    "source_ref": "Our recordings of Riot's replay TW2-466030768.rofl (game 16.23.841.3489) played in the League client's replay viewer on 2026-11-30 with scripts/replay_clips.py record (Replay API camera, summoner names off); each clip starts at its window's game time. Frames read at 2 to 4 per second (ffmpeg fps + crop of the kill-banner area) on 2026-11-30. Clip times below are seconds into the clip; game time = clip start + clip time.",
+    "text": "Same game, what the replay shows. Camera fixed on the blue fountain (clip starting at game 1326.6): Gangplank (bar label 剛普朗克, level 18) stands in his own fountain while the banners 「剛普朗克 擊殺了 波比！」 (clip 5.5), 雙殺 (about 9 to 10) and 三連殺 (about 11 to 13) appear; he is still there at clip 17. Fountain clip from 1028.0: 「剛普朗克 擊殺了 維迦！」 at clip 7.25 with Gangplank in the fountain. Fight clips: from 87.6, Gangplank kill banner at 7.5 and 雙殺 at 10.5; from 326.5, 「剛普朗克 擊殺了 鏡爪！」 at 4.0 and 雙殺 at 7.0; from 617.0, 「剛普朗克 擊殺了 波比！」 at 4.0 and 終止擊殺 at 7.0; from 672.0, 「剛普朗克 擊殺了 鏡爪！」 at 4.5 and 雙殺 at 9.5; from 752.0, 雙殺 at 6.5, 三連殺 at 9.5, 消滅敵隊 at 13.0; from 823.5, 「剛普朗克 擊殺了 鏡爪！」 at 5.5 and his 雙殺 at 16.0 (queued behind another player's banner); from 993.5, 「剛普朗克 擊殺了 維迦！」 at 4.0, 雙殺 at 8.0, 消滅敵隊 at 13.5; from 1204.8, kill banner at 6.0, 雙殺 at 8.5, 三連殺 at 11.5; from 1237.8, 「剛普朗克 已經無人能擋了！」 at 6.0 and 雙殺 at 15.0; from 1338.0, the red nexus explodes at about 20 to 21 and 勝利 shows at about 22. Health bars show champion names only. Not shown by the footage: which ability dealt each kill, and whether any hit was a critical strike.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
     "id": "na-game",
     "text": "26.23 大混戰，娜米 28 殺 10 死 41 助攻，18 級，獲勝，遊戲長度 25 分 24 秒；28 殺是十人中最多（第二名 22 殺）。",
     "source_kind": "riot_game_data",

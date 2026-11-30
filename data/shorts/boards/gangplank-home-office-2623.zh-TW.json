@@ -1,0 +1,419 @@
+{
+  "header": [
+    "當剛普朗克拿到",
+    "寶石手套 [[c:gp35-augments-zh]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/jeweled-gauntlet",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/gp-home-t1326-1344.webm": 1326.6,
+    "clips/gp-t87-104.webm": 87.6,
+    "clips/gp-t326-340.webm": 326.5,
+    "clips/gp-t617-630.webm": 617.0,
+    "clips/gp-t672-688.webm": 672.0,
+    "clips/gp-t752-769.webm": 752.0,
+    "clips/gp-t823-843.webm": 823.5,
+    "clips/gp-t993-1008.webm": 993.5,
+    "clips/gp-home-t1028-1040.webm": 1028.0,
+    "clips/gp-t1028-1044.webm": 1028.0,
+    "clips/gp-t1204-1221.webm": 1204.8,
+    "clips/gp-t1237-1260.webm": 1237.8,
+    "clips/gp-t1338-1362.webm": 1338.0
+  },
+  "kills": {
+    "claim": "gp35-kills",
+    "times": [
+      93.592,
+      97.167,
+      270.156,
+      331.376,
+      333.817,
+      385.656,
+      403.007,
+      443.143,
+      454.025,
+      541.39,
+      621.434,
+      623.04,
+      660.65,
+      676.595,
+      681.942,
+      757.958,
+      757.958,
+      761.972,
+      828.031,
+      837.088,
+      914.807,
+      953.847,
+      998.194,
+      1001.772,
+      1035.562,
+      1150.297,
+      1210.838,
+      1212.475,
+      1214.384,
+      1224.611,
+      1243.838,
+      1252.993,
+      1332.573,
+      1335.715,
+      1336.216
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 2.0,
+      "seconds": 4.5,
+      "say": "剛普朗克站在自家泉水，擊殺播報照樣跳出來 [[c:gp35-footage]]",
+      "sub": "人在 *泉水*，擊殺照樣跳出來 [[c:gp35-footage]]",
+      "zoom": {
+        "at": 3.3,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 6.5,
+      "seconds": 4.0,
+      "sub": "*雙殺* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 10.5,
+      "seconds": 5.0,
+      "say": "三殺，人還是在泉水 [[c:gp35-footage]]",
+      "sub": "*三殺*，人還在泉水 [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
+          "rarity": "prismatic",
+          "name": "寶石手套",
+          "text": "你的技能可以<crit>造成暴擊</crit>，造成45%額外傷害。<br><br>增加<crit>25%（+每100魔攻4.5%）暴擊率</crit>。 [[c:gp35-augments-zh]]",
+          "tags": [
+            "暴擊"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "rarity": "gold",
+          "name": "寶石手鍊",
+          "text": "<font color='#F0C200'>某一個技能</font>可以<crit>造成暴擊</crit>，造成45%額外傷害。<br><br>提升<crit>25%暴擊率</crit>。 [[c:gp35-augments-zh]]",
+          "tags": [
+            "暴擊"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+          "rarity": "prismatic",
+          "name": "狂暴一擊",
+          "text": "獲得<crit>35%暴擊傷害</crit>和<scaleAD>25%額外物攻</scaleAD>。<br><br><attackSpeed>75%攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。 [[c:gp35-augments-zh]]",
+          "tags": [
+            "暴擊"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradeie_large.png",
+          "rarity": "gold",
+          "name": "升級無盡之刃",
+          "text": "獲得<gold>500金錢</gold>。<br>持有無盡之刃時，暴擊會造成隨機<keyword>額外暴擊傷害</keyword>，此傷害最高提升至暴擊率的50%。 [[c:gp35-augments-zh]]",
+          "tags": [
+            "暴擊"
+          ]
+        }
+      ],
+      "reveal": 0,
+      "say": "倒帶。這場四張增幅全跟暴擊有關，關鍵是寶石手套：技能可以暴擊 [[c:gp35-augments-zh]]",
+      "sub": "*寶石手套*：技能可以 *暴擊* [[c:gp35-augments-zh]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t87-104.webm",
+      "from": 2.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "一分半，第一殺 [[c:gp35-running]]",
+      "sub": "1:33，第 *1* 殺 [[c:gp35-running]]",
+      "zoom": {
+        "at": 5.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t87-104.webm",
+      "from": 8.5,
+      "seconds": 6.5,
+      "sub": "*雙殺*：第 *2* 殺 [[c:gp35-running]]",
+      "zoom": {
+        "at": 2.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t326-340.webm",
+      "from": 1.5,
+      "seconds": 11.0,
+      "transition": "whip",
+      "say": "五分半，又一個雙殺，三秒多後倒下。整場死七次 [[c:gp35-running]] [[c:gp35-deaths]]",
+      "sub": "5:31 *雙殺*，3 秒多後倒下 [[c:gp35-running]] [[c:gp35-deaths]]",
+      "zoom": {
+        "at": 2.4,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t617-630.webm",
+      "from": 1.0,
+      "seconds": 11.0,
+      "transition": "whip",
+      "say": "大絕加農炮幕：八秒內，對地圖上任何地點發射十二波大砲 [[c:gp35-r-zh]]",
+      "sub": "*加農炮幕*：地圖上 *任何地點* [[c:gp35-r-zh]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+        "text": "8 秒內發射 12 波大砲 [[c:gp35-r-zh]]",
+        "at": 0.4
+      },
+      "zoom": {
+        "at": 2.9,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t672-688.webm",
+      "from": 1.0,
+      "seconds": 14.5,
+      "transition": "whip",
+      "say": "這場大絕一共放了十五次 [[c:gp35-game]]",
+      "sub": "11:17 *雙殺*：第 *14*、*15* 殺 [[c:gp35-running]]",
+      "zoom": {
+        "at": 3.4,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t752-769.webm",
+      "from": 2.5,
+      "seconds": 15.0,
+      "transition": "whip",
+      "say": "十二分半，三殺，對面全滅 [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "*三殺*：第 *18* 殺，*消滅敵隊* [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 4.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t823-843.webm",
+      "from": 1.0,
+      "seconds": 18.0,
+      "transition": "whip",
+      "say": "十三分多，雙殺，第二十殺 [[c:gp35-running]]",
+      "sub": "13:48 *雙殺*：第 *19*、*20* 殺 [[c:gp35-running]]",
+      "zoom": {
+        "at": 4.4,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t993-1008.webm",
+      "from": 1.0,
+      "seconds": 13.0,
+      "transition": "whip",
+      "say": "十六分半，再一個雙殺 [[c:gp35-running]]",
+      "sub": "16:38 *雙殺*：第 *23*、*24* 殺 [[c:gp35-running]]",
+      "zoom": {
+        "at": 2.9,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 4.0,
+      "seconds": 7.5,
+      "transition": "whip",
+      "say": "十七分鐘，剛普朗克又站在泉水，第二十五殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "17:16 人在 *泉水*，第 *25* 殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 3.2,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1028-1044.webm",
+      "from": 8.0,
+      "seconds": 8.0,
+      "say": "出裝：惡意，大絕技能加速加二十；公理弧刃，擊殺後返還部分大絕冷卻 [[c:gp35-build-zh]]",
+      "sub": "*惡意* +20 大絕技能加速，*公理弧刃* 返還大絕冷卻 [[c:gp35-build-zh]]",
+      "build": {
+        "title": "最終出裝 [[c:gp35-build-zh]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3118_malignance.png",
+            "name": "惡意"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "公理弧刃"
+          }
+        ],
+        "at": 0.3
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1204-1221.webm",
+      "from": 2.5,
+      "seconds": 14.5,
+      "transition": "whip",
+      "say": "二十分鐘，三殺，第二十九殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "20:11 *三殺*：第 27 到 *29* 殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 6.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1237-1260.webm",
+      "from": 2.5,
+      "seconds": 6.5,
+      "transition": "whip",
+      "say": "已經無人能擋 [[c:gp35-footage]]",
+      "sub": "*已經無人能擋* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 3.5,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1237-1260.webm",
+      "from": 9.0,
+      "seconds": 12.0,
+      "say": "雙殺，第三十二殺 [[c:gp35-running]]",
+      "sub": "*雙殺*：第 *31*、*32* 殺 [[c:gp35-running]]",
+      "zoom": {
+        "at": 6.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1338-1362.webm",
+      "from": 12.0,
+      "seconds": 11.0,
+      "transition": "whip",
+      "say": "主堡倒下。三十五殺，最後三殺人在泉水。換你：拿到寶石手套的剛普朗克，敢不敢整場待在家開大？ [[c:gp35-game]] [[c:gp35-footage]]",
+      "sub": "*35 殺*，最後三殺人在 *泉水*。*換你敢不敢？* [[c:gp35-game]] [[c:gp35-footage]]"
+    }
+  ]
+}
