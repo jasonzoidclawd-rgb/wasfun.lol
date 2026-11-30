@@ -3102,5 +3102,13 @@
     "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467444033 mel 752-782 and 1588-1616 (follow) and 1604-1616 --at 10750,10650 (fixed, salvaged after the replay froze) --score --calib 465962271 in the 16.23.841 game copy, copied to .shorts-review/mel-2623/media/clips/ml-t752-782.webm (29.96 s), ml-t1588-1616.webm (27.98 s), ml-t1604-1616.webm (11.89 s). Starts checked against the clock: 12:55 at clip 23.2 s (752 clip), 26:51 at clip 22.9 s (1588 clip) and at clip 7.0 s (1604 clip). The follow camera breaks into the end-of-game view after about clip 26 s of the 1588 clip. Frame 0 of each clip is stale. The blue outer turret fell at 780.1 s (timeline), after Mel's death. Player names off.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "gs-hp",
+    "text": "同一場（467440521）回放畫面，斯溫自己的血條（帶他頭像的那條）在 1194.5–1199 秒約 86%–98%，1199–1203 秒掉到約 38%–46%，1205.5–1218.5 秒回到並維持在約 79%–97%，1220.5–1233 秒約 82%–98%；1074.5–1115.5 秒（另一段）約 86%–100%。影片只在 1194.5–1199 和 1208–1214 秒這兩段說「血量一直在八成以上」。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Measured 2026-12-01 from the zh_TW replay clips .shorts-review/giantswain-2623/media/clips/sw-t1194-1234.webm, sw-t1062-1100.webm, sw-t1100-1124.webm (recorded with scripts/replay_follow.py, see gs-footage): two frames a second, OpenCV template match of Swain's portrait next to his health bar (score >= 0.6), then the share of the bar's width filled red (session scratchpad script swainhp.py, our own code, one implementation). Spot-checked by eye at 1206 s (about 85-90%, a white shield segment after the red). One reading of 19% at 1219.0 s is not his health: checked by eye, the inhibitor-respawn banner covers his bar in that frame. Which enemies hit him in the window and how much damage he took there is not measured; the video does not say how many enemies.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]
