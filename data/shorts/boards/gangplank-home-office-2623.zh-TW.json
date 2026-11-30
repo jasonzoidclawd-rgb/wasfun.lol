@@ -14,6 +14,7 @@
   },
   "clip_starts": {
     "clips/gp-home-t1326-1344.webm": 1326.6,
+    "clips/gp-victims-t1326-1344.webm": 1326.3,
     "clips/gp-t87-104.webm": 87.6,
     "clips/gp-t326-340.webm": 326.5,
     "clips/gp-t617-630.webm": 617.0,
@@ -22,6 +23,7 @@
     "clips/gp-t823-843.webm": 823.5,
     "clips/gp-t993-1008.webm": 993.5,
     "clips/gp-home-t1028-1040.webm": 1028.0,
+    "clips/gp-victims-t1028-1040.webm": 1027.85,
     "clips/gp-t1028-1044.webm": 1028.0,
     "clips/gp-t1204-1221.webm": 1204.8,
     "clips/gp-t1237-1260.webm": 1237.8,
@@ -72,11 +74,11 @@
       "kind": "clip",
       "clip": "clips/gp-home-t1326-1344.webm",
       "from": 2.0,
-      "seconds": 4.5,
-      "say": "剛普朗克站在自家泉水，擊殺播報照樣跳出來 [[c:gp35-footage]]",
-      "sub": "人在 *泉水*，擊殺照樣跳出來 [[c:gp35-footage]]",
+      "seconds": 2.5,
+      "say": "剛普朗克站在自家泉水 [[c:gp35-footage]]",
+      "sub": "人在 *泉水* [[c:gp35-footage]]",
       "zoom": {
-        "at": 3.3,
+        "at": 0.6,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -86,12 +88,20 @@
     },
     {
       "kind": "clip",
+      "clip": "clips/gp-victims-t1326-1344.webm",
+      "from": 4.8,
+      "seconds": 3.0,
+      "say": "一萬一千多單位外，波比倒下 [[c:gp35-home]] [[c:gp35-footage]]",
+      "sub": "*11,000+* 單位外：*波比* 倒下 [[c:gp35-home]] [[c:gp35-footage]]"
+    },
+    {
+      "kind": "clip",
       "clip": "clips/gp-home-t1326-1344.webm",
-      "from": 6.5,
-      "seconds": 4.0,
-      "sub": "*雙殺* [[c:gp35-footage]]",
+      "from": 7.5,
+      "seconds": 1.1,
+      "sub": "人還在 *泉水* [[c:gp35-footage]]",
       "zoom": {
-        "at": 0.1,
+        "at": 0.0,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -101,13 +111,21 @@
     },
     {
       "kind": "clip",
+      "clip": "clips/gp-victims-t1326-1344.webm",
+      "from": 8.9,
+      "seconds": 3.0,
+      "say": "雙殺 [[c:gp35-footage]]",
+      "sub": "*雙殺* [[c:gp35-footage]]"
+    },
+    {
+      "kind": "clip",
       "clip": "clips/gp-home-t1326-1344.webm",
-      "from": 10.5,
-      "seconds": 5.0,
+      "from": 11.6,
+      "seconds": 3.9,
       "say": "三殺，人還是在泉水 [[c:gp35-footage]]",
-      "sub": "*三殺*，人還在泉水 [[c:gp35-footage]]",
+      "sub": "*三殺*，人還在 *泉水* [[c:gp35-footage]]",
       "zoom": {
-        "at": 0.1,
+        "at": 0.0,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -304,12 +322,43 @@
       "kind": "clip",
       "clip": "clips/gp-home-t1028-1040.webm",
       "from": 4.0,
-      "seconds": 7.5,
+      "seconds": 3.0,
       "transition": "whip",
-      "say": "十七分鐘，剛普朗克又站在泉水，第二十五殺 [[c:gp35-running]] [[c:gp35-footage]]",
-      "sub": "17:16 人在 *泉水*，第 *25* 殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "say": "十七分鐘，又站在泉水 [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "17:16 人在 *泉水* [[c:gp35-running]] [[c:gp35-footage]]",
       "zoom": {
-        "at": 3.2,
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1028-1040.webm",
+      "from": 7.15,
+      "seconds": 2.5,
+      "say": "第二十五殺，維迦倒下 [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "第 *25* 殺：*維迦* 倒下 [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 9.5,
+      "seconds": 2.0,
+      "sub": "人還在 *泉水* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
         "scale": 1.8,
         "focus": [
           0.5,
