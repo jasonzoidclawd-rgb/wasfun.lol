@@ -13,6 +13,7 @@
     "under_voice": 0.55
   },
   "clip_starts": {
+    "clips/ez-t1072-1110.webm": 1072.0,
     "clips/ez-t1180-1218.webm": 1180.0,
     "clips/ez-t112-150.webm": 112.0,
     "clips/ez-t212-250.webm": 212.0,
@@ -61,25 +62,17 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "clips/ez-t1180-1218.webm",
-      "from": 8.33,
+      "clip": "clips/ez-t1072-1110.webm",
+      "from": 10.3,
       "seconds": 5.0,
-      "say": "伊澤瑞爾拿到彈跳蜜蜂，這場三十殺？！ [[c:ez30-pick]] [[c:ez30-game]]",
-      "sub": "拿到 *彈跳蜜蜂*，這場 *30 殺？！* [[c:ez30-pick]] [[c:ez30-game]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "clips/ez-t1180-1218.webm",
-      "from": 13.33,
-      "seconds": 7.4,
-      "say": "最後這波三殺，就是第二十八到第三十殺 [[c:ez30-kills]]",
-      "sub": "*三殺*：第 28、29、*30* 殺 [[c:ez30-kills]]",
+      "say": "伊澤瑞爾拿到彈跳蜜蜂，連彈兩下收掉，這場三十殺？！ [[c:ez30-pick]] [[c:ez30-bounce-seen]] [[c:ez30-game]]",
+      "sub": "*彈跳蜜蜂* 連彈兩下，這場 *30 殺？！* [[c:ez30-pick]] [[c:ez30-bounce-seen]] [[c:ez30-game]]",
       "zoom": {
-        "at": 0.4,
-        "scale": 2.4,
+        "at": 1.2,
+        "scale": 2.0,
         "focus": [
-          0.5,
-          0.22
+          0.78,
+          0.2
         ]
       }
     },
@@ -214,27 +207,11 @@
       "kind": "clip",
       "clip": "clips/ez-t662-700.webm",
       "from": 21.37,
-      "seconds": 4.5,
+      "seconds": 4.8,
       "sub": "*雙殺*：第 *17* 殺 [[c:ez30-running]]",
       "zoom": {
         "at": 1.8,
         "scale": 2.4,
-        "focus": [
-          0.5,
-          0.22
-        ]
-      }
-    },
-    {
-      "kind": "clip",
-      "clip": "clips/ez-t662-700.webm",
-      "from": 25.87,
-      "seconds": 3.0,
-      "say": "順手拆掉這場第一座塔 [[c:ez30-buildings]]",
-      "sub": "這場 *第一座塔* [[c:ez30-buildings]]",
-      "zoom": {
-        "at": 0.2,
-        "scale": 1.6,
         "focus": [
           0.5,
           0.22
@@ -248,7 +225,7 @@
       "seconds": 8.0,
       "transition": "whip",
       "say": "十四分半，三十一秒內五殺 [[c:ez30-kills]]",
-      "sub": "14:30，*31 秒* 內 *5 殺* [[c:ez30-kills]]"
+      "sub": "14:30 起，*31 秒* 內 *5 殺* [[c:ez30-kills]]"
     },
     {
       "kind": "clip",
@@ -322,7 +299,7 @@
       "seconds": 9.4,
       "transition": "whip",
       "say": "這張卡這版才被砍，Riot 說傷害超出預期。彈出去那一下，從原始傷害的五成到十成，改成六成 [[c:ez30-bees-notes-zh]] [[c:ez30-bees-file]]",
-      "sub": "26.23：彈跳傷害 *50-100%* 改成 *60%* [[c:ez30-bees-notes-zh]] [[c:ez30-bees-file]]"
+      "sub": "彈跳傷害 *50-100%* 改成 *60%* [[c:ez30-bees-notes-zh]] [[c:ez30-bees-file]]"
     },
     {
       "kind": "clip",
@@ -347,12 +324,37 @@
     },
     {
       "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 8.33,
+      "seconds": 5.0,
+      "say": "最後一波",
+      "sub": "最後一波",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 13.33,
+      "seconds": 7.4,
+      "say": "三殺，第二十八到第三十殺 [[c:ez30-kills]]",
+      "sub": "*三殺*：第 28、29、*30* 殺 [[c:ez30-kills]]",
+      "zoom": {
+        "at": 0.4,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
       "clip": "clips/ez-t1200-1237.webm",
       "from": 27.5,
       "seconds": 9.4,
       "transition": "whip",
       "say": "三十殺，十萬兩千傷害，全場最高。第一張就拿彈跳蜜蜂，換你，選不選？ [[c:ez30-game]] [[c:ez30-pick]]",
-      "sub": "*30 殺*、*102,385* 傷害，*換你選不選？* [[c:ez30-game]] [[c:ez30-pick]]",
+      "sub": "*30 殺*，全場最高 *102,385* 傷害。*換你選不選？* [[c:ez30-game]] [[c:ez30-pick]]",
       "build": {
         "title": "最終出裝 [[c:ez30-build-zh]]",
         "items": [

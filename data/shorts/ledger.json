@@ -2726,5 +2726,13 @@
     "source_ref": "Item ids from ez30-build (replay file ITEM0-5 = 3042, 3036, 3508, 3031, 2517, 3008). zh-TW names: public/data/items.json name_zh_TW for 3036, 3508, 3031, 2517, 3008; 3042 is absent there, so 終極魔劍 is from CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3042, read 2026-11-30 (the five other names match that file too).",
     "checked_at": "2026-11-30",
     "patch": "26.23"
+  },
+  {
+    "id": "ez30-bounce-seen",
+    "text": "The owner, who played Ezreal in this game, on 2026-11-30: 「ez那場18:03-18:05 凱爾被連續彈兩死了」 (at 18:03 to 18:05 one enemy champion was hit by the bounce twice in a row and died). This is the only place in the film where the bounce is pointed at; 'twice' is the owner's count, not ours. What supports it: Riot's timeline has exactly one champion death between 18:03 and 18:06, at 1085.75 s, killer Ezreal (his kill 26), one assist. In our en_US recording of 1072-1110 a round orange bee model lands on that target between clip seconds 11.7 and 13.9 (game 1083.7 to 1085.9), read from frames at 8 per second; we could not count the landings reliably (at least two, possibly three). In Riot's 16.23 kiwi.bin the particle BouncingBees_Mis is the only bee-augment particle that uses a bee creature model (MalzaharVoidling_Skin18_Q.skn); the BEES!!! particles use a hive mesh and small bee sprites. Of the ten players only Ezreal has Bouncing Bees (roster id 3048) in Riot's end-of-game stats; the assisting teammate and one enemy have BEES!!! (3086), so some of the small bees on screen in this fight can be theirs. Not known: which of Ezreal's attacks or abilities started each bounce, and the quest level he had at this point. The game's own banner for this kill names the champion killed from clip second 15.5 to 17.5, so a scene that zooms here must end before 15.5. The film never names the champion.",
+    "source_kind": "owner_in_game",
+    "source_ref": "owner's message in the project thread 2026-11-30 10:41 Taipei; Riot match timeline and end-of-game stats for TW2-467198836 (.shorts-review/extreme3/timeline-467198836.json, detail-467198836.json; champion ids, times and augment ids only); our en_US recording clips-follow-en_US/467198836/ezreal-t1072-1110; CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json (particle asset lists)",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
   }
 ]
