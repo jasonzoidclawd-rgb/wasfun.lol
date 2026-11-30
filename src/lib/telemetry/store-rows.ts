@@ -38,6 +38,37 @@ export interface StoreParticipantRow {
   // Only on rows that sent it, so a database without the column still takes
   // older uploads (migration 20261128_telemetry_largest_crit.sql).
   largest_critical_strike?: number;
+  // Same rule (migration 20261130_telemetry_multikills_damage_split.sql).
+  double_kills?: number;
+  triple_kills?: number;
+  quadra_kills?: number;
+  penta_kills?: number;
+  physical_damage_to_champions?: number;
+  magic_damage_to_champions?: number;
+  true_damage_to_champions?: number;
+}
+
+// Columns a row names only when its upload sent the number.
+const SENT_ONLY_COLUMNS = {
+  largestCriticalStrike: "largest_critical_strike",
+  doubleKills: "double_kills",
+  tripleKills: "triple_kills",
+  quadraKills: "quadra_kills",
+  pentaKills: "penta_kills",
+  physicalDamageToChampions: "physical_damage_to_champions",
+  magicDamageToChampions: "magic_damage_to_champions",
+  trueDamageToChampions: "true_damage_to_champions",
+} as const;
+
+function sentOnly(stats: SafeMatchExport["participants"][number]["stats"]): Partial<StoreParticipantRow> {
+  const row: Partial<StoreParticipantRow> = {};
+  for (const [field, column] of Object.entries(SENT_ONLY_COLUMNS) as Array<
+    [keyof typeof SENT_ONLY_COLUMNS, (typeof SENT_ONLY_COLUMNS)[keyof typeof SENT_ONLY_COLUMNS]]
+  >) {
+    const value = stats[field];
+    if (value !== undefined) row[column] = value;
+  }
+  return row;
 }
 
 export interface StoreRoundRow {
@@ -99,9 +130,7 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         time_ccing_others: participant.stats.timeCcingOthers ?? null,
         gold_earned: participant.stats.goldEarned ?? null,
         champ_level: participant.stats.champLevel ?? null,
-        ...(participant.stats.largestCriticalStrike === undefined
-          ? {}
-          : { largest_critical_strike: participant.stats.largestCriticalStrike }),
+        ...sentOnly(participant.stats),
       });
     }
     for (const round of match.contributorRounds ?? []) {

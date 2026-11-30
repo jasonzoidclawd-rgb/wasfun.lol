@@ -34,6 +34,15 @@ export interface SafeMatchExport {
       champLevel?: number;
       /** The biggest single critical strike; the game page has no total crit damage. */
       largestCriticalStrike?: number;
+      /** Multikill counts from the client's game page. */
+      doubleKills?: number;
+      tripleKills?: number;
+      quadraKills?: number;
+      pentaKills?: number;
+      /** `damageToChampions` split by damage type. */
+      physicalDamageToChampions?: number;
+      magicDamageToChampions?: number;
+      trueDamageToChampions?: number;
     };
   }>;
   /**
