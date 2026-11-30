@@ -1,0 +1,94 @@
+{
+  "header": [
+    "*12 秒三殺* [[c:sk-kills]]",
+    "心鋼起來 [[c:sk-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/quest-steel-your-heart",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/sk-t676-704.webm": 676.0,
+    "clips/sk-t1294-1306.webm": 1294.0
+  },
+  "kills": {
+    "claim": "sk-kills",
+    "times": [
+      683.9,
+      686.7,
+      695.7
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 4.5,
+      "seconds": 5.0,
+      "say": "史加納十二秒內連殺三個 [[c:sk-kills]] [[c:sk-footage]]",
+      "sub": "*12 秒*連殺*三個* [[c:sk-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 9.5,
+      "seconds": 6.0,
+      "graphic": {
+        "image": "img/quest_steelyourheart_large.png",
+        "text": "雄心之鋼 300 層 → 層數 ×3 [[c:sk-quest]]",
+        "at": 0.3
+      },
+      "say": "身上是心鋼起來：雄心之鋼疊到三百層，層數直接乘三倍 [[c:sk-quest]]",
+      "sub": "*心鋼起來*：300 層以上，層數 *×3* [[c:sk-quest]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 15.5,
+      "seconds": 5.0,
+      "graphic": {
+        "image": "items/2501.png",
+        "text": "狂霸血甲：額外生命 2.5% 變攻擊 [[c:sk-items]]",
+        "at": 0.3
+      },
+      "say": "再配狂霸血甲，額外生命越多，攻擊越高 [[c:sk-items]] [[c:sk-build]]",
+      "sub": "*狂霸血甲*：生命越多，攻擊越高 [[c:sk-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t676-704.webm",
+      "from": 20.5,
+      "seconds": 4.5,
+      "say": "整場二十二殺，十人最多 [[c:sk-game]]",
+      "sub": "整場 *22 殺*，十人最多 [[c:sk-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sk-t1294-1306.webm",
+      "from": 5.0,
+      "seconds": 6.5,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/quest_steelyourheart_large.png",
+          "rarity": "gold",
+          "name": "心鋼起來",
+          "text": "任務：擁有 300 層以上的雄心之鋼。獎勵：雄心之鋼堆層乘以 3 倍。 [[c:sk-quest]]"
+        }
+      ],
+      "say": "心鋼起來配史加納，你會拿嗎？留言告訴我",
+      "sub": "*心鋼起來*配史加納，你會拿嗎？"
+    }
+  ]
+}

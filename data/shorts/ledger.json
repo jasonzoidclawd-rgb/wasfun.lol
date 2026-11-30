@@ -3230,5 +3230,21 @@
     "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467444033 mel 752-782 1588-1616 and 1604-1616 --at 10750,10650 --score --calib 465962271 --locale en_US in the 16.23.841 game copy, copied to .shorts-review/mel-2623/media/clips/ml-t*-en.webm (1588-1616 salvaged after the replay froze: 28.5 s). Frames compared side by side with the zh_TW clips at 2 per second over clip 20-24 (752) and 5-9 (1604): same picture frame for frame, banners at the same frames in each language.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "sk-footage",
+    "text": "同一場（467452130）的繁中（zh_TW）回放錄影，畫面上看到的：676–704 秒鏡頭跟著史加納，畫面上依序出現擊殺公告（片中約 8 秒）、「雙殺」（約 13.5 秒）、「三連殺」（約 19.5 秒）；1294–1306 秒紅方主堡在片中約 8.5 秒起爆炸。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467452130 skarner <window> --score --calib 465962271, one window per launch, in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467452130/, copied to .shorts-review/skarner-2623/media/clips/sk-t<start>-<end>.webm; 676-704 salvaged at 28.58 s). Clip starts checked against the game's banners sampled at 2 fps: kill banner at clip 8.0 s (timeline 683.9), 雙殺 at 13.5 s (queued behind the previous banner), 三連殺 at 19.5 s (695.7); in the 1216 clip kill at 8.0 (1224.0) and 雙殺 at 14.0 (1229.9); in the 720 clip 已經暴走了 at 8.5 (728.5). So starts are within 0.5 s of the window start. 1294 clip sampled at 2 fps: the pink-red nexus breaks from clip 8.5 s; Skarner's team (blue) won per sk-game. Player names off; banners name champions only.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-footage-en",
+    "text": "English (en_US) replay recording of game 467452130, made 2026-12-01; what the frames show: in 676-704 the camera follows Skarner, with 'Skarner has slain …' at about clip 8 s, 'DOUBLE KILL' from about 13 s and 'TRIPLE KILL' at about 20-21 s; in 1294-1306 the red nexus breaks.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467452130 skarner <window> --score --calib 465962271 --locale en_US, one window per launch, copied to .shorts-review/skarner-2623/media/clips/sk-t*-en.webm. 676-704 sampled at 1 fps: frames 0-8 match the zh_TW clip picture for picture and the kill banner appears at 8 s in both, so starts agree within about 1 s. Banners name champions, not players.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]
