@@ -69,6 +69,11 @@ pub struct Settings {
     pub teammate_scores: bool,
     /// When the build card shows over the game (`BuildCardMode`).
     pub build_card: BuildCardMode,
+    /// The key that hides and shows the overlay, as an accelerator from
+    /// `visibility::HIDE_KEYS`; anything else reads as the default
+    /// (`visibility::hide_key`). Kept as text so a key a later version
+    /// offers never makes an older version drop the whole file.
+    pub hide_key: String,
 }
 
 impl Default for Settings {
@@ -80,6 +85,7 @@ impl Default for Settings {
             import_item_sets: true,
             teammate_scores: true,
             build_card: BuildCardMode::Auto,
+            hide_key: crate::visibility::SHORTCUT_KEY.to_string(),
         }
     }
 }
@@ -190,6 +196,7 @@ mod tests {
             import_item_sets: false,
             teammate_scores: false,
             build_card: BuildCardMode::Hidden,
+            hide_key: "PageDown".to_string(),
         };
 
         let saved = state.set(wanted.clone()).unwrap();

@@ -13,8 +13,12 @@
 //! moving the cursor in a browser or an editor), so the key is held only while
 //! a Mayhem champion select or game is on and let go the rest of the time; the
 //! tray item works at any time.
+//!
+//! The player picks the key from a short list in the tray (`HIDE_KEYS`), kept
+//! in `settings.json`; a key the list does not have reads as Home.
 
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Mutex;
 
 use crate::detection::GameDetection;
 use crate::lcu::NormalizedGameflowPhase;
@@ -23,6 +27,69 @@ use tauri::{AppHandle, Manager, Wry};
 
 /// The default key. League has no binding on Home as far as we know (unverified).
 pub const SHORTCUT_KEY: &str = "Home";
+
+/// Whether players may pick the key. Off until membership exists: picking the
+/// key is planned as a member feature (owner decision 2026-11-30) and the
+/// overlay cannot yet tell a member from anyone else. While off, the tray has
+/// no line for it and a key written into `settings.json` by hand is ignored,
+/// so everyone gets Home.
+pub const KEY_CHOICE_ON: bool = false;
+
+/// The keys the tray offers, as (accelerator, name shown), in the order a
+/// click steps through them; the first is the default. Home, End, Page Up and
+/// Page Down are Fn + an arrow on a Mac keyboard without them; Ctrl+Shift+H
+/// needs no Fn anywhere. Whether League uses any of them is unverified.
+pub const HIDE_KEYS: &[(&str, &str)] = &[
+    (SHORTCUT_KEY, "Home"),
+    ("End", "End"),
+    ("PageUp", "Page Up"),
+    ("PageDown", "Page Down"),
+    ("Control+Shift+H", "Ctrl+Shift+H"),
+];
+
+/// The accelerator a saved setting stands for: one of `HIDE_KEYS`, else Home.
+pub fn hide_key(saved: &str) -> &'static str {
+    HIDE_KEYS
+        .iter()
+        .find(|(accelerator, _)| *accelerator == saved)
+        .map_or(SHORTCUT_KEY, |(accelerator, _)| accelerator)
+}
+
+/// The key after `saved` in the tray's list, wrapping to the first.
+pub fn next_hide_key(saved: &str) -> &'static str {
+    let current = hide_key(saved);
+    let index = HIDE_KEYS.iter().position(|(accelerator, _)| *accelerator == current).unwrap_or(0);
+    HIDE_KEYS[(index + 1) % HIDE_KEYS.len()].0
+}
+
+/// The name players see for an accelerator.
+pub fn key_name(accelerator: &str) -> &'static str {
+    let current = hide_key(accelerator);
+    HIDE_KEYS
+        .iter()
+        .find(|(candidate, _)| *candidate == current)
+        .map_or("Home", |(_, name)| name)
+}
+
+/// The tray line that changes the key: the key now, and that a click picks the next.
+pub fn key_menu_label(saved: &str) -> String {
+    format!("Hide key: {} (click: {})", key_name(saved), key_name(next_hide_key(saved)))
+}
+
+/// The key in force: the player's pick when picking is on, else Home.
+pub fn key_in_force(choice_on: bool, saved: &str) -> &'static str {
+    if choice_on {
+        hide_key(saved)
+    } else {
+        SHORTCUT_KEY
+    }
+}
+
+/// The key the app listens for now.
+pub fn current_key(app: &AppHandle) -> &'static str {
+    app.try_state::<crate::settings::SettingsState>()
+        .map_or(SHORTCUT_KEY, |state| key_in_force(KEY_CHOICE_ON, &state.get().hide_key))
+}
 
 #[derive(Default)]
 pub struct OverlayVisibility(AtomicBool);
@@ -44,9 +111,9 @@ pub fn may_show(wanted: bool, hidden: bool) -> bool {
 }
 
 /// The tray item's text: what a click does now, and the key that does it.
-pub fn menu_label(hidden: bool) -> String {
+pub fn menu_label(hidden: bool, key: &str) -> String {
     let action = if hidden { "Show overlay" } else { "Hide overlay" };
-    format!("{action} ({SHORTCUT_KEY})")
+    format!("{action} ({})", key_name(key))
 }
 
 /// The tray item, kept to change its text after a toggle.
@@ -66,7 +133,7 @@ pub fn toggle(app: &AppHandle) {
     };
     let hidden = state.toggle();
     if let Some(item) = app.try_state::<ToggleItem>() {
-        let _ = item.0.set_text(menu_label(hidden));
+        let _ = item.0.set_text(menu_label(hidden, current_key(app)));
     }
     if hidden {
         for label in ["overlay", crate::champ_select_window::PANEL_WINDOW] {
@@ -89,26 +156,64 @@ pub fn key_wanted(detection: &GameDetection) -> bool {
         )
 }
 
-/// Whether the app holds the key right now.
-static KEY_HELD: AtomicBool = AtomicBool::new(false);
+/// The key the app holds right now, if any. Only the detection loop touches
+/// it: registering waits on the main thread on macOS, so the tray (which runs
+/// there) only saves the new key and the next poll swaps it in.
+static KEY_HELD: Mutex<Option<&'static str>> = Mutex::new(None);
 
-/// Holds the key while `wanted` and lets it go otherwise; called on every
-/// detection poll. A key another program holds is logged and skipped (and tried
-/// again on the next poll); the tray item keeps working.
+/// Holds the picked key while `wanted` and lets it go otherwise; called on
+/// every detection poll, so a key changed in the tray is taken within one
+/// poll. A key another program holds is logged and skipped (and tried again
+/// on the next poll); the tray item keeps working.
 pub fn sync_shortcut(app: &AppHandle, wanted: bool) {
+    hold(app, wanted.then(|| current_key(app)));
+}
+
+/// Picks the next key in the list and saves it; the detection loop takes it
+/// up. Returns the saved accelerator, or None if it could not be saved.
+pub fn change_key(app: &AppHandle) -> Option<&'static str> {
+    if !KEY_CHOICE_ON {
+        return None;
+    }
+    let state = app.try_state::<crate::settings::SettingsState>()?;
+    let settings = state.get();
+    let next = next_hide_key(&settings.hide_key);
+    state
+        .set(crate::settings::Settings {
+            hide_key: next.to_string(),
+            ..settings
+        })
+        .ok()?;
+    if let Some(item) = app.try_state::<ToggleItem>() {
+        let _ = item.0.set_text(menu_label(is_hidden(app), next));
+    }
+    Some(next)
+}
+
+/// Makes the held key `wanted`: lets go of any other key first.
+fn hold(app: &AppHandle, wanted: Option<&'static str>) {
     use tauri_plugin_global_shortcut::GlobalShortcutExt;
-    if wanted == KEY_HELD.load(Ordering::Relaxed) {
+    let Ok(mut held) = KEY_HELD.lock() else {
+        return;
+    };
+    if *held == wanted {
         return;
     }
     let shortcuts = app.global_shortcut();
-    let result = if wanted {
-        shortcuts.register(SHORTCUT_KEY)
-    } else {
-        shortcuts.unregister(SHORTCUT_KEY)
-    };
-    match result {
-        Ok(()) => KEY_HELD.store(wanted, Ordering::Relaxed),
-        Err(error) => eprintln!("Could not change the {SHORTCUT_KEY} key for hiding the overlay: {error}"),
+    if let Some(old) = *held {
+        match shortcuts.unregister(old) {
+            Ok(()) => *held = None,
+            Err(error) => {
+                eprintln!("Could not let go of the {old} key for hiding the overlay: {error}");
+                return;
+            }
+        }
+    }
+    if let Some(key) = wanted {
+        match shortcuts.register(key) {
+            Ok(()) => *held = Some(key),
+            Err(error) => eprintln!("Could not take the {key} key for hiding the overlay: {error}"),
+        }
     }
 }
 
@@ -161,7 +266,51 @@ mod tests {
 
     #[test]
     fn the_tray_text_names_the_action_and_the_key() {
-        assert_eq!(menu_label(false), "Hide overlay (Home)");
-        assert_eq!(menu_label(true), "Show overlay (Home)");
+        assert_eq!(menu_label(false, "Home"), "Hide overlay (Home)");
+        assert_eq!(menu_label(true, "Home"), "Show overlay (Home)");
+        assert_eq!(menu_label(false, "Control+Shift+H"), "Hide overlay (Ctrl+Shift+H)");
+    }
+
+    #[test]
+    fn home_is_the_default_and_an_unknown_key_reads_as_home() {
+        assert_eq!(HIDE_KEYS[0].0, SHORTCUT_KEY);
+        assert_eq!(crate::settings::Settings::default().hide_key, SHORTCUT_KEY);
+        assert_eq!(hide_key(""), "Home");
+        assert_eq!(hide_key("F13"), "Home");
+        assert_eq!(hide_key("PageDown"), "PageDown");
+        // A settings file from before the choice existed keeps Home.
+        let old = crate::settings::parse_settings(r#"{"overlay_enabled": true}"#);
+        assert_eq!(hide_key(&old.hide_key), "Home");
+    }
+
+    #[test]
+    fn a_click_steps_through_every_key_and_back() {
+        let mut key = SHORTCUT_KEY;
+        let mut seen = Vec::new();
+        for _ in 0..HIDE_KEYS.len() {
+            seen.push(key);
+            key = next_hide_key(key);
+        }
+        assert_eq!(seen, ["Home", "End", "PageUp", "PageDown", "Control+Shift+H"]);
+        assert_eq!(key, SHORTCUT_KEY);
+        assert_eq!(next_hide_key("garbage"), "End");
+        assert_eq!(key_menu_label("Home"), "Hide key: Home (click: End)");
+        assert_eq!(key_menu_label("Control+Shift+H"), "Hide key: Ctrl+Shift+H (click: Home)");
+    }
+
+    #[test]
+    fn while_the_choice_is_off_everyone_gets_home() {
+        assert_eq!(key_in_force(false, "PageDown"), "Home");
+        assert_eq!(key_in_force(false, "Control+Shift+H"), "Home");
+        assert_eq!(key_in_force(true, "PageDown"), "PageDown");
+        assert_eq!(key_in_force(true, "nonsense"), "Home");
+    }
+
+    #[test]
+    fn every_offered_key_is_a_valid_shortcut() {
+        use tauri_plugin_global_shortcut::Shortcut;
+        for (accelerator, _) in HIDE_KEYS {
+            assert!(accelerator.parse::<Shortcut>().is_ok(), "{accelerator}");
+        }
     }
 }

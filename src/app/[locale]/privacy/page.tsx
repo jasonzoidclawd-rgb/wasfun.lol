@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { CONTACT_EMAIL, PRIVACY_LAST_UPDATED } from "@/lib/site";
+import { feedbackEmailEnabled, feedbackPublicEnabled } from "@/lib/feedback/store";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
@@ -40,6 +41,10 @@ export default async function PrivacyPage({
       {SECTIONS.map((n) => (
         <LegalSection key={n} heading={t(`s${n}Title`)}>
           {t(`s${n}Body`, { email: CONTACT_EMAIL })}
+          {/* What the report form offers right now: said here whenever the form asks for it. */}
+          {n === 9 ? <p className="mt-2">{t("s9Status")}</p> : null}
+          {n === 9 && feedbackPublicEnabled() ? <p className="mt-2">{t("s9Public")}</p> : null}
+          {n === 9 && feedbackEmailEnabled() ? <p className="mt-2">{t("s9Email")}</p> : null}
           {n === 4 ? (
             // AdSense policy: third-party cookie disclosure + ad settings opt-out.
             <p className="mt-2">
