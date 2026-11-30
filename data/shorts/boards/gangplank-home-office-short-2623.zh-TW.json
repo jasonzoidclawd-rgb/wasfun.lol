@@ -1,0 +1,156 @@
+{
+  "header": [
+    "當剛普朗克拿到",
+    "寶石手套 [[c:gp35-augments-zh]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/jeweled-gauntlet",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/gp-home-t1326-1344.webm": 1326.6,
+    "clips/gp-home-t1028-1040.webm": 1028.0,
+    "clips/gp-t1338-1362.webm": 1338.0
+  },
+  "kills": {
+    "claim": "gp35-kills",
+    "times": [
+      93.592,
+      97.167,
+      270.156,
+      331.376,
+      333.817,
+      385.656,
+      403.007,
+      443.143,
+      454.025,
+      541.39,
+      621.434,
+      623.04,
+      660.65,
+      676.595,
+      681.942,
+      757.958,
+      757.958,
+      761.972,
+      828.031,
+      837.088,
+      914.807,
+      953.847,
+      998.194,
+      1001.772,
+      1035.562,
+      1150.297,
+      1210.838,
+      1212.475,
+      1214.384,
+      1224.611,
+      1243.838,
+      1252.993,
+      1332.573,
+      1335.715,
+      1336.216
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 2.0,
+      "seconds": 4.5,
+      "say": "剛普朗克站在自家泉水，擊殺播報照樣跳出來 [[c:gp35-footage]]",
+      "sub": "人在 *泉水*，擊殺照樣跳出來 [[c:gp35-footage]]",
+      "zoom": {
+        "at": 3.3,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 6.5,
+      "seconds": 4.0,
+      "sub": "*雙殺* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 10.5,
+      "seconds": 5.0,
+      "say": "三殺，人還是在泉水 [[c:gp35-footage]]",
+      "sub": "*三殺*，人還在泉水 [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 4.0,
+      "seconds": 4.5,
+      "transition": "whip",
+      "say": "倒帶到十七分鐘，人已經在泉水，第二十五殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "17:16 人在 *泉水*，第 *25* 殺 [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 8.5,
+      "seconds": 4.0,
+      "say": "關鍵是寶石手套：技能也能暴擊 [[c:gp35-augments-zh]]",
+      "sub": "*寶石手套*：技能可以 *暴擊* [[c:gp35-augments-zh]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      },
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
+        "text": "你的技能可以造成暴擊 [[c:gp35-augments-zh]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1338-1362.webm",
+      "from": 15.0,
+      "seconds": 8.5,
+      "transition": "whip",
+      "say": "主堡倒下。三十五殺，最後三殺人在泉水。換你：敢不敢整場待在家開大？ [[c:gp35-game]] [[c:gp35-footage]]",
+      "sub": "*35 殺*，最後三殺人在 *泉水*。*換你敢不敢？* [[c:gp35-game]] [[c:gp35-footage]]"
+    }
+  ]
+}
