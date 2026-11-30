@@ -2667,7 +2667,7 @@
     "id": "ez30-card-en",
     "text": "The three cards on Ezreal's first augment screen after the reroll, Riot's English text. Ultimate Revolution (prismatic, Speed): Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death). Bouncing Bees (prismatic, Damage): After using an ability, your next attack bounces to the nearest enemy. QUEST: Bounce attacks onto enemy Champions. REWARD: Gain +30AD and an extra bounce per Quest Level. Ultra Hydra (prismatic, Quest and Damage): Gain a Tiamat when completing a Hydra Item. QUEST: Gain Ravenous Hydra, Profane Hydra and Titanic Hydra. REWARD: Gain Ultra Hydra.",
     "source_kind": "riot_game_data",
-    "source_ref": "Card text: public/data/game-tooltips/en.json augments.ARAM_UltimateRevolution, BouncingBees (ADPerMilestone 30), Quest_UltraHydra, the same tooltip key the Tahm Kench English cut used. Rarity, tags and icon paths: CommunityDragon latest plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json read 2026-11-30: id 1088 kPrismatic [kSpeed], 3048 kPrismatic [kDamage], 2141 kPrismatic [kQuest, kDamage] (2005 Triggered Inferno kPrismatic [kDamage]). GAP: Riot's files hold a second English string for Bouncing Bees (data/internal/augment-base-catalog.json effectTextByLocale.en.desc: 'After casting an ability, your next Attack bounces to the nearest enemy … Gain +30 Attack Damage and an extra bounce per Quest Level'); which of the two the pick screen draws was not checked in game. How many quest levels Ezreal reached is not in any data we have.",
+    "source_ref": "Card text: public/data/game-tooltips/en.json augments.ARAM_UltimateRevolution, BouncingBees (ADPerMilestone 30), Quest_UltraHydra, the same tooltip key the Tahm Kench English cut used. Rarity, tags and icon paths: CommunityDragon latest plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json read 2026-11-30: id 1088 kPrismatic [kSpeed], 3048 kPrismatic [kDamage], 2141 kPrismatic [kQuest, kDamage] (2005 Triggered Inferno kPrismatic [kDamage]). GAP: Riot's files hold a second English string for Bouncing Bees (data/internal/augment-base-catalog.json effectTextByLocale.en.desc: 'After casting an ability, your next Attack bounces to the nearest enemy … Gain +30 Attack Damage and an extra bounce per Quest Level'); which of the two the pick screen draws was not checked in game. How many quest levels Ezreal reached is not in any data we have. Resolved from the file 2026-11-30: kiwi.bin.json AugmentData BouncingBees DescriptionTra is BouncingBees_Description, the second string, so the pick card draws that one and this board's card uses the hover-tooltip wording instead (see ez30-card-zh); still not checked in game.",
     "checked_at": "2026-11-30",
     "patch": "26.23"
   },
@@ -2683,7 +2683,47 @@
     "id": "ez30-bees-notes",
     "text": "Riot's patch 26.23 notes list one change to Bouncing Bees, in Riot's words: Basic Attack Damage Percent: 50 - 100% ⇒ 60%.",
     "source_kind": "riot_notes",
-    "source_ref": "Riot 26.23 patch notes (leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes), Mayhem augments, as stored in data/internal/undocumented-changes.json patches.26.23.listedNotInFiles BouncingBees riotLines, read 2026-11-30. GAP: the value is listed by Riot but is not in the game files we track (CommunityDragon has no numbers for this card), so it is not cross-checked against data; what the percent is taken of is not stated in the line and the film does not say.",
+    "source_ref": "Riot 26.23 patch notes (leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes), Mayhem augments, as stored in data/internal/undocumented-changes.json patches.26.23.listedNotInFiles BouncingBees riotLines, read 2026-11-30. Corrected 2026-11-30: the value is in Riot's 16.23 game file after all (kiwi.bin.json Augment_BouncingBees calculation BasicAttackDamagePercent = 0.6, see ez30-bees-file), and the in-game quest text says the bounce deals that percent of the original damage; the tracked export data/internal/undocumented-changes.json does not carry it. The English film (not uploaded) does not say what the percent is taken of.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-card-zh",
+    "text": "伊澤瑞爾第一輪增幅重骰後畫面上的三張卡，Riot 繁中原文。終極革新（稜鏡，速度）：施放大絕後重置其冷卻時間(冷卻時間75秒，或在死亡時重置)。彈跳蜜蜂（稜鏡，傷害）：施放技能後，下一次普攻會彈跳到最靠近的敵軍。任務：將普攻彈跳到敵方英雄。獎勵：每達成一個任務等級，獲得30物攻和一次額外彈跳。究極九頭蛇（稜鏡，任務、傷害）：合成一件九頭蛇道具時，獲得一把海神之斧。任務：持有狂怒九頭蛇、瀆神九頭蛇和泰坦九頭蛇。獎勵：獲得究極九頭蛇。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json AugmentData read 2026-11-30: AugmentPlatformId 1088 ARAM_UltimateRevolution DescriptionTra Kiwi_UltimateRevolution_Summary (Cooldown 75), rarity 2, AugmentDisplayTags [4]; 3048 BouncingBees DescriptionTra BouncingBees_Description (ADPerMilestone 30), rarity 2, tags [1]; 2141 Quest_UltraHydra DescriptionTra Quest_UltraHydra_Description, rarity 2, tags [8, 1]. Strings read through CommunityDragon 16.23 game/zh_tw/data/menu/en_us/lol.stringtable.json; tag names from the same table: cherry_augmentdisplaytag_speed 速度, _damage 傷害, _quest 任務. Tag numbers 1 / 4 / 8 are matched to kDamage / kSpeed / kQuest through cherry-augments.json (see ez30-card-en). The card field is DescriptionTra, so the card shows BouncingBees_Description (「施放技能後，下一次普攻…」), not the hover tooltip BouncingBees_Tooltip (「使用技能後，你的下一次普攻…」) that public/data/game-tooltips/zh-TW.json holds; the same holds for English, so the unuploaded English bees board's card uses the tooltip wording, not the card wording. The scaleAD icon in front of the 30 is drawn as the renderer draws it. Not checked in game: the pick screen is not in a replay.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-bees-file",
+    "text": "彈跳蜜蜂在 Riot 16.23 遊戲檔裡的數值：彈出去的那一下造成原始傷害量的 60%。任務有三級，門檻是把普攻彈到敵方英雄 10 次、40 次、163 次；每達成一級獲得 30 物攻和一次額外彈跳。任務說明的原文：「施放技能後，下一次普攻會彈跳到最靠近的敵軍，造成原始傷害量的@BasicAttackDamagePercent@」「任務：將普攻彈跳到敵方英雄@QuestRequirement@次」。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json read 2026-11-30: Maps/ModeSpecificData/Augments/BouncingBees/Augment_BouncingBees mSpellCalculations {7a4416b1} = 0.6 at every level, mDisplayAsPercent true; 7a4416b1 is the FNV-1a hash of the lowercased name BasicAttackDamagePercent (computed 2026-11-30), the placeholder in the zh_tw strings augment_bouncingbees_milestone1-3 and bouncingbees_max_tooltip. DataValues ADPerMilestone 30. Maps/ModeSpecificData/ModesQuests/BouncingBeesQuest Milestones field {7fec0982} = 10, 40, 163; 7fec0982 is the hash of MilestoneValue. The 60% agrees with Riot's 26.23 notes (ez30-bees-notes): two Riot sources. The film says only 10 for the first level and 163 for all three: whether 40 and 163 are running totals or per-level counts is not stated in the file; a creator video read the in-game tracker as 10 / 30 / 123 per level (docs/research/mayhem-knowledge-base.zh-TW.md), and 10 + 30 + 123 = 163, which fits running totals. Not measured in game. Not known and not said: how many quest levels Ezreal reached in this game, and whether Mystic Shot's own hit bounces.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-bees-notes-zh",
+    "text": "Riot 26.23 版本公告（繁中）對彈跳蜜蜂只列一項：「普攻傷害百分比：50 - 100% ⇒ 60%」。同一份公告的前言寫：「我們將削弱彈跳蜜蜂和轟鳴低音，因為它們最近造成的傷害有點超出我們的預期。」",
+    "source_kind": "riot_notes",
+    "source_ref": "leagueoflegends.com/zh-tw/news/game-updates/league-of-legends-patch-26-23-notes/ read 2026-11-30 (HTTP 200): the ARAM Mayhem section's augment list and its opening paragraph, quoted as written. The English line is in ez30-bees-notes; the 60% is also in the 16.23 game file (ez30-bees-file).",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-q-zh",
+    "text": "伊澤瑞爾的 Q 是祕術射擊。Riot 繁中原文：伊澤瑞爾發射一枚能量彈，造成 20 / 45 / 70 / 95 / 120 加 130% 物攻加 40% 魔攻的物理傷害(可附加命中效果)。成功命中一名目標時所有技能的冷卻時間都將縮短 1.5 秒。冷卻時間依等級 5.5 / 5.25 / 5.0 / 4.75 / 4.5 秒（滿等 4.5 秒）。規則句：此技能附加命中效果效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json spells.ezreal.Q (Damage base 20-120, ratios ad 1.3 and ap 0.4, CDRefund 1.5, levelUp 冷卻時間 5.5 to 4.5) read 2026-11-30; name 祕術射擊 from data/internal/abilities.json profiles.ezreal Q name_zh_TW and the 16.23 zh_tw stringtable spell_ezrealmysticshot_name. Not claimed: that Mystic Shot's own hit bounces (open test V26 in docs/research/mayhem-knowledge-base.zh-TW.md); the film only repeats the card's 「施放技能後，下一次普攻會彈跳」.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-build-zh",
+    "text": "伊澤瑞爾遊戲結束時的六件裝備，Riot 繁中名稱：終極魔劍、多明尼克的問候、奪魄之鐮、無盡之刃、無盡飢渴、貪婪護脛。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Item ids from ez30-build (replay file ITEM0-5 = 3042, 3036, 3508, 3031, 2517, 3008). zh-TW names: public/data/items.json name_zh_TW for 3036, 3508, 3031, 2517, 3008; 3042 is absent there, so 終極魔劍 is from CommunityDragon 16.23 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json id 3042, read 2026-11-30 (the five other names match that file too).",
     "checked_at": "2026-11-30",
     "patch": "26.23"
   }

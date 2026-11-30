@@ -1,0 +1,388 @@
+{
+  "header": [
+    "伊澤瑞爾拿到",
+    "彈跳蜜蜂 [[c:ez30-pick]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/bouncing-bees",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/ez-t1180-1218.webm": 1180.0,
+    "clips/ez-t112-150.webm": 112.0,
+    "clips/ez-t212-250.webm": 212.0,
+    "clips/ez-t478-516.webm": 478.0,
+    "clips/ez-t662-700.webm": 662.0,
+    "clips/ez-t858-896.webm": 858.0,
+    "clips/ez-t880-918.webm": 880.0,
+    "clips/ez-t962-1000.webm": 962.0,
+    "clips/ez-t1200-1237.webm": 1200.0
+  },
+  "kills": {
+    "claim": "ez30-kills",
+    "times": [
+      124.26,
+      133.51,
+      233.09,
+      236.1,
+      276.39,
+      319.19,
+      332.29,
+      342.59,
+      428.88,
+      472.11,
+      486.85,
+      505.74,
+      507.94,
+      575.01,
+      605.3,
+      674.37,
+      682.87,
+      870.57,
+      878.15,
+      889.29,
+      896.14,
+      901.92,
+      923.49,
+      975.61,
+      983.06,
+      1085.75,
+      1098.07,
+      1191.33,
+      1192.1,
+      1195.63
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 8.33,
+      "seconds": 5.0,
+      "say": "伊澤瑞爾拿到彈跳蜜蜂，這場三十殺？！ [[c:ez30-pick]] [[c:ez30-game]]",
+      "sub": "拿到 *彈跳蜜蜂*，這場 *30 殺？！* [[c:ez30-pick]] [[c:ez30-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 13.33,
+      "seconds": 7.4,
+      "say": "最後這波三殺，就是第二十八到第三十殺 [[c:ez30-kills]]",
+      "sub": "*三殺*：第 28、29、*30* 殺 [[c:ez30-kills]]",
+      "zoom": {
+        "at": 0.4,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_large.png",
+          "rarity": "prismatic",
+          "name": "終極革新",
+          "text": "施放<attention>大絕</attention>後重置其冷卻時間(冷卻時間75秒，或在死亡時重置)。 [[c:ez30-card-zh]]",
+          "tags": [
+            "速度"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+          "rarity": "prismatic",
+          "name": "彈跳蜜蜂",
+          "text": "施放技能後，下一次普攻會彈跳到最靠近的敵軍<br><br><font color='#F0C200'>任務：</font>將普攻彈跳到敵方英雄<br><br><font color='#F0C200'>獎勵：</font>每達成一個任務等級，獲得<physicalDamage>%i:scaleAD% 30物攻</physicalDamage>和一次額外彈跳 [[c:ez30-card-zh]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/ultrahydra_large.png",
+          "rarity": "prismatic",
+          "name": "究極九頭蛇",
+          "text": "合成一件九頭蛇道具時，獲得一把<attention>海神之斧</attention>。<br><br><font color='#F0C200'>任務：</font>持有狂怒九頭蛇、瀆神九頭蛇和泰坦九頭蛇。<br><br><font color='#F0C200'>獎勵：</font>獲得究極九頭蛇。 [[c:ez30-card-zh]]",
+          "tags": [
+            "任務",
+            "傷害"
+          ]
+        }
+      ],
+      "reveal": 1,
+      "say": "倒帶。第一張增幅，重骰一次，骰出彈跳蜜蜂：施放技能後，下一次普攻會彈到最近的敵人 [[c:ez30-pick]] [[c:ez30-card-zh]]",
+      "sub": "*重骰一次*，骰出 *彈跳蜜蜂* [[c:ez30-pick]] [[c:ez30-card-zh]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t112-150.webm",
+      "from": 9.26,
+      "seconds": 8.6,
+      "transition": "whip",
+      "say": "三十殺，全都在拿到這張之後。第一殺，兩分四秒 [[c:ez30-pick]] [[c:ez30-running]]",
+      "sub": "第 *1* 殺 2:04，蜜蜂 *已經在身上* [[c:ez30-pick]] [[c:ez30-running]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+        "text": "下一次普攻會彈跳 [[c:ez30-card-zh]]",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t112-150.webm",
+      "from": 17.86,
+      "seconds": 10.2,
+      "say": "雙殺。四秒後，被收掉 [[c:ez30-running]]",
+      "sub": "*雙殺*，*4 秒* 後倒下 [[c:ez30-running]]",
+      "zoom": {
+        "at": 3.3,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t212-250.webm",
+      "from": 18.09,
+      "seconds": 6.2,
+      "transition": "whip",
+      "say": "這張卡還是任務：普攻彈到敵方英雄，彈中十次升一級 [[c:ez30-card-zh]] [[c:ez30-bees-file]]",
+      "sub": "*任務*：彈中敵方英雄 *10 次* 升一級 [[c:ez30-card-zh]] [[c:ez30-bees-file]]",
+      "zoom": {
+        "at": 3.6,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t212-250.webm",
+      "from": 24.29,
+      "seconds": 6.2,
+      "say": "每升一級，多三十物攻，再多彈一次。三級共一百六十三次 [[c:ez30-card-zh]] [[c:ez30-bees-file]]",
+      "sub": "每級 *+30 物攻*、*多彈一次*，三級共 *163 次* [[c:ez30-card-zh]] [[c:ez30-bees-file]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t478-516.webm",
+      "from": 24.74,
+      "seconds": 10.2,
+      "transition": "whip",
+      "say": "前六分鐘死了四次。接著連殺不斷，再一個雙殺，第十三殺 [[c:ez30-deaths]] [[c:ez30-running]]",
+      "sub": "前 6 分鐘 *死 4 次*，接著 *第 13 殺* [[c:ez30-deaths]] [[c:ez30-running]]",
+      "zoom": {
+        "at": 2.5,
+        "scale": 1.9,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t662-700.webm",
+      "from": 9.37,
+      "seconds": 12.0,
+      "transition": "whip",
+      "say": "伊澤瑞爾這邊：祕術射擊滿等冷卻四秒半，每打中一次，所有技能再退一秒半。每放一次技能，下一下普攻就彈一次 [[c:ez30-q-zh]] [[c:ez30-card-zh]]",
+      "sub": "*祕術射擊*：冷卻 *4.5 秒*，命中再退 *1.5 秒* [[c:ez30-q-zh]] [[c:ez30-card-zh]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t662-700.webm",
+      "from": 21.37,
+      "seconds": 4.5,
+      "sub": "*雙殺*：第 *17* 殺 [[c:ez30-running]]",
+      "zoom": {
+        "at": 1.8,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t662-700.webm",
+      "from": 25.87,
+      "seconds": 3.0,
+      "say": "順手拆掉這場第一座塔 [[c:ez30-buildings]]",
+      "sub": "這場 *第一座塔* [[c:ez30-buildings]]",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t858-896.webm",
+      "from": 9.57,
+      "seconds": 8.0,
+      "transition": "whip",
+      "say": "十四分半，三十一秒內五殺 [[c:ez30-kills]]",
+      "sub": "14:30，*31 秒* 內 *5 殺* [[c:ez30-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t858-896.webm",
+      "from": 17.57,
+      "seconds": 4.9,
+      "sub": "*雙殺*：第 *19* 殺 [[c:ez30-running]]",
+      "zoom": {
+        "at": 2.1,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t858-896.webm",
+      "from": 22.47,
+      "seconds": 2.68
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t880-918.webm",
+      "from": 3.15,
+      "seconds": 11.5,
+      "say": "任務給的物攻，祕術射擊也吃得到：傷害吃百分之一百三十的物攻 [[c:ez30-card-zh]] [[c:ez30-q-zh]]",
+      "sub": "祕術射擊吃 *130% 物攻* [[c:ez30-card-zh]] [[c:ez30-q-zh]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+        "text": "獲得30物攻和一次額外彈跳 [[c:ez30-card-zh]]",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t880-918.webm",
+      "from": 14.65,
+      "seconds": 5.0,
+      "sub": "第 *20* 殺。雙殺：*21* [[c:ez30-running]]",
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t880-918.webm",
+      "from": 19.65,
+      "seconds": 9.2,
+      "say": "三殺，團滅 [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*三殺*：第 *22* 殺，團滅 [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t962-1000.webm",
+      "from": 10.61,
+      "seconds": 9.4,
+      "transition": "whip",
+      "say": "這張卡這版才被砍，Riot 說傷害超出預期。彈出去那一下，從原始傷害的五成到十成，改成六成 [[c:ez30-bees-notes-zh]] [[c:ez30-bees-file]]",
+      "sub": "26.23：彈跳傷害 *50-100%* 改成 *60%* [[c:ez30-bees-notes-zh]] [[c:ez30-bees-file]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t962-1000.webm",
+      "from": 20.01,
+      "seconds": 3.9,
+      "sub": "第 *24*、*25* 殺 [[c:ez30-running]]",
+      "zoom": {
+        "at": 1.7,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t962-1000.webm",
+      "from": 23.91,
+      "seconds": 2.4
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1200-1237.webm",
+      "from": 27.5,
+      "seconds": 9.4,
+      "transition": "whip",
+      "say": "三十殺，十萬兩千傷害，全場最高。第一張就拿彈跳蜜蜂，換你，選不選？ [[c:ez30-game]] [[c:ez30-pick]]",
+      "sub": "*30 殺*、*102,385* 傷害，*換你選不選？* [[c:ez30-game]] [[c:ez30-pick]]",
+      "build": {
+        "title": "最終出裝 [[c:ez30-build-zh]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/16.23/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3042_marksman_t3_muramana.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2517_adfighteromnivamp.png",
+            "name": "無盡飢渴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+            "name": "貪婪護脛"
+          }
+        ],
+        "at": 0.3
+      }
+    }
+  ]
+}
