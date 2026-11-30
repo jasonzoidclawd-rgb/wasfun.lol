@@ -247,6 +247,59 @@ html, body, #root {
   color: #052e16;
   background: #86efac;
 }
+.badge-stats .direction-why {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+.badge-stats .direction-core {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.badge-stats .direction-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(17, 29, 38, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(199, 210, 254, 0.35);
+}
+.badge-stats .direction-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.badge-stats .direction-initials {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.badge-stats .direction-core-names {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 4px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.badge-stats .direction-partners {
+  font-size: 13px;
+  color: #c7d2fe;
+}
+.badge-stats .direction-partner-names {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
 /* The partner a card pairs with, from an earlier screen (model/combos.ts). */
 .badge-stats .combo {
   font-size: 14px;

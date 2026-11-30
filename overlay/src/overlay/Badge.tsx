@@ -14,6 +14,7 @@ import {
   type TierLetter,
 } from "../model/presentation";
 import type { CardDirection } from "../model/direction";
+import type { IconAnswer } from "./clientIcons";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 import {
   NOTABLE_PR_MOVE,
@@ -53,6 +54,16 @@ export function Change({
   );
 }
 
+/**
+ * A card's play direction as the badge draws it (model/direction.ts
+ * CardDirection): its core as named items with their shop icons when the
+ * client has answered, and the partners as augment names.
+ */
+export interface BadgeDirection extends Omit<CardDirection, "core" | "partners"> {
+  core: { id: string; name: string; icon: IconAnswer }[];
+  partners: string[];
+}
+
 /** A card pairs with one offered on an earlier screen: the partner's name and the pair's `vs`. */
 export interface BadgeCombo {
   partner: string;
@@ -73,7 +84,10 @@ export interface BadgeCombo {
  * whose augment pays off some of the champion's items names them (`items`),
  * so the player knows what to build before picking. A card the builds carry
  * a build for names that play direction and whether it stays on the one the
- * taken augments are on (`direction`).
+ * taken augments are on, how many of the games holding it built that way
+ * against the champion's usual, the direction's core as icons and the other
+ * augments leading there (`direction`); its core then stands in for the
+ * items line, so a card never suggests two builds.
  */
 export function Badge({
   tier,
@@ -97,7 +111,7 @@ export function Badge({
   /** The champion's items this augment pays off, best first, in the player's language. */
   items?: readonly string[] | null;
   /** The build family the games holding this augment built, and whether it is the player's (model/direction.ts). */
-  direction?: CardDirection | null;
+  direction?: BadgeDirection | null;
   /** The site marks this card as new this patch: with no grade, the frame says so instead of "collecting". */
   fresh?: boolean;
   position: { left: string; top: string };
@@ -190,20 +204,8 @@ export function Badge({
               )}
             </span>
           )}
-          {direction && (
-            <span className={`stat direction${direction.same === null ? "" : direction.same ? " same" : " other"}`}>
-              <span className="stat-label">{localizedDirectionLabels(navigator.language).title}</span>{" "}
-              <span className="direction-name">{direction.name}</span>
-              {direction.same !== null && (
-                <span className="direction-mark">
-                  {direction.same
-                    ? localizedDirectionLabels(navigator.language).same
-                    : localizedDirectionLabels(navigator.language).other}
-                </span>
-              )}
-            </span>
-          )}
-          {items && items.length > 0 && (
+          {direction && <DirectionLines direction={direction} />}
+          {items && items.length > 0 && !direction?.core.length && (
             <span className="stat items">
               <span className="stat-label">{localizedItemsLabel(navigator.language)}</span>{" "}
               <span className="items-names">{items.join("・")}</span>
@@ -218,5 +220,43 @@ export function Badge({
         </div>
       )}
     </div>
+  );
+}
+
+/** The direction block of a badge: name and mark, the shares that make the case, the core, the partners. */
+function DirectionLines({ direction }: { direction: BadgeDirection }) {
+  const locale = navigator.language;
+  const labels = localizedDirectionLabels(locale);
+  const usual = direction.usual === null ? null : formatRate(direction.usual, locale);
+  return (
+    <>
+      <span className={`stat direction${direction.same === null ? "" : direction.same ? " same" : " other"}`}>
+        <span className="stat-label">{labels.title}</span> <span className="direction-name">{direction.name}</span>
+        {direction.same !== null && (
+          <span className="direction-mark">{direction.same ? labels.same : labels.other}</span>
+        )}
+      </span>
+      <span className="stat direction-why">{labels.why(formatRate(direction.share, locale), usual)}</span>
+      {direction.core.length > 0 && (
+        <span className="stat direction-core">
+          {direction.core.map((item, index) => (
+            <span key={`${item.id}-${index}`} className="direction-item" title={item.name}>
+              {item.icon ? (
+                <img src={item.icon} alt={item.name} draggable={false} />
+              ) : (
+                <span className="direction-initials">{item.name.slice(0, 2)}</span>
+              )}
+            </span>
+          ))}
+          <span className="direction-core-names">{direction.core.map((item) => item.name).join(" › ")}</span>
+        </span>
+      )}
+      {direction.partners.length > 0 && (
+        <span className="stat direction-partners">
+          <span className="stat-label">{labels.partners}</span>{" "}
+          <span className="direction-partner-names">{direction.partners.join("・")}</span>
+        </span>
+      )}
+    </>
   );
 }

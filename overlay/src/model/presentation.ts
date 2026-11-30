@@ -629,26 +629,114 @@ const PAIR_LABELS: Record<BadgeLocale, { title: string; mostPlayed: string; comb
 
 /**
  * A card's play direction (model/direction.ts): the word before the build
- * family its games built, and the mark saying whether it stays on the
- * direction of the augments already taken.
+ * family its games built, the mark saying whether it stays on the direction
+ * of the augments already taken, the case for it in shares of games (`why`:
+ * with the augment, and the champion's usual when known), and the word before
+ * the other augments leading the same way.
  */
-const DIRECTION_LABELS: Record<BadgeLocale, { title: string; same: string; other: string }> = {
-  en: { title: "Path", same: "Your path", other: "New path" },
-  "zh-TW": { title: "方向", same: "同手上", other: "換方向" },
-  "zh-CN": { title: "方向", same: "同手上", other: "换方向" },
-  ja: { title: "方向", same: "今と同じ", other: "方向転換" },
-  ko: { title: "방향", same: "현재와 같음", other: "방향 전환" },
-  es: { title: "Ruta", same: "Tu ruta", other: "Nueva ruta" },
-  "pt-BR": { title: "Rota", same: "Sua rota", other: "Nova rota" },
-  de: { title: "Richtung", same: "Deine Richtung", other: "Neue Richtung" },
-  fr: { title: "Voie", same: "Ta voie", other: "Nouvelle voie" },
-  ru: { title: "Путь", same: "Ваш путь", other: "Новый путь" },
-  vi: { title: "Hướng", same: "Đúng hướng", other: "Đổi hướng" },
-  tr: { title: "Yön", same: "Senin yönün", other: "Yeni yön" },
-  pl: { title: "Kierunek", same: "Twój kierunek", other: "Nowy kierunek" },
+export interface DirectionLabels {
+  title: string;
+  same: string;
+  other: string;
+  why: (share: string, usual: string | null) => string;
+  partners: string;
+}
+
+const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
+  en: {
+    title: "Path",
+    same: "Your path",
+    other: "New path",
+    why: (s, u) => `${s} with it build this${u ? ` · usually ${u}` : ""}`,
+    partners: "Also leads here",
+  },
+  "zh-TW": {
+    title: "方向",
+    same: "同手上",
+    other: "換方向",
+    why: (s, u) => `拿它的 ${s} 這樣出${u ? `・平常 ${u}` : ""}`,
+    partners: "同路",
+  },
+  "zh-CN": {
+    title: "方向",
+    same: "同手上",
+    other: "换方向",
+    why: (s, u) => `拿它的 ${s} 这样出${u ? `・平时 ${u}` : ""}`,
+    partners: "同路",
+  },
+  ja: {
+    title: "方向",
+    same: "今と同じ",
+    other: "方向転換",
+    why: (s, u) => `取得時 ${s} がこの構成${u ? `・普段 ${u}` : ""}`,
+    partners: "同じ方向",
+  },
+  ko: {
+    title: "방향",
+    same: "현재와 같음",
+    other: "방향 전환",
+    why: (s, u) => `선택 시 ${s}가 이 빌드${u ? ` · 평소 ${u}` : ""}`,
+    partners: "같은 방향",
+  },
+  es: {
+    title: "Ruta",
+    same: "Tu ruta",
+    other: "Nueva ruta",
+    why: (s, u) => `${s} con este va así${u ? ` · normalmente ${u}` : ""}`,
+    partners: "Misma ruta",
+  },
+  "pt-BR": {
+    title: "Rota",
+    same: "Sua rota",
+    other: "Nova rota",
+    why: (s, u) => `${s} com ele vai assim${u ? ` · normalmente ${u}` : ""}`,
+    partners: "Mesma rota",
+  },
+  de: {
+    title: "Richtung",
+    same: "Deine Richtung",
+    other: "Neue Richtung",
+    why: (s, u) => `${s} damit bauen so${u ? ` · sonst ${u}` : ""}`,
+    partners: "Gleiche Richtung",
+  },
+  fr: {
+    title: "Voie",
+    same: "Ta voie",
+    other: "Nouvelle voie",
+    why: (s, u) => `${s} avec lui vont ainsi${u ? ` · d'habitude ${u}` : ""}`,
+    partners: "Même voie",
+  },
+  ru: {
+    title: "Путь",
+    same: "Ваш путь",
+    other: "Новый путь",
+    why: (s, u) => `${s} с ним идут так${u ? ` · обычно ${u}` : ""}`,
+    partners: "Тот же путь",
+  },
+  vi: {
+    title: "Hướng",
+    same: "Đúng hướng",
+    other: "Đổi hướng",
+    why: (s, u) => `${s} lấy nó đi hướng này${u ? ` · thường ${u}` : ""}`,
+    partners: "Cùng hướng",
+  },
+  tr: {
+    title: "Yön",
+    same: "Senin yönün",
+    other: "Yeni yön",
+    why: (s, u) => `Alanların ${s} böyle${u ? ` · normalde ${u}` : ""}`,
+    partners: "Aynı yön",
+  },
+  pl: {
+    title: "Kierunek",
+    same: "Twój kierunek",
+    other: "Nowy kierunek",
+    why: (s, u) => `${s} z nim gra tak${u ? ` · zwykle ${u}` : ""}`,
+    partners: "Ten sam kierunek",
+  },
 };
 
-export function localizedDirectionLabels(locale: string): { title: string; same: string; other: string } {
+export function localizedDirectionLabels(locale: string): DirectionLabels {
   return DIRECTION_LABELS[badgeLocale(locale)];
 }
 
