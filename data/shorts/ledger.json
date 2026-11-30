@@ -2798,5 +2798,61 @@
     "text": "剛普朗克的大絕是加農炮幕。Riot 繁中原文：剛普朗克指示海盜船在8秒內對地圖上的任何地點發射12波大砲。每波造成30%緩速，持續0.5秒，並造成40 / 70 / 100（+10%魔攻）魔法傷害。冷卻時間依等級 160 / 140 / 120 秒。",
     "checked_at": "2026-11-30",
     "patch": "26.23"
+  },
+  {
+    "id": "na-game",
+    "text": "26.23 大混戰，娜米 28 殺 10 死 41 助攻，18 級，獲勝，遊戲長度 25 分 24 秒；28 殺是十人中最多（第二名 22 殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467132901.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Nami row (TEAM 200) CHAMPIONS_KILLED 28, NUM_DEATHS 10, ASSISTS 41, LEVEL 18, WIN Win; gameLength 1524537 ms; next-most CHAMPIONS_KILLED among the other nine rows is 22. Cross-checked with the running client's /lol-match-history/v1/games/467132901 (gameMode KIWI, gameDuration 1524, participant 10 championId 267: 28/10/41, win true).",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-augments",
+    "text": "同一場，娜米的四個增幅裝置：疾速追擊、迷人蝶影、藍色屏障、慈悲之擊（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467132901.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Nami PLAYER_AUGMENT_1-4 = 2100, 3163, 3051, 2133, mapped by scripts/replay_clips.py scan to pursuit-of-haste, enchanting-butterflies, blue-barrier, mercys-strike. Whether the field order is pick order is not shown anywhere, so no round numbers are claimed. Names from public/data/augments.json names.zh_tw (疾速追擊 / 迷人蝶影 / 藍色屏障 / 慈悲之擊). No overlay record was looked up for this game, so offers and grades are unknown. Cross-checked 2026-11-30 against CommunityDragon latest plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json: id 2100 疾速追擊, 3163 迷人蝶影, 3051 藍色屏障, 2133 慈悲之擊. In that file Mercy's Strike's in-game icon is the generic gold ability icon (GenericAbilityAugmentIcon_Gold.png), and its text names a live spell that the file does not resolve, so the video draws only the 迷人蝶影 card.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-mercy-text",
+    "text": "慈悲之擊（Riot 卡面）：用某個技能治療或護盾友軍後，下一次普攻獲得 300 額外攻擊距離、75% 攻速，並造成 2.5% 最大生命（隨治療和護盾強度提高）的額外魔法傷害；防禦塔受到 2.5% 最大生命魔法傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{zh-TW,en}.json augment MercysStrike, read 2026-11-30: AttackRangeInc 300, ASBonus 75, MaxHealthDamage b 2.5 + heal_shield_power 20 (pct), HealthPercentBase 2.5. The triggering spell is a live value ({live: spellName}) not in the file, so which of Nami's spells it is stays a gap; the video does not name it.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-heal",
+    "text": "同一場，娜米總治療 60,574（含自己），十人最多，是第二名 23,271 的 2.60 倍；治療隊友 38,170，是第二名 5,915 的 6.45 倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467132901.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Nami TOTAL_HEAL 60574 (includes self-healing), next-highest TOTAL_HEAL among the other nine 23271; Nami TOTAL_HEAL_ON_TEAMMATES 38170, next-highest 5915; TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES 0. Ratios are our arithmetic (60574/23271 = 2.603, 38170/5915 = 6.453), rounded to two decimals.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-kill-timeline",
+    "text": "同一場，娜米的 28 殺時間（秒）：93.7, 105.3, 203.7, 297.0, 302.8, 419.7, 492.3, 524.1, 591.2, 607.6, 615.8, 645.8, 648.3, 677.3, 683.4, 686.7, 691.6, 720.3, 783.0, 785.6, 918.1, 924.5, 934.5, 986.7, 1012.1, 1112.8, 1138.9, 1383.0。四殺在 11:17 到 11:31（677.3、683.4、686.7、691.6）。591.2 到 785.6 之間連續 12 殺沒有死（死亡在 524.9 和 833.6）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "The running client's /lol-match-history/v1/game-timelines/467132901, read 2026-11-30: CHAMPION_KILL events with killerId 10 (Nami) at the listed timestamps (ms/1000, rounded to 0.1 s); victimId 10 at 116.5, 177.7, 252.0, 380.6, 524.9, 833.6, 1061.2, 1199.0, 1317.8, 1384.4. The rofl stats agree on the counts: QUADRA_KILLS 1, LARGEST_MULTI_KILL 4, LARGEST_KILLING_SPREE 12, DOUBLE_KILLS 6, TRIPLE_KILLS 1. Which four kills the game counted as the quadra is our reading of the timeline (four kills 3.3 to 6.1 s apart); the in-game banner is checked in na-footage.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-build",
+    "text": "同一場，娜米結束時的裝備含狂戰士護脛、破曉綻放之劍、破曉之核、芮蘭颶風箭、熾灼魔器；第一格（物品 2530）名稱查不到。W 施放 152 次，十人最多。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467132901.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Nami ITEM0-5 = 2530, 3006, 124011, 6621, 3085, 3504 (slot order, purchase order unknown; ITEM6 220013 Poro-Snax left out); names from public/data/items.json name_zh_TW; 2530 is not in items.json, a gap. SPELL2_CAST 152, next-highest 125.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-footage",
+    "text": "同一場的繁中（zh_TW）回放錄影，畫面上看到的（遊戲秒數）：677.3、683.4、686.7、691.6 四殺；「雙殺！」684.5 到 686.5，「三連殺！」687.0 到 689.0，「四連殺！」692.5 到 694.5，都是娜米的頭像。這支影片只用了這一段，另外 24 殺不在片中。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-30 with scripts/replay_follow.py record 467132901 nami 671-709 --calib 465962271 --locale zh_TW in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467132901/nami-t671-709/). Banner area x 580-1340, y 160-270 of the 1920x1080 frame sampled twice a second from clip second 5 to 25; banner second = window start 671 + clip second, so each time is +/- 0.5 s and assumes the recording starts at game second 671 (the four banners come 0.3 to 1.2 s after the timeline's kill times in na-kill-timeline, which fits). The next kill, 720.3 s, is 28.7 s after the fourth and is not shown; Riot's record has PENTA_KILLS 0 and LARGEST_MULTI_KILL 4 for Nami, so it did not make a fifth kill of the chain. Player names are switched off; the ordinary kill banners name the champions killed, the video's own text does not.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
   }
 ]
