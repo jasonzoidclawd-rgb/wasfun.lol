@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { augmentItemNames } from "../model/augmentItems";
 import { comboFor } from "../model/combos";
+import { cardDirection, heldDirection } from "../model/direction";
 import { allNames, displayName } from "../model/names";
 import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
@@ -339,6 +340,11 @@ export default function Overlay() {
     return augmentItemNames(fetched?.builds ?? null, tags, navigator.language);
   };
 
+  // The play direction each offered card leads to (the build its games made,
+  // the one the shop switches to once it is taken), against the taken augments'.
+  const held = useMemo(() => heldDirection(fetched?.builds ?? null, takenSlugs), [fetched, takenSlugs]);
+  const directionFor = (slug: string) => cardDirection(fetched?.builds ?? null, slug, held, navigator.language);
+
   // The site's current tiers once fetched; the ones bundled at build time until then.
   const tierOf = (slug: string) =>
     fetched?.tiers
@@ -397,6 +403,7 @@ export default function Overlay() {
               swap={swap}
               combo={comboOf(card.augment.slug)}
               items={itemsFor(card.augment.slug)}
+              direction={directionFor(card.augment.slug)}
               fresh={freshSlugs.has(card.augment.slug)}
               position={position}
             />

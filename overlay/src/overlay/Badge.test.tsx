@@ -153,4 +153,18 @@ describe("Badge", () => {
     expect(html({ rate: null, items: ["冰霜之心"] })).toContain("冰霜之心");
     expect(html({ items: [] })).not.toContain("出裝");
   });
+
+  it("names the card's play direction, marked when it stays on or leaves the player's", () => {
+    const first = html({ direction: { key: "crit", name: "暴擊", same: null } });
+    expect(first).toContain("方向");
+    expect(first).toContain("暴擊");
+    expect(first).not.toContain("direction-mark");
+    const same = html({ direction: { key: "crit", name: "暴擊", same: true } });
+    expect(same).toContain("stat direction same");
+    expect(same).toContain("同手上");
+    const other = html({ rate: null, direction: { key: "tank", name: "坦克", same: false } });
+    expect(other).toContain("stat direction other");
+    expect(other).toContain("換方向");
+    expect(html()).not.toContain("方向");
+  });
 });

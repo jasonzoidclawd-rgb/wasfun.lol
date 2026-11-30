@@ -3,6 +3,7 @@ import {
   formatChance,
   formatOneDecimal,
   formatRate,
+  localizedDirectionLabels,
   localizedItemsLabel,
   localizedPairLabels,
   localizedPending,
@@ -12,6 +13,7 @@ import {
   localizedWinRateLabel,
   type TierLetter,
 } from "../model/presentation";
+import type { CardDirection } from "../model/direction";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 import {
   NOTABLE_PR_MOVE,
@@ -69,7 +71,9 @@ export interface BadgeCombo {
  * pairs with a card from an earlier screen names that partner, with how the
  * pair compares with the champion's other listed pairs (`combo`). A card
  * whose augment pays off some of the champion's items names them (`items`),
- * so the player knows what to build before picking.
+ * so the player knows what to build before picking. A card the builds carry
+ * a build for names that play direction and whether it stays on the one the
+ * taken augments are on (`direction`).
  */
 export function Badge({
   tier,
@@ -79,6 +83,7 @@ export function Badge({
   swap,
   combo = null,
   items = null,
+  direction = null,
   fresh = false,
   position,
 }: {
@@ -91,6 +96,8 @@ export function Badge({
   combo?: BadgeCombo | null;
   /** The champion's items this augment pays off, best first, in the player's language. */
   items?: readonly string[] | null;
+  /** The build family the games holding this augment built, and whether it is the player's (model/direction.ts). */
+  direction?: CardDirection | null;
   /** The site marks this card as new this patch: with no grade, the frame says so instead of "collecting". */
   fresh?: boolean;
   position: { left: string; top: string };
@@ -139,7 +146,7 @@ export function Badge({
           <span className="badge-swap-label">{localizedSwapLabel(navigator.language)}</span>
         </span>
       )}
-      {(shown || combo || items?.length) && (
+      {(shown || combo || direction || items?.length) && (
         <div className="badge-stats">
           {shown && (
             <span className="stat">
@@ -180,6 +187,19 @@ export function Badge({
                   quiet={Math.abs(combo.vs) < NOTABLE_WR_MOVE}
                   className="stat-change"
                 />
+              )}
+            </span>
+          )}
+          {direction && (
+            <span className={`stat direction${direction.same === null ? "" : direction.same ? " same" : " other"}`}>
+              <span className="stat-label">{localizedDirectionLabels(navigator.language).title}</span>{" "}
+              <span className="direction-name">{direction.name}</span>
+              {direction.same !== null && (
+                <span className="direction-mark">
+                  {direction.same
+                    ? localizedDirectionLabels(navigator.language).same
+                    : localizedDirectionLabels(navigator.language).other}
+                </span>
               )}
             </span>
           )}

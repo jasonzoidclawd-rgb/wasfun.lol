@@ -627,6 +627,31 @@ const PAIR_LABELS: Record<BadgeLocale, { title: string; mostPlayed: string; comb
   pl: { title: "Najlepsze pary ulepszeń", mostPlayed: "Najczęściej grane", combo: "Kombo" },
 };
 
+/**
+ * A card's play direction (model/direction.ts): the word before the build
+ * family its games built, and the mark saying whether it stays on the
+ * direction of the augments already taken.
+ */
+const DIRECTION_LABELS: Record<BadgeLocale, { title: string; same: string; other: string }> = {
+  en: { title: "Path", same: "Your path", other: "New path" },
+  "zh-TW": { title: "方向", same: "同手上", other: "換方向" },
+  "zh-CN": { title: "方向", same: "同手上", other: "换方向" },
+  ja: { title: "方向", same: "今と同じ", other: "方向転換" },
+  ko: { title: "방향", same: "현재와 같음", other: "방향 전환" },
+  es: { title: "Ruta", same: "Tu ruta", other: "Nueva ruta" },
+  "pt-BR": { title: "Rota", same: "Sua rota", other: "Nova rota" },
+  de: { title: "Richtung", same: "Deine Richtung", other: "Neue Richtung" },
+  fr: { title: "Voie", same: "Ta voie", other: "Nouvelle voie" },
+  ru: { title: "Путь", same: "Ваш путь", other: "Новый путь" },
+  vi: { title: "Hướng", same: "Đúng hướng", other: "Đổi hướng" },
+  tr: { title: "Yön", same: "Senin yönün", other: "Yeni yön" },
+  pl: { title: "Kierunek", same: "Twój kierunek", other: "Nowy kierunek" },
+};
+
+export function localizedDirectionLabels(locale: string): { title: string; same: string; other: string } {
+  return DIRECTION_LABELS[badgeLocale(locale)];
+}
+
 /** Before the items an offered augment pays off, on its badge. */
 const ITEMS_LABELS: Record<BadgeLocale, string> = {
   en: "Items",

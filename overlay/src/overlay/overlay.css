@@ -223,6 +223,30 @@ html, body, #root {
   font-size: 13px;
   font-weight: 600;
 }
+/* The play direction the card's games built (model/direction.ts); lit when it is the player's. */
+.badge-stats .direction {
+  font-size: 14px;
+  color: #c7d2fe;
+}
+.badge-stats .direction-name {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+.badge-stats .direction-mark {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.18);
+}
+.badge-stats .direction.same .direction-mark {
+  color: #052e16;
+  background: #86efac;
+}
 /* The partner a card pairs with, from an earlier screen (model/combos.ts). */
 .badge-stats .combo {
   font-size: 14px;
