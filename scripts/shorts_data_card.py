@@ -32,6 +32,9 @@ W, H = 10.8, 19.2  # inches at dpi 100
 CDRAGON = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default"
 SPLASH = f"{CDRAGON}/assets/characters/shaco/skins/base/images/shaco_splash_centered_0.jpg"
 BUILD = {"AD": ["6676", "3031", "6699", "3036"], "AP": ["6653", "4645", "3089", "2503"]}
+# Caption centre and method note sit where shorts_render.py puts them (about 1,340 px down),
+# above the Shorts title and buttons; the method note goes to the top edge.
+CAPTION_Y, NOTE_Y = 0.30, 0.955
 BUCKETS = ["1 <15", "2 15-18", "3 18-21", "4 21-24", "5 24+"]
 BUCKET_LABELS = ["15 分內", "15–18", "18–21", "21–24", "24 分+"]
 VOICE, RATE = "zh-TW-HsiaoChenNeural", "+15%"
@@ -77,20 +80,20 @@ def text(fig, x, y, s, size, color=INK, ha="center", **kw):
 def frame(card: dict, caption: str, splash) -> plt.Figure:
     fig = plt.figure(figsize=(W, H), dpi=100, facecolor=BG)
     if splash is not None:
-        ax = fig.add_axes([0, 0.62, 1, 0.38])
+        ax = fig.add_axes([0, 0.55, 1, 0.37])
         ax.imshow(splash, aspect="auto", extent=(0, 1, 0, 1), alpha=0.35)
         ax.axis("off")
     d = card["denominator"]
-    text(fig, 0.5, 0.16, wrap(caption), 42, linespacing=1.5)
-    footer = (f"資料：wasfun.lol 收集的 {card['patch']} 海克斯大亂鬥對局｜AD {num(d['AD'])} 筆、AP {num(d['AP'])} 筆\n"
+    text(fig, 0.5, CAPTION_Y, wrap(caption), 42, linespacing=1.5)
+    footer = (f"資料：wasfun.lol 收集的 {card['patch']} 海克斯大亂鬥對局（主要是台服）｜AD {num(d['AD'])} 筆、AP {num(d['AP'])} 筆\n"
               "AD／AP＝成裝金額 60% 以上屬於該類（不含鞋）｜關聯統計，不是因果")
-    text(fig, 0.5, 0.045, footer, 17, MUTED, linespacing=1.6)
+    text(fig, 0.5, NOTE_Y, footer, 18, MUTED, linespacing=1.6)
     return fig
 
 
 def chart_axes(fig, title: str):
-    text(fig, 0.5, 0.80, title, 50)
-    ax = fig.add_axes([0.14, 0.37, 0.78, 0.39], facecolor=BG)
+    text(fig, 0.5, 0.86, title, 50)
+    ax = fig.add_axes([0.14, 0.48, 0.78, 0.33], facecolor=BG)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
@@ -104,7 +107,7 @@ def chart_axes(fig, title: str):
     return ax
 
 
-def legend(fig, y=0.305):
+def legend(fig, y=0.42):
     text(fig, 0.36, y, "■ AD", 32, AD)
     text(fig, 0.64, y, "■ AP", 32, AP)
 
@@ -120,23 +123,23 @@ def slides(card: dict, cache: Path):
 
     def hook(caption):
         fig = frame(card, caption, None)
-        ax = fig.add_axes([0, 0.30, 1, 0.70])
+        ax = fig.add_axes([0, 0.52, 1, 0.40])
         ax.imshow(splash[:, 260:1020], aspect="auto")
         ax.axis("off")
-        text(fig, 0.5, 0.33, "AD 小丑  vs  AP 小丑", 74, weight="bold")
-        text(fig, 0.5, 0.26, "誰傷害高？誰死得多？", 52, MUTED)
+        text(fig, 0.5, 0.475, "AD 小丑  vs  AP 小丑", 74, weight="bold")
+        text(fig, 0.5, 0.415, "誰傷害高？誰死得多？", 52, MUTED)
         return fig
 
     def answer(caption):
         fig = frame(card, caption, splash)
-        text(fig, 0.5, 0.80, "每分鐘對英雄傷害", 46)
-        text(fig, 0.28, 0.71, num(ad["dmg_per_min"]), 96, AD, weight="bold")
-        text(fig, 0.72, 0.71, num(ap["dmg_per_min"]), 96, AP, weight="bold")
-        text(fig, 0.5, 0.63, "幾乎一樣", 44, MUTED)
-        text(fig, 0.5, 0.52, "每 10 分鐘死亡", 46)
-        text(fig, 0.28, 0.43, num(ad["deaths_per_10min"], 1), 96, AD, weight="bold")
-        text(fig, 0.72, 0.43, num(ap["deaths_per_10min"], 1), 96, AP, weight="bold")
-        legend(fig, 0.34)
+        text(fig, 0.5, 0.84, "每分鐘對英雄傷害", 46)
+        text(fig, 0.28, 0.77, num(ad["dmg_per_min"]), 96, AD, weight="bold")
+        text(fig, 0.72, 0.77, num(ap["dmg_per_min"]), 96, AP, weight="bold")
+        text(fig, 0.5, 0.71, "幾乎一樣", 44, MUTED)
+        text(fig, 0.5, 0.62, "每 10 分鐘死亡", 46)
+        text(fig, 0.28, 0.55, num(ad["deaths_per_10min"], 1), 96, AD, weight="bold")
+        text(fig, 0.72, 0.55, num(ap["deaths_per_10min"], 1), 96, AP, weight="bold")
+        legend(fig, 0.47)
         return fig
 
     def series(key):
@@ -187,11 +190,10 @@ def slides(card: dict, cache: Path):
 
     def builds(caption):
         fig = frame(card, caption, None)
-        text(fig, 0.5, 0.86, "兩種小丑最常出的裝備", 46)
-        share = {k: dict(v) for k, v in card["top_items_share_of_class_rows"].items()}
+        text(fig, 0.5, 0.87, "兩種小丑最常出的裝備", 46)
         for row, cls in enumerate(("AD", "AP")):
             color = AD if cls == "AD" else AP
-            y = 0.70 - row * 0.27
+            y = 0.72 - row * 0.23
             text(fig, 0.5, y + 0.105, f"{cls} 小丑", 40, color, weight="bold")
             for i, item in enumerate(BUILD[cls]):
                 x = 0.14 + i * 0.24
@@ -200,21 +202,20 @@ def slides(card: dict, cache: Path):
                 ax.imshow(icon)
                 ax.axis("off")
                 text(fig, x, y - 0.085, names[item]["name_zh_TW"], 26)
-                text(fig, x, y - 0.11, f"{num(share[cls][item])}% 筆數", 22, MUTED)
         return fig
 
     def close(caption):
         fig = frame(card, caption, splash)
-        text(fig, 0.5, 0.66, "同樣的傷害", 64)
-        text(fig, 0.5, 0.57, f"AP 少死約 {num(fewer * 100)}%", 80, AP, weight="bold")
-        text(fig, 0.5, 0.44, "你出哪一種？", 60)
-        text(fig, 0.5, 0.38, "留言告訴我", 44, MUTED)
+        text(fig, 0.5, 0.74, "同樣的傷害", 64)
+        text(fig, 0.5, 0.65, f"AP 少死約 {num(fewer * 100)}%", 80, AP, weight="bold")
+        text(fig, 0.5, 0.52, "你出哪一種？", 60)
+        text(fig, 0.5, 0.46, "留言告訴我", 44, MUTED)
         return fig
 
     yield hook, "AD 小丑跟 AP 小丑，到底誰的傷害比較高？"
     yield answer, (f"{card['patch']} 版海克斯大亂鬥、{num(total)} 筆小丑對局。"
                    "答案：傷害幾乎一樣，每分鐘兩千出頭。")
-    yield damage, "不管一場打多久，兩條線都貼在一起。"
+    yield damage, "不管一場打多久，兩條線都幾乎貼在一起。"
     yield deaths, (f"差別在死亡：每十分鐘 AD 死 {num(ad['deaths_per_10min'], 1)} 次，"
                    f"AP 只死 {num(ap['deaths_per_10min'], 1)} 次，每段長度都是。")
     yield roles, f"AD 擊殺比較多，AP 的助攻多了 {num(more_assists * 100)}%。"

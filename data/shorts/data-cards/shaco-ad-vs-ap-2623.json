@@ -5,7 +5,7 @@
  "label_note": "Every number here is ours only: one SQL query over our own telemetry tables and our own AD/AP rule. No second implementation, no official source, no in-game measurement. Correlation, not cause.",
  "checked_at": "2026-11-30",
  "patch": "26.23",
- "source": "Supabase telemetry_participants joined to telemetry_matches (project krmyzbcoifdpgrszcfun), champion_slug='shaco', patch='26.23'. 4,367 rows, one per game; 96% of matches have source 'snowball'.",
+ "source": "Supabase telemetry_participants joined to telemetry_matches (project krmyzbcoifdpgrszcfun), champion_slug='shaco', patch='26.23'. 4,367 rows, one per game; 96% of matches have source 'snowball'. 'snowball' is scripts/lcu_crawler.py walking one TW account's history and friends list (scripts/aggregate_lcu_games.py sampling note), so the sample is mostly the TW server and clustered around that account's network; telemetry_matches has no region column, so the other 4% (overlay uploads) have no known region.",
  "denominator": {
   "rows": 4367,
   "AD": 2560,
@@ -966,6 +966,7 @@
  ],
  "caveats": [
   "24+ minute damage-per-minute gap (2,750 vs 2,575) is about 2 standard errors; the video does not lean on it.",
-  "Group sizes are shown as row counts; they are not pick rates of the whole player base."
+  "Group sizes are shown as row counts in the method note only; they are not pick rates of the whole player base. Item shares (top_items_share_of_class_rows) are kept here as data and are not shown in the video.",
+  "Mostly TW server, snowball-sampled: not a random sample of all players."
  ]
 }
