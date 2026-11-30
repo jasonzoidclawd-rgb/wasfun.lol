@@ -1,0 +1,144 @@
+{
+  "header": [
+    "Jhin crits for",
+    "4,396 [[c:jh96-crit]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/jeweled-bracelet",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/jh-t550-588.webm": 550.0,
+    "clips/jh-t838-876.webm": 838.0
+  },
+  "kills": {
+    "claim": "jh96-kills",
+    "times": [
+      85.77,
+      133.44,
+      275.99,
+      398.64,
+      454.17,
+      536.67,
+      550.31,
+      563.0,
+      567.38,
+      679.72,
+      848.19,
+      851.97,
+      901.92,
+      1117.15,
+      1189.41,
+      1274.05,
+      1392.41,
+      1728.34,
+      2068.88,
+      2224.0,
+      2560.01
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t550-588.webm",
+      "from": 3.5,
+      "seconds": 8.0,
+      "say": "Jhin's biggest crit this game: four thousand three hundred ninety-six. The next best in the lobby: one thousand seven hundred seventy-one. [[c:jh96-crit]]",
+      "sub": "Biggest crit: *4,396*. Next best: *1,771* [[c:jh96-crit]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/champions/jhin/4689_artistic_perfection_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t550-588.webm",
+      "from": 11.5,
+      "seconds": 6.0,
+      "say": "His fourth shot always crits, but his crits deal twenty-five percent less. [[c:jh96-passive-en]]",
+      "sub": "*4th shot always crits*. Crits deal *25% less* [[c:jh96-passive-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t550-588.webm",
+      "from": 17.5,
+      "seconds": 6.9,
+      "say": "Double kill. Infinity Edge was done before minute nine. [[c:jh96-kills]] [[c:jh96-footage-en]] [[c:jh96-build-dated]]",
+      "sub": "*Double kill*. *Infinity Edge* before 9:00 [[c:jh96-kills]] [[c:jh96-footage-en]] [[c:jh96-build-dated]]",
+      "zoom": {
+        "at": 0.1,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "images": [
+        "items/6676.png",
+        "items/3031.png",
+        "items/3036.png"
+      ],
+      "labels": [
+        "The Collector",
+        "Infinity Edge",
+        "Lord Dominik's Regards"
+      ],
+      "say": "Three crit items by minute eleven, twenty-five percent crit chance each. [[c:jh96-build-dated]] [[c:jh96-crit-items-en]]",
+      "sub": "3 crit items by *10:51*, *25%* each [[c:jh96-build-dated]] [[c:jh96-crit-items-en]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t838-876.webm",
+      "from": 6.0,
+      "seconds": 7.0,
+      "transition": "whip",
+      "say": "Curtain Call. The fourth shot crits for two hundred percent. [[c:jh96-r-en]]",
+      "sub": "*Curtain Call*: 4th shot crits for *200%* [[c:jh96-r-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/jhin/hud/icons2d/jhin_r.png",
+        "text": "4 shots, more damage the lower the target [[c:jh96-r-en]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/jh-t838-876.webm",
+      "from": 13.0,
+      "seconds": 6.5,
+      "say": "Two kills in four seconds. [[c:jh96-kills]] [[c:jh96-footage-en]]",
+      "sub": "*2 kills* in under 4 s [[c:jh96-kills]] [[c:jh96-footage-en]]",
+      "zoom": {
+        "at": 1.0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "images": [
+        "items/6676.png",
+        "items/3031.png",
+        "items/3036.png"
+      ],
+      "labels": [
+        "The Collector",
+        "Infinity Edge",
+        "Lord Dominik's Regards"
+      ],
+      "transition": "zoom",
+      "say": "His team still lost, after nearly forty-six minutes. Which of these three would you buy first on Jhin? [[c:jh96-game]]",
+      "sub": "Team *lost* at 45:57. Which one *first*? [[c:jh96-game]]"
+    }
+  ]
+}

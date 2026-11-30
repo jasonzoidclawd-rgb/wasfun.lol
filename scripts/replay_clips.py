@@ -55,6 +55,7 @@ from typing import Callable, Protocol
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shorts_taste_check import CHAIN_LEAD_S, CHAIN_TAIL_S, multikill_chains  # noqa: E402
+from mayhem_non_cards import non_card_label  # noqa: E402
 from lcu_crawler import (  # noqa: E402
     DEFAULT_STATE_DIR,
     LcuHttp,
@@ -268,7 +269,7 @@ def rofl_players(game_id: str, version: str, meta: dict, augments: dict[int, str
             "gameId": game_id,
             "patch": ".".join(version.split(".")[:2]),
             "champion": _key(raw.get("SKIN")),
-            "augments": [augments.get(number, str(number)) for number in ids if number],
+            "augments": [augments.get(number) or non_card_label(number) or str(number) for number in ids if number],
             "kills": _count(raw, "CHAMPIONS_KILLED"),
             "deaths": _count(raw, "NUM_DEATHS"),
             "assists": _count(raw, "ASSISTS"),
