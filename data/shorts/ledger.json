@@ -2854,5 +2854,53 @@
     "source_ref": "Recorded 2026-11-30 with scripts/replay_follow.py record 467132901 nami 671-709 --calib 465962271 --locale zh_TW in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467132901/nami-t671-709/). Banner area x 580-1340, y 160-270 of the 1920x1080 frame sampled twice a second from clip second 5 to 25; banner second = window start 671 + clip second, so each time is +/- 0.5 s and assumes the recording starts at game second 671 (the four banners come 0.3 to 1.2 s after the timeline's kill times in na-kill-timeline, which fits). The next kill, 720.3 s, is 28.7 s after the fourth and is not shown; Riot's record has PENTA_KILLS 0 and LARGEST_MULTI_KILL 4 for Nami, so it did not make a fifth kill of the chain. Player names are switched off; the ordinary kill banners name the champions killed, the video's own text does not. The 720.3 s banner was read the same way from the 709-747 recording (nami-t709-747), clip seconds 10 to 16.",
     "checked_at": "2026-11-30",
     "patch": "26.23"
+  },
+  {
+    "id": "kd-game",
+    "text": "26.23 大混戰，鏡爪 30 殺 11 死 20 助攻，18 級，獲勝（對手投降），遊戲長度 16 分 42 秒；30 殺是十人中最多（第二名 17 殺），對英雄傷害 56,606 也是十人最多（第二名 48,890）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466870071.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Kindred row (TEAM 100) CHAMPIONS_KILLED 30, NUM_DEATHS 11, ASSISTS 20, LEVEL 18, WIN Win, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 56606; gameLength 1002734 ms; next-most CHAMPIONS_KILLED among the other nine rows 17, next-most damage 48890. Cross-checked with the running client's /lol-match-history/v1/games/466870071 (gameMode KIWI, gameDuration 1002, participant 4 championId 203: 30/11/20, win true, gameEndedInSurrender true). zh-TW name 鏡爪 from CommunityDragon global/zh_tw/v1/champion-summary.json id 203. Independently recomputed by a second model (Gemini) from the same three files: all values agree.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "kd-augments",
+    "text": "同一場，鏡爪的四個增幅裝置：蜜蜂來襲！！！、手腳麻利、毫髮無傷、超狙武器（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466870071.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Kindred PLAYER_AUGMENT_1-4 = 3086, 1022, 1080, 1071 (same in /lol-match-history/v1/games/466870071 playerAugment1-4). Names from CommunityDragon latest plugins/rcp-be-lol-game-data/global/zh_tw/v1/cherry-augments.json read 2026-11-30: 3086 蜜蜂來襲！！！ (kGold), 1022 手腳麻利, 1080 毫髮無傷, 1071 超狙武器. Whether the field order is pick order is not shown anywhere, so no round numbers are claimed. Whether the bees caused any of the kills is not in any data we have; the video does not say so.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "kd-kills",
+    "text": "同一場，鏡爪的五連殺在遊戲 530.2、532.8、534.7、539.2、543.8 秒，第一殺到第五殺 13.55 秒，五殺是對面五個不同的人。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/466870071 read 2026-11-30: CHAMPION_KILL events with killerId 4 at 530219, 532768, 534739, 539216, 543768 ms, victims participantId 10, 9, 8, 6, 7. (543768 - 530219) / 1000 = 13.549 s, our arithmetic. Riot's record: PENTA_KILLS 1, LARGEST_MULTI_KILL 5 (rofl header and match detail agree). A second model (Gemini) recomputed the same times and 13.55 s from the same files.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "kd-footage",
+    "text": "同一場的繁中（zh_TW）回放錄影，畫面上看到的（遊戲秒數）：鏡爪擊殺公告 530.0 到 532.0，「終止擊殺！」533.0 到 535.0，「三連殺！」535.5 到 537.5，「四連殺！」541.0 到 543.0，「五連殺！」546.5 到 549.0，都是鏡爪的頭像。這支影片只用了五連殺那一段，另外 25 殺不在片中。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-30 with scripts/replay_follow.py record 466870071 kindred 522-560 --calib 465962271 --locale zh_TW in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/466870071/kindred-t522-560/). Banner area x 580-1340, y 160-270 of the 1920x1080 frame sampled twice a second from clip second 7 to 33; banner second = window start 522 + clip second, so each time is +/- 0.5 s and assumes the recording starts at game second 522. The second kill's banner reads 終止擊殺 (shutdown) instead of a double-kill banner; the fourth and fifth banners wait behind other announcements (an enemy double kill, a respawn notice), so they come 1.8 to 2.7 s after the timeline's kill times in kd-kills. Player names are switched off; the ordinary kill banners name the champions killed, the video's own text does not.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "kd-bees-card",
+    "text": "蜜蜂來襲！！！（Riot 卡面，金色，輔助、傷害）：每隔一段時間，下一次技能命中敵方英雄時，丟出一個會爆炸的蜂巢，緩速敵軍並在一小段時間內造成一定的魔法傷害。蜜蜂會附加命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 game/maps/modespecificdata/kiwi.bin.json AugmentData read 2026-11-30: AugmentPlatformId 3086 BEES, DescriptionTra Kiwi_Augment_BEES_Description, rarity 1 (gold), AugmentDisplayTags [5, 1]. String from CommunityDragon 16.23 game/zh_tw/data/menu/en_us/lol.stringtable.json kiwi_augment_bees_description; tag names cherry_augmentdisplaytag_utility 輔助, _damage 傷害; tags 5 / 1 matched to kUtility / kDamage through cherry-augments.json (augmentDisplayTags [kUtility, kDamage]). Icon assets/ux/kiwi/augments/icons/bees_large.png. Not checked on the pick screen in game.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "kd-bees-tooltip",
+    "text": "蜜蜂來襲！！！的說明（Riot 遊戲檔）：冷卻隨等級從 15 秒降到 10 秒；蜜蜂緩速 20%，2 秒內造成魔法傷害，並附加 40% 的命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.BEES read 2026-11-30 (16.23 game files): Calc_Cooldown lv [15, 10]; Calc_Slow 20%; Damage_Duration 2; Calc_OnHit_Efficacy 40%; Calc_Damage lv [75, 140] + 70% AP + 150% bonus AD (the damage numbers are not said in the video).",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
   }
 ]
