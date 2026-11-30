@@ -1,0 +1,109 @@
+{
+  "header": [
+    "鏡爪 *五連殺* [[c:kd-kills]]",
+    "蜜蜂來襲！！！ [[c:kd-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/bees",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/kd-t522-560.webm": 522.0
+  },
+  "kills": {
+    "claim": "kd-footage",
+    "times": [
+      530.22,
+      532.77,
+      534.74,
+      539.22,
+      543.77
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 5.0,
+      "seconds": 5.5,
+      "say": "鏡爪，三十殺，不到十四秒拿下五殺 [[c:kd-game]] [[c:kd-kills]]",
+      "sub": "*30 殺*，*不到 14 秒* 五殺 [[c:kd-game]] [[c:kd-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 10.5,
+      "seconds": 5.5,
+      "say": "帶著蜜蜂來襲：每隔一段時間，技能打中英雄就丟出會爆炸的蜂巢 [[c:kd-augments]] [[c:kd-bees-card]]",
+      "sub": "*蜜蜂來襲*：技能打中 → *丟蜂巢* [[c:kd-bees-card]]",
+      "graphic": {
+        "image": "img/bees_large.png",
+        "text": "技能命中英雄 → 丟出蜂巢 [[c:kd-bees-card]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 16.0,
+      "seconds": 4.5,
+      "say": "蜜蜂還會附加四成的命中效果 [[c:kd-bees-tooltip]]",
+      "sub": "蜜蜂附加 *40%* 命中效果 [[c:kd-bees-tooltip]]",
+      "zoom": {
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ],
+        "at": 3.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 20.5,
+      "seconds": 7.0,
+      "zoom": {
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ],
+        "at": 4.0
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "img/bees_large.png",
+          "rarity": "gold",
+          "name": "蜜蜂來襲！！！",
+          "text": "每隔一段時間，下一次技能命中敵方英雄時，丟出一個會爆炸的<keyword>蜂</keyword>巢，<status>緩速</status>敵軍並在一小段時間內造成一定的<magicDamage>魔法傷害</magicDamage>。<br><br><keyword>蜜蜂</keyword>會附加命中效果。 [[c:kd-bees-card]]",
+          "tags": [
+            "輔助",
+            "傷害"
+          ]
+        }
+      ],
+      "transition": "zoom",
+      "say": "三十殺十人最多，第二名十七殺 [[c:kd-game]]",
+      "sub": "*30 殺*｜第二名 *17* [[c:kd-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 27.5,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "鏡爪拿到蜜蜂來襲，你會選嗎？",
+      "sub": "你會*選嗎*？"
+    }
+  ]
+}
