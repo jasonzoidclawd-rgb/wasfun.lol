@@ -35,7 +35,10 @@ a 2026-11-30 smoke test (`Reply with the single word OK.`) returned in 5.5 s, ab
 (mostly agy's own system prompt), with no Chrome, Antigravity or Electron process started.
 Run `agy` outside Claude's command sandbox (it opens a local port and logs to `~/.gemini`).
 `herdr` (`~/.local/bin/herdr`) is a terminal workspace manager, not a Gemini route; under it
-`agy` is the same command, so the quota should be the same (unverified).
+`agy` is the same command: a 2026-11-30 run via `herdr pane run` took 5.8 s and the same
+10,025 tokens (quota effect unverified: agy printed no quota line either way). Don't start
+`herdr server` for a job: it restores Jason's saved layout, relaunches the agents in it, and
+rewrites `~/.config/herdr/session.json`.
 
 `--output-format json` for short answers, `--json-schema` to force a shape. Don't use plan
 mode (it writes a plan and no answer). Record command, model, wall time and any quota line.
