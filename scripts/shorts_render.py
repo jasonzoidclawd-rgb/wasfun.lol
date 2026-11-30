@@ -198,6 +198,19 @@ def balanced(text: str, measure, width: float) -> list[str]:
     return lines
 
 
+def graphic_lines(text: str, faces: tuple, measure, room: float) -> tuple:
+    """The face and lines for a graphic's result text: one line in the two larger faces,
+    then two lines, then the smallest face. Text that fits none of them is an error, so
+    it is never drawn past the panel."""
+    mid, small, tiny = faces
+    for face, count in ((mid, 1), (small, 1), (mid, 2), (small, 2), (tiny, 1), (tiny, 2)):
+        width = lambda value, face=face: measure.textlength(value, font=face)  # noqa: E731
+        lines = balanced(text, width, room)
+        if len(lines) <= count and all(width(line) <= room for line in lines):
+            return face, lines
+    raise ValueError(f"graphic text does not fit the safe area in two lines: {text!r}")
+
+
 def two_lines(text: str, measure, width: float) -> list[str] | None:
     """The best single break: even lines, better after punctuation, never after a number."""
     wide = lambda ch: ord(ch) > 0x2E7F  # noqa: E731  CJK text breaks between any two characters
@@ -960,8 +973,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
         text = spoken(graphic.get("text", ""))
         room = SAFE_RIGHT - SAFE_LEFT - 80 - (icon.width + 36 + 130 + 28)
-        face = next((f for f in (mid, small, tiny) if measure.textlength(text, font=f) <= room), tiny)  # longer English text
-        text_width = int(measure.textlength(text, font=face))
+        face, lines = graphic_lines(text, (mid, small, tiny), measure, room)
+        text_width = int(max(measure.textlength(line, font=face) for line in lines))
         total = icon.width + 36 + 130 + 28 + text_width
         image = Image.new("RGBA", (min(SAFE_RIGHT - SAFE_LEFT, total + 80), 240), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
@@ -972,7 +985,10 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.polygon([(x, middle - 20), (x + 72, middle - 20), (x + 72, middle - 46), (x + 130, middle),
                       (x + 72, middle + 46), (x + 72, middle + 20), (x, middle + 20)], fill=HOT + (255,))
         x += 130 + 28
-        draw.text((x, middle), text, font=face, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        step = int(face.size * 1.15)
+        for row, line in enumerate(lines):
+            y = middle + (row - (len(lines) - 1) / 2) * step
+            draw.text((x, y), line, font=face, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
         return image
 
     def build_image(build: dict):

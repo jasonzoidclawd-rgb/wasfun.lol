@@ -564,6 +564,23 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertGreaterEqual(height, 0.6 * render.H)
         self.assertLessEqual(y + height, render.H - 250)  # the bottom band stays clear of the Shorts title overlay
 
+    @unittest.skipUnless(Path(CJK_FONT).exists(), "needs the CJK font")
+    def test_graphic_text_wraps_instead_of_running_past_the_panel(self):
+        from PIL import Image, ImageDraw, ImageFont
+        faces = tuple(ImageFont.truetype(CJK_FONT, size) for size in (72, 50, 38))
+        measure = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        room = 476
+        for text in ("Bloodmail: 2.5% bonus Health as AD", "狂霸血甲：額外生命 2.5% 變攻擊",
+                     "Outer edge heals 18% Missing Health", "Damaged enemy dies within 3 s: stats grow"):
+            face, lines = render.graphic_lines(text, faces, measure, room)
+            self.assertLessEqual(len(lines), 2, text)
+            self.assertEqual("".join(lines).replace(" ", ""), text.replace(" ", ""), text)
+            for line in lines:
+                self.assertLessEqual(measure.textlength(line, font=face), room, text)
+        self.assertEqual(render.graphic_lines("Goliath", faces, measure, room)[1], ["Goliath"])
+        with self.assertRaises(ValueError):
+            render.graphic_lines("word " * 60, faces, measure, room)
+
     def test_everything_drawn_stays_clear_of_the_shorts_player(self):
         # Jason 2026-11-30 (iPhone screenshot of a published Short): the title sat under the back/search buttons, the
         # watermark was cut off at the left edge and the caption ran into the share button
