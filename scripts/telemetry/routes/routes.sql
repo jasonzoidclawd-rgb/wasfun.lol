@@ -1247,7 +1247,7 @@ raw_participants AS MATERIALIZED (
     AND tp.champion_slug IS NOT NULL
     AND (
       (SELECT target_champions FROM params) IS NULL
-      OR tp.champion_slug = ANY((SELECT target_champions FROM params))
+      OR tp.champion_slug = ANY((SELECT target_champions FROM params)::text[])
     )
 ),
 champ_universe AS (
