@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "note": "Description slots whose value two independent computations agree on. export_public_catalog.py publishes a slot only while the value it computes equals the one here. Not measured in game.",
+  "label": "two independent implementations agree",
+  "checked_at": "2026-11-30",
+  "source_version": "CommunityDragon latest, content-metadata 16.23.8418428",
+  "second_implementation": "gpt-6-luna via codex exec, given only the slot list and kiwi/kiwi_jade/cherry .bin.json; it saw none of our code or values",
+  "counts": {
+    "slots_checked": 127,
+    "agreed": 20
+  },
+  "agreed": {
+    "ARAM_ScopierWeapons": {
+      "RangeIncrease": {
+        "split": [
+          {
+            "b": [
+              150.0
+            ]
+          },
+          {
+            "b": [
+              100.05
+            ]
+          }
+        ]
+      }
+    },
+    "ARAM_WitchfulThinking": {
+      "AP": {
+        "lv": [
+          20.0,
+          80.0
+        ]
+      }
+    },
+    "ForgedByTheMaster": {
+      "Calc_Damage_Amp": {
+        "b": [
+          45.0
+        ],
+        "pct": true
+      }
+    },
+    "LittleExtraHelp": {
+      "RangeIncrease": {
+        "split": [
+          {
+            "b": [
+              150.0
+            ]
+          },
+          {
+            "b": [
+              100.05
+            ]
+          }
+        ]
+      },
+      "ExtraAttackSpeed": {
+        "split": [
+          {
+            "b": [
+              75.0
+            ],
+            "pct": true
+          },
+          {
+            "b": [
+              39.975
+            ],
+            "pct": true
+          }
+        ]
+      }
+    },
+    "ARAM_ScopiestWeapons": {
+      "RangeIncrease": {
+        "split": [
+          {
+            "b": [
+              250.0
+            ]
+          },
+          {
+            "b": [
+              150.0
+            ]
+          }
+        ]
+      }
+    },
+    "TitansPulse": {
+      "ARMR_Inc": {
+        "st": [
+          [
+            1,
+            2.0
+          ],
+          [
+            11,
+            3.0
+          ]
+        ]
+      }
+    },
+    "ARAM_SpinToWin": {
+      "SpinDamageAmp": {
+        "b": [
+          30.0
+        ],
+        "pct": true
+      }
+    },
+    "WardingWeapon": {
+      "Calc_Resists": {
+        "lv": [
+          7.0,
+          12.0
+        ]
+      }
+    },
+    "MightyShield": {
+      "AdaptiveAmp": {
+        "lv": [
+          40.0,
+          100.0
+        ]
+      }
+    },
+    "GlassCannon": {
+      "TrueDamagePercSplit": {
+        "split": [
+          {
+            "b": [
+              25.0
+            ],
+            "pct": true
+          },
+          {
+            "b": [
+              15.0
+            ],
+            "pct": true
+          }
+        ]
+      }
+    },
+    "ARAM_DoubleTap": {
+      "Calc_Crit_Chance": {
+        "b": [
+          25.0
+        ],
+        "pct": true
+      }
+    },
+    "Upgrade_DeathDance": {
+      "Gold": {
+        "b": [
+          250.0
+        ]
+      },
+      "RangeMeleeSplitTT": {
+        "split": [
+          {
+            "b": [
+              40.0
+            ],
+            "pct": true
+          },
+          {
+            "b": [
+              15.0
+            ],
+            "pct": true
+          }
+        ]
+      }
+    },
+    "Upgrade_SunderedSky": {
+      "PerTargetCooldown": {
+        "b": [
+          5.0
+        ]
+      },
+      "MissingHealthRatio": {
+        "b": [
+          9.0
+        ],
+        "pct": true
+      },
+      "Gold": {
+        "b": [
+          500.0
+        ]
+      }
+    },
+    "JeweledBracelet": {
+      "CritChance": {
+        "b": [
+          25.0
+        ],
+        "pct": true
+      }
+    },
+    "UltimateRecursion": {
+      "UltimateHaste": {
+        "b": [
+          50.0
+        ]
+      }
+    },
+    "Upgrade_Stormsurge": {
+      "Gold": {
+        "b": [
+          500.0
+        ]
+      }
+    }
+  }
+}
