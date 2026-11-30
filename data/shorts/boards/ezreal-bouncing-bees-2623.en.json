@@ -1,7 +1,7 @@
 {
   "header": [
-    "Ezreal gets",
-    "30 KILLS [[c:ez30-game]]"
+    "Ezreal takes",
+    "Bouncing Bees [[c:ez30-pick]]"
   ],
   "game_audio": true,
   "voice": "kokoro:am_fenrir",
@@ -22,7 +22,6 @@
     "clips/ez-t858-896.webm": 858.0,
     "clips/ez-t880-918.webm": 880.0,
     "clips/ez-t962-1000.webm": 962.0,
-    "clips/ez-t1072-1110.webm": 1072.0,
     "clips/ez-t1200-1237.webm": 1200.0
   },
   "kills": {
@@ -66,15 +65,15 @@
       "clip": "clips/ez-t1180-1218.webm",
       "from": 8.33,
       "seconds": 5.0,
-      "say": "Thirty kills on Ezreal. One game. [[c:ez30-game]]",
-      "sub": "*30 kills* on Ezreal. One game. [[c:ez30-game]]"
+      "say": "Ezreal took Bouncing Bees this game. Thirty kills. [[c:ez30-pick]] [[c:ez30-game]]",
+      "sub": "Ezreal + *Bouncing Bees*: *30 kills* [[c:ez30-pick]] [[c:ez30-game]]"
     },
     {
       "kind": "clip",
       "clip": "clips/ez-t1180-1218.webm",
       "from": 13.33,
       "seconds": 7.4,
-      "say": "This triple kill is twenty-eight, twenty-nine and thirty. [[c:ez30-kills]] [[c:ez30-footage-en]]",
+      "say": "This triple kill is the last three. [[c:ez30-kills]] [[c:ez30-footage-en]]",
       "sub": "*Triple kill*: kills 28, 29 and *30* [[c:ez30-kills]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 0.4,
@@ -86,13 +85,56 @@
       }
     },
     {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_large.png",
+          "rarity": "prismatic",
+          "name": "Ultimate Revolution",
+          "text": "Refresh your <attention>Ultimate</attention> after casting it (75 seconds Cooldown or reset on death). [[c:ez30-card-en]]",
+          "tags": [
+            "Speed"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+          "rarity": "prismatic",
+          "name": "Bouncing Bees",
+          "text": "After using an ability, your next attack bounces to the nearest enemy.<br><br><font color='#F0C200'>QUEST:</font> Bounce attacks onto enemy Champions<br><br><font color='#F0C200'>REWARD:</font> Gain <physicalDamage>+30AD</physicalDamage> and an extra bounce per Quest Level [[c:ez30-card-en]]",
+          "tags": [
+            "Damage"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/ultrahydra_large.png",
+          "rarity": "prismatic",
+          "name": "Ultra Hydra",
+          "text": "Gain a <attention>Tiamat</attention> when completing a Hydra Item.<br><br><font color='#F0C200'>QUEST:</font> Gain Ravenous Hydra, Profane Hydra and Titanic Hydra.<br><br><font color='#F0C200'>REWARD:</font> Gain Ultra Hydra. [[c:ez30-card-en]]",
+          "tags": [
+            "Quest",
+            "Damage"
+          ]
+        }
+      ],
+      "reveal": 1,
+      "say": "Rewind to the first augment. One re-roll swaps Triggered Inferno for Bouncing Bees. After using an ability, the next attack bounces to the nearest enemy. [[c:ez30-pick]] [[c:ez30-card-en]]",
+      "sub": "*One reroll*: *Bouncing Bees* [[c:ez30-pick]] [[c:ez30-card-en]]",
+      "transition": "zoom"
+    },
+    {
       "kind": "clip",
       "clip": "clips/ez-t112-150.webm",
       "from": 9.26,
       "seconds": 8.6,
-      "transition": "flash",
-      "say": "Rewind. Kill number one, two minutes in. [[c:ez30-running]]",
-      "sub": "Rewind. Kill *#1* at 2:04 [[c:ez30-running]]"
+      "transition": "whip",
+      "say": "Every kill this game comes after that pick. The first one, two minutes in. [[c:ez30-pick]] [[c:ez30-running]]",
+      "sub": "Kill *#1* at 2:04, Bouncing Bees *already taken* [[c:ez30-pick]] [[c:ez30-running]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+        "text": "next attack bounces [[c:ez30-card-en]]",
+        "at": 0.4
+      }
     },
     {
       "kind": "clip",
@@ -116,8 +158,8 @@
       "from": 18.09,
       "seconds": 6.2,
       "transition": "whip",
-      "say": "A shutdown makes three. [[c:ez30-running]] [[c:ez30-footage-en]]",
-      "sub": "A *shutdown* makes *3* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "say": "The card is also a quest: bounce attacks onto enemy champions. [[c:ez30-card-en]]",
+      "sub": "*Quest*: bounce attacks onto *enemy champions* [[c:ez30-card-en]]",
       "zoom": {
         "at": 3.6,
         "scale": 2.4,
@@ -132,8 +174,8 @@
       "clip": "clips/ez-t212-250.webm",
       "from": 24.29,
       "seconds": 6.2,
-      "say": "Three seconds later, another one. Four kills before minute four. [[c:ez30-running]]",
-      "sub": "Another shutdown: *4 kills* before 4:00 [[c:ez30-running]]",
+      "say": "Each quest level: thirty attack damage, and one more bounce. [[c:ez30-card-en]]",
+      "sub": "Per quest level: *+30 AD* and *an extra bounce* [[c:ez30-card-en]]",
       "zoom": {
         "at": 3.0,
         "scale": 2.4,
@@ -149,7 +191,7 @@
       "from": 24.74,
       "seconds": 10.2,
       "transition": "whip",
-      "say": "Four deaths in the first six minutes. Then a rampage, and a double kill: thirteen. [[c:ez30-deaths]] [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "say": "Four deaths in the first six minutes. Then a rampage, and a double kill. [[c:ez30-deaths]] [[c:ez30-running]] [[c:ez30-footage-en]]",
       "sub": "4 deaths by 6:00. Then a *rampage*: *13 kills* [[c:ez30-deaths]] [[c:ez30-running]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 2.5,
@@ -166,16 +208,15 @@
       "from": 9.37,
       "seconds": 12.0,
       "transition": "whip",
-      "say": "Nine kills in a row without dying. [[c:ez30-running]] [[c:ez30-game]]",
-      "sub": "*9 kills* without dying [[c:ez30-running]] [[c:ez30-game]]"
+      "say": "Ezreal's side of it. Mystic Shot comes back in four and a half seconds at max rank, and every hit cuts his cooldowns by one and a half more. After each ability, the next attack bounces. [[c:ez30-q-en]] [[c:ez30-card-en]]",
+      "sub": "*Mystic Shot*: *4.5 s* cooldown, each hit cuts *1.5 s* [[c:ez30-q-en]] [[c:ez30-card-en]]"
     },
     {
       "kind": "clip",
       "clip": "clips/ez-t662-700.webm",
       "from": 21.37,
       "seconds": 4.5,
-      "say": "Double kill: seventeen. [[c:ez30-running]] [[c:ez30-footage-en]]",
-      "sub": "*Double kill*: *17* [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "sub": "*Double kill*: *17* kills in [[c:ez30-running]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 1.8,
         "scale": 2.4,
@@ -215,7 +256,6 @@
       "clip": "clips/ez-t858-896.webm",
       "from": 17.57,
       "seconds": 4.9,
-      "say": "Double kill. Nineteen. [[c:ez30-running]] [[c:ez30-footage-en]]",
       "sub": "*Double kill*: *19* [[c:ez30-running]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 2.1,
@@ -237,11 +277,11 @@
       "clip": "clips/ez-t880-918.webm",
       "from": 3.15,
       "seconds": 11.5,
-      "say": "The prismatic augment this game: Bouncing Bees. After an ability, the next attack bounces to the nearest enemy. [[c:ez30-augments-en]]",
-      "sub": "*Bouncing Bees*: after an ability, the next attack *bounces* [[c:ez30-augments-en]]",
+      "say": "That quest reward helps Mystic Shot too. It scales with a hundred and thirty percent of attack damage. [[c:ez30-card-en]] [[c:ez30-q-en]]",
+      "sub": "Mystic Shot scales with *130% AD* [[c:ez30-card-en]] [[c:ez30-q-en]]",
       "graphic": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
-        "text": "next attack bounces [[c:ez30-augments-en]]",
+        "text": "+30AD and an extra bounce [[c:ez30-card-en]]",
         "at": 0.4
       }
     },
@@ -250,7 +290,6 @@
       "clip": "clips/ez-t880-918.webm",
       "from": 14.65,
       "seconds": 5.0,
-      "say": "Twenty. Double kill: twenty-one. [[c:ez30-running]] [[c:ez30-footage-en]]",
       "sub": "*20*. Double kill: *21* [[c:ez30-running]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 1.0,
@@ -266,7 +305,7 @@
       "clip": "clips/ez-t880-918.webm",
       "from": 19.65,
       "seconds": 9.2,
-      "say": "One more. Triple kill: twenty-two. Ace. [[c:ez30-running]] [[c:ez30-footage-en]]",
+      "say": "Triple kill. Ace. [[c:ez30-running]] [[c:ez30-footage-en]]",
       "sub": "*Triple kill*: *22*. Ace [[c:ez30-running]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 3.0,
@@ -283,20 +322,14 @@
       "from": 10.61,
       "seconds": 9.4,
       "transition": "whip",
-      "say": "Twenty-three kills in. Another augment, From Downtown: hit a champion from over six hundred units away for a delayed explosion. [[c:ez30-running]] [[c:ez30-augments-en]]",
-      "sub": "*From Downtown*: hit from *600+* away, delayed explosion [[c:ez30-running]] [[c:ez30-augments-en]]",
-      "graphic": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questbangbang_small.png",
-        "text": "delayed damaging explosion [[c:ez30-augments-en]]",
-        "at": 0.4
-      }
+      "say": "The patch notes for twenty-six twenty-three list one change to Bouncing Bees. Basic Attack Damage Percent: fifty to a hundred, now sixty. [[c:ez30-bees-notes]]",
+      "sub": "Riot, 26.23: Basic Attack Damage Percent. *50 - 100%*, now *60%* [[c:ez30-bees-notes]]"
     },
     {
       "kind": "clip",
       "clip": "clips/ez-t962-1000.webm",
       "from": 20.01,
       "seconds": 3.9,
-      "say": "Twenty-four. Shutdown: twenty-five. [[c:ez30-running]] [[c:ez30-footage-en]]",
       "sub": "*24*. Shutdown: *25* [[c:ez30-running]] [[c:ez30-footage-en]]",
       "zoom": {
         "at": 1.7,
@@ -315,21 +348,12 @@
     },
     {
       "kind": "clip",
-      "clip": "clips/ez-t1072-1110.webm",
-      "from": 10.75,
-      "seconds": 8.0,
-      "transition": "whip",
-      "say": "The inhibitor falls. Twenty-six, then twenty-seven, then the triple from the start. [[c:ez30-running]] [[c:ez30-buildings]]",
-      "sub": "Inhibitor down. *26*, *27*, then the triple [[c:ez30-running]] [[c:ez30-buildings]]"
-    },
-    {
-      "kind": "clip",
       "clip": "clips/ez-t1200-1237.webm",
       "from": 27.5,
       "seconds": 9.4,
       "transition": "whip",
-      "say": "Thirty kills. A hundred and two thousand damage; next best, sixty-eight thousand. What's your kill record? [[c:ez30-game]]",
-      "sub": "*102,385* damage. Next: 68,807. What's *your* kill record? [[c:ez30-game]]",
+      "say": "Thirty kills, a hundred and two thousand damage. Bouncing Bees as your first augment: would you take it? [[c:ez30-game]] [[c:ez30-pick]]",
+      "sub": "*30 kills*, *102,385* damage. Bouncing Bees first: *would you take it?* [[c:ez30-game]] [[c:ez30-pick]]",
       "build": {
         "title": "Final build [[c:ez30-build]]",
         "items": [

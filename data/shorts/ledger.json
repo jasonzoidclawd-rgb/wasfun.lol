@@ -2617,7 +2617,7 @@
   },
   {
     "id": "ez30-augments-en",
-    "text": "Ezreal's four augments in this game: Bouncing Bees (prismatic), From Downtown (gold), One Hit Wonder (gold), Shadow Runner (silver). Riot's English text. Bouncing Bees: after using an ability, your next attack bounces to the nearest enemy; quest: bounce attacks onto enemy champions; reward: +30 AD and an extra bounce per quest level. From Downtown: Snipe (damage enemies over 600 distance away) enemy champions to cause a delayed damaging explosion at their location; Snipe more enemies to increase the size of the explosion. One Hit Wonder: one named ability's damage is increased by 75% per 100 Ability Haste, but it no longer benefits from Ability Haste. Shadow Runner: after using a Dash, Blink, or Teleport ability or exiting Stealth, gain 300 Movement Speed for 2 seconds. GAP: which ability One Hit Wonder named for Ezreal is a live value not in our data; the order and time the augments were picked is not in the match data.",
+    "text": "Ezreal's four augments in this game: Bouncing Bees (prismatic), From Downtown (gold), One Hit Wonder (gold), Shadow Runner (silver). Riot's English text. Bouncing Bees: after using an ability, your next attack bounces to the nearest enemy; quest: bounce attacks onto enemy champions; reward: +30 AD and an extra bounce per quest level. From Downtown: Snipe (damage enemies over 600 distance away) enemy champions to cause a delayed damaging explosion at their location; Snipe more enemies to increase the size of the explosion. One Hit Wonder: one named ability's damage is increased by 75% per 100 Ability Haste, but it no longer benefits from Ability Haste. Shadow Runner: after using a Dash, Blink, or Teleport ability or exiting Stealth, gain 300 Movement Speed for 2 seconds. GAP: which ability One Hit Wonder named for Ezreal is a live value not in our data; the order the augments were picked is not in the match data; the overlay's record of this game gives it (ez30-pick).",
     "source_kind": "riot_game_data",
     "source_ref": "Replay file TW2-467198836.rofl (game version 16.23.841.8428) header statsJson, read 2026-11-29 with scripts/replay_clips.py read_rofl: Ezreal PLAYER_AUGMENT_1 to 4 = 3048, 2103, 3060, 1073, mapped through data/internal/augments.json cdragon.rosterId (the stat order is not proven to be the pick order). Card text: Riot's en_US text in public/data/game-tooltips/en.json augments.BouncingBees, ARAM_BangBang, OneHitWonder (its ability name is a live 'spellName' value), ARAM_ShadowRunner. Rarities from data/internal/augments.json.",
     "checked_at": "2026-11-29",
@@ -2653,6 +2653,38 @@
     "source_kind": "riot_game_data",
     "source_ref": "Riot's match timeline for TW2-467198836, BUILDING_KILL events (teamId, buildingType, towerType, killerId), and the match detail's participant 4 (championId 81 Ezreal, teamId 100), read 2026-11-29 from the running client; only those keys were read, no player names. Blue = team 100, red = team 200. Win and game length from ez30-game.",
     "checked_at": "2026-11-29",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-pick",
+    "text": "In the Ezreal game, Bouncing Bees was the first of his four augments. The first augment screen offered Ultimate Revolution, Triggered Inferno and Ultra Hydra; one reroll replaced Triggered Inferno (the middle card) with Bouncing Bees, and Bouncing Bees was taken. From Downtown was the second augment, One Hit Wonder the third, Shadow Runner the fourth. All 30 kills come after the first pick: the first kill is at 124.26 s.",
+    "source_kind": "owner_in_game",
+    "source_ref": "wasfun overlay record of the owner's own game (Supabase telemetry_round_choices, game hash bc829611…, source owned-history, read 2026-11-30; no account fields read): round 1 offered [ultimate-revolution, bouncing-bees, ultra-hydra], rerolled_from [[ultimate-revolution, triggered-inferno, ultra-hydra]], selected bouncing-bees, ocr_confidence 1; rounds 2 to 4 selected from-downtown, one-hit-wonder, shadow-runner. The four selected augments equal PLAYER_AUGMENT_1 to 4 in the replay file (ez30-augments-en): two sources agree on which four. The offered cards, the reroll and the pick order rest on the overlay record alone. Timing is our arithmetic, not a game number: the round-1 screen was first seen 90 s after Riot's gameCreation, and the game log shows the game clock starting 80.0 to 84.5 s after gameCreation, so about 5 to 11 s into the game; the film says only 'first augment'. First kill time from ez30-kills. English names from data/internal/augments.json.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-card-en",
+    "text": "The three cards on Ezreal's first augment screen after the reroll, Riot's English text. Ultimate Revolution (prismatic, Speed): Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death). Bouncing Bees (prismatic, Damage): After using an ability, your next attack bounces to the nearest enemy. QUEST: Bounce attacks onto enemy Champions. REWARD: Gain +30AD and an extra bounce per Quest Level. Ultra Hydra (prismatic, Quest and Damage): Gain a Tiamat when completing a Hydra Item. QUEST: Gain Ravenous Hydra, Profane Hydra and Titanic Hydra. REWARD: Gain Ultra Hydra.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Card text: public/data/game-tooltips/en.json augments.ARAM_UltimateRevolution, BouncingBees (ADPerMilestone 30), Quest_UltraHydra, the same tooltip key the Tahm Kench English cut used. Rarity, tags and icon paths: CommunityDragon latest plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json read 2026-11-30: id 1088 kPrismatic [kSpeed], 3048 kPrismatic [kDamage], 2141 kPrismatic [kQuest, kDamage] (2005 Triggered Inferno kPrismatic [kDamage]). GAP: Riot's files hold a second English string for Bouncing Bees (data/internal/augment-base-catalog.json effectTextByLocale.en.desc: 'After casting an ability, your next Attack bounces to the nearest enemy … Gain +30 Attack Damage and an extra bounce per Quest Level'); which of the two the pick screen draws was not checked in game. How many quest levels Ezreal reached is not in any data we have.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-q-en",
+    "text": "Ezreal's Q is Mystic Shot. Riot's English text: Ezreal fires a bolt of energy, dealing 20 / 45 / 70 / 95 / 120 plus 130% Attack Damage plus 40% Ability Power as physical damage to the first enemy hit and reducing his Ability Cooldowns by 1.5 seconds. Cooldown 5.5 / 5.25 / 5.0 / 4.75 / 4.5 seconds by rank (4.5 at max rank). Rule line: This Ability applies On-Hit effects.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json spells.ezreal.Q (Damage base 20-120, ratios ad 1.3 and ap 0.4, CDRefund 1.5, levelUp Cooldown 5.5 to 4.5) read 2026-11-30; ability name from data/internal/abilities.json profiles.ezreal.abilities Q. Not claimed: that Mystic Shot's own hit bounces (open test in data/creators/claims.json); the film only repeats the card's 'After using an ability, your next attack bounces'.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "ez30-bees-notes",
+    "text": "Riot's patch 26.23 notes list one change to Bouncing Bees, in Riot's words: Basic Attack Damage Percent: 50 - 100% ⇒ 60%.",
+    "source_kind": "riot_notes",
+    "source_ref": "Riot 26.23 patch notes (leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes), Mayhem augments, as stored in data/internal/undocumented-changes.json patches.26.23.listedNotInFiles BouncingBees riotLines, read 2026-11-30. GAP: the value is listed by Riot but is not in the game files we track (CommunityDragon has no numbers for this card), so it is not cross-checked against data; what the percent is taken of is not stated in the line and the film does not say.",
+    "checked_at": "2026-11-30",
     "patch": "26.23"
   }
 ]
