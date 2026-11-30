@@ -238,6 +238,22 @@ describe("mayhemCooldown (the cooldown list ARAM: Mayhem uses)", () => {
     })).toEqual([18, 17, 16, 15, 14, 13, 13]);
   });
 
+  it("takes Mayhem's own recharge list when the spell has one", () => {
+    // Bard W 26.23: a shrine every 18 s on the Rift, 10 s in Mayhem (field printed as {b08bc498}).
+    // Teemo R's only override is another mode ({a110bc47}), so the Rift's list stands.
+    expect(mayhemCooldown({
+      mMaxAmmo: [2, 2, 2, 2, 2, 2, 2],
+      mAmmoRechargeTime: [18, 18, 18, 18, 18, 18, 18],
+      "{b08bc498}": { cherry: { value: [10] }, Kiwi: { value: [10, 10, 10, 10, 10, 10, 10] } },
+    })).toEqual([10, 10, 10, 10, 10, 10, 10]);
+    expect(mayhemCooldown({
+      cooldownTime: [0.25, 0.25, 0.25, 0.25],
+      mMaxAmmo: [3, 3, 3, 3],
+      mAmmoRechargeTime: [0, 35, 30, 25],
+      "{b08bc498}": { "{a110bc47}": { value: [0, 40, 35, 30] } },
+    })).toEqual([0.25, 35, 30, 25]);
+  });
+
   it("keeps the longer cooldown when a charge spell's own cooldown is the real one", () => {
     // LeBlanc R: 45/35/25 s, charges back after 5 s. Warwick W: 80..40 s, 3 s.
     expect(mayhemCooldown({
