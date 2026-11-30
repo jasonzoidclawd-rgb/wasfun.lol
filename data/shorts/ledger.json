@@ -3046,5 +3046,61 @@
     "source_ref": "Recorded 2026-11-30 with scripts/replay_follow.py record 467452130 nautilus 1152-1192 --at 3300,3400 and 1294-1306 --at 10750,10650 (fixed cameras; the follow scan found no track) --score --calib 465962271 in the 16.23.841 game copy, copied to .shorts-review/nautilus-2623/media/clips/gn-t1152-1192.webm (39.95 s) and gn-t1294-1306.webm (11.89 s, salvaged after the replay froze). Start of the first clip checked by the inhibitor banner at clip 29.2 s (timeline 1181.2 s) and the 19:41 clock, and the shutdown banner at about clip 35.5-36 s (death 1187.7 s). Second clip: nexus turret banner about clip 3 s (1297.1 s), red nexus explodes about clip 8.5-11.5 s. Frame 0 of each clip is the scan's last frame, so scenes start at 0.5 s or later. The map renders purple in this replay. Player names off.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "ml-game",
+    "text": "26.23 大混戰（遊戲 467444033），Jason 的梅爾 34 殺 16 死 11 助攻，輸了；34 殺是十人最多（第二名 28），11 助攻是十人最少（第二少 26）。梅爾那隊總共 75 殺，對面 95 殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467444033 read 2026-11-30 (gameMode KIWI, gameDuration 1615, gameVersion 16.23.841.8428): participant 6 championId 800 teamId 200 kills 34, deaths 16, assists 11, win false, largestMultiKill 2. Other nine rows' kills 28, 9, 26, 25, 7, 7, 17, 4, 13 (max 28) and assists 43, 65, 32, 32, 48, 37, 26, 27, 35 (min 26). Team 200 kills 34+7+17+4+13 = 75, team 100 kills 95 (our sums); the in-game scoreboard reads 95 / 75 at clip 7.0 s of ml-t1604-1616. zh-TW name 梅爾 from CommunityDragon latest global/zh_tw/v1/champion-summary.json id 800 and the game's own banners.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-augments",
+    "text": "同一場（467444033），梅爾的增幅裝置欄位是 3176、3170、命定武器、沒有魔力也沒問題；前兩個欄位十個玩家都有，不在我們的增幅裝置清單裡（不明，不在片中提）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467444033 read 2026-11-30 (gameMode KIWI, gameDuration 1615, gameVersion 16.23.841.8428): participant 6 playerAugment1-4 = 3176, 3170, 3081, 3059. 3081 weapon-of-destiny (命定武器) and 3059 no-mana-no-problem (沒有魔力也沒問題) through data/internal/augments.json cdragon.rosterId and public/data/augments.json name_zh_TW, both confirmed_live. 3176 and 3170/3171 appear for all ten players and are not in data/internal/augments.json: what they are is a gap.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-destiny",
+    "text": "命定武器（Riot 說明）：你的第一個傳說道具會變成命定武器；你對某英雄造成傷害、對方在 3 秒內死亡時，命定武器的能力值會提升；命定武器無法出售。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.WeaponOfDestiny read 2026-12-01 (16.23 game files); public/data/augments.json weapon-of-destiny description_zh_TW 你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。 Rarity gold. Icon CommunityDragon latest assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png. Which item it was and how much it grew are not in the data, so the video states neither.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-double",
+    "text": "同一場（467444033），梅爾在遊戲 756.1 秒和 757.6 秒連殺兩人（雙殺），17 秒後的 774.6 秒被防禦塔擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467444033 read 2026-11-30: CHAMPION_KILL killerId 6 at 756085 and 757555 ms; victimId 6 at 774583 ms with killerId 0 (no champion). The replay shows 「雙殺！」 at about clip 7.5-9 s of ml-t752-782 and 「防禦塔擊殺了 梅爾！」 at clip 23.2 s with the clock 12:55, so the killer was a turret (measured in game).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-end",
+    "text": "同一場（467444033），梅爾最後一殺在遊戲 1610.6 秒（26:50），1615.3 秒遊戲結束，梅爾那隊的主堡被打爆，差不到 5 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467444033 read 2026-11-30: CHAMPION_KILL killerId 6 at 1610582 ms (Mel's 34th: 34 events with killerId 6 = kills 34); the last frame timestamp 1615292 ms; win false for team 200. 1615.3 - 1610.6 = 4.7 s, our arithmetic. The replay shows 「梅爾 擊殺了 逆命！」 with the clock 26:51 at clip 7.0 s of ml-t1604-1616 and a large flash on the red nexus at about clip 8.5-10.5 s before the end-of-game camera.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-kills",
+    "text": "同一場（467444033），影片用的片段（752–782、1588–1616、1604–1616 秒）裡梅爾自己的擊殺在 756.1、757.6、1596.4、1610.6 秒；756.1–757.6 是唯一的雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467444033 read 2026-11-30: CHAMPION_KILL killerId 6 inside the windows at 756085, 757555, 1596390, 1610582 ms. 1596.4 and 1610.6 are 14.2 s apart, not a multikill. Board kills.times lists the ones inside the shown scenes.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-footage",
+    "text": "同一場（467444033）的繁中回放錄影：752–782 秒鏡頭跟著梅爾，雙殺後在藍方外塔下被防禦塔擊殺；1588–1616 秒跟著梅爾在自家基地前作戰；1604–1616 秒固定看紅方主堡，梅爾擊殺公告後主堡出現大爆光。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467444033 mel 752-782 and 1588-1616 (follow) and 1604-1616 --at 10750,10650 (fixed, salvaged after the replay froze) --score --calib 465962271 in the 16.23.841 game copy, copied to .shorts-review/mel-2623/media/clips/ml-t752-782.webm (29.96 s), ml-t1588-1616.webm (27.98 s), ml-t1604-1616.webm (11.89 s). Starts checked against the clock: 12:55 at clip 23.2 s (752 clip), 26:51 at clip 22.9 s (1588 clip) and at clip 7.0 s (1604 clip). The follow camera breaks into the end-of-game view after about clip 26 s of the 1588 clip. Frame 0 of each clip is stale. The blue outer turret fell at 780.1 s (timeline), after Mel's death. Player names off.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]

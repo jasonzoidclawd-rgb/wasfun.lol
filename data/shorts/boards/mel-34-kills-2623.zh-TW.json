@@ -1,0 +1,109 @@
+{
+  "header": [
+    "*34 殺*還是輸 [[c:ml-game]]",
+    "命定武器 [[c:ml-destiny]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/weapon-of-destiny",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/ml-t752-782.webm": 752.0,
+    "clips/ml-t1588-1616.webm": 1588.0,
+    "clips/ml-t1604-1616.webm": 1604.0
+  },
+  "kills": {
+    "claim": "ml-kills",
+    "times": [
+      756.1,
+      757.6,
+      1610.6
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t752-782.webm",
+      "from": 20.5,
+      "seconds": 4.5,
+      "zoom": {
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ],
+        "at": 2.6
+      },
+      "say": "三十四殺的梅爾，被防禦塔打死 [[c:ml-game]] [[c:ml-double]]",
+      "sub": "*34 殺*的梅爾，被*防禦塔*打死 [[c:ml-game]] [[c:ml-double]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t752-782.webm",
+      "from": 1.0,
+      "seconds": 4.5,
+      "transition": "whip",
+      "say": "十七秒前，一秒半內連殺兩個 [[c:ml-double]]",
+      "sub": "17 秒前，*1.5 秒*連殺兩個 [[c:ml-double]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t752-782.webm",
+      "from": 5.5,
+      "seconds": 5.5,
+      "graphic": {
+        "image": "img/weapon_of_destiny_large.png",
+        "text": "對手 3 秒內死亡 武器變強 [[c:ml-destiny]]",
+        "at": 0.4
+      },
+      "say": "增幅是命定武器：打過的對手三秒內死掉，武器能力值就提升 [[c:ml-destiny]]",
+      "sub": "*命定武器*：對手 *3 秒*內死亡，能力值提升 [[c:ml-destiny]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t1588-1616.webm",
+      "from": 0.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "整場三十四殺，十人最多；助攻只有十一，十人最少 [[c:ml-game]]",
+      "sub": "*34 殺*十人最多｜助攻 *11* 十人最少 [[c:ml-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t1604-1616.webm",
+      "from": 2.0,
+      "seconds": 5.0,
+      "transition": "flash",
+      "say": "最後還在殺，第三十四殺之後不到五秒 [[c:ml-end]]",
+      "sub": "第 *34* 殺之後不到 *5 秒* [[c:ml-end]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t1604-1616.webm",
+      "from": 7.0,
+      "seconds": 3.3,
+      "sub": "自家*主堡*爆了 [[c:ml-end]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/weapon_of_destiny_large.png",
+          "rarity": "gold",
+          "name": "命定武器",
+          "text": "你的第一個傳說道具會變成命定武器。若你對某英雄造成傷害，對方在3秒內死亡時，命定武器的能力值會提升。 [[c:ml-destiny]]"
+        }
+      ],
+      "say": "三十四殺還是輸，命定武器你還會拿嗎？留言告訴我 [[c:ml-game]] [[c:ml-destiny]]",
+      "sub": "*34 殺*還是輸，*命定武器*你還會拿嗎？ [[c:ml-game]]"
+    }
+  ]
+}
