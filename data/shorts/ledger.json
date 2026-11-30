@@ -2810,8 +2810,32 @@
   {
     "id": "gp35-footage",
     "source_kind": "riot_game_data",
-    "source_ref": "Our recordings of Riot's replay TW2-466030768.rofl (game 16.23.841.3489) played in the League client's replay viewer on 2026-11-30 with scripts/replay_clips.py record (Replay API camera, summoner names off); each clip starts at its window's game time. Frames read at 2 to 4 per second (ffmpeg fps + crop of the kill-banner area) on 2026-11-30. Clip times below are seconds into the clip; game time = clip start + clip time.",
-    "text": "Same game, what the replay shows. Camera fixed on the blue fountain (clip starting at game 1326.6): Gangplank (bar label 剛普朗克, level 18) stands in his own fountain while the banners 「剛普朗克 擊殺了 波比！」 (clip 5.5), 雙殺 (about 9 to 10) and 三連殺 (about 11 to 13) appear; he is still there at clip 17. Fountain clip from 1028.0: 「剛普朗克 擊殺了 維迦！」 at clip 7.25 with Gangplank in the fountain. Fight clips: from 87.6, Gangplank kill banner at 7.5 and 雙殺 at 10.5; from 326.5, 「剛普朗克 擊殺了 鏡爪！」 at 4.0 and 雙殺 at 7.0; from 617.0, 「剛普朗克 擊殺了 波比！」 at 4.0 and 終止擊殺 at 7.0; from 672.0, 「剛普朗克 擊殺了 鏡爪！」 at 4.5 and 雙殺 at 9.5; from 752.0, 雙殺 at 6.5, 三連殺 at 9.5, 消滅敵隊 at 13.0; from 823.5, 「剛普朗克 擊殺了 鏡爪！」 at 5.5 and his 雙殺 at 16.0 (queued behind another player's banner); from 993.5, 「剛普朗克 擊殺了 維迦！」 at 4.0, 雙殺 at 8.0, 消滅敵隊 at 13.5; from 1204.8, kill banner at 6.0, 雙殺 at 8.5, 三連殺 at 11.5; from 1237.8, 「剛普朗克 已經無人能擋了！」 at 6.0 and 雙殺 at 15.0; from 1338.0, the red nexus explodes at about 20 to 21 and 勝利 shows at about 22. Health bars show champion names only. Not shown by the footage: which ability dealt each kill, and whether any hit was a critical strike.",
+    "source_ref": "Our recordings of Riot's replay TW2-466030768.rofl (game 16.23.841.3489) played in the League client's replay viewer on 2026-11-30 with scripts/replay_clips.py record (Replay API camera, summoner names off); each clip starts at its window's game time. Frames read at 2 to 4 per second (ffmpeg fps + crop of the kill-banner area) on 2026-11-30. Clip times below are seconds into the clip; game time = clip start + clip time. Victim clips: scripts/replay_follow.py record --at X,Z (camera held on the kill point from gp35-home) on 2026-11-30; their clip start (1326.3, 1027.85) is set by matching the kill banners' first frame to the fountain clips of the same window (banner brightness at 20 frames per second; the banners come 0.3 s and 0.15 s later in the victim clips), not by the recorder.",
+    "text": "Same game, what the replay shows. Camera fixed on the blue fountain (clip starting at game 1326.6): Gangplank (bar label 剛普朗克, level 18) stands in his own fountain while the banners 「剛普朗克 擊殺了 波比！」 (clip 5.5), 雙殺 (about 9 to 10) and 三連殺 (about 11 to 13) appear; he is still there at clip 17. Fountain clip from 1028.0: 「剛普朗克 擊殺了 維迦！」 at clip 7.25 with Gangplank in the fountain. Fight clips: from 87.6, Gangplank kill banner at 7.5 and 雙殺 at 10.5; from 326.5, 「剛普朗克 擊殺了 鏡爪！」 at 4.0 and 雙殺 at 7.0; from 617.0, 「剛普朗克 擊殺了 波比！」 at 4.0 and 終止擊殺 at 7.0; from 672.0, 「剛普朗克 擊殺了 鏡爪！」 at 4.5 and 雙殺 at 9.5; from 752.0, 雙殺 at 6.5, 三連殺 at 9.5, 消滅敵隊 at 13.0; from 823.5, 「剛普朗克 擊殺了 鏡爪！」 at 5.5 and his 雙殺 at 16.0 (queued behind another player's banner); from 993.5, 「剛普朗克 擊殺了 維迦！」 at 4.0, 雙殺 at 8.0, 消滅敵隊 at 13.5; from 1204.8, kill banner at 6.0, 雙殺 at 8.5, 三連殺 at 11.5; from 1237.8, 「剛普朗克 已經無人能擋了！」 at 6.0 and 雙殺 at 15.0; from 1338.0, the red nexus explodes at about 20 to 21 and 勝利 shows at about 22. Health bars show champion names only. Camera held on (9090, 8740) (clip from 1326.3): a fight around the statue there, 「剛普朗克 擊殺了 波比！」 at clip 5.9, 雙殺 at 9.0, 三連殺 at 11.7. Camera held on (11704, 11350) (clip from 1027.85): Veigar (bar label 維迦, level 17) is in frame at clip 7.3 and gone in an explosion by 7.8, with 「剛普朗克 擊殺了 維迦！」 from 7.5. Not shown by the footage: who died to the 雙殺 and 三連殺, which ability dealt each kill, and whether any hit was a critical strike.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-augments-en",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466030768.rofl (game version 16.23.841.3489) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Gangplank PLAYER_AUGMENT_1-4 = 3123, 3018, 1336, 1048 (jeweled-bracelet, big-shot, upgrade-infinity-edge, jeweled-gauntlet; see gp35-augments-zh). English names: public/data/augments.json; card text: Riot's en_US text in public/data/game-tooltips/en.json augments ARAM_JeweledGauntlet, JeweledBracelet, BigShot, ARAM_Upgrade_IE, read 2026-11-30.",
+    "text": "Same game, Gangplank's four augments (pick order unknown). Jeweled Gauntlet (prismatic): Your Abilities can Critically Strike for 45% increased damage. Gain 25% (+4.5% per 100 AP) Crit Chance. Jeweled Bracelet (gold): one named ability can Critically Strike for 45% increased damage; gain 25% Critical Strike Chance (which ability is filled in by the game and is in neither the game files nor the replay header). Big Shot (prismatic): Gain 35% Critical Strike Damage and 25% bonus Attack Damage; 75% of your Attack Speed is converted into Critical Strike Damage. Upgrade Infinity Edge (gold): Gain 500 Gold; having Infinity Edge allows your Critical Strikes to deal random bonus Critical Strike Damage, scaling up to 50% of your Critical Strike Chance.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-build-en",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-466030768.rofl (game version 16.23.841.3489) header statsJson, read 2026-11-30 with scripts/replay_clips.py read_rofl: Gangplank ITEM0-5 = 3031, 126697, 3118, 3508, 6676, 6696 (see gp35-build-zh). English names: public/data/items.json; effects: public/data/game-tooltips/en.json items 3118 and 6696, read 2026-11-30.",
+    "text": "Same game, Gangplank's six items at the end: Infinity Edge, Hubris, Malignance, Essence Reaver, The Collector, Axiom Arc. Malignance: Scorn, gain 20 Ultimate Ability Haste; Hatefog, damaging a champion with your Ultimate burns the ground beneath them for 3 s. Axiom Arc: Flux, when a champion that you damaged within 3 seconds dies, refund 10% (+0.25% per lethality) of your Ultimate Ability's total cooldown.",
+    "checked_at": "2026-11-30",
+    "patch": "26.23"
+  },
+  {
+    "id": "gp35-r-en",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json spells.gangplank.R (TotalWavesTooltip 12, ZoneDuration 8, SlowPercent 30, OneWaveDamage 40/70/100 + 0.1 AP) read 2026-11-30; name Cannon Barrage from data/internal/abilities.json profiles.gangplank.",
+    "text": "Gangplank's ultimate is Cannon Barrage. Riot's English text: Gangplank signals his ship to fire 12 waves of cannonballs anywhere on the map over 8 seconds. Each wave Slows by 30% for 0.5 seconds and deals 40 / 70 / 100 (+10% AP) magic damage.",
     "checked_at": "2026-11-30",
     "patch": "26.23"
   },
