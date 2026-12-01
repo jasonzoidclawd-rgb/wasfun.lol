@@ -1,0 +1,163 @@
+{
+  "header": [
+    "*23 殺*｜十人最多 [[c:vk-game]]",
+    "大法師＋無限循環＋純粹 - 法師 [[c:vk-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/archmage",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/vk-t285-307.webm": 285.0,
+    "clips/vk-t760-788.webm": 760.0,
+    "clips/vk-t817-835.webm": 817.0,
+    "clips/vk-t978-1011.webm": 978.0,
+    "clips/vk-t1052-1066.webm": 1052.0,
+    "clips/vk-t1178-1192.webm": 1178.0
+  },
+  "kills": {
+    "claim": "vk-kills",
+    "times": [
+      116.5,
+      163.2,
+      187.3,
+      216.3,
+      292.8,
+      299.4,
+      318.2,
+      383.9,
+      444.2,
+      504.4,
+      553.9,
+      654.9,
+      680.2,
+      778.1,
+      780.5,
+      823.9,
+      828.0,
+      849.4,
+      887.5,
+      998.8,
+      1000.8,
+      1037.5,
+      1060.3
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t760-788.webm",
+      "from": 15.0,
+      "seconds": 11.0,
+      "zoom": {
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 8.5
+      },
+      "say": "十二分五十八秒，維克特倒下；兩秒多後，還拿到一殺，畫面照樣跳出雙殺 [[c:vk-kills]] [[c:vk-footage]]",
+      "sub": "倒下 *2.3 秒*後，還拿到*雙殺* [[c:vk-kills]] [[c:vk-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t285-307.webm",
+      "from": 4.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "這場他二十三殺，十個人裡最多，傷害也最高 [[c:vk-game]]",
+      "sub": "*23 殺*｜傷害*十人最高* [[c:vk-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t285-307.webm",
+      "from": 10.5,
+      "seconds": 9.0,
+      "graphic": {
+        "image": "img/eureka_large.png",
+        "text": "放技能 返還另一技能 30% 冷卻 [[c:sr-archmage]]",
+        "at": 0.5
+      },
+      "say": "靠大法師：放技能，返還另一個技能百分之三十冷卻。第五分鐘，七秒內兩殺 [[c:sr-archmage]] [[c:vk-kills]]",
+      "sub": "*大法師*：返還另一技能 *30%* 冷卻 [[c:sr-archmage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t817-835.webm",
+      "from": 3.5,
+      "seconds": 12.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infiniterecursion_large.png",
+        "text": "技能加速 +60 每次參與擊殺 +3 [[c:sr-recursion]]",
+        "at": 0.5
+      },
+      "say": "再加無限循環：技能加速先加六十，每參與擊殺再加三。十三分多，五秒內又兩殺 [[c:sr-recursion]] [[c:vk-kills]]",
+      "sub": "*無限循環*：技能加速 *+60*，每次參與擊殺 *+3* [[c:sr-recursion]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t978-1011.webm",
+      "from": 17.5,
+      "seconds": 10.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/puristcaster_large.png",
+        "text": "冷卻減免 10% 攻速全轉技能加速 [[c:vk-purist]]",
+        "at": 0.5
+      },
+      "say": "還有純粹法師：再減百分之十冷卻，攻速全換成技能加速。第十七分鐘，兩秒內雙殺 [[c:vk-purist]] [[c:vk-kills]]",
+      "sub": "*純粹 - 法師*：冷卻減免 *10%* [[c:vk-purist]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t1052-1066.webm",
+      "from": 3.0,
+      "seconds": 10.7,
+      "transition": "flash",
+      "say": "十七分半又一次：倒下一點九秒後，還拿到一殺 [[c:vk-kills]] [[c:vk-footage]]",
+      "sub": "又一次：倒下 *1.9 秒*後還拿一殺 [[c:vk-kills]] [[c:vk-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t1178-1192.webm",
+      "from": 8.5,
+      "seconds": 5.5,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/eureka_large.png",
+          "rarity": "prismatic",
+          "name": "大法師",
+          "text": "施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的30%。 [[c:sr-archmage]]"
+        },
+        {
+          "image": "img/infiniterecursion_large.png",
+          "rarity": "prismatic",
+          "name": "無限循環",
+          "text": "增加60技能加速，每次參與擊殺則額外增加3技能加速。 [[c:sr-recursion]]"
+        },
+        {
+          "image": "img/puristcaster_large.png",
+          "rarity": "silver",
+          "name": "純粹 - 法師",
+          "text": "冷卻時間減免10%，並將所有攻速轉換為技能加速。每1%攻速轉換成0.65技能加速。 [[c:vk-purist]]"
+        }
+      ],
+      "say": "三個都在減冷卻，你也會這樣疊嗎？留言告訴我 [[c:sr-archmage]] [[c:sr-recursion]] [[c:vk-purist]]",
+      "sub": "三個減冷卻，你*也會這樣疊*嗎？ [[c:sr-archmage]] [[c:sr-recursion]] [[c:vk-purist]]"
+    }
+  ]
+}

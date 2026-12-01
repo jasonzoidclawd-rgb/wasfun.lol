@@ -3438,5 +3438,13 @@
     "source_ref": "Client /lol-match-history/v1/game-timelines/464558793 saved as .shorts-review/extreme3/timeline-464558793.json, read 2026-12-01: CHAMPION_KILL killerId 3 at the listed seconds (23 events, matching kills 23 in the match record); victimId 3 at the listed 12 seconds (matching deaths 12). What landed the kills after death is not in the data.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "vk-footage",
+    "text": "遊戲 464558793 的 zh_TW 重播錄影，畫面所見：vk-t285-307 片段約 8.5–10 秒維克特的「終止擊殺！」橫幅，約 15–18 秒「雙殺！」；vk-t760-788 片段約 18.5–20.5 秒「維克特 擊殺了 薇可絲！」，約 23.5–25.5 秒（他 778.2 秒陣亡之後）「雙殺！」；vk-t817-835 片段約 7.5–9 秒維克特的擊殺橫幅，約 13–14.5 秒「雙殺！」；vk-t978-1011 片段約 23–24 秒維克特的擊殺橫幅，約 25.5–27 秒「雙殺！」；vk-t1052-1066 片段約 7–8 秒薇可絲對維克特的「終止擊殺！」，約 9–11 秒「維克特 擊殺了 薇可絲！」；vk-t1178-1192 片段（鏡頭固定在紅方主堡）約 11–13 秒紅方主堡爆炸。玩家名稱已關閉。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py (zh_TW client copy ~/wasfun-replay-16.23.841), files .shorts-review/viktor-2623/media/clips/vk-t285-307.webm, vk-t760-788.webm, vk-t817-835.webm, vk-t978-1011.webm, vk-t1052-1066.webm (13.81 s, salvaged after the replay froze), vk-t1178-1192.webm (14.30 s, salvaged, --at 10750,10650). Banners read 2026-12-01 from frames cropped 760x110 at 580,160 (accurate seek) at the listed clip seconds. HUD clocks read 04:50, 06:21, 12:45, 13:42, 16:23 at clip 5 s of the first four (aligned within 1 s); vk-t1052-1066 and vk-t1178-1192 have no readable clock, so their alignment rests on the banners (death 1058.4 / kill 1060.3 from the timeline) and on the game ending at the nexus explosion.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]
