@@ -19,6 +19,7 @@ mod lcu;
 pub mod live_player;
 pub mod member;
 pub mod ocr;
+mod offer_reads;
 mod overlay_data;
 mod read_cache;
 mod release_install;
@@ -783,6 +784,7 @@ pub fn run() {
             collector::set_collector_consent,
             collector::set_collector_catalog,
             collector::record_offer_screen,
+            offer_reads::log_offer_read,
             member::member_bootstrap,
             member::member_game_start,
             detection::get_game_detection,
