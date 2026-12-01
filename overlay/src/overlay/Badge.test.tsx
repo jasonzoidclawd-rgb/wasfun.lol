@@ -177,6 +177,7 @@ describe("Badge", () => {
     ],
     partners: ["終極型態", "雙刀流"],
     ordered: true,
+    lean: false,
     ...over,
   });
 
@@ -192,6 +193,10 @@ describe("Badge", () => {
     expect(other).toContain("stat direction other");
     expect(other).toContain("換方向");
     expect(html()).not.toContain("方向");
+    // A route most of the augment's games still skip is only a pull.
+    const lean = html({ direction: direction({ lean: true, share: 13, usual: 10.4 }) });
+    expect(lean).toContain("偏向</span> <span class=\"direction-name\">暴擊");
+    expect(lean).not.toContain(">方向<");
   });
 
   it("makes the case in shares of games, never a win rate, and leaves out an unknown usual share", () => {

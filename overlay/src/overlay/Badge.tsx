@@ -234,7 +234,7 @@ function DirectionLines({ direction }: { direction: BadgeDirection }) {
   return (
     <>
       <span className={`stat direction${direction.same === null ? "" : direction.same ? " same" : " other"}`}>
-        <span className="stat-label">{labels.title}</span> <span className="direction-name">{direction.name}</span>
+        <span className="stat-label">{direction.lean ? labels.lean : labels.title}</span> <span className="direction-name">{direction.name}</span>
         {direction.same !== null && (
           <span className="direction-mark">{direction.same ? labels.same : labels.other}</span>
         )}
