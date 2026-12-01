@@ -76,3 +76,63 @@ describe("cardDirection", () => {
     expect(cardDirection(null, "final-form", null, "zh-TW")).toBeNull();
   });
 });
+
+describe("directions from the champion's play routes", () => {
+  // Miss Fortune 26.23 in shape: ARAMKit's build for every augment is AP, the routes tell crit from AP.
+  const routed = parseBuilds({
+    families: [family("ap", { en: "AP", "zh-TW": "法術" }, 85)],
+    augments: {
+      "big-shot": family("ap", { en: "AP" }, 70),
+      eureka: family("ap", { en: "AP" }, 90),
+      "only-aramkit": family("ap", { en: "AP" }, 60),
+    },
+    routes: {
+      patch: "26.23",
+      list: [
+        { id: 1, key: "crit", names: { en: "Crit", "zh-TW": "暴擊" }, pr: 44.6, core: ["3031", "6676", "3036", "3072"] },
+        { id: 2, key: "ap", names: { en: "AP", "zh-TW": "法術" }, pr: 38.2, core: ["6653", "2503"] },
+      ],
+      augments: {
+        "big-shot": { route: 1, pr: 74.9 },
+        "soul-siphon": { route: 1, pr: 71.6 },
+        "lil-extra-help": { route: 1, pr: 75.8 },
+        eureka: { route: 2, pr: 90.5 },
+        // A route the answer does not list is dropped.
+        ghost: { route: 9, pr: 80 },
+      },
+    },
+    items: {},
+  }) as OverlayBuilds;
+
+  it("parses only well-formed routes, and none from older answers", () => {
+    expect(routed.routes?.list.map((route) => route.id)).toEqual([1, 2]);
+    expect(routed.routes?.augments.ghost).toBeUndefined();
+    expect(builds.routes).toBeNull();
+  });
+
+  it("names the route the augment's games lean to, with its share against the route's usual, the core unordered", () => {
+    expect(cardDirection(routed, "big-shot", null, "zh-TW")).toMatchObject({
+      key: "route:1",
+      name: "暴擊",
+      share: 74.9,
+      usual: 44.6,
+      core: ["3031", "6676", "3036", "3072"],
+      ordered: false,
+    });
+    expect(cardDirection(builds, "final-form", null, "zh-TW")?.ordered).toBe(true);
+  });
+
+  it("takes routes alone: an augment they do not assign has no direction, even with an ARAMKit build", () => {
+    expect(cardDirection(routed, "only-aramkit", null, "zh-TW")).toBeNull();
+    expect(heldDirection(routed, ["eureka", "only-aramkit"])).toBe("route:2");
+  });
+
+  it("marks same or other against the taken augments' route, and names partners on the same route", () => {
+    const held = heldDirection(routed, ["big-shot"]);
+    expect(held).toBe("route:1");
+    expect(cardDirection(routed, "lil-extra-help", held, "en-US")?.same).toBe(true);
+    expect(cardDirection(routed, "eureka", held, "en-US")?.same).toBe(false);
+    const rates = { "soul-siphon": 12, "lil-extra-help": 3 };
+    expect(cardDirection(routed, "big-shot", null, "en-US", rates)?.partners).toEqual(["soul-siphon", "lil-extra-help"]);
+  });
+});

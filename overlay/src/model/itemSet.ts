@@ -109,6 +109,31 @@ function familySet(family: BuildFamily, locale: string): ItemSetSpec {
   return { title: `${ITEM_SET_PREFIX}: ${name}`, blocks };
 }
 
+/**
+ * The build an augment leads to, as a set: with play routes (`builds.routes`)
+ * the core of the route its games lean to, most held first, in one block
+ * (routes carry no boots, starters or later items); without them ARAMKit's
+ * build of the games that held it. Null when the source in use has none, so a
+ * champion with routes never falls back to ARAMKit here (direction.ts).
+ */
+function augmentBuildSet(builds: OverlayBuilds, slug: string, locale: string): ItemSetSpec | null {
+  if (builds.routes) {
+    const routed = builds.routes.augments[slug];
+    const route = routed ? builds.routes.list.find((candidate) => candidate.id === routed.route) : undefined;
+    if (!route) return null;
+    const name = route.names[nameLocale(locale)] ?? route.names.en ?? Object.values(route.names)[0] ?? "";
+    return { title: `${ITEM_SET_PREFIX}: ${name}`, blocks: [block(`${localizedItemSetLabels(locale).core} · ${name}`, route.core)] };
+  }
+  const family = builds.augments[slug];
+  return family ? familySet(family, locale) : null;
+}
+
+/** Whether the shop gets a set for this augment (augmentBuildSet). */
+export function hasAugmentSet(builds: OverlayBuilds | null, slug: string): boolean {
+  if (!builds) return false;
+  return builds.routes ? Boolean(builds.routes.augments[slug]) : Boolean(builds.augments[slug]);
+}
+
 /** An augment the shop gets a set for: its slug and its name in the player's language. */
 export interface AugmentSetName {
   slug: string;
@@ -139,10 +164,10 @@ export function buildItemSets(
   const chosen = (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_STYLE_SETS);
   const prefix = localizedKeyAugments(locale).setPrefix;
   const augmentSet = (augment: AugmentSetName, mark: string): ItemSetSpec | null => {
-    const family = builds.augments[augment.slug];
+    const set = augmentBuildSet(builds, augment.slug, locale);
     const name = augment.name.trim();
-    if (!family || !name) return null;
-    return { ...familySet(family, locale), title: `${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}` };
+    if (!set || !name) return null;
+    return { ...set, title: `${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}` };
   };
 
   const takenSlugs = new Set<string>();

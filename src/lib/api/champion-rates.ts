@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/kill-switch";
-import type { FeedBuilds } from "@/lib/champions/champion-builds";
+import { resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import { computeChampionLoadout, type FeedLoadout } from "@/lib/champions/champion-loadout";
 import type { ItemsFile } from "@/lib/items/catalog";
 import en from "../../../messages/en.json";
@@ -9,7 +9,8 @@ import zhTW from "../../../messages/zh-TW.json";
 import zhCN from "../../../messages/zh-CN.json";
 import ja from "../../../messages/ja.json";
 import ko from "../../../messages/ko.json";
-import { computeOverlayBuilds, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
+import { computeOverlayBuilds, OVERLAY_LOCALES, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
+import { computeOverlayRoutes, loadRouteLine, type RouteLine } from "./overlay-routes";
 import { championChanges, type ChampionChanges, type OverlayChanges } from "./overlay-changes";
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { checkRateLimit, clientAddress } from "./rate-limit";
@@ -288,6 +289,8 @@ export interface ChampionRatesDeps {
   additions?: () => { patch: string; augmentIds: string[] } | null;
   /** The build-time file of win-rate changes since the previous release (overlay-changes.ts). */
   changes?: () => OverlayChanges | null;
+  /** The champion's line of the newest play-routes file (overlay-routes.ts). */
+  routes?: (champion: string) => RouteLine | null;
   now?: () => number;
 }
 
@@ -327,12 +330,29 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   const rates = computeChampionRates(feed, catalog, champion, RATES_MIN_GAMES, changes);
   if (!rates) return Response.json({ error: "unknown-champion" }, { status: 404, headers });
   const names = deps.buildNames?.();
-  const builds: OverlayBuilds | null = names
-    ? computeOverlayBuilds(feed.champions[champion]?.builds, names.items, names.labels, RATES_MIN_GAMES, (augmentId) =>
-        catalog.find((row) => row.augmentId === augmentId)?.slug,
+  const gamePatch = deps.gamePatch?.() ?? null;
+  const feedBuilds = feed.champions[champion]?.builds;
+  const routes = names
+    ? computeOverlayRoutes(
+        deps.routes?.(champion),
+        gamePatch,
+        OVERLAY_LOCALES,
+        names.items,
+        (id, locale) => resolveBuildItems([id], names.items, locale)[id]?.name,
+        (key, locale) => names.labels[locale].family[key],
+        feedBuilds,
       )
     : null;
-  const gamePatch = deps.gamePatch?.() ?? null;
+  const builds: OverlayBuilds | null = names
+    ? computeOverlayBuilds(
+        feedBuilds,
+        names.items,
+        names.labels,
+        RATES_MIN_GAMES,
+        (augmentId) => catalog.find((row) => row.augmentId === augmentId)?.slug,
+        routes,
+      )
+    : null;
   const additions = deps.additions?.();
   if (additions && gamePatch !== null && additions.patch === gamePatch) {
     rates.live = liveAugments(catalog, new Set(additions.augmentIds));
@@ -357,6 +377,7 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
       parseOrNull<{ augments: CatalogRow[] }>(() =>
         readFileSync(path.join(process.cwd(), "public", "data", "augments.json"), "utf-8"),
       )?.augments ?? [],
+    routes: (champion) => loadRouteLine(champion),
     changes: () =>
       parseOrNull<OverlayChanges>(() =>
         readFileSync(path.join(process.cwd(), "data", "internal", "champion-augment-changes.json"), "utf-8"),

@@ -301,7 +301,7 @@ export default function Overlay() {
     const exclude = new Set([
       ...takenSlugs,
       ...scan.cards.map((offered) => offered.augment.slug),
-      ...(live.size ? Object.keys(builds.augments).filter((slug) => !live.has(slug)) : []),
+      ...(live.size ? Object.keys(builds.routes?.augments ?? builds.augments).filter((slug) => !live.has(slug)) : []),
     ]);
     for (const offered of scan.cards) {
       const found = cardDirection(builds, offered.augment.slug, held, navigator.language, pickRates, exclude);

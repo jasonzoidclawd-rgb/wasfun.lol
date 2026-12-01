@@ -176,6 +176,7 @@ describe("Badge", () => {
       { id: "3508", name: "斬星之刃", icon: null },
     ],
     partners: ["終極型態", "雙刀流"],
+    ordered: true,
     ...over,
   });
 
@@ -206,6 +207,8 @@ describe("Badge", () => {
     expect(markup).toContain('src="data:image/png;base64,AA"');
     expect(markup).toContain(">斬星<");
     expect(markup).toContain("無盡之刃 › 斬星之刃");
+    // A play route's core has no buy order, so it is not drawn as one.
+    expect(html({ direction: direction({ ordered: false }) })).toContain("無盡之刃 + 斬星之刃");
   });
 
   it("names the other augments leading the same way, and nothing when there are none", () => {

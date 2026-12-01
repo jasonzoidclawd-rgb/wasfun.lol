@@ -251,7 +251,7 @@ function DirectionLines({ direction }: { direction: BadgeDirection }) {
               )}
             </span>
           ))}
-          <span className="direction-core-names">{direction.core.map((item) => item.name).join(" › ")}</span>
+          <span className="direction-core-names">{direction.core.map((item) => item.name).join(direction.ordered ? " › " : " + ")}</span>
         </span>
       )}
       {direction.partners.length > 0 && (

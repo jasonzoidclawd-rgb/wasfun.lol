@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { OverlayBuilds } from "../model/builds";
-import { type AugmentSetName, buildItemSets, importFollowUp, importKey, type ImportOutcome } from "../model/itemSet";
+import { type AugmentSetName, buildItemSets, hasAugmentSet, importFollowUp, importKey, type ImportOutcome } from "../model/itemSet";
 
 /** Tries per switch, and the wait between them. */
 export const SWITCH_ATTEMPTS = 3;
@@ -15,7 +15,7 @@ export interface ItemSetSwitch {
 
 /**
  * In an ARAM Mayhem game, once the player takes an augment the builds carry a
- * build for: rewrites the champion's item sets with that augment's set first,
+ * build for (its play route's core when the champion has routes, model/itemSet.ts): rewrites the champion's item sets with that augment's set first,
  * marked ★ (model/itemSet.ts), through the app (item_sets_lcu.rs
  * switch_item_sets), which only rewrites the list champion select wrote to.
  * `taken` is in pick order; the latest taken augment with a build goes first.
@@ -29,7 +29,7 @@ export function useItemSetSwitch(
   taken: readonly AugmentSetName[],
 ): ItemSetSwitch | null {
   const withBuild = useMemo(
-    () => (builds ? [...taken].reverse().filter((augment) => builds.augments[augment.slug]) : []),
+    () => (builds ? [...taken].reverse().filter((augment) => hasAugmentSet(builds, augment.slug)) : []),
     [builds, taken],
   );
   const sets = useMemo(

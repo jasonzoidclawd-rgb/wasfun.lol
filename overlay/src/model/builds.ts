@@ -38,6 +38,26 @@ export interface PoolItem {
   slot: number;
   vs: number;
 }
+/**
+ * One of the champion's play routes from the games overlay players shared
+ * (the site's overlay-routes.ts): what the core reads as, its share of the
+ * champion's games and its core items, most held first (no buy order).
+ */
+export interface BuildRoute {
+  id: number;
+  /** The build family it reads as (crit, ap, …); null when its core does not say. */
+  key: string | null;
+  names: Partial<Record<ItemLocale, string>>;
+  /** Percent of the champion's games on this route. */
+  pr: number;
+  core: string[];
+}
+export interface BuildRoutes {
+  patch: string;
+  list: BuildRoute[];
+  /** By augment slug: the route its games lean to and the percent of its games that went that way. */
+  augments: Record<string, { route: number; pr: number }>;
+}
 export interface OverlayBuilds {
   families: BuildFamily[];
   /** Best against its slot first; empty from older answers. */
@@ -47,6 +67,12 @@ export interface OverlayBuilds {
    * champion's most played and best augments only); empty from older answers.
    */
   augments: Record<string, BuildFamily>;
+  /**
+   * The champion's play routes, when it has two or more for the game's patch:
+   * then the augment screen's directions and the augment item sets follow
+   * them instead of `augments`. Null otherwise and from older answers.
+   */
+  routes: BuildRoutes | null;
   /** Item id ("0" = no boots) to its names, cost and ids. */
   items: Record<string, BuildItem>;
 }
@@ -108,6 +134,30 @@ function family(entry: unknown): BuildFamily | null {
   return cores.length ? { ...base, key: entry.key, names: names(entry.names), cores } : null;
 }
 
+/** The routes from the site's answer: null unless two or more are well formed. */
+export function parseRoutes(value: unknown): BuildRoutes | null {
+  if (!isObject(value) || typeof value.patch !== "string" || !Array.isArray(value.list)) return null;
+  const list = value.list.flatMap((entry): BuildRoute[] => {
+    if (!isObject(entry) || !Number.isInteger(entry.id) || !isNumber(entry.pr) || !Array.isArray(entry.core)) return [];
+    const core = entry.core.filter(isId);
+    const routeNames = names(entry.names);
+    if (core.length < 2 || !Object.keys(routeNames).length) return [];
+    const key = typeof entry.key === "string" ? entry.key : null;
+    return [{ id: entry.id as number, key, names: routeNames, pr: entry.pr, core }];
+  });
+  if (list.length < 2) return null;
+  const ids = new Set(list.map((route) => route.id));
+  const augments: BuildRoutes["augments"] = {};
+  if (isObject(value.augments)) {
+    for (const [slug, entry] of Object.entries(value.augments)) {
+      if (!/^[a-z0-9-]{1,80}$/.test(slug) || !isObject(entry)) continue;
+      if (!Number.isInteger(entry.route) || !ids.has(entry.route as number) || !isNumber(entry.pr)) continue;
+      augments[slug] = { route: entry.route as number, pr: entry.pr };
+    }
+  }
+  return { patch: value.patch, list, augments };
+}
+
 /** The builds from the site's answer, keeping well-formed rows; null when there are none. */
 export function parseBuilds(value: unknown): OverlayBuilds | null {
   if (!isObject(value) || !Array.isArray(value.families) || !isObject(value.items)) return null;
@@ -137,5 +187,5 @@ export function parseBuilds(value: unknown): OverlayBuilds | null {
           : [],
       )
     : [];
-  return { families, pool, augments, items };
+  return { families, pool, augments, routes: parseRoutes(value.routes), items };
 }
