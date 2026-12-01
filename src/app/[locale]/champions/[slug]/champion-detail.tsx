@@ -20,6 +20,8 @@ import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
+import { ChampionPlaystyles, type PlaystyleAugmentInfo } from "@/components/champions/ChampionPlaystyles";
+import { loadPlaystyles } from "@/lib/champions/playstyles";
 import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
 import {
@@ -489,6 +491,13 @@ export async function ChampionDetail({
       ];
     });
 
+  // The champion's playstyles: routes counted from our own matches plus the written notes
+  // (zh-TW only so far; null in other languages, on another patch, or with nothing written).
+  const playstyles = await loadPlaystyles(slug, locale, patch, abilityProfile);
+  const playstyleAugments: Map<string, PlaystyleAugmentInfo> | null = augmentStats
+    ? new Map(publicData.augments.map((a) => [a.slug, { name: localizedName(a, locale), icon: a.icon, rarity: a.rarity }] as const))
+    : null;
+
   // ARAM: Mayhem's per-champion balance layer (game balance, not statistics).
   const modeBalance = loadModeBalance()?.champions[slug] ?? null;
 
@@ -537,6 +546,8 @@ export async function ChampionDetail({
         ownStats={!!ownAugmentRows}
         deltaTitle={augmentStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augmentStats.previousDate, locale) }) : null}
       />
+
+      {playstyles && <ChampionPlaystyles championName={champName} view={playstyles} augments={playstyleAugments} locale={locale} />}
 
       {statsDetail.performance && (
         <ChampionPerformance
