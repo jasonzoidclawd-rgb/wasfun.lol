@@ -1,0 +1,89 @@
+{
+  "header": [
+    "In on *11 takedowns* without dying [[c:gn-streak]]",
+    "Tank Engine [[c:gn-tank-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/tank-engine",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/gn-t1152-1192-en.webm": 1152.0,
+    "clips/gn-t1294-1306-en.webm": 1294.0
+  },
+  "kills": {
+    "claim": "gn-kills",
+    "times": []
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192-en.webm",
+      "from": 25.0,
+      "seconds": 4.8,
+      "zoom": {"scale": 1.5, "focus": [0.55, 0.5], "at": 0.3},
+      "say": "This Nautilus is bigger than everyone around, and the inhibitor's last hit was his too. [[c:gn-footage-en]] [[c:gn-buildings]]",
+      "sub": "*Bigger than everyone*. Took the inhibitor too [[c:gn-buildings]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192-en.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/tank_engine_large.png",
+        "text": "Per stack: +5% size, +5% max Health [[c:gn-tank-en]]",
+        "at": 0.5
+      },
+      "say": "That's Tank Engine: each takedown adds a stack, five percent size and five percent max Health. [[c:gn-tank-en]]",
+      "sub": "*Tank Engine*: per stack *+5%* size, *+5%* max Health [[c:gn-tank-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192-en.webm",
+      "from": 7.5,
+      "seconds": 6.5,
+      "say": "Eleven takedowns in a row without dying, and the last hit on the outer turret, inner turret and inhibitor. [[c:gn-streak]] [[c:gn-buildings]]",
+      "sub": "*11 takedowns*, no deaths. Outer, inner turret, inhibitor [[c:gn-streak]] [[c:gn-buildings]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192-en.webm",
+      "from": 32.0,
+      "seconds": 7.0,
+      "transition": "flash",
+      "say": "But a death costs sixty-five percent of the stacks. At nineteen forty-seven, Nautilus finally goes down. [[c:gn-tank-en]] [[c:gn-streak]]",
+      "sub": "Death loses *65%* of stacks. 19:47, *finally down* [[c:gn-tank-en]] [[c:gn-streak]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1294-1306-en.webm",
+      "from": 6.5,
+      "seconds": 5.3,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/tank_engine_large.png",
+          "rarity": "gold",
+          "name": "Tank Engine",
+          "text": "On takedown, gain a stack that grants 5% increased size and 5% max Health. Lose 65% of stacks on death. [[c:gn-tank-en]]"
+        }
+      ],
+      "say": "One death takes most of the stacks. Would you still pick Tank Engine? Tell me in the comments. [[c:gn-tank-en]]",
+      "sub": "One death loses *65%*. Still pick *Tank Engine*? [[c:gn-tank-en]]"
+    }
+  ]
+}
