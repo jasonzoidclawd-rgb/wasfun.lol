@@ -12,7 +12,7 @@ import { ChangeCard } from "@/components/augments/ChangeCard";
 import { SynergyPanel } from "@/components/augments/SynergyPanel";
 import { ChangeBadge, Delta, DeltaHead } from "@/components/ui/broadcast";
 import { LetterChip } from "@/components/grades/LetterChip";
-import { DISABLED_STATUS, noCurrentStatsKey } from "@/lib/augments/availability";
+import { noCurrentStatsKey } from "@/lib/augments/availability";
 import type { AugmentChange } from "@/lib/augments/broadcast-stats";
 import { byRate } from "@/lib/augments/list-order";
 import type { TierLetter } from "@/lib/stats/tier-letter";
@@ -348,7 +348,7 @@ export function BroadcastAugmentList({
                 <SynergyPanel augmentId={r.augmentId} name={r.name} wr={r.wr} />
               ) : (
                 <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                  {retired && r.status !== "unseen" ? t(noCurrentStatsKey(r.status === DISABLED_STATUS)) : t("synNoStats")}
+                  {retired && r.status !== "unseen" ? t(noCurrentStatsKey(r.status === "disabled" /* availability.status */)) : t("synNoStats")}
                 </p>
               )}
             </div>
