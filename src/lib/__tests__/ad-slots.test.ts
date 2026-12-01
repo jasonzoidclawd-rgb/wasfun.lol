@@ -96,6 +96,27 @@ describe("a build with ads on", () => {
     }
   });
 
+  // adsbygoogle.push({}) fills the first unprocessed ins.adsbygoogle in the
+  // document, not the one that pushed. On 2026-12-01 at 390 and 1024px wide the
+  // hidden rail-augment unit (in an aside shown from 1200px) took the push of
+  // the visible v3-augment unit, which then never asked for an ad (live
+  // /augments/weapon-of-destiny, data-adsbygoogle-status read in the browser).
+  test("a slot becomes an AdSense unit only once it has width, so a hidden slot never takes a visible slot's request", async () => {
+    const b = await build(LIVE);
+    const markups = [
+      html(b.V3AdSlot, { slot: "v3-home" }),
+      html(b.V3AdSlot, { slot: "home-plans", variant: "box" }),
+      html(b.AdGutterRail, { slot: "rail-tier-list" }),
+      html(b.AdSlot, { placement: "rail", variant: "rail" }),
+    ];
+    for (const markup of markups) {
+      expect(markup).toContain('data-ad-slot="1234567890"');
+      expect(markup).not.toMatch(/class="[^"]*\badsbygoogle\b/);
+    }
+    const src = readFileSync("src/components/ads/AdSlot.tsx", "utf8");
+    expect(src).toMatch(/offsetWidth\) return;\s*setSized\(true\)/);
+  });
+
   test("an unfilled slot collapses", () => {
     const css = readFileSync("src/styles/globals.css", "utf8");
     expect(css).toMatch(/\.ad-slot:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\)\s*\{\s*display:\s*none/);
