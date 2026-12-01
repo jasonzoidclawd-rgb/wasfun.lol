@@ -84,7 +84,8 @@ token matches `WASFUN_VITALS_EXPORT_TOKEN` (at least 32 characters, in
 `~/.config/wasfun/vitals-export-token` (mode 600) and saves
 `~/wasfun-vitals/<UTC date>/`: `vitals.json` (the route's JSON),
 `vitals-claude.txt` (every section as text) and `vitals-neon.txt`
-(`audience=neon`: no revenue, subscriptions or deployment, and no ids,
+(`audience=neon`: AdSense revenue but not Stripe, no subscriptions or
+deployment (owner 2026-12-01), and no ids,
 handles, titles, urls, hosts, error text or lead runs;
 `src/lib/vitals/readable.ts`; its text values are quoted and cut at 56
 characters, since visitors write page paths, search terms and campaign names).

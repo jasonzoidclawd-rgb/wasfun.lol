@@ -3,7 +3,8 @@
  * "Saved copies"). One walk over the same JSON the route returns, so the text cannot
  * drift from the page. A missing reading prints as a gap, never as 0.
  *
- * "neon" is the copy that goes to Gemini: an allowlist of sections, and no field that
+ * "neon" is the copy that goes to Gemini: an allowlist of sections (revenue without its
+ * Stripe half), and no field that
  * names or points at anything (ids, handles, titles, urls, hosts, error text). It never
  * holds a player id: the vitals sections carry counts only.
  */
@@ -21,7 +22,9 @@ export function toPlain<T>(value: T): Record<string, unknown> {
 }
 
 const NEON_SECTIONS = new Set(["history", "downloads", "pipeline", "activity", "googleAnalytics", "hiddenGuides",
-  "behavior", "retention", "channels", "demographics", "overlayData", "checkout", "adsConfigured"]);
+  "behavior", "retention", "channels", "demographics", "overlayData", "checkout", "adsConfigured", "revenue"]);
+/** Parts of an allowlisted section Neon does not get: ad revenue yes, membership (Stripe) revenue no (owner 2026-12-01). */
+const NEON_SECTION_PARTS_LEFT_OUT: Record<string, string[]> = { revenue: ["stripe"] };
 const NEON_DROPPED_KEYS = new Set(["id", "handle", "guild", "title", "url", "href", "host", "error", "errors",
   "auth", "lead", "issue", "r2_key"]);
 const LIST_LIMIT = 20;
@@ -79,10 +82,18 @@ function walk(value: unknown, audience: Audience, depth: number, out: string[]) 
 
 /** `body` is the route's JSON after toPlain. */
 export function renderVitalsText(body: Record<string, unknown>, audience: Audience): string {
-  const sections = isRecord(body.sections) ? body.sections : {};
+  const sections = isRecord(body.sections) ? { ...body.sections } : {};
   const range = isRecord(body.range) ? body.range.days : null;
   const kept = Object.keys(sections).filter((name) => audience === "claude" || NEON_SECTIONS.has(name));
   const left = Object.keys(sections).filter((name) => !kept.includes(name));
+  if (audience === "neon") {
+    for (const [name, parts] of Object.entries(NEON_SECTION_PARTS_LEFT_OUT)) {
+      const section = sections[name];
+      if (!isRecord(section)) continue;
+      for (const part of parts) if (part in section) left.push(`${name}.${part}`);
+      sections[name] = Object.fromEntries(Object.entries(section).filter(([key]) => !parts.includes(key)));
+    }
+  }
   const out = [
     "# wasfun.lol vitals (owner dashboard, saved copy)",
     `generated: ${scalar(body.generatedAt)}`,
