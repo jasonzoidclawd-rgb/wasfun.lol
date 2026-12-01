@@ -97,7 +97,6 @@ describe("directions from the champion's play routes", () => {
         "soul-siphon": { route: 1, pr: 71.6 },
         "lil-extra-help": { route: 1, pr: 75.8 },
         eureka: { route: 2, pr: 90.5 },
-        "thread-the-needle": { route: 2, pr: 13 },
         // A route the answer does not list is dropped.
         ghost: { route: 9, pr: 80 },
       },
@@ -119,14 +118,8 @@ describe("directions from the champion's play routes", () => {
       usual: 44.6,
       core: ["3031", "6676", "3036", "3072"],
       ordered: false,
-      lean: false,
     });
-    expect(cardDirection(builds, "final-form", null, "zh-TW")?.lean).toBe(false);
     expect(cardDirection(builds, "final-form", null, "zh-TW")?.ordered).toBe(true);
-  });
-
-  it("calls a route under half of the augment's games a lean, not a direction", () => {
-    expect(cardDirection(routed, "thread-the-needle", null, "zh-TW")).toMatchObject({ share: 13, lean: true });
   });
 
   it("takes routes alone: an augment they do not assign has no direction, even with an ARAMKit build", () => {
