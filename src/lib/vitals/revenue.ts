@@ -5,6 +5,9 @@ type Days = 7 | 30 | 90;
 export type RevenueReading =
   | { status: "ok"; value: string }
   | { status: "not-connected" | "unavailable" };
+/** AdSense also says how many ad requests were made, matched and shown; a count missing from the report is left out. */
+type AdsenseReading = RevenueReading | { status: "ok"; value: string; adRequests?: number; matchedAdRequests?: number; impressions?: number };
+const ADSENSE_COUNTS = { AD_REQUESTS: "adRequests", MATCHED_AD_REQUESTS: "matchedAdRequests", IMPRESSIONS: "impressions" } as const;
 
 const notConnected: RevenueReading = { status: "not-connected" };
 const unavailable: RevenueReading = { status: "unavailable" };
@@ -14,7 +17,7 @@ function money(amount: number, currency: string): string {
   return new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "code" }).format(amount);
 }
 
-async function adsenseEarnings(days: Days, now: number): Promise<RevenueReading> {
+async function adsenseEarnings(days: Days, now: number): Promise<AdsenseReading> {
   const publisher = adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
   const credentials = process.env.WASFUN_ADSENSE_OAUTH_JSON;
   if (!publisher || !credentials) return notConnected;
@@ -32,10 +35,12 @@ async function adsenseEarnings(days: Days, now: number): Promise<RevenueReading>
   const { access_token } = await token.json();
   if (typeof access_token !== "string" || !access_token) return unavailable;
 
-  const query = new URLSearchParams({
-    metrics: "ESTIMATED_EARNINGS", filters: "OWNED_SITE_DOMAIN_NAME==wasfun.lol", currencyCode: "USD",
-    reportingTimeZone: "GOOGLE_TIME_ZONE",
-  });
+  // Requests, matched requests and impressions tell zero earnings apart from
+  // no ad asked for (a slot never pushed) and from ads asked for but unfilled.
+  const query = new URLSearchParams([
+    ...["ESTIMATED_EARNINGS", ...Object.keys(ADSENSE_COUNTS)].map((metric) => ["metrics", metric]),
+    ["filters", "OWNED_SITE_DOMAIN_NAME==wasfun.lol"], ["currencyCode", "USD"], ["reportingTimeZone", "GOOGLE_TIME_ZONE"],
+  ]);
   // GOOGLE_TIME_ZONE is America/Los_Angeles. Use calendar arithmetic across
   // daylight-saving transitions so the last N report dates include today.
   const today = new Intl.DateTimeFormat("en-CA", {
@@ -53,10 +58,19 @@ async function adsenseEarnings(days: Days, now: number): Promise<RevenueReading>
   });
   if (!result.ok) return unavailable;
   const report = await result.json();
-  const value = report.totals?.cells?.[0]?.value;
-  if (report.headers?.[0]?.name !== "ESTIMATED_EARNINGS" || typeof value !== "string" ||
-      !value.trim() || !Number.isFinite(Number(value))) return unavailable;
-  return { status: "ok", value: money(Number(value), "USD") };
+  const cells = new Map<string, unknown>(
+    (Array.isArray(report.headers) ? report.headers : []).map((header: { name?: unknown }, i: number) =>
+      [String(header?.name), report.totals?.cells?.[i]?.value]),
+  );
+  const number = (cell: unknown) => (typeof cell === "string" && cell.trim() && Number.isFinite(Number(cell)) ? Number(cell) : null);
+  const earnings = number(cells.get("ESTIMATED_EARNINGS"));
+  if (earnings === null) return unavailable;
+  const reading: AdsenseReading = { status: "ok", value: money(earnings, "USD") };
+  for (const [metric, key] of Object.entries(ADSENSE_COUNTS)) {
+    const count = number(cells.get(metric));
+    if (count !== null) Object.assign(reading, { [key]: count });
+  }
+  return reading;
 }
 
 async function paidInvoices(days: Days, now: number): Promise<RevenueReading> {
