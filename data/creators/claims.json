@@ -4372,5 +4372,348 @@
   ],
   "measure": "V78：W 打中機器人上標記，W 冷卻中用 E 撞同一個機器人（不普攻），W 冷卻少掉的秒數 ÷ W 總冷卻",
   "checked_at": "2026-11-30"
+ },
+ {
+  "id": "erdeng-6b0d24e1-tooth-fairy-opener",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0d24e1000000001b01fd48",
+  "url": "https://www.xiaohongshu.com/explore/6b0d24e1000000001b01fd48",
+  "patch": "26.23",
+  "checked_at": "2026-12-01",
+  "t": "0:14",
+  "claim": "拿牙仙子時，開局直接買保衛者系列（保衛者冰玉或保衛者之刃，950 金），再補電流旋風劍（3000）或黯影之炎（3200），讓前幾顆牙早點掉出來。",
+  "champion": null,
+  "augment": "tooth-fairy",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 223112 / 223177 / 226699 / 224645; public/data/items.json cost",
+    "note": "圖示 + 價格對過 CommunityDragon 26.23：保衛者冰玉 950、保衛者之刃 950、電流旋風劍 3000、黯影之炎 3200，四件都和影片的裝備卡一致。「保衛者是開局面板最高」和「這樣出掉牙最快」是意見，沒驗過"
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6b0d24e1-serpents-fang-shield-counts",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0d24e1000000001b01fd48",
+  "url": "https://www.xiaohongshu.com/explore/6b0d24e1000000001b01fd48",
+  "patch": "26.23",
+  "checked_at": "2026-12-01",
+  "t": "0:26",
+  "claim": "對面護盾多時拿牙仙子可以出巨蛇鋒牙：被削掉的那 50% 護盾也算進掉牙需要的傷害。",
+  "champion": null,
+  "augment": "tooth-fairy",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/items.json 226695 Serpent's Fang wikiPassives Shield Reaver (50% melee / 35% ranged); public/data/augments.json tooth-fairy wikiDescription (post-mitigation damage ≥ 25% max health within 2.5 s, 4 s per target)",
+    "note": "50% 只對近戰成立，遠程是 35%。牙仙子只寫「減傷後的傷害」，被巨蛇鋒牙削掉的護盾算不算傷害，檔案沒寫（缺口）；和 V76（破盾吃不吃一片歌手增傷）同一類。待驗 V80"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "削掉的護盾算進掉牙門檻",
+    "formula": "0.20 + 0.5 × 0.20 = 0.30 ≥ 0.25 → 1",
+    "expected": 1
+   },
+   {
+    "hypothesis": "削掉的護盾不算",
+    "formula": "0.20 < 0.25 → 0",
+    "expected": 0
+   }
+  ],
+  "measure": "V80：近戰英雄、只帶巨蛇鋒牙，敵方機器人剛套上等於其最大生命 20% 的護盾時，用一下等於其最大生命 20% 的傷害打它，2.5 秒內不再出手，數掉了幾顆牙"
+ },
+ {
+  "id": "erdeng-6b0d24e1-clones-drop-teeth",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0d24e1000000001b01fd48",
+  "url": "https://www.xiaohongshu.com/explore/6b0d24e1000000001b01fd48",
+  "patch": "26.23",
+  "checked_at": "2026-12-01",
+  "t": "0:36",
+  "claim": "牙仙子打敵方分身（例如薩科大招、悟空 W 的分身）也會掉牙，而且因為分身血少，比打本體容易掉。",
+  "champion": null,
+  "augment": "tooth-fairy",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json tooth-fairy wikiDescription ('enemy champion', 25% of their maximum health)",
+    "note": "卡面只寫「敵方英雄」，分身算不算英雄、門檻用分身還是本體的最大生命，檔案沒寫（缺口）。同一支影片的留言另說薩科的盒子炸不出牙，是同一類問題（召喚物、分身）。待驗 V81"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "分身算英雄，門檻用分身自己的最大生命",
+    "formula": "一下傷害 ≥ 0.25 × 分身最大生命 → 1",
+    "expected": 1
+   },
+   {
+    "hypothesis": "分身不算英雄",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "V81：自訂大混戰，敵方薩科機器人放大招後，用一下大於分身最大生命 25%、小於本體最大生命 25% 的傷害打分身，數掉了幾顆牙"
+ },
+ {
+  "id": "fytzjy-RkSlDftjcM0-corki-w-ratios",
+  "creator": "fytzjy",
+  "video_id": "RkSlDftjcM0",
+  "url": "https://www.youtube.com/watch?v=RkSlDftjcM0",
+  "t": "0:27",
+  "claim": "庫奇 W（女武神特攻）的傷害係數是 200% 額外物攻加 100% 法強。",
+  "champion": "corki",
+  "augment": "archmage",
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json Corki CarpetBomb ADRatio 2.0 (bonus AD) / APRatio 1.5",
+    "note": "200% 額外物攻對得上；法強係數在 CommunityDragon 26.23 是 150%，不是 100%。大混戰對庫奇只改承受傷害和 -20 技能急速，沒改 W 係數（champion-mode-balance.json）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "fytzjy-RkSlDftjcM0-corki-w-vulnerability",
+  "creator": "fytzjy",
+  "video_id": "RkSlDftjcM0",
+  "url": "https://www.youtube.com/watch?v=RkSlDftjcM0",
+  "t": "0:31",
+  "claim": "庫奇 W 留下的火焰是持續傷害，拿見縫插針可以一直暴擊。",
+  "champion": "corki",
+  "augment": "vulnerability",
+  "kind": "interaction",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json vulnerability wikiDescription (DoT and item damage can crit, 5 s cooldown per cast instance); data/internal/cdragon-champion-latest.json Corki CarpetBomb TrailDuration 2.5, TicksPerSecond 2",
+    "note": "W 是持續傷害，照卡面能暴擊；但卡面寫每個施放實例 5 秒冷卻，W 的火焰只燒 2.5 秒，照我們的讀法一次 W 最多暴擊一跳，不是「一直暴擊」。這個讀法未在遊戲內量過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "fytzjy-hkp8ADzD9C0-sona-w-seven-butterflies",
+  "creator": "fytzjy",
+  "video_id": "hkp8ADzD9C0",
+  "url": "https://www.youtube.com/watch?v=hkp8ADzD9C0",
+  "t": "0:02",
+  "claim": "索娜按一次 W 就能一口氣疊滿迷人蝶影的 7 隻蝴蝶。",
+  "champion": "sona",
+  "augment": "enchanting-butterflies",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json enchanting-butterflies wikiDescription (one Butterfly per heal or shield on an allied champion, up to 7)",
+    "note": "索娜 W 治療自己和最虛弱的一個隊友，再給光環碰到的隊友護盾。同一個隊友被治療又被套盾算一隻還是兩隻、索娜自己算不算「友方英雄」，卡面沒寫（缺口）。旁邊有 4 個隊友時，只有索娜自己也算才會剛好 7 隻。待驗 V82"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "只算其他隊友，治療和護盾各算一次",
+    "formula": "1 + 4",
+    "expected": 5
+   },
+   {
+    "hypothesis": "索娜自己也算",
+    "formula": "(1 + 1) + (4 + 1)",
+    "expected": 7
+   },
+   {
+    "hypothesis": "每個隊友最多一隻",
+    "formula": "4",
+    "expected": 4
+   }
+  ],
+  "measure": "V82：自訂大混戰，索娜拿迷人蝶影、0 隻蝴蝶，4 個掉血的隊友都在光環內，按一次 W，數蝴蝶",
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "fytzjy-hkp8ADzD9C0-sona-purist-caster",
+  "creator": "fytzjy",
+  "video_id": "hkp8ADzD9C0",
+  "url": "https://www.youtube.com/watch?v=hkp8ADzD9C0",
+  "t": "1:46",
+  "claim": "索娜先出破曉綻放之劍和熾灼魔器拿攻速，再拿純粹 - 法師把攻速全部換成技能急速，三個小技能就能互相刷新。",
+  "champion": "sona",
+  "augment": "purist-caster",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json purist-caster wikiDescription (0.65 ability haste per 1% bonus attack speed, -10% total cooldowns); public/data/items.json 664011 / 4011 Effervescence (attack speed per 1% heal and shield power), 223504 Ardent Censer",
+    "note": "兩件裝都給額外攻速，純粹 - 法師照卡面每 1% 換 0.65 急速，方向和影片一致；影片畫面上的 90 多急速我們沒算（缺她當時的治療護盾強度）。是否好用沒驗過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "xianyanbao-g9ZXq0K7cWY-camille-w-cooldown",
+  "creator": "xianyanbao",
+  "video_id": "g9ZXq0K7cWY",
+  "url": "https://www.youtube.com/watch?v=g9ZXq0K7cWY",
+  "t": "0:16",
+  "claim": "卡蜜兒 1 級 W 的冷卻是 12 秒。",
+  "champion": "camille",
+  "augment": "archmage",
+  "kind": "number",
+  "status": "wrong",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/abilities.json Camille Tactical Sweep cooldown [15, 14, 13, 12, 11]; data/internal/champion-mode-balance.json camille mayhem ability_haste +10",
+    "note": "1 級基礎 15 秒，大混戰給卡蜜兒 +10 技能急速：15 × 100 / 110 = 13.6 秒。12 秒是 4 級的基礎值，或 1 級時要有 25 急速。影片當時已經有縮小引擎的急速，畫面數字可能含急速"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "xianyanbao-g9ZXq0K7cWY-camille-e-cooldown-start",
+  "creator": "xianyanbao",
+  "video_id": "g9ZXq0K7cWY",
+  "url": "https://www.youtube.com/watch?v=g9ZXq0K7cWY",
+  "t": "0:09",
+  "claim": "卡蜜兒 E 第一段一放出去就開始冷卻，所以大法師的退冷卻馬上能作用在 E 上。",
+  "champion": "camille",
+  "augment": "archmage",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/abilities.json Camille Hookshot cooldown [16, 15, 14, 13, 12], recast; public/data/augments.json archmage wikiDescription",
+    "note": "檔案只有冷卻秒數，沒寫 E 的冷卻從第一段還是第二段開始（缺口）；這決定大法師配卡蜜兒的循環要多少急速（影片說約 190）。待驗 V83"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "第一段放出就開始冷卻",
+    "formula": "16 × 100 / 110 − 1",
+    "expected": 13.5
+   },
+   {
+    "hypothesis": "第二段結束後才開始冷卻",
+    "formula": "0（第一段後 1 秒還沒進冷卻）",
+    "expected": 0
+   }
+  ],
+  "measure": "V83：自訂大混戰，卡蜜兒 1 級 E、不買急速裝，第一段勾牆後 1 秒（還沒放第二段）讀 E 圖示上的冷卻秒數",
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "xianyanbao-CK3fpEbzysE-jinx-cooldowns",
+  "creator": "xianyanbao",
+  "video_id": "CK3fpEbzysE",
+  "url": "https://www.youtube.com/watch?v=CK3fpEbzysE",
+  "t": "0:18",
+  "claim": "吉茵珂絲 1 級 E 冷卻 24 秒，大招滿級冷卻 45 秒。",
+  "champion": "jinx",
+  "augment": "archmage",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/abilities.json Jinx Flame Chompers! cooldown [24, 20.5, 17, 13.5, 10]; Super Mega Death Rocket! cooldown [85, 65, 45]; data/internal/champion-mode-balance.json jinx (no haste override)",
+    "note": "兩個數字和我們的檔案一致，大混戰沒改吉茵珂絲的急速。影片說約 240 急速就能無限大招：大法師是隨機退另一招，結果不固定，我們沒算"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "xianyanbao-CK3fpEbzysE-tear-sell-rebuy-mana",
+  "creator": "xianyanbao",
+  "video_id": "CK3fpEbzysE",
+  "url": "https://www.youtube.com/watch?v=CK3fpEbzysE",
+  "t": "0:33",
+  "claim": "回家時賣掉疊滿的女神之淚再買回來，可以把魔力補回來，留一格反覆買賣。",
+  "champion": "jinx",
+  "augment": null,
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/items.json 3070 / 323070 Tear of the Goddess (240 mana)",
+    "note": "買裝加的最大魔力會不會同時加到目前魔力、賣掉時目前魔力怎麼扣，檔案沒寫（缺口）。賣掉會丟掉疊好的層數。待驗 V84"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "買回時目前魔力跟著加 240",
+    "formula": "+240",
+    "expected": 240
+   },
+   {
+    "hypothesis": "只加最大魔力，目前魔力不變",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "V84：自訂大混戰，魔力剩 100 時在泉水賣掉女神之淚再買回，讀目前魔力的變化",
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "pobe-7N4EUlI-tjA-wod-endless-hunger-haste",
+  "creator": "pobe",
+  "video_id": "7N4EUlI-tjA",
+  "url": "https://www.youtube.com/watch?v=7N4EUlI-tjA",
+  "t": "0:00",
+  "claim": "命定武器放在無盡飢渴上，每次參與擊殺同時加物攻和全能吸血；無盡飢渴的急速跟著額外物攻算，所以急速也一起漲。",
+  "champion": "caitlyn",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription (200 gold per takedown, shared equally; 33.3 per AD, 40 per 1% omnivamp, tenacity not listed); public/data/items.json 222517 Endless Hunger Famine (5 + 13% / 10% bonus AD ability haste)",
+    "note": "我們算的：200 金平分給物攻和全能吸血，每次 +3 物攻、+2.5% 全能吸血；遠程的凱特琳急速每次多 0.3。和 erdeng-6af186b8-wod-hunger-no-tenacity 同一組資料。韓文由我們讀，無母語校對；影片 15 分鐘語音沒讀，這條來自留言"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
+ },
+ {
+  "id": "aram-snowball-ZifLP5YKW-g-steadfaster-armor-scaling",
+  "creator": "aram-snowball",
+  "video_id": "ZifLP5YKW-g",
+  "url": "https://www.youtube.com/watch?v=ZifLP5YKW-g",
+  "t": "0:00",
+  "claim": "亦加堅定在低血時把額外雙抗提高 32%，會一起放大裝甲衝擊和豪豬的傷害，鎚石靠這組合打人。",
+  "champion": "thresh",
+  "augment": "steadfaster-presence",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json steadfaster-presence (16%, doubled to 32% below 40% health), armored-impact (+220% bonus armor), porcupine (+125% bonus armor + 125% bonus MR)",
+    "note": "32% 和卡面低於 40% 生命時的數字一致；兩張傷害卡都吃額外護甲，所以會一起放大。標題另寫的 +25% 來源不明（缺口）。韓文由我們讀，無母語校對；影片 15 分鐘語音沒讀，這條來自標題"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-01"
  }
 ]
