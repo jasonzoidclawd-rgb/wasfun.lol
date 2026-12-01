@@ -64,11 +64,6 @@ export interface CardDirection {
   core: string[];
   /** Whether `core` is in buy order; a route's core is not. */
   ordered: boolean;
-  /**
-   * A route most of the augment's games still do not take (`share` under
-   * half): the augment only pulls toward it, and the badge says so.
-   */
-  lean: boolean;
   /** Other augments whose games built the same direction, most taken by the champion first, not taken yet. */
   partners: string[];
 }
@@ -105,7 +100,6 @@ export function cardDirection(
       usual: route.pr,
       core: route.core,
       ordered: false,
-      lean: routed.pr < 50,
       partners,
     };
   }
@@ -124,7 +118,6 @@ export function cardDirection(
     usual: builds.families.find((own) => own.key === family.key)?.pr ?? null,
     core: mostBuiltCore(family),
     ordered: true,
-    lean: false,
     partners,
   };
 }
