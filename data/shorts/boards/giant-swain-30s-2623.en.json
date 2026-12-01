@@ -1,0 +1,100 @@
+{
+  "header": [
+    "No deaths after *15:58* [[c:gs-deaths]]",
+    "Goliath + Endless Decimation [[c:gs-goliath-en]] [[c:gs-endless-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/goliath",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/sw-t925-961-en.webm": 925.0,
+    "clips/sw-t1194-1234-en.webm": 1194.0,
+    "clips/sw-t1396-1404-en.webm": 1396.0
+  },
+  "kills": {
+    "claim": "gs-kills",
+    "times": []
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1194-1234-en.webm",
+      "from": 1.0,
+      "seconds": 4.2,
+      "say": "Giant Swain fought in the middle of the enemy team for forty seconds and never died. [[c:gs-footage-en]] [[c:gs-deaths]]",
+      "sub": "*40 s* among enemies. *No deaths* [[c:gs-deaths]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t925-961-en.webm",
+      "from": 3.0,
+      "seconds": 5.6,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/goliath_large.png",
+        "text": "Become large, +35% Health [[c:gs-goliath-en]]",
+        "at": 0.5
+      },
+      "say": "That size is the prismatic augment Goliath: thirty-five percent more Health. [[c:gs-goliath-en]]",
+      "sub": "*Goliath*: become large, *+35%* Health [[c:gs-goliath-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t925-961-en.webm",
+      "from": 8.6,
+      "seconds": 6.0,
+      "graphic": {
+        "image": "img/endlessdecimate_large.png",
+        "text": "Outer edge heals 18% Missing Health [[c:gs-endless-en]]",
+        "at": 0.5
+      },
+      "say": "Plus Endless Decimation: an axe swing every eight seconds, and the outer edge heals eighteen percent of missing Health. [[c:gs-endless-en]]",
+      "sub": "*Endless Decimation*: outer edge heals *18%* Missing Health [[c:gs-endless-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1194-1234-en.webm",
+      "from": 14.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "Under attack, his Health stayed above eighty percent. Most damage taken and most healing in the game. [[c:gs-hp]] [[c:gs-game]]",
+      "sub": "Health stayed *above 80%*. Most damage taken *and* healing [[c:gs-hp]] [[c:gs-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1396-1404-en.webm",
+      "from": 3.0,
+      "seconds": 4.9,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/goliath_large.png",
+          "rarity": "prismatic",
+          "name": "Goliath",
+          "text": "Become large, gaining 35% Health and 15% Adaptive Force. [[c:gs-goliath-en]]"
+        },
+        {
+          "image": "img/endlessdecimate_large.png",
+          "rarity": "gold",
+          "name": "Endless Decimation",
+          "text": "Autocast a circular axe swing every 8 seconds in combat. Enemies along the outer edge take increased damage and heal you 18% of your Missing Health. [[c:gs-endless-en]]"
+        }
+      ],
+      "say": "Would you pair Goliath with Endless Decimation? Tell me in the comments.",
+      "sub": "Goliath + *Endless Decimation*: would you?"
+    }
+  ]
+}

@@ -84,16 +84,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
-CARD_NAME_SIZES = (50, 44, 38, 34, 30)  # card name sizes, largest first; a row shares one (2026-11-28)
+CARD_NAME_SIZES = (50, 44, 38, 34, 30, 26)  # card name sizes, largest first; a row shares one (2026-11-28)
 CITATION = re.compile(r"\s*\[\[c:[A-Za-z0-9_-]+\]\]")
 MARKED = re.compile(r"\*([^*]+)\*")
 BREAK = "，。：；！？、,.:;!? "
 GOLD, WHITE, INK, HOT = (255, 214, 92), (255, 255, 255), (8, 10, 22), (255, 96, 64)
 # voiced lines are kept across runs, so a rerun after the voice service fails resumes instead of starting over
 VOICE_CACHE = Path.home() / ".cache" / "wasfun-shorts" / "voice"
-CLIP_BOX = (0, 300, 1080, 1340)  # x, y, width, height of gameplay footage: full width, most of the height
-# with a "header": title 0-20 % of the height, footage 20-79 %, black below (포베's layout, 5 of 5 of its Shorts)
-BAND_BOX = (0, 384, 1080, 1140)
+# What YouTube's Shorts player covers, in frame pixels, measured on Jason's iPhone (a 1179x2556 screenshot of a
+# published Short, 2026-11-30; frame = (screen + (60, -2)) / 1.2): status bar and back/search/menu buttons down to
+# y 265, about 50 px off each side, the like/comment/share column right of x 905 from y 1030 down, the channel and
+# description from y 1530 down. Other phones are unverified. Everything we draw stays inside these, with a margin.
+SAFE_LEFT, SAFE_TOP, SAFE_RIGHT, SAFE_BOTTOM = 80, 280, 1000, 1510
+RAIL_TOP, RAIL_LEFT = 1000, 880  # anything reaching below RAIL_TOP stays left of RAIL_LEFT
+CLIP_BOX = (0, 300, 1080, 1220)  # x, y, width, height of gameplay footage: full width, down to the player's channel row
+# with a "header": the title in the visible top (from SAFE_TOP), footage below it down to the channel row, black below
+# (포베's layout, 5 of 5 of its Shorts, moved down after Jason's 2026-11-30 screenshot)
+BAND_BOX = (0, 530, 1080, 990)
 YELLOW = (255, 230, 0)
 GAME_LOUDNESS = "loudnorm=I=-16:TP=-1.5:LRA=11"  # the studied Shorts sit near -16 LUFS; raw replay sound is near -28 dB
 # seconds: lead-in before the first tap, one tap beat, pan to the verdict, hold on it
@@ -189,6 +196,19 @@ def balanced(text: str, measure, width: float) -> list[str]:
         if len(tried) == len(lines):
             return tried
     return lines
+
+
+def fit_lines(text: str, faces: tuple, measure, room: float) -> tuple:
+    """The face and lines for a graphic's result text: one line in the two larger faces,
+    then two lines, then the smallest face. Text that fits none of them is an error, so
+    it is never drawn past the panel."""
+    mid, small, tiny = faces
+    for face, count in ((mid, 1), (small, 1), (mid, 2), (small, 2), (tiny, 1), (tiny, 2)):
+        width = lambda value, face=face: measure.textlength(value, font=face)  # noqa: E731
+        lines = balanced(text, width, room)
+        if len(lines) <= count and all(width(line) <= room for line in lines):
+            return face, lines
+    raise ValueError(f"graphic text does not fit the safe area in two lines: {text!r}")
 
 
 def two_lines(text: str, measure, width: float) -> list[str] | None:
@@ -295,11 +315,22 @@ def sticker_look(t: float, at: float) -> tuple[float, float] | None:
     return scale, min(1.0, 0.4 + k / 0.1)
 
 
+def text_span(top: float, bottom: float) -> tuple[int, int]:
+    """The x range text or a panel may use between `top` and `bottom` without going under the Shorts player's buttons."""
+    return SAFE_LEFT, (SAFE_RIGHT if bottom <= RAIL_TOP else RAIL_LEFT)
+
+
+def safe_row(count: int, most: int, gap: int) -> tuple[int, list[int]]:
+    """Width and x positions of `count` equal boxes spread across the safe width, each at most `most` wide."""
+    span = SAFE_RIGHT - SAFE_LEFT
+    width = min(most, (span - gap * (count + 1)) // count)
+    space = (span - count * width) // (count + 1)
+    return width, [SAFE_LEFT + space + index * (width + space) for index in range(count)]
+
+
 def card_row(count: int) -> tuple[int, list[int]]:
-    """Card width and x positions for a row of `count` augment cards; four shrink to fit."""
-    width = 310 if count <= 3 else (W - 27 * (count + 1)) // count
-    gap = (W - count * width) // (count + 1)
-    return width, [gap + index * (width + gap) for index in range(count)]
+    """Card width and x positions for a row of `count` augment cards; more than two shrink to fit."""
+    return safe_row(count, 310, 12)
 
 
 def card_names(names: list[str], faces: list, width: float) -> tuple:
@@ -315,11 +346,11 @@ def card_names(names: list[str], faces: list, width: float) -> tuple:
 
 def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
     """Icon side and (x, y offset) slots for a headline, preserving the current three-column spacing."""
-    side = 300 if count <= 3 else 220
+    side = 300 if count <= 2 else 260 if count == 3 else 220
     slots = []
     for row in range(0, count, 3):
         per_row = min(3, count - row)
-        left = (W - (per_row * side + (per_row - 1) * 70)) // 2
+        left = (SAFE_LEFT + SAFE_RIGHT - (per_row * side + (per_row - 1) * 70)) // 2
         slots += [(left + index * (side + 70), (row // 3) * (side + 110)) for index in range(per_row)]
     return side, slots
 
@@ -449,9 +480,7 @@ def riot_card_files(rarity: str) -> tuple[str, str, str | None, float | None]:
 
 def riot_row(count: int) -> tuple[int, list[int]]:
     """Card width and x positions (of the card itself, not its glow) for a row of Riot cards."""
-    width = RIOT_CARD_W if count <= 3 else (W - 20 * (count + 1)) // count
-    gap = (W - count * width) // (count + 1)
-    return width, [gap + index * (width + gap) for index in range(count)]
+    return safe_row(count, RIOT_CARD_W, 12)
 
 
 def app_tier_look(tier: str) -> dict:
@@ -745,7 +774,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def headline_face(title: str):
         """The largest face that keeps a headline on one line (a second line would sit on the footage)."""
-        return next((face for face in headline_faces if measure.textlength(title, font=face) <= W - 120), headline_faces[-1])
+        return next((face for face in headline_faces if measure.textlength(title, font=face) <= SAFE_RIGHT - SAFE_LEFT),
+                    headline_faces[-1])
     art = lambda ref: Image.open(fetch(ref, cache, base))  # noqa: E731
 
     header = [spoken(line) for line in board.get("header", [])]
@@ -767,10 +797,19 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         # balanced, not greedy: greedy filled the first line and left 「跑速多 / 20%」 on a card (2026-11-21)
         return balanced(text, lambda value: draw.textlength(value, font=face), width)
 
-    def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD) -> int:
-        for line in balanced(text, lambda value: draw.textlength(value, font=face), W - 120):
+    def centered(draw, y: int, text: str, face, fill, stroke: int = 5, marks=(), hot=GOLD, bottom: int | None = None) -> int:
+        """Lines centred in the safe width from `y` down, or, with `bottom`, ending there (beside the like column)."""
+        lines = balanced(text, lambda value: draw.textlength(value, font=face), SAFE_RIGHT - SAFE_LEFT)
+        if bottom is not None:
+            left, right = text_span(0, bottom)
+            lines = balanced(text, lambda value: draw.textlength(value, font=face), right - left)
+            heights = [draw.textbbox((0, 0), line, font=face)[3] - draw.textbbox((0, 0), line, font=face)[1] for line in lines]
+            y = bottom - sum(heights) - 26 * (len(lines) - 1)
+        else:
+            left, right = SAFE_LEFT, SAFE_RIGHT
+        for line in lines:
             box = draw.textbbox((0, 0), line, font=face)
-            x = (W - draw.textlength(line, font=face)) // 2
+            x = left + (right - left - draw.textlength(line, font=face)) // 2
             for run_text, coloured in segments(line, list(marks)):
                 colour = hot + tuple(fill[3:]) if coloured else fill
                 draw.text((x, y), run_text, font=face, fill=colour, stroke_width=stroke, stroke_fill=(0, 0, 0))
@@ -933,11 +972,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         """Icon → red arrow → result, the reference short's way of explaining an effect over footage."""
         icon = art(graphic["image"]).convert("RGBA").resize((170, 170))
         text = spoken(graphic.get("text", ""))
-        room = W - 80 - (icon.width + 36 + 130 + 28)
-        face = next((f for f in (mid, small, tiny) if measure.textlength(text, font=f) <= room), tiny)  # longer English text
-        text_width = int(measure.textlength(text, font=face))
+        room = SAFE_RIGHT - SAFE_LEFT - 80 - (icon.width + 36 + 130 + 28)
+        face, lines = fit_lines(text, (mid, small, tiny), measure, room)
+        text_width = int(max(measure.textlength(line, font=face) for line in lines))
         total = icon.width + 36 + 130 + 28 + text_width
-        image = Image.new("RGBA", (min(W, total + 80), 240), (0, 0, 0, 0))
+        image = Image.new("RGBA", (min(SAFE_RIGHT - SAFE_LEFT, total + 80), 240), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
         draw.rounded_rectangle((0, 0, image.width - 1, 239), radius=34, fill=(8, 10, 22, 175))
         x, middle = 40, 120
@@ -946,13 +985,17 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         draw.polygon([(x, middle - 20), (x + 72, middle - 20), (x + 72, middle - 46), (x + 130, middle),
                       (x + 72, middle + 46), (x + 72, middle + 20), (x, middle + 20)], fill=HOT + (255,))
         x += 130 + 28
-        draw.text((x, middle), text, font=face, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        step = int(face.size * 1.15)
+        for row, line in enumerate(lines):
+            y = middle + (row - (len(lines) - 1) / 2) * step
+            draw.text((x, y), line, font=face, fill=GOLD + (255,), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0, 255))
         return image
 
     def build_image(build: dict):
         """The build as a row of item icons with their names, over the top of the footage."""
         items = build["items"]
-        size, gap = 140, 18
+        gap = 18
+        size = min(140, (SAFE_RIGHT - SAFE_LEFT - 60 - (len(items) - 1) * gap) // len(items))
         width = len(items) * size + (len(items) - 1) * gap + 60
         title = spoken(build.get("title", ""))
         top = 84 if title else 30
@@ -981,7 +1024,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
 
     def hook_image(hook: dict):
         """One augment card, big, over the footage: icon, name, what it does, and a claim line."""
-        width = W - 120
+        width = RAIL_LEFT - SAFE_LEFT
         image = Image.new("RGBA", (width, 1000), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
         draw.rounded_rectangle((0, 0, width - 1, 999), radius=40, fill=(12, 14, 30, 238), outline=(214, 180, 110, 255), width=8)
@@ -1001,11 +1044,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         """The fixed title: a white line over a bigger yellow one, each fitted to the width."""
         image = Image.new("RGBA", (W, BAND_BOX[1]), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
-        sizes, colours = ([84, 150] if len(lines) > 1 else [130]), ([WHITE, YELLOW] if len(lines) > 1 else [YELLOW])
-        y = 40
+        sizes, colours = ([72, 120] if len(lines) > 1 else [120]), ([WHITE, YELLOW] if len(lines) > 1 else [YELLOW])
+        y = SAFE_TOP
         for line, size, colour in zip(lines, sizes, colours):
             face = ImageFont.truetype(str(font), size)
-            while draw.textlength(line, font=face) > W * 0.93 and size > 40:
+            while draw.textlength(line, font=face) > SAFE_RIGHT - SAFE_LEFT and size > 40:
                 size -= 4
                 face = ImageFont.truetype(str(font), size)
             box = draw.textbbox((0, 0), line, font=face, stroke_width=8)
@@ -1109,7 +1152,7 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if not current and plan["subs"] and t >= plan["subs"][-1][1] and not plan["scene"].get("countdown"):
             current = plan["subs"][-1][2]
         if current and not (plan["scene"].get("card") or plan["scene"].get("hook")):  # a card takes the caption's place
-            centered(draw, 1400 if plan["scene"].get("kind") == "clip" else 1330, current, mid, WHITE, stroke=7, marks=plan["marks"])
+            centered(draw, 0, current, mid, WHITE, stroke=7, marks=plan["marks"], bottom=SAFE_BOTTOM)
 
     def place(frame, image, x: float, y: float) -> None:
         """alpha_composite that lets the image hang off the frame's edges."""
@@ -1137,7 +1180,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if reveal is not None:
             pop = ease(t / 0.3)
             chosen, (chosen_w, chosen_h) = plan["chosen"], plan["chosen_body"]
-            centre = min(W - 20 - chosen_w / 2, max(20 + chosen_w / 2, xs[reveal] + width / 2)) if pop >= 1 else xs[reveal] + width / 2
+            centre = (min(SAFE_RIGHT - chosen_w / 2, max(SAFE_LEFT + chosen_w / 2, xs[reveal] + width / 2)) if pop >= 1
+                      else xs[reveal] + width / 2)
             if pop >= 1:
                 x, y = centre - chosen_w / 2, top - (chosen_h - body_h) / 2
                 place(frame, chosen, x - plan["chosen_pad"][0], y - plan["chosen_pad"][1])
@@ -1159,21 +1203,25 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             chips = scene.get("chips", [])
             if chips and plan["said"]:
                 shown_chips = chips[: int(len(chips) * min(1.0, t / (plan["said"] * 0.9)) + 0.999)] if t > 0.3 else []
-                # full-size game cards reach the subtitle line, so their chips go under the footage box
-                chip_x, chip_y = 60, (cy + ch + 40) if plan.get("riot") else top + 600
+                # under the chosen card and its reroll button, above the caption, left of the like column
+                below = plan["chosen_body"][1] - (plan["chosen_body"][1] - body_h) / 2
+                if plan.get("riot"):
+                    below += 80 * plan["width"] / RIOT_SLOT[0]
+                chip_x, chip_y = SAFE_LEFT, int(top + below + 24)
                 for chip in shown_chips:
                     width = int(draw.textlength(chip, font=small)) + 56
-                    if chip_x + width > W - 60:
-                        chip_x, chip_y = 60, chip_y + 100
+                    if chip_x + width > RAIL_LEFT:
+                        chip_x, chip_y = SAFE_LEFT, chip_y + 100
                     draw.rounded_rectangle((chip_x, chip_y, chip_x + width, chip_y + 80), radius=40, fill=(255, 214, 92, 235))
                     draw.text((chip_x + width // 2, chip_y + 40), chip, font=small, fill=(20, 16, 0, 255), anchor="mm")
                     chip_x += width + 20
         count = float(scene.get("countdown", 0))
         left = plan["seconds"] - t
         if count and left <= count:
-            draw.text((W // 2, top + 640), str(max(1, int(left + 0.999))), font=huge, fill=GOLD + (255,), anchor="mm",
-                      stroke_width=8, stroke_fill=(0, 0, 0, 255))
-            draw.rounded_rectangle((140, top + 760, 140 + int(800 * left / count), top + 780), radius=10, fill=GOLD + (255,))
+            draw.text(((SAFE_LEFT + RAIL_LEFT) // 2, top + 640), str(max(1, int(left + 0.999))), font=huge, fill=GOLD + (255,),
+                      anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0, 255))
+            draw.rounded_rectangle((SAFE_LEFT + 40, top + 760, SAFE_LEFT + 40 + int(720 * left / count), top + 780), radius=10,
+                                   fill=GOLD + (255,))
 
     def draw_screen(plan: dict, t: float):
         capture, pages = plan["capture"], plan["pages"]
@@ -1252,11 +1300,12 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         """A small label on the footage box's lower-right (or lower-left) corner saying what the picture is."""
         tag_draw = ImageDraw.Draw(frame)
         box = tag_draw.textbbox((0, 0), tag, font=tiny)
-        width, bottom = box[2] - box[0] + 36, cy + ch - 24
-        right = cx + 24 + width if left else cx + cw - 24
-        tag_draw.rounded_rectangle((right - width, bottom - (box[3] - box[1]) - 28, right, bottom),
-                                   radius=18, fill=(0, 0, 0, 170))
-        tag_draw.text((right - 18, bottom - 14), tag, font=tiny, fill=WHITE + (255,), anchor="rd")
+        # on the footage's upper edge: its lower corners are under the like column and the caption
+        width, height = box[2] - box[0] + 36, box[3] - box[1] + 28
+        right = SAFE_LEFT + width if left else SAFE_RIGHT
+        top = max(cy, SAFE_TOP) + 12
+        tag_draw.rounded_rectangle((right - width, top, right, top + height), radius=18, fill=(0, 0, 0, 170))
+        tag_draw.text((right - 18, top + height - 14), tag, font=tiny, fill=WHITE + (255,), anchor="rd")
 
     def draw_clip(frame, draw, plan: dict, t: float, fresh: bool) -> None:
         scene = plan["scene"]
@@ -1275,42 +1324,45 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             look = graphic_look(t, float(graphic.get("at", 0.6)))
             if look:
                 image = plan["graphic_art"]
-                top = cy + int(ch * 0.52) + int(40 * (1 - look))
-                frame.alpha_composite(faded(image, look), ((W - image.width) // 2, top))
+                top = RAIL_TOP - image.height - 50 + int(40 * (1 - look))  # above the like column
+                frame.alpha_composite(faded(image, look), ((SAFE_LEFT + SAFE_RIGHT - image.width) // 2, top))
         for banner in scene.get("banners", []):
             look = banner_look(t, float(banner["at"]))
             if look:
                 image = banner_image(spoken(banner["text"]))
-                image = faded(image.resize((int(image.width * look[0]), int(image.height * look[0]))), look[1])
-                frame.alpha_composite(image, ((W - image.width) // 2, cy + int(ch * 0.4) - image.height // 2))
+                fit = min(1.0, (SAFE_RIGHT - SAFE_LEFT) / image.width)
+                image = faded(image.resize((int(image.width * look[0] * fit), int(image.height * look[0] * fit))), look[1])
+                middle = min(cy + int(ch * 0.4), RAIL_TOP - image.height // 2)
+                frame.alpha_composite(image, ((SAFE_LEFT + SAFE_RIGHT - image.width) // 2, middle - image.height // 2))
         card = scene.get("card")
         if card:
             rise = ease(t / 0.25)  # from the first frame: the card stands where the caption was
-            top = cy + ch - 250 + int(60 * (1 - rise))  # over the footage's lower edge, where the caption would be
-            panel = Image.new("RGBA", (cw - 40, 230), (0, 0, 0, 0))
+            top = SAFE_BOTTOM - 230 + int(60 * (1 - rise))  # where the caption would be, left of the like column
+            panel_w = RAIL_LEFT - SAFE_LEFT
+            panel = Image.new("RGBA", (panel_w, 230), (0, 0, 0, 0))
             panel_draw = ImageDraw.Draw(panel)
-            panel_draw.rounded_rectangle((0, 0, cw - 41, 229), radius=26, fill=(12, 14, 30, 225), outline=(190, 160, 255, 255), width=4)
+            panel_draw.rounded_rectangle((0, 0, panel_w - 1, 229), radius=26, fill=(12, 14, 30, 225), outline=(190, 160, 255, 255), width=4)
             panel.alpha_composite(plan["card_icon"], (26, 40))
             panel_draw.text((200, 22), card["name"], font=small, fill=GOLD + (255,))
             y = 92
-            for line in wrap(panel_draw, spoken(card.get("text", "")), tiny, cw - 40 - 230)[:3]:
+            for line in wrap(panel_draw, spoken(card.get("text", "")), tiny, panel_w - 230)[:3]:
                 panel_draw.text((200, y), line, font=tiny, fill=WHITE + (255,))
                 y += 44
-            frame.alpha_composite(faded(panel, rise), (cx + 20, top))
+            frame.alpha_composite(faded(panel, rise), (SAFE_LEFT, top))
         if plan.get("build_art") is not None:
             look = graphic_look(t, float(scene["build"].get("at", 0.3)))
             if look:
                 row = plan["build_art"]
-                frame.alpha_composite(faded(row, look), ((W - row.width) // 2, cy + 24 - int(30 * (1 - look))))
+                frame.alpha_composite(faded(row, look), ((SAFE_LEFT + SAFE_RIGHT - row.width) // 2, cy + 64 - int(30 * (1 - look))))
         if plan.get("hook_art") is not None:  # on from the first frame: the hook is already there when the video starts
             hook = plan["hook_art"]
-            frame.alpha_composite(hook, ((W - hook.width) // 2, cy + (ch - hook.height) // 2))
+            frame.alpha_composite(hook, (SAFE_LEFT, min(cy + (ch - hook.height) // 2, SAFE_BOTTOM - hook.height)))
         if plan.get("sticker_art") is not None:  # over the hook card's upper-right corner, or the band's
             look = sticker_look(t, float(scene["sticker"].get("at", 0.2)))
             if look:
                 size = int(300 * look[0])
                 sticker = faded(plan["sticker_art"].resize((size, size)), look[1])
-                frame.alpha_composite(sticker, (W - 30 - 150 - size // 2, cy + 20 + 150 - size // 2))
+                frame.alpha_composite(sticker, (SAFE_RIGHT - 180 - size // 2, max(cy, SAFE_TOP) + 20 + 150 - size // 2))
 
     video = work / "video.mp4"
     encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -1346,11 +1398,11 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
         if title_art is not None:
             frame.alpha_composite(title_art, (0, 0))
         elif title:
-            y = centered(draw, (190 if has_art else 620) + int(30 * (1 - rise)), title,
+            y = centered(draw, (SAFE_TOP + 60 if has_art else 620) + int(30 * (1 - rise)), title,
                          headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
                          marks=marked(scene.get("title", "")), hot=HOT)
         if scene.get("kind") == "cards":
-            draw_cards(frame, draw, plan, t, max(y + 70, 520))
+            draw_cards(frame, draw, plan, t, max(y + 70, cy + 110 if header else 520))  # below the band-top watermark and tag
             if scene.get("tag"):
                 stamp(frame, scene["tag"])
             if scene.get("app", {}).get("note"):
@@ -1359,13 +1411,17 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             icons, labels = plan["icons"], (scene.get("labels") or []) + [""] * len(plan["icons"])
             top = max(y + 60, 620) + int(40 * (1 - rise))
             side, slots = icon_grid(len(icons))
+            # one face for the whole row: the smallest any of its names needs
+            label_faces = (small, tiny, tiny) if all(fit_lines(label, (small, tiny, tiny), draw, side + 60)[0] is small
+                                                    for label in labels if label) else (tiny, tiny, tiny)
             for icon, label, (x, dy) in zip(icons, labels, slots):
                 icon_y = top + dy
                 frame.alpha_composite(icon, (x, icon_y))
-                if label:
-                    face = small if draw.textlength(label, font=small) <= side + 60 else tiny
-                    draw.text((x + side // 2, icon_y + side + 45), label, font=face, fill=WHITE + (int(255 * rise),), anchor="mm",
-                              stroke_width=4, stroke_fill=(0, 0, 0))
+                if label:  # a long name wraps under its own icon instead of running into the next one
+                    face, lines = fit_lines(label, label_faces, draw, side + 60)
+                    for row, line in enumerate(lines):
+                        draw.text((x + side // 2, icon_y + side + 45 + row * int(face.size * 1.15)), line, font=face,
+                                  fill=WHITE + (int(255 * rise),), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
         caption(draw, plan, t)
         if fresh:  # the scene before's last picture, frozen, is what a transition leaves from
             leaving = shown_band
@@ -1376,9 +1432,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             draw = ImageDraw.Draw(frame)
         shown_band = frame.convert("RGB").crop((cx, cy, cx + cw, cy + ch) if header else (0, 0, W, H))
         if header:  # a small mark in the footage's corner, like the studied channels' watermarks
-            draw.text((cx + 24, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
-        else:
-            draw.text((W // 2, 110), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+            draw.text((SAFE_LEFT, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
+        else:  # the headline starts SAFE_TOP + 60 below the player's top buttons
+            draw.text((SAFE_LEFT, SAFE_TOP), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), stroke_width=3, stroke_fill=(0, 0, 0))
         encoder.stdin.write(frame.convert("RGB").tobytes())
     encoder.stdin.close()
     for state in decoders.values():

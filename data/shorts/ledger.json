@@ -2942,5 +2942,373 @@
     "source_ref": "public/data/game-tooltips/zh-TW.json augments.BEES read 2026-11-30 (16.23 game files): Calc_Cooldown lv [15, 10]; Calc_Slow 20%; Damage_Duration 2; Calc_OnHit_Efficacy 40%; Calc_Damage lv [75, 140] + 70% AP + 150% bonus AD (the damage numbers are not said in the video).",
     "checked_at": "2026-11-30",
     "patch": "26.23"
+  },
+  {
+    "id": "gs-game",
+    "text": "26.23 大混戰（另一場，遊戲 467440521），斯溫 11 殺 8 死 49 助攻，18 級，獲勝，遊戲長度 23 分 23 秒；承受傷害 295,768、治療量 226,590，兩項都是十人最多（第二名分別是 157,295 和 105,435）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467440521.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-01 with scripts/replay_clips.py read_rofl: Swain row (TEAM 100) CHAMPIONS_KILLED 11, NUM_DEATHS 8, ASSISTS 49, LEVEL 18, WIN Win, TOTAL_DAMAGE_TAKEN 295768, TOTAL_HEAL 226590; gameLength 1403584 ms; next-most TOTAL_DAMAGE_TAKEN among the other nine rows 157295, next-most TOTAL_HEAL 105435. Same numbers in the running client's /lol-match-history/v1/games/467440521 (gameMode KIWI, gameDuration 1403, gameVersion 16.23.841.8428), participant 2 championId 50 (totalDamageTaken 295768, totalHeal 226590). TOTAL_HEAL is Riot's healing-done counter; whether all of it went to Swain himself is not in the data, so the video says 治療量, not 回血. zh-TW name 斯溫 from CommunityDragon latest global/zh_tw/v1/champion-summary.json id 50.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-augments",
+    "text": "同一場（467440521），斯溫的四個增幅裝置：頂尖發明家、巨人、史萊姆時間、無盡屠滅（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-467440521.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-01 with scripts/replay_clips.py read_rofl: Swain PLAYER_AUGMENT_1-4 = 1002, 1041, 3262, 2091 (same in the running client's /lol-match-history/v1/games/467440521 (gameMode KIWI, gameDuration 1403, gameVersion 16.23.841.8428) playerAugment1-4). Numbers matched to names through data/internal/augments.json cdragon.rosterId (1002 ARAM_ApexInventor, 1041 ARAM_Goliath, 3262 ARAM_SlimeTime, 2091 EndlessDecimation) and public/data/augments.json name_zh_TW (頂尖發明家, 巨人, 史萊姆時間, 無盡屠滅), all four availability confirmed_live. Field order is not shown to be pick order, so no rounds are claimed.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-goliath",
+    "text": "巨人（Riot 說明）：體型變大，增加 35% 生命及 15% 適性之力。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_Goliath read 2026-12-01 (16.23 game files): HealthAmp 35, AFAmp 15; public/data/augments.json goliath description_zh_TW 體型變大，增加35%生命及15%適性之力。 Rarity prismatic. Icon CommunityDragon latest assets/ux/cherry/augments/icons/goliath_large.png. Not checked on the pick screen in game.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-endless",
+    "text": "無盡屠滅（Riot 說明）：戰鬥中自動施放圓形斧擊，每 8 秒一次；外圍的敵軍受到更多傷害，並為你治療 18% 已損失生命；外圍每命中一名敵軍，冷卻縮短 10%，最多縮至 3 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.EndlessDecimation read 2026-12-01 (16.23 game files): Cooldown 8, FullDamage lv [100, 400] + 60% AD + 40% AP, BaseHealPercent 18, cooldown -10% per outer hit to a minimum of 3 s. Whether the 18% heal is per enemy hit or per swing is not spelled out in the text; the video says 外圈打中就回復. Icon CommunityDragon latest assets/ux/cherry/augments/icons/endlessdecimate_large.png. Not measured in game. Short card text: public/data/augments.json endless-decimation description_zh_TW 戰鬥時，自動施放圓形斧擊，造成物理傷害。外圈的敵軍會受到額外傷害，並讓你回復生命。 (rarity gold).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-deaths",
+    "text": "同一場（467440521），斯溫 8 次陣亡，最後一次在遊戲 958.4 秒（15:58）；之後到遊戲結束（1403.6 秒）約 445 秒、7 分多鐘，沒有再陣亡，包括 1194 到 1234 秒這 40 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL events with victimId 2 (Swain) at 141278, 203514, 294267, 367767, 576199, 737823, 845961, 958440 ms: 8 events, equal to NUM_DEATHS 8 in the rofl stats, so none is missing. Game end: gameLength 1403584 ms (rofl). 1403.6 - 958.4 = 445.2 s, our arithmetic. The rofl's LONGEST_TIME_SPENT_LIVING for Swain is 186 s, which does not count this last 445 s stretch; why is not documented (gap), so the video claims only what the death events show.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-kills",
+    "text": "同一場（467440521），斯溫自己的 11 殺在遊戲 94.1、134.6、286.4、353.1、355.4、413.1、416.9、483.7、614.2、862.2、1073.0 秒，其中 353.1–355.4 和 413.1–416.9 是兩次雙殺。這支影片用的片段（925–961、1194–1234、1244–1262、1396–1404 秒）裡沒有斯溫自己的擊殺，所以兩次雙殺和其他 9 殺都不在片中。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL events with killerId 2 (Swain) at 94121, 134559, 286409, 353090, 355375, 413122, 416878, 483681, 614176, 862182, 1072980 ms (11 events = CHAMPIONS_KILLED 11 in the rofl stats). Double kills: two kills within 10 s (the rule in scripts/shorts_taste_check.py). The board's kills.times lists the kills inside the shown windows, which is none.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-ace",
+    "text": "同一場（467440521），遊戲 1232.2 到 1252.5 秒，斯溫這隊殺了對面五個不同的人（20.3 秒），斯溫助攻其中 4 個。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL by team 100 at 1232.2 (4->8, assists 2,3), 1234.1 (4->6, assists 3,5), 1236.7 (3->9, assists 2,4,5), 1249.2 (1->7, assists 2,3,5), 1252.5 (1->10, assists 2,3,5); victims 8, 6, 9, 7, 10 are all five participants of team 200; no team 200 kill in between. 1252.5 - 1232.2 = 20.3 s, our arithmetic.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-end",
+    "text": "同一場（467440521）最後，斯溫這隊在 1365.0 到 1374.9 秒殺了對面 4 人，1395.7 和 1398.2 秒拆掉兩座主堡塔，1403.6 秒遊戲結束，斯溫這隊獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467440521 read 2026-11-30: CHAMPION_KILL by team 100 at 1365.0, 1371.2, 1371.8, 1374.9 s; BUILDING_KILL NEXUS_TURRET teamId 200 at 1395735 and 1398173 ms; gameLength 1403584 ms and WIN for team 100 in the rofl stats.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-footage",
+    "text": "同一場（467440521）的繁中（zh_TW）回放錄影，畫面上看到的：1194–1234 秒鏡頭跟著長出大翅膀、體型很大的斯溫，大部分畫面旁邊都有紅色血條的對手，畫面一直跳出綠色回血數字（例如 +1550、+1364）；925–961 秒那段在 958.4 秒左右斯溫倒下；1244–1262 秒那段出現擊殺公告和「消滅敵隊」公告；1396–1404 秒主堡爆炸。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-30/12-01 with scripts/replay_follow.py record 467440521 swain <windows> --score --calib 465962271 in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467440521/, copied to .shorts-review/giantswain-2623/media/clips/sw-t<start>-<end>.webm). Clip starts checked against the game's kill banners one second after each timeline kill (928.4, 930.3, 932.6 in the 925 clip; 1063.6-1074.3 in the 1062 clip; 1201.2 at clip 7 s and 1232.2 at clip 38 s in the 1194 clip; 1236.7 in the 1234 clip; 1365.0, 1371.2, 1374.9 in the 1356 clip) and the in-game clock (17:52 at clip 10 s of the 1062 clip). 1234 clip: 雙殺 banner from clip 19.5 s, 消滅敵隊 at clip 23.0 s. 1244-1262 recorded 2026-12-01 (sw-t1244-1262.webm, 17.96 s): in-game clock 20:58 at clip 14.0 s, kill banner around clip 8-9.5 s (1252.5 kill), 消滅敵隊 from clip 13.0 to 16.5 s at frame position x 0.51, y 0.195. 1194 clip sampled at 1 fps: green heal numbers +1550 near clip 9 s and +1364 near 35 s float over the giant champion; whether every one is Swain's own heal is not certain. Frame 0 of each follow clip shows the last frame of the scan pass, so scenes start at 0.5 s or later. The 1238 frame shows both blue nexus turrets standing although the timeline records both destroyed (1051.2, 1105.0 s): whether Mayhem rebuilds them is a gap, so the video makes no turret claim. Player names off.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-game",
+    "text": "26.23 大混戰（遊戲 467452130，Jason 玩辛吉德、在藍方），對面（紅方）的納帝魯斯 16 殺 12 死 21 助攻，18 級，輸了；遊戲長度 21 分 46 秒，藍方獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 10 championId 111 teamId 200, kills 16, deaths 12, assists 21, champLevel 18, win false, largestMultiKill 2, totalDamageTaken 88184 (not the most of ten, so the video makes no damage claim). Jason is participant 2 (championId 27, team 100, win). zh-TW names 納帝魯斯 (111) and 辛吉德 (27) from CommunityDragon latest global/zh_tw/v1/champion-summary.json. The timeline holds 16 CHAMPION_KILL events with killerId 10, 12 with victimId 10 and 21 with 10 among the assists, equal to the stats, so none is missing.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-augments",
+    "text": "同一場（467452130），納帝魯斯的四個增幅裝置：坦克引擎、痛打一頓、亦加堅定、大鬧一場（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 10 playerAugment1-4 = 1353, 1136, 3263, 3004. Matched through data/internal/augments.json cdragon.rosterId (1353 tank-engine, 1136 slap-around, 3263 steadfaster-presence, 3004 get-jinxed) and public/data/augments.json name_zh_TW (坦克引擎, 痛打一頓, 亦加堅定, 大鬧一場), all confirmed_live. Field order is not shown to be pick order.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-tank",
+    "text": "坦克引擎（Riot 說明）：參與擊殺時獲得一層堆層，每層增加 5% 體型和 5% 最大生命；死亡時失去 65% 堆層。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_TankEngine read 2026-12-01 (16.23 game files): SizeIncrement 5, MaxHPIncrement 5, PercentOfStacksLost 65; public/data/augments.json tank-engine description_zh_TW 參與擊殺時獲得一層堆層，可增加體型和最大生命。死亡時失去層數。 Rarity gold. Icon CommunityDragon latest tank_engine_large.png. How many stacks Nautilus held at any moment is not in the data (rounding of 65% is not documented), so the video states no stack count or size.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-streak",
+    "text": "同一場（467452130），納帝魯斯在遊戲 971.7 秒（16:11）陣亡後，連續參與 11 次擊殺（5 殺 6 助攻）沒有陣亡，直到 1187.7 秒（19:47）才再倒下。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: victimId 10 at 971693 and 1187693 ms with no victimId 10 event between; CHAMPION_KILL events with killerId 10 or 10 among the assists in between at 973164, 976605, 978977 (assists), 1050179, 1070922 (kills), 1087725 (assist), 1108652, 1131804, 1140361 (kills), 1157123, 1167932 (assists) ms: 11 events.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-buildings",
+    "text": "同一場（467452130），藍方的外塔（382.2 秒）、二塔（1144.9 秒）和水晶兵營（1181.2 秒），最後一擊都是納帝魯斯。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: BUILDING_KILL killerId 10, teamId 100, MID_LANE: OUTER_TURRET 382180 ms, INNER_TURRET 1144880 ms, INHIBITOR_BUILDING 1181213 ms. The replay shows the banner 「納帝魯斯 摧毀了藍方水晶兵營！」 at clip 29.2 s of gn-t1152-1192 (1181.2 s). 二塔 is players' word for the inner turret.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-kills",
+    "text": "同一場（467452130），Jason 的辛吉德自己的擊殺在遊戲 168.4、212.5、237.1、302.9、578.0、789.3、995.4、1085.0 秒；影片用的片段（1152–1192、1294–1306 秒）裡沒有辛吉德的擊殺。納帝魯斯在 1152–1192 秒參與的兩次擊殺（1157.1、1167.9 秒）是助攻，不是連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: CHAMPION_KILL killerId 2 at the listed seconds; none inside the two windows, so the board's kills.times is empty. Nautilus's largestMultiKill is 2 and none of his kills falls inside the windows.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-footage",
+    "text": "同一場（467452130）的繁中回放錄影，畫面上看到的：1152–1192 秒，紅方一隻比周圍英雄大很多的納帝魯斯在藍方水晶兵營旁打，1181.2 秒跳出「納帝魯斯 摧毀了藍方水晶兵營！」，約 1187.7 秒跳出終止擊殺公告；1294–1306 秒紅方主堡塔倒下、紅方主堡爆炸。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-11-30 with scripts/replay_follow.py record 467452130 nautilus 1152-1192 --at 3300,3400 and 1294-1306 --at 10750,10650 (fixed cameras; the follow scan found no track) --score --calib 465962271 in the 16.23.841 game copy, copied to .shorts-review/nautilus-2623/media/clips/gn-t1152-1192.webm (39.95 s) and gn-t1294-1306.webm (11.89 s, salvaged after the replay froze). Start of the first clip checked by the inhibitor banner at clip 29.2 s (timeline 1181.2 s) and the 19:41 clock, and the shutdown banner at about clip 35.5-36 s (death 1187.7 s). Second clip: nexus turret banner about clip 3 s (1297.1 s), red nexus explodes about clip 8.5-11.5 s. Frame 0 of each clip is the scan's last frame, so scenes start at 0.5 s or later. The map renders purple in this replay. Player names off.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-game",
+    "text": "26.23 大混戰（遊戲 467444033），Jason 的梅爾 34 殺 16 死 11 助攻，輸了；34 殺是十人最多（第二名 28），11 助攻是十人最少（第二少 26）。梅爾那隊總共 75 殺，對面 95 殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467444033 read 2026-11-30 (gameMode KIWI, gameDuration 1615, gameVersion 16.23.841.8428): participant 6 championId 800 teamId 200 kills 34, deaths 16, assists 11, win false, largestMultiKill 2. Other nine rows' kills 28, 9, 26, 25, 7, 7, 17, 4, 13 (max 28) and assists 43, 65, 32, 32, 48, 37, 26, 27, 35 (min 26). Team 200 kills 34+7+17+4+13 = 75, team 100 kills 95 (our sums); the in-game scoreboard reads 95 / 75 at clip 7.0 s of ml-t1604-1616. zh-TW name 梅爾 from CommunityDragon latest global/zh_tw/v1/champion-summary.json id 800 and the game's own banners.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-augments",
+    "text": "同一場（467444033），梅爾的增幅裝置欄位是 3176、3170、命定武器、沒有魔力也沒問題；前兩個欄位十個玩家都有，不在我們的增幅裝置清單裡（不明，不在片中提）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467444033 read 2026-11-30 (gameMode KIWI, gameDuration 1615, gameVersion 16.23.841.8428): participant 6 playerAugment1-4 = 3176, 3170, 3081, 3059. 3081 weapon-of-destiny (命定武器) and 3059 no-mana-no-problem (沒有魔力也沒問題) through data/internal/augments.json cdragon.rosterId and public/data/augments.json name_zh_TW, both confirmed_live. 3176 and 3170/3171 appear for all ten players and are not in data/internal/augments.json: what they are is a gap.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-destiny",
+    "text": "命定武器（Riot 說明）：你的第一個傳說道具會變成命定武器；你對某英雄造成傷害、對方在 3 秒內死亡時，命定武器的能力值會提升；命定武器無法出售。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.WeaponOfDestiny read 2026-12-01 (16.23 game files); public/data/augments.json weapon-of-destiny description_zh_TW 你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。 Rarity gold. Icon CommunityDragon latest assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png. Which item it was and how much it grew are not in the data, so the video states neither.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-double",
+    "text": "同一場（467444033），梅爾在遊戲 756.1 秒和 757.6 秒連殺兩人（雙殺），17 秒後的 774.6 秒被防禦塔擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467444033 read 2026-11-30: CHAMPION_KILL killerId 6 at 756085 and 757555 ms; victimId 6 at 774583 ms with killerId 0 (no champion). The replay shows 「雙殺！」 at about clip 7.5-9 s of ml-t752-782 and 「防禦塔擊殺了 梅爾！」 at clip 23.2 s with the clock 12:55, so the killer was a turret (measured in game).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-end",
+    "text": "同一場（467444033），梅爾最後一殺在遊戲 1610.6 秒（26:50），1615.3 秒遊戲結束，梅爾那隊的主堡被打爆，差不到 5 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467444033 read 2026-11-30: CHAMPION_KILL killerId 6 at 1610582 ms (Mel's 34th: 34 events with killerId 6 = kills 34); the last frame timestamp 1615292 ms; win false for team 200. 1615.3 - 1610.6 = 4.7 s, our arithmetic. The replay shows 「梅爾 擊殺了 逆命！」 with the clock 26:51 at clip 7.0 s of ml-t1604-1616 and a large flash on the red nexus at about clip 8.5-10.5 s before the end-of-game camera.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-kills",
+    "text": "同一場（467444033），影片用的片段（752–782、1588–1616、1604–1616 秒）裡梅爾自己的擊殺在 756.1、757.6、1596.4、1610.6 秒；756.1–757.6 是唯一的雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467444033 read 2026-11-30: CHAMPION_KILL killerId 6 inside the windows at 756085, 757555, 1596390, 1610582 ms. 1596.4 and 1610.6 are 14.2 s apart, not a multikill. Board kills.times lists the ones inside the shown scenes.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-footage",
+    "text": "同一場（467444033）的繁中回放錄影：752–782 秒鏡頭跟著梅爾，雙殺後在藍方外塔下被防禦塔擊殺；1588–1616 秒跟著梅爾在自家基地前作戰；1604–1616 秒固定看紅方主堡，梅爾擊殺公告後主堡出現大爆光。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467444033 mel 752-782 and 1588-1616 (follow) and 1604-1616 --at 10750,10650 (fixed, salvaged after the replay froze) --score --calib 465962271 in the 16.23.841 game copy, copied to .shorts-review/mel-2623/media/clips/ml-t752-782.webm (29.96 s), ml-t1588-1616.webm (27.98 s), ml-t1604-1616.webm (11.89 s). Starts checked against the clock: 12:55 at clip 23.2 s (752 clip), 26:51 at clip 22.9 s (1588 clip) and at clip 7.0 s (1604 clip). The follow camera breaks into the end-of-game view after about clip 26 s of the 1588 clip. Frame 0 of each clip is stale. The blue outer turret fell at 780.1 s (timeline), after Mel's death. Player names off.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-hp",
+    "text": "同一場（467440521）回放畫面，斯溫自己的血條（帶他頭像的那條）在 1194.5–1199 秒約 86%–98%，1199–1203 秒掉到約 38%–46%，1205.5–1218.5 秒回到並維持在約 79%–97%，1220.5–1233 秒約 82%–98%；1074.5–1115.5 秒（另一段）約 86%–100%。影片只在 1194.5–1199 和 1208–1214 秒這兩段說「血量一直在八成以上」。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Measured 2026-12-01 from the zh_TW replay clips .shorts-review/giantswain-2623/media/clips/sw-t1194-1234.webm, sw-t1062-1100.webm, sw-t1100-1124.webm (recorded with scripts/replay_follow.py, see gs-footage): two frames a second, OpenCV template match of Swain's portrait next to his health bar (score >= 0.6), then the share of the bar's width filled red (session scratchpad script swainhp.py, our own code, one implementation). Spot-checked by eye at 1206 s (about 85-90%, a white shield segment after the red). One reading of 19% at 1219.0 s is not his health: checked by eye, the inhibitor-respawn banner covers his bar in that frame. Which enemies hit him in the window and how much damage he took there is not measured; the video does not say how many enemies.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-goliath-en",
+    "text": "Goliath (prismatic augment): become large, gaining 35% Health and 15% Adaptive Force.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-12-01: augments.ARAM_Goliath (HealthAmp 35, AFAmp 15). Name and rarity from public/data/augments.json (goliath, prismatic). Not checked on the pick screen in game.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-endless-en",
+    "text": "Endless Decimation (gold augment): autocast a circular axe swing every 8 seconds in combat. Enemies along the outer edge take increased damage and heal you 18% of your Missing Health. Each enemy hit along the outer edge cuts the cooldown by 10%, down to 3 seconds.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-12-01: augments.EndlessDecimation (Cooldown 8, BaseHealPercent 18, FullDamage 100-400 by level + 60% AD + 40% AP, -10% cooldown per outer-edge hit to a minimum of 3 s). Whether the 18% heal is per enemy hit or per swing is not spelled out. Name and rarity from public/data/augments.json (endless-decimation, gold). Not measured in game.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gn-tank-en",
+    "text": "Tank Engine (gold augment): on takedown, gain a stack that grants 5% increased size and 5% max Health. Lose 65% of stacks on death.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-12-01: augments.ARAM_TankEngine (SizeIncrement 5, MaxHPIncrement 5, PercentOfStacksLost 65). Name and rarity from public/data/augments.json (tank-engine, gold). Not measured in game.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-destiny-en",
+    "text": "Weapon of Destiny (gold augment): your first Legendary item becomes the Weapon of Destiny. When a champion you damaged within the last 3 seconds dies, the Weapon of Destiny's stats increase. It cannot be sold.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json (built from CommunityDragon 16.23 game files), read 2026-12-01: augments.WeaponOfDestiny. Name and rarity from public/data/augments.json (weapon-of-destiny, gold). How much the stats rise per kill is not in the text (gap); the video gives no amount.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-game",
+    "text": "26.23 大混戰（遊戲 467452130，Jason 玩辛吉德、在藍方），Jason 的隊友史加納 22 殺 11 死 36 助攻，18 級，藍方獲勝，遊戲長度 21 分 46 秒；22 殺是十人最多（第二名 17），對英雄造成的傷害 160,028 也是十人最多（第二名 134,637）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 5 championId 72 teamId 100, kills 22, deaths 11, assists 36, champLevel 18, win true, totalDamageDealtToChampions 160028; next highest kills 17 (participant 4), next highest damage to champions 134637 (participant 4). Skarner's totalDamageTaken 95415 is not the most of ten, so the video makes no damage-taken claim. zh-TW name 史加納 from public/data/champions.json. The timeline holds 22 CHAMPION_KILL events with killerId 5 and 11 with victimId 5, equal to the stats.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-augments",
+    "text": "同一場（467452130），史加納的四個增幅裝置：心鋼起來、痛打一頓、土司和奶油、轟鳴低音（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 5 playerAugment1-4 = 1152, 1136, 1103, 3078. Matched through data/internal/augments.json cdragon.rosterId (1152 quest-steel-your-heart, 1136 slap-around, 1103 bread-and-butter, 3078 the-boom-and-the-bass) and public/data/augments.json name_zh_TW / name (心鋼起來 Steel Your Heart, 痛打一頓 Slap Around, 土司和奶油 Bread And Butter, 轟鳴低音 The Boom and the Bass), all confirmed_live. Field order is not shown to be pick order. Whether the quest was completed is not in the match data (gap).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-kills",
+    "text": "同一場（467452130），史加納自己的 22 殺在遊戲 166.0、224.7、318.5、487.3、496.6、532.1、594.2、595.4、683.9、686.7、695.7、728.5、743.1、823.8、1015.7、1022.4、1056.3、1143.4、1156.2、1224.0、1229.9、1281.6 秒；683.9、686.7、695.7 是一次三殺（11 分 24 秒到 11 分 36 秒），另有 487.3–496.6、594.2–595.4、1015.7–1022.4、1224.0–1229.9 四次雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: CHAMPION_KILL killerId 5 at the listed seconds (683.866, 686.742, 695.697 for the triple). Stats: largestMultiKill 3, tripleKills 1, doubleKills 5, largestKillingSpree 5. Multikill grouping from scripts/replay_clips.py record --dry-run (gaps under 10 s).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-deaths",
+    "text": "同一場（467452130），史加納 11 次陣亡，在遊戲 111.2、238.7、345.9、433.1、553.5、638.2、743.2、882.1、947.2、1070.9、1157.1 秒；743.1 秒拿下一殺、0.1 秒後 743.2 秒陣亡。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/467452130 read 2026-11-30: CHAMPION_KILL victimId 5 at the listed seconds; killerId 5 at 743.1.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-build",
+    "text": "同一場（467452130）結束時史加納的六格裝備：雄心之鋼、無盡飢渴、傲慢、水星之靴、多明尼克的問候、狂霸血甲（另有一個魄羅點心）。購買時間不在資料裡。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-11-30 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428): participant 5 item0-6 = 3084, 2517, 126697, 3111, 3036, 2501, 220013. Names from public/data/items.json name_zh_TW / name (Heartsteel 雄心之鋼, Endless Hunger 無盡飢渴, Hubris 傲慢, Mercury's Treads 水星之靴, Lord Dominik's Regards 多明尼克的問候, Overlord's Bloodmail 狂霸血甲); 220013 is a Poro snack in data/internal/cdragon-item-latest.json. The timeline has no item events, so purchase times are a gap.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-quest",
+    "text": "心鋼起來（Riot 說明）：任務：擁有 300 層以上的雄心之鋼。獎勵：雄心之鋼堆層乘以 3 倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_Quest_SteelYourHeart read 2026-12-01 (16.23 game files): StackThreshold 300, StackMultiplication 3. Rarity gold (public/data/augments.json quest-steel-your-heart). Whether Skarner reached 300 stacks is not in the match data, so the video does not say he finished it.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-quest-en",
+    "text": "Steel Your Heart (gold augment): QUEST: Possess Heartsteel with 300+ stacks. REWARD: Multiply your Heartsteel stacks by 3.",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot's en_US text in public/data/game-tooltips/en.json augments.ARAM_Quest_SteelYourHeart read 2026-12-01 (16.23 game files): StackThreshold 300, StackMultiplication 3. Name and rarity from public/data/augments.json. Completion not in the match data.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-items",
+    "text": "雄心之鋼（Riot 說明）：敵方英雄在附近數秒後，下一次普攻造成 70 加上最大生命 6% 的額外物理傷害，並增加傷害量 10% 的最大生命。狂霸血甲（Riot 說明）：增加等同於 2.5% 額外生命的物理攻擊。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/item-text.json items 3084 and 2501 zh_TW effects read 2026-12-01 (龐然巨噬; 暴政). That these two items and the quest feed each other is our reading of Riot text, unverified.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-items-en",
+    "text": "Heartsteel: if an enemy champion is nearby for a few seconds, your next Attack against them deals 70 plus 6% of your max Health as bonus physical damage and grants 10% of the damage as max Health. Overlord's Bloodmail: gain 2.5% of your bonus Health as Attack Damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/items.json 3084 (Colossal Consumption) and 2501 (Tyranny) description, Riot en_US text, read 2026-12-01. That these items and the quest feed each other is our reading of Riot text, unverified.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "gs-footage-en",
+    "text": "English (en_US) replay recording of game 467440521, made 2026-12-01; what the frames show: in 1194-1234 the camera follows a very large Swain with big wings among red-bar enemies while green heal numbers keep popping; in 925-961 the same large Swain fights from the start of the clip; in 1396-1404 the banner 'Red turret destroyed!' (clip about 3.0 to 5.0 s) and the red nexus exploding, with 'Ezreal has left the game' before and after. Player names are off.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467440521 swain 925-961 1194-1234 / 1244-1262 / 1396-1404 --score --calib 465962271 --locale en_US in the 16.23.841 game copy (en_US files fetched from Riot's manifest the same day), copied to .shorts-review/giantswain-2623/media/clips/sw-t*-en.webm (1194-1234 and 1396-1404 salvaged after the replay froze: 39.9 s and 8.1 s). Frames compared side by side with the zh_TW clips at 2 per second over clip 31.5-35.5 (925), 6-10 (1244) and 0.5-4.5 (1396): same picture frame for frame; the turret banner shows about 0.5 s earlier in the English 1396 clip than in the Chinese one, so starts are within 0.5 s of the window start. The 'left the game' banner names a champion, not a player.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-footage-en",
+    "text": "English (en_US) replay recording of game 467444033, made 2026-12-01: in 752-782 the camera follows Mel through the double kill and her death under the blue outer turret (kill banners from about clip 22.5 s); in 1588-1616 it follows Mel fighting in front of her own base; in 1604-1616 a fixed camera on the red nexus shows the English 'Mel has slain' banner from about clip 6.5 s and then the nexus's big burst of light. Player names are off.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467444033 mel 752-782 1588-1616 and 1604-1616 --at 10750,10650 --score --calib 465962271 --locale en_US in the 16.23.841 game copy, copied to .shorts-review/mel-2623/media/clips/ml-t*-en.webm (1588-1616 salvaged after the replay froze: 28.5 s). Frames compared side by side with the zh_TW clips at 2 per second over clip 20-24 (752) and 5-9 (1604): same picture frame for frame, banners at the same frames in each language.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-footage",
+    "text": "同一場（467452130）的繁中（zh_TW）回放錄影，畫面上看到的：676–704 秒鏡頭跟著史加納，畫面上依序出現擊殺公告（片中約 8 秒）、「雙殺」（約 13.5 秒）、「三連殺」（約 19.5 秒）；1294–1306 秒紅方主堡在片中約 8.5 秒起爆炸。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467452130 skarner <window> --score --calib 465962271, one window per launch, in the 16.23.841 game copy (.shorts-review/extreme3/clips-follow/467452130/, copied to .shorts-review/skarner-2623/media/clips/sk-t<start>-<end>.webm; 676-704 salvaged at 28.58 s). Clip starts checked against the game's banners sampled at 2 fps: kill banner at clip 8.0 s (timeline 683.9), 雙殺 at 13.5 s (queued behind the previous banner), 三連殺 at 19.5 s (695.7); in the 1216 clip kill at 8.0 (1224.0) and 雙殺 at 14.0 (1229.9); in the 720 clip 已經暴走了 at 8.5 (728.5). So starts are within 0.5 s of the window start. 1294 clip sampled at 2 fps: the pink-red nexus breaks from clip 8.5 s; Skarner's team (blue) won per sk-game. Player names off; banners name champions only.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-footage-en",
+    "text": "English (en_US) replay recording of game 467452130, made 2026-12-01; what the frames show: in 676-704 the camera follows Skarner, with 'Skarner has slain …' at about clip 8 s, 'DOUBLE KILL' from about 13 s and 'TRIPLE KILL' at about 20-21 s; in 1294-1306 the red nexus breaks.",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py record 467452130 skarner <window> --score --calib 465962271 --locale en_US, one window per launch, copied to .shorts-review/skarner-2623/media/clips/sk-t*-en.webm. 676-704 sampled at 1 fps: frames 0-8 match the zh_TW clip picture for picture and the kill banner appears at 8 s in both, so starts agree within about 1 s. Banners name champions, not players.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-comp",
+    "text": "同一場（467452130），對面紅方五隻英雄是鄂爾、趙信、墨菲特、布郎姆、納帝魯斯，五隻在 Riot 的英雄分類裡都有「坦克」標籤（趙信是鬥士兼坦克）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-12-01 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428; saved to .shorts-review/extreme3/detail-467452130.json): participants 6-10 teamId 200 championId 516, 5, 54, 201, 111. Names and Riot class tags from public/data/champions.json (name_zh_TW, tags: Ornn [tank], Xin Zhao [fighter, tank], Malphite [tank, mage], Braum [tank, support], Nautilus [tank, support]). Riot's tags describe the champion, not how each player built.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-comp-en",
+    "text": "Same game (467452130): the red team was Ornn, Xin Zhao, Malphite, Braum and Nautilus, and all five carry Riot's Tank tag (Xin Zhao is Fighter and Tank).",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-12-01 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428; saved to .shorts-review/extreme3/detail-467452130.json): participants 6-10 teamId 200 championId 516, 5, 54, 201, 111; tags from public/data/champions.json. The tags describe the champion, not each player's build.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-tank",
+    "text": "同一場（467452130），史加納在 Riot 分類是坦克兼鬥士；他承受的傷害 95,415、自身減免的傷害 163,818，都是藍方五人最多（第二名都是辛吉德：87,550、101,261）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/467452130 read 2026-12-01 (gameMode KIWI, gameDuration 1306, gameVersion 16.23.841.8428; saved to .shorts-review/extreme3/detail-467452130.json): participant 5 (championId 72, teamId 100) totalDamageTaken 95415, damageSelfMitigated 163818; teammates 1-4: totalDamageTaken 33591, 87550, 35426, 25920; damageSelfMitigated 20895, 101261, 31417, 19268. Tags [tank, fighter] from public/data/champions.json. Not the most of ten: every red player took more than 82,000.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-dominik",
+    "text": "多明尼克的問候（Riot 說明）：巨人殺手，對擁有額外生命的敵方英雄造成 15% 額外傷害，在對方額外生命達到 1500 時造成最大傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/item-text.json items 3036 zh_TW effects read 2026-12-01 (巨人殺手). Skarner ended the game with it (sk-build); purchase time is not in the data.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sk-dominik-en",
+    "text": "Lord Dominik's Regards (Giant Slayer): deal up to 15% bonus damage against champions based on their bonus Health; the maximum is reached at 1500 bonus Health.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/items.json 3036 description, Riot en_US text, read 2026-12-01. Purchase time is not in the data.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]

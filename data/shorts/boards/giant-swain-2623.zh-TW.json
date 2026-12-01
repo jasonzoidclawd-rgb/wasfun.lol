@@ -1,0 +1,140 @@
+{
+  "header": [
+    "15:58 後*沒再死過* [[c:gs-deaths]]",
+    "巨人＋無盡屠滅 [[c:gs-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/goliath",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/sw-t925-961.webm": 925.0,
+    "clips/sw-t1194-1234.webm": 1194.0,
+    "clips/sw-t1244-1262.webm": 1244.0,
+    "clips/sw-t1396-1404.webm": 1396.0
+  },
+  "kills": {
+    "claim": "gs-kills",
+    "times": []
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1194-1234.webm",
+      "from": 1.0,
+      "seconds": 4.2,
+      "say": "巨人斯溫在敵人中間打了四十秒，一次都沒死 [[c:gs-footage]] [[c:gs-deaths]]",
+      "sub": "敵人中間打了 *40 秒*，*沒死* [[c:gs-deaths]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t925-961.webm",
+      "from": 3.0,
+      "seconds": 5.6,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/goliath_large.png",
+        "text": "體型變大 生命 +35% [[c:gs-goliath]]",
+        "at": 0.5
+      },
+      "say": "這麼大隻，是稜彩增幅巨人：體型變大，生命多百分之三十五 [[c:gs-goliath]]",
+      "sub": "*巨人*：體型變大，生命 *+35%* [[c:gs-goliath]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t925-961.webm",
+      "from": 8.6,
+      "seconds": 6.0,
+      "graphic": {
+        "image": "img/endlessdecimate_large.png",
+        "text": "外圈命中 回復 18% 已損失生命 [[c:gs-endless]]",
+        "at": 0.5
+      },
+      "say": "再加無盡屠滅：每八秒自動揮一圈斧頭，外圈打中就回復百分之十八已損失生命 [[c:gs-endless]]",
+      "sub": "*無盡屠滅*：外圈打中，回復 *18%* 已損失生命 [[c:gs-endless]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t925-961.webm",
+      "from": 14.6,
+      "seconds": 4.0,
+      "say": "外圈打到越多人，冷卻越短，最快三秒一次 [[c:gs-endless]]",
+      "sub": "打越多人冷卻越短，最快 *3 秒* [[c:gs-endless]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t925-961.webm",
+      "from": 28.0,
+      "seconds": 6.5,
+      "transition": "flash",
+      "say": "十五分五十八秒最後一次陣亡，之後七分多鐘沒再死過 [[c:gs-deaths]]",
+      "sub": "*15:58* 最後一次陣亡，之後 *7 分多鐘*沒再死 [[c:gs-deaths]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1194-1234.webm",
+      "from": 14.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "在敵人中間被打，血量一直在八成以上；承受將近三十萬傷害，治療量二十二萬，兩項都是十人最多 [[c:gs-hp]] [[c:gs-game]]",
+      "sub": "承受 *295,768*｜治療量 *226,590*｜都是 *10 人最多* [[c:gs-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1244-1262.webm",
+      "from": 2.0,
+      "seconds": 9.0,
+      "transition": "whip",
+      "say": "二十秒內對面五個人全滅，這是最後兩個 [[c:gs-ace]]",
+      "sub": "*20 秒*，對面 *5 人*全滅 [[c:gs-ace]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1244-1262.webm",
+      "from": 11.0,
+      "seconds": 6.5,
+      "zoom": {
+        "scale": 2.6,
+        "focus": [
+          0.51,
+          0.195
+        ],
+        "at": 2.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sw-t1396-1404.webm",
+      "from": 0.5,
+      "seconds": 7.4,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/goliath_large.png",
+          "rarity": "prismatic",
+          "name": "巨人",
+          "text": "體型變大，增加35%生命及15%適性之力。 [[c:gs-goliath]]"
+        },
+        {
+          "image": "img/endlessdecimate_large.png",
+          "rarity": "gold",
+          "name": "無盡屠滅",
+          "text": "戰鬥時，自動施放圓形斧擊，造成物理傷害。外圈的敵軍會受到額外傷害，並讓你回復生命。 [[c:gs-endless]]"
+        }
+      ],
+      "say": "拿到巨人，你會配無盡屠滅嗎？留言告訴我",
+      "sub": "拿到巨人，你會配*無盡屠滅*嗎？"
+    }
+  ]
+}

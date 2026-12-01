@@ -290,8 +290,8 @@ class ShortsRenderTests(unittest.TestCase):
             red, green, _ = frame.getpixel((540, 900))  # the middle of the footage box shows the illustration
             self.assertGreater(red, 180)
             self.assertLess(green, 80)
-            # the AI tag sits on the illustration's lower-right corner: white text breaks up the red there
-            corner = frame.crop((700, 1540, 1060, 1630))
+            # the AI tag sits on the illustration's upper-right corner (inside the Shorts player's safe area)
+            corner = frame.crop((700, 312, 1000, 380))
             self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe") and Path(CJK_FONT).exists()
@@ -313,10 +313,10 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertGreater(red, 180)
             self.assertLess(green, 80)
             # a 2:1 screenshot is fitted whole, not cropped to fill the band: black above it, both edges kept
-            self.assertLess(max(frame.getpixel((540, 450))), 30)
+            self.assertLess(max(frame.getpixel((540, 600))), 30)
             self.assertGreater(frame.getpixel((12, 954))[0], 180)
-            # the 回放截圖 tag on the band's lower-right corner, never the AI tag
-            corner = frame.crop((700, 1420, 1060, 1510))
+            # the 回放截圖 tag on the band's upper-right corner, never the AI tag
+            corner = frame.crop((700, 542, 1000, 610))
             self.assertGreater(max(pixel[1] for pixel in corner.getdata()), 200)
         self.assertEqual(render.STILL_TAG, "回放截圖")
 
@@ -338,9 +338,9 @@ class ShortsRenderTests(unittest.TestCase):
                 render.render({"header": ["一", "二"], "scenes": [scene]}, out, Path(CJK_FONT), work / "tmp", work)
                 still = work / "f.png"
                 subprocess.run(["ffmpeg", "-v", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", str(still)], check=True)
-                return list(Image.open(still).convert("RGB").crop((640, 1420, 1060, 1510)).getdata())
+                return list(Image.open(still).convert("RGB").crop((760, 542, 1000, 590)).getdata())
 
-        # the band's lower-right corner is empty without a tag and carries white text with one
+        # the band's upper-right corner is empty without a tag and carries white text with one
         self.assertLess(max(max(pixel) for pixel in corner(None)), 60)
         self.assertGreater(max(min(pixel) for pixel in corner("依外掛紀錄重繪")), 200)
 
@@ -430,7 +430,7 @@ class ShortsRenderTests(unittest.TestCase):
             self.assertGreaterEqual(xs[0], 0)
             self.assertLessEqual(xs[-1] + width, render.W)
             self.assertTrue(all(b - a >= width for a, b in zip(xs, xs[1:])))
-        self.assertEqual(render.card_row(3)[0], 310)  # three cards keep their size
+        self.assertEqual(render.card_row(2)[0], 310)  # two cards keep their size; three fit the safe width (2026-11-30)
 
     def test_a_card_name_fits_its_card(self):
         # 2026-11-28 EN cut: five cards in a row clipped "Blunt Force" and "Get Excited!" at both edges;
@@ -563,6 +563,47 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertEqual((x, width), (0, render.W))
         self.assertGreaterEqual(height, 0.6 * render.H)
         self.assertLessEqual(y + height, render.H - 250)  # the bottom band stays clear of the Shorts title overlay
+
+    @unittest.skipUnless(Path(CJK_FONT).exists(), "needs the CJK font")
+    def test_graphic_text_wraps_instead_of_running_past_the_panel(self):
+        from PIL import Image, ImageDraw, ImageFont
+        faces = tuple(ImageFont.truetype(CJK_FONT, size) for size in (72, 50, 38))
+        measure = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        room = 476
+        for text in ("Bloodmail: 2.5% bonus Health as AD", "狂霸血甲：額外生命 2.5% 變攻擊",
+                     "Outer edge heals 18% Missing Health", "Damaged enemy dies within 3 s: stats grow"):
+            face, lines = render.fit_lines(text, faces, measure, room)
+            self.assertLessEqual(len(lines), 2, text)
+            self.assertEqual("".join(lines).replace(" ", ""), text.replace(" ", ""), text)
+            for line in lines:
+                self.assertLessEqual(measure.textlength(line, font=face), room, text)
+        self.assertEqual(render.fit_lines("Goliath", faces, measure, room)[1], ["Goliath"])
+        with self.assertRaises(ValueError):
+            render.fit_lines("word " * 60, faces, measure, room)
+        side = render.icon_grid(3)[0]  # an item name under its icon stays within its own column
+        face, lines = render.fit_lines("Lord Dominik's Regards", (faces[1], faces[2], faces[2]), measure, side + 60)
+        self.assertTrue(all(measure.textlength(line, font=face) <= side + 60 for line in lines))
+
+    def test_everything_drawn_stays_clear_of_the_shorts_player(self):
+        # Jason 2026-11-30 (iPhone screenshot of a published Short): the title sat under the back/search buttons, the
+        # watermark was cut off at the left edge and the caption ran into the share button
+        top, right, rail_top, bottom = 265, 1032, 1030, 1530  # covered edges measured on that screenshot
+        self.assertGreater(render.SAFE_TOP, top)
+        self.assertGreaterEqual(render.SAFE_LEFT, 50 + 20)
+        self.assertLess(render.SAFE_RIGHT, right)
+        self.assertLess(render.RAIL_TOP, rail_top)
+        self.assertLess(render.RAIL_LEFT, 905)
+        self.assertLess(render.SAFE_BOTTOM, bottom)
+        for box in (render.CLIP_BOX, render.BAND_BOX):
+            self.assertLessEqual(box[1] + box[3], bottom)  # footage ends above the channel and description
+        self.assertEqual(render.text_span(300, 900), (render.SAFE_LEFT, render.SAFE_RIGHT))
+        self.assertEqual(render.text_span(900, 1100), (render.SAFE_LEFT, render.RAIL_LEFT))  # beside the like column
+        for count in (1, 2, 3, 4, 5):
+            for width, xs in (render.card_row(count), render.riot_row(count)):
+                self.assertGreaterEqual(xs[0], render.SAFE_LEFT)
+                self.assertLessEqual(xs[-1] + width, render.SAFE_RIGHT)
+            side, slots = render.icon_grid(count)
+            self.assertTrue(all(render.SAFE_LEFT <= x and x + side <= render.SAFE_RIGHT for x, _ in slots))
 
     def test_a_board_is_stale_once_the_game_patch_moves_past_its_claims(self):
         board = json.loads(sorted((ROOT / "data/shorts/boards").glob("*.json"))[0].read_text(encoding="utf-8"))

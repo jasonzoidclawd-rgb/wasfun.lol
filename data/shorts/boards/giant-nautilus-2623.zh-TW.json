@@ -1,0 +1,88 @@
+{
+  "header": [
+    "連續參與 *11 次*擊殺沒死 [[c:gn-streak]]",
+    "坦克引擎 [[c:gn-tank]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/tank-engine",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/gn-t1152-1192.webm": 1152.0,
+    "clips/gn-t1294-1306.webm": 1294.0
+  },
+  "kills": {
+    "claim": "gn-kills",
+    "times": []
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192.webm",
+      "from": 25.0,
+      "seconds": 4.8,
+      "zoom": {"scale": 1.5, "focus": [0.55, 0.5], "at": 0.3},
+      "say": "這隻納帝魯斯比旁邊所有人都大，兵營最後一下也是他打的 [[c:gn-footage]] [[c:gn-buildings]]",
+      "sub": "比旁邊*所有人都大*，兵營也是他拆的 [[c:gn-buildings]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/tank_engine_large.png",
+        "text": "每層 體型 +5% 生命 +5% [[c:gn-tank]]",
+        "at": 0.5
+      },
+      "say": "因為坦克引擎：參與擊殺就疊一層，每層體型和最大生命多百分之五 [[c:gn-tank]]",
+      "sub": "*坦克引擎*：每層體型 *+5%*、最大生命 *+5%* [[c:gn-tank]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192.webm",
+      "from": 7.5,
+      "seconds": 6.5,
+      "say": "上次死後連續參與十一次擊殺沒死，外塔、二塔、兵營的最後一擊都是納帝魯斯 [[c:gn-streak]] [[c:gn-buildings]]",
+      "sub": "連續參與 *11 次*擊殺沒死｜外塔、二塔、兵營*都是他拆* [[c:gn-streak]] [[c:gn-buildings]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1152-1192.webm",
+      "from": 32.0,
+      "seconds": 7.0,
+      "transition": "flash",
+      "say": "但死一次就掉百分之六十五的層數，十九分四十七秒，終於陣亡 [[c:gn-tank]] [[c:gn-streak]]",
+      "sub": "死亡掉 *65%* 層數｜19:47 *終於陣亡* [[c:gn-tank]] [[c:gn-streak]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gn-t1294-1306.webm",
+      "from": 6.5,
+      "seconds": 5.3,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/tank_engine_large.png",
+          "rarity": "gold",
+          "name": "坦克引擎",
+          "text": "參與擊殺時獲得一層堆層，可增加5%體型和5%最大生命。死亡時會失去65%堆層。 [[c:gn-tank]]"
+        }
+      ],
+      "say": "坦克引擎死一次掉一大半層數，你還會選嗎？留言告訴我 [[c:gn-tank]]",
+      "sub": "死一次掉 *65%*，*坦克引擎*你還會選嗎？ [[c:gn-tank]]"
+    }
+  ]
+}

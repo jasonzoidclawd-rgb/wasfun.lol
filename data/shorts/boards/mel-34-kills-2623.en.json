@@ -1,0 +1,110 @@
+{
+  "header": [
+    "*34 kills* and still lost [[c:ml-game]]",
+    "Weapon of Destiny [[c:ml-destiny-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/weapon-of-destiny",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/ml-t752-782-en.webm": 752.0,
+    "clips/ml-t1588-1616-en.webm": 1588.0,
+    "clips/ml-t1604-1616-en.webm": 1604.0
+  },
+  "kills": {
+    "claim": "ml-kills",
+    "times": [
+      756.1,
+      757.6,
+      1610.6
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t752-782-en.webm",
+      "from": 20.5,
+      "seconds": 4.5,
+      "zoom": {
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ],
+        "at": 2.6
+      },
+      "say": "A thirty-four kill Mel, killed by a turret. [[c:ml-game]] [[c:ml-double]] [[c:ml-footage-en]]",
+      "sub": "*34-kill* Mel, killed by a *turret* [[c:ml-game]] [[c:ml-double]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t752-782-en.webm",
+      "from": 1.0,
+      "seconds": 4.5,
+      "transition": "whip",
+      "say": "Seventeen seconds earlier: two kills in a second and a half. [[c:ml-double]]",
+      "sub": "17 s earlier: *2 kills* in *1.5 s* [[c:ml-double]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t752-782-en.webm",
+      "from": 5.5,
+      "seconds": 5.5,
+      "graphic": {
+        "image": "img/weapon_of_destiny_large.png",
+        "text": "Damaged enemy dies within 3 s: stats grow [[c:ml-destiny-en]]",
+        "at": 0.4
+      },
+      "say": "Her augment, Weapon of Destiny: when a champion she damaged dies within three seconds, the weapon's stats increase. [[c:ml-destiny-en]]",
+      "sub": "*Weapon of Destiny*: dies within *3 s*, stats increase [[c:ml-destiny-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t1588-1616-en.webm",
+      "from": 0.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "Thirty-four kills, the most in the game. Only eleven assists, the fewest. [[c:ml-game]]",
+      "sub": "*34 kills*, the most. *11 assists*, the fewest [[c:ml-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t1604-1616-en.webm",
+      "from": 2.0,
+      "seconds": 5.0,
+      "transition": "flash",
+      "say": "Still killing at the end. Under five seconds after kill thirty-four... [[c:ml-end]]",
+      "sub": "Kill *34*, then under *5 s*... [[c:ml-end]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ml-t1604-1616-en.webm",
+      "from": 7.0,
+      "seconds": 3.3,
+      "sub": "Her own *Nexus* explodes [[c:ml-end]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/weapon_of_destiny_large.png",
+          "rarity": "gold",
+          "name": "Weapon of Destiny",
+          "text": "Your first Legendary Item becomes the Weapon of Destiny. When a champion you damaged within the last 3 seconds dies, increase the Weapon of Destiny's stats. [[c:ml-destiny-en]]"
+        }
+      ],
+      "say": "Thirty-four kills and still a loss. Would you take Weapon of Destiny? Tell me in the comments. [[c:ml-game]] [[c:ml-destiny-en]]",
+      "sub": "*34 kills*, still lost. Take *Weapon of Destiny*? [[c:ml-game]]"
+    }
+  ]
+}
