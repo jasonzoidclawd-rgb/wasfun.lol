@@ -28,6 +28,15 @@ export function isDisabled(augment: AvailabilityRecord): boolean {
 }
 
 /**
+ * The `augList` message for an augment with no current statistics because it is
+ * not offered. A disabled augment is switched off for this patch, not removed:
+ * only Riot's notes may say "removed".
+ */
+export function noCurrentStatsKey(disabled: boolean): "metaDisabled" | "synRetired" {
+  return disabled ? "metaDisabled" : "synRetired";
+}
+
+/**
  * Split the catalog into what can be offered now and what cannot. An augment
  * with no resolved status is in neither list: an unknown state is not evidence
  * that it is live, nor that it was withdrawn.

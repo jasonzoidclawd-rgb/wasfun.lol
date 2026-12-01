@@ -103,6 +103,22 @@ def provider_games(
     return None
 
 
+def provider_covers_patch(stats_feed: dict | None, structural_patch: object) -> bool:
+    """Whether the provider's statistics are for the patch being played and have rows.
+
+    Only then does a missing row say anything: a feed a patch behind, or an
+    empty one, is silent about every augment alike.
+    """
+
+    target = patch_key(structural_patch)
+    return (
+        target is not None
+        and isinstance(stats_feed, dict)
+        and _at_or_after(stats_feed.get("patch"), target)
+        and bool(stats_feed.get("rows"))
+    )
+
+
 def manifest_additions(manifest: dict | None) -> list[dict]:
     """The reviewed addition rows of a manifest (empty when it lists none)."""
     additions = (manifest or {}).get("additions") if isinstance(manifest, dict) else None

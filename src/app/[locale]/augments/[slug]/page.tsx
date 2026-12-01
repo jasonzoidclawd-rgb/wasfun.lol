@@ -38,7 +38,7 @@ import { augmentHeadlineCore, computeChampionBuilds, headlineCore, resolveBuildI
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { ItemsFile } from "@/lib/items/catalog";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
-import { isNewThisPatch, unseenThisPatch } from "@/lib/augments/availability";
+import { isDisabled, isNewThisPatch, noCurrentStatsKey, unseenThisPatch } from "@/lib/augments/availability";
 import { addedRecently } from "@/lib/augments/recent";
 import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
@@ -885,7 +885,7 @@ export default async function AugmentDetailPage({
             />
           ) : (
             <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-              {!live ? tl("synRetired") : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
+              {!live ? tl(noCurrentStatsKey(isDisabled(augment))) : who && !who.available && who.reason === "no-champion-rates" ? tl("synNoChampionRates") : tl("synNoStats")}
             </p>
           )}
         </div>
