@@ -7,6 +7,7 @@ import {
   type BuildRow,
   type FeedBuilds,
 } from "@/lib/champions/champion-builds";
+import type { OverlayRoutes } from "./overlay-routes";
 
 /**
  * A champion's item builds for the desktop overlay, sent with the per-game
@@ -67,6 +68,8 @@ export type OverlayBuilds = {
   pool: OverlayPoolItem[];
   /** By augment slug: the build of the games that held it; empty without per-augment builds. */
   augments: Record<string, OverlayFamily>;
+  /** The champion's play routes from the games overlay players shared (overlay-routes.ts); null without them. */
+  routes: OverlayRoutes<OverlayLocale> | null;
   /**
    * Every item id above ("0" = no boots), with its names, art, gold cost and
    * the ids the game can report it under.
@@ -87,6 +90,7 @@ export function computeOverlayBuilds(
   minGames: number,
   /** The catalog's slug for an augmentId; augments it does not know are left out. */
   slugOf: (augmentId: string) => string | undefined = () => undefined,
+  routes: OverlayRoutes<OverlayLocale> | null = null,
 ): OverlayBuilds | null {
   const builds = computeChampionBuilds(feed, minGames, { augmentStats: true });
   if (!builds) return null;
@@ -167,6 +171,7 @@ export function computeOverlayBuilds(
   }
   for (const list of Object.values(fits)) list.forEach((f) => ids.add(f.item));
   pool.forEach((p) => ids.add(p.item));
+  routes?.list.forEach((route) => route.core.forEach((id) => ids.add(id)));
   const perLocale = OVERLAY_LOCALES.map((locale) => resolveBuildItems([...ids], itemsFile, locale));
   const catalog = [...itemsFile.items, ...itemsFile.mayhemExclusive].filter((it) => it.id != null);
   const byId = new Map(catalog.map((it) => [it.id, it]));
@@ -197,5 +202,5 @@ export function computeOverlayBuilds(
       stats: Array.isArray(row?.categories) ? row.categories.filter((c): c is string => typeof c === "string") : [],
     };
   }
-  return { families, fits, pool: pool.filter((p) => items[p.item]), augments, items };
+  return { families, fits, pool: pool.filter((p) => items[p.item]), augments, routes, items };
 }

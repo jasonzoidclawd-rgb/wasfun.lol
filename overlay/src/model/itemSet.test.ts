@@ -352,3 +352,29 @@ describe("buildItemSets with key augments", () => {
     ]);
   });
 });
+
+describe("buildItemSets with play routes", () => {
+  const routed = parseBuilds({
+    ...body,
+    augments: { bees: { ...body.families[1], key: "crit", pr: 100 }, "tank-engine": { ...body.families[0], pr: 100 } },
+    routes: {
+      patch: "26.23",
+      list: [
+        { id: 1, key: "crit", names: { en: "Crit", "zh-TW": "暴擊" }, pr: 44.6, core: ["3031", "6676", "3036"] },
+        { id: 2, key: "ap", names: { en: "AP", "zh-TW": "法術" }, pr: 38.2, core: ["6653", "2503"] },
+      ],
+      augments: { bees: { route: 2, pr: 80 } },
+    },
+  }) as OverlayBuilds;
+
+  it("writes a taken augment's set as its route's core, and none for an augment the routes do not assign", () => {
+    const sets = buildItemSets(routed, "zh-TW", [], [
+      { slug: "tank-engine", name: "坦克引擎" },
+      { slug: "bees", name: "小蜜蜂！" },
+    ]);
+    expect(sets[0].title).toBe(`${ITEM_SET_PREFIX}: ${TAKEN_MARK} 增幅 · 小蜜蜂！`);
+    expect(sets[0].blocks).toEqual([{ type: "核心路線 · 法術", items: [{ id: "6653", count: 1 }, { id: "2503", count: 1 }] }]);
+    // ARAMKit's build for Tank Engine is not used while the champion has routes.
+    expect(sets.filter((set) => set.title.includes("坦克引擎"))).toEqual([]);
+  });
+});
