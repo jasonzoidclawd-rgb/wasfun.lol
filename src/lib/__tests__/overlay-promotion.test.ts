@@ -20,7 +20,7 @@ vi.mock("next-intl/server", () => ({
 import { routing } from "@/i18n/routing";
 import { OVERLAY_PROMO_SOURCES, isClickEvent, resetAnalyticsSenderForTests, setAnalyticsSenderForTests, track } from "@/lib/analytics";
 import { changelogFor } from "@/lib/overlay/changelog";
-import { OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, overlayShot } from "@/lib/overlay/shots";
+import { OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, OVERLAY_REAL_SHOT_MASKED, overlayShot } from "@/lib/overlay/shots";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import OverlayPage from "@/app/[locale]/overlay/page";
 import { sitemapEntries as sitemap } from "@/lib/sitemap/entries";
@@ -65,13 +65,14 @@ describe("overlay pictures", () => {
     // the top picture is the game itself, not a rendering
     expect(existsSync(pub(OVERLAY_REAL_SHOT))).toBe(true);
     expect(html.indexOf(OVERLAY_REAL_SHOT)).toBeGreaterThan(-1);
-    // cut down to the overlay so it can be read at the hero's size, not the whole 1920x1080 screen
-    // (the full frame shrank the card to a corner and led with a painted-over chat box), and the
-    // page states the file's real size
+    // cut down to the three badged cards, not the whole 1920x1080 screen (the full frame shrank the
+    // overlay to a corner), and no wider than the page's 1100px column, where it spans the full
+    // width so the badges read at about their in-game size; the page states the file's real size
     const { width, height } = webpSize(pub(OVERLAY_REAL_SHOT));
-    expect(width).toBeLessThanOrEqual(800);
+    expect(width).toBeLessThanOrEqual(1200);
     expect(html).toMatch(new RegExp(`src="${OVERLAY_REAL_SHOT}"[^>]*width="${width}" height="${height}"`));
-    expect(html).toContain("realShotCaption");
+    expect(html).toMatch(/realShotCaption(?!Masked)/);
+    expect(html).not.toContain(OVERLAY_REAL_SHOT_MASKED);
     // the badge pictures further down are renderings, and say so
     expect(html).toContain('src="/overlay/shots/zh-TW/badge.webp"');
     expect(html).toContain("shotCaption");
@@ -86,6 +87,16 @@ describe("overlay pictures", () => {
     for (const k of ["automate", "hidden", "inject", "updates", "riot"]) expect(html).toContain(`trust_${k}`);
     // the bullets of the old build are gone
     expect(html).not.toMatch(/topOutlined|closeCall|free_hide/);
+  });
+
+  test("with augment statistics off, /overlay shows the screenshot with its badges covered and says so", async () => {
+    vi.stubEnv("WASFUN_AUGMENT_STATS", "off");
+    // the same frame, so the page's width and height fit both files
+    expect(webpSize(pub(OVERLAY_REAL_SHOT_MASKED))).toEqual(webpSize(pub(OVERLAY_REAL_SHOT)));
+    const html = renderToStaticMarkup(await OverlayPage({ params: Promise.resolve({ locale: "en" }) }));
+    expect(html).toContain(`src="${OVERLAY_REAL_SHOT_MASKED}"`);
+    expect(html).not.toContain(`src="${OVERLAY_REAL_SHOT}"`);
+    expect(html).toContain("realShotCaptionMasked");
   });
 
   test("the home strip says its picture is a rendering", () => {
