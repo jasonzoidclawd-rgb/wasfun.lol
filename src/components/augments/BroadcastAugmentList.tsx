@@ -348,7 +348,7 @@ export function BroadcastAugmentList({
                 <SynergyPanel augmentId={r.augmentId} name={r.name} wr={r.wr} />
               ) : (
                 <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                  {retired && r.status !== "unseen" ? t(noCurrentStatsKey(r.status === "disabled")) : t("synNoStats")}
+                  {retired && r.status !== "unseen" ? t(noCurrentStatsKey(r.status === "disabled" /* availability.status */)) : t("synNoStats")}
                 </p>
               )}
             </div>
