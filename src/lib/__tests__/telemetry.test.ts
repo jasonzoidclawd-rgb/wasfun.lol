@@ -350,44 +350,57 @@ describe("telemetry upload handler", () => {
   }
 
   // devices.overlay_version was written once, at registration, so the vitals
-  // version table showed the version each install first opted in with. Every
-  // upload carries `User-Agent: wasfun-overlay/<version>` (lib.rs USER_AGENT).
-  describe("device version refresh", () => {
-    function upload(userAgent: string | null, overrides: Partial<TelemetryDeps> = {}) {
-      const seen: [string, string][] = [];
-      const headers: Record<string, string> = { authorization: "Bearer good-token", "x-mayhem-schema-version": "1" };
-      if (userAgent) headers["user-agent"] = userAgent;
+  // version table showed the version each install first opted in with. The
+  // User-Agent cannot carry the real version (it is built from Cargo.toml's
+  // fixed 0.3.0), so an upload names its app version in its own header.
+  describe("device seen refresh", () => {
+    function upload(headerVersion: string | null, extra: Record<string, string> = {}, overrides: Partial<TelemetryDeps> = {}) {
+      const seen: [string, string | null][] = [];
+      const headers: Record<string, string> = {
+        authorization: "Bearer good-token",
+        "x-mayhem-schema-version": "1",
+        "user-agent": "wasfun-overlay/0.3.0",
+        ...extra,
+      };
+      if (headerVersion !== null) headers["x-wasfun-overlay-version"] = headerVersion;
       const request = new Request("http://test.local", { method: "POST", headers, body: JSON.stringify([validMatch()]) });
       const response = handleTelemetryUpload(
         request,
-        deps({ recordDeviceVersion: async (deviceId, version) => void seen.push([deviceId, version]), ...overrides }),
+        deps({ recordDeviceSeen: async (deviceId, version) => void seen.push([deviceId, version]), ...overrides }),
       );
       return { response, seen };
     }
 
-    test("records the version the upload's user agent names", async () => {
-      const { response, seen } = upload("wasfun-overlay/0.3.15");
+    test("records the version the upload's version header names", async () => {
+      const { response, seen } = upload("0.3.15");
       expect((await response).status).toBe(200);
       expect(seen).toEqual([["d1", "0.3.15"]]);
     });
 
+    test("never takes the version from the user agent", async () => {
+      const { response, seen } = upload(null, { "user-agent": "wasfun-overlay/0.3.15" });
+      expect((await response).status).toBe(200);
+      // seen is recorded, the version is not: an old overlay sends no header.
+      expect(seen).toEqual([["d1", null]]);
+    });
+
     test("records it even when every game in the batch is already known", async () => {
-      const { response, seen } = upload("wasfun-overlay/0.3.14", { knownGameHashes: async (hashes) => new Set(hashes) });
+      const { response, seen } = upload("0.3.14", {}, { knownGameHashes: async (hashes) => new Set(hashes) });
       expect((await response).status).toBe(200);
       expect(seen).toEqual([["d1", "0.3.14"]]);
     });
 
-    test("ignores a user agent that is not the overlay's, or carries a malformed version", async () => {
-      for (const agent of [null, "curl/8.4.0", "wasfun-overlay/", "wasfun-overlay/<script>", `wasfun-overlay/${"9".repeat(40)}`]) {
-        const { response, seen } = upload(agent);
+    test("a malformed version header is dropped but the device is still marked seen", async () => {
+      for (const value of ["", "<script>", "9".repeat(40), "0.3.15 extra"]) {
+        const { response, seen } = upload(value);
         expect((await response).status).toBe(200);
-        expect(seen, String(agent)).toEqual([]);
+        expect(seen, value).toEqual([["d1", null]]);
       }
     });
 
-    test("a failed version write never fails the upload", async () => {
-      const { response } = upload("wasfun-overlay/0.3.15", {
-        recordDeviceVersion: async () => {
+    test("a failed write never fails the upload", async () => {
+      const { response } = upload("0.3.15", {}, {
+        recordDeviceSeen: async () => {
           throw new Error("devices update failed");
         },
       });
@@ -395,13 +408,13 @@ describe("telemetry upload handler", () => {
     });
 
     test("a device that fails authentication is not recorded", async () => {
-      const seen: string[] = [];
+      const seen: unknown[] = [];
       const request = new Request("http://test.local", {
         method: "POST",
-        headers: { authorization: "Bearer bad", "user-agent": "wasfun-overlay/0.3.15" },
+        headers: { authorization: "Bearer bad", "x-wasfun-overlay-version": "0.3.15" },
         body: JSON.stringify([validMatch()]),
       });
-      const response = await handleTelemetryUpload(request, deps({ recordDeviceVersion: async (_id, version) => void seen.push(version) }));
+      const response = await handleTelemetryUpload(request, deps({ recordDeviceSeen: async (_id, version) => void seen.push(version) }));
       expect(response.status).toBe(401);
       expect(seen).toEqual([]);
     });
@@ -915,11 +928,23 @@ describe("device code + link handlers", () => {
 });
 
 describe("telemetry dependency wiring", () => {
-  test("the version refresh updates the device row's version and last-seen time by id", () => {
+  test("the seen refresh always stamps last-seen and writes the version only when one is given", () => {
     const source = readFileSync(path.join(process.cwd(), "src/lib/api/telemetry-deps.ts"), "utf-8");
-    expect(source).toMatch(
-      /recordDeviceVersion[\s\S]*?\.from\("devices"\)[\s\S]*?\.update\(\{ overlay_version: overlayVersion, last_seen_at: [^}]*\}\)[\s\S]*?\.eq\("id", deviceId\)/,
-    );
+    const block = source.slice(source.indexOf("recordDeviceSeen"));
+    expect(block).toMatch(/\.from\("devices"\)[\s\S]*?\.update\(/);
+    expect(block).toMatch(/last_seen_at: /);
+    expect(block).toMatch(/if \(overlayVersion\) update\.overlay_version = overlayVersion/);
+    expect(block).toMatch(/\.eq\("id", deviceId\)/);
+  });
+
+  test("the overlay sends its app version in the header the server reads, not through the user agent", () => {
+    const queue = readFileSync(path.join(process.cwd(), "overlay/src-tauri/src/upload_queue.rs"), "utf-8");
+    const collector = readFileSync(path.join(process.cwd(), "overlay/src-tauri/src/collector.rs"), "utf-8");
+    const server = readFileSync(path.join(process.cwd(), "src/lib/api/telemetry.ts"), "utf-8");
+    expect(queue).toContain('OVERLAY_VERSION_HEADER: &str = "x-wasfun-overlay-version"');
+    expect(server).toContain('OVERLAY_VERSION_HEADER = "x-wasfun-overlay-version"');
+    expect(queue).toMatch(/\.header\(OVERLAY_VERSION_HEADER, app_version\)/);
+    expect(collector).toMatch(/\.upload_due\(&endpoint, &token, &state\.app_version,/);
   });
 
   test("device code claims are conditional and clean up lost races", () => {

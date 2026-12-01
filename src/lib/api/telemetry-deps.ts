@@ -42,13 +42,12 @@ export function createTelemetryDeps(): TelemetryDeps {
       return { deviceToken };
     },
 
-    recordDeviceVersion: async (deviceId, overlayVersion) => {
+    recordDeviceSeen: async (deviceId, overlayVersion) => {
       const service = createServiceClient();
-      const { error } = await service
-        .from("devices")
-        .update({ overlay_version: overlayVersion, last_seen_at: new Date().toISOString() })
-        .eq("id", deviceId);
-      if (error) throw new Error(`device version write failed: ${error.message}`);
+      const update: { last_seen_at: string; overlay_version?: string } = { last_seen_at: new Date().toISOString() };
+      if (overlayVersion) update.overlay_version = overlayVersion;
+      const { error } = await service.from("devices").update(update).eq("id", deviceId);
+      if (error) throw new Error(`device seen write failed: ${error.message}`);
     },
 
     gamesInLastDay: async (deviceId) => {
