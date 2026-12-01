@@ -23,10 +23,13 @@ export function overlayShot(locale: string, kind: keyof typeof FILES): string {
 }
 
 /**
- * A real in-game screenshot (public/overlay/real/): the build card over the
- * game, cut from a 1920x1080 frame down to the card and the fight beside it so
- * the card reads at the hero's size. Not rendered: unlike the pictures above it
- * is the game itself.
+ * A real in-game screenshot (public/overlay/real/): the augment pick with the
+ * overlay's badge over each card, cut from the owner's 1920x1080 frame of
+ * 2026-11-23 down to the three cards. Not rendered: unlike the pictures above it
+ * is the game itself, so its badges carry real grades and rates. While augment
+ * statistics are off (WASFUN_AUGMENT_STATS) pages show the copy with the three
+ * badges covered instead.
  */
-export const OVERLAY_REAL_SHOT = "/overlay/real/build-card-in-game-crop.webp";
-export const OVERLAY_REAL_SHOT_SIZE = { width: 740, height: 460 } as const;
+export const OVERLAY_REAL_SHOT = "/overlay/real/augment-pick-in-game.webp";
+export const OVERLAY_REAL_SHOT_MASKED = "/overlay/real/augment-pick-in-game-masked.webp";
+export const OVERLAY_REAL_SHOT_SIZE = { width: 1120, height: 705 } as const;

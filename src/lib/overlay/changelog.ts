@@ -14,6 +14,27 @@ export interface ChangelogEntry {
 
 export const OVERLAY_CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.3.16",
+    date: "2026-12-01",
+    items: {
+      en: [
+        "On the augment screen, each card's badge names its build direction: what most games with that augment built, that share next to the champion's usual share, the core items, and up to two other augments that go the same way. It also marks whether the card keeps the direction of your last augment or switches it. Shares of games only, no win rates; an augment without its own build data gets no direction.",
+        "Shared games now also carry each player's double to penta kills, champion damage split into physical, magic and true, and largest critical strike, and say which overlay version sent them.",
+        "If wasfun.lol switches augment statistics off, the overlay now keeps that in its saved data, so starting it offline no longer shows the rates again.",
+      ],
+      "zh-TW": [
+        "選增幅裝置時，每張卡的徽章會標出出裝方向：拿這張的對局大多怎麼出、這個比例和這隻英雄平常的比例、核心裝，以及最多兩個走同一路的增幅裝置。也會標出這張卡是延續你上一個增幅的方向，還是換方向。只用對局比例，不用勝率；沒有自己出裝資料的增幅裝置不標方向。",
+        "分享的對局另外記錄每位玩家的雙殺到五殺、對英雄傷害的物理／魔法／真實拆分、最大暴擊，並附上送出的覆蓋層版本。",
+        "wasfun.lol 關掉增幅統計時，覆蓋層會把這個狀態存進快取，離線重開不會再顯示勝率。",
+      ],
+      "zh-CN": [
+        "选强化符文时，每张卡的徽章会标出出装方向：拿这张的对局大多怎么出、这个比例和这个英雄平时的比例、核心装备，以及最多两个走同一路的强化符文。也会标出这张卡是延续你上一个强化的方向，还是换方向。只用对局比例，不用胜率；没有自己出装数据的强化符文不标方向。",
+        "分享的对局另外记录每位玩家的双杀到五杀、对英雄伤害的物理／魔法／真实拆分、最大暴击，并附上发送的覆盖层版本。",
+        "wasfun.lol 关闭强化统计时，覆盖层会把这个状态存进缓存，离线重开不会再显示胜率。",
+      ],
+    },
+  },
+  {
     version: "0.3.15",
     date: "2026-11-27",
     items: {

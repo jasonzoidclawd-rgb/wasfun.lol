@@ -9,9 +9,10 @@ import { LATEST_RELEASE, createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
 import { fetchLatestOverlayRelease } from "@/lib/overlay/latest-release";
 import { changelogFor } from "@/lib/overlay/changelog";
-import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, OVERLAY_REAL_SHOT_SIZE, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
+import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, OVERLAY_REAL_SHOT_MASKED, OVERLAY_REAL_SHOT_SIZE, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { createClient } from "@/lib/supabase/server";
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 
@@ -73,6 +74,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
   const changelog = changelogFor(locale);
   const shot = { width: OVERLAY_SHOT_SIZE.width, height: OVERLAY_SHOT_SIZE.height };
   const open = overlayDownloadEnabled();
+  const statsOn = augmentStatsEnabled();
   // how the other in-game helpers compare, in the languages that guide is written in
   const comparison = getGuide("aram-mayhem-overlay-apps-compared", locale);
   const signedIn = open ? await readSignedIn() : false;
@@ -81,26 +83,25 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="mx-auto max-w-[1100px] pb-[72px] pt-[clamp(32px,5vw,52px)]">
-      <div className="grid items-center gap-x-10 gap-y-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div>
-          <div className="bc-kicker">{tn("tools")}</div>
-          <h1 className="mt-2.5 font-display text-[clamp(40px,6vw,72px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">{t("title")}</h1>
-          <p className="bc-lead mt-4 max-w-[560px]">{t("lead")}</p>
-          {open && (
-            <a href="#get" className="bc-btn bc-btn-primary mt-6 inline-flex">
-              {t("heroCta")}
-            </a>
-          )}
-        </div>
-        <figure>
-          <div className="bc-card overflow-hidden">
-            {/* A real in-game screenshot, see public/overlay/real */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- a fixed screenshot, not a user upload */}
-            <img src={OVERLAY_REAL_SHOT} alt={t("realShotAlt")} {...OVERLAY_REAL_SHOT_SIZE} className="block h-auto w-full" />
-          </div>
-          <figcaption className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("realShotCaption")}</figcaption>
-        </figure>
+      <div>
+        <div className="bc-kicker">{tn("tools")}</div>
+        <h1 className="mt-2.5 max-w-[960px] font-display text-[clamp(40px,6vw,72px)] font-extrabold uppercase leading-[.9] text-[var(--color-text-primary)]">{t("title")}</h1>
+        <p className="bc-lead mt-4 max-w-[640px]">{t("lead")}</p>
+        {open && (
+          <a href="#get" className="bc-btn bc-btn-primary mt-6 inline-flex">
+            {t("heroCta")}
+          </a>
+        )}
       </div>
+      {/* The game itself, across the full width so the badges read at about their in-game size */}
+      <figure className="mt-8">
+        <div className="bc-card overflow-hidden">
+          {/* A real in-game screenshot, see public/overlay/real; its badges are covered while augment statistics are off */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a fixed screenshot, not a user upload */}
+          <img src={statsOn ? OVERLAY_REAL_SHOT : OVERLAY_REAL_SHOT_MASKED} alt={t("realShotAlt")} {...OVERLAY_REAL_SHOT_SIZE} className="block h-auto w-full" />
+        </div>
+        <figcaption className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t(statsOn ? "realShotCaption" : "realShotCaptionMasked")}</figcaption>
+      </figure>
 
       <section className="mt-14" aria-labelledby="overlay-legend">
         <h2 id="overlay-legend" className="bc-h2">{t("legendTitle")}</h2>
