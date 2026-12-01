@@ -86,5 +86,7 @@ token matches `WASFUN_VITALS_EXPORT_TOKEN` (at least 32 characters, in
 `vitals-claude.txt` (every section as text) and `vitals-neon.txt`
 (`audience=neon`: no revenue, subscriptions or deployment, and no ids,
 handles, titles, urls, hosts, error text or lead runs;
-`src/lib/vitals/readable.ts`). Only the Neon copy goes into a Gemini prompt.
+`src/lib/vitals/readable.ts`; its text values are quoted and cut at 56
+characters, since visitors write page paths, search terms and campaign names).
+Only the Neon copy goes into a Gemini prompt.
 A missing reading prints as `未讀到 (gap)`, never 0.
