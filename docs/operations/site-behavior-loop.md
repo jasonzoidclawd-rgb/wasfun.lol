@@ -74,3 +74,19 @@ Links we post that point back to the site carry
 `utm_source=<platform>&utm_medium=social&utm_campaign=wasfun-<what>` (the
 Shorts' descriptions use `wasfun-shorts`); the page counts sessions whose
 campaign starts with `wasfun-` as coming from our own posts.
+
+## Saved copies (for Claude and Neon)
+
+`/api/admin/vitals` also answers `Authorization: Bearer <token>` when the
+token matches `WASFUN_VITALS_EXPORT_TOKEN` (at least 32 characters, in
+`/etc/wasfun/web.env`); unset, it answers only the owner's sign-in.
+`python3 scripts/export_vitals.py` reads the same token from
+`~/.config/wasfun/vitals-export-token` (mode 600) and saves
+`~/wasfun-vitals/<UTC date>/`: `vitals.json` (the route's JSON),
+`vitals-claude.txt` (every section as text) and `vitals-neon.txt`
+(`audience=neon`: no revenue, subscriptions or deployment, and no ids,
+handles, titles, urls, hosts, error text or lead runs;
+`src/lib/vitals/readable.ts`; its text values are quoted and cut at 56
+characters, since visitors write page paths, search terms and campaign names).
+Only the Neon copy goes into a Gemini prompt.
+A missing reading prints as `未讀到 (gap)`, never 0.

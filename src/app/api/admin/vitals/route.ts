@@ -1,34 +1,51 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { canViewVitals } from "@/lib/vitals/access";
 import { loadVitals } from "@/lib/vitals/server";
 import { summarize } from "@/lib/vitals/summary";
+import { plain, renderVitalsText, toPlain } from "@/lib/vitals/readable";
 import { ownVisitsNote } from "@/app/admin/vitals/copy";
 
 export const dynamic = "force-dynamic";
 
 const PRIVATE = { "Cache-Control": "private, no-store, max-age=0", "X-Robots-Tag": "noindex, nofollow" };
 
-/** Maps and Sets become plain JSON, so a reader never sees "{}" where the page shows rows. */
-function plain(_key: string, value: unknown) {
-  if (value instanceof Map) return Array.from(value.values());
-  if (value instanceof Set) return Array.from(value);
-  return value;
+/**
+ * null: no Authorization header (fall through to the owner's sign-in);
+ * true/false: a bearer token was sent and does or does not match
+ * WASFUN_VITALS_EXPORT_TOKEN. An unset or short server token matches nothing.
+ */
+function exportToken(request: Request): boolean | null {
+  const header = request.headers.get("authorization");
+  if (header === null) return null;
+  const expected = process.env.WASFUN_VITALS_EXPORT_TOKEN?.trim();
+  const sent = header.match(/^Bearer (\S+)$/)?.[1];
+  if (!expected || expected.length < 32 || !sent) return false;
+  const digest = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(sent), digest(expected));
 }
 
 /**
  * The numbers /admin/vitals shows, as JSON, for a machine read (Claude's daily
  * check) that gives the same answer as the page: the same loader, the same
  * summary lines, each section with its own source and date range fields.
- * Owner only, like the page.
+ * Owner only, like the page, or the export token (scripts/export_vitals.py).
+ * format=text gives the same numbers as plain text; audience=neon the copy
+ * that may go to Gemini (src/lib/vitals/readable.ts).
  */
 export async function GET(request: Request) {
-  const owner = process.env.WASFUN_VITALS_OWNER;
-  const { data, error } = await (await createClient()).auth.getUser();
-  if (!data.user || error) return NextResponse.json({ error: "sign in with the owner account" }, { status: 401, headers: PRIVATE });
-  if (!owner?.trim() || !canViewVitals(data.user, owner)) return NextResponse.json({ error: "not the owner account" }, { status: 403, headers: PRIVATE });
+  const token = exportToken(request);
+  if (token === false) return NextResponse.json({ error: "export token refused" }, { status: 401, headers: PRIVATE });
+  if (token === null) {
+    const owner = process.env.WASFUN_VITALS_OWNER;
+    const { data, error } = await (await createClient()).auth.getUser();
+    if (!data.user || error) return NextResponse.json({ error: "sign in with the owner account" }, { status: 401, headers: PRIVATE });
+    if (!owner?.trim() || !canViewVitals(data.user, owner)) return NextResponse.json({ error: "not the owner account" }, { status: 403, headers: PRIVATE });
+  }
 
-  const range = new URL(request.url).searchParams.get("range");
+  const params = new URL(request.url).searchParams;
+  const range = params.get("range");
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const vitals = await loadVitals(days);
   const summary = summarize({
@@ -47,5 +64,11 @@ export async function GET(request: Request) {
     summary,
     sections: vitals,
   };
+  if (params.get("format") === "text") {
+    const audience = params.get("audience") === "neon" ? "neon" : "claude";
+    return new NextResponse(renderVitalsText(toPlain(body), audience), {
+      status: 200, headers: { ...PRIVATE, "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
   return new NextResponse(JSON.stringify(body, plain), { status: 200, headers: { ...PRIVATE, "Content-Type": "application/json; charset=utf-8" } });
 }
