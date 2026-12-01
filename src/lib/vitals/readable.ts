@@ -26,7 +26,7 @@ const NEON_SECTIONS = new Set(["history", "downloads", "pipeline", "activity", "
 /** Parts of an allowlisted section Neon does not get: ad revenue yes, membership (Stripe) revenue no (owner 2026-12-01). */
 const NEON_SECTION_PARTS_LEFT_OUT: Record<string, string[]> = { revenue: ["stripe"] };
 const NEON_DROPPED_KEYS = new Set(["id", "handle", "guild", "title", "url", "href", "host", "error", "errors",
-  "auth", "lead", "issue", "r2_key"]);
+  "auth", "lead", "issue", "r2_key", "name"]);
 const LIST_LIMIT = 20;
 /** Neon gets text values quoted and cut: page paths, search terms and campaign names are written by visitors. */
 const NEON_TEXT_LIMIT = 56;
