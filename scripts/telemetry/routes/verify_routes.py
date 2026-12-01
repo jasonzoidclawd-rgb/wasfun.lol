@@ -22,6 +22,9 @@ ap.add_argument('--patch', required=True)
 ap.add_argument('--psql', default='psql')
 ap.add_argument('--rows', help='TSV: champion, augments (space-separated), items (space-separated)')
 ap.add_argument('--canonical', action='store_true', help='match items by canonical id instead of item id')
+ap.add_argument('--rule', choices=['spec', 'sql'], default='spec',
+                help='row with 2+ route matches: spec = mean 1/share over hit items (method.md step 4); '
+                     'sql = sum of 1/share over hit items divided by core size, then more hits (routes.sql)')
 a = ap.parse_args()
 
 cat = {}
@@ -86,20 +89,22 @@ for c in sorted(set(out) | set(champ_rows)):
     aug_cnt = collections.Counter(x for _, g, _ in elig for x in g)
     routes = R['routes']
     cores = {r['route_id']: frozenset(key(i) for i in r['core_items']) for r in routes}
-    # assignment per method.md step 4: >= 2 core hits; several -> highest mean 1/share of hit items
+    # assignment: >= 2 core hits; several matching routes -> --rule decides
     assigned = collections.defaultdict(list)
     for f, g, _ in elig:
         cand = []
         for rid, core in cores.items():
             hit = f & core
             if len(hit) >= 2:
-                spec = sum(E / item_cnt[i] for i in hit) / len(hit)
-                cand.append((spec, -rid, rid))
+                if a.rule == 'spec':
+                    cand.append((sum(E / item_cnt[i] for i in hit) / len(hit), 0, -rid, rid))
+                else:
+                    cand.append((sum(E / item_cnt[i] for i in hit) / len(core), len(hit), -rid, rid))
         if not cand:
             continue
         if len(cand) > 1:
             multi_match_rows += 1
-        assigned[max(cand)[2]].append((f, g))
+        assigned[max(cand)[3]].append((f, g))
     cmp(c, 'routed_rows', sum(len(v) for v in assigned.values()), acc['routed_rows'])
     for r in routes:
         rid = r['route_id']
@@ -118,7 +123,7 @@ for c in sorted(set(out) | set(champ_rows)):
             cmp(c, f'routing {x["slug"]}.top_route_rows',
                 sum(1 for _, g in assigned[x['top_route_id']] if x['slug'] in g), x['top_route_rows'])
 
-print(f'champions: output {len(out)}, raw {len(champ_rows)}; item matching by {"canonical id" if a.canonical else "item id"}')
+print(f'champions: output {len(out)}, raw {len(champ_rows)}; item matching by {"canonical id" if a.canonical else "item id"}; rule {a.rule}')
 print(f'numbers compared: {compared}; mismatches: {len(mism)}; rows matching 2+ routes: {multi_match_rows}')
 by_field = collections.Counter(f.split('.')[-1] for _, f, _, _ in mism)
 print('mismatches by field:', dict(by_field))
