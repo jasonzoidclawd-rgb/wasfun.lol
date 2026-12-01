@@ -1,0 +1,180 @@
+{
+  "header": [
+    "18 分鐘 *26 殺* [[c:as-game]]",
+    "縮小引擎＋無限循環＋魔法導彈 [[c:as-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/shrink-engine",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/as-t367-391.webm": 367.0,
+    "clips/as-t478-506.webm": 478.0,
+    "clips/as-t910-922.webm": 910.0,
+    "clips/as-t973-984.webm": 973.0
+  },
+  "kills": {
+    "claim": "as-kills",
+    "times": [
+      191.4,
+      338.2,
+      373.7,
+      381.0,
+      383.7,
+      414.2,
+      435.2,
+      485.8,
+      489.1,
+      498.4,
+      541.9,
+      594.6,
+      631.8,
+      657.1,
+      684.3,
+      811.7,
+      892.2,
+      914.4,
+      916.6,
+      976.8,
+      978.8,
+      999.0,
+      1026.3,
+      1042.6,
+      1071.2,
+      1086.4
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/as-t367-391.webm",
+      "from": 3.5,
+      "seconds": 6.0,
+      "say": "十八分鐘，二十六殺，十個人裡傷害最高 [[c:as-game]]",
+      "sub": "*26 殺*｜傷害*十人最高* [[c:as-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t367-391.webm",
+      "from": 9.5,
+      "seconds": 6.5,
+      "graphic": {
+        "image": "img/shrinkengine_large.png",
+        "text": "每層 體型 -4% 技能加速 +8 [[c:as-shrink]]",
+        "at": 0.5
+      },
+      "say": "因為縮小引擎：每參與一次擊殺，體型小百分之四，技能加速加八 [[c:as-shrink]]",
+      "sub": "*縮小引擎*：每層體型 *-4%*，技能加速 *+8* [[c:as-shrink]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t367-391.webm",
+      "from": 16.0,
+      "seconds": 7.0,
+      "zoom": {
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 3.5
+      },
+      "say": "六分十三秒起，十秒內三連殺；兩秒後被終止擊殺，堆層掉百分之六十五 [[c:as-kills]] [[c:as-footage]] [[c:as-shrink]]",
+      "sub": "*10 秒*三連殺，*2 秒*後陣亡 [[c:as-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t478-506.webm",
+      "from": 4.5,
+      "seconds": 7.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infiniterecursion_large.png",
+        "text": "技能加速 +60 每次參與擊殺 +3 [[c:sr-recursion]]",
+        "at": 0.5
+      },
+      "say": "兩分鐘後再來。這把還有無限循環：技能加速先加六十，每參與擊殺再加三 [[c:sr-recursion]] [[c:as-kills]]",
+      "sub": "*無限循環*：技能加速 *+60*，每次參與擊殺 *+3* [[c:sr-recursion]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t478-506.webm",
+      "from": 12.0,
+      "seconds": 7.0,
+      "graphic": {
+        "image": "img/magicmissile_large.png",
+        "text": "技能命中 發射 3 枚飛彈 每枚最高 1% 最大生命真傷 [[c:as-missile]]",
+        "at": 0.5
+      },
+      "say": "和魔法導彈：技能命中射出三枚飛彈，每枚最高百分之一最大生命真實傷害 [[c:as-missile]]",
+      "sub": "*魔法導彈*：*3 枚*飛彈，每枚最高 *1%* 最大生命真傷 [[c:as-missile]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t478-506.webm",
+      "from": 19.0,
+      "seconds": 7.0,
+      "zoom": {
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 2.3
+      },
+      "say": "不到十三秒又是三連殺，第三殺還終止了對方的連殺 [[c:as-kills]] [[c:as-footage]]",
+      "sub": "*12.6 秒*三連殺 [[c:as-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t910-922.webm",
+      "from": 1.0,
+      "seconds": 10.9,
+      "transition": "whip",
+      "say": "第十五分鐘，兩秒內雙殺 [[c:as-kills]] [[c:as-footage]]",
+      "sub": "*2 秒*雙殺 [[c:as-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t973-984.webm",
+      "from": 0.5,
+      "seconds": 10.6,
+      "transition": "whip",
+      "say": "一分鐘後，又是兩秒內雙殺 [[c:as-kills]] [[c:as-footage]]",
+      "sub": "又一次 *2 秒*雙殺 [[c:as-kills]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/shrinkengine_large.png",
+          "rarity": "gold",
+          "name": "縮小引擎",
+          "text": "參與擊殺時獲得堆層，每層體型縮小4%，並獲得8技能加速及1%跑速。死亡時失去65%堆層。 [[c:as-shrink]]"
+        },
+        {
+          "image": "img/infiniterecursion_large.png",
+          "rarity": "prismatic",
+          "name": "無限循環",
+          "text": "增加60技能加速，每次參與擊殺則額外增加3技能加速。 [[c:sr-recursion]]"
+        },
+        {
+          "image": "img/magicmissile_large.png",
+          "rarity": "gold",
+          "name": "魔法導彈",
+          "text": "造成技能傷害會對命中的敵軍發射3枚飛彈，每枚依飛行距離造成最高1%最大生命的真實傷害。 [[c:as-missile]]"
+        }
+      ],
+      "say": "越殺越小的龍，你會拿縮小引擎嗎？留言告訴我 [[c:as-shrink]]",
+      "sub": "越殺越小，你會拿*縮小引擎*嗎？ [[c:as-shrink]]"
+    }
+  ]
+}
