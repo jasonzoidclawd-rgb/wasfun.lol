@@ -9,7 +9,8 @@ import { languageAlternates, localizedUrl } from "@/lib/site";
 // 16/0, 海斗榜 31/1, 칼바람 아수라장 25/0, 칼바람 증강 9/0). The home page, the
 // augment list and the tier list therefore carry the searched words. Why the
 // clicks were missing is unverified; this pins the hypothesis' wording only.
-// Bing, report day 2026-11-28, after that wording shipped (2026-11-24): 海斗榜
+// Bing query list in vitals labelled 2026-11-28 (its window is unverified: the
+// rows add up to more than one day), after that wording shipped (2026-11-24): 海斗榜
 // 213/6 and 海克斯大乱斗符文 312/3, while the data searches still drew nothing
 // (海斗数据 255/0, 海克斯大乱斗数据网站 72/0). The tier list, which shows each
 // augment's win and pick rate, now carries those words too; also unverified.
