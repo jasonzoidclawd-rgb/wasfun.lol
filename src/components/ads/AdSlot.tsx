@@ -5,7 +5,7 @@ import { shouldLoadAds } from "@/lib/ads/consent";
 import { track } from "@/lib/analytics";
 import { usePlan } from "@/lib/plans/usePlan";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED;
 const AD_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
@@ -142,6 +142,10 @@ export function AdSlot({
 }) {
   const plan = usePlan();
   const pushed = useRef(false);
+  // The ins gets its `adsbygoogle` class only here: adsbygoogle.push({}) fills
+  // the first unprocessed ins.adsbygoogle in the document, so a hidden slot
+  // carrying the class would take a visible slot's request.
+  const [sized, setSized] = useState(false);
   const slotRef = useRef<HTMLDivElement | null>(null);
   const viewable = useRef(false);
   const visibilityRatio = useRef(0);
@@ -151,8 +155,13 @@ export function AdSlot({
 
   useEffect(() => {
     // A unit hidden at this width (the rail below its breakpoint) has no size
-    // for AdSense to fill; it stays empty rather than logging an error.
-    if (!active || pushed.current || !slotRef.current?.offsetWidth) return;
+    // for AdSense to fill; it never becomes a unit, so it stays empty.
+    if (!active || !slotRef.current?.offsetWidth) return;
+    setSized(true);
+  }, [active]);
+
+  useEffect(() => {
+    if (!active || !sized || pushed.current) return;
     pushed.current = true;
     const scriptId = "adsbygoogle-js";
     if (!document.getElementById(scriptId)) {
@@ -168,7 +177,7 @@ export function AdSlot({
     } catch {
       // AdSense not ready yet; the script's own queue will flush.
     }
-  }, [active]);
+  }, [active, sized]);
 
   useEffect(() => {
     viewable.current = false;
@@ -217,7 +226,7 @@ export function AdSlot({
         <div style={{ width: 300, minHeight: 600 }}>
           {active ? (
             <ins
-              className="adsbygoogle"
+              className={sized ? "adsbygoogle" : undefined}
               style={{ display: "inline-block", width: 300, height: 600 }}
               data-ad-client={AD_CLIENT}
               data-ad-slot={AD_UNIT ?? undefined}
@@ -238,7 +247,7 @@ export function AdSlot({
       <AdLabel shown={shown} />
       <div className={`mx-auto ${minHeight} ${size}`}>
         {active ? (
-          <ins className={`adsbygoogle block ${height} ${size}`} data-ad-client={AD_CLIENT} data-ad-slot={AD_UNIT ?? undefined} />
+          <ins className={`${sized ? "adsbygoogle " : ""}block ${height} ${size}`} data-ad-client={AD_CLIENT} data-ad-slot={AD_UNIT ?? undefined} />
         ) : AD_PREVIEW ? (
           <div className={height}>
             <PreviewBox placement={placement} names={names} />
