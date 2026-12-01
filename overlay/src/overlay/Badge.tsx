@@ -73,9 +73,10 @@ export interface BadgeCombo {
 /**
  * One card's badge: the tier in the site's grade frame and, when the
  * champion's rates are known, its win rate and pick rate at the pick on screen
- * (the all-picks figures when that pick has too few games), each with the way
- * it has moved since the previous release (the all-picks move, in grey when
- * small), and on the best card of the screen the chance a reroll beats it. A card with no grade yet (`tier` null)
+ * (the all-picks figures when that pick has too few games), an all-picks figure
+ * with the way it has moved since the previous release (in grey when small; the
+ * site measures moves over all picks only, so a pick's own figure has no arrow),
+ * and on the best card of the screen below S+ the chance a reroll beats it. A card with no grade yet (`tier` null)
  * gets a grey frame saying data is being collected. A card a reroll has just
  * brought pops in, rolls its letter over and says whether it beats the card it
  * replaced (`swap`). A card that makes one of the champion's best augment
@@ -134,8 +135,10 @@ export function Badge({
   }
   const shown = rate ? pickWinRate(rate, pick) : null;
   const shownPr = rate ? pickPickRate(rate, pick) : null;
-  const wrMove = rate?.wrChange ?? null;
-  const prMove = rate?.prChange ?? null;
+  // The site measures moves over all picks only, so an arrow goes beside a number only when that number is the
+  // all-picks one too; beside a round's own rate it would read as that round's move.
+  const wrMove = shown?.pick === null ? (rate?.wrChange ?? null) : null;
+  const prMove = shownPr?.pick === null ? (rate?.prChange ?? null) : null;
   return (
     <div
       className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}`}

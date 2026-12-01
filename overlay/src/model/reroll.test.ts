@@ -48,8 +48,13 @@ describe("rerollBeatsBest", () => {
     expect(rerollBeatsBest(cards, [null, null, null], pool, rarityOf)).toBeNull();
   });
 
-  it("gives an S+ card nothing to beat", () => {
-    expect(rerollBeatsBest(["top", "low", "mid"], [1, 5, 3], pool, rarityOf)?.up).toBe(0);
+  it("has no number when the best card is already S+: nothing can beat it, so it would always read 0%", () => {
+    expect(rerollBeatsBest(["top", "low", "mid"], [1, 5, 3], pool, rarityOf)).toBeNull();
+  });
+
+  it("keeps a 0% that comes from the pool, below S+", () => {
+    // Best on screen: high (S). Off screen: card-b S, card-c B, low C, mid A — none beats S.
+    expect(rerollBeatsBest(["high", "top", "card-a"], [2, 3, 4], pool, rarityOf)).toEqual({ up: 0, poolSize: 4, best: 0 });
   });
 
   it("has nothing to say when nothing could come up", () => {

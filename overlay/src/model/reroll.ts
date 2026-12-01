@@ -49,8 +49,9 @@ export interface RerollOdds {
 /**
  * `cards`: the slugs on screen; `cardTiers`: the tier each one shows (1 = S+
  * … 5 = C), null for a card without one. `pool`: tier per candidate augment;
- * `rarityOf`: the rarity of every live augment. Null when no card has a tier
- * or nothing could come up.
+ * `rarityOf`: the rarity of every live augment. Null when no card has a tier,
+ * when the best card is already S+ (nothing can beat it, so the number would
+ * always be 0%), or when nothing could come up.
  */
 export function rerollBeatsBest(
   cards: ReadonlyArray<string>,
@@ -64,6 +65,7 @@ export function rerollBeatsBest(
   });
   if (best < 0) return null;
   const bestTier = cardTiers[best] as number;
+  if (bestTier <= 1) return null;
   const rarity = rarityOf.get(cards[best]);
   if (!rarity) return null;
   const shown = new Set(cards);

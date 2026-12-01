@@ -13,6 +13,8 @@ const rate = (over: Partial<AugmentRate> = {}): AugmentRate => ({
   prChange: null,
   ...over,
 });
+/** A card with no round-2 figures, so the badge shows the all-picks rates the moves are measured on. */
+const allPicks = (over: Partial<AugmentRate> = {}) => rate({ picks: {}, prPicks: {}, ...over });
 
 const html = (props: Partial<Parameters<typeof Badge>[0]> = {}) =>
   renderToStaticMarkup(
@@ -44,34 +46,43 @@ describe("Badge", () => {
     expect(html()).not.toContain("stat-change");
   });
 
+  it("never puts the all-picks move beside a round's number", () => {
+    // wrChange / prChange are all-picks moves; 第2輪 54.1% / 9.4% are round 2's own.
+    expect(html({ rate: rate({ wrChange: 1.2, prChange: 0.4 }) })).not.toContain("stat-change");
+    // The pick rate falls back to all picks while the win rate stays round 2's: only the pick rate gets its arrow.
+    const mixed = html({ rate: rate({ prPicks: {}, wrChange: 1.2, prChange: 0.4 }) });
+    expect(mixed.match(/stat-change/g)).toHaveLength(1);
+    expect(mixed).toMatch(/PR<\/span> 11\.5%<span class="chg up stat-change">/);
+  });
+
   it("shows the win rate's move next to the win rate, coloured when it is big enough to read", () => {
-    const up = html({ rate: rate({ wrChange: 1.2 }) });
+    const up = html({ rate: allPicks({ wrChange: 1.2 }) });
     expect(up).toMatch(/chg up stat-change/);
     expect(up).toContain(">1.2<");
-    expect(html({ rate: rate({ wrChange: -0.6 }) })).toMatch(/chg down stat-change/);
-    expect(html({ rate: rate({ wrChange: -0.6 }) })).not.toContain("quiet");
+    expect(html({ rate: allPicks({ wrChange: -0.6 }) })).toMatch(/chg down stat-change/);
+    expect(html({ rate: allPicks({ wrChange: -0.6 }) })).not.toContain("quiet");
   });
 
   it("greys a small move instead of hiding it", () => {
-    const small = html({ rate: rate({ wrChange: 0.3 }) });
+    const small = html({ rate: allPicks({ wrChange: 0.3 }) });
     expect(small).toMatch(/chg up quiet stat-change/);
     expect(small).toContain(">0.3<");
-    expect(html({ rate: rate({ wrChange: -0.4 }) })).toMatch(/chg down quiet stat-change/);
-    expect(html({ rate: rate({ wrChange: 0.02 }) })).toMatch(/chg flat quiet stat-change/);
+    expect(html({ rate: allPicks({ wrChange: -0.4 }) })).toMatch(/chg down quiet stat-change/);
+    expect(html({ rate: allPicks({ wrChange: 0.02 }) })).toMatch(/chg flat quiet stat-change/);
   });
 
   it("shows the pick rate's move next to the pick rate, with its own bar for what is small", () => {
-    const markup = html({ rate: rate({ prChange: 0.4 }) });
-    expect(markup).toMatch(/PR<\/span> 9\.4%<span class="chg up stat-change">/);
+    const markup = html({ rate: allPicks({ prChange: 0.4 }) });
+    expect(markup).toMatch(/PR<\/span> 11\.5%<span class="chg up stat-change">/);
     expect(markup).not.toContain("quiet");
-    expect(html({ rate: rate({ prChange: -0.04 }) })).toMatch(/chg flat quiet stat-change/);
+    expect(html({ rate: allPicks({ prChange: -0.04 }) })).toMatch(/chg flat quiet stat-change/);
     // Rounds to 0.1, as the number beside the arrow reads, yet is under the 0.1 line, so grey.
-    expect(html({ rate: rate({ prChange: -0.06 }) })).toMatch(/chg down quiet stat-change/);
-    expect(html({ rate: rate({ prChange: -0.1 }) })).toMatch(/chg down stat-change/);
+    expect(html({ rate: allPicks({ prChange: -0.06 }) })).toMatch(/chg down quiet stat-change/);
+    expect(html({ rate: allPicks({ prChange: -0.1 }) })).toMatch(/chg down stat-change/);
   });
 
   it("shows both moves side by side", () => {
-    const markup = html({ rate: rate({ wrChange: -1.1, prChange: 2.3 }) });
+    const markup = html({ rate: allPicks({ wrChange: -1.1, prChange: 2.3 }) });
     expect(markup.match(/stat-change/g)).toHaveLength(2);
     expect(markup).toMatch(/chg down stat-change/);
     expect(markup).toMatch(/chg up stat-change/);
