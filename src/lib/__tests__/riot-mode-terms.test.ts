@@ -160,6 +160,13 @@ describe("Riot's mode and augment words", () => {
     });
   }
 
+  // Korean searchers ask for an augment's item build as 템트리 ("간지럼괴물 템트리", "간지럼 괴물 템":
+  // Search Console, 2026-11-30), not 티어; the augment pages show builds on the first screen.
+  test("ko augment pages name the item build the way Korean players search it", () => {
+    const ko = JSON.parse(readFileSync(path.join(process.cwd(), "messages", "ko.json"), "utf8"));
+    for (const key of ["metaDetailTitle", "metaLiveTail", "whoBuildsTitle"]) expect(ko.augments[key], key).toMatch(/템트리/);
+  });
+
   test("every language's overlay page title names the mode", () => {
     for (const file of readdirSync(path.join(process.cwd(), "messages")).filter((name) => name.endsWith(".json"))) {
       const locale = file.replace(/\.json$/, "");
