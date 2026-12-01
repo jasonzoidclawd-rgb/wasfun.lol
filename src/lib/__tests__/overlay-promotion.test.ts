@@ -29,6 +29,20 @@ import { localizedUrl } from "@/lib/site";
 const read = (p: string) => readFileSync(path.join(process.cwd(), p), "utf8");
 const pub = (url: string) => path.join(process.cwd(), "public", url);
 
+/** A WebP file's pixel size, read from its header (lossy VP8, lossless VP8L or extended VP8X). */
+function webpSize(file: string): { width: number; height: number } {
+  const b = readFileSync(file);
+  expect(b.toString("ascii", 0, 4) + b.toString("ascii", 8, 12)).toBe("RIFFWEBP");
+  const chunk = b.toString("ascii", 12, 16);
+  if (chunk === "VP8X") return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+  if (chunk === "VP8L") {
+    const bits = b.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  expect(chunk).toBe("VP8 ");
+  return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+}
+
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
@@ -51,6 +65,12 @@ describe("overlay pictures", () => {
     // the top picture is the game itself, not a rendering
     expect(existsSync(pub(OVERLAY_REAL_SHOT))).toBe(true);
     expect(html.indexOf(OVERLAY_REAL_SHOT)).toBeGreaterThan(-1);
+    // cut down to the overlay so it can be read at the hero's size, not the whole 1920x1080 screen
+    // (the full frame shrank the card to a corner and led with a painted-over chat box), and the
+    // page states the file's real size
+    const { width, height } = webpSize(pub(OVERLAY_REAL_SHOT));
+    expect(width).toBeLessThanOrEqual(800);
+    expect(html).toMatch(new RegExp(`src="${OVERLAY_REAL_SHOT}"[^>]*width="${width}" height="${height}"`));
     expect(html).toContain("realShotCaption");
     // the badge pictures further down are renderings, and say so
     expect(html).toContain('src="/overlay/shots/zh-TW/badge.webp"');
