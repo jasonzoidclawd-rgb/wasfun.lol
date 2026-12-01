@@ -5,6 +5,7 @@ import { ocrAvailabilityFromError } from "../ocrAvailability";
 import { matchAugmentName, normalizeAugmentNameForLookup } from "../scoring/offer-lookup";
 import type { OverlayAugmentLookup } from "../scoring/offer-lookup";
 import { useLatest } from "./hooks";
+import { nextReadToLog, offerReadEntry } from "./readLog";
 import {
   CLOSED_PICK,
   EMPTY_TRACKER,
@@ -121,6 +122,8 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
     let openedAt = 0;
     // Looks in a row at another screen (a stat anvil) while an offer is shown.
     let otherLooks = 0;
+    // The last look written to the local read log (offer_reads.rs).
+    let lastLoggedRead: string | null = null;
     const nextDelay = () => scanDelay(pick, shown.length > 0, performance.now() - openedAt);
 
     const pass = async () => {
@@ -216,6 +219,15 @@ export function useAugmentScan(options: ScanOptions): AugmentScan {
           setCardsAt(Date.now());
           const unknown = slots ? slots.indexOf(null) : -1;
           setUnknownRegion(unknown < 0 ? null : unknown);
+        }
+
+        if (pick.open && hasText(read)) {
+          const entry = offerReadEntry(read, matched, onScreen, tracker.key, shownSlots);
+          const logged = nextReadToLog(entry, lastLoggedRead);
+          if (logged) {
+            lastLoggedRead = logged.key;
+            invoke("log_offer_read", { entry }).catch(() => {});
+          }
         }
 
         if (captureFrames.current) {
