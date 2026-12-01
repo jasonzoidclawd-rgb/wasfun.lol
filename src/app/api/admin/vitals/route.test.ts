@@ -43,3 +43,46 @@ describe("/api/admin/vitals (the page's numbers as JSON, for Claude's daily read
     expect(body.notes.ownVisits).toBeTruthy();
   });
 });
+
+describe("/api/admin/vitals export token (a saved copy for Claude and Neon without the owner's browser)", () => {
+  const token = "t".repeat(48);
+  const call = async (auth?: string, query = "range=30") => {
+    const { GET } = await import("./route");
+    return GET(new Request(`https://wasfun.lol/api/admin/vitals?${query}`, { headers: auth ? { Authorization: auth } : {} }));
+  };
+
+  it("answers the matching bearer token without a sign-in, never cached", async () => {
+    process.env.WASFUN_VITALS_EXPORT_TOKEN = token;
+    const response = await call(`Bearer ${token}`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(getUser).not.toHaveBeenCalled();
+  });
+
+  it("refuses a wrong token outright, even for a signed-in owner", async () => {
+    process.env.WASFUN_VITALS_EXPORT_TOKEN = token;
+    getUser.mockResolvedValue({ data: { user: { id: "d51341a0-36cb-4b68-9e2c-d7b2020fe483" } }, error: null });
+    expect((await call(`Bearer ${"x".repeat(48)}`)).status).toBe(401);
+    expect((await call(token)).status).toBe(401);
+  });
+
+  it("is off when the server's token is unset or shorter than 32 characters", async () => {
+    getUser.mockResolvedValue({ data: { user: null }, error: null });
+    delete process.env.WASFUN_VITALS_EXPORT_TOKEN;
+    expect((await call("Bearer ")).status).toBe(401);
+    expect((await call(`Bearer ${token}`)).status).toBe(401);
+    process.env.WASFUN_VITALS_EXPORT_TOKEN = "short";
+    expect((await call("Bearer short")).status).toBe(401);
+  });
+
+  it("serves the text copy for Claude or the allowlisted one for Neon", async () => {
+    process.env.WASFUN_VITALS_EXPORT_TOKEN = token;
+    const claude = await call(`Bearer ${token}`, "range=7&format=text");
+    expect(claude.headers.get("content-type")).toContain("text/plain");
+    expect(await claude.text()).toContain("## revenue");
+    const neon = await call(`Bearer ${token}`, "format=text&audience=neon");
+    const text = await neon.text();
+    expect(text).not.toContain("## revenue");
+    expect(text).toContain("audience: neon");
+  });
+});
