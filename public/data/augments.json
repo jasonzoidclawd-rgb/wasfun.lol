@@ -1,6 +1,6 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-11-30T03:04:46.567627+00:00",
+  "scraped_at": "2026-12-01T10:22:02.631673+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -441,7 +441,8 @@
       "description_ru": "Вы получаете @Calc_Vamp@ всестор. вытягивания жизни.",
       "description_vi": "Nhận @Calc_Vamp@ Hút Máu Toàn Phần.",
       "description_tr": "@Calc_Vamp@ Mutlak Sömürü kazanırsın.",
-      "description_pl": "Zyskujesz @Calc_Vamp@ pkt. wszechwampiryzmu."
+      "description_pl": "Zyskujesz @Calc_Vamp@ pkt. wszechwampiryzmu.",
+      "description": "Gain @Calc_Vamp@ Omnivamp."
     },
     {
       "augmentId": "ARAM_Dropkick",
@@ -623,7 +624,8 @@
       "description_ru": "Раз в секунду вы поджигаете (эффект суммируется) враж. чемпионов поблизости, нанося урон, зависящий от вашего макс. здоровья. ЗАДАНИЕ: нанести урон от поджога враж. чемпионам. НАГРАДА: размер и урон области растут (зависит от ур. задания).",
       "description_vi": "Mỗi giây, tạo hiệu ứng Thiêu Đốt cộng dồn lên các tướng địch ở gần, tăng theo Máu Tối Đa của bạn. NHIỆM VỤ: Gây sát thương Thiêu Đốt lên Tướng địch. PHẦN THƯỞNG: Kích thước và sát thương tăng lên với mỗi Cấp Nhiệm Vụ.",
       "description_tr": "Her saniye yakınındaki rakip şampiyonlara birikebilen ve azami canına bağlı olarak hasar veren bir yakma etkisi uygularsın. HEDEF: Rakip şampiyonlara yakma hasarı ver. ÖDÜL: Boyut ve hasar, hedef seviyesi başına artar.",
-      "description_pl": "Co sekundę nakładasz na pobliskich wrogich bohaterów kumulujące się podpalenie, które skaluje się z twoim maksymalnym zdrowiem. ZADANIE: Zadaj wrogim bohaterom obrażenia od podpalenia. NAGRODA: Wraz z każdym poziomem zadania zyskujesz rozmiar i obrażenia."
+      "description_pl": "Co sekundę nakładasz na pobliskich wrogich bohaterów kumulujące się podpalenie, które skaluje się z twoim maksymalnym zdrowiem. ZADANIE: Zadaj wrogim bohaterom obrażenia od podpalenia. NAGRODA: Wraz z każdym poziomem zadania zyskujesz rozmiar i obrażenia.",
+      "description": "Every second, apply a stacking Burn to nearby enemy champions, scaling with your max Health. QUEST: Deal Burn damage to enemy Champions. REWARD: Size and damage increase per Quest Level."
     },
     {
       "augmentId": "ARAM_Quest_VoidImmolation",
@@ -1047,7 +1049,8 @@
       "description_ru": "Ваши умения поджигают цель, нанося периодический урон (эффект суммируется). Ваши эффекты горения сокращают перезарядку базовых умений.",
       "description_vi": "Kỹ Năng của bạn đặt cộng dồn Thiêu Đốt, gây sát thương theo thời gian. Hiệu ứng Thiêu Đốt của bạn sẽ giảm hồi chiêu cho các Kỹ Năng Cơ Bản.",
       "description_tr": "Yeteneklerin zamanla hasar veren ve birikebilen bir yakma etkisi uygular. Uyguladığın yakma etkileri, temel yeteneklerinin bekleme süresini azaltır.",
-      "description_pl": "Twoje umiejętności nakładają kumulujące się Podpalenie, które zadaje obrażenia w czasie. Twoje efekty Podpalenia skracają czas odnowienia twoich umiejętności podstawowych."
+      "description_pl": "Twoje umiejętności nakładają kumulujące się Podpalenie, które zadaje obrażenia w czasie. Twoje efekty Podpalenia skracają czas odnowienia twoich umiejętności podstawowych.",
+      "description": "Your Abilities apply stacking Burn that deals damage over time. Your Burn effects reduce your basic Ability Cooldowns."
     },
     {
       "augmentId": "ARAM_Upgrade_Immolate",
@@ -1587,7 +1590,24 @@
       "description_ru": "Увеличивает дальность атаки на @RangeIncrease@.",
       "description_vi": "Tăng @RangeIncrease@ Tầm Đánh.",
       "description_tr": "@RangeIncrease@ Saldırı Menzili kazanırsın.",
-      "description_pl": "Zyskujesz @RangeIncrease@ jedn. zasięgu ataku."
+      "description_pl": "Zyskujesz @RangeIncrease@ jedn. zasięgu ataku.",
+      "description": "Gain @RangeIncrease@ Attack Range.",
+      "description_values": {
+        "RangeIncrease": {
+          "split": [
+            {
+              "b": [
+                150.0
+              ]
+            },
+            {
+              "b": [
+                100.05
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "augmentId": "ARAM_StackosaurusRex",
@@ -2312,7 +2332,8 @@
       "description_ru": "После казни врагов с помощью пассивного эффекта Сборщика долгов порог казни повышается, и вы получаете дополнительное золото. Вы получаете 250 золота.",
       "description_vi": "Kết liễu kẻ địch bằng Nội Tại của Súng Hải Tặc sẽ tăng ngưỡng kết liễu của nó, đồng thời thưởng thêm Vàng. Nhận 250 Vàng.",
       "description_tr": "Tahsildar'ın pasifiyle rakipleri infaz etmek pasifin infaz eşiğini arttırır ve ilave altın kazandırır. 250 Altın kazanırsın.",
-      "description_pl": "Wykańczanie wrogów efektem biernym Kolekcjonera zwiększa próg wykończenia i zapewnia dodatkowe złoto. Zyskujesz 250 szt. złota."
+      "description_pl": "Wykańczanie wrogów efektem biernym Kolekcjonera zwiększa próg wykończenia i zapewnia dodatkowe złoto. Zyskujesz 250 szt. złota.",
+      "description": "Executing enemies with The Collector's Passive increases its execute threshold and grants bonus Gold. Gain 250 Gold."
     },
     {
       "augmentId": "ARAM_ShadowRunner",
@@ -2673,7 +2694,15 @@
       "description_ru": "Вы получаете @AP@ силы умений.",
       "description_vi": "Nhận @AP@ Sức Mạnh Phép Thuật.",
       "description_tr": "@AP@ Yetenek Gücü kazanırsın.",
-      "description_pl": "Zyskujesz @AP@ pkt. mocy umiejętności."
+      "description_pl": "Zyskujesz @AP@ pkt. mocy umiejętności.",
+      "description_values": {
+        "AP": {
+          "lv": [
+            20.0,
+            80.0
+          ]
+        }
+      }
     },
     {
       "augmentId": "ARAM_SkilledSniper",
@@ -2792,7 +2821,15 @@
       "description_ru": "Повышает урон от предметов и аугментаций на @Calc_Damage_Amp@.",
       "description_vi": "Tăng sát thương từ Trang Bị và Nâng Cấp của bạn thêm @Calc_Damage_Amp@.",
       "description_tr": "Eşya ve eklenti hasarın @Calc_Damage_Amp@ artar.",
-      "description_pl": "Zwiększa obrażenia przedmiotów i ulepszeń o @Calc_Damage_Amp@."
+      "description_pl": "Zwiększa obrażenia przedmiotów i ulepszeń o @Calc_Damage_Amp@.",
+      "description_values": {
+        "Calc_Damage_Amp": {
+          "b": [
+            45.0
+          ],
+          "pct": true
+        }
+      }
     },
     {
       "augmentId": "ARAM_FanTheHammer",
@@ -3528,7 +3565,39 @@
       "description_ru": "Дальность атаки растет на @RangeIncrease@, а скорость атаки – на @ExtraAttackSpeed@, пока действует умение {{SpellName}}.",
       "description_vi": "Tăng @RangeIncrease@ Tầm Đánh và @ExtraAttackSpeed@ Tốc Độ Đánh trong thời gian tác dụng của {{SpellName}}.",
       "description_tr": "{{SpellName}} süresi boyunca @RangeIncrease@ Saldırı Menzili ve @ExtraAttackSpeed@ Saldırı Hızı kazanırsın.",
-      "description_pl": "Zyskujesz @RangeIncrease@ jedn. zasięgu ataku i @ExtraAttackSpeed@ prędkości ataku podczas trwania umiejętności {{SpellName}}."
+      "description_pl": "Zyskujesz @RangeIncrease@ jedn. zasięgu ataku i @ExtraAttackSpeed@ prędkości ataku podczas trwania umiejętności {{SpellName}}.",
+      "description_values": {
+        "RangeIncrease": {
+          "split": [
+            {
+              "b": [
+                150.0
+              ]
+            },
+            {
+              "b": [
+                100.05
+              ]
+            }
+          ]
+        },
+        "ExtraAttackSpeed": {
+          "split": [
+            {
+              "b": [
+                75.0
+              ],
+              "pct": true
+            },
+            {
+              "b": [
+                39.975
+              ],
+              "pct": true
+            }
+          ]
+        }
+      }
     },
     {
       "augmentId": "ARAM_WithHaste",
@@ -3649,7 +3718,23 @@
       "description_ru": "Увеличивает дальность атаки на @RangeIncrease@.",
       "description_vi": "Tăng @RangeIncrease@ Tầm Đánh.",
       "description_tr": "@RangeIncrease@ Saldırı Menzili kazanırsın.",
-      "description_pl": "Zyskujesz @RangeIncrease@ jedn. zasięgu ataku."
+      "description_pl": "Zyskujesz @RangeIncrease@ jedn. zasięgu ataku.",
+      "description_values": {
+        "RangeIncrease": {
+          "split": [
+            {
+              "b": [
+                250.0
+              ]
+            },
+            {
+              "b": [
+                150.0
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "augmentId": "Donation",
@@ -3950,7 +4035,8 @@
       "description_ru": "После рывка или телепортации вы получаете щит.",
       "description_vi": "Nhận 1 Lá Chắn sau khi Lướt Đi hoặc Dịch Chuyển.",
       "description_tr": "Atıldıktan veya yer değiştirdikten sonra bir kalkan kazanırsın.",
-      "description_pl": "Zyskujesz tarczę po doskoku lub mignięciu."
+      "description_pl": "Zyskujesz tarczę po doskoku lub mignięciu.",
+      "description": "Gain a @ShieldAmount@ Shield for 2 seconds after a Dash or Blink (5 seconds Cooldown)."
     },
     {
       "augmentId": "SoulEater",
@@ -4316,7 +4402,8 @@
       "description_ru": "Вы получаете щит прочностью 3 за каждые 1 силы умений. Эффект обновляется после гибели или через 70 сек. после завершения действия щита.",
       "description_vi": "Nhận 3 Lá Chắn với mỗi 1 Sức Mạnh Phép Thuật. Đặt lại khi bị hạ gục hoặc sau 70 giây kể từ khi cạn kiệt.",
       "description_tr": "Sahip olduğun her 1 Yetenek Gücü başına 3 Kalkan kazanırsın. Bu kalkan katledilme halinde veya sona erdikten 70 saniye sonra sıfırlanır.",
-      "description_pl": "Zyskujesz 3 pkt. tarczy za każdy 1 pkt. mocy umiejętności. Resetuje się po śmierci lub 70 sekundach od wyczerpania."
+      "description_pl": "Zyskujesz 3 pkt. tarczy za każdy 1 pkt. mocy umiejętności. Resetuje się po śmierci lub 70 sekundach od wyczerpania.",
+      "description": "Gain 3 Shield for every 1 Ability Power. Resets on death or 70 seconds after depletion."
     },
     {
       "augmentId": "ARAM_Upgrade_ZH",
@@ -4980,7 +5067,8 @@
       "description_ru": "Когда у вас остается менее 50% здоровья, вы восстанавливаете себе 35% от максимального запаса здоровья в течение 3 сек. Обновляется после гибели или через 45 сек.",
       "description_vi": "Khi còn dưới 50% Máu, hồi lại 35% Máu tối đa trong 3 giây. Làm mới khi tử trận hoặc sau mỗi 45 giây.",
       "description_tr": "Canın %50 değerinin altına düştüğünde 3 saniye boyunca azami canının %35 kadarını yenilersin. Bu etki katledilme halinde veya 45 saniyede bir yenilenir.",
-      "description_pl": "Gdy zdrowie spadnie poniżej 50%, leczysz się o 35% maksymalnego zdrowia przez 3 sek. Resetuje się przy śmierci lub co każde 45 sek."
+      "description_pl": "Gdy zdrowie spadnie poniżej 50%, leczysz się o 35% maksymalnego zdrowia przez 3 sek. Resetuje się przy śmierci lub co każde 45 sek.",
+      "description": "When dropping below 50% Health, heal for 35% max Health over 3 seconds. Resets on death or every 45 seconds."
     },
     {
       "augmentId": "TitansPulse",
@@ -5041,7 +5129,21 @@
       "description_ru": "Когда умение {{Spellname}} наносит вражеским чемпионам урон, вы получаете @ARMR_Inc@ брони и сопр. магии.",
       "description_vi": "Khi {{Spellname}} gây sát thương lên tướng địch, nhận @ARMR_Inc@ Giáp và Kháng Phép.",
       "description_tr": "{{Spellname}} ile rakip şampiyonlara hasar verdiğinde @ARMR_Inc@ Zırh ve Büyü Direnci kazanırsın.",
-      "description_pl": "Gdy {{Spellname}} zadaje obrażenia wrogim bohaterom, zyskujesz @ARMR_Inc@ pkt. pancerza i odporności na magię."
+      "description_pl": "Gdy {{Spellname}} zadaje obrażenia wrogim bohaterom, zyskujesz @ARMR_Inc@ pkt. pancerza i odporności na magię.",
+      "description_values": {
+        "ARMR_Inc": {
+          "st": [
+            [
+              1,
+              2.0
+            ],
+            [
+              11,
+              3.0
+            ]
+          ]
+        }
+      }
     },
     {
       "augmentId": "ARAM_LegDay",
@@ -5648,7 +5750,15 @@
       "description_ru": "Ускорение умений, связанных с вращением, выше на 30, они наносят на @SpinDamageAmp@ больше урона. У абс. умений урон еще выше (@SpinDamageAmp_Ult@)",
       "description_vi": "Các Kỹ Năng xoay được tăng 30 Điểm Hồi Kỹ Năng và gây thêm @SpinDamageAmp@ sát thương, tăng lên @SpinDamageAmp_Ult@ cho Chiêu Cuối",
       "description_tr": "Dönme yeteneklerin 30 Yetenek Hızı kazanır ve @SpinDamageAmp@ Hasar daha verir. Artış ultiler için @SpinDamageAmp_Ult@ olur.",
-      "description_pl": "Twoje umiejętności wirujące zyskują 30 jedn. przyspieszenia umiejętności i zadają o @SpinDamageAmp@ więcej obrażeń. Wzrasta do @SpinDamageAmp_Ult@ dla superumiejętności."
+      "description_pl": "Twoje umiejętności wirujące zyskują 30 jedn. przyspieszenia umiejętności i zadają o @SpinDamageAmp@ więcej obrażeń. Wzrasta do @SpinDamageAmp_Ult@ dla superumiejętności.",
+      "description_values": {
+        "SpinDamageAmp": {
+          "b": [
+            30.0
+          ],
+          "pct": true
+        }
+      }
     },
     {
       "augmentId": "BiggestSnowballEver",
@@ -7349,7 +7459,15 @@
       "description_ru": "Поражая вражеского чемпиона умением {{SpellName}}, вы получаете @Calc_Resists@ брони или сопр. магии (зависит от типа урона умения) на 6 сек. Эффект суммируется.",
       "description_vi": "Tấn công tướng địch bằng {{SpellName}} cho bạn @Calc_Resists@ Giáp hoặc Kháng Phép dựa trên loại sát thương mà nó gây ra trong 6 giây. Hiệu ứng này có thể cộng dồn.",
       "description_tr": "Bir rakip şampiyona {{SpellName}} ile saldırmak, hasar türüne göre 6 saniyeliğine @Calc_Resists@ Zırh veya Büyü Direnci kazandırır. Bu etki birikebilir.",
-      "description_pl": "Trafienie wrogiego bohatera umiejętnością {{SpellName}} zapewnia @Calc_Resists@ pkt. pancerza lub odporności na magię, w zależności od typu zadawanych przez niego obrażeń. Efekt trwa 6 sek. Ten efekt może się kumulować."
+      "description_pl": "Trafienie wrogiego bohatera umiejętnością {{SpellName}} zapewnia @Calc_Resists@ pkt. pancerza lub odporności na magię, w zależności od typu zadawanych przez niego obrażeń. Efekt trwa 6 sek. Ten efekt może się kumulować.",
+      "description_values": {
+        "Calc_Resists": {
+          "lv": [
+            7.0,
+            12.0
+          ]
+        }
+      }
     },
     {
       "augmentId": "ARAM_Stats",
@@ -7768,7 +7886,8 @@
       "description_ru": "Автоматически: раз в @Cooldown@ сек. вы запускаете во врага рядом бумеранг.",
       "description_vi": "Tự Động phóng ra 1 boomerang vào 1 tướng địch gần bên sau mỗi @Cooldown@ giây.",
       "description_tr": "Her @Cooldown@ saniyede bir yakınındaki bir rakibe otomatik olarak bumerang gönderirsin.",
-      "description_pl": "Automatycznie ciskasz bumerangiem w pobliskiego wroga co @Cooldown@ sek."
+      "description_pl": "Automatycznie ciskasz bumerangiem w pobliskiego wroga co @Cooldown@ sek.",
+      "description": "Autocast throw a boomerang at a nearby enemy every @Cooldown@s."
     },
     {
       "augmentId": "MercysStrike",
@@ -7829,7 +7948,8 @@
       "description_ru": "При лечении или наложении щита с помощью умения {{SpellName}} дальность атаки и скорость атаки вашей следующей автоатаки растут, она дополнительно наносит маг. урон в размере доли макс. здоровья цели.",
       "description_vi": "Sau khi hồi máu hoặc tạo lá chắn cho đồng minh của bạn bằng {{SpellName}}, các đòn đánh thường tiếp theo của bạn được tăng tầm đánh, tốc độ đánh và gây thêm sát thương phép theo Máu tối đa.",
       "description_tr": "{{SpellName}} ile bir takım arkadaşına iyileştirme veya kalkan etkisi sağladıktan sonraki normal saldırın saldırı menzili ile saldırı hızı kazanır ve hedefin azami canına bağlı olarak ilave büyü hasarı verir.",
-      "description_pl": "Po uleczeniu lub osłonięciu tarczą sojusznika przy użyciu umiejętności {{SpellName}} twoje kolejne ataki podstawowe zyskują zasięg ataku i prędkość ataku oraz zadają dodatkowe obrażenia magiczne zależne od maksymalnego zdrowia."
+      "description_pl": "Po uleczeniu lub osłonięciu tarczą sojusznika przy użyciu umiejętności {{SpellName}} twoje kolejne ataki podstawowe zyskują zasięg ataku i prędkość ataku oraz zadają dodatkowe obrażenia magiczne zależne od maksymalnego zdrowia.",
+      "description": "After healing or shielding your ally with {{SpellName}}, your next basic attack gains attack range, attack speed and deals bonus max Health magic damage."
     },
     {
       "augmentId": "ARAM_CircleofDeath",
@@ -9539,7 +9659,8 @@
       "description_ru": "Применяя абс. умение, вы провоцируете врагов поблизости, а получаемый вами урон снижается. Вы получаете 30 ускорения абс. умения.",
       "description_vi": "Khi sử dụng Chiêu Cuối, bạn Khiêu Khích kẻ địch ở gần và được giảm sát thương nhận vào. Nhận 30 Điểm Hồi Chiêu Cuối.",
       "description_tr": "Ultini kullanmak yakınındaki rakipleri kışkırtır ve sana hasar azaltma sağlar. 30 Ulti Hızı kazanırsın.",
-      "description_pl": "Użycie superumiejętności prowokuje pobliskich wrogów i zapewnia ci zmniejszenie obrażeń. Zyskujesz 30 jedn. przyspieszenia superumiejętności."
+      "description_pl": "Użycie superumiejętności prowokuje pobliskich wrogów i zapewnia ci zmniejszenie obrażeń. Zyskujesz 30 jedn. przyspieszenia superumiejętności.",
+      "description": "Using your Ultimate Taunts nearby enemies and grants you damage reduction. Gain 30 Ultimate Ability Haste."
     },
     {
       "augmentId": "Ability_SelfAOE_DoubleCast",
@@ -10385,7 +10506,15 @@
       "description_ru": "При получении щита вы получаете @AdaptiveAmp@ адаптивной силы на 3 сек. Перезарядка: 5 сек.",
       "description_vi": "Nhận @AdaptiveAmp@ Sức Mạnh Thích Ứng trong 3 giây khi bạn nhận Lá Chắn (5 giây Hồi Chiêu).",
       "description_tr": "Bir kalkan kazandığında 3 saniyeliğine @AdaptiveAmp@ Değişken Kuvvet elde edersin (5 sn. bekleme süresi).",
-      "description_pl": "Gdy otrzymujesz tarczę, zyskujesz @AdaptiveAmp@ pkt. siły adaptacyjnej na 3 sek. (5 sek. czasu odnowienia)."
+      "description_pl": "Gdy otrzymujesz tarczę, zyskujesz @AdaptiveAmp@ pkt. siły adaptacyjnej na 3 sek. (5 sek. czasu odnowienia).",
+      "description_values": {
+        "AdaptiveAmp": {
+          "lv": [
+            40.0,
+            100.0
+          ]
+        }
+      }
     },
     {
       "augmentId": "ARAM_Terror",
@@ -11062,7 +11191,25 @@
       "description_ru": "Ваше макс. здоровье падает на 30%. Вы дополнительно наносите @TrueDamagePercSplit@ ед. чист. урона.",
       "description_vi": "Giảm Máu Tối Đa đi 30%. Gây thêm @TrueDamagePercSplit@ sát thương dưới dạng sát thương chuẩn.",
       "description_tr": "Azami canın %30 azalır. Fazladan @TrueDamagePercSplit@ Gerçek Hasar verirsin.",
-      "description_pl": "Zmniejsza maksymalne zdrowie o 30%. Zadaje dodatkowo @TrueDamagePercSplit@ obrażeń jako obrażenia nieuchronne."
+      "description_pl": "Zmniejsza maksymalne zdrowie o 30%. Zadaje dodatkowo @TrueDamagePercSplit@ obrażeń jako obrażenia nieuchronne.",
+      "description_values": {
+        "TrueDamagePercSplit": {
+          "split": [
+            {
+              "b": [
+                25.0
+              ],
+              "pct": true
+            },
+            {
+              "b": [
+                15.0
+              ],
+              "pct": true
+            }
+          ]
+        }
+      }
     },
     {
       "augmentId": "ChainReaction",
@@ -12080,7 +12227,15 @@
       "description_ru": "Ваши крит. удары накладывают эффекты при попадании повторно. Вы получаете @Calc_Crit_Chance@ шанса крит. удара.",
       "description_vi": "Đòn Chí Mạng của bạn áp dụng hiệu ứng Đòn Đánh thêm một lần nữa. Nhận @Calc_Crit_Chance@ Tỉ Lệ Chí Mạng.",
       "description_tr": "Kritik vuruşların isabet etkilerini bir kez daha uygular. @Calc_Crit_Chance@ Kritik Vuruş İhtimali kazanırsın.",
-      "description_pl": "Twoje trafienia krytyczne nakładają efekty przy trafieniu jeszcze raz. Zyskujesz @Calc_Crit_Chance@ szansy na trafienie krytyczne."
+      "description_pl": "Twoje trafienia krytyczne nakładają efekty przy trafieniu jeszcze raz. Zyskujesz @Calc_Crit_Chance@ szansy na trafienie krytyczne.",
+      "description_values": {
+        "Calc_Crit_Chance": {
+          "b": [
+            25.0
+          ],
+          "pct": true
+        }
+      }
     },
     {
       "augmentId": "Dropybara_Active",
@@ -16704,7 +16859,30 @@
       "description_ru": "Вы получаете @Gold@. Игнорирование боли от Танца смерти усилено (до @RangeMeleeSplitTT@ от полученного урона). Вы мгновенно восстанавливаете больше здоровья при участии в убийстве.",
       "description_vi": "Nhận @Gold@. Chịu Đòn của Vũ Điệu Tử Thần tăng thành @RangeMeleeSplitTT@ sát thương nhận vào và hồi nhiều Máu hơn ngay lập tức khi tham gia hạ gục.",
       "description_tr": "@Gold@ Altın kazanırsın. Ölümün Dansı'nın Sık Dişini @RangeMeleeSplitTT@ Hasara yükselir ve bir rakibi katlettiğinde anında daha fazla can yeniler.",
-      "description_pl": "Zyskaj @Gold@. Ignorowanie Bólu Tańca Śmierci jest wzmocnione: @RangeMeleeSplitTT@ otrzymanych obrażeń jest zadawane z czasem i leczysz się o większą ilość natychmiast po wzięciu udziału w zabójstwie."
+      "description_pl": "Zyskaj @Gold@. Ignorowanie Bólu Tańca Śmierci jest wzmocnione: @RangeMeleeSplitTT@ otrzymanych obrażeń jest zadawane z czasem i leczysz się o większą ilość natychmiast po wzięciu udziału w zabójstwie.",
+      "description_values": {
+        "Gold": {
+          "b": [
+            250.0
+          ]
+        },
+        "RangeMeleeSplitTT": {
+          "split": [
+            {
+              "b": [
+                40.0
+              ],
+              "pct": true
+            },
+            {
+              "b": [
+                15.0
+              ],
+              "pct": true
+            }
+          ]
+        }
+      }
     },
     {
       "augmentId": "Upgrade_Ravenous",
@@ -16820,7 +16998,25 @@
       "description_ru": "Перезарядка Расколотого неба для каждой цели сокращается до @PerTargetCooldown@ сек., а его эффект восстанавливает вам @MissingHealthRatio@ от недост. здоровья. Вы получаете @Gold@ золота.",
       "description_vi": "Giảm hồi chiêu trên mỗi mục tiêu của Giáo Thiên Ly xuống còn @PerTargetCooldown@ giây và hồi máu cho bạn bằng @MissingHealthRatio@ lượng máu đã mất. Nhận @Gold@ Vàng.",
       "description_tr": "Yarık Gökyüzü'nün hedef başına bekleme süresi azalarak @PerTargetCooldown@ saniye olur ve seni eksik canının @MissingHealthRatio@ kadarına eşdeğer miktarda iyileştirir. @Gold@ Altın kazanırsın.",
-      "description_pl": "Skróć czas odnowienia Rozdartego Nieba na każdy cel do @PerTargetCooldown@ sek. i ulecz się o @MissingHealthRatio@ brakującego zdrowia. Zyskujesz @Gold@ szt. złota."
+      "description_pl": "Skróć czas odnowienia Rozdartego Nieba na każdy cel do @PerTargetCooldown@ sek. i ulecz się o @MissingHealthRatio@ brakującego zdrowia. Zyskujesz @Gold@ szt. złota.",
+      "description_values": {
+        "PerTargetCooldown": {
+          "b": [
+            5.0
+          ]
+        },
+        "MissingHealthRatio": {
+          "b": [
+            9.0
+          ],
+          "pct": true
+        },
+        "Gold": {
+          "b": [
+            500.0
+          ]
+        }
+      }
     },
     {
       "augmentId": "ArcaneAxiom",
@@ -17430,7 +17626,8 @@
       "description_ru": "При лечении союзных чемпионов или наложении на них щитов вы собираете бабочек. Когда собрано @MaxButterfly@, при нанесении урона враж. чемпиону вы выпустите в него всех бабочек, нанеся маг. урон.",
       "description_vi": "Hồi Máu hoặc Tạo Lá Chắn cho tướng đồng minh sẽ thu hút Bướm. Sau khi thu hút @MaxButterfly@ con Bướm, gây sát thương lên tướng địch sẽ phóng toàn bộ lượng Bướm vào mục tiêu, gây Sát Thương Phép.",
       "description_tr": "Takım arkadaşlarını iyileştirmek veya onlara kalkan sağlamak kelebek biriktirir. @MaxButterfly@ kelebeğe ulaşıldığında bir rakip şampiyona hasar vermek tüm kelebekleri ona göndererek büyü hasarı verir.",
-      "description_pl": "Leczenie lub nakładanie tarcz na sojuszniczych bohaterów zbiera motyle. Po zebraniu @MaxButterfly@ motyli zadanie obrażeń wrogiemu bohaterowi wystrzeliwuje je wszystkie, zadając mu obrażenia magiczne."
+      "description_pl": "Leczenie lub nakładanie tarcz na sojuszniczych bohaterów zbiera motyle. Po zebraniu @MaxButterfly@ motyli zadanie obrażeń wrogiemu bohaterowi wystrzeliwuje je wszystkie, zadając mu obrażenia magiczne.",
+      "description": "Healing or Shielding allied champions gathers Butterflies around you. After collecting @MaxButterfly@ Butterflies, damaging an enemy champion fires all of them each dealing @SingleFireDamage@ Magic damage with subsequent hits dealing @RepeatDamageMod@ damage."
     },
     {
       "augmentId": "FlowOfSpirit",
@@ -17918,7 +18115,15 @@
       "description_ru": "Умение {{SpellName}} может наносить крит. урон. Вы получаете @CritChance@ шанса крит. удара.",
       "description_vi": "{{SpellName}} có thể Chí Mạng. Nhận @CritChance@ Tỉ Lệ Chí Mạng.",
       "description_tr": "{{SpellName}}, kritik vuruş yapabilir. @CritChance@ Kritik Vuruş İhtimali kazanırsın.",
-      "description_pl": "{{SpellName}} może trafić krytycznie. Zyskujesz @CritChance@ szansy na trafienie krytyczne."
+      "description_pl": "{{SpellName}} może trafić krytycznie. Zyskujesz @CritChance@ szansy na trafienie krytyczne.",
+      "description_values": {
+        "CritChance": {
+          "b": [
+            25.0
+          ],
+          "pct": true
+        }
+      }
     },
     {
       "augmentId": "LichBrain",
@@ -18833,7 +19038,14 @@
       "description_ru": "Вы получаете @UltimateHaste@ ускорения абс. умения.",
       "description_vi": "Nhận @UltimateHaste@ Điểm Hồi Chiêu Cuối.",
       "description_tr": "@UltimateHaste@ Ulti Hızı kazanırsın.",
-      "description_pl": "Zyskujesz @UltimateHaste@ jedn. przyspieszenia superumiejętności."
+      "description_pl": "Zyskujesz @UltimateHaste@ jedn. przyspieszenia superumiejętności.",
+      "description_values": {
+        "UltimateHaste": {
+          "b": [
+            50.0
+          ]
+        }
+      }
     },
     {
       "augmentId": "Upgrade_Stormsurge",
@@ -18894,7 +19106,14 @@
       "description_ru": "Порыв Штормового прилива взрывается, всегда накрывая область и нанося врагам в ней маг. урон, зависящий от макс. здоровья. Задетые изнач. взрывом чемпионы получают метку Порыва. Вы получаете @Gold@ золота.",
       "description_vi": "Gió Giật của Quyền Trượng Bão Tố giờ sẽ luôn phát nổ trong một khu vực, gây sát thương phép theo Máu tối đa. Tướng địch trúng vụ nổ ban đầu sẽ bị Gió Giật đánh dấu. Nhận @Gold@ Vàng.",
       "description_tr": "Yıldırım Asası'nın Bora etkisi artık her zaman bir alanda patlayarak büyü hasarı verir. İlk patlamadan isabet alan rakip şampiyonlar Bora ile işaretlenir. @Gold@ Altın kazanırsın.",
-      "description_pl": "Nawałnica Przepływu Burzy teraz zawsze wybucha na obszarze, zadając obrażenia magiczne zależne od maksymalnego zdrowia. Bohaterowie trafieni pierwszą eksplozją zostają oznaczeni Nawałnicą. Zyskujesz @Gold@ szt. złota."
+      "description_pl": "Nawałnica Przepływu Burzy teraz zawsze wybucha na obszarze, zadając obrażenia magiczne zależne od maksymalnego zdrowia. Bohaterowie trafieni pierwszą eksplozją zostają oznaczeni Nawałnicą. Zyskujesz @Gold@ szt. złota.",
+      "description_values": {
+        "Gold": {
+          "b": [
+            500.0
+          ]
+        }
+      }
     },
     {
       "augmentId": "WeaponOfDestiny",

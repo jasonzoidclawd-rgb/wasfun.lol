@@ -1,6 +1,6 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-11-30T03:04:54.157740+00:00",
+  "scraped_at": "2026-12-01T10:22:16.518896+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -3589,48 +3589,6 @@
     },
     {
       "champion": "amumu",
-      "augment": "Back To Basics",
-      "augmentSlug": "back-to-basics",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Biggest Snowball Ever",
-      "augmentSlug": "biggest-snowball-ever",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Bread And Butter",
-      "augmentSlug": "bread-and-butter",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Bread and Cheese",
-      "augmentSlug": "bread-and-cheese",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Bread And Jam",
-      "augmentSlug": "bread-and-jam",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Eureka",
-      "augmentSlug": "eureka",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
       "tier": "S",
@@ -3638,17 +3596,10 @@
     },
     {
       "champion": "amumu",
-      "augment": "Holy Snowball",
-      "augmentSlug": "holy-snowball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "amumu",
@@ -3656,13 +3607,6 @@
       "augmentSlug": "jeweled-gauntlet",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Mad Scientist",
-      "augmentSlug": "mad-scientist",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "amumu",
@@ -3680,13 +3624,6 @@
     },
     {
       "champion": "amumu",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
       "augment": "Phenomenal Evil",
       "augmentSlug": "phenomenal-evil",
       "tier": "S",
@@ -3694,31 +3631,10 @@
     },
     {
       "champion": "amumu",
-      "augment": "Pinball",
-      "augmentSlug": "pinball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Purist - Caster",
-      "augmentSlug": "purist-caster",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
       "augment": "Searing Dawn",
       "augmentSlug": "searing-dawn",
       "tier": "S",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Snowday",
-      "augmentSlug": "snowday",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "amumu",
@@ -3757,13 +3673,6 @@
     },
     {
       "champion": "amumu",
-      "augment": "Ultimate Awakening",
-      "augmentSlug": "ultimate-awakening",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
@@ -3771,9 +3680,37 @@
     },
     {
       "champion": "amumu",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "S",
+      "augment": "Back To Basics",
+      "augmentSlug": "back-to-basics",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Biggest Snowball Ever",
+      "augmentSlug": "biggest-snowball-ever",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Bread And Butter",
+      "augmentSlug": "bread-and-butter",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Bread and Cheese",
+      "augmentSlug": "bread-and-cheese",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Bread And Jam",
+      "augmentSlug": "bread-and-jam",
+      "tier": "A",
       "ref": "mechanical:ability_haste"
     },
     {
@@ -3799,10 +3736,52 @@
     },
     {
       "champion": "amumu",
+      "augment": "Eureka",
+      "augmentSlug": "eureka",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
       "augment": "Guilty Pleasure",
       "augmentSlug": "guilty-pleasure",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Holy Snowball",
+      "augmentSlug": "holy-snowball",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Mad Scientist",
+      "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Pinball",
+      "augmentSlug": "pinball",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Purist - Caster",
+      "augmentSlug": "purist-caster",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "amumu",
@@ -3817,6 +3796,13 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Snowday",
+      "augmentSlug": "snowday",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "amumu",
@@ -3845,6 +3831,20 @@
       "augmentSlug": "totentanz",
       "tier": "A",
       "ref": "mechanical:execute"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Ultimate Awakening",
+      "augmentSlug": "ultimate-awakening",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "amumu",
@@ -6914,31 +6914,10 @@
     },
     {
       "champion": "azir",
-      "augment": "From Downtown",
-      "augmentSlug": "from-downtown",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "azir",
       "augment": "Group Hug",
       "augmentSlug": "group-hug",
       "tier": "S",
       "ref": "ability-fit:E"
-    },
-    {
-      "champion": "azir",
-      "augment": "Infernal Conduit",
-      "augmentSlug": "infernal-conduit",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "azir",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
     },
     {
       "champion": "azir",
@@ -6949,20 +6928,6 @@
     },
     {
       "champion": "azir",
-      "augment": "Phenomenal Evil",
-      "augmentSlug": "phenomenal-evil",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "azir",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "azir",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -6970,31 +6935,10 @@
     },
     {
       "champion": "azir",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "azir",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q"
-    },
-    {
-      "champion": "azir",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "azir",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
     },
     {
       "champion": "azir",
@@ -7362,6 +7306,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
+      "tier": "B",
+      "ref": "mechanical:lifesteal"
+    },
+    {
+      "champion": "azir",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "B",
@@ -7453,6 +7404,13 @@
     },
     {
       "champion": "azir",
+      "augment": "From Downtown",
+      "augmentSlug": "from-downtown",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
       "augment": "Get Jinxed",
       "augmentSlug": "get-jinxed",
       "tier": "C",
@@ -7488,6 +7446,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Infernal Conduit",
+      "augmentSlug": "infernal-conduit",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -7497,6 +7462,13 @@
       "champion": "azir",
       "augment": "Marksmage",
       "augmentSlug": "marksmage",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
+      "augment": "Master of Duality",
+      "augmentSlug": "master-of-duality",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -7558,6 +7530,13 @@
     },
     {
       "champion": "azir",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
       "augment": "The Boom and the Bass",
       "augmentSlug": "the-boom-and-the-bass",
       "tier": "C",
@@ -7567,6 +7546,13 @@
       "champion": "azir",
       "augment": "Tickle Monster",
       "augmentSlug": "tickle-monster",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -24011,14 +23997,7 @@
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
       "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Infernal Conduit",
-      "augmentSlug": "infernal-conduit",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
+      "ref": "ability-fit:W/E"
     },
     {
       "champion": "heimerdinger",
@@ -24036,31 +24015,10 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Phenomenal Evil",
-      "augmentSlug": "phenomenal-evil",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "heimerdinger",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
       "ref": "ability-fit:W/E"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
@@ -24071,59 +24029,10 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Back To Basics",
-      "augmentSlug": "back-to-basics",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Biggest Snowball Ever",
-      "augmentSlug": "biggest-snowball-ever",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
       "augment": "Blue Barrier",
       "augmentSlug": "blue-barrier",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Bread And Butter",
-      "augmentSlug": "bread-and-butter",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Bread and Cheese",
-      "augmentSlug": "bread-and-cheese",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Bread And Jam",
-      "augmentSlug": "bread-and-jam",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "heimerdinger",
@@ -24134,13 +24043,6 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Eureka",
-      "augmentSlug": "eureka",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
       "augment": "Fruitify",
       "augmentSlug": "fruitify",
       "tier": "A",
@@ -24148,17 +24050,10 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Holy Snowball",
-      "augmentSlug": "holy-snowball",
+      "augment": "Infernal Conduit",
+      "augmentSlug": "infernal-conduit",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Infinite Recursion",
-      "augmentSlug": "infinite-recursion",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
@@ -24169,20 +24064,6 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Mad Scientist",
-      "augmentSlug": "mad-scientist",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "A",
@@ -24190,45 +24071,24 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Pinball",
-      "augmentSlug": "pinball",
+      "augment": "Phenomenal Evil",
+      "augmentSlug": "phenomenal-evil",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
-      "augment": "Purist - Caster",
-      "augmentSlug": "purist-caster",
+      "augment": "Searing Dawn",
+      "augmentSlug": "searing-dawn",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
-      "augment": "Pursuit of Haste",
-      "augmentSlug": "pursuit-of-haste",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Recursion",
-      "augmentSlug": "recursion",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Shrink Engine",
-      "augmentSlug": "shrink-engine",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Snowday",
-      "augmentSlug": "snowday",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
@@ -24239,24 +24099,17 @@
     },
     {
       "champion": "heimerdinger",
-      "augment": "Ultimate Awakening",
-      "augmentSlug": "ultimate-awakening",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "With Haste",
-      "augmentSlug": "with-haste",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "heimerdinger",
@@ -24309,8 +24162,22 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "heimerdinger",
+      "augment": "Pursuit of Haste",
+      "augmentSlug": "pursuit-of-haste",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -24596,6 +24463,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "Purist - Caster",
+      "augmentSlug": "purist-caster",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Rejuvenation",
       "augmentSlug": "rejuvenation",
       "tier": "C",
@@ -24710,6 +24584,13 @@
       "champion": "heimerdinger",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "heimerdinger",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },
@@ -28929,87 +28810,10 @@
     },
     {
       "champion": "jhin",
-      "augment": "Back To Basics",
-      "augmentSlug": "back-to-basics",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Biggest Snowball Ever",
-      "augmentSlug": "biggest-snowball-ever",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Bread And Butter",
-      "augmentSlug": "bread-and-butter",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Bread and Cheese",
-      "augmentSlug": "bread-and-cheese",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Bread And Jam",
-      "augmentSlug": "bread-and-jam",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Eureka",
-      "augmentSlug": "eureka",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
       "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Holy Snowball",
-      "augmentSlug": "holy-snowball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Infernal Conduit",
-      "augmentSlug": "infernal-conduit",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Infinite Recursion",
-      "augmentSlug": "infinite-recursion",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Mad Scientist",
-      "augmentSlug": "mad-scientist",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
+      "ref": "ability-fit:W"
     },
     {
       "champion": "jhin",
@@ -29020,69 +28824,6 @@
     },
     {
       "champion": "jhin",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Phenomenal Evil",
-      "augmentSlug": "phenomenal-evil",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Pinball",
-      "augmentSlug": "pinball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Purist - Caster",
-      "augmentSlug": "purist-caster",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Pursuit of Haste",
-      "augmentSlug": "pursuit-of-haste",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Recursion",
-      "augmentSlug": "recursion",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Shrink Engine",
-      "augmentSlug": "shrink-engine",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Snowday",
-      "augmentSlug": "snowday",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
@@ -29090,59 +28831,10 @@
     },
     {
       "champion": "jhin",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Tank It Or Leave It",
-      "augmentSlug": "tank-it-or-leave-it",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
       "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Ultimate Awakening",
-      "augmentSlug": "ultimate-awakening",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "jhin",
-      "augment": "With Haste",
-      "augmentSlug": "with-haste",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "jhin",
@@ -29279,6 +28971,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Infernal Conduit",
+      "augmentSlug": "infernal-conduit",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "jhin",
       "augment": "Juiced",
       "augmentSlug": "juiced",
       "tier": "A",
@@ -29314,6 +29013,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "Master of Duality",
+      "augmentSlug": "master-of-duality",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
       "augment": "Mercy's Strike",
       "augmentSlug": "mercys-strike",
       "tier": "A",
@@ -29328,6 +29034,20 @@
     },
     {
       "champion": "jhin",
+      "augment": "Phenomenal Evil",
+      "augmentSlug": "phenomenal-evil",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Purist - Caster",
+      "augmentSlug": "purist-caster",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jhin",
       "augment": "Reload",
       "augmentSlug": "reload",
       "tier": "A",
@@ -29339,6 +29059,13 @@
       "augmentSlug": "sap-magic",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Searing Dawn",
+      "augmentSlug": "searing-dawn",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "jhin",
@@ -29367,6 +29094,20 @@
       "augmentSlug": "symphony-of-war",
       "tier": "A",
       "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Tank It Or Leave It",
+      "augmentSlug": "tank-it-or-leave-it",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "jhin",
@@ -29405,10 +29146,24 @@
     },
     {
       "champion": "jhin",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "jhin",
       "augment": "Typhoon",
       "augmentSlug": "typhoon",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "jhin",
@@ -29421,6 +29176,13 @@
       "champion": "jhin",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -29517,6 +29279,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "jhin",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "B",
@@ -29533,6 +29302,13 @@
       "champion": "jhin",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "jhin",
+      "augment": "Pursuit of Haste",
+      "augmentSlug": "pursuit-of-haste",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -31855,6 +31631,20 @@
     },
     {
       "champion": "karthus",
+      "augment": "From Downtown",
+      "augmentSlug": "from-downtown",
+      "tier": "S",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Infernal Conduit",
+      "augmentSlug": "infernal-conduit",
+      "tier": "S",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "karthus",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
       "tier": "S",
@@ -31869,10 +31659,31 @@
     },
     {
       "champion": "karthus",
+      "augment": "Phenomenal Evil",
+      "augmentSlug": "phenomenal-evil",
+      "tier": "S",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Searing Dawn",
+      "augmentSlug": "searing-dawn",
+      "tier": "S",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "karthus",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "S",
       "ref": "ability-fit:E"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "S",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "karthus",
@@ -31883,52 +31694,150 @@
     },
     {
       "champion": "karthus",
-      "augment": "From Downtown",
-      "augmentSlug": "from-downtown",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Infernal Conduit",
-      "augmentSlug": "infernal-conduit",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Phenomenal Evil",
-      "augmentSlug": "phenomenal-evil",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "A",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "karthus",
       "augment": "Twin Fire",
       "augmentSlug": "twin-fire",
-      "tier": "A",
+      "tier": "S",
       "ref": "mechanical:on_cast"
     },
     {
       "champion": "karthus",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "A",
+      "tier": "S",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Back To Basics",
+      "augmentSlug": "back-to-basics",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Biggest Snowball Ever",
+      "augmentSlug": "biggest-snowball-ever",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Bread And Butter",
+      "augmentSlug": "bread-and-butter",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Bread and Cheese",
+      "augmentSlug": "bread-and-cheese",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Bread And Jam",
+      "augmentSlug": "bread-and-jam",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Eureka",
+      "augmentSlug": "eureka",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Holy Snowball",
+      "augmentSlug": "holy-snowball",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Infinite Recursion",
+      "augmentSlug": "infinite-recursion",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Mad Scientist",
+      "augmentSlug": "mad-scientist",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Pinball",
+      "augmentSlug": "pinball",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Purist - Caster",
+      "augmentSlug": "purist-caster",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Pursuit of Haste",
+      "augmentSlug": "pursuit-of-haste",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Recursion",
+      "augmentSlug": "recursion",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Shrink Engine",
+      "augmentSlug": "shrink-engine",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Snowday",
+      "augmentSlug": "snowday",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Ultimate Awakening",
+      "augmentSlug": "ultimate-awakening",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
+      "augment": "With Haste",
+      "augmentSlug": "with-haste",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "karthus",
@@ -32009,13 +31918,6 @@
     },
     {
       "champion": "karthus",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "karthus",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "B",
@@ -32032,13 +31934,6 @@
       "champion": "karthus",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Pursuit of Haste",
-      "augmentSlug": "pursuit-of-haste",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -81898,41 +81793,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Back To Basics",
-      "augmentSlug": "back-to-basics",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Biggest Snowball Ever",
-      "augmentSlug": "biggest-snowball-ever",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Bread And Butter",
-      "augmentSlug": "bread-and-butter",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Bread and Cheese",
-      "augmentSlug": "bread-and-cheese",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Bread And Jam",
-      "augmentSlug": "bread-and-jam",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
       "tier": "S",
@@ -81940,38 +81800,10 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Eureka",
-      "augmentSlug": "eureka",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
       "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Holy Snowball",
-      "augmentSlug": "holy-snowball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Infernal Conduit",
-      "augmentSlug": "infernal-conduit",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Infinite Recursion",
-      "augmentSlug": "infinite-recursion",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
+      "ref": "ability-fit:Q/W"
     },
     {
       "champion": "velkoz",
@@ -81982,87 +81814,10 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Mad Scientist",
-      "augmentSlug": "mad-scientist",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Multishot",
       "augmentSlug": "multishot",
       "tier": "S",
       "ref": "ability-fit:Q/W"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Phenomenal Evil",
-      "augmentSlug": "phenomenal-evil",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Pinball",
-      "augmentSlug": "pinball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Purist - Caster",
-      "augmentSlug": "purist-caster",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Pursuit of Haste",
-      "augmentSlug": "pursuit-of-haste",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Recursion",
-      "augmentSlug": "recursion",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Shrink Engine",
-      "augmentSlug": "shrink-engine",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Snowday",
-      "augmentSlug": "snowday",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "velkoz",
@@ -82073,13 +81828,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Tripleshot",
       "augmentSlug": "tripleshot",
       "tier": "S",
@@ -82087,45 +81835,10 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Ultimate Awakening",
-      "augmentSlug": "ultimate-awakening",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Vulnerability",
       "augmentSlug": "vulnerability",
       "tier": "S",
       "ref": "mechanical:ability_crit"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "velkoz",
-      "augment": "With Haste",
-      "augmentSlug": "with-haste",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "velkoz",
@@ -82150,6 +81863,20 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Infernal Conduit",
+      "augmentSlug": "infernal-conduit",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Master of Duality",
+      "augmentSlug": "master-of-duality",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Ominous Pact",
       "augmentSlug": "ominous-pact",
       "tier": "A",
@@ -82157,10 +81884,24 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Phenomenal Evil",
+      "augmentSlug": "phenomenal-evil",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Pressure Cooker",
       "augmentSlug": "pressure-cooker",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Searing Dawn",
+      "augmentSlug": "searing-dawn",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "velkoz",
@@ -82185,6 +81926,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Totentanz",
       "augmentSlug": "totentanz",
       "tier": "A",
@@ -82206,10 +81954,31 @@
     },
     {
       "champion": "velkoz",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
+      "tier": "A",
+      "ref": "mechanical:lifesteal"
     },
     {
       "champion": "velkoz",
@@ -82304,6 +82073,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "B",
@@ -82313,6 +82089,13 @@
       "champion": "velkoz",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/W/E/R"
+    },
+    {
+      "champion": "velkoz",
+      "augment": "Pursuit of Haste",
+      "augmentSlug": "pursuit-of-haste",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -83256,115 +83039,10 @@
     },
     {
       "champion": "vi",
-      "augment": "Back To Basics",
-      "augmentSlug": "back-to-basics",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Biggest Snowball Ever",
-      "augmentSlug": "biggest-snowball-ever",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
       "tier": "S",
       "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "vi",
-      "augment": "Dashing",
-      "augmentSlug": "dashing",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Holy Snowball",
-      "augmentSlug": "holy-snowball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Mad Scientist",
-      "augmentSlug": "mad-scientist",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Master of Duality",
-      "augmentSlug": "master-of-duality",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vi",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Pinball",
-      "augmentSlug": "pinball",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Searing Dawn",
-      "augmentSlug": "searing-dawn",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vi",
-      "augment": "Shrink Engine",
-      "augmentSlug": "shrink-engine",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "Take'em Down Down Down",
-      "augmentSlug": "takeem-down-down-down",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vi",
-      "augment": "Twin Fire",
-      "augmentSlug": "twin-fire",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vi",
-      "augment": "Upgrade Ravenous Hydra",
-      "augmentSlug": "upgrade-ravenous-hydra",
-      "tier": "S",
-      "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "vi",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "vi",
-      "augment": "With Haste",
-      "augmentSlug": "with-haste",
-      "tier": "S",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "vi",
@@ -83428,6 +83106,13 @@
       "augmentSlug": "cruelty",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
+    },
+    {
+      "champion": "vi",
+      "augment": "Dashing",
+      "augmentSlug": "dashing",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vi",
@@ -83543,6 +83228,13 @@
     },
     {
       "champion": "vi",
+      "augment": "Holy Snowball",
+      "augmentSlug": "holy-snowball",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "vi",
       "augment": "Juiced",
       "augmentSlug": "juiced",
       "tier": "A",
@@ -83578,6 +83270,13 @@
     },
     {
       "champion": "vi",
+      "augment": "Master of Duality",
+      "augmentSlug": "master-of-duality",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
       "augment": "Mercy's Strike",
       "augmentSlug": "mercys-strike",
       "tier": "A",
@@ -83589,6 +83288,13 @@
       "augmentSlug": "mystic-punch",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "A",
+      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "vi",
@@ -83638,6 +83344,13 @@
       "augmentSlug": "sap-magic",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "Searing Dawn",
+      "augmentSlug": "searing-dawn",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "vi",
@@ -83704,6 +83417,13 @@
     },
     {
       "champion": "vi",
+      "augment": "Take'em Down Down Down",
+      "augmentSlug": "takeem-down-down-down",
+      "tier": "A",
+      "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
       "augment": "Tap Dancer",
       "augmentSlug": "tap-dancer",
       "tier": "A",
@@ -83746,10 +83466,24 @@
     },
     {
       "champion": "vi",
+      "augment": "Twin Fire",
+      "augmentSlug": "twin-fire",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "vi",
       "augment": "Typhoon",
       "augmentSlug": "typhoon",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "Upgrade Ravenous Hydra",
+      "augmentSlug": "upgrade-ravenous-hydra",
+      "tier": "A",
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "vi",
@@ -83762,6 +83496,13 @@
       "champion": "vi",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vi",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -95716,41 +95457,6 @@
     },
     {
       "champion": "zyra",
-      "augment": "Back To Basics",
-      "augmentSlug": "back-to-basics",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Biggest Snowball Ever",
-      "augmentSlug": "biggest-snowball-ever",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Bread And Butter",
-      "augmentSlug": "bread-and-butter",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Bread and Cheese",
-      "augmentSlug": "bread-and-cheese",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Bread And Jam",
-      "augmentSlug": "bread-and-jam",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
       "tier": "A",
@@ -95772,13 +95478,6 @@
     },
     {
       "champion": "zyra",
-      "augment": "Eureka",
-      "augmentSlug": "eureka",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Guilty Pleasure",
       "augmentSlug": "guilty-pleasure",
       "tier": "A",
@@ -95786,38 +95485,10 @@
     },
     {
       "champion": "zyra",
-      "augment": "Holy Snowball",
-      "augmentSlug": "holy-snowball",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Infinite Recursion",
-      "augmentSlug": "infinite-recursion",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Mad Scientist",
-      "augmentSlug": "mad-scientist",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "One Hit Wonder",
-      "augmentSlug": "one-hit-wonder",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
+      "ref": "mechanical:on_cast"
     },
     {
       "champion": "zyra",
@@ -95828,38 +95499,10 @@
     },
     {
       "champion": "zyra",
-      "augment": "Pinball",
-      "augmentSlug": "pinball",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Purist - Caster",
-      "augmentSlug": "purist-caster",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Pursuit of Haste",
-      "augmentSlug": "pursuit-of-haste",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Recursion",
-      "augmentSlug": "recursion",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "zyra",
@@ -95870,24 +95513,10 @@
     },
     {
       "champion": "zyra",
-      "augment": "Shrink Engine",
-      "augmentSlug": "shrink-engine",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Slap Around",
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Snowday",
-      "augmentSlug": "snowday",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "zyra",
@@ -95902,13 +95531,6 @@
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Spin To Win",
-      "augmentSlug": "spin-to-win",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "zyra",
@@ -95940,31 +95562,10 @@
     },
     {
       "champion": "zyra",
-      "augment": "Ultimate Awakening",
-      "augmentSlug": "ultimate-awakening",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
       "augment": "Upgrade Ravenous Hydra",
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Weapon of Destiny",
-      "augmentSlug": "weapon-of-destiny",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "zyra",
-      "augment": "With Haste",
-      "augmentSlug": "with-haste",
-      "tier": "A",
-      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "zyra",
@@ -96017,6 +95618,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "One Hit Wonder",
+      "augmentSlug": "one-hit-wonder",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "zyra",
       "augment": "Overflow",
       "augmentSlug": "overflow",
       "tier": "B",
@@ -96026,6 +95634,13 @@
       "champion": "zyra",
       "augment": "Overloaded",
       "augmentSlug": "overloaded",
+      "tier": "B",
+      "ref": "ability-fit:Q/E/R"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Pursuit of Haste",
+      "augmentSlug": "pursuit-of-haste",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -96276,6 +95891,13 @@
     },
     {
       "champion": "zyra",
+      "augment": "Purist - Caster",
+      "augmentSlug": "purist-caster",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zyra",
       "augment": "Rejuvenation",
       "augmentSlug": "rejuvenation",
       "tier": "C",
@@ -96376,6 +95998,13 @@
       "champion": "zyra",
       "augment": "Urf's Champion",
       "augmentSlug": "quest-urfs-champion",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zyra",
+      "augment": "Weapon of Destiny",
+      "augmentSlug": "weapon-of-destiny",
       "tier": "C",
       "ref": "mechanical:attack_speed"
     },

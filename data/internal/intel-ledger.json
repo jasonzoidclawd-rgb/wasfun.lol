@@ -41,6 +41,73 @@
    "related": []
   },
   {
+   "id": "creator:aram-snowball-ZifLP5YKW-g-steadfaster-armor-scaling",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "亦加堅定在低血時把額外雙抗提高 32%，會一起放大裝甲衝擊和豪豬的傷害，鎚石靠這組合打人。",
+   "patch": "26.23",
+   "augment": "steadfaster-presence",
+   "champion": "thresh",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=ZifLP5YKW-g",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json steadfaster-presence (16%, doubled to 32% below 40% health), armored-impact (+220% bonus armor), porcupine (+125% bonus armor + 125% bonus MR)",
+     "note": "32% 和卡面低於 40% 生命時的數字一致；兩張傷害卡都吃額外護甲，所以會一起放大。標題另寫的 +25% 來源不明（缺口）。韓文由我們讀，無母語校對；影片 15 分鐘語音沒讀，這條來自標題"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:aram-snowball-iyOm9zGc10I-skarner-crimson-cobalt-ethereal",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "斯卡納拿血色鈷石綁 W（壁壘波動）再拿幻影武器，技能帶出的攻擊特效也能引爆標記、退 W 冷卻，所以能一直放 W（標題與留言）。",
+   "patch": "26.23",
+   "augment": "crimson-cobalt",
+   "champion": "skarner",
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=iyOm9zGc10I",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json crimson-cobalt / ethereal-weapon wikiDescription; data/internal/cdragon-augment-latest.json",
+     "note": "wiki 寫「下一次普攻」引爆、退總冷卻 65%（cdragon Calc_Cooldown_Refund 0.65）；幻影武器讓技能帶攻擊特效，算不算「普攻」沒資料（缺口）。幻影武器卡面寫每目標 1 秒、cdragon Cooldown 是 1.5（不一致，缺口）。韓文由我們讀，無母語校對；14 分鐘影片的語音沒讀（缺口）。V78"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫「下一次普攻」引爆、退總冷卻 65%（cdragon Calc_Cooldown_Refund 0.65）；幻影武器讓技能帶攻擊特效，算不算「普攻」沒資料（缺口）。幻影武器卡面寫每目標 1 秒、cdragon Cooldown 是 1.5（不一致，缺口）。韓文由我們讀，無母語校對；14 分鐘影片的語音沒讀（缺口）。V78",
+   "predictions": [
+    {
+     "hypothesis": "只有普攻能引爆",
+     "formula": "0",
+     "expected": 0
+    },
+    {
+     "hypothesis": "技能的攻擊特效也能引爆",
+     "formula": "0.65",
+     "expected": 0.65
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:aram-snowball-xArbBCH3cLs-bouncing-bees-tower",
    "bucket": "exploit",
    "kind": "interaction",
@@ -174,7 +241,7 @@
    "id": "creator:erdeng-6aeed79c-bees-onhit-x1-6",
    "bucket": "mechanism",
    "kind": "number",
-   "statement": "小蜜蜂的蜂群在 2 秒內每 0.5 秒以 40% 效果套用攻擊特效，共 4 次，等於攻擊特效傷害 ×1.6；影片以烏迪爾覺醒 Q 的 12% 最大生命物理傷害變成 19.2% 為例。",
+   "statement": "蜜蜂來襲的蜂群在 2 秒內每 0.5 秒以 40% 效果套用攻擊特效，共 4 次，等於攻擊特效傷害 ×1.6；影片以烏迪爾覺醒 Q 的 12% 最大生命物理傷害變成 19.2% 為例。",
    "patch": "26.22",
    "augment": "bees",
    "champion": "udyr",
@@ -207,7 +274,7 @@
    "id": "creator:erdeng-6aeed79c-snowball-triggers-bees",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "雪球（標記）命中敵方英雄也會觸發小蜜蜂；烏迪爾先開覺醒 Q 再丟雪球，蜂群和閃電一起打出爆發。",
+   "statement": "雪球（標記）命中敵方英雄也會觸發蜜蜂來襲；烏迪爾先開覺醒 Q 再丟雪球，蜂群和閃電一起打出爆發。",
    "patch": "26.22",
    "augment": "bees",
    "champion": "udyr",
@@ -221,13 +288,13 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BEES tooltip",
-     "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
+     "note": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿蜜蜂來襲，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢"
     }
    ],
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿小蜜蜂，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢",
+   "test": "卡面寫「下一個命中敵方英雄的技能」，雪球是召喚師技能，資料看不出算不算。自訂遊戲：帶雪球、拿蜜蜂來襲，冷卻好時只用雪球打中英雄，看有沒有丟出蜂巢",
    "predictions": [
     {
      "hypothesis": "雪球算「命中英雄的技能」",
@@ -510,7 +577,7 @@
    "id": "creator:erdeng-6af2cc8a-butterflies-hsp-scaling",
    "bucket": "mechanism",
    "kind": "number",
-   "statement": "每隻蝴蝶的傷害含每 1% 治療與護盾強度 +3 點（基礎 50-100 隨等級）；禁忌雕像每個 8%，出兩個 +48、六個 +144。",
+   "statement": "每隻蝴蝶的傷害含每 1% 治療與護盾強度 +3 點（基礎 50-100 隨等級）；禁忌之像每個 8%，出兩個 +48、六個 +144。",
    "patch": "26.22",
    "augment": "enchanting-butterflies",
    "champion": null,
@@ -765,7 +832,7 @@
    "id": "creator:erdeng-6af577b9-get-jinxed-turn",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "「罪惡快感！」的火箭朝英雄面向前進；用會讓英雄轉身的技能（如俄洛依 Q、E）或跳舞動作，能讓火箭瞬間掉頭。",
+   "statement": "「大鬧一場」的火箭朝英雄面向前進；用會讓英雄轉身的技能（如俄洛依 Q、E）或跳舞動作，能讓火箭瞬間掉頭。",
    "patch": "26.22",
    "augment": "get-jinxed",
    "champion": "illaoi",
@@ -1017,7 +1084,7 @@
    "id": "creator:erdeng-6af96b01-wod-ultra-hydra",
    "bucket": "mechanism",
    "kind": "mechanic",
-   "statement": "終極九頭蛇（任務獎勵）也能成為命定武器。",
+   "statement": "究極九頭蛇（任務獎勵）也能成為命定武器。",
    "patch": "26.22",
    "augment": "weapon-of-destiny",
    "champion": null,
@@ -1972,7 +2039,7 @@
    "id": "creator:erdeng-6b03ec8f-mundo-circle-build",
    "bucket": "meta",
    "kind": "build",
-   "statement": "死亡循環蒙多的核心裝是心之鋼和狂徒，再補振奮盔甲（自身治療 +25%）和深淵面具（附近敵方英雄多受 12% 魔法傷害）。",
+   "statement": "死亡循環蒙多的核心裝是雄心之鋼和狂徒，再補振奮盔甲（自身治療 +25%）和深淵面具（附近敵方英雄多受 12% 魔法傷害）。",
    "patch": "26.23",
    "augment": "circle-of-death",
    "champion": "drmundo",
@@ -2361,7 +2428,7 @@
    "id": "creator:erdeng-6b0935c7-yuumi-circle-build",
    "bucket": "meta",
    "kind": "build",
-   "statement": "死亡循環悠咪先出心之鋼和狂徒（心之鋼 900 生命），第三件振奮盔甲加回血；死亡循環是魔法傷害，所以要補虛空之杖。",
+   "statement": "死亡循環悠咪先出雄心之鋼和狂徒（雄心之鋼 900 生命），第三件振奮盔甲加回血；死亡循環是魔法傷害，所以要補虛空之杖。",
    "patch": "26.23",
    "augment": "circle-of-death",
    "champion": "yuumi",
@@ -2375,7 +2442,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 3084 / 3083 / 3065; cdragon-augment-latest.json circleof-death tooltip",
-     "note": "心之鋼 900 生命相同；狂徒要 2000 額外生命：心之鋼 900 + 狂徒 1000 + 狂徒「裝備生命 12%」228 = 2128，兩件出完被動就會開（我們算的）；振奮盔甲治療 +25%；死亡循環 tooltip 是 magicdamage。都只是我們的檔案"
+     "note": "雄心之鋼 900 生命相同；狂徒要 2000 額外生命：雄心之鋼 900 + 狂徒 1000 + 狂徒「裝備生命 12%」228 = 2128，兩件出完被動就會開（我們算的）；振奮盔甲治療 +25%；死亡循環 tooltip 是 magicdamage。都只是我們的檔案"
     }
    ],
    "label": "unverified",
@@ -2463,7 +2530,7 @@
    "id": "creator:erdeng-6b0a8943-gp-archmage-build",
    "bucket": "meta",
    "kind": "build",
-   "statement": "無限大招流船長的出裝：殘疫、蛻生、滅世者的死亡之帽、影焰、視界專注、蘭德里的折磨。",
+   "statement": "無限大招流船長的出裝：殘疫、蛻生、滅世者的死亡之帽、黯影之炎、視界專注、蘭德里的折磨。",
    "patch": "26.23",
    "augment": "archmage",
    "champion": "gangplank",
@@ -2477,7 +2544,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 3118 / 3137 / 3089 / 4645 / 4628 / 6653",
-     "note": "圖示 + 價格對過 CommunityDragon 26.23：殘疫 2700（15 急速 +20 大招急速）、蛻生 3000（20 急速）、死帽 3500、影焰 3200、視界專注 2700（25 急速）、蘭德里 3000，六件都和影片裝備欄的價格一致。裝備急速合計 60 + 20 大招急速（我們算的）；是否最好用沒驗過"
+     "note": "圖示 + 價格對過 CommunityDragon 26.23：殘疫 2700（15 急速 +20 大招急速）、蛻生 3000（20 急速）、死帽 3500、黯影之炎 3200、視界專注 2700（25 急速）、蘭德里 3000，六件都和影片裝備欄的價格一致。裝備急速合計 60 + 20 大招急速（我們算的）；是否最好用沒驗過"
     }
    ],
    "label": "unverified",
@@ -2549,7 +2616,7 @@
     {
      "hypothesis": "大招波次不會被寶石暴擊",
      "formula": "最大波 ÷ 最小波 = 1",
-     "expected": 1.0
+     "expected": 1
     },
     {
      "hypothesis": "照 wiki：兩次暴擊加法疊",
@@ -2565,6 +2632,116 @@
    "related": [
     "kb:V72"
    ]
+  },
+  {
+   "id": "creator:erdeng-6b0d24e1-clones-drop-teeth",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "牙仙子打敵方分身（例如薩科大招、悟空 W 的分身）也會掉牙，而且因為分身血少，比打本體容易掉。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0d24e1000000001b01fd48",
+     "at": "0:36"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json tooth-fairy wikiDescription ('enemy champion', 25% of their maximum health)",
+     "note": "卡面只寫「敵方英雄」，分身算不算英雄、門檻用分身還是本體的最大生命，檔案沒寫（缺口）。同一支影片的留言另說薩科的盒子炸不出牙，是同一類問題（召喚物、分身）。待驗 V81"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面只寫「敵方英雄」，分身算不算英雄、門檻用分身還是本體的最大生命，檔案沒寫（缺口）。同一支影片的留言另說薩科的盒子炸不出牙，是同一類問題（召喚物、分身）。待驗 V81",
+   "predictions": [
+    {
+     "hypothesis": "分身算英雄，門檻用分身自己的最大生命",
+     "formula": "一下傷害 ≥ 0.25 × 分身最大生命 → 1",
+     "expected": 1
+    },
+    {
+     "hypothesis": "分身不算英雄",
+     "formula": "0",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V81"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b0d24e1-serpents-fang-shield-counts",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "對面護盾多時拿牙仙子可以出巨蛇鋒牙：被削掉的那 50% 護盾也算進掉牙需要的傷害。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0d24e1000000001b01fd48",
+     "at": "0:26"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 226695 Serpent's Fang wikiPassives Shield Reaver (50% melee / 35% ranged); public/data/augments.json tooth-fairy wikiDescription (post-mitigation damage ≥ 25% max health within 2.5 s, 4 s per target)",
+     "note": "50% 只對近戰成立，遠程是 35%。牙仙子只寫「減傷後的傷害」，被巨蛇鋒牙削掉的護盾算不算傷害，檔案沒寫（缺口）；和 V76（破盾吃不吃一片歌手增傷）同一類。待驗 V80"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "50% 只對近戰成立，遠程是 35%。牙仙子只寫「減傷後的傷害」，被巨蛇鋒牙削掉的護盾算不算傷害，檔案沒寫（缺口）；和 V76（破盾吃不吃一片歌手增傷）同一類。待驗 V80",
+   "predictions": [
+    {
+     "hypothesis": "削掉的護盾算進掉牙門檻",
+     "formula": "0.20 + 0.5 × 0.20 = 0.30 ≥ 0.25 → 1",
+     "expected": 1
+    },
+    {
+     "hypothesis": "削掉的護盾不算",
+     "formula": "0.20 < 0.25 → 0",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V80"
+   ]
+  },
+  {
+   "id": "creator:erdeng-6b0d24e1-tooth-fairy-opener",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "拿牙仙子時，開局直接買保衛者系列（保衛者冰玉或保衛者之刃，950 金），再補電流旋風劍（3000）或黯影之炎（3200），讓前幾顆牙早點掉出來。",
+   "patch": "26.23",
+   "augment": "tooth-fairy",
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0d24e1000000001b01fd48",
+     "at": "0:14"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 223112 / 223177 / 226699 / 224645; public/data/items.json cost",
+     "note": "圖示 + 價格對過 CommunityDragon 26.23：保衛者冰玉 950、保衛者之刃 950、電流旋風劍 3000、黯影之炎 3200，四件都和影片的裝備卡一致。「保衛者是開局面板最高」和「這樣出掉牙最快」是意見，沒驗過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
   },
   {
    "id": "creator:fytzjy-8joSdzNDrHI-circle-of-death-omnivamp-partial",
@@ -3074,9 +3251,238 @@
     {
      "hypothesis": "大法師用 0.5 秒施放冷卻當基礎冷卻",
      "formula": "0.3 × 0.5 ÷ T（T 為十幾秒時 < 0.02）",
-     "expected": 0.0
+     "expected": 0
     }
    ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-JX1-K7voUx0-one-hit-wonder-death-explosion",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "一片歌手的增傷也會加到自爆炸彈客（陣亡時打目標 20% 最大生命真傷）和小丑學院的陣亡爆炸：每 130 技能急速約翻倍，三張一起時急速 160 左右自爆就能打掉滿血。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=JX1-K7voUx0",
+     "at": "0:29"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+     "note": "wiki：只有綁定的那招每 10 急速 +7.5%，沒說陣亡爆炸算不算（缺口）。cdragon dive-bomber PercentMaxHPDamage 0.2；小丑學院 wiki 25%。影片的數字跟「全部傷害都吃」的算法一致：130 急速 ×1.975、500 急速 0.2×4.75 = 95%（不是滿血，影片說滿血偏多）、45%×2.2 = 99%。一片歌手不在 cdragon-augment-latest.json（缺口）。和 V76 同一題"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki：只有綁定的那招每 10 急速 +7.5%，沒說陣亡爆炸算不算（缺口）。cdragon dive-bomber PercentMaxHPDamage 0.2；小丑學院 wiki 25%。影片的數字跟「全部傷害都吃」的算法一致：130 急速 ×1.975、500 急速 0.2×4.75 = 95%（不是滿血，影片說滿血偏多）、45%×2.2 = 99%。一片歌手不在 cdragon-augment-latest.json（缺口）。和 V76 同一題",
+   "predictions": [
+    {
+     "hypothesis": "只加綁定技能",
+     "formula": "0.20",
+     "expected": 0.2
+    },
+    {
+     "hypothesis": "增傷加到所有傷害（影片說的 bug）",
+     "formula": "0.20 × (1 + 0.075 × 130 / 10)",
+     "expected": 0.395
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-JX1-K7voUx0-one-hit-wonder-item-damage",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "一片歌手的增傷被錯算到裝備傷害上：每 100 技能急速裝備造成的傷害也 +75%，所以法師出黑焰火炬加蘭德里，戰士刺客出九頭蛇、三相之力。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=JX1-K7voUx0",
+     "at": "0:53"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+     "note": "wiki 只寫綁定技能吃增傷，裝備傷害算不算沒寫（缺口），和 V76 同一題"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 只寫綁定技能吃增傷，裝備傷害算不算沒寫（缺口），和 V76 同一題",
+   "predictions": [
+    {
+     "hypothesis": "裝備傷害不吃",
+     "formula": "1.0",
+     "expected": 1
+    },
+    {
+     "hypothesis": "裝備傷害也吃（影片說的 bug）",
+     "formula": "1 + 0.075 × 100 / 10",
+     "expected": 1.75
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-JX1-K7voUx0-one-hit-wonder-serpents-fang",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "毒蛇之牙的破盾也吃一片歌手增傷，超過護盾的部分會直接扣血；400 急速增傷 300%，一下就能清掉 4000 護盾再多打 4000。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=JX1-K7voUx0",
+     "at": "1:14"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 6695 / 226695 Serpent's Fang description",
+     "note": "Shield Reaver 的百分比在我們的物品文字裡是空的（缺口），影片說 50%。400 急速 = 1 + 0.075 × 40 = 4 倍，和 wiki 的一片歌手算法一致；破盾吃不吃、溢出會不會扣血沒有資料，和 V76 同一題"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "Shield Reaver 的百分比在我們的物品文字裡是空的（缺口），影片說 50%。400 急速 = 1 + 0.075 × 40 = 4 倍，和 wiki 的一片歌手算法一致；破盾吃不吃、溢出會不會扣血沒有資料，和 V76 同一題",
+   "predictions": [
+    {
+     "hypothesis": "破盾不吃增傷",
+     "formula": "0.5",
+     "expected": 0.5
+    },
+    {
+     "hypothesis": "破盾吃增傷且溢出扣血",
+     "formula": "0.5 × (1 + 0.075 × 200 / 10)",
+     "expected": 1.25
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-KoJNBT1wHkQ-draven-r-damage",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "德萊文大招 3 級一趟 400 基礎傷害 + 150% 額外攻擊力，飛出去再飛回來兩趟，合計 800 + 300% 額外攻擊力。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "draven",
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=KoJNBT1wHkQ",
+     "at": "0:24"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json draven DravenRCast RBaseDamage / RCoefficient",
+     "note": "3 級 RBaseDamage 400、RCoefficient 1.5（額外攻擊力），一趟數字相同。檔案還有每穿過一個敵人 -5%、最低 50%（RDamageReductionPerHit、RMinDamagePercent），所以 800 + 300% 只對第一個被打中的；另有被動層數換的真傷 RPassiveTrueDamage"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-KoJNBT1wHkQ-draven-spin-to-win",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "德萊文的 Q、E、R 都算一轉就贏的旋轉技能，大招的增傷是 50%。",
+   "patch": "26.23",
+   "augment": "spin-to-win",
+   "champion": "draven",
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=KoJNBT1wHkQ",
+     "at": "0:34"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json spin-to-win wikiDescription; data/internal/cdragon-augment-latest.json spin-to-win formulas",
+     "note": "wiki 名單有迴旋飛斧、給我閃！、迴轉死神；cdragon SpinDamageAmp 0.3、大招那格 0.5，數字相同"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-RkSlDftjcM0-corki-w-ratios",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "庫奇 W（女武神特攻）的傷害係數是 200% 額外物攻加 100% 法強。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "corki",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=RkSlDftjcM0",
+     "at": "0:27"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json Corki CarpetBomb ADRatio 2.0 (bonus AD) / APRatio 1.5",
+     "note": "200% 額外物攻對得上；法強係數在 CommunityDragon 26.23 是 150%，不是 100%。大混戰對庫奇只改承受傷害和 -20 技能急速，沒改 W 係數（champion-mode-balance.json）"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-RkSlDftjcM0-corki-w-vulnerability",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "庫奇 W 留下的火焰是持續傷害，拿見縫插針可以一直暴擊。",
+   "patch": "26.23",
+   "augment": "vulnerability",
+   "champion": "corki",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=RkSlDftjcM0",
+     "at": "0:31"
+    },
+    {
+     "kind": "wiki",
+     "ref": "public/data/augments.json vulnerability wikiDescription (DoT and item damage can crit, 5 s cooldown per cast instance); data/internal/cdragon-champion-latest.json Corki CarpetBomb TrailDuration 2.5, TicksPerSecond 2",
+     "note": "W 是持續傷害，照卡面能暴擊；但卡面寫每個施放實例 5 秒冷卻，W 的火焰只燒 2.5 秒，照我們的讀法一次 W 最多暴擊一跳，不是「一直暴擊」。這個讀法未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
    "related": []
   },
   {
@@ -3118,7 +3524,7 @@
     {
      "hypothesis": "照影片：換的是額外攻速",
      "formula": "35 + 0.75 × 0 × 0.67",
-     "expected": 35.0
+     "expected": 35
     }
    ],
    "related": []
@@ -3127,7 +3533,7 @@
    "id": "creator:fytzjy-WGmIEdTGp8w-big-shot-crit-build",
    "bucket": "meta",
    "kind": "build",
-   "statement": "狂暴一擊的出裝：育恩塔爾荒野箭、無盡之刃、多米尼克領主的致意、獵魔人弩箭、海克斯注力剛壁、無窮飢渴；前四件剛好湊滿 100% 暴擊。",
+   "statement": "狂暴一擊的出裝：育恩塔爾荒野箭、無盡之刃、多米尼克領主的致意、獵魔人弩箭、海克斯注力剛壁、無盡飢渴；前四件剛好湊滿 100% 暴擊。",
    "patch": "26.23",
    "augment": "big-shot",
    "champion": null,
@@ -3141,7 +3547,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 3032 / 3031 / 3036 / 2512 / 3073 / 2517",
-     "note": "荒野箭（疊到 25%）、無盡 25%、多米尼克 25%、弩箭 25% = 100% 暴擊（我們算的）；弩箭與剛壁各 +30 大招急速、弩箭在本來就會暴擊的普攻改加 15% 真實傷害、剛壁放大後加攻速、無窮飢渴依額外攻擊力給急速，都和影片說法一致。「大穿甲」當成多米尼克（25% 暴擊才湊得到 100%）、「鋼臂」當成海克斯注力剛壁是我們的對照，沒看到裝備欄。是否最好用沒驗過"
+     "note": "荒野箭（疊到 25%）、無盡 25%、多米尼克 25%、弩箭 25% = 100% 暴擊（我們算的）；弩箭與剛壁各 +30 大招急速、弩箭在本來就會暴擊的普攻改加 15% 真實傷害、剛壁放大後加攻速、無盡飢渴依額外攻擊力給急速，都和影片說法一致。「大穿甲」當成多米尼克（25% 暴擊才湊得到 100%）、「鋼臂」當成海克斯注力剛壁是我們的對照，沒看到裝備欄。是否最好用沒驗過"
     }
    ],
    "label": "unverified",
@@ -3408,6 +3814,78 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-hkp8ADzD9C0-sona-purist-caster",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "索娜先出破曉綻放之劍和熾灼魔器拿攻速，再拿純粹 - 法師把攻速全部換成技能急速，三個小技能就能互相刷新。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "sona",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=hkp8ADzD9C0",
+     "at": "1:46"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json purist-caster wikiDescription (0.65 ability haste per 1% bonus attack speed, -10% total cooldowns); public/data/items.json 664011 / 4011 Effervescence (attack speed per 1% heal and shield power), 223504 Ardent Censer",
+     "note": "兩件裝都給額外攻速，純粹 - 法師照卡面每 1% 換 0.65 急速，方向和影片一致；影片畫面上的 90 多急速我們沒算（缺她當時的治療護盾強度）。是否好用沒驗過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-hkp8ADzD9C0-sona-w-seven-butterflies",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "索娜按一次 W 就能一口氣疊滿迷人蝶影的 7 隻蝴蝶。",
+   "patch": "26.23",
+   "augment": "enchanting-butterflies",
+   "champion": "sona",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=hkp8ADzD9C0",
+     "at": "0:02"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json enchanting-butterflies wikiDescription (one Butterfly per heal or shield on an allied champion, up to 7)",
+     "note": "索娜 W 治療自己和最虛弱的一個隊友，再給光環碰到的隊友護盾。同一個隊友被治療又被套盾算一隻還是兩隻、索娜自己算不算「友方英雄」，卡面沒寫（缺口）。旁邊有 4 個隊友時，只有索娜自己也算才會剛好 7 隻。待驗 V82"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "索娜 W 治療自己和最虛弱的一個隊友，再給光環碰到的隊友護盾。同一個隊友被治療又被套盾算一隻還是兩隻、索娜自己算不算「友方英雄」，卡面沒寫（缺口）。旁邊有 4 個隊友時，只有索娜自己也算才會剛好 7 隻。待驗 V82",
+   "predictions": [
+    {
+     "hypothesis": "只算其他隊友，治療和護盾各算一次",
+     "formula": "1 + 4",
+     "expected": 5
+    },
+    {
+     "hypothesis": "索娜自己也算",
+     "formula": "(1 + 1) + (4 + 1)",
+     "expected": 7
+    },
+    {
+     "hypothesis": "每個隊友最多一隻",
+     "formula": "4",
+     "expected": 4
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-nn_5x4CtcWQ-mystic-punch-refund",
    "bucket": "mechanism",
    "kind": "number",
@@ -3562,7 +4040,7 @@
    "id": "creator:fytzjy-xZ8_sB1kUyE-ethereal-weapon-tibbers-heartsteel",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "安妮拿幻影武器，提伯斯在旁邊燒就能幫安妮白疊心之鋼，不用自己普攻。",
+   "statement": "安妮拿幻影武器，提伯斯在旁邊燒就能幫安妮白疊雄心之鋼，不用自己普攻。",
    "patch": "26.23",
    "augment": "ethereal-weapon",
    "champion": "annie",
@@ -3576,13 +4054,13 @@
     {
      "kind": "ours:wiki",
      "ref": "public/data/augments.json ethereal-weapon wikiDescription; data/internal/cdragon-item-latest.json 3084 Heartsteel",
-     "note": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出心之鋼那一下，檔案沒寫：見 V71"
+     "note": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），雄心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出雄心之鋼那一下，檔案沒寫：見 V71"
     }
    ],
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出心之鋼那一下，檔案沒寫：見 V71",
+   "test": "幻影武器讓技能帶攻擊特效（每個目標 1 秒冷卻），雄心之鋼的巨像吞噬寫的是「下一次普攻」；提伯斯的光環燒傷算不算安妮的技能、能不能送出雄心之鋼那一下，檔案沒寫：見 V71",
    "predictions": null,
    "related": []
   },
@@ -3863,7 +4341,7 @@
    "id": "creator:ningjing-kitty-SzTYafPuYy4-get-jinxed-recall-turn",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "騎罪惡快感！火箭時按 B 回城也能讓火箭轉向；有些造型回城固定朝自家泉水（只能轉一次），有些朝面向反方向（可一直轉）（留言）。",
+   "statement": "騎大鬧一場火箭時按 B 回城也能讓火箭轉向；有些造型回城固定朝自家泉水（只能轉一次），有些朝面向反方向（可一直轉）（留言）。",
    "patch": "26.23",
    "augment": "get-jinxed",
    "champion": null,
@@ -3955,7 +4433,7 @@
     {
      "hypothesis": "照標題：整發原樣彈出",
      "formula": "彈跳 ÷ 主目標 = 1",
-     "expected": 1.0
+     "expected": 1
     },
     {
      "hypothesis": "照 wiki：整發（含 Q 額外傷害）的 60%",
@@ -3968,6 +4446,34 @@
      "expected": 0.46
     }
    ],
+   "related": []
+  },
+  {
+   "id": "creator:pobe-7N4EUlI-tjA-wod-endless-hunger-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "命定武器放在無盡飢渴上，每次參與擊殺同時加物攻和全能吸血；無盡飢渴的急速跟著額外物攻算，所以急速也一起漲。",
+   "patch": "26.23",
+   "augment": "weapon-of-destiny",
+   "champion": "caitlyn",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=7N4EUlI-tjA",
+     "at": "0:00"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json weapon-of-destiny wikiDescription (200 gold per takedown, shared equally; 33.3 per AD, 40 per 1% omnivamp, tenacity not listed); public/data/items.json 222517 Endless Hunger Famine (5 + 13% / 10% bonus AD ability haste)",
+     "note": "我們算的：200 金平分給物攻和全能吸血，每次 +3 物攻、+2.5% 全能吸血；遠程的凱特琳急速每次多 0.3。和 erdeng-6af186b8-wod-hunger-no-tenacity 同一組資料。韓文由我們讀，無母語校對；影片 15 分鐘語音沒讀，這條來自留言"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
    "related": []
   },
   {
@@ -4232,7 +4738,7 @@
    "id": "creator:xianyanbao-4LcGab5m2CM-yone-core-build",
    "bucket": "meta",
    "kind": "build",
-   "statement": "永恩開局守護者之刃 + 長劍，核心出死亡之舞和破敗王者之刃，再補一雙鞋。",
+   "statement": "永恩開局保衛者之刃 + 長劍，核心出死亡之舞和破敗王者之刃，再補一雙鞋。",
    "patch": "26.23",
    "augment": null,
    "champion": "yone",
@@ -4246,7 +4752,7 @@
     {
      "kind": "aramkit",
      "ref": "data/internal/champion-build-feed.json yone items.starting / builds.families",
-     "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但守護者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
+     "note": "核心有死亡之舞和破敗（bruiser 組合：雲台疾矢、破敗、死亡之舞），但保衛者之刃 + 長劍開局只占 0.84%，最常見是暴風之劍 16.5%；大宗是暴擊路線（雲台疾矢、毀滅儀式、死亡之舞）。第三方統計，未驗證"
     }
    ],
    "label": "unverified",
@@ -4327,7 +4833,7 @@
    "id": "creator:xianyanbao-7YxjCWg1WqE-bees-damage-scaling",
    "bucket": "mechanism",
    "kind": "number",
-   "statement": "小蜜蜂！！！的傷害是魔法傷害，但吃攻擊力加成，也吃法強。",
+   "statement": "蜜蜂來襲！！！的傷害是魔法傷害，但吃攻擊力加成，也吃法強。",
    "patch": "26.23",
    "augment": "bees",
    "champion": null,
@@ -4355,7 +4861,7 @@
    "id": "creator:xianyanbao-7YxjCWg1WqE-thresh-bees-flay",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "瑟雷西拿小蜜蜂！！！時，蜜蜂 4 跳都會帶 E 被動鞭笞：第一跳是滿額（靈魂 ×1.7 + 攻擊力加成），後三跳是最低值（靈魂 ×1.7），而且不吃蜜蜂 40% 攻擊特效的折扣。",
+   "statement": "瑟雷西拿蜜蜂來襲！！！時，蜜蜂 4 跳都會帶 E 被動鞭笞：第一跳是滿額（靈魂 ×1.7 + 攻擊力加成），後三跳是最低值（靈魂 ×1.7），而且不吃蜜蜂 40% 攻擊特效的折扣。",
    "patch": "26.23",
    "augment": "bees",
    "champion": "thresh",
@@ -4369,18 +4875,18 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BEES; cdragon-champion-latest.json ThreshE",
-     "note": "小蜜蜂 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅"
+     "note": "蜜蜂來襲 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅"
     }
    ],
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "小蜜蜂 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅",
+   "test": "蜜蜂來襲 2 秒、每秒 2 跳 = 4 跳，蜜蜂的攻擊特效只有 40% 效果（Calc_OnHit_Efficacy 0.4）。鞭笞最高 = 靈魂 ×1.7 + PassiveADRatio ×攻擊力（5 級 2.1），最低 = 靈魂 ×1.7，所以影片的「6.8 × 靈魂 + 2.1 × 攻擊力」= 1 次最高 + 3 次最低，算式和檔案一致（我們算的）。缺的一塊：蜜蜂觸發鞭笞時有沒有被乘 0.4，檔案看不出：V74。和 V62（彈跳蜜蜂）是不同的增幅",
    "predictions": [
     {
      "hypothesis": "照影片：蜜蜂帶的鞭笞是全額",
      "formula": "第一跳鞭笞 ÷ 普攻鞭笞 = 1",
-     "expected": 1.0
+     "expected": 1
     },
     {
      "hypothesis": "蜜蜂的鞭笞吃 40% 攻擊特效效果",
@@ -4390,7 +4896,74 @@
     {
      "hypothesis": "蜜蜂不會觸發鞭笞",
      "formula": "0",
-     "expected": 0.0
+     "expected": 0
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-CK3fpEbzysE-jinx-cooldowns",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "吉茵珂絲 1 級 E 冷卻 24 秒，大招滿級冷卻 45 秒。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "jinx",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=CK3fpEbzysE",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/abilities.json Jinx Flame Chompers! cooldown [24, 20.5, 17, 13.5, 10]; Super Mega Death Rocket! cooldown [85, 65, 45]; data/internal/champion-mode-balance.json jinx (no haste override)",
+     "note": "兩個數字和我們的檔案一致，大混戰沒改吉茵珂絲的急速。影片說約 240 急速就能無限大招：大法師是隨機退另一招，結果不固定，我們沒算"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-CK3fpEbzysE-tear-sell-rebuy-mana",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "回家時賣掉疊滿的女神之淚再買回來，可以把魔力補回來，留一格反覆買賣。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "jinx",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=CK3fpEbzysE",
+     "at": "0:33"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/items.json 3070 / 323070 Tear of the Goddess (240 mana)",
+     "note": "買裝加的最大魔力會不會同時加到目前魔力、賣掉時目前魔力怎麼扣，檔案沒寫（缺口）。賣掉會丟掉疊好的層數。待驗 V84"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "買裝加的最大魔力會不會同時加到目前魔力、賣掉時目前魔力怎麼扣，檔案沒寫（缺口）。賣掉會丟掉疊好的層數。待驗 V84",
+   "predictions": [
+    {
+     "hypothesis": "買回時目前魔力跟著加 240",
+     "formula": "+240",
+     "expected": 240
+    },
+    {
+     "hypothesis": "只加最大魔力，目前魔力不變",
+     "formula": "0",
+     "expected": 0
     }
    ],
    "related": []
@@ -4399,7 +4972,7 @@
    "id": "creator:xianyanbao-GsoniQSNkvM-tahm-heartsteel-passive",
    "bucket": "mechanism",
    "kind": "mechanic",
-   "statement": "塔姆一定要出心之鋼：心之鋼讓他變大，被動傷害也跟著變高。",
+   "statement": "塔姆一定要出雄心之鋼：雄心之鋼讓他變大，被動傷害也跟著變高。",
    "patch": "26.23",
    "augment": null,
    "champion": "tahmkench",
@@ -4413,7 +4986,7 @@
     {
      "kind": "riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchPassive TotalDamage; scripts/spell_formula.py champion tahmkench P TotalDamage",
-     "note": "方向對、原因不對：被動傷害公式是等級成長 + 4% 額外生命（另加 AP × 每 100 額外生命 1.25%），裡面沒有體型。心之鋼加的是生命，傷害是因為生命變多才升：18 級、0 AP 時額外生命 0 → 60、2000 → 140（spell_formula 算出，未在遊戲內量過）。"
+     "note": "方向對、原因不對：被動傷害公式是等級成長 + 4% 額外生命（另加 AP × 每 100 額外生命 1.25%），裡面沒有體型。雄心之鋼加的是生命，傷害是因為生命變多才升：18 級、0 AP 時額外生命 0 → 60、2000 → 140（spell_formula 算出，未在遊戲內量過）。"
     }
    ],
    "label": "official",
@@ -4427,7 +5000,7 @@
    "id": "creator:xianyanbao-GsoniQSNkvM-tahm-size-q-range",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "塔姆體型越大（心之鋼疊越多），Q 舌頭的距離越長。",
+   "statement": "塔姆體型越大（雄心之鋼疊越多），Q 舌頭的距離越長。",
    "patch": "26.23",
    "augment": null,
    "champion": "tahmkench",
@@ -4441,13 +5014,13 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json 223 TahmKenchQ (no range value); data/internal/cdragon-item-latest.json 223084 Heartsteel Goliath",
-     "note": "缺口：我們的檔案沒有塔姆 Q 的施放距離，心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43"
+     "note": "缺口：我們的檔案沒有塔姆 Q 的施放距離，雄心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43"
     }
    ],
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "缺口：我們的檔案沒有塔姆 Q 的施放距離，心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43",
+   "test": "缺口：我們的檔案沒有塔姆 Q 的施放距離，雄心之鋼「巨人」只寫依總生命增加體型、沒有倍率，體型會不會改技能距離資料看不出。V43",
    "predictions": [
     {
      "hypothesis": "Q 距離固定，不隨體型變",
@@ -4683,6 +5256,180 @@
    "related": []
   },
   {
+   "id": "creator:xianyanbao-fJdZI5yk-1Q-augment-count",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "海鬥目前一共有 234 張增幅。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json (26.23) distinct augmentId; public/data/augments.json availability",
+     "note": "ARAMKit 26.23 出現過的增幅剛好 234 種；我們的 augments.json 標 confirmed_live 的是 260 張，差 26 張還沒對過是哪些（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-fJdZI5yk-1Q-hand-of-baron-fourth-pick",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "巴龍之爪只會在第四次選增幅時出現（留言）。",
+   "patch": "26.23",
+   "augment": "hand-of-baron",
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+     "at": "0:00"
+    },
+    {
+     "kind": "aramkit",
+     "ref": "data/internal/champion-build-feed.json (26.23, dataDate 2026-11-27) HandOfBaron stages",
+     "note": "幾乎對：第 4 次 662,763 筆、第 3 次 25,533 筆（約 3.7%），17 隻英雄的 availableStages 還列了第 2 次但沒有筆數。是 ARAMKit 的統計，不是 Riot 規則"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-fJdZI5yk-1Q-hand-of-baron-pool",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "173 隻英雄全部抽得到巴龍之爪。",
+   "patch": "26.23",
+   "augment": "hand-of-baron",
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+     "at": "0:03"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json (26.23, dataDate 2026-11-27) champions[].augments HandOfBaron",
+     "note": "173 隻英雄每隻都有 HandOfBaron 的列；pool-rules.json 沒有這張的限制。這是 ARAMKit 有人拿過的統計，不是 Riot 的池子規則"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-fJdZI5yk-1Q-hand-of-baron-winrate",
+   "bucket": "meta",
+   "kind": "winrate",
+   "statement": "巴龍之爪是目前最強的增幅，誰拿都是正收益、勝率高，選取率卻只有 0.1%。",
+   "patch": "26.23",
+   "augment": "hand-of-baron",
+   "champion": null,
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=fJdZI5yk-1Q",
+     "at": "0:10"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-g9ZXq0K7cWY-camille-e-cooldown-start",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "卡蜜兒 E 第一段一放出去就開始冷卻，所以大法師的退冷卻馬上能作用在 E 上。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "camille",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=g9ZXq0K7cWY",
+     "at": "0:09"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/abilities.json Camille Hookshot cooldown [16, 15, 14, 13, 12], recast; public/data/augments.json archmage wikiDescription",
+     "note": "檔案只有冷卻秒數，沒寫 E 的冷卻從第一段還是第二段開始（缺口）；這決定大法師配卡蜜兒的循環要多少急速（影片說約 190）。待驗 V83"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "檔案只有冷卻秒數，沒寫 E 的冷卻從第一段還是第二段開始（缺口）；這決定大法師配卡蜜兒的循環要多少急速（影片說約 190）。待驗 V83",
+   "predictions": [
+    {
+     "hypothesis": "第一段放出就開始冷卻",
+     "formula": "16 × 100 / 110 − 1",
+     "expected": 13.5
+    },
+    {
+     "hypothesis": "第二段結束後才開始冷卻",
+     "formula": "0（第一段後 1 秒還沒進冷卻）",
+     "expected": 0
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-g9ZXq0K7cWY-camille-w-cooldown",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "卡蜜兒 1 級 W 的冷卻是 12 秒。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "camille",
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=g9ZXq0K7cWY",
+     "at": "0:16"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/abilities.json Camille Tactical Sweep cooldown [15, 14, 13, 12, 11]; data/internal/champion-mode-balance.json camille mayhem ability_haste +10",
+     "note": "1 級基礎 15 秒，大混戰給卡蜜兒 +10 技能急速：15 × 100 / 110 = 13.6 秒。12 秒是 4 級的基礎值，或 1 級時要有 25 急速。影片當時已經有縮小引擎的急速，畫面數字可能含急速"
+    }
+   ],
+   "label": "official",
+   "verdict": "contradicted",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:xianyanbao-jfSAcKXRQdE-ethereal-weapon-pool",
    "bucket": "meta",
    "kind": "pool",
@@ -4832,7 +5579,7 @@
    "id": "creator:xianyanbao-l2e96Hy0nyM-get-jinxed-crit",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "有寶石手套讓技能能暴擊時，「罪惡快感！」火箭的傷害也會暴擊，所以可以出無盡加傷。",
+   "statement": "有寶石手套讓技能能暴擊時，「大鬧一場」火箭的傷害也會暴擊，所以可以出無盡加傷。",
    "patch": "26.23",
    "augment": "get-jinxed",
    "champion": null,
@@ -4910,7 +5657,7 @@
    "id": "creator:xianyanbao-l2e96Hy0nyM-get-jinxed-forged",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "大師鑄造會讓「罪惡快感！」火箭的傷害直接 +45%。",
+   "statement": "大師鑄造會讓「大鬧一場」火箭的傷害直接 +45%。",
    "patch": "26.23",
    "augment": "forged-by-the-master",
    "champion": null,
@@ -4949,7 +5696,7 @@
    "id": "creator:xianyanbao-l2e96Hy0nyM-get-jinxed-physical",
    "bucket": "mechanism",
    "kind": "mechanic",
-   "statement": "「罪惡快感！」火箭是物理傷害，物理穿透（例如牙仙的穿甲）能直接讓它更痛。",
+   "statement": "「大鬧一場」火箭是物理傷害，物理穿透（例如牙仙的穿甲）能直接讓它更痛。",
    "patch": "26.23",
    "augment": "get-jinxed",
    "champion": null,
@@ -4977,7 +5724,7 @@
    "id": "creator:xianyanbao-l2e96Hy0nyM-get-jinxed-stealth",
    "bucket": "exploit",
    "kind": "interaction",
-   "statement": "騎「罪惡快感！」火箭時如果自己處於隱身（伊芙琳被動不受傷、不放技能 4 秒），火箭也跟著隱身；穿過燭光 E 變成小鬼也有類似效果。",
+   "statement": "騎「大鬧一場」火箭時如果自己處於隱身（伊芙琳被動不受傷、不放技能 4 秒），火箭也跟著隱身；穿過燭光 E 變成小鬼也有類似效果。",
    "patch": "26.23",
    "augment": "get-jinxed",
    "champion": "evelynn",
@@ -5027,6 +5774,73 @@
    "gap": null,
    "test": null,
    "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-q__c8RIMVVc-aurelionsol-fey-magic-e",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "翱銳龍獸 E 的傷害也能觸發妖精魔法把敵人變小動物，不只大絕。",
+   "patch": "26.23",
+   "augment": "fey-magic",
+   "champion": "aurelionsol",
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=q__c8RIMVVc",
+     "at": "0:16"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json fey-magic wikiDescription",
+     "note": "wiki 寫只有大絕的傷害會變形；和 fytzjy 的烏迪爾 W 觸發同類（別的技能觸發），V77 一起測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫只有大絕的傷害會變形；和 fytzjy 的烏迪爾 W 觸發同類（別的技能觸發），V77 一起測",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-q__c8RIMVVc-aurelionsol-siphon-e",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "翱銳龍獸的虹吸綁在 Q（星光吐息），但 E（宇宙奇點）打到英雄的傷害也會觸發 30% 回血；E 是範圍、放了不用管，回血像抽血泵。",
+   "patch": "26.23",
+   "augment": "siphon",
+   "champion": "aurelionsol",
+   "first_seen_at": "2026-11-30",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=q__c8RIMVVc",
+     "at": "0:05"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json siphon wikiDescription; public/data/abilities.json aurelionsol Q name_zh_CN 星河冲荡",
+     "note": "卡面寫綁定的那招打英雄回 30%，影片畫面的卡面綁的是 Q；E 會不會也觸發沒有資料（缺口），V77"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面寫綁定的那招打英雄回 30%，影片畫面的卡面綁的是 Q；E 會不會也觸發沒有資料（缺口），V77",
+   "predictions": [
+    {
+     "hypothesis": "只有綁定的 Q 回血",
+     "formula": "0",
+     "expected": 0
+    },
+    {
+     "hypothesis": "E 也觸發",
+     "formula": "0.30 × E 傷害",
+     "expected": 0.3
+    }
+   ],
    "related": []
   },
   {
@@ -7400,6 +8214,102 @@
    "related": []
   },
   {
+   "id": "kb:V76",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "一片歌手的增傷會不會加到綁定技能以外的傷害：陣亡爆炸、裝備傷害、毒蛇之牙破盾（creator lead fytzjy JX1-K7voUx0 0:29）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V76"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說三種都吃（每 10 急速 +7.5%）、破盾溢出還會扣血；wiki 只寫綁定的那招。成立的話一片歌手配自爆炸彈客、蘭德里、毒蛇之牙的出裝建議全要改",
+   "test": "自訂大混戰：堆到 130 急速、拿一片歌手 + 自爆炸彈客，死在敵方機器人旁讀爆炸 ÷ 機器人最大生命：0.20 = 只吃綁定技能、0.395 = 全部都吃；同一場在拿一片歌手前後各讀一次蘭德里燒傷同一跳（100 急速時 1.0 / 1.75）",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V77",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "翱銳龍獸 E（宇宙奇點）能不能觸發綁在 Q 的虹吸、和只認大絕的妖精魔法（creator lead xianyanbao q__c8RIMVVc 0:05）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V77"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 E 兩張都觸發；卡面寫虹吸只認綁定的那招、妖精魔法只認大絕。和烏迪爾 W 觸發妖精魔法同類（別的技能觸發）",
+   "test": "自訂大混戰：虹吸綁 Q、拿妖精魔法，只用 E 打敵方機器人 5 秒：回血 ÷ E 傷害 0 = 不觸發、0.3 = 觸發；機器人有沒有變成小動物",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V78",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "幻影武器讓技能帶的攻擊特效，能不能引爆血色鈷石的標記、退綁定技能冷卻（creator lead aram-snowball iyOm9zGc10I 0:00）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V78"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "標題與留言說斯卡納因此能無限 W；卡面寫「下一次普攻」才引爆。結論適用所有血色鈷石配幻影武器。幻影武器卡面寫每目標 1 秒、cdragon 是 1.5 秒，順便讀",
+   "test": "自訂大混戰：斯卡納血色鈷石綁 W、拿幻影武器，W 打中機器人後不普攻、用 E 撞它，W 冷卻少掉的秒數 ÷ W 總冷卻：0 = 只認普攻、0.65 = 技能也能引爆",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V79",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "開局先出無盡，增幅會不會比較常給寶石手套、寶石手鍊（creator lead fytzjy 5kPmvc7p868 1:14）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V79"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說先出無盡讓系統「認出你喜歡暴擊」；Riot 公告沒說增幅出現率看裝備，GAME_MECHANICS.md §4 第 3 點同一說法也是未驗證。是出現機率，不是公式",
+   "test": "不能用一場判定：同一英雄各打 N 場「首件無盡」和「首件非暴擊裝」，記每次刷卡有沒有寶石兩張，比較兩組出現率；樣本要夠大才算（遙測若記下每輪選項 id 可直接算）",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
    "id": "kb:V8",
    "bucket": "question",
    "kind": "open_question",
@@ -7420,6 +8330,136 @@
    "test": "Developer Portal 登記時直接問",
    "who": "J",
    "state": "開放；等 Jason 決定由哪條串負責",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V80",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "巨蛇鋒牙削掉的護盾算不算牙仙子的掉牙傷害（creator lead 6b0d24e1000000001b01fd48 0:26）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V80"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說削掉的 50% 護盾也算傷害，對面護盾多時靠它掉牙；牙仙子只寫「減傷後的傷害」，削盾算不算檔案沒寫。和 V76（破盾吃不吃一片歌手）同一類",
+   "test": "自訂大混戰：近戰只帶巨蛇鋒牙，敵方機器人剛有最大生命 20% 的護盾時打一下最大生命 20% 的傷害，2.5 秒內不再出手，數掉牙：1 = 算、0 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b0d24e1000000001b01fd48",
+    "t": "0:26"
+   },
+   "related": [
+    "creator:erdeng-6b0d24e1-serpents-fang-shield-counts"
+   ]
+  },
+  {
+   "id": "kb:V81",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "牙仙子打敵方分身會不會掉牙、門檻用誰的最大生命（creator lead 6b0d24e1000000001b01fd48 0:36）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V81"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說打分身很容易掉牙；卡面只寫「敵方英雄」。留言另說薩科的盒子炸不出牙，召喚物、分身同一題",
+   "test": "自訂大混戰：敵方薩科機器人放大招後，用一下大於分身 25%、小於本體 25% 最大生命的傷害打分身，數掉牙：1 = 分身算且用分身生命、0 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b0d24e1000000001b01fd48",
+    "t": "0:36"
+   },
+   "related": [
+    "creator:erdeng-6b0d24e1-clones-drop-teeth"
+   ]
+  },
+  {
+   "id": "kb:V82",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "迷人蝶影的蝴蝶怎麼算：同一隊友被治療又被套盾算幾隻、索娜自己算不算（creator lead fytzjy hkp8ADzD9C0 0:02）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V82"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說索娜一次 W 疊滿 7 隻；卡面只寫治療或護盾友方英雄各一隻。結論適用所有治療加護盾的輔助",
+   "test": "自訂大混戰：索娜 0 隻蝴蝶，4 個掉血隊友都在光環內按一次 W，數蝴蝶：4 = 每人一隻、5 = 治療護盾各算、7 = 自己也算",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V83",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "卡蜜兒 E 的冷卻從第一段還是第二段開始（creator lead xianyanbao g9ZXq0K7cWY 0:09）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V83"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 E 一放就進冷卻，大法師配卡蜜兒約 190 急速就能循環；檔案沒寫 E 何時開始冷卻",
+   "test": "自訂大混戰：1 級 E、不買急速裝，第一段勾牆後 1 秒讀 E 的冷卻：13.5 = 第一段就開始、0 = 第二段後才開始",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V84",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "賣掉再買回女神之淚會不會補目前魔力（creator lead xianyanbao CK3fpEbzysE 0:33）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-01",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V84"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說留一格反覆買賣女神之淚能刷魔力；買裝加的最大魔力會不會加到目前魔力檔案沒寫",
+   "test": "自訂大混戰：魔力剩 100 時在泉水賣掉女神之淚再買回，讀目前魔力變化：+240 = 會補、0 = 不會",
+   "who": "J",
+   "state": "開放",
    "lead": null,
    "related": []
   },
