@@ -21,6 +21,7 @@ import tempfile
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 TOKEN_FILE = Path.home() / ".config" / "wasfun" / "vitals-export-token"
 COPIES = {
@@ -28,6 +29,29 @@ COPIES = {
     "vitals-claude.txt": "&format=text",
     "vitals-neon.txt": "&format=text&audience=neon",
 }
+
+PRODUCTION_BASE = "https://wasfun.lol"
+
+
+def validate_base(base: str) -> str:
+    """Never send the export token to a caller-selected host."""
+    try:
+        parsed = urlsplit(base)
+        port = parsed.port
+    except ValueError:
+        raise SystemExit("--base must be https://wasfun.lol; refusing to send the export token to an untrusted host")
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname != "wasfun.lol"
+        or parsed.username is not None
+        or parsed.password is not None
+        or port not in (None, 443)
+        or parsed.path not in ("", "/")
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise SystemExit("--base must be https://wasfun.lol; refusing to send the export token to an untrusted host")
+    return PRODUCTION_BASE
 
 
 def read_token(path: Path) -> str:
@@ -51,6 +75,7 @@ def fetch(url: str, token: str) -> bytes:
 
 def export(base: str, days: int, token: str, out: Path, day: str, get=fetch) -> Path:
     """Fetches every copy first, then moves the folder into place: a failed read leaves nothing behind."""
+    base = validate_base(base)
     out.mkdir(mode=0o700, parents=True, exist_ok=True)
     folder = out / day
     staging = Path(tempfile.mkdtemp(dir=out, prefix=f".{day}-"))
@@ -70,7 +95,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--range", type=int, choices=(7, 30, 90), default=30)
     parser.add_argument("--out", type=Path, default=Path.home() / "wasfun-vitals")
-    parser.add_argument("--base", default="https://wasfun.lol")
+    parser.add_argument("--base", default=PRODUCTION_BASE, help="API origin (restricted to https://wasfun.lol)")
     args = parser.parse_args()
     folder = export(args.base.rstrip("/"), args.range, read_token(TOKEN_FILE), args.out,
                     datetime.now(timezone.utc).strftime("%Y-%m-%d"))
